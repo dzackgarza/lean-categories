@@ -3792,7 +3792,7 @@ and derived virtual rank, are distinct declared invariants.
 The finite-cardinal comparison is the functor
 Disc(ℕ)→Disc(Cardinal), n↦⟨Cardinal.mk(Fin n)⟩.
 It is an equivalence onto the full subcategory on finite
-cardinals: it is injective by Cardinal.natCast_injective,
+cardinals: it is injective by Nat.cast_injective (using the CharZero instance for Cardinal),
 and every finite cardinal has that form by definition.
 Its inverse on that subcategory gives the finite natural
 observation. The inverse is not defined on arbitrary
