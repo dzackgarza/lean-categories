@@ -617,6 +617,40 @@ It is the category of objects \(c\in\mathcal C\) equipped with an \(n\)-ary oper
 It is the same oriented fiber product after reindexing [@Lur18c, §2.1.4,
 Not. 2.1.4.19].
 
+### Definition 8.5 (Coherent arity and finite families)
+
+An operation of arity n is a point of the mapping object
+Map_E(X^n,X), with its actual domain. The endomorphism operad
+has these mapping objects in all arities and substitution
+given by products and composition. An associative algebra
+structure supplies the compatible ordered finite-arity
+operations through its associative operadic action, including
+the higher associativity cells. A nullary operation and its
+unit coherences belong to the unital structure. An operation
+on unordered finite families uses the commutative/symmetric
+operadic action, including its permutation coherences.
+
+In the set-valued realization, a binary associative operation
+defines the unique iterated nonempty ordered product: by
+induction, associativity identifies the product of any
+contiguous two blocks with the iterated product of their
+concatenation, so all parenthesizations agree. If a two-sided
+unit is specified, the empty product is that unit. If the
+operation is commutative, adjacent transpositions leave the
+product unchanged; hence all enumerations of a finite family
+agree. These are the ordinary shadows of the corresponding
+coherent operadic operations. The presence of a binary or
+product-domain morphism alone does not specify a coherent
+finite-arity operation.
+
+Use a selected index object S and an actual family S→X;
+an ordered n-tuple is the specialization S=Fin(n).
+Reindexing along a bijection uses its actual map. In a
+nontruncated ambient retain the specified operadic coherence
+rather than substitute a strict equality of bracketings.
+This is the operation and boundary-extension framework of
+§§8–11, not a separate collection of computational arities.
+
 ## 9. Diagram-extension classifiers
 
 ### Definition 9.1 (Boundary-extension datum) {#def-boundary-extension}
@@ -3734,6 +3768,51 @@ More generally, a categorified invariant may take values in any specified target
 but then it is not determined by \(\pi_0\). Cardinality, rank, determinant, signature, and
 isometry-class invariants are set-valued invariants on their natural domains.
 
+### Remark 46.2a (Rank and finite cardinal comparison)
+
+The rank functor Core(Mod_R)→Disc(Cardinal) is the actual
+Module.rank invariant, as in Modules/RankFunctor.lean.
+For a free module with an admitted basis the rank is the
+cardinality of its basis index set, independently of the
+chosen basis under the corresponding rank theorem.
+The general module definition does not presume a basis.
+
+The rank of an arrow f:M→N is the rank of the domain
+of its image mono, a composite of the core of the arrow
+category through the image functor and subobject-domain
+functor to Core(Mod_R). For a matrix presentation, apply
+this invariant to the actual linear map represented by
+the matrix. Basis changes use the induced actual square
+of isomorphisms. Span dimension is the rank of the
+generated submodule. These are cardinal-valued invariants,
+not two unrelated natural-number and cardinal operations.
+Local rank of a finite locally free module at primes,
+and derived virtual rank, are distinct declared invariants.
+
+The finite-cardinal comparison is the functor
+Disc(ℕ)→Disc(Cardinal), n↦⟨Cardinal.mk(Fin n)⟩.
+It is an equivalence onto the full subcategory on finite
+cardinals: it is injective by Cardinal.natCast_injective,
+and every finite cardinal has that form by definition.
+Its inverse on that subcategory gives the finite natural
+observation. The inverse is not defined on arbitrary
+infinite cardinals. The corresponding ordered comparison
+uses the natural and cardinal preorder categories.
+
+For the existing selected square-matrix domain over a
+nontrivial commutative ring, Algebra/LinearAlgebra proves
+rank_matrixLinearMap, rank_le_size and rank_cardinal_image:
+the natural Matrix.rank of the matrix, mapped to Cardinal,
+equals Module.rank of the image of the actual matrix
+linear map, and the natural rank is bounded by the size.
+Over fields the same interpretation follows from the
+basis theorem for the finite-dimensional image. Use
+the exact admitted hypotheses of these comparisons;
+do not assume every module or ring satisfies the same
+finite-rank theorem. The natural-valued matrix/span
+observations are the finite comparison of the intrinsic
+rank, not its mathematical codomain.
+
 ### Definition 46.3 (Operation with noncanonical output) {#def-noncanonical-output}
 
 Suppose \(p:\mathcal E\to\mathcal C\) is a structure classifier.  An operation that chooses
@@ -3840,6 +3919,123 @@ modules over finite rings, and finite based bilinear spaces.
 
 For a commutative ring \(R\), let \(\operatorname{Ideal}(R)\) denote the poset category of
 ideals ordered by inclusion.  A selected ideal is a point \(I\in\operatorname{Ideal}(R)\).
+
+### Definition 49.1a (Generated ideals and selected free covers)
+
+For a commutative ring R and index set S, the free-module
+adjunction gives
+
+    Hom_R(R^(S), R) ≅ Map_Set(S, U(R)).
+
+For a family a:S→U(R), let ã:R^(S)→R be the linear
+extension, e_s↦a(s). The generated ideal is I=im(ã)
+=Ideal.span(range a) as an ideal of R. Retain the actual
+factorization ã=i∘q with q:R^(S)↠I and i:I↪R. This is
+the ordinary image factorization in Mod_R, not a derived
+equivalence of the free cover with I. Its equality with
+the ideal span follows directly: the image consists of
+the finite linear combinations of the elements a(s).
+Mathlib formalizes this as Finsupp.range_linearCombination.
+For finite S, the finite-support free module R^(S) is
+canonically equivalent to R^S; for general S use the
+free module, not the product.
+
+For fixed S, the category of ideal generating presentations
+is the pullback of FreeCover(R,S)→Mod_R along the functor
+I↦the module of the actual ideal inclusion into R.
+FreeCover(R,S) is Definition 13.11 and the actual
+Modules/TruncatedResolutions.FreeCover. Its objects are
+epimorphic augmentations with fixed free source; its maps
+preserve that augmentation. An object of the pullback is
+an ideal I with a selected cover q and the identification
+of its target with I. Recover the family a by evaluating
+i∘q on the canonical free generators. Conversely a
+recovers the image and cover, up to the unique comparison
+of the image factorizations preserving the actual maps.
+These constructions are inverse on the corresponding
+presentations up to that comparison. Forgetting the
+presentation to the ideal is not an equivalence: a
+chosen generator family is structure, and finite generation
+is the existence of some finite free cover.
+
+To vary S, use the actual family of free covers at selected
+index objects, with reindexing comparisons induced by
+bijections. The finite-index locus is the finitely generated
+ideal refinement. The underlying full ideal inclusion
+category already exists in Algebra/Ideals.lean, together
+with PrincipalIdealCat, FinitelyGeneratedIdealCat and
+their inclusions. A selected R is a point of the ring
+category, and the fixed-ring ideal category is its fibre.
+The full one-object subcategory on R retains its ring
+endomorphisms and is not the same point/fibre construction.
+
+### Definition 49.1b (Principal generators and gcd)
+
+For the principal-ideal locus, the singleton-index generating
+presentation has fibre
+
+    Gen_R(I) = {d ∈ U(R) : Ideal.span {d} = I}.
+
+Its projection to Core(Ideal(R)) is the family of generator
+choices, and its evaluation projection returns the selected
+point of U(R). For a principal ideal, the fibre is nonempty
+by definition. The generator choice of Mathlib
+Submodule.IsPrincipal.generator satisfies
+Ideal.span_singleton_generator. A normalized generator is
+a selected section on an admitted domain (e.g. the
+nonnegative generator in Z, monic generator in K[x]
+for a field K, with zero for the zero ideal).
+
+If R is a domain and (a)=(b) is nonzero, write a=rb and
+b=sa. Then (1−rs)a=0, hence rs=1, so a and b differ by
+a unit. Conversely a unit multiple generates the same
+ideal. Thus the principal ideal poset is the poset of
+associate classes with reverse divisibility order; the
+zero ideal has generator zero. A selection of generators
+need not be natural in R: the automorphism x↦−x of the
+PID Q[x] fixes (x) but sends each generator cx, c≠0, to
+−cx. No section selecting a generator can be natural under
+all PID isomorphisms. Such a section is not a nonconstant
+functor from the full inclusion poset to the discrete
+underlying set either: the arrow 0→I for every ideal
+would force its value to be constant.
+
+For a finite family a:S→U(R), its generated ideal is
+the finite join of the principal ideals (a(s)) in Ideal(R).
+Indeed, J contains the generated ideal iff J contains
+each a(s). Consequently ideal sum, this join operation,
+is associative, commutative and idempotent; the zero
+ideal is its unit. In a PID (or for the admitted finitely
+generated principal ideals of a Bézout domain), gcd is
+the normalized generator choice, when that convention
+is supplied, after this canonical ideal generation.
+The binary integer gcd is its two-element specialization.
+Mathlib RingTheory/PrincipalIdealDomain proves span_gcd:
+the principal ideal generated by gcd(a,b) is span{a,b}
+on the admitted Bézout/GCD-monoid domain. The normalized
+n-ary integer operation therefore agrees with every
+binary bracketing, by the join law and uniqueness of the
+nonnegative generator. An empty family gives the zero
+ideal, hence zero under the integer normalization.
+
+In a general GCD domain the divisibility gcd instead
+belongs to the divisibility poset of associate classes.
+These notions need not agree: Q[x,y] is a UFD and gcd(x,y)=1,
+but (x,y) is a proper ideal since evaluation at the origin
+sends x and y to zero and 1 to 1. Do not identify the
+divisibility gcd with a principal generator of (x,y).
+
+For varying rings the existing ideal extension and
+contraction functors in Algebra/Ideals.lean use Ideal.map
+and Ideal.comap; their adjunction is Ideal.map_le_iff_le_comap.
+The chosen generator or cover data are transported only
+with their actual comparisons; a normalization over one
+ring is not automatically preserved by every ring map.
+The fixed-ring constructions above are their classical
+truncated realizations. In the stable/derived setting
+retain the actual homotopy-coherent augmentations,
+fibres/cofibres and comparison to any classical image
+or quotient being computed.
 
 ### Definition 49.2 (Quotient ring) {#def-quotient-ring}
 
