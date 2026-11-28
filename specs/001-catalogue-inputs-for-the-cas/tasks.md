@@ -428,17 +428,17 @@ include that search in their own task. Every declaration task adds its modules t
 ## Phase 34: #225, principal ideals as objects (US8, for kernel T341 and T252)
 
 - [ ] T078 [US8] #225 (FR-046): run and record the search (plan.md row #225); then add the object
-  row `obj.ideals.principal` of `cat.ideals_r`, declared by `Ideal.span {a}`, with its written form
+  principal-ideal object row using `Ideal.span {a}`, together with the finite-family image and selected free-cover/generator-fibre interfaces of FR-046, with its written form
   `(a)`, and the theorem $\operatorname{Ann}_{\mathbb{Z}}(\mathbb{Z}/4) = (4)$ for
   `fun.modules.annihilator`. File: `Sem/Modules/Operations.lean`. Acceptance in a new
   `Sem/Modules/IdealTests.lean`: `(4)` reads to the principal ideal of $\mathbb{Z}$; the
-  annihilator theorem holds; the issue holds the search record. Consumer: kernel T252.
+  annihilator theorem holds; arbitrary finite-family generation, cover evaluation and normalized gcd satisfy the defining image/selection comparisons, including the empty family; the issue holds the search record. Consumer: cas-dsl Ideals@0.
 
 ## Phase 35: #203, an ideal as a submodule of the regular module (US7, for kernel T227 and T252)
 
 - [ ] T047 [US7] #203: run and record in the issue the search of plan.md "Search before
   authoring" (row #203). Acceptance: the record names each query, each surface and each hit.
-- [ ] T048 [US7] #203 (FR-024): add the structural functor from `cat.ideals_r` to `cat.subobjects_modules_r`, $I \mapsto (I \hookrightarrow R)$, from `Ideal R = Submodule R R`. Files: `Sem/Modules/Operations.lean`. Acceptance in a new `Reg/ScaffoldingReachTests.lean`: `cat.ideals_r` reaches `cat.sets`; the image of an ideal is a subobject of the regular module. Consumer: kernel T252.
+- [ ] T048 [US7] #203 (FR-024): add the structural functor from `cat.ideals_r` to `cat.subobjects_modules_r`, $I \mapsto (I \hookrightarrow R)$, from `Ideal R = Submodule R R`. Files: `Sem/Modules/Operations.lean`. Acceptance in a new `Reg/ScaffoldingReachTests.lean`: `cat.ideals_r` reaches `cat.sets`; the actual ideal inclusion poset and core/discrete comparison are present; the functor sends each ideal and inclusion to the actual regular-module mono and square. Consumer: cas-dsl Ideals@0.
 
 ## Phase 36: #211, ring operations and the scalar action at every universe (US1, for kernel T146 and T143)
 

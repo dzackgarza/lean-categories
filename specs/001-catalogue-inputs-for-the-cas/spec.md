@@ -419,10 +419,14 @@ kernel task list.
   forget to `cat.sets`, and $\mathbf{Sch} \to \mathbf{Top}$, $X \mapsto |X|$, MUST be a structural
   functor row. Sources: Hartshorne, *Algebraic Geometry*, II.2; Mathlib
   `AlgebraicGeometry.Scheme.forgetToTop`.
-- **FR-024 (#203)**: The inclusion $I \mapsto (I \hookrightarrow R)$ of the ideals of $R$ into the
-  submodules of the regular module MUST be a structural functor row from `cat.ideals_r` to
-  `cat.subobjects_modules_r`. Sources: Atiyah and Macdonald, ch. 1-2; Mathlib
-  `Ideal R = Submodule R R`.
+- **FR-024 (#203)**: Register the actual ideal inclusion category
+  (Algebra/Ideals.Ideals) and the structural functor from it to
+  subobjects of the regular module, I↦(I↪R), with its action on
+  inclusions. The current discrete ideal catalogue category is the
+  core realization of this poset; retain/prove the actual comparison
+  and the annihilator's target action. Use Ideal R = Submodule R R,
+  the actual inclusion and existing principal/FG refinements.
+  See FOUNDATIONS 49.1–49.1b.
 - **FR-025 (#204)**: For each category row whose expression is $\mathrm{refine}(B, c)$, the registry
   MUST derive the structural edge $\mathrm{refine}(B, c) \to B$ that forgets the evidence, as it
   derives the forget of a classifier total, and MUST refuse a structural functor row equal to such
@@ -503,6 +507,14 @@ kernel task list.
   kernel and image through the existing kernel and image rows. Decision: research D23. Sources:
   Mathlib `IsLinearMap`, `LinearMap`, `LinearMap.pi`, `Matrix.toLin'`, `LinearMap.ker`,
   `LinearMap.range`.
+  The rank and span-dimension interfaces are the actual
+  cardinal-valued invariants of the selected image/submodule
+  followed by the rank functor. Register that composition at
+  the appropriate source and compare the existing natural-valued
+  matrix and span observations through the finite-cardinal
+  comparison (FOUNDATIONS 46.2a; LinearAlgebra.rank_cardinal_image).
+  Preserve the actual linear map and its image, not only the
+  numerical projection.
 - **FR-043 (#222)**: For $n \in \mathbb{N}$, $\mathbb{Z}/n$ MUST be an object of `cat.modules_r` at
   $\mathbb{Z}$, with its written form `ℤ/n in Modules(ℤ)` and its underlying set $\mathbb{Z}/n$.
   Sources: Mathlib `ZMod`, `ModuleCat.of ℤ (ZMod n)`.
@@ -516,10 +528,19 @@ kernel task list.
   numeral; the progressions of FR-018 are objects with their enumeration. Sources: Mathlib
   `Denumerable`, `Denumerable.ofNat`, `Encodable`, the `Denumerable ℤ` and `Denumerable ℚ`
   instances.
-- **FR-046 (#225)**: For a commutative ring $R$ and $a \in R$, the principal ideal $(a)$ MUST be an
-  object of `cat.ideals_r`, with its written form `(a)`, so that
-  $\operatorname{Ann}_{\mathbb{Z}}(\mathbb{Z}/4) = (4)$ is a theorem of the registry. Sources:
-  Mathlib `Ideal.span`, `Module.annihilator`, `Submodule.annihilator`.
+- **FR-046 (#225)**: For a commutative ring R, register the
+  principal ideal (a)=Ideal.span{a} and arbitrary finite-family
+  ideal generation span(range a), with actual regular-module image,
+  epi–mono factorization and chosen free-cover interface. Expose
+  the generator-presentation fibre and selected normalization
+  (nonnegative integer generator), with its actual projections.
+  The n-ary gcd on the integer domain is the composition of
+  finite-family generation and this selected section, with binary
+  comparison span_gcd. Admit the ideal-valued annihilator result
+  in the same ideal category/core comparison; Ann_Z(Z/4)=(4).
+  Sources: FOUNDATIONS 8.5, 49.1a–49.1b; Mathlib Ideal.span,
+  Finsupp.range_linearCombination, Ideal.span_singleton_generator,
+  span_gcd, Module.annihilator, and the existing FreeCover family.
 - **FR-047 (LC-13)**: Every catalogue declaration MUST take its object in the category that
   carries the structure it uses (an object of `MonCat`, `CommRingCat`, $\operatorname{Mod}(R)$),
   never a bare carrier with an instance argument; the rows that COMPLAINTS.md, "Catalogue review
