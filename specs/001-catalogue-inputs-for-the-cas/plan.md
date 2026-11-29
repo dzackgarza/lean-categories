@@ -16,14 +16,17 @@ structured notation field, and constructor roles. The design decisions are in
 [research.md](research.md); the schema is in [data-model.md](data-model.md); the read surface
 is in [contracts/registry-additions.md](contracts/registry-additions.md).
 
-The original issue-derived work is the initial recovery domain, not the
-extent of the mathematical API. Implement the actual formal interfaces
-of the [category versions](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs)
-with the definitions, domains and comparisons in the feature specification.
-Use the existing definition-first order and the selected parameter/result
-dependencies. The mathematical research establishes the universal
-properties and chosen presentation semantics; do not introduce alternate
-native-type operations to accommodate a particular computational engine.
+The [category versions](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs)
+and the [kernel roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/category-versions.md)
+require the ordinary construction calculus first, not a sequence driven
+by specialized research examples. Establish the actual finite diagram,
+category-constructor, elementary algebra and ordinary module interfaces
+and their chosen presentations, then the action, scalar change, free
+algebra, graded/filtered/super and complex structures on their stated
+domains. Co-develop mutually dependent formal declarations and comparisons.
+Preserve the original issue requirements and later research scope. The
+formal owner fixes general mathematical definitions; native implementations
+and concrete supported computational domains remain separate.
 
 ## Technical Context
 
