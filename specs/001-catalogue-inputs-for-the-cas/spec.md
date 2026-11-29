@@ -15,6 +15,16 @@ Read with the [constitution](../../.specify/memory/constitution.md), the [plan](
 
 ## Mathematical interfaces of the category versions
 
+The original [statement-to-operation analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md)
+is a concrete source of requirements. Work backwards from those actual
+questions and their later uses of the returned objects and maps, and the
+actual basic CAS construction requirements, to the missing accepted
+mathematical declarations and comparisons. Its historical route-home
+convention is not a new authority for mathematical ownership. The
+category-local introduction versions follow the required concrete
+domains of those mathematical dependencies; additional native
+construction obligations do not gate an unrelated spike question.
+
 The requested computational domains and their version-tagged mathematical
 APIs are specified in the [category-local specifications and research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs).
 They are inputs to the mathematical design here, not an independent
@@ -520,6 +530,19 @@ kernel task list.
   $\{a \in \mathbb{Q} \mid |x - a| < \varepsilon\}$, its admissibility condition and the proof that
   the fibre is inhabited; its result retains $x$, $\varepsilon$ and the chosen $a$. Sources: Mathlib
   `exists_rat_btwn`, `Rat.cast`, `abs_sub_lt_iff`; #182.
+  Retain the selected positive rational error bound δ≤ε, with
+  strict error below δ, in the real relation. Original FR-078
+  also asks for a complex approximation: over (z,ε)∈ℂ×ℚ_{>0}
+  the actual fibre is the subobject of ℚ²×ℚ_{>0} of
+  ((a,b),δ) satisfying δ≤ε and abs(z−(a+ib))<δ, using the
+  actual rational embeddings and complex coordinate map.
+  Retain source, rational coordinates, requested and achieved
+  bounds, and the actual value projection to ℂ. The fibre is
+  inhabited by two real coordinate approximations at ε/2;
+  the complex triangle inequality bounds their combined error
+  by the sum of the two actual positive bounds. This is a
+  choice-bearing computation on the admitted exact complex
+  presentations, not a quotient or host approximation type.
 - **FR-035 (#215)**: The square root on $\mathbb{C}$ MUST be the principal value
   $\sqrt{z} = z^{1/2} = \exp(\tfrac{1}{2} \log z)$, with $\arg z \in (-\pi, \pi]$, as a `fixed`
   operation, so that $\sqrt{-4} = 2i$. Decision: research D21. Sources: Mathlib `Complex.cpow`,
@@ -535,6 +558,16 @@ kernel task list.
   ideal) MUST be a registered predicate $R \to \Omega$, with a procedure that settles it at $\mathbb{Z}$ through
   $|x| \in \mathbb{N}$: $-7$ is prime, $0$ and $1$ are not. Sources: Mathlib `Prime`,
   `Int.prime_iff_natAbs_prime`, `Ideal.span_singleton_prime`, `Ideal.IsPrime`.
+  The original X10/X11 polynomial questions use the actual
+  irreducibility predicate of ℤ[x] or the admitted field polynomial
+  ring, and normalized divisibility gcd on the UFD locus. The
+  divisibility gcd is the meet on the poset of associate classes
+  (divisibility order); normalized factorization gives componentwise
+  minimum multiplicities over nonzero inputs, with zero top.
+  It agrees with the normalized generator of the generated ideal
+  only on the admitted principal locus. Register or derive the actual
+  mathematical operation and comparison, not a polynomial-specific
+  native result type. In particular ℤ[x] is not presumed a PID.
 - **FR-038 (#218)**: For a commutative domain $R$, the map $R[x] \setminus \{0\} \to
   \operatorname{Multiset} R$ of the roots with multiplicity MUST be a registered row, with the
   theorem that the count of $a$ is its root multiplicity and that its underlying set is the root
