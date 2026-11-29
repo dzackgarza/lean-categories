@@ -425,6 +425,8 @@ include that search in their own task. Every declaration task adds its modules t
   the first five terms of $\mathbb{Z}$ are $0, -1, 1, -2, 2$; the progression $\{1, 3, \ldots\}$
   has the term $5$ at $k = 2$; the issue holds the search record. Consumer: kernel T250.
 
+For the later #10 consumer of FR-045, complete the selected standard finite frame, the actual carrier comparison and its inverse, product/residue/singleton rankings and transport using `Modules/TruncatedResolutions.lean`, the existing finite-support equivalence used in `Lattices/Valued/Based.lean`, `Foundation/Rankings` and the catalogue declarations. The existing BasedModule and Coord routes of FR-017 determine the source carrier; the target is the selected set vector construction. In the same mathematical test owners prove the two inverse compositions and the transported ranking equations; instantiate the finite ZMod(5)^3, integer-square, positive real rank and empty real rank cases of the linked independent source. The real positive-rank non-enumerability follows from the injection of ℝ in its first coordinate; the empty rank uses the unique empty tuple. The new consumer is cas-dsl T153, not a dependency of the existing T250 named enumeration acceptance.
+
 ## Phase 34: #225, principal ideals as objects (US8, for kernel T341 and T252)
 
 - [ ] T078 [US8] #225 (FR-046): run and record the search (plan.md row #225); then add the object
