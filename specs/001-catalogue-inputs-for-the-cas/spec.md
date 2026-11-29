@@ -50,6 +50,50 @@ higher/derived framework, not replacements for it. Each noncanonical
 choice has its actual selection fibre. Computational availability at
 a particular concrete input domain does not change these definitions.
 
+The first real computational interface requires the following exact
+formal dependency closure, before its leaf is implemented. It is a finite
+restriction of the accepted set mathematics, not a replacement definition
+of Sets. Use the existing Fin, terminal, truth/power-object, finite-subset,
+graph-map, core and cardinality declarations; add only the missing actual
+formal interfaces.
+
+- Symbols is the object of strings in Sets with the injective literal map
+  sending the decoded string to its actual point. It is infinite. The
+  finite literal is a point of Finset Symbols, not a finite Symbols object.
+  Its subtype extent is the actual finite set, with its mono into Symbols.
+  Use the finite-subset literal and extent construction, and prove/retain
+  the comparison with the chosen finite representation. Include the empty
+  literal, repeated entries and arbitrary finite lengths. Cardinality acts
+  on the extent as an object of Core(Sets), with target the discrete
+  cardinal category. The finite-cardinal/ordinary natural observation is
+  the actual restricted comparison.
+- A finite graph consists of actual endpoints A,B and a finite relation in
+  A×B that is total and single-valued on A. Its selected map has those
+  exact endpoints; application, identity, composition, extensional
+  equality, and a supplied inverse use that map. Retain the defining
+  relation and inverse equations. Membership and subset equality use
+  the actual subobject/predicate and truth-value routes. Prove the
+  relevant comparison with the finite graph representation. Finite
+  symbolic literals alone are not an unrestricted power-set algorithm.
+- For each computationally restricted form, publish the actual declaration
+  or typed domain restriction of the accepted operation, with its
+  hypotheses, ordered parameters and dependent results. Its mathematical
+  interpretation is restriction/composition of the original family, not
+  an additional operation meaning. For example, the named finite-object
+  cardinality action uses the actual setsCardinality functor at
+  Core(Sets); no second cardinality operation is introduced at the
+  surface method's receiver. The version annotation belongs to the
+  computational contract's resolved ports, not the mathematical registry.
+
+The independent consumer cases are
+[sets-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/sets-v0.cas),
+[sets-maps-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/sets-maps-v0.cas),
+and the first [finite interface milestone](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/category-versions.md#a-finite-mathematical-interface).
+They require actual set/graph/extent and cardinal declarations, with their
+continuations, rather than special-purpose cardinality formulas for those
+examples. The same formal inputs serve the first direct Lean calls and the
+subsequent DSL.
+
 The initial mathematical frontier is the ordinary categorical construction
 calculus, independently of specialized research examples. Establish the
 actual finite diagram and functor calculus, slice/coslice/pointed categories,
@@ -602,6 +646,17 @@ kernel task list.
 - **FR-043 (#222)**: For $n \in \mathbb{N}$, $\mathbb{Z}/n$ MUST be an object of `cat.modules_r` at
   $\mathbb{Z}$, with its written form `ℤ/n in Modules(ℤ)` and its underlying set $\mathbb{Z}/n$.
   Sources: Mathlib `ZMod`, `ModuleCat.of ℤ (ZMod n)`.
+  Preserve the original cyclic-module reading: for the selected left-module
+  family over R, the cyclic property is existence of an epi from the
+  regular left R-module, equivalently existence of a point m with
+  r↦rm surjective. This is a full property subcategory with the actual
+  forgetful inclusion and an optional chosen rank-one cover, not a
+  chosen generator by default. The named ℤ/n module in the original
+  CyclicModules(ℤ) reading uses the actual scalar restriction of the
+  regular ℤ/n module along the quotient, with the quotient map as
+  cyclicity witness. Its carrier, annihilator ideal and all selected
+  actions are those of that module. See the
+  [category-local specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs/085-cyclic-modules).
 - **FR-044 (#223)**: For a commutative ring $R$, the derivative $d/dx : R[x] \to R[x]$ MUST be a
   morphism of $R$-modules, with its kernel through the existing kernel row; over $\mathbb{Q}$ the
   kernel is the constants. Sources: Mathlib `Polynomial.derivative` (an `R[X] →ₗ[R] R[X]`),

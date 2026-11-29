@@ -28,6 +28,18 @@ Preserve the original issue requirements and later research scope. The
 formal owner fixes general mathematical definitions; native implementations
 and concrete supported computational domains remain separate.
 
+The immediate formal dependency is the exact finite symbolic and graph
+interface in the specification: reuse the accepted finite set/subset,
+mapping-object, core and cardinality mathematics, add the missing
+Symbols literal and finite extent/graph restrictions and their actual
+comparisons. Do not wait for completion of the entire catalogue before
+the first real computational interface. Expose the cyclic module property
+via the actual rank-one cover and selected scalar restriction alongside
+the ordinary module interface; no separate module arithmetic is introduced.
+The formal registry supplies the typed mathematics. The common contract
+retains the computational versions on the actual resolved ports and does
+not introduce new meanings of the formal declarations.
+
 ## Technical Context
 
 **Language/Version**: Lean 4, toolchain of `lean-toolchain` (`leanprover/lean4:v4.36.0`)

@@ -31,6 +31,21 @@ second schedule. Run each issue's source/reuse search before its declaration tas
 include that search in their own task. Every declaration task adds its modules to
 `LeanCategories/All.lean`, passes tier 1 and receives independent review (M10).
 
+Before the first computational contract is released, establish the exact
+finite set/graph/extent and cardinality prerequisites described in the
+opening mathematical-interface section of spec.md, using the existing
+Fin, finite-subset, graph, subobject, core and cardinality families.
+In the same formal library, expose Symbols and its literal map, the finite
+symbolic extent with its actual inclusion and finite witness, and the
+total single-valued graph with its actual maps, evaluation, composition
+and extensional equality. Prove the representation and finite-cardinal
+comparisons at their actual restricted domains. This is the first
+Sets/Core(Sets)/Cardinals mathematical input, not a dependency on the
+completion of the later issue phases. The cyclic property refinement and
+its rank-one cover from FR-043 are required by the original module
+workload. All ordinary construction interfaces and maps are established
+at the actual category-local domains in the linked successor roadmap.
+
 ## Phase 1: Setup (fast feedback, logs and timing)
 
 - [ ] T001 Add the private tier-1 recipe `loop` to `justfile`: `just loop <module> [modules]`
