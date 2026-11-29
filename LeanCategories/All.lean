@@ -515,6 +515,8 @@ public import LeanCategories.Lattices.Valued.FoldingTdpHsubFailsTests
 public import LeanCategories.Lattices.Valued.FoldingChamberTraceAtDefinition37
 public import LeanCategories.Lattices.Valued.FoldingChamberTraceAtDefinition37Tests
 public import LeanCategories.Lattices.Valued.FoldingTdpE8DiagramAtDefinition37
+public import LeanCategories.Lattices.Valued.FoldingAEGSExample
+public import LeanCategories.Lattices.Valued.FoldingTheoremTests
 public import LeanCategories.Lattices.Valued.FoldingTdpE8DiagramAtDefinition37Tests
 public import LeanCategories.Lattices.Valued.FoldingTdpE8NoFoldDropped
 public import LeanCategories.Lattices.Valued.FoldingTdpE8NoFoldDroppedTests
