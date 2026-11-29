@@ -33,6 +33,24 @@ The new declaration is `tdpFoldedE8Diagram_edges_cases`: every edge weight of th
 diagram is `1` on the diagonal, `1/4` on an `E₈` edge and `0` on an orthogonal pair — i.e. the
 diagram is `E₈(2)`, exactly as Lemma 3.9 says.
 
+## Rank bookkeeping: which lattice Figure 7 is about
+
+AEGS Lemma 3.9 lives on `Tbar_dP = (18,0,0)₁ = U ⊕ E₈²`, of **rank 18**, and folds it to
+`Tbar_En = U ⊕ E₈(2)`, of **rank 10**. The block model of `FoldingEnriques.lean` is *not* that
+lattice: `T_dP = U ⊥ U(2) ⊥ E₈²` has rank 20, and its invariant lattice under `I = -I_En` has rank
+12, `U ⊥ U(2) ⊥ Δ⁻E₈`. The two are related by AEGS Definition 3.5 (**printed p. 593**), the
+quotient by a primitive isotropic vector `e`: for `e'` the isotropic vector of the `U(2)` summand,
+`e'^⊥ ∩ U(2) = ℤ e'`, so `e'^⊥/e' = U ⊥ E₈² = Tbar_dP`, and on the fixed side `U ⊥ E₈(2) =
+Tbar_En`; note `div(e') = 2`. The arithmetic closes: 20 − 2 = 18 and 12 − 2 = 10, the deleted
+summand being `U(2)`.
+
+So the folds of the eight `E₈` simple roots are a sub-diagram of Figure 7, not Figure 7: in
+`Tbar_dP` the vector `α_10` is fixed by `J`, lies in `U ⊥ E₈(2)` and has square `−2`, so its orbit
+contributes one isolated `(−2)` vertex, and the isotropic relation vector `v` of (3.3) is no vertex
+at all. The remaining source vertex, `α_9 + α_11`, is undetermined here. The nine visible orbits
+are therefore `E₈(2) ⊔ A₁`, and a complete Figure 7 needs Definition 3.5's quotient to be built on
+top of the block model.
+
 ## What this file does *not* claim
 
 The chamber theorem of task T002 in its `IsChamberWithWalls` form (`FoldingChamberOfWallData.lean`,
