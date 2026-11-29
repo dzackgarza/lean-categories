@@ -16,6 +16,15 @@ structured notation field, and constructor roles. The design decisions are in
 [research.md](research.md); the schema is in [data-model.md](data-model.md); the read surface
 is in [contracts/registry-additions.md](contracts/registry-additions.md).
 
+The original issue-derived work is the initial recovery domain, not the
+extent of the mathematical API. Implement the actual formal interfaces
+of the [category versions](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs)
+with the definitions, domains and comparisons in the feature specification.
+Use the existing definition-first order and the selected parameter/result
+dependencies. The mathematical research establishes the universal
+properties and chosen presentation semantics; do not introduce alternate
+native-type operations to accommodate a particular computational engine.
+
 ## Technical Context
 
 **Language/Version**: Lean 4, toolchain of `lean-toolchain` (`leanprover/lean4:v4.36.0`)
