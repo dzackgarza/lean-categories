@@ -40,6 +40,22 @@ higher/derived framework, not replacements for it. Each noncanonical
 choice has its actual selection fibre. Computational availability at
 a particular concrete input domain does not change these definitions.
 
+The initial mathematical frontier is the ordinary categorical construction
+calculus, independently of specialized research examples. Establish the
+actual finite diagram and functor calculus, slice/coslice/pointed categories,
+subobject/quotient maps, elementary algebraic structures and free objects,
+the complete selected ordinary module and presentation interfaces, both
+scalar-change variances, group actions, handed modules, free algebras,
+monoid/group bialgebra, grading, filtration, parity and bounded complex
+models. The category-local specifications give the concrete required
+domains and their dependent mathematical maps. For a family without a
+registry ID, use its actual mathematical construction, not a name invented
+by a consumer. Sage's native construction surface provides evidence of the
+basic operations users need; it determines neither the formal ontology nor
+the semantics. Reuse the existing typed constructors and definitions
+before adding missing mathematical interfaces. The original later
+specialized and parity obligations are retained at their full scope.
+
 The catalogue work for a selected version comprises the mathematical
 obligations of all its specified operations on that domain. Use existing
 declarations and compositions when they give the required interface;
