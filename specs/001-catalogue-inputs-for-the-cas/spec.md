@@ -13,6 +13,41 @@ Read with the [constitution](../../.specify/memory/constitution.md), the [plan](
 [tasks](tasks.md). Paths are relative to `LeanCategories/`. `Sem/` is `Catalogue/Semantics/`.
 `Reg/` is `Catalogue/Registry/`.
 
+## Mathematical interfaces of the category versions
+
+The requested computational domains and their version-tagged mathematical
+APIs are specified in the [category-local specifications and research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs).
+They are inputs to the mathematical design here, not an independent
+semantic authority. Use FOUNDATIONS.md, the research foundations, and
+the existing formal mathematics to establish each actual definition,
+domain, codomain, universal property and comparison. The existing issue
+requirements remain due in full.
+
+For every admitted category version, expose its actual mapping objects,
+evaluation and composition; selected algebraic operations and coherent
+arity families; universal constructions and mediating maps; property
+classifiers; invariants on the core; and the fibres of noncanonical
+presentations and choices that it requires. Use the actual generating
+category of each operation. Derive inherited and coordinate operations
+from the intrinsic construction with their selected comparisons.
+
+In particular, retain free versus chosen basis versus finite generation
+and the actual abstract-map, basis-preserving and chosen-lift categories
+of FOUNDATIONS §§13 and 73–81. The formal rank and ideal invariants retain
+their actual targets. The ordinary solution, subquotient, tensor, form,
+and affine constructions are the stated classical realizations of the
+higher/derived framework, not replacements for it. Each noncanonical
+choice has its actual selection fibre. Computational availability at
+a particular concrete input domain does not change these definitions.
+
+The catalogue work for a selected version comprises the mathematical
+obligations of all its specified operations on that domain. Use existing
+declarations and compositions when they give the required interface;
+establish missing mathematical definitions and comparisons here rather
+than author them in the kernel, contract or leaves. This extends the
+mathematical scope beyond the original spike without creating a separate
+registry or planning mechanism.
+
 ## User Scenarios & Testing *(mandatory)*
 
 The reader of the registry is the consumer. Three readers occur:
