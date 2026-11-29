@@ -21,7 +21,7 @@ and the [kernel roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/0
 require the ordinary construction calculus first, not a sequence driven
 by specialized research examples. Establish the actual finite diagram,
 category-constructor, elementary algebra and ordinary module interfaces
-and their chosen presentations, then the action, scalar change, free
+and their chosen presentations, then the action, scalar change with restriction/coextension, free
 algebra, graded/filtered/super and complex structures on their stated
 domains. Co-develop mutually dependent formal declarations and comparisons.
 Preserve the original issue requirements and later research scope. The
@@ -42,7 +42,7 @@ not introduce new meanings of the formal declarations.
 
 ## Technical Context
 
-**Language/Version**: Lean 4, toolchain of `lean-toolchain` (`leanprover/lean4:v4.36.0`)
+**Language/Version**: Lean 4, toolchain of `lean-toolchain` (`leanprover/lean4:v4.37.0-rc1`)
 **Primary Dependencies**: Mathlib (`rev = "master"` in `lakefile.toml`, locked in `lake-manifest.json`), BrauerGroup
 **Storage**: Lean source files; registry rows through `normalized_registry`
 **Testing**: Lean test modules with `example`, `#guard_msgs` and theorems (`Reg/*Tests.lean`, `Reg/*Probes.lean`, `Sem/*Tests.lean`); `just test`

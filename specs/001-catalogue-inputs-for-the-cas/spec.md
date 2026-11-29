@@ -110,6 +110,30 @@ the semantics. Reuse the existing typed constructors and definitions
 before adding missing mathematical interfaces. The original later
 specialized and parity obligations are retained at their full scope.
 
+The concrete ordinary construction continuations in the successor's
+[versioned acceptance](https://github.com/dzackgarza/cas-dsl/tree/f02d154/tests/category-versions)
+fix the demanded mathematical signatures and comparisons:
+exponential variance, direct/preimage and singleton naturality;
+fixed-size subset actions on the actual wide mono subcategory;
+ordered cardinal arithmetic and ordinal order comparisons;
+group-action orbit/fixed objects, torsor transporter and chosen regular
+comparison; both scalar-change adjunctions, including coextension
+as Hom_R(S,M) with its S-action; degreewise tensor, symmetric, exterior
+and divided powers with actual functor maps, the invariant comparison
+on finite free modules and integral torsion relations; group algebra
+basis maps, augmentation, comultiplication and antipode; graded
+projections, filtration quotients, signed tensor products, and
+cohomology with cycle/boundary/class maps; group-module invariants
+and coinvariants, selected continuous and nonexpansive maps, and
+two-operation and division structures with both ordered scalar actions.
+Use the exact domain restrictions and required equations in the
+category-local specifications. In particular divided powers on torsion
+modules are not invariant tensors, and coextension is not scalar
+extension. The new family expressions MonoSets and Torsors(G) are
+actual mathematical constructions, not preassigned registry IDs.
+Expose their actual typed restrictions and comparisons before the
+corresponding leaf port. Do not place those definitions in the kernel.
+
 The catalogue work for a selected version comprises the mathematical
 obligations of all its specified operations on that domain. Use existing
 declarations and compositions when they give the required interface;

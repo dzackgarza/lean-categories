@@ -45,6 +45,14 @@ completion of the later issue phases. The cyclic property refinement and
 its rank-one cover from FR-043 are required by the original module
 workload. All ordinary construction interfaces and maps are established
 at the actual category-local domains in the linked successor roadmap.
+In the ordinary construction milestones, use the exact typed
+continuations in the [versioned source](https://github.com/dzackgarza/cas-dsl/tree/51d8f81/tests/category-versions),
+including the actual exponential variance, mono and torsor restrictions,
+both scalar-change adjunctions, divided-power relation and invariant
+comparisons, grading/filtration maps, cohomology class maps, and
+group-module, topology and metric actions. The independent equations
+in those files fix the needed formal input; no leaf-owned new semantics
+or kernel-private mathematical definitions are acceptable.
 
 ## Phase 1: Setup (fast feedback, logs and timing)
 

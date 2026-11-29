@@ -1,7 +1,3 @@
-/-
-Copyright (c) 2026 Dzack Garza. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
 
 public import LeanCategories.Catalogue.Semantics.Algebra.Fields
@@ -20,25 +16,7 @@ public meta import LeanCategories.Catalogue.Semantics.Algebra.Polynomials
 
 @[expose] public section
 
-/-!
-# Vectors, matrices and spans (SPEC.md, "Vectors and matrices", "Subspaces and spans")
 
-* `Xⁿ` is the set of `n`-tuples of `X` (`Fin n → X`), built from `() : 1 → X⁰` and
-  `cons : X × Xⁿ → Xⁿ⁺¹` (Mathlib `Matrix.vecCons`), the isomorphism `X × Xⁿ ≅ Xⁿ⁺¹`. A set `Xⁿ`
-  has no zero; over an additive monoid `A`, `Aⁿ` is the product additive monoid, whose unit is
-  `0 : 1 → Aⁿ` (for a ring `K`, the zero of the `K`-module `Kⁿ`).
-* `Matₙ(K)` is the set of `n × n` matrices over a commutative ring `K`, made from its rows by
-  `rows : (Kⁿ)ⁿ → Matₙ(K)` (Mathlib `Matrix.of`); a matrix is applied to vectors,
-  `Matₙ(K) × Kⁿ → Kⁿ` (Mathlib `Matrix.mulVec`).
-* `Monicₙ(K) ↪ K[x]`, the monic polynomials of degree `n`, and `companion_matrix : Monicₙ(K) →
-  Matₙ(K)`. A polynomial is in `Monicₙ(K)` only with the evidence that it is monic of degree `n`.
-* Inverses are those of the units `GLₙ(K) = Matₙ(K)ˣ` (`Algebra.Units`): `Matₙ(K) = End(Kⁿ)` is a
-  monoid, and a matrix has no inverse unless it is established to be a unit.
-* `det`, `trace : Matₙ(K) → K`, `rank : Matₙ(K) → ℕ`, `charpoly : Matₙ(K) → K[x]`, and
-  `ker : Matₙ(K) → 𝒫(Kⁿ)`, `{v | M v = 0}`.
-* Over a field `K`: `span : 𝒫(Kⁿ) → 𝒫(Kⁿ)` (the subspace a set spans, Mathlib `Submodule.span`)
-  and `dim : 𝒫(Kⁿ) → ℕ`, the dimension of its span (Mathlib `Module.finrank`).
--/
 
 open CategoryTheory
 
@@ -166,7 +144,9 @@ noncomputable def rank (n : ℕ) (K : CommRingCat.{0}) [Nontrivial K] :
 /-- The actual structured linear-map image defines the exported matrix invariant. -/
 theorem rank_matrixLinearMap (n : ℕ) (K : CommRingCat.{0}) [Nontrivial K]
     (M : matrices n K) :
-    rank n K M = Module.finrank K (LinearMap.range (matrixLinearMap n K M).hom) := rfl
+    rank n K M = Module.finrank K (LinearMap.range (matrixLinearMap n K M).hom) := by
+  symm
+  exact Matrix.finrank_range_mulVecLin (A := M)
 
 /-- The exported rank is finite and bounded by the retained matrix size. -/
 theorem rank_le_size (n : ℕ) (K : CommRingCat.{0}) [Nontrivial K] (M : matrices n K) :
@@ -176,8 +156,9 @@ theorem rank_le_size (n : ℕ) (K : CommRingCat.{0}) [Nontrivial K] (M : matrice
 /-- No information is lost by passing from cardinal module rank to natural matrix rank. -/
 theorem rank_cardinal_image (n : ℕ) (K : CommRingCat.{0}) [Nontrivial K]
     (M : matrices n K) :
-    (rank n K M : Cardinal) = Module.rank K (LinearMap.range (matrixLinearMap n K M).hom) :=
-  (LinearMap.range M.mulVecLin).finrank_eq_rank
+    (rank n K M : Cardinal) = Module.rank K (LinearMap.range (matrixLinearMap n K M).hom) := by
+  rw [rank_matrixLinearMap]
+  exact (LinearMap.range M.mulVecLin).finrank_eq_rank
 
 /-- Zero has rank zero on the mathematical domain of the exported operation. -/
 theorem rank_zero (n : ℕ) (K : CommRingCat.{0}) [Nontrivial K] :
