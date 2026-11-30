@@ -237,6 +237,109 @@ theorem tdpCuspClass_add (x y : TdbarIndex → ℤ) :
     Submodule.Quotient.mk _
   rw [← Submodule.Quotient.mk_add, hsub]
 
+
+def tdpCuspRetainedCoordinates (x : TdpIndex → ℤ) : TdbarIndex → ℤ :=
+  Sum.elim (fun a => x (Sum.inl (Sum.inl a))) (fun j => x (Sum.inr j))
+
+@[simp] theorem tdpCuspRetainedCoordinates_source (x : TdbarIndex → ℤ) :
+    tdpCuspRetainedCoordinates (tdpCuspSource x) = x := by
+  funext i
+  rcases i with a | j <;> rfl
+
+theorem tdpCuspSource_injective : Function.Injective tdpCuspSource := by
+  intro x y hxy
+  have h := congrArg tdpCuspRetainedCoordinates hxy
+  simpa only [tdpCuspRetainedCoordinates_source] using h
+
+theorem tdpCuspClass_injective : Function.Injective tdpCuspClass := by
+  intro x y hxy
+  apply tdpCuspSource_injective
+  change (Submodule.Quotient.mk (p := tdpCuspReductionData.kernel)
+    ⟨tdpCuspElem x, tdpCuspElem_mem_perp x⟩) = Submodule.Quotient.mk
+      ⟨tdpCuspElem y, tdpCuspElem_mem_perp y⟩ at hxy
+  rw [Submodule.Quotient.eq, IsotropicReductionData.mem_kernel_iff] at hxy
+  change tdpCuspElem x - tdpCuspElem y ∈ isotropicLine (L := tdpLattice) tdpCuspVector at hxy
+  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hxy
+  have hc := congrFun ha (Sum.inl (Sum.inr (0 : Fin 2)))
+  have hleft : (a • tdpCuspVector) (Sum.inl (Sum.inr (0 : Fin 2))) = a := by
+    change a * (1 : ℤ) = a
+    exact mul_one a
+  have hright : (tdpCuspSource x - tdpCuspSource y) (Sum.inl (Sum.inr (0 : Fin 2))) = 0 := by
+    change (0 : ℤ) - 0 = 0
+    exact sub_zero 0
+  have ha0 : a = 0 := hleft.symm.trans (hc.trans hright)
+  have hzero : (0 : ℤ) • tdpCuspVector = 0 := by
+    funext c
+    change 0 * tdpCuspVector c = 0
+    exact zero_mul (tdpCuspVector c)
+  rw [ha0] at ha
+  have hd : tdpCuspSource x - tdpCuspSource y = (0 : ℤ) • tdpCuspVector := ha.symm
+  exact sub_eq_zero.mp (hd.trans hzero)
+
+theorem tdpCuspVector_pairing (x : TdpIndex → ℤ) :
+    tdpLattice.obj.pairing tdpCuspVector x =
+      2 * x (Sum.inl (Sum.inr (1 : Fin 2))) := by
+  change Matrix.toBilin' tdpBlockGram tdpCuspVector x = _
+  rw [tdpCuspVector_eq_elim, sum_elim_eta x, sum_elim_eta (fun a => x (Sum.inl a)),
+    tdpBlockGram, toBilin'_fromBlocks_elim, tdpU2Gram, toBilin'_fromBlocks_elim]
+  simp [hyperbolicPlaneGramMatrix, Matrix.toBilin'_apply, Fin.sum_univ_two]
+
+theorem tdpCusp_mem_perp_second_eq_zero (x : ↥tdpCuspReductionData.perp) :
+    x.1 (Sum.inl (Sum.inr (1 : Fin 2))) = 0 := by
+  have hx := (BilinModuleCat.mem_orthogonalSubmodule_iff tdpLattice.obj
+    (isotropicLine (L := tdpLattice) tdpCuspVector) x.1).mp x.2
+      tdpCuspVector (Submodule.mem_span_singleton_self _)
+  change tdpLattice.obj.pairing tdpCuspVector x.1 = 0 at hx
+  have hx2 : 2 * x.1 (Sum.inl (Sum.inr (1 : Fin 2))) = 0 :=
+    (tdpCuspVector_pairing x.1).symm.trans hx
+  exact (mul_eq_zero.mp hx2).resolve_left (by norm_num)
+
+theorem tdpCuspClass_retainedCoordinates_mk (x : ↥tdpCuspReductionData.perp) :
+    tdpCuspClass (tdpCuspRetainedCoordinates x.1) = Submodule.Quotient.mk x := by
+  apply (Submodule.Quotient.eq tdpCuspReductionData.kernel).mpr
+  rw [IsotropicReductionData.mem_kernel_iff]
+  change tdpCuspElem (tdpCuspRetainedCoordinates x.1) - x.1 ∈
+    isotropicLine (L := tdpLattice) tdpCuspVector
+  apply Submodule.mem_span_singleton.mpr
+  refine ⟨-x.1 (Sum.inl (Sum.inr (0 : Fin 2))), ?_⟩
+  have hx0 := tdpCusp_mem_perp_second_eq_zero x
+  funext c
+  rcases c with (a | b) | j
+  · change (-x.1 (Sum.inl (Sum.inr (0 : Fin 2)))) * (0 : ℤ) =
+      x.1 (Sum.inl (Sum.inl a)) - x.1 (Sum.inl (Sum.inl a))
+    simp
+  · fin_cases b
+    · change (-x.1 (Sum.inl (Sum.inr (0 : Fin 2)))) * (1 : ℤ) =
+        0 - x.1 (Sum.inl (Sum.inr (0 : Fin 2)))
+      simp
+    · change (-x.1 (Sum.inl (Sum.inr (0 : Fin 2)))) * (0 : ℤ) =
+        0 - x.1 (Sum.inl (Sum.inr (1 : Fin 2)))
+      rw [hx0]
+      simp
+  · change (-x.1 (Sum.inl (Sum.inr (0 : Fin 2)))) * (0 : ℤ) =
+      x.1 (Sum.inr j) - x.1 (Sum.inr j)
+    simp
+
+theorem tdpCuspClass_surjective : Function.Surjective tdpCuspClass := by
+  intro q
+  induction q using Submodule.Quotient.induction_on with
+  | _ x => exact ⟨tdpCuspRetainedCoordinates x.1, tdpCuspClass_retainedCoordinates_mk x⟩
+
+theorem tdpCuspClass_bijective : Function.Bijective tdpCuspClass :=
+  ⟨tdpCuspClass_injective, tdpCuspClass_surjective⟩
+
+noncomputable def tdpCuspClassEquiv : (TdbarIndex → ℤ) ≃ TdpBarCarrier :=
+  Equiv.ofBijective tdpCuspClass tdpCuspClass_bijective
+
+@[simp] theorem tdpCuspClassEquiv_apply (x : TdbarIndex → ℤ) :
+    tdpCuspClassEquiv x = tdpCuspClass x := rfl
+
+@[simp] theorem tdpCuspClassEquiv_pairing (x y : TdbarIndex → ℤ) :
+    tdpBarBilin.pairing (tdpCuspClassEquiv x) (tdpCuspClassEquiv y) =
+      Matrix.toBilin' tdpBarGram x y :=
+  tdpCuspClass_pairing x y
+
+
 noncomputable def tdpBarClass (x : TdbarIndex → ℤ) : tdpBarFiniteLattice.obj.obj.carrier :=
   show tdpBarFiniteLattice.obj.obj.carrier from tdpCuspClass x
 
