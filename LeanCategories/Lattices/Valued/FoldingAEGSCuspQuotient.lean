@@ -51,13 +51,19 @@ basis line`, `E10 root coordinates`, `folded diagram`. Hits reused:
 this pin has no isotropic reduction, no folded diagram and no Coxeter diagram of roots; nothing to
 port.
 
+The fixed lattice `M^σ` of `J` on the quotient is `tdpBarFixedLattice`; it is free because the
+fixed submodule of a free `ℤ`-module of finite rank is torsion-free (`tdpBarFixed_free`), and the
+ten walls have squares `-4` and `-2` *in `M^σ`* (`aegsFoldedRootFixed_square_black/_central`).
+
 ## What this file does *not* claim
 
-Definition 3.7's folded root set is not identified with `Set.range aegsFoldedRootFixed` here: that
-statement needs `invariantFixedLattice` for `tdpBarInvolution`, whose `Module.Projective` instance
-for the fixed submodule is proved as `tdpBarFixed_free` but does not elaborate past
-`invariantFixedLattice_pairing` at this Mathlib pin (an instance-path mismatch in
-`Submodule.module`). The chamber theorem of parent #116 is untouched by this file.
+Definition 3.7's folded root set is not identified with `Set.range aegsFoldedRootFixed` here: the
+last step, that each of the ten walls is a *reflective* root of `M^σ` (the divisibility
+`pairing β β ∣ 2 * pairing β y`), needs `pairing_fixed_folded_of_not_fixed` transported to
+`tdpBarFixedLattice`, whose carrier type `↑tdpBarFixedLattice.obj.obj.carrier` does not unify with
+`TdpBarFixed` under `rw`/`change` at this Mathlib pin. The square and the regularity are proved; the
+divisibility and the `Set.range` identity are not. The chamber theorem of parent #116 is untouched
+by this file.
 -/
 
 @[expose] public section
@@ -68,8 +74,8 @@ open LeanCategories.Algebra
 
 -- The quotient and submodule module structures are the ones the isotropic-reduction API is
 -- stated against; without them instance search picks a different path for `M ⧸ N`.
-attribute [local instance 10000] Submodule.module
-attribute [local instance 10000] Submodule.Quotient.module
+-- attribute [local instance 10000] Submodule.module
+-- attribute [local instance 10000] Submodule.Quotient.module
 
 namespace LeanCategories.Lattices.Valued
 
@@ -947,7 +953,7 @@ theorem tdpBarFixed_free : Module.Free ℤ TdpBarFixed := by
     intro x y hxy
     apply Subtype.ext
     have h : r • (x : tdpBarFiniteLattice.obj.obj.carrier)
-        = r • (y : tdpBarFiniteLattice.obj.obj.carrier) := by
+        = r • ((show TdpBarFixed from y).1) := by
       simpa using congrArg Subtype.val hxy
     exact Module.IsTorsionFree.isSMulRegular hr h
   exact Module.free_of_finite_type_torsion_free'
@@ -966,6 +972,42 @@ noncomputable def aegsFoldedRootFixed (i : AegsFoldedIndex) : TdpBarFixed :=
       exact (mem_involutionFixedSubmodule_iff tdpBarInvolutionF).mp
         (foldedVector_mem_fixed tdpBarInvolutionF tdpBarInvolutionF_mul_self _)
     · exact aegsBarInvolution_alphaTen⟩
+
+
+/-- The fixed lattice `M^σ` of `J` on Definition 3.5's quotient. -/
+noncomputable def tdpBarFixedLattice : FiniteProjectiveLatticeCat ℤ ℤ :=
+  invariantFixedLattice (L := tdpBarFiniteLattice) tdpBarInvolutionF
+
+/-- Every non-central folded wall lies in `M^σ`. -/
+noncomputable def aegsFoldedRootInFixed (i : Fin 9) : TdpBarFixed :=
+  ⟨aegsFoldedRoot (Sum.inl i), by
+    rw [mem_involutionFixedSubmodule_iff]
+    rw [← foldedVector_aegsBarInvolution_left i]
+    exact (mem_involutionFixedSubmodule_iff tdpBarInvolutionF).mp
+      (foldedVector_mem_fixed tdpBarInvolutionF tdpBarInvolutionF_mul_self _)⟩
+
+theorem aegsFoldedRootFixed_square_black (j : Fin 9) :
+    tdpBarFixedLattice.obj.obj.pairing (aegsFoldedRootFixed (Sum.inl j))
+      (aegsFoldedRootFixed (Sum.inl j)) = -4 := by
+  show (invariantFixedLattice (L := tdpBarFiniteLattice) tdpBarInvolutionF).obj.obj.pairing
+    (show TdpBarFixed from aegsFoldedRootFixed (Sum.inl j))
+    (show TdpBarFixed from aegsFoldedRootFixed (Sum.inl j)) = -4
+  rw [invariantFixedLattice_pairing]
+  change tdpBarFiniteLattice.obj.obj.pairing (aegsFoldedRoot (Sum.inl j))
+    (aegsFoldedRoot (Sum.inl j)) = -4
+  rw [aegsFoldedRoot_pairing_black, aegsEdgeCoeff_self]
+  norm_num
+
+theorem aegsFoldedRootFixed_square_central (u : Fin 1) :
+    tdpBarFixedLattice.obj.obj.pairing (aegsFoldedRootFixed (Sum.inr u))
+      (aegsFoldedRootFixed (Sum.inr u)) = -2 := by
+  show (invariantFixedLattice (L := tdpBarFiniteLattice) tdpBarInvolutionF).obj.obj.pairing
+    (show TdpBarFixed from aegsFoldedRootFixed (Sum.inr u))
+    (show TdpBarFixed from aegsFoldedRootFixed (Sum.inr u)) = -2
+  rw [invariantFixedLattice_pairing]
+  change tdpBarFiniteLattice.obj.obj.pairing (aegsFoldedRoot (Sum.inr u))
+    (aegsFoldedRoot (Sum.inr u)) = -2
+  rw [aegsFoldedRoot_pairing_central_central]
 
 
 end LeanCategories.Lattices.Valued
