@@ -94,7 +94,7 @@ noncomputable def cochainAugmentation (S : AugmentedGradedObject C) :
     (fun i => by
       have hd : ∀ j : ℤ, (singleCochain S.point).d j (j + 1) = 0 := by
         intro j
-        simp [singleCochain, CochainComplex.of_d, zero_comp]
+        simp [singleCochain, CochainComplex.of_d]
         rfl
       have hx : ∀ j : ℤ, (cochainComplexOf S).d j (j + 1) = cochainDiff S j := by
         intro j
@@ -102,16 +102,22 @@ noncomputable def cochainAugmentation (S : AugmentedGradedObject C) :
       match i with
       | Int.ofNat 0 =>
         rw [hd, hx]
-        exact (comp_zero).trans (zero_comp.symm)
+        dsimp [cochainDiff]
+        exact zero_comp.trans comp_zero.symm
       | Int.ofNat (_ + 1) =>
         rw [hd, hx]
-        exact (comp_zero).trans (zero_comp.symm)
+        dsimp [cochainDiff]
+        exact zero_comp.trans comp_zero.symm
       | Int.negSucc 0 =>
         rw [hd, hx]
-        exact (zero_comp).trans (S.comp_augment.symm)
-      | Int.negSucc (_ + 1) =>
+        dsimp [cochainDiff]
+        change S.diff 0 ≫ S.augment = 0 ≫ 0
+        exact S.comp_augment.trans comp_zero.symm
+      | Int.negSucc (n + 1) =>
         rw [hd, hx]
-        exact (zero_comp).trans (comp_zero.symm))
+        dsimp [cochainDiff]
+        change S.diff (n + 1) ≫ 0 = 0 ≫ 0
+        exact comp_zero.trans zero_comp.symm)
 
 end Cochain
 
