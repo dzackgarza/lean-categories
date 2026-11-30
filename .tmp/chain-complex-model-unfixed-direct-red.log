@@ -1,0 +1,50 @@
+LeanCategories/Modules/ChainComplexModel.lean:143:32: error: Application type mismatch: The argument
+  Eq.symm zero_comp
+has type
+  0 = 0 ≫ ?m.195
+but is expected to have type
+  0 =
+    (match Int.ofNat 0 with
+      | Int.ofNat 0 => S.augment
+      | Int.ofNat n.succ => 0
+      | Int.negSucc a => 0) ≫
+      0
+in the application
+  Eq.trans comp_zero (Eq.symm zero_comp)
+LeanCategories/Modules/ChainComplexModel.lean:149:8: error: Type mismatch
+  Eq.trans zero_comp (Eq.symm S.comp_augment)
+has type
+  0 ≫ ?m.235 = S.diff 0 ≫ S.augment
+but is expected to have type
+  (cochainDiff S (Int.negSucc 0) ≫
+      match Int.negSucc 0 + 1 with
+      | Int.ofNat 0 => S.augment
+      | Int.ofNat n.succ => 0
+      | Int.negSucc a => 0) =
+    (match Int.negSucc 0 with
+      | Int.ofNat 0 => S.augment
+      | Int.ofNat n.succ => 0
+      | Int.negSucc a => 0) ≫
+      0
+LeanCategories/Modules/ChainComplexModel.lean:152:8: error: Type mismatch
+  Eq.trans zero_comp (Eq.symm comp_zero)
+has type
+  0 ≫ ?m.256 = ?m.267 ≫ 0
+but is expected to have type
+  (cochainDiff S (Int.negSucc (n✝ + 1)) ≫
+      match Int.negSucc (n✝ + 1) + 1 with
+      | Int.ofNat 0 => S.augment
+      | Int.ofNat n.succ => 0
+      | Int.negSucc a => 0) =
+    (match Int.negSucc (n✝ + 1) with
+      | Int.ofNat 0 => S.augment
+      | Int.ofNat n.succ => 0
+      | Int.negSucc a => 0) ≫
+      0
+LeanCategories/Modules/ChainComplexModel.lean:135:50: warning: This simp argument is unused:
+  zero_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [singleCochain, CochainComplex.of_d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
