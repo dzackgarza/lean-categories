@@ -227,6 +227,26 @@ theorem foldedRootSet_subset_negativeReflectiveRoots (g : OrthogonalGroup L.obj)
     exact hdvd y
   · exact hneg
 
+/-- Membership in Definition 3.7's folded root set is precisely being a fold of an ambient root
+and being a negative reflective root of the invariant lattice. The reflectivity field is not an
+extra hypothesis: its regularity follows from negative square. -/
+theorem mem_foldedRootSet_iff_fold_mem_and_root (g : OrthogonalGroup L.obj)
+    [Module.Projective ℤ (involutionFixedSubmodule g)] (R : Set L.obj.obj.carrier)
+    (v : involutionFixedSubmodule g) :
+    v ∈ foldedRootSet (L := L) g R ↔
+      (v : L.obj.obj.carrier) ∈ foldedRootImage g R ∧
+        v ∈ negativeReflectiveRoots (invariantFixedLattice (L := L) g) := by
+  constructor
+  · intro hv
+    exact ⟨((mem_foldedRootSet_iff g R v).mp hv).1,
+      foldedRootSet_subset_negativeReflectiveRoots g R hv⟩
+  · rintro ⟨himg, hrefl, hneg⟩
+    refine (mem_foldedRootSet_iff g R v).mpr ⟨himg, hneg, ?_⟩
+    intro x
+    have hdvd := hrefl.dvd_two_mul x
+    rw [← invariantFixedLattice_pairing g v v, ← invariantFixedLattice_pairing g v x]
+    exact hdvd
+
 /-- **`M^σ` is a chamber with the folded walls**, the wall set being Definition 3.7's folded root
 set: the folds that are roots of `M^σ`.
 

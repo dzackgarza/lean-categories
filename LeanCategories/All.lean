@@ -515,6 +515,7 @@ public import LeanCategories.Lattices.Valued.FoldingTdpHsubFailsTests
 public import LeanCategories.Lattices.Valued.FoldingChamberTraceAtDefinition37
 public import LeanCategories.Lattices.Valued.FoldingChamberTraceAtDefinition37Tests
 public import LeanCategories.Lattices.Valued.FoldingTdpE8DiagramAtDefinition37
+public import LeanCategories.Lattices.Valued.FoldingAEGSCuspQuotient
 public import LeanCategories.Lattices.Valued.FoldingAEGSExample
 public import LeanCategories.Lattices.Valued.FoldingTheoremTests
 public import LeanCategories.Lattices.Valued.FoldingTdpE8DiagramAtDefinition37Tests

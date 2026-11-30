@@ -29,9 +29,9 @@ is Figure 7. In the block model of `FoldingEnriques.lean` (`Folding.lean`'s `inv
   that object, with **no** "no fold is dropped" hypothesis: the folded roots cut out, in the
   invariant part of the real form, exactly the trace of the ambient chamber cone.
 
-The new declaration is `tdpFoldedE8Diagram_edges_cases`: every edge weight of the published folded
-diagram is `1` on the diagonal, `1/4` on an `E₈` edge and `0` on an orthogonal pair — i.e. the
-diagram is `E₈(2)`, exactly as Lemma 3.9 says.
+The declaration here, `tdpFoldedE8Diagram_edges_cases`, computes that `E₈(2)` subdiagram: every
+edge weight is `1` on the diagonal, `1/4` on an `E₈` edge and `0` on an orthogonal pair. The full
+published diagram is completed by the companion quotient module.
 
 ## Rank bookkeeping: which lattice Figure 7 is about
 
@@ -44,12 +44,12 @@ quotient by a primitive isotropic vector `e`: for `e'` the isotropic vector of t
 Tbar_En`; note `div(e') = 2`. The arithmetic closes: 20 − 2 = 18 and 12 − 2 = 10, the deleted
 summand being `U(2)`.
 
-So the folds of the eight `E₈` simple roots are a sub-diagram of Figure 7, not Figure 7: in
-`Tbar_dP` the vector `α_10` is fixed by `J`, lies in `U ⊥ E₈(2)` and has square `−2`, so its orbit
-contributes one isolated `(−2)` vertex, and the isotropic relation vector `v` of (3.3) is no vertex
-at all. The remaining source vertex, `α_9 + α_11`, is undetermined here. The nine visible orbits
-are therefore `E₈(2) ⊔ A₁`, and a complete Figure 7 needs Definition 3.5's quotient to be built on
-top of the block model.
+So the folds of the eight `E₈` simple roots are a sub-diagram of Figure 7, not Figure 7. The
+companion module `FoldingAEGSCuspQuotient.lean` constructs Definition 3.5's actual quotient and
+completes the diagram. There `α_10` is the fixed white `(−2)` vertex and `α_9 + α_11` is the tenth
+folded wall, of square `−4`; it is not undetermined. The isotropic relation vector `v` of (3.3) is
+not a wall vertex: it is used to identify the fixed lattice with `U ⊕ E₈(2)`. In particular,
+`α_10` is not isolated: its pairing with `α_1 + α_19` is `2`, giving the printed double edge.
 
 ## What this file does *not* claim
 
@@ -60,10 +60,13 @@ walls with all coefficients of one sign (Vinberg's one-sign expansion). At the `
 `T_dP` that hypothesis is **false**, and `FoldingTdpE8NotAChamber.lean` proves it
 (`tdpURoot_not_combination`): the `(-2)`-root of the `U` summand is orthogonal to all eight
 folded walls, so it is a `ℤ`-combination of them only with all coefficients zero. Lemma 3.9's
-Figure 7 is the *whole* fixed lattice `U ⊕ E₈(2)`, whose other two vertices (`α_10` and the vector
-`v` of the relation (3.3)) belong to the `U` summand, and the ambient diagram that would supply
-them — Figure 5 — is a picture in the source, not tabulated text. So the `IsChamberWithWalls` form
-is not instantiated at this diagram, and this file does not claim it.
+Figure 7 is the *whole* fixed lattice `U ⊕ E₈(2)`, with the two additional wall orbits `α_10` and
+`α_9 + α_11`. The relation vector `v` is an isotropic lattice generator, not a third wall. The
+companion module tabulates all of these roots from the two affine `E₉` halves. Nevertheless, the
+`IsChamberWithWalls` form
+is not instantiated at this diagram, and this file does not claim it. The complete quotient and
+Coxeter diagram are in `FoldingAEGSCuspQuotient.lean`; constructing all ten walls still does not
+prove `hsub` or the full 19-wall `hamb`, and no such chamber instantiation is claimed there either.
 
 ## References
 
@@ -86,10 +89,9 @@ open LeanCategories.Modules.Bilinear.Valued
 
 namespace LeanCategories.Lattices.Valued
 
-/-- **The published folded diagram of AEGS25 Figure 7 has only the `E₈(2)` weights**: `1` on the
-diagonal, `1/4` across an `E₈` edge and `0` across an orthogonal pair. This is Lemma 3.9's "the
-folded diagram is shown in Figure 7" read as the statement that the folded diagram is `E₈(2)`
-(**printed pp. 593–594**). -/
+/-- **The `E₈(2)` subdiagram of AEGS25 Figure 7 has only the `E₈(2)` weights**: `1` on the
+diagonal, `1/4` across an `E₈` edge and `0` across an orthogonal pair. The full ten-vertex diagram,
+including the additional white-black double edge, is computed in `FoldingAEGSCuspQuotient`. -/
 theorem tdpFoldedE8Diagram_edges_cases (i j : Fin 8) :
     tdpFoldedE8Diagram.edges i j = 1 ∨ tdpFoldedE8Diagram.edges i j = 1 / 4 ∨
       tdpFoldedE8Diagram.edges i j = 0 := by

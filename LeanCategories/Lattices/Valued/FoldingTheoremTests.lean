@@ -24,10 +24,10 @@ whose negative reflective roots are classified (`u_reflective_neg_classification
   `FoldingWitness.lean` reaches by the older `of_chamber` route is reached here by the route whose
   hypotheses are diagram-level.
 
-* **Separating** (owed): an involution of `U` that preserves no chamber, with a folded root set
-  that is empty. The swap `e ↔ f` is the candidate: it sends `e - f` to its negative, so it
-  exchanges the two sides of the chamber, and the fold of `e - f` is `0`, whose square is `0`, so
-  Definition 3.7's filter drops it and the folded root set is empty. This is not proved here yet.
+* **Separating**: the swap `e ↔ f` sends `e - f` to its negative and exchanges the two sides of
+  the chamber. Its fold is `0`, so Definition 3.7's filter drops it:
+  `uSwap_foldedRootSet_empty` proves the folded root set is empty, and
+  `uSwap_not_mem_rootInteriorCone` proves no fixed real vector lies in the strict chamber interior.
 
 ## References
 
@@ -144,5 +144,105 @@ theorem u_wall_data_chamber :
     u_one_sign_expansion
   rw [uWallFamily_range, u_foldedRootSet_one] at h
   exact h
+
+/-! ## The separating example: swapping the two isotropic basis vectors -/
+
+/-- The transposition of the isotropic coordinates of `U`. -/
+def uSwapVector (x : Fin 2 → ℤ) : Fin 2 → ℤ := ![x 1, x 0]
+
+@[simp] theorem uSwapVector_zero (x : Fin 2 → ℤ) : uSwapVector x 0 = x 1 := rfl
+@[simp] theorem uSwapVector_one (x : Fin 2 → ℤ) : uSwapVector x 1 = x 0 := rfl
+
+/-- The coordinate transposition as a linear equivalence. -/
+def uSwapLinearEquiv : (Fin 2 → ℤ) ≃ₗ[ℤ] (Fin 2 → ℤ) where
+  toFun := uSwapVector
+  invFun := uSwapVector
+  left_inv x := by funext i; fin_cases i <;> rfl
+  right_inv x := by funext i; fin_cases i <;> rfl
+  map_add' x y := by funext i; fin_cases i <;> rfl
+  map_smul' r x := by funext i; fin_cases i <;> rfl
+
+/-- The transposition preserves the hyperbolic pairing. -/
+theorem uSwapVector_pairing (x y : Fin 2 → ℤ) :
+    hyperbolicPlaneFiniteLattice.obj.obj.pairing (uSwapVector x) (uSwapVector y) =
+      hyperbolicPlaneFiniteLattice.obj.obj.pairing x y := by
+  rw [u_pairing_eq', u_pairing_eq']
+  simp only [uSwapVector_zero, uSwapVector_one]
+  ring
+
+/-- The separating involution `e ↔ f` of `U`. -/
+def uSwapIsometry : OrthogonalGroup hyperbolicPlaneFiniteLattice.obj :=
+  ⟨uSwapLinearEquiv, uSwapVector_pairing⟩
+
+@[simp] theorem uSwapIsometry_apply (x : Fin 2 → ℤ) :
+    uSwapIsometry.1 x = uSwapVector x := rfl
+
+theorem uSwapIsometry_mul_self : uSwapIsometry * uSwapIsometry = 1 := by
+  apply Subtype.ext
+  ext x
+  change uSwapVector (uSwapVector x) = x
+  funext i
+  fin_cases i <;> rfl
+
+@[simp] theorem uSwapVector_uRoot : uSwapVector uRoot = -uRoot := by
+  funext i
+  fin_cases i <;> simp [uSwapVector]
+
+theorem uRoot_ne_uSwapVector_uRoot : uSwapIsometry.1 uRoot ≠ uRoot := by
+  intro h
+  have h0 := congrFun h 0
+  norm_num [uSwapVector] at h0
+
+/-- The fold of `e - f` under the coordinate transposition is zero, not a root. -/
+theorem uSwap_foldedRoot_eq_zero : foldedVector uSwapIsometry uRoot = 0 := by
+  rw [foldedVector_of_not_fixed uSwapIsometry uRoot_ne_uSwapVector_uRoot]
+  change uRoot + uSwapVector uRoot = 0
+  rw [uSwapVector_uRoot]
+  exact add_neg_cancel uRoot
+
+/-- **The separating folded-root computation**: Definition 3.7 drops the zero fold, so the folded
+root set of the transposition on the one-wall chamber of `U` is empty. -/
+theorem uSwap_foldedRootSet_empty :
+    foldedRootSet (L := hyperbolicPlaneFiniteLattice) uSwapIsometry {uRoot} = ∅ := by
+  ext v
+  simp only [Set.mem_empty_iff_false, iff_false]
+  intro hv
+  have hneg := foldedRootSet_negSquare (L := hyperbolicPlaneFiniteLattice)
+    uSwapIsometry {uRoot} hv
+  obtain ⟨r, hr, hfold⟩ := ((mem_foldedRootSet_iff uSwapIsometry {uRoot} v).mp hv).1
+  rw [Set.mem_singleton_iff] at hr
+  subst r
+  rw [uSwap_foldedRoot_eq_zero] at hfold
+  have hv0 : (v : hyperbolicPlaneFiniteLattice.obj.obj.carrier) = 0 := hfold.symm
+  rw [hv0] at hneg
+  simpa using hneg
+
+/-- **Maximal dimension fails for the transposition.** A fixed real vector lies on the mirror of
+`e - f`, so it cannot belong to the strict interior of the one-wall chamber. -/
+theorem uSwap_not_mem_rootInteriorCone {z : (realForm hyperbolicPlaneFiniteLattice).obj.carrier}
+    (hz : z ∈ realFormFixedPart uSwapIsometry) :
+    z ∉ rootInteriorCone hyperbolicPlaneFiniteLattice
+      (toRealForm hyperbolicPlaneFiniteLattice uInterior) {uRoot} := by
+  intro hmem
+  have hpair := realForm_pairing_isometry_left_of_mem_fixedPart
+    (L := hyperbolicPlaneFiniteLattice) uSwapIsometry hz uRoot
+  have hswap : uSwapIsometry.1 uRoot = -uRoot := uSwapVector_uRoot
+  have hcoe : toRealForm hyperbolicPlaneFiniteLattice (uSwapIsometry.1 uRoot)
+      = -toRealForm hyperbolicPlaneFiniteLattice
+        (show hyperbolicPlaneFiniteLattice.obj.obj.carrier from uRoot) := by
+    rw [hswap]
+    change (1 : ℝ) ⊗ₜ[ℤ] (-(show hyperbolicPlaneFiniteLattice.obj.obj.carrier from uRoot))
+      = -((1 : ℝ) ⊗ₜ[ℤ] (show hyperbolicPlaneFiniteLattice.obj.obj.carrier from uRoot))
+    rw [TensorProduct.tmul_neg]
+  rw [hcoe] at hpair
+  have hneg : (realForm hyperbolicPlaneFiniteLattice).obj.pairing z
+      (-toRealForm hyperbolicPlaneFiniteLattice
+        (show hyperbolicPlaneFiniteLattice.obj.obj.carrier from uRoot))
+      = -(realForm hyperbolicPlaneFiniteLattice).obj.pairing z
+        (toRealForm hyperbolicPlaneFiniteLattice uRoot) :=
+    LinearMap.map_neg (realFormPairingCurry hyperbolicPlaneFiniteLattice z) _
+  rw [hneg] at hpair
+  have hpos := hmem.2 uRoot (Set.mem_singleton uRoot)
+  linarith
 
 end LeanCategories.Lattices.Valued
