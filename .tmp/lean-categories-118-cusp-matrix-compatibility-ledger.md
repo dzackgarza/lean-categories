@@ -9,8 +9,8 @@
 # Reproduction
 
 - `.tmp/cusp-matrix-unfixed-MatrixElements-red.log` reproduces the CI diagnostic through direct elaboration under `flock .tmp/lean.lock`: `unfold Module.finrank` has no occurrence after `Matrix.rank` expands to `Cardinal.toNat cRank`.
-- `.tmp/cusp-matrix-unfixed-CuspPlaneLineCorrespondence-red.log` records dependency setup, not yet a meaningful reproduction of the cusp diagnostic.
-- The first Matrix target build failed because unrelated concurrent elaboration and a nearly full host volume prevented dependency completion. Building the direct `PolynomialElements` dependency succeeded, after which the unchanged Matrix file reached its actual original error.
+- `.tmp/cusp-matrix-unfixed-CuspPlaneLineCorrespondence-red.log` reproduces all three CI diagnostics through direct elaboration under the same lock: the `ZSMul.toSMul`/`LinearMap.instSMul` mismatch at the equivalence and the two failed coerced-matrix reductions.
+- Initial dependency failures were setup failures, not red regressions. Building `PolynomialElements` and `CuspPlaneIncidence` under the lock allowed both unchanged targets to reach the original errors.
 
 # Public Contracts
 
