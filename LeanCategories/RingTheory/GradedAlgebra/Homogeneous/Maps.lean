@@ -105,7 +105,8 @@ variable {S} {B : Type*} [CommSemiring B] [Algebra R B] [Algebra S B] [IsScalarT
   (f : 𝒜 →+*ᵍ ℬ) (hfR : ∀ r : R, f (algebraMap R A r) = algebraMap R B r)
 
 noncomputable def baseChangeLift : (fun n ↦ (𝒜 n).baseChange S) →+*ᵍ ℬ :=
-  (GradedAlgHom.liftEquiv 𝒜 ℬ ⟨⟨f.toRingHom, hfR⟩, f.map_mem⟩).toGradedRingHom
+  (GradedAlgHom.liftEquiv 𝒜 ℬ
+    ⟨{ f.toRingHom with commutes' := hfR }, f.map_mem⟩).toGradedRingHom
 
 @[simp]
 theorem baseChangeLift_tmul (s : S) (a : A) :
@@ -119,7 +120,8 @@ theorem baseChangeLift_comp_baseChangeMap :
 
 variable {𝒜 f hfR} in
 theorem bijective_baseChangeLift
-    (hf : IsBaseChange S (AlgHom.mk f.toRingHom hfR).toLinearMap) :
+    (hf : IsBaseChange S
+      ({ f.toRingHom with commutes' := hfR } : A →ₐ[R] B).toLinearMap) :
     Function.Bijective (baseChangeLift 𝒜 f hfR) := by
   have h : ⇑(baseChangeLift 𝒜 f hfR) = hf.equiv := by
     funext x
@@ -129,7 +131,8 @@ theorem bijective_baseChangeLift
   rw [h]
   exact hf.equiv.bijective
 
-variable (hf : IsBaseChange S (AlgHom.mk f.toRingHom hfR).toLinearMap)
+variable (hf : IsBaseChange S
+  ({ f.toRingHom with commutes' := hfR } : A →ₐ[R] B).toLinearMap)
 
 noncomputable def baseChangeLiftInv : ℬ →+*ᵍ (fun n ↦ (𝒜 n).baseChange S) where
   __ := (RingEquiv.ofBijective _ (bijective_baseChangeLift hf)).symm.toRingHom
@@ -182,7 +185,8 @@ variable {S} {B : Type*} [CommSemiring B] [Algebra R B] [Algebra S B] [IsScalarT
   (hfR : ∀ r : R, f (algebraMap R A r) = algebraMap R B r)
 
 theorem irrelevant_le_map_of_isBaseChange
-    (hf : IsBaseChange S (AlgHom.mk f.toRingHom hfR).toLinearMap) :
+    (hf : IsBaseChange S
+      ({ f.toRingHom with commutes' := hfR } : A →ₐ[R] B).toLinearMap) :
     irrelevant ℬ ≤ (irrelevant 𝒜).map f := by
   rw [← baseChangeLift_comp_baseChangeMap 𝒜 f hfR]
   exact irrelevant_le_map_comp (irrelevant_le_map_baseChangeMap S 𝒜)
