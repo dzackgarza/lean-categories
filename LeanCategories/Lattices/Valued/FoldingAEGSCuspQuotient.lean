@@ -998,7 +998,10 @@ theorem tdpBarSwap_eq_of_mem_fixed {x : TdbarIndex → ℤ}
 theorem tdpBarFixed_coordinate_swap (x : TdpBarFixed) :
     tdpBarSwap (tdpCuspClassEquiv.symm x.1) = tdpCuspClassEquiv.symm x.1 := by
   apply tdpBarSwap_eq_of_mem_fixed
-  rw [← tdpCuspClassEquiv_apply, tdpCuspClassEquiv.apply_symm_apply]
+  change tdpBarInvolutionF.1 (tdpCuspClassEquiv (tdpCuspClassEquiv.symm
+    (show TdpBarCarrier from x.1))) =
+    tdpCuspClassEquiv (tdpCuspClassEquiv.symm (show TdpBarCarrier from x.1))
+  rw [tdpCuspClassEquiv.apply_symm_apply]
   exact (mem_involutionFixedSubmodule_iff tdpBarInvolutionF).mp x.2
 
 theorem aegsFixed_second_eq_neg_first {x : TdbarIndex → ℤ}
