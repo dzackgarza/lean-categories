@@ -1,0 +1,14 @@
+lock acquired: 2026-11-30T22:01:28Z
+constructor-defeq
+constructor-defeq exit=0
+direct-elaboration
+direct-elaboration exit=0
+target-build
+target-build exit=0
+axioms
+axioms exit=0
+3cb982373f63bc2a1d09622ef32bfb81da83aa7b0834f2148ae38ebdabf9df0d  LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.lean
+230dc5ee2101d579498136aaf28a73561ac6bcbaffe9e027c4af694759fe1a6e  .tmp/projective-base-change-independent-constructor-defeq.log
+e7c0cb95b9454bdf9969df4ba57ce0fc03aacc739a3115d34ac35ec54bd4f0f7  .tmp/projective-base-change-independent-elaboration.log
+cf3348b678fc0c6d5caf8054cef593ff1c8a920acf1ec091806392fcd1b95473  .tmp/projective-base-change-independent-target-build.log
+fd7afba579ccff00b122f6881a7848b45d7e0ce2df4819a58d9cc18619a9dbd4  .tmp/projective-base-change-independent-axioms.log

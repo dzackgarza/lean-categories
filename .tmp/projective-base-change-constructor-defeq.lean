@@ -1,4 +1,4 @@
-import LeanCategories.AlgebraicGeometry.ProjectiveSpectrum.Basic
+import LeanCategories.AlgebraicGeometry.ProjectiveSpectrum.BaseChange
 import LeanCategories.RingTheory.GradedAlgebra.HomogeneousLocalization.BaseChange
 import Mathlib.AlgebraicGeometry.Pullbacks
 

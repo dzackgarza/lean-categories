@@ -22,9 +22,9 @@
 
 - The first direct elaboration found unbuilt imports and was rejected as defect evidence.
 - `.tmp/projective-base-change-unfixed-target-red.log`: the targeted Lake build first built the real dependencies and then failed at the two assigned diagnostics, exit 1 in 2:30.78. The source itself elaborated for 79 seconds beforefailure.
-- `.tmp/projective-base-change-unfixed-red.log`: direct elaboration of the same unchanged source after dependency construction is the decisive end-to-end regression.
-- `.tmp/projective-base-change-red-test.py` invokes that unchanged public elaboration path under the shared Lean lock and asserts successful elaboration; it is red only for the assigned constructor failure.
-- The production file remains unedited through the red checkpoint.
+- `.tmp/projective-base-change-unfixed-red.log`: direct elaboration of the same unchanged source after dependency construction fails at line 282 with the under-applied constructor and at line 292 with the `isDefEq` heartbeat timeout, exit 1 in 1:39.92.
+- `.tmp/projective-base-change-red-test.py` invokes that unchanged public elaboration path under the shared Lean lock and asserts successful elaboration.
+- The first red checkpoint, `10419881`, preceded production but its isolated Lake wrapper could not enter its temporary candidate directory; that runner failure is not treated as defect evidence. The direct failure above is the actual red proof. The focused runner now invokes the pinned Lean binary directly with the real dependency path so its result tests the assigned source defect.
 
 ## Semantic comparison and acceptance
 
