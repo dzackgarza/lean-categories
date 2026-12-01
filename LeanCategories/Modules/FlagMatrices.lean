@@ -1,7 +1,3 @@
-/-
-Copyright (c) 2026 Dzack Garza. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
 
 public import Mathlib.Algebra.Group.Pi.Units
@@ -12,18 +8,7 @@ public import Mathlib.Order.Extension.Linear
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 public import Mathlib.LinearAlgebra.Matrix.Reindex
 
-/-!
-# Block-triangular general-linear groups
 
-For a map `b : ι → κ` assigning basis indices to blocks, this file identifies the split extension
-of the block-triangular group by its product of diagonal general-linear groups. The normal factor
-is the block-unipotent kernel. The semidirect-product equivalence sends `(u, d)` to `u * section d`,
-so both the conjugation action and the factor order are explicit.
-
-The elementary-generation theorem and the transport to stabilizers of adapted flags are proved in
-this module and `LeanCategories.Modules.Flags`, respectively. No form-preservation condition is
-imposed: this is general-linear, not orthogonal, group theory.
--/
 
 @[expose] public section
 
@@ -82,9 +67,9 @@ theorem toSquareBlock_mul_of_blockTriangular {b : ι → κ} {A B : Matrix ι ι
       simp [hzero]
   rw [hz, add_zero]
 
-@[simp] theorem toSquareBlock_one (b : ι → κ) (k : κ) :
-    (1 : Matrix ι ι R).toSquareBlock b k = 1 :=
-  Matrix.toBlock_one_self _
+theorem toSquareBlock_one (b : ι → κ) (k : κ) :
+    (1 : Matrix ι ι R).toSquareBlock b k = 1 := by
+  simp only [Matrix.toBlock_one_self]
 
 /-- The diagonal-block unit determined by an element of the block-triangular group. -/
 def diagonalUnit (b : ι → κ) (A : blockTriangularSubgroup (R := R) b) (k : κ) :

@@ -334,7 +334,7 @@ noncomputable def tdpCuspClassEquiv : (TdbarIndex → ℤ) ≃ TdpBarCarrier :=
 @[simp] theorem tdpCuspClassEquiv_apply (x : TdbarIndex → ℤ) :
     tdpCuspClassEquiv x = tdpCuspClass x := rfl
 
-@[simp] theorem tdpCuspClassEquiv_pairing (x y : TdbarIndex → ℤ) :
+theorem tdpCuspClassEquiv_pairing (x y : TdbarIndex → ℤ) :
     tdpBarBilin.pairing (tdpCuspClassEquiv x) (tdpCuspClassEquiv y) =
       Matrix.toBilin' tdpBarGram x y :=
   tdpCuspClass_pairing x y
@@ -564,10 +564,10 @@ def aegsUPairing (x y : Fin 2 ⊕ Fin 8 → ℤ) : ℤ :=
   refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
   ring
 
-@[simp] theorem toBilin'_add_fun_left {n : Type*} [Fintype n] [DecidableEq n]
+theorem toBilin'_add_fun_left {n : Type*} [Fintype n] [DecidableEq n]
     (M : Matrix n n ℤ) (x y z : n → ℤ) :
-    Matrix.toBilin' M (x + y) z = Matrix.toBilin' M x z + Matrix.toBilin' M y z :=
-  map_add (Matrix.toBilin' M) x y ▸ rfl
+    Matrix.toBilin' M (x + y) z = Matrix.toBilin' M x z + Matrix.toBilin' M y z := by
+  simp only [Matrix.toBilin'_apply, Pi.add_apply, add_mul, Finset.sum_add_distrib]
 
 @[simp] theorem toBilin'_add_fun_right {n : Type*} [Fintype n] [DecidableEq n]
     (M : Matrix n n ℤ) (x y z : n → ℤ) :
