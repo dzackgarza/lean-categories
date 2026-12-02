@@ -38,6 +38,9 @@ loop +MODULES:
                 *.lean) ;;
                 *) echo "loop: expected one or more .lean source paths" >&2; exit 2 ;;
             esac
+            if [[ "$source_path" != LeanCategories/* && -f "LeanCategories/$source_path" ]]; then
+                source_path="LeanCategories/$source_path"
+            fi
             module="${source_path%.lean}"
             module="${module//\//.}"
             echo "loop: $module dependencies"
