@@ -4,7 +4,18 @@ Every `just build`, `just test` and `just test-file` leaves, in `build-timings/`
 this repository, a record of the time each module took to elaborate. The question "which module
 is slow" is answered from that record, not by a second build.
 
-## Where the records are
+## Durable whole-run logs
+
+Every invocation of `scripts/build-timing.sh` also writes a verbatim stdout/stderr record to
+`build-logs/<commit>-<UTC start time>.log`, including the command's exit status. The timestamp has
+nanosecond resolution so separate invocations do not truncate an earlier record.
+
+`just loop` uses one file for its complete ordered module sequence. `just test` uses one shared file
+for cache preparation, the ordinary build, the no-sorry scan, all remaining audits and their module
+messages. Nested timing steps append to that file through `BUILD_RUN_LOG`; they still write their
+separate timing records. `build-logs/` is ignored like other generated run records.
+
+## Where the timing records are
 
 ```
 build-timings/<commit>-<UTC start time>.log   the build's own report, unedited

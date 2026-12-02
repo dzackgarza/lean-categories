@@ -69,12 +69,23 @@ test-file FILE:
 
 [doc("Run the complete repository quality gate")]
 [private]
-test: build
-    @just -f {{ai_review_ci}}/justfiles/lean.just -d . lean-no-sorry
-    @just _lean-vacuity-audit
-    @just _lean-mathlib-lint-audit
-    @just _lean-unused-variables
-    @just _lean-axiom-audit
+test:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
+    export PATH="$ELAN_HOME/bin:$PATH"
+    export TMPDIR="${TMPDIR:-$PWD/.tmp}"
+    mkdir -p .tmp "$TMPDIR"
+    scripts/build-timing.sh --log bash -c '
+        set -euo pipefail
+        scripts/cache-get.sh
+        scripts/build-timing.sh
+        just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry
+        just _lean-vacuity-audit
+        just _lean-mathlib-lint-audit
+        just _lean-unused-variables
+        just _lean-axiom-audit
+    '
 
 [private]
 test-commit:
