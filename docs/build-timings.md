@@ -1,8 +1,8 @@
 # Per-module elaboration times of every build (lean-categories#160)
 
-Every `just build`, `just test` and `just test-file` leaves, in `build-timings/` at the root of
-this repository, a record of the time each module took to elaborate. The question "which module
-is slow" is answered from that record, not by a second build.
+Every `just build`, `just loop`, `just test` and `just test-file` leaves, in `build-timings/` at the
+root of this repository, a record of the time each module took to elaborate. The question "which
+module is slow" is answered from that record, not by a second build.
 
 ## Durable whole-run logs
 
@@ -18,17 +18,20 @@ separate timing records. `build-logs/` is ignored like other generated run recor
 ## Where the timing records are
 
 ```
-build-timings/<commit>-<UTC start time>.log   the build's own report, unedited
+build-timings/<commit>-<UTC start time>.log   metadata followed by the complete build report
 build-timings/<commit>-<UTC start time>.tsv   its module lines: verb, caption, seconds
 ```
 
-The name carries the commit built (`git rev-parse --short=12 HEAD`) and the run's start
-time in UTC (`20261115T093500Z`), so runs of the same commit do not overwrite each other and
-records they are kept in the order they were made. Example:
-`build-timings/1e2793324635-20261115T093500Z.tsv`.
+The name carries the commit built (`git rev-parse --short=12 HEAD`) and the run's nanosecond UTC
+start time, so runs of the same commit do not overwrite each other. Each record's header contains
+`run` (`<commit>-<start time>`), the full Git `revision`, `toolchain`, `host`, `mathlib_revision`
+from `lake-manifest.json`, and the actual `input` module or test list. The `.log` also ends with
+the command's exit status. A loop record covers its complete ordered module list, not only the
+Lake dependency build.
 
-The directory is outside the build tree: `lake clean` does not remove it, and it is
-`.gitignore`d because it is a record of a run, not a source file. `BUILD_TIMING_DIR` moves it.
+The directory is outside the build tree: `lake clean` does not remove it. Records are tracked in
+Git so each accepted run's `.log` and `.tsv` pair is committed and shipped with the repository.
+`BUILD_TIMING_DIR` moves it for local probes.
 
 CI runs the same entry point (`just test-ci` → `just test`), so every CI run of `main` writes the
 same files, and the workflow uploads them as the `build-timings` artifact with this step
@@ -66,9 +69,11 @@ in it. Two builds are recorded, because they cover different sets:
 By Lake, not by us. Lake times each build job it runs (`Lake/Build/Common.lean:331`, the
 elapsed time of the job's action) and prints that time beside the job's caption when it prints
 the caption at all (`Lake/Build/Run.lean:230`, `showTime := isVerbose || !useAnsi`; `Run.lean:138`
-prints `<verb> <caption> (<time>)`). `scripts/build-timing.sh` runs `lake build --no-ansi`, keeps
-that report verbatim as the `.log`, and extracts its module lines into the `.tsv`; it takes no
-timing of its own. `--no-ansi` matters: a job's caption is printed only when Lake is not in ANSI
+prints `<verb> <caption> (<time>)`). `scripts/build-timing.sh` writes its metadata header and the
+complete command output into the `.log`, and extracts the module lines into the `.tsv`; it takes
+no timing of its own. Lake builds use `--no-ansi`; loop elaboration then runs `lake env lean` on
+the source afresh under the same lock, so its ordered source messages are in the same record.
+`--no-ansi` matters: a job's caption is printed only when Lake is not in ANSI
 mode (`Run.lean:130`, `showJob := ... || showProgress && !useAnsi && ...`), and its mode is
 `--ansi=auto`, which reads `TERM` — unset under `just`, so the captions were withheld there and a
 record came out empty.

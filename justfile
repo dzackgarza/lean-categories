@@ -29,6 +29,7 @@ loop +MODULES:
     export PATH="$ELAN_HOME/bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
+    export BUILD_TIMING_INPUT="{{MODULES}}"
     flock .tmp/lean.lock scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         for source_path in "$@"; do
