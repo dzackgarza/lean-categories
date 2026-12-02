@@ -5,9 +5,10 @@
 `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd`. **Search date:** 2026-12-02.
 
 **Publication status (local note):** this is the complete issue-comment candidate, preserved because no
-writable GitHub-comment mechanism is available in this session. The connected-repository read of
-[#187 comments](https://github.com/dzackgarza/lean-categories/issues/187) still returned an empty
-list. Thus T030's `gh issue view 187 --comments` acceptance is **not met**, its task checkbox stays
+writable GitHub-comment mechanism is available in this session. The
+[connected-repository comment-list read](https://api.github.com/repos/dzackgarza/lean-categories/issues/187/comments?per_page=100)
+returned `[]` at `2026-12-02T23:24:07Z`. Thus T030's `gh issue view 187 --comments` acceptance is
+**not met**, its task checkbox stays
 unchecked, and T031 has not been started. No `LimitEntry.objectNames`, registry row, issue-tree, or
 tracked Lean source edit is part of this record.
 
@@ -57,7 +58,7 @@ projection was also checked with `#check`.
 | `WalkingParallelPair`, local source | `Equalizers.lean:62-65`: inductive with constructors `zero`, `one`. |
 | `#find WalkingParallelPair` | Returned `WalkingParallelPair.ofNat`, `.one`, `.zero`, and `instInhabitedWalkingParallelPair.default`; `#check` confirmed both constructors. |
 | `Limits.Fan.proj`, local source | `Products.lean:73-74`: `def Fan.proj ... := p.π.app (Discrete.mk j)`, in namespace `CategoryTheory.Limits`. |
-| `#check Fan.proj` | `{β : Type w} {C : Type u} [Category C] {f : β → C} (p : Fan f) (j : β) : p.pt ⟶ f j`. |
+| `#check Fan.proj` | Log output: `CategoryTheory.Limits.Fan.proj.{w, v, u} {β : Type w} {C : Type u} [Category.{v, u} C] {f : β → C} (p : Fan f) (j : β) :`<br>`  p.pt ⟶ f j`. |
 | `#find Fan.proj` | No type-search declaration list. This is not a declaration-name lookup and is not a negative existence result; the preceding `#check`, source hit, Loogle hit, and corpus `Fan.proj` hit establish the owner. |
 | `objectNames`, `LimitEntry.objectNames`, local `LeanCategories/` source | No hit at the task revision. This records only that local source search; it assigns no broader interpretation to the miss. |
 
