@@ -3865,6 +3865,17 @@ downstream assertions, computational observations, or downstream diagnostics.
 - **Repair link:** add both imports to `Catalogue.lean` in one commit that also repairs whatever the
   two modules then report. Filed here because this unit added their sibling and found the gap; it is
   not this issue's obligation.
+- **Resolution:** `33992ee4f2b27b286cd00e2683ba24614beeaa1a` imports
+  `LeanCategories.Catalogue.Semantics.Foundation.PowerSetsTests` and
+  `LeanCategories.Catalogue.Semantics.Foundation.FiniteOrdersTests` directly from `Catalogue.lean`.
+  At that revision the exact selector `just loop Catalogue/Semantics/Foundation/PowerSetsTests.lean
+  Catalogue/Semantics/Foundation/FiniteOrdersTests.lean Catalogue.lean` exits 0 in 5.454210
+  seconds. Both test sources elaborate afresh before `Catalogue.lean`, with no declaration error;
+  its dependency phase completes 7,861 jobs and contains both new imports. The first
+  changed-closure run built `PowerSetsTests` in 598 ms and `FiniteOrdersTests` in 597 ms before
+  catalog elaboration, so the evidence is not limited to invoking the test files separately.
+  The committed timing record `build-timings/33992ee4f2b2-20261202T215915.252665448Z.log`
+  identifies this exact input list and status 0; the full-library `just test` was not run.
 
 ### #95 — a completed unit's commits were force-rewritten off `main`
 

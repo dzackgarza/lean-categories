@@ -73,7 +73,7 @@ or kernel-private mathematical definitions are acceptable.
   runs as well, and track `build-timings/` in Git by removing `/build-timings/` from `.gitignore`;
   update `docs/build-timings.md`. Constitution E7. Acceptance: one committed record per run with
   run, revision, environment and input. Consumer: timing triage (E8).
-- [ ] T084 [US9] FR-052: import `Sem/Foundation/PowerSetsTests.lean` and
+- [X] T084 [US9] FR-052: import `Sem/Foundation/PowerSetsTests.lean` and
   `Sem/Foundation/FiniteOrdersTests.lean` from `Catalogue.lean` and repair what they then report.
   Files: `Catalogue.lean`, the rows the two modules cover. Decision: research D29. Check: `just
   loop Catalogue/Semantics/Foundation/PowerSetsTests.lean
