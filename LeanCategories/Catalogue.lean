@@ -65,6 +65,8 @@ public import LeanCategories.Catalogue.Semantics.Foundation.FiniteObjects
 public import LeanCategories.Catalogue.Semantics.Algebra.NamedRings
 public import LeanCategories.Catalogue.Semantics.Algebra.NumberSystems
 public import LeanCategories.Catalogue.Semantics.Foundation.PowerSets
+public import LeanCategories.Catalogue.Semantics.Foundation.PowerSetsTests
+public import LeanCategories.Catalogue.Semantics.Foundation.FiniteOrdersTests
 public import LeanCategories.Catalogue.Semantics.Algebra.Semirings
 public import LeanCategories.Catalogue.Semantics.Algebra.Polynomials
 public import LeanCategories.Catalogue.Semantics.Algebra.Differentials
