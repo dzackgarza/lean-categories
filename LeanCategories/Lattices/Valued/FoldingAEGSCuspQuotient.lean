@@ -1327,8 +1327,13 @@ noncomputable def tdpBarClassLinearMap :
   map_smul' a x := by
     have hsrc : tdpCuspElem (a • x) = a • tdpCuspElem x := by
       funext c
-      rcases c with (u | v) | j <;>
-        simp [tdpCuspElem, tdpCuspSource, Pi.smul_apply]
+      rcases c with (u | v) | j
+      · change a * x (Sum.inl u) = a * x (Sum.inl u)
+        rfl
+      · change (0 : ℤ) = a • (0 : ℤ)
+        exact (smul_zero a).symm
+      · change a * x (Sum.inr j) = a * x (Sum.inr j)
+        rfl
     have hsub : (⟨tdpCuspElem (a • x), tdpCuspElem_mem_perp (a • x)⟩ :
         ↥tdpCuspReductionData.perp) =
         a • (⟨tdpCuspElem x, tdpCuspElem_mem_perp x⟩ : ↥tdpCuspReductionData.perp) := by
@@ -1369,7 +1374,8 @@ theorem aegsFixedGenerator_expansion (x : TdpBarFixed) :
     _ = tdpBarClass (tdpCuspClassEquiv.symm (show TdpBarCarrier from x.1)) := by
       rw [aegsFixedGeneratorCoordinates_combination _ (tdpBarFixed_coordinate_swap x)]
     _ = show TdpBarCarrier from x.1 :=
-      tdpCuspClassEquiv.apply_symm_apply (show TdpBarCarrier from x.1)
+      (tdpCuspClassEquiv_apply _).symm.trans
+        (tdpCuspClassEquiv.apply_symm_apply (show TdpBarCarrier from x.1))
 
 theorem aegsFixedGenerator_surjective :
     Function.Surjective (Fintype.linearCombination ℤ aegsFixedGenerator) := by
@@ -1436,7 +1442,8 @@ theorem aegsFixedGeneratorCoordinates_pairing (i j : AegsFixedIndex) :
       aegsCentralRoot, aegsLeftRoot, aegsRightRoot, aegsFoldedCoordinates,
       aegsLeftHalf, aegsOppositeRoot, aegsRelationCoordinates, e10Root, e10RootE,
       e10RootF, e10RootW, aegsTenOfNine, hyperbolicPlaneGramMatrix,
-      e8GramMatrix_eq, Matrix.toBilin'_apply, Fin.sum_univ_succ, Fintype.sum_sum_type]
+      e8GramMatrix_eq, Matrix.toBilin'_apply, Fin.sum_univ_succ, Fintype.sum_sum_type] <;>
+    decide
 
 theorem aegsFixedGenerator_pairing (i j : AegsFixedIndex) :
     tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i) (aegsFixedGenerator j) =
@@ -1465,10 +1472,17 @@ theorem aegsFixedGenerator_combination_pairing (a b : AegsFixedIndex → ℤ) :
           ∑ i ∈ s, a i * tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i) y := by
       intro s
       induction s using Finset.induction_on with
-      | empty => simp
+      | empty =>
+        exact (congrArg (fun z : TdpBarFixed => tdpBarFixedLattice.obj.obj.pairing z y)
+          Finset.sum_empty).trans (BilinModuleCat.pairing_zero_left _ _)
       | @insert i s hi ih =>
-        simp only [Finset.sum_insert hi, BilinModuleCat.pairing_add_left,
-          BilinModuleCat.pairing_smul_left, ih, smul_eq_mul]
+        calc
+          _ = tdpBarFixedLattice.obj.obj.pairing (a i • aegsFixedGenerator i) y +
+              tdpBarFixedLattice.obj.obj.pairing (∑ i ∈ s, a i • aegsFixedGenerator i) y :=
+            (congrArg (fun z : TdpBarFixed => tdpBarFixedLattice.obj.obj.pairing z y)
+              (Finset.sum_insert hi)).trans (BilinModuleCat.pairing_add_left _ _ _ _)
+          _ = _ := by
+            rw [BilinModuleCat.pairing_smul_left, ih, smul_eq_mul]
     exact hs Finset.univ
   have h2 : ∀ i : AegsFixedIndex, tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i)
       (show TdpBarFixed from Fintype.linearCombination ℤ aegsFixedGenerator b) =
@@ -1483,10 +1497,21 @@ theorem aegsFixedGenerator_combination_pairing (a b : AegsFixedIndex → ℤ) :
             (aegsFixedGenerator i) (aegsFixedGenerator j) := by
       intro s
       induction s using Finset.induction_on with
-      | empty => simp
+      | empty =>
+        exact (congrArg (fun z : TdpBarFixed =>
+          tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i) z) Finset.sum_empty).trans
+            (BilinModuleCat.pairing_zero_right _ _)
       | @insert j s hj ih =>
-        simp only [Finset.sum_insert hj, BilinModuleCat.pairing_add_right,
-          BilinModuleCat.pairing_smul_right, ih, smul_eq_mul]
+        calc
+          _ = tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i)
+                (b j • aegsFixedGenerator j) +
+              tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i)
+                (∑ j ∈ s, b j • aegsFixedGenerator j) :=
+            (congrArg (fun z : TdpBarFixed =>
+              tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i) z)
+                (Finset.sum_insert hj)).trans (BilinModuleCat.pairing_add_right _ _ _ _)
+          _ = _ := by
+            rw [BilinModuleCat.pairing_smul_right, ih, smul_eq_mul]
     exact hs Finset.univ
   rw [h1]
   simp_rw [h2, aegsFixedGenerator_pairing]
