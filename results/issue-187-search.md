@@ -23,10 +23,10 @@ The required per-shape object labels already exist in Mathlib and are reusable:
 | `WalkingParallelPair` | `WalkingParallelPair.zero`, `WalkingParallelPair.one` |
 | `Fan.proj` | `CategoryTheory.Limits.Fan.proj p j = p.π.app (Discrete.mk j)` |
 
-No reusable registry-level `objectNames` field or package appeared in the searched local/corpus or
-supplementary web slices. Loogle and the official declaration documentation establish the owners
-above, not a registry-field absence. This is a **bounded observation, not a claim that no such thing
-exists anywhere**. In particular, the literal corpus query `Limits.Fan.proj`
+No reusable registry-level `objectNames` field appeared in the searched local/corpus slices.
+Loogle and the official declaration documentation establish the owners above, not a registry-field
+absence. This is a **bounded observation, not a claim that no such thing exists anywhere**. In
+particular, the literal corpus query `Limits.Fan.proj`
 missed while the shorter `Fan.proj` query found the exact owner; local `#check` and Loogle also
 found it. Neither zero-hit query is evidence that the declaration does not exist.
 
@@ -139,21 +139,11 @@ field and `num_results`. These are service outcomes, **not empty mathematical se
 | LeanSearch `POST /search`, query `objectNames` | HTTP 500 `Internal Server Error`, 2026-12-02T22:39:09Z. |
 | `GET https://reservoir.lean-lang.org/search?q=WalkingPair` | HTTP 404. This only bounds that URL; it is not evidence that a package does not exist. |
 
-## 5. Supplementary broader-web searches
+## 5. Platform and issue-publication boundaries
 
-The handoff preserved the following surface/topic outcomes but not their literal provider query
-strings. They are recorded for completeness and **are not used as reproducible negative evidence**.
-The reproducible declaration and registry-field evidence is in sections 1–4.
-
-| Surface / preserved formulation | Outcome |
-| --- | --- |
-| Linkup searches for the required declaration names | Returned the official Mathlib `Products` and `Pullback/Cospan` documentation used above. |
-| Ceramic exact-name and `objectNames` searches | No useful results in the searched slices; Linkup supplied the useful documentation hits instead. |
-| Web searches for `objectNames` / `LimitEntry.objectNames` PRs | No results. |
-| Zulip web search for `objectNames` | No results. |
-| Reservoir package web searches for the shape/object-name notions | No results; no package-absence conclusion drawn. |
-
-## 6. Platform and issue-publication boundaries
+Earlier exploratory web searches whose literal provider query strings were not retained are
+**excluded from this search record**. Neither their hits nor their misses support any statement in
+the bounded conclusion.
 
 These are delivery observations, not search misses:
 
