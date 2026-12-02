@@ -4,6 +4,8 @@ Released under Apache 2.0 license or a later version; see the LICENSE file.
 -/
 module
 
+public import LeanCategories.Lattices.Valued.FoldingReflectiveRoots
+
 public import LeanCategories.Lattices.Valued.FoldingCarrierBridge
 
 /-!
@@ -42,18 +44,6 @@ open LeanCategories.Modules.Bilinear.Valued
 namespace LeanCategories.Lattices.Valued
 
 variable {L : FiniteProjectiveLatticeCat ℤ ℤ}
-
-/-- **A vector of square `−2` is reflective**, in any integral lattice: `−2 ∣ 2 · ⟨x, y⟩`. -/
-theorem isReflectiveRoot_of_pairing_self_eq_neg_two {x : L.obj.obj.carrier}
-    (h : L.obj.obj.pairing x x = -2) : IsReflectiveRoot L.obj x := by
-  refine ⟨?_, ?_⟩
-  · change IsRegular (L.obj.obj.pairing x x)
-    rw [h]
-    exact IsRegular.of_ne_zero (by norm_num)
-  · intro y
-    change L.obj.obj.pairing x x ∣ 2 * L.obj.obj.pairing x y
-    rw [h]
-    exact ⟨-(L.obj.obj.pairing x y), by ring⟩
 
 /-- **A `(−2)`-root of `M^σ` is a root of `L`** — read through the carrier bridge. -/
 theorem isReflectiveRoot_invariantCarrierToAmbient_of_square_neg_two (g : OrthogonalGroup L.obj)

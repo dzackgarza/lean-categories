@@ -1,0 +1,97 @@
+{
+  "baseline-initial-timeout.log.gz": {
+    "bytes": 111590,
+    "sha256_uncompressed": "9853d4ac89518f4f0d8da1d8c87d9add064a3acf5a0881e1a9579ccb486a2106",
+    "source_log": "baseline-58a-target.log"
+  },
+  "central-pairing-regression.log.gz": {
+    "bytes": 245921,
+    "sha256_uncompressed": "9a950759d6b86ea4ae6b4dd4bc7a058de61e759a67b206fb171aff913df80fcc",
+    "source_log": "focused-central-pairing.log"
+  },
+  "declaration-preservation.txt": {
+    "bytes": 1958,
+    "sha256_uncompressed": "601b4c552701087de663c346d9acaba73a3298a7a158b12d61201e7d4a677bf3",
+    "source_log": "declaration-preservation.txt"
+  },
+  "dependency-worktrees.log.gz": {
+    "bytes": 1517,
+    "sha256_uncompressed": "e02c0c094adeeea3a2b425858ae3969eb7a465e8eefc5352d54d81edb6064332",
+    "source_log": "dependency-worktrees.log"
+  },
+  "final-axioms-prerequisite-red.log.gz": {
+    "bytes": 260847,
+    "sha256_uncompressed": "a1b268b19a836736bb01ad455e32d79bf0cef9bc55ae36b2781f3a805446fc7a",
+    "source_log": "focused-axioms.log"
+  },
+  "fixed-docedit-red.log.gz": {
+    "bytes": 260838,
+    "sha256_uncompressed": "957452cbc649b100ac486a1e4ed1a62170dda717ff36cea239fb6ec2492f29e8",
+    "source_log": "focused-fixed-docedit.log"
+  },
+  "fixed-initial-red.log.gz": {
+    "bytes": 260865,
+    "sha256_uncompressed": "eb21766fb5053dd8390c0849bcbf9b2c5d78c4ea0c663f0b6f997ccd0c799b84",
+    "source_log": "focused-fixed-initial.log"
+  },
+  "fixed-noop-red.log.gz": {
+    "bytes": 260836,
+    "sha256_uncompressed": "8ea6eaa5d04efd3347a50741ca20bdbedd7ae019a35354d4208e5ef086bd6cac",
+    "source_log": "focused-fixed-noop.log"
+  },
+  "fixed-regression-red.log.gz": {
+    "bytes": 260857,
+    "sha256_uncompressed": "2c4f02d390b35339744df607c323cc4b953974b11c542d3ba0081190b16a1177",
+    "source_log": "focused-fixed-regression.log"
+  },
+  "folded-walls.log.gz": {
+    "bytes": 245712,
+    "sha256_uncompressed": "20efb8f27fa7497dfc92edcd76477d59c79f08d90f57e8bbea49b5465f4d2397",
+    "source_log": "build-aegs-walls.log"
+  },
+  "gram-regression.log.gz": {
+    "bytes": 245887,
+    "sha256_uncompressed": "beefd91910cc390ae549be3264c0c9ce5f6580673b5f8a128338ef5e5cae1b21",
+    "source_log": "focused-gram-regression.log"
+  },
+  "import-graph-after.json": {
+    "bytes": 7848,
+    "sha256_uncompressed": "28973723dbc8fabe47cd627bb5cc19dd480a82f3f55d3f7f8a3c697fef88f44a",
+    "source_log": "import-graph-after.json"
+  },
+  "import-graph-before.json": {
+    "bytes": 28786,
+    "sha256_uncompressed": "ca79dad5562f83e3c1244167c69ce1d782eb0bf11fde9933796ffb6e0e15e460",
+    "source_log": "import-graph-before.json"
+  },
+  "prepare-mathlib-tactic.log.gz": {
+    "bytes": 7355,
+    "sha256_uncompressed": "87883add8511c4f2719d5cb23a7267ded48c9f653f948c1e03efa3e095ab8f9f",
+    "source_log": "prepare-mathlib-tactic.log"
+  },
+  "quotient-base.log.gz": {
+    "bytes": 217712,
+    "sha256_uncompressed": "81fb5e2f199a6c90c2af570b70674c532b4415fc4a2536600725cbab6e79dff7",
+    "source_log": "build-aegs-base-2.log"
+  },
+  "stable-deps-after-docedit.tsv": {
+    "bytes": 1103,
+    "sha256_uncompressed": "0a8a8fc2ea665fd13d738949b601de0113684ac3df928bb2238232d45d4b2c06",
+    "source_log": "stable-deps-after-docedit.tsv"
+  },
+  "stable-deps-after-noop.tsv": {
+    "bytes": 1103,
+    "sha256_uncompressed": "0a8a8fc2ea665fd13d738949b601de0113684ac3df928bb2238232d45d4b2c06",
+    "source_log": "stable-deps-after-noop.tsv"
+  },
+  "stable-deps-before-noop.tsv": {
+    "bytes": 1103,
+    "sha256_uncompressed": "0a8a8fc2ea665fd13d738949b601de0113684ac3df928bb2238232d45d4b2c06",
+    "source_log": "stable-deps-before-noop.tsv"
+  },
+  "walls-standard-axioms.log.gz": {
+    "bytes": 248923,
+    "sha256_uncompressed": "ffcf1cb86b2ad3e6b35eadab5a3798e7925ff3e89179bae955abbfb6c0ec8571",
+    "source_log": "focused-walls-axioms-2.log"
+  }
+}

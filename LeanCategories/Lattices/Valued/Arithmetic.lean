@@ -146,4 +146,15 @@ def finiteProjectiveToFiniteFree [IsDomain R] [IsPrincipalIdealRing R] :
   map_id _ := rfl
   map_comp _ _ := rfl
 
+variable (L : FiniteProjectiveLatticeCat ℤ ℤ)
+
+/-- The carrier of a finite projective lattice over `ℤ` is a free `ℤ`-module: the fact that
+makes the basis datum of the matrix presentations below well defined. -/
+noncomputable instance latticeCarrierFree : Module.Free ℤ L.obj.obj.carrier :=
+  L.carrier_free
+
+/-- The carrier of a finite projective lattice over `ℤ` is finite. -/
+instance latticeCarrierFinite : Module.Finite ℤ L.obj.obj.carrier :=
+  L.property
+
 end LeanCategories.Lattices.Valued

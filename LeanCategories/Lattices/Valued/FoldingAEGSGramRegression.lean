@@ -1,4 +1,4 @@
-import LeanCategories.Lattices.Valued.FoldingAEGSCuspQuotient
+import LeanCategories.Lattices.Valued.FoldingAEGSWalls
 
 open LeanCategories.Modules.Bilinear.Valued
 

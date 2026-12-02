@@ -1,7 +1,7 @@
 # Per-module elaboration times of every build (lean-categories#160)
 
-Every `just build` and every `just test` leaves, in `build-timings/` at the root of this
-repository, a record of the time each module took to elaborate. The question "which module
+Every `just build`, `just test` and `just test-file` leaves, in `build-timings/` at the root of
+this repository, a record of the time each module took to elaborate. The question "which module
 is slow" is answered from that record, not by a second build.
 
 ## Where the records are
@@ -92,7 +92,91 @@ grep -h '^Built\tLeanCategories' build-timings/*.tsv | sort -t $'\t' -k3,3gr | h
   full build, which is what a fresh worktree and CI both do.
 * **A bare `lake build`.** Lake has no post-build hook and this repository cannot intercept
   its own `lake` binary, so builds are recorded only through the repository's entry points,
-  `just build` and `just test`; both run `scripts/build-timing.sh`. Nothing else in the
-  repository or in CI invokes `lake build` for the acceptance build.
+  `just build`, `just test` and `just test-file`; all run `scripts/build-timing.sh`. CI invokes
+  only `just test-ci` for the acceptance build.
 * **The other gate steps of `just test`.** The mathlib-lint, unused-variable and axiom-audit
   steps build little of their own beyond what the two recorded builds elaborated.
+
+## Focused elaboration of the fixed AEGS example (#244)
+
+`just test-file FILE` elaborates one repository-relative `.lean` path and only that module's import
+closure. It serializes access through `.tmp/lean.lock`, applies a visible 60-second process budget by
+default, and uses the same `.lake/build` inputs and `.olean` outputs as every other Lake build. It
+neither cleans this store nor starts a daemon or second cache. Set `LEAN_TEST_TIMEOUT=600s` only for
+the measured finite fixed-lattice proofs; a timeout remains an error in the full log.
+
+```bash
+just test-file LeanCategories/Lattices/Valued/FoldingAEGSFixedLattice.lean
+just test-file LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotientFixedTests.lean
+just test-file LeanCategories/Lattices/Valued/FoldingAEGSWallsAxioms.lean
+just test-file LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotientAxioms.lean
+```
+
+The equivalent named Lake roots are `LeanCategoriesAEGSFixed`, `LeanCategoriesAEGSFixedTests`,
+`LeanCategoriesAEGSWallsAxioms`, and `LeanCategoriesAEGSAxioms`. `just test` and `just test-ci` are
+unchanged final integration gates, not this edit loop.
+
+### Dependency layout
+
+The original quotient import had 92 project modules and reached the full Mathlib root indirectly
+through `VinbergE10Roots`. The revised declaration DAG has 50:
+
+```text
+E10RootData          RootCoxeterDiagram
+       ↓                     ↓
+FoldingEnriquesLattice   FoldingRoots → FoldingFixedLattice → FoldingReflectiveRoots
+        ↓                                                       ↓
+FoldingAEGSCuspQuotientBase → FoldingAEGSWalls → FoldingAEGSFixedLattice
+                                                                ↓
+                                  FoldingAEGSCuspQuotient (compatibility re-export)
+                                                                ↓
+                                  unchanged FoldingAEGSCuspQuotientFixedTests
+```
+
+The former owners publicly re-export the extracted declarations, so the root integration surface is
+preserved. `Arithmetic` owns the finite-projective carrier instances previously stranded in
+`WeylChambers`. The central-pairing and 100-entry Gram regressions import `FoldingAEGSWalls` because
+they do not use the later fixed-coordinate layer. Their assertions and the fixed regression are
+unchanged; see [declaration-preservation.txt](evidence/focused-elaboration/declaration-preservation.txt),
+[import-graph-before.json](evidence/focused-elaboration/import-graph-before.json), and
+[import-graph-after.json](evidence/focused-elaboration/import-graph-after.json).
+
+### Measured behavior
+
+Measurements used Lean 4.37.0-rc1, Mathlib `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd`, and the
+unchanged manifest pins. The one-time focused preparation restored 3,306 cache files in 16.70 s; it is
+setup, not acceptance timing. The untouched baseline was stopped after ten minutes and 1,430 Mathlib
+elaborations with no project elaboration; that failure motivated the narrower imports rather than a
+second cache workaround. Logs were made on the working candidate based on `58a9383e`; the HEAD stamp
+inside `build-timing.sh` names that base because the candidate had not yet been committed.
+
+| Target | Result | Wall time | Module elaboration |
+| --- | --- | ---: | ---: |
+| `FoldingAEGSCuspQuotientBase` | pass | 2.16 s | successful |
+| `FoldingAEGSWalls` | pass | 24.77 s | 23.000 s |
+| `FoldingAEGSCentralPairingRegression` | pass | 4.77 s | 3.6 s |
+| `FoldingAEGSGramRegression` | pass | 6.48 s | 5.2 s |
+| `FoldingAEGSWallsAxioms` | pass | 1.78 s | 16 named axiom reports |
+| `FoldingAEGSFixedLattice`, initial | owned red | 43.72 s | calc plus three timeouts |
+| same, no edit | same owned red | 43.33 s | no dependency re-elaboration |
+| same, module-doc edit | same owned red | 41.52 s | no dependency re-elaboration |
+| `FoldingAEGSCuspQuotientFixedTests` | prerequisite red | 41.72 s | unchanged regression assertions |
+| `FoldingAEGSCuspQuotientAxioms` | prerequisite red | 38.52 s | no report until its imports build |
+
+For the no-op and doc-edit runs, the quoted logs contain one `Building` caption for the fixed module
+and 30 `Replayed` captions, with no `Built` caption. Snapshots of nine stable direct dependencies
+(including quotient base, walls, E10 data, fixed lattice and root systems) have identical SHA-256,
+device/inode and nanosecond mtime before and after both runs:
+[before](evidence/focused-elaboration/stable-deps-before-noop.tsv),
+[after no-op](evidence/focused-elaboration/stable-deps-after-noop.tsv), and
+[after the doc edit](evidence/focused-elaboration/stable-deps-after-docedit.tsv). The complete,
+unfiltered logs are in [evidence/focused-elaboration](evidence/focused-elaboration/manifest.json).
+
+All 16 quotient/folded-wall reports print exactly `[propext, Classical.choice, Quot.sound]`. The
+remaining fixed-coordinate failures are not mathematical acceptance: the final source has a
+`Trans Eq Eq ?m` calc error at `FoldingAEGSFixedLattice.lean:278` and deterministic heartbeat
+timeouts at lines 385, 369 and 418. These are the original errors at lines 1376, 1483, 1467 and 1516
+(the initial split had positions 272, 379, 363 and 412 before six documentation lines were added).
+The unchanged fixed regression and final axiom report remain blocked on those exact errors. Their
+later repair still needs source review, actual elaboration, its named standard-axiom reports, and
+full integration.

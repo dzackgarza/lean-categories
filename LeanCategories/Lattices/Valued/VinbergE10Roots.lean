@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import LeanCategories.Lattices.Valued.E10RootData
+
 public import Mathlib
 
 /-!
@@ -86,34 +88,6 @@ open Matrix
 open scoped BigOperators
 
 namespace LeanCategories.Lattices.Valued
-
-/-! ## The `E₁₀` diagram -/
-
-/-- The nine edges of the `E₁₀` diagram, in the node order `α₀, α₁, …, α₈, α₋₁`: the `E₈` chain,
-the affine node `0` attached to `α₈` (node `8`), and the hyperbolic node `9` attached to the affine
-node. -/
-def e10Edge : Fin 9 → Fin 10 × Fin 10 :=
-  ![(0, 8), (0, 9), (1, 3), (2, 4), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8)]
-
-/-- The adjacency matrix of the `E₁₀` diagram, as the sum of the elementary matrices of its edges.
-Symmetric by construction; this is the form in which the quadratic form of the diagram is
-manipulated. -/
-def e10Adjacency : Matrix (Fin 10) (Fin 10) ℤ :=
-  ∑ k, (Matrix.single (e10Edge k).1 (e10Edge k).2 1 +
-    Matrix.single (e10Edge k).2 (e10Edge k).1 1)
-
-/-- The Cartan matrix of the `E₁₀` diagram: `2` on the diagonal and `-1` on the edges. -/
-def e10Cartan : Matrix (Fin 10) (Fin 10) ℤ := ![
-  ![ 2,  0,  0,  0,  0,  0,  0,  0, -1, -1],
-  ![ 0,  2,  0, -1,  0,  0,  0,  0,  0,  0],
-  ![ 0,  0,  2,  0, -1,  0,  0,  0,  0,  0],
-  ![ 0, -1,  0,  2, -1,  0,  0,  0,  0,  0],
-  ![ 0,  0, -1, -1,  2, -1,  0,  0,  0,  0],
-  ![ 0,  0,  0,  0, -1,  2, -1,  0,  0,  0],
-  ![ 0,  0,  0,  0,  0, -1,  2, -1,  0,  0],
-  ![ 0,  0,  0,  0,  0,  0, -1,  2, -1,  0],
-  ![-1,  0,  0,  0,  0,  0,  0, -1,  2,  0],
-  ![-1,  0,  0,  0,  0,  0,  0,  0,  0,  2]]
 
 set_option maxHeartbeats 1000000 in
 /-- The Cartan matrix is `2 · 1` minus the adjacency matrix. -/

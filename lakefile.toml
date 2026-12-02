@@ -23,6 +23,24 @@ rev = "master"
 [[lean_lib]]
 name = "LeanCategories"
 
+# Small, independently useful elaboration targets for the fixed AEGS example. Their
+# roots retain the ordinary module DAG, so Lake reuses every unchanged `.olean`.
+[[lean_lib]]
+name = "LeanCategoriesAEGSFixed"
+roots = ["LeanCategories.Lattices.Valued.FoldingAEGSFixedLattice"]
+
+[[lean_lib]]
+name = "LeanCategoriesAEGSFixedTests"
+roots = ["LeanCategories.Lattices.Valued.FoldingAEGSCuspQuotientFixedTests"]
+
+[[lean_lib]]
+name = "LeanCategoriesAEGSWallsAxioms"
+roots = ["LeanCategories.Lattices.Valued.FoldingAEGSWallsAxioms"]
+
+[[lean_lib]]
+name = "LeanCategoriesAEGSAxioms"
+roots = ["LeanCategories.Lattices.Valued.FoldingAEGSCuspQuotientAxioms"]
+
 [[lean_exe]]
 name = "lean-categories-axiom-audit"
 root = "LeanCategories.Tools.AxiomAuditMain"

@@ -52,7 +52,27 @@ build:
 cache:
     @scripts/cache-get.sh
 
-# Run the complete repository quality gate
+[doc("Elaborate one Lean source path and only its import closure.")]
+test-file FILE:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    source_path="{{FILE}}"
+    case "$source_path" in
+        /*|*..*) echo "test-file: expected a repository-relative Lean source path" >&2; exit 2 ;;
+        *.lean) ;;
+        *) echo "test-file: expected one .lean source path" >&2; exit 2 ;;
+    esac
+    module="${source_path%.lean}"
+    module="${module//\//.}"
+    export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
+    export PATH="$ELAN_HOME/bin:$PATH"
+    export TMPDIR="${TMPDIR:-$PWD/.tmp}"
+    mkdir -p .tmp "$TMPDIR"
+    echo "test-file: $module (LEAN_TEST_TIMEOUT=${LEAN_TEST_TIMEOUT:-60s})"
+    flock .tmp/lean.lock timeout --signal=TERM "${LEAN_TEST_TIMEOUT:-60s}" \
+        scripts/build-timing.sh "+$module"
+
+[doc("Run the complete repository quality gate")]
 test: build
     @just -f {{ai_review_ci}}/justfiles/lean.just -d . lean-no-sorry
     @just _lean-vacuity-audit

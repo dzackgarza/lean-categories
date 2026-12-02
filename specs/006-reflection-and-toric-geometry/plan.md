@@ -53,6 +53,61 @@ own revision.
 | toric | `AlgebraicGeometry/Toric/AffineToric.lean` (`coneDual`, `affineToricScheme`, `affineToricRingMap`) | the open immersion of a face; the colimit; the functor |
 | Looijenga pairs | none found by name | the pair, charge and blowup theorems |
 
+## Focused elaboration repair for #244
+
+Starting revision: `58a9383e7132f854c55297bb9e6714b2d4c2dd44`; existing red proof:
+CI `46824425770` on that revision. The mathematical regression and its assertions are inputs, not
+editable acceptance knobs.
+
+Inspection found 92 project modules in the quotient's import closure. `FoldingAEGSExample` alone
+contributes 85 through chamber-level modules, and `VinbergE10Roots` imports the Mathlib root. After
+the exact manifest pins and the existing `Mathlib.Tactic` cache closure were prepared, an untouched
+module-only baseline spent ten minutes compiling 1,430 Mathlib modules and no project module. The
+resumed baseline is evidence about import breadth, not a target elaboration or axiom result.
+
+Repair along existing mathematical owners, moving declarations without changing their text:
+
+```text
+E10RootData          RootCoxeterDiagram
+       ↓                     ↓
+FoldingEnriquesLattice   FoldingRoots → FoldingFixedLattice → FoldingReflectiveRoots
+        ↓                                                       ↓
+FoldingAEGSCuspQuotientBase → FoldingAEGSWalls → FoldingAEGSFixedLattice
+                                                                ↓
+                                  FoldingAEGSCuspQuotient (compatibility re-export)
+                                                                ↓
+                                  unchanged FoldingAEGSCuspQuotientFixedTests
+```
+
+The current data-owning modules publicly re-export these lower-level modules. General chamber and
+Vinberg proofs retain their declarations and full integration coverage, but no longer determine the
+fixed-lattice import closure. `FoldingEnriquesLattice` retains the established `Standard` owner for
+the E8 and hyperbolic Gram data; moving its determinant proofs as well would add churn without
+removing either the root-Mathlib import or the general-chamber dependency.
+
+Add `LeanCategoriesAEGSFixed`, `LeanCategoriesAEGSFixedTests`, `LeanCategoriesAEGSWallsAxioms`, and
+`LeanCategoriesAEGSAxioms` Lake library roots and a generic `just test-file FILE` entry point for one
+Lean source path. Lake's existing `.lake/build` traces and artifacts are the durable incremental
+store; there is no second cache or persistent daemon. Separate, explicitly built walls and final
+axiom modules emit `#print axioms` for their named declarations and are not hidden behind
+full-library QC.
+
+Behavioral acceptance on the actual candidate:
+
+1. Build the complete unchanged dependency closure once, recording the exact toolchain, pins,
+   timings and built targets. Measure target elaboration only after this preparation.
+2. Run the focused quotient target twice with no edit. The no-op return must not re-elaborate
+   unchanged dependencies.
+3. Make a proof-independent source edit in `FoldingAEGSFixedLattice`, then rerun. Only that module
+   may re-elaborate; record before/after artifact identities for its stable direct dependencies and
+   confirm their hashes, device/inode pairs and mtimes do not change.
+4. Run the byte-unchanged fixed regression through the same entry point, then the axiom-report
+   target. The remaining mathematical errors may stay red, but they must be the same owned errors
+   returned quickly. No `sorry`, `native_decide`, suppressed diagnostic, statement/Gram/basis change,
+   deleted regression, or narrowed final gate is permitted.
+5. Commit the focused-loop evidence with the architecture. `just test` remains the complete local
+   integration gate and CI remains the required final integration run; neither is the edit loop.
+
 ## Contract
 
 Each task applies Contract O of [feature 003](../003-arithmetic-lattice-foundations/plan.md#unit-contract).
