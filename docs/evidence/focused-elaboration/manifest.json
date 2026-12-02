@@ -9,6 +9,22 @@
     "sha256_uncompressed": "9a950759d6b86ea4ae6b4dd4bc7a058de61e759a67b206fb171aff913df80fcc",
     "source_log": "focused-central-pairing.log"
   },
+  "ci-46854654983-artifact-access.txt": {
+    "bytes_decompressed": 262,
+    "sha256_uncompressed": "2e33c36745330882a0825dd3265431d88ca3fde404a46516e771f815ab5dea6f"
+  },
+  "ci-46854654983-artifacts.json": {
+    "bytes_decompressed": 901,
+    "sha256_uncompressed": "493feea9fd4146fcc5dfd47110aacc4bb2515a7d17415eb656663e25677b5986"
+  },
+  "ci-46854654983-jobs.json": {
+    "bytes_decompressed": 4184,
+    "sha256_uncompressed": "4b99476c160de371e6f54d987b9f272e64da86c1decc905c6eecd5b5ad6d5eef"
+  },
+  "ci-46854654983-run.json": {
+    "bytes_decompressed": 15228,
+    "sha256_uncompressed": "62b1139c4d4448301963aa76cefbad29dd6347ebead2046febcee5014b2a0e00"
+  },
   "declaration-preservation.txt": {
     "bytes": 1958,
     "sha256_uncompressed": "601b4c552701087de663c346d9acaba73a3298a7a158b12d61201e7d4a677bf3",
@@ -52,6 +68,10 @@
     "sha256_uncompressed": "a1b268b19a836736bb01ad455e32d79bf0cef9bc55ae36b2781f3a805446fc7a",
     "source_log": "focused-axioms.log"
   },
+  "final-evidence-review-d950.md": {
+    "bytes_decompressed": 3814,
+    "sha256_uncompressed": "f88e3651925d95af07507ade2f028aee891008cf5e7684a938420faa6ddeef85"
+  },
   "fixed-docedit-red.log.gz": {
     "bytes": 260838,
     "sha256_uncompressed": "957452cbc649b100ac486a1e4ed1a62170dda717ff36cea239fb6ec2492f29e8",
@@ -91,6 +111,14 @@
     "bytes": 28786,
     "sha256_uncompressed": "ca79dad5562f83e3c1244167c69ce1d782eb0bf11fde9933796ffb6e0e15e460",
     "source_log": "import-graph-before.json"
+  },
+  "independent-repair-d950-pinned.log.gz": {
+    "bytes_decompressed": 466688,
+    "sha256_uncompressed": "fe6c2162e1cc41b98c94d1f55d5eef9faa450ced06d2f2ad693d0bffaf66e5d9"
+  },
+  "independent-repair-d950.md": {
+    "bytes_decompressed": 6087,
+    "sha256_uncompressed": "69e36532fa59d2eea179011719eaa3e7d62025b1d06ec5c74435dd883420f66e"
   },
   "independent-review-c901ef2c.md": {
     "bytes_decompressed": 7060,

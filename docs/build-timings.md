@@ -207,3 +207,13 @@ base, walls, central pairing, Gram, and 16 standard-axiom reports also pass in 1
 and the new FE-01 logs in [the evidence manifest](evidence/focused-elaboration/manifest.json). These
 are focused results, not a replacement alignment or #244 acceptance; independent re-review and a new
 final CI result are still required.
+
+Final CI [`46854654983`](https://github.com/dzackgarza/lean-categories/actions/runs/46854654983)
+ran on `d950545c` and completed **failure**. Its timing-artifact upload succeeded, but the official
+unauthenticated archive download returns HTTP 401, and #244 has no post-run error lines. Thus the
+actual detailed CI failures cannot yet be classified against the permitted fixed-coordinate errors,
+or ruled out as additional integration regressions. A fresh independent final-evidence review returns
+`tasks_appended`, not a replacement alignment; see [its report](evidence/focused-elaboration/final-evidence-review-d950.md),
+which confirms both the repaired private scope and the missing existing-run diagnostics. The recorded
+next input is the actual diagnostics from this existing run, not another broad retry. The final fixed
+regression and final fixed-lattice axiom reports remain unproved regardless.
