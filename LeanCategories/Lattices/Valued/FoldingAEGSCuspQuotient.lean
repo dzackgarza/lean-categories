@@ -1231,7 +1231,8 @@ theorem aegsFixedGenerator_simpleCoordinates (i : AegsFixedIndex) :
       aegsLeftHalf, aegsOppositeRoot, aegsRelationCoordinates, e10RootCoord,
       e10RootMatrixInverse, e10Root, e10RootE, e10RootF, e10RootW, aegsTenOfNine,
       aegsFixedGeneratorSimpleMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_succ,
-      Matrix.mulVec_single, Matrix.mulVec_single_one, Matrix.col_apply, Pi.single_apply]
+      Matrix.mulVec_single, Matrix.mulVec_single_one, Matrix.col_apply, Pi.single_apply] <;>
+    decide
 
 theorem aegsFixedGeneratorCoordinates_coordinateRaw (i : AegsFixedIndex) :
     aegsFixedCoordinateRawLinearMap (aegsFixedGeneratorCoordinates i) = Pi.single i 1 := by
@@ -1261,13 +1262,16 @@ theorem aegsFixedGeneratorCoordinates_half_combination (a : AegsFixedIndex → �
     change e10RootMatrixInverse *ᵥ
       (aegsFixedHalfLinearMap (∑ i, a i • aegsFixedGeneratorCoordinates i)) = _
     rw [map_sum]
-    simp only [map_smul, aegsFixedGenerator_simpleCoordinates]
+    simp only [map_smul]
     rw [Matrix.mulVec_sum]
-    simp only [Matrix.mulVec_smul, Matrix.mulVec_single_one]
+    simp only [Matrix.mulVec_smul]
     rw [Matrix.mulVec_eq_sum]
     apply Finset.sum_congr rfl
     intro i _
-    rfl
+    change a i • e10RootCoord (aegsFixedHalfLinearMap (aegsFixedGeneratorCoordinates i)) =
+      MulOpposite.op (a i) • aegsFixedGeneratorSimpleMatrixᵀ i
+    rw [aegsFixedGenerator_simpleCoordinates, Matrix.mulVec_single_one,
+      IsCentralScalar.op_smul_eq_smul]
   rw [← aegsE10RootMatrix_mulVec_rootCoord
     (aegsFixedHalfLinearMap (∑ i, a i • aegsFixedGeneratorCoordinates i)), hcoord]
 
@@ -1324,7 +1328,8 @@ noncomputable def tdpBarClassLinearMap :
     change Submodule.Quotient.mk (p := tdpCuspReductionData.kernel)
       ⟨tdpCuspElem (a • x), tdpCuspElem_mem_perp (a • x)⟩ =
         a • Submodule.Quotient.mk ⟨tdpCuspElem x, tdpCuspElem_mem_perp x⟩
-    exact Submodule.Quotient.mk_smul
+    exact Submodule.Quotient.mk_smul (R := ℤ) (M := ↥tdpCuspReductionData.perp)
+      (S := ℤ) tdpCuspReductionData.kernel a ⟨tdpCuspElem x, tdpCuspElem_mem_perp x⟩
 
 @[simp] theorem tdpBarClassLinearMap_apply (x : TdbarIndex → ℤ) :
     tdpBarClassLinearMap x = tdpBarClass x := rfl
@@ -1374,8 +1379,16 @@ theorem aegsFixedGenerator_injective :
     simp_rw [aegsFixedGenerator_val] at h
     change tdpBarClassLinearMap (∑ i, a i • aegsFixedGeneratorCoordinates i) =
       tdpBarClassLinearMap (∑ i, b i • aegsFixedGeneratorCoordinates i)
-    rw [map_sum, map_sum]
-    simpa only [map_smul, tdpBarClassLinearMap_apply] using h
+    calc
+      _ = ∑ i, a i • tdpBarClass (aegsFixedGeneratorCoordinates i) := by
+        rw [map_sum]
+        exact Finset.sum_congr rfl fun i _ => by
+          rw [map_smul, tdpBarClassLinearMap_apply]
+      _ = ∑ i, b i • tdpBarClass (aegsFixedGeneratorCoordinates i) := h
+      _ = tdpBarClassLinearMap (∑ i, b i • aegsFixedGeneratorCoordinates i) := by
+        rw [map_sum]
+        exact Finset.sum_congr rfl fun i _ => by
+          rw [map_smul, tdpBarClassLinearMap_apply]
   have hraw : (∑ i, a i • aegsFixedGeneratorCoordinates i) =
       (∑ i, b i • aegsFixedGeneratorCoordinates i) := tdpCuspClass_injective hval
   have hc := congrArg aegsFixedCoordinateRawLinearMap hraw
@@ -1401,12 +1414,12 @@ theorem aegsFixedGeneratorCoordinates_pairing (i j : AegsFixedIndex) :
       aegsCentralRoot, aegsLeftRoot, aegsRightRoot, aegsFoldedCoordinates,
       aegsLeftHalf, aegsOppositeRoot, aegsRelationCoordinates, e10Root, e10RootE,
       e10RootF, e10RootW, aegsTenOfNine, tdpBarGram, tdpE8Gram, hyperbolicPlaneGramMatrix,
-      e8GramMatrix, Matrix.toBilin'_apply, Fin.sum_univ_succ, Fintype.sum_sum_type]
+      e8GramMatrix_eq, Matrix.toBilin'_apply, Fin.sum_univ_succ, Fintype.sum_sum_type]
 
 theorem aegsFixedGenerator_pairing (i j : AegsFixedIndex) :
     tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i) (aegsFixedGenerator j) =
       aegsFixedGram i j := by
-  show (invariantFixedLattice (L := tdpBarFiniteLattice) tdpBarInvolutionF).obj.obj.pairing
+  change (invariantFixedLattice (L := tdpBarFiniteLattice) tdpBarInvolutionF).obj.obj.pairing
     (show TdpBarFixed from aegsFixedGenerator i)
     (show TdpBarFixed from aegsFixedGenerator j) = _
   rw [invariantFixedLattice_pairing]
@@ -1420,23 +1433,29 @@ theorem aegsFixedGenerator_combination_pairing (a b : AegsFixedIndex → ℤ) :
       (Fintype.linearCombination ℤ aegsFixedGenerator a)
       (Fintype.linearCombination ℤ aegsFixedGenerator b) =
         Matrix.toBilin' aegsFixedGram a b := by
-  show (invariantFixedLattice (L := tdpBarFiniteLattice) tdpBarInvolutionF).obj.obj.pairing
-    (show TdpBarFixed from Fintype.linearCombination ℤ aegsFixedGenerator a)
-    (show TdpBarFixed from Fintype.linearCombination ℤ aegsFixedGenerator b) = _
   have h1 : ∀ y : TdpBarFixed, tdpBarFixedLattice.obj.obj.pairing
       (show TdpBarFixed from Fintype.linearCombination ℤ aegsFixedGenerator a) y =
         ∑ i, a i * tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i) y := by
     intro y
-    rw [Fintype.linearCombination_apply, map_sum, LinearMap.sum_apply]
+    rw [Fintype.linearCombination_apply]
+    change (tdpBarFixedLattice.obj.obj.bilinMap (∑ i, a i • aegsFixedGenerator i)) y = _
+    rw [map_sum, LinearMap.sum_apply]
     exact Finset.sum_congr rfl fun i _ => by
+      change (tdpBarFixedLattice.obj.obj.bilinMap (a i • aegsFixedGenerator i)) y =
+        a i * tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i) y
       rw [map_smul, LinearMap.smul_apply, smul_eq_mul]
   have h2 : ∀ i : AegsFixedIndex, tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i)
       (show TdpBarFixed from Fintype.linearCombination ℤ aegsFixedGenerator b) =
         ∑ j, b j * tdpBarFixedLattice.obj.obj.pairing
           (aegsFixedGenerator i) (aegsFixedGenerator j) := by
     intro i
-    rw [Fintype.linearCombination_apply, map_sum]
+    rw [Fintype.linearCombination_apply]
+    change (tdpBarFixedLattice.obj.obj.bilinMap (aegsFixedGenerator i))
+      (∑ j, b j • aegsFixedGenerator j) = _
+    rw [map_sum]
     exact Finset.sum_congr rfl fun j _ => by
+      change (tdpBarFixedLattice.obj.obj.bilinMap (aegsFixedGenerator i))
+        (b j • aegsFixedGenerator j) = _
       rw [map_smul, smul_eq_mul]
   rw [h1]
   simp_rw [h2, aegsFixedGenerator_pairing]
