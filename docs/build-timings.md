@@ -217,3 +217,24 @@ or ruled out as additional integration regressions. A fresh independent final-ev
 which confirms both the repaired private scope and the missing existing-run diagnostics. The recorded
 next input is the actual diagnostics from this existing run, not another broad retry. The final fixed
 regression and final fixed-lattice axiom reports remain unproved regardless.
+
+### Fixed-lattice mathematical elaboration
+
+The four reported fixed-coordinate failures were then repaired through the focused loop, not by
+changing CI. The calc now composes through an explicitly typed `Eq.trans` whose endpoint is
+`tdpCuspClassEquiv.apply_symm_apply`; the two finite-sum expansions use the general pairing sum laws
+and exact scalar-action forms rather than implicit category-carrier rewrites. The general sum
+lemmas and their `pairing_sum_sum` consumer belong to `Arithmetic`, with `RootBase` elaborating that
+consumer in **10.39 s** and no new import.
+
+Final local results: `FoldingAEGSFixedLattice` elaborates in **38.71 s**, the byte-identical fixed
+regression in **2.27 s**, and all 15 final named axiom reports in **1.76 s**, each exactly
+`[propext, Classical.choice, Quot.sound]`. A subsequent no-op run completes in **1.18 s**, replays 31
+jobs and builds none. The fixed basis, coordinate matrices, `aegsFixedGram`, 50-module import graph,
+FE-01 private-helper boundary, and 16 earlier wall reports are preserved. See
+[fixed-math-preservation.txt](evidence/focused-elaboration/fixed-math-preservation.txt) and the
+[fixed-math logs in the evidence manifest](evidence/focused-elaboration/manifest.json).
+
+These are actual elaboration and axiom results, not a source-only CI candidate or a new alignment.
+Independent mathematical review and a final CI result are still required before publication of a
+formal acceptance claim. Unrelated main failures remain outside #244.

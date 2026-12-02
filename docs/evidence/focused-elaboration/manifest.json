@@ -82,6 +82,26 @@
     "sha256_uncompressed": "eb21766fb5053dd8390c0849bcbf9b2c5d78c4ea0c663f0b6f997ccd0c799b84",
     "source_log": "focused-fixed-initial.log"
   },
+  "fixed-math-elaboration-success.log.gz": {
+    "bytes_decompressed": 256356,
+    "sha256_uncompressed": "e87bb6b6210dd071d252abc63aecf691bb9804865d4eaa5217c40566c33b1e67"
+  },
+  "fixed-math-final-axioms-success.log.gz": {
+    "bytes_decompressed": 259409,
+    "sha256_uncompressed": "f78e8a9fcc806e1e44f670b061cf6177bc839824096e899cabe44952bda3a122"
+  },
+  "fixed-math-noop-success.log.gz": {
+    "bytes_decompressed": 256320,
+    "sha256_uncompressed": "5faed28692ed73015ab6029118cf36e080dba0f1b397db77991e2275052c0118"
+  },
+  "fixed-math-preservation.txt": {
+    "bytes_decompressed": 721,
+    "sha256_uncompressed": "17d1ea2421dda74b9bd6d481b8be2f13f0da913e228f334ccc3c51b010cfd57b"
+  },
+  "fixed-math-regression-success.log.gz": {
+    "bytes_decompressed": 256897,
+    "sha256_uncompressed": "9b9cccce8f75e4db66663f30b44ccc70ed17c72ade4b8fb137c08244e792b9e7"
+  },
   "fixed-noop-red.log.gz": {
     "bytes": 260836,
     "sha256_uncompressed": "8ea6eaa5d04efd3347a50741ca20bdbedd7ae019a35354d4208e5ef086bd6cac",
@@ -112,6 +132,10 @@
     "sha256_uncompressed": "ca79dad5562f83e3c1244167c69ce1d782eb0bf11fde9933796ffb6e0e15e460",
     "source_log": "import-graph-before.json"
   },
+  "import-graph-math-final.json": {
+    "bytes_decompressed": 7848,
+    "sha256_uncompressed": "28973723dbc8fabe47cd627bb5cc19dd480a82f3f55d3f7f8a3c697fef88f44a"
+  },
   "independent-repair-d950-pinned.log.gz": {
     "bytes_decompressed": 466688,
     "sha256_uncompressed": "fe6c2162e1cc41b98c94d1f55d5eef9faa450ced06d2f2ad693d0bffaf66e5d9"
@@ -137,6 +161,10 @@
     "bytes": 217712,
     "sha256_uncompressed": "81fb5e2f199a6c90c2af570b70674c532b4415fc4a2536600725cbab6e79dff7",
     "source_log": "build-aegs-base-2.log"
+  },
+  "rootbase-reexport-success.log.gz": {
+    "bytes_decompressed": 97024,
+    "sha256_uncompressed": "38cc8433b3547f33c028409c00849bc92fa6838ecb38a5b64a3ead7946ff03ed"
   },
   "stable-deps-after-docedit.tsv": {
     "bytes": 1103,

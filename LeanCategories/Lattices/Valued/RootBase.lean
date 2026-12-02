@@ -55,26 +55,6 @@ namespace FiniteProjectiveLatticeCat
 
 variable {L : FiniteProjectiveLatticeCat ℤ ℤ}
 
-/-- The pairing is additive on a finite sum in its left argument. -/
-theorem pairing_sum_left (L : FiniteProjectiveLatticeCat ℤ ℤ) {ι : Type*} (s : Finset ι)
-    (f : ι → L.obj.obj.carrier) (y : L.obj.obj.carrier) :
-    L.obj.obj.pairing (∑ i ∈ s, f i) y = ∑ i ∈ s, L.obj.obj.pairing (f i) y := by
-  simp only [← BilinModuleCat.bilinMap_apply, map_sum, LinearMap.sum_apply]
-
-/-- The pairing is additive on a finite sum in its right argument. -/
-theorem pairing_sum_right (L : FiniteProjectiveLatticeCat ℤ ℤ) {ι : Type*} (s : Finset ι)
-    (f : ι → L.obj.obj.carrier) (y : L.obj.obj.carrier) :
-    L.obj.obj.pairing y (∑ i ∈ s, f i) = ∑ i ∈ s, L.obj.obj.pairing y (f i) := by
-  simp only [← BilinModuleCat.bilinMap_apply, map_sum]
-
-/-- The self-pairing of a finite sum expands as the double sum of the pairings of its terms. -/
-theorem pairing_sum_sum (L : FiniteProjectiveLatticeCat ℤ ℤ) {ι : Type*} (S : Finset ι)
-    (f : ι → L.obj.obj.carrier) :
-    L.obj.obj.pairing (∑ y ∈ S, f y) (∑ z ∈ S, f z) =
-      ∑ y ∈ S, ∑ z ∈ S, L.obj.obj.pairing (f y) (f z) := by
-  rw [pairing_sum_left]
-  exact Finset.sum_congr rfl fun y _ => pairing_sum_right L S f (f y)
-
 /-- The pairing of an integral lattice is symmetric. -/
 theorem pairing_comm (L : FiniteProjectiveLatticeCat ℤ ℤ) (x y : L.obj.obj.carrier) :
     L.obj.obj.pairing x y = L.obj.obj.pairing y x :=
