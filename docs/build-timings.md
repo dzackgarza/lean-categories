@@ -235,6 +235,11 @@ FE-01 private-helper boundary, and 16 earlier wall reports are preserved. See
 [fixed-math-preservation.txt](evidence/focused-elaboration/fixed-math-preservation.txt) and the
 [fixed-math logs in the evidence manifest](evidence/focused-elaboration/manifest.json).
 
-These are actual elaboration and axiom results, not a source-only CI candidate or a new alignment.
-Independent mathematical review and a final CI result are still required before publication of a
-formal acceptance claim. Unrelated main failures remain outside #244.
+These are actual elaboration and axiom results, not a source-only CI candidate. The fresh independent
+mathematical [review of 2cb978b1](evidence/focused-elaboration/independent-mathematical-review-2cb978b1.md)
+is aligned on the real quotient, involution, full folded walls, fixed integral coordinates and induced
+Gram. Final CI `46869864163` builds `FoldingAEGSFixedLattice` in **143 s** and the unchanged regression
+in **1.8 s**, with all four fixed-coordinate and all FE-01 errors absent. The remaining overall CI
+failure belongs to unrelated `Mathlib.Algebra.Exact`, Homological and AlgebraicGeometry modules and
+their downstream targets, not #244; no unrelated-main green status or #116 completion is claimed.
+See the [public CI classification](evidence/focused-elaboration/final-ci-46869864163-issue-reference.md).
