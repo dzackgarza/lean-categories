@@ -9,6 +9,7 @@ public import LeanCategories.Lattices.Valued.FoldingRoots
 public import LeanCategories.Lattices.Valued.VinbergE10Chamber
 public import LeanCategories.Lattices.Valued.OrthogonalGroup
 public import LeanCategories.Lattices.Valued.Sublattice
+public import Mathlib.LinearAlgebra.FixedSubmodule
 
 /-!
 # Folding a Lorentzian chamber along an involution (`#116`)

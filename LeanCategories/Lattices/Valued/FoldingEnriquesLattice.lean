@@ -235,4 +235,48 @@ theorem tdpSwapSign_pairing (x y : TdpIndex → ℤ) :
   abel
 
 
+/-- The first `E₈` block of a vector of `T_dP`. -/
+abbrev tdpE8First (x : TdpIndex → ℤ) : Fin 8 → ℤ := fun j => x (Sum.inr (Sum.inl j))
+
+/-- The second `E₈` block of a vector of `T_dP`. -/
+abbrev tdpE8Second (x : TdpIndex → ℤ) : Fin 8 → ℤ := fun j => x (Sum.inr (Sum.inr j))
+
+
+/-- **AEGS Lemma 3.4's identity** `α · I α = α² − (e + e')²`. -/
+theorem tdp_pairing_involution_self (x : TdpIndex → ℤ) :
+    Matrix.toBilin' tdpBlockGram x (tdpSwapSign x)
+      = Matrix.toBilin' tdpBlockGram x x
+        - Matrix.toBilin' e8GramMatrix (tdpE8First x + tdpE8Second x)
+            (tdpE8First x + tdpE8Second x) := by
+  simp only [tdpBlockGram, tdpU2Gram, tdpE8Gram, toBilin'_fromBlocks_zero_apply,
+    tdpSwapSign_inl, tdpSwapSign_inr_inl, tdpSwapSign_inr_inr, toBilin'_neg_fun_right,
+    toBilin'_add_left, toBilin'_add_right]
+  rw [show Matrix.toBilin' e8GramMatrix (fun i => x (Sum.inr (Sum.inr i)))
+        (fun i => x (Sum.inr (Sum.inl i)))
+      = Matrix.toBilin' e8GramMatrix (fun i => x (Sum.inr (Sum.inl i)))
+        (fun i => x (Sum.inr (Sum.inr i))) from
+    toBilin'_symm e8GramMatrix e8GramMatrix_isSymm _ _]
+  ring
+
+/-- **AEGS Lemma 3.4, case (3)**: a vector of square `-2` orthogonal to its image folds to a
+vector of square `-4` in the invariant sublattice `T_En` — a root of `T_En` that is not a root of
+`T_dP`. The folded vector is `α + I α` (AEGS Definition 3.3), and it is `I`-fixed
+(`tdpSwapSign_fold_fixed`). -/
+theorem tdp_fold_square_of_orthogonal (x : TdpIndex → ℤ)
+    (h2 : Matrix.toBilin' tdpBlockGram x x = -2)
+    (h0 : Matrix.toBilin' tdpBlockGram x (tdpSwapSign x) = 0) :
+    Matrix.toBilin' tdpBlockGram (x + tdpSwapSign x) (x + tdpSwapSign x) = -4 := by
+  have hexp : Matrix.toBilin' tdpBlockGram (x + tdpSwapSign x) (x + tdpSwapSign x)
+      = Matrix.toBilin' tdpBlockGram x x
+        + 2 * Matrix.toBilin' tdpBlockGram x (tdpSwapSign x)
+        + Matrix.toBilin' tdpBlockGram (tdpSwapSign x) (tdpSwapSign x) := by
+    rw [toBilin'_add_left, toBilin'_add_right, toBilin'_add_right,
+      toBilin'_symm tdpBlockGram tdpBlockGram_isSymm (tdpSwapSign x) x]
+    ring
+  have hiso : Matrix.toBilin' tdpBlockGram (tdpSwapSign x) (tdpSwapSign x)
+      = Matrix.toBilin' tdpBlockGram x x := tdpSwapSign_pairing x x
+  rw [hexp, hiso, h2, h0]
+  ring
+
+
 end LeanCategories.Lattices.Valued

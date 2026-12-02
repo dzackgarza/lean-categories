@@ -6,7 +6,7 @@ module
 
 public import LeanCategories.Lattices.Valued.E10RootData
 
-public import Mathlib
+public import Mathlib.Tactic
 
 /-!
 # The sign lemma for the Cartan form of `E₁₀`

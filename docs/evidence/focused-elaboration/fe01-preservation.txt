@@ -1,0 +1,6 @@
+FE-01 private-boundary repair
+- tdpE8First/tdpE8Second byte-moved into FoldingEnriquesLattice.
+- tdp_pairing_involution_self and tdp_fold_square_of_orthogonal byte-moved into the same owner as all six private toBilin' helpers.
+- FoldingEnriques still publicly imports FoldingEnriquesLattice, preserving the public declarations without making private helper declarations public.
+- No fixed-lattice source, basis order, Gram value, or fixed regression changed.
+- VinbergE10Roots changes only bare import Mathlib -> Mathlib.Tactic; Folding additionally imports the actually used Mathlib.LinearAlgebra.FixedSubmodule.

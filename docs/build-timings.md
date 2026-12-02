@@ -191,7 +191,19 @@ dependency preparation. See the [review report](evidence/focused-elaboration/ind
 [dependency log](evidence/focused-elaboration/weyl-dependency-preparation.log.gz), and
 [post-fix elaboration log](evidence/focused-elaboration/weyl-post-review-success.log.gz). The
 existing focused evidence remains valid because this integration-only correction is outside its
-50-module closure. A fresh re-review of `ee7ddf45fbfa40a4148539e1a4189f647162ab56` then returned
-`aligned`, finding no unresolved engineering violation across the complete three-commit
-contribution. It made no claim of #244 mathematical completion or a green full-integration gate;
-see the [aligned review](evidence/focused-elaboration/independent-review-ee7ddf45.md).
+50-module closure.
+
+The subsequent `ee7ddf45` alignment record is **withdrawn**. Published CI `46844694621` exposed six
+private helper declarations whose three consumers remained in `FoldingEnriques`, producing unknown
+identifiers in `tdp_pairing_involution_self` and `tdp_fold_square_of_orthogonal`. The [historical
+review](evidence/focused-elaboration/independent-review-ee7ddf45.md) is therefore not current
+acceptance evidence.
+
+The repair moves only the two coordinate projections and both public theorems into the private-helper
+owner, preserving every declaration exactly once and keeping all six helpers private. The folded-wall
+statements and fixed regression did not change. Post-repair `FoldingEnriques` elaborates in 3.48 s;
+base, walls, central pairing, Gram, and 16 standard-axiom reports also pass in 1.96, 22.08, 4.38,
+6.07 and 1.76 seconds respectively. See [the repair preservation report](evidence/focused-elaboration/fe01-preservation.txt)
+and the new FE-01 logs in [the evidence manifest](evidence/focused-elaboration/manifest.json). These
+are focused results, not a replacement alignment or #244 acceptance; independent re-review and a new
+final CI result are still required.

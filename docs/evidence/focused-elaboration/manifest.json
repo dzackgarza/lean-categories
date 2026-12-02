@@ -19,6 +19,34 @@
     "sha256_uncompressed": "e02c0c094adeeea3a2b425858ae3969eb7a465e8eefc5352d54d81edb6064332",
     "source_log": "dependency-worktrees.log"
   },
+  "fe01-aegs-base-success.log.gz": {
+    "bytes_decompressed": 218013,
+    "sha256_uncompressed": "8f1dd747000919c69e9e51a49cc5539bf431c17ddd0856e6e88ec9adcec5b06a"
+  },
+  "fe01-aegs-walls-success.log.gz": {
+    "bytes_decompressed": 245786,
+    "sha256_uncompressed": "342a29cc5ccba602228f025a4b414ec8209b666a66af71b26b3c33ed74afc99e"
+  },
+  "fe01-central-pairing-success.log.gz": {
+    "bytes_decompressed": 245921,
+    "sha256_uncompressed": "ff3ee50254975f414c88978756735e721577917d30f01ee7a8d054a5a1795639"
+  },
+  "fe01-enriques-success.log.gz": {
+    "bytes_decompressed": 467565,
+    "sha256_uncompressed": "097b4d49b9347af08fdf4a2bce1f01e23ab56885fb9b6137ba6c4c3a8592af8f"
+  },
+  "fe01-gram-regression-success.log.gz": {
+    "bytes_decompressed": 245886,
+    "sha256_uncompressed": "dab9c44ae1e83a17c44e17a5d0d4c725d5af79b95f5c6dcfadb955b48b2833e2"
+  },
+  "fe01-preservation.txt": {
+    "bytes_decompressed": 614,
+    "sha256_uncompressed": "050d76c585975da1a40199f6fc47c35e9ea13b402d2ada7701ea24ba0cc36834"
+  },
+  "fe01-walls-standard-axioms.log.gz": {
+    "bytes_decompressed": 248926,
+    "sha256_uncompressed": "c2e8adabe94abf997984b9cca1b4fc1b641e0d13126b11e2cece4b056677e06d"
+  },
   "final-axioms-prerequisite-red.log.gz": {
     "bytes": 260847,
     "sha256_uncompressed": "a1b268b19a836736bb01ad455e32d79bf0cef9bc55ae36b2781f3a805446fc7a",
