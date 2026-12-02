@@ -65,7 +65,7 @@ or kernel-private mathematical definitions are acceptable.
   research image with the shared cache; after a one-line edit of a module that the test module
   imports, the same command rebuilds that module before it elaborates the test module.
   Consumer: every later task.
-- [ ] T002 Make `just loop` and `just test` write a durable log of each run to `build-logs/<commit>-<start time>.log`
+- [X] T002 Make `just loop` and `just test` write a durable log of each run to `build-logs/<commit>-<start time>.log`
   in the repository tree, through `scripts/build-timing.sh`. Constitution E6, LC-21. Acceptance:
   after a run, the log holds every elaborated module and its messages. Consumer: every later task.
 - [ ] T003 Extend the timing record of `scripts/build-timing.sh` with the environment (toolchain,

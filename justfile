@@ -29,7 +29,7 @@ loop +MODULES:
     export PATH="$ELAN_HOME/bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
-    flock .tmp/lean.lock bash -c '
+    flock .tmp/lean.lock scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         for source_path in "$@"; do
             case "$source_path" in
@@ -40,7 +40,7 @@ loop +MODULES:
             module="${source_path%.lean}"
             module="${module//\//.}"
             echo "loop: $module dependencies"
-            lake build "+$module:deps"
+            lake build --no-ansi "+$module:deps"
             echo "loop: $source_path elaboration"
             lake env lean "$source_path"
         done
@@ -96,7 +96,7 @@ foundational-frontier:
 
 [private]
 _lean-axiom-audit:
-    @lake exe lean-categories-axiom-audit
+    @scripts/build-timing.sh --log lake exe lean-categories-axiom-audit
 
 [private]
 _lean-vacuity-audit:
@@ -104,13 +104,13 @@ _lean-vacuity-audit:
 
 [private]
 _lean-mathlib-lint-audit:
-    @lake build LeanCategories.Tools.MathlibLintAudit
+    @scripts/build-timing.sh LeanCategories.Tools.MathlibLintAudit
 
 [private]
 _lean-unused-variables:
     #!/usr/bin/env bash
     set -euo pipefail
-    matches="$(lake build 2>&1 | grep -B2 'linter.unusedVariables' || true)"
+    matches="$(scripts/build-timing.sh 2>&1 | grep -B2 'linter.unusedVariables' || true)"
     if [ -n "$matches" ]; then
         echo "$matches"
         echo 'ERROR: unused-variable/parameter warnings present (Lean core linter.unusedVariables).' >&2
