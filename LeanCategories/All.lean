@@ -1,7 +1,3 @@
-/-
-Copyright (c) 2026 Dzack Garza. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
 
 public import LeanCategories
@@ -516,6 +512,7 @@ public import LeanCategories.Lattices.Valued.FoldingChamberTraceAtDefinition37
 public import LeanCategories.Lattices.Valued.FoldingChamberTraceAtDefinition37Tests
 public import LeanCategories.Lattices.Valued.FoldingTdpE8DiagramAtDefinition37
 public import LeanCategories.Lattices.Valued.FoldingAEGSCuspQuotient
+public import LeanCategories.Lattices.Valued.FoldingAEGSCuspQuotientFixedTests
 public import LeanCategories.Lattices.Valued.FoldingAEGSExample
 public import LeanCategories.Lattices.Valued.FoldingTheoremTests
 public import LeanCategories.Lattices.Valued.FoldingTdpE8DiagramAtDefinition37Tests
@@ -543,10 +540,6 @@ public import LeanCategories.Lattices.Valued.FoldingInvariantChamberOfTwoSmulSig
 public import LeanCategories.Lattices.Valued.FoldingInvariantChamberOfTwoSmulSignsTests
 public import LeanCategories.Lattices.Valued.FoldingEnriques
 public import LeanCategories.Lattices.Valued.CobleCuspLattice
--- lean-categories#22: the quasi-coherent O_X-algebra layer, the symmetric monoidal
--- structure on `Scheme.Modules` it is an algebra for, and relative Spec with its
--- anti-equivalence onto affine schemes over the base. Ported from Tau Ceti; each
--- module's docstring carries its provenance.
 public import LeanCategories.Algebra.Category.ModuleCat.Monoidal.ChangeOfRings
 public import LeanCategories.Algebra.Category.ModuleCat.Monoidal.Free
 public import LeanCategories.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
@@ -643,8 +636,6 @@ public import LeanCategories.CategoryTheory.Sites.Limits
 public import LeanCategories.CategoryTheory.Sites.Whiskering
 public import LeanCategories.LinearAlgebra.DirectSum.Finsupp
 
--- The ported tree of relative `Proj` (lean-categories#22); see
--- `LeanCategories/AlgebraicGeometry/RelativeProj/Basic.lean` for provenance.
 public import LeanCategories.Algebra.Category.ModuleCat.Monoidal.GradedRing
 public import LeanCategories.Algebra.DirectSum.Internal
 public import LeanCategories.Algebra.Module.LocalizedModule.DirectSum
