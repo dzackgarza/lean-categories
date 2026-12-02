@@ -68,7 +68,7 @@ or kernel-private mathematical definitions are acceptable.
 - [X] T002 Make `just loop` and `just test` write a durable log of each run to `build-logs/<commit>-<start time>.log`
   in the repository tree, through `scripts/build-timing.sh`. Constitution E6, LC-21. Acceptance:
   after a run, the log holds every elaborated module and its messages. Consumer: every later task.
-- [ ] T003 Extend the timing record of `scripts/build-timing.sh` with the environment (toolchain,
+- [X] T003 Extend the timing record of `scripts/build-timing.sh` with the environment (toolchain,
   Mathlib revision from `lake-manifest.json`, host) and the input (module list), record `just loop`
   runs as well, and track `build-timings/` in Git by removing `/build-timings/` from `.gitignore`;
   update `docs/build-timings.md`. Constitution E7. Acceptance: one committed record per run with
