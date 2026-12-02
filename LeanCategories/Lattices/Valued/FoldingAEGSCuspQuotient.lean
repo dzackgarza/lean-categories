@@ -1272,6 +1272,7 @@ theorem aegsFixedGeneratorCoordinates_half_combination (a : AegsFixedIndex → �
       MulOpposite.op (a i) • aegsFixedGeneratorSimpleMatrixᵀ i
     rw [aegsFixedGenerator_simpleCoordinates, Matrix.mulVec_single_one,
       IsCentralScalar.op_smul_eq_smul]
+    exact congrArg (a i • ·) (congrFun (Matrix.col_def _) i)
   rw [← aegsE10RootMatrix_mulVec_rootCoord
     (aegsFixedHalfLinearMap (∑ i, a i • aegsFixedGeneratorCoordinates i)), hcoord]
 
@@ -1324,10 +1325,19 @@ noncomputable def tdpBarClassLinearMap :
   toFun := tdpBarClass
   map_add' x y := (tdpBarClass_add x y).symm
   map_smul' a x := by
+    have hsrc : tdpCuspElem (a • x) = a • tdpCuspElem x := by
+      funext c
+      rcases c with (u | v) | j <;> rfl
+    have hsub : (⟨tdpCuspElem (a • x), tdpCuspElem_mem_perp (a • x)⟩ :
+        ↥tdpCuspReductionData.perp) =
+        a • (⟨tdpCuspElem x, tdpCuspElem_mem_perp x⟩ : ↥tdpCuspReductionData.perp) := by
+      apply Subtype.ext
+      exact hsrc
     change tdpBarClass (a • x) = a • tdpBarClass x
     change Submodule.Quotient.mk (p := tdpCuspReductionData.kernel)
       ⟨tdpCuspElem (a • x), tdpCuspElem_mem_perp (a • x)⟩ =
         a • Submodule.Quotient.mk ⟨tdpCuspElem x, tdpCuspElem_mem_perp x⟩
+    rw [hsub]
     exact Submodule.Quotient.mk_smul (R := ℤ) (M := ↥tdpCuspReductionData.perp)
       (S := ℤ) tdpCuspReductionData.kernel a ⟨tdpCuspElem x, tdpCuspElem_mem_perp x⟩
 
@@ -1371,8 +1381,8 @@ theorem aegsFixedGenerator_span : Submodule.span ℤ (Set.range aegsFixedGenerat
 theorem aegsFixedGenerator_injective :
     Function.Injective (Fintype.linearCombination ℤ aegsFixedGenerator) := by
   intro a b hab
-  have hval : tdpBarClass (∑ i, a i • aegsFixedGeneratorCoordinates i) =
-      tdpBarClass (∑ i, b i • aegsFixedGeneratorCoordinates i) := by
+  have hval : tdpBarClassLinearMap (∑ i, a i • aegsFixedGeneratorCoordinates i) =
+      tdpBarClassLinearMap (∑ i, b i • aegsFixedGeneratorCoordinates i) := by
     have h := congrArg Subtype.val hab
     change (∑ i, a i • (aegsFixedGenerator i).1) =
       (∑ i, b i • (aegsFixedGenerator i).1) at h
@@ -1389,8 +1399,12 @@ theorem aegsFixedGenerator_injective :
         rw [map_sum]
         exact Finset.sum_congr rfl fun i _ => by
           rw [map_smul, tdpBarClassLinearMap_apply]
+  have hclass : tdpBarClass (∑ i, a i • aegsFixedGeneratorCoordinates i) =
+      tdpBarClass (∑ i, b i • aegsFixedGeneratorCoordinates i) :=
+    (tdpBarClassLinearMap_apply _).symm.trans
+      (hval.trans (tdpBarClassLinearMap_apply _))
   have hraw : (∑ i, a i • aegsFixedGeneratorCoordinates i) =
-      (∑ i, b i • aegsFixedGeneratorCoordinates i) := tdpCuspClass_injective hval
+      (∑ i, b i • aegsFixedGeneratorCoordinates i) := tdpCuspClass_injective hclass
   have hc := congrArg aegsFixedCoordinateRawLinearMap hraw
   simpa only [aegsFixedGeneratorCoordinates_coordinateRaw_combination] using hc
 
@@ -1414,7 +1428,10 @@ theorem aegsFixedGeneratorCoordinates_pairing (i j : AegsFixedIndex) :
       aegsCentralRoot, aegsLeftRoot, aegsRightRoot, aegsFoldedCoordinates,
       aegsLeftHalf, aegsOppositeRoot, aegsRelationCoordinates, e10Root, e10RootE,
       e10RootF, e10RootW, aegsTenOfNine, tdpBarGram, tdpE8Gram, hyperbolicPlaneGramMatrix,
-      e8GramMatrix_eq, Matrix.toBilin'_apply, Fin.sum_univ_succ, Fintype.sum_sum_type]
+      e8GramMatrix_eq, Matrix.toBilin'_apply, Fin.sum_univ_succ, Fintype.sum_sum_type,
+      Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂, Matrix.fromBlocks_apply₂₁,
+      Matrix.fromBlocks_apply₂₂, Matrix.zero_apply, Matrix.of_apply, Matrix.cons_val',
+      Matrix.cons_val_zero, mul_zero, zero_mul]
 
 theorem aegsFixedGenerator_pairing (i j : AegsFixedIndex) :
     tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i) (aegsFixedGenerator j) =
@@ -1438,12 +1455,15 @@ theorem aegsFixedGenerator_combination_pairing (a b : AegsFixedIndex → ℤ) :
         ∑ i, a i * tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i) y := by
     intro y
     rw [Fintype.linearCombination_apply]
-    change (tdpBarFixedLattice.obj.obj.bilinMap (∑ i, a i • aegsFixedGenerator i)) y = _
-    rw [map_sum, LinearMap.sum_apply]
+    change (tdpBarFixedLattice.obj.obj.bilinMap
+      ((∑ i, a i • aegsFixedGenerator i) : TdpBarFixed)) y = _
+    rw [map_sum tdpBarFixedLattice.obj.obj.bilinMap
+      (fun i : AegsFixedIndex => a i • aegsFixedGenerator i) Finset.univ, LinearMap.sum_apply]
     exact Finset.sum_congr rfl fun i _ => by
       change (tdpBarFixedLattice.obj.obj.bilinMap (a i • aegsFixedGenerator i)) y =
         a i * tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i) y
-      rw [map_smul, LinearMap.smul_apply, smul_eq_mul]
+      rw [map_smul tdpBarFixedLattice.obj.obj.bilinMap (a i) (aegsFixedGenerator i),
+        LinearMap.smul_apply, smul_eq_mul]
   have h2 : ∀ i : AegsFixedIndex, tdpBarFixedLattice.obj.obj.pairing (aegsFixedGenerator i)
       (show TdpBarFixed from Fintype.linearCombination ℤ aegsFixedGenerator b) =
         ∑ j, b j * tdpBarFixedLattice.obj.obj.pairing
@@ -1451,12 +1471,14 @@ theorem aegsFixedGenerator_combination_pairing (a b : AegsFixedIndex → ℤ) :
     intro i
     rw [Fintype.linearCombination_apply]
     change (tdpBarFixedLattice.obj.obj.bilinMap (aegsFixedGenerator i))
-      (∑ j, b j • aegsFixedGenerator j) = _
-    rw [map_sum]
+      ((∑ j, b j • aegsFixedGenerator j) : TdpBarFixed) = _
+    rw [map_sum tdpBarFixedLattice.obj.obj.bilinMap (aegsFixedGenerator i)
+      (fun j : AegsFixedIndex => b j • aegsFixedGenerator j) Finset.univ]
     exact Finset.sum_congr rfl fun j _ => by
       change (tdpBarFixedLattice.obj.obj.bilinMap (aegsFixedGenerator i))
         (b j • aegsFixedGenerator j) = _
-      rw [map_smul, smul_eq_mul]
+      rw [map_smul (tdpBarFixedLattice.obj.obj.bilinMap (aegsFixedGenerator i))
+        (b j) (aegsFixedGenerator j), smul_eq_mul]
   rw [h1]
   simp_rw [h2, aegsFixedGenerator_pairing]
   rw [Matrix.toBilin'_apply]
