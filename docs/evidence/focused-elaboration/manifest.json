@@ -64,6 +64,10 @@
     "sha256_uncompressed": "ca79dad5562f83e3c1244167c69ce1d782eb0bf11fde9933796ffb6e0e15e460",
     "source_log": "import-graph-before.json"
   },
+  "independent-review-c901ef2c.md": {
+    "bytes_decompressed": 7060,
+    "sha256_uncompressed": "169c23acc64c40bce448f5d6f70b764aa18fc40911816373294055b847e2e101"
+  },
   "prepare-mathlib-tactic.log.gz": {
     "bytes": 7355,
     "sha256_uncompressed": "87883add8511c4f2719d5cb23a7267ded48c9f653f948c1e03efa3e095ab8f9f",
@@ -93,5 +97,13 @@
     "bytes": 248923,
     "sha256_uncompressed": "ffcf1cb86b2ad3e6b35eadab5a3798e7925ff3e89179bae955abbfb6c0ec8571",
     "source_log": "focused-walls-axioms-2.log"
+  },
+  "weyl-dependency-preparation.log.gz": {
+    "bytes_decompressed": 170044,
+    "sha256_uncompressed": "d960340b8fed69fb2ad41f1b48f9c415c6cbe73fbab47b31464cc7bfa8a6f296"
+  },
+  "weyl-post-review-success.log.gz": {
+    "bytes_decompressed": 269078,
+    "sha256_uncompressed": "0369674ca34dec31e8913cf6bce8d16852ccb4ea906cc0dc93df354d24aedad1"
   }
 }

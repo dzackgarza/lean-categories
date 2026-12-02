@@ -180,3 +180,15 @@ timeouts at lines 385, 369 and 418. These are the original errors at lines 1376,
 The unchanged fixed regression and final axiom report remain blocked on those exact errors. Their
 later repair still needs source review, actual elaboration, its named standard-axiom reports, and
 full integration.
+
+### Independent integration review
+
+The first independent reviewer returned `tasks_appended`, not acceptance, after finding a duplicate
+`/--` opener in the moved-instance boundary of `WeylChambers.lean`. The narrow AEGS closure could not
+expose that integration parser error. Removing only the duplicate opener restored the original
+comment, and the corrected file elaborated successfully in 14.29 s after 48.27 s of specific
+dependency preparation. See the [review report](evidence/focused-elaboration/independent-review-c901ef2c.md),
+[dependency log](evidence/focused-elaboration/weyl-dependency-preparation.log.gz), and
+[post-fix elaboration log](evidence/focused-elaboration/weyl-post-review-success.log.gz). The
+existing focused evidence remains valid because this integration-only correction is outside its
+50-module closure.

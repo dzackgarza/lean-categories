@@ -761,7 +761,6 @@ variable {I : Type} [Fintype I] [DecidableEq I]
 variable (b : Module.Basis I ℤ L.obj.obj.carrier)
 
 /-- The finite ℤ-basis of the carrier of `L`, as data: the chosen basis of the free
-/-- The finite ℤ-basis of the carrier of `L`, as data: the chosen basis of the free
 ℤ-module `L.obj.obj.carrier`, reindexed over `Fin n`, `n` the rank. The existence statement
 this def replaces — a basis `b` with `Submodule.span ℤ (Set.range b) = ⊤` — holds of every
 basis and stated nothing, so the basis itself is the datum (the property is `span_eq` of any
