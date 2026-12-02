@@ -56,7 +56,7 @@ or kernel-private mathematical definitions are acceptable.
 
 ## Phase 1: Setup (fast feedback, logs and timing)
 
-- [ ] T001 Add the private tier-1 recipe `loop` to `justfile`: `just loop <module> [modules]`
+- [X] T001 Add the private tier-1 recipe `loop` to `justfile`: `just loop <module> [modules]`
   builds the imports of each module (`lake build +<Module>:deps`), then elaborates the module
   source afresh with `lake env lean`, under `flock .tmp/lean.lock`, in order, and stops at the
   first error; no module is elaborated against an import that is older than its source (kernel

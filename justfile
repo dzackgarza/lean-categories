@@ -21,6 +21,31 @@ build:
 cache:
     @scripts/cache-get.sh
 
+[private]
+loop +MODULES:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
+    export PATH="$ELAN_HOME/bin:$PATH"
+    export TMPDIR="${TMPDIR:-$PWD/.tmp}"
+    mkdir -p .tmp "$TMPDIR"
+    flock .tmp/lean.lock bash -c '
+        set -euo pipefail
+        for source_path in "$@"; do
+            case "$source_path" in
+                /*|*..*) echo "loop: expected a repository-relative Lean source path" >&2; exit 2 ;;
+                *.lean) ;;
+                *) echo "loop: expected one or more .lean source paths" >&2; exit 2 ;;
+            esac
+            module="${source_path%.lean}"
+            module="${module//\//.}"
+            echo "loop: $module dependencies"
+            lake build "+$module:deps"
+            echo "loop: $source_path elaboration"
+            lake env lean "$source_path"
+        done
+    ' _ {{MODULES}}
+
 [doc("Elaborate one Lean source path and only its import closure.")]
 [private]
 test-file FILE:
