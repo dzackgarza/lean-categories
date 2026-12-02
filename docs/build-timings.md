@@ -108,7 +108,7 @@ grep -h '^Built\tLeanCategories' build-timings/*.tsv | sort -t $'\t' -k3,3gr | h
   full build, which is what a fresh worktree and CI both do.
 * **A bare `lake build`.** Lake has no post-build hook and this repository cannot intercept
   its own `lake` binary, so builds are recorded only through the repository's entry points,
-  `just build`, `just test` and `just test-file`; all run `scripts/build-timing.sh`. CI invokes
+  `just build`, `just loop`, `just test` and `just test-file`; all run `scripts/build-timing.sh`. CI invokes
   only `just test-ci` for the acceptance build.
 * **The other gate steps of `just test`.** The mathlib-lint, unused-variable and axiom-audit
   steps build little of their own beyond what the two recorded builds elaborated.
