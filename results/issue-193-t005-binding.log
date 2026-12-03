@@ -1,0 +1,71 @@
+LeanCategories/Catalogue/Registry/OperationBindingTests.lean:20:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `@[expose] public section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+LeanCategories/Catalogue/Registry/OperationBindingTests.lean:72:0: warning: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                        ↓
+  ⏎    validateOperation candidate child⏎⏎  let magmaMul ← onlyBinding Algebra.Catalogue.Magmas.Magmas "·" ⟨"op.magmas.mul"⟩⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+LeanCategories/Catalogue/Registry/OperationBindingTests.lean:81:0: warning: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                                                  ↓
+  ⏎  discard <| onlyBinding Algebra.Catalogue.Magmas.AdditiveGroups "-" ⟨"op.additive_groups.neg"⟩⏎⏎  let ringMul ← onlyBinding Algebra.Catalogue.Rings.Rings "·" ⟨"op.rings.mul"⟩⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+LeanCategories/Catalogue/Registry/OperationBindingTests.lean:115:0: warning: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                                          ↓
+  ⏎    Algebra.Catalogue.Magmas.AdditiveMonoids #[.functor FunctorId.additiveGroupsMonoid]⏎⏎  let ringAdd ← onlyBinding Algebra.Catalogue.Rings.Rings "+" ⟨"op.rings.add"⟩⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+LeanCategories/Catalogue/Registry/OperationBindingTests.lean:126:0: warning: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                 ↓
+  ⏎      .functor FunctorId.additiveGroupsMonoid]⏎⏎  let semiringAdd ← onlyBinding Algebra.Semirings.SemiringsExpr "+" ⟨"op.semirings.add"⟩⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+LeanCategories/Catalogue/Registry/OperationBindingTests.lean:138:0: warning: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                                                 ↓
+  ⏎    #[.functor ⟨"fun.additive_monoids.semigroup"⟩, .functor ⟨"fun.additive_semigroups.magma"⟩]⏎⏎  let additiveChain : Array EdgeRef := #[.functor ⟨"fun.additive_monoids.semigroup"⟩,⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+LeanCategories/Catalogue/Registry/OperationBindingTests.lean:147:0: warning: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                               ↓
+  ⏎    throwError "the additive-semigroup structural chain does not reach sets"⏎⏎  let some additiveCarrierCell := state.cells.find? (·.id == ⟨"cell.additive_monoids.carrier"⟩)⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+LeanCategories/Catalogue/Registry/OperationBindingTests.lean:161:0: warning: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                           ↓
+  ⏎    throwError "the additive semiring carrier cell has the wrong routes"⏎⏎  let some additiveToGroup := state.functor? FunctorId.additiveGroupsToGroups⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+LeanCategories/Catalogue/Registry/OperationBindingTests.lean:172:0: warning: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                                               ↓
+  ⏎      throwError "a structural route still supplies multiplicative names to additive groups"⏎⏎  let some additiveMonoidCell := state.cells.find? (·.id == ⟨"cell.rings.additive_monoid.routes"⟩)⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+LeanCategories/Catalogue/Registry/OperationBindingTests.lean:182:0: warning: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                                   ↓
+  ⏎    throwError "the cell does not compare the additive-commutative-monoid route"⏎⏎  let twoMagmas : CategoryExpr := .atom CategoryId.magmasWithTwoOperations⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+LeanCategories/Catalogue/Registry/OperationBindingTests.lean:193:0: warning: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                               ↓
+  ⏎      throwError "a two-operation host projection is not a structural route"⏎⏎  let scalarAction ← onlyBinding Modules.Modules "•" ⟨"op.modules.scalar_action"⟩⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+LeanCategories/Catalogue/Registry/OperationBindingTests.lean:74:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
