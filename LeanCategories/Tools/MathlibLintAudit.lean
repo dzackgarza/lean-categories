@@ -2,6 +2,7 @@ module
 
 public meta import LeanCategories.All
 meta import all LeanCategories.All
+meta import all LeanCategories.ForMathlib.Coxeter.StrongExchange
 public meta import Batteries.Tactic.Lint
 
 @[expose] public meta section
