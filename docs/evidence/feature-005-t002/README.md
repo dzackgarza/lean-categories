@@ -16,7 +16,7 @@ and leave T002 open for independent review.
 | --- | --- |
 | Starting revision | `d736c9ee9de03cf1694d3370a905d6dcb6112c82` (`#245: evidence for the fail-closed aggregate checks`) |
 | Verified remote tip | `git ls-remote omm main` → `d736c9ee9de03cf1694d3370a905d6dcb6112c82` |
-| Worktree | `.scratch/wt005-t002`, branch `wt005-t002`, created from the starting revision |
+| Worktree | `.scratch/wt005-t002`, branch `wt005-t002`, created from the starting revision; both removed after verified delivery, this package and the production commits being the whole record |
 | Toolchain / Mathlib | `leanprover/lean4:v4.37.0-rc1` / `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd` |
 | Spec Kit run | `speckit-flow start feature-005-t002-issue-30` → owner-sdd run `efda6b9d`; `intake` → route `analyze`; `feature-analysis/analysis-loop/0/analyze` → `consistent`; `delivery-loop/0/execute` → `executed`; `delivery-loop/0/converge` → `converged`; `delivery-loop/0/audit-if-converged/audit-contribution` → **blocked (dependency)**: no native subagent mechanism is available to this session, and the stage forbids self-approval |
 | Published | contribution `3982c9e4e2fe0e02c6e557f636b2d06eb2239359`, evidence-only follow-up `e9ad7ea29a39cc07ee8d6984a8bb2efbaa29213e` (remote `main`) |
