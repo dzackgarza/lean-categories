@@ -1,0 +1,7 @@
+run: feature-001-t005-issue-193
+phase: focused green after computed derivation owner and test import
+revision: b1b604bcfc69123f99f4a3d57df28d513f6cbf82
+command: just loop LeanCategories/Catalogue/Registry/OperationBindingTests.lean
+started: 2026-12-03T19:15:32Z
+terminal_status: 0
+finished: 2026-12-03T19:15:35Z

@@ -100,13 +100,6 @@ theorem module_scalarAction_restriction (R : RingCat.{u}) (M : ModuleCat.{u} R) 
     Modules.Operations.scalarAction R M = totalScalarAction
       ((Modules.CatalogueRegistration.modulesFibreInclusionDeclaration R).obj M) := rfl
 
-/-- The two actual additive-monoid routes of a ring are the same functor -/
-def ringAdditiveMonoidComparison :
-    (Ports.ringsAdditive.toFunctor ⋙ AdditiveOperations.additiveGroupsMonoid) ≅
-      (CommMonoids.ringsAdditiveCommutative.toFunctor ⋙
-        CommMonoids.additiveCommutativeMonoidsAdditiveMonoid.toFunctor) :=
-  NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
-
 end CasCatalogue.Algebra.ArithmeticRefinements
 
 namespace CasCatalogue
@@ -217,13 +210,5 @@ normalized_registry .operation
         identification :=
           `CasCatalogue.Algebra.ArithmeticRefinements.module_scalarAction_restriction } }
 
-normalized_registry .cell
-  { id := ⟨"cell.rings.additive_monoid.routes"⟩
-    source := Algebra.Catalogue.Rings.Rings, target := Algebra.Catalogue.Magmas.AdditiveMonoids
-    left := #[.functor FunctorId.ringsAdditive, .functor FunctorId.additiveGroupsMonoid]
-    right := #[.functor FunctorId.ringsAdditiveCommutative,
-      .functor FunctorId.additiveCommutativeMonoidsAdditiveMonoid]
-    declaration := `CasCatalogue.Algebra.ArithmeticRefinements.ringAdditiveMonoidComparison
-    invertible := true }
 
 end CasCatalogue

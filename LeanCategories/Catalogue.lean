@@ -117,6 +117,7 @@ public import LeanCategories.Catalogue.Semantics.Modules.Rank
 public import LeanCategories.Catalogue.Semantics.Modules.TorsionFree
 public import LeanCategories.Catalogue.Semantics.QuadFibrationRegistration
 public import LeanCategories.Catalogue.Syntax
+public import LeanCategories.Catalogue.Registry.OperationBindingTests
 
 /-!
 # The CAS catalogue: the semantic registry of `lean-cas-dsl`

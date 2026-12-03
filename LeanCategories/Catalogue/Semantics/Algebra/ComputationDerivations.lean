@@ -100,6 +100,14 @@ def semiringCarrierComparison :
     semiringsMonoid.{u}.toFunctor ⋙ forget MonCat ≅
       Semirings.semiringsForget.toFunctor := Iso.refl _
 
+/-- The direct additive-monoid route of a ring agrees with the route through its semiring. -/
+def ringAdditiveMonoidComparison :
+    (Ports.ringsAdditive.toFunctor ⋙ AdditiveOperations.additiveGroupsMonoid) ≅
+      (ringsSemiring.toFunctor ⋙
+        (SemiringPorts.semiringsAdditiveCommutativeMonoid.toFunctor ⋙
+          CommMonoids.additiveCommutativeMonoidsAdditiveMonoid.toFunctor)) :=
+  NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
+
 /-- A monoid multiplication family applied to the object map of the ring port.
 The intermediate carrier depends on the supplied functor; it is not erased. -/
 def ringMulMonoidPlan
@@ -163,6 +171,16 @@ normalized_registry .cell
       .classifierForget ClassifierId.setsBinaryOperation]
     right := #[.functor FunctorId.semiringsForget]
     declaration := `CasCatalogue.Algebra.ComputationDerivations.semiringCarrierComparison
+    invertible := true }
+
+normalized_registry .cell
+  { id := ⟨"cell.rings.additive_monoid.routes"⟩
+    source := Algebra.Catalogue.Rings.Rings, target := Algebra.Catalogue.Magmas.AdditiveMonoids
+    left := #[.functor FunctorId.ringsAdditive, .functor FunctorId.additiveGroupsMonoid]
+    right := #[.functor FunctorId.ringsSemiring,
+      .functor FunctorId.semiringsAdditiveCommutativeMonoid,
+      .functor FunctorId.additiveCommutativeMonoidsAdditiveMonoid]
+    declaration := `CasCatalogue.Algebra.ComputationDerivations.ringAdditiveMonoidComparison
     invertible := true }
 
 normalized_computation_derivation
