@@ -5,10 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LeanCategories.Catalogue.Semantics.Algebra.MonoidOperationAgreement
-public import LeanCategories.Catalogue.Semantics.Algebra.Semirings
+public import LeanCategories.Catalogue.Semantics.Algebra.ArithmeticRefinements
 public meta import LeanCategories.Catalogue.Registry.Computation
 public meta import LeanCategories.Catalogue.Semantics.Algebra.CatalogueRegistration
 public meta import LeanCategories.Catalogue.Semantics.Algebra.Semirings
+public meta import LeanCategories.Catalogue.Semantics.Algebra.SemiringPorts
 
 @[expose] public section
 
@@ -39,7 +40,6 @@ namespace CasCatalogue
 namespace FunctorId
 
 def ringsSemiring : FunctorId := ⟨"fun.rings.semiring"⟩
-def semiringsMonoid : FunctorId := ⟨"fun.semirings.monoid"⟩
 
 end FunctorId
 
@@ -52,12 +52,13 @@ def ringsSemiring : LeanCategories.Algebra.Rings.{u} ⟶ Semirings.Semirings.{u}
   (forget₂ RingCat SemiRingCat).toCatHom
 
 /-- The second factor already used by `Ports.ringsMultiplicative`. -/
-def semiringsMonoid : Semirings.Semirings.{u} ⟶ LeanCategories.Algebra.Monoids.{u} :=
-  (forget₂ SemiRingCat MonCat).toCatHom
-
 def RingsSemiringExpr :
     FunctorExpr Catalogue.Rings.Rings Semirings.SemiringsExpr :=
   .atomic FunctorId.ringsSemiring
+
+/-- The semiring-to-monoid projection registered in `SemiringPorts`. -/
+def semiringsMonoid : Semirings.Semirings.{u} ⟶ LeanCategories.Algebra.Monoids.{u} :=
+  SemiringPorts.semiringsMonoid
 
 def SemiringsMonoidExpr :
     FunctorExpr Semirings.SemiringsExpr Catalogue.Magmas.Monoids :=
@@ -142,15 +143,6 @@ normalized_registry .functor
     declaration := `CasCatalogue.Algebra.ComputationDerivations.ringsSemiring
     realization := `CasCatalogue.Algebra.ComputationDerivations.ringsSemiringRealization
     expression := RingsSemiringExpr
-    structural := true }
-
-normalized_registry .functor
-  { id := FunctorId.semiringsMonoid
-    source := Algebra.Semirings.SemiringsExpr
-    target := Algebra.Catalogue.Magmas.Monoids
-    declaration := `CasCatalogue.Algebra.ComputationDerivations.semiringsMonoid
-    realization := `CasCatalogue.Algebra.ComputationDerivations.semiringsMonoidRealization
-    expression := SemiringsMonoidExpr
     structural := true }
 
 normalized_registry .cell

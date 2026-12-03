@@ -86,6 +86,14 @@ theorem add_restriction (M : AddMonCat.{u}) :
         Ports.additiveSemigroupsMagma.toFunctor).obj M) :=
   rfl
 
+/-- The complete binary addition of an additive group. -/
+def groupAdd (G : AddGrpCat.{u}) : (G × G : Type u) ⟶ (G : Type u) :=
+  TypeCat.ofHom fun p => p.1 + p.2
+
+/-- The zero of an additive group, as a point with terminal source. -/
+def groupZero (G : AddGrpCat.{u}) : Foundation.Terminals.terminal.{u} ⟶ (G : Type u) :=
+  TypeCat.ofHom fun _ => (0 : G)
+
 /-- Forgetting additive inverses retains the actual additive operation. -/
 def additiveGroupsMonoid :
     LeanCategories.Algebra.AdditiveGroups.{u} ⥤

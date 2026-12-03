@@ -722,12 +722,5 @@ normalized_registry .morphism
     name := "linearKernelToKernel"
     declaration := `CasCatalogue.Modules.Operations.linearKernelToKernel }
 
-normalized_registry .operation
-  { id := ⟨"op.modules.zero"⟩, category := CategoryId.modulesR, name := "0", arity := 0
-    declaration := `CasCatalogue.Modules.Operations.zero }
-
-normalized_registry .operation
-  { id := ⟨"op.modules.scalar_action"⟩, category := CategoryId.modulesR, name := "•", arity := 2
-    declaration := `CasCatalogue.Modules.Operations.scalarAction }
 
 end CasCatalogue

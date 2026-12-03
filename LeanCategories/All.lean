@@ -348,6 +348,8 @@ public import LeanCategories.Modules.Graded
 public import LeanCategories.Exceptional.Mathlib
 public import LeanCategories.Catalogue
 public import LeanCategories.Catalogue.Semantics.Algebra.MagmaOperations
+public import LeanCategories.Catalogue.Semantics.Algebra.SemiringPorts
+public import LeanCategories.Catalogue.Semantics.Algebra.ArithmeticRefinements
 public import LeanCategories.Catalogue.Registry.LimitShapeNameTests
 public import LeanCategories.Catalogue.Semantics.Foundation.Rankings
 public import LeanCategories.Catalogue.Semantics.Algebra.PrimeResidueFields

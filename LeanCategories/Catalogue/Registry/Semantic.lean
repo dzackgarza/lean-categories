@@ -2723,7 +2723,8 @@ def validateOperation (state : SemanticState) (e : OperationEntry) : MetaM Unit 
   let image ← mkAppM ``Prefunctor.obj
     #[← mkAppM ``CategoryTheory.Functor.toPrefunctor #[route], object]
   let restricted := mkAppN declaration comparisonArgs
-  let general ← mkAppHere base.declaration (comparisonArgs.set! objectIndex image)
+  let general ← mkAppHere base.declaration
+    ((comparisonArgs.extract objectIndex args.size).set! 0 image)
   unless ← withTransparency .all <| isDefEq (← inferType restricted) (← inferType general) do
     throwError "operation {e.id.raw}: the restricted operations have different morphism families"
   let expected ← mkAppM ``Eq #[restricted, general]

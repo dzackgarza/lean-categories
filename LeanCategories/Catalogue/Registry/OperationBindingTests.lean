@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import LeanCategories.Catalogue.Semantics.Algebra.ArithmeticRefinements
+public import LeanCategories.Catalogue.Semantics.Algebra.Units
 public import LeanCategories.Catalogue.Semantics.Algebra.MonoidOperations
 public import LeanCategories.Catalogue.Semantics.Algebra.AdditiveOperations
 public import LeanCategories.Catalogue.Semantics.Algebra.ComputationDerivations
@@ -65,6 +67,8 @@ run_meta do
       throwError "{child.id.raw} has the wrong restriction route"
     unless (state.routeEdges? source target steps).isSome do
       throwError "{child.id.raw}'s route is not structural on its actual category graph"
+    let candidate := { state with operations := state.operations.filter (·.id != child.id) }
+    validateOperation candidate child
 
   let magmaMul ← onlyBinding Algebra.Catalogue.Magmas.Magmas "·" ⟨"op.magmas.mul"⟩
   let additiveMagmaAdd ← onlyBinding Algebra.Catalogue.Magmas.AdditiveMagmas "+" ⟨"op.additive_magmas.add"⟩
@@ -79,8 +83,8 @@ run_meta do
   let monoidMul ← onlyBinding Algebra.Catalogue.Magmas.Monoids "·" ⟨"op.monoids.mul"⟩
   let magmaSteps : Array EdgeRef := #[.functor FunctorId.monoidsSemigroup,
     .classifierForget ClassifierId.magmasAssociative]
-  refines ringMul monoidMul.id Algebra.Catalogue.Rings.Rings Algebra.Catalogue.Magmas.Monoids
-    #[.functor FunctorId.ringsMultiplicative]
+  refines ringMul magmaMul.id Algebra.Catalogue.Rings.Rings Algebra.Catalogue.Magmas.Magmas
+    (#[.functor FunctorId.ringsMultiplicative] ++ magmaSteps)
   refines monoidMul magmaMul.id Algebra.Catalogue.Magmas.Monoids Algebra.Catalogue.Magmas.Magmas
     magmaSteps
   let monoidPow ← onlyBinding Algebra.Catalogue.Magmas.Monoids "^" ⟨"op.monoids.pow"⟩
@@ -98,11 +102,22 @@ run_meta do
   let ringNeg ← onlyBinding Algebra.Catalogue.Rings.Rings "-" ⟨"op.rings.neg"⟩
   refines ringNeg additiveGroupNeg.id Algebra.Catalogue.Rings.Rings
     Algebra.Catalogue.Magmas.AdditiveGroups #[.functor FunctorId.ringsAdditive]
+  let additiveGroupAdd ← onlyBinding Algebra.Catalogue.Magmas.AdditiveGroups "+"
+    ⟨"op.additive_groups.add"⟩
+  refines additiveGroupAdd additiveMagmaAdd.id Algebra.Catalogue.Magmas.AdditiveGroups
+    Algebra.Catalogue.Magmas.AdditiveMagmas
+    #[.functor FunctorId.additiveGroupsMonoid, .functor ⟨"fun.additive_monoids.semigroup"⟩,
+      .functor ⟨"fun.additive_semigroups.magma"⟩]
+  let additiveGroupZero ← onlyBinding Algebra.Catalogue.Magmas.AdditiveGroups "0"
+    ⟨"op.additive_groups.zero"⟩
+  refines additiveGroupZero additiveMonoidZero.id Algebra.Catalogue.Magmas.AdditiveGroups
+    Algebra.Catalogue.Magmas.AdditiveMonoids #[.functor FunctorId.additiveGroupsMonoid]
 
   let ringAdd ← onlyBinding Algebra.Catalogue.Rings.Rings "+" ⟨"op.rings.add"⟩
-  refines ringAdd ⟨"op.additive_monoids.add"⟩ Algebra.Catalogue.Rings.Rings
-    Algebra.Catalogue.Magmas.AdditiveMonoids
-    #[.functor FunctorId.ringsAdditive, .functor FunctorId.additiveGroupsMonoid]
+  refines ringAdd additiveMagmaAdd.id Algebra.Catalogue.Rings.Rings
+    Algebra.Catalogue.Magmas.AdditiveMagmas
+    #[.functor FunctorId.ringsAdditive, .functor FunctorId.additiveGroupsMonoid,
+      .functor ⟨"fun.additive_monoids.semigroup"⟩, .functor ⟨"fun.additive_semigroups.magma"⟩]
   let moduleZero ← onlyBinding Modules.Modules "0" ⟨"op.modules.zero"⟩
   refines moduleZero additiveMonoidZero.id Modules.Modules
     Algebra.Catalogue.Magmas.AdditiveMonoids
@@ -112,10 +127,11 @@ run_meta do
   let semiringAdd ← onlyBinding Algebra.Semirings.SemiringsExpr "+" ⟨"op.semirings.add"⟩
   let additiveMonoidAdd ← onlyBinding Algebra.Catalogue.Magmas.AdditiveMonoids "+"
     ⟨"op.additive_monoids.add"⟩
-  refines semiringAdd additiveMonoidAdd.id Algebra.Semirings.SemiringsExpr
-    Algebra.Catalogue.Magmas.AdditiveMonoids
+  refines semiringAdd additiveMagmaAdd.id Algebra.Semirings.SemiringsExpr
+    Algebra.Catalogue.Magmas.AdditiveMagmas
     #[.functor ⟨"fun.semirings.additive_commutative_monoid"⟩,
-      .functor FunctorId.additiveCommutativeMonoidsAdditiveMonoid]
+      .functor FunctorId.additiveCommutativeMonoidsAdditiveMonoid,
+      .functor ⟨"fun.additive_monoids.semigroup"⟩, .functor ⟨"fun.additive_semigroups.magma"⟩]
   refines additiveMonoidAdd additiveMagmaAdd.id Algebra.Catalogue.Magmas.AdditiveMonoids
     Algebra.Catalogue.Magmas.AdditiveMagmas
     #[.functor ⟨"fun.additive_monoids.semigroup"⟩, .functor ⟨"fun.additive_semigroups.magma"⟩]
