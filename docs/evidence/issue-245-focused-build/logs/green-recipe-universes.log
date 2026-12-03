@@ -1,0 +1,16 @@
+test-file: LeanCategories.CategoryTheory.OneCat.Universes (LEAN_TEST_TIMEOUT=60s)
+run: d74b2b55e17d-20261203T210214.656434724Z
+revision: d74b2b55e17d1e776598f4945621a1f4760a4c07
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.Universes
+build-timing: durable log -> build-logs/d74b2b55e17d-20261203T210214.656434724Z.log
+build-timing: timing log -> build-timings/d74b2b55e17d-20261203T210214.656434724Z.log
+Build completed successfully (1348 jobs).
+build-timing: 0 timed module jobs -> build-timings/d74b2b55e17d-20261203T210214.656434724Z.tsv
+build-timing: exit status 0
+
+real	0m0.472s
+user	0m0.318s
+sys	0m0.214s

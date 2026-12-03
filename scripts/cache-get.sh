@@ -76,6 +76,14 @@ cd "$(dirname "$0")/.."
 PKGDIR=".lake/packages"
 TOOL="$(tr -d '\n' < lean-toolchain | tr -cs 'A-Za-z0-9._-' '_')"
 
+# The Lean this workspace's oleans and traces are built against, resolved from
+# `lean-toolchain` (lean-categories#245): a missing Elan installation is an error
+# here, not a reason to run whatever `lake` the host has. `just cache` and
+# `just build` call this script directly, so it resolves the pin itself rather
+# than trusting the caller's PATH.
+PATH="$(scripts/lean-toolchain-bin.sh):$PATH"
+export PATH
+
 STORE="${MATHLIB_BUILD_STORE:-}"
 if [ -z "$STORE" ]; then
   STORE="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null \
@@ -199,6 +207,29 @@ certify_all() {
 
 free_gb() { df -BG --output=avail "$STORE" 2>/dev/null | tail -n 1 | tr -dc '0-9'; }
 
+# Whether store entry $1 holds any oleans, i.e. whether Lake has something to
+# certify.
+entry_oleans() {
+  local n=0
+  [ -d "$1/lib/lean" ] && n="$(find "$1/lib/lean" -name '*.olean' -type f 2>/dev/null | wc -l)"
+  printf '%s' "$n"
+}
+
+# Try to hand this worktree entry $2 for package $1 without treating it as new:
+# link it, then let Lake certify it. Returns non-zero when Lake does not certify
+# the entry. The entry itself is never touched -- not when it certifies, and not
+# when it does not -- so a candidate that fails this check is still there for
+# whatever can use it (lean-categories#245).
+adopt() {
+  local p="$1" e="$2"
+  linked "$p" "$e" || relink "$p" "$e"
+  if certify "$p"; then
+    return 0
+  fi
+  warn "$p: entry $e does not certify; keeping it and filling a replacement"
+  return 1
+}
+
 # Fill this worktree's own tree for one package: what Mathlib's cache carries for
 # it, then a build only for what the cache does not cover.
 fill() {
@@ -235,13 +266,28 @@ seed() {
     return 0
   fi
   tmp="$e.tmp.$$"
-  rm -rf "$tmp"
+  old="$e.old.$$"
+  rm -rf "$tmp" "$old"
   mkdir -p "$tmp/lib"
   cp -al "$(pkg_tree "$p")" "$tmp/lib/lean"
   [ -d "$(pkg_ir "$p")" ] && cp -al "$(pkg_ir "$p")" "$tmp/ir"
   private_traces "$tmp/lib/lean"
-  rm -rf "$e"
-  mv "$tmp" "$e"
+  # A replacement is installed over an entry, never instead of it: the old entry
+  # keeps its name until the new one is complete, and comes back if it cannot be
+  # installed (lean-categories#245). A failed run therefore leaves every entry
+  # that was here when it started exactly where it was.
+  if [ -e "$e" ] && ! mv "$e" "$old"; then
+    warn "$p: cannot move $e aside; leaving the store as it is"
+    rm -rf "$tmp"
+    return 1
+  fi
+  if ! mv "$tmp" "$e"; then
+    [ -e "$old" ] && mv "$old" "$e"
+    rm -rf "$tmp"
+    warn "$p: cannot install the new entry; restored $e"
+    return 1
+  fi
+  rm -rf "$old"
   touch "$e/.complete"
   say "seeded $e ($(du -sh "$e" | cut -f1), $(pkg_oleans "$p") oleans)"
 }
@@ -504,6 +550,13 @@ for p in $PACKAGES; do
       relink "$p" "$e"
     fi
     touch "$e"
+  elif [ "$(entry_oleans "$e")" -gt 0 ] && adopt "$p" "$e"; then
+    # No marker, and the entry certifies: a store seeded before the marker
+    # existed looks exactly like this (lean-categories#245). The absence of the
+    # marker is not evidence that the entry is invalid; Lake certifying it is
+    # evidence that it is good, and it gets the marker it was missing.
+    touch "$e/.complete"
+    say "$p: adopted $e (no .complete marker; Lake certifies it)"
   else
     unlink_tree "$p"
     COLD="$COLD $p"
@@ -542,7 +595,11 @@ if ! certify_all; then
   for p in $PACKAGES; do
     [ -d "$(pkg_dir "$p")" ] || continue
     pkg_clean "$p" || continue
-    rm -rf "$(entry "$p" "$(pkg_rev "$p")")"
+    # No entry is removed here. The refill builds this worktree's tree and then
+    # `seed`s it over the entry, so an entry that cannot be replaced -- because
+    # Mathlib's cache executable fails at the pin, say -- is still the entry a
+    # worktree links from (lean-categories#245). Deleting first is what emptied
+    # the store.
     fill "$p" || true
     REFILLED="$REFILLED $p"
   done

@@ -26,7 +26,8 @@ loop +MODULES:
     #!/usr/bin/env bash
     set -euo pipefail
     export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
-    export PATH="$ELAN_HOME/bin:$PATH"
+    lean_bin="$(scripts/lean-toolchain-bin.sh)"
+    export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
     export BUILD_TIMING_INPUT="{{MODULES}}"
@@ -64,7 +65,8 @@ test-file FILE:
     module="${source_path%.lean}"
     module="${module//\//.}"
     export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
-    export PATH="$ELAN_HOME/bin:$PATH"
+    lean_bin="$(scripts/lean-toolchain-bin.sh)"
+    export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
     echo "test-file: $module (LEAN_TEST_TIMEOUT=${LEAN_TEST_TIMEOUT:-60s})"
@@ -77,7 +79,8 @@ test:
     #!/usr/bin/env bash
     set -euo pipefail
     export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
-    export PATH="$ELAN_HOME/bin:$PATH"
+    lean_bin="$(scripts/lean-toolchain-bin.sh)"
+    export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
     scripts/build-timing.sh --log bash -c '

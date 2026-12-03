@@ -139,6 +139,10 @@ def make_workspace(base: Path, *, complete_marker: bool) -> dict:
     bin_dir.mkdir(parents=True)
     (bin_dir / "lake").write_text(STUB_LAKE)
     (bin_dir / "lake").chmod(0o755)
+    (bin_dir / "lean").write_text(
+        '#!/usr/bin/env bash\necho "Lean (version %s, fixture toolchain)"\n' % PIN.split(":")[-1]
+    )
+    (bin_dir / "lean").chmod(0o755)
 
     store = base / "store"
     entry = store / "mathlib" / f"{rev}-{TOOL}"
@@ -271,7 +275,8 @@ def test_entry_without_a_marker_is_verified_and_adopted(scratch):
     assert result.returncode == 0, output
     assert (entry / ".complete").is_file(), output
     after = snapshot(entry)
-    assert after == before, "adopting the entry must not rewrite it"
+    kept = {path: value for path, value in after.items() if path in before}
+    assert kept == before, "adopting the entry must not rewrite what it holds"
     assert "exe cache get" not in calls(fixture), (
         "a certified entry needs no cache preparation:\n" + calls(fixture)
     )
