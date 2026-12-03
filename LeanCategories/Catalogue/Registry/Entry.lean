@@ -100,6 +100,11 @@ structure LimitEntry where
   category : CategoryId
   shape : String
   declaration : Lean.Name
+  /-- Written names of objects of a finitely enumerated index shape. Each name denotes an object
+  before any `Discrete.mk` wrapping required by the index category; it is never inferred from
+  constructor order. Empty for zero-object shapes and for shapes with no declared finite
+  presentation. Registration checks eligibility and completeness at one owner. -/
+  objectNames : Array (String × Lean.Name) := #[]
   /-- A colimit presentation: `declaration` is a family of Mathlib `ColimitCocone`s. -/
   colimit : Bool := false
   /-- A natural isomorphism from any diagram of this shape to the presentation's
@@ -110,6 +115,14 @@ structure LimitEntry where
   dependent non-propositional fields are the computational data ports. -/
   dataConstructor : Option Lean.Name := none
   deriving Repr
+
+/-- Resolve a written object label to its declared object of a limit shape, without consulting
+its position in `objectNames`. A consumer needing an ordinary cone or cocone leg applies
+`resolveLimitObjectName`; a consumer of `Fan.proj` uses the returned declaration directly, because
+Mathlib supplies `Discrete.mk` internally. -/
+def LimitEntry.objectName? (entry : LimitEntry) (written : String) : Option Lean.Name :=
+  entry.objectNames.findSome? fun (label, declaration) =>
+    if label == written then some declaration else none
 
 /-- An adjunction row (CC-CALC): `declaration` is a Mathlib `Adjunction L R` between the registered
 functors `left` and `right` (unit, counit, and the transpose `homEquiv`), e.g. `constLimAdj`. -/

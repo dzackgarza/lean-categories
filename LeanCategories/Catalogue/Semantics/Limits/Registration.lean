@@ -397,42 +397,64 @@ normalized_registry .morphism
 normalized_registry .limit
   { id := ⟨"lim.sets.pullback"⟩, category := CategoryId.sets, shape := "pullback"
     declaration := `CasCatalogue.Limits.Registration.setsPullback
+    objectNames := #[
+      ("left", `CategoryTheory.Limits.WalkingCospan.left),
+      ("right", `CategoryTheory.Limits.WalkingCospan.right),
+      ("one", `CategoryTheory.Limits.WalkingCospan.one)]
     standardization := some `CategoryTheory.Limits.diagramIsoCospan
     dataConstructor := some `CategoryTheory.Limits.PullbackCone.mk }
 
 normalized_registry .limit
   { id := ⟨"lim.sets.product"⟩, category := CategoryId.sets, shape := "product"
     declaration := `CasCatalogue.Limits.Registration.setsProduct
+    objectNames := #[
+      ("left", `CategoryTheory.Limits.WalkingPair.left),
+      ("right", `CategoryTheory.Limits.WalkingPair.right)]
     standardization := some `CategoryTheory.Limits.diagramIsoPair
     dataConstructor := some `CategoryTheory.Limits.BinaryFan.mk }
 
 normalized_registry .limit
   { id := ⟨"lim.modules.product"⟩, category := CategoryId.modulesR, shape := "product"
     declaration := `CasCatalogue.Limits.Registration.modulesProduct
+    objectNames := #[
+      ("left", `CategoryTheory.Limits.WalkingPair.left),
+      ("right", `CategoryTheory.Limits.WalkingPair.right)]
     standardization := some `CategoryTheory.Limits.diagramIsoPair
     dataConstructor := some `CategoryTheory.Limits.BinaryFan.mk }
 
 normalized_registry .limit
   { id := ⟨"colim.sets.coproduct"⟩, category := CategoryId.sets, shape := "coproduct"
     declaration := `CasCatalogue.Limits.Registration.setsCoproduct, colimit := true
+    objectNames := #[
+      ("left", `CategoryTheory.Limits.WalkingPair.left),
+      ("right", `CategoryTheory.Limits.WalkingPair.right)]
     standardization := some `CategoryTheory.Limits.diagramIsoPair
     dataConstructor := some `CategoryTheory.Limits.BinaryCofan.mk }
 
 normalized_registry .limit
   { id := ⟨"colim.bil_w_form.cokernel"⟩, category := CategoryId.bilWForm, shape := "cokernel"
     declaration := `CasCatalogue.Limits.Registration.bilWFormCokernel, colimit := true
+    objectNames := #[
+      ("zero", `CategoryTheory.Limits.WalkingParallelPair.zero),
+      ("one", `CategoryTheory.Limits.WalkingParallelPair.one)]
     standardization := some `CategoryTheory.Limits.diagramIsoParallelPair
     dataConstructor := some `CategoryTheory.Limits.Cofork.ofπ }
 
 normalized_registry .limit
   { id := ⟨"lim.groups.kernel"⟩, category := ⟨"cat.groups"⟩, shape := "kernel"
     declaration := `CasCatalogue.Limits.Registration.groupsKernel
+    objectNames := #[
+      ("zero", `CategoryTheory.Limits.WalkingParallelPair.zero),
+      ("one", `CategoryTheory.Limits.WalkingParallelPair.one)]
     standardization := some `CategoryTheory.Limits.diagramIsoParallelPair
     dataConstructor := some `CategoryTheory.Limits.Fork.ofι }
 
 normalized_registry .limit
   { id := ⟨"lim.groups.product"⟩, category := ⟨"cat.groups"⟩, shape := "product"
     declaration := `CasCatalogue.Limits.Registration.groupsProduct
+    objectNames := #[
+      ("left", `CategoryTheory.Limits.WalkingPair.left),
+      ("right", `CategoryTheory.Limits.WalkingPair.right)]
     standardization := some `CategoryTheory.Limits.diagramIsoPair
     dataConstructor := some `CategoryTheory.Limits.BinaryFan.mk }
 

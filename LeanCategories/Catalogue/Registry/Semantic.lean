@@ -2032,6 +2032,104 @@ def limitShapeIndex (e : LimitEntry) : MetaM Expr := do
     throwError "limit {e.id.raw}: {e.declaration} is not a family of {expected}s"
   return (← whnf (← inferType type.appArg!)).getAppArgs[0]!
 
+/-- Put a declared object label into the index category of a registered limit. Pair diagrams use
+`Discrete.mk`, matching `Cone.π.app` and its dual; `WalkingCospan` and `WalkingParallelPair`
+labels need no wrapper. -/
+def limitObjectExpression (e : LimitEntry) (index object : Expr) : MetaM Expr := do
+  if ← withTransparency .all <| isDefEq (← inferType object) index then
+    return object
+  let wrapped ← mkAppM ``CategoryTheory.Discrete.mk #[object]
+  unless ← withTransparency .all <| isDefEq (← inferType wrapped) index do
+    throwError "limit {e.id.raw}: {object} is not an object of the registered index shape"
+  return wrapped
+
+/-- Resolve a written label through `LimitEntry.objectNames`, then place it in the actual index
+category. A label outside the declared shape is refused rather than mapped by constructor order. -/
+def resolveLimitObjectName (e : LimitEntry) (index : Expr) (written : String) : MetaM Expr := do
+  if index.hasExprMVar then
+    throwError "limit {e.id.raw}: object names require a statically known finite index shape"
+  let some declaration := e.objectName? written
+    | throwError "limit {e.id.raw}: object name {written} is not declared for this shape"
+  let object ← mkConstWithFreshMVarLevels declaration
+  limitObjectExpression e index object
+
+def validateExpectedLimitObjectNames (e : LimitEntry) (index : Expr)
+    (expected : Array (String × Name)) : MetaM Unit := do
+  unless e.objectNames.size == expected.size do
+    throwError "limit {e.id.raw}: objectNames has {e.objectNames.size} entries, expected \
+      {expected.size} for this shape"
+  for (label, declaration) in expected do
+    let some actual := e.objectName? label
+      | throwError "limit {e.id.raw}: objectNames is missing {label}"
+    unless actual == declaration do
+      throwError "limit {e.id.raw}: objectNames maps {label} to {actual}, expected {declaration}"
+    discard <| resolveLimitObjectName e index label
+
+def finObjectLiteral (n value : Nat) : MetaM Expr := do
+  let bound ← mkAppM ``LT.lt #[mkNatLit value, mkNatLit n]
+  let proof ← mkDecideProof bound
+  mkAppM ``Fin.mk #[mkNatLit value, proof]
+
+def validateFinObjectNames (e : LimitEntry) (index : Expr) (n : Nat) : MetaM Unit := do
+  unless e.objectNames.size == n do
+    throwError "limit {e.id.raw}: objectNames has {e.objectNames.size} entries, expected {n}"
+  for i in List.range n do
+    let label := toString i
+    unless (e.objectName? label).isSome do
+      throwError "limit {e.id.raw}: objectNames is missing finite index {label}"
+    let actual ← resolveLimitObjectName e index label
+    let expectedBase ← finObjectLiteral n i
+    let expected ← limitObjectExpression e index expectedBase
+    unless ← withTransparency .all <| isDefEq actual expected do
+      throwError "limit {e.id.raw}: objectNames maps finite index {label} to another object"
+
+/-- Validate the complete finite-shape naming field at its only schema owner. Recognized finite
+shapes must declare every object; zero-object shapes declare none; a generic diagram must not
+acquire names by specializing its shape metavariable. -/
+def validateLimitObjectNames (e : LimitEntry) : MetaM Unit := do
+  let index ← limitShapeIndex e
+  if index.hasExprMVar then
+    unless e.objectNames.isEmpty do
+      throwError "limit {e.id.raw}: objectNames requires a statically known finite index shape"
+    return
+  if index.isAppOfArity ``CategoryTheory.Discrete 1 && index.appArg!.isConstOf ``PEmpty then
+    validateExpectedLimitObjectNames e index #[]
+    return
+  let pairType ← mkAppM ``CategoryTheory.Discrete #[mkConst ``CategoryTheory.Limits.WalkingPair]
+  if ← withTransparency .all <| isDefEq index pairType then
+    validateExpectedLimitObjectNames e index #[
+      ("left", ``CategoryTheory.Limits.WalkingPair.left),
+      ("right", ``CategoryTheory.Limits.WalkingPair.right)]
+    return
+  let cospanType := mkConst ``CategoryTheory.Limits.WalkingCospan
+  if ← withTransparency .all <| isDefEq index cospanType then
+    validateExpectedLimitObjectNames e index #[
+      ("left", ``CategoryTheory.Limits.WalkingCospan.left),
+      ("right", ``CategoryTheory.Limits.WalkingCospan.right),
+      ("one", ``CategoryTheory.Limits.WalkingCospan.one)]
+    return
+  let spanType := mkConst ``CategoryTheory.Limits.WalkingSpan
+  if ← withTransparency .all <| isDefEq index spanType then
+    validateExpectedLimitObjectNames e index #[
+      ("zero", ``CategoryTheory.Limits.WalkingSpan.zero),
+      ("left", ``CategoryTheory.Limits.WalkingSpan.left),
+      ("right", ``CategoryTheory.Limits.WalkingSpan.right)]
+    return
+  let parallelType := mkConst ``CategoryTheory.Limits.WalkingParallelPair
+  if ← withTransparency .all <| isDefEq index parallelType then
+    validateExpectedLimitObjectNames e index #[
+      ("zero", ``CategoryTheory.Limits.WalkingParallelPair.zero),
+      ("one", ``CategoryTheory.Limits.WalkingParallelPair.one)]
+    return
+  if index.isAppOfArity ``CategoryTheory.Discrete 1 then
+    let base := index.appArg!
+    if base.isAppOfArity ``Fin 1 && !base.appArg!.hasExprMVar then
+      let n ← unsafe evalExpr Nat (mkConst ``Nat) base.appArg!
+      validateFinObjectNames e index n
+      return
+  unless e.objectNames.isEmpty do
+    throwError "limit {e.id.raw}: no finite object naming scheme is registered for this index type"
+
 /-- The structural edge of a route step: its source and target categories. -/
 def SemanticState.structuralEdge? (state : SemanticState) (ref : EdgeRef) :
     Option StructuralEdge :=
@@ -2121,6 +2219,7 @@ def validateLimit (state : SemanticState) (e : LimitEntry) : MetaM Unit := do
   let some category := state.categories.find? (·.id == e.category)
     | throwError "limit {e.id.raw} names an unregistered category {e.category.raw}"
   discard <| limitShapeIndex e
+  validateLimitObjectNames e
   let declaration ← mkConstWithFreshMVarLevels e.declaration
   let (_, _, type) ← forallMetaTelescopeReducing (← inferType declaration)
   let type ← whnfR type
