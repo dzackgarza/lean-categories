@@ -51,6 +51,10 @@ def finOne : Fin 3 := 1
 /-- Named second object of `Fin 3`. -/
 def finTwo : Fin 3 := 2
 
+/-- An invalid pre-wrapped label: its resolved index value is right, but it is not an unwrapped
+argument of `Fan.proj`, so registration must reject it. -/
+def wrappedZero : Discrete (Fin 3) := ⟨0⟩
+
 end CasCatalogue.LimitShapeNameTests
 
 namespace CasCatalogue
@@ -149,5 +153,19 @@ run_meta
     | throwError "the public registration path accepted a wrong numeric object"
   unless (finiteMessage.splitOn "another object").length > 1 do
     throwError "finite-index registration failed for another reason: {finiteMessage}"
+
+  -- An already wrapped declaration matches after resolution but is not an unwrapped `Fan.proj` index.
+  let wrappedFiniteRow : LimitEntry := { finiteRow with
+    id := ⟨"lim.shape_name_tests.wrapped_finite"⟩
+    objectNames := #[("0", ``wrappedZero), ("1", ``finOne), ("2", ``finTwo)] }
+  let wrappedError ← withoutModifyingState do
+    try
+      addSemanticEntryChecked (.limit wrappedFiniteRow)
+      pure none
+    catch e => pure (some (← e.toMessageData.toString))
+  let some wrappedMessage := wrappedError
+    | throwError "the public registration path accepted a pre-wrapped finite object"
+  unless (wrappedMessage.splitOn "unwrapped Fin object").length > 1 do
+    throwError "wrapped finite-index registration failed for another reason: {wrappedMessage}"
 
 end CasCatalogue
