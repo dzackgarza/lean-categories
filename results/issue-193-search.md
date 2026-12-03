@@ -44,15 +44,15 @@ revision above. This was source inspection only, not a dependency build.
 
 | Required formulation | Exact pinned declaration and line |
 | --- | --- |
-| `MagmaCat` | `Algebra/Category/Semigrp/Basic.lean:51-55`: carrier plus `[str : Mul carrier]`; `of` at `:65-66`. |
-| `AddMagmaCat` | Same file `:44-49`: carrier plus `[str : Add carrier]`; generated via `@[to_additive]`. |
+| `MagmaCat` | `Algebra/Category/Semigrp/Basic.lean:51-55`: carrier plus `[str : Mul carrier]`; `of` at `:71`. |
+| `AddMagmaCat` | Same file `:44-47`: carrier plus `[str : Add carrier]`, declared explicitly; `@[to_additive]` on `MagmaCat` at `:50` supplies the parallel counterparts. |
 | `Semigrp` | Same file `:220-224`: carrier plus `[str : Semigroup carrier]`. |
 | `AddSemigrp` | Same file `:213-218`: carrier plus `[str : AddSemigroup carrier]`. |
 | `MonCat` | `Algebra/Category/MonCat/Basic.lean:46-50`: carrier plus `[str : Monoid carrier]`. |
 | `AddMonCat` | Same file `:39-43`: carrier plus `[str : AddMonoid carrier]`. |
 | `forget₂ SemiRingCat AddCommMonCat` | `Algebra/Category/Ring/Basic.lean:161-165`: `HasForget₂ SemiRingCat AddCommMonCat`, maps through `f.hom.toAddMonoidHom`; multiplicative sibling `hasForgetToMonCat` at `:156-159`. |
 | `Mul`, `Add` | `MagmaCat`/`AddMagmaCat` retain these distinct carrier typeclasses. `#check` prints `@Mul.mul : {α} → [Mul α] → α → α → α` and `@Add.add : {α} → [Add α] → α → α → α`. |
-| `npow` | `Algebra/Group/Monoid.lean:364-368`: protected `NPow.npow`; `Monoid` at `:386-392` defaults to `npowRecAuto`; `npow_eq_pow` at `:398-400`. `AddMonoid` and `NSMul` are their parallel owners at `:356-362`, not `Add`-as-`Mul`. |
+| `npow` | `Algebra/Group/Monoid.lean:364-368`: protected `NPow.npow`; `Monoid` at `:386-392` defaults to `npowRecAuto`; `npow_eq_pow` at `:398-400`. `AddMonoid` and `NSMul` are their parallel owners at `:356-362`, `nsmul_eq_smul`, not `Add`-as-`Mul`; `NSMul` is at `:356-359` and `AddMonoid` at `:376-380`. |
 
 Additional structure comparisons inspected:
 
@@ -68,6 +68,10 @@ Additional structure comparisons inspected:
   `Multiplicative X` and is a categorical equivalence (`groupAddGroupEquivalence`), not a structural
   forgetful functor. The parallel `to_additive` generation supplies declarations, not a proof that
   multiplication and addition are the same operation.
+- The older issue-description sentence calls `AddGrpCat.toGrp` structural. Binding research D1, spec FR-001,
+  and task T005 explicitly require `fun.additive_groups.to_groups` to be non-structural, precisely because
+  this route renames addition into multiplication. This record follows that binding decision without
+  rewriting the issue's requirements or treating the older sentence as a different reuse route.
 - Present catalogue operations use `MonoidOperations.mul` and `AdditiveOperations.add`, while
   `MonoidOperationAgreement.ring_mul` and `.additive_port` keep multiplicative and additive routes
   apart. The search therefore supports extending existing `refines` rows instead of introducing
@@ -128,18 +132,18 @@ so no relevant returned repository has been silently filtered out.
 | `AddMagmaCat` | 18 | 1 | 1 | Exact additive owner in `Semigrp/Basic.lean`. |
 | `Semigrp` | 93 | 5 | 5 | Exact owner plus concrete-category tests, aggregate import and `to_additive` implementation. |
 | `AddSemigrp` | 16 | 2 | 2 | Exact additive semigroup owner and `MonCat/Adjunctions.lean`. |
-| `MonCat` | 477 | 80 | 20 | Exact bundled monoid and uses; UniMath bicategorical `MonCat` developments are references, not replacements. |
+| `MonCat` | 477 | 80 | 20 | Exact bundled monoid at index level; UniMath bicategorical `MonCat` developments are references, not replacements. |
 | `AddMonCat` | 75 | 15 | 15 | Exact additive monoid plus group/ring examples and TauCeti uses. |
 | `forget₂ SemiRingCat AddCommMonCat` | 163 | 1 | 1 | Exact `Ring/Basic.lean` owner and additive/multiplicative forgetful maps. |
-| `Mul` | 34,158 | 5,367 | 20 | Exact multiplication class and highly distributed uses; no separate binary-operation owner displaced. |
-| `Add` | 37,585 | 7,036 | 20 | Exact additive class and distributed uses. |
+| `Mul` | 34,158 | 5,367 | 20 | Index-level exact multiplication class and highly distributed uses; the capped file list contains uses, so take the declaration from the local source, not the parity of returned files. |
+| `Add` | 37,585 | 7,036 | 20 | Index-level exact additive class and distributed uses; the capped returned list contains uses, not a source-level owner. |
 | `npow` | 5,330 | 1,030 | 20 | Monoid-power implementations and uses, including `MathlibTest/BinPow.lean`; the protected `NPow.npow` owner is distinguished by the local source. |
 | `additive magma` | 1,714 | 66 | 10 | `math-xmum/AbstractAlgebra` magma exercises, TauCeti uses, Mizar reference, and other ordinary additive-magma uses. |
 | `additive semigroup` | 4,523 | 233 | 8 | Atlas additive-set references, TauCeti numerical semigroups, Rocq semigroup and numerical-semigroup references. |
 | `additive monoid` | 13,691 | 867 | 9 | TauCeti `Data/ENat/Monoid.lean`, Fredholm monoid, Agda commutative-monoid enrichment, and other examples. |
 | `semiring additive commutative monoid` | 6,554 | 129 | 1 | UniMath `src/ring-theory/semirings.lagda.md`, an independent formalization of the semiring structure. |
-| `Magma` | 2,156 | 234 | 17 | `equational_theories/Magma.lean`, `MagmaOp.lean`, 1Lab `Algebra/Magma.lagda.md`, and TypeTopology; direct magma alternatives are reference-only. |
-| `AddSemigroup` | 269 | 78 | 20 | Exact additive class plus MathComp `nmodule.v`, TauCeti tropical/additive uses. |
+| `Magma` | 2,156 | 234 | 17 | `equational_theories/Magma.lean`, `MagmaOp.lean`, 1Lab `Algebra/Magma.lagda.md`, and index-level TypeTopology references (see `MagmaCat` for its returned file); direct alternatives are reference-only. |
+| `AddSemigroup` | 269 | 78 | 20 | Index-level exact additive class plus MathComp `nmodule.v`, TauCeti tropical/additive uses; the capped return list is uses, not a source-level owner. |
 | `AddMonoid` | 5,623 | 1,399 | 2 | Existing additive-monoid algebra developments; no need for a second bundled additive-magma definition. |
 | `Semigroup` | 5,127 | 620 | 15 | Mathematical-semigroup references in TauCeti and Atlas, including quotient/evolution variants distinct from the bundled category. |
 | `Monoid` | 16,231 | 2,913 | 20 | Monoid references in TauCeti, Rocq and ACL2; no alternative owner needed. |
@@ -159,7 +163,7 @@ The focused formal-conjectures refinements were run only after the full-corpus p
 | --- | ---: | ---: | --- |
 | `MagmaCat repo:google-deepmind__formal-conjectures` | 0 | 0 | No returned `MagmaCat` in that repository at search time; not a global nonexistence claim. |
 | `npow repo:google-deepmind__formal-conjectures` | 2 | 2 | `FormalConjecturesForMathlib/NumberTheory/AntichainPowers.lean` and `FormalConjecturesForMathlib.lean`: use sites, not an alternate bundled-magma owner. |
-| `semiring additive commutative monoid repo:google-deepmind__formal-conjectures` | 0 | 0 | No returned phrase in that repository at search time. The separate Linkup result does use `Semiring` in `MonochromaticQuantumGraph.lean`. |
+| `semiring additive commutative monoid repo:google-deepmind__formal-conjectures` | 0 | 0 | No returned phrase in that repository at search time. The separate Linkup result does use `Semiring` in `FormalConjectures/Paper/MonochromaticQuantumGraph.lean`. |
 | `list formal-conjectures` | — | 2,221 documents | Index snapshot timestamp `2026-12-03T05:00:12.302558195Z`; the refinement was scoped to that live index. |
 
 ## 5. Broader Lean ecosystem and independent references
@@ -178,7 +182,7 @@ guidance. Their exact queries and outcomes are retained here:
 | Linkup | `"AddGrpCat.toGrp" additive multiplicative Lean` | Official equivalence documentation: `X ↦ Multiplicative X`; supports non-structural renaming, not structural forget. |
 | Linkup | `"npowRec" "Monoid.toNPow" Lean Mathlib` | `npowRecAuto` and `Monoid.toNPow` declaration docs; one older PR about `NPow` assumptions was treated as an implementation-history lead only. |
 | Linkup | `"Multiplicative" "Additive" "to_additive" Lean magma distinction` | `to_additive` background and official/current references; no conflation of type-tag transfer with structural forgetfulness. |
-| Linkup | `site:github.com/google-deepmind/formal-conjectures magma semigroup monoid semiring Lean` | `MonochromaticQuantumGraph.lean` uses a general `Semiring`; this is an application, not another magma definition. Other results are monoid applications. |
+| Linkup | `site:github.com/google-deepmind/formal-conjectures magma semigroup monoid semiring Lean` | `FormalConjectures/Paper/MonochromaticQuantumGraph.lean` uses a general `Semiring`; this is an application, not another magma definition. Other results are monoid applications. |
 | Linkup | `Lean Reservoir MagmaCat AddMagmaCat package` | Current docs and Mathlib owners, but no separate additive-magma package hit that would displace direct reuse. An older similarly named Reservoir project appeared and is not used. |
 
 Actual independent source files opened were:
