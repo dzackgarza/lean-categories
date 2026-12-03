@@ -42,6 +42,28 @@ def rightArrow : rightObject ⟶ baseObject := TypeCat.ofHom fun _ => true
 noncomputable def finiteProduct (F : Discrete (Fin 3) ⥤ Type) : LimitCone F :=
   Limits.Registration.setsDiagramLimit F
 
+/-- An alias of the finite index, to ensure registration uses its normalized shape. -/
+abbrev aliasFiniteIndex := Discrete (Fin 3)
+
+/-- The same three-object family with its index written through an alias. -/
+noncomputable def aliasedFiniteProduct (F : aliasFiniteIndex ⥤ Type) : LimitCone F :=
+  Limits.Registration.setsDiagramLimit F
+
+/-- An alias of the zero-object index. -/
+abbrev aliasEmptyIndex := Discrete PEmpty
+
+/-- A zero-object family with its index written through an alias. -/
+noncomputable def aliasedEmptyLimit (F : aliasEmptyIndex ⥤ Type) : LimitCone F :=
+  Limits.Registration.setsDiagramLimit F
+
+/-- A finite index with no registered written naming scheme. -/
+noncomputable def boolFiniteLimit (F : Discrete Bool ⥤ Type) : LimitCone F :=
+  Limits.Registration.setsDiagramLimit F
+
+/-- A nonfinite index, which legitimately has no finite naming obligation. -/
+noncomputable def natInfiniteLimit (F : Discrete Nat ⥤ Type) : LimitCone F :=
+  Limits.Registration.setsDiagramLimit F
+
 /-- A concrete diagram of three `PUnit` factors, used for a finite `Fan.proj` leg check. -/
 def finiteDiagram : Discrete (Fin 3) ⥤ Type := Discrete.functor fun _ => PUnit
 
@@ -173,5 +195,91 @@ run_meta
     unless id == wrappedFiniteRow.id do
       throwError "the wrapped-object failure names another limit row"
   | .error _ => throwError "the wrapped object returned the wrong structured failure"
+
+-- A fully named `Fin 3` row remains valid when the index is written through an alias.
+run_meta
+  let row : LimitEntry :=
+    { id := ⟨"lim.shape_name_tests.alias_finite"⟩, category := CategoryId.sets
+      shape := "product", declaration := ``aliasedFiniteProduct
+      objectNames := #[("0", ``finZero), ("1", ``finOne), ("2", ``finTwo)] }
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit row)).run) with
+  | .ok () => pure ()
+  | .error _ => throwError "registration refused a correctly named aliased Fin index"
+
+-- The same finite index may not use emptiness to evade its naming obligation.
+run_meta
+  let row : LimitEntry :=
+    { id := ⟨"lim.shape_name_tests.alias_finite_bare"⟩, category := CategoryId.sets
+      shape := "product", declaration := ``aliasedFiniteProduct }
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit row)).run) with
+  | .ok () => throwError "registration accepted an unnamed aliased Fin index"
+  | .error (.wrongObjectCount id 0 3) =>
+    unless id == row.id do throwError "the unnamed alias failure names another limit row"
+  | .error _ => throwError "the unnamed alias returned the wrong structured failure"
+
+-- Normalizing the zero-object index preserves its valid empty naming field.
+run_meta
+  let row : LimitEntry :=
+    { id := ⟨"lim.shape_name_tests.alias_empty"⟩, category := CategoryId.sets
+      shape := "empty", declaration := ``aliasedEmptyLimit }
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit row)).run) with
+  | .ok () => pure ()
+  | .error _ => throwError "registration refused an empty aliased PEmpty index"
+
+-- An extra object on the aliased zero-object index is a count error, not an unknown shape.
+run_meta
+  let row : LimitEntry :=
+    { id := ⟨"lim.shape_name_tests.alias_empty_extra"⟩, category := CategoryId.sets
+      shape := "empty", declaration := ``aliasedEmptyLimit
+      objectNames := #[("zero", ``finZero)] }
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit row)).run) with
+  | .ok () => throwError "registration accepted an object on an empty index"
+  | .error (.wrongObjectCount id 1 0) =>
+    unless id == row.id do throwError "the empty-index failure names another limit row"
+  | .error _ => throwError "the aliased empty index returned the wrong structured failure"
+
+-- A concrete `Finite` index without a naming scheme cannot pass by leaving the field empty.
+run_meta
+  let row : LimitEntry :=
+    { id := ⟨"lim.shape_name_tests.bool_bare"⟩, category := CategoryId.sets
+      shape := "finite", declaration := ``boolFiniteLimit }
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit row)).run) with
+  | .ok () => throwError "registration accepted an unnamed finite Bool index"
+  | .error (.finiteShapeWithoutNamingScheme id) =>
+    unless id == row.id do throwError "the Bool-index failure names another limit row"
+  | .error _ => throwError "the unnamed Bool index returned the wrong structured failure"
+
+-- Supplying names does not invent a naming scheme for that unrecognized finite index.
+run_meta
+  let row : LimitEntry :=
+    { id := ⟨"lim.shape_name_tests.bool_named"⟩, category := CategoryId.sets
+      shape := "finite", declaration := ``boolFiniteLimit
+      objectNames := #[("0", ``finZero), ("1", ``finOne)] }
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit row)).run) with
+  | .ok () => throwError "registration guessed names for a finite Bool index"
+  | .error (.finiteShapeWithoutNamingScheme id) =>
+    unless id == row.id do throwError "the named Bool failure names another limit row"
+  | .error _ => throwError "the named Bool index returned the wrong structured failure"
+
+-- A concrete nonfinite index still needs no finite naming scheme.
+run_meta
+  let row : LimitEntry :=
+    { id := ⟨"lim.shape_name_tests.nat_bare"⟩, category := CategoryId.sets
+      shape := "natural_numbers", declaration := ``natInfiniteLimit }
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit row)).run) with
+  | .ok () => pure ()
+  | .error _ => throwError "registration imposed a finite naming scheme on Nat"
+
+-- Partial labels on a nonfinite index are still not a finite naming scheme.
+run_meta
+  let row : LimitEntry :=
+    { id := ⟨"lim.shape_name_tests.nat_named"⟩, category := CategoryId.sets
+      shape := "natural_numbers", declaration := ``natInfiniteLimit
+      objectNames := #[("0", ``finZero)] }
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit row)).run) with
+  | .ok () => throwError "registration accepted partial names on a nonfinite index"
+  | .error (.unsupportedNamingScheme id) =>
+    unless id == row.id do throwError "the Nat-index failure names another limit row"
+  | .error _ => throwError "the named Nat index returned the wrong structured failure"
 
 end CasCatalogue
