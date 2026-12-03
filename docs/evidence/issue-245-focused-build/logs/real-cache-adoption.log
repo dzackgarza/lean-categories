@@ -16,7 +16,7 @@ cache-get: Qq: All targets up-to-date (30 jobs).
 cache-get: Qq: adopted /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/Qq/ad0c9f87cfe7b41b93446472004724a1646a22f4-leanprover_lean4_v4.37.0-rc1 (no .complete marker; Lake certifies it)
 cache-get: batteries: All targets up-to-date (402 jobs).
 cache-get: batteries: adopted /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/batteries/6a50729ce4cb000220a8ef08a3c9be23ce530798-leanprover_lean4_v4.37.0-rc1 (no .complete marker; Lake certifies it)
-cache-get: checkdecls: linking this worktree's tree to /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/checkdecls/3d425859e73fcfbef85b9638c2a91708ef4a22d4-leanprover_lean4_v4.37.0-rc1 (nothing to fetch)
+cache-get: checkdecls: All targets up-to-date (4 jobs).
 cache-get: checkdecls: adopted /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/checkdecls/3d425859e73fcfbef85b9638c2a91708ef4a22d4-leanprover_lean4_v4.37.0-rc1 (no .complete marker; Lake certifies it)
 cache-get: Cli: All targets up-to-date (8 jobs).
 cache-get: Cli: adopted /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/Cli/c830de39b67d5d447d854a4e390fff9bb0a9c897-leanprover_lean4_v4.37.0-rc1 (no .complete marker; Lake certifies it)
@@ -30,6 +30,7 @@ cache-get: proofwidgets: All targets up-to-date (62 jobs).
 cache-get: aesop: All targets up-to-date (346 jobs).
 cache-get: Qq: All targets up-to-date (30 jobs).
 cache-get: batteries: All targets up-to-date (402 jobs).
+cache-get: checkdecls: All targets up-to-date (4 jobs).
 cache-get: Cli: All targets up-to-date (8 jobs).
 cache-get: mathlib: 8757 oleans at 7b706cc67efa, toolchain leanprover_lean4_v4.37.0-rc1
 cache-get: BrauerGroup: 86 oleans at 6b89412a0735, toolchain leanprover_lean4_v4.37.0-rc1
@@ -40,9 +41,10 @@ cache-get: proofwidgets: 27 oleans at 197b8bdfd8bb, toolchain leanprover_lean4_v
 cache-get: aesop: 132 oleans at 637fdbb8689a, toolchain leanprover_lean4_v4.37.0-rc1
 cache-get: Qq: 14 oleans at ad0c9f87cfe7, toolchain leanprover_lean4_v4.37.0-rc1
 cache-get: batteries: 200 oleans at 6a50729ce4cb, toolchain leanprover_lean4_v4.37.0-rc1
+cache-get: checkdecls: 1 oleans at 3d425859e73f, toolchain leanprover_lean4_v4.37.0-rc1
 cache-get: Cli: 3 oleans at c830de39b67d, toolchain leanprover_lean4_v4.37.0-rc1
 cache-get: store: every entry is named by some worktree's manifest
 
-real	0m16.288s
-user	0m15.147s
-sys	0m6.526s
+real	0m15.626s
+user	0m14.400s
+sys	0m6.225s

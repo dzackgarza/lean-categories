@@ -1,8 +1,10 @@
 # lean-categories#245 — pinned Lean and build-store preservation in focused builds
 
-The issue body is the controlling contract. This file is the durable record: the
-starting revision, the two reproduced defects, their root cause, the repair, the
-red/green evidence with exact selectors and logs, and what remains open.
+The issue body is the controlling contract, and the independent review of
+`d8c440ab` (issue comment 7392903709) is the second one. This file is the
+durable record: starting revision, reproduced defects, repair, red/green
+evidence with exact selectors and logs, what the review found still false, and
+what remains open.
 
 ## Request and starting revision
 
@@ -10,178 +12,195 @@ red/green evidence with exact selectors and logs, and what remains open.
 | --- | --- |
 | Work unit | `lean-categories-245-focused-build-recipes` |
 | Owning issue | lean-categories#245 (raised by feature 005 T001) |
-| Starting revision | `4250e45fe95b5afa0e1c99e642d80548aaf1b732` (`git ls-remote omm main`) |
+| Starting revision | `4250e45fe95b5afa0e1c99e642d80548aaf1b732` (`git ls-remote omm main` at the first push) |
 | Worktree | `.scratch/wt245-focused-build`, branch `wt245-focused-build` |
 | Toolchain / Mathlib | `leanprover/lean4:v4.37.0-rc1` / `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd` (unchanged) |
 | Spec Kit run | `speckit-flow start lean-categories-245-focused-build-recipes` → owner-sdd run `9b6676fb` |
-| Pre-existing work | none in the worktree at creation; the shared checkout's dirty tree and the `docs/evidence/feature-005-t001/` files were not touched |
+| Pre-existing work | none in the worktree at creation; the shared checkout's dirty tree, the T001 files and every production Lean module were not touched |
 
 Scope: the focused-build entry points and their tests — `justfile`,
-`scripts/cache-get.sh`, a new `scripts/lean-toolchain-bin.sh`, and
-`tests/focused_build/`. No Lean module, no manifest, no toolchain file changed.
+`scripts/cache-get.sh`, `scripts/lean-toolchain-bin.sh`, `tests/focused_build/`
+and this directory. No Lean module, manifest, `lakefile.toml` or `lean-toolchain`
+change.
 
-## The two defects, as observed at `4250e45`
-
-Feature 005 T001 recorded both (`docs/evidence/feature-005-t001/README.md`,
-environment defects 1 and 3).
+## The defects
 
 1. **Wrong compiler.** `$HOME/.elan/bin` does not exist on this host.
-   `justfile:29,67,80` prepend `$ELAN_HOME/bin` to `PATH`, so the prepend
-   supplies nothing and `lake` resolves to `/opt/lean/bin/lake` (Lean 4.33.1)
-   while `lean-toolchain` pins `leanprover/lean4:v4.37.0-rc1`. The focused build
-   then fails inside the dependencies on that compiler's own objects and never
-   reaches the target module.
+   `justfile` prepended `$ELAN_HOME/bin` to `PATH`, the prepend supplied
+   nothing, and `lake` resolved to `/opt/lean/bin/lake` (4.33.1) while
+   `lean-toolchain` pins `leanprover/lean4:v4.37.0-rc1`. The focused build failed
+   inside the dependencies on that compiler's own objects.
 2. **Destroyed store entries.** `scripts/cache-get.sh` keyed validity on the
-   `.complete` marker (`:500`): an entry without it was treated as cold
-   (`:508-509`), and the refill path deleted the entry outright (`:546`,
-   `rm -rf "$(entry …)"`) before any replacement existed, with `seed` (`:243`)
-   also removing the old entry before installing the new one. When Mathlib's
-   cache executable failed at the pin (`Cache/Requests.lean:1008`), the run
-   aborted after the deletion, so the store lost entries it could still have
-   handed out.
+   `.complete` marker: no marker meant "cold", and the refill path deleted the
+   entry (`rm -rf`) before a replacement existed. With Mathlib's cache executable
+   failing at the pin (`Cache/Requests.lean:1008`), the run aborted after the
+   deletion.
+3. **A marker without a Lake check** (found by the review of `d8c440ab`).
+   `certify` returned success when `pkg_root_module` found no namesake root
+   module, `adopt` read that as certification, and the caller wrote `.complete`.
+   The real `checkdecls` package has `Main.lean`, so the rehearsal marked it
+   "Lake certifies it" with no Lake result for it in the log — a false claim
+   about an actually resolved package.
+4. **A restoration that could lose the entry** (also from the review). `seed`
+   moved the old entry to `$e.old.$$` and restored it with an unchecked `mv`; a
+   failing restoration left the only copy under the temporary name and nothing
+   at `$e`.
 
 ## Root cause
 
-Both are the same class: a recipe decides a *dependency* is absent and
-substitutes or destroys its neighbours instead of failing on the dependency.
+All four are one class: a step treats the absence of information as a positive
+answer. No Elan shim directory meant "use the system compiler"; no marker meant
+"invalid entry"; no namesake root module meant "nothing to check, so fine"; a
+failed rename meant "restore it, and if that also fails, carry on".
 
-- Toolchain: nothing in the recipe ever reads `lean-toolchain`. `PATH` order is
-  the whole selection mechanism, so any ambient Lean wins when the expected
-  Elan shim directory is missing.
-- Store: the marker is taken as proof of validity, the absence of proof as
-  proof of invalidatation, and deletion precedes verification — the refill and
-  seed paths write the replacement *after* removing what it replaces.
+## Repair
 
-## Repair plan
+- `scripts/lean-toolchain-bin.sh` prints the pinned toolchain's `bin`, resolved
+  from `lean-toolchain` and `ELAN_HOME`
+  (`leanprover/lean4:v4.37.0-rc1` → `$ELAN_HOME/toolchains/leanprover--lean4---v4.37.0-rc1/bin`).
+  A missing installation fails there, naming the directory and
+  `elan toolchain install <pin>`; there is no fallback to another Lean.
+- `justfile` `loop`, `test-file` and `test` (`:29`, `:68`, `:82`) put that
+  directory on `PATH`; `scripts/cache-get.sh` resolves it itself, because
+  `just cache` and `just build` call it directly.
+- An entry without `.complete` is a candidate: relinked, certified by Lake, and
+  adopted only when Lake certifies it (`cache-get.sh:605-611`). When Lake does
+  not, the entry stays where it is and a replacement is filled.
+- `pkg_root_module` (`:124`) finds the namesake `.lean`, then the root the
+  package's lakefile declares (`checkdecls` is `lean_exe` rooted at `Main`), then
+  `Main.lean`. `certify` (`:204`) fails when there is no root module to check
+  (`:207`), and `certify_all` (`:228`) names the packages it skips, whose entries
+  are never adopted.
+- `seed` certifies the tree it is about to install and writes `.complete` only
+  over a certified tree (`:295-301`), so a marker always means a Lake check
+  passed. The refill path no longer deletes an entry (`:650`), and the install
+  is guarded (`:313-340`): rename the old entry aside, and on a failed install
+  rename it back, else restore the same inodes with a hardlink copy under the
+  entry's own name, else say where the entry is. No branch returns success after
+  losing it.
 
-1. `scripts/lean-toolchain-bin.sh` resolves the toolchain `lean-toolchain`
-   pins: `$ELAN_HOME/toolchains/<pin with `/`→`--`, `:`→`---`>/bin`. If that
-   directory is absent it exits non-zero naming the missing installation and
-   the command that installs it; it never falls back to a system Lean.
-2. `justfile` `loop`, `test-file` and `test` put that directory on `PATH`
-   instead of `$ELAN_HOME/bin`. `scripts/cache-get.sh` resolves it too, because
-   `just cache` and `just build` call it directly.
-3. `scripts/cache-get.sh`: an entry that exists without `.complete` is a
-   *candidate*, verified with Lake (`lake build --no-build`) and adopted when it
-   certifies (the marker is then written); when it does not certify it is left
-   in place and a replacement is filled. No path deletes an entry before a
-   verified replacement exists: the refill loop no longer removes the entry, and
-   `seed` moves the old entry aside and restores it if the install fails.
+Retention is unchanged: `gc` still drops entries no worktree's manifest names
+(`lean-categories#149`'s disk rule). That is eviction of abandoned revisions, not
+invalidation of a revision a worktree resolves.
 
-Retention unchanged: `gc` still drops entries no worktree's manifest names
-(`lean-categories#149`'s disk rule). That is eviction of abandoned revisions,
-not invalidation of a revision a worktree resolves, and #245 does not ask for a
-different disk policy.
+## Red evidence, round 1 — the two original defects
 
-## Red evidence (before the repair)
-
-`logs/red-regressions.log`, `python3 -m pytest tests/focused_build -q`, exit 1,
-4 failed / 1 passed, 1.54 s (the second red run; the first, `logs/` of the
-first attempt, poisoned the shared trees with 4.33.1 objects and was discarded
-after the trees were relinked).
+`python3 -m pytest tests/focused_build -q -p no:cacheprovider`,
+`logs/red-regressions.log`: exit 1, **4 failed / 1 passed in 20.17 s**
+(20.390 s wall).
 
 | Selector | Behaviour before the repair |
 | --- | --- |
-| `just test-file LeanCategories/CategoryTheory/OneCat/Universes.lean` with `HOME` lacking `.elan` (`logs/red-toolchain-recipe-manual.log`) | exit 1, 21.37 s; the trace shows `/opt/lean/bin/lean`; `Batteries/Lean/Meta/DiscrTree.lean:42`, `ProofWidgets/Data/Html/Elab.lean:6` and `Mathlib/Tactic/Linter/Header.lean:429` fail on the system compiler's missing objects |
-| `test_focused_recipe_reports_the_missing_pinned_toolchain` | exit 1; failure names no missing installation, `/opt/lean` in the trace |
-| `test_entry_without_a_marker_is_verified_and_adopted` | exit 1; `cache-get: … leaving its tree empty`, cache preparation attempted for a certifying entry, no `.complete` written |
-| `test_failed_cache_preparation_preserves_a_marked_entry` | exit 1; entry went from two files to `{}` — deleted before the replacement existed |
-| `test_failed_cache_preparation_preserves_an_unmarked_entry` | passed; guard, not a witness (the cold path leaves the entry on disk) |
+| `just test-file LeanCategories/CategoryTheory/OneCat/Universes.lean` with `HOME` lacking `.elan` (`logs/red-toolchain-recipe-manual.log`) | exit 1, 21.37 s; the trace shows `/opt/lean/bin/lean`; `Batteries/Lean/Meta/DiscrTree.lean:42`, `ProofWidgets/Data/Html/Elab.lean:6`, `Mathlib/Tactic/Linter/Header.lean:429` fail on the system compiler's missing objects |
+| `test_focused_recipe_reports_the_missing_pinned_toolchain` | exit 1; the failure names no missing installation and `/opt/lean` is in the trace |
+| `test_entry_without_a_marker_is_verified_and_adopted` | exit 1; the entry is treated as cold and cache preparation is attempted for a certifying entry |
+| `test_failed_cache_preparation_preserves_a_marked_entry` | exit 1; the entry went from two files to `{}` — deleted before its replacement existed |
+| `test_failed_cache_preparation_preserves_an_unmarked_entry` | passed; a guard, not a witness (the cold path left the entry on disk) |
 
-`logs/repro-cache-get-pinned.log` records that `lake exe cache get` *succeeds*
-on this host at the pin (`No files to download`, `Already decompressed 9160
-file(s)`, 2.98 s), because the pinned Mathlib tree already carries its built
-cache executable. The observed elaboration failure at `Cache/Requests.lean:1008`
-therefore cannot be reproduced here; the regressions supply that failure
-condition (one `lake exe cache get` exit and its message) and run the
-repository's own script against a worktree-shaped workspace and store.
+## Green evidence, round 1
 
-## Green evidence (after the repair)
+5 passed in 0.52 s (that log has since been replaced by the round-2 run below).
 
-Same test file, same selectors: `python3 -m pytest tests/focused_build -q`,
-exit 0, 5 passed in 0.52 s (`logs/green-regressions.log`).
+## Red evidence, round 2 — what the review found still false
 
-| Selector | Behaviour after the repair |
+`logs/red-review-2-regressions.log`: exit 1, **3 failed / 8 passed in 1.34 s**
+(1.567 s wall), on the published code.
+
+| Selector | Behaviour before this repair |
 | --- | --- |
-| `just test-file …/OneCat/Universes.lean` with `HOME` lacking `.elan` | exit 1 in under a second, naming `$HOME/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin` and `elan toolchain install leanprover/lean4:v4.37.0-rc1`; nothing from `/opt/lean` runs |
-| `test_toolchain_script_resolves_the_pin` | `scripts/lean-toolchain-bin.sh` prints the toolchain's `bin`, and its `lean --version` reports `4.37.0-rc1` |
-| `test_entry_without_a_marker_is_verified_and_adopted` | exit 0; entry relinked and certified, `.complete` written, no cache preparation attempted, entry's files unchanged |
-| `test_failed_cache_preparation_preserves_a_marked_entry` | exit non-zero with the cache failure exercised, entry byte-identical, and a later run over the same store adopts it and exits 0 |
-| `test_failed_cache_preparation_preserves_an_unmarked_entry` | exit non-zero, entry byte-identical |
+| `test_adoption_of_a_package_whose_root_is_not_its_name` | a `Main.lean` package is adopted and marked with **no** `build --no-build` line in the Lake call log |
+| `test_adoption_refuses_an_uncertified_entry_without_a_namesake_root` | the one Lake check asked answers failure, and `.complete` is written anyway |
+| `test_seed_restore_failure_keeps_the_entry_at_its_path` | a failed restoration leaves nothing at `$e`; the entry survives only as `$e.old.$$` |
 
-The focused module through its real recipe, pinned toolchain installed:
+`test_seed_installs_a_verified_replacement`, the first-move failure and the
+install-with-working-restore regression passed on the published code: they are
+guards for behaviour that already held, so the restored path is shown working
+before its failure modes mean anything.
 
-| Command | Result | Elapsed |
-| --- | --- | --- |
-| `just test-file LeanCategories/CategoryTheory/OneCat/Universes.lean` | exit 0, `Build completed successfully (1348 jobs)` (`logs/green-recipe-universes.log`) | 0.47 s |
+The fixture answers `build --no-build` per call (`STUB_CERTIFY_SEQ`), creates the
+olean the cache step would, and carries an `mv` that fails on named occurrences
+only — which is how the three `seed` branches are reached without pretending the
+filesystem failed.
 
-The recipe keeps its `timeout 60s` bound (`LEAN_TEST_TIMEOUT`); the wrapper
-process bound in the regression is 600 s so that the *unfixed* recipe fails on
-its own behaviour rather than on the harness.
+## Green evidence, round 2
+
+`python3 -m pytest tests/focused_build -q -p no:cacheprovider`,
+`logs/green-regressions.log`: exit 0, **11 passed in 1.36 s** (1.590 s wall).
+
+The focused module through its real recipe, at the repaired revision
+`ec55c235380df70a51928779cb1b64102e69c648`, with the compiler the recipe
+resolved recorded first (`logs/green-recipe-universes.log`):
+
+```
+resolved toolchain bin: …/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12…, Release)
+revision: ec55c235380df70a51928779cb1b64102e69c648
+Build completed successfully (1348 jobs).
+build-timing: exit status 0
+real 0m0.509s
+```
 
 ## Real-environment rehearsal
 
-The shared store was empty after T001 (48 KB of lock directories). It was
-reseeded by hardlink from this worktree's pinned trees **without** any
-`.complete` marker — the state T001 found — and then `just cache` was run:
+The store was reseeded marker-less from this worktree's pinned trees — the state
+T001 found — and `just cache` was run (`logs/real-cache-adoption.log`, exit 0,
+15.63 s):
 
-- all eleven packages adopted: `cache-get: mathlib: adopted … (no .complete
-  marker; Lake certifies it)`, likewise BrauerGroup, plausible,
-  LeanSearchClient, importGraph, proofwidgets, aesop, Qq, batteries, checkdecls,
-  Cli (`logs/real-cache-adoption.log`);
-- exit 0 in 16.29 s, no `lake exe cache get` and no `lake build` beyond
-  certification, `store: every entry is named by some worktree's manifest`;
-- the store now carries `.complete` for every entry and reports oleans per
-  package (mathlib 8757), so later focused builds link instead of decompressing.
+- every package shows Lake's own result before its adoption, `checkdecls`
+  included: `cache-get: checkdecls: All targets up-to-date (4 jobs).` then
+  `cache-get: checkdecls: adopted … (no .complete marker; Lake certifies it)`;
+- no `lake exe cache get` and no build beyond certification;
+- `store: every entry is named by some worktree's manifest`, and the store
+  reports oleans per package (mathlib 8757, checkdecls 1), so later focused
+  builds link instead of decompressing.
 
-`lake exe cache get` *succeeds* on this host at this pin, so the destructive
-path could not be rehearsed live: the failure it needs (`Cache/Requests.lean:1008`)
-is not reproducible while the pinned Mathlib tree carries a built cache
-executable. The destructive path is witnessed by the fixture instead, and that
-is the honest split: real script, real store layout, supplied cache-tool
-failure.
+`lake exe cache get` *succeeds* on this host at this pin, so the cache tool's
+failure — and a live wipe — cannot be reproduced here; the regressions supply
+that failure and run the repository's own script against a worktree-shaped
+workspace and store.
 
 ## Acceptance, item by item
 
 | Acceptance clause | Where |
 | --- | --- |
-| Focused recipe uses the pinned toolchain | `scripts/lean-toolchain-bin.sh`; `justfile:28-30,67-69,81-83`; `scripts/cache-get.sh:79-85` |
-| Missing Elan fails with the actual missing dependency, no system Lean | `scripts/lean-toolchain-bin.sh:36-56`; red/green recipe selectors above |
-| Missing `.complete` is not proof of invalidity | `scripts/cache-get.sh:553-561` (adopt) |
-| Old entries preserved until a verified replacement exists | `scripts/cache-get.sh:266-289` (`seed` moves aside, restores on failure); `:595-604` (no `rm -rf` in the refill) |
-| Failed cache preparation leaves pre-existing entries intact | `test_failed_cache_preparation_preserves_a_marked_entry`, `…_an_unmarked_entry` |
-| Focused red regressions committed before the fix | `89a45492` (rebased onto `fde01271` before delivery; it was `d74b2b55` on `4250e45`) |
-| Smallest repair, unchanged tests green | `47171484`; the only test edit is the snapshot assertion that forbade the marker adoption writes, and red was re-run with it |
+| Focused recipe uses the pinned toolchain | `scripts/lean-toolchain-bin.sh`; `justfile:29,68,82`; `scripts/cache-get.sh:79-85` |
+| Missing Elan fails with the actual missing dependency, no system Lean | `scripts/lean-toolchain-bin.sh:36-56`; the two recipe selectors |
+| Missing `.complete` is not proof of invalidity | `scripts/cache-get.sh:605-611` |
+| Adoption claims Lake's word only after a Lake check | `pkg_root_module` `:124`, `certify` `:204-217`, `adopt` `:251-262`, marker `:610`; `test_adoption_of_a_package_whose_root_is_not_its_name`, `test_adoption_refuses_an_uncertified_entry_without_a_namesake_root` |
+| Old entries preserved until a verified replacement exists | `seed` `:295-343` (certify first, move aside, guarded restore); refill `:650` |
+| A failed install leaves the entry usable at its own path | `:313-340`; the three `seed` regressions |
+| Failed cache preparation leaves pre-existing entries intact | the two `test_failed_cache_preparation_…` selectors |
+| Red regressions committed before each fix | `89a45492` (round 1), `f469aa9f` (round 2) |
 | Pins unchanged, no install, no purge, no destructive git, no rewrite | `git diff 4250e45..HEAD` touches `justfile`, `scripts/`, `tests/`, this directory only |
-| Affected module through its real recipe | `just test-file …/OneCat/Universes.lean`, exit 0, 0.47 s |
+| Affected module through its real recipe, compiler proven | `logs/green-recipe-universes.log` |
 
 Frontier Simplify (`measure.sh '^(docs|scripts|specs|build-timings|build-logs|\.github|site|Tools|tests)/' '^LeanCategories/'`)
-was run at the red commit `89a45492`: machinery 1572224 LOC against product 279872 LOC, an
-inherited standing ratio; this unit adds one 54-line resolver and one test
-module, and deletes a destructive branch, so it moves the ratio toward the
-product.
+was run at the red commit `89a45492`: machinery 1572224 LOC against product
+279872 LOC, an inherited standing ratio; this unit adds one 54-line resolver and
+one test module and removes a destructive branch.
 
 ## Workflow state
 
 `9b6676fb` (owner-sdd, work unit `lean-categories-245-focused-build-recipes`):
-`intake` → route `bug`; `defect-first/reproduce` → `red_committed`;
-`defect-first/plan-repair` → `planned`; `delivery-loop/0/execute` → `executed`.
-The `audit-contribution` stage requires a fresh, independent, non-author
-subagent, which this session cannot spawn; the review is obtained by the
-orchestrator and the run stops there rather than self-approving.
+`intake` → `bug`; `defect-first/reproduce` → `red_committed`;
+`defect-first/plan-repair` → `planned`; `delivery-loop/0/execute` → `executed`;
+`delivery-loop/0/converge` → `converged`;
+`delivery-loop/0/audit-if-converged/audit-contribution` → blocked dependency
+(no subagent mechanism in this session). The review of `d8c440ab` came back NOT
+MET, so the run goes round the delivery loop again on the findings above: red
+`f469aa9f`, repair `ec55c235`, evidence this commit. Fresh independent review of
+the new revision is required and #245 stays open.
 
 ## Remaining defect and limits
 
-- `gc`'s eviction is unchanged: an entry whose revision **no** worktree's
-  manifest names is still dropped, marker or no marker, because that is
-  `lean-categories#149`'s disk bound and this issue asks for preservation of
-  entries the workspace resolves. If the T001 store loss was caused by that
-  rule rather than by the refill `rm -rf`, this repair does not prevent the
-  former; it removes the latter and the marker-based invalidation, and names
-  the difference rather than claiming a broader fix.
+- `gc` still evicts revisions no worktree's manifest names, marker or no marker
+  (`lean-categories#149`'s disk rule). If T001's loss came from that rule rather
+  than from the refill `rm -rf`, this repair does not prevent it; it removes the
+  refill deletion and the marker-based invalidation, and says which is which.
+- A package with no resolvable root module now aborts `seed` instead of writing
+  a marker it cannot stand behind. No package in the current manifest is in that
+  state (`checkdecls` resolves to `Main`); a future one would need its lakefile
+  root to be readable.
 - The cache executable's failure at `Cache/Requests.lean:1008` is a Mathlib
-  defect at the pin, unfixed here (dependency pins are out of scope). The
-  recipes now survive it without losing the store.
-- `lake exe cache get` succeeding here means the real store is now populated
-  and marked; a later `just update` to a new Mathlib head will seed a second
-  entry and gc the old head exactly as before.
+  defect at the pin, not repaired here: dependency pins are out of scope, but
+  the recipes now survive it without losing the store.
