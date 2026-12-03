@@ -97,7 +97,7 @@ or kernel-private mathematical definitions are acceptable.
 
 - [X] T004 [US1] #193: run and record in the issue the search of plan.md "Search before
   authoring" (row #193). Acceptance: the record names each query, each surface and each hit.
-- [ ] T005 [US1] #193: declare `op.magmas.mul` and `op.additive_magmas.add`; make every row of
+- [X] T005 [US1] #193: declare `op.magmas.mul` and `op.additive_magmas.add`; make every row of
   monoids, semigroups, groups, semirings, rings and modules a `refines` restriction with its
   agreement theorem; register the structural chain additive monoids → additive semigroups →
   additive magmas → sets and semirings → additive commutative monoids; set
