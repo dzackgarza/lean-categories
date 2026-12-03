@@ -35,8 +35,8 @@ and leave T002 open for independent review.
 
 | Query | Surface | Hit |
 | --- | --- | --- |
-| `rg 'functorEquiv\|CatCommSqOver\|catCommSq' Mathlib/CategoryTheory/Limits/Shapes/Pullback/Categorical/Basic.lean` | Mathlib | `CategoricalPullback.functorEquiv : (X ⥤ F ⊡ G) ≌ CatCommSqOver F G X` (`:354`), `CatCommSqOver` (`:204`), `CategoricalPullback.catCommSq` (`:153`), `mkIso` (`:160`), `Hom.w\'` (`:127`) — the owner of the universal property, reused rather than reproved |
-| `rg 'hComp\|vComp\|hInv\|vInv' Mathlib/CategoryTheory/CatCommSq.lean` | Mathlib | `CatCommSq.hComp` (`:70`), `hComp\'` (`:81`), `vComp` (`:87`), `hInv`/`vInv` (`:108`, `:149`) — the pasting of 2-commutative squares, the owner the composite 2-cell is built from |
+| `rg 'functorEquiv\|CatCommSqOver\|catCommSq' Mathlib/CategoryTheory/Limits/Shapes/Pullback/Categorical/Basic.lean` | Mathlib | `CategoricalPullback.functorEquiv : (X ⥤ F ⊡ G) ≌ CatCommSqOver F G X` (`:354`), `CatCommSqOver` (`:204`), `CategoricalPullback.catCommSq` (`:153`), `mkIso` (`:160`), `Hom.w'` (`:127`) — the owner of the universal property, reused rather than reproved |
+| `rg 'hComp\|vComp\|hInv\|vInv' Mathlib/CategoryTheory/CatCommSq.lean` | Mathlib | `CatCommSq.hComp` (`:70`), `hComp'` (`:81`), `vComp` (`:87`), `hInv`/`vInv` (`:108`, `:149`) — the pasting of 2-commutative squares, the owner the composite 2-cell is built from |
 | `rg 'inverseImage\|prop_of_iso\|isoMk\|homMk' Mathlib/CategoryTheory/ObjectProperty/*.lean` | Mathlib | `ObjectProperty.inverseImage` (`Basic.lean:151`), `IsClosedUnderIsomorphisms.prop_of_iso` (`ClosedUnderIsomorphisms.lean:35`), `ObjectProperty.isoMk`/`homMk`/`id_hom`/`comp_hom` (`FullSubcategory.lean:102,83,73,77`) — the transport of the property proof across the pullback comparison |
 | `python3 scripts/formalization_corpus.py search "categorical pullback of functors pseudopullback"` / `"pseudopullback pasting"` | formalization corpus | one source, `jwiegley__category-theory/Instance/Cat/Pullback.v` (Rocq), which constructs the fibre product of categories and proves its universal property; its own header records that it is about the *strict* ambient, with **no** pasting, no 2-categorical universal property, no iso-comma and no comparison to a pseudopullback. Negative for ppasting: nothing to port. |
 | web: "Lean Mathlib CategoricalPullback functorEquiv CatCommSq pseudopullback pasting 2-cell" (ceramic) | ecosystem | no result |
@@ -45,18 +45,18 @@ and leave T002 open for independent review.
 
 ## Decisions taken
 
-1. **The universal property is Mathlib\'s, exported at the classifier interface.**
+1. **The universal property is Mathlib's, exported at the classifier interface.**
    `Classifier.reindex_universal F A X` is `CategoricalPullback.functorEquiv F.toFunctor
    A.forget.toFunctor X`, with `reindex_universal_fst` recording that a functor to the reindexed
    total is presented by its composites with the two projections. `ReindexTests.reindex_universal_eq_functorEquiv`
-   is the `rfl` proof that the exported statement *is* Mathlib\'s, so the acceptance cannot drift
+   is the `rfl` proof that the exported statement *is* Mathlib's, so the acceptance cannot drift
    from the owner.
 2. **`ClassifierSquare` is data.** Fields `base`, `total`, `iso : CatCommSq …` exactly as
-   `data-model.md` states; the 2-cell is the record\'s own field and `twoCell` names it. No
-   `Nonempty`, no existence proposition: `Tools/Linters.lean`\'s `noBareNonempty` would refuse one
+   `data-model.md` states; the 2-cell is the record's own field and `twoCell` names it. No
+   `Nonempty`, no existence proposition: `Tools/Linters.lean`'s `noBareNonempty` would refuse one
    anyway.
 3. **Composition pastes the 2-cells.** `ClassifierSquare.comp S₁ S₂` is over the composite base
-   `S₂.base ≫ S₁.base` and carries `CatCommSq.hComp\' S₂.iso S₁.iso`. `pastingHom` writes the
+   `S₂.base ≫ S₁.base` and carries `CatCommSq.hComp' S₂.iso S₁.iso`. `pastingHom` writes the
    same composite out as associators, whiskerings and the two 2-cells; `comp_iso_hom` is `rfl`
    (`(S₁.comp S₂).twoCell.hom = pastingHom S₁ S₂`) and `comp_iso_hom_app` gives the component
    formula `S₁.twoCell.hom.app (S₂.total.obj x) ≫ S₁.base.map (S₂.twoCell.hom.app x)`.
@@ -72,7 +72,7 @@ and leave T002 open for independent review.
    or the removed structures (`rg` over `*.lean`/`*.md`).
 6. **The strict property shadow needs its repleteness, and it is proved not assumed.**
    `reindexOfPropertyEquiv` (`Prop. 7.3` in the strict model) takes
-   `hP : P.IsClosedUnderIsomorphisms` and transports the `P`-proof across the pullback\'s
+   `hP : P.IsClosedUnderIsomorphisms` and transports the `P`-proof across the pullback's
    comparison isomorphism. That is exactly the repleteness `FOUNDATIONS` Def. 6.2 records; for
    commutativity of magmas it is proved (`isCommutativeMagma_closedUnderIsomorphisms`) from the
    bijectivity of an iso of magmas. The unit and counit only elaborate when the two functors are
@@ -93,16 +93,16 @@ and leave T002 open for independent review.
 | Pullback identity and composition coherences at their owner | `CategoricalPullback.lean:190`, `:285` |
 | Reindexing preserves the property classifier | `Reindex.lean:116`, `:130`, `:150`, `:170` |
 | Commutativity of magmas along groups = commutative groups, by proved equivalence | `ReindexTests.lean:85` (`groupsToMagmas`), `:91` (repleteness), `:101` (`commutativeGroups`), `:107` (its objects are the commutativity proofs), `:118` (`reindexCommutativeEquiv`), `:126` (targeted at `commutativeGroups`) |
-| Composite square\'s 2-cell is the pasting of its two 2-cells | `ReindexTests.lean:148`, `:152`, `:158` |
+| Composite square's 2-cell is the pasting of its two 2-cells | `ReindexTests.lean:148`, `:152`, `:158` |
 | New module in `LeanCategories/All.lean` | `All.lean:347` |
 
 ## Focused evidence
 
-Recipe: `just test-file <module>` — `lake build +<module>` through the lakefile\'s
+Recipe: `just test-file <module>` — `lake build +<module>` through the lakefile's
 `relaxedAutoImplicit = false` and `weak.linter.mathlibStandardSet = true`, under a `timeout 60s`
 bound, in `.scratch/wt005-t002` at `d736c9ee` (toolchain `leanprover/lean4:v4.37.0-rc1`, Mathlib
 `7b706cc67efa`). Each log is complete and carries the recipe header (run, revision, toolchain,
-Mathlib revision, input), the recipe\'s own `build-timing: exit status`, and the job count.
+Mathlib revision, input), the recipe's own `build-timing: exit status`, and the job count.
 Nothing was installed and no dependency pin changed. The matching E7 timing records are committed
 beside this package under `build-timings/`: `…231756.798275306Z` (CategoricalPullback),
 `…231757.272745561Z` (Reindex), `…231807.746175535Z` (the red reconstruction) and
@@ -117,7 +117,7 @@ beside this package under `build-timings/`: `…231756.798275306Z` (CategoricalP
 | `CategoryTheory/OneCat/ReindexTests.lean` | `logs/green-ReindexTests.log` | `Build completed successfully (6684 jobs)` | 0 |
 
 No warning originates in the three changed modules or in the new test module. The two warnings in
-the test module\'s log are replayed dependency warnings already present on `main`
+the test module's log are replayed dependency warnings already present on `main`
 (`Foundation/Mathlib.lean:14` deprecated import; `Algebra/Concrete/Magmas.lean:119` whitespace).
 
 ### Red
@@ -133,8 +133,11 @@ error: ReindexTests.lean:95:11: Tactic `rcases` failed: `x✝ : ?m.16` is not an
 build-timing: exit status 1
 ```
 
-The acceptance module\'s *first* run produced 8 errors over its whole text; that run\'s console
-output was not retained to a file and is not presented as a log here. After both the red capture
+The acceptance module's *first* run failed with three elaboration errors in its statements — a
+universe constraint at the universal-property test, an unknown `…inverseImage` spelling, and
+argument inference for `comp_iso_hom_app` — plus, after those, a missing `HasForget₂` import and
+the wrong `bijective_of_isIso` name. That run's console output was not retained to a file and is
+not presented as a log here. After both the red capture
 and the reconstruction the published file was restored, and `logs/green-ReindexTests.log` is the
 run of the published source.
 
@@ -162,19 +165,33 @@ contribution.
 
 ### Not run
 
-`just test` (the full gate) and a whole-`LeanCategories.All` elaboration were not run: T002\'s
+`just test` (the full gate) and a whole-`LeanCategories.All` elaboration were not run: T002's
 acceptance is the test module and its import closure (plan.md Contract F step 6 names the module
-list, and the task names no whole-library gate). `All.lean`\'s new import line names a module that
+list, and the task names no whole-library gate). `All.lean`'s new import line names a module that
 is itself green here and whose import closure is the four modules above.
+
+## Frontier Simplify audit (before_converge hook)
+
+`sh ~/ai/spec-kit/extensions/frontier-simplify/skills/frontier-simplify-audit/scripts/measure.sh
+'^(\.github|docs|scripts|specs|build-timings|build-logs|site|Tools|Integration)/' '^LeanCategories/'`
+at `3982c9e4`, plus `git log --first-parent --numstat`.
+
+Repository-wide the standing ratio is 1 572 309 machinery LOC to 280 253 product LOC, with 12 of
+4175 commits flagged as candidate loop commits (0.3 %); that is the repository's inherited state,
+not this unit's. This unit's own contribution is product: 536 lines across the three Lean modules
+(240 `CategoricalPullback`, 129 `Reindex`, 166 `ReindexTests`, 1 `All`) — a mathematical interface
+and its behavioural tests. Its support is 180 lines of evidence README plus retained logs and
+timing records, no new machinery, audit or gate. The delivered behaviour is the focused green run
+of the acceptance module, not a claim.
 
 ## Remaining obligations for review
 
-* Independent non-author review of this contribution against FR-003, `data-model.md`\'s
+* Independent non-author review of this contribution against FR-003, `data-model.md`'s
   `ClassifierSquare` and `FOUNDATIONS` Def. 7.1 / Prop. 7.3. T002 stays unchecked and #30 open
   until that review.
-* T003–T005 remain untouched, as do T001\'s declarations.
-* Not attempted here, and not part of T002\'s acceptance: a comparison theorem identifying the
+* T003–T005 remain untouched, as do T001's declarations.
+* Not attempted here, and not part of T002's acceptance: a comparison theorem identifying the
   square of `reindex (G ≫ F) A` with the composite of the two reindexing squares *under*
   `reindexCompEquiv` (the 2-cell comparison along the pasting equivalence). The pasting that
-  `comp_iso_hom` states is the pasting of the composite square\'s own two 2-cells; the
+  `comp_iso_hom` states is the pasting of the composite square's own two 2-cells; the
   transported form would be a further coherence.
