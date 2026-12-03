@@ -2073,7 +2073,8 @@ def LimitObjectNameError.toMessageData : LimitObjectNameError → MessageData
   | .wrappedFiniteObject id label =>
     m!"limit {id.raw}: objectNames finite index {label} is not the unwrapped Fin object"
   | .finiteShapeWithoutNamingScheme id =>
-    m!"limit {id.raw}: the finite index shape has no registered object naming scheme"
+    m!"limit {id.raw}: no finite object naming scheme is registered and the index is not \
+      known to be Infinite"
   | .unsupportedNamingScheme id =>
     m!"limit {id.raw}: no finite object naming scheme is registered for this index type"
 
@@ -2148,8 +2149,9 @@ def validateFinObjectNames (e : LimitEntry) (index : Expr) (n : Nat) : MetaM Uni
 /-- Validate the complete finite-shape naming field at its only schema owner. Aliases are
 normalized before dispatch. Recognized finite shapes must declare every object; zero-object shapes
 declare none; another concretely `Finite` index without a naming scheme is refused even when its
-name field is empty. A genuinely nonfinite index cannot acquire a finite presentation, and a
-generic diagram cannot acquire names by specializing its shape metavariable. -/
+name field is empty. Every other static index must have an `Infinite` witness to use the empty
+field: absence of finite-instance evidence is not evidence of infinite extent. A generic diagram
+cannot acquire names by specializing its shape metavariable. -/
 def validateLimitObjectNamesResult (e : LimitEntry) : ExceptT LimitObjectNameError MetaM Unit := do
   -- Aliases do not evade the finite-shape contract or reject a complete set of names.
   let index ← withTransparency .all <| whnf (← limitShapeIndex e)
@@ -2197,8 +2199,17 @@ def validateLimitObjectNamesResult (e : LimitEntry) : ExceptT LimitObjectNameErr
   let finiteType ← mkAppM ``Finite #[index]
   if (← synthInstance? finiteType).isSome then
     throwThe LimitObjectNameError (.finiteShapeWithoutNamingScheme e.id)
-  unless e.objectNames.isEmpty do
-    throwThe LimitObjectNameError (.unsupportedNamingScheme e.id)
+  -- `Discrete T` has no automatic `Infinite` instance, so use the evidence on its base type.
+  let carrier ←
+    if index.isAppOfArity ``CategoryTheory.Discrete 1 then
+      withTransparency .all <| whnf index.appArg!
+    else
+      pure index
+  if (← synthInstance? (← mkAppM ``Infinite #[carrier])).isSome then
+    unless e.objectNames.isEmpty do
+      throwThe LimitObjectNameError (.unsupportedNamingScheme e.id)
+    return
+  throwThe LimitObjectNameError (.finiteShapeWithoutNamingScheme e.id)
 
 /-- Exception-based finite-name validation retained for `validateLimit`. -/
 def validateLimitObjectNames (e : LimitEntry) : MetaM Unit := do
