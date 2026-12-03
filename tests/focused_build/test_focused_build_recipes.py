@@ -8,18 +8,30 @@ Two defects were observed while preparing a focused build (feature 005 T001,
    the system Lean at `/opt/lean/bin/lake` (4.33.1) instead of the toolchain
    `lean-toolchain` pins (`leanprover/lean4:v4.37.0-rc1`). The focused build then
    fails on the system compiler's own missing Olean, not on the target module.
-2. `scripts/cache-get.sh` treats a store entry without a `.complete` marker as
-   cold, and its refill path deletes a pre-existing entry (`rm -rf`) before a
-   replacement exists. When Mathlib's cache executable does not elaborate at the
-   pin (`Cache/Requests.lean:1008`), the run aborts and the entry is gone.
+2. `scripts/cache-get.sh` treated a store entry without a `.complete` marker as
+   cold, and its refill path deleted a pre-existing entry (`rm -rf`) before a
+   replacement existed. When Mathlib's cache executable does not elaborate at the
+   pin (`Cache/Requests.lean:1008`), the run aborted and the entry was gone.
+
+The first repair left two claims untested, and both were false:
+
+3. Adoption wrote `.complete` where no Lake check ran at all, because a package
+   whose root module is not named after it (`checkdecls` has `Main.lean`) had no
+   "root module" to check and certification returned success for having checked
+   nothing. The marker then says "Lake certifies it" about a package Lake never
+   saw.
+4. `seed` moved a pre-existing entry aside and restored it with an unchecked
+   `mv`: a restoration that failed left the old entry only under
+   `$e.old.$$`, with nothing at the entry's own path.
 
 The regressions drive the real entry points: the `justfile` recipe for defect 1,
-and `scripts/cache-get.sh` for defect 2 against a workspace shaped like a
+and `scripts/cache-get.sh` for the rest, against a workspace shaped like a
 worktree (a package checkout at a revision, a manifest naming it, a store entry,
-and a `lake` that answers exactly the two calls the script makes). What the
-fixture substitutes is the environment: the store, and the cache tool's failure.
-The script, its store layout, its lock, its certification and its eviction are
-the repository's own.
+and a `lake` that answers exactly the calls the script makes). What the fixture
+substitutes is the environment: the store, the cache tool's failure, and — only
+in the move regressions — a `mv` that fails where the filesystem would have to
+fail for the case to arise. The script, its store layout, its lock, its
+certification and its eviction are the repository's own.
 
 Run with:
 
@@ -40,33 +52,79 @@ CACHE_GET = ROOT / "scripts" / "cache-get.sh"
 TOOLCHAIN_SCRIPT = ROOT / "scripts" / "lean-toolchain-bin.sh"
 PIN = (ROOT / "lean-toolchain").read_text().strip()
 FOCUSED_MODULE = "LeanCategories/CategoryTheory/OneCat/Universes.lean"
+REAL_MV = shutil.which("mv") or "/usr/bin/mv"
 
 # `scripts/cache-get.sh` keys an entry by the toolchain file with every run of
 # characters outside `[A-Za-z0-9._-]` folded to one underscore.
 TOOL = re.sub(r"[^A-Za-z0-9._-]+", "_", PIN)
 
 # The two Lake calls `scripts/cache-get.sh` makes. `build --no-build` is its
-# certification of an entry against the workspace; `exe cache get` is the cache
-# preparation whose failure at the pin is the observed one.
+# certification of an entry against the workspace -- the answer is scripted by
+# `STUB_CERTIFY_SEQ`, one digit per call, so a regression can say "not
+# certified, then certified" and reach the later stages. `exe cache get` is the
+# cache preparation whose failure at the pin is the observed one.
 STUB_LAKE = """#!/usr/bin/env bash
 printf 'stub-lake %s\\n' "$*" >> "${STUB_LAKE_LOG:?}"
+count() {
+  local file="${STUB_LAKE_LOG}.$1" n
+  n=$(( $(cat "$file" 2>/dev/null || echo 0) + 1 ))
+  printf '%s' "$n" > "$file"
+  printf '%s' "$n"
+}
+make_olean() {
+  local module="${1:-Mathlib}"
+  mkdir -p "${STUB_TREE:?}"
+  printf 'olean built by the fixture\\n' > "${STUB_TREE}/${module//./\\/}.olean"
+}
 case "${1:-}" in
   build)
     if [ "${2:-}" = "--no-build" ]; then
-      if [ "${STUB_CERTIFY_EXIT:-1}" = 0 ]; then exit 0; fi
-      echo "stub-lake: the workspace does not certify against the store" >&2
-      exit "${STUB_CERTIFY_EXIT:-1}"
+      call="$(count certify)"
+      read -r -a sequence <<< "${STUB_CERTIFY_SEQ:-1}"
+      index=$(( call - 1 ))
+      [ "$index" -ge "${#sequence[@]}" ] && index=$(( ${#sequence[@]} - 1 ))
+      code="${sequence[$index]}"
+      if [ "$code" != 0 ]; then
+        echo "stub-lake: the workspace does not certify against the store" >&2
+        exit "$code"
+      fi
+      exit 0
     fi
-    echo "stub-lake: build failed" >&2
-    exit 1 ;;
+    make_olean "${2#+}"
+    exit "${STUB_BUILD_EXIT:-0}" ;;
   exe)
-    echo "stub-lake: error: Mathlib/Cache/Requests.lean:1008:8: expected term" >&2
-    exit "${STUB_CACHE_EXIT:-1}" ;;
+    if [ "${STUB_CACHE_EXIT:-1}" != 0 ]; then
+      echo "stub-lake: error: Mathlib/Cache/Requests.lean:1008:8: expected term" >&2
+      exit "${STUB_CACHE_EXIT:-1}"
+    fi
+    make_olean "${4:-Mathlib}"
+    exit 0 ;;
   *)
     echo "stub-lake: unsupported call: $*" >&2
     exit 1 ;;
 esac
 """
+
+# A `mv` that fails on the Nth call whose destination matches a pattern, and
+# otherwise does the real move. `seed` moves the old entry to `$e.old.$$`, the
+# new tree to `$e`, and the old entry back to `$e`; a filesystem on which the
+# first succeeds and a later one does not is what the restoration branch has to
+# survive, and this is how a regression reaches it.
+STUB_MV = """#!/usr/bin/env bash
+target="${*: -1}"
+if [ -n "${STUB_MV_FAIL_PATTERN:-}" ] && [[ "$target" == $STUB_MV_FAIL_PATTERN ]]; then
+  file="${STUB_MV_LOG:?}.count"
+  n=$(( $(cat "$file" 2>/dev/null || echo 0) + 1 ))
+  printf '%s' "$n" > "$file"
+  for occurrence in ${STUB_MV_FAIL_OCCURRENCES:-1}; do
+    if [ "$n" -eq "$occurrence" ]; then
+      echo "stub-mv: cannot move onto $target" >&2
+      exit 1
+    fi
+  done
+fi
+exec REAL_MV "$@"
+""".replace("REAL_MV", REAL_MV)
 
 
 def elan_toolchain_dir(elan_home: Path) -> str:
@@ -95,13 +153,18 @@ def snapshot(directory: Path) -> dict:
     }
 
 
-def make_workspace(base: Path, *, complete_marker: bool) -> dict:
+def make_workspace(base: Path, *, complete_marker: bool, root_name: str = "Mathlib") -> dict:
     """A worktree-shaped workspace, its store entry, and the pinned toolchain.
 
     The workspace is a git repository with one package checkout at a revision,
     which is what `named_revs`, `pkg_rev` and `git worktree list` read. The
     store entry is hardlinked into the workspace, which is what a worktree
     linked into the shared store looks like.
+
+    `root_name` is the package's root module. Its default matches the package
+    name (`mathlib` -> `Mathlib.lean`); `"Main"` is the case a real package
+    (`checkdecls`) has and the one the first repair certified without asking
+    Lake.
     """
     workspace = base / "workspace"
     (workspace / "scripts").mkdir(parents=True)
@@ -113,8 +176,12 @@ def make_workspace(base: Path, *, complete_marker: bool) -> dict:
 
     package = workspace / ".lake" / "packages" / "mathlib"
     package.mkdir(parents=True)
-    (package / "Mathlib.lean").write_text("-- fixture: Mathlib's root module\n")
+    (package / f"{root_name}.lean").write_text(f"-- fixture: the package's root module\n")
     (package / "README.md").write_text("fixture package for lean-categories#245\n")
+    if root_name != "Mathlib":
+        (package / "lakefile.toml").write_text(
+            'name = "mathlib"\n\n[[lean_exe]]\nname = "fixture"\nroot = "%s"\n' % root_name
+        )
     git(package, "init", "-q", "-b", "main")
     git(package, "add", "-A")
     git(package, "commit", "-qm", "fixture package")
@@ -147,14 +214,19 @@ def make_workspace(base: Path, *, complete_marker: bool) -> dict:
     store = base / "store"
     entry = store / "mathlib" / f"{rev}-{TOOL}"
     (entry / "lib" / "lean").mkdir(parents=True)
-    (entry / "lib" / "lean" / "Mathlib.olean").write_bytes(b"pre-existing olean bytes\n")
+    (entry / "lib" / "lean" / f"{root_name}.olean").write_bytes(b"pre-existing olean bytes\n")
     (entry / "lib" / "lean" / "Mathlib.ilean").write_text("pre-existing ilean bytes\n")
     if complete_marker:
         (entry / ".complete").write_text("")
 
     tree = package / ".lake" / "build" / "lib" / "lean"
     tree.mkdir(parents=True)
-    os.link(entry / "lib" / "lean" / "Mathlib.olean", tree / "Mathlib.olean")
+    os.link(entry / "lib" / "lean" / f"{root_name}.olean", tree / f"{root_name}.olean")
+
+    stub_dir = base / "bin"
+    stub_dir.mkdir()
+    (stub_dir / "mv").write_text(STUB_MV)
+    (stub_dir / "mv").chmod(0o755)
 
     return {
         "workspace": workspace,
@@ -164,24 +236,42 @@ def make_workspace(base: Path, *, complete_marker: bool) -> dict:
         "entry": entry,
         "elan_home": elan_home,
         "bin_dir": bin_dir,
+        "stub_dir": stub_dir,
+        "root_name": root_name,
         "lake-log": base / "lake-log",
+        "mv-log": base / "mv-log",
     }
 
 
-def run_cache_get(fixture: dict, *, certify_exit: int, cache_exit: int = 1) -> subprocess.CompletedProcess:
-    log = fixture["lake-log"]
+def run_cache_get(
+    fixture: dict,
+    *,
+    certify=(1,),
+    cache_exit: int = 1,
+    build_exit: int = 0,
+    mv_fail=None,
+) -> subprocess.CompletedProcess:
     env = dict(os.environ)
     env.update(
         {
             "ELAN_HOME": str(fixture["elan_home"]),
             "MATHLIB_BUILD_STORE": str(fixture["store"]),
-            "STUB_LAKE_LOG": str(log),
-            "STUB_CERTIFY_EXIT": str(certify_exit),
+            "STUB_LAKE_LOG": str(fixture["lake-log"]),
+            "STUB_TREE": str(fixture["tree"]),
+            "STUB_CERTIFY_SEQ": " ".join(str(code) for code in certify),
             "STUB_CACHE_EXIT": str(cache_exit),
-            "PATH": f"{fixture['bin_dir']}:/usr/local/bin:/usr/bin:/bin",
+            "STUB_BUILD_EXIT": str(build_exit),
+            "STUB_MV_LOG": str(fixture["mv-log"]),
+            "PATH": ":".join(
+                [str(fixture["bin_dir"]), str(fixture["stub_dir"]), "/usr/local/bin", "/usr/bin", "/bin"]
+            ),
             "TMPDIR": str(fixture["workspace"] / ".tmp"),
         }
     )
+    if mv_fail:
+        pattern, occurrences = mv_fail
+        env["STUB_MV_FAIL_PATTERN"] = pattern
+        env["STUB_MV_FAIL_OCCURRENCES"] = " ".join(str(n) for n in occurrences)
     return subprocess.run(
         ["bash", str(fixture["workspace"] / "scripts" / "cache-get.sh")],
         cwd=fixture["workspace"],
@@ -197,6 +287,19 @@ def calls(fixture: dict) -> str:
     return log.read_text() if log.exists() else ""
 
 
+def entry_files(fixture: dict) -> dict:
+    return snapshot(fixture["entry"])
+
+
+def leftovers(fixture: dict) -> list:
+    """Seeding temporaries left beside the entry: `$e.tmp.$$` and `$e.old.$$`."""
+    return sorted(
+        path.name
+        for path in fixture["entry"].parent.iterdir()
+        if ".tmp." in path.name or ".old." in path.name
+    )
+
+
 @pytest.fixture
 def scratch(request):
     base = ROOT / ".tmp" / "focused-build-tests" / request.node.name
@@ -206,6 +309,9 @@ def scratch(request):
         yield base
     finally:
         shutil.rmtree(base, ignore_errors=True)
+
+
+# ---- Defect 1: the recipe must run the pinned compiler -----------------------
 
 
 def test_focused_recipe_reports_the_missing_pinned_toolchain(scratch):
@@ -259,6 +365,9 @@ def test_toolchain_script_resolves_the_pin(scratch):
     assert pinned_version in version, version
 
 
+# ---- Defect 2: an entry without a marker is verified, not thrown away -------
+
+
 def test_entry_without_a_marker_is_verified_and_adopted(scratch):
     """A marker is not what makes an entry valid; Lake certifying it is.
 
@@ -267,52 +376,175 @@ def test_entry_without_a_marker_is_verified_and_adopted(scratch):
     """
     fixture = make_workspace(scratch, complete_marker=False)
     entry = fixture["entry"]
-    before = snapshot(entry)
+    before = entry_files(fixture)
 
-    result = run_cache_get(fixture, certify_exit=0)
+    result = run_cache_get(fixture, certify=(0,))
 
     output = result.stdout + result.stderr
     assert result.returncode == 0, output
+    assert f"build --no-build +{fixture['root_name']}" in calls(fixture), (
+        "adoption must run Lake's own check:\n" + calls(fixture)
+    )
     assert (entry / ".complete").is_file(), output
-    after = snapshot(entry)
+    after = entry_files(fixture)
     kept = {path: value for path, value in after.items() if path in before}
     assert kept == before, "adopting the entry must not rewrite what it holds"
     assert "exe cache get" not in calls(fixture), (
         "a certified entry needs no cache preparation:\n" + calls(fixture)
     )
-    assert fixture["tree"].joinpath("Mathlib.olean").stat().st_ino == after["lib/lean/Mathlib.olean"][0], (
-        "the workspace must link the adopted entry"
+    assert fixture["tree"].joinpath(f"{fixture['root_name']}.olean").stat().st_ino == after[
+        f"lib/lean/{fixture['root_name']}.olean"
+    ][0], "the workspace must link the adopted entry"
+
+
+def test_adoption_of_a_package_whose_root_is_not_its_name(scratch):
+    """`checkdecls` is `Main.lean`: it still has a root module to certify.
+
+    Red before the repair: no namesake `.lean` meant `pkg_root_module` failed,
+    certification returned success for having checked nothing, and `.complete`
+    was written with no Lake call in the log.
+    """
+    fixture = make_workspace(scratch, complete_marker=False, root_name="Main")
+    entry = fixture["entry"]
+
+    result = run_cache_get(fixture, certify=(0,))
+
+    output = result.stdout + result.stderr
+    assert result.returncode == 0, output
+    assert "build --no-build +Main" in calls(fixture), (
+        "a package whose root is not its name must still be checked by Lake:\n" + calls(fixture)
     )
+    assert (entry / ".complete").is_file(), output
+
+
+def test_adoption_refuses_an_uncertified_entry_without_a_namesake_root(scratch):
+    """Lake saying "not up to date" must stop the marker, whatever the root.
+
+    Red before the repair: this entry was adopted and marked even though the one
+    real Lake check asked about it answered failure.
+    """
+    fixture = make_workspace(scratch, complete_marker=False, root_name="Main")
+    entry = fixture["entry"]
+    before = entry_files(fixture)
+
+    result = run_cache_get(fixture, certify=(1,))
+
+    output = result.stdout + result.stderr
+    assert result.returncode != 0, output
+    assert not (entry / ".complete").exists(), f"a refused entry must not be marked:\n{output}"
+    assert entry_files(fixture) == before, "a refused entry must be left as it was"
+    assert "build --no-build +Main" in calls(fixture), calls(fixture)
 
 
 def test_failed_cache_preparation_preserves_a_marked_entry(scratch):
     """A cache failure leaves every pre-existing entry intact and usable.
 
-    Red before the repair: the refill path deletes the entry (`rm -rf`) before
-    the replacement exists, and the run then aborts in cache preparation.
+    Red before the repair: the refill path deleted the entry (`rm -rf`) before
+    the replacement existed, and the run then aborted in cache preparation.
     """
     fixture = make_workspace(scratch, complete_marker=True)
     entry = fixture["entry"]
-    before = snapshot(entry)
+    before = entry_files(fixture)
 
-    result = run_cache_get(fixture, certify_exit=1)
+    result = run_cache_get(fixture, certify=(1,))
     output = result.stdout + result.stderr
     assert result.returncode != 0, output
     assert "Requests.lean:1008" in output, f"the observed cache failure must be exercised:\n{output}"
-    assert snapshot(entry) == before, "a failed cache preparation changed the store entry"
+    assert entry_files(fixture) == before, "a failed cache preparation changed the store entry"
 
     # The entry is not merely present: it is still what the workspace uses.
-    recovered = run_cache_get(fixture, certify_exit=0)
+    recovered = run_cache_get(fixture, certify=(0,))
     assert recovered.returncode == 0, recovered.stdout + recovered.stderr
-    assert snapshot(entry) == before
+    assert entry_files(fixture) == before
 
 
 def test_failed_cache_preparation_preserves_an_unmarked_entry(scratch):
     """The same contract for an entry that carries no marker at all."""
     fixture = make_workspace(scratch, complete_marker=False)
     entry = fixture["entry"]
-    before = snapshot(entry)
+    before = entry_files(fixture)
 
-    result = run_cache_get(fixture, certify_exit=1)
+    result = run_cache_get(fixture, certify=(1,))
     assert result.returncode != 0, result.stdout + result.stderr
-    assert snapshot(entry) == before, "a failed cache preparation changed the store entry"
+    assert entry_files(fixture) == before, "a failed cache preparation changed the store entry"
+
+
+# ---- Defect 4: installing a replacement never loses the entry --------------
+
+
+def seed_run(scratch, *, mv_fail=None):
+    """A run that reaches `seed` over an existing, certified-again entry.
+
+    The entry is marked, the first workspace-wide certification fails (a stale
+    workspace), the refill succeeds, the second certification passes, and the
+    replacement is then installed over the entry -- the only path that reaches
+    `seed` with an entry to preserve.
+    """
+    fixture = make_workspace(scratch, complete_marker=True)
+    result = run_cache_get(fixture, certify=(1, 0, 0, 0), cache_exit=0, mv_fail=mv_fail)
+    return fixture, result
+
+
+def test_seed_installs_a_verified_replacement(scratch):
+    """The replacing path itself works, so the failure regressions mean something."""
+    fixture, result = seed_run(scratch)
+    output = result.stdout + result.stderr
+    assert result.returncode == 0, output
+    assert "seeded" in output, output
+    assert (fixture["entry"] / ".complete").is_file()
+    assert leftovers(fixture) == [], f"temporary names left beside the entry: {leftovers(fixture)}"
+
+
+def test_seed_first_move_failure_keeps_the_entry_at_its_path(scratch):
+    """If the old entry cannot be moved aside, nothing else may happen to it."""
+    fixture = make_workspace(scratch, complete_marker=True)
+    before = entry_files(fixture)
+
+    result = run_cache_get(fixture, certify=(1, 0, 0, 0), cache_exit=0, mv_fail=("*.old.*", (1,)))
+
+    output = result.stdout + result.stderr
+    assert result.returncode != 0, output
+    assert entry_files(fixture) == before, "the entry must be untouched at its own path"
+    assert leftovers(fixture) == [], f"temporary names left beside the entry: {leftovers(fixture)}"
+
+
+def test_seed_install_failure_restores_the_entry_at_its_path(scratch):
+    """A failed install puts the previous entry back where worktrees read it."""
+    fixture = make_workspace(scratch, complete_marker=True)
+    before = entry_files(fixture)
+
+    result = run_cache_get(
+        fixture,
+        certify=(1, 0, 0, 0),
+        cache_exit=0,
+        mv_fail=(str(fixture["entry"]), (1,)),
+    )
+
+    output = result.stdout + result.stderr
+    assert result.returncode != 0, output
+    assert entry_files(fixture) == before, "the previous entry must be back at its own path"
+    assert leftovers(fixture) == [], f"temporary names left beside the entry: {leftovers(fixture)}"
+
+
+def test_seed_restore_failure_keeps_the_entry_at_its_path(scratch):
+    """A restoration that itself fails must still leave the entry at its path.
+
+    Red before the repair: the restore was an unchecked rename, so a failing one
+    left the old entry only under `$e.old.$$` and nothing at `$e`.
+    """
+    fixture = make_workspace(scratch, complete_marker=True)
+    before = entry_files(fixture)
+    entry = fixture["entry"]
+
+    result = run_cache_get(
+        fixture,
+        certify=(1, 0, 0, 0),
+        cache_exit=0,
+        mv_fail=(str(entry), (1, 2)),
+    )
+
+    output = result.stdout + result.stderr
+    assert result.returncode != 0, output
+    assert entry.is_dir(), f"the entry must exist at its own path:\n{output}\nleftovers: {leftovers(fixture)}"
+    assert entry_files(fixture) == before, "the previous entry must be readable at its own path"
+    assert leftovers(fixture) == [], f"temporary names left beside the entry: {leftovers(fixture)}"

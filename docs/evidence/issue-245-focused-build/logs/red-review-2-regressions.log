@@ -1,0 +1,106 @@
+...FF.....F                                                              [100%]
+=================================== FAILURES ===================================
+____________ test_adoption_of_a_package_whose_root_is_not_its_name _____________
+
+scratch = PosixPath('/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_adoption_of_a_package_whose_root_is_not_its_name')
+
+    def test_adoption_of_a_package_whose_root_is_not_its_name(scratch):
+        """`checkdecls` is `Main.lean`: it still has a root module to certify.
+    
+        Red before the repair: no namesake `.lean` meant `pkg_root_module` failed,
+        certification returned success for having checked nothing, and `.complete`
+        was written with no Lake call in the log.
+        """
+        fixture = make_workspace(scratch, complete_marker=False, root_name="Main")
+        entry = fixture["entry"]
+    
+        result = run_cache_get(fixture, certify=(0,))
+    
+        output = result.stdout + result.stderr
+        assert result.returncode == 0, output
+>       assert "build --no-build +Main" in calls(fixture), (
+            "a package whose root is not its name must still be checked by Lake:\n" + calls(fixture)
+        )
+E       AssertionError: a package whose root is not its name must still be checked by Lake:
+E         
+E       assert 'build --no-build +Main' in ''
+E        +  where '' = calls({'workspace': PosixPath('/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focus...cratch/wt245-focused-build/.tmp/focused-build-tests/test_adoption_of_a_package_whose_root_is_not_its_name/store'), ...})
+
+tests/focused_build/test_focused_build_recipes.py:414: AssertionError
+______ test_adoption_refuses_an_uncertified_entry_without_a_namesake_root ______
+
+scratch = PosixPath('/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_adoption_refuses_an_uncertified_entry_without_a_namesake_root')
+
+    def test_adoption_refuses_an_uncertified_entry_without_a_namesake_root(scratch):
+        """Lake saying "not up to date" must stop the marker, whatever the root.
+    
+        Red before the repair: this entry was adopted and marked even though the one
+        real Lake check asked about it answered failure.
+        """
+        fixture = make_workspace(scratch, complete_marker=False, root_name="Main")
+        entry = fixture["entry"]
+        before = entry_files(fixture)
+    
+        result = run_cache_get(fixture, certify=(1,))
+    
+        output = result.stdout + result.stderr
+>       assert result.returncode != 0, output
+E       AssertionError: cache-get: mathlib: linking this worktree's tree to /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_adoption_refuses_an_uncertified_entry_without_a_namesake_root/store/mathlib/a8106a152d03631388cbe72591ec117c49f0a9f5-leanprover_lean4_v4.37.0-rc1 (nothing to fetch)
+E         cache-get: mathlib: adopted /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_adoption_refuses_an_uncertified_entry_without_a_namesake_root/store/mathlib/a8106a152d03631388cbe72591ec117c49f0a9f5-leanprover_lean4_v4.37.0-rc1 (no .complete marker; Lake certifies it)
+E         cache-get: store: every entry is named by some worktree's manifest
+E         cache-get: store: every entry is named by some worktree's manifest
+E         
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['bash', '/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt24...is named by some worktree's manifest\ncache-get: store: every entry is named by some worktree's manifest\n", stderr='').returncode
+
+tests/focused_build/test_focused_build_recipes.py:433: AssertionError
+____________ test_seed_restore_failure_keeps_the_entry_at_its_path _____________
+
+scratch = PosixPath('/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_seed_restore_failure_keeps_the_entry_at_its_path')
+
+    def test_seed_restore_failure_keeps_the_entry_at_its_path(scratch):
+        """A restoration that itself fails must still leave the entry at its path.
+    
+        Red before the repair: the restore was an unchecked rename, so a failing one
+        left the old entry only under `$e.old.$$` and nothing at `$e`.
+        """
+        fixture = make_workspace(scratch, complete_marker=True)
+        before = entry_files(fixture)
+        entry = fixture["entry"]
+    
+        result = run_cache_get(
+            fixture,
+            certify=(1, 0, 0, 0),
+            cache_exit=0,
+            mv_fail=(str(entry), (1, 2)),
+        )
+    
+        output = result.stdout + result.stderr
+        assert result.returncode != 0, output
+>       assert entry.is_dir(), f"the entry must exist at its own path:\n{output}\nleftovers: {leftovers(fixture)}"
+E       AssertionError: the entry must exist at its own path:
+E         cache-get: mathlib: this worktree's tree is already linked from /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_seed_restore_failure_keeps_the_entry_at_its_path/store/mathlib/677fc1780d3e91570c6cb385c62faa86c29f2a73-leanprover_lean4_v4.37.0-rc1, nothing to fetch
+E         cache-get: store: every entry is named by some worktree's manifest
+E         cache-get: mathlib: no entry for this revision; decompressing Mathlib's cache here
+E         cache-get: mathlib: 
+E         cache-get: mathlib is not up to date:
+E         stub-lake: the workspace does not certify against the store
+E         cache-get: the workspace does not certify against the store; refilling every package
+E         stub-mv: cannot move onto /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_seed_restore_failure_keeps_the_entry_at_its_path/store/mathlib/677fc1780d3e91570c6cb385c62faa86c29f2a73-leanprover_lean4_v4.37.0-rc1
+E         stub-mv: cannot move onto /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_seed_restore_failure_keeps_the_entry_at_its_path/store/mathlib/677fc1780d3e91570c6cb385c62faa86c29f2a73-leanprover_lean4_v4.37.0-rc1
+E         
+E         leftovers: ['677fc1780d3e91570c6cb385c62faa86c29f2a73-leanprover_lean4_v4.37.0-rc1.old.569704', '677fc1780d3e91570c6cb385c62faa86c29f2a73-leanprover_lean4_v4.37.0-rc1.tmp.569704']
+E       assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/...ilure_keeps_the_entry_at_its_path/store/mathlib/677fc1780d3e91570c6cb385c62faa86c29f2a73-leanprover_lean4_v4.37.0-rc1').is_dir
+
+tests/focused_build/test_focused_build_recipes.py:548: AssertionError
+=========================== short test summary info ============================
+FAILED tests/focused_build/test_focused_build_recipes.py::test_adoption_of_a_package_whose_root_is_not_its_name
+FAILED tests/focused_build/test_focused_build_recipes.py::test_adoption_refuses_an_uncertified_entry_without_a_namesake_root
+FAILED tests/focused_build/test_focused_build_recipes.py::test_seed_restore_failure_keeps_the_entry_at_its_path
+3 failed, 8 passed in 1.34s
+
+real	0m1.567s
+user	0m1.032s
+sys	0m0.661s
