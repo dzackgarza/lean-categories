@@ -185,12 +185,22 @@ and its behavioural tests. Its support is 180 lines of evidence README plus reta
 timing records, no new machinery, audit or gate. The delivered behaviour is the focused green run
 of the acceptance module, not a claim.
 
-## Remaining obligations for review
+## Review
 
-* Independent non-author review of this contribution against FR-003, `data-model.md`'s
-  `ClassifierSquare` and `FOUNDATIONS` Def. 7.1 / Prop. 7.3. T002 stays unchecked and #30 open
-  until that review.
-* T003–T005 remain untouched, as do T001's declarations.
+Fresh non-author reviewer `chat-283225027a` returned **aligned** for the complete contribution at
+`7a833b6ffc60d6cc3fe2c821ba1c35832986cf97`; its response is issue comment `7395973671` on #30. It
+reviewed `d736c9ee..7a833b6f` against remote `main` and verified the genuine pullback universal
+property with its projection compatibility, the identity and composition equivalences with both
+functors, units, counits and projection data, the actual `CatCommSq` 2-cells with `hComp'`
+composition and the componentwise pasting formula, the `GrpCat → MonCat → Semigrp → MagmaCat`
+chain and the repleteness transport's direction, the reconstructed red/green pair, all 23 retained
+axiom reports, and that the pins and T001 files are unchanged. It named no remaining T002 defect
+and made no edits. The run's `audit-contribution` stage recorded that verdict unchanged; the
+further transported-square coherence below is outside T002.
+
+## Remaining obligations
+
+* #30 stays open and T003–T005 stay unchecked; this package covers T002 only.
 * Not attempted here, and not part of T002's acceptance: a comparison theorem identifying the
   square of `reindex (G ≫ F) A` with the composite of the two reindexing squares *under*
   `reindexCompEquiv` (the 2-cell comparison along the pasting equivalence). The pasting that

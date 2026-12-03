@@ -34,7 +34,7 @@ precede independent proof work, including across features. Each task records its
   Decisions: D1, D2. Acceptance in a new `CategoryTheory/OneCat/ClassifierTests.lean`: the
   commutativity classifier of magmas is a property classifier; the forgetful functor of unital
   magmas with inverse is faithful and not full (the counterexample of D3).
-- [ ] T002 [US1] FR-003: prove the universal property of `reindex` from Mathlib
+- [x] T002 [US1] FR-003: prove the universal property of `reindex` from Mathlib
   `CategoricalPullback.functorEquiv`, the identity and composition equivalences as theorems in
   place of the structures `ReindexIdIso`, `ReindexCompIso`, and pullback pasting; add
   `ClassifierSquare` with its actual `CatCommSq` (`data-model.md` `ClassifierSquare.iso`) and
