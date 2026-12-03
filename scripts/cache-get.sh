@@ -221,13 +221,12 @@ certify() {
 # well; the other packages are checked on their own, which is what the root
 # package's build needs from the ones Mathlib does not import.
 certify_all() {
-  local p bad="" m
+  local p bad=""
   for p in $PACKAGES; do
     [ -d "$(pkg_dir "$p")" ] || continue
-    if ! pkg_root_module "$p" >/dev/null; then
-      say "$p: no root module, so nothing to certify; its entries are never adopted"
-      continue
-    fi
+    # Every resolved package is checked, and one that cannot be checked is a
+    # failed package. Skipping it here is what let cache preparation succeed
+    # while certifying nothing (lean-categories#245).
     certify "$p" || bad="$bad $p"
   done
   [ -z "$bad" ]
@@ -263,7 +262,13 @@ adopt() {
 fill() {
   local p="$1" m avail
   unlink_tree "$p"
-  m="$(pkg_root_module "$p")" || { say "$p: no root module; leaving its tree empty"; return 0; }
+  # A package with no root module cannot be completed or checked: say so and
+  # fail, rather than leave an empty tree that the later certification skips
+  # (lean-categories#245).
+  if ! m="$(pkg_root_module "$p")"; then
+    warn "$p: no root module to build, so its tree cannot be completed"
+    return 1
+  fi
   if [ "$p" = mathlib ]; then
     avail="$(free_gb)"
     if [ "${avail:-0}" -lt "$MIN_FREE_GB" ]; then
@@ -290,8 +295,11 @@ seed() {
   local p="$1" k="$2" e tmp
   e="$(entry "$p" "$k")"
   if [ "$(pkg_oleans "$p")" -eq 0 ]; then
-    say "$p: nothing built, so nothing to seed"
-    return 0
+    # Nothing was built, so there is nothing to certify and nothing to hand to
+    # another worktree. Saying so is a failure of cache preparation, not a
+    # successful no-op (lean-categories#245).
+    warn "$p: nothing built, so there is nothing to seed"
+    return 1
   fi
   # The marker is Lake's word about the tree it stands on: write it only over a
   # tree Lake certifies now, not over whatever `fill` happened to leave.
