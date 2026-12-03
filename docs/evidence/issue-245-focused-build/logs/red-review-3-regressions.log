@@ -1,0 +1,68 @@
+...........FF                                                            [100%]
+=================================== FAILURES ===================================
+____________ test_cold_preparation_fails_without_a_resolvable_root _____________
+
+scratch = PosixPath('/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_cold_preparation_fails_without_a_resolvable_root')
+
+    def test_cold_preparation_fails_without_a_resolvable_root(scratch):
+        """Nothing to certify is a failure of cache preparation, not a success.
+    
+        Red before the repair: `fill` returned success with an empty tree, `seed`
+        returned success with no oleans, and `certify_all` skipped the package, so
+        the script exited 0 having certified nothing at all.
+        """
+        fixture = make_workspace(scratch, complete_marker=False, root_name=None, with_entry=False)
+    
+        result = run_cache_get(fixture, certify=(0,))
+    
+        output = result.stdout + result.stderr
+>       assert result.returncode != 0, output
+E       AssertionError: cache-get: store: every entry is named by some worktree's manifest
+E         cache-get: mathlib: no root module; leaving its tree empty
+E         cache-get: mathlib: no root module, so nothing to certify; its entries are never adopted
+E         cache-get: mathlib: nothing built, so nothing to seed
+E         cache-get: store: every entry is named by some worktree's manifest
+E         
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['bash', '/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt24...b: nothing built, so nothing to seed\ncache-get: store: every entry is named by some worktree's manifest\n", stderr='').returncode
+
+tests/focused_build/test_focused_build_recipes.py:575: AssertionError
+_________________ test_unresolvable_root_never_adopts_or_marks _________________
+
+scratch = PosixPath('/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_unresolvable_root_never_adopts_or_marks')
+
+    def test_unresolvable_root_never_adopts_or_marks(scratch):
+        """An entry beside an unresolvable package is left alone, and the run fails.
+    
+        Red before the repair: adoption was refused (correctly), but the run then
+        reported success without certifying or replacing anything.
+        """
+        fixture = make_workspace(scratch, complete_marker=False, root_name=None)
+        entry = fixture["entry"]
+        before = entry_files(fixture)
+    
+        result = run_cache_get(fixture, certify=(0,))
+    
+        output = result.stdout + result.stderr
+>       assert result.returncode != 0, output
+E       AssertionError: cache-get: mathlib: linking this worktree's tree to /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_unresolvable_root_never_adopts_or_marks/store/mathlib/e4bd9166f6c8b6416ba88e1fea516aed58e99db0-leanprover_lean4_v4.37.0-rc1 (nothing to fetch)
+E         cache-get: store: every entry is named by some worktree's manifest
+E         cache-get: mathlib: no root module; leaving its tree empty
+E         cache-get: mathlib: no root module, so nothing to certify; its entries are never adopted
+E         cache-get: mathlib: nothing built, so nothing to seed
+E         cache-get: store: every entry is named by some worktree's manifest
+E         cache-get: mathlib has no root module to check; it is not certified
+E         cache-get: mathlib: entry /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_unresolvable_root_never_adopts_or_marks/store/mathlib/e4bd9166f6c8b6416ba88e1fea516aed58e99db0-leanprover_lean4_v4.37.0-rc1 does not certify; keeping it and filling a replacement
+E         
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['bash', '/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt24...6c8b6416ba88e1fea516aed58e99db0-leanprover_lean4_v4.37.0-rc1 does not certify; keeping it and filling a replacement\n').returncode
+
+tests/focused_build/test_focused_build_recipes.py:593: AssertionError
+=========================== short test summary info ============================
+FAILED tests/focused_build/test_focused_build_recipes.py::test_cold_preparation_fails_without_a_resolvable_root
+FAILED tests/focused_build/test_focused_build_recipes.py::test_unresolvable_root_never_adopts_or_marks
+2 failed, 11 passed in 1.68s
+
+real	0m1.890s
+user	0m1.276s
+sys	0m0.813s
