@@ -176,9 +176,10 @@ run_meta do
   unless additiveMonoidCell.left == #[.functor FunctorId.ringsAdditive,
       .functor FunctorId.additiveGroupsMonoid] do
     throwError "the cell does not begin with the additive-group route"
-  unless additiveMonoidCell.right == #[.functor FunctorId.ringsAdditiveCommutative,
+  unless additiveMonoidCell.right == #[.functor FunctorId.ringsSemiring,
+      .functor FunctorId.semiringsAdditiveCommutativeMonoid,
       .functor FunctorId.additiveCommutativeMonoidsAdditiveMonoid] do
-    throwError "the cell does not compare the additive-commutative-monoid route"
+    throwError "the cell does not compare the route through the semiring"
 
   let twoMagmas : CategoryExpr := .atom CategoryId.magmasWithTwoOperations
   for (portId, target) in #[(⟨"fun.magmaswithtwooperations.multiplicative_magma"⟩,
