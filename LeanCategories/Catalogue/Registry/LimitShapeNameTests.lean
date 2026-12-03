@@ -60,6 +60,14 @@ noncomputable def aliasedEmptyLimit (F : aliasEmptyIndex ⥤ Type) : LimitCone F
 noncomputable def boolFiniteLimit (F : Discrete Bool ⥤ Type) : LimitCone F :=
   Limits.Registration.setsDiagramLimit F
 
+/-- A concrete finite index with deliberately no `Fintype`, `Finite`, or `Infinite` instance. -/
+inductive TwoObjectIndex : Type
+  | a | b
+
+/-- A real limit family over the instance-free finite index. -/
+noncomputable def twoObjectLimit (F : Discrete TwoObjectIndex ⥤ Type) : LimitCone F :=
+  Limits.Registration.setsDiagramLimit F
+
 /-- A nonfinite index, which legitimately has no finite naming obligation. -/
 noncomputable def natInfiniteLimit (F : Discrete Nat ⥤ Type) : LimitCone F :=
   Limits.Registration.setsDiagramLimit F
@@ -260,6 +268,29 @@ run_meta
   | .error (.finiteShapeWithoutNamingScheme id) =>
     unless id == row.id do throwError "the named Bool failure names another limit row"
   | .error _ => throwError "the named Bool index returned the wrong structured failure"
+
+-- A concrete two-object index cannot use missing typeclass evidence to remain unnamed.
+run_meta
+  let row : LimitEntry :=
+    { id := ⟨"lim.shape_name_tests.two_bare"⟩, category := CategoryId.sets
+      shape := "two", declaration := ``twoObjectLimit }
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit row)).run) with
+  | .ok () => throwError "registration accepted an unnamed instance-free finite index"
+  | .error (.finiteShapeWithoutNamingScheme id) =>
+    unless id == row.id do throwError "the instance-free failure names another limit row"
+  | .error _ => throwError "the unnamed instance-free index returned the wrong failure"
+
+-- Supplying labels does not manufacture typeclass evidence or a naming scheme for that index.
+run_meta
+  let row : LimitEntry :=
+    { id := ⟨"lim.shape_name_tests.two_named"⟩, category := CategoryId.sets
+      shape := "two", declaration := ``twoObjectLimit
+      objectNames := #[("a", ``finZero), ("b", ``finOne)] }
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit row)).run) with
+  | .ok () => throwError "registration guessed names for an instance-free finite index"
+  | .error (.finiteShapeWithoutNamingScheme id) =>
+    unless id == row.id do throwError "the named instance-free failure names another row"
+  | .error _ => throwError "the named instance-free index returned the wrong failure"
 
 -- A concrete nonfinite index still needs no finite naming scheme.
 run_meta
