@@ -1776,16 +1776,23 @@ def SemanticState.isFirstOperationBindingRoute (state : SemanticState)
       !(state.operationBindings route.target surfaceName).isEmpty &&
         steps.all fun edge => (state.operationBindings edge.source surfaceName).isEmpty
 
+/-- A classifier-shaped value as a `Classifier`. A property or structure classifier is an
+abbreviation for a subtype of `Classifier` (#30), so its value normalizes through the subtype's own
+projection; any other value is already a classifier. -/
+def classifierOfValue (value : Expr) : MetaM Expr := do
+  let type ← whnf (← inferType value)
+  let isClassifierSubtype : Bool :=
+    match type with
+    | .app (.app (.const ``Subtype _) carrier) _ =>
+        carrier.isAppOf ``LeanCategories.Classifier
+    | _ => false
+  if isClassifierSubtype then mkAppM ``Subtype.val #[value] else pure value
+
 /-- The Mathlib functor of a classifier's forgetful functor `total → host`. -/
 def classifierForgetInstance (entry : ClassifierEntry) : MetaM Expr := do
   let classifier ← mkConstWithFreshMVarLevels entry.declaration
   let (args, _, _) ← forallMetaTelescopeReducing (← inferType classifier)
-  let mut value := mkAppN classifier args
-  let type ← whnf (← inferType value)
-  if type.isAppOf ``LeanCategories.PropertyClassifier then
-    value ← mkAppM ``LeanCategories.PropertyClassifier.toClassifier #[value]
-  else if type.isAppOf ``LeanCategories.StructureClassifier then
-    value ← mkAppM ``LeanCategories.StructureClassifier.toClassifier #[value]
+  let value ← classifierOfValue (mkAppN classifier args)
   mkAppM ``CategoryTheory.Cat.Hom.toFunctor #[← mkAppM ``LeanCategories.Classifier.forget #[value]]
 
 /-- `F ⋙ G` for functor terms with metavariables: unify `F`'s target with `G`'s source at the
@@ -1952,13 +1959,7 @@ def validateMethodLevel (state : SemanticState) (e : MethodEntry) (functor : Fun
 def classifierInstance (entry : ClassifierEntry) : MetaM Expr := do
   let classifier ← mkConstWithFreshMVarLevels entry.declaration
   let (args, _, _) ← forallMetaTelescopeReducing (← inferType classifier)
-  let value := mkAppN classifier args
-  let type ← whnf (← inferType value)
-  if type.isAppOf ``LeanCategories.PropertyClassifier then
-    mkAppM ``LeanCategories.PropertyClassifier.toClassifier #[value]
-  else if type.isAppOf ``LeanCategories.StructureClassifier then
-    mkAppM ``LeanCategories.StructureClassifier.toClassifier #[value]
-  else pure value
+  classifierOfValue (mkAppN classifier args)
 
 /-- A property row names a registered classifier; an alias's receiver must reach the classifier's
 host by a structural route. -/

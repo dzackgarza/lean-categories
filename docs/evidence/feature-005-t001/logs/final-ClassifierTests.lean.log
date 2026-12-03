@@ -1,0 +1,25 @@
+test-file: LeanCategories.CategoryTheory.OneCat.ClassifierTests (LEAN_TEST_TIMEOUT=60s)
+run: 6fc0a7de1d9d-20261203T202454.700343169Z
+revision: 6fc0a7de1d9d90849a682cf7097f34cb8d9eab54
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.ClassifierTests
+build-timing: durable log -> build-logs/6fc0a7de1d9d-20261203T202454.700343169Z.log
+build-timing: timing log -> build-timings/6fc0a7de1d9d-20261203T202454.700343169Z.log
+⚠ [1906/2279] Replayed LeanCategories.Foundation.Mathlib
+warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+⚠ [1908/2279] Replayed LeanCategories.Algebra.Concrete.Magmas
+warning: LeanCategories/Algebra/Concrete/Magmas.lean:119:1: '/-- Forgetful to the selected unital-magma host. -/
+def toUnitalMagmaFunctor : UnitalMagmaWithInv.{u} ⥤ UnitalMagma.{u}
+    where
+  obj A := A.toUnitalMagma
+  map {A B} f := f.toHom' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+✔ [6663/6664] Built LeanCategories.CategoryTheory.OneCat.ClassifierTests (681ms)
+Build completed successfully (6664 jobs).
+build-timing: 1 timed module jobs -> build-timings/6fc0a7de1d9d-20261203T202454.700343169Z.tsv
+build-timing: exit status 0
