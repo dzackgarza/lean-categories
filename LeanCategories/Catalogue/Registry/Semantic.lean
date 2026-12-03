@@ -2145,18 +2145,23 @@ def validateFinObjectNamesResult (e : LimitEntry) (index : Expr) (n : Nat) :
 def validateFinObjectNames (e : LimitEntry) (index : Expr) (n : Nat) : MetaM Unit := do
   liftLimitObjectNameResult (← (validateFinObjectNamesResult e index n).run)
 
-/-- Validate the complete finite-shape naming field at its only schema owner. Recognized finite
-shapes must declare every object; zero-object shapes declare none; a generic diagram must not
-acquire names by specializing its shape metavariable. -/
+/-- Validate the complete finite-shape naming field at its only schema owner. Aliases are
+normalized before dispatch. Recognized finite shapes must declare every object; zero-object shapes
+declare none; another concretely `Finite` index without a naming scheme is refused even when its
+name field is empty. A genuinely nonfinite index cannot acquire a finite presentation, and a
+generic diagram cannot acquire names by specializing its shape metavariable. -/
 def validateLimitObjectNamesResult (e : LimitEntry) : ExceptT LimitObjectNameError MetaM Unit := do
-  let index ← limitShapeIndex e
+  -- Aliases do not evade the finite-shape contract or reject a complete set of names.
+  let index ← withTransparency .all <| whnf (← limitShapeIndex e)
   if index.hasExprMVar then
     unless e.objectNames.isEmpty do
       throwThe LimitObjectNameError (.nonStaticIndex e.id)
     return
-  if index.isAppOfArity ``CategoryTheory.Discrete 1 && index.appArg!.isConstOf ``PEmpty then
-    validateExpectedLimitObjectNamesResult e index #[]
-    return
+  if index.isAppOfArity ``CategoryTheory.Discrete 1 then
+    let base ← withTransparency .all <| whnf index.appArg!
+    if base.isConstOf ``PEmpty then
+      validateExpectedLimitObjectNamesResult e index #[]
+      return
   let pairType ← mkAppM ``CategoryTheory.Discrete #[mkConst ``CategoryTheory.Limits.WalkingPair]
   if ← withTransparency .all <| isDefEq index pairType then
     validateExpectedLimitObjectNamesResult e index #[
@@ -2184,11 +2189,14 @@ def validateLimitObjectNamesResult (e : LimitEntry) : ExceptT LimitObjectNameErr
       ("one", ``CategoryTheory.Limits.WalkingParallelPair.one)]
     return
   if index.isAppOfArity ``CategoryTheory.Discrete 1 then
-    let base := index.appArg!
+    let base ← withTransparency .all <| whnf index.appArg!
     if base.isAppOfArity ``Fin 1 && !base.appArg!.hasExprMVar then
       let n ← unsafe evalExpr Nat (mkConst ``Nat) base.appArg!
       validateFinObjectNamesResult e index n
       return
+  let finiteType ← mkAppM ``Finite #[index]
+  if (← synthInstance? finiteType).isSome then
+    throwThe LimitObjectNameError (.finiteShapeWithoutNamingScheme e.id)
   unless e.objectNames.isEmpty do
     throwThe LimitObjectNameError (.unsupportedNamingScheme e.id)
 
