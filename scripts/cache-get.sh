@@ -111,12 +111,18 @@ pkg_ir() { printf '%s/%s/.lake/build/ir' "$PKGDIR" "$1"; }
 pkg_rev() { git -C "$(pkg_dir "$1")" rev-parse HEAD 2>/dev/null; }
 entry() { printf '%s/%s/%s-%s' "$STORE" "$1" "$2" "$TOOL"; }
 
-# The module a package's library is rooted at: its namesake `.lean` file at the
-# package root (Batteries.lean, Qq.lean, ...). `lake exe cache get` takes that
-# module name, and so does the module-spec check that certifies the package. $2
-# is the `packages` directory holding the checkout, this worktree's by default.
+# The module a package's library is rooted at. `lake build --no-build +<module>`
+# is the check that certifies an entry, so a package without one has nothing to
+# certify and must say so rather than pass (lean-categories#245).
+#
+# The namesake `.lean` file at the package root is the usual answer (Mathlib.lean,
+# Batteries.lean, ...), but it is not the only one: `checkdecls` declares
+# `lean_exe «checkdecls»` rooted at `Main`, and `Main.lean`. A package whose root
+# name differs from its package name is still checkable, so the declared root is
+# read out of the package's lakefile before giving up. $2 is the `packages`
+# directory holding the checkout, this worktree's by default.
 pkg_root_module() {
-  local d f b lc
+  local d f b lc root
   d="$(pkg_dir "$1" "${2:-$PKGDIR}")"
   lc="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
   for f in "$d"/*.lean; do
@@ -127,6 +133,20 @@ pkg_root_module() {
       return 0
     fi
   done
+  for f in "$d"/lakefile.lean "$d"/lakefile.toml; do
+    [ -e "$f" ] || continue
+    root="$(sed -n \
+      -e 's/.*root[[:space:]]*:=[[:space:]]*`\([A-Za-z0-9_.]*\).*/\1/p' \
+      -e 's/.*root[[:space:]]*=[[:space:]]*"\([A-Za-z0-9_.]*\)".*/\1/p' \
+      -e 's/.*globs[[:space:]]*=[[:space:]]*\[[[:space:]]*"\([A-Za-z0-9_.]*\)".*/\1/p' \
+      -e 's/.*roots[[:space:]]*=[[:space:]]*\[[[:space:]]*"\([A-Za-z0-9_.]*\)".*/\1/p' \
+      "$f" | head -n 1)"
+    if [ -n "$root" ] && [ -f "$d/${root//./\/}.lean" ]; then
+      printf '%s' "$root"
+      return 0
+    fi
+  done
+  [ -f "$d/Main.lean" ] && { printf '%s' Main; return 0; }
   return 1
 }
 
@@ -178,10 +198,15 @@ relink() {
 unlink_tree() { rm -rf "$(pkg_tree "$1")" "$(pkg_ir "$1")"; }
 
 # Lake's own check: $1's modules are up to date against their sources and the
-# packages they import.
+# packages they import. A package with no root module to check is *not*
+# certified -- returning success for having checked nothing is how a marker came
+# to claim Lake's word about a package Lake never saw (lean-categories#245).
 certify() {
   local p="$1" m out
-  m="$(pkg_root_module "$p")" || return 0
+  if ! m="$(pkg_root_module "$p")"; then
+    warn "$p has no root module to check; it is not certified"
+    return 1
+  fi
   if out="$(lake build --no-build "+$m" 2>&1)"; then
     say "$p: $out"
     return 0
@@ -196,10 +221,13 @@ certify() {
 # well; the other packages are checked on their own, which is what the root
 # package's build needs from the ones Mathlib does not import.
 certify_all() {
-  local p bad=""
+  local p bad="" m
   for p in $PACKAGES; do
     [ -d "$(pkg_dir "$p")" ] || continue
-    pkg_root_module "$p" >/dev/null || continue
+    if ! pkg_root_module "$p" >/dev/null; then
+      say "$p: no root module, so nothing to certify; its entries are never adopted"
+      continue
+    fi
     certify "$p" || bad="$bad $p"
   done
   [ -z "$bad" ]
@@ -265,6 +293,12 @@ seed() {
     say "$p: nothing built, so nothing to seed"
     return 0
   fi
+  # The marker is Lake's word about the tree it stands on: write it only over a
+  # tree Lake certifies now, not over whatever `fill` happened to leave.
+  if ! certify "$p"; then
+    warn "$p: the tree that would be seeded does not certify; leaving $e alone"
+    return 1
+  fi
   tmp="$e.tmp.$$"
   old="$e.old.$$"
   rm -rf "$tmp" "$old"
@@ -282,9 +316,27 @@ seed() {
     return 1
   fi
   if ! mv "$tmp" "$e"; then
-    [ -e "$old" ] && mv "$old" "$e"
     rm -rf "$tmp"
-    warn "$p: cannot install the new entry; restored $e"
+    # Put the previous entry back under its own name. The rename is the cheap
+    # path; where it cannot complete, a hardlink copy restores the same inodes
+    # under the entry's name and only then is the temporary name dropped. If
+    # neither works the run says where the entry is instead of losing it or
+    # reporting success (lean-categories#245).
+    if [ -e "$old" ]; then
+      if mv "$old" "$e" 2>/dev/null; then
+        warn "$p: could not install the new entry; the previous entry is back at $e"
+      else
+        rm -rf "$e"
+        if mkdir -p "$e" && cp -al "$old"/. "$e"/; then
+          rm -rf "$old"
+          warn "$p: the previous entry could not be renamed back; it is hardlinked at $e again"
+        else
+          rm -rf "$e"
+          warn "$p: could not restore $e; the previous entry is at $old and must be moved back by hand"
+          return 1
+        fi
+      fi
+    fi
     return 1
   fi
   rm -rf "$old"
