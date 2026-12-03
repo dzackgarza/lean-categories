@@ -42,6 +42,9 @@ def rightArrow : rightObject ⟶ baseObject := TypeCat.ofHom fun _ => true
 noncomputable def finiteProduct (F : Discrete (Fin 3) ⥤ Type) : LimitCone F :=
   Limits.Registration.setsDiagramLimit F
 
+/-- A concrete diagram of three `PUnit` factors, used for a finite `Fan.proj` leg check. -/
+def finiteDiagram : Discrete (Fin 3) ⥤ Type := Discrete.functor fun _ => PUnit
+
 /-- Named zeroth object of `Fin 3`; this is data, not an inference from array position. -/
 def finZero : Fin 3 := 0
 
@@ -114,6 +117,17 @@ run_meta
   let expectedTwo ← mkAppM ``CategoryTheory.Discrete.mk #[expectedTwoBase]
   unless ← withTransparency .all <| isDefEq two expectedTwo do
     throwError "finite index 2 does not resolve to the actual Fin 3 object"
+  let some finiteTwoDeclaration := finiteRow.objectName? "2"
+    | throwError "the finite product name 2 is missing"
+  let finiteTwo ← mkConstWithFreshMVarLevels finiteTwoDeclaration
+  let finiteFanDiagram ← mkAppM ``finiteProduct #[← mkConstWithFreshMVarLevels ``finiteDiagram]
+  let finiteFan ← mkAppM ``CategoryTheory.Limits.LimitCone.cone #[finiteFanDiagram]
+  let finiteFanProjection ← mkAppM ``CategoryTheory.Limits.Fan.proj #[finiteFan, finiteTwo]
+  let finiteFanProjectionType ← mkAppM ``CategoryTheory.Limits.Cone.π #[finiteFan]
+  let finiteConeProjection ←
+    mkAppM ``CategoryTheory.NatTrans.app #[finiteFanProjectionType, expectedTwo]
+  unless ← withTransparency .all <| isDefEq finiteFanProjection finiteConeProjection do
+    throwError "finite Fan.proj 2 is not the ordinary cone leg at Discrete.mk (2 : Fin 3)"
 
   -- An unknown label is refused by lookup itself.
   let outsideError ← try
@@ -151,7 +165,7 @@ run_meta
     catch e => pure (some (← e.toMessageData.toString))
   let some finiteMessage := finiteError
     | throwError "the public registration path accepted a wrong numeric object"
-  unless (finiteMessage.splitOn "another object").length > 1 do
+  unless (finiteMessage.splitOn "unwrapped Fin object").length > 1 do
     throwError "finite-index registration failed for another reason: {finiteMessage}"
 
   -- An already wrapped declaration matches after resolution but is not an unwrapped `Fan.proj` index.

@@ -2075,10 +2075,14 @@ def validateFinObjectNames (e : LimitEntry) (index : Expr) (n : Nat) : MetaM Uni
     throwError "limit {e.id.raw}: objectNames has {e.objectNames.size} entries, expected {n}"
   for i in List.range n do
     let label := toString i
-    unless (e.objectName? label).isSome do
-      throwError "limit {e.id.raw}: objectNames is missing finite index {label}"
-    let actual ← resolveLimitObjectName e index label
+    let some declaration := e.objectName? label
+      | throwError "limit {e.id.raw}: objectNames is missing finite index {label}"
+    let actualBase ← mkConstWithFreshMVarLevels declaration
     let expectedBase ← finObjectLiteral n i
+    -- `Fan.proj` consumes the base `Fin n`, not an already `Discrete`-wrapped index.
+    unless ← withTransparency .all <| isDefEq actualBase expectedBase do
+      throwError "limit {e.id.raw}: objectNames finite index {label} is not the unwrapped Fin object"
+    let actual ← resolveLimitObjectName e index label
     let expected ← limitObjectExpression e index expectedBase
     unless ← withTransparency .all <| isDefEq actual expected do
       throwError "limit {e.id.raw}: objectNames maps finite index {label} to another object"
