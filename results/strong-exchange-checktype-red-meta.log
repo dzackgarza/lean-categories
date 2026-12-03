@@ -1,0 +1,7 @@
+run: lean-categories-strong-exchange-checktype-repair
+phase: aggregate-context focused checkType reproduction
+revision: 9aba4509ef74b10f4b6ae42ba6326e844616784f
+command: lake env lean -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true .tmp/StrongExchangeAuditContextProbe.lean
+started: 2026-12-03T18:00:03Z
+terminal_status: 1
+finished: 2026-12-03T18:00:07Z

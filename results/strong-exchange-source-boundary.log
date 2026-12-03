@@ -1,0 +1,16 @@
+.tmp/StrongExchangeCheckTypeProbe.lean:13:0: warning: 
+'Batteries.Tactic.Lint' has been deprecated: please replace this import by
+
+import Batteries.Linter
+@CoxeterSystem.reflectionSwapFun.eq_1 : ∀ {B : Type u_1} {W : Type u_2} [inst : Group W] {M : CoxeterMatrix B}
+  (cs : CoxeterSystem M W) [inst_1 : DecidableEq W] (i : B) (p : W × ZMod 2),
+  cs.reflectionSwapFun i p = (cs.simple i * p.1 * cs.simple i, p.2 + if p.1 = cs.simple i then 1 else 0)
+@CoxeterSystem.reflectionSwapHom.eq_1 : ∀ {B : Type u_1} {W : Type u_2} [inst : Group W] {M : CoxeterMatrix B}
+  (cs : CoxeterSystem M W) [inst_1 : DecidableEq W], cs.reflectionSwapHom = cs.lift ⟨cs.reflectionSwap, ⋯⟩
+@CoxeterSystem.reflectionParity.eq_1 : ∀ {B : Type u_1} {W : Type u_2} [inst : Group W] {M : CoxeterMatrix B}
+  (cs : CoxeterSystem M W) [inst_1 : DecidableEq W] (v t : W),
+  cs.reflectionParity v t = ((cs.reflectionSwapHom v) (t, 0)).2
+-- Found 0 errors in 41 declarations (plus 41 automatically generated ones) in the current file with 1 linters
+
+
+-- All linting checks passed!
