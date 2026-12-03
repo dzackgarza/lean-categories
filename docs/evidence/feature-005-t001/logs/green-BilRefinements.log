@@ -1,13 +1,28 @@
 test-file: LeanCategories.Lattices.Valued.BilRefinements (LEAN_TEST_TIMEOUT=60s)
-run: 6fc0a7de1d9d-20261203T202456.381556494Z
-revision: 6fc0a7de1d9d90849a682cf7097f34cb8d9eab54
+run: 4250e45fe95b-20261203T205008.746953661Z
+revision: 4250e45fe95b5afa0e1c99e642d80548aaf1b732
 toolchain: leanprover/lean4:v4.37.0-rc1
 host: ubuntu
 mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
 input: +LeanCategories.Lattices.Valued.BilRefinements
-build-timing: durable log -> build-logs/6fc0a7de1d9d-20261203T202456.381556494Z.log
-build-timing: timing log -> build-timings/6fc0a7de1d9d-20261203T202456.381556494Z.log
-⚠ [2984/3500] Replayed LeanCategories.Modules.Bilinear.Valued.Fixed
+build-timing: durable log -> build-logs/4250e45fe95b-20261203T205008.746953661Z.log
+build-timing: timing log -> build-timings/4250e45fe95b-20261203T205008.746953661Z.log
+⚠ [5113/5166] Built LeanCategories.ForMathlib.GrothendieckCocartesian (664ms)
+warning: LeanCategories/ForMathlib/GrothendieckCocartesian.lean:27:25: Ambiguous namespace `Functor`: it is interpreted as `_root_.CategoryTheory.Functor` because this `open` occurs inside `namespace CategoryTheory.Pseudofunctor.Grothendieck`, while `_root_.Functor` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.CategoryTheory.Functor`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+warning: LeanCategories/ForMathlib/GrothendieckCocartesian.lean:68:26: Numeric projections are disallowed.
+
+  [apply] Instead, use `.base`.
+
+To allow numeric projections for all terms of type `Hom`, add `@[allow_numeric_proj]` at the declaration site of `Hom`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/ForMathlib/GrothendieckCocartesian.lean:81:14: Ambiguous namespace `Functor`: it is interpreted as `_root_.CategoryTheory.Functor` because this `open` occurs inside `namespace CategoryTheory.Grothendieck`, while `_root_.Functor` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.CategoryTheory.Functor`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+✔ [5115/5166] Built LeanCategories.ForMathlib.LocallyDiscreteStrongTrans (689ms)
+⚠ [5135/5166] Built LeanCategories.Modules.Bilinear.Valued.Fixed (1.4s)
 warning: LeanCategories/Modules/Bilinear/Valued/Fixed.lean:17:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
 
 import Mathlib.Basic.Real.Basic
@@ -40,87 +55,98 @@ instead of
     motive 0 →
       (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) →
         (∀ (x y : TensorProduct R M N), motive x → motive y → motive (x + y)) → motive z
-⚠ [5059/5166] Replayed LeanCategories.Lattices.Valued.Arithmetic
-warning: LeanCategories/Lattices/Valued/Arithmetic.lean:72:2: Try this: 
-  letI̵
+⚠ [5137/5166] Built LeanCategories.ForMathlib.GrothendieckFibers (1.4s)
+warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:45:64: This simp argument is unused:
+  ← Cat.Hom₂.comp_app
 
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
+Hint: Omit it from the simp argument list.
+  [apply] simp [F.mapComp_id_right_hom, Strict.rightUnitor_eqToIso]
 
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: LeanCategories/Lattices/Valued/Arithmetic.lean:73:2: Try this: 
-  letI̵
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
 
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:66:22: This simp argument is unused:
+  ← Cat.Hom₂.comp_app
 
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: LeanCategories/Lattices/Valued/Arithmetic.lean:74:2: Try this: 
-  letI̵
+Hint: Omit it from the simp argument list.
+  [apply] simp [hf]
 
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
 
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: LeanCategories/Lattices/Valued/Arithmetic.lean:81:2: Try this: 
-  letI̵
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:80:66: Numeric projections are disallowed.
 
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
+  [apply] Instead, use `.property`.
 
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: LeanCategories/Lattices/Valued/Arithmetic.lean:82:2: Try this: 
-  letI̵
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
 
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:161:14: Numeric projections are disallowed.
 
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: LeanCategories/Lattices/Valued/Arithmetic.lean:94:2: Try this: 
-  letI̵
+  [apply] Instead, use `.val`.
 
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
 
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: LeanCategories/Lattices/Valued/Arithmetic.lean:95:2: Try this: 
-  letI̵
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:161:20: Numeric projections are disallowed.
 
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
+  [apply] Instead, use `.val`.
 
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: LeanCategories/Lattices/Valued/Arithmetic.lean:96:2: Try this: 
-  letI̵
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
 
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:161:60: Numeric projections are disallowed.
 
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: LeanCategories/Lattices/Valued/Arithmetic.lean:106:2: Try this: 
-  letI̵
+  [apply] Instead, use `.val`.
 
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
 
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [5067/5166] Replayed LeanCategories.Modules.Bilinear.Valued.Isometry
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:167:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:167:41: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [5139/5166] Built LeanCategories.Modules.Bilinear.Valued.Isometry (502ms)
 warning: LeanCategories/Modules/Bilinear/Valued/Isometry.lean:47:8: `CategoryTheory.CategoryOfElements.ext` has been deprecated: Use `CategoryTheory.Functor.Elements.hom_ext` instead
 
 Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.ext` to `Functor.Elements.hom_ext x`).
 
 Hint: Replace the deprecated name:
   C̵a̵t̵e̵g̵o̵r̵y̵O̵f̵E̵l̵e̵m̵e̵n̵t̵s̵.̵e̵x̵t̵F̲u̲n̲c̲t̲o̲r̲.̲E̲l̲e̲m̲e̲n̲t̲s̲.̲h̲o̲m̲_̲e̲x̲t̲
-⚠ [5071/5166] Replayed LeanCategories.Modules.Bilinear.Valued.OrthogonalGroup
+✔ [5141/5166] Built LeanCategories.Modules.Bilinear.Valued.ChangeValue (550ms)
+⚠ [5143/5166] Built LeanCategories.ForMathlib.GrothendieckMapCocartesian (1.1s)
+warning: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:80:4: `simp at hθ` is a flexible tactic modifying `hθ`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:80:4: Try this:
+  [apply] simp only [map_obj_base] at hθ
+info: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:81:4: `rw [naturality_comp_inv_app_eq, assoc, assoc] at hθ`
+uses `hθ`, which was modified by the flexible tactic `simp` on line 80!
+warning: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:80:4: `simp at hθ` is a flexible tactic modifying `hθ`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:80:4: Try this:
+  [apply] simp only [map_obj_base] at hθ
+info: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:82:4: `have hθ' := (cancel_epi _).1 hθ`
+uses `hθ`, which was modified by the flexible tactic `simp` on line 80!
+warning: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:126:6: `simp at hκ'` is a flexible tactic modifying `hκ'`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:127:6: `have hακ' : (α.app ⟨c''⟩).toFunctor.map κ' = (α.naturality h.toLoc).hom.toNatTrans.app b ≫ γ := by simp [hκ']`
+uses `hκ'`, which was modified by the flexible tactic `simp` on line 126!
+✔ [5145/5166] Built LeanCategories.Lattices.Valued.Basic (487ms)
+✔ [5147/5166] Built LeanCategories.Lattices.Valued.ChangeValue (727ms)
+⚠ [5149/5166] Built LeanCategories.Modules.Bilinear.Valued.OrthogonalGroup (843ms)
 warning: LeanCategories/Modules/Bilinear/Valued/OrthogonalGroup.lean:47:28: Numeric projections are disallowed.
 
   [apply] Instead, use `.val`.
@@ -343,21 +369,80 @@ warning: LeanCategories/Modules/Bilinear/Valued/OrthogonalGroup.lean:154:45: Num
 To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
 
 Note: This linter can be disabled with `set_option linter.style.numericProjections false`
-⚠ [5125/5166] Replayed LeanCategories.ForMathlib.GrothendieckCocartesian
-warning: LeanCategories/ForMathlib/GrothendieckCocartesian.lean:27:25: Ambiguous namespace `Functor`: it is interpreted as `_root_.CategoryTheory.Functor` because this `open` occurs inside `namespace CategoryTheory.Pseudofunctor.Grothendieck`, while `_root_.Functor` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.CategoryTheory.Functor`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+⚠ [5151/5166] Built LeanCategories.Lattices.Valued.Arithmetic (860ms)
+warning: LeanCategories/Lattices/Valued/Arithmetic.lean:72:2: Try this: 
+  letI̵
 
-Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
-warning: LeanCategories/ForMathlib/GrothendieckCocartesian.lean:68:26: Numeric projections are disallowed.
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
 
-  [apply] Instead, use `.base`.
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LeanCategories/Lattices/Valued/Arithmetic.lean:73:2: Try this: 
+  letI̵
 
-To allow numeric projections for all terms of type `Hom`, add `@[allow_numeric_proj]` at the declaration site of `Hom`.
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
 
-Note: This linter can be disabled with `set_option linter.style.numericProjections false`
-warning: LeanCategories/ForMathlib/GrothendieckCocartesian.lean:81:14: Ambiguous namespace `Functor`: it is interpreted as `_root_.CategoryTheory.Functor` because this `open` occurs inside `namespace CategoryTheory.Grothendieck`, while `_root_.Functor` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.CategoryTheory.Functor`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LeanCategories/Lattices/Valued/Arithmetic.lean:74:2: Try this: 
+  letI̵
 
-Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
-⚠ [5127/5166] Replayed LeanCategories.Modules.Bilinear.Valued.Total
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LeanCategories/Lattices/Valued/Arithmetic.lean:81:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LeanCategories/Lattices/Valued/Arithmetic.lean:82:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LeanCategories/Lattices/Valued/Arithmetic.lean:94:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LeanCategories/Lattices/Valued/Arithmetic.lean:95:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LeanCategories/Lattices/Valued/Arithmetic.lean:96:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: LeanCategories/Lattices/Valued/Arithmetic.lean:106:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5153/5166] Built LeanCategories.Modules.Bilinear.Valued.Total (1.0s)
 warning: LeanCategories/Modules/Bilinear/Valued/Total.lean:120:22: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
 
 Note: The updated constant has a different type:
@@ -373,7 +458,8 @@ instead of
     motive 0 →
       (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) →
         (∀ (x y : TensorProduct R M N), motive x → motive y → motive (x + y)) → motive z
-⚠ [5131/5166] Replayed LeanCategories.Lattices.Valued.BaseChange
+✔ [5155/5166] Built LeanCategories.Modules.Bilinear.Valued.Properties (350ms)
+⚠ [5157/5166] Built LeanCategories.Lattices.Valued.BaseChange (3.2s)
 warning: LeanCategories/Lattices/Valued/BaseChange.lean:40:14: `LinearMap.baseChange_eq_ltensor` has been deprecated: Use `LinearMap.baseChange_eq_lTensor` instead
 
 Hint: Replace the deprecated name:
@@ -666,7 +752,7 @@ warning: LeanCategories/Lattices/Valued/BaseChange.lean:461:74: Numeric projecti
 To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
 
 Note: This linter can be disabled with `set_option linter.style.numericProjections false`
-⚠ [5133/5166] Replayed LeanCategories.Lattices.Valued.BaseChangeCoherence
+⚠ [5159/5166] Built LeanCategories.Lattices.Valued.BaseChangeCoherence (1.1s)
 warning: LeanCategories/Lattices/Valued/BaseChangeCoherence.lean:106:20: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
 
 Note: The updated constant has a different type:
@@ -712,88 +798,8 @@ warning: LeanCategories/Lattices/Valued/BaseChangeCoherence.lean:162:37: `Linear
 
 Hint: Replace the deprecated name:
   L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵c̵o̵e̵L̲i̲n̲e̲a̲r̲E̲q̲u̲i̲v̲.̲c̲o̲e̲_̲t̲o̲L̲i̲n̲e̲a̲r̲M̲a̲p̲
-⚠ [5139/5166] Replayed LeanCategories.ForMathlib.GrothendieckMapCocartesian
-warning: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:80:4: `simp at hθ` is a flexible tactic modifying `hθ`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
-
-Note: This linter can be disabled with `set_option linter.flexible false`
-info: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:80:4: Try this:
-  [apply] simp only [map_obj_base] at hθ
-info: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:81:4: `rw [naturality_comp_inv_app_eq, assoc, assoc] at hθ`
-uses `hθ`, which was modified by the flexible tactic `simp` on line 80!
-warning: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:80:4: `simp at hθ` is a flexible tactic modifying `hθ`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
-
-Note: This linter can be disabled with `set_option linter.flexible false`
-info: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:80:4: Try this:
-  [apply] simp only [map_obj_base] at hθ
-info: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:82:4: `have hθ' := (cancel_epi _).1 hθ`
-uses `hθ`, which was modified by the flexible tactic `simp` on line 80!
-warning: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:126:6: `simp at hκ'` is a flexible tactic modifying `hκ'`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
-
-Note: This linter can be disabled with `set_option linter.flexible false`
-info: LeanCategories/ForMathlib/GrothendieckMapCocartesian.lean:127:6: `have hακ' : (α.app ⟨c''⟩).toFunctor.map κ' = (α.naturality h.toLoc).hom.toNatTrans.app b ≫ γ := by simp [hκ']`
-uses `hκ'`, which was modified by the flexible tactic `simp` on line 126!
-⚠ [5143/5166] Replayed LeanCategories.ForMathlib.GrothendieckFibers
-warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:45:64: This simp argument is unused:
-  ← Cat.Hom₂.comp_app
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [F.mapComp_id_right_hom, Strict.rightUnitor_eqToIso]
-
-Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:66:22: This simp argument is unused:
-  ← Cat.Hom₂.comp_app
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [hf]
-
-Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:80:66: Numeric projections are disallowed.
-
-  [apply] Instead, use `.property`.
-
-To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
-
-Note: This linter can be disabled with `set_option linter.style.numericProjections false`
-warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:161:14: Numeric projections are disallowed.
-
-  [apply] Instead, use `.val`.
-
-To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
-
-Note: This linter can be disabled with `set_option linter.style.numericProjections false`
-warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:161:20: Numeric projections are disallowed.
-
-  [apply] Instead, use `.val`.
-
-To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
-
-Note: This linter can be disabled with `set_option linter.style.numericProjections false`
-warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:161:60: Numeric projections are disallowed.
-
-  [apply] Instead, use `.val`.
-
-To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
-
-Note: This linter can be disabled with `set_option linter.style.numericProjections false`
-warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:167:37: Numeric projections are disallowed.
-
-  [apply] Instead, use `.property`.
-
-To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
-
-Note: This linter can be disabled with `set_option linter.style.numericProjections false`
-warning: LeanCategories/ForMathlib/GrothendieckFibers.lean:167:41: Numeric projections are disallowed.
-
-  [apply] Instead, use `.property`.
-
-To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
-
-Note: This linter can be disabled with `set_option linter.style.numericProjections false`
-⚠ [5159/5166] Replayed LeanCategories.Lattices.Valued.ValueFibration
+✔ [5161/5166] Built LeanCategories.Lattices.Valued.BaseChangePseudofunctor (3.4s)
+⚠ [5163/5166] Built LeanCategories.Lattices.Valued.ValueFibration (2.4s)
 warning: LeanCategories/Lattices/Valued/ValueFibration.lean:95:6: `simp` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
 
 Note: This linter can be disabled with `set_option linter.flexible false`
@@ -880,6 +886,8 @@ info: LeanCategories/Lattices/Valued/ValueFibration.lean:147:4: Try this:
     CommRingCat.moduleCatExtendScalarsPseudofunctor_mapId, Cat.Hom.isoMk_hom, NatTrans.toCatHom₂_toNatTrans]
 info: LeanCategories/Lattices/Valued/ValueFibration.lean:152:4: `exact mul_comm _ _`
 modifies the current goal, which was modified by the flexible tactic `simp` on line 147!
+✔ [5165/5166] Built LeanCategories.Lattices.Valued.BilRefinements (479ms)
 Build completed successfully (5166 jobs).
-build-timing: 0 timed module jobs -> build-timings/6fc0a7de1d9d-20261203T202456.381556494Z.tsv
+build-timing: 18 timed module jobs -> build-timings/4250e45fe95b-20261203T205008.746953661Z.tsv
 build-timing: exit status 0
+elapsed=14.49 s wall | exit=0 (status of the command above)

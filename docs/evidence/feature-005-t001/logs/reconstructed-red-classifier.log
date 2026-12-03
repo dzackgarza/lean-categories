@@ -1,0 +1,36 @@
+test-file: LeanCategories.CategoryTheory.OneCat.Classifier (LEAN_TEST_TIMEOUT=60s)
+run: 4250e45fe95b-20261203T205028.592718052Z
+revision: 4250e45fe95b5afa0e1c99e642d80548aaf1b732
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.Classifier
+build-timing: durable log -> build-logs/4250e45fe95b-20261203T205028.592718052Z.log
+build-timing: timing log -> build-timings/4250e45fe95b-20261203T205028.592718052Z.log
+✔ [1347/1350] Built LeanCategories.CategoryTheory.OneCat.Universes (252ms)
+✖ [1349/1350] Building LeanCategories.CategoryTheory.OneCat.Classifier (298ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/build/lib/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/LeanCategories/CategoryTheory/OneCat/Classifier.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/build/lib/lean/LeanCategories/CategoryTheory/OneCat/Classifier.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/build/lib/lean/LeanCategories/CategoryTheory/OneCat/Classifier.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/build/ir/LeanCategories/CategoryTheory/OneCat/Classifier.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/build/ir/LeanCategories/CategoryTheory/OneCat/Classifier.setup.json --json
+error: LeanCategories/CategoryTheory/OneCat/Classifier.lean:122:59: type class instance expected
+  (ofProperty P).IsReplete
+warning: LeanCategories/CategoryTheory/OneCat/Classifier.lean:138:93: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/CategoryTheory/OneCat/Classifier.lean:150:94: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+Some required targets logged failures:
+- LeanCategories.CategoryTheory.OneCat.Classifier
+error: build failed
+build-timing: 1 timed module jobs -> build-timings/4250e45fe95b-20261203T205028.592718052Z.tsv
+build-timing: exit status 1
+error: Recipe `test-file` failed with exit code 1
+Command exited with non-zero status 1
+elapsed=0.96 s wall | exit=1 (status of the command above)

@@ -1,0 +1,14 @@
+test-file: LeanCategories.CategoryTheory.OneCat.Classifier (LEAN_TEST_TIMEOUT=60s)
+run: 4250e45fe95b-20261203T205057.417840329Z
+revision: 4250e45fe95b5afa0e1c99e642d80548aaf1b732
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.Classifier
+build-timing: durable log -> build-logs/4250e45fe95b-20261203T205057.417840329Z.log
+build-timing: timing log -> build-timings/4250e45fe95b-20261203T205057.417840329Z.log
+✔ [1349/1350] Built LeanCategories.CategoryTheory.OneCat.Classifier (311ms)
+Build completed successfully (1350 jobs).
+build-timing: 1 timed module jobs -> build-timings/4250e45fe95b-20261203T205057.417840329Z.tsv
+build-timing: exit status 0
+elapsed=0.78 s wall | exit=0 (status of the command above)

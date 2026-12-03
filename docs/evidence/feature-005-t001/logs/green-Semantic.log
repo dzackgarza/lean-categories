@@ -1,20 +1,20 @@
 test-file: LeanCategories.Catalogue.Registry.Semantic (LEAN_TEST_TIMEOUT=60s)
-run: 6fc0a7de1d9d-20261203T202457.164148177Z
-revision: 6fc0a7de1d9d90849a682cf7097f34cb8d9eab54
+run: 4250e45fe95b-20261203T205023.241881413Z
+revision: 4250e45fe95b5afa0e1c99e642d80548aaf1b732
 toolchain: leanprover/lean4:v4.37.0-rc1
 host: ubuntu
 mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
 input: +LeanCategories.Catalogue.Registry.Semantic
-build-timing: durable log -> build-logs/6fc0a7de1d9d-20261203T202457.164148177Z.log
-build-timing: timing log -> build-timings/6fc0a7de1d9d-20261203T202457.164148177Z.log
-⚠ [2293/3122] Replayed LeanCategories.Catalogue.Syntax
+build-timing: durable log -> build-logs/4250e45fe95b-20261203T205023.241881413Z.log
+build-timing: timing log -> build-timings/4250e45fe95b-20261203T205023.241881413Z.log
+⚠ [2292/2316] Replayed LeanCategories.Catalogue.Syntax
 warning: LeanCategories/Catalogue/Syntax.lean:88:0: `Parameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
 
 Note: This linter can be disabled with `set_option linter.checkUnivs false`
 warning: LeanCategories/Catalogue/Syntax.lean:97:0: `indexTypeParameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
 
 Note: This linter can be disabled with `set_option linter.checkUnivs false`
-⚠ [2295/3122] Replayed LeanCategories.Catalogue.Registry.Entry
+⚠ [2294/2316] Replayed LeanCategories.Catalogue.Registry.Entry
 warning: LeanCategories/Catalogue/Registry/Entry.lean:245:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
@@ -24,7 +24,7 @@ Note: This linter can be disabled with `set_option linter.style.longLine false`
 warning: LeanCategories/Catalogue/Registry/Entry.lean:424:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
-⚠ [3121/3122] Replayed LeanCategories.Catalogue.Registry.Semantic
+⚠ [3121/3122] Built LeanCategories.Catalogue.Registry.Semantic (4.1s)
 warning: LeanCategories/Catalogue/Registry/Semantic.lean:136:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
@@ -251,5 +251,6 @@ warning: LeanCategories/Catalogue/Registry/Semantic.lean:3274:100: This line exc
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
 Build completed successfully (3122 jobs).
-build-timing: 0 timed module jobs -> build-timings/6fc0a7de1d9d-20261203T202457.164148177Z.tsv
+build-timing: 1 timed module jobs -> build-timings/4250e45fe95b-20261203T205023.241881413Z.tsv
 build-timing: exit status 0
+elapsed=4.68 s wall | exit=0 (status of the command above)

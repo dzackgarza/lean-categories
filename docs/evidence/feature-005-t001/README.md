@@ -99,37 +99,100 @@ Queries, surfaces and hits. Mathlib was read at the pinned revision in the workt
 
 ## Focused evidence
 
-Recipe: `just test-file <module>` (`lake build +<module>` through the lakefile's
-`relaxedAutoImplicit = false`, `weak.linter.mathlibStandardSet = true`, a `timeout 60s` bound).
-Every run below used the worktree's own `.lake`; nothing was installed.
+Recipe: `just test-file <module>` — `lake build +<module>` through the lakefile's
+`relaxedAutoImplicit = false` and `weak.linter.mathlibStandardSet = true`, under a `timeout 60s`
+bound — run in the evidence worktree `.scratch/wt005-t001-evidence` pinned to the published
+revision `4250e45fe95b5afa0e1c99e642d80548aaf1b732` (toolchain `leanprover/lean4:v4.37.0-rc1`,
+Mathlib `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd`). Each log is complete and carries the recipe
+header (module, revision, toolchain, Mathlib revision), the recipe's own
+`build-timing: exit status`, and an `elapsed=… | exit=…` trailer. Nothing was installed.
 
-| Module | Command | Result | Elapsed |
-| --- | --- | --- | --- |
-| `CategoryTheory/OneCat/Universes.lean` | `just test-file LeanCategories/CategoryTheory/OneCat/Universes.lean` | red first: `Unknown identifier Bicategory` (`logs/red-universes-first.log`); green: `Build completed successfully (1348 jobs)`, exit 0 | 0.50 s |
-| `CategoryTheory/OneCat/Classifier.lean` | same recipe | red first: `type class instance expected`, numeric-projection linter (`logs/red-classifier-first.log`); green: `Build completed successfully (1350 jobs)`, exit 0 | 0.45 s |
-| `CategoryTheory/OneCat/ClassifierTests.lean` | same recipe | red first: 8 errors (`logs/red-classifiertests-first.log`); green: `Build completed successfully (6664 jobs)`, exit 0 | 1.67 s |
-| `Lattices/Valued/BilRefinements.lean` | same recipe | green: `Build completed successfully (5166 jobs)`, exit 0 | 0.77 s |
-| `Catalogue/Registry/Semantic.lean` | same recipe, after `lake build --no-ansi +…Semantic:deps` | red first: `may not access Expr.getArg?` (`logs/red-semantic-first.log`); green: `Build completed successfully (3122 jobs)`, exit 0 | 0.56 s |
+### Green: the unchanged published modules
 
-Complete logs are in `logs/`. No warning originates in the five changed modules; the warnings the
-logs show are pre-existing ones of replayed dependency modules (`Foundation/Mathlib.lean:14`
-deprecated import, `Algebra/Concrete/Magmas.lean:119` whitespace, and registry
-`privateInPublic`/long-line warnings in `Semantic.lean` far from the edit).
+| Module | Selector | Log | Result | Exit | Elapsed |
+| --- | --- | --- | --- | --- | --- |
+| `CategoryTheory/OneCat/Universes.lean` | `just test-file LeanCategories/CategoryTheory/OneCat/Universes.lean` | `logs/green-Universes.log` | `Build completed successfully (1348 jobs)` | 0 | 0.48 s |
+| `CategoryTheory/OneCat/Classifier.lean` | `just test-file LeanCategories/CategoryTheory/OneCat/Classifier.lean` | `logs/green-Classifier.log` | `Build completed successfully (1350 jobs)` | 0 | 0.78 s |
+| `CategoryTheory/OneCat/ClassifierTests.lean` | `just test-file LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean` | `logs/green-ClassifierTests.log` | `Build completed successfully (6664 jobs)` | 0 | 1.99 s |
+| `Lattices/Valued/BilRefinements.lean` | `just test-file LeanCategories/Lattices/Valued/BilRefinements.lean` | `logs/green-BilRefinements.log` | `Build completed successfully (5166 jobs)` | 0 | 14.49 s |
+| `Catalogue/Registry/Semantic.lean` | same recipe, after `lake build --no-ansi +LeanCategories.Catalogue.Registry.Semantic:deps` | `logs/green-Semantic.log` | `Build completed successfully (3122 jobs)` | 0 | 4.68 s |
 
-Axioms: `#print axioms` on `Classifier.ofProperty_isProperty`, `Classifier.IsProperty.isStructure`,
-`Classifier.eq_of_isStructure`, `ClassifierTests.commutativityClassifier_isProperty`,
-`…inverse_isStructure`, `…inverse_isStructure_not_isProperty`, `…noInverseHomLift` reports exactly
-`[propext, Classical.choice, Quot.sound]`. No `sorry`, `native_decide`, `admit`, added axiom or
-linter suppression was introduced.
+No warning originates in the five changed modules; the warnings in these logs belong to replayed
+dependency modules (`Foundation/Mathlib.lean:14` deprecated import, `Algebra/Concrete/Magmas.lean:119`
+whitespace) and to registry `privateInPublic`/long-line sites of `Semantic.lean` far from the edit.
 
-Not run in this turn, deliberately: `just test` (the full gate) and a whole-`LeanCategories.All`
-elaboration; the task's acceptance is the test module and its import closure. `All.lean` gained
-imports of the three OneCat modules but `All` itself was not elaborated here.
+### Red
 
-Frontier Simplify before-implement audit: `measure.sh` over `^(docs|scripts|specs|build-timings|
-build-logs|\.github|site|Tools)/` versus `^LeanCategories/` was run; this unit's contribution is
-product (one interface module, one realization, one test module, one construction repair) plus this
-single evidence record and its logs, so the change adds no support machinery.
+Two logs are the original session's console transcripts, kept as captured. The other two are
+**reconstructions**: the original session's first-run output for `Universes` and `Classifier` never
+reached a file, and this package previously carried a mislabeled file in its place (see
+*Provenance*). Each reconstruction reverts exactly the edits made after that first run — nothing
+else — and runs the same selector, reproducing the recorded failure at the recorded source state.
+
+| Module | Log | Capture | Source state of the reverted revision | Failure | Exit | Elapsed |
+| --- | --- | --- | --- | --- | --- | --- |
+| `CategoryTheory/OneCat/Universes.lean` | `logs/reconstructed-red-universes.log` | reconstructed | published file with `CategoryTheory.Bicategory` → `Bicategory` and `@[instance_reducible]` removed | `Universes.lean:46:36 Unknown identifier 'Bicategory'`, cascade at `:53:30` | 1 | 0.66 s |
+| `CategoryTheory/OneCat/Classifier.lean` | `logs/reconstructed-red-classifier.log` | reconstructed | published file with `h.left`/`h.right.left` → `h.1`/`h.2.1`, the `show … from inferInstance` repleteness proof → `inferInstance`, and `P.val`/`S.val` → `P.1`/`S.1` | `Classifier.lean:122:59 type class instance expected`, with the numeric-projection linter on the two projections | 1 | 0.96 s |
+| `CategoryTheory/OneCat/ClassifierTests.lean` | `logs/red-classifiertests-first.log` | original | the new test module's first run | 8 errors, e.g. `ClassifierTests.lean:56:2 Type mismatch` | 1 | not recorded in that capture |
+| `Catalogue/Registry/Semantic.lean` | `logs/red-semantic-first.log` | original | `classifierOfValue` written against the meta-only `Expr.getArg?` | `Semantic.lean:1782:4 may not access declaration 'Expr.getArg?' imported as 'meta'` | 1 | not recorded in that capture |
+
+After each reconstruction the published file was restored byte-identically; `git status
+--porcelain LeanCategories` is empty in the evidence worktree, so the green captures above are of
+the published sources.
+
+### Axiom reports
+
+Raw elaborator output, `logs/axioms.txt`, produced by `logs/axioms-probe.lean` under the same
+toolchain and declaration environment (`lake env lean -DrelaxedAutoImplicit=false
+-Dweak.linter.mathlibStandardSet=true`, exit 0):
+
+```text
+'LeanCategories.Classifier.ofProperty_isProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Classifier.IsProperty.isStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Classifier.eq_of_isStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ClassifierTests.commutativityClassifier_isProperty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.ClassifierTests.inverse_isStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ClassifierTests.inverse_isStructure_not_isProperty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.ClassifierTests.noInverseHomLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=1.22 s wall | exit=0 (status of the command above)
+```
+
+### Not run
+
+`just test` (the full gate) and a whole-`LeanCategories.All` elaboration were not run: the task's
+acceptance is the test module and its import closure, and the independent review of
+`4250e45f` records that `All.lean` only imports the checked modules, so its non-elaboration is not
+an acceptance defect at this boundary.
+
+Frontier Simplify before-implement audit: `measure.sh` over
+`^(docs|scripts|specs|build-timings|build-logs|\.github|site|Tools)/` versus `^LeanCategories/` was
+run; this unit's contribution is product (one interface module, one realization, one test module,
+one construction repair) plus this evidence package, so the change adds no support machinery.
+
+## Provenance of this package
+
+This is the evidence-only correction of T001 after the fresh non-author review of `4250e45f`
+(issue comment `7391780987`, "NOT MET — evidence item 7 only"): that review found **no
+mathematical or declaration-level defect**, and two evidence gaps — a mislabeled red log and axiom
+results asserted without raw output. The production interface, the acceptance tests, the dependency
+pins and the task scope are unchanged by this correction.
+
+* Removed the file `red-universes-first.log` (no longer part of this package): it was a
+  *successful* `Classifier` build
+  (`Build completed successfully (1350 jobs)`, `build-timing: exit status 0`), not a failed
+  `Universes` elaboration, and it is what the earlier package wrongly presented as that failure.
+* Removed the five `final-*.log` captures of the earlier session; the `green-*.log` captures above
+  are the same published modules re-run at the published revision with their own exit statuses and
+  timings.
+* The original first-run transcripts for `Universes` and `Classifier` were not retained, so those
+  two logs are reconstructions, labeled `reconstructed-…` and described by source state above. They
+  are not presented as the original captures.
+* `logs/axioms.txt` is the raw `#print axioms` output; the earlier prose assertion alone is no
+  longer the evidence for it.
 
 ## Environment defects observed while preparing the build
 
@@ -164,4 +227,11 @@ session cannot post them to #30.
 `analyze` → `consistent`; `execute` → this contribution. The `audit-contribution` stage requires a
 fresh, independent, non-author subagent, which this session has no mechanism to spawn; the review
 is obtained by the orchestrator, and the run is blocked there rather than self-approved. T001 in
-`tasks.md` stays unchecked, T002–T005 untouched, and #30 open until that review returns `aligned`.
+`tasks.md` stays unchecked, T002–T005 untouched, and #30 open.
+
+The review was then obtained and returned **NOT MET on evidence item 7 only** (issue comment
+`7391780987`): no mathematical or declaration-level defect in `4250e45f`, and two evidence gaps,
+both repaired here without touching production. Because this correction only applies the
+reviewer's findings, the run can record `findings_applied` after the coordinator verifies the new
+logs; no self-alignment is claimed, and a new semantic review is not required for an
+evidence-only change.
