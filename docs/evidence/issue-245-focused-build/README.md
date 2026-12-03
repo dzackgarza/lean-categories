@@ -45,13 +45,20 @@ change.
    moved the old entry to `$e.old.$$` and restored it with an unchecked `mv`; a
    failing restoration left the only copy under the temporary name and nothing
    at `$e`.
+5. **A run that certified nothing and reported success** (review of
+   `ab41fe90`). `certify` refused an unresolvable root, but `certify_all`
+   printed and `continue`d instead of recording a failure, `fill` returned
+   success with an empty tree, and `seed` returned success with no oleans. A
+   package whose root cannot be resolved therefore passed every gate.
 
 ## Root cause
 
-All four are one class: a step treats the absence of information as a positive
+All five are one class: a step treats the absence of information as a positive
 answer. No Elan shim directory meant "use the system compiler"; no marker meant
 "invalid entry"; no namesake root module meant "nothing to check, so fine"; a
-failed rename meant "restore it, and if that also fails, carry on".
+failed rename meant "restore it, and if that also fails, carry on"; and a package
+with nothing to check was skipped by the aggregate gate, so a run could certify
+nothing and exit 0.
 
 ## Repair
 
@@ -64,20 +71,24 @@ failed rename meant "restore it, and if that also fails, carry on".
   directory on `PATH`; `scripts/cache-get.sh` resolves it itself, because
   `just cache` and `just build` call it directly.
 - An entry without `.complete` is a candidate: relinked, certified by Lake, and
-  adopted only when Lake certifies it (`cache-get.sh:605-611`). When Lake does
+  adopted only when Lake certifies it (`cache-get.sh:613-619`). When Lake does
   not, the entry stays where it is and a replacement is filled.
-- `pkg_root_module` (`:124`) finds the namesake `.lean`, then the root the
+- `pkg_root_module` (`:124-166`) finds the namesake `.lean`, then the root the
   package's lakefile declares (`checkdecls` is `lean_exe` rooted at `Main`), then
   `Main.lean`. `certify` (`:204`) fails when there is no root module to check
-  (`:207`), and `certify_all` (`:228`) names the packages it skips, whose entries
+  (`:206-209`), and `certify_all` (`:228`) names the packages it skips, whose entries
   are never adopted.
 - `seed` certifies the tree it is about to install and writes `.complete` only
-  over a certified tree (`:295-301`), so a marker always means a Lake check
-  passed. The refill path no longer deletes an entry (`:650`), and the install
-  is guarded (`:313-340`): rename the old entry aside, and on a failed install
-  rename it back, else restore the same inodes with a hardlink copy under the
-  entry's own name, else say where the entry is. No branch returns success after
-  losing it.
+  over a certified tree, so a marker always means a Lake check passed. The
+  refill path no longer deletes an entry, and the install is guarded: rename the
+  old entry aside, and on a failed install rename it back, else restore the same
+  inodes with a hardlink copy under the entry's own name, else say where the
+  entry is. No branch returns success after losing it.
+- Cache preparation fails closed. `certify_all` (`:223`) records every package's
+  certification, so an unresolvable root is a failed package and not a skipped
+  one; `fill` (`:262-270`) fails when there is no root module to build instead
+  of leaving an empty tree; `seed` (`:295-302`) fails when its tree holds no
+  oleans instead of returning success for having handed out nothing.
 
 Retention is unchanged: `gc` still drops entries no worktree's manifest names
 (`lean-categories#149`'s disk rule). That is eviction of abandoned revisions, not
@@ -140,6 +151,37 @@ build-timing: exit status 0
 real 0m0.509s
 ```
 
+## Red evidence, round 3 — the aggregate no-op
+
+`logs/red-review-3-regressions.log`: exit 1, **2 failed / 11 passed in 1.68 s**
+(1.890 s wall), on `ab41fe90`. Both drive the real aggregate and cold paths with
+a package that has no namesake source, no `Main.lean` and no lakefile root, and
+the failing run prints the chain that produced a false success:
+
+```
+cache-get: mathlib: no root module; leaving its tree empty
+cache-get: mathlib: no root module, so nothing to certify; its entries are never adopted
+cache-get: mathlib: nothing built, so nothing to seed
+```
+
+| Selector | Behaviour before this repair |
+| --- | --- |
+| `test_cold_preparation_fails_without_a_resolvable_root` | exit **0** with no entry, nothing built and nothing certified |
+| `test_unresolvable_root_never_adopts_or_marks` | exit **0** again; the pre-existing entry is left unmarked (correct) but the run claims success without checking or replacing anything |
+
+## Green evidence, round 3
+
+`logs/green-regressions.log`: exit 0, **13 passed in 1.54 s** (1.740 s wall) —
+the 11 accepted guards plus the two fail-closed regressions.
+
+Real store, markers removed again (`logs/real-cache-adoption.log`): exit 0,
+16.35 s, eleven adoptions, `checkdecls: All targets up-to-date (4 jobs)`.
+
+Real focused module at the repaired revision `87352b81d4ac3b8bcca100153863813d19ea2659`
+(`logs/green-recipe-universes.log`): resolved toolchain `…/leanprover--lean4---v4.37.0-rc1/bin`,
+`Lean (version 4.37.0-rc1, …)`, `revision: 87352b81…`,
+`Build completed successfully (1348 jobs)`, exit status 0.
+
 ## Real-environment rehearsal
 
 The store was reseeded marker-less from this worktree's pinned trees — the state
@@ -165,14 +207,15 @@ workspace and store.
 | --- | --- |
 | Focused recipe uses the pinned toolchain | `scripts/lean-toolchain-bin.sh`; `justfile:29,68,82`; `scripts/cache-get.sh:79-85` |
 | Missing Elan fails with the actual missing dependency, no system Lean | `scripts/lean-toolchain-bin.sh:36-56`; the two recipe selectors |
-| Missing `.complete` is not proof of invalidity | `scripts/cache-get.sh:605-611` |
-| Adoption claims Lake's word only after a Lake check | `pkg_root_module` `:124`, `certify` `:204-217`, `adopt` `:251-262`, marker `:610`; `test_adoption_of_a_package_whose_root_is_not_its_name`, `test_adoption_refuses_an_uncertified_entry_without_a_namesake_root` |
-| Old entries preserved until a verified replacement exists | `seed` `:295-343` (certify first, move aside, guarded restore); refill `:650` |
-| A failed install leaves the entry usable at its own path | `:313-340`; the three `seed` regressions |
+| Missing `.complete` is not proof of invalidity | `scripts/cache-get.sh:613-619` |
+| Adoption claims Lake's word only after a Lake check | `pkg_root_module` `:124`, `certify` `:204-217`, `adopt` `:250-260`, marker `:610`; `test_adoption_of_a_package_whose_root_is_not_its_name`, `test_adoption_refuses_an_uncertified_entry_without_a_namesake_root` |
+| Old entries preserved until a verified replacement exists | `seed` (certify first, move aside, guarded restore); refill path without `rm -rf` |
+| A failed install leaves the entry usable at its own path | the guarded restore branch; the three `seed` regressions |
+| An unresolvable root fails the run instead of passing it | `certify_all` `:223-231`, `fill` `:262-270`, `seed` `:295-302`; `test_cold_preparation_fails_without_a_resolvable_root`, `test_unresolvable_root_never_adopts_or_marks` |
 | Failed cache preparation leaves pre-existing entries intact | the two `test_failed_cache_preparation_…` selectors |
-| Red regressions committed before each fix | `89a45492` (round 1), `f469aa9f` (round 2) |
+| Red regressions committed before each fix | `89a45492` (round 1), `f469aa9f` (round 2), `a56b6c69` (round 3) |
 | Pins unchanged, no install, no purge, no destructive git, no rewrite | `git diff 4250e45..HEAD` touches `justfile`, `scripts/`, `tests/`, this directory only |
-| Affected module through its real recipe, compiler proven | `logs/green-recipe-universes.log` |
+| Affected module through its real recipe, compiler proven | `logs/green-recipe-universes.log` (revised per round) |
 
 Frontier Simplify (`measure.sh '^(docs|scripts|specs|build-timings|build-logs|\.github|site|Tools|tests)/' '^LeanCategories/'`)
 was run at the red commit `89a45492`: machinery 1572224 LOC against product
@@ -187,9 +230,11 @@ one test module and removes a destructive branch.
 `delivery-loop/0/converge` → `converged`;
 `delivery-loop/0/audit-if-converged/audit-contribution` → blocked dependency
 (no subagent mechanism in this session). The review of `d8c440ab` came back NOT
-MET, so the run goes round the delivery loop again on the findings above: red
-`f469aa9f`, repair `ec55c235`, evidence this commit. Fresh independent review of
-the new revision is required and #245 stays open.
+MET, so the run went round the delivery loop on those findings (red `f469aa9f`,
+repair `ec55c235`, evidence `ab41fe90`); the review of `ab41fe90` came back NOT
+MET on the aggregate no-op, so it went round again: red `a56b6c69`, repair
+`87352b81`, evidence this commit. Fresh independent review of the new revision
+is required and #245 stays open.
 
 ## Remaining defect and limits
 
@@ -197,10 +242,10 @@ the new revision is required and #245 stays open.
   (`lean-categories#149`'s disk rule). If T001's loss came from that rule rather
   than from the refill `rm -rf`, this repair does not prevent it; it removes the
   refill deletion and the marker-based invalidation, and says which is which.
-- A package with no resolvable root module now aborts `seed` instead of writing
-  a marker it cannot stand behind. No package in the current manifest is in that
-  state (`checkdecls` resolves to `Main`); a future one would need its lakefile
-  root to be readable.
+- A package with no resolvable root module now fails cache preparation at
+  `certify_all`, `fill` and `seed` rather than passing it. No package in the
+  current manifest is in that state (`checkdecls` resolves to `Main`); a future
+  one would need its lakefile root to be readable.
 - The cache executable's failure at `Cache/Requests.lean:1008` is a Mathlib
   defect at the pin, not repaired here: dependency pins are out of scope, but
   the recipes now survive it without losing the store.
