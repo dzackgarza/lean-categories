@@ -2196,15 +2196,19 @@ def validateLimitObjectNamesResult (e : LimitEntry) : ExceptT LimitObjectNameErr
       let n ← unsafe evalExpr Nat (mkConst ``Nat) base.appArg!
       validateFinObjectNamesResult e index n
       return
-  let finiteType ← mkAppM ``Finite #[index]
-  if (← synthInstance? finiteType).isSome then
-    throwThe LimitObjectNameError (.finiteShapeWithoutNamingScheme e.id)
-  -- `Discrete T` has no automatic `Infinite` instance, so use the evidence on its base type.
+  -- Use base-carrier evidence for `Discrete T`; its wrappers have no automatic witnesses.
   let carrier ←
     if index.isAppOfArity ``CategoryTheory.Discrete 1 then
       withTransparency .all <| whnf index.appArg!
     else
       pure index
+  -- Zero objects require exactly zero names, including `Empty` and aliases of empty types.
+  if (← synthInstance? (← mkAppM ``IsEmpty #[carrier])).isSome then
+    validateExpectedLimitObjectNamesResult e index #[]
+    return
+  let finiteType ← mkAppM ``Finite #[index]
+  if (← synthInstance? finiteType).isSome then
+    throwThe LimitObjectNameError (.finiteShapeWithoutNamingScheme e.id)
   if (← synthInstance? (← mkAppM ``Infinite #[carrier])).isSome then
     unless e.objectNames.isEmpty do
       throwThe LimitObjectNameError (.unsupportedNamingScheme e.id)
