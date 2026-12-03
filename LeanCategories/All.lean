@@ -344,6 +344,7 @@ public import LeanCategories.CategoryTheory.OneCat.SubobjectMap
 public import LeanCategories.CategoryTheory.OneCat.Universes
 public import LeanCategories.CategoryTheory.OneCat.Classifier
 public import LeanCategories.CategoryTheory.OneCat.ClassifierTests
+public import LeanCategories.CategoryTheory.OneCat.ReindexTests
 public import LeanCategories.Modules.Annihilator
 public import LeanCategories.Schemes.OverRationals
 public import LeanCategories.Modules.Mathlib

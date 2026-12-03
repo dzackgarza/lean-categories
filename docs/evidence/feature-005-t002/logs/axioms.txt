@@ -1,0 +1,38 @@
+docs/evidence/feature-005-t002/logs/axioms-probe.lean:3:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open LeanCategories CategoryTheory`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+'LeanCategories.ClassifierSquare.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ClassifierSquare.id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ClassifierSquare.pastingHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ClassifierSquare.comp_iso_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ClassifierSquare.comp_iso_hom_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Reindexed.asSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Classifier.reindex_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Classifier.reindex_universal_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.pullbackIdEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.pullbackCompEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ClassifierReindexing.reindexIdEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ClassifierReindexing.reindexCompEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ClassifierReindexing.reindexIdEquiv_inverse_baseProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.ClassifierReindexing.reindexCompSquare_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ClassifierReindexing.reindexOfPropertyEquivAux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.ClassifierReindexing.reindexOfPropertyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ReindexTests.reindex_universal_eq_functorEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.ReindexTests.isCommutativeMagma_closedUnderIsomorphisms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.ReindexTests.commutativeGroups_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ReindexTests.reindexCommutativeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ReindexTests.compositeSquare_twoCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ReindexTests.compositeSquare_twoCell_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ReindexTests.compositeSquare_base' depends on axioms: [propext, Classical.choice, Quot.sound]
