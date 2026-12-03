@@ -88,7 +88,7 @@ or kernel-private mathematical definitions are acceptable.
 - [X] T030 [US3] #187: record the search (plan.md row #187) in the issue
   ([published record](https://github.com/dzackgarza/lean-categories/issues/187#issuecomment-7364481235);
   delivery evidence `results/issue-187-delivery.md`).
-- [ ] T031 [US3] #187: add `LimitEntry.objectNames` (`data-model.md` `LimitEntry.objectNames`) and fill it on every limit and colimit row with
+- [X] T031 [US3] #187: add `LimitEntry.objectNames` (`data-model.md` `LimitEntry.objectNames`) and fill it on every limit and colimit row with
   a finite shape. Files: `Reg/Entry.lean`, `Reg/Semantic.lean`, the limit rows. Decision: research
   D11. Acceptance in a new `Reg/LimitShapeNameTests.lean`: the leg at `one` of a pullback is the leg
   at `WalkingCospan.one`; a name outside the shape is refused. Consumer: kernel T308, T048.
