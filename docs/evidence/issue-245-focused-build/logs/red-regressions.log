@@ -1,0 +1,354 @@
+FFFF.                                                                    [100%]
+=================================== FAILURES ===================================
+___________ test_focused_recipe_reports_the_missing_pinned_toolchain ___________
+
+scratch = PosixPath('/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_focused_recipe_reports_the_missing_pinned_toolchain')
+
+    def test_focused_recipe_reports_the_missing_pinned_toolchain(scratch):
+        """The recipe must name the absent Elan installation, not run a system Lean.
+    
+        Red before the repair: with `$HOME/.elan` absent the recipe's path prepend
+        supplies nothing, `lake` resolves to the system Lean, and the run fails on
+        that compiler instead of resolving the pin.
+        """
+        just = shutil.which("just")
+        assert just, "the focused recipes run through `just`"
+        home = scratch / "home"
+        home.mkdir()
+        env = {key: value for key, value in os.environ.items() if key != "ELAN_HOME"}
+        env["HOME"] = str(home)
+        env["PATH"] = f"{Path(just).parent}:{os.environ['PATH']}"
+        (scratch / "tmp").mkdir()
+        env["TMPDIR"] = str(scratch / "tmp")
+        result = subprocess.run(
+            [just, "test-file", FOCUSED_MODULE],
+            cwd=ROOT,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=600,
+        )
+        output = result.stdout + result.stderr
+        expected = str(toolchain_bin(home / ".elan"))
+        assert result.returncode != 0, output
+>       assert expected in output, f"the failure must name the missing installation {expected}:\n{output}"
+E       AssertionError: the failure must name the missing installation /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_focused_recipe_reports_the_missing_pinned_toolchain/home/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin:
+E         test-file: LeanCategories.CategoryTheory.OneCat.Universes (LEAN_TEST_TIMEOUT=60s)
+E         run: 4250e45fe95b-20261203T205603.977169839Z
+E         revision: 4250e45fe95b5afa0e1c99e642d80548aaf1b732
+E         toolchain: leanprover/lean4:v4.37.0-rc1
+E         host: ubuntu
+E         mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+E         input: +LeanCategories.CategoryTheory.OneCat.Universes
+E         build-timing: durable log -> build-logs/4250e45fe95b-20261203T205603.977169839Z.log
+E         build-timing: timing log -> build-timings/4250e45fe95b-20261203T205603.977169839Z.log
+E         ✖ [98/411] Building Batteries.Lean.Meta.DiscrTree (210ms)
+E         trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/build/lib/lean /opt/lean/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/Batteries/Lean/Meta/DiscrTree.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean/Batteries/Lean/Meta/DiscrTree.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean/Batteries/Lean/Meta/DiscrTree.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/ir/Batteries/Lean/Meta/DiscrTree.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/ir/Batteries/Lean/Meta/DiscrTree.setup.json --json
+E         error: Batteries/Lean/Meta/DiscrTree.lean:42:12: Invalid field `asNode`: The environment does not contain `Lean.Meta.DiscrTree.Trie.asNode`, so it is not possible to project the field `asNode` from an expression
+E           t₁
+E         of type `Trie α`
+E         error: Batteries/Lean/Meta/DiscrTree.lean:42:23: Invalid field `asNode`: The environment does not contain `Lean.Meta.DiscrTree.Trie.asNode`, so it is not possible to project the field `asNode` from an expression
+E           t₂
+E         of type `Trie α`
+E         error: Batteries/Lean/Meta/DiscrTree.lean:44:4: Unknown constant `Lean.Meta.DiscrTree.Trie.mkNode`
+E         error: Lean exited with code 1
+E         ✖ [166/600] Building ProofWidgets.Data.Html.Elab (183ms)
+E         trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/build/lib/lean /opt/lean/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/ProofWidgets/Data/Html/Elab.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean/ProofWidgets/Data/Html/Elab.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean/ProofWidgets/Data/Html/Elab.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/ir/ProofWidgets/Data/Html/Elab.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/ir/ProofWidgets/Data/Html/Elab.setup.json --json
+E         error: ProofWidgets/Data/Html/Elab.lean:6:0: object file '/opt/lean/lib/lean/Lean/Data/Html/Syntax.olean' of module Lean.Data.Html.Syntax does not exist
+E         error: Lean exited with code 1
+E         ✖ [181/677] Building Mathlib.Tactic.Linter.Header (634ms)
+E         trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/build/lib/lean /opt/lean/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/Mathlib/Tactic/Linter/Header.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linter/Header.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linter/Header.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/ir/Mathlib/Tactic/Linter/Header.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/ir/Mathlib/Tactic/Linter/Header.setup.json --json
+E         error: Mathlib/Tactic/Linter/Header.lean:429:6: Unknown identifier `registerStatefulLinter`
+E         error: Lean exited with code 1
+E         ✖ [219/677] Building Batteries.Tactic.Alias (845ms)
+E         trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/build/lib/lean /opt/lean/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/Batteries/Tactic/Alias.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean/Batteries/Tactic/Alias.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean/Batteries/Tactic/Alias.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/ir/Batteries/Tactic/Alias.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/ir/Batteries/Tactic/Alias.setup.json --json
+E         error: Batteries/Tactic/Alias.lean:115:57: unexpected token '$'; expected ')'
+E         error: Batteries/Tactic/Alias.lean:116:29: unexpected token '$'; expected '#guard_msgs', '(', '_', 'abbrev', 'axiom', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_cbv_simproc_decl', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'cbv_simproc', 'cbv_simproc_decl', 'class', 'coinductive', 'declare_simp_like_tactic', 'declare_syntax_cat', 'def', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_pattern', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recommended_spelling', 'register_builtin_option', 'register_error_explanation', 'register_option', 'register_tactic_tag', 'register_try?_tactic', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem', 'unif_hint' or identifier
+E         error: Batteries/Tactic/Alias.lean:120:45: unexpected token '$'; expected '#guard_msgs', '(', '_', 'abbrev', 'axiom', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_cbv_simproc_decl', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'cbv_simproc', 'cbv_simproc_decl', 'class', 'coinductive', 'declare_simp_like_tactic', 'declare_syntax_cat', 'def', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_pattern', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recommended_spelling', 'register_builtin_option', 'register_error_explanation', 'register_option', 'register_tactic_tag', 'register_try?_tactic', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem', 'unif_hint' or identifier
+E         error: Lean exited with code 1
+E         ✖ [245/677] Building Aesop.Util.Basic (828ms)
+E         trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/build/lib/lean /opt/lean/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/Aesop/Util/Basic.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean/Aesop/Util/Basic.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean/Aesop/Util/Basic.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/ir/Aesop/Util/Basic.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/ir/Aesop/Util/Basic.setup.json --json
+E         error: Aesop/Util/Basic.lean:77:4: Invalid field `isEmptyNode`: The environment does not contain `Lean.Meta.DiscrTree.Trie.isEmptyNode`, so it is not possible to project the field `isEmptyNode` from an expression
+E           t
+E         of type `Trie α`
+E         error: Lean exited with code 1
+E         Some required targets logged failures:
+E         - Batteries.Lean.Meta.DiscrTree
+E         - ProofWidgets.Data.Html.Elab
+E         - Mathlib.Tactic.Linter.Header
+E         - Batteries.Tactic.Alias
+E         - Aesop.Util.Basic
+E         error: build failed
+E         build-timing: 0 timed module jobs -> build-timings/4250e45fe95b-20261203T205603.977169839Z.tsv
+E         build-timing: exit status 1
+E         error: Recipe `test-file` failed with exit code 1
+E         
+E       assert '/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-bu...sts/test_focused_recipe_reports_the_missing_pinned_toolchain/home/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin' in 'test-file: LeanCategories.CategoryTheory.OneCat.Universes (LEAN_TEST_TIMEOUT=60s)\nrun: 4250e45fe95b-20261203T205603....fe95b-20261203T205603.977169839Z.tsv\nbuild-timing: exit status 1\nerror: Recipe `test-file` failed with exit code 1\n'
+
+tests/focused_build/test_focused_build_recipes.py:234: AssertionError
+____________________ test_toolchain_script_resolves_the_pin ____________________
+
+scratch = PosixPath('/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_toolchain_script_resolves_the_pin')
+
+    def test_toolchain_script_resolves_the_pin(scratch):
+        """The pinned toolchain's own `lean` is what the recipes put on the path."""
+>       result = subprocess.run(
+            [str(TOOLCHAIN_SCRIPT)],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+
+tests/focused_build/test_focused_build_recipes.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/math/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/math/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/workspace/nucleus/work/projects/p-b8a63f25e...>
+args = ['/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/scripts/lean-toolchain-bin.sh']
+executable = b'/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/scripts/lean-toolchain-bin.sh'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = -1
+p2cwrite = -1, c2pread = 11, c2pwrite = 12, errread = 13, errwrite = 14
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/scripts/lean-toolchain-bin.sh'
+
+/opt/math/lib/python3.12/subprocess.py:1955: FileNotFoundError
+_____________ test_entry_without_a_marker_is_verified_and_adopted ______________
+
+scratch = PosixPath('/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_entry_without_a_marker_is_verified_and_adopted')
+
+    def test_entry_without_a_marker_is_verified_and_adopted(scratch):
+        """A marker is not what makes an entry valid; Lake certifying it is.
+    
+        Red before the repair: the entry is treated as cold, this worktree's tree is
+        dropped, and the run fails in cache preparation with a usable entry present.
+        """
+        fixture = make_workspace(scratch, complete_marker=False)
+        entry = fixture["entry"]
+        before = snapshot(entry)
+    
+        result = run_cache_get(fixture, certify_exit=0)
+    
+        output = result.stdout + result.stderr
+>       assert result.returncode == 0, output
+E       AssertionError: cache-get: store: every entry is named by some worktree's manifest
+E         cache-get: mathlib: no entry for this revision; decompressing Mathlib's cache here
+E         stub-lake: error: Mathlib/Cache/Requests.lean:1008:8: expected term
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['bash', '/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt24... decompressing Mathlib's cache here\n", stderr='stub-lake: error: Mathlib/Cache/Requests.lean:1008:8: expected term\n').returncode
+
+tests/focused_build/test_focused_build_recipes.py:271: AssertionError
+____________ test_failed_cache_preparation_preserves_a_marked_entry ____________
+
+scratch = PosixPath('/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.tmp/focused-build-tests/test_failed_cache_preparation_preserves_a_marked_entry')
+
+    def test_failed_cache_preparation_preserves_a_marked_entry(scratch):
+        """A cache failure leaves every pre-existing entry intact and usable.
+    
+        Red before the repair: the refill path deletes the entry (`rm -rf`) before
+        the replacement exists, and the run then aborts in cache preparation.
+        """
+        fixture = make_workspace(scratch, complete_marker=True)
+        entry = fixture["entry"]
+        before = snapshot(entry)
+    
+        result = run_cache_get(fixture, certify_exit=1)
+        output = result.stdout + result.stderr
+        assert result.returncode != 0, output
+        assert "Requests.lean:1008" in output, f"the observed cache failure must be exercised:\n{output}"
+>       assert snapshot(entry) == before, "a failed cache preparation changed the store entry"
+E       AssertionError: a failed cache preparation changed the store entry
+E       assert {} == {'.complete':...ean bytes\n')}
+E         
+E         Right contains 3 more items:
+E         {'.complete': (7083029, b''),
+E          'lib/lean/Mathlib.ilean': (7083028, b'pre-existing ilean bytes\n'),
+E          'lib/lean/Mathlib.olean': (7083027, b'pre-existing olean bytes\n')}
+E         Use -v to get more diff
+
+tests/focused_build/test_focused_build_recipes.py:297: AssertionError
+=========================== short test summary info ============================
+FAILED tests/focused_build/test_focused_build_recipes.py::test_focused_recipe_reports_the_missing_pinned_toolchain
+FAILED tests/focused_build/test_focused_build_recipes.py::test_toolchain_script_resolves_the_pin
+FAILED tests/focused_build/test_focused_build_recipes.py::test_entry_without_a_marker_is_verified_and_adopted
+FAILED tests/focused_build/test_focused_build_recipes.py::test_failed_cache_preparation_preserves_a_marked_entry
+4 failed, 1 passed in 1.54s
+
+real	0m1.771s
+user	0m3.072s
+sys	0m0.729s

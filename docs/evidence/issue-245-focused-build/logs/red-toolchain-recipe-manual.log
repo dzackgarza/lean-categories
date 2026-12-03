@@ -1,0 +1,212 @@
+test-file: LeanCategories.CategoryTheory.OneCat.Universes (LEAN_TEST_TIMEOUT=60s)
+run: 4250e45fe95b-20261203T205142.108807357Z
+revision: 4250e45fe95b5afa0e1c99e642d80548aaf1b732
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.Universes
+build-timing: durable log -> build-logs/4250e45fe95b-20261203T205142.108807357Z.log
+build-timing: timing log -> build-timings/4250e45fe95b-20261203T205142.108807357Z.log
+✔ [4/14] Built ImportGraph.Lean.Syntax (176ms)
+✔ [5/14] Built ImportGraph.Lean.MessageData (182ms)
+✔ [6/17] Built Batteries.Util.LibraryNote (322ms)
+✔ [7/17] Built ImportGraph.Shake.Core (347ms)
+✔ [8/17] Built ImportGraph.Lean.EnvExtension (211ms)
+✔ [9/17] Built ImportGraph.Lean.List (174ms)
+✔ [10/17] Built ImportGraph.Lean.PHashSet (199ms)
+✔ [11/18] Built ImportGraph.Shake.EnvExtension (322ms)
+✔ [12/21] Built ImportGraph.Imports.Pretty (882ms)
+✔ [13/22] Built ImportGraph.Shake.Basic (782ms)
+✔ [14/22] Built ImportGraph.Lean.Json (485ms)
+✔ [15/22] Built ImportGraph.Util.Modules (316ms)
+✔ [16/31] Built Batteries.Tactic.HelpCmd (1.1s)
+✔ [17/32] Built ImportGraph.Imports.ImportGraph (206ms)
+✔ [18/35] Built ImportGraph.Shake.Algebra (514ms)
+✔ [19/35] Built ImportGraph.WorkspaceModel.Base (390ms)
+✔ [20/35] Built ImportGraph.Lean.Environment (269ms)
+✔ [21/35] Built ImportGraph.Graph.TransitiveClosure (224ms)
+✔ [22/35] Built ImportGraph.Widget.Collapsible (372ms)
+✔ [23/35] Built ImportGraph.Widget.Copy (339ms)
+✔ [24/35] Built ImportGraph.Imports.RequiredModules (459ms)
+✔ [25/38] Built ImportGraph.WorkspaceModel.Model (529ms)
+✔ [26/40] Built ImportGraph.WorkspaceModel.Summary.Core (326ms)
+✔ [27/41] Built ImportGraph.Widget.GoToModule (556ms)
+✔ [28/41] Built ImportGraph.Util.Diff.Basic (366ms)
+✔ [29/44] Built ImportGraph.WorkspaceModel.Summary.Cache (254ms)
+✔ [30/44] Built ImportGraph.Util.TableMessage (510ms)
+✔ [31/44] Built ImportGraph.Util.Diff.Shake (211ms)
+✔ [32/45] Built ImportGraph.Util.Diff.Message (225ms)
+✔ [33/45] Built ImportGraph.Imports.Redundant (206ms)
+✔ [34/54] Built ImportGraph.Imports.FromSource (324ms)
+✔ [35/57] Built ImportGraph.WorkspaceModel.Summary.Get (226ms)
+✔ [36/73] Built ImportGraph.WorkspaceModel.Summary (175ms)
+✔ [37/73] Built Batteries.Lean.Position (243ms)
+✔ [38/74] Built Mathlib.Tactic.Linter.DirectoryDependency (565ms)
+✔ [39/75] Built ImportGraph.Shake.DeclNeeds (1.8s)
+✔ [40/75] Built Batteries.CodeAction.Deprecated (471ms)
+✔ [41/77] Built ImportGraph.WorkspaceModel.Build (520ms)
+✖ [42/77] Building Mathlib.Tactic.Linter.Header (669ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/build/lib/lean /opt/lean/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/Mathlib/Tactic/Linter/Header.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linter/Header.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linter/Header.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/ir/Mathlib/Tactic/Linter/Header.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/ir/Mathlib/Tactic/Linter/Header.setup.json --json
+error: Mathlib/Tactic/Linter/Header.lean:429:6: Unknown identifier `registerStatefulLinter`
+error: Lean exited with code 1
+✔ [58/81] Built Batteries.Tactic.Unreachable (237ms)
+✔ [59/83] Built ImportGraph.Shake.Environment (822ms)
+✔ [62/83] Built ImportGraph.Shake.Workspace (731ms)
+✖ [63/83] Building Batteries.Tactic.Alias (833ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/build/lib/lean /opt/lean/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/Batteries/Tactic/Alias.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean/Batteries/Tactic/Alias.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean/Batteries/Tactic/Alias.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/ir/Batteries/Tactic/Alias.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/ir/Batteries/Tactic/Alias.setup.json --json
+error: Batteries/Tactic/Alias.lean:115:57: unexpected token '$'; expected ')'
+error: Batteries/Tactic/Alias.lean:116:29: unexpected token '$'; expected '#guard_msgs', '(', '_', 'abbrev', 'axiom', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_cbv_simproc_decl', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'cbv_simproc', 'cbv_simproc_decl', 'class', 'coinductive', 'declare_simp_like_tactic', 'declare_syntax_cat', 'def', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_pattern', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recommended_spelling', 'register_builtin_option', 'register_error_explanation', 'register_option', 'register_tactic_tag', 'register_try?_tactic', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem', 'unif_hint' or identifier
+error: Batteries/Tactic/Alias.lean:120:45: unexpected token '$'; expected '#guard_msgs', '(', '_', 'abbrev', 'axiom', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_cbv_simproc_decl', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'cbv_simproc', 'cbv_simproc_decl', 'class', 'coinductive', 'declare_simp_like_tactic', 'declare_syntax_cat', 'def', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_pattern', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recommended_spelling', 'register_builtin_option', 'register_error_explanation', 'register_option', 'register_tactic_tag', 'register_try?_tactic', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem', 'unif_hint' or identifier
+error: Lean exited with code 1
+✔ [64/83] Built Batteries.Lean.TagAttribute (186ms)
+✔ [70/85] Built Batteries.Linter.UnreachableTactic (417ms)
+✔ [73/85] Built ImportGraph.Tools.NormImports (363ms)
+✔ [74/85] Built ImportGraph.Tools.MinImports (575ms)
+✔ [75/86] Built ImportGraph.Tools.ShowImports (455ms)
+✔ [77/87] Built Batteries.Lean.AttributeExtra (272ms)
+✔ [79/91] Built ImportGraph.Tools.RedundantImports (305ms)
+✔ [82/113] Built ImportGraph.Tools.FindHome (984ms)
+✔ [83/113] Built ImportGraph.Tools.ImportDiff (1.1s)
+✔ [84/113] Built Batteries.Linter.UnnecessarySeqFocus (509ms)
+✔ [87/113] Built Batteries.Util.ExtendedBinder (426ms)
+✔ [102/115] Built Batteries.Lean.Meta.Inaccessible (257ms)
+✔ [105/129] Built ImportGraph.Tools (238ms)
+✔ [109/129] Built Batteries.Lean.NameMapAttribute (258ms)
+✔ [118/135] Built Aesop.Script.Tactic (198ms)
+✔ [119/135] Built Batteries.Control.Lemmas (216ms)
+✔ [120/135] Built Aesop.Script.GoalWithMVars (213ms)
+✔ [121/136] Built Aesop.Nanos (241ms)
+✔ [122/138] Built Batteries.Tactic.Trans (950ms)
+✔ [123/138] Built Batteries.Control.AlternativeMonad (420ms)
+✔ [124/138] Built Aesop.Index.DiscrTreeConfig (191ms)
+✔ [129/144] Built Batteries.Lean.MonadBacktrack (155ms)
+✔ [130/147] Built Batteries.Lean.Meta.Basic (302ms)
+✔ [131/147] Built Batteries.Data.Array.Merge (699ms)
+✔ [132/147] Built Batteries.Tactic.PermuteGoals (362ms)
+✔ [133/148] Built Aesop.Util.UnorderedArraySet (272ms)
+✔ [134/148] Built Batteries.Lean.Meta.SavedState (251ms)
+✔ [135/148] Built Aesop.Check (298ms)
+✔ [136/149] Built Aesop.Script.TacticState (312ms)
+✔ [137/149] Built Aesop.Options.Public (302ms)
+✔ [138/150] Built Aesop.Rule.Name (365ms)
+✔ [139/158] Built Aesop.Options.Internal (180ms)
+✔ [140/159] Built Aesop.Script.OptimizeSyntax (358ms)
+✔ [141/159] Built Aesop.Forward.LevelIndex (247ms)
+✔ [142/165] Built Aesop.Forward.PremiseIndex (250ms)
+✔ [143/166] Built Aesop.Util.EqualUpToIds (1.4s)
+✔ [144/176] Built Aesop.Percent (263ms)
+✔ [145/176] Built Aesop.Forward.SlotIndex (226ms)
+✖ [146/182] Building Aesop.Util.Basic (963ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/build/lib/lean /opt/lean/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/Aesop/Util/Basic.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean/Aesop/Util/Basic.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean/Aesop/Util/Basic.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/ir/Aesop/Util/Basic.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/ir/Aesop/Util/Basic.setup.json --json
+error: Aesop/Util/Basic.lean:77:4: Invalid field `isEmptyNode`: The environment does not contain `Lean.Meta.DiscrTree.Trie.isEmptyNode`, so it is not possible to project the field `isEmptyNode` from an expression
+  t
+of type `Trie α`
+error: Lean exited with code 1
+✔ [165/182] Built Aesop.Util.UnionFind (313ms)
+✔ [167/189] Built Batteries.Tactic.SeqFocus (390ms)
+✔ [168/189] Built Aesop.RuleTac.RuleTerm (227ms)
+✔ [171/192] Built Batteries.Tactic.Init (569ms)
+✔ [173/192] Built Aesop.ElabM (249ms)
+✔ [184/194] Built Aesop.Util.Tactic (218ms)
+✔ [185/203] Built Batteries.Lean.Meta.UnusedNames (252ms)
+✔ [186/203] Built Aesop.Constants (175ms)
+✔ [189/204] Built Aesop.RuleTac.ElabRuleTerm (406ms)
+✔ [190/204] Built Aesop.Util.Unfold (422ms)
+✔ [191/207] Built Aesop.Util.OrderedHashSet (223ms)
+✔ [192/207] Built Batteries.Lean.Meta.Expr (198ms)
+✔ [193/207] Built Batteries.Lean.PersistentHashMap (212ms)
+✔ [194/219] Built Batteries.Lean.Meta.InstantiateMVars (230ms)
+✔ [195/219] Built Batteries.Lean.PersistentHashSet (222ms)
+✔ [197/235] Built Aesop.Util.Tactic.Unfold (396ms)
+✖ [204/235] Building Batteries.Lean.Meta.DiscrTree (213ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/build/lib/lean /opt/lean/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/Batteries/Lean/Meta/DiscrTree.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean/Batteries/Lean/Meta/DiscrTree.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean/Batteries/Lean/Meta/DiscrTree.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/ir/Batteries/Lean/Meta/DiscrTree.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/ir/Batteries/Lean/Meta/DiscrTree.setup.json --json
+error: Batteries/Lean/Meta/DiscrTree.lean:42:12: Invalid field `asNode`: The environment does not contain `Lean.Meta.DiscrTree.Trie.asNode`, so it is not possible to project the field `asNode` from an expression
+  t₁
+of type `Trie α`
+error: Batteries/Lean/Meta/DiscrTree.lean:42:23: Invalid field `asNode`: The environment does not contain `Lean.Meta.DiscrTree.Trie.asNode`, so it is not possible to project the field `asNode` from an expression
+  t₂
+of type `Trie α`
+error: Batteries/Lean/Meta/DiscrTree.lean:44:4: Unknown constant `Lean.Meta.DiscrTree.Trie.mkNode`
+error: Lean exited with code 1
+✔ [218/244] Built Aesop.RuleSet.Name (172ms)
+✔ [219/244] Built Batteries.Lean.HashSet (213ms)
+✔ [221/249] Built Aesop.Exception (225ms)
+✔ [223/293] Built Aesop.RuleSet.Filter (231ms)
+✔ [229/293] Built Aesop.Search.Expansion.Simp (307ms)
+✔ [263/295] Built Batteries.Control.ForInStep.Basic (230ms)
+✔ [267/296] Built Aesop.Frontend.Basic (204ms)
+✔ [270/302] Built Batteries.Lean.Expr (332ms)
+✔ [291/302] Built Qq.ForLean.ToExpr (266ms)
+✔ [292/331] Built Qq.ForLean.ReduceEval (343ms)
+✔ [307/345] Built Qq.Typ (277ms)
+✔ [308/345] Built Batteries.Lean.Syntax (157ms)
+✔ [316/352] Built Qq.ForLean.Do (309ms)
+✔ [317/352] Built Qq.SortLocalDecls (293ms)
+✔ [318/358] Built Plausible.Random (396ms)
+✔ [319/358] Built Plausible.Shrinkable (309ms)
+✔ [320/358] Built Plausible.Attr (278ms)
+✔ [321/358] Built Plausible.DeriveShrinkable (916ms)
+✔ [322/360] Built Batteries.Tactic.Case (1.0s)
+✔ [323/361] Built Plausible.Gen (561ms)
+✔ [324/365] Built Batteries.CodeAction.Attr (466ms)
+✔ [325/365] Built Plausible.Arbitrary (373ms)
+✔ [326/365] Built Batteries.Tactic.GeneralizeProofs (1.8s)
+✔ [327/365] Built Qq.Macro (2.7s)
+✔ [328/365] Built Batteries.CodeAction.Basic (505ms)
+✔ [330/365] Built Plausible.ArbitraryFueled (192ms)
+✔ [331/365] Built Batteries.CodeAction.Misc (1.2s)
+✔ [332/365] Built Plausible.Sampleable (467ms)
+✔ [333/366] Built Qq.Commands (583ms)
+✔ [334/367] Built Qq.Delab (752ms)
+✔ [335/367] Built Plausible.Functions (415ms)
+✔ [336/369] Built Plausible.DeriveArbitrary (804ms)
+✔ [337/370] Built LeanSearchClient.Basic (206ms)
+✔ [339/372] Built Qq.MetaM (409ms)
+✔ [340/373] Built Batteries.Data.List.Basic (2.2s)
+✔ [342/373] Built Qq.MatchImpl (328ms)
+✔ [343/374] Built Qq.Simp (239ms)
+✔ [344/374] Built Qq.AssertInstancesCommute (648ms)
+✔ [347/374] Built Plausible.Testable (1.2s)
+✔ [349/375] Built LeanSearchClient.Syntax (1.1s)
+✔ [350/378] Built Plausible.Tactic (398ms)
+✔ [352/403] Built Plausible (264ms)
+✔ [353/403] Built Batteries.CodeAction.Match (646ms)
+✔ [378/410] Built Batteries.CodeAction (258ms)
+✔ [379/410] Built LeanSearchClient.LoogleSyntax (696ms)
+✔ [380/411] Built ProofWidgets.Compat (245ms)
+✔ [381/414] Built LeanSearchClient (259ms)
+✔ [383/416] Built ProofWidgets.Util (372ms)
+✔ [385/416] Built ProofWidgets.Component.Basic (449ms)
+✔ [386/416] Built Batteries.Data.Except (299ms)
+✔ [387/416] Built Batteries.Tactic.Exact (250ms)
+✔ [388/420] Built ProofWidgets.Data.Html.Basic (380ms)
+✔ [389/420] Built ProofWidgets.Component.MakeEditLink (371ms)
+✔ [390/420] Built ProofWidgets.Component.Panel.Basic (417ms)
+✖ [391/440] Building ProofWidgets.Data.Html.Elab (132ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/build/lib/lean /opt/lean/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/ProofWidgets/Data/Html/Elab.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean/ProofWidgets/Data/Html/Elab.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/lib/lean/ProofWidgets/Data/Html/Elab.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/ir/ProofWidgets/Data/Html/Elab.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt245-focused-build/.lake/packages/proofwidgets/.lake/build/ir/ProofWidgets/Data/Html/Elab.setup.json --json
+error: ProofWidgets/Data/Html/Elab.lean:6:0: object file '/opt/lean/lib/lean/Lean/Data/Html/Syntax.olean' of module Lean.Data.Html.Syntax does not exist
+error: Lean exited with code 1
+✔ [392/440] Built Batteries.Lean.Except (191ms)
+✔ [399/441] Built Qq.Match (2.1s)
+✔ [401/459] Built Qq (256ms)
+✔ [436/595] Built Batteries.Data.MLList.Basic (510ms)
+✔ [441/595] Built ProofWidgets.Cancellable (519ms)
+✔ [538/677] Built Batteries.Util.Cache (348ms)
+✔ [572/677] Built Batteries.Data.Nat.Basic (266ms)
+✔ [573/677] Built Batteries.Tactic.Congr (471ms)
+✔ [574/677] Built ProofWidgets.Data.Html.Jsx (1.2s)
+✔ [609/677] Built Batteries.Data.Nat.Lemmas (328ms)
+Some required targets logged failures:
+- Mathlib.Tactic.Linter.Header
+- Batteries.Tactic.Alias
+- Aesop.Util.Basic
+- Batteries.Lean.Meta.DiscrTree
+- ProofWidgets.Data.Html.Elab
+error: build failed
+build-timing: 159 timed module jobs -> build-timings/4250e45fe95b-20261203T205142.108807357Z.tsv
+build-timing: exit status 1
+error: Recipe `test-file` failed with exit code 1
+
+real	0m21.366s
+user	0m59.211s
+sys	0m12.824s
