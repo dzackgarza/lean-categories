@@ -2043,85 +2043,143 @@ def limitObjectExpression (e : LimitEntry) (index object : Expr) : MetaM Expr :=
     throwError "limit {e.id.raw}: {object} is not an object of the registered index shape"
   return wrapped
 
+/-- Structured failures in a written finite-shape naming contract. These are returned at the
+public checked-registration boundary; diagnostic text is only a rendering of the error value. -/
+inductive LimitObjectNameError where
+  | nonStaticIndex (id : LimitId)
+  | unknownLabel (id : LimitId) (written : String)
+  | wrongObjectCount (id : LimitId) (actual expected : Nat)
+  | missingLabel (id : LimitId) (label : String)
+  | wrongDeclaration (id : LimitId) (label : String) (actual expected : Name)
+  | wrongFiniteObject (id : LimitId) (label : String)
+  | wrappedFiniteObject (id : LimitId) (label : String)
+  | finiteShapeWithoutNamingScheme (id : LimitId)
+  | unsupportedNamingScheme (id : LimitId)
+
+/-- Render a structured naming failure for the exception-based elaboration interface. -/
+def LimitObjectNameError.toMessageData : LimitObjectNameError → MessageData
+  | .nonStaticIndex id =>
+    m!"limit {id.raw}: object names require a statically known finite index shape"
+  | .unknownLabel id written =>
+    m!"limit {id.raw}: object name {written} is not declared for this shape"
+  | .wrongObjectCount id actual expected =>
+    m!"limit {id.raw}: objectNames has {actual} entries, expected {expected} for this shape"
+  | .missingLabel id label =>
+    m!"limit {id.raw}: objectNames is missing {label}"
+  | .wrongDeclaration id label actual expected =>
+    m!"limit {id.raw}: objectNames maps {label} to {actual}, expected {expected}"
+  | .wrongFiniteObject id label =>
+    m!"limit {id.raw}: objectNames maps finite index {label} to another object"
+  | .wrappedFiniteObject id label =>
+    m!"limit {id.raw}: objectNames finite index {label} is not the unwrapped Fin object"
+  | .finiteShapeWithoutNamingScheme id =>
+    m!"limit {id.raw}: the finite index shape has no registered object naming scheme"
+  | .unsupportedNamingScheme id =>
+    m!"limit {id.raw}: no finite object naming scheme is registered for this index type"
+
+/-- Lift the structured naming result to the exception-based elaboration interface. -/
+def liftLimitObjectNameResult {α : Type} : Except LimitObjectNameError α → MetaM α
+  | .ok value => pure value
+  | .error error => throwError error.toMessageData
+
 /-- Resolve a written label through `LimitEntry.objectNames`, then place it in the actual index
-category. A label outside the declared shape is refused rather than mapped by constructor order. -/
-def resolveLimitObjectName (e : LimitEntry) (index : Expr) (written : String) : MetaM Expr := do
+category. A label outside the declared shape is a structured failure, not constructor-order
+inference. Other elaboration failures remain exceptions. -/
+def resolveLimitObjectNameResult (e : LimitEntry) (index : Expr) (written : String) :
+    ExceptT LimitObjectNameError MetaM Expr := do
   if index.hasExprMVar then
-    throwError "limit {e.id.raw}: object names require a statically known finite index shape"
+    throwThe LimitObjectNameError (.nonStaticIndex e.id)
   let some declaration := e.objectName? written
-    | throwError "limit {e.id.raw}: object name {written} is not declared for this shape"
+    | throwThe LimitObjectNameError (.unknownLabel e.id written)
   let object ← mkConstWithFreshMVarLevels declaration
   limitObjectExpression e index object
 
-def validateExpectedLimitObjectNames (e : LimitEntry) (index : Expr)
-    (expected : Array (String × Name)) : MetaM Unit := do
+/-- Exception-based resolver retained for ordinary cone/cocone elaboration. -/
+def resolveLimitObjectName (e : LimitEntry) (index : Expr) (written : String) : MetaM Expr := do
+  liftLimitObjectNameResult (← (resolveLimitObjectNameResult e index written).run)
+
+/-- Expected walking-shape names, with a typed result for checked negative tests. -/
+def validateExpectedLimitObjectNamesResult (e : LimitEntry) (index : Expr)
+    (expected : Array (String × Name)) : ExceptT LimitObjectNameError MetaM Unit := do
   unless e.objectNames.size == expected.size do
-    throwError "limit {e.id.raw}: objectNames has {e.objectNames.size} entries, expected \
-      {expected.size} for this shape"
+    throwThe LimitObjectNameError (.wrongObjectCount e.id e.objectNames.size expected.size)
   for (label, declaration) in expected do
     let some actual := e.objectName? label
-      | throwError "limit {e.id.raw}: objectNames is missing {label}"
+      | throwThe LimitObjectNameError (.missingLabel e.id label)
     unless actual == declaration do
-      throwError "limit {e.id.raw}: objectNames maps {label} to {actual}, expected {declaration}"
-    discard <| resolveLimitObjectName e index label
+      throwThe LimitObjectNameError (.wrongDeclaration e.id label actual declaration)
+    discard <| resolveLimitObjectNameResult e index label
+
+/-- Exception-based walking-shape validation retained for `validateLimit`. -/
+def validateExpectedLimitObjectNames (e : LimitEntry) (index : Expr)
+    (expected : Array (String × Name)) : MetaM Unit := do
+  liftLimitObjectNameResult (← (validateExpectedLimitObjectNamesResult e index expected).run)
 
 def finObjectLiteral (n value : Nat) : MetaM Expr := do
   let bound ← mkAppM ``LT.lt #[mkNatLit value, mkNatLit n]
   let proof ← mkDecideProof bound
   mkAppM ``Fin.mk #[mkNatLit value, proof]
 
-def validateFinObjectNames (e : LimitEntry) (index : Expr) (n : Nat) : MetaM Unit := do
+/-- Numeric finite-shape names, with separate wrong-value and pre-wrapped-declaration errors. -/
+def validateFinObjectNamesResult (e : LimitEntry) (index : Expr) (n : Nat) :
+    ExceptT LimitObjectNameError MetaM Unit := do
   unless e.objectNames.size == n do
-    throwError "limit {e.id.raw}: objectNames has {e.objectNames.size} entries, expected {n}"
+    throwThe LimitObjectNameError (.wrongObjectCount e.id e.objectNames.size n)
   for i in List.range n do
     let label := toString i
     let some declaration := e.objectName? label
-      | throwError "limit {e.id.raw}: objectNames is missing finite index {label}"
+      | throwThe LimitObjectNameError (.missingLabel e.id label)
     let actualBase ← mkConstWithFreshMVarLevels declaration
     let expectedBase ← finObjectLiteral n i
     -- `Fan.proj` consumes the base `Fin n`, not an already `Discrete`-wrapped index.
+    unless ← withTransparency .all <| isDefEq (← inferType actualBase) (← inferType expectedBase) do
+      throwThe LimitObjectNameError (.wrappedFiniteObject e.id label)
     unless ← withTransparency .all <| isDefEq actualBase expectedBase do
-      throwError "limit {e.id.raw}: objectNames finite index {label} is not the unwrapped Fin object"
-    let actual ← resolveLimitObjectName e index label
+      throwThe LimitObjectNameError (.wrongFiniteObject e.id label)
+    let actual ← resolveLimitObjectNameResult e index label
     let expected ← limitObjectExpression e index expectedBase
     unless ← withTransparency .all <| isDefEq actual expected do
-      throwError "limit {e.id.raw}: objectNames maps finite index {label} to another object"
+      throwThe LimitObjectNameError (.wrongFiniteObject e.id label)
+
+/-- Exception-based numeric-name validation retained for `validateLimit`. -/
+def validateFinObjectNames (e : LimitEntry) (index : Expr) (n : Nat) : MetaM Unit := do
+  liftLimitObjectNameResult (← (validateFinObjectNamesResult e index n).run)
 
 /-- Validate the complete finite-shape naming field at its only schema owner. Recognized finite
 shapes must declare every object; zero-object shapes declare none; a generic diagram must not
 acquire names by specializing its shape metavariable. -/
-def validateLimitObjectNames (e : LimitEntry) : MetaM Unit := do
+def validateLimitObjectNamesResult (e : LimitEntry) : ExceptT LimitObjectNameError MetaM Unit := do
   let index ← limitShapeIndex e
   if index.hasExprMVar then
     unless e.objectNames.isEmpty do
-      throwError "limit {e.id.raw}: objectNames requires a statically known finite index shape"
+      throwThe LimitObjectNameError (.nonStaticIndex e.id)
     return
   if index.isAppOfArity ``CategoryTheory.Discrete 1 && index.appArg!.isConstOf ``PEmpty then
-    validateExpectedLimitObjectNames e index #[]
+    validateExpectedLimitObjectNamesResult e index #[]
     return
   let pairType ← mkAppM ``CategoryTheory.Discrete #[mkConst ``CategoryTheory.Limits.WalkingPair]
   if ← withTransparency .all <| isDefEq index pairType then
-    validateExpectedLimitObjectNames e index #[
+    validateExpectedLimitObjectNamesResult e index #[
       ("left", ``CategoryTheory.Limits.WalkingPair.left),
       ("right", ``CategoryTheory.Limits.WalkingPair.right)]
     return
   let cospanType := mkConst ``CategoryTheory.Limits.WalkingCospan
   if ← withTransparency .all <| isDefEq index cospanType then
-    validateExpectedLimitObjectNames e index #[
+    validateExpectedLimitObjectNamesResult e index #[
       ("left", ``CategoryTheory.Limits.WalkingCospan.left),
       ("right", ``CategoryTheory.Limits.WalkingCospan.right),
       ("one", ``CategoryTheory.Limits.WalkingCospan.one)]
     return
   let spanType := mkConst ``CategoryTheory.Limits.WalkingSpan
   if ← withTransparency .all <| isDefEq index spanType then
-    validateExpectedLimitObjectNames e index #[
+    validateExpectedLimitObjectNamesResult e index #[
       ("zero", ``CategoryTheory.Limits.WalkingSpan.zero),
       ("left", ``CategoryTheory.Limits.WalkingSpan.left),
       ("right", ``CategoryTheory.Limits.WalkingSpan.right)]
     return
   let parallelType := mkConst ``CategoryTheory.Limits.WalkingParallelPair
   if ← withTransparency .all <| isDefEq index parallelType then
-    validateExpectedLimitObjectNames e index #[
+    validateExpectedLimitObjectNamesResult e index #[
       ("zero", ``CategoryTheory.Limits.WalkingParallelPair.zero),
       ("one", ``CategoryTheory.Limits.WalkingParallelPair.one)]
     return
@@ -2129,10 +2187,14 @@ def validateLimitObjectNames (e : LimitEntry) : MetaM Unit := do
     let base := index.appArg!
     if base.isAppOfArity ``Fin 1 && !base.appArg!.hasExprMVar then
       let n ← unsafe evalExpr Nat (mkConst ``Nat) base.appArg!
-      validateFinObjectNames e index n
+      validateFinObjectNamesResult e index n
       return
   unless e.objectNames.isEmpty do
-    throwError "limit {e.id.raw}: no finite object naming scheme is registered for this index type"
+    throwThe LimitObjectNameError (.unsupportedNamingScheme e.id)
+
+/-- Exception-based finite-name validation retained for `validateLimit`. -/
+def validateLimitObjectNames (e : LimitEntry) : MetaM Unit := do
+  liftLimitObjectNameResult (← (validateLimitObjectNamesResult e).run)
 
 /-- The structural edge of a route step: its source and target categories. -/
 def SemanticState.structuralEdge? (state : SemanticState) (ref : EdgeRef) :
@@ -3182,15 +3244,23 @@ private def persistSemanticEntry (entry : SemanticEntry) : MetaM Unit := do
       throwError "registry entry {entry.stableId} refers to unknown declaration {declaration}"
   modifyEnv (semanticExt.addEntry · entry)
 
-/-- Register one semantic row. Only `lean-categories` may: semantics are mathematics, and every
-other repository reads them from a pinned release. -/
-def addSemanticEntryChecked (entry : SemanticEntry) : MetaM Unit := do
+/-- Register one semantic row, returning finite-shape naming failures as structured values. Only
+`lean-categories` may register semantics. Other schema and elaboration failures remain exceptions. -/
+def addSemanticEntryCheckedResult (entry : SemanticEntry) :
+    ExceptT LimitObjectNameError MetaM Unit := do
   let module := (← getEnv).mainModule
   unless semanticAuthorRoots.contains module.getRoot do
     throwError "semantic row {entry.stableId}: {module} is not a `lean-categories` module; the \
       semantics of the CAS are registered only in `lean-categories` (normalized_registry); a leaf \
       registers an opaque implementation for a catalogue operation and contributes no semantics"
+  match entry with
+  | .limit e => validateLimitObjectNamesResult e
+  | _ => pure ()
   persistSemanticEntry entry
+
+/-- Register one semantic row through the exception-based elaboration interface. -/
+def addSemanticEntryChecked (entry : SemanticEntry) : MetaM Unit := do
+  liftLimitObjectNameResult (← (addSemanticEntryCheckedResult entry).run)
 
 /--
 Atomically elaborate and register one authored registry declaration.

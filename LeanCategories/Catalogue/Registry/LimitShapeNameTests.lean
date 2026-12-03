@@ -111,6 +111,9 @@ run_meta
       shape := "product", declaration := ``finiteProduct
       objectNames := #[("0", ``finZero), ("1", ``finOne), ("2", ``finTwo)] }
   validateLimit state finiteRow
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit finiteRow)).run) with
+  | .ok () => pure ()
+  | .error _ => throwError "the public registration path refused a valid finite product"
   let finiteIndex ← limitShapeIndex finiteRow
   let two ← resolveLimitObjectName finiteRow finiteIndex "2"
   let expectedTwoBase ← finObjectLiteral 3 2
@@ -129,57 +132,46 @@ run_meta
   unless ← withTransparency .all <| isDefEq finiteFanProjection finiteConeProjection do
     throwError "finite Fan.proj 2 is not the ordinary cone leg at Discrete.mk (2 : Fin 3)"
 
-  -- An unknown label is refused by lookup itself.
-  let outsideError ← try
-    discard <| resolveLimitObjectName pullback pullbackIndex "outside"
-    pure none
-  catch e => pure (some (← e.toMessageData.toString))
-  let some outsideMessage := outsideError
-    | throwError "an unknown label was accepted by resolveLimitObjectName"
-  unless (outsideMessage.splitOn "is not declared for this shape").length > 1 do
-    throwError "the unknown label was refused for another reason: {outsideMessage}"
+  -- An unknown label is a structured resolver failure.
+  match ← (resolveLimitObjectNameResult pullback pullbackIndex "outside").run with
+  | .ok _ => throwError "an unknown label was accepted by resolveLimitObjectNameResult"
+  | .error (.unknownLabel id "outside") =>
+    unless id == pullback.id do
+      throwError "the outside-label failure names another limit row"
+  | .error _ => throwError "the unknown label returned the wrong structured failure"
 
   -- The full public registration path refuses an extra object, before it can persist.
   let outsideRow : LimitEntry := { pullback with
     id := ⟨"lim.shape_name_tests.outside"⟩
     objectNames := pullback.objectNames.push
       ("outside", `CategoryTheory.Limits.WalkingCospan.one) }
-  let registrationError ← withoutModifyingState do
-    try
-      addSemanticEntryChecked (.limit outsideRow)
-      pure none
-    catch e => pure (some (← e.toMessageData.toString))
-  let some registrationMessage := registrationError
-    | throwError "the public registration path accepted an object outside the shape"
-  unless (registrationMessage.splitOn "objectNames has 4 entries, expected 3").length > 1 do
-    throwError "registration failed for another reason: {registrationMessage}"
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit outsideRow)).run) with
+  | .ok () => throwError "the public registration path accepted an object outside the shape"
+  | .error (.wrongObjectCount id 4 3) =>
+    unless id == outsideRow.id do
+      throwError "the extra-object failure names another limit row"
+  | .error _ => throwError "the extra object returned the wrong structured failure"
 
   -- A valid label attached to the wrong finite object is refused by value as well.
   let wrongFiniteRow : LimitEntry := { finiteRow with
     id := ⟨"lim.shape_name_tests.wrong_finite"⟩
     objectNames := #[("0", ``finZero), ("1", ``finZero), ("2", ``finTwo)] }
-  let finiteError ← withoutModifyingState do
-    try
-      addSemanticEntryChecked (.limit wrongFiniteRow)
-      pure none
-    catch e => pure (some (← e.toMessageData.toString))
-  let some finiteMessage := finiteError
-    | throwError "the public registration path accepted a wrong numeric object"
-  unless (finiteMessage.splitOn "unwrapped Fin object").length > 1 do
-    throwError "finite-index registration failed for another reason: {finiteMessage}"
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit wrongFiniteRow)).run) with
+  | .ok () => throwError "the public registration path accepted a wrong numeric object"
+  | .error (.wrongFiniteObject id "1") =>
+    unless id == wrongFiniteRow.id do
+      throwError "the wrong-value failure names another limit row"
+  | .error _ => throwError "the wrong value returned the wrong structured failure"
 
   -- An already wrapped declaration matches after resolution but is not an unwrapped `Fan.proj` index.
   let wrappedFiniteRow : LimitEntry := { finiteRow with
     id := ⟨"lim.shape_name_tests.wrapped_finite"⟩
     objectNames := #[("0", ``wrappedZero), ("1", ``finOne), ("2", ``finTwo)] }
-  let wrappedError ← withoutModifyingState do
-    try
-      addSemanticEntryChecked (.limit wrappedFiniteRow)
-      pure none
-    catch e => pure (some (← e.toMessageData.toString))
-  let some wrappedMessage := wrappedError
-    | throwError "the public registration path accepted a pre-wrapped finite object"
-  unless (wrappedMessage.splitOn "unwrapped Fin object").length > 1 do
-    throwError "wrapped finite-index registration failed for another reason: {wrappedMessage}"
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit wrappedFiniteRow)).run) with
+  | .ok () => throwError "the public registration path accepted a pre-wrapped finite object"
+  | .error (.wrappedFiniteObject id "0") =>
+    unless id == wrappedFiniteRow.id do
+      throwError "the wrapped-object failure names another limit row"
+  | .error _ => throwError "the wrapped object returned the wrong structured failure"
 
 end CasCatalogue
