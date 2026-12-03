@@ -4,7 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import LeanCategories.Catalogue.Semantics.Algebra.MagmaOperations
 public import LeanCategories.Catalogue.Semantics.Algebra.Ports
+public import LeanCategories.Catalogue.Semantics.Foundation.Objects
+public import LeanCategories.Catalogue.Semantics.Foundation.Terminals
 public meta import LeanCategories.Catalogue.Registry.Semantic
 public meta import LeanCategories.Catalogue.Semantics.Algebra.Ports
 
@@ -17,6 +20,10 @@ Mathlib's `AddMonCat` retains the chosen additive monoid, and `AddGrpCat` has
 its existing forgetful functor to it. These declarations expose that complete
 binary addition and structural functor, with their ordinary preservation law.
 No scalar ring or alternative structure on the same carrier is chosen.
+
+The additive zero is `Zero.zero` of `AddMonCat.str`, and additive-group negation
+is `Neg.neg` of `AddGrpCat.str`, with `map_zero` and `map_neg` as naturality.
+The corresponding class fields are the same bundled structure, not fresh definitions.
 
 The new additive-group route to sets is compared with the existing route
 through `AddGrpCat.toGrp` by the identity natural isomorphism. That comparison
@@ -36,6 +43,8 @@ was followed by inspection of these pinned Mathlib declarations.
 
 open CategoryTheory
 
+open CasCatalogue.Foundation.Objects
+
 namespace CasCatalogue
 
 namespace FunctorId
@@ -50,9 +59,32 @@ universe u
 def add (M : AddMonCat.{u}) : (M × M : Type u) ⟶ (M : Type u) :=
   TypeCat.ofHom fun p => p.1 + p.2
 
-/-- An additive homomorphism preserves this same selected operation. -/
+/-- A homomorphism of additive monoids preserves addition. -/
 theorem add_natural {M N : AddMonCat.{u}} (f : M ⟶ N) (a b : M) :
     f (add M (a, b)) = add N (f a, f b) := map_add f.hom a b
+
+/-- The zero of the selected additive monoid, as a point with terminal source. -/
+def zero (M : AddMonCat.{u}) : Foundation.Terminals.terminal.{u} ⟶ (M : Type u) :=
+  TypeCat.ofHom fun _ => (0 : M)
+
+/-- An additive monoid homomorphism preserves zero. -/
+theorem zero_natural {M N : AddMonCat.{u}} (f : M ⟶ N) (p : PUnit.{u + 1}) :
+    f (zero M p) = zero N p := map_zero f.hom
+
+/-- Negation in an additive group. -/
+def neg (G : AddGrpCat.{u}) : (G : Type u) ⟶ (G : Type u) :=
+  TypeCat.ofHom fun x => -x
+
+/-- An additive-group homomorphism preserves negation. -/
+theorem neg_natural {G H : AddGrpCat.{u}} (f : G ⟶ H) (x : G) :
+    f (neg G x) = neg H (f x) := map_neg f.hom x
+
+/-- Additive-monoid addition is additive-magma addition along the two forgetful steps. -/
+theorem add_restriction (M : AddMonCat.{u}) :
+    add M = MagmaOperations.add
+      ((Ports.additiveMonoidsSemigroup.toFunctor ⋙
+        Ports.additiveSemigroupsMagma.toFunctor).obj M) :=
+  rfl
 
 /-- Forgetting additive inverses retains the actual additive operation. -/
 def additiveGroupsMonoid :
@@ -92,7 +124,20 @@ normalized_registry .functor
 normalized_registry .operation
   { id := ⟨"op.additive_monoids.add"⟩, category := CategoryId.additiveMonoids
     name := "+", arity := 2
-    declaration := `CasCatalogue.Algebra.AdditiveOperations.add }
+    declaration := `CasCatalogue.Algebra.AdditiveOperations.add
+    refines := some
+      { base := ⟨"op.additive_magmas.add"⟩
+        route := #[.functor FunctorId.additiveMonoidsSemigroup,
+          .functor FunctorId.additiveSemigroupsMagma]
+        identification := `CasCatalogue.Algebra.AdditiveOperations.add_restriction } }
+
+normalized_registry .operation
+  { id := ⟨"op.additive_monoids.zero"⟩, category := CategoryId.additiveMonoids
+    name := "0", arity := 0, declaration := `CasCatalogue.Algebra.AdditiveOperations.zero }
+
+normalized_registry .operation
+  { id := ⟨"op.additive_groups.neg"⟩, category := CategoryId.additiveGroups
+    name := "-", arity := 1, declaration := `CasCatalogue.Algebra.AdditiveOperations.neg }
 
 normalized_registry .cell
   { id := ⟨"cell.additive_groups.carrier"⟩

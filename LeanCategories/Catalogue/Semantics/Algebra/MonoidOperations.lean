@@ -4,21 +4,26 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import LeanCategories.Catalogue.Semantics.Algebra.CatalogueRegistration
+public import LeanCategories.Catalogue.Semantics.Algebra.MagmaOperations
 public import LeanCategories.Catalogue.Semantics.Foundation.Objects
+public import Mathlib.Algebra.Category.MonCat.Adjunctions
+public import LeanCategories.Catalogue.Semantics.Algebra.Ports
 public meta import LeanCategories.Catalogue.Registry.Semantic
+public meta import LeanCategories.Catalogue.Semantics.Algebra.Ports
 
 @[expose] public section
 
 /-!
-# The multiplication and identity of a selected monoid
+# The operations of a selected monoid
 
 `FOUNDATIONS.md`, Example 11.1, specifies multiplication `M × M → M` and the
 nullary unit `1 → M`, with associativity and the two unit laws. Mathlib's
 `MonCat` retains precisely this chosen `Monoid` structure. These declarations
 expose its existing operations as set maps, natural in monoid homomorphisms.
 There is no additional algebraic structure or choice of a carrier presentation.
-
+Natural power uses the monoid's existing `Monoid.toNPow` and its `NPow.npow` field.
+Whole-family agreement uses the same `Classifier.forget`/forgetful functor composite as the
+registry route, not merely equality at selected operands.
 A group inherits the same operations through its existing forgetful functor
 to monoids. In particular, a categorical automorphism group inherits its
 actual composition law and identity automorphism. The token `1` denotes only
@@ -57,13 +62,37 @@ theorem one_natural {M N : MonCat.{0}}
     (f : M ⟶ N) (p : fin 1) : f (one M p) = one N p :=
   map_one f.hom
 
+/-- Natural power in the selected monoid, through its existing `NPow` structure. -/
+def pow (M : MonCat.{0}) (k : ℕ) : (M : Type) ⟶ (M : Type) :=
+  TypeCat.ofHom fun x => x ^ k
+
+/-- A monoid homomorphism preserves natural powers. -/
+theorem pow_natural {M N : MonCat.{0}} (f : M ⟶ N) (k : ℕ) (x : M) :
+    f (pow M k x) = pow N k (f x) :=
+  map_pow f.hom x k
+
+/-- The monoid's multiplication is the magma operation of its underlying semigroup. -/
+theorem mul_restriction (M : MonCat.{0}) :
+    mul M = MagmaOperations.mul ((Ports.monoidsSemigroup.toFunctor ⋙
+      LeanCategories.Algebra.associative.forget.toFunctor).toPrefunctor.obj M) :=
+  rfl
+
 end CasCatalogue.Algebra.MonoidOperations
 
 namespace CasCatalogue
 
 normalized_registry .operation
   { id := ⟨"op.monoids.mul"⟩, category := CategoryId.monoids, name := "·", arity := 2
-    declaration := `CasCatalogue.Algebra.MonoidOperations.mul }
+    declaration := `CasCatalogue.Algebra.MonoidOperations.mul
+    refines := some
+      { base := ⟨"op.magmas.mul"⟩
+        route := #[.functor FunctorId.monoidsSemigroup,
+          .classifierForget ClassifierId.magmasAssociative]
+        identification := `CasCatalogue.Algebra.MonoidOperations.mul_restriction } }
+
+normalized_registry .operation
+  { id := ⟨"op.monoids.pow"⟩, category := CategoryId.monoids, name := "^", arity := 1
+    numerals := 1, declaration := `CasCatalogue.Algebra.MonoidOperations.pow }
 
 normalized_registry .operation
   { id := ⟨"op.monoids.one"⟩, category := CategoryId.monoids, name := "1", arity := 0
