@@ -150,13 +150,13 @@ failure.
 | Missing `.complete` is not proof of invalidity | `scripts/cache-get.sh:553-561` (adopt) |
 | Old entries preserved until a verified replacement exists | `scripts/cache-get.sh:266-289` (`seed` moves aside, restores on failure); `:595-604` (no `rm -rf` in the refill) |
 | Failed cache preparation leaves pre-existing entries intact | `test_failed_cache_preparation_preserves_a_marked_entry`, `…_an_unmarked_entry` |
-| Focused red regressions committed before the fix | `d74b2b55` |
-| Smallest repair, unchanged tests green | `a432a9f3`; the only test edit is the snapshot assertion that forbade the marker adoption writes, and red was re-run with it |
+| Focused red regressions committed before the fix | `89a45492` (rebased onto `fde01271` before delivery; it was `d74b2b55` on `4250e45`) |
+| Smallest repair, unchanged tests green | `47171484`; the only test edit is the snapshot assertion that forbade the marker adoption writes, and red was re-run with it |
 | Pins unchanged, no install, no purge, no destructive git, no rewrite | `git diff 4250e45..HEAD` touches `justfile`, `scripts/`, `tests/`, this directory only |
 | Affected module through its real recipe | `just test-file …/OneCat/Universes.lean`, exit 0, 0.47 s |
 
 Frontier Simplify (`measure.sh '^(docs|scripts|specs|build-timings|build-logs|\.github|site|Tools|tests)/' '^LeanCategories/'`)
-was run at `d74b2b55`: machinery 1572224 LOC against product 279872 LOC, an
+was run at the red commit `89a45492`: machinery 1572224 LOC against product 279872 LOC, an
 inherited standing ratio; this unit adds one 54-line resolver and one test
 module, and deletes a destructive branch, so it moves the ratio toward the
 product.
