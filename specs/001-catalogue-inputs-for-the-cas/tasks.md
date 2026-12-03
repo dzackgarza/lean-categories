@@ -95,7 +95,7 @@ or kernel-private mathematical definitions are acceptable.
 
 ## Phase 3: #193, one multiplication and one addition (US1, for kernel T131 and T055)
 
-- [ ] T004 [US1] #193: run and record in the issue the search of plan.md "Search before
+- [X] T004 [US1] #193: run and record in the issue the search of plan.md "Search before
   authoring" (row #193). Acceptance: the record names each query, each surface and each hit.
 - [ ] T005 [US1] #193: declare `op.magmas.mul` and `op.additive_magmas.add`; make every row of
   monoids, semigroups, groups, semirings, rings and modules a `refines` restriction with its
