@@ -56,6 +56,10 @@ abbrev aliasEmptyIndex := Discrete PEmpty
 noncomputable def aliasedEmptyLimit (F : aliasEmptyIndex ⥤ Type) : LimitCone F :=
   Limits.Registration.setsDiagramLimit F
 
+/-- A real limit family over the standard zero-object `Empty` index. -/
+noncomputable def emptyTypeLimit (F : Discrete Empty ⥤ Type) : LimitCone F :=
+  Limits.Registration.setsDiagramLimit F
+
 /-- A finite index with no registered written naming scheme. -/
 noncomputable def boolFiniteLimit (F : Discrete Bool ⥤ Type) : LimitCone F :=
   Limits.Registration.setsDiagramLimit F
@@ -245,6 +249,27 @@ run_meta
   | .error (.wrongObjectCount id 1 0) =>
     unless id == row.id do throwError "the empty-index failure names another limit row"
   | .error _ => throwError "the aliased empty index returned the wrong structured failure"
+
+-- Any witnessed zero-object shape accepts its complete empty naming field, not only PEmpty.
+run_meta
+  let row : LimitEntry :=
+    { id := ⟨"lim.shape_name_tests.empty"⟩, category := CategoryId.sets
+      shape := "empty", declaration := ``emptyTypeLimit }
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit row)).run) with
+  | .ok () => pure ()
+  | .error _ => throwError "registration refused the empty naming field on Empty"
+
+-- A label on that empty index is a structured count violation.
+run_meta
+  let row : LimitEntry :=
+    { id := ⟨"lim.shape_name_tests.empty_extra"⟩, category := CategoryId.sets
+      shape := "empty", declaration := ``emptyTypeLimit
+      objectNames := #[("zero", ``finZero)] }
+  match ← withoutModifyingState ((addSemanticEntryCheckedResult (.limit row)).run) with
+  | .ok () => throwError "registration accepted an object on Empty"
+  | .error (.wrongObjectCount id 1 0) =>
+    unless id == row.id do throwError "the Empty failure names another limit row"
+  | .error _ => throwError "the extra Empty label returned the wrong structured failure"
 
 -- A concrete `Finite` index without a naming scheme cannot pass by leaving the field empty.
 run_meta
