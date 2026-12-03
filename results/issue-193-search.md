@@ -52,7 +52,7 @@ revision above. This was source inspection only, not a dependency build.
 | `AddMonCat` | Same file `:39-43`: carrier plus `[str : AddMonoid carrier]`. |
 | `forget₂ SemiRingCat AddCommMonCat` | `Algebra/Category/Ring/Basic.lean:161-165`: `HasForget₂ SemiRingCat AddCommMonCat`, maps through `f.hom.toAddMonoidHom`; multiplicative sibling `hasForgetToMonCat` at `:156-159`. |
 | `Mul`, `Add` | `MagmaCat`/`AddMagmaCat` retain these distinct carrier typeclasses. `#check` prints `@Mul.mul : {α} → [Mul α] → α → α → α` and `@Add.add : {α} → [Add α] → α → α → α`. |
-| `npow` | `Algebra/Group/Monoid.lean:364-368`: protected `NPow.npow`; `Monoid` at `:386-392` defaults to `npowRecAuto`; `npow_eq_pow` at `:398-400`. `AddMonoid` and `NSMul` are their parallel owners at `:356-362`, `nsmul_eq_smul`, not `Add`-as-`Mul`; `NSMul` is at `:356-359` and `AddMonoid` at `:376-380`. |
+| `npow` | `Algebra/Group/Monoid.lean:364-368`: protected `NPow.npow`; `Monoid` at `:386-392` defaults to `npowRecAuto`; `npow_eq_pow` at `:398-400`. `NSMul` is at `:356-359` and `AddMonoid` at `:376-380`; their parallel equation is `nsmul_eq_smul`, not `Add`-as-`Mul`. |
 
 Additional structure comparisons inspected:
 
