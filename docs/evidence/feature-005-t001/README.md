@@ -235,3 +235,20 @@ both repaired here without touching production. Because this correction only app
 reviewer's findings, the run can record `findings_applied` after the coordinator verifies the new
 logs; no self-alignment is claimed, and a new semantic review is not required for an
 evidence-only change.
+
+## Delivery record
+
+| Event | Record |
+| --- | --- |
+| Fresh non-author review of `4250e45f` | #30 comment `7391780987`: NOT MET on evidence item 7 only, no mathematical or declaration-level defect |
+| Evidence-only correction | `ad7f8820`, changing `docs/evidence/feature-005-t001/` only |
+| Coordinator verification | #30 comment `7392175809`: both findings closed, `4250e45f..ad7f8820` changes no production, recordable as `findings_applied` without a further semantic review |
+| T001 marked complete | this commit, `specs/005-catalogue-foundation-and-release/tasks.md` |
+| Remaining open | #30 and T002–T005 |
+
+The native run's own state is not recoverable: `.specify/.gitignore:15` ignores
+`workflows/runs/`, so run `bbf0b5ee`'s directory existed only in the working tree of
+`.scratch/wt005-t001`, which was removed once its work and evidence were published. `speckit-flow
+list` now reports no runs and `speckit-flow next bbf0b5ee` fails with `Run not found`, so the
+author cannot record `findings_applied` on that run; the #30 records above are the authoritative
+trail, and the run record must be re-established by the coordinator if it is still wanted.

@@ -25,7 +25,7 @@ precede independent proof work, including across features. Each task records its
 
 ## Phase 1: Classifiers (US1, #30)
 
-- [ ] T001 [US1] FR-001, FR-002: give the classifier an ambient-model interface with the strict
+- [x] T001 [US1] FR-001, FR-002: give the classifier an ambient-model interface with the strict
   2-category of Mathlib categories as its realization (`data-model.md` `Classifier.model`);
   make `PropertyClassifier` the abbreviation over `Classifier` with `full`, `faithful` and
   `replete` (`data-model.md` `PropertyClassifier.replete`), and prove that
