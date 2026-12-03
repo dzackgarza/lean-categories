@@ -185,6 +185,13 @@ and its behavioural tests. Its support is 180 lines of evidence README plus reta
 timing records, no new machinery, audit or gate. The delivered behaviour is the focused green run
 of the acceptance module, not a claim.
 
+## Run record
+
+`.specify/workflows/runs/efda6b9d/` is gitignored and lives only inside a worktree, so the run's
+own record is banked here before the worktree is removed: `run/inputs.json`, `run/log.jsonl`
+(each stage transition) and `run/state.json` (the completed state, including the
+`audit-contribution` verdict and the `delivered` step).
+
 ## Review
 
 Fresh non-author reviewer `chat-283225027a` returned **aligned** for the complete contribution at
