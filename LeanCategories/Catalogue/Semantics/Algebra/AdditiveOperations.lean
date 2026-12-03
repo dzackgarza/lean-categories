@@ -118,6 +118,14 @@ def additiveGroupCarrierComparison :
     (additiveGroupsMonoid ⋙ CatalogueRegistration.additiveMonoidsUnderlying) :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
 
+/-- The direct underlying-set functor is the composite of the additive magmatic chain. -/
+def additiveMonoidCarrierComparison :
+    (Ports.additiveMonoidsSemigroup.toFunctor ⋙
+      (Ports.additiveSemigroupsMagma.toFunctor ⋙
+        CatalogueRegistration.additiveMagmasForget)) ≅
+      CatalogueRegistration.additiveMonoidsUnderlying :=
+  NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
+
 end Algebra.AdditiveOperations
 
 normalized_registry .functor
@@ -146,6 +154,15 @@ normalized_registry .operation
 normalized_registry .operation
   { id := ⟨"op.additive_groups.neg"⟩, category := CategoryId.additiveGroups
     name := "-", arity := 1, declaration := `CasCatalogue.Algebra.AdditiveOperations.neg }
+
+normalized_registry .cell
+  { id := ⟨"cell.additive_monoids.carrier"⟩
+    source := Algebra.Catalogue.Magmas.AdditiveMonoids, target := Foundation.Sets
+    left := #[.functor FunctorId.additiveMonoidsSemigroup,
+      .functor FunctorId.additiveSemigroupsMagma, .functor FunctorId.additiveMagmasForget]
+    right := #[.functor FunctorId.additiveMonoidsUnderlying]
+    declaration := `CasCatalogue.Algebra.AdditiveOperations.additiveMonoidCarrierComparison
+    invertible := true }
 
 normalized_registry .cell
   { id := ⟨"cell.additive_groups.carrier"⟩

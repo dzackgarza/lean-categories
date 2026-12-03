@@ -8,6 +8,7 @@ public import LeanCategories.Catalogue.Semantics.Algebra.CommutativeMonoids
 public import LeanCategories.Catalogue.Semantics.Algebra.Semirings
 public meta import LeanCategories.Catalogue.Registry.Semantic
 public meta import LeanCategories.Catalogue.Semantics.Algebra.CommutativeMonoids
+public meta import LeanCategories.Catalogue.Semantics.Algebra.Ports
 
 @[expose] public section
 
@@ -68,6 +69,15 @@ noncomputable def semiringsAdditiveCommutativeMonoidRealization :
   { sourceRealization := Semirings.semiringsRealization
     targetRealization := CommMonoids.additiveCommutativeMonoidsRealization }
 
+/-- The direct semiring carrier and its actual additive projection agree. -/
+noncomputable def semiringsAdditiveCarrierComparison :
+    (semiringsAdditiveCommutativeMonoid.toFunctor ⋙
+      (CommMonoids.additiveCommutativeMonoidsAdditiveMonoid.toFunctor ⋙
+        (Ports.additiveMonoidsSemigroup.toFunctor ⋙
+          (Ports.additiveSemigroupsMagma.toFunctor ⋙
+            CatalogueRegistration.additiveMagmasForget)))) ≅ Semirings.semiringsForget.toFunctor :=
+  NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
+
 end Algebra.SemiringPorts
 end CasCatalogue
 
@@ -90,5 +100,16 @@ normalized_registry .functor
       `CasCatalogue.Algebra.SemiringPorts.semiringsAdditiveCommutativeMonoidRealization
     expression := Algebra.SemiringPorts.SemiringsAdditiveCommutativeMonoidExpr
     structural := true }
+
+normalized_registry .cell
+  { id := ⟨"cell.semirings.additive_carrier"⟩
+    source := Algebra.Semirings.SemiringsExpr, target := Foundation.Sets
+    left := #[.functor FunctorId.semiringsAdditiveCommutativeMonoid,
+      .functor FunctorId.additiveCommutativeMonoidsAdditiveMonoid,
+      .functor FunctorId.additiveMonoidsSemigroup,
+      .functor FunctorId.additiveSemigroupsMagma, .functor FunctorId.additiveMagmasForget]
+    right := #[.functor FunctorId.semiringsForget]
+    declaration := `CasCatalogue.Algebra.SemiringPorts.semiringsAdditiveCarrierComparison
+    invertible := true }
 
 end CasCatalogue

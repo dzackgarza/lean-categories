@@ -1,6 +1,7 @@
 module
 
 public import LeanCategories.Catalogue.Semantics.Algebra.Fields
+public import LeanCategories.Catalogue.Semantics.Algebra.AdditiveOperations
 public import LeanCategories.Catalogue.Semantics.Algebra.Polynomials
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
@@ -13,6 +14,7 @@ public import LeanCategories.Catalogue.Semantics.Modules.Operations
 public meta import LeanCategories.Catalogue.Registry.Semantic
 public meta import LeanCategories.Catalogue.Semantics.Foundation.Evidence
 public meta import LeanCategories.Catalogue.Semantics.Algebra.Polynomials
+public meta import LeanCategories.Catalogue.Semantics.Algebra.AdditiveOperations
 
 @[expose] public section
 
@@ -399,11 +401,10 @@ normalized_registry .object
       { base := ⟨"obj.sets.vectors"⟩
         route := #[.functor FunctorId.modulesFibreInclusion,
           .functor FunctorId.modulesAdditiveGroup,
-          .functor FunctorId.additiveGroupsToGroups,
-          .functor FunctorId.groupsMonoid,
-          .functor FunctorId.monoidsSemigroup,
-          .classifierForget ClassifierId.magmasAssociative,
-          .classifierForget ClassifierId.setsBinaryOperation]
+          .functor FunctorId.additiveGroupsMonoid,
+          .functor FunctorId.additiveMonoidsSemigroup,
+          .functor FunctorId.additiveSemigroupsMagma,
+          .functor FunctorId.additiveMagmasForget]
         identification := `CasCatalogue.Algebra.LinearAlgebra.vectorModuleIdentification } }
 
 normalized_registry .object

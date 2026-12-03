@@ -145,6 +145,20 @@ run_meta do
       (additiveChain.extract 1 3)).isSome do
     throwError "the additive-semigroup structural chain does not reach sets"
 
+  let some additiveCarrierCell := state.cells.find? (·.id == ⟨"cell.additive_monoids.carrier"⟩)
+    | throwError "the additive-monoid carrier routes are not compared"
+  validateCell state additiveCarrierCell
+  unless additiveCarrierCell.left == additiveChain &&
+      additiveCarrierCell.right == #[.functor FunctorId.additiveMonoidsUnderlying] do
+    throwError "the additive-monoid carrier cell has the wrong routes"
+  let some semiringCarrierCell := state.cells.find? (·.id == ⟨"cell.semirings.additive_carrier"⟩)
+    | throwError "the additive semiring carrier routes are not compared"
+  validateCell state semiringCarrierCell
+  unless semiringCarrierCell.left == #[.functor FunctorId.semiringsAdditiveCommutativeMonoid,
+      .functor FunctorId.additiveCommutativeMonoidsAdditiveMonoid] ++ additiveChain &&
+      semiringCarrierCell.right == #[.functor FunctorId.semiringsForget] do
+    throwError "the additive semiring carrier cell has the wrong routes"
+
   let some additiveToGroup := state.functor? FunctorId.additiveGroupsToGroups
     | throwError "the additive-group to group equivalence is not registered"
   if additiveToGroup.structural then
