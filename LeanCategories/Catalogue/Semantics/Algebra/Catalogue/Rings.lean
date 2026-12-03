@@ -23,8 +23,8 @@ namespace CasCatalogue.Algebra.Catalogue.Rings
 open CasCatalogue
 open Algebra.Catalogue.Magmas
 
-/-- The two-operation host is intentionally opaque at this presentation layer. -/
-def MagmasWithTwoOperations : CategoryExpr := .opaque CategoryId.magmasWithTwoOperations
+/-- The categorical pullback of the underlying types of the two magma families. -/
+def MagmasWithTwoOperations : CategoryExpr := .atom CategoryId.magmasWithTwoOperations
 
 /-- Rings remain an atom until the complete multi-port pullback is realized. -/
 def Rings : CategoryExpr := .atom CategoryId.rings

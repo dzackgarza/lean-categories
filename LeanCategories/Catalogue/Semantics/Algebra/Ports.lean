@@ -49,7 +49,6 @@ def groupsMonoid : FunctorId := ⟨"fun.groups.monoid"⟩
 def monoidsSemigroup : FunctorId := ⟨"fun.monoids.semigroup"⟩
 def additiveMonoidsSemigroup : FunctorId := ⟨"fun.additive_monoids.semigroup"⟩
 def additiveSemigroupsMagma : FunctorId := ⟨"fun.additive_semigroups.magma"⟩
-def additiveMagmasForget : FunctorId := ⟨"fun.additive_magmas.forget"⟩
 end FunctorId
 
 namespace Algebra.Ports
@@ -66,8 +65,6 @@ def AdditiveMonoidsSemigroupExpr : FunctorExpr AdditiveMonoids AdditiveSemigroup
   .atomic FunctorId.additiveMonoidsSemigroup
 def AdditiveSemigroupsMagmaExpr : FunctorExpr AdditiveSemigroups AdditiveMagmas :=
   .atomic FunctorId.additiveSemigroupsMagma
-def AdditiveMagmasForgetExpr : FunctorExpr AdditiveMagmas Foundation.Sets :=
-  .atomic FunctorId.additiveMagmasForget
 
 /-- The multiplicative monoid of a ring. -/
 def ringsMultiplicative : Algebra.Rings.{u} ⟶ Algebra.Monoids.{u} :=
@@ -90,9 +87,7 @@ def additiveMonoidsSemigroup : Algebra.AdditiveMonoids.{u} ⟶ Algebra.AdditiveS
 def additiveSemigroupsMagma : Algebra.AdditiveSemigroups.{u} ⟶ Algebra.AdditiveMagmas.{u} :=
   (forget₂ AddSemigrp AddMagmaCat).toCatHom
 
-/-- The carrier of an additive magma. -/
-def additiveMagmasForget : Algebra.AdditiveMagmas.{u} ⟶ Foundation.Mathlib.Sets.{u} :=
-  (forget AddMagmaCat).toCatHom
+
 
 noncomputable def additiveMonoidsSemigroupRealization :
     FunctorRealization AdditiveMonoidsSemigroupExpr Algebra.AdditiveMonoids.{u}
@@ -104,11 +99,6 @@ noncomputable def additiveSemigroupsMagmaRealization :
       Algebra.AdditiveMagmas.{u} additiveSemigroupsMagma.toFunctor :=
   { sourceRealization := additiveSemigroupsRealization
     targetRealization := additiveMagmasRealization }
-noncomputable def additiveMagmasForgetRealization :
-    FunctorRealization AdditiveMagmasForgetExpr Algebra.AdditiveMagmas.{u}
-      Foundation.Mathlib.Sets.{u} additiveMagmasForget.toFunctor :=
-  { sourceRealization := additiveMagmasRealization
-    targetRealization := Foundation.CatalogueRegistration.setsRealization }
 
 noncomputable def ringsMultiplicativeRealization :
     FunctorRealization RingsMultiplicativeExpr Algebra.Rings.{u} Algebra.Monoids.{u}
@@ -177,11 +167,6 @@ normalized_registry .functor
     realization := `CasCatalogue.Algebra.Ports.additiveSemigroupsMagmaRealization
     expression := Algebra.Ports.AdditiveSemigroupsMagmaExpr
     structural := true }
-normalized_registry .functor
-  { id := FunctorId.additiveMagmasForget, source := AdditiveMagmas, target := Foundation.Sets
-    declaration := `CasCatalogue.Algebra.Ports.additiveMagmasForget
-    realization := `CasCatalogue.Algebra.Ports.additiveMagmasForgetRealization
-    expression := Algebra.Ports.AdditiveMagmasForgetExpr
-    structural := true }
+
 
 end CasCatalogue
