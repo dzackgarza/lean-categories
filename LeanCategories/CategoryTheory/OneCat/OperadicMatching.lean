@@ -1,0 +1,319 @@
+/-
+Copyright (c) 2026 Dzack Garza. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import LeanCategories.CategoryTheory.OneCat.DiagramExtension
+public import LeanCategories.Foundation.Mathlib
+public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
+public import Mathlib.CategoryTheory.Limits.Types.Products
+
+@[expose] public section
+
+/-!
+# Operadic matching and the associahedral presentation
+
+The operadic matching hook of `FOUNDATIONS` Definition 10.2 and the named cofibrant presentation
+that instantiates it (research D4, `Rem. 10.4`, `Rem. 65.3`).
+
+* `CofibrantOperadModel` names the operad model. The matching tower is a presentation of one
+  model, and `Rem. 10.4` requires it to be named: two cofibrant models of `A_∞` give equivalent
+  algebra categories but not identical cell presentations. The only model named here is the
+  Stasheff associahedral one; every further model enters with the cells that realize it.
+* `GeneratingCell` is one generating cell of the tower: its arity, the shape of the cell and the
+  shape of its boundary, with the boundary inclusion.
+* `OperadicMatchingHook` is the stage construction. A stage is a named model, an arity, and a
+  **boundary-extension datum** whose boundary the lower operations build; the stage's matching
+  object is the total of the diagram-extension classifier of that datum, and the matching
+  conditions are its fillers (`Def. 10.2`: "the next stage is obtained by the homotopy pullback
+  selecting fillers extending this prescribed boundary"). The cell is *derived* from the datum, so
+  the hook cannot carry a presentation that its datum does not instantiate.
+* The arity-3 cell — associativity and its square (`Example 11.1`) — is instantiated over
+  `Op_2(Sets)` in `associahedralAssociator`, and the arity-4 cell — the pentagon — over the
+  associativity stage's own total in `associahedralPentagon`. Both use the `0`-truncated
+  presentation of `Remark 9.3`: the two composite sides of the coherence are the boundary
+  (`WalkingParallelPair`) and the filler is the equifier identifying them.
+
+The arithmetic of the set-level instantaneous data is the product calculus of `Limits.prod` in
+`Type u` (`prodPair`, `prod_lift_apply`, `prod_map_apply`, `prodAssoc_apply`): the operations of
+an object of `Op_2(Sets)` are morphisms `X ⨯ X ⟶ X`, and the composites are built from them by
+`Limits.prod.map`.
+-/
+
+namespace LeanCategories
+
+open CategoryTheory CategoryTheory.Limits
+open LeanCategories.Foundation.Mathlib
+
+universe u
+
+/-! ## The presentation and the hook -/
+
+/-- The cofibrant operad models that a cellular matching presentation may name (`Rem. 10.4`,
+`Rem. 65.3`). Naming the model is data: the cells of the tower are the cells of the named model. -/
+inductive CofibrantOperadModel : Type where
+  /-- Stasheff's associahedra, the cofibrant `A_∞` model (research D4). -/
+  | stasheffAssociahedra
+
+/-- A generating cell of a cellular presentation (`Def. 10.2`): its arity, the shape of the cell,
+the shape of its boundary, and the boundary inclusion. -/
+structure GeneratingCell : Type 1 where
+  /-- The arity of the operations the cell acts on. -/
+  arity : ℕ
+  /-- The shape of the cell. -/
+  cell : ObjCat.{0, 0}
+  /-- The shape of the cell's boundary. -/
+  boundary : ObjCat.{0, 0}
+  /-- The boundary inclusion `∂K ⟶ K`. -/
+  inclusion : boundary ⟶ cell
+
+/-- **The operadic matching hook** (`Def. 10.2`) at one stage: a named cofibrant model, the arity
+of the generating cell, and the boundary-extension datum whose boundary the operations of lower
+arity build. -/
+structure OperadicMatchingHook (E : ObjCat.{u + 1, u}) where
+  /-- The named cofibrant model of the presentation (`Rem. 10.4`). -/
+  presentation : CofibrantOperadModel
+  /-- The arity of the generating cell this stage attaches. -/
+  arity : ℕ
+  /-- The boundary-extension datum built from the lower operations. -/
+  datum : BoundaryExtensionDatum E
+
+namespace OperadicMatchingHook
+
+variable {E : ObjCat.{u + 1, u}} (H : OperadicMatchingHook E)
+
+/-- The generating cell that a hook's datum instantiates. It is derived from the datum, so no
+hook can claim a cell whose boundary inclusion its datum does not carry. -/
+noncomputable def cell : GeneratingCell where
+  arity := H.arity
+  cell := H.datum.shape
+  boundary := H.datum.boundary
+  inclusion := H.datum.inclusion
+
+/-- The arity of the hook's cell. -/
+theorem cell_arity : H.cell.arity = H.arity := rfl
+
+/-- The **matching-object stage** of `Def. 10.2`: the classifier of fillers of the cell's boundary
+over the base of lower operations. -/
+noncomputable def matchingClassifier : Classifier H.datum.base :=
+  H.datum.classifier
+
+/-- The matching object `M_r`: the total of the stage. -/
+noncomputable abbrev matchingObj : ObjCat.{u + 1, u} :=
+  H.datum.total
+
+/-- The matching conditions at an object of the base are the fillers of the cell's boundary
+(`Def. 10.2`): a `K`-diagram and the actual identification of its boundary with the prescribed
+one. Nothing about the stage is propositional. -/
+noncomputable def matchingConditions (b : H.datum.base) : Type (u + 1) :=
+  Filler H.datum b
+
+end OperadicMatchingHook
+
+/-! ## The set-level shapes and product calculus -/
+
+/-- The boundary shape of the `0`-truncated coherence cells: the two composite sides of the
+coherence, as two parallel arrows (`Remark 9.3`). -/
+abbrev parallelBoundary : ObjCat.{0, 0} := Cat.of WalkingParallelPair
+
+/-- The cell shape of the `0`-truncated coherence cells: the filler identifying the two sides, as
+the arrow of the interval (the poset `Bool`, `Remark 9.3`). -/
+abbrev intervalCell : ObjCat.{0, 0} := Cat.of Bool
+
+/-- The boundary inclusion of the interval: both parallel arrows of the boundary become the unique
+arrow of the cell, so that the extension data is an identification of the two sides. -/
+def collapseInclusion : WalkingParallelPair ⥤ Bool where
+  obj x := match x with
+    | .zero => false
+    | .one => true
+  map {x y} f := match x, y, f with
+    | _, _, .left => homOfLE (by decide : false ≤ true)
+    | _, _, .right => homOfLE (by decide : false ≤ true)
+    | _, _, .id _ => 𝟙 _
+  map_id := by rintro (_ | _) <;> rfl
+  map_comp := by
+    rintro (_ | _) (_ | _) (_ | _) f g <;> cases f <;> cases g <;>
+      first | rfl
+
+/-- The boundary inclusion as a morphism of the ambient model. -/
+noncomputable def collapse : parallelBoundary ⟶ intervalCell := collapseInclusion.toCatHom
+
+/-- The canonical element of the binary product in `Type u`. -/
+noncomputable def prodPair {X Y : Type u} (x : X) (y : Y) : (Limits.prod X Y : Type u) :=
+  (Types.binaryProductIso X Y).inv (x, y)
+
+/-- The first projection of `prodPair`. -/
+theorem prodPair_fst {X Y : Type u} (x : X) (y : Y) :
+    (Limits.prod.fst (X := X) (Y := Y)) (prodPair x y) = x := by
+  simp [prodPair]
+
+/-- The second projection of `prodPair`. -/
+theorem prodPair_snd {X Y : Type u} (x : X) (y : Y) :
+    (Limits.prod.snd (X := X) (Y := Y)) (prodPair x y) = y := by
+  simp [prodPair]
+
+/-- Every element of a type-level binary product is the pairing of its two projections: the
+product of `Type u` is the categorical product of `Limits.prod`, not a product-shaped name. -/
+theorem prodPair_eta {X Y : Type u} (p : (Limits.prod X Y : Type u)) :
+    prodPair ((Limits.prod.fst (X := X) (Y := Y)) p)
+      ((Limits.prod.snd (X := X) (Y := Y)) p) = p := by
+  refine (Types.binaryProductIso X Y).toEquiv.injective ?_
+  simp [prodPair]
+  exact Prod.ext (by simp) (by simp)
+
+/-- The universal map of the type-level product, elementwise. -/
+theorem prod_lift_apply {X Y Z : Type u} (f : X ⟶ Y) (g : X ⟶ Z) (x : X) :
+    (Limits.prod.lift f g : X ⟶ Limits.prod Y Z) x = prodPair (f x) (g x) := by
+  rw [← prodPair_eta (Limits.prod.lift f g x)]
+  congr 1
+  · rw [← ConcreteCategory.comp_apply, Limits.prod.lift_fst]
+  · rw [← ConcreteCategory.comp_apply, Limits.prod.lift_snd]
+
+/-- The product map, elementwise. -/
+theorem prod_map_apply {X Y Z W : Type u} (f : X ⟶ Y) (g : Z ⟶ W) (x : X) (z : Z) :
+    (Limits.prod.map f g : Limits.prod X Z ⟶ Limits.prod Y W) (prodPair x z) =
+      prodPair (f x) (g z) := by
+  rw [← prodPair_eta ((Limits.prod.map f g : Limits.prod X Z ⟶ Limits.prod Y W) (prodPair x z))]
+  congr 1
+  · rw [← ConcreteCategory.comp_apply, Limits.prod.map_fst, ConcreteCategory.comp_apply, prodPair_fst]
+  · rw [← ConcreteCategory.comp_apply, Limits.prod.map_snd, ConcreteCategory.comp_apply, prodPair_snd]
+
+/-- The associator of the type-level product, `(X ⨯ Y) ⨯ Z ⟶ X ⨯ (Y ⨯ Z)`. -/
+noncomputable def prodAssoc (X Y Z : Type u) :
+    (Limits.prod (Limits.prod X Y) Z : Type u) ⟶ (Limits.prod X (Limits.prod Y Z) : Type u) :=
+  Limits.prod.lift
+    (Limits.prod.fst (X := Limits.prod X Y) (Y := Z) ≫ Limits.prod.fst (X := X) (Y := Y))
+    (Limits.prod.lift
+      (Limits.prod.fst (X := Limits.prod X Y) (Y := Z) ≫ Limits.prod.snd (X := X) (Y := Y))
+      (Limits.prod.snd (X := Limits.prod X Y) (Y := Z)))
+
+/-- The associator's value on a triple, elementwise. -/
+theorem prodAssoc_apply (X Y Z : Type u) (x : X) (y : Y) (z : Z) :
+    prodAssoc X Y Z (prodPair (prodPair x y) z) = prodPair x (prodPair y z) := by
+  rw [prodAssoc, prod_lift_apply]
+  congr 1
+  · rw [ConcreteCategory.comp_apply, prodPair_fst, prodPair_fst]
+  · rw [prod_lift_apply]
+    congr 1
+    · rw [ConcreteCategory.comp_apply, prodPair_fst, prodPair_snd]
+    · rw [prodPair_snd]
+
+/-- A natural transformation of two parallel-pair diagrams, from its two components and the two
+squares they form with the two arrows (`Fun(WalkingParallelPair, C)` is the category of parallel
+pairs). -/
+noncomputable def parallelNatTrans {A B A' B' : Type u} {f g : A ⟶ B} {f' g' : A' ⟶ B'}
+    (α : A ⟶ A') (β : B ⟶ B') (h₁ : α ≫ f' = f ≫ β) (h₂ : α ≫ g' = g ≫ β) :
+    Limits.parallelPair f g ⟶ Limits.parallelPair f' g' where
+  app X := match X with
+    | .zero => α
+    | .one => β
+  naturality {X Y} h := by
+    cases h with
+    | left => simpa using h₁.symm
+    | right => simpa using h₂.symm
+    | id X => cases X <;> simp
+
+/-! ## The finite products of `Sets`
+
+`Sets` is `Type u` written as the bundle, and the instances Mathlib gives `Type u` are what make
+its objects into operations: a binary product in the ambient object of the operation classifier,
+and a terminal object for the `0`-ary arity. -/
+
+/-- The binary products of `Sets` are the type-level binary products. -/
+instance : HasBinaryProducts ↥Sets.{u} := inferInstanceAs (HasBinaryProducts (Type u))
+
+/-- The terminal object of `Sets` is the type-level terminal object. -/
+instance : HasTerminal ↥Sets.{u} := inferInstanceAs (HasTerminal (Type u))
+
+/-! ## The multiplication of an object of `Op_2(Sets)` -/
+
+/-- The carrier of an object of `Op_2(Sets)`, as a type: `Sets` is `Type u`, and writing the
+carrier at that type is what puts the type-level product instances in scope. -/
+abbrev opTwoCarrier (x : operationObj 2 Sets.{u}) : Type u := x.fst
+
+/-- The source comparison of an object of `Op_2(Sets)`: `X ⨯ X ≅ a.left`. -/
+noncomputable def opTwoMulIso (x : operationObj 2 Sets.{u}) :
+    (Limits.prod (opTwoCarrier x) (opTwoCarrier x)) ≅ CategoryTheory.Arrow.left x.snd :=
+  (CategoryTheory.Prod.fst (C := ↥Sets.{u}) (D := ↥Sets.{u})).mapIso x.iso
+
+/-- The target comparison of an object of `Op_2(Sets)`: `X ≅ a.right`. -/
+noncomputable def opTwoTargetIso (x : operationObj 2 Sets.{u}) :
+    x.fst ≅ CategoryTheory.Arrow.right x.snd :=
+  (CategoryTheory.Prod.snd (C := ↥Sets.{u}) (D := ↥Sets.{u})).mapIso x.iso
+
+/-- The binary operation that an object of `Op_2(Sets)` carries on its own carrier: the arrow
+`X ⨯ X ⟶ X` of `Example 8.2`. -/
+noncomputable def opTwoMul (x : operationObj 2 Sets.{u}) :
+    (Limits.prod (opTwoCarrier x) (opTwoCarrier x)) ⟶ opTwoCarrier x :=
+  ((opTwoMulIso x).hom ≫ CategoryTheory.Arrow.hom x.snd) ≫ (opTwoTargetIso x).inv
+
+/-- The first component of the arity functor `γ_2` on a morphism is the product map. -/
+theorem arityFunctor_fst_map {X Y : Type u} (f : X ⟶ Y) :
+    (CategoryTheory.Prod.fst (C := Type u) (D := Type u)).map
+        ((arityFunctor (Type u) 2).map f) = Limits.prod.map f f := rfl
+
+/-- The second component of the arity functor `γ_2` on a morphism is the morphism itself. -/
+theorem arityFunctor_snd_map {X Y : Type u} (f : X ⟶ Y) :
+    (CategoryTheory.Prod.snd (C := Type u) (D := Type u)).map
+        ((arityFunctor (Type u) 2).map f) = f := rfl
+
+/-- The first component of endpoint evaluation on a morphism of arrows is its source map. -/
+theorem endpointEval_fst_map {a a' : CategoryTheory.Arrow (Type u)} (g : a ⟶ a') :
+    (CategoryTheory.Prod.fst (C := Type u) (D := Type u)).map
+        ((endpointEval Sets.{u}).toFunctor.map g) = CategoryTheory.Arrow.Hom.left g := rfl
+
+/-- The second component of endpoint evaluation on a morphism of arrows is its target map. -/
+theorem endpointEval_snd_map {a a' : CategoryTheory.Arrow (Type u)} (g : a ⟶ a') :
+    (CategoryTheory.Prod.snd (C := Type u) (D := Type u)).map
+        ((endpointEval Sets.{u}).toFunctor.map g) = CategoryTheory.Arrow.Hom.right g := rfl
+
+/-- The operation of `Op_2(Sets)` is natural: a morphism of `Op_2(Sets)` is multiplicative for the
+operations that its objects carry (`Example 8.2`: a morphism `f` of magmas satisfies
+`f ∘ μ = ν ∘ (f × f)`). -/
+theorem opTwoMul_natural {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) :
+    opTwoMul x ≫ f.fst =
+      Limits.prod.map (W := opTwoCarrier x) (X := opTwoCarrier x)
+        (Y := opTwoCarrier y) (Z := opTwoCarrier y) f.fst f.fst ≫ opTwoMul y := by
+  have h₁ := congrArg (CategoryTheory.Prod.fst (C := ↥Sets.{u}) (D := ↥Sets.{u})).map f.w
+  have h₂ := congrArg (CategoryTheory.Prod.snd (C := ↥Sets.{u}) (D := ↥Sets.{u})).map f.w
+  simp only [Functor.map_comp] at h₁ h₂
+  have key₁ : Limits.prod.map (W := opTwoCarrier x) (X := opTwoCarrier x)
+      (Y := opTwoCarrier y) (Z := opTwoCarrier y) f.fst f.fst ≫ (opTwoMulIso y).hom =
+      (opTwoMulIso x).hom ≫ CategoryTheory.Arrow.Hom.left f.snd := h₁
+  have key₂ : f.fst ≫ (opTwoTargetIso y).hom =
+      (opTwoTargetIso x).hom ≫ CategoryTheory.Arrow.Hom.right f.snd := h₂
+  have step₁ : (opTwoTargetIso x).inv ≫ f.fst =
+      CategoryTheory.Arrow.Hom.right f.snd ≫ (opTwoTargetIso y).inv := by
+    calc (opTwoTargetIso x).inv ≫ f.fst
+        = (opTwoTargetIso x).inv ≫ (f.fst ≫ (opTwoTargetIso y).hom) ≫ (opTwoTargetIso y).inv := by
+            simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
+      _ = (opTwoTargetIso x).inv ≫
+            ((opTwoTargetIso x).hom ≫ CategoryTheory.Arrow.Hom.right f.snd) ≫
+              (opTwoTargetIso y).inv := by rw [key₂]
+      _ = CategoryTheory.Arrow.Hom.right f.snd ≫ (opTwoTargetIso y).inv := by
+            simp only [Category.assoc, Iso.inv_hom_id_assoc]
+  have hw : CategoryTheory.Arrow.hom x.snd ≫
+        (CategoryTheory.Arrow.Hom.right f.snd ≫ (opTwoTargetIso y).inv) =
+      CategoryTheory.Arrow.Hom.left f.snd ≫
+        (CategoryTheory.Arrow.hom y.snd ≫ (opTwoTargetIso y).inv) := by
+    rw [← Category.assoc, ← Category.assoc]
+    exact congrArg (fun z => z ≫ (opTwoTargetIso y).inv)
+      (CategoryTheory.Arrow.Hom.w f.snd).symm
+  calc opTwoMul x ≫ f.fst
+      = (opTwoMulIso x).hom ≫
+          (CategoryTheory.Arrow.hom x.snd ≫ ((opTwoTargetIso x).inv ≫ f.fst)) := by
+          rw [opTwoMul]; simp only [Category.assoc]
+    _ = (opTwoMulIso x).hom ≫ (CategoryTheory.Arrow.hom x.snd ≫
+          (CategoryTheory.Arrow.Hom.right f.snd ≫ (opTwoTargetIso y).inv)) := by rw [step₁]
+    _ = (opTwoMulIso x).hom ≫ (CategoryTheory.Arrow.Hom.left f.snd ≫
+          (CategoryTheory.Arrow.hom y.snd ≫ (opTwoTargetIso y).inv)) := by rw [hw]
+    _ = (Limits.prod.map (W := opTwoCarrier x) (X := opTwoCarrier x) (Y := opTwoCarrier y)
+          (Z := opTwoCarrier y) f.fst f.fst ≫ (opTwoMulIso y).hom) ≫
+          (CategoryTheory.Arrow.hom y.snd ≫ (opTwoTargetIso y).inv) := by
+          rw [← Category.assoc, ← key₁]
+    _ = Limits.prod.map (W := opTwoCarrier x) (X := opTwoCarrier x)
+          (Y := opTwoCarrier y) (Z := opTwoCarrier y) f.fst f.fst ≫ opTwoMul y := by
+          rw [opTwoMul]; simp only [Category.assoc]
+
+end LeanCategories
