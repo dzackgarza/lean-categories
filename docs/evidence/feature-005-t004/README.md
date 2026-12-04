@@ -92,7 +92,7 @@ than a missing reference.
 | Obligation | State | Where |
 | --- | --- | --- |
 | `Alg_{E_1}(𝐒𝐞𝐭) ≃ 𝐌𝐨𝐧` | **landed** | `CategoryTheory/OneCat/Grounding.lean`: `e1Mul`, `IsAssociativeOp`, `associativeOps`, `elementOps`, `e1Stack`, `E1Alg`, `E1Alg.toMonCat`, `e1ToMonCat_faithful`/`_full`/`_essSurj`, `algE1EquivMonCat`, `algE1EquivMon` |
-| the pseudomonoidal case with strong monoidal 1-morphisms | **landed** | `CategoryTheory/OneCat/Pseudomonoid.lean`: `catObject`, `catSquare`, `catArity`, `binaryOpsOnCat`, `catPoint`, `catStar`, `unitObjectOnCat`; `Pseudomonoid.toMonoidal`, `ofMonoidal`, `Pseudomonoid.ext`, `monoidalCategory_ext`, `Pseudomonoid.ofMonoidal_toMonoidal`, `Pseudomonoid.toMonoidal_ofMonoidal`, `pseudomonoidEquivMonoidal`; `StrongMonoidalHom`, `strongMonoidalEpsIso`, `strongMonoidalMuIso`, their owner-field equations, `strongMonoidal_id`, `strongMonoidal_comp` |
+| the pseudomonoidal case with strong monoidal 1-morphisms | **landed** | `CategoryTheory/OneCat/Pseudomonoid.lean`: `catObject`, `catSquare`, `catArity`, `binaryOpsOnCat`, `catPoint`, `catStar`, `unitObjectOnCat`; `Pseudomonoid.toMonoidal`, `ofMonoidal`, `Pseudomonoid.ext`, `monoidalCategory_ext`, `Pseudomonoid.ofMonoidal_toMonoidal`, `Pseudomonoid.toMonoidal_ofMonoidal`, `pseudomonoidEquivMonoidal`; `StrongMonoidalHom`, `strongMonoidalEpsIso`, `strongMonoidalMuIso`, their owner-field equations, `strongMonoidalId`, `strongMonoidalComp` |
 | role components `AddMag`, `MulMag` equivalent to `MagmaCat` | **landed** | `Algebra/Concrete/Magmas.lean`: `Role`, `roleCategory`, `AddMag`, `MulMag`, `addMagOf`, `mulMagOf`, `addMagEquivMagmaCat`, `mulMagEquivMagmaCat`, `AddMag.ofRing`, `MulMag.ofRing` |
 | two-operation pullback over `𝐒𝐞𝐭`, rings by refinement | **landed** | `Grounding.lean`: `twoOperations`, `twoOperationsForget`, `ringHomToMagma`, `ringForgetToMagma`, **`ringToTwoOperations : RingCat ⥤ ↥twoOperations.total`**, `ringRefinementTriangle_obj`/`_map`, `ringToTwoOperations_second_leg`, `ringRefinement_carrier`, `ringRefinementCarrier_map`; exact carrier agreement as in `Rem. 12.4` |
 | inverse classifier hosted on monoids; `𝐆𝐫𝐩 → 𝐌𝐨𝐧` fully faithful | **landed** | `Magmas.lean`: `inverseOnMonoids`, `inv_unique`, `map_inv_of_monoidHom`, `grpToMon_faithful`, `grpToMon_full`, `inverseOnMonoids_isProperty` |
@@ -150,6 +150,10 @@ full categorical block: `catObject`, `catSquare`, `catArity`, `binaryOpsOnCat`, 
 `strongMonoidalEpsIso`, `strongMonoidalMuIso`, all four `_hom`/`_inv` owner-field equations,
 `strongMonoidal_id` and `strongMonoidal_comp`, and the acceptance declarations
 `groundPseudomonoid`, `testStrongMonoidalMuIso` and `testStrongMonoidalEpsIso`.
+
+The archived output retains the original two names. The current declarations
+and probe use `strongMonoidalId` and `strongMonoidalComp` to satisfy Mathlib's
+`defsWithUnderscore` linter; their types and bodies are unchanged.
 
 ### Not run
 

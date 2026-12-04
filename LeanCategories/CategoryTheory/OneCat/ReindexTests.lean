@@ -20,7 +20,7 @@ The acceptance of feature 005 T002 (`specs/005-catalogue-foundation-and-release/
 at its own revision:
 
 * the universal property of `reindex` is Mathlib's `CategoricalPullback.functorEquiv`, stated at
-  the classifier interface (`Classifier.reindex_universal`);
+  the classifier interface (`Classifier.reindexUniversal`);
 * the identity and composition coherences are theorems about `Classifier.reindex`
   (`reindexIdEquiv`, `reindexCompEquiv`), in place of the removed `ReindexIdIso` and
   `ReindexCompIso` records;
@@ -44,7 +44,7 @@ pullback's universal property: functors into the reindexed total are 2-commutati
 cospan. -/
 theorem reindex_universal_eq_functorEquiv {C D : ObjCat.{uObj, uHom}} (F : D ⟶ C)
     (A : Classifier C) (X : Type (max uObj uHom)) [Category.{uHom} X] :
-    (Classifier.reindex_universal F A X) =
+    (Classifier.reindexUniversal F A X) =
       CategoricalPullback.functorEquiv F.toFunctor A.forget.toFunctor X := rfl
 
 /-! ## Identity and composition are theorems
@@ -123,7 +123,7 @@ noncomputable def reindexCommutativeEquiv :
     isCommutativeMagma_closedUnderIsomorphisms
 
 /-- The reindexing produces exactly the classifier `commutativeGroups`. -/
-noncomputable def reindexCommutativeEquiv_target :
+noncomputable def reindexCommutativeEquivTarget :
     (Classifier.reindex groupsToMagmas.{u} Algebra.commutative.{u}).total ≌
       (commutativeGroups.{u}).total :=
   reindexCommutativeEquiv.{u}

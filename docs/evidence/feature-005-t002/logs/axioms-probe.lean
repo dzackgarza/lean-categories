@@ -8,7 +8,7 @@ open LeanCategories CategoryTheory
 #print axioms LeanCategories.ClassifierSquare.comp_iso_hom
 #print axioms LeanCategories.ClassifierSquare.comp_iso_hom_app
 #print axioms LeanCategories.Reindexed.asSquare
-#print axioms LeanCategories.Classifier.reindex_universal
+#print axioms LeanCategories.Classifier.reindexUniversal
 #print axioms LeanCategories.Classifier.reindex_universal_fst
 #print axioms LeanCategories.pullbackIdEquiv
 #print axioms LeanCategories.pullbackCompEquiv
