@@ -816,6 +816,125 @@ functor that sends an object to its underlying object (`Reg/Entry.lean`, `Functo
 | SC-009 | Source fidelity | each new declaration cites a source checked clause by clause |
 | SC-010 | COMPLAINTS.md registry and catalogue entries of FR-047 to FR-052 | 7 of 7 closed with their evidence |
 
+## Fast, rich Lean Beam/Lake feedback for mathematical formalization (issue #248)
+
+Source: issue #248 and the bundled Lean 4.37.0-rc1 toolchain (`lean-toolchain`). This section
+amends Phase 1 of this feature; it does not replace any mathematical requirement. The loop is an
+engineering means for authoring and repairing the declarations of this feature, never evidence
+about their mathematics. A Beam probe, checkpoint or diagnostic is not a proof, and no batch or
+CI gate may consume a Beam-produced artifact as one.
+
+### User Story 10 - The formalization author inspects and changes real mathematics in one loop (Priority: P1)
+
+The author starts one Beam workspace rooted at this repository with the pinned toolchain. They
+inspect the actual declaration, its type, its source and its references; synchronize the exact
+document; locate the first actionable hole or diagnostic; inspect the current proof goal; try
+alternative terms or tactics at that position without editing the source; select one alternative;
+apply the real source edit; synchronize, checkpoint an eligible ordinary development state,
+refresh the affected importers and run the unchanged focused consumer. Transport failures,
+Lean semantic failures, partial progress, diagnostic completion, checkpoint eligibility and
+verification are reported separately. The author can leave the workspace open between edits and
+can attach the same workflow to a compatible co-development workspace without making this
+repository depend on a downstream package.
+
+Acceptance: on a real catalogue/registry module, declaration inspection, successful and failing
+speculation, a continued speculative handle, a version invalidation, a changed dependent context,
+checkpoint reuse and the focused consumer all produce typed, source-located results; the failure
+of the intended mathematics is reported as such, not as a transport error or an old success.
+
+### Functional Requirements
+
+- **FR-053 (loop)**: The repository MUST expose a documented `just beam` operation using the
+  toolchain-bundled `lean-beam` and its supported MCP/CLI interface, with the upstream agent
+  skill, the exact workspace root and lifecycle commands. The default repeated sequence MUST be
+  inspect → synchronize → first actionable failure/goal → position-bound speculation → selected
+  real source edit → synchronize/checkpoint → refresh affected importers → unchanged focused
+  consumer. No second compiler server, semantic wrapper or daemon per probe is introduced.
+- **FR-054 (feedback)**: The interface MUST return version-associated, machine-readable and
+  source-located diagnostics and progress, live diagnostics where supported, and distinct
+  classifications for transport/request failure, Lean semantic failure, partial progress,
+  current diagnostic completion, checkpoint eligibility and successful verification. Requests
+  MUST report the current failure and blocked dependency, never an older success. Cancellation
+  is cooperative; a cancelled request or a checkpoint acknowledgement is not proof that a worker
+  stopped or that a checkpoint was committed.
+- **FR-055 (freshness)**: Document and sync versions MUST stay consistent with imported artifact
+  identity. A document update is not a diagnostic barrier; an accepted probe is not saved to
+  source. Checkpoint reuse MUST be limited to states the server accepts; warnings, including
+  `sorry`, are not proof of the intended statement. External Lake builds and Lake/toolchain/
+  config/plugin changes MUST coordinate the CLI owner's stop or the MCP workspace drop with
+  confirmed producer settlement before they start, and affected importers MUST be refreshed
+  through the supported Beam path afterwards.
+- **FR-056 (definition and proof)**: Both definitions/constructions and theorem repairs MUST use
+  this loop: inspect pinned Mathlib and canonical declarations first, elaborate the precise
+  intended dependent signature, explore candidate terms at the real goal, then test the actual
+  source-derived statement in an importing formal module and its required positive/negative
+  catalogue tests. A closed goal for a weakened statement, a vacuous proof or a passing registry
+  helper is not acceptance.
+- **FR-057 (gates)**: Distinct operations MUST exist: `setup`/`doctor` verifies pinned Lean,
+  shared image/Mathlib, cache/store, resources and Beam readiness; `beam`/`check FILE` gives
+  persistent inspection and versioned diagnostics with ordinary batch checking available;
+  `loop`/`test-file` give focused real changes, import closures and public dependent modules with
+  negative controls; `test-commit` is a focused incremental batch verification; `test-push` adds
+  affected importers, independent formal checks and catalogue integration; `test-ci`/`test` is the
+  reproducible complete ordinary build with all existing formal audits, independent of
+  Beam-produced artifacts. No full build is required for an ordinary edit or probe.
+- **FR-058 (native tooling)**: The loop MUST use native Lake/Lean facilities: artifact reuse and
+  incremental targets, `lake shake` for semantic import minimization, `lake query` for target
+  introspection, `lake check` for kernel/axiom checking, `lake comparator` for independent fixed
+  statements under its assumptions, elaboration and instance-search profiling, structured linter
+  diagnostics and `#guard_msgs` positive/negative public regressions. Existing shared
+  revision/toolchain hardlink store, local mutable trace state, verified replacement before
+  eviction, single-process locking and memory/disk preflight remain in force; no second
+  Mathlib/toolchain installation or global cache is added.
+- **FR-059 (measurement)**: Each paired real edit on the same host/dependency tuple MUST record
+  the unchanged original consumer and negative controls, first useful diagnostics, complete
+  edit-to-result wall time, actually rebuilt modules, recurring worker/cache/lock/runtime/
+  preparation costs, the final result and exit status, plus revisions, commands, cache state,
+  host/container limits, sample count and median/p95. Cold setup, warm initialization,
+  inspection, speculation, checkpoint and focused builds are measured separately. Logs and
+  records go to the existing `build-timings/` and durable-run-log mechanism; transient probes are
+  untracked. A missing, skipped, stale or partial execution inherits no earlier success.
+- **FR-060 (co-development)**: The same workspace convention MUST allow a compatible consumer to
+  see a changed declaration without rebuilding or publishing the formal library for each
+  attempt. The formal gate remains independent of downstream packages; no downstream source,
+  leaf implementation, acceptance answer or runtime is an input to a definition here.
+
+The proposed warm-state targets of issue #248 (declaration inspection under one second, local
+speculation under two, diagnostic refresh under three, a small checkpoint under five, a small
+focused regression under five and an ordinary incremental commit gate under thirty) are default
+goals for triage, not measured results and not acceptance thresholds. Acceptance is the real
+workload, the unchanged consumer and the complete recorded interval.
+
+### Coverage decisions for this revision (speckit-clarify taxonomy, no questions)
+
+- **Functional scope and personas**: the author of mathematics and the reviewer of the feedback
+  loop; no separate end-user screen exists. Out of scope: cold provisioning, extra hardware,
+  broad CI/publication as the inner loop, a second compiler server, and leaf-owned mathematics.
+- **Domain and state**: Lean document versions, workspace roots, imported artifact identity,
+  handles, checkpoints, diagnostics and verification states are the entities. Identity is the
+  current document version plus workspace root; a handle is not durable across edits or
+  restarts. State transitions are the ordered sequence in FR-053; a checkpoint warning is not a
+  proof state.
+- **Interaction**: the interface is a CLI/MCP tool surface, not a graphical screen. Its elements
+  are the object list, diagnostics, goals, speculative handles and status fields; they are
+  arranged as one versioned result per request and have success, semantic-failure, partial,
+  transport-failure and blocked states.
+- **Quality attributes**: performance is measured by FR-059; reliability is the current-version
+  and settlement rules of FR-054/FR-055; observability is the durable log and timing record; no
+  new security, privacy, compliance, scale or rate-limit requirement is stated by the request.
+- **Integration and failure handling**: the pinned toolchain, the shared artifact store, the
+  ordinary Lake build and the compatible consumer workspace are the integrations. Negative
+  scenarios are failing proof states, stale versions, unchanged imports after a dependency edit,
+  racing external builds and killed workers; each is reported at its own class, not retried as
+  mathematics.
+- **Constraints and terminology**: one Lean process under the existing lock until bounded
+  concurrency is measured, development-only Beam, one-way evidence firewall. "Checkpoint"
+  means a server-accepted development environment, "verification" means an ordinary batch and
+  formal audit, and "probe" means a non-mutating elaboration.
+- **Completion signals and placeholders**: each acceptance item of issue #248 names its real
+  module, command, evidence and unchanged consumer; the proposed targets above are labelled
+  defaults, not findings of work done.
+
 ## Assumptions
 
 - The consumer reads lean-categories at a pinned revision. A declaration on `main` reaches the

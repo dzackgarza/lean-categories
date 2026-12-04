@@ -56,7 +56,7 @@ or kernel-private mathematical definitions are acceptable.
 
 ## Phase 1: Setup (fast feedback, logs and timing)
 
-- [X] T001 Add the private tier-1 recipe `loop` to `justfile`: `just loop <module> [modules]`
+- [X] T001 (feedback extension #248, T088–T094) Add the private tier-1 recipe `loop` to `justfile`: `just loop <module> [modules]`
   builds the imports of each module (`lake build +<Module>:deps`), then elaborates the module
   source afresh with `lake env lean`, under `flock .tmp/lean.lock`, in order, and stops at the
   first error; no module is elaborated against an import that is older than its source (kernel
@@ -597,6 +597,54 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 - [ ] T042 Run `just test` on `main` with all tasks above landed; record its log and timing (T002,
   T003). Acceptance: the gate is green for every file of this feature, and the axiom audit shows
   no new site. Consumer: the kernel pin of a lean-categories revision that holds the 44 inputs.
+
+## Phase 51: Fast Lean Beam/Lake feedback (#248, FR-053–FR-060)
+
+- [ ] T088 [US10] #248 FR-053/FR-058: add `scripts/beam-loop.sh` (pinned toolchain, `lean-beam`
+  doctor, foreground session, inspect/sync/run-at/run-at-handle/run-with/goals/save/refresh/close
+  subcommands, stop on exit) and `scripts/setup-beam.sh` (install upstream `lean-beam` skill and
+  MCP registration for the actual harness using bundled paths; no vendored skill copy in library).
+  Files: `scripts/beam-loop.sh`, `scripts/setup-beam.sh`, `justfile` (`doctor`, `beam`, `check`).
+  Acceptance: `just doctor` reports pinned toolchain, cache/store, resources and Beam readiness;
+  `just beam doctor --json` and `just beam status` run against the actual workspace; setup makes
+  the skill/MCP visible to the agent harness or reports the exact supported CLI path.
+- [ ] T089 [US10] #248 FR-053/FR-054/FR-055/FR-056: add a small probe/record helper that prints
+  versioned JSON results with distinct classes (transport/request, Lean semantic failure, partial
+  progress, diagnostic completion, checkpoint eligibility, verification). Demonstrate on a real
+  catalogue/registry module and an unchanged importing consumer: declaration/signature/reference
+  inspection, successful and failing speculation, `run-at-handle`/`run-with` continuation,
+  version invalidation after source edit, save/checkpoint reuse, affected importer refresh, and a
+  required negative control. Files: `scripts/beam_probe.py` (or equivalent), `build-timings/` or
+  `docs/` evidence record. Acceptance: recorded command outputs show the real module names,
+  versions, goals/diagnostics, one failing and one successful probe, and the unchanged consumer
+  result; no source contamination remains.
+- [ ] T090 [US10] #248 FR-057/FR-058: add `profile`, `imports`, `lint`, `test-commit`, `test-push`
+  recipes and reconcile naming with existing `loop`/`test-file`/`test`/`test-ci`. `imports` uses
+  `lake shake --explain` without `--fix` by default; `profile` captures Lean profiler/`--profile`
+  output; `lint` runs structured linter checks; `test-commit` is focused incremental batch
+  verification; `test-push` adds affected importers/independent checks. Files: `justfile`,
+  `scripts/build-timing.sh` only if needed. Acceptance: each recipe runs on a real module and
+  writes a durable log; `test-ci` remains the full independent gate.
+- [ ] T091 [US10] #248 FR-059: measure paired real edits on the same host/dependency tuple.
+  Record before/after for a definition/interface edit and a proof-repair example: commands,
+  revisions, cache state, host limits, rebuilt modules, first useful diagnostics, complete
+  edit-to-result wall time, and final exit status; include cold/warm and speculation/checkpoint
+  measurements separately. Files: `build-timings/`, `docs/beam-feedback.md`. Acceptance: the
+  evidence names the unchanged consumer and negative controls and distinguishes setup from
+  ordinary edit-loop time; missing/stale/partial execution is marked as such.
+- [ ] T092 [US10] #248 FR-060: document co-development with a compatible consumer workspace using
+  the same pinned toolchain and shared store conventions, without importing downstream packages or
+  making formal gates depend on Beam/runtime artifacts. Files: `docs/beam-feedback.md`,
+  `specs/001-catalogue-inputs-for-the-cas/quickstart.md`. Acceptance: a documented command shows
+  a changed declaration inspected/checked against a consumer workspace path while `just test-ci`
+  remains downstream-independent.
+- [ ] T093 [US10] #248: update existing feature 001/002 planning records in place (this spec,
+  plan, quickstart, tasks and relevant 002 tasks note) so the working feedback loop is the
+  default. Files: this feature's files, `specs/002-foundational-corpus-sweeps/tasks.md` note only
+  if needed. Acceptance: records name the real commands and evidence; no duplicate workflow/spec.
+- [ ] T094 [US10] #248: verify the changed workflow on this branch, commit by coherent units, push
+  `itree/248`, and open/update a PR whose body contains `Closes #248`. Acceptance: pushed branch,
+  open PR with closing text, and recorded command outputs for the demonstrated workflow.
 
 ## Dependencies & Execution Order
 

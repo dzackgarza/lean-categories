@@ -42,6 +42,18 @@ not introduce new meanings of the formal declarations.
 
 ## Technical Context
 
+**Feedback loop (issue #248)**: The bundled tools are `lean-beam` 0.2.0 and `lean-beam-mcp` in
+the pinned toolchain. `just beam` starts one foreground Beam session at this workspace, performs
+inspection/versioned speculation through the supported CLI, applies only the caller's real source
+edit, then synchronizes, checkpoints and refreshes the named importer. A separate `just doctor`
+checks the toolchain, store and Beam readiness. `scripts/beam-loop.sh` is the private lifecycle
+owner; the official upstream skill and MCP registration are provisioned by `scripts/setup-beam.sh`
+under the harness configuration, not copied into the mathematical library. The same scripts take a
+workspace root from the caller for co-development; they never import a consumer into this
+repository's build. `just profile`, `just imports`, `just lint`, `just test-commit` and
+`just test-push` use native Lake/Lean facilities and the existing single-process lock, durable
+logs and timing records. `just test-ci`/`just test` remain the independent full gate.
+
 **Language/Version**: Lean 4, toolchain of `lean-toolchain` (`leanprover/lean4:v4.37.0-rc1`)
 **Primary Dependencies**: Mathlib (`rev = "master"` in `lakefile.toml`, locked in `lake-manifest.json`), BrauerGroup
 **Storage**: Lean source files; registry rows through `normalized_registry`
@@ -51,6 +63,33 @@ not introduce new meanings of the formal declarations.
 **Performance Goals**: tier-1 loop of each task under 300 s (constitution E1, E4)
 **Constraints**: one Lean process under `flock .tmp/lean.lock` (E10); no `sorry`, no axiom (M3)
 **Scale/Scope**: 44 issues and 7 COMPLAINTS.md entries; 100 registered categories; 675 registry rows at `443fba9`
+
+## Feedback-loop design (issue #248)
+
+Phase 1 is extended in place. One private script, `scripts/beam-loop.sh`, owns the supported Beam
+CLI lifecycle for a caller's workspace: resolve the pinned toolchain, require `lean-beam doctor`,
+start a foreground server with an explicit session directory, run only named inspection/probe
+subcommands, and stop the owner at exit. `scripts/setup-beam.sh` provisions the upstream skill and
+MCP registration using the bundled binary's own `doctor clients` remediation; it does not vendor a
+second skill into the mathematical library. A companion probe driver consumes JSON results and
+prints the current version, diagnostics, goals and classification separately. The repository's
+existing lock, cache store, timing writer and log directories remain the only serialization and
+evidence mechanism.
+
+`just doctor` checks the pin, cache/store, resources and Beam readiness before any loop.
+`just beam SUBCOMMAND ...` and `just check FILE` use the persistent session; `just loop` and
+`just test-file` keep their current import-first semantics, gaining a Beam inspection/preparation
+step only when explicitly requested. `just profile`, `just imports` and `just lint` call the
+native Lake options without editing source (`lake shake --explain`, `lake query`, structured
+`lake env lean -Dlinter...`), while `just test-commit`, `just test-push`, `just test-ci` and
+`just test` are separate, progressively stronger gates. The measured paired-edit record is a
+small script writing the existing `build-timings/` records; no second report system is added.
+
+The declaration/proof demonstration uses an existing registry module and one real importing module.
+A scratch source edit under `.tmp-*` supplies the paired before/after consumer; it is never added to
+`LeanCategories/All.lean`, and the final source is restored before the ordinary gate. Negative
+controls are existing `#guard_msgs` refusals. Cross-workspace co-development uses only the same
+workspace-root argument and does not add a downstream import to this package.
 
 ## Constitution Check
 
