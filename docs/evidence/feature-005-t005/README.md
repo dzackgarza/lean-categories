@@ -115,6 +115,29 @@ No whole-library `just test` or separate whole-`LeanCategories.All` elaboration 
 calls for focused modules and no full gate; CI owns broader acceptance. The standalone build's
 remaining warnings are inherited registry/semantics warnings, not new T005 linter suppressions.
 
+## Issue-branch integration and replay
+
+The issue branch `itree/30` was based on `f784ed84`, which contained the T004 production but not
+its completion record. The branch carries the reviewed T005 source in two commits: `5a47f286`
+imports the T005 implementation from the main candidate, and `afe6ae58` applies the first
+independent finding's realization-boundary repair. The T004 completion record, including the
+independent **aligned** verdict `7408220931`, is restored by `26f94933`. No unrelated main change
+was merged into this branch.
+
+The source files at the replayed branch revision are byte-identical to the reviewed source:
+`LeanCategories/Catalogue/Registry/Semantic.lean` matches `3df732c9`, and
+`LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` matches `b1f17bd4`. The focused
+replay at branch commit `5ecd33eb` repeated both selectors and the axiom probe:
+
+| Command | Raw log | Result |
+| --- | --- | --- |
+| `just test-file LeanCategories/Catalogue/Registry/Semantic.lean` | `logs/branch-candidate-semantic-green.log` | exit 0, 5744 jobs |
+| `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/branch-candidate-classifier-identity-green.log` | exit 0, 7432 jobs |
+| `lake env lean -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true docs/evidence/feature-005-t005/logs/axioms-probe.lean` | `logs/branch-candidate-axioms.txt` | exit 0, 82 reports |
+
+The branch replay's 82 axiom reports again use only `propext`, `Classical.choice` and
+`Quot.sound`, with no `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or new project axiom.
+
 ## Axiom evidence
 
 `logs/axioms-probe.lean` was elaborated with exactly
