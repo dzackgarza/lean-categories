@@ -202,4 +202,128 @@ def AdditiveMagmas : ObjCat.{u + 1, u} := Cat.of AddMagmaCat.{u}
 def AdditiveSemigroups : ObjCat.{u + 1, u} := Cat.of AddSemigrp.{u}
 def AdditiveMonoids : ObjCat.{u + 1, u} := Cat.of AddMonCat.{u}
 def AdditiveGroups : ObjCat.{u + 1, u} := Cat.of AddGrpCat.{u}
+
+/-! ## The operation roles (`Def. 12.2`)
+
+`Role := {add, mul}` is the discrete two-point category and the role-decorated category of magmas
+is `Role × Mag`. Its two components are `AddMag` and `MulMag`: each is **equivalent** to `MagmaCat`
+by a proved equivalence, and neither is *equal* to it. The distinction is the source's, not a
+presentational one — a ring's two operations live on one carrier with structurally different
+multiplications, so the decoration is a label on a copy and is never an equation relating the two
+operations nor a law that one of them satisfies. -/
+
+/-- The two operation roles of `Def. 12.2`. -/
+inductive Role where
+  | add
+  | mul
+
+/-- The role decoration `Role := {add, mul}_disc` of `Def. 12.2`, as a discrete category. -/
+noncomputable abbrev roleCategory : ObjCat.{0, 0} := Cat.of (Discrete Role)
+
+/-- `AddMag` (`Def. 12.2`): the additive role component of `Role × Mag`, a category in its own
+right. -/
+noncomputable abbrev AddMag : ObjCat.{u + 1, u} := Cat.of AdditiveMagma.{u}
+
+/-- `MulMag` (`Def. 12.2`): the multiplicative role component of `Role × Mag`. -/
+noncomputable abbrev MulMag : ObjCat.{u + 1, u} := Cat.of MultiplicativeMagma.{u}
+
+/-- The object of `AddMag` attached to a magma: the same operation, role-labelled `add`. -/
+def addMagOf (M : MagmaCat.{u}) : AdditiveMagma.{u} := ⟨M⟩
+
+/-- The object of `MulMag` attached to a magma: the same operation, role-labelled `mul`. -/
+def mulMagOf (M : MagmaCat.{u}) : MultiplicativeMagma.{u} := ⟨M⟩
+
+instance : AdditiveMagma.toMagmaCatFunctor.{u}.Faithful where
+  map_injective := fun h => h
+
+instance : AdditiveMagma.toMagmaCatFunctor.{u}.Full where
+  map_surjective := fun φ => ⟨φ, rfl⟩
+
+instance : AdditiveMagma.toMagmaCatFunctor.{u}.EssSurj where
+  mem_essImage M := ⟨addMagOf M, ⟨Iso.refl M⟩⟩
+
+instance : AdditiveMagma.toMagmaCatFunctor.{u}.IsEquivalence where
+
+instance : MultiplicativeMagma.toMagmaCatFunctor.{u}.Faithful where
+  map_injective := fun h => h
+
+instance : MultiplicativeMagma.toMagmaCatFunctor.{u}.Full where
+  map_surjective := fun φ => ⟨φ, rfl⟩
+
+instance : MultiplicativeMagma.toMagmaCatFunctor.{u}.EssSurj where
+  mem_essImage M := ⟨mulMagOf M, ⟨Iso.refl M⟩⟩
+
+instance : MultiplicativeMagma.toMagmaCatFunctor.{u}.IsEquivalence where
+
+/-- **`AddMag ≌ MagmaCat`**: the additive role component is equivalent to the undecorated operation
+theory, by a proved equivalence (both directions, and both composites). -/
+noncomputable def addMagEquivMagmaCat : AddMag.{u} ≌ MagmaCat.{u} :=
+  AdditiveMagma.toMagmaCatFunctor.asEquivalence
+
+/-- **`MulMag ≌ MagmaCat`**: the multiplicative role component, by a proved equivalence. -/
+noncomputable def mulMagEquivMagmaCat : MulMag.{u} ≌ MagmaCat.{u} :=
+  MultiplicativeMagma.toMagmaCatFunctor.asEquivalence
+
+/-- The additive role component of a ring's carrier: the ring's *addition* as the operation. -/
+noncomputable def AddMag.ofRing (R : RingCat.{u}) : AdditiveMagma.{u} :=
+  ⟨MagmaCat.of (Multiplicative R)⟩
+
+/-- The multiplicative role component of a ring's carrier: the ring's *multiplication*. -/
+noncomputable def MulMag.ofRing (R : RingCat.{u}) : MultiplicativeMagma.{u} :=
+  ⟨MagmaCat.of R⟩
+
+/-! ## The inverse classifier, hosted on monoids (research D3, `Def. 12.1`) -/
+
+/-- **Uniqueness of a two-sided inverse in a monoid**: if `y` inverts `x` on the right and `z`
+inverts `x` on the left then `y = z`. This single monoid-theoretic fact is the whole content of
+`𝐆𝐫𝐩 → 𝐌𝐨𝐧` being fully faithful, and it is why the inverse is a *property* once the host is
+`Mon` while it is *structure* over unital magmas (D3). -/
+theorem inv_unique {M : Type u} [Monoid M] {x y z : M} (hy : x * y = 1) (hz : z * x = 1) :
+    y = z := by
+  calc y = 1 * y := (one_mul y).symm
+    _ = (z * x) * y := by rw [hz]
+    _ = z * (x * y) := mul_assoc z x y
+    _ = z * 1 := by rw [hy]
+    _ = z := mul_one z
+
+/-- A monoid homomorphism between groups preserves inverses — by uniqueness of inverse in the
+target monoid, not by an extra hypothesis. This is what the forgetful `𝐆𝐫𝐩 → 𝐌𝐨𝐧` forgets and
+still sees. -/
+theorem map_inv_of_monoidHom {G H : Type u} [Group G] [Group H] (f : G →* H) (x : G) :
+    f x⁻¹ = (f x)⁻¹ := by
+  refine inv_unique ?_ (inv_mul_cancel (f x))
+  rw [← map_mul, mul_inv_cancel, map_one]
+
+/-- **The inverse classifier, hosted on monoids** (`Def. 12.1`, research D3): the host is `Mon`,
+the total object the category of groups, and the classifying 1-morphism the forgetful
+`𝐆𝐫𝐩 → 𝐌𝐨𝐧`. The two inverse diagrams are imposed on a monoid, the host on which they are a
+property. -/
+noncomputable def inverseOnMonoids : Classifier Monoids.{u} where
+  total := Cat.of GrpCat.{u}
+  forget := (forget₂ GrpCat.{u} MonCat.{u}).toCatHom
+
+/-- The forgetful `𝐆𝐫𝐩 → 𝐌𝐨𝐧` is faithful: a group morphism is its own underlying function. -/
+theorem grpToMon_faithful : (forget₂ GrpCat.{u} MonCat.{u}).Faithful where
+  map_injective {G H} f g h := by
+    refine GrpCat.hom_ext (MonoidHom.ext fun x => ?_)
+    have hx := congrFun (congrArg
+      (fun φ : (forget₂ GrpCat.{u} MonCat.{u}).obj G ⟶ (forget₂ GrpCat.{u} MonCat.{u}).obj H =>
+        (φ : (forget₂ GrpCat.{u} MonCat.{u}).obj G → (forget₂ GrpCat.{u} MonCat.{u}).obj H)) h) x
+    exact hx
+
+/-- **The forgetful `𝐆𝐫𝐩 → 𝐌𝐨𝐧` is full**: every monoid homomorphism between groups is a group
+homomorphism, because it preserves the inverse (`map_inv_of_monoidHom`) and inverses in a monoid
+are unique (`inv_unique`). -/
+theorem grpToMon_full : (forget₂ GrpCat.{u} MonCat.{u}).Full where
+  map_surjective φ :=
+    ⟨GrpCat.ofHom φ.hom, MonCat.ofHom_hom φ⟩
+
+/-- **The inverse classifier on monoids is a property classifier** (`Def. 6.2`): its fibre over a
+monoid is the truth value "the inverse equations hold", carried by the full-and-faithful forgetful
+functor whose essential image is replete. -/
+theorem inverseOnMonoids_isProperty : inverseOnMonoids.{u}.IsProperty :=
+  ⟨grpToMon_full, grpToMon_faithful,
+    inferInstanceAs ((Classifier.forgetFunctor inverseOnMonoids.{u}).essImage
+      |>.IsClosedUnderIsomorphisms)⟩
+
 end LeanCategories.Algebra

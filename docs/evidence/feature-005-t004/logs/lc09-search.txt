@@ -1,0 +1,18 @@
+## Mathlib at 7b706cc6 (this worktree)
+Q monTypeEquivalenceMon
+.lake/packages/mathlib/Mathlib/CategoryTheory/Monoidal/Internal/Types/Basic.lean:78:noncomputable def monTypeEquivalenceMon : Mon (Type u) ≌ MonCat.{u} where
+.lake/packages/mathlib/Mathlib/CategoryTheory/Monoidal/Internal/Types/Basic.lean:89:noncomputable def monTypeEquivalenceMonForget :
+Q pseudomonoid
+Q MonObj owner
+.lake/packages/mathlib/Mathlib/CategoryTheory/Monoidal/Mon.lean:71:class MonObj (X : C) where
+Q operation role decoration
+Q fully faithful forget Grp to Mon
+.lake/packages/mathlib/Mathlib/Algebra/Category/Grp/Basic.lean:233:def fullyFaithfulForget₂ToMonCat : (forget₂ GrpCat.{u} MonCat).FullyFaithful where
+.lake/packages/mathlib/Mathlib/Algebra/Category/Grp/Basic.lean:244:  fullyFaithfulForget₂ToMonCat.full
+Q strong monoidal functor class
+64:class LaxMonoidal (F : C ⥤ D) where
+249:class OplaxMonoidal (F : C ⥤ D) where
+386:class Monoidal (F : C ⥤ D) extends F.LaxMonoidal, F.OplaxMonoidal where
+
+## formalization corpus
+files=0 matches=0 returned=0
