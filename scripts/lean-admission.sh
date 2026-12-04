@@ -4,6 +4,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# Lake computes this workspace's dependency paths. Inherited host paths otherwise contaminate
+# Beam's import-basis check with duplicate, incompatible or trace-less roots.
+unset LEAN_PATH LEAN_SRC_PATH
+
 if [ "$#" -eq 0 ]; then
   echo "lean-admission: a producer command is required" >&2
   exit 2
