@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "work_unit": "feature-005-t003-issue-30",
+    "block_kind": "",
+    "block_reason": "",
+    "block_resolution": "",
+    "intake_result": "",
+    "specify_result": "",
+    "revise_spec_result": "",
+    "plan_result": "",
+    "checklist_result": "",
+    "tasks_result": "",
+    "analyze_result": "consistent",
+    "repair_artifacts_result": "",
+    "reproduce_result": "",
+    "plan_repair_result": "",
+    "frame_research_result": "",
+    "execute_result": "",
+    "converge_result": "",
+    "deliver_result": "",
+    "audit_contribution_result": ""
+  }
+}

@@ -1,0 +1,27 @@
+run: 438c59176eeb-20261204T003158.212442895Z
+revision: 438c59176eebd8d02824070c5c77edeb2ceee1f5
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.OperadicMatching
+⚠ [1803/1810] Replayed LeanCategories.Foundation.Mathlib
+warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+✖ [1809/1810] Building LeanCategories.CategoryTheory.OneCat.OperadicMatching (498ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/build/lib/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/LeanCategories/CategoryTheory/OneCat/OperadicMatching.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/build/lib/lean/LeanCategories/CategoryTheory/OneCat/OperadicMatching.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/build/lib/lean/LeanCategories/CategoryTheory/OneCat/OperadicMatching.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/build/ir/LeanCategories/CategoryTheory/OneCat/OperadicMatching.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t003/.lake/build/ir/LeanCategories/CategoryTheory/OneCat/OperadicMatching.setup.json --json
+error: LeanCategories/CategoryTheory/OneCat/OperadicMatching.lean:168:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  prodPair ((ConcreteCategory.hom prod.fst) ((ConcreteCategory.hom (prod.lift f g)) x))
+    ((ConcreteCategory.hom prod.snd) ((ConcreteCategory.hom (prod.lift f g)) x))
+in the target expression
+  (ConcreteCategory.hom (prod.lift f g)) x = prodPair ((ConcreteCategory.hom f) x) ((ConcreteCategory.hom g) x)
+
+X Y Z : Type u
+f : X ⟶ Y
+g : X ⟶ Z
+x : X
+⊢ (ConcreteCategory.hom (prod.lift f g)) x = prodPair ((ConcreteCategory.hom f) x) ((ConcreteCategory.hom g) x)
+Some required targets logged failures:
+- LeanCategories.CategoryTheory.OneCat.OperadicMatching
+error: build failed
+build-timing: exit status 1
