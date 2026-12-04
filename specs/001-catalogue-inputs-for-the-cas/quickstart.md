@@ -26,5 +26,8 @@ Cross-worktree admission uses the repository's Git-common lock, preserving compa
 artifacts and independent mutable traces. Public setup, profile, build, server, broad lint and CI
 commands remain private; only focused checks and explicit changed-input preparation are public.
 The D01/E02 red witnesses and subsequent paired controls are retained under
-`docs/evidence/issue-248-fast-rich-feedback/`. They do not replace the complete #248 acceptance or
-M10 independent review.
+`docs/evidence/issue-248-fast-rich-feedback/`. The durable record of the loop, its public/private
+surface and the measured evidence is [`docs/beam-feedback.md`](../../docs/beam-feedback.md); the
+one source-derived definition/proof repair and its dependent evidence are in
+[`source-derived-repair.md`](../../docs/evidence/issue-248-fast-rich-feedback/source-derived-repair.md).
+They do not replace the complete #248 acceptance or M10 independent review.

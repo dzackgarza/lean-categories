@@ -621,7 +621,7 @@ obligations and #118/#144/#150/#148/#149/#160/#245 intact. Complete through nati
 independent non-author M10 review, not from setup, transport success, no-edit timing or
 compilation counts.
 
-- [ ] T088 [US10] #248 FR-053/FR-058: add `scripts/beam-loop.sh` (pinned toolchain, `lean-beam`
+- [X] T088 [US10] #248 FR-053/FR-058: add `scripts/beam-loop.sh` (pinned toolchain, `lean-beam`
   doctor, foreground session, inspect/sync/run-at/run-at-handle/run-with/goals/save/refresh/close
   subcommands, stop on exit) and `scripts/setup-beam.sh` (install upstream `lean-beam` skill and
   MCP registration for the actual harness using bundled paths; no vendored skill copy in library).
@@ -629,7 +629,7 @@ compilation counts.
   Acceptance: `just doctor` reports pinned toolchain, cache/store, resources and Beam readiness;
   `just beam doctor --json` and `just beam status` run against the actual workspace; setup makes
   the skill/MCP visible to the agent harness or reports the exact supported CLI path.
-- [ ] T089 [US10] #248 FR-053/FR-054/FR-055/FR-056: add a small probe/record helper that prints
+- [X] T089 [US10] #248 FR-053/FR-054/FR-055/FR-056: add a small probe/record helper that prints
   versioned JSON results with distinct classes (transport/request, Lean semantic failure, partial
   progress, diagnostic completion, checkpoint eligibility, verification). Demonstrate on a real
   catalogue/registry module and an unchanged importing consumer: declaration/signature/reference
@@ -639,7 +639,7 @@ compilation counts.
   `docs/` evidence record. Acceptance: recorded command outputs show the real module names,
   versions, goals/diagnostics, one failing and one successful probe, and the unchanged consumer
   result; no source contamination remains.
-- [ ] T090 [US10] #248 FR-057/FR-058: add `profile`, `imports`, `lint`, `test-commit`, `test-push`
+- [X] T090 [US10] #248 FR-057/FR-058: add `profile`, `imports`, `lint`, `test-commit`, `test-push`
   recipes and reconcile naming with existing `loop`/`test-file`/`test`/`test-ci`. `imports` uses
   `lake shake --explain` without `--fix` by default; `profile` captures Lean profiler/`--profile`
   output; `lint` runs structured linter checks; `test-commit` is focused incremental batch
@@ -659,7 +659,7 @@ compilation counts.
   `specs/001-catalogue-inputs-for-the-cas/quickstart.md`. Acceptance: a documented command shows
   a changed declaration inspected/checked against a consumer workspace path while `just test-ci`
   remains downstream-independent.
-- [ ] T093 [US10] #248: update existing feature 001/002 planning records in place (this spec,
+- [X] T093 [US10] #248: update existing feature 001/002 planning records in place (this spec,
   plan, quickstart, tasks and relevant 002 tasks note) so the working feedback loop is the
   default. Files: this feature's files, `specs/002-foundational-corpus-sweeps/tasks.md` note only
   if needed. Acceptance: records name the real commands and evidence; no duplicate workflow/spec.
