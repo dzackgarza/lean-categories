@@ -22,8 +22,8 @@ T135 proves the remaining independent results. Existing feature tasks are reused
 
 ## Technical Context
 
-**Language/Version**: Lean 4, toolchain of `lean-toolchain` (`leanprover/lean4:v4.36.0`)
-**Primary Dependencies**: Mathlib (`rev = "master"`, locked in `lake-manifest.json`), BrauerGroup (`bb53b6f9`)
+**Language/Version**: Lean 4, toolchain of `lean-toolchain`
+**Primary Dependencies**: Mathlib (`rev = "master"`, locked in `lake-manifest.json`), BrauerGroup (locked in `lake-manifest.json`)
 **Storage**: Lean source under `LeanCategories/`; the corpus record under `corpus/` (Markdown, parsed by the tools of D21)
 **Testing**: tier-1 elaboration of each changed module; the selector commands of [data-model.md](data-model.md); `just test` at milestones; CI `just test-ci`
 **Target Platform**: Linux, research image `ghcr.io/dzackgarza/sage:develop` (constitution E5)

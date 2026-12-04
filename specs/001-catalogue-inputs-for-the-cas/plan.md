@@ -42,7 +42,7 @@ not introduce new meanings of the formal declarations.
 
 ## Technical Context
 
-**Language/Version**: Lean 4, toolchain of `lean-toolchain` (`leanprover/lean4:v4.37.0-rc1`)
+**Language/Version**: Lean 4, toolchain of `lean-toolchain`
 **Primary Dependencies**: Mathlib (`rev = "master"` in `lakefile.toml`, locked in `lake-manifest.json`), BrauerGroup
 **Storage**: Lean source files; registry rows through `normalized_registry`
 **Testing**: Lean test modules with `example`, `#guard_msgs` and theorems (`Reg/*Tests.lean`, `Reg/*Probes.lean`, `Sem/*Tests.lean`); `just test`

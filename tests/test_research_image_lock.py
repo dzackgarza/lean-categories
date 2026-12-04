@@ -3,14 +3,15 @@
 import json
 import os
 from pathlib import Path
-import subprocess
 import unittest
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def fetch(url: str, *headers: str) -> bytes:
-    return subprocess.check_output(["curl", "-fsSL", "--max-time", "15", *headers, url])
+def fetch(url: str, **headers: str) -> bytes:
+    with urlopen(Request(url, headers=headers), timeout=15) as response:
+        return response.read()
 
 
 class ResearchImageLockTest(unittest.TestCase):
@@ -21,9 +22,9 @@ class ResearchImageLockTest(unittest.TestCase):
         digest = "sha256:" + image.removeprefix(prefix)
         registry = "https://ghcr.io/v2/dzackgarza/sage"
         token = json.loads(fetch("https://ghcr.io/token?scope=repository:dzackgarza/sage:pull"))["token"]
-        auth = ("-H", f"Authorization: Bearer {token}")
-        manifest = json.loads(fetch(f"{registry}/manifests/{digest}", *auth, "-H", "Accept: application/vnd.oci.image.manifest.v1+json"))
-        config = json.loads(fetch(f"{registry}/blobs/{manifest['config']['digest']}", *auth))
+        auth = {"Authorization": f"Bearer {token}"}
+        manifest = json.loads(fetch(f"{registry}/manifests/{digest}", **auth, Accept="application/vnd.oci.image.manifest.v1+json"))
+        config = json.loads(fetch(f"{registry}/blobs/{manifest['config']['digest']}", **auth))
         revision = config["config"]["Labels"]["dev.dzackgarza.mathlib.revision"]
         upstream = f"https://raw.githubusercontent.com/leanprover-community/mathlib4/{revision}"
         toolchain = fetch(f"{upstream}/lean-toolchain").decode().strip()
