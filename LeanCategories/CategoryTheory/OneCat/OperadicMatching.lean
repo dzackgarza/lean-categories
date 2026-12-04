@@ -350,7 +350,7 @@ noncomputable abbrev opTwoBaseHom {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) 
 /-- The base component of a morphism of `Op_2(Sets)` applied at an element. -/
 noncomputable abbrev baseApply {x y : operationObj 2 Sets.{u}} (f : x ⟶ y)
     (a : opTwoCarrier x) : opTwoCarrier y :=
-  setsApply (X := opTwoCarrier x) (Y := opTwoCarrier y) f.fst a
+  setsApply (X := opTwoCarrier x) (Y := opTwoCarrier y) (opTwoBaseHom f) a
 
 /-- The operation of `Op_2(Sets)` is natural, elementwise: a morphism of `Op_2(Sets)` is
 multiplicative for the operations its objects carry (`Example 8.2`). -/
@@ -450,6 +450,20 @@ set_option backward.isDefEq.respectTransparency false in
 theorem baseComponent_comp {x y z : operationObj 2 Sets.{u}} (f : x ⟶ y) (g : y ⟶ z) :
     opTwoBaseHom (f ≫ g) = opTwoBaseHom f ≫ opTwoBaseHom g :=
   CategoryTheory.Limits.CategoricalPullback.comp_fst f g
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The base component applied at an element, for the identity. -/
+theorem baseApply_id (x : operationObj 2 Sets.{u}) (a : opTwoCarrier x) :
+    baseApply (𝟙 x) a = a := by
+  rw [baseApply, baseComponent_id]
+  rfl
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The base component applied at an element, for a composite. -/
+theorem baseApply_comp {x y z : operationObj 2 Sets.{u}} (f : x ⟶ y) (g : y ⟶ z)
+    (a : opTwoCarrier x) : baseApply (f ≫ g) a = baseApply g (baseApply f a) := by
+  rw [baseApply, baseApply, baseApply, baseComponent_comp, setsApply_comp]
+
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The comparison of the identity morphism is the identity. The `respectTransparency` setting is
