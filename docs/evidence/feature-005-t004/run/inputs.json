@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "work_unit": "feature-005-t004-issue-30",
+    "block_kind": "dependency",
+    "block_reason": "Fresh non-author review required for the complete T004 candidate at 128002607fcd076eb25fcc7850a82940ba1175f0; no independent reviewer has been obtained in this session. Worktree and evidence preserved for that review.",
+    "block_resolution": "",
+    "intake_result": "",
+    "specify_result": "",
+    "revise_spec_result": "",
+    "plan_result": "",
+    "checklist_result": "",
+    "tasks_result": "",
+    "analyze_result": "",
+    "repair_artifacts_result": "",
+    "reproduce_result": "",
+    "plan_repair_result": "",
+    "frame_research_result": "",
+    "execute_result": "",
+    "converge_result": "",
+    "deliver_result": "",
+    "audit_contribution_result": ""
+  }
+}

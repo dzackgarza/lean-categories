@@ -1,6 +1,8 @@
 import LeanCategories.CategoryTheory.OneCat.Grounding
 import LeanCategories.Algebra.Concrete.GroundingTests
 open LeanCategories
+
+/-! # Standard axiom reports for feature 005 T004. -/
 #print axioms LeanCategories.algE1EquivMonCat
 #print axioms LeanCategories.algE1EquivMon
 #print axioms LeanCategories.E1Alg.toMonCat
@@ -28,3 +30,45 @@ open LeanCategories
 #print axioms LeanCategories.GroundingTests.identityInvolution_not_group
 #print axioms LeanCategories.GroundingTests.inverse_unique_on_monoid
 #print axioms LeanCategories.GroundingTests.groundMonInternal
+
+#print axioms LeanCategories.ringHomToMagma
+#print axioms LeanCategories.ringHomToMagma_id
+#print axioms LeanCategories.ringHomToMagma_comp
+#print axioms LeanCategories.ringForgetToMagma
+#print axioms LeanCategories.ringToTwoOperations
+#print axioms LeanCategories.ringRefinementTriangle_obj
+#print axioms LeanCategories.ringRefinementTriangle_map
+#print axioms LeanCategories.ringToTwoOperations_second_leg
+#print axioms LeanCategories.ringRefinement_carrier
+#print axioms LeanCategories.ringRefinementCarrier_map
+#print axioms LeanCategories.catObject
+#print axioms LeanCategories.catSquare
+#print axioms LeanCategories.catArity
+#print axioms LeanCategories.binaryOpsOnCat
+#print axioms LeanCategories.catStar
+#print axioms LeanCategories.unitObjectOnCat
+#print axioms LeanCategories.prodMap_eta
+#print axioms LeanCategories.prodMap_id
+#print axioms LeanCategories.prodMap_comp
+#print axioms LeanCategories.Pseudomonoid
+#print axioms LeanCategories.Pseudomonoid.toMonoidal
+#print axioms LeanCategories.Pseudomonoid.ofMonoidal
+#print axioms LeanCategories.whiskerLeft_eq_tensorHom
+#print axioms LeanCategories.whiskerRight_eq_tensorHom
+#print axioms LeanCategories.Pseudomonoid.ext
+#print axioms LeanCategories.monoidalCategory_ext
+#print axioms LeanCategories.Pseudomonoid.ofMonoidal_toMonoidal
+#print axioms LeanCategories.Pseudomonoid.toMonoidal_ofMonoidal
+#print axioms LeanCategories.pseudomonoidEquivMonoidal
+#print axioms LeanCategories.StrongMonoidalHom
+#print axioms LeanCategories.strongMonoidalEpsIso
+#print axioms LeanCategories.strongMonoidalMuIso
+#print axioms LeanCategories.strongMonoidalEpsIso_hom
+#print axioms LeanCategories.strongMonoidalEpsIso_inv
+#print axioms LeanCategories.strongMonoidalMuIso_inv
+#print axioms LeanCategories.strongMonoidalMuIso_hom
+#print axioms LeanCategories.strongMonoidal_id
+#print axioms LeanCategories.strongMonoidal_comp
+#print axioms LeanCategories.GroundingTests.groundPseudomonoid
+#print axioms LeanCategories.GroundingTests.testStrongMonoidalMuIso
+#print axioms LeanCategories.GroundingTests.testStrongMonoidalEpsIso

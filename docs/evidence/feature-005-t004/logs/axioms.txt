@@ -1,0 +1,75 @@
+docs/evidence/feature-005-t004/logs/axioms-probe.lean:3:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open LeanCategories`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+'LeanCategories.algE1EquivMonCat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.algE1EquivMon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.E1Alg.toMonCat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.e1AlgOfMonoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.e1ToMonCat_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.e1ToMonCat_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.e1ToMonCat_essSurj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.associativeOps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.elementOps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.e1Stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.twoOperations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.twoOperationsForget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ringTwoOperations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.opTwoHomOfFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.opTwoHom_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Algebra.addMagEquivMagmaCat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Algebra.mulMagEquivMagmaCat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Algebra.inverseOnMonoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Algebra.inverseOnMonoids_isProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Algebra.grpToMon_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Algebra.grpToMon_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Algebra.inv_unique' does not depend on any axioms
+'LeanCategories.Algebra.map_inv_of_monoidHom' depends on axioms: [propext]
+'LeanCategories.GroundingTests.identityInvolution_not_inverse' depends on axioms: [propext]
+'LeanCategories.GroundingTests.identityInvolution_not_group' depends on axioms: [propext]
+'LeanCategories.GroundingTests.inverse_unique_on_monoid' depends on axioms: [Quot.sound]
+'LeanCategories.GroundingTests.groundMonInternal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ringHomToMagma' depends on axioms: [propext, Quot.sound]
+'LeanCategories.ringHomToMagma_id' depends on axioms: [propext, Quot.sound]
+'LeanCategories.ringHomToMagma_comp' depends on axioms: [propext, Quot.sound]
+'LeanCategories.ringForgetToMagma' depends on axioms: [propext, Quot.sound]
+'LeanCategories.ringToTwoOperations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ringRefinementTriangle_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ringRefinementTriangle_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ringToTwoOperations_second_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ringRefinement_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ringRefinementCarrier_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.catObject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.catSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.catArity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.binaryOpsOnCat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.catStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.unitObjectOnCat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.prodMap_eta' does not depend on any axioms
+'LeanCategories.prodMap_id' does not depend on any axioms
+'LeanCategories.prodMap_comp' does not depend on any axioms
+'LeanCategories.Pseudomonoid' depends on axioms: [propext]
+'LeanCategories.Pseudomonoid.toMonoidal' depends on axioms: [propext]
+'LeanCategories.Pseudomonoid.ofMonoidal' depends on axioms: [propext]
+'LeanCategories.whiskerLeft_eq_tensorHom' does not depend on any axioms
+'LeanCategories.whiskerRight_eq_tensorHom' does not depend on any axioms
+'LeanCategories.Pseudomonoid.ext' depends on axioms: [propext, Quot.sound]
+'LeanCategories.monoidalCategory_ext' depends on axioms: [Quot.sound]
+'LeanCategories.Pseudomonoid.ofMonoidal_toMonoidal' depends on axioms: [propext, Quot.sound]
+'LeanCategories.Pseudomonoid.toMonoidal_ofMonoidal' depends on axioms: [propext, Quot.sound]
+'LeanCategories.pseudomonoidEquivMonoidal' depends on axioms: [propext, Quot.sound]
+'LeanCategories.StrongMonoidalHom' does not depend on any axioms
+'LeanCategories.strongMonoidalEpsIso' depends on axioms: [propext]
+'LeanCategories.strongMonoidalMuIso' depends on axioms: [propext]
+'LeanCategories.strongMonoidalEpsIso_hom' depends on axioms: [propext]
+'LeanCategories.strongMonoidalEpsIso_inv' depends on axioms: [propext]
+'LeanCategories.strongMonoidalMuIso_inv' depends on axioms: [propext]
+'LeanCategories.strongMonoidalMuIso_hom' depends on axioms: [propext]
+'LeanCategories.strongMonoidal_id' depends on axioms: [propext]
+'LeanCategories.strongMonoidal_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.GroundingTests.groundPseudomonoid' depends on axioms: [propext, Quot.sound]
+'LeanCategories.GroundingTests.testStrongMonoidalMuIso' depends on axioms: [propext]
+'LeanCategories.GroundingTests.testStrongMonoidalEpsIso' depends on axioms: [propext]
