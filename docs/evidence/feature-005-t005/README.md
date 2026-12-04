@@ -232,6 +232,16 @@ aligned verdict, not as completion of #30 or any later task.
 
 The tasks checklist marks **only T005**, pointing at that exact mathematical candidate and this
 report. No subsequent Lean declaration, proof, toolchain or dependency change was needed for the
-checklist or evidence. The final owner-sdd contribution audit and its delivery boundary are handled
-separately; this aligned verdict does not itself claim that every workflow stage has completed.
-No whole-suite or issue-close conclusion is inferred.
+checklist or evidence.
+
+The separate native contribution audit (`smx93aveq`) also returned **aligned**, at delivery commit
+`b649e96a9f2abd0476b31226357b73b6174c94e8`. It read the complete contribution and governing
+sources, applied test-guidelines and all three Frontier skills, obtained the issue-corpus comment
+independently, reproduced the focused acceptance and axiom probe, and checked the real-snapshot
+positive control. Its full report is `contribution-audit-aligned.md`. Residuals R1–R6 are optional
+follow-up observations, not unmet T005 obligations. `logs/snapshot-tests-after-aligned.log`
+reproduced that positive control at `b649e96a`: **8042 jobs, exit 0**.
+
+Issue #30 and all later tasks remain open. No whole-suite or issue-close conclusion is inferred.
+The aligned mathematical verdict and separate contribution audit both cover the delivered Lean
+contribution; the owner-sdd delivery gate records their evidence without adopting self-approval.
