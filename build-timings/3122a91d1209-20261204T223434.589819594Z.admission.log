@@ -1,0 +1,2 @@
+lean-admission: entry_utc=2026-12-04T22:34:34Z entry_ms=1794700 budget_ms=300000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=scripts/build-timing.sh --log lake shake --explain LeanCategories.Catalogue.Semantics.Foundation.Cardinality 
+lean-admission: acquired_ms=1794730 wait_ms=30 remaining_ms=299970

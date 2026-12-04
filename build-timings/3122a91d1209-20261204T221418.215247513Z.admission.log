@@ -1,0 +1,2 @@
+lean-admission: entry_utc=2026-12-04T22:14:18Z entry_ms=578330 budget_ms=60000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=just _lean-axiom-audit 
+lean-admission: acquired_ms=578350 wait_ms=20 remaining_ms=59980

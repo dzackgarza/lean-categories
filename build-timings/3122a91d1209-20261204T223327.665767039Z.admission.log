@@ -1,0 +1,2 @@
+lean-admission: entry_utc=2026-12-04T22:33:27Z entry_ms=1727780 budget_ms=300000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=scripts/build-timing.sh --log bash -c $'\n  set -euo pipefail\n  lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=50 -Dpp.profiler=true "$1"\n' _ LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean 
+lean-admission: acquired_ms=1727800 wait_ms=20 remaining_ms=299980
