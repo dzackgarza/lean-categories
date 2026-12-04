@@ -14,8 +14,7 @@ source scripts/beam-env.sh
 
 root="$(beam_env_absolute_root "${BEAM_WORKSPACE_ROOT:-$PWD}")"
 session_dir="${BEAM_SESSION_DIR:-$root/.beam}"
-common_dir="$(git -C "$root" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo "$root/.git")"
-lock="$common_dir/.tmp/lean.lock"
+lock="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"
 mkdir -p "$(dirname "$lock")"
 
 session_state() {

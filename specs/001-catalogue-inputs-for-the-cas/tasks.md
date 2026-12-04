@@ -58,11 +58,11 @@ or kernel-private mathematical definitions are acceptable.
 
 - [X] T001 (feedback extension #248, T088–T094) Add the private tier-1 recipe `loop` to `justfile`: `just loop <module> [modules]`
   builds the imports of each module (`lake build +<Module>:deps`), then elaborates the module
-  source afresh with `lake env lean`, under the repository-shared admission lock
-  (`$(git common-dir)/.tmp/lean.lock`, E10/LC-248-D01), in order, and stops at the first error; no
+  source afresh with `lake env lean`, under the machine-wide Lean admission slot
+  (`scripts/lean-admission.sh`, E10/LC-248-D01), in order, and stops at the first error; no
   module is elaborated against an import that is older than its source (kernel
   `CONTRIBUTING.md`, LOOP005). `just test-file` is the public one-file selector: it validates the
-  path, holds the same shared lock, applies `LEAN_TEST_TIMEOUT` (default 60s) to the whole
+  path, takes the same admission slot, applies `LEAN_TEST_TIMEOUT` (default 60s) to the whole
   entry-to-exit interval including lock wait, and reports exit/elapsed/acquisition classification
   (LC-248-E02). Constitution E1, E4. Check: `just loop
   LeanCategories/Catalogue/Registry/OperationBindingTests.lean` finishes under 300 s on the
@@ -603,6 +603,23 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
   no new site. Consumer: the kernel pin of a lean-categories revision that holds the 44 inputs.
 
 ## Phase 51: Fast Lean Beam/Lake feedback (#248, FR-053–FR-060)
+
+Umbrella acceptance for T088–T094: extend T001's loop without treating its historical checkbox as
+satisfying the new multi-worktree or total-admission obligations. Use the pinned bundled Beam or
+supported CLI as the single development default with real versioned diagnostics and checkpoints;
+combine compatible Lake artifacts without duplicate trees; give all interactive, focused and
+ordinary batch producers one shared admission point whose full entry-to-completion budget and
+diagnostics include lock waits; expose one-file/one-case focused checks with a 60-second default
+and real staged-index/outgoing-ref verification; preserve T001's separate 300-second complete
+dependency check, CI quality gates, shared cache/store lifetimes and agent privacy. Reproduce
+D01/E02 before correction and preserve named declarations for source/reuse checks. All #248
+acceptance bullets must hold on real shared-worktree producers, including actual
+positive/separating controls, dependent-interface refresh, native profile/check/lint checks, one
+substantive source-derived definition/interface change and proof repair, ordinary batch
+verification and paired end-to-end latency/RSS/cache measurements. Keep feature 002 T128–T131
+obligations and #118/#144/#150/#148/#149/#160/#245 intact. Complete through native owner-sdd with
+independent non-author M10 review, not from setup, transport success, no-edit timing or
+compilation counts.
 
 - [ ] T088 [US10] #248 FR-053/FR-058: add `scripts/beam-loop.sh` (pinned toolchain, `lean-beam`
   doctor, foreground session, inspect/sync/run-at/run-at-handle/run-with/goals/save/refresh/close

@@ -6,6 +6,10 @@ set -euo pipefail
 
 beam_env_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
+# A host LEAN_PATH/LEAN_SRC_PATH makes Beam's import-basis check see duplicate
+# and trace-less roots; Lake computes the pinned workspace paths itself
+# (lean-categories#248, scripts/lean-admission.sh does the same for batches).
+unset LEAN_PATH LEAN_SRC_PATH
 beam_env_bin="$(BEAM_ENV_ROOT="$beam_env_root" bash "$beam_env_root/scripts/lean-toolchain-bin.sh")"
 export PATH="$beam_env_bin:$PATH"
 export BEAM_BIN="$beam_env_bin/lean-beam"

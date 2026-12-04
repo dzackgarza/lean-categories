@@ -143,6 +143,25 @@ removed mathematically, not relabelled or waived. Another fresh independent alig
 still required. The former flexible-tactic oracle proof was replaced by explicit finite cases
 without adding suppression; the four unused-instance helpers were scoped with `omit`.
 
+### Fourth independent finding: the retained chain is distributive
+
+The fourth independent DeepSeek review independently established the functional obligations but
+returned **tasks_appended** for one mathematical misstatement in a comment. The retained
+three-chain oracle had been described as “nondistributive”; it is instead the down-set lattice of
+`x < z, y < z` and is distributive. The full report is
+`independent-review-chain-tasks-appended.md`, and `logs/day-distributivity-check.txt` verifies the
+distributive law on all 125 triples while returning false on the genuine `N5` fixture. The docstring
+now says **distributive**, retains the true non-chain assertion, and distinguishes it from the
+pentagon. No definition, proof statement or mathematical classifier was changed by these
+comment-only repairs. The previous all-five-left-modularity observation was therefore also telling:
+this particular five-point lattice is not the non-left-modular pentagon.
+
+A follow-up independent review caught an introduced error in the replacement wording: the down-set
+lattice already has five elements, and “adjoined with a new bottom” would yield six. The report is
+`independent-review-downset-tasks-appended.md`; `logs/down-set-check.txt` reproduces the five points
+and the order isomorphism. The wording now gives only the exact identification, with
+`∅ = (0,false)` and `{x,y,z} = (2,true)`, without claiming any adjoined element.
+
 ## Focused elaboration
 
 All commands use the existing `just test-file` recipe with its 60-second per-file default, under the
@@ -151,7 +170,7 @@ worktree's standard `relaxedAutoImplicit=false` and `weak.linter.mathlibStandard
 | Selector | Raw log | Result / timing |
 | --- | --- | --- |
 | `just test-file LeanCategories/Catalogue/Registry/Semantic.lean` | `logs/semantic-trim-repair.log` | exit 0, 5744 jobs, 4.900 s; timing records `semantic-build-timing.{log,tsv}` |
-| `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/classifier-identity-trim-repair.log` | exit 0, 7432 jobs, 1.100 s, including the non-chain and genuine pentagon oracles; timing records `classifier-identity-build-timing.{log,tsv}` |
+| `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/classifier-identity-final.log` | exit 0, 7432 jobs after the distributivity-comment correction, including the non-chain and genuine pentagon oracles; timing records `classifier-identity-build-timing.{log,tsv}` |
 
 The current green logs at `7133a8f0` were elaborations of the repaired sources, not synthetic
 success transcripts. Their recorded HEAD is the parent `4053242e` because the source files were
@@ -198,10 +217,31 @@ operations/category/finite generation, and every new realization witness.
 
 ## Review and delivery status
 
-All three independent reviews returned **tasks_appended**, not approval. The duplicate-mask repair
-has been independently confirmed. The Day-order defect is repaired at `d7a03fed`, and the
-trim/distinctness defects are repaired at `7133a8f0`. The latter commit also corrects the mistaken
-chain/pentagon identification and tests a genuine diamond-derived pentagon. The resulting candidate
-must still receive a fresh non-author aligned verdict; none of the three earlier verdicts
-establishes alignment. No whole-suite or issue-close conclusion is recorded here, and no completion
-checkbox is inferred.
+Five independent reviews returned **tasks_appended**, not approval; none was reused as an aligned
+verdict. Their substantive findings were repaired at the owning definitions and oracles. A fresh
+targeted run exhausted without a report and established no verdict.
+
+**A fresh DeepSeek reviewer then returned `aligned` at `415939798ab58e12643b93cfe73edfdc93d0b982`.**
+Its complete report is preserved as `independent-review-aligned.md`; independent finite checks,
+acceptance elaboration and the byte-identical axiom rerun are retained as `logs/aligned-*`. The
+coordinating author verified the full report and independently obtained issue comment
+`5126947443`, resolving the review's only source-access qualification. The issue's fourteen groups
+and eighteen old spellings match the implemented fixtures, with old spellings becoming properties
+at the selected mathematical hosts. The `smx92kzqy` review was accepted as the T005 independent
+aligned verdict, not as completion of #30 or any later task.
+
+The tasks checklist marks **only T005**, pointing at that exact mathematical candidate and this
+report. No subsequent Lean declaration, proof, toolchain or dependency change was needed for the
+checklist or evidence.
+
+The separate native contribution audit (`smx93aveq`) also returned **aligned**, at delivery commit
+`b649e96a9f2abd0476b31226357b73b6174c94e8`. It read the complete contribution and governing
+sources, applied test-guidelines and all three Frontier skills, obtained the issue-corpus comment
+independently, reproduced the focused acceptance and axiom probe, and checked the real-snapshot
+positive control. Its full report is `contribution-audit-aligned.md`. Residuals R1–R6 are optional
+follow-up observations, not unmet T005 obligations. `logs/snapshot-tests-after-aligned.log`
+reproduced that positive control at `b649e96a`: **8042 jobs, exit 0**.
+
+Issue #30 and all later tasks remain open. No whole-suite or issue-close conclusion is inferred.
+The aligned mathematical verdict and separate contribution audit both cover the delivered Lean
+contribution; the owner-sdd delivery gate records their evidence without adopting self-approval.

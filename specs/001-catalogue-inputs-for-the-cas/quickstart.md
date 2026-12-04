@@ -14,3 +14,17 @@ Prerequisites: the research image (constitution E5); `just cache`; no other Lean
 
 The acceptance scenarios of [spec.md](spec.md) are the assertions of the test modules named in
 [plan.md](plan.md).
+
+## Rich feedback (issue #248)
+
+T088 extends T001. The intended one-owner development path is the pinned Beam CLI with explicit
+project root, real source updates and completed current-version diagnostics, followed by independent
+Lake verification. A checkpoint is not batch authority and may retain warnings or invalid content.
+The ordinary focused selector remains `just test-file` on one real Lean file under the 60-second
+default total admission budget; this is distinct from T001's 300-second complete dependent check.
+Cross-worktree admission uses the repository's Git-common lock, preserving compatible shared cache
+artifacts and independent mutable traces. Public setup, profile, build, server, broad lint and CI
+commands remain private; only focused checks and explicit changed-input preparation are public.
+The D01/E02 red witnesses and subsequent paired controls are retained under
+`docs/evidence/issue-248-fast-rich-feedback/`. They do not replace the complete #248 acceptance or
+M10 independent review.

@@ -1,0 +1,19 @@
+Fin 3 doubled at Icc 0 1
+  points: [(0, False), (1, False), (0, True), (1, True), (2, True)]
+  covers: [((0, False), (1, False)), ((0, False), (0, True)), ((1, False), (1, True)), ((0, True), (1, True)), ((1, True), (2, True))]
+  distributive: True
+diamond doubled at Icc (0,1) (0,1)  [N5]
+  points: [((0, 0), False), ((0, 1), False), ((0, 1), True), ((1, 0), True), ((1, 1), True)]
+  covers: [(((0, 0), False), ((0, 1), False)), (((0, 0), False), ((1, 0), True)), (((0, 1), False), ((0, 1), True)), (((0, 1), True), ((1, 1), True)), (((1, 0), True), ((1, 1), True))]
+  distributive: False
+all intervals of Fin 3:
+  Icc 0 0: 4 points, distributive True
+  Icc 0 1: 5 points, distributive True
+  Icc 0 2: 6 points, distributive True
+  Icc 1 0: 3 points, distributive True
+  Icc 1 1: 4 points, distributive True
+  Icc 1 2: 5 points, distributive True
+  Icc 2 0: 3 points, distributive True
+  Icc 2 1: 3 points, distributive True
+  Icc 2 2: 4 points, distributive True
+all distributive: True

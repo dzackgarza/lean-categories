@@ -1,0 +1,3 @@
+action=update entry_epoch_ms=1796413794868 elapsed_ms=81 status=0 version=1 source=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-fast-feedback/LeanCategories/Catalogue/Syntax.lean
+action=sync entry_epoch_ms=1796413794965 elapsed_ms=1414 status=0 version=1 source=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-fast-feedback/LeanCategories/Catalogue/Syntax.lean
+action=save entry_epoch_ms=1796413796392 elapsed_ms=919 status=0 version=1 source=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-fast-feedback/LeanCategories/Catalogue/Syntax.lean

@@ -7,10 +7,11 @@
 #
 # Admission (constitution E10, LC-248-D01/E02): every producer -- a resident
 # Beam session, the one-shot check below, `just loop`, `just test-file` and the
-# batch gates -- takes the same repository-wide lock in the git common dir, so
-# separate worktrees share one admission boundary. `flock --close` keeps the
-# lock with the flock parent instead of an inherited descriptor, so a server
-# that outlives a wrapper can never strand the lock.
+# batch gates -- takes the same machine-wide Lean admission slot, so separate
+# worktrees and agent sessions share one boundary. `scripts/lean-admission.sh`
+# includes lock wait in the total budget and records entry/acquisition/completion.
+# `flock --close` keeps the lock with the flock parent instead of an inherited
+# descriptor, so a server that outlives a wrapper can never strand the lock.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/beam-env.sh
@@ -41,10 +42,8 @@ EOF
 
 root="$(beam_env_absolute_root "${BEAM_WORKSPACE_ROOT:-$PWD}")"
 session_dir="${BEAM_SESSION_DIR:-$root/.beam}"
-common_dir="$(git -C "$root" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo "$root/.git")"
-lock_dir="$common_dir/.tmp"
-mkdir -p "$lock_dir"
-lock="$lock_dir/lean.lock"
+lock="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"
+mkdir -p "$(dirname "$lock")"
 cmd="${1:-}"
 if [ -z "$cmd" ] || [ "$cmd" = "-h" ] || [ "$cmd" = "--help" ]; then
   usage
@@ -137,7 +136,7 @@ case "$cmd" in
     start_ns=$(date +%s%N)
     log="$TMPDIR/beam-check.$$.log"
     set +e
-    timeout --signal=TERM "$budget" flock --close "$lock" bash -c '
+    LEAN_ADMISSION_BUDGET="$budget" "$root/scripts/lean-admission.sh" bash -c '
       set -euo pipefail
       beam="$1"; root="$2"; session="$3"; file="$4"; log="$5"
       stop_server() {

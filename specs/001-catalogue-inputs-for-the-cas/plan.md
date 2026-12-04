@@ -51,9 +51,10 @@ owner; the official upstream skill and MCP registration are provisioned by `scri
 under the harness configuration, not copied into the mathematical library. The same scripts take a
 workspace root from the caller for co-development; they never import a consumer into this
 repository's build. `just profile`, `just imports`, `just lint`, `just test-commit` and
-`just test-push` use native Lake/Lean facilities and the existing single-process admission lock,
-durable logs and timing records. The admission lock is shared across worktrees of the same
-repository (git common dir) so one Lean/Beam producer is admitted host-wide (E10, LC-248-D01).
+`just test-push` use native Lake/Lean facilities and `scripts/lean-admission.sh`, the existing
+machine-wide QC admission slot, durable logs and timing records. The admission lock is shared by
+interactive, focused, batch, gate and cache producers, so one Lean/Beam producer is admitted
+host-wide across worktrees (E10, LC-248-D01); Beam's resident owner takes the same lock.
 `just test-file` measures elapsed time from entry through lock acquisition and producer completion
 and applies its explicit budget to that whole interval, distinguishing lock-wait timeout from
 producer timeout (LC-248-E02). `just test-ci`/`just test` remain the independent full gate.
@@ -65,7 +66,7 @@ producer timeout (LC-248-E02). `just test-ci`/`just test` remain the independent
 **Target Platform**: Linux, research image `ghcr.io/dzackgarza/sage:develop` (constitution E5)
 **Project Type**: Lean library (formal mathematics and its registry)
 **Performance Goals**: tier-1 loop of each task under 300 s (constitution E1, E4)
-**Constraints**: one Lean process under `flock .tmp/lean.lock` (E10); no `sorry`, no axiom (M3)
+**Constraints**: one admitted Lean producer through the machine-wide admission slot (E10); no `sorry`, no axiom (M3). T088 precedes later large formalization batches, preserves the separate T001 300-second dependent check, and keeps focused feedback's full entry-to-completion timeout and lock-wait evidence under a 60-second ordinary budget. The pinned bundled Beam/CLI and independent Lake batch verification use distinct roles, never competing defaults; no new semantic service or bespoke protocol is introduced.
 **Scale/Scope**: 44 mathematical issues (#182 to #225) and 7 COMPLAINTS.md entries; the
 separate #248 feedback-loop amendment (engineering support, not a 45th mathematical input);
 100 registered categories; 675 registry rows at `443fba9`

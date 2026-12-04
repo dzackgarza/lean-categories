@@ -1,0 +1,24 @@
+Checked: docs/evidence/issue-248-fast-rich-feedback/logs/beam-clean-refresh-dependent.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/logs/beam-clean-save-syntax.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/logs/beam-clean-settled-status.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/logs/beam-refresh-syntax.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/logs/beam-run-at-search-path.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/logs/beam-save-syntax-after-refresh.json
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/beam-path-scope-repair.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/batch-dependent-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/batch-dependent-owner-correction-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/batch-dependent-owner-correction.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/batch-dependent.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/beam-clean-dependent-timing.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/beam-clean-refresh-dependent.stderr
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/beam-clean-save-syntax.stderr
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/beam-clean-syntax-timing.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/beam-owner-clean-60s.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/beam-refresh-syntax.stderr
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/beam-run-at-search-path.stderr
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/beam-save-syntax-after-refresh.stderr
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/path-sanitization-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/path-sanitization.log
+Not checked (unsupported syntax): scripts/lean-admission.sh
+Staged syntax: 6 file(s) checked; 0 syntax error(s); 16 file(s) not checked.
+Parsers: Python, Sage, JSON, TOML. Behavioral tests were not run; full language checks and suites run in CI.

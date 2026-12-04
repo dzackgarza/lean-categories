@@ -463,8 +463,9 @@ theorem chainThree_dayDoubling_incomparable :
       ¬ chainThreeOneZero ≤ chainThreeZeroOne := by
   decide
 
-/-- The remaining shape constraints describe this five-element nondistributive doubled chain.
-This is a genuine non-chain oracle; its Hasse diagram is not Sage's `PentagonPoset`. -/
+/-- The remaining shape constraints describe this five-element **distributive** doubled chain.
+It is the down-set lattice of `x < z, y < z`, with `∅ = (0,false)` and `{x,y,z} = (2,true)`.
+It is a genuine non-chain oracle, but its Hasse diagram is not Sage's `PentagonPoset`. -/
 theorem chainThree_dayDoubling_fivePointLattice :
     chainThreeZeroZero ≤ chainThreeZeroOne ∧
       chainThreeZeroZero ≤ chainThreeOneZero ∧

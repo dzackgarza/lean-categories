@@ -27,8 +27,8 @@ if pgrep -a -x 'lean|lake|beam-daemon' >/dev/null 2>&1; then
 else
   echo "doctor: lean_processes=none"
 fi
-common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"
-lock="$common_dir/.tmp/lean.lock"
+lock="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"
+mkdir -p "$(dirname "$lock")"
 if [ -f "$lock" ]; then
   if flock -n "$lock" true 2>/dev/null; then
     echo "doctor: admission_lock=free ($lock)"

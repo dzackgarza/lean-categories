@@ -10,7 +10,7 @@ default:
 
 [private]
 update:
-    @MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+    @LEAN_ADMISSION_BUDGET="${LEAN_UPDATE_BUDGET:-300s}" scripts/lean-admission.sh env MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
 
 
 [private]
@@ -31,12 +31,10 @@ loop +MODULES:
     export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
-    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"
-    lock_dir="$common_dir/.tmp"; mkdir -p "$lock_dir"
-    lock="$lock_dir/lean.lock"
     export BUILD_TIMING_INPUT="{{MODULES}}"
+    export LEAN_ADMISSION_BUDGET="${LEAN_LOOP_BUDGET:-300s}"
     scripts/beam-release-workspace.sh
-    flock --close "$lock" scripts/build-timing.sh --log bash -c '
+    scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         for source_path in "$@"; do
             case "$source_path" in
@@ -56,7 +54,7 @@ loop +MODULES:
         done
     ' _ {{MODULES}}
 
-[doc("Elaborate one Lean source path and only its import closure (60s default bound).")]
+[doc("Elaborate one small Lean file, rejecting missing, empty or multiple selectors.")]
 test-file FILE:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -66,10 +64,8 @@ test-file FILE:
         *.lean) ;;
         *) echo "test-file: expected one .lean source path" >&2; exit 2 ;;
     esac
-    if [ ! -f "$source_path" ]; then
-        echo "test-file: no such Lean source file: $source_path" >&2
-        exit 2
-    fi
+    [ -f "$source_path" ] || { echo "test-file: no such Lean file: $source_path" >&2; exit 2; }
+    [ -s "$source_path" ] || { echo "test-file: an empty source file selects no elaboration case" >&2; exit 2; }
     module="${source_path%.lean}"
     module="${module//\//.}"
     export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
@@ -77,37 +73,12 @@ test-file FILE:
     export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
-    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"
-    lock_dir="$common_dir/.tmp"
-    mkdir -p "$lock_dir"
-    lock="$lock_dir/lean.lock"
-    budget="${LEAN_TEST_TIMEOUT:-60s}"
-    echo "test-file: $module (LEAN_TEST_TIMEOUT=$budget lock=$lock)"
-    start_ns=$(date +%s%N)
-    # A resident Beam owner is stopped here; do not add a fixed settle delay,
-    # the entry-to-exit budget below covers any remaining lock wait.
-    BEAM_RELEASE_WAIT_STEPS=0 scripts/beam-release-workspace.sh
-    acquired="$TMPDIR/test-file.lock-acquired.$$"
-    rm -f "$acquired"
-    set +e
-    timeout --signal=TERM "$budget" flock --close "$lock" bash -c '
-      echo acquired > "$1"
-      echo "test-file: lock acquired"
-      exec scripts/build-timing.sh "+$2"
-    ' _ "$acquired" "$module"
-    rc=$?
-    set -e
-    end_ns=$(date +%s%N)
-    elapsed_ms=$(( (end_ns - start_ns) / 1000000 ))
-    if [ "$rc" -eq 124 ] && [ ! -f "$acquired" ]; then
-      echo "test-file: timed out waiting for Lean admission lock after ${budget} (elapsed_ms=${elapsed_ms})" >&2
-    elif [ "$rc" -eq 124 ]; then
-      echo "test-file: timed out during Lean producer after lock acquisition (elapsed_ms=${elapsed_ms})" >&2
-    fi
-    rm -f "$acquired"
-    echo "test-file: exit=$rc elapsed_ms=${elapsed_ms}"
-    exit "$rc"
+    echo "test-file: $module (LEAN_TEST_TIMEOUT=${LEAN_TEST_TIMEOUT:-60s})"
+    scripts/beam-release-workspace.sh
+    export LEAN_ADMISSION_BUDGET="${LEAN_TEST_TIMEOUT:-60s}"
+    scripts/lean-admission.sh scripts/build-timing.sh "+$module"
 
+[doc("Run the complete repository quality gate")]
 [private]
 test:
     #!/usr/bin/env bash
@@ -117,12 +88,9 @@ test:
     export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
-    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"
-    lock_dir="$common_dir/.tmp"; mkdir -p "$lock_dir"
-    lock="$lock_dir/lean.lock"
-    echo "test: admission lock=$lock"
+    export LEAN_ADMISSION_BUDGET="${LEAN_GATE_BUDGET:-1h}"
     scripts/beam-release-workspace.sh
-    flock --close "$lock" scripts/build-timing.sh --log bash -c '
+    scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         scripts/cache-get.sh
         scripts/build-timing.sh
@@ -153,13 +121,12 @@ profile FILE:
     set -euo pipefail
     source_path="{{FILE}}"
     case "$source_path" in /*|*..*) echo "profile: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "profile: expected one .lean source path" >&2; exit 2 ;; esac
-    module="${source_path%.lean}"; module="${module//\//.}"
     source scripts/beam-env.sh
     mkdir -p build-logs
     export BUILD_TIMING_INPUT="profile $source_path"
+    export LEAN_ADMISSION_BUDGET="${LEAN_PROFILE_BUDGET:-300s}"
     scripts/beam-release-workspace.sh
-    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"; mkdir -p "$common_dir/.tmp"
-    flock --close "$common_dir/.tmp/lean.lock" scripts/build-timing.sh --log bash -c '
+    scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=50 -Dpp.profiler=true "$1"
     ' _ "$source_path"
@@ -169,11 +136,11 @@ imports MODULE *ARGS:
     #!/usr/bin/env bash
     set -euo pipefail
     source scripts/beam-env.sh
-    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"; mkdir -p "$common_dir/.tmp"
     mod="$1"; shift
     export BUILD_TIMING_INPUT="lake shake --explain $mod $*"
+    export LEAN_ADMISSION_BUDGET="${LEAN_IMPORTS_BUDGET:-300s}"
     scripts/beam-release-workspace.sh
-    flock --close "$common_dir/.tmp/lean.lock" scripts/build-timing.sh --log lake shake --explain "$@" "$mod"
+    scripts/lean-admission.sh scripts/build-timing.sh --log lake shake --explain "$@" "$mod"
 
 [private]
 lint FILE *ARGS:
@@ -182,18 +149,19 @@ lint FILE *ARGS:
     source_path="$1"; shift
     case "$source_path" in /*|*..*) echo "lint: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "lint: expected one .lean source path" >&2; exit 2 ;; esac
     source scripts/beam-env.sh
-    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"; mkdir -p "$common_dir/.tmp"
     export BUILD_TIMING_INPUT="lint $source_path $*"
+    export LEAN_ADMISSION_BUDGET="${LEAN_LINT_BUDGET:-300s}"
     scripts/beam-release-workspace.sh
-    flock --close "$common_dir/.tmp/lean.lock" scripts/build-timing.sh --log lake env lean -Dlinter.all=true "$@" "$source_path"
+    scripts/lean-admission.sh scripts/build-timing.sh --log lake env lean -Dlinter.all=true "$@" "$source_path"
 
 [private]
 test-commit *MODULES:
     #!/usr/bin/env bash
     # Layer 2 (constitution E1/E4, issue #248): cheap, bounded checks of the
-    # staged index. It scans the exact staged blobs for `sorry` and only runs a
-    # compile when the working tree matches the staged content, so unstaged
-    # work can never make this gate green for something else.
+    # staged index. Non-Lean syntax goes through the shared checker; Lean blobs
+    # are scanned in the index and compiled only when the working tree matches
+    # the staged content, so unstaged work cannot make this gate green for
+    # something else.
     set -euo pipefail
     source scripts/beam-env.sh
     sorry_scan="$HOME/ai-review-ci/tool-artifacts/scripts/lean_sorry_scan.py"
@@ -203,10 +171,11 @@ test-commit *MODULES:
         echo "test-commit: not a git work tree; refusing to guess a staged set" >&2
         exit 2
       fi
+      just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . test-commit
       while IFS= read -r -d '' f; do files+=("$f"); done < <(git diff --cached --name-only --diff-filter=ACMR -z -- '*.lean')
     fi
     if [ ${#files[@]} -eq 0 ]; then
-      echo "test-commit: no staged/selected Lean files; checked nothing"
+      echo "test-commit: no staged/selected Lean files; shared non-Lean check already ran"
       exit 0
     fi
     build_files=()
@@ -235,10 +204,10 @@ test-commit *MODULES:
       echo "test-commit: no staged Lean file matches the working tree; nothing to compile"
       exit 0
     fi
-    common_dir="$(git rev-parse --path-format=absolute --git-common-dir)"; mkdir -p "$common_dir/.tmp"
     export BUILD_TIMING_INPUT="test-commit ${build_files[*]}"
+    export LEAN_ADMISSION_BUDGET="${LEAN_COMMIT_BUDGET:-120s}"
     scripts/beam-release-workspace.sh
-    flock --close "$common_dir/.tmp/lean.lock" scripts/build-timing.sh --log bash -c '
+    scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       for source_path in "$@"; do
         module="${source_path%.lean}"; module="${module//\//.}"
@@ -246,6 +215,34 @@ test-commit *MODULES:
         lake build --no-ansi "+$module"
       done
     ' _ "${build_files[@]}"
+
+[private]
+test-prepare TARGET:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
+    lean_bin="$(scripts/lean-toolchain-bin.sh)"
+    export PATH="$lean_bin:$PATH"
+    source_path="{{TARGET}}"
+    case "$source_path" in
+        /*|*..*) echo "test-prepare: expected a repository-relative Lean source path" >&2; exit 2 ;;
+        *.lean) ;;
+        *) echo "test-prepare: expected one .lean source path" >&2; exit 2 ;;
+    esac
+    [ -f "$source_path" ] || { echo "test-prepare: no such Lean file: $source_path" >&2; exit 2; }
+    module="${source_path%.lean}"
+    module="${module//\//.}"
+    export LEAN_ADMISSION_BUDGET="${LEAN_PREPARATION_BUDGET:-300s}"
+    export module
+    scripts/beam-release-workspace.sh
+    scripts/lean-admission.sh bash -c '
+        set +e
+        lake build --no-build "+$module:deps"
+        status=$?
+        set -e
+        if [ "$status" -ne 0 ] && [ "$status" -ne 3 ]; then exit "$status"; fi
+        scripts/cache-get.sh && scripts/build-timing.sh "+$module:deps"
+    '
 
 [private]
 test-ci: test
@@ -298,6 +295,10 @@ test-push *MODULES:
     git rev-parse --git-dir >/dev/null 2>&1 || { echo "test-push: not a git work tree" >&2; exit 2; }
     files=( {{MODULES}} )
     if [ ${#files[@]} -eq 0 ] && [ ! -t 0 ]; then
+      refs="$(mktemp)"
+      trap 'rm -f -- "$refs"' EXIT
+      cat > "$refs"
+      just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . test-push < "$refs"
       while read -r local_ref local_sha remote_ref remote_sha; do
         [ -n "${local_ref:-}" ] || continue
         case "$local_sha" in ''|*[!0-9a-fA-F]*) echo "test-push: invalid outgoing sha: '$local_sha'" >&2; exit 2 ;; esac
@@ -310,13 +311,13 @@ test-push *MODULES:
           range="${remote_sha}..${local_sha}"
         fi
         while IFS= read -r -d '' f; do files+=("$f"); done < <(git diff --name-only --diff-filter=ACMR -z "$range" -- '*.lean')
-      done
+      done < "$refs"
     fi
     if [ ${#files[@]} -gt 0 ]; then
       mapfile -t files < <(printf '%s\n' "${files[@]}" | awk '!seen[$0]++')
     fi
     if [ ${#files[@]} -eq 0 ]; then
-      echo "test-push: no outgoing/selected Lean files; running shared no-sorry scan only"
+      echo "test-push: no outgoing/selected Lean files; shared non-Lean and no-sorry checks already ran"
       just -f {{ai_review_ci}}/justfiles/lean.just -d . lean-no-sorry
       exit 0
     fi
@@ -357,13 +358,14 @@ test-push *MODULES:
     else
       echo "test-push: no direct importing modules in LeanCategories"
     fi
-    common_dir="$(git rev-parse --path-format=absolute --git-common-dir)"; mkdir -p "$common_dir/.tmp"
     export BUILD_TIMING_INPUT="test-push ${build_files[*]}"
     export LEAN_CATEGORIES_PUSH_IMPORTERS="$(printf '%s\n' "${importers[@]}")"
+    export LEAN_ADMISSION_BUDGET="${LEAN_PUSH_BUDGET:-600s}"
     scripts/beam-release-workspace.sh
-    flock --close "$common_dir/.tmp/lean.lock" scripts/build-timing.sh --log bash -c '
+    scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       tmp="${TMPDIR:-$PWD/.tmp}"
+      mkdir -p "$tmp"
       check_file() {
         local source_path="$1" module out
         case "$source_path" in *.lean) ;; *) echo "test-push: not a .lean path: $source_path" >&2; exit 2 ;; esac

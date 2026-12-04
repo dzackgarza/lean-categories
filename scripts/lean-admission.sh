@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# Admit one logical Lean producer across worktrees while preserving the shared QC gate.
+# Time spent waiting for admission is part of the producer's budget, not free setup time.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# Lake computes this workspace's dependency paths. Inherited host paths otherwise contaminate
+# Beam's import-basis check with duplicate, incompatible or trace-less roots.
+unset LEAN_PATH LEAN_SRC_PATH
+
+if [ "$#" -eq 0 ]; then
+  echo "lean-admission: a producer command is required" >&2
+  exit 2
+fi
+
+clock_ms() { date +%s%3N; }
+lock_ms() { printf '%d.%03d' "$(($1 / 1000))" "$(($1 % 1000))"; }
+command_json() { printf '%q ' "$@"; }
+
+BUDGET="${LEAN_ADMISSION_BUDGET:-${LEAN_TEST_TIMEOUT:-60s}}"
+BUDGET_MS="$(python3 - "$BUDGET" <<'PY'
+import math, re, sys
+text = sys.argv[1]
+match = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)(ms|s)?", text)
+if match is None:
+    raise SystemExit(f"lean-admission: expected a positive duration such as 60s, 300s or 0.1s; got {text!r}")
+value = float(match.group(1)) * (1 if match.group(2) == "ms" else 1000)
+if not math.isfinite(value) or value <= 0:
+    raise SystemExit(f"lean-admission: duration must be positive and finite; got {text!r}")
+print(math.ceil(value))
+PY
+)" || exit "$?"
+
+ENTRY_MS="$(clock_ms)"
+COMMON_DIR="$(git rev-parse --path-format=absolute --git-common-dir)"
+LOCK_FILE="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"
+if [ "${LEAN_ADMISSION_ACTIVE:-}" = "$LOCK_FILE" ]; then
+  # An already admitted producer group owns its slot before executing this nested helper.
+  exec "$@"
+fi
+
+LOG="${LEAN_ADMISSION_RECORD:-}"
+if [ -z "$LOG" ]; then
+  DIR="${BUILD_TIMING_DIR:-build-timings}"
+  mkdir -p "$DIR"
+  SHA="$(git rev-parse --short=12 HEAD 2>/dev/null || echo unknown)"
+  START="$(date -u +%Y%m%dT%H%M%S.%NZ)"
+  LOG="$DIR/$SHA-$START.admission.log"
+fi
+mkdir -p "$(dirname "$LOG")" "$(dirname "$LOCK_FILE")"
+export LEAN_ADMISSION_ACTIVE="$LOCK_FILE"
+export LEAN_ADMISSION_ENTRY_MS="$ENTRY_MS"
+export LEAN_ADMISSION_BUDGET_MS="$BUDGET_MS"
+printf 'lean-admission: entry_ms=%s budget_ms=%s lock=%s command=%s\n' \
+  "$ENTRY_MS" "$BUDGET_MS" "$LOCK_FILE" "$(command_json "$@")" | tee -a "$LOG" >&2
+
+if [ "$(clock_ms)" -gt "$((ENTRY_MS + BUDGET_MS))" ]; then
+  echo "lean-admission: budget expired before admission" >&2
+  exit 124
+fi
+
+# A caller within an admitted logical producer can invoke nested helpers without taking the
+# same lock a second time. The outer holder remains responsible for settling all children.
+if [ -n "${LEAN_ADMISSION_NESTED:-}" ]; then
+  echo "lean-admission: nested coordination is not supported; use an active producer group" >&2
+  exit 2
+fi
+
+exec {FD}<>"$LOCK_FILE"
+WAIT_MS=$((ENTRY_MS + BUDGET_MS - $(clock_ms)))
+if [ "$WAIT_MS" -lt 0 ]; then
+  WAIT_MS=0
+fi
+set +e
+flock -w "$(lock_ms "$WAIT_MS")" -E 124 "$FD"
+STATUS=$?
+set -e
+ACQUIRED_MS="$(clock_ms)"
+WAITED_MS=$((ACQUIRED_MS - ENTRY_MS))
+if [ "$STATUS" -eq 124 ]; then
+  printf 'lean-admission: admission_timed_out ms=%s status=%s\n' "$ACQUIRED_MS" "$STATUS" | tee -a "$LOG" >&2
+  printf 'lean-admission: producer_was_not_started=true\n' | tee -a "$LOG" >&2
+else
+  if [ "$STATUS" -ne 0 ]; then
+    printf 'lean-admission: lock_error status=%s\n' "$STATUS" | tee -a "$LOG" >&2
+    exit "$STATUS"
+  fi
+  REMAINING_MS=$((BUDGET_MS - WAITED_MS))
+  if [ "$REMAINING_MS" -le 0 ]; then
+    STATUS=124
+  else
+    printf 'lean-admission: acquired_ms=%s wait_ms=%s remaining_ms=%s\n' \
+      "$ACQUIRED_MS" "$WAITED_MS" "$REMAINING_MS" | tee -a "$LOG" >&2
+    timeout --signal=TERM "$(lock_ms "$REMAINING_MS")" "$@"
+    STATUS=$?
+  fi
+fi
+FINISHED_MS="$(clock_ms)"
+printf 'lean-admission: finished_ms=%s elapsed_ms=%s status=%s\n' \
+  "$FINISHED_MS" "$((FINISHED_MS - ENTRY_MS))" "$STATUS" | tee -a "$LOG" >&2
+exit "$STATUS"

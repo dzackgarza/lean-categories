@@ -197,3 +197,27 @@ exact packages, and convex/reflection/period/degeneration geometry). AGENTS.md g
 execution state is the issue ledger
 ([#1](https://github.com/dzackgarza/lean-categories/issues/1): north star, decision
 records) and the consolidated work units (#30–#40, #21–#29, #49, #53–#54).
+
+
+## Development feedback and ownership
+
+`just test-file FILE` is the public focused interface: one real `.lean` file, with missing, empty,
+multiple or combined selectors rejected and a **60-second total admission budget** by default.
+It does not prepare a new dependency set or broaden a selector into a test suite. `just --list`
+keeps setup, builds, profiling, import analysis, broad lint, server control and full CI private.
+`test-prepare TARGET` is the private route for explicit changed Lean inputs; Lake materializes
+its manifest revisions first, preserves compatible shared artifacts, and then performs the
+supported dependency build. Its complete dependent check is separately bounded at 300 seconds.
+
+`AGENTS.md` documents `scripts/lean-admission.sh`, the common admission owner for interactive,
+focused, batch, gate and cache producers. It acquires one shared heavy-QC slot across worktrees,
+includes admission wait in the total budget, and records command, entry, wait, completion and
+status in `build-timings/*.admission.log`. Nested producer steps inherit the outer group's lock
+and deadline. A stuck producer or dead worker is a tooling problem, never evidence of a proof
+failure; shutdown and independent Lake batch verification remain distinct concerns.
+
+Git hooks are also bounded at the real caller: `test-commit` checks the staged index through the
+existing shared Lean profile, and `test-push` uses its outgoing-ref contract. These checks are not
+an empty recipe, a whole-suite gate or mathematical acceptance. The repository's formal proofs,
+axiom reports and CI reviews retain their original authority. Feature 001 T088 tracks the full
+#248 extension and finishes only with independent non-author M10 review.
