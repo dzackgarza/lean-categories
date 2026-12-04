@@ -65,6 +65,7 @@ public import LeanCategories.CategoryTheory.StandardConstructions
 public import LeanCategories.Combinatorics.Configuration
 public import LeanCategories.Combinatorics.CoxeterPoincare
 public import LeanCategories.Algebra.Concrete.Magmas
+public import LeanCategories.Algebra.Concrete.GroundingTests
 public import LeanCategories.Algebra.Concrete.Rings
 public import LeanCategories.Algebra.Concrete.RingCarrierComparison
 public import LeanCategories.Algebra.GroupProduct
@@ -349,6 +350,7 @@ public import LeanCategories.CategoryTheory.OneCat.OperationClassifier
 public import LeanCategories.CategoryTheory.OneCat.DiagramExtension
 public import LeanCategories.CategoryTheory.OneCat.OperadicMatching
 public import LeanCategories.CategoryTheory.OneCat.OperationClassifierTests
+public import LeanCategories.CategoryTheory.OneCat.Grounding
 public import LeanCategories.Modules.Annihilator
 public import LeanCategories.Schemes.OverRationals
 public import LeanCategories.Modules.Mathlib
