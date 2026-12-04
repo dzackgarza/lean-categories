@@ -22,7 +22,7 @@ T002.
 | Worktree / branch | `.scratch/wt005-t003`, branch `wt005-t003`, created from that revision |
 | Toolchain / Mathlib | `leanprover/lean4:v4.37.0-rc1` / `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd` (pinned; unchanged) |
 | Pre-existing changes | none in the worktree at creation; the shared host checkout's dirty tree was not read for this change and not touched |
-| Spec Kit run | `speckit-flow start feature-005-t003-issue-30` → owner-sdd run `375014a7`; `intake` → route `analyze`; `feature-analysis/analysis-loop/0/analyze` → `consistent`; the run stands at `delivery-loop/0/execute`, **not** advanced to `executed`, because the execution is partial |
+| Spec Kit run | `speckit-flow start feature-005-t003-issue-30` → owner-sdd run `375014a7`; `intake` → route `analyze`; `feature-analysis/analysis-loop/0/analyze` → `consistent`; the run stands at `delivery-loop/0/execute` → `executed`; `delivery-loop/0/converge` → `converged`; then `delivery-loop/0/audit-if-converged/audit-contribution` **blocked (dependency)**: no native subagent mechanism is available to this session and the stage forbids self-approval, so a fresh non-author review of `3415a3f3` is the remaining step (the same blocker T002's run `efda6b9d` recorded) |
 
 ## The obligation (FR-004)
 

@@ -1,8 +1,8 @@
 {
   "inputs": {
     "work_unit": "feature-005-t003-issue-30",
-    "block_kind": "",
-    "block_reason": "",
+    "block_kind": "dependency",
+    "block_reason": "no native subagent mechanism is available to this session, and the stage forbids self-approval; a fresh non-author review of 3415a3f3 is the remaining step (as recorded for T002's run efda6b9d)",
     "block_resolution": "",
     "intake_result": "",
     "specify_result": "",
@@ -10,7 +10,7 @@
     "plan_result": "",
     "checklist_result": "",
     "tasks_result": "",
-    "analyze_result": "consistent",
+    "analyze_result": "",
     "repair_artifacts_result": "",
     "reproduce_result": "",
     "plan_repair_result": "",
