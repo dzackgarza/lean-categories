@@ -127,13 +127,17 @@ was merged into this branch.
 The source files at the replayed branch revision are byte-identical to the reviewed source:
 `LeanCategories/Catalogue/Registry/Semantic.lean` matches `3df732c9`, and
 `LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` matches `b1f17bd4`. The focused
-replay at branch commit `5ecd33eb` repeated both selectors and the axiom probe:
+replay at branch commits `5ecd33eb` and `ed4324ea` repeated both selectors and the axiom probe:
 
 | Command | Raw log | Result |
 | --- | --- | --- |
 | `just test-file LeanCategories/Catalogue/Registry/Semantic.lean` | `logs/branch-candidate-semantic-green.log` | exit 0, 5744 jobs |
 | `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/branch-candidate-classifier-identity-green.log` | exit 0, 7432 jobs |
 | `lake env lean -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true docs/evidence/feature-005-t005/logs/axioms-probe.lean` | `logs/branch-candidate-axioms.txt` | exit 0, 82 reports |
+
+The replay was fully cached, so each `build-timing` TSV recorded zero timed module jobs. Those
+generated `build-timings/` files are transient; the complete command transcripts above are the
+retained evidence.
 
 The branch replay's 82 axiom reports again use only `propext`, `Classical.choice` and
 `Quot.sound`, with no `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or new project axiom.

@@ -1,20 +1,20 @@
 test-file: LeanCategories.Catalogue.Registry.Semantic (LEAN_TEST_TIMEOUT=60s)
-run: 5ecd33eb8087-20261204T120618.218909016Z
-revision: 5ecd33eb80877eac5657a61203592dddc130de0e
+run: ed4324ea38a7-20261204T121016.617345331Z
+revision: ed4324ea38a734fa21804a92b6ad483c253af996
 toolchain: leanprover/lean4:v4.37.0-rc1
 host: runnervm5g69j
 mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
 input: +LeanCategories.Catalogue.Registry.Semantic
-build-timing: durable log -> build-logs/5ecd33eb8087-20261204T120618.218909016Z.log
-build-timing: timing log -> build-timings/5ecd33eb8087-20261204T120618.218909016Z.log
-⚠ [2292/2800] Replayed LeanCategories.Catalogue.Syntax
+build-timing: durable log -> build-logs/ed4324ea38a7-20261204T121016.617345331Z.log
+build-timing: timing log -> build-timings/ed4324ea38a7-20261204T121016.617345331Z.log
+⚠ [2292/2782] Replayed LeanCategories.Catalogue.Syntax
 warning: LeanCategories/Catalogue/Syntax.lean:88:0: `Parameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
 
 Note: This linter can be disabled with `set_option linter.checkUnivs false`
 warning: LeanCategories/Catalogue/Syntax.lean:97:0: `indexTypeParameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
 
 Note: This linter can be disabled with `set_option linter.checkUnivs false`
-⚠ [2294/2800] Replayed LeanCategories.Catalogue.Registry.Entry
+⚠ [2294/2782] Replayed LeanCategories.Catalogue.Registry.Entry
 warning: LeanCategories/Catalogue/Registry/Entry.lean:245:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
@@ -24,11 +24,11 @@ Note: This linter can be disabled with `set_option linter.style.longLine false`
 warning: LeanCategories/Catalogue/Registry/Entry.lean:424:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
-⚠ [4850/5346] Replayed LeanCategories.Foundation.Mathlib
+⚠ [4850/5336] Replayed LeanCategories.Foundation.Mathlib
 warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
 
 import Mathlib.Basic.Countable.Defs
-⚠ [4852/5346] Replayed LeanCategories.Algebra.Concrete.Magmas
+⚠ [4852/5336] Replayed LeanCategories.Algebra.Concrete.Magmas
 warning: LeanCategories/Algebra/Concrete/Magmas.lean:119:1: '/-- Forgetful to the selected unital-magma host. -/
 def toUnitalMagmaFunctor : UnitalMagmaWithInv.{u} ⥤ UnitalMagma.{u}
     where
@@ -36,7 +36,7 @@ def toUnitalMagmaFunctor : UnitalMagmaWithInv.{u} ⥤ UnitalMagma.{u}
   map {A B} f := f.toHom' starts on column 1, but all commands should start at the beginning of the line.
 
 Note: This linter can be disabled with `set_option linter.style.whitespace false`
-⚠ [4854/5346] Replayed LeanCategories.Algebra.Concrete.Rings
+⚠ [4854/5336] Replayed LeanCategories.Algebra.Concrete.Rings
 warning: LeanCategories/Algebra/Concrete/Rings.lean:64:35: Numeric projections are disallowed.
 
   [apply] Instead, use `.obj`.
@@ -292,5 +292,5 @@ warning: LeanCategories/Catalogue/Registry/Semantic.lean:3314:100: This line exc
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
 Build completed successfully (5744 jobs).
-build-timing: 0 timed module jobs -> build-timings/5ecd33eb8087-20261204T120618.218909016Z.tsv
+build-timing: 0 timed module jobs -> build-timings/ed4324ea38a7-20261204T121016.617345331Z.tsv
 build-timing: exit status 0
