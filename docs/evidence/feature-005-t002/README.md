@@ -144,6 +144,9 @@ run of the published source.
 
 ### Axiom reports
 
+The current declaration name is `Classifier.reindexUniversal` (formerly `Classifier.reindex_universal`).
+The probe uses the current name; the retained raw report below records the original revision and spelling.
+
 Raw elaborator output, `logs/axioms.txt`, from `logs/axioms-probe.lean` under the same toolchain
 and declaration environment (`lake env lean -DrelaxedAutoImplicit=false
 -Dweak.linter.mathlibStandardSet=true`, exit 0). Every declaration reported depends on exactly
