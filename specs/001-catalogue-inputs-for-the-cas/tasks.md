@@ -93,6 +93,28 @@ or kernel-private mathematical definitions are acceptable.
   D11. Acceptance in a new `Reg/LimitShapeNameTests.lean`: the leg at `one` of a pullback is the leg
   at `WalkingCospan.one`; a name outside the shape is refused. Consumer: kernel T308, T048.
 
+## Phase 1.5: Rich feedback for mathematical development (issue #248)
+
+- [ ] T088 Extend T001's existing loop for #248, without treating its historical checkbox as
+  satisfying the new multi-worktree or total-admission obligations. Use the pinned bundled Beam or
+  supported CLI as the single development default with real versioned diagnostics and checkpoints;
+  combine compatible Lake artifacts without duplicate trees; give all interactive, focused and
+  ordinary batch producers one shared admission point whose full entry-to-completion budget and
+  diagnostics include lock waits; expose one-file/one-case focused checks with a 60-second default
+  and real staged-index/outgoing-ref verification; preserve T001's separate 300-second complete
+  dependency check, CI quality gates, shared cache/store lifetimes and agent privacy.
+  Reproduce D01/E02 before correction and preserve named declarations for source/reuse checks.
+  Acceptance: all #248 acceptance bullets hold on real shared-worktree producers, including
+  actual positive/separating controls, dependent-interface refresh, native profile/check/lint checks,
+  one substantive source-derived definition/interface change and proof repair, ordinary batch
+  verification and paired end-to-end latency/RSS/cache measurements. Keep feature 002 T128–T131
+  obligations and #118/#144/#150/#148/#149/#160/#245 intact. Update this task list, plan,
+  quickstart, existing README and agent guidance in place. Complete through native owner-sdd with
+  independent non-author M10 review, not from setup, transport success, no-edit timing or
+  compilation counts. Files: recipe/coordination/timing code, relevant current Lean definitions,
+  native acceptance/probe modules imported in `LeanCategories/All.lean`, existing guidance and
+  `docs/evidence/issue-248-fast-rich-feedback/`.
+
 ## Phase 3: #193, one multiplication and one addition (US1, for kernel T131 and T055)
 
 - [X] T004 [US1] #193: run and record in the issue the search of plan.md "Search before
