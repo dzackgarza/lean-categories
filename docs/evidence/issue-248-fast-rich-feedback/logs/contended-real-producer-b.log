@@ -1,0 +1,14 @@
+command: LEAN_TEST_TIMEOUT=0.1s just test-file LeanCategories/Catalogue/Syntax.lean
+revision: 6413130101409859a9ddaf3f778b06d4f92ad631
+entry_ms:1796410402537
+test-file: LeanCategories.Catalogue.Syntax (LEAN_TEST_TIMEOUT=0.1s)
+run: 641313010140-20261204T185322.556494362Z
+revision: 6413130101409859a9ddaf3f778b06d4f92ad631
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.Catalogue.Syntax
+build-timing: durable log -> build-logs/641313010140-20261204T185322.556494362Z.log
+build-timing: timing log -> build-timings/641313010140-20261204T185322.556494362Z.log
+error: Recipe `test-file` failed with exit code 124
+exit: 124 ended_ms: 1796410402657
