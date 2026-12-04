@@ -41,13 +41,28 @@ public import LeanCategories.Catalogue.Registry.ClassifierIdentityTests
 #print axioms CasCatalogue.ClassifierIdentity.chainGraded
 
 #print axioms CasCatalogue.ClassifierIdentity.DayDoubling
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.bot
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.top
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.below_sup_Icc
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.below_of_le
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.sup_mem_Icc_of_left
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.sup_mem_Icc_of_right
 #print axioms CasCatalogue.ClassifierIdentity.DayDoubling.sup
 #print axioms CasCatalogue.ClassifierIdentity.DayDoubling.inf
-#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.instLattice
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.instSemilatticeSupIcc
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.instLatticeIccOfFintype
 #print axioms CasCatalogue.ClassifierIdentity.DayDoubling.instFintype
-#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.instBoundedOrder
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.instBoundedOrderIcc
 #print axioms CasCatalogue.ClassifierIdentity.DayDoubling.bundle
 #print axioms CasCatalogue.ClassifierIdentity.ConstructibleByIntervalDoubling
+#print axioms CasCatalogue.ClassifierIdentityTests.chainThreeZeroZero
+#print axioms CasCatalogue.ClassifierIdentityTests.chainThreeZeroOne
+#print axioms CasCatalogue.ClassifierIdentityTests.chainThreeOneZero
+#print axioms CasCatalogue.ClassifierIdentityTests.chainThreeOneOne
+#print axioms CasCatalogue.ClassifierIdentityTests.chainThreeTwoOne
+#print axioms CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_carrier
+#print axioms CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_incomparable
+#print axioms CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_pentagon
 #print axioms CasCatalogue.ClassifierIdentity.congruenceUniform
 
 #print axioms CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra

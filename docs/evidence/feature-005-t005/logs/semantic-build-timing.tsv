@@ -1,7 +1,2 @@
 verb	caption	seconds
-Built	LeanCategories.CategoryTheory.OneCat.CategoricalPullback	0.612
-Built	LeanCategories.Catalogue.Realization	0.664
-Built	LeanCategories.Catalogue.FamilyFibration	0.459
-Built	LeanCategories.Catalogue.Interpretation	0.602
-Built	LeanCategories.Catalogue.Registry.Typed	0.413
-Built	LeanCategories.Catalogue.Registry.Semantic	5.500
+Built	LeanCategories.Catalogue.Registry.Semantic	5.200

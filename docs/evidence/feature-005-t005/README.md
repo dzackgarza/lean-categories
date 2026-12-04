@@ -26,9 +26,12 @@ fibre-equidimension formula, extended only by Stacks' local-finite-type and none
 Primary mathematical sources checked:
 
 * Sage, [`FiniteLatticePoset.is_trim`, `is_extremal`, `is_left_modular`, `is_stone`,
-  `is_semidistributive`, `is_congruence_uniform`, and `day_doubling`](https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html).
-  The implementation order is the same after transitive closure: Sage's replaced cover `(e,0) →
-  (e',0)` remains the path `(e,0) → (e,1) → (e',0)`.
+  `is_semidistributive`, `is_congruence_uniform`, and `day_doubling`](https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html):
+  the concrete computation uses the direct-product order, not the lexicographic product order.
+* Mühle, [*The core label order of a congruence-uniform lattice*, arXiv:1708.02104v5](https://arxiv.org/abs/1708.02104v5),
+  §2.2 and Theorem 2.4: Day's carrier is `P^{≤ I} × {0}` disjoint from
+  `((P \ P^{≤ I}) ∪ I) × {1}` in the direct-product order, and congruence-uniform lattices are
+  exactly those obtained from a singleton by interval doubling.
 * Sage, [`Magmas.FinitelyGeneratedAsMagma`](https://doc.sagemath.org/html/en/reference/categories/sage/categories/magmas.html):
   every element is a recursive product of finitely many generators, and morphisms need not preserve
   the selected generating family.
@@ -49,7 +52,7 @@ Primary mathematical sources checked:
 | Fourteen #30 collisions | `historicalCollisions` has exactly fourteen groups and eighteen alias IDs. Existing canonical rows are used once. Every old spelling is registered as a `PropertyEntry`, and every fresh second classifier spelling is rejected through `addSemanticEntryChecked`. The inverse fixture uses the actual unital-magma host; `withbasis` uses the existing `Module.Free` classifier. |
 | New missing owners | `infinite`, `finitelyGeneratedMagma`, `domainOnCommutativeRings`, `relativeDimensionOne(OverRing)`, and `finitelyGeneratedLambdaBracket`, each with a concrete implementation and its own typed realization. |
 | Six lattice-poset classifiers | `trim`, `stone`, `extremal`, `semidistributive`, `congruenceUniform`, and `chainGraded`, each with an operation-defined total category and realization. The host is `FinBddLat`; Stone's host is the finite bounded distributive category. |
-| Day congruence-uniform construction | `DayDoubling` is one ordinary copy plus the second branch restricted to the interval, under the lexicographic order. Joins, meets, bounds, finiteness and the bounded-lattice structure are implemented. `ConstructibleByIntervalDoubling` generates singleton, interval-doubling and order-isomorphic finite lattices. |
+| Day congruence-uniform construction | `DayDoubling S` is Mühle's exact lower-closure subset of `α × Bool` under the **direct-product order**. For an interval, the product join stays in that carrier; meet is the finite join of the Day poset's lower bounds, not the unproved ambient product meet. Bounds and finiteness are proved. `ConstructibleByIntervalDoubling` generates singleton, interval-doubling and order-isomorphic finite lattices. |
 | Integration | `All.lean` imports `ClassifierIdentityTests.lean`. `Catalogue.lean` was not changed. |
 
 The aliases remain `PropertyEntry` rows with the canonical classifier ID and canonical host; no
@@ -67,8 +70,10 @@ build is used for that source-fidelity correction. The final fixture suite passe
 
 The other source comparisons found: extremality uses `Order.krullDim` for longest-chain cover count,
 trim requires left-modularity of every element, Stone uses the greatest-disjoint-element definition
-of pseudocomplement, maximal chains are Mathlib `Flag`s, and the Day order has the same relation as
-Sage after cover closure. The λ-bracket host includes no skew-symmetry or Jacobi hypothesis.
+of pseudocomplement, and maximal chains are Mathlib `Flag`s. The λ-bracket host includes no
+skew-symmetry or Jacobi hypothesis. Day doubling was compared again against Mühle's printed carrier
+and Theorem 2.4 after independent review falsified the earlier lexicographic implementation; the
+replacement is checked by the concrete pentagon oracle below.
 
 ### First independent finding and its repair
 
@@ -85,6 +90,23 @@ positively first, and every public-path refusal must equal exactly
 the acceptance. The production duplicate guard was not changed to pass a test. The replay test
 continues independently.
 
+### Second independent finding and the Day-doubling repair
+
+A second independent DeepSeek reviewer returned **tasks_appended** at `1b8a87ce`: the former
+lexicographic construction generated chains from a singleton and was not Day doubling. The full
+report is `independent-review-day-doubling-tasks-appended.md`; its two-chain/full-interval diamond
+check and the pentagon counterexample were checked directly against Mühle §2.2 before repair.
+
+Repair commit `d7a03fed` uses the direct-product subtype with `lowerClosure S` as `P^{≤ S}`.
+The interval upper bound proves closure of the product join. A meet is the finite join of all
+lower bounds in the Day poset; nothing assumes that either ambient product operation is generally
+closed. The acceptance enumerates exactly the five points of the three-chain doubled at `Icc 0 1`,
+shows `(0,1)` and `(1,0)` are incomparable, and proves their join is `(1,1)` and meet `(0,0)`.
+Before repair `logs/pentagon-before-repair.log` records the actual failure: the unchanged
+incomparability proposition is false. The same assertion and complete pentagon oracle are green
+after repair. The production repair was committed before the remaining evidence work, as a
+checkpoint rather than a completion claim.
+
 ## Focused elaboration
 
 All commands use the existing `just test-file` recipe with its 60-second per-file default, under the
@@ -92,13 +114,14 @@ worktree's standard `relaxedAutoImplicit=false` and `weak.linter.mathlibStandard
 
 | Selector | Raw log | Result / timing |
 | --- | --- | --- |
-| `just test-file LeanCategories/Catalogue/Registry/Semantic.lean` | `logs/semantic-green.log` | exit 0, 5744 jobs, 5.500 s; timing records `semantic-build-timing.{log,tsv}` |
-| `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/classifier-identity-green.log` | exit 0, 7432 jobs, 0.897 s; timing records `classifier-identity-build-timing.{log,tsv}` |
+| `just test-file LeanCategories/Catalogue/Registry/Semantic.lean` | `logs/semantic-day-repair.log` | exit 0, 5744 jobs, 5.200 s; timing records `semantic-build-timing.{log,tsv}` |
+| `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/classifier-identity-day-repair.log` | exit 0, 7432 jobs, 1.100 s, including the complete pentagon oracle; timing records `classifier-identity-build-timing.{log,tsv}` |
 
-The retained `Semantic` green log has `revision: 6005e6780ec9379bdfc19e55ba5faa94e110fe05`.
-The final acceptance replay at `b1f17bd4f77de45651b73181c1edc14ead8740f9` is also green, as a
-cached no-op replay with zero timed jobs; the immediately preceding full build of the identical
-acceptance source took 0.897 s and is recorded in the acceptance timing files.
+The current green logs at `d7a03fed` were full elaborations of the repaired sources, not cached
+replays. Their recorded HEAD is the parent `1b8a87ce` because both source files were intentionally
+uncommitted during the focused-feedback loop; the paths and contents were then committed unchanged
+as `d7a03fed`. The earlier `semantic-green.log`, `classifier-identity-green.log`, and associated
+historical timings at `6005e678`, `40f24ecc`, and `b1f17bd4` remain as pre-repair evidence only.
 The implementation commit `3df732c9` was followed by a merge of live `main`
 `157b190a2252d4c540debb67f2fced9ffc80f55a`. Its only conflict was the classifier-result guard:
 the merge retained T005's exact `Classifier 3` saturated-application check rather than the upstream
@@ -117,22 +140,27 @@ remaining warnings are inherited registry/semantics warnings, not new T005 linte
 
 ## Axiom evidence
 
-`logs/axioms-probe.lean` was elaborated with exactly
+`logs/axioms-probe.lean` was elaborated with the same project toolchain setup as `just test-file`
+(`PATH` first extended with `scripts/lean-toolchain-bin.sh`), followed by
 
 ```
 lake env lean -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true .scratch/t005-probes/Axioms.lean
 ```
 
-and exit status 0. Actual output: `axioms.txt`. There are **82 genuine reports**: **9 declarations
-using no axioms** and **73 with axiom lists drawn only from** `propext`, `Classical.choice`, and
-`Quot.sound` (including subsets). No report uses `sorryAx`, `Lean.ofReduceBool`,
-`Lean.trustCompiler`, or any new project axiom. The probe covers the structural duplicate helpers,
-new collision owners, finite-lattice hosts and formulas, all six classifiers, Day doubling and its
-laws, λ-bracket algebra operations/category/finite generation, and every new realization witness.
+and exit status 0 under Lean `4.37.0-rc1`. The step is necessary here: a bare shell `lean` is the
+unrelated `/opt/lean` 4.33.1 toolchain. Actual output: `axioms.txt`. There are **97 genuine
+reports**: **14 declarations using no axioms** and **83 with axiom lists drawn only from**
+`propext`, `Classical.choice`, and `Quot.sound` (including subsets). No report uses `sorryAx`,
+`Lean.ofReduceBool`, `Lean.trustCompiler`, or any new project axiom. The probe covers the structural
+duplicate helpers, new collision owners, finite-lattice hosts and formulas, all six classifiers,
+Day doubling and all its operations/bounds/lattice instances, every pentagon oracle declaration,
+λ-bracket algebra operations/category/finite generation, and every new realization witness.
 
 ## Review and delivery status
 
-The first independent review at `40f24ecc` returned **tasks_appended**, not approval. Its finding
-has been repaired at the acceptance boundary. The new candidate must receive a fresh non-author
-verdict; the first verdict does not establish alignment. No whole-suite or issue-close conclusion is
-recorded here.
+Both independent reviews returned **tasks_appended**, not approval. The first finding has been
+repaired at the acceptance boundary and was independently verified by the second reviewer. The
+second finding, the mathematically incorrect Day construction, is repaired at `d7a03fed` with the
+red-to-green pentagon oracle recorded above. The resulting candidate must still receive a fresh
+non-author aligned verdict; neither earlier verdict establishes alignment. No whole-suite or
+issue-close conclusion is recorded here, and no completion checkbox is inferred.

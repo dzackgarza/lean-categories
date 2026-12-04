@@ -34,16 +34,41 @@
 'CasCatalogue.ClassifierIdentity.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CasCatalogue.ClassifierIdentity.semidistributive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CasCatalogue.ClassifierIdentity.chainGraded' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CasCatalogue.ClassifierIdentity.DayDoubling' depends on axioms: [Quot.sound]
+'CasCatalogue.ClassifierIdentity.DayDoubling' does not depend on any axioms
+'CasCatalogue.ClassifierIdentity.DayDoubling.bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.DayDoubling.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.DayDoubling.below_sup_Icc' does not depend on any axioms
+'CasCatalogue.ClassifierIdentity.DayDoubling.below_of_le' does not depend on any axioms
+'CasCatalogue.ClassifierIdentity.DayDoubling.sup_mem_Icc_of_left' does not depend on any axioms
+'CasCatalogue.ClassifierIdentity.DayDoubling.sup_mem_Icc_of_right' does not depend on any axioms
 'CasCatalogue.ClassifierIdentity.DayDoubling.sup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CasCatalogue.ClassifierIdentity.DayDoubling.inf' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CasCatalogue.ClassifierIdentity.DayDoubling.instLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.DayDoubling.instSemilatticeSupIcc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentity.DayDoubling.instLatticeIccOfFintype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'CasCatalogue.ClassifierIdentity.DayDoubling.instFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CasCatalogue.ClassifierIdentity.DayDoubling.instBoundedOrder' depends on axioms: [propext,
+'CasCatalogue.ClassifierIdentity.DayDoubling.instBoundedOrderIcc' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'CasCatalogue.ClassifierIdentity.DayDoubling.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CasCatalogue.ClassifierIdentity.ConstructibleByIntervalDoubling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.chainThreeZeroZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.chainThreeZeroOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.chainThreeOneZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.chainThreeOneOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.chainThreeTwoOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_carrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_incomparable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_pentagon' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'CasCatalogue.ClassifierIdentity.congruenceUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
