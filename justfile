@@ -105,6 +105,9 @@ test-commit:
 test-prepare TARGET:
     #!/usr/bin/env bash
     set -euo pipefail
+    export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
+    lean_bin="$(scripts/lean-toolchain-bin.sh)"
+    export PATH="$lean_bin:$PATH"
     source_path="{{TARGET}}"
     case "$source_path" in
         /*|*..*) echo "test-prepare: expected a repository-relative Lean source path" >&2; exit 2 ;;
@@ -116,7 +119,14 @@ test-prepare TARGET:
     module="${module//\//.}"
     export LEAN_ADMISSION_BUDGET="${LEAN_PREPARATION_BUDGET:-300s}"
     export module
-    scripts/lean-admission.sh bash -c 'scripts/cache-get.sh && scripts/build-timing.sh "+$module:deps"'
+    scripts/lean-admission.sh bash -c '
+        set +e
+        lake build --no-build "+$module:deps"
+        status=$?
+        set -e
+        if [ "$status" -ne 0 ] && [ "$status" -ne 3 ]; then exit "$status"; fi
+        scripts/cache-get.sh && scripts/build-timing.sh "+$module:deps"
+    '
 
 [private]
 test-ci: test
