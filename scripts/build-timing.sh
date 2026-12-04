@@ -4,6 +4,13 @@ cd "$(dirname "$0")/.."
 
 DIR="${BUILD_TIMING_DIR:-build-timings}"
 LOG_DIR="${BUILD_LOG_DIR:-build-logs}"
+
+# Standalone timing invocations also cross the shared admission boundary. Calls already inside
+# an admitted workflow keep that group's existing lock and budget instead of acquiring it twice.
+if [ -z "${LEAN_ADMISSION_ACTIVE:-}" ]; then
+  export LEAN_ADMISSION_BUDGET="${LEAN_BATCH_BUDGET:-60s}"
+  exec "$(dirname "$0")/lean-admission.sh" "$0" "$@"
+fi
 COMMIT="$(git rev-parse --short=12 HEAD 2>/dev/null || echo unknown)"
 REVISION="$(git rev-parse HEAD 2>/dev/null || echo unknown)"
 START="$(date -u +%Y%m%dT%H%M%S.%NZ)"

@@ -1,0 +1,292 @@
+command: timeout --signal=TERM 10s lake build --no-build +LeanCategories.Catalogue.Syntax
+info: mathlib: materializing new dependency
+info: mathlib: fetching revision '7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd' from https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd'
+exit: 124 elapsed_ms: 10007 started_ms: 1796409878353 ended_ms: 1796409888360
+
+command: timeout --signal=TERM 60s lake build --no-build +LeanCategories.Catalogue.Syntax
+info: mathlib: checking out revision '7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd'
+info: BrauerGroup: materializing new dependency
+info: BrauerGroup: fetching revision '6b89412a0735a61822039bb118ec881293448b9b' from https://github.com/Whysoserioushah/BrauerGroup.git
+info: BrauerGroup: checking out revision '6b89412a0735a61822039bb118ec881293448b9b'
+info: plausible: materializing new dependency
+info: plausible: fetching revision '0d8633efc105d6b15b59a8103614ae0291ee8827' from https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '0d8633efc105d6b15b59a8103614ae0291ee8827'
+info: LeanSearchClient: materializing new dependency
+info: LeanSearchClient: fetching revision '146200e1ecbf7397e361475b5c0905adc5fe0670' from https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '146200e1ecbf7397e361475b5c0905adc5fe0670'
+info: importGraph: materializing new dependency
+info: importGraph: fetching revision '0ac5c0124a4703336bef7dcdf8efd8c575f68132' from https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '0ac5c0124a4703336bef7dcdf8efd8c575f68132'
+info: proofwidgets: materializing new dependency
+info: proofwidgets: fetching revision '197b8bdfd8bbfea6dff6ac04170a710b231c3aaa' from https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '197b8bdfd8bbfea6dff6ac04170a710b231c3aaa'
+info: aesop: materializing new dependency
+info: aesop: fetching revision '637fdbb8689a3387a82568b07355231f892144d7' from https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '637fdbb8689a3387a82568b07355231f892144d7'
+info: Qq: materializing new dependency
+info: Qq: fetching revision 'ad0c9f87cfe7b41b93446472004724a1646a22f4' from https://github.com/leanprover-community/quote4
+info: Qq: checking out revision 'ad0c9f87cfe7b41b93446472004724a1646a22f4'
+exit: 124 elapsed_ms: 60026 started_ms: 1796409922691 ended_ms: 1796409982717
+
+command: timeout --signal=TERM 60s lake build --no-build +LeanCategories.Catalogue.Syntax (remaining materialization)
+info: batteries: materializing new dependency
+info: batteries: fetching revision '6a50729ce4cb000220a8ef08a3c9be23ce530798' from https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '6a50729ce4cb000220a8ef08a3c9be23ce530798'
+info: checkdecls: materializing new dependency
+info: checkdecls: fetching revision '3d425859e73fcfbef85b9638c2a91708ef4a22d4' from https://github.com/PatrickMassot/checkdecls.git
+info: checkdecls: checking out revision '3d425859e73fcfbef85b9638c2a91708ef4a22d4'
+info: Cli: materializing new dependency
+info: Cli: fetching revision 'c830de39b67d5d447d854a4e390fff9bb0a9c897' from https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision 'c830de39b67d5d447d854a4e390fff9bb0a9c897'
+✖ [2/910] Building LeanCategories.Catalogue.Id
+error: target is out-of-date and needs to be rebuilt
+✖ [10/910] Building Batteries.CodeAction.Deprecated
+error: target is out-of-date and needs to be rebuilt
+✖ [16/910] Building Batteries.Util.LibraryNote
+error: target is out-of-date and needs to be rebuilt
+✖ [23/910] Building ImportGraph.Lean.Syntax
+error: target is out-of-date and needs to be rebuilt
+✖ [27/910] Building ImportGraph.Lean.MessageData
+error: target is out-of-date and needs to be rebuilt
+✖ [29/910] Building ImportGraph.Shake.Core
+error: target is out-of-date and needs to be rebuilt
+✖ [35/910] Building ImportGraph.Lean.EnvExtension
+error: target is out-of-date and needs to be rebuilt
+✖ [37/910] Building ImportGraph.Lean.List
+error: target is out-of-date and needs to be rebuilt
+✖ [39/910] Building ImportGraph.Lean.PHashSet
+error: target is out-of-date and needs to be rebuilt
+✖ [45/910] Building ImportGraph.Lean.Json
+error: target is out-of-date and needs to be rebuilt
+✖ [47/910] Building ImportGraph.Util.Modules
+error: target is out-of-date and needs to be rebuilt
+✖ [65/910] Building ImportGraph.Imports.ImportGraph
+error: target is out-of-date and needs to be rebuilt
+✖ [67/910] Building ImportGraph.Lean.Environment
+error: target is out-of-date and needs to be rebuilt
+✖ [71/910] Building ImportGraph.Graph.TransitiveClosure
+error: target is out-of-date and needs to be rebuilt
+✖ [73/910] Building ImportGraph.Widget.Collapsible
+error: target is out-of-date and needs to be rebuilt
+✖ [75/910] Building ImportGraph.Widget.Copy
+error: target is out-of-date and needs to be rebuilt
+✖ [77/910] Building ImportGraph.Widget.GoToModule
+error: target is out-of-date and needs to be rebuilt
+✖ [81/910] Building ImportGraph.Util.Diff.Basic
+error: target is out-of-date and needs to be rebuilt
+✖ [83/910] Building ImportGraph.Util.TableMessage
+error: target is out-of-date and needs to be rebuilt
+✖ [91/910] Building ImportGraph.Imports.FromSource
+error: target is out-of-date and needs to be rebuilt
+✖ [107/910] Building Mathlib.Tactic.Linter.DirectoryDependency
+error: target is out-of-date and needs to be rebuilt
+✖ [117/910] Building Batteries.Lean.Position
+error: target is out-of-date and needs to be rebuilt
+✖ [157/910] Building Batteries.Tactic.Unreachable
+error: target is out-of-date and needs to be rebuilt
+✖ [161/910] Building Batteries.Lean.TagAttribute
+error: target is out-of-date and needs to be rebuilt
+✖ [183/910] Building Batteries.Util.ExtendedBinder
+error: target is out-of-date and needs to be rebuilt
+✖ [201/910] Building Batteries.Lean.Meta.Inaccessible
+error: target is out-of-date and needs to be rebuilt
+✖ [225/910] Building Batteries.Tactic.Trans
+error: target is out-of-date and needs to be rebuilt
+✖ [227/910] Building Batteries.Lean.NameMapAttribute
+error: target is out-of-date and needs to be rebuilt
+✖ [275/910] Building Batteries.Tactic.Init
+error: target is out-of-date and needs to be rebuilt
+✖ [277/910] Building Batteries.Tactic.SeqFocus
+error: target is out-of-date and needs to be rebuilt
+✖ [324/910] Building Qq.ForLean.ReduceEval
+error: target is out-of-date and needs to be rebuilt
+✖ [326/910] Building Qq.ForLean.ToExpr
+error: target is out-of-date and needs to be rebuilt
+✖ [328/910] Building Qq.Typ
+error: target is out-of-date and needs to be rebuilt
+✖ [338/910] Building Qq.ForLean.Do
+error: target is out-of-date and needs to be rebuilt
+✖ [340/910] Building Qq.SortLocalDecls
+error: target is out-of-date and needs to be rebuilt
+✖ [374/910] Building Batteries.Lean.Expr
+error: target is out-of-date and needs to be rebuilt
+✖ [408/910] Building Batteries.Lean.Syntax
+error: target is out-of-date and needs to be rebuilt
+✖ [429/910] Building Aesop.Script.Tactic
+error: target is out-of-date and needs to be rebuilt
+✖ [431/910] Building Batteries.Control.Lemmas
+error: target is out-of-date and needs to be rebuilt
+✖ [437/910] Building Aesop.Script.GoalWithMVars
+error: target is out-of-date and needs to be rebuilt
+✖ [441/910] Building Aesop.Nanos
+error: target is out-of-date and needs to be rebuilt
+✖ [443/910] Building Batteries.Data.Array.Merge
+error: target is out-of-date and needs to be rebuilt
+✖ [447/910] Building Aesop.Index.DiscrTreeConfig
+error: target is out-of-date and needs to be rebuilt
+✖ [453/910] Building Batteries.Tactic.PermuteGoals
+error: target is out-of-date and needs to be rebuilt
+✖ [455/910] Building Batteries.Lean.MonadBacktrack
+error: target is out-of-date and needs to be rebuilt
+✖ [467/910] Building Aesop.Check
+error: target is out-of-date and needs to be rebuilt
+✖ [471/910] Building Aesop.Rule.Name
+error: target is out-of-date and needs to be rebuilt
+✖ [473/910] Building Aesop.Options.Public
+error: target is out-of-date and needs to be rebuilt
+✖ [479/910] Building Aesop.Script.OptimizeSyntax
+error: target is out-of-date and needs to be rebuilt
+✖ [491/910] Building Aesop.Forward.LevelIndex
+error: target is out-of-date and needs to be rebuilt
+✖ [493/910] Building Aesop.Forward.PremiseIndex
+error: target is out-of-date and needs to be rebuilt
+✖ [499/910] Building Aesop.Percent
+error: target is out-of-date and needs to be rebuilt
+✖ [509/910] Building Aesop.Forward.SlotIndex
+error: target is out-of-date and needs to be rebuilt
+✖ [513/910] Building Aesop.Util.UnionFind
+error: target is out-of-date and needs to be rebuilt
+✖ [535/910] Building Aesop.ElabM
+error: target is out-of-date and needs to be rebuilt
+✖ [543/910] Building Aesop.Util.Tactic
+error: target is out-of-date and needs to be rebuilt
+✖ [545/910] Building Aesop.Util.Unfold
+error: target is out-of-date and needs to be rebuilt
+✖ [553/910] Building Batteries.Lean.Meta.UnusedNames
+error: target is out-of-date and needs to be rebuilt
+✖ [571/910] Building Aesop.Util.OrderedHashSet
+error: target is out-of-date and needs to be rebuilt
+✖ [573/910] Building Batteries.Lean.Meta.Expr
+error: target is out-of-date and needs to be rebuilt
+✖ [575/910] Building Batteries.Lean.PersistentHashMap
+error: target is out-of-date and needs to be rebuilt
+✖ [583/910] Building Batteries.Lean.PersistentHashSet
+error: target is out-of-date and needs to be rebuilt
+✖ [589/910] Building Aesop.RuleSet.Name
+error: target is out-of-date and needs to be rebuilt
+✖ [609/910] Building Batteries.Lean.HashSet
+error: target is out-of-date and needs to be rebuilt
+✖ [627/910] Building Aesop.Search.Expansion.Simp
+error: target is out-of-date and needs to be rebuilt
+✖ [639/910] Building Aesop.Exception
+error: target is out-of-date and needs to be rebuilt
+✖ [655/910] Building Batteries.Control.ForInStep.Basic
+error: target is out-of-date and needs to be rebuilt
+✖ [697/910] Building Aesop.Frontend.Basic
+error: target is out-of-date and needs to be rebuilt
+✖ [776/910] Building Plausible.Random
+error: target is out-of-date and needs to be rebuilt
+✖ [782/910] Building Plausible.Shrinkable
+error: target is out-of-date and needs to be rebuilt
+✖ [790/910] Building Plausible.Attr
+error: target is out-of-date and needs to be rebuilt
+✖ [802/910] Building Batteries.Tactic.Case
+error: target is out-of-date and needs to be rebuilt
+✖ [806/910] Building Batteries.CodeAction.Attr
+error: target is out-of-date and needs to be rebuilt
+✖ [812/910] Building Batteries.Data.List.Basic
+error: target is out-of-date and needs to be rebuilt
+✖ [821/910] Building LeanSearchClient.Basic
+error: target is out-of-date and needs to be rebuilt
+✖ [886/910] Building ProofWidgets.Compat
+error: target is out-of-date and needs to be rebuilt
+✖ [896/910] Building ProofWidgets.Util
+error: target is out-of-date and needs to be rebuilt
+✖ [906/910] Building Batteries.Data.Except
+error: target is out-of-date and needs to be rebuilt
+✖ [912/2092] Building Batteries.Tactic.Exact
+error: target is out-of-date and needs to be rebuilt
+✖ [996/2092] Building Batteries.Util.Cache
+error: target is out-of-date and needs to be rebuilt
+✖ [1200/2092] Building Batteries.Data.Nat.Basic
+error: target is out-of-date and needs to be rebuilt
+✖ [1250/2092] Building Batteries.Tactic.Congr
+error: target is out-of-date and needs to be rebuilt
+✖ [1886/2092] Building Batteries.Classes.RatCast
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- LeanCategories.Catalogue.Id
+- Batteries.CodeAction.Deprecated
+- Batteries.Util.LibraryNote
+- ImportGraph.Lean.Syntax
+- ImportGraph.Lean.MessageData
+- ImportGraph.Shake.Core
+- ImportGraph.Lean.EnvExtension
+- ImportGraph.Lean.List
+- ImportGraph.Lean.PHashSet
+- ImportGraph.Lean.Json
+- ImportGraph.Util.Modules
+- ImportGraph.Imports.ImportGraph
+- ImportGraph.Lean.Environment
+- ImportGraph.Graph.TransitiveClosure
+- ImportGraph.Widget.Collapsible
+- ImportGraph.Widget.Copy
+- ImportGraph.Widget.GoToModule
+- ImportGraph.Util.Diff.Basic
+- ImportGraph.Util.TableMessage
+- ImportGraph.Imports.FromSource
+- Mathlib.Tactic.Linter.DirectoryDependency
+- Batteries.Lean.Position
+- Batteries.Tactic.Unreachable
+- Batteries.Lean.TagAttribute
+- Batteries.Util.ExtendedBinder
+- Batteries.Lean.Meta.Inaccessible
+- Batteries.Tactic.Trans
+- Batteries.Lean.NameMapAttribute
+- Batteries.Tactic.Init
+- Batteries.Tactic.SeqFocus
+- Qq.ForLean.ReduceEval
+- Qq.ForLean.ToExpr
+- Qq.Typ
+- Qq.ForLean.Do
+- Qq.SortLocalDecls
+- Batteries.Lean.Expr
+- Batteries.Lean.Syntax
+- Aesop.Script.Tactic
+- Batteries.Control.Lemmas
+- Aesop.Script.GoalWithMVars
+- Aesop.Nanos
+- Batteries.Data.Array.Merge
+- Aesop.Index.DiscrTreeConfig
+- Batteries.Tactic.PermuteGoals
+- Batteries.Lean.MonadBacktrack
+- Aesop.Check
+- Aesop.Rule.Name
+- Aesop.Options.Public
+- Aesop.Script.OptimizeSyntax
+- Aesop.Forward.LevelIndex
+- Aesop.Forward.PremiseIndex
+- Aesop.Percent
+- Aesop.Forward.SlotIndex
+- Aesop.Util.UnionFind
+- Aesop.ElabM
+- Aesop.Util.Tactic
+- Aesop.Util.Unfold
+- Batteries.Lean.Meta.UnusedNames
+- Aesop.Util.OrderedHashSet
+- Batteries.Lean.Meta.Expr
+- Batteries.Lean.PersistentHashMap
+- Batteries.Lean.PersistentHashSet
+- Aesop.RuleSet.Name
+- Batteries.Lean.HashSet
+- Aesop.Search.Expansion.Simp
+- Aesop.Exception
+- Batteries.Control.ForInStep.Basic
+- Aesop.Frontend.Basic
+- Plausible.Random
+- Plausible.Shrinkable
+- Plausible.Attr
+- Batteries.Tactic.Case
+- Batteries.CodeAction.Attr
+- Batteries.Data.List.Basic
+- LeanSearchClient.Basic
+- ProofWidgets.Compat
+- ProofWidgets.Util
+- Batteries.Data.Except
+- Batteries.Tactic.Exact
+- Batteries.Util.Cache
+- Batteries.Data.Nat.Basic
+- Batteries.Tactic.Congr
+- Batteries.Classes.RatCast
+exit: 3 elapsed_ms: 21051 started_ms: 1796410054478 ended_ms: 1796410075529

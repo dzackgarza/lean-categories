@@ -5,7 +5,7 @@
 # (lean-categories#148), not one per worktree.
 #
 # Why per worktree was wrong. Lake materializes a package in the workspace's own
-# `.lake/packages` (lean-categories#143), so `lake exe cache get` decompresses
+# `.lake/packages` (lean-categories#143), so `run_lake exe cache get` decompresses
 # Mathlib's cached build into the tree of whichever worktree runs it: 6.8 GB of
 # `.olean` files (130951 files, 8725 `.olean`) per worktree, and four chats on the
 # team VM hold four copies of the same bytes on one 248 GB disk with 16 GB free.
@@ -28,7 +28,7 @@
 # Most entries cost nothing to fill. Mathlib's cache tool already carries oleans
 # for Batteries, Aesop, Qq, Cli, ImportGraph, LeanSearchClient, Plausible and
 # ProofWidgets (Mathlib's `Cache/IO.lean:24-46`, `isPartOfMathlibCache`), and
-# `lake exe cache get <Module>` decompresses one package's share of it in about a
+# `run_lake exe cache get <Module>` decompresses one package's share of it in about a
 # second. Only the packages that cache does not cover -- BrauerGroup and
 # checkdecls here -- are compiled, once, and then shared like the rest.
 #
@@ -90,6 +90,17 @@ if [ -z "$STORE" ]; then
     || echo .lake)/lake-build-store"
 fi
 MIN_FREE_GB="${MATHLIB_BUILD_STORE_MIN_FREE_GB:-7}"
+
+# Every actual Lake producer crosses the shared admission boundary. Tasks inside an already
+# admitted group reuse that group's lock and deadline; a fresh preparation gets its own budget.
+run_lake() {
+  if [ -n "${LEAN_ADMISSION_ACTIVE:-}" ]; then
+    command lake "$@"
+  else
+    LEAN_ADMISSION_BUDGET="${LEAN_CACHE_BUDGET:-300s}" \
+      scripts/lean-admission.sh lake "$@"
+  fi
+}
 
 say() { echo "cache-get: $*"; }
 warn() { echo "cache-get: $*" >&2; }
@@ -207,7 +218,7 @@ certify() {
     warn "$p has no root module to check; it is not certified"
     return 1
   fi
-  if out="$(lake build --no-build "+$m" 2>&1)"; then
+  if out="$(run_lake build --no-build "+$m" 2>&1)"; then
     say "$p: $out"
     return 0
   fi
@@ -277,15 +288,15 @@ fill() {
       return 1
     fi
     say "$p: no entry for this revision; decompressing Mathlib's cache here"
-    lake exe cache get
+    run_lake exe cache get
   else
     say "$p: taking what Mathlib's cache carries for it"
-    lake exe cache get "$m" || true
+    run_lake exe cache get "$m" || true
   fi
   if [ "$(pkg_oleans "$p")" -eq 0 ]; then
     say "$p: Mathlib's cache does not cover it; building it once"
   fi
-  lake build "+$m"
+  run_lake build "+$m"
 }
 
 # Seed an entry from this worktree's certified tree: hardlinks beside the final
@@ -580,7 +591,7 @@ plain() {
     rev="$(pkg_rev "$p")" || continue
     e="$(entry "$p" "$rev")"
     if [ -f "$e/.complete" ] && linked "$p" "$e"; then unlink_tree "$p"; fi
-    if [ "$p" = mathlib ]; then lake exe cache get; else lake exe cache get "$m" || true; fi
+    if [ "$p" = mathlib ]; then run_lake exe cache get; else run_lake exe cache get "$m" || true; fi
   done
   exit 0
 }

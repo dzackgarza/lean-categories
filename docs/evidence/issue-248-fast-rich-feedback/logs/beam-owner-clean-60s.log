@@ -1,0 +1,10 @@
+lean-admission: entry_ms=1796413754879 budget_ms=60000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=lean-beam --root /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-fast-feedback serve 
+lean-admission: entry_ms=1796413754879 budget_ms=60000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=lean-beam --root /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-fast-feedback serve 
+lean-admission: acquired_ms=1796413754892 wait_ms=13 remaining_ms=59987
+lean-admission: acquired_ms=1796413754892 wait_ms=13 remaining_ms=59987
+beam: loading Lake workspace configuration...
+{"ok":true,"result":{"generation":"355381068551-118089399217418-2806815102963977767","session_dir":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-fast-feedback/.beam","state":"running","workspace":{"root":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-fast-feedback"}}}
+beam: serving Beam session; interrupt this process or run when finished:
+lean-beam --root '/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-fast-feedback' --session-dir '/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-fast-feedback/.beam' stop
+lean-admission: finished_ms=1796413811276 elapsed_ms=56397 status=0
+lean-admission: finished_ms=1796413811276 elapsed_ms=56397 status=0

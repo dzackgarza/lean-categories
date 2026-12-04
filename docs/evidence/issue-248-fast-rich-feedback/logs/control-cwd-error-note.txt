@@ -1,0 +1,1 @@
+Background shells start at the project root. The earlier attempted relative cd was a setup failure, not a contention witness. Use absolute worktree paths.

@@ -274,6 +274,13 @@ Before you select, map, or accept a corpus unit, read the reasoning traps in [co
 
 ### One Lean process at a time — a second one gets both killed
 
+`AGENTS.md` also owns admission, not merely the lock's path. `scripts/lean-admission.sh` reuses the
+machine-wide QC slot across interactive, focused, batch, gate and cache producers, includes lock
+wait in the total budget, and classifies tool/setup failures separately from proof failures. Nested
+producer steps reuse the same bounded logical group. Full entry/acquisition/completion metadata is
+in `build-timings/*.admission.log`. The focused default is 60 seconds; T001's complete dependent
+check has a separate 300-second budget. Never kill an active producer to obtain a green run.
+
 A single `lean` elaborating a non-trivial file holds one to two gigabytes here, and this
 host has under eight in total with a browser and three other repositories' workers on it.
 Two concurrent checks is already over the line: on 2026-09-11 `check-sigmaext.lean` at

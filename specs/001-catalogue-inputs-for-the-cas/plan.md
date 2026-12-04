@@ -49,7 +49,7 @@ not introduce new meanings of the formal declarations.
 **Target Platform**: Linux, research image `ghcr.io/dzackgarza/sage:develop` (constitution E5)
 **Project Type**: Lean library (formal mathematics and its registry)
 **Performance Goals**: tier-1 loop of each task under 300 s (constitution E1, E4)
-**Constraints**: one Lean process under `flock .tmp/lean.lock` (E10); no `sorry`, no axiom (M3)
+**Constraints**: one admitted Lean producer through the repository-common admission lock (E10); no `sorry`, no axiom (M3). T088 precedes later large formalization batches, preserves the separate T001 300-second dependent check, and keeps focused feedback's full entry-to-completion timeout and lock-wait evidence under a 60-second ordinary budget. The pinned bundled Beam/CLI and independent Lake batch verification use distinct roles, never competing defaults; no new semantic service or bespoke protocol is introduced.
 **Scale/Scope**: 44 issues and 7 COMPLAINTS.md entries; 100 registered categories; 675 registry rows at `443fba9`
 
 ## Constitution Check

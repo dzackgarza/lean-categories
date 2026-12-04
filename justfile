@@ -9,7 +9,7 @@ default:
 
 [private]
 update:
-    @MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+    @LEAN_ADMISSION_BUDGET="${LEAN_UPDATE_BUDGET:-300s}" scripts/lean-admission.sh env MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
 
 
 [private]
@@ -31,7 +31,8 @@ loop +MODULES:
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
     export BUILD_TIMING_INPUT="{{MODULES}}"
-    flock .tmp/lean.lock scripts/build-timing.sh --log bash -c '
+    export LEAN_ADMISSION_BUDGET="${LEAN_LOOP_BUDGET:-300s}"
+    scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         for source_path in "$@"; do
             case "$source_path" in
@@ -51,8 +52,7 @@ loop +MODULES:
         done
     ' _ {{MODULES}}
 
-[doc("Elaborate one Lean source path and only its import closure.")]
-[private]
+[doc("Elaborate one small Lean file, rejecting missing, empty or multiple selectors.")]
 test-file FILE:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -62,6 +62,8 @@ test-file FILE:
         *.lean) ;;
         *) echo "test-file: expected one .lean source path" >&2; exit 2 ;;
     esac
+    [ -f "$source_path" ] || { echo "test-file: no such Lean file: $source_path" >&2; exit 2; }
+    [ -s "$source_path" ] || { echo "test-file: an empty source file selects no elaboration case" >&2; exit 2; }
     module="${source_path%.lean}"
     module="${module//\//.}"
     export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
@@ -70,8 +72,8 @@ test-file FILE:
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
     echo "test-file: $module (LEAN_TEST_TIMEOUT=${LEAN_TEST_TIMEOUT:-60s})"
-    flock .tmp/lean.lock timeout --signal=TERM "${LEAN_TEST_TIMEOUT:-60s}" \
-        scripts/build-timing.sh "+$module"
+    export LEAN_ADMISSION_BUDGET="${LEAN_TEST_TIMEOUT:-60s}"
+    scripts/lean-admission.sh scripts/build-timing.sh "+$module"
 
 [doc("Run the complete repository quality gate")]
 [private]
@@ -83,7 +85,8 @@ test:
     export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
-    scripts/build-timing.sh --log bash -c '
+    export LEAN_ADMISSION_BUDGET="${LEAN_GATE_BUDGET:-1h}"
+    scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         just cache
         scripts/build-timing.sh
@@ -96,6 +99,34 @@ test:
 
 [private]
 test-commit:
+    @just -f {{ai_review_ci}}/justfiles/lean.just -d . test-commit
+
+[private]
+test-prepare TARGET:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
+    lean_bin="$(scripts/lean-toolchain-bin.sh)"
+    export PATH="$lean_bin:$PATH"
+    source_path="{{TARGET}}"
+    case "$source_path" in
+        /*|*..*) echo "test-prepare: expected a repository-relative Lean source path" >&2; exit 2 ;;
+        *.lean) ;;
+        *) echo "test-prepare: expected one .lean source path" >&2; exit 2 ;;
+    esac
+    [ -f "$source_path" ] || { echo "test-prepare: no such Lean file: $source_path" >&2; exit 2; }
+    module="${source_path%.lean}"
+    module="${module//\//.}"
+    export LEAN_ADMISSION_BUDGET="${LEAN_PREPARATION_BUDGET:-300s}"
+    export module
+    scripts/lean-admission.sh bash -c '
+        set +e
+        lake build --no-build "+$module:deps"
+        status=$?
+        set -e
+        if [ "$status" -ne 0 ] && [ "$status" -ne 3 ]; then exit "$status"; fi
+        scripts/cache-get.sh && scripts/build-timing.sh "+$module:deps"
+    '
 
 [private]
 test-ci: test
@@ -137,7 +168,7 @@ _lean-unused-variables:
 
 [private]
 test-push:
-    @just -f {{ai_review_ci}}/justfiles/lean.just -d . lean-no-sorry
+    @just -f {{ai_review_ci}}/justfiles/lean.just -d . test-push
 
 [private]
 site-build:

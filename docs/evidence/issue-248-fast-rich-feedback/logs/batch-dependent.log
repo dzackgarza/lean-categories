@@ -1,0 +1,15 @@
+test-file: LeanCategories.Catalogue.Realization (LEAN_TEST_TIMEOUT=60s)
+lean-admission: entry_ms=1796413816451 budget_ms=60000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=scripts/build-timing.sh +LeanCategories.Catalogue.Realization 
+lean-admission: acquired_ms=1796413816465 wait_ms=14 remaining_ms=59986
+run: 0592e582a5da-20261204T195016.476182601Z
+revision: 0592e582a5da3370e3c2213b439fae7551c178b6
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.Catalogue.Realization
+build-timing: durable log -> build-logs/0592e582a5da-20261204T195016.476182601Z.log
+build-timing: timing log -> build-timings/0592e582a5da-20261204T195016.476182601Z.log
+Build completed successfully (3064 jobs).
+build-timing: 0 timed module jobs -> build-timings/0592e582a5da-20261204T195016.476182601Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=1796413817652 elapsed_ms=1201 status=0
