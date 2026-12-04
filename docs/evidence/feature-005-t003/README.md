@@ -23,11 +23,14 @@ over a semigroup (`intervalDiagram`, `assocFillerIso`) and the stage object of a
 `assocStage_mul_apply`/`assocStage_mul` state the compatibility with the multiplication named
 explicitly as `@Mul.mul (S : Type u) (@Semigroup.toMul (S : Type u) S.str)`, transported by
 term-mode definitional equality from `opTwoOfMagma_mul_apply`; `assocStageIso` and
-`assocToSemigrp_essSurj` assemble it. `Faithful` is in progress: its component
-`restrict_injective` (restriction along the boundary inclusion detects morphisms of interval
-diagrams) is proved, and the base-component ext `assocBase_ext` fails on a universe
-mismatch — recorded verbatim in `logs/red-faithful-assocBase_ext.log`. `Full` and
-`assocEquivSemigrp` are not written. Nothing here is claimed as T003's acceptance.
+`assocToSemigrp_essSurj` assemble it. **`Faithful` is now proved** too: `opTwoHom_ext` (extracted from the `MagmaCat` template) gives
+`assocBase_ext`, and with `restrict_injective` it cancels `f.w`/`g.w` to identify the filler
+component, so `assocToSemigrp_faithful` holds. Only `Full` and `assocEquivSemigrp` remain; the
+first failing goal of `Full` is recorded verbatim in `logs/red-full-intervalLift.log`: the lift of
+a morphism of restricted interval diagrams needs the hom-subsingleton of the interval *at the
+classifier's category instance*, which `Subsingleton (false ⟶ false)` does not provide because
+`Preorder.subsingleton_hom` is keyed on `[Preorder α]` while the elaborated type is `↥intervalCell`.
+Nothing here is claimed as T003's acceptance.
 
 ## Request and starting revision
 
@@ -125,7 +128,7 @@ Mathlib and the corpus were read at the pinned revision in this worktree's own
 | Hook **instantiated by associativity** (arity 3) | **landed** | `OperadicMatching.lean`: `assocLeft`/`assocRight` with `assocLeft_apply`/`assocRight_apply`, `assocLeft_natural`/`assocRight_natural`, `assocComponent`/`baseComponent` with their identity and composition laws, `associativityBuildFunctor`, `associativityDatum`, `associahedralAssociator` |
 | Hook **instantiated by the pentagon** (arity 4) | **landed** | `leftFour`/`rightFour` (the two outer four-fold paths) with `leftFour_apply`/`rightFour_apply`, `leftFour_natural`/`rightFour_natural`, `quadComponent` with its laws, `pentagonBuildFunctor`, `pentagonDatum` (base = the associativity stage's total), `associahedralPentagon` |
 | `Op_2(𝐒𝐞𝐭) ≌ MagmaCat` | **landed** | `OperationClassifierTests.lean`: `opTwoToMagma` (`opTwoMagma`, `opTwoHom`), `opTwoToMagma_faithful`, `opTwoToMagma_full` (`magmaArrowHom`, `magmaOpTwoHom`), `opTwoToMagma_essSurj` (`opTwoOfMagma`, `opTwoOfMagmaIso`), and `opTwoEquivMagmaCat` |
-| associativity extension classifier `≌ Semigrp` | **partly landed**: functor, both directions of the coherence, and `EssSurj` proved; `Faithful` half-proved; `Full` and `assocEquivSemigrp` not | `assocStage_sides` (the filler identifies the two sides), `assocSemigroup`, `assocLeft_eq_assocRight_of_mul_assoc`, `assocBase`/`assocBaseApply` with their laws, `assocToSemigrp`, `opTwoOfMagma_mulMap`/`_apply`/`_assoc` (the transported associativity), `intervalDiagram`, `restrictIntervalDiagram(_eq)`, `assocFillerIso` (**the arity-3 filler over an associative multiplication**), `opTwoOfSemigroup(_mul_assoc, _sides, _apply)`, `assocStageOfSemigroup`. `assocStage_mul_apply`/`assocStage_mul` (the instance-named multiplication transport), `assocStageIso`, `assocToSemigrp_essSurj`, `restrict_injective`. Missing: `assocBase_ext` (universe mismatch, logged), `assocToSemigrp_faithful`, `assocToSemigrp_full`, `assocEquivSemigrp` |
+| associativity extension classifier `≌ Semigrp` | **partly landed**: functor, both directions of the coherence, `EssSurj` and `Faithful` proved; `Full` and `assocEquivSemigrp` not | `assocStage_sides` (the filler identifies the two sides), `assocSemigroup`, `assocLeft_eq_assocRight_of_mul_assoc`, `assocBase`/`assocBaseApply` with their laws, `assocToSemigrp`, `opTwoOfMagma_mulMap`/`_apply`/`_assoc` (the transported associativity), `intervalDiagram`, `restrictIntervalDiagram(_eq)`, `assocFillerIso` (**the arity-3 filler over an associative multiplication**), `opTwoOfSemigroup(_mul_assoc, _sides, _apply)`, `assocStageOfSemigroup`. `assocStage_mul_apply`/`assocStage_mul` (the instance-named multiplication transport), `assocStageIso`, `assocToSemigrp_essSurj`, `restrict_injective`. `opTwoHom_ext`, `assocBase_ext`, `assocToSemigrp_faithful`. Missing: `intervalLift` (its naturality needs the interval's hom-subsingleton at the classifier's category instance), `assocToSemigrp_full`, `assocEquivSemigrp` |
 
 Three modules and no test module; `LeanCategories/All.lean` is deliberately **not** edited, because
 Contract F step 6 adds a task's modules and its test module together and T003 is incomplete. The
@@ -216,11 +219,14 @@ is banked here: `run/inputs.json`, `run/log.jsonl` (each stage transition) and `
 
 ## Remaining obligations
 
-1. `assocBase_ext`: state the morphism-extensionality at `C := Type (u+1)` (the classifier total
-   lives in `Cat.{u, u+1}`, so `y.fst ⟶ z.fst` is not a `Type u`-hom for `ConcreteCategory.hom_ext
-   (C := Type u)`), or spell the carriers with `opTwoCarrier` as `opTwoCarrier_ext` does. Then
-   `assocToSemigrp_faithful` follows from `restrict_injective`, and `Full` and
-   `assocEquivSemigrp` remain.
+1. `Full`: `intervalLift` (a morphism of restricted interval diagrams is a morphism of the
+   diagrams) needs two things the recorded log names — `Subsingleton ((false : Bool) ⟶ false)` and
+   `Subsingleton ((false : Bool) ⟶ true)` supplied at `Bool` rather than at `↥intervalCell`
+   (`haveI := Preorder.subsingleton_hom (α := Bool) _ _`, or `Subsingleton.elim` with that
+   instance), and the identification `(restrict S).map left = S.map f` through
+   `associativityDatum.inclusion.toFunctor.obj zero = false`. With `intervalLift` in place,
+   `Full` builds its lift as `⟨magmaOpTwoHom Φ, intervalLift (y.iso.inv ≫ build ≫ z.iso.hom)⟩`,
+   whose `w` holds by `restrict_intervalLift`, and `assocEquivSemigrp` follows.
 2. Then add the four modules to `LeanCategories/All.lean` (Contract F step 6) and rerun the
    acceptance through the focused recipe.
 3. Resume the Spec Kit run at `delivery-loop/0/execute`, converge, obtain a fresh non-author

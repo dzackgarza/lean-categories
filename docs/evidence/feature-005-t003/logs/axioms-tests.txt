@@ -1,31 +1,16 @@
 'LeanCategories.OperationClassifierTests.opTwoEquivMagmaCat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.opTwoHom_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.opTwoToMagma_faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'LeanCategories.OperationClassifierTests.assocStage_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LeanCategories.OperationClassifierTests.assocSemigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LeanCategories.OperationClassifierTests.assocToSemigrp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LeanCategories.OperationClassifierTests.intervalDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LeanCategories.OperationClassifierTests.restrictIntervalDiagram_eq' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'LeanCategories.OperationClassifierTests.assocFillerIso' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LeanCategories.OperationClassifierTests.opTwoOfMagma_mul_apply' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'LeanCategories.OperationClassifierTests.opTwoOfMagma_mul_assoc' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'LeanCategories.OperationClassifierTests.opTwoOfSemigroup_apply' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'LeanCategories.OperationClassifierTests.opTwoOfSemigroup_mul_assoc' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'LeanCategories.OperationClassifierTests.opTwoOfSemigroup_sides' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'LeanCategories.OperationClassifierTests.assocStageOfSemigroup' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'LeanCategories.OperationClassifierTests.assocStage_mul_apply' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'LeanCategories.OperationClassifierTests.assocStage_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -34,4 +19,8 @@
  Classical.choice,
  Quot.sound]
 'LeanCategories.OperationClassifierTests.restrict_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.assocBase_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.assocToSemigrp_faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 exit=0

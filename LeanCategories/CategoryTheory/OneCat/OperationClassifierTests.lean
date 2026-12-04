@@ -104,6 +104,35 @@ theorem opTwoCarrier_ext {x y : operationObj 2 Sets.{u}} {f g : opTwoCarrier x �
   exact h a
 
 set_option backward.isDefEq.respectTransparency false in
+/-- **A morphism of `Op_2(Sets)` is determined by its base component**: the 2-cell of the pullback
+and the faithfulness of endpoint evaluation pin the arrow component down. -/
+theorem opTwoHom_ext {x y : operationObj 2 Sets.{u}} {f g : x ⟶ y}
+    (h : ∀ a, baseApply f a = baseApply g a) : f = g := by
+  have hfst : f.fst = g.fst := by
+    refine opTwoCarrier_ext ?_
+    intro a
+    simpa [setsApply, baseApply, opTwoBaseHom] using h a
+  have hcomp : (endpointEval Sets.{u}).toFunctor.map f.snd =
+      (endpointEval Sets.{u}).toFunctor.map g.snd := by
+    have h1 : (arityFunctor ↥Sets.{u} 2).toCatHom.toFunctor.map f.fst ≫ y.iso.hom =
+        x.iso.hom ≫ (endpointEval Sets.{u}).toFunctor.map f.snd := f.w
+    have h2 : (arityFunctor ↥Sets.{u} 2).toCatHom.toFunctor.map g.fst ≫ y.iso.hom =
+        x.iso.hom ≫ (endpointEval Sets.{u}).toFunctor.map g.snd := g.w
+    have h3 : (arityFunctor ↥Sets.{u} 2).toCatHom.toFunctor.map f.fst =
+        (arityFunctor ↥Sets.{u} 2).toCatHom.toFunctor.map g.fst := congrArg _ hfst
+    rw [h3] at h1
+    have h4 : x.iso.hom ≫ (endpointEval Sets.{u}).toFunctor.map f.snd =
+        x.iso.hom ≫ (endpointEval Sets.{u}).toFunctor.map g.snd := h1.symm.trans h2
+    have h5 := congrArg (fun t => x.iso.inv ≫ t) h4
+    simpa only [Category.assoc, Iso.inv_hom_id_assoc, Category.id_comp] using h5
+  have hleft : CategoryTheory.Arrow.Hom.left f.snd = CategoryTheory.Arrow.Hom.left g.snd :=
+    congrArg (fun t => (CategoryTheory.Prod.fst (C := ↥Sets.{u}) (D := ↥Sets.{u})).map t) hcomp
+  have hright : CategoryTheory.Arrow.Hom.right f.snd = CategoryTheory.Arrow.Hom.right g.snd :=
+    congrArg (fun t => (CategoryTheory.Prod.snd (C := ↥Sets.{u}) (D := ↥Sets.{u})).map t) hcomp
+  have hsnd : f.snd = g.snd := CategoryTheory.Arrow.hom_ext f.snd g.snd hleft hright
+  exact CategoryTheory.Limits.CategoricalPullback.hom_ext hfst hsnd
+
+set_option backward.isDefEq.respectTransparency false in
 /-- **The functor from `Op_2(𝐒𝐞𝐭)` to magmas is faithful**: a morphism of `Op_2(Sets)` is
 determined by the function its base component induces. -/
 theorem opTwoToMagma_faithful : opTwoToMagma.{u}.Faithful where
@@ -114,30 +143,7 @@ theorem opTwoToMagma_faithful : opTwoToMagma.{u}.Faithful where
       have hm' := congrArg
         (fun t : OpTwoCarrier x →ₙ* OpTwoCarrier y => (⇑t : OpTwoCarrier x → OpTwoCarrier y)) hm
       simpa [opTwoHom, MagmaCat.hom_ofHom, MulHom.coe_mk, baseMap] using congrFun hm' a
-    have hfst : f.fst = g.fst := by
-      refine opTwoCarrier_ext ?_
-      intro a
-      simpa [setsApply, baseApply, opTwoBaseHom] using hbase a
-    have hcomp : (endpointEval Sets.{u}).toFunctor.map f.snd =
-        (endpointEval Sets.{u}).toFunctor.map g.snd := by
-      have h1 : (arityFunctor ↥Sets.{u} 2).toCatHom.toFunctor.map f.fst ≫ y.iso.hom =
-          x.iso.hom ≫ (endpointEval Sets.{u}).toFunctor.map f.snd := f.w
-      have h2 : (arityFunctor ↥Sets.{u} 2).toCatHom.toFunctor.map g.fst ≫ y.iso.hom =
-          x.iso.hom ≫ (endpointEval Sets.{u}).toFunctor.map g.snd := g.w
-      have h3 : (arityFunctor ↥Sets.{u} 2).toCatHom.toFunctor.map f.fst =
-          (arityFunctor ↥Sets.{u} 2).toCatHom.toFunctor.map g.fst := congrArg _ hfst
-      rw [h3] at h1
-      have h4 : x.iso.hom ≫ (endpointEval Sets.{u}).toFunctor.map f.snd =
-          x.iso.hom ≫ (endpointEval Sets.{u}).toFunctor.map g.snd := h1.symm.trans h2
-      have h5 := congrArg (fun t => x.iso.inv ≫ t) h4
-      simpa only [Category.assoc, Iso.inv_hom_id_assoc, Category.id_comp] using h5
-    have hleft : CategoryTheory.Arrow.Hom.left f.snd = CategoryTheory.Arrow.Hom.left g.snd :=
-      congrArg (fun t => (CategoryTheory.Prod.fst (C := ↥Sets.{u}) (D := ↥Sets.{u})).map t) hcomp
-    have hright : CategoryTheory.Arrow.Hom.right f.snd = CategoryTheory.Arrow.Hom.right g.snd :=
-      congrArg (fun t => (CategoryTheory.Prod.snd (C := ↥Sets.{u}) (D := ↥Sets.{u})).map t) hcomp
-    have hsnd : f.snd = g.snd := CategoryTheory.Arrow.hom_ext f.snd g.snd hleft hright
-    exact CategoryTheory.Limits.CategoricalPullback.hom_ext hfst hsnd
-
+    exact opTwoHom_ext hbase
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The base map of a magma morphism, as a morphism of `Sets`. -/
@@ -604,5 +610,44 @@ theorem restrict_injective {S T : diagramObj intervalCell Sets.{u}} {φ ψ : S �
       have ho := congrArg (fun t => NatTrans.app t WalkingParallelPair.one) h
       change φ.app true = ψ.app true
       exact ho
+
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Two morphisms of the associativity stage agree on the base when they agree at every element:
+the `Op_2(Sets)`-level extensionality, applied to the base components. -/
+theorem assocBase_ext {y z : ↥(associahedralAssociator.matchingObj)} {f g : y ⟶ z}
+    (h : ∀ a, assocBaseApply f a = assocBaseApply g a) : f.fst = g.fst :=
+  opTwoHom_ext h
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **The functor from the associativity stage to semigroups is faithful.** -/
+theorem assocToSemigrp_faithful : assocToSemigrp.{u}.Faithful where
+  map_injective {y z} f g h := by
+    have hbase : ∀ a, assocBaseApply f a = assocBaseApply g a := by
+      intro a
+      have hm : (assocToSemigrp.map f).hom = (assocToSemigrp.map g).hom :=
+        congrArg Semigrp.Hom.hom h
+      have hm' := congrArg
+        (fun t : opTwoCarrier (assocBase.obj y) →ₙ* opTwoCarrier (assocBase.obj z) =>
+          (⇑t : opTwoCarrier (assocBase.obj y) → opTwoCarrier (assocBase.obj z))) hm
+      simpa [assocToSemigrp, assocBaseApply] using congrFun hm' a
+    have hfst : f.fst = g.fst := assocBase_ext hbase
+    have hsnd : f.snd = g.snd := by
+      have hcomp : (associativityDatum.restrict).toFunctor.map f.snd =
+          (associativityDatum.restrict).toFunctor.map g.snd := by
+        have h1 : (associativityDatum.build).toFunctor.map f.fst ≫ z.iso.hom =
+            y.iso.hom ≫ (associativityDatum.restrict).toFunctor.map f.snd := f.w
+        have h2 : (associativityDatum.build).toFunctor.map g.fst ≫ z.iso.hom =
+            y.iso.hom ≫ (associativityDatum.restrict).toFunctor.map g.snd := g.w
+        have h3 : (associativityDatum.build).toFunctor.map f.fst =
+            (associativityDatum.build).toFunctor.map g.fst := congrArg _ hfst
+        rw [h3] at h1
+        have h4 : y.iso.hom ≫ (associativityDatum.restrict).toFunctor.map f.snd =
+            y.iso.hom ≫ (associativityDatum.restrict).toFunctor.map g.snd := h1.symm.trans h2
+        have h5 := congrArg (fun t => y.iso.inv ≫ t) h4
+        simpa only [Category.assoc, Iso.inv_hom_id_assoc, Category.id_comp] using h5
+      exact restrict_injective hcomp
+    exact CategoricalPullback.hom_ext hfst hsnd
+
 
 end LeanCategories.OperationClassifierTests
