@@ -10,3 +10,5 @@ __pycache__/
 /.u045-*.lean
 *.lean.tmp
 _site/
+
+.beam/

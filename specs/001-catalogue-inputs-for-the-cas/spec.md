@@ -807,6 +807,7 @@ functor that sends an object to its underlying object (`Reg/Entry.lean`, `Functo
 | --- | --- | --- |
 | SC-001 | Every issue #182 to #225 closes on its own acceptance | 44 of 44 issues closed |
 | SC-002 | Each kernel task T118 to T125, T128 to T138, T146, T225 to T234 and T328 to T341 has its input on `main` | 44 of 44 inputs present |
+| SC-011 | Issue #248 feedback loop is executable and evidenced on real formal modules | `doctor/beam/check/profile/imports/lint/test-commit/test-push` run with recorded outputs; full `just test` remains independent |
 | SC-003 | No new `sorry`, axiom or `native_decide` | axiom audit and `lean-no-sorry` report 0 new sites |
 | SC-004 | One owner per operation symbol | 0 symbols with two unrestricted rows on one structural route |
 | SC-005 | Every pair of parallel structural routes has a cell | 0 uncompared pairs among the routes that this feature adds |

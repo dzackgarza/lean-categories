@@ -94,8 +94,66 @@ test:
         just _lean-axiom-audit
     '
 
-[private]
-test-commit:
+[doc("Check pinned toolchain, shared store, Beam readiness and resources.")]
+doctor:
+    @scripts/beam-doctor.sh
+
+[doc("Run a pinned Lean Beam command against this workspace (or BEAM_WORKSPACE_ROOT).")]
+beam *ARGS:
+    @scripts/beam-loop.sh {{ARGS}}
+
+[doc("Versioned Beam diagnostics for one repository-relative Lean source path.")]
+check FILE:
+    @scripts/beam_probe.py verify {{FILE}}
+
+[doc("Profile elaboration for one Lean source path with Lean profiler options.")]
+profile FILE:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    source_path="{{FILE}}"
+    case "$source_path" in /*|*..*) echo "profile: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "profile: expected one .lean source path" >&2; exit 2 ;; esac
+    module="${source_path%.lean}"; module="${module//\//.}"
+    source scripts/beam-env.sh
+    mkdir -p build-logs
+    export BUILD_TIMING_INPUT="profile $source_path"
+    flock .tmp/lean.lock scripts/build-timing.sh --log bash -c '
+      set -euo pipefail
+      lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=50 -Dpp.profiler=true "$1"
+    ' _ "$source_path"
+
+[doc("Explain semantic imports for a module (lake shake --explain; no --fix).")]
+imports MODULE *ARGS:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    source scripts/beam-env.sh
+    export BUILD_TIMING_INPUT="lake shake --explain {{MODULE}} {{ARGS}}"
+    flock .tmp/lean.lock scripts/build-timing.sh --log lake shake --explain {{ARGS}} {{MODULE}}
+
+[doc("Run structured Lean linter diagnostics for one source path.")]
+lint FILE *ARGS:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    source_path="{{FILE}}"
+    case "$source_path" in /*|*..*) echo "lint: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "lint: expected one .lean source path" >&2; exit 2 ;; esac
+    source scripts/beam-env.sh
+    export BUILD_TIMING_INPUT="lint $source_path {{ARGS}}"
+    flock .tmp/lean.lock scripts/build-timing.sh --log lake env lean -Dlinter.all=true {{ARGS}} "$source_path"
+
+[doc("Focused incremental batch verification for changed/selected modules.")]
+test-commit +MODULES:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    source scripts/beam-env.sh
+    export BUILD_TIMING_INPUT="test-commit {{MODULES}}"
+    flock .tmp/lean.lock scripts/build-timing.sh --log bash -c '
+      set -euo pipefail
+      for source_path in "$@"; do
+        case "$source_path" in /*|*..*) echo "test-commit: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "test-commit: expected one or more .lean source paths" >&2; exit 2 ;; esac
+        module="${source_path%.lean}"; module="${module//\//.}"
+        echo "test-commit: $module"
+        lake build --no-ansi "+$module"
+      done
+    ' _ {{MODULES}}
 
 [private]
 test-ci: test
@@ -135,9 +193,24 @@ _lean-unused-variables:
         exit 1
     fi
 
-[private]
-test-push:
-    @just -f {{ai_review_ci}}/justfiles/lean.just -d . lean-no-sorry
+[doc("Affected importers, independent formal checks and relevant catalogue integration.")]
+test-push +MODULES:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    source scripts/beam-env.sh
+    export BUILD_TIMING_INPUT="test-push {{MODULES}}"
+    flock .tmp/lean.lock scripts/build-timing.sh --log bash -c '
+      set -euo pipefail
+      for source_path in "$@"; do
+        case "$source_path" in /*|*..*) echo "test-push: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "test-push: expected one or more .lean source paths" >&2; exit 2 ;; esac
+        module="${source_path%.lean}"; module="${module//\//.}"
+        echo "test-push: build $module"
+        lake build --no-ansi "+$module"
+        echo "test-push: check $module"
+        lake env lean -c /tmp "$source_path"
+      done
+      just -f {{ai_review_ci}}/justfiles/lean.just -d . lean-no-sorry
+    ' _ {{MODULES}}
 
 [private]
 site-build:

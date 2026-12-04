@@ -646,6 +646,12 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
   `itree/248`, and open/update a PR whose body contains `Closes #248`. Acceptance: pushed branch,
   open PR with closing text, and recorded command outputs for the demonstrated workflow.
 
+Evidence requirements for T093/T094 (analysis U2): `docs/beam-feedback.md` must include command,
+revision, host/toolchain, cache state, and exit status for doctor/beam inspection, successful and
+failing speculation, version invalidation/refresh, checkpoint/save result, focused batch check, and
+the unchanged consumer/negative control. T094 verification is complete only when those outputs and
+the PR URL are recorded; push/PR are delivery steps, not substitutes for verification.
+
 ## Dependencies & Execution Order
 
 - Phase 1 comes first: it gives the tier-1 loop that every later task uses.

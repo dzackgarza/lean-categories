@@ -105,8 +105,11 @@ workspace-root argument and does not add a downstream import to this package.
 | M8 | Search record per issue | first task of each issue |
 | M9 | Consumer workstream works here from the issue and sources | tasks name no kernel file as an input |
 | M10 | Independent review of each change | task acceptance includes review by an author who did not write the change |
-| M11 | Repository-wide definition-first Spec Kit order (002 tasks.md); actual prerequisites first | pass |
+| M11 | Repository-wide definition-first Spec Kit order (002 tasks.md); actual prerequisites first | pass; the #248 feedback extension is a prerequisite of dependent work, not a change to definition-first mathematical order |
 | E1-E9 | Tier-1 loop, durable logs, timing records | Phase 1 tasks T001-T003 |
+| E10 | Single Lean process, shared lock, bounded resources | pass; every Beam/Lake/build recipe uses the existing lock and store, with no second compiler server or fan-out |
+| M12 | Durable handoff of decisions and evidence | pass; spec/tasks/plan/docs and durable build logs own the record |
+| M13 | Non-authoritative computational tools | pass; Beam diagnostics, checkpoints and probes are development feedback only, never mathematical or acceptance authority |
 
 Gate result: pass. No violation is justified in Complexity Tracking.
 
