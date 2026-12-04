@@ -159,7 +159,7 @@ theorem prodPair_eta {X Y : Type u} (p : (Limits.prod X Y : Type u)) :
     prodPair ((Limits.prod.fst (X := X) (Y := Y)) p)
       ((Limits.prod.snd (X := X) (Y := Y)) p) = p := by
   refine (Types.binaryProductIso X Y).toEquiv.injective ?_
-  simp [prodPair]
+  simp only [Iso.toEquiv_apply, prodPair, Iso.inv_hom_id_apply]
   exact Prod.ext (by simp) (by simp)
 
 /-- The universal map of the type-level product, elementwise. -/
@@ -176,8 +176,10 @@ theorem prod_map_apply {X Y Z W : Type u} (f : X ⟶ Y) (g : Z ⟶ W) (x : X) (z
       prodPair (f x) (g z) := by
   rw [← prodPair_eta ((Limits.prod.map f g : Limits.prod X Z ⟶ Limits.prod Y W) (prodPair x z))]
   congr 1
-  · rw [← ConcreteCategory.comp_apply, Limits.prod.map_fst, ConcreteCategory.comp_apply, prodPair_fst]
-  · rw [← ConcreteCategory.comp_apply, Limits.prod.map_snd, ConcreteCategory.comp_apply, prodPair_snd]
+  · rw [← ConcreteCategory.comp_apply, Limits.prod.map_fst, ConcreteCategory.comp_apply,
+      prodPair_fst]
+  · rw [← ConcreteCategory.comp_apply, Limits.prod.map_snd, ConcreteCategory.comp_apply,
+      prodPair_snd]
 
 /-- The associator of the type-level product, `(X ⨯ Y) ⨯ Z ⟶ X ⨯ (Y ⨯ Z)`. -/
 noncomputable def prodAssoc (X Y Z : Type u) :
