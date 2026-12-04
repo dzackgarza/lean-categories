@@ -51,16 +51,38 @@ case "$cmd" in
   serve)
     # A resident Beam producer owns the Lean admission lock for its lifetime
     # (E10 / LC-248-D01): no external Lake/Lean build may overlap it.
-    exec flock "$lock" bash -c '
-      "$1" --root "$2" doctor >/dev/null
-      exec "$1" --root "$2" --session-dir "$3" serve "${@:4}"
-    ' _ "$BEAM_BIN" "$root" "$session_dir" "$@"
+    "$BEAM_BIN" --root "$root" doctor >/dev/null
+    exec flock "$lock" "$BEAM_BIN" --root "$root" --session-dir "$session_dir" serve "$@"
     ;;
   stop)
     exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" stop "$@"
     ;;
   recover)
     exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" recover "$@"
+    ;;
+  check)
+    # One-shot focused diagnostic: start a temporary Beam owner under the
+    # admission lock, update+sync one file, print JSON, stop. This does not
+    # keep warm state (use `serve` for that) but provides real Beam diagnostics
+    # without a second resident process.
+    file="${1:?check requires a repository-relative .lean source path}"
+    "$BEAM_BIN" --root "$root" doctor >/dev/null
+    exec flock "$lock" bash -c '
+      set -euo pipefail
+      beam="$1"; root="$2"; session="$3"; file="$4"
+      "$beam" --root "$root" --session-dir "$session" serve >/tmp/lean-beam-serve-$$.log 2>&1 &
+      pid=$!
+      cleanup() { "$beam" --root "$root" --session-dir "$session" stop >/dev/null 2>&1 || true; wait "$pid" 2>/dev/null || true; }
+      trap cleanup EXIT
+      # wait for running
+      for i in $(seq 1 50); do
+        state=$("$beam" --root "$root" --session-dir "$session" status 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get(\"result\",{}).get(\"state\",\"\"))" 2>/dev/null || true)
+        [ "$state" = "running" ] && break
+        sleep 0.2
+      done
+      "$beam" --root "$root" --session-dir "$session" update "$file" >/dev/null
+      exec "$beam" --root "$root" --session-dir "$session" sync "$file"
+    ' _ "$BEAM_BIN" "$root" "$session_dir" "$file"
     ;;
   *)
     # Client commands talk to the running Beam server; they do not start a

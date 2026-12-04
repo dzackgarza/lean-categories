@@ -133,11 +133,7 @@ beam *ARGS:
 
 [doc("Versioned Beam diagnostics for one repository-relative Lean source path.")]
 check-file FILE:
-    @scripts/beam_probe.py verify {{FILE}}
-
-[private]
-check FILE:
-    @scripts/beam_probe.py verify {{FILE}}
+    @scripts/beam-loop.sh check {{FILE}}
 
 [doc("Profile elaboration for one Lean source path with Lean profiler options.")]
 [private]
