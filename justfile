@@ -162,3 +162,9 @@ setup-openmath-os:
         git -C "$HOME/ai" pull --ff-only
     fi
     REPO="$HOME/ai" just -f "$HOME/ai/justfile" setup-openmath-os
+
+[private]
+_ci-worker-lean:
+    curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+    echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+    "$HOME/.elan/bin/lake" exe cache get

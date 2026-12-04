@@ -2,7 +2,7 @@
   "inputs": {
     "work_unit": "feature-005-t004-issue-30",
     "block_kind": "dependency",
-    "block_reason": "Fresh non-author review required for the complete T004 candidate at 128002607fcd076eb25fcc7850a82940ba1175f0; no independent reviewer has been obtained in this session. Worktree and evidence preserved for that review.",
+    "block_reason": "Awaiting fresh non-author re-review of the operation-evidence and axiom-report repairs after comment 7407669385 returned tasks_appended. No self-alignment. T004 unchecked, #30 open, T005 unassigned.",
     "block_resolution": "",
     "intake_result": "",
     "specify_result": "",

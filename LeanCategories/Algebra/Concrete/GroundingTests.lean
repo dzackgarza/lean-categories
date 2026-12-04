@@ -51,9 +51,13 @@ theorem groundMonCat_nat_carrier :
     (groundMonCat.functor.obj (e1AlgOfMonoid (MonCat.of ℕ)) : Type) = ℕ := rfl
 
 /-- The grounding equivalence is compatible with the forgetful functor at the object `ℕ`: the
-multiplication the `E_1`-algebra carries is `ℕ`'s own. -/
+multiplication on the object reconstructed by `e1AlgOfMonoid` is the multiplication of the
+reconstructed `MonCat`, evaluated through its identity morphism. -/
 theorem groundMonCat_nat_mul (a b : ℕ) :
-    (show ℕ from a) * (show ℕ from b) = a * b := rfl
+    opTwoMul (e1AlgOfMonoid (MonCat.of ℕ)).op (prodPair a b) =
+      (𝟙 (groundMonCat.functor.obj (e1AlgOfMonoid (MonCat.of ℕ)))) (a * b) := by
+  change e1Mul (opTwoOfMul (ℕ : Type)) a b = a * b
+  exact opTwoOfMul_mul ℕ a b
 
 /-! ## The categorical grounding (`Example 11.3`) -/
 
@@ -92,10 +96,17 @@ theorem role_add_obj (M : MagmaCat.{u}) : roleAdd.functor.obj (addMagOf M) = M :
 /-- The multiplicative copy likewise. -/
 theorem role_mul_obj (M : MagmaCat.{u}) : roleMul.functor.obj (mulMagOf M) = M := rfl
 
-/-- **The role decoration is not an equation between the operations**: on `ℤ` the additive and the
-multiplicative role components of a ring carry different operations (`2 + 3 ≠ 2 * 3`), so the role
-label is data and never a law relating the two. -/
-theorem role_different_operations : ((2 : ℤ) + 3) ≠ ((2 : ℤ) * 3) := by norm_num
+/-- **The role decoration is not an equation between the operations**: the operation on the actual
+additive role object `AddMag.ofRing` and the operation on the multiplicative role object
+`MulMag.ofRing` of one ring can take different values on the same inputs; here
+`2 + 3 ≠ 2 * 3`. The statement is evaluated at the two objects, not relabelled arithmetic. -/
+theorem role_different_operations :
+    (show (AddMag.ofRing (RingCat.of ℤ)).toMagma from Multiplicative.ofAdd (2 : ℤ)) *
+        (show (AddMag.ofRing (RingCat.of ℤ)).toMagma from Multiplicative.ofAdd (3 : ℤ)) ≠
+      (show (MulMag.ofRing (RingCat.of ℤ)).toMagma from (2 : ℤ)) *
+        (show (MulMag.ofRing (RingCat.of ℤ)).toMagma from (3 : ℤ)) := by
+  change ((2 : ℤ) + 3) ≠ ((2 : ℤ) * 3)
+  norm_num
 
 /-! ## The inverse classifier on monoids (`Def. 12.1`, research `D3`) -/
 

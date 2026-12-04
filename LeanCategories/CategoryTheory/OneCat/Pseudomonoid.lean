@@ -425,12 +425,12 @@ theorem strongMonoidalMuIso_hom {C D : Type u} [Category.{v} C] [Category.{v} D]
 
 /-- The identity functor is a strong monoidal `1`-morphism. -/
 @[instance_reducible]
-noncomputable def strongMonoidal_id {C : Type u} [Category.{v} C] [MonoidalCategory C] :
+noncomputable def strongMonoidalId {C : Type u} [Category.{v} C] [MonoidalCategory C] :
     (𝟭 C).Monoidal := inferInstance
 
 /-- Strong monoidal `1`-morphisms are closed under composition. -/
 @[instance_reducible]
-noncomputable def strongMonoidal_comp {C D E : Type u} [Category.{v} C] [Category.{v} D]
+noncomputable def strongMonoidalComp {C D E : Type u} [Category.{v} C] [Category.{v} D]
     [Category.{v} E] [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory E]
     (F : C ⥤ D) (G : D ⥤ E) [F.Monoidal] [G.Monoidal] : (F ⋙ G).Monoidal := inferInstance
 
