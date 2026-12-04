@@ -4,14 +4,19 @@ Evidence for `specs/005-catalogue-foundation-and-release/tasks.md` T003 (lean-ca
 FR-004). This session's GitHub connector cannot comment on #30, so this file is the durable record
 of the search, the decisions and the checks. T003 stays **unchecked** and #30 **open**.
 
-**The T003 acceptance is complete at this revision.** Both equivalences are proved —
+**T003 is complete and independently reviewed at `3beb01607f33b82eb1b243d0b0dc71202077bbc6`.** A
+fresh local non-author reviewer, `ses_dc1371563ffeGTzU0LQnElGYd8`, returned **aligned** for the
+complete contribution; its response is issue comment `7398549396` and found no remaining T003
+defect — the arrow/diagram/pullback classifiers, the named cofibrant associahedral matching and
+pentagon, and both required categorical equivalences satisfy the semantic contract, all modules are
+imported and all sixteen axiom reports contain exactly the standard axioms. Both equivalences are
+proved —
 `opTwoEquivMagmaCat : Op_2(𝐒𝐞𝐭) ≌ MagmaCat` and
 `assocEquivSemigrp : associahedralAssociator.matchingObj ≌ Semigrp` — the hook is instantiated by
 associativity and by the pentagon over the named cofibrant associahedral presentation, and the four
-new modules are imported by `LeanCategories/All.lean`. T003 stays **unchecked** and #30 **open**
-until a fresh non-author review returns aligned; the independent review step of the native run
-(`audit-contribution`) is recorded below as blocked on the absent subagent mechanism, as it was for
-T002.
+new modules are imported by `LeanCategories/All.lean`. T003's checkbox is marked in
+`specs/005-catalogue-foundation-and-release/tasks.md` by the delivery commit; T004–T005 stay
+unchecked and #30 stays open.
 
 ## Request and starting revision
 
@@ -22,7 +27,7 @@ T002.
 | Worktree / branch | `.scratch/wt005-t003`, branch `wt005-t003`, created from that revision |
 | Toolchain / Mathlib | `leanprover/lean4:v4.37.0-rc1` / `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd` (pinned; unchanged) |
 | Pre-existing changes | none in the worktree at creation; the shared host checkout's dirty tree was not read for this change and not touched |
-| Spec Kit run | `speckit-flow start feature-005-t003-issue-30` → owner-sdd run `375014a7`; `intake` → route `analyze`; `feature-analysis/analysis-loop/0/analyze` → `consistent`; the run stands at `delivery-loop/0/execute` → `executed`; `delivery-loop/0/converge` → `converged`; then `delivery-loop/0/audit-if-converged/audit-contribution` **blocked (dependency)**: no native subagent mechanism is available to this session and the stage forbids self-approval, so a fresh non-author review of `3415a3f3` is the remaining step (the same blocker T002's run `efda6b9d` recorded) |
+| Spec Kit run | `speckit-flow start feature-005-t003-issue-30` → owner-sdd run `375014a7`; `intake` → route `analyze`; `feature-analysis/analysis-loop/0/analyze` → `consistent`; the run stands at `delivery-loop/0/execute` → `executed`; `delivery-loop/0/converge` → `converged`; then `delivery-loop/0/audit-if-converged/audit-contribution`: blocked (dependency) for want of a native subagent, unblocked with the fresh non-author review of `ses_dc1371563ffeGTzU0LQnElGYd8` (issue comment `7398549396`, aligned), recorded as `aligned`; `delivery-loop/0/deliver` → `delivered` |
 
 ## The obligation (FR-004)
 
@@ -205,10 +210,7 @@ is banked here: `run/inputs.json`, `run/log.jsonl` (each stage transition) and `
 
 ## Remaining obligations
 
-1. Fresh non-author review of the complete contribution (`audit-contribution`), then the T003
-   checkbox. The run is at `delivery-loop/0/execute`; `execute`, `converge` and the Frontier
-   before-converge hook are recorded in the run's own state.
-2. `just test` (the whole-library gate) has not been run by this session: the acceptance was the
+1. `just test` (the whole-library gate) has not been run by this session: the acceptance was the
    focused elaboration of the four modules, as the task names, and CI is the gate's owner.
-3. `productPair_unique` (the uniqueness half of `productObj`'s universal property) is deliberately
+2. `productPair_unique` (the uniqueness half of `productObj`'s universal property) is deliberately
    absent; no declaration here uses it.
