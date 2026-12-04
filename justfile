@@ -14,12 +14,12 @@ update:
 
 [private]
 build:
-    @scripts/cache-get.sh
+    @just cache
     @scripts/build-timing.sh
 
 [private]
 cache:
-    @scripts/cache-get.sh
+    @if [ -f /opt/lean-image.json ]; then python3 scripts/check-shared-image.py; else scripts/cache-get.sh; fi
 
 [private]
 loop +MODULES:
@@ -85,7 +85,7 @@ test:
     mkdir -p .tmp "$TMPDIR"
     scripts/build-timing.sh --log bash -c '
         set -euo pipefail
-        scripts/cache-get.sh
+        just cache
         scripts/build-timing.sh
         just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry
         just _lean-vacuity-audit
