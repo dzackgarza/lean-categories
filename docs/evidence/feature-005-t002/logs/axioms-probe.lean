@@ -1,0 +1,27 @@
+import LeanCategories.CategoryTheory.OneCat.ReindexTests
+
+open LeanCategories CategoryTheory
+
+#print axioms LeanCategories.ClassifierSquare.comp
+#print axioms LeanCategories.ClassifierSquare.id
+#print axioms LeanCategories.ClassifierSquare.pastingHom
+#print axioms LeanCategories.ClassifierSquare.comp_iso_hom
+#print axioms LeanCategories.ClassifierSquare.comp_iso_hom_app
+#print axioms LeanCategories.Reindexed.asSquare
+#print axioms LeanCategories.Classifier.reindex_universal
+#print axioms LeanCategories.Classifier.reindex_universal_fst
+#print axioms LeanCategories.pullbackIdEquiv
+#print axioms LeanCategories.pullbackCompEquiv
+#print axioms LeanCategories.ClassifierReindexing.reindexIdEquiv
+#print axioms LeanCategories.ClassifierReindexing.reindexCompEquiv
+#print axioms LeanCategories.ClassifierReindexing.reindexIdEquiv_inverse_baseProjection
+#print axioms LeanCategories.ClassifierReindexing.reindexCompSquare_base
+#print axioms LeanCategories.ClassifierReindexing.reindexOfPropertyEquivAux
+#print axioms LeanCategories.ClassifierReindexing.reindexOfPropertyEquiv
+#print axioms LeanCategories.ReindexTests.reindex_universal_eq_functorEquiv
+#print axioms LeanCategories.ReindexTests.isCommutativeMagma_closedUnderIsomorphisms
+#print axioms LeanCategories.ReindexTests.commutativeGroups_mem
+#print axioms LeanCategories.ReindexTests.reindexCommutativeEquiv
+#print axioms LeanCategories.ReindexTests.compositeSquare_twoCell
+#print axioms LeanCategories.ReindexTests.compositeSquare_twoCell_app
+#print axioms LeanCategories.ReindexTests.compositeSquare_base

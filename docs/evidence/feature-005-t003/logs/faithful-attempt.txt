@@ -1,0 +1,66 @@
+import LeanCategories.CategoryTheory.OneCat.OperationClassifierTests
+open CategoryTheory CategoryTheory.Limits LeanCategories.Foundation.Mathlib LeanCategories
+universe u
+namespace LeanCategories.OperationClassifierTests
+
+set_option backward.isDefEq.respectTransparency false in
+theorem restrict_injective {S T : diagramObj intervalCell Sets.{u}} {φ ψ : S ⟶ T}
+    (h : (associativityDatum.restrict).toFunctor.map φ =
+      (associativityDatum.restrict).toFunctor.map ψ) : φ = ψ := by
+  refine NatTrans.ext ?_
+  funext X
+  cases X with
+  | false =>
+      have hz := congrArg (fun t => NatTrans.app t WalkingParallelPair.zero) h
+      change φ.app false = ψ.app false
+      exact hz
+  | true =>
+      have ho := congrArg (fun t => NatTrans.app t WalkingParallelPair.one) h
+      change φ.app true = ψ.app true
+      exact ho
+
+end LeanCategories.OperationClassifierTests
+
+namespace LeanCategories.OperationClassifierTests
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Two morphisms of the associativity stage agree when their base components agree at every
+element. -/
+theorem assocBase_ext {y z : ↥(associahedralAssociator.matchingObj)} {f g : y ⟶ z}
+    (h : ∀ a, assocBaseApply f a = assocBaseApply g a) : f.fst = g.fst := by
+  refine ConcreteCategory.hom_ext (C := Type u) (CC := fun X => X) f.fst g.fst ?_
+  intro a
+  simpa [assocBaseApply] using h a
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **The functor from the associativity stage to semigroups is faithful.** -/
+theorem assocToSemigrp_faithful : assocToSemigrp.{u}.Faithful where
+  map_injective {y z} f g h := by
+    have hbase : ∀ a, assocBaseApply f a = assocBaseApply g a := by
+      intro a
+      have hm : (assocToSemigrp.map f).hom = (assocToSemigrp.map g).hom :=
+        congrArg Semigrp.Hom.hom h
+      have hm' := congrArg
+        (fun t : opTwoCarrier (assocBase.obj y) →ₙ* opTwoCarrier (assocBase.obj z) =>
+          (⇑t : opTwoCarrier (assocBase.obj y) → opTwoCarrier (assocBase.obj z))) hm
+      have := congrFun hm' a
+      simpa [assocToSemigrp, assocBaseApply] using this
+    have hfst : f.fst = g.fst := assocBase_ext hbase
+    have hsnd : f.snd = g.snd := by
+      have hcomp : (associativityDatum.restrict).toFunctor.map f.snd =
+          (associativityDatum.restrict).toFunctor.map g.snd := by
+        have h1 : (associativityDatum.build).toFunctor.map f.fst ≫ z.iso.hom =
+            y.iso.hom ≫ (associativityDatum.restrict).toFunctor.map f.snd := f.w
+        have h2 : (associativityDatum.build).toFunctor.map g.fst ≫ z.iso.hom =
+            y.iso.hom ≫ (associativityDatum.restrict).toFunctor.map g.snd := g.w
+        have h3 : (associativityDatum.build).toFunctor.map f.fst =
+            (associativityDatum.build).toFunctor.map g.fst := congrArg _ hfst
+        rw [h3] at h1
+        have h4 : y.iso.hom ≫ (associativityDatum.restrict).toFunctor.map f.snd =
+            y.iso.hom ≫ (associativityDatum.restrict).toFunctor.map g.snd := h1.symm.trans h2
+        have h5 := congrArg (fun t => y.iso.inv ≫ t) h4
+        simpa only [Category.assoc, Iso.inv_hom_id_assoc, Category.id_comp] using h5
+      exact restrict_injective hcomp
+    exact CategoricalPullback.hom_ext hfst hsnd
+
+end LeanCategories.OperationClassifierTests

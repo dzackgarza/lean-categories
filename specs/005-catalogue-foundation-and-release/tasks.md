@@ -34,7 +34,7 @@ precede independent proof work, including across features. Each task records its
   Decisions: D1, D2. Acceptance in a new `CategoryTheory/OneCat/ClassifierTests.lean`: the
   commutativity classifier of magmas is a property classifier; the forgetful functor of unital
   magmas with inverse is faithful and not full (the counterexample of D3).
-- [ ] T002 [US1] FR-003: prove the universal property of `reindex` from Mathlib
+- [x] T002 [US1] FR-003: prove the universal property of `reindex` from Mathlib
   `CategoricalPullback.functorEquiv`, the identity and composition equivalences as theorems in
   place of the structures `ReindexIdIso`, `ReindexCompIso`, and pullback pasting; add
   `ClassifierSquare` with its actual `CatCommSq` (`data-model.md` `ClassifierSquare.iso`) and
@@ -42,7 +42,7 @@ precede independent proof work, including across features. Each task records its
   Acceptance in a new `CategoryTheory/OneCat/ReindexTests.lean`: reindexing commutativity of
   magmas along groups gives commutative groups by a proved equivalence; the composite square's
   2-cell is the pasting of its two 2-cells.
-- [ ] T003 [US1] FR-004: declare the arrow and diagram objects,
+- [x] T003 [US1] FR-004: declare the arrow and diagram objects,
   $\operatorname{Op}_n(\mathcal E)$, the diagram-extension classifier of a boundary-extension
   datum and the operadic matching hook with its named $A_\infty$ model, instantiated by
   associativity and its pentagon. Files: new

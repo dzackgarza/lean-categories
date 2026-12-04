@@ -1,0 +1,14 @@
+test-file: LeanCategories.CategoryTheory.OneCat.DiagramExtension (LEAN_TEST_TIMEOUT=60s)
+run: 8bdc8f65c13e-20261204T015430.919105405Z
+revision: 8bdc8f65c13ed510b7373a8ac80b1f9fbf89c148
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.DiagramExtension
+build-timing: durable log -> build-logs/8bdc8f65c13e-20261204T015430.919105405Z.log
+build-timing: timing log -> build-timings/8bdc8f65c13e-20261204T015430.919105405Z.log
+✔ [1713/1714] Built LeanCategories.CategoryTheory.OneCat.DiagramExtension (320ms)
+Build completed successfully (1714 jobs).
+build-timing: 1 timed module jobs -> build-timings/8bdc8f65c13e-20261204T015430.919105405Z.tsv
+build-timing: exit status 0
+exit=0

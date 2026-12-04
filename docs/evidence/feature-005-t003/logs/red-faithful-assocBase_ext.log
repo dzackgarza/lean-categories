@@ -1,0 +1,9 @@
+.tmp-probes/p41.lean:7:8: error: `LeanCategories.OperationClassifierTests.restrict_injective` has already been declared
+.tmp-probes/p41.lean:31:73: error: Application type mismatch: The argument
+  g.fst
+has type
+  Quiver.Hom.{u_1, u_1 + 1} y.fst z.fst
+of sort `Type u_1` but is expected to have type
+  Quiver.Hom.{u, u + 1} ?m.42 ?m.43
+of sort `Type u` in the application
+  ConcreteCategory.hom_ext ?m.54 g.fst

@@ -1,0 +1,29 @@
+run: 7c48091b0b9f-20261204T011056.143124617Z
+revision: 7c48091b0b9f97862819dc51999197f25c07b8fb
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.OperadicMatching
+⚠ [1803/1810] Replayed LeanCategories.Foundation.Mathlib
+warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+⚠ [1809/1810] Built LeanCategories.CategoryTheory.OneCat.OperadicMatching (709ms)
+warning: LeanCategories/CategoryTheory/OneCat/OperadicMatching.lean:406:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: LeanCategories/CategoryTheory/OneCat/OperadicMatching.lean:420:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: LeanCategories/CategoryTheory/OneCat/OperadicMatching.lean:601:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: LeanCategories/CategoryTheory/OneCat/OperadicMatching.lean:617:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+Build completed successfully (1810 jobs).
+build-timing: exit status 0

@@ -1,0 +1,18 @@
+test-file: LeanCategories.CategoryTheory.OneCat.OperationClassifierTests (LEAN_TEST_TIMEOUT=60s)
+run: 8bdc8f65c13e-20261204T015432.851660692Z
+revision: 8bdc8f65c13ed510b7373a8ac80b1f9fbf89c148
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.OperationClassifierTests
+build-timing: durable log -> build-logs/8bdc8f65c13e-20261204T015432.851660692Z.log
+build-timing: timing log -> build-timings/8bdc8f65c13e-20261204T015432.851660692Z.log
+⚠ [1802/2418] Replayed LeanCategories.Foundation.Mathlib
+warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+✔ [6675/6676] Built LeanCategories.CategoryTheory.OneCat.OperationClassifierTests (1.1s)
+Build completed successfully (6676 jobs).
+build-timing: 1 timed module jobs -> build-timings/8bdc8f65c13e-20261204T015432.851660692Z.tsv
+build-timing: exit status 0
+exit=0

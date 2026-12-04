@@ -1,0 +1,67 @@
+{"event": "step_started", "step_id": "intake", "type": "gate", "timestamp": "2026-12-04T00:04:35.595417+00:00"}
+{"event": "step_completed", "step_id": "intake", "status": "paused", "timestamp": "2026-12-04T00:04:35.609729+00:00"}
+{"event": "workflow_finished", "status": "paused", "timestamp": "2026-12-04T00:04:35.617724+00:00"}
+{"event": "step_started", "step_id": "intake", "type": "gate", "timestamp": "2026-12-04T00:04:43.777330+00:00"}
+{"event": "step_completed", "step_id": "intake", "status": "completed", "timestamp": "2026-12-04T00:04:43.791682+00:00"}
+{"event": "step_started", "step_id": "new-spec", "type": "if", "timestamp": "2026-12-04T00:04:43.792246+00:00"}
+{"event": "step_completed", "step_id": "new-spec", "status": "completed", "timestamp": "2026-12-04T00:04:43.793126+00:00"}
+{"event": "step_started", "step_id": "revise-existing-spec", "type": "if", "timestamp": "2026-12-04T00:04:43.793668+00:00"}
+{"event": "step_completed", "step_id": "revise-existing-spec", "status": "completed", "timestamp": "2026-12-04T00:04:43.794323+00:00"}
+{"event": "step_started", "step_id": "prepare-plan", "type": "if", "timestamp": "2026-12-04T00:04:43.794845+00:00"}
+{"event": "step_completed", "step_id": "prepare-plan", "status": "completed", "timestamp": "2026-12-04T00:04:43.795559+00:00"}
+{"event": "step_started", "step_id": "review-requirements", "type": "if", "timestamp": "2026-12-04T00:04:43.796106+00:00"}
+{"event": "step_completed", "step_id": "review-requirements", "status": "completed", "timestamp": "2026-12-04T00:04:43.796907+00:00"}
+{"event": "step_started", "step_id": "prepare-tasks", "type": "if", "timestamp": "2026-12-04T00:04:43.797466+00:00"}
+{"event": "step_completed", "step_id": "prepare-tasks", "status": "completed", "timestamp": "2026-12-04T00:04:43.798226+00:00"}
+{"event": "step_started", "step_id": "feature-analysis", "type": "if", "timestamp": "2026-12-04T00:04:43.798771+00:00"}
+{"event": "step_completed", "step_id": "feature-analysis", "status": "completed", "timestamp": "2026-12-04T00:04:43.801445+00:00"}
+{"event": "step_started", "step_id": "analysis-loop", "type": "do-while", "timestamp": "2026-12-04T00:04:43.803054+00:00"}
+{"event": "step_completed", "step_id": "analysis-loop", "status": "completed", "timestamp": "2026-12-04T00:04:43.804891+00:00"}
+{"event": "step_started", "step_id": "analyze", "type": "gate", "timestamp": "2026-12-04T00:04:43.806182+00:00"}
+{"event": "step_completed", "step_id": "analyze", "status": "paused", "timestamp": "2026-12-04T00:04:43.806916+00:00"}
+{"event": "workflow_finished", "status": "paused", "timestamp": "2026-12-04T00:04:43.818165+00:00"}
+{"event": "step_started", "step_id": "analyze", "type": "gate", "timestamp": "2026-12-04T00:32:47.908109+00:00"}
+{"event": "step_completed", "step_id": "analyze", "status": "completed", "timestamp": "2026-12-04T00:32:47.922519+00:00"}
+{"event": "step_started", "step_id": "repair-if-needed", "type": "if", "timestamp": "2026-12-04T00:32:47.923188+00:00"}
+{"event": "step_completed", "step_id": "repair-if-needed", "status": "completed", "timestamp": "2026-12-04T00:32:47.924138+00:00"}
+{"event": "step_started", "step_id": "analysis-not-complete", "type": "if", "timestamp": "2026-12-04T00:32:47.925464+00:00"}
+{"event": "step_completed", "step_id": "analysis-not-complete", "status": "completed", "timestamp": "2026-12-04T00:32:47.926216+00:00"}
+{"event": "step_started", "step_id": "defect-first", "type": "if", "timestamp": "2026-12-04T00:32:47.927561+00:00"}
+{"event": "step_completed", "step_id": "defect-first", "status": "completed", "timestamp": "2026-12-04T00:32:47.928436+00:00"}
+{"event": "step_started", "step_id": "research-framing", "type": "if", "timestamp": "2026-12-04T00:32:47.929246+00:00"}
+{"event": "step_completed", "step_id": "research-framing", "status": "completed", "timestamp": "2026-12-04T00:32:47.930030+00:00"}
+{"event": "step_started", "step_id": "delivery-loop", "type": "do-while", "timestamp": "2026-12-04T00:32:47.930669+00:00"}
+{"event": "step_completed", "step_id": "delivery-loop", "status": "completed", "timestamp": "2026-12-04T00:32:47.936100+00:00"}
+{"event": "step_started", "step_id": "execute", "type": "gate", "timestamp": "2026-12-04T00:32:47.939288+00:00"}
+{"event": "step_completed", "step_id": "execute", "status": "paused", "timestamp": "2026-12-04T00:32:47.940175+00:00"}
+{"event": "workflow_finished", "status": "paused", "timestamp": "2026-12-04T00:32:47.952036+00:00"}
+{"event": "step_started", "step_id": "execute", "type": "gate", "timestamp": "2026-12-04T01:55:43.300136+00:00"}
+{"event": "step_completed", "step_id": "execute", "status": "completed", "timestamp": "2026-12-04T01:55:43.314644+00:00"}
+{"event": "step_started", "step_id": "converge", "type": "gate", "timestamp": "2026-12-04T01:55:43.315448+00:00"}
+{"event": "step_completed", "step_id": "converge", "status": "paused", "timestamp": "2026-12-04T01:55:43.316341+00:00"}
+{"event": "workflow_finished", "status": "paused", "timestamp": "2026-12-04T01:55:43.328170+00:00"}
+{"event": "step_started", "step_id": "converge", "type": "gate", "timestamp": "2026-12-04T01:55:49.457001+00:00"}
+{"event": "step_completed", "step_id": "converge", "status": "completed", "timestamp": "2026-12-04T01:55:49.471653+00:00"}
+{"event": "step_started", "step_id": "audit-if-converged", "type": "if", "timestamp": "2026-12-04T01:55:49.472481+00:00"}
+{"event": "step_completed", "step_id": "audit-if-converged", "status": "completed", "timestamp": "2026-12-04T01:55:49.474916+00:00"}
+{"event": "step_started", "step_id": "audit-contribution", "type": "gate", "timestamp": "2026-12-04T01:55:49.476341+00:00"}
+{"event": "step_completed", "step_id": "audit-contribution", "status": "paused", "timestamp": "2026-12-04T01:55:49.477364+00:00"}
+{"event": "workflow_finished", "status": "paused", "timestamp": "2026-12-04T01:55:49.490870+00:00"}
+{"event": "step_started", "step_id": "audit-contribution", "type": "gate", "timestamp": "2026-12-04T01:55:57.280797+00:00"}
+{"event": "step_completed", "step_id": "audit-contribution", "status": "paused", "timestamp": "2026-12-04T01:55:57.295293+00:00"}
+{"event": "workflow_finished", "status": "paused", "timestamp": "2026-12-04T01:55:57.308728+00:00"}
+{"event": "step_started", "step_id": "audit-contribution", "type": "gate", "timestamp": "2026-12-04T02:05:29.941734+00:00"}
+{"event": "step_completed", "step_id": "audit-contribution", "status": "paused", "timestamp": "2026-12-04T02:05:29.956794+00:00"}
+{"event": "workflow_finished", "status": "paused", "timestamp": "2026-12-04T02:05:29.970412+00:00"}
+{"event": "step_started", "step_id": "audit-contribution", "type": "gate", "timestamp": "2026-12-04T02:05:36.071176+00:00"}
+{"event": "step_completed", "step_id": "audit-contribution", "status": "completed", "timestamp": "2026-12-04T02:05:36.085781+00:00"}
+{"event": "step_started", "step_id": "deliver-if-converged", "type": "if", "timestamp": "2026-12-04T02:05:36.087468+00:00"}
+{"event": "step_completed", "step_id": "deliver-if-converged", "status": "completed", "timestamp": "2026-12-04T02:05:36.089849+00:00"}
+{"event": "step_started", "step_id": "deliver", "type": "gate", "timestamp": "2026-12-04T02:05:36.091373+00:00"}
+{"event": "step_completed", "step_id": "deliver", "status": "paused", "timestamp": "2026-12-04T02:05:36.092404+00:00"}
+{"event": "workflow_finished", "status": "paused", "timestamp": "2026-12-04T02:05:36.106046+00:00"}
+{"event": "step_started", "step_id": "deliver", "type": "gate", "timestamp": "2026-12-04T02:05:57.825452+00:00"}
+{"event": "step_completed", "step_id": "deliver", "status": "completed", "timestamp": "2026-12-04T02:05:57.839910+00:00"}
+{"event": "step_started", "step_id": "delivery-not-complete", "type": "if", "timestamp": "2026-12-04T02:05:57.842948+00:00"}
+{"event": "step_completed", "step_id": "delivery-not-complete", "status": "completed", "timestamp": "2026-12-04T02:05:57.844066+00:00"}
+{"event": "workflow_finished", "status": "completed", "timestamp": "2026-12-04T02:05:57.852802+00:00"}

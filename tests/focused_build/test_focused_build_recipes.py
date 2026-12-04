@@ -153,7 +153,9 @@ def snapshot(directory: Path) -> dict:
     }
 
 
-def make_workspace(base: Path, *, complete_marker: bool, root_name: str = "Mathlib") -> dict:
+def make_workspace(
+    base: Path, *, complete_marker: bool, root_name="Mathlib", with_entry: bool = True
+) -> dict:
     """A worktree-shaped workspace, its store entry, and the pinned toolchain.
 
     The workspace is a git repository with one package checkout at a revision,
@@ -164,7 +166,11 @@ def make_workspace(base: Path, *, complete_marker: bool, root_name: str = "Mathl
     `root_name` is the package's root module. Its default matches the package
     name (`mathlib` -> `Mathlib.lean`); `"Main"` is the case a real package
     (`checkdecls`) has and the one the first repair certified without asking
-    Lake.
+    Lake. `None` is a package with *no* resolvable root at all: no namesake
+    source, no `Main.lean` and no lakefile declaring one, so there is nothing
+    for Lake to certify.
+
+    `with_entry` is whether the store already holds this package's tree.
     """
     workspace = base / "workspace"
     (workspace / "scripts").mkdir(parents=True)
@@ -176,9 +182,10 @@ def make_workspace(base: Path, *, complete_marker: bool, root_name: str = "Mathl
 
     package = workspace / ".lake" / "packages" / "mathlib"
     package.mkdir(parents=True)
-    (package / f"{root_name}.lean").write_text(f"-- fixture: the package's root module\n")
+    source = root_name if root_name is not None else "Other"
+    (package / f"{source}.lean").write_text("-- fixture: the package's source\n")
     (package / "README.md").write_text("fixture package for lean-categories#245\n")
-    if root_name != "Mathlib":
+    if root_name not in (None, "Mathlib"):
         (package / "lakefile.toml").write_text(
             'name = "mathlib"\n\n[[lean_exe]]\nname = "fixture"\nroot = "%s"\n' % root_name
         )
@@ -213,15 +220,15 @@ def make_workspace(base: Path, *, complete_marker: bool, root_name: str = "Mathl
 
     store = base / "store"
     entry = store / "mathlib" / f"{rev}-{TOOL}"
-    (entry / "lib" / "lean").mkdir(parents=True)
-    (entry / "lib" / "lean" / f"{root_name}.olean").write_bytes(b"pre-existing olean bytes\n")
-    (entry / "lib" / "lean" / "Mathlib.ilean").write_text("pre-existing ilean bytes\n")
-    if complete_marker:
-        (entry / ".complete").write_text("")
-
     tree = package / ".lake" / "build" / "lib" / "lean"
     tree.mkdir(parents=True)
-    os.link(entry / "lib" / "lean" / f"{root_name}.olean", tree / f"{root_name}.olean")
+    if with_entry:
+        (entry / "lib" / "lean").mkdir(parents=True)
+        (entry / "lib" / "lean" / f"{source}.olean").write_bytes(b"pre-existing olean bytes\n")
+        (entry / "lib" / "lean" / "Mathlib.ilean").write_text("pre-existing ilean bytes\n")
+        if complete_marker:
+            (entry / ".complete").write_text("")
+        os.link(entry / "lib" / "lean" / f"{source}.olean", tree / f"{source}.olean")
 
     stub_dir = base / "bin"
     stub_dir.mkdir()
@@ -237,7 +244,7 @@ def make_workspace(base: Path, *, complete_marker: bool, root_name: str = "Mathl
         "elan_home": elan_home,
         "bin_dir": bin_dir,
         "stub_dir": stub_dir,
-        "root_name": root_name,
+        "root_name": root_name or "Other",
         "lake-log": base / "lake-log",
         "mv-log": base / "mv-log",
     }
@@ -548,3 +555,41 @@ def test_seed_restore_failure_keeps_the_entry_at_its_path(scratch):
     assert entry.is_dir(), f"the entry must exist at its own path:\n{output}\nleftovers: {leftovers(fixture)}"
     assert entry_files(fixture) == before, "the previous entry must be readable at its own path"
     assert leftovers(fixture) == [], f"temporary names left beside the entry: {leftovers(fixture)}"
+
+
+# ---- Defect 5: an unresolvable root must fail, not pass vacuously -----------
+
+
+def test_cold_preparation_fails_without_a_resolvable_root(scratch):
+    """Nothing to certify is a failure of cache preparation, not a success.
+
+    Red before the repair: `fill` returned success with an empty tree, `seed`
+    returned success with no oleans, and `certify_all` skipped the package, so
+    the script exited 0 having certified nothing at all.
+    """
+    fixture = make_workspace(scratch, complete_marker=False, root_name=None, with_entry=False)
+
+    result = run_cache_get(fixture, certify=(0,))
+
+    output = result.stdout + result.stderr
+    assert result.returncode != 0, output
+    assert not fixture["entry"].exists(), "a package that cannot be checked must not be seeded"
+    assert "no root module" in output, output
+
+
+def test_unresolvable_root_never_adopts_or_marks(scratch):
+    """An entry beside an unresolvable package is left alone, and the run fails.
+
+    Red before the repair: adoption was refused (correctly), but the run then
+    reported success without certifying or replacing anything.
+    """
+    fixture = make_workspace(scratch, complete_marker=False, root_name=None)
+    entry = fixture["entry"]
+    before = entry_files(fixture)
+
+    result = run_cache_get(fixture, certify=(0,))
+
+    output = result.stdout + result.stderr
+    assert result.returncode != 0, output
+    assert not (entry / ".complete").exists(), f"nothing certified, so no marker:\n{output}"
+    assert entry_files(fixture) == before, "the entry must be left as it was"

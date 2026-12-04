@@ -45,6 +45,6 @@ cache-get: checkdecls: 1 oleans at 3d425859e73f, toolchain leanprover_lean4_v4.3
 cache-get: Cli: 3 oleans at c830de39b67d, toolchain leanprover_lean4_v4.37.0-rc1
 cache-get: store: every entry is named by some worktree's manifest
 
-real	0m15.626s
-user	0m14.400s
-sys	0m6.225s
+real	0m16.351s
+user	0m14.816s
+sys	0m6.494s
