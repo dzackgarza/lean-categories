@@ -14,7 +14,7 @@ non-author review: no independent review of this contribution has been obtained.
 | Worktree / branch | `.scratch/wt005-t004`, branch `wt005-t004`, created from that revision |
 | Toolchain / Mathlib | `leanprover/lean4:v4.37.0-rc1` / `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd` (pinned; unchanged) |
 | Pre-existing changes | none in the worktree at creation; the shared host checkout's dirty tree was not read for this change and not touched |
-| Spec Kit run | `speckit-flow start feature-005-t004-issue-30` → owner-sdd run `c4bda62e`; `intake` → route `analyze`; `feature-analysis/analysis-loop/0/analyze` → `consistent`; the run stands at `delivery-loop/0/execute` |
+| Spec Kit run | `speckit-flow start feature-005-t004-issue-30` → owner-sdd run `c4bda62e`; `intake` → route `analyze`; `analyze` → `consistent`; `delivery-loop/2/execute:2` → **executed**; `delivery-loop/2/converge:2` → **converged**; then `delivery-loop/2/audit-if-converged/audit-contribution`: **blocked (dependency)** on a fresh non-author review |
 
 ## The obligation (FR-005)
 
@@ -36,7 +36,7 @@ Raw output: `logs/lc09-search.txt`. Mathlib was read at the pinned revision in t
 | --- | --- | --- |
 | `rg -n monTypeEquivalenceMon` | Mathlib | `CategoryTheory/Monoidal/Internal/Types/Basic.lean:78` — `monTypeEquivalenceMon : Mon (Type u) ≌ MonCat`, the owner the grounding composes with (`D5`), not re-proved |
 | `rg -n "class MonObj"` | Mathlib | `CategoryTheory/Monoidal/Mon.lean:71` — `MonObj` is the owner of monoid objects; `Mon C` is its category. The `E_1`-algebra category is compared with `MonCat` and then with `Mon (Type u)` through the equivalence above, so no second internal-monoid notion is declared |
-| `rg -rli pseudomonoid` | Mathlib | no hits: the pseudomonoid case of Ex. 11.3 has no Mathlib owner and is **not** delivered here (see Remaining obligations) |
+| `rg -rli pseudomonoid` | Mathlib | no hits: no existing pseudomonoid declaration to reuse. `Pseudomonoid` and its equivalence are therefore declared in this unit; the tensor bifunctors and monoidal structure themselves remain Mathlib's |
 | `rg -n "class LaxMonoidal\|class OplaxMonoidal\|class Monoidal (F"` | Mathlib | `CategoryTheory/Monoidal/Functor.lean:64/249/386` — strong monoidal 1-morphisms are `F.Monoidal`, with `ε`/`μ` comparisons; the class the pseudomonoid case needs, and the reason `Rem. 65.2` keeps that convention local |
 | `rg -n "operationRole\|RoleDecoration\|roleDecorat"` | Mathlib | no hits: the operation-role decoration of `Def. 12.2` is not in Mathlib and is declared here |
 | `rg -n fullyFaithfulForget₂ToMonCat` | Mathlib | `Algebra/Category/Grp/Basic.lean:233` — Mathlib has the instance. `Grp → Mon` is therefore *re-proved* here as `grpToMon_full`/`grpToMon_faithful` from `inv_unique` (uniqueness of inverse), because `D3` asks for the mathematical reason rather than the instance |
@@ -73,20 +73,31 @@ than a missing reference.
    structures over `𝐒𝐞𝐭`; `ringTwoOperations` places a ring's multiplicative magma and its additive
    operation on one carrier, and `ringTwoOperations_carrier` is `Rem. 12.4`'s agreement of the two
    legs at the level of sets.
+7. **The categorical case uses the corrected ambient universe.** `catObject : ObjCat.{u+1, u}` is the
+   explicit bundle of `Cat.{u,u}`: functors between `Type u`-categories live in `Type u` while the
+   bundle itself has object type in `Type (u+1)`. `catArity : X ↦ (X × X, X)` is `catSquare`
+   paired with the identity, giving `binaryOpsOnCat` by reindexing the arrow object; the unit
+   classifier uses the constant terminal-category functor.
+8. **The monoidal round trips use the actual structure equations.** `whiskerLeft_eq_tensorHom` and
+   `whiskerRight_eq_tensorHom` recover the whiskerings from `tensorHom_def`. The monoidal-side
+   equality is proved by nested structure elimination and `congr`, then `funext` with pointwise
+   `HEq` on each field; it is not reduced to field recovery. The pseudomonoid-side equality uses
+   `Pseudomonoid.ext` and an explicit tensor-functor comparison with product-morphism extensionality.
 
 ## Obligation by obligation
 
 | Obligation | State | Where |
 | --- | --- | --- |
 | `Alg_{E_1}(𝐒𝐞𝐭) ≃ 𝐌𝐨𝐧` | **landed** | `CategoryTheory/OneCat/Grounding.lean`: `e1Mul`, `IsAssociativeOp`, `associativeOps`, `elementOps`, `e1Stack`, `E1Alg`, `E1Alg.toMonCat`, `e1ToMonCat_faithful`/`_full`/`_essSurj`, `algE1EquivMonCat`, `algE1EquivMon` |
-| the pseudomonoidal case with strong monoidal 1-morphisms | **not delivered** | see Remaining obligations 1 |
+| the pseudomonoidal case with strong monoidal 1-morphisms | **landed** | `CategoryTheory/OneCat/Pseudomonoid.lean`: `catObject`, `catSquare`, `catArity`, `binaryOpsOnCat`, `catPoint`, `catStar`, `unitObjectOnCat`; `Pseudomonoid.toMonoidal`, `ofMonoidal`, `Pseudomonoid.ext`, `monoidalCategory_ext`, `Pseudomonoid.ofMonoidal_toMonoidal`, `Pseudomonoid.toMonoidal_ofMonoidal`, `pseudomonoidEquivMonoidal`; `StrongMonoidalHom`, `strongMonoidalEpsIso`, `strongMonoidalMuIso`, their owner-field equations, `strongMonoidal_id`, `strongMonoidal_comp` |
 | role components `AddMag`, `MulMag` equivalent to `MagmaCat` | **landed** | `Algebra/Concrete/Magmas.lean`: `Role`, `roleCategory`, `AddMag`, `MulMag`, `addMagOf`, `mulMagOf`, `addMagEquivMagmaCat`, `mulMagEquivMagmaCat`, `AddMag.ofRing`, `MulMag.ofRing` |
-| two-operation pullback over `𝐒𝐞𝐭`, rings by refinement | **landed at the classifier and object level** | `Grounding.lean`: `magmaForget`, `twoOperations`, `twoOperationsForget`, `opTwoOfFun`, `opTwoOfAdd`, `ringTwoOperations`, `ringTwoOperations_base`/`_carrier`/`_second`; the ring-to-two-operation *functor* is not built (Remaining obligations 2) |
+| two-operation pullback over `𝐒𝐞𝐭`, rings by refinement | **landed** | `Grounding.lean`: `twoOperations`, `twoOperationsForget`, `ringHomToMagma`, `ringForgetToMagma`, **`ringToTwoOperations : RingCat ⥤ ↥twoOperations.total`**, `ringRefinementTriangle_obj`/`_map`, `ringToTwoOperations_second_leg`, `ringRefinement_carrier`, `ringRefinementCarrier_map`; exact carrier agreement as in `Rem. 12.4` |
 | inverse classifier hosted on monoids; `𝐆𝐫𝐩 → 𝐌𝐨𝐧` fully faithful | **landed** | `Magmas.lean`: `inverseOnMonoids`, `inv_unique`, `map_inv_of_monoidHom`, `grpToMon_faithful`, `grpToMon_full`, `inverseOnMonoids_isProperty` |
-| `GroundingTests.lean`: both equivalences elaborate; the negative test | **landed for the set case** | `Algebra/Concrete/GroundingTests.lean`: `groundMonCat`, `groundMonInternal`, `roleAdd`, `roleMul`, `inverseClassifier_property`, `grpForget_full`/`_faithful`, `identityInvolution_not_inverse`, `identityInvolution_not_group`, `inverse_unique_on_monoid` |
+| `GroundingTests.lean`: both grounding equivalences elaborate; the negative test | **landed** | `Algebra/Concrete/GroundingTests.lean`: `groundMonCat`, `groundMonInternal`, `roleAdd`, `roleMul`, `inverseClassifier_property`, `grpForget_full`/`_faithful`, `identityInvolution_not_inverse`, `identityInvolution_not_group`, `inverse_unique_on_monoid`, `groundPseudomonoid`, `testStrongMonoidalMuIso`, `testStrongMonoidalEpsIso` |
 
-Both new modules are imported by `LeanCategories/All.lean`, added by explicit lines (the diff of
-`All.lean` is those two lines only).
+The three new modules `Grounding`, `Pseudomonoid` and `GroundingTests` are imported by
+`LeanCategories/All.lean`. The final increment adds exactly one further import line, for
+`CategoryTheory.OneCat.Pseudomonoid`.
 
 ## Focused evidence
 
@@ -100,24 +111,38 @@ bound, in `.scratch/wt005-t004` at this revision (toolchain `leanprover/lean4:v4
 | --- | --- | --- |
 | `Algebra/Concrete/Magmas.lean` | built, no warning of its own | 0 |
 | `CategoryTheory/OneCat/Grounding.lean` | built, no warning of its own | 0 |
-| `Algebra/Concrete/GroundingTests.lean` | built (6721 jobs), no warning of its own | 0 |
+| `CategoryTheory/OneCat/Pseudomonoid.lean` | built (1812 jobs), no warning of its own | 0 |
+| `Algebra/Concrete/GroundingTests.lean` | built (6724 jobs), no warning of its own | 0 |
 
-Red runs during this unit were iterations inside `Grounding.lean` (the `essSurj` comparison needed
-`opTwoOfMul` as an `abbrev`, and the unit diagrams needed the carried multiplication to reduce);
-their logs are the `build-timings/` records of the failing runs at this revision. No `sorry`, no
-`native_decide`, no axiom, no linter suppression, no dependency or toolchain change.
+The final `Pseudomonoid.lean` selector is
+`+LeanCategories.CategoryTheory.OneCat.Pseudomonoid` and the acceptance selector is
+`+LeanCategories.Algebra.Concrete.GroundingTests`, both under the same unchanged 60-second bound.
+Earlier red/green iterations and their exact exits remain in `build-timings/` and `build-logs/`:
+those include the `essSurj` repair (`opTwoOfMul` as an `abbrev`), the pair-level unitor repair
+(`prodMap`), the corrected ambient `Category` height, and the structure-eta (`congr`) repair.
+No `sorry`, no `native_decide`, no axiom, no linter suppression, no dependency or toolchain change,
+and no whole-gate run. The only warnings in the final recipe logs are pre-existing ones from
+`Foundation/Mathlib.lean` and `Magmas.lean`.
 
 ### Axiom reports
 
-`logs/axioms-probe.lean`, elaborated with `lake env lean -DrelaxedAutoImplicit=false`, exit 0. Every
-central declaration reports exactly `[propext, Classical.choice, Quot.sound]`: `algE1EquivMonCat`,
-`algE1EquivMon`, `E1Alg.toMonCat`, `e1AlgOfMonoid`, `e1ToMonCat_full`, `e1ToMonCat_faithful`,
-`e1ToMonCat_essSurj`, `associativeOps`, `elementOps`, `e1Stack`, `twoOperations`,
-`twoOperationsForget`, `ringTwoOperations`, `opTwoHomOfFun`, `opTwoHom_ext`,
-`addMagEquivMagmaCat`, `mulMagEquivMagmaCat`, `inverseOnMonoids`, `inverseOnMonoids_isProperty`,
-`grpToMon_full`, `grpToMon_faithful`, `groundMonInternal`. Subsets: `inv_unique` (none),
-`map_inv_of_monoidHom`/`identityInvolution_not_inverse`/`identityInvolution_not_group` (`propext`),
-`inverse_unique_on_monoid` (`Quot.sound`).
+`logs/axioms-probe.lean`, with actual output `logs/axioms.txt` (72 reports for the first three
+increments, then the final owner-field comparison reports), elaborated with
+`lake env lean -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true`, **exit 0**.
+No declaration uses `sorryAx`, `Lean.ofReduceBool` or `Lean.trustCompiler`; all reports use only
+`[propext, Classical.choice, Quot.sound]` or a subset of those three.
+
+The central `E_1`, role and inverse declarations, the negative tests, and
+`algE1EquivMonCat`/`algE1EquivMon`/`groundMonInternal` are included, as are every ring refinement
+declaration (`ringToTwoOperations`, `ringRefinementTriangle_obj` and `ringRefinementTriangle_map`,
+`ringToTwoOperations_second_leg`, `ringRefinement_carrier`, `ringRefinementCarrier_map`). The final
+categorical block reports `catObject`, `catSquare`, `catArity`, `binaryOpsOnCat`, `catStar` and
+`unitObjectOnCat`, the three `prodMap` facts, `Pseudomonoid`/`toMonoidal`/`ofMonoidal`,
+`Pseudomonoid.ext`, `monoidalCategory_ext`, both round trips, **and**
+`pseudomonoidEquivMonoidal` (`[propext, Quot.sound]`). It also reports `strongMonoidalEpsIso`,
+`strongMonoidalMuIso`, all four `_hom`/`_inv` owner-field equations, `strongMonoidal_id` and
+`strongMonoidal_comp`, and the three acceptance declarations `groundPseudomonoid`,
+`testStrongMonoidalMuIso` and `testStrongMonoidalEpsIso`.
 
 ### Not run
 
@@ -125,15 +150,26 @@ central declaration reports exactly `[propext, Classical.choice, Quot.sound]`: `
 whole-library gate, the acceptance is the focused elaboration of the modules above, and CI is the
 gate's owner.
 
+## The three published increments and the final complete candidate
+
+* `3418405c69dd76763199520c437c3a5a3fe42af6`: the set-level `E_1` grounding, role components,
+  inverse classifier and the negative involution test.
+* `64e4655e2db50371261a8f5edc9df07faeee2470`: the ring-to-two-operation functor and the
+  refinement-triangle/carrier facts.
+* `128002607fcd076eb25fcc7850a82940ba1175f0`: the categorical `E_1` classifiers for `𝐂𝐚𝐭`,
+  pseudomonoid data with both constructions, **both round trips**, and
+  `pseudomonoidEquivMonoidal`, together with the actual `F.Monoidal` comparison 2-cells and
+  identity/composition closure, and the complete acceptance and axiom evidence.
+
 ## Remaining obligations
 
-1. **The pseudomonoidal case of `Ex. 11.3` is not delivered.** Mathlib has `F.Monoidal` as the
-   strong-monoidal class but no pseudomonoid structure and no category of monoidal categories, so
-   the comparison has to be built: pseudomonoid data in `Cat` (associator isomorphism, pentagon,
-   unitors, triangle) against `Mathlib.CategoryTheory.Monoidal.Category`, with `F.Monoidal` as the
-   1-morphism class and its `ε`/`μ` comparisons as data. This is the largest open piece of FR-005.
-2. **The ring-to-two-operation functor is not built.** `ringTwoOperations` is the object-level
-   refinement (with the forget equations); the functor `RingCat ⥤ twoOperations.total` and the
-   iterated-refinement triangle (`U_+`, `U_×`, `Rem. 12.4`'s diamond) remain.
-3. No independent non-author review has been obtained for this contribution; T004 stays unchecked
-   and #30 open for it.
+No mathematical obligation selected for this implementation remains open: both grounding
+equivalences, the categorical pullback at `𝐂𝐚𝐭`, the role equivalences, the inverse classifier,
+the ring refinement and the negative involution test are proved and focused-green. The remaining
+owner-level obligations are:
+1. **Fresh non-author review.** The native run is blocked (dependency) at
+   `delivery-loop/2/audit-if-converged/audit-contribution`; this session has not obtained such a
+   review. T004 stays unchecked and #30 open.
+2. `just test` and a whole-`LeanCategories.All` elaboration have not been run: the assignment
+   required focused elaboration and no full gate, and CI owns the gate.
+3. T005 remains unassigned and #30 stays open.
