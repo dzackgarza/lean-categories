@@ -142,6 +142,31 @@ retained evidence.
 The branch replay's 82 axiom reports again use only `propext`, `Classical.choice` and
 `Quot.sound`, with no `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or new project axiom.
 
+## Issue #30 inherited scope
+
+Issue #30 is routed to feature 005 T001–T005. T001–T004 are already delivered on `main` with their
+own task records and evidence under `docs/evidence/feature-005-t00{1..4}/`; T004's completion record
+cites independent aligned verdict `7408220931` at `f784ed84`. T005 is the only remaining #30
+obligation. This branch starts at `f784ed84`, restores T004's completion record, and carries only
+the T005 implementation and its evidence. It does not replace T001–T004.
+
+The starting revision's T005 checkbox had been checked by the earlier, weaker candidate. Reverting
+that candidate restores the honest unchecked state; T005 is checked again only when this reviewed
+candidate has its own alignment verdict, following the same convention as T004.
+
+## Follow-up independent review of the branch candidate
+
+A fresh non-author review of the branch at `b50d86d5` returned **tasks_appended**. It found the
+T005 source and focused evidence plausible but required the delivery surface and records to match
+the owner's request:
+
+* push `itree/30` and open a pull request whose body contains `Closes #30`;
+* state how #30's earlier T001–T004 obligations relate to this T005 candidate;
+* obtain a fresh non-author alignment verdict for the repaired candidate before checking T005.
+
+The branch is pushed and the PR opened as a draft so the follow-up review sees the required delivery
+surface. T005 stays unchecked until the follow-up verdict, and the completion record will cite it.
+
 ## Axiom evidence
 
 `logs/axioms-probe.lean` was elaborated with exactly
