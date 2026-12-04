@@ -58,6 +58,8 @@ precede independent proof work, including across features. Each task records its
   `Algebra/Concrete/Magmas.lean`, `CategoryTheory/OneCat/Classifier.lean`. Decisions: D3, D5.
   Acceptance in a new `Algebra/Concrete/GroundingTests.lean`: the two equivalences elaborate;
   an involutive unary operation on a monoid that is not an inverse is refused as a group.
+  Completed at `f784ed84f492849985252b1ad127419ca307fe6f`; independent non-author review
+  returned **aligned** (issue comment `7408220931`). Owner-sdd run `c4bda62e` **delivered**.
 - [ ] T005 [US1] FR-006: refuse a second classifier row with the same classifier and host; record
   the fourteen collisions of #30 as fixtures; define the lattice-poset classifiers of #30 from
   their operations. Files: `Reg/Semantic.lean`. Acceptance in a new
