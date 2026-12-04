@@ -351,6 +351,7 @@ public import LeanCategories.CategoryTheory.OneCat.DiagramExtension
 public import LeanCategories.CategoryTheory.OneCat.OperadicMatching
 public import LeanCategories.CategoryTheory.OneCat.OperationClassifierTests
 public import LeanCategories.CategoryTheory.OneCat.Grounding
+public import LeanCategories.CategoryTheory.OneCat.Pseudomonoid
 public import LeanCategories.Modules.Annihilator
 public import LeanCategories.Schemes.OverRationals
 public import LeanCategories.Modules.Mathlib

@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LeanCategories.CategoryTheory.OneCat.Grounding
+public import LeanCategories.CategoryTheory.OneCat.Pseudomonoid
 public import LeanCategories.Algebra.Concrete.Magmas
 public import Mathlib.Tactic
 
@@ -53,6 +54,28 @@ theorem groundMonCat_nat_carrier :
 multiplication the `E_1`-algebra carries is `ℕ`'s own. -/
 theorem groundMonCat_nat_mul (a b : ℕ) :
     (show ℕ from a) * (show ℕ from b) = a * b := rfl
+
+/-! ## The categorical grounding (`Example 11.3`) -/
+
+/-- **Pseudomonoid data is the same as monoidal structure, by `pseudomonoidEquivMonoidal`. Both
+round trips are theorems of the module, not assumptions. -/
+noncomputable def groundPseudomonoid (C : Type u) [Category.{u} C] :
+    Pseudomonoid C ≃ MonoidalCategory C :=
+  pseudomonoidEquivMonoidal C
+
+/-- The strong-monoidal `1`-morphism comparisons are the actual comparison isomorphisms. -/
+noncomputable def testStrongMonoidalMuIso {C D : Type u} [Category.{u} C] [Category.{u} D]
+    [MonoidalCategory C] [MonoidalCategory D] (F : C ⥤ D) [F.Monoidal] (X Y : C) :
+    MonoidalCategoryStruct.tensorObj (F.obj X) (F.obj Y) ≅
+      F.obj (MonoidalCategoryStruct.tensorObj X Y) :=
+  strongMonoidalMuIso F X Y
+
+/-- The unit comparison is likewise an isomorphism. -/
+noncomputable def testStrongMonoidalEpsIso {C D : Type u} [Category.{u} C] [Category.{u} D]
+    [MonoidalCategory C] [MonoidalCategory D] (F : C ⥤ D) [F.Monoidal] :
+    MonoidalCategoryStruct.tensorUnit D ≅
+      F.obj (MonoidalCategoryStruct.tensorUnit C) :=
+  strongMonoidalEpsIso F
 
 /-! ## The operation roles of `Def. 12.2` -/
 
