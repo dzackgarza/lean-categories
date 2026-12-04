@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
-# Admit one logical Lean producer across worktrees while preserving the shared QC gate.
-# Time spent waiting for admission is part of the producer's budget, not free setup time.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Lake computes this workspace's dependency paths. Inherited host paths otherwise contaminate
-# Beam's import-basis check with duplicate, incompatible or trace-less roots.
 unset LEAN_PATH LEAN_SRC_PATH
 
 if [ "$#" -eq 0 ]; then
@@ -21,10 +17,10 @@ BUDGET="${LEAN_ADMISSION_BUDGET:-${LEAN_TEST_TIMEOUT:-60s}}"
 BUDGET_MS="$(python3 - "$BUDGET" <<'PY'
 import math, re, sys
 text = sys.argv[1]
-match = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)(ms|s)?", text)
+match = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)(ms|s|h)?", text)
 if match is None:
-    raise SystemExit(f"lean-admission: expected a positive duration such as 60s, 300s or 0.1s; got {text!r}")
-value = float(match.group(1)) * (1 if match.group(2) == "ms" else 1000)
+    raise SystemExit(f"lean-admission: expected a positive duration such as 60s, 0.1s or 1h; got {text!r}")
+value = float(match.group(1)) * {"ms": 1, "s": 1000, "h": 3600000, None: 1000}[match.group(2)]
 if not math.isfinite(value) or value <= 0:
     raise SystemExit(f"lean-admission: duration must be positive and finite; got {text!r}")
 print(math.ceil(value))
@@ -35,7 +31,6 @@ ENTRY_MS="$(clock_ms)"
 COMMON_DIR="$(git rev-parse --path-format=absolute --git-common-dir)"
 LOCK_FILE="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"
 if [ "${LEAN_ADMISSION_ACTIVE:-}" = "$LOCK_FILE" ]; then
-  # An already admitted producer group owns its slot before executing this nested helper.
   exec "$@"
 fi
 
@@ -59,8 +54,6 @@ if [ "$(clock_ms)" -gt "$((ENTRY_MS + BUDGET_MS))" ]; then
   exit 124
 fi
 
-# A caller within an admitted logical producer can invoke nested helpers without taking the
-# same lock a second time. The outer holder remains responsible for settling all children.
 if [ -n "${LEAN_ADMISSION_NESTED:-}" ]; then
   echo "lean-admission: nested coordination is not supported; use an active producer group" >&2
   exit 2
