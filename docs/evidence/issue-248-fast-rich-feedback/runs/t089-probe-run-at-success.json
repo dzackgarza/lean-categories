@@ -1,0 +1,22 @@
+{
+  "classification": "speculation_success",
+  "command": "scripts/beam-loop.sh run-at LeanCategories/Catalogue/Syntax.lean 1 368 0 example (s : CasCatalogue.CategoryFamilySchema) : s.parameterMetadata.size = s.parameterMetadata.size := rfl",
+  "diagnostics": null,
+  "document_progress": {
+    "done": true,
+    "range_end_line": 368,
+    "updates": 86
+  },
+  "error": null,
+  "exit_status": 0,
+  "host": "runnervm5g69j",
+  "operation": "run-at",
+  "readiness": null,
+  "revision": "2aca63321ea33bebabad8d8a1e3bd1a86a21b518",
+  "run": "20261204T205152.163272Z",
+  "stderr": [],
+  "success": true,
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "version": null,
+  "wall_ms": 115.875
+}

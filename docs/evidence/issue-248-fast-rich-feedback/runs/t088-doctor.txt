@@ -1,0 +1,26 @@
+doctor: root=/home/runner/work/lean-categories/lean-categories
+doctor: toolchain=leanprover/lean4:v4.37.0-rc1
+doctor: lean=/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean
+doctor: lake=/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lake
+doctor: lean-beam=/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean-beam
+doctor: lean-beam-mcp=/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean-beam-mcp
+doctor: shared_store=/home/runner/work/lean-categories/lean-categories/.git/lake-build-store (missing; run just cache)
+doctor: memory_available_mb=14635
+doctor: disk_available=74G
+doctor: lean_processes=none
+doctor: admission_lock=free (/tmp/ai-review-ci-heavy-gate/slot-1.lock)
+beam home: /home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1
+project root: /home/runner/work/lean-categories/lean-categories
+registry: /home/runner/work/lean-categories/lean-categories/.beam/beam-daemon.json
+daemon status: absent
+daemon incidents: none
+public command: lean-beam
+installation root: /home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1
+source commit: 10c7238efd7915bba2a7cca951c32b8485b8fa2e
+runtime payload: 4f55bb02ac31324520c56b8f6ca755ca:03e027e650c1a5ed74762d8e7b342d42a277056d29d0ea0fe2451f4feb65d7c3
+project target: Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+target membership: present
+lean binary: /home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean
+bundle id: 4f55bb02ac31324520c56b8f6ca755ca:03e027e650c1a5ed74762d8e7b342d42a277056d29d0ea0fe2451f4feb65d7c3
+bundle daemon: /home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/beam-daemon
+plugin: /home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/lib/lean-beam/libbeam_Beam_LSP.so

@@ -1,0 +1,18 @@
+{
+  "classification": "operation_result",
+  "command": "scripts/beam-loop.sh update LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean",
+  "diagnostics": null,
+  "document_progress": null,
+  "error": null,
+  "exit_status": 0,
+  "host": "runnervm5g69j",
+  "operation": "update",
+  "readiness": null,
+  "revision": "2aca63321ea33bebabad8d8a1e3bd1a86a21b518",
+  "run": "20261204T205654.929753Z",
+  "stderr": [],
+  "success": null,
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "version": 2,
+  "wall_ms": 114.045
+}
