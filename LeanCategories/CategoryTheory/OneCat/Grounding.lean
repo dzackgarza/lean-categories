@@ -399,6 +399,19 @@ noncomputable abbrev opTwoOfFun (X : Type u) (f : X → X → X) : operationObj 
         (Limits.prod.snd (X := X) (Y := X) p))),
     Iso.refl ((Limits.prod X X, X))⟩
 
+set_option backward.isDefEq.respectTransparency false in
+/-- The operation that the object attached to a function carries is that function. -/
+theorem opTwoOfFun_apply (X : Type u) (f : X → X → X) (a b : opTwoCarrier (opTwoOfFun X f)) :
+    e1Mul (opTwoOfFun X f) a b = f (show X from a) (show X from b) := by
+  have hpt : ∀ p : (Limits.prod X X : Type u),
+      opTwoMul (opTwoOfFun X f) p =
+        f (Limits.prod.fst (X := X) (Y := X) p) (Limits.prod.snd (X := X) (Y := X) p) := by
+    intro p
+    rw [opTwoMul]
+    rfl
+  change opTwoMul (opTwoOfFun X f) (prodPair a b) = _
+  rw [hpt, prodPair_fst, prodPair_snd]
+
 /-- The additive operation of a ring, as an object of `Op_2(𝐒𝐞𝐭)`. -/
 noncomputable abbrev opTwoOfAdd (R : RingCat.{u}) : operationObj 2 Sets.{u} :=
   opTwoOfFun (R : Type u) (fun a b => a + b)
@@ -423,5 +436,90 @@ theorem ringTwoOperations_second (R : RingCat.{u}) :
       (↾(fun p : (Limits.prod (R : Type u) (R : Type u) : Type u) =>
         (Limits.prod.fst (X := (R : Type u)) (Y := (R : Type u)) p) +
           (Limits.prod.snd (X := (R : Type u)) (Y := (R : Type u)) p))) := rfl
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A ring homomorphism as a morphism of the multiplicative magmas. -/
+noncomputable def ringHomToMagma {R S : RingCat.{u}} (φ : R ⟶ S) :
+    MagmaCat.of (R : Type u) ⟶ MagmaCat.of (S : Type u) :=
+  MagmaCat.ofHom
+    { toFun := fun a => ConcreteCategory.hom φ a
+      map_mul' := map_mul (ConcreteCategory.hom φ) }
+
+/-- `ringHomToMagma` sends identities to identities. -/
+theorem ringHomToMagma_id (R : RingCat.{u}) :
+    ringHomToMagma (𝟙 R) = 𝟙 (MagmaCat.of (R : Type u)) :=
+  MagmaCat.hom_ext (MulHom.ext fun _ => rfl)
+
+/-- `ringHomToMagma` sends composites to composites. -/
+theorem ringHomToMagma_comp {R S T : RingCat.{u}} (f : R ⟶ S) (g : S ⟶ T) :
+    ringHomToMagma (f ≫ g) = ringHomToMagma f ≫ ringHomToMagma g :=
+  MagmaCat.hom_ext (MulHom.ext fun _ => rfl)
+
+/-- The multiplicative magma of a ring, as the base leg `U_×` of `Def. 12.3`. -/
+noncomputable def ringForgetToMagma : RingCat.{u} ⥤ MagmaCat.{u} where
+  obj R := MagmaCat.of (R : Type u)
+  map {_R _S} φ := ringHomToMagma φ
+  map_id R := ringHomToMagma_id R
+  map_comp f g := ringHomToMagma_comp f g
+
+/-- **The functor from rings to the two-operation category** (`Def. 12.3`, `Rem. 12.4`): a ring goes
+to its multiplicative magma carrying the additive operation, and a ring homomorphism to the pair of
+its multiplicative and additive actions under the pullback's comparison. -/
+noncomputable def ringToTwoOperations : RingCat.{u} ⥤ ↥twoOperations.total where
+  obj R := ringTwoOperations R
+  map {_R _S} φ :=
+    { fst := ringHomToMagma φ
+      snd := opTwoHomOfFun (x := opTwoOfAdd _R) (y := opTwoOfAdd _S)
+        (fun a => ConcreteCategory.hom φ a)
+        (fun a b => by
+          have hR : opTwoMul (opTwoOfAdd _R) (prodPair a b) =
+              (show (_R : Type u) from a) + (show (_R : Type u) from b) :=
+            opTwoOfFun_apply (_R : Type u) (fun x y => x + y) a b
+          have hS : opTwoMul (opTwoOfAdd _S)
+              (prodPair ((ConcreteCategory.hom φ) a) ((ConcreteCategory.hom φ) b)) =
+              (show (_S : Type u) from (ConcreteCategory.hom φ) a) +
+                (show (_S : Type u) from (ConcreteCategory.hom φ) b) :=
+            opTwoOfFun_apply (_S : Type u) (fun x y => x + y) _ _
+          rw [hR, hS, map_add]) }
+  map_id R :=
+    CategoryTheory.Limits.CategoricalPullback.hom_ext (ringHomToMagma_id R)
+      (opTwoHom_ext (fun _ => rfl))
+  map_comp f g :=
+    CategoryTheory.Limits.CategoricalPullback.hom_ext (ringHomToMagma_comp f g)
+      (opTwoHom_ext (fun _ => rfl))
+
+/-- The base leg of the refinement: forgetting the second operation from a ring's point recovers
+its multiplicative magma. -/
+theorem ringToTwoOperations_base_obj (R : RingCat.{u}) :
+    twoOperations.forgetFunctor.obj (ringToTwoOperations.obj R) = MagmaCat.of (R : Type u) := rfl
+
+/-- The second leg of the refinement: the additive operation of the point is the one the functor
+puts on the carrier. -/
+theorem ringToTwoOperations_second_leg (R : RingCat.{u}) :
+    (ringToTwoOperations.obj R).snd = opTwoOfAdd R := rfl
+
+/-- **The iterated-refinement triangle** (`Rem. 12.4`), at objects: the base leg of a ring's
+refinement is the ring's multiplicative magma (`U_×`). -/
+theorem ringRefinementTriangle_obj (R : RingCat.{u}) :
+    twoOperations.forgetFunctor.obj (ringToTwoOperations.obj R) = ringForgetToMagma.obj R := rfl
+
+/-- **The iterated-refinement triangle** at every morphism: the two leg composites agree on ring
+homomorphisms, so the base leg is the multiplicative one and not a third construction. -/
+theorem ringRefinementTriangle_map {R S : RingCat.{u}} (φ : R ⟶ S) :
+    twoOperations.forgetFunctor.map (ringToTwoOperations.map φ) = ringForgetToMagma.map φ := rfl
+
+/-- **The carrier agreement of `Rem. 12.4`**, exactly: both legs of a ring's refinement have the
+ring itself as underlying set. -/
+theorem ringRefinement_carrier (R : RingCat.{u}) :
+    (twoOperationsForget.toFunctor.obj (ringToTwoOperations.obj R) : Type u) = (R : Type u) := rfl
+
+/-- The carrier agreement at every ring homomorphism: the composite of the refinement with the
+two-operation forgetful functor is the ring's own underlying-set functor on arrows. -/
+theorem ringRefinementCarrier_map {R S : RingCat.{u}} (φ : R ⟶ S) :
+    twoOperationsForget.toFunctor.map (ringToTwoOperations.map φ) =
+      (forget RingCat.{u}).map φ := by
+  refine ConcreteCategory.hom_ext (C := Type u) (CC := fun X => X) _ _ ?_
+  intro a
+  rfl
 
 end LeanCategories
