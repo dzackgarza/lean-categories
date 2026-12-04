@@ -62,7 +62,9 @@ logs and timing records. `just test-ci`/`just test` remain the independent full 
 **Project Type**: Lean library (formal mathematics and its registry)
 **Performance Goals**: tier-1 loop of each task under 300 s (constitution E1, E4)
 **Constraints**: one Lean process under `flock .tmp/lean.lock` (E10); no `sorry`, no axiom (M3)
-**Scale/Scope**: 44 issues and 7 COMPLAINTS.md entries; 100 registered categories; 675 registry rows at `443fba9`
+**Scale/Scope**: 44 mathematical issues (#182 to #225) and 7 COMPLAINTS.md entries; the
+separate #248 feedback-loop amendment (engineering support, not a 45th mathematical input);
+100 registered categories; 675 registry rows at `443fba9`
 
 ## Feedback-loop design (issue #248)
 
