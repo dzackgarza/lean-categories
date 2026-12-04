@@ -50,7 +50,7 @@ precede independent proof work, including across features. Each task records its
   D4. Acceptance in a new `CategoryTheory/OneCat/OperationClassifierTests.lean`:
   $\operatorname{Op}_2(\mathbf{Set})$ is equivalent to `MagmaCat`; the associativity extension
   classifier over it is equivalent to `Semigrp`.
-- [ ] T004 [US1] FR-005: prove $\operatorname{Alg}_{E_1}(\mathbf{Set}) \simeq \mathbf{Mon}$ through
+- [x] T004 [US1] FR-005: prove $\operatorname{Alg}_{E_1}(\mathbf{Set}) \simeq \mathbf{Mon}$ through
   `monTypeEquivalenceMon` and the pseudomonoid case with strong monoidal 1-morphisms; prove the
   role components equivalent to `MagmaCat`; build the two-operation pullback over
   $\mathbf{Set}$ and rings as its iterated refinement; host the inverse classifier on monoids and
@@ -58,7 +58,7 @@ precede independent proof work, including across features. Each task records its
   `Algebra/Concrete/Magmas.lean`, `CategoryTheory/OneCat/Classifier.lean`. Decisions: D3, D5.
   Acceptance in a new `Algebra/Concrete/GroundingTests.lean`: the two equivalences elaborate;
   an involutive unary operation on a monoid that is not an inverse is refused as a group.
-- [ ] T005 [US1] FR-006: refuse a second classifier row with the same classifier and host; record
+- [x] T005 [US1] FR-006: refuse a second classifier row with the same classifier and host; record
   the fourteen collisions of #30 as fixtures; define the lattice-poset classifiers of #30 from
   their operations. Files: `Reg/Semantic.lean`. Acceptance in a new
   `Reg/ClassifierIdentityTests.lean`: each fixture registers once and its second spelling is an

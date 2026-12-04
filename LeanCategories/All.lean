@@ -362,6 +362,8 @@ public import LeanCategories.Catalogue.Semantics.Algebra.MagmaOperations
 public import LeanCategories.Catalogue.Semantics.Algebra.SemiringPorts
 public import LeanCategories.Catalogue.Semantics.Algebra.ArithmeticRefinements
 public import LeanCategories.Catalogue.Registry.LimitShapeNameTests
+public import LeanCategories.Catalogue.Registry.ClassifierIdentityTests
+public import LeanCategories.Orders.LatticeClassifiers
 public import LeanCategories.Catalogue.Semantics.Foundation.Rankings
 public import LeanCategories.Catalogue.Semantics.Algebra.PrimeResidueFields
 public import LeanCategories.Catalogue.Semantics.Algebra.AutomorphismArrows
