@@ -64,6 +64,10 @@ test-file FILE:
         *.lean) ;;
         *) echo "test-file: expected one .lean source path" >&2; exit 2 ;;
     esac
+    if [ ! -f "$source_path" ]; then
+        echo "test-file: no such Lean source file: $source_path" >&2
+        exit 2
+    fi
     module="${source_path%.lean}"
     module="${module//\//.}"
     export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
@@ -110,7 +114,11 @@ test:
     export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
-    scripts/build-timing.sh --log bash -c '
+    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"
+    lock_dir="$common_dir/.tmp"; mkdir -p "$lock_dir"
+    lock="$lock_dir/lean.lock"
+    echo "test: admission lock=$lock"
+    flock "$lock" scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         scripts/cache-get.sh
         scripts/build-timing.sh

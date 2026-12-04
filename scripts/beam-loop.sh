@@ -61,11 +61,16 @@ case "$cmd" in
     exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" recover "$@"
     ;;
   check)
-    # One-shot focused diagnostic: start a temporary Beam owner under the
-    # admission lock, update+sync one file, print JSON, stop. This does not
-    # keep warm state (use `serve` for that) but provides real Beam diagnostics
-    # without a second resident process.
+    # Focused diagnostic for one file. If a Beam session is already running,
+    # use it (preserving warm state). Otherwise start a temporary owner under
+    # the admission lock, update+sync, print JSON, and stop it.
     file="${1:?check requires a repository-relative .lean source path}"
+    case "$file" in /*|*..*) echo "beam check: expected a repository-relative .lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "beam check: expected one .lean source path" >&2; exit 2 ;; esac
+    state=$("$BEAM_BIN" --root "$root" --session-dir "$session_dir" status 2>/dev/null | python3 -c 'import sys,json; print(json.load(sys.stdin).get("result",{}).get("state",""))' 2>/dev/null || true)
+    if [ "$state" = "running" ]; then
+      "$BEAM_BIN" --root "$root" --session-dir "$session_dir" update "$file" >/dev/null
+      exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" sync "$file"
+    fi
     "$BEAM_BIN" --root "$root" doctor >/dev/null
     exec flock "$lock" bash -c '
       set -euo pipefail
@@ -74,7 +79,6 @@ case "$cmd" in
       pid=$!
       cleanup() { "$beam" --root "$root" --session-dir "$session" stop >/dev/null 2>&1 || true; wait "$pid" 2>/dev/null || true; }
       trap cleanup EXIT
-      # wait for running
       for i in $(seq 1 50); do
         state=$("$beam" --root "$root" --session-dir "$session" status 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get(\"result\",{}).get(\"state\",\"\"))" 2>/dev/null || true)
         [ "$state" = "running" ] && break
