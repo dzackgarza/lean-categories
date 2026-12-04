@@ -140,7 +140,7 @@ end Reindexed
 `CategoricalPullback.functorEquiv`: for every category `X`, functors `X ⥤ (reindex F A).total` are
 the 2-commutative squares with apex `X` over the cospan `D --F--> C <--forget-- A.total`, with the
 natural isomorphisms themselves as the 2-cells. -/
-noncomputable def Classifier.reindex_universal {C D : ObjCat.{uObj, uHom}} (F : D ⟶ C)
+noncomputable def Classifier.reindexUniversal {C D : ObjCat.{uObj, uHom}} (F : D ⟶ C)
     (A : Classifier C) (X : Type (max uObj uHom)) [Category.{uHom} X] :
     (X ⥤ ((Classifier.reindex F A).total : Type (max uObj uHom))) ≌
       CategoricalPullback.CatCommSqOver F.toFunctor A.forget.toFunctor X :=
@@ -151,7 +151,7 @@ with the two projections. -/
 theorem Classifier.reindex_universal_fst {C D : ObjCat.{uObj, uHom}} (F : D ⟶ C) (A : Classifier C)
     (X : Type (max uObj uHom)) [Category.{uHom} X]
     (J : X ⥤ ((Classifier.reindex F A).total : Type (max uObj uHom))) :
-    ((Classifier.reindex_universal F A X).functor.obj J).fst =
+    ((Classifier.reindexUniversal F A X).functor.obj J).fst =
       J ⋙ (Classifier.reindex F A).baseProjection.toFunctor := rfl
 
 /-! ## The identity and composition equivalences of the categorical pullback
