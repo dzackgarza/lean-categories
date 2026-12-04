@@ -128,7 +128,7 @@ profile FILE:
     scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
-      lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=50 -Dpp.profiler=true "$1"
+      lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=50 --profile "$1"
     ' _ "$source_path"
 
 [private]
