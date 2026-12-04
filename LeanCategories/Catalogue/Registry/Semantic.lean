@@ -49,7 +49,6 @@ inductive SemanticEntry
   | category (e : NamedCategoryEntry)
   | categoryFamily (e : CategoryFamilyEntry)
   | classifier (e : ClassifierEntry)
-  | classifierAlias (e : ClassifierAliasEntry)
   | functor (e : FunctorEntry)
   | opaque (e : OpaqueCategoryEntry)
   | fibration (e : FibrationEntry)
@@ -79,7 +78,6 @@ def SemanticEntry.stableId : SemanticEntry → String
   | .category e => e.id.raw
   | .categoryFamily e => e.id.raw
   | .classifier e => e.id.raw
-  | .classifierAlias e => e.id.raw
   | .functor e => e.id.raw
   | .opaque e => e.id.raw
   | .fibration e => e.id.raw
@@ -110,7 +108,6 @@ def SemanticEntry.declarations : SemanticEntry → Array Name
       | none => #[]
   | .categoryFamily e => #[e.realization, e.transport]
   | .classifier e => #[e.declaration, e.realization]
-  | .classifierAlias _ => #[]
   | .functor e => #[e.declaration, e.realization]
   | .opaque e => #[e.declaration, e.realization] ++
       e.ports.flatMap fun p => #[p.declaration, p.realization]
@@ -145,7 +142,6 @@ structure SemanticState where
   categories : Array NamedCategoryEntry := #[]
   categoryFamilies : Array CategoryFamilyEntry := #[]
   classifiers : Array ClassifierEntry := #[]
-  classifierAliases : Array ClassifierAliasEntry := #[]
   functors : Array FunctorEntry := #[]
   opaqueCategories : Array OpaqueCategoryEntry := #[]
   fibrations : Array FibrationEntry := #[]
@@ -207,18 +203,6 @@ def SemanticState.operationBindings (state : SemanticState) (owner : CategoryExp
 def SemanticState.classifier? (state : SemanticState) (id : ClassifierId) :
     Option ClassifierEntry :=
   state.classifiers.find? fun entry => entry.id == id
-
-/-- Registered classifier-alias lookup by stable ID. -/
-def SemanticState.classifierAlias? (state : SemanticState) (id : ClassifierId) :
-    Option ClassifierAliasEntry :=
-  state.classifierAliases.find? fun entry => entry.id == id
-
-/-- The canonical classifier identity of an ID: an alias resolves to its target. -/
-def SemanticState.canonicalClassifierId (state : SemanticState) (id : ClassifierId) :
-    ClassifierId :=
-  match state.classifierAlias? id with
-  | some aliasEntry => aliasEntry.target
-  | none => id
 
 /-- Typed opaque-port lookup by stable ID. -/
 def SemanticState.opaquePort? (state : SemanticState) (id : OpaquePortId) : Option StructuralPortEntry :=
@@ -433,7 +417,6 @@ private def SemanticState.apply : SemanticState → SemanticEntry → SemanticSt
   | s, .category e => { s with categories := s.categories.push e }
   | s, .categoryFamily e => { s with categoryFamilies := s.categoryFamilies.push e }
   | s, .classifier e => { s with classifiers := s.classifiers.push e }
-  | s, .classifierAlias e => { s with classifierAliases := s.classifierAliases.push e }
   | s, .functor e => { s with functors := s.functors.push e }
   | s, .opaque e => { s with opaqueCategories := s.opaqueCategories.push e }
   | s, .fibration e => { s with fibrations := s.fibrations.push e }
@@ -461,7 +444,6 @@ def SemanticState.entries (state : SemanticState) : List SemanticEntry :=
   state.categories.toList.map SemanticEntry.category ++
     state.categoryFamilies.toList.map SemanticEntry.categoryFamily ++
     state.classifiers.toList.map SemanticEntry.classifier ++
-    state.classifierAliases.toList.map SemanticEntry.classifierAlias ++
     state.functors.toList.map SemanticEntry.functor ++
     state.opaqueCategories.toList.map SemanticEntry.opaque ++
     state.fibrations.toList.map SemanticEntry.fibration ++
@@ -615,18 +597,6 @@ example : !opaqueCategoryMatchesCategory
     native_decide
   simp [opaqueCategoryMatchesCategory, differentIds]
 
-/-- The classifier row carrying this semantic declaration, if any. -/
-def SemanticState.classifierByDeclaration? (state : SemanticState) (declaration : Name) :
-    Option ClassifierEntry :=
-  state.classifiers.find? fun entry => entry.declaration == declaration
-
-/-- The existing classifier row with the same semantic identity on the same host, if any.
-Classifier identity is the realized declaration (one semantic classifier), not the stable ID.
-The host is compared by syntactic expression equality. -/
-def SemanticState.classifierSemanticCollision? (state : SemanticState) (e : ClassifierEntry) :
-    Option ClassifierEntry :=
-  state.classifiers.find? fun other =>
-    other.id != e.id && other.declaration == e.declaration && other.host.syntacticEq e.host
 def validatePersistedSemanticState (state : SemanticState) : Except String Unit := do
   if let some id := state.duplicateEntryId then
     throw s!"duplicate normalized-category registry ID {id}"
@@ -656,17 +626,6 @@ def validatePersistedSemanticState (state : SemanticState) : Except String Unit 
   for classifier in state.classifiers do
     unless classifier.host.isRegistered state && classifier.host.referencesValid state do
       throw s!"classifier entry {classifier.id.raw} has an unresolved registry reference"
-    if let some other := state.classifierSemanticCollision? classifier then
-      throw s!"classifier entry {classifier.id.raw} duplicates classifier {other.id.raw} on the same host"
-  for aliasEntry in state.classifierAliases do
-    match state.classifier? aliasEntry.target with
-    | none =>
-        throw s!"classifier alias {aliasEntry.id.raw} has an unregistered target {aliasEntry.target.raw}"
-    | some _ =>
-        if state.classifierAlias? aliasEntry.target |>.isSome then
-          throw s!"classifier alias {aliasEntry.id.raw} targets another alias {aliasEntry.target.raw}"
-        if (state.classifiers.any (·.id == aliasEntry.id)) then
-          throw s!"classifier alias {aliasEntry.id.raw} collides with a classifier row"
   for opaqueEntry in state.opaqueCategories do
     let some category := state.categories.find? (·.id == opaqueEntry.id)
       | throw s!"opaque category entry {opaqueEntry.id.raw} has no registered category"
@@ -1610,7 +1569,7 @@ def ensureClassifierRealization (realization : Name) : MetaM Unit := do
 /-- Require a declaration to return a classifier after its parameters are supplied. -/
 def ensureClassifierDeclaration (declaration : Name) : MetaM Unit := do
   let result ← declarationResultType declaration
-  unless result.isAppOf ``LeanCategories.Classifier do
+  unless result.isAppOfArity ``LeanCategories.Classifier 1 do
     throwError "registry declaration {declaration} must return Classifier _, but returns {result}"
 
 def validateClassifierDeclarationRealization (_state : SemanticState) (entry : ClassifierEntry) :
@@ -2013,7 +1972,6 @@ def validateProperty (state : SemanticState) (e : PropertyEntry) : MetaM Unit :=
     if (state.routes receiver classifier.host).isEmpty then
       throwError "property {e.id.raw}: its receiver has no structural route to the host of \
         {e.classifier.raw}"
-
 
 /-- The registered atom category that `e`'s declaration is a property subcategory of, if any.
 
@@ -3181,17 +3139,6 @@ def validateSemanticEntryDeclaration (entry : SemanticEntry) : MetaM Unit := do
       ensureClassifierDeclaration e.declaration
       ensureClassifierRealization e.realization
       validateClassifierDeclarationRealization state e
-      if let some other := state.classifierSemanticCollision? e then
-        throwError "classifier {e.id.raw} duplicates the semantic identity of {other.id.raw} on host {repr e.host}: one semantic classifier per host (use a ClassifierAliasEntry for a second spelling)"
-  | .classifierAlias e => do
-      let some target := state.classifier? e.target
-        | throwError "classifier alias {e.id.raw} names an unregistered classifier target {e.target.raw}"
-      if state.classifierAlias? e.target |>.isSome then
-        throwError "classifier alias {e.id.raw} targets another alias {e.target.raw}; aliases must name a canonical classifier row"
-      if (state.classifier? e.id).isSome then
-        throwError "classifier alias {e.id.raw} collides with an existing classifier row"
-      if (state.classifierAlias? e.id).isSome then
-        throwError "duplicate classifier alias {e.id.raw}"
   | .functor e => do
       match e.expression with
       | .atomic id =>
@@ -3245,7 +3192,6 @@ def semanticRowsByModule (env : Environment) : Array (Name × Array SemanticEntr
 /-- The declarations of a row that denote operations, elements and domains, which the totality
 gate reads (LC-14, LC-16). -/
 def SemanticEntry.totalityDeclarations : SemanticEntry → Array Name
-  | .classifierAlias _ => #[]
   | .object e => #[e.declaration] ++ e.generator.toArray ++ e.application.toArray ++
       e.components.toArray.flatMap (fun components => #[components.arity, components.projection]) ++
       e.constants.toArray ++ e.inclusion.toArray ++ e.admission.toArray
@@ -3296,17 +3242,6 @@ private def persistSemanticEntry (entry : SemanticEntry) : MetaM Unit := do
   | .classifier e =>
       unless e.host.isRegistered state && e.host.referencesValid state do
         throwError "classifier entry {e.id.raw} has an unresolved or unregistered host"
-      if let some other := state.classifierSemanticCollision? e then
-        throwError "classifier {e.id.raw} duplicates the semantic identity of {other.id.raw}           on host {repr e.host}: one semantic classifier per host (use a ClassifierAliasEntry           for a second spelling)"
-  | .classifierAlias e =>
-      let some _ := state.classifier? e.target
-        | throwError "classifier alias {e.id.raw} names an unregistered classifier target             {e.target.raw}"
-      if state.classifierAlias? e.target |>.isSome then
-        throwError "classifier alias {e.id.raw} targets another alias {e.target.raw}; aliases           must name a canonical classifier row"
-      if (state.classifier? e.id).isSome then
-        throwError "classifier alias {e.id.raw} collides with an existing classifier row"
-      if (state.classifierAlias? e.id).isSome then
-        throwError "duplicate classifier alias {e.id.raw}"
   | .opaque e =>
       let category ← match state.categories.find? (·.id == e.id) with
         | some category => pure category

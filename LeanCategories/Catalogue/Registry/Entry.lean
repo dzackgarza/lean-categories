@@ -514,13 +514,6 @@ structure ClassifierEntry where
   realization : Lean.Name
   deriving Repr, Inhabited
 
-/-- A spelling alias for an existing classifier identity. This is presentation metadata, not an
-independent classifier row (feature 005 FR-006). -/
-structure ClassifierAliasEntry where
-  id : ClassifierId
-  target : ClassifierId
-  deriving Repr, Inhabited
-
 /-- A typed functor declaration, with expression endpoints checked by Lean. -/
 structure FunctorEntry where
   id : FunctorId
