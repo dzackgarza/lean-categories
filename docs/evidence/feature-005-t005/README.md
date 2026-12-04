@@ -143,6 +143,19 @@ removed mathematically, not relabelled or waived. Another fresh independent alig
 still required. The former flexible-tactic oracle proof was replaced by explicit finite cases
 without adding suppression; the four unused-instance helpers were scoped with `omit`.
 
+### Fourth independent finding: the retained chain is distributive
+
+The fourth independent DeepSeek review independently established the functional obligations but
+returned **tasks_appended** for one mathematical misstatement in a comment. The retained
+three-chain oracle had been described as “nondistributive”; it is instead the down-set lattice of
+`x < z, y < z` with a new bottom and is distributive. The full report is
+`independent-review-chain-tasks-appended.md`, and `logs/day-distributivity-check.txt` verifies the
+distributive law on all 125 triples while returning false on the genuine `N5` fixture. The docstring
+now says **distributive**, retains the true non-chain assertion, and distinguishes it from the
+pentagon. No definition, proof statement or mathematical classifier was changed by this final
+comment-only repair. The previous all-five-left-modularity observation was therefore also telling:
+this particular five-point lattice is not the non-left-modular pentagon.
+
 ## Focused elaboration
 
 All commands use the existing `just test-file` recipe with its 60-second per-file default, under the
@@ -151,7 +164,7 @@ worktree's standard `relaxedAutoImplicit=false` and `weak.linter.mathlibStandard
 | Selector | Raw log | Result / timing |
 | --- | --- | --- |
 | `just test-file LeanCategories/Catalogue/Registry/Semantic.lean` | `logs/semantic-trim-repair.log` | exit 0, 5744 jobs, 4.900 s; timing records `semantic-build-timing.{log,tsv}` |
-| `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/classifier-identity-trim-repair.log` | exit 0, 7432 jobs, 1.100 s, including the non-chain and genuine pentagon oracles; timing records `classifier-identity-build-timing.{log,tsv}` |
+| `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/classifier-identity-final.log` | exit 0, 7432 jobs after the distributivity-comment correction, including the non-chain and genuine pentagon oracles; timing records `classifier-identity-build-timing.{log,tsv}` |
 
 The current green logs at `7133a8f0` were elaborations of the repaired sources, not synthetic
 success transcripts. Their recorded HEAD is the parent `4053242e` because the source files were
@@ -198,10 +211,10 @@ operations/category/finite generation, and every new realization witness.
 
 ## Review and delivery status
 
-All three independent reviews returned **tasks_appended**, not approval. The duplicate-mask repair
-has been independently confirmed. The Day-order defect is repaired at `d7a03fed`, and the
-trim/distinctness defects are repaired at `7133a8f0`. The latter commit also corrects the mistaken
-chain/pentagon identification and tests a genuine diamond-derived pentagon. The resulting candidate
-must still receive a fresh non-author aligned verdict; none of the three earlier verdicts
-establishes alignment. No whole-suite or issue-close conclusion is recorded here, and no completion
-checkbox is inferred.
+Each of the four independent reviews returned **tasks_appended**, not approval; none is a prior
+aligned verdict that can be reused. The fourth review independently established the functional
+obligations and isolated only the retained chain's incorrect nondistributivity label, corrected
+above. The duplicate-mask repair has been independently confirmed. The Day-order defect is repaired
+at `d7a03fed`, and the trim/distinctness defects at `7133a8f0`. A fresh non-author aligned verdict
+on the comment-corrected candidate is still required before delivery. No whole-suite or issue-close
+conclusion is recorded here, and no completion checkbox is inferred.
