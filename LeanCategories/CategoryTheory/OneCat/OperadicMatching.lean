@@ -507,4 +507,165 @@ noncomputable def associahedralAssociator : OperadicMatchingHook Sets.{u} where
   arity := 3
   datum := associativityDatum
 
+
+/-! ## The pentagon stage over the associativity stage
+
+The arity-4 cell of the Stasheff presentation: the two outer paths of the five parenthesizations of
+a four-fold product, over the associativity stage's own total (`Def. 10.2`: "the lower operations
+determine a boundary"). The two sides are the `0`-truncated pentagon of `Remark 9.3`: the boundary
+is the pair, the cell is the interval. -/
+
+/-- The associator of the type-level product, elementwise (Mathlib's `Limits.prod.associator`). -/
+theorem prodAssociator_apply (X Y Z : Type u) (x : X) (y : Y) (z : Z) :
+    (Limits.prod.associator X Y Z).hom (prodPair (prodPair x y) z) =
+      prodPair x (prodPair y z) := by
+  rw [Limits.prod.associator, prod_lift_apply]
+  congr 1
+  · rw [ConcreteCategory.comp_apply, prodPair_fst, prodPair_fst]
+  · rw [prod_lift_apply]
+    congr 1
+    · rw [ConcreteCategory.comp_apply, prodPair_fst, prodPair_snd]
+    · rw [prodPair_snd]
+
+/-- The four-fold product of a carrier, the source of the pentagon sides. -/
+abbrev opTwoQuad (x : operationObj 2 Sets.{u}) : Type u :=
+  (Limits.prod (opTwoTriple x) (opTwoCarrier x) : Type u)
+
+/-- The left-hand outer path `((a * b) * c) * d` of the pentagon. -/
+noncomputable def leftFour (x : operationObj 2 Sets.{u}) : opTwoQuad x ⟶ opTwoCarrier x :=
+  Limits.prod.map (assocLeft x) (𝟙 (opTwoCarrier x)) ≫ opTwoMul x
+
+/-- The right-hand outer path `a * (b * (c * d))` of the pentagon. -/
+noncomputable def rightFour (x : operationObj 2 Sets.{u}) : opTwoQuad x ⟶ opTwoCarrier x :=
+  (Limits.prod.associator (opTwoPair x) (opTwoCarrier x) (opTwoCarrier x)).hom ≫
+    (Limits.prod.associator (opTwoCarrier x) (opTwoCarrier x) (opTwoPair x)).hom ≫
+      Limits.prod.map (𝟙 (opTwoCarrier x))
+        (Limits.prod.map (𝟙 (opTwoCarrier x)) (opTwoMul x)) ≫
+        Limits.prod.map (𝟙 (opTwoCarrier x)) (opTwoMul x) ≫ opTwoMul x
+
+/-- Every element of the four-fold product is the nested pairing of its four projections. -/
+theorem prod_quad_eta {X : Type u}
+    (p : (Limits.prod (Limits.prod (Limits.prod X X) X) X : Type u)) :
+    p = prodPair
+      (prodPair
+        (prodPair
+          (Limits.prod.fst (X := X) (Y := X)
+            (Limits.prod.fst (X := Limits.prod X X) (Y := X)
+              (Limits.prod.fst (X := Limits.prod (Limits.prod X X) X) (Y := X) p)))
+          (Limits.prod.snd (X := X) (Y := X)
+            (Limits.prod.fst (X := Limits.prod X X) (Y := X)
+              (Limits.prod.fst (X := Limits.prod (Limits.prod X X) X) (Y := X) p))))
+        (Limits.prod.snd (X := Limits.prod X X) (Y := X)
+          (Limits.prod.fst (X := Limits.prod (Limits.prod X X) X) (Y := X) p)))
+      (Limits.prod.snd (X := Limits.prod (Limits.prod X X) X) (Y := X) p) := by
+  conv_lhs =>
+    rw [← prodPair_eta p]
+    rw [← prodPair_eta (Limits.prod.fst (X := Limits.prod (Limits.prod X X) X) (Y := X) p)]
+    rw [← prodPair_eta (Limits.prod.fst (X := Limits.prod X X) (Y := X)
+      (Limits.prod.fst (X := Limits.prod (Limits.prod X X) X) (Y := X) p))]
+
+theorem leftFour_apply (x : operationObj 2 Sets.{u}) (a b c d : opTwoCarrier x) :
+    setsApply (leftFour x) (prodPair (prodPair (prodPair a b) c) d) =
+      opTwoMul x (prodPair (opTwoMul x (prodPair (opTwoMul x (prodPair a b)) c)) d) := by
+  simp only [leftFour, setsApply, ConcreteCategory.comp_apply, ConcreteCategory.id_apply,
+    prod_map_apply, assocLeft_apply]
+
+theorem rightFour_apply (x : operationObj 2 Sets.{u}) (a b c d : opTwoCarrier x) :
+    setsApply (rightFour x) (prodPair (prodPair (prodPair a b) c) d) =
+      opTwoMul x (prodPair a (opTwoMul x (prodPair b (opTwoMul x (prodPair c d))))) := by
+  simp only [rightFour, setsApply, ConcreteCategory.comp_apply, ConcreteCategory.id_apply,
+    prod_map_apply, prodAssociator_apply]
+
+theorem leftFour_natural {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) :
+    leftFour x ≫ f.fst =
+      Limits.prod.map (W := opTwoTriple x) (Y := opTwoTriple y)
+        (Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
+          (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst)
+        f.fst ≫ leftFour y := by
+  refine ConcreteCategory.hom_ext _ _ ?_
+  intro p
+  show setsApply (leftFour x ≫ f.fst) p =
+    setsApply (Limits.prod.map (W := opTwoTriple x) (Y := opTwoTriple y)
+      (Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
+        (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst)
+      f.fst ≫ leftFour y) p
+  rw [setsApply_comp, setsApply_comp, prod_quad_eta p]
+  simp only [prod_map_apply, leftFour_apply, opTwoMul_apply]
+
+theorem rightFour_natural {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) :
+    rightFour x ≫ f.fst =
+      Limits.prod.map (W := opTwoTriple x) (Y := opTwoTriple y)
+        (Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
+          (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst)
+        f.fst ≫ rightFour y := by
+  refine ConcreteCategory.hom_ext _ _ ?_
+  intro p
+  show setsApply (rightFour x ≫ f.fst) p =
+    setsApply (Limits.prod.map (W := opTwoTriple x) (Y := opTwoTriple y)
+      (Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
+        (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst)
+      f.fst ≫ rightFour y) p
+  rw [setsApply_comp, setsApply_comp, prod_quad_eta p]
+  simp only [prod_map_apply, rightFour_apply, opTwoMul_apply]
+
+/-- The comparison that a morphism of `Op_2(Sets)` induces at the four-fold product. -/
+noncomputable def quadComponent {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) :
+    opTwoQuad x ⟶ opTwoQuad y :=
+  Limits.prod.map (W := opTwoTriple x) (Y := opTwoTriple y)
+    (Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
+      (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst) f.fst
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The comparison of the identity morphism at the four-fold product. -/
+theorem quadComponent_id (x : operationObj 2 Sets.{u}) :
+    quadComponent (𝟙 x) = 𝟙 (opTwoQuad x) := by
+  rw [quadComponent, CategoryTheory.Limits.CategoricalPullback.id_fst,
+    prod_map_id, prod_map_id, prod_map_id]
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The comparison of a composite at the four-fold product. -/
+theorem quadComponent_comp {x y z : operationObj 2 Sets.{u}} (f : x ⟶ y) (g : y ⟶ z) :
+    quadComponent (f ≫ g) = quadComponent f ≫ quadComponent g := by
+  rw [quadComponent, quadComponent, quadComponent,
+    CategoryTheory.Limits.CategoricalPullback.comp_fst,
+    ← prod_map_comp_map, ← prod_map_comp_map, ← prod_map_comp_map]
+
+/-- The pentagon boundary of an object of `Op_2(Sets)` as a parallel pair of diagrams. -/
+noncomputable def pentagonBuildFunctor :
+    ↥(operationObj 2 Sets.{u}) ⥤ (WalkingParallelPair ⥤ Type u) where
+  obj x := Limits.parallelPair (leftFour x) (rightFour x)
+  map {x y} f := parallelNatTrans (quadComponent f) f.fst
+    (leftFour_natural f).symm (rightFour_natural f).symm
+  map_id x := by
+    refine NatTrans.ext ?_
+    funext X
+    cases X with
+    | zero => simp only [parallelNatTrans, quadComponent_id, NatTrans.id_app,
+        Limits.parallelPair_obj_zero]
+    | one => simp only [parallelNatTrans, baseComponent_id, NatTrans.id_app,
+        Limits.parallelPair_obj_one]
+  map_comp f g := by
+    refine NatTrans.ext ?_
+    funext X
+    cases X with
+    | zero => simp only [parallelNatTrans, quadComponent_comp, NatTrans.comp_app]
+    | one => simp only [parallelNatTrans, baseComponent_comp, NatTrans.comp_app]
+
+/-- **The boundary-extension datum of the pentagon cell**: the base is the associativity stage's
+own total, so the pentagon's boundary is built from the lower (ternary) operations, and the cell is
+the interval whose arrow is the filler. -/
+noncomputable def pentagonDatum : BoundaryExtensionDatum Sets.{u} where
+  boundary := parallelBoundary
+  shape := intervalCell
+  inclusion := collapse
+  base := associahedralAssociator.matchingObj
+  build := ((associativityDatum.baseProjection).toFunctor ⋙ pentagonBuildFunctor).toCatHom
+
+/-- **The arity-4 stage of the Stasheff presentation over `Sets`**: the pentagon, as the matching
+hook of `Def. 10.2` over the associativity stage's total. -/
+noncomputable def associahedralPentagon : OperadicMatchingHook Sets.{u} where
+  presentation := CofibrantOperadModel.stasheffAssociahedra
+  arity := 4
+  datum := pentagonDatum
+
 end LeanCategories
