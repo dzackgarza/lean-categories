@@ -4,15 +4,19 @@ Evidence for `specs/005-catalogue-foundation-and-release/tasks.md` T003 (lean-ca
 FR-004). This session's GitHub connector cannot comment on #30, so this file is the durable record
 of the search, the decisions and the checks. T003 stays **unchecked** and #30 **open**.
 
-**This is a partial contribution and it does not satisfy T003's acceptance.** What landed is the
-declaration layer of FR-004 — the arrow and diagram objects, the operation classifier
-`Op_n(ℰ)`, the diagram-extension classifier of a boundary-extension datum, and the operadic
-matching hook with the named cofibrant associahedral presentation and the `Op_2(Sets)`
-multiplication it consumes. What did not land is the acceptance half: the arity-3/arity-4
-instantiation of the hook over those shapes, the new
-`CategoryTheory/OneCat/OperationClassifierTests.lean`, and the two equivalences
-`Op_2(𝐒𝐞𝐭) ≌ MagmaCat` and `associativity classifier ≌ Semigrp`. The sections below say exactly
-where the boundary is; nothing here is claimed as T003's acceptance.
+**This is still a partial contribution and it does not satisfy T003's acceptance.** It now holds
+the whole declaration layer of FR-004 — the arrow and diagram objects, `Op_n(ℰ)`, the
+diagram-extension classifier, the matching hook with the named cofibrant associahedral
+presentation, *both* instantiations of the hook (arity 3 over `Op_2(𝐒𝐞𝐭)`, arity 4 over the
+associativity stage's total), the new `OperationClassifierTests.lean`, and the first of the two
+acceptance equivalences, `Op_2(𝐒𝐞𝐭) ≌ MagmaCat` (`opTwoEquivMagmaCat`, full, faithful and
+essentially surjective). The second equivalence is one functor short of done: the semigroup
+structure of an object of the arity-3 stage (`assocSemigroup`, from `assocStage_sides`) and the
+functor `assocToSemigrp : associahedralAssociator.matchingObj ⤳ Semigrp` are proved, and
+`EssSurj`/`Full`/`Faithful` for it are not. The exact failing goal is recorded verbatim in
+`logs/assocFillerIso-attempt.txt`; it is an elaboration obstruction in the reduction of the
+restricted interval diagram, not a mathematical one. Nothing here is claimed as T003's
+acceptance.
 
 ## Request and starting revision
 
@@ -107,10 +111,10 @@ Mathlib and the corpus were read at the pinned revision in this worktree's own
 | `Op_n(ℰ) = ℰ ×^h_{ℰ × ℰ} Ar(ℰ)` | **landed** | `OperationClassifier.lean`: `arityFunctor`, `operationClassifier`, `operationObj`, `operationForget`, `operationArrow`, `operationClassifier_square`, `operationSourceIso`/`operationTargetIso`, `operationMorphism`; relative form `relativeOperationClassifier` (Def. 8.4) |
 | `ℬ.A = ℬ ×^h_{Fun(∂K, ℰ)} Fun(K, ℰ)`, indexed by the boundary datum | **landed** | `DiagramExtension.lean`: `BoundaryExtensionDatum`, `restrict`, `total`, `classifier`, `baseProjection`, `diagramProjection`, `square`/`squareIso`, `classifier_total_eq`, `Filler` |
 | Operadic matching hook with a named cofibrant associahedral presentation | **landed** (model + hook + shapes + the `Op_2(Sets)` multiplication the stage consumes) | `OperadicMatching.lean`: `CofibrantOperadModel`, `GeneratingCell`, `OperadicMatchingHook` and its derived `cell`/`matchingClassifier`/`matchingObj`/`matchingConditions`, `parallelBoundary`, `intervalCell`, `collapseInclusion`, `prodPair` and its calculus, `parallelNatTrans`, `opTwoMul` with `opTwoMul_natural` |
-| Hook **instantiated by associativity** (arity 3) | **NOT landed** | `assocLeft`/`assocRight` (the two composite sides of `Example 11.1`) were written and reached the naturality obligations; their proofs, `associativityBuildFunctor` and `associativityDatum` did not elaborate in this session and were reverted rather than committed unfinished |
-| Hook **instantiated by the pentagon** (arity 4) | **NOT landed** | would be the same machinery over the associativity stage's total with the two 4-fold composites |
-| `Op_2(𝐒𝐞𝐭) ≌ MagmaCat` | **NOT landed** | the new test module was not written |
-| associativity extension classifier `≌ Semigrp` | **NOT landed** | as above; its kernel — "a magma whose two composites agree is associative", via `prodPair_eta` and `prod_map_apply` — has its elementwise lemmas in place (`prod_lift_apply`, `prod_map_apply`, `prodAssoc_apply`) |
+| Hook **instantiated by associativity** (arity 3) | **landed** | `OperadicMatching.lean`: `assocLeft`/`assocRight` with `assocLeft_apply`/`assocRight_apply`, `assocLeft_natural`/`assocRight_natural`, `assocComponent`/`baseComponent` with their identity and composition laws, `associativityBuildFunctor`, `associativityDatum`, `associahedralAssociator` |
+| Hook **instantiated by the pentagon** (arity 4) | **landed** | `leftFour`/`rightFour` (the two outer four-fold paths) with `leftFour_apply`/`rightFour_apply`, `leftFour_natural`/`rightFour_natural`, `quadComponent` with its laws, `pentagonBuildFunctor`, `pentagonDatum` (base = the associativity stage's total), `associahedralPentagon` |
+| `Op_2(𝐒𝐞𝐭) ≌ MagmaCat` | **landed** | `OperationClassifierTests.lean`: `opTwoToMagma` (`opTwoMagma`, `opTwoHom`), `opTwoToMagma_faithful`, `opTwoToMagma_full` (`magmaArrowHom`, `magmaOpTwoHom`), `opTwoToMagma_essSurj` (`opTwoOfMagma`, `opTwoOfMagmaIso`), and `opTwoEquivMagmaCat` |
+| associativity extension classifier `≌ Semigrp` | **not landed**: functor proved, the three equivalence properties are not | `assocStage_sides` (the filler identifies the two sides), `assocSemigroup` (the induced associativity), `assocLeft_eq_assocRight_of_mul_assoc` (its converse), `assocBase`/`assocBaseApply` with their laws, `assocToSemigrp`. Missing: `assocFillerIso` (the filler of the arity-3 cell built from an associative multiplication), then `EssSurj`, `Full`, `Faithful` and `assocEquivSemigrp`; the first failing goal is recorded in `logs/assocFillerIso-attempt.txt` |
 
 Three modules and no test module; `LeanCategories/All.lean` is deliberately **not** edited, because
 Contract F step 6 adds a task's modules and its test module together and T003 is incomplete. The
@@ -134,8 +138,9 @@ E7 timing records are committed under `build-timings/438c59176eeb-…`.
 | `CategoryTheory/OneCat/OperationClassifier.lean` | `logs/green-OperationClassifier.log` | `Built … (1712 jobs)` | 0 |
 | `CategoryTheory/OneCat/DiagramExtension.lean` | `logs/green-DiagramExtension.log` | `Built … (1714 jobs)` | 0 |
 | `CategoryTheory/OneCat/OperadicMatching.lean` | `logs/green-OperadicMatching.log` | `Built … (1810 jobs)` | 0 |
+| `CategoryTheory/OneCat/OperationClassifierTests.lean` | `logs/green-OperationClassifierTests.log` | `Built … (6676 jobs)` | 0 |
 
-The only warning in the three logs originates outside the change
+The only warning in the logs originates outside the change
 (`Foundation/Mathlib.lean:14`, a deprecated import). No `sorry`, no `native_decide`, no axiom, no
 linter suppression.
 
@@ -151,8 +156,12 @@ pattern prodPair ((prod.fst) ((prod.lift f g) x)) ((prod.snd) ((prod.lift f g) x
 build-timing: exit status 1
 ```
 
-The source was restored from a saved copy and re-elaborated; the green log above is the run of the
-delivered source.
+`logs/red-OperationClassifierTests-assocStage_sides.log` is the second genuine pre-fix run: the
+cancellation in `assocStage_sides` was written with the two equations composed in the wrong order,
+and the recipe reproduces the type mismatch at `OperationClassifierTests.lean:353` (`exit status 1`).
+
+Both sources were restored from saved copies and re-elaborated; the green logs above are the runs of
+the delivered sources.
 
 ### Axiom reports
 
@@ -169,7 +178,12 @@ exit 0). Twenty-two declarations report exactly
 `Filler.ofTotal_toTotal`, `OperadicMatchingHook.cell`, `.matchingClassifier`, `prodPair_eta`,
 `prod_lift_apply`, `prod_map_apply`, `prodAssoc_apply`, `parallelNatTrans`, `opTwoMul`,
 `opTwoMul_natural`), and `collapseInclusion` reports `[propext, Classical.choice]` — a subset, with
-no axiom added anywhere.
+no axiom added anywhere. `logs/axioms-tests.txt` (from `logs/axioms-tests-probe.lean`, exit 0)
+reports the same three axioms for the acceptance declarations: `opTwoToMagma`, its `faithful`,
+`full` and `essSurj`, `opTwoEquivMagmaCat`, `magmaArrowHom`, `magmaOpTwoHom`, `opTwoOfMagma_mul`,
+`opTwoOfMagmaIso`, `assocStage_sides`, `collapseInclusion_map_left_eq_right`,
+`restrict_map_left_eq_right`, `assocLeft_eq_assocRight_of_mul_assoc`, `assocSemigroup`,
+`assocToSemigrp` and `assocBaseApply_comp`.
 
 ### Not run
 
@@ -184,12 +198,12 @@ is banked here: `run/inputs.json`, `run/log.jsonl` (each stage transition) and `
 
 ## Remaining obligations
 
-1. Complete the arity-3 (associativity) and arity-4 (pentagon) instantiations of
-   `OperadicMatchingHook` — the naturality proofs of the two composite sides, the build functors
-   and the two `BoundaryExtensionDatum`s — in `OperadicMatching.lean`.
-2. Write `CategoryTheory/OneCat/OperationClassifierTests.lean` with the two acceptance
-   equivalences `Op_2(𝐒𝐞𝐭) ≌ MagmaCat` and the associativity extension classifier `≌ Semigrp`,
-   then add the four modules to `LeanCategories/All.lean` (Contract F step 6).
+1. Finish the second equivalence: `assocFillerIso` (the interval diagram of an associative
+   multiplication and the comparison with the two composite sides), then `EssSurj`, `Full`,
+   `Faithful` and `assocEquivSemigrp : associahedralAssociator.matchingObj ≌ Semigrp`. The exact
+   failing goal and its diagnosis are in `logs/assocFillerIso-attempt.txt`.
+2. Then add the four modules to `LeanCategories/All.lean` (Contract F step 6) and rerun the
+   acceptance through the focused recipe.
 3. Resume the Spec Kit run at `delivery-loop/0/execute`, converge, obtain a fresh non-author
    review at `audit-contribution`, and only then check T003.
 4. The product uniqueness lemma (`productPair_unique`, deliberately absent, decision 2) if a later

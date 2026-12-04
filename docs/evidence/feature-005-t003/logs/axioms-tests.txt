@@ -1,0 +1,26 @@
+'LeanCategories.OperationClassifierTests.opTwoToMagma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.opTwoToMagma_faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.OperationClassifierTests.opTwoToMagma_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.opTwoToMagma_essSurj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.OperationClassifierTests.opTwoEquivMagmaCat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.magmaArrowHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.magmaOpTwoHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.opTwoOfMagma_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.opTwoOfMagmaIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.assocStage_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.collapseInclusion_map_left_eq_right' depends on axioms: [propext,
+ Classical.choice]
+'LeanCategories.OperationClassifierTests.restrict_map_left_eq_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.OperationClassifierTests.assocLeft_eq_assocRight_of_mul_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.OperationClassifierTests.assocSemigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.assocToSemigrp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.assocBaseApply_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

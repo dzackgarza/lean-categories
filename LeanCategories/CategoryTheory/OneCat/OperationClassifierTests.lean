@@ -85,12 +85,12 @@ noncomputable def opTwoToMagma : ↥(operationObj 2 Sets.{u}) ⥤ MagmaCat.{u} w
   map f := opTwoHom f
   map_id x := by
     ext a
-    show baseMap (𝟙 x) a = a
+    change baseMap (𝟙 x) a = a
     rw [baseMap_id]
     rfl
   map_comp f g := by
     ext a
-    show baseMap (f ≫ g) a = baseMap g (baseMap f a)
+    change baseMap (f ≫ g) a = baseMap g (baseMap f a)
     rw [baseMap_comp]
     rfl
 
@@ -212,14 +212,14 @@ noncomputable def magmaOpTwoHom {x y : operationObj 2 Sets.{u}}
   snd := magmaArrowHom φ
   w := by
     refine Prod.ext ?_ ?_
-    · show Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y)
+    · change Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y)
           (magmaBaseHom φ) (magmaBaseHom φ) ≫ (opTwoMulIso y).hom =
         (opTwoMulIso x).hom ≫
           ((opTwoMulIso x).inv ≫
             Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y)
               (magmaBaseHom φ) (magmaBaseHom φ) ≫ (opTwoMulIso y).hom)
       simp only [Iso.hom_inv_id_assoc]
-    · show magmaBaseHom φ ≫ (opTwoTargetIso y).hom =
+    · change magmaBaseHom φ ≫ (opTwoTargetIso y).hom =
         (opTwoTargetIso x).hom ≫ ((opTwoTargetIso x).inv ≫ magmaBaseHom φ ≫
           (opTwoTargetIso y).hom)
       simp only [Iso.hom_inv_id_assoc]
@@ -314,7 +314,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem collapseInclusion_map_left_eq_right :
     collapseInclusion.map WalkingParallelPairHom.left =
       collapseInclusion.map WalkingParallelPairHom.right := by
-  show CategoryTheory.homOfLE _ = CategoryTheory.homOfLE _
+  change CategoryTheory.homOfLE _ = CategoryTheory.homOfLE _
   exact Subsingleton.elim _ _
 
 set_option backward.isDefEq.respectTransparency false in

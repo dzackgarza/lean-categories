@@ -1,0 +1,20 @@
+import LeanCategories.CategoryTheory.OneCat.OperationClassifierTests
+
+open LeanCategories.OperationClassifierTests
+
+#print axioms LeanCategories.OperationClassifierTests.opTwoToMagma
+#print axioms LeanCategories.OperationClassifierTests.opTwoToMagma_faithful
+#print axioms LeanCategories.OperationClassifierTests.opTwoToMagma_full
+#print axioms LeanCategories.OperationClassifierTests.opTwoToMagma_essSurj
+#print axioms LeanCategories.OperationClassifierTests.opTwoEquivMagmaCat
+#print axioms LeanCategories.OperationClassifierTests.magmaArrowHom
+#print axioms LeanCategories.OperationClassifierTests.magmaOpTwoHom
+#print axioms LeanCategories.OperationClassifierTests.opTwoOfMagma_mul
+#print axioms LeanCategories.OperationClassifierTests.opTwoOfMagmaIso
+#print axioms LeanCategories.OperationClassifierTests.assocStage_sides
+#print axioms LeanCategories.OperationClassifierTests.collapseInclusion_map_left_eq_right
+#print axioms LeanCategories.OperationClassifierTests.restrict_map_left_eq_right
+#print axioms LeanCategories.OperationClassifierTests.assocLeft_eq_assocRight_of_mul_assoc
+#print axioms LeanCategories.OperationClassifierTests.assocSemigroup
+#print axioms LeanCategories.OperationClassifierTests.assocToSemigrp
+#print axioms LeanCategories.OperationClassifierTests.assocBaseApply_comp

@@ -1,0 +1,61 @@
+-- Work in progress, NOT compiled and NOT imported by anything.
+-- The remaining obligation of T003 is `assocToSemigrp.EssSurj`, whose only missing ingredient is
+-- the filler `assocFillerIso` below. `intervalDiagram`, `opTwoOfSemigroup`,
+-- `opTwoOfSemigroup_mul`, `opTwoOfSemigroup_sides` and `assocStageOfSemigroup` compiled before
+-- this block was set aside; the naturality squares of the comparison are what does not elaborate.
+--
+-- The first failing goal, exactly as Lean 4.37.0-rc1 reports it at commit 7c48091b:
+--
+--   case left
+--   x : ↑(operationObj 2 Sets)
+--   h : assocLeft x = assocRight x
+--   ⊢ (parallelPair (assocLeft x) (assocRight x)).map WalkingParallelPairHom.left ≫
+--         (Iso.refl ((parallelPair (assocLeft x) (assocRight x)).obj WalkingParallelPair.one)).hom =
+--       (Iso.refl ((parallelPair (assocLeft x) (assocRight x)).obj WalkingParallelPair.zero)).hom ≫
+--         (((Functor.whiskeringLeft (↑parallelBoundary) (↑intervalCell) (Type u)).obj
+--                       collapse.toFunctor).toCatHom.toFunctor.obj
+--                 { obj := fun b => match b with | false => opTwoTriple x | true => opTwoCarrier x,
+--                   map := ... }).map WalkingParallelPairHom.left
+--
+-- Diagnosis: the left-hand side reduces to `assocLeft x` as expected; the right-hand side is the
+-- restriction of the interval diagram, and `Functor.whiskeringLeft`'s object is a definition whose
+-- `toCatHom.toFunctor` wrapper is not reduced by `simp only` at this position, so neither
+-- `Functor.comp_map` nor the definition of the interval diagram fires. There is no mathematical
+-- obstruction: `restrictInterval` is definitionally `collapseInclusion ⋙ intervalDiagram`, so the
+-- missing step is a reduction lemma for the restricted diagram (`rfl`-level) followed by
+-- `intervalDiagram`'s own computation on `homOfLE (false ≤ true)`.
+
+set_option backward.isDefEq.respectTransparency false in
+noncomputable def intervalDiagram (x : operationObj 2 Sets.{u}) : Bool ⥤ Type u where
+  obj b := match b with
+    | false => opTwoTriple x
+    | true => opTwoCarrier x
+  map {a b} f := match a, b with
+    | false, false => 𝟙 _
+    | false, true => assocLeft x
+    | true, true => 𝟙 _
+    | true, false => absurd f.down.down (by decide)
+  map_id := by rintro (_ | _) <;> simp
+  map_comp := by
+    rintro (_ | _) (_ | _) (_ | _) f g <;>
+      first
+        | rfl
+        | (exfalso; exact absurd f.down.down (by decide))
+        | (exfalso; exact absurd g.down.down (by decide))
+
+set_option backward.isDefEq.respectTransparency false in
+noncomputable def assocFillerIso (x : operationObj 2 Sets.{u})
+    (h : assocLeft x = assocRight x) :
+    associativityBuildFunctor.obj x ≅
+      (associativityDatum.restrict.toFunctor.obj (intervalDiagram x)) :=
+  NatIso.ofComponents
+    (fun X => match X with
+      | WalkingParallelPair.zero => Iso.refl _
+      | WalkingParallelPair.one => Iso.refl _)
+    (by
+      rintro X Y (_ | _ | _)
+      · simp only [associativityBuildFunctor, associativityDatum, intervalDiagram,
+          BoundaryExtensionDatum.restrict, Functor.comp_obj, Functor.comp_map]
+      · simp only [associativityBuildFunctor, associativityDatum, intervalDiagram,
+          BoundaryExtensionDatum.restrict, Functor.comp_obj, Functor.comp_map, h]
+      · simp)

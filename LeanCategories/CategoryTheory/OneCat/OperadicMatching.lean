@@ -403,7 +403,7 @@ theorem assocLeft_natural {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) :
         assocLeft y := by
   refine ConcreteCategory.hom_ext _ _ ?_
   intro p
-  show setsApply (assocLeft x ≫ f.fst) p =
+  change setsApply (assocLeft x ≫ f.fst) p =
     setsApply (Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
       (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst ≫
       assocLeft y) p
@@ -417,7 +417,7 @@ theorem assocRight_natural {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) :
         assocRight y := by
   refine ConcreteCategory.hom_ext _ _ ?_
   intro p
-  show setsApply (assocRight x ≫ f.fst) p =
+  change setsApply (assocRight x ≫ f.fst) p =
     setsApply (Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
       (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst ≫
       assocRight y) p
@@ -598,7 +598,7 @@ theorem leftFour_natural {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) :
         f.fst ≫ leftFour y := by
   refine ConcreteCategory.hom_ext _ _ ?_
   intro p
-  show setsApply (leftFour x ≫ f.fst) p =
+  change setsApply (leftFour x ≫ f.fst) p =
     setsApply (Limits.prod.map (W := opTwoTriple x) (Y := opTwoTriple y)
       (Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
         (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst)
@@ -614,7 +614,7 @@ theorem rightFour_natural {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) :
         f.fst ≫ rightFour y := by
   refine ConcreteCategory.hom_ext _ _ ?_
   intro p
-  show setsApply (rightFour x ≫ f.fst) p =
+  change setsApply (rightFour x ≫ f.fst) p =
     setsApply (Limits.prod.map (W := opTwoTriple x) (Y := opTwoTriple y)
       (Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
         (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst)
