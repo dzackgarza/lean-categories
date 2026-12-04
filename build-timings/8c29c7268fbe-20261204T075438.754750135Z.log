@@ -1,0 +1,32 @@
+run: 8c29c7268fbe-20261204T075438.754750135Z
+revision: 8c29c7268fbef8e71d4fed7426a23fb8eaff7a0b
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.Algebra.Concrete.Magmas
+⚠ [1907/1910] Replayed LeanCategories.Foundation.Mathlib
+warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+⚠ [1909/1910] Built LeanCategories.Algebra.Concrete.Magmas (507ms)
+warning: LeanCategories/Algebra/Concrete/Magmas.lean:119:1: '/-- Forgetful to the selected unital-magma host. -/
+def toUnitalMagmaFunctor : UnitalMagmaWithInv.{u} ⥤ UnitalMagma.{u}
+    where
+  obj A := A.toUnitalMagma
+  map {A B} f := f.toHom' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: LeanCategories/Algebra/Concrete/Magmas.lean:318:18: Variable name `G` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _G
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LeanCategories/Algebra/Concrete/Magmas.lean:318:20: Variable name `H` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _H
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (1910 jobs).
+build-timing: exit status 0
