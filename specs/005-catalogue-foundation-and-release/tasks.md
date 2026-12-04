@@ -60,11 +60,14 @@ precede independent proof work, including across features. Each task records its
   an involutive unary operation on a monoid that is not an inverse is refused as a group.
   Completed at `f784ed84f492849985252b1ad127419ca307fe6f`; independent non-author review
   returned **aligned** (issue comment `7408220931`). Owner-sdd run `c4bda62e` **delivered**.
-- [ ] T005 [US1] FR-006: refuse a second classifier row with the same classifier and host; record
+- [x] T005 [US1] FR-006: refuse a second classifier row with the same classifier and host; record
   the fourteen collisions of #30 as fixtures; define the lattice-poset classifiers of #30 from
   their operations. Files: `Reg/Semantic.lean`. Acceptance in a new
   `Reg/ClassifierIdentityTests.lean`: each fixture registers once and its second spelling is an
   alias; a duplicate is refused.
+  Completed at `415939798ab58e12643b93cfe73edfdc93d0b982`; independent non-author review
+  returned **aligned** in `docs/evidence/feature-005-t005/independent-review-aligned.md`.
+  #30 and all later tasks remain open.
 
 ## Phase 2: The proof-carrying registry (US2, #31, #4)
 

@@ -217,10 +217,21 @@ operations/category/finite generation, and every new realization witness.
 
 ## Review and delivery status
 
-Each of the five independent reviews returned **tasks_appended**, not approval; none is a prior
-aligned verdict that can be reused. The fifth review independently established the functional
-obligations and isolated only the erroneous down-set/adjunction description, corrected above. The
-duplicate-mask repair has been independently confirmed. The Day-order defect is repaired at
-`d7a03fed`, and the trim/distinctness defects at `7133a8f0`. A fresh non-author aligned verdict
-on the comment-corrected candidate is still required before delivery. No whole-suite or issue-close
-conclusion is recorded here, and no completion checkbox is inferred.
+Five independent reviews returned **tasks_appended**, not approval; none was reused as an aligned
+verdict. Their substantive findings were repaired at the owning definitions and oracles. A fresh
+targeted run exhausted without a report and established no verdict.
+
+**A fresh DeepSeek reviewer then returned `aligned` at `415939798ab58e12643b93cfe73edfdc93d0b982`.**
+Its complete report is preserved as `independent-review-aligned.md`; independent finite checks,
+acceptance elaboration and the byte-identical axiom rerun are retained as `logs/aligned-*`. The
+coordinating author verified the full report and independently obtained issue comment
+`5126947443`, resolving the review's only source-access qualification. The issue's fourteen groups
+and eighteen old spellings match the implemented fixtures, with old spellings becoming properties
+at the selected mathematical hosts. The `smx92kzqy` review was accepted as the T005 independent
+aligned verdict, not as completion of #30 or any later task.
+
+The tasks checklist marks **only T005**, pointing at that exact mathematical candidate and this
+report. No subsequent Lean declaration, proof, toolchain or dependency change was needed for the
+checklist or evidence. The final owner-sdd contribution audit and its delivery boundary are handled
+separately; this aligned verdict does not itself claim that every workflow stage has completed.
+No whole-suite or issue-close conclusion is inferred.

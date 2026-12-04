@@ -1,0 +1,33 @@
+== 1. three-chain doubled at Icc 0 1 (the Lean DayDoubling carrier) ==
+carrier: [(0, False), (0, True), (1, False), (1, True), (2, True)] size: 5
+is a lattice: True 
+distributive over all 125 triples: True []
+covers: [((0, False), (0, True)), ((0, False), (1, False)), ((0, True), (1, True)), ((1, False), (1, True)), ((1, True), (2, True))]
+is a chain: False
+all five Lean named points lie in the carrier: True
+zo sup oz == oo: True  zo inf oz == zz: True
+the five order facts of chainThree_dayDoubling_fivePointLattice: True
+chainThree_distinct (values pairwise distinct): True
+
+== 2. down-set lattice of the poset x < z, y < z ==
+number of down-sets: 5 [[], ['x'], ['y'], ['x', 'y'], ['x', 'y', 'z']]
+down-sets after adjoining a NEW BOTTOM: 6 [[], ['b'], ['b', 'x'], ['b', 'y'], ['b', 'x', 'y'], ['b', 'x', 'y', 'z']]
+keys are exactly the five down-sets: True
+values are exactly the five carrier points: {(0, True), (2, True), (0, False), (1, True), (1, False)} True
+order isomorphism over all 25 pairs: True
+empty down-set |-> (0,false): True
+full down-set {x,y,z} |-> (2,true): True
+
+== 3. N5 fixture: Fin 2 x Fin 2 doubled at Icc (0,1) (0,1) ==
+carrier: [((0, 0), False), ((0, 1), False), ((0, 1), True), ((1, 0), True), ((1, 1), True)] size: 5
+labelled covers: [('0=bot', '1=short'), ('0=bot', '2=lower'), ('1=short', '4=top'), ('2=lower', '3=upper'), ('3=upper', '4=top')]
+is a lattice: True 
+distributive: False
+2 sup 1 == 4: True
+3 inf 1 == 0: True
+witness y=2 <= z=3: True
+  (2 sup 1) inf 3 = 3=upper ;  2 sup (1 inf 3) = 2=lower
+left-modular elements: ['0=bot', '2=lower', '3=upper', '4=top']
+non-left-modular: ['1=short']
+longest chain: ['0=bot', '2=lower', '3=upper', '4=top'] length 4 all left-modular: True
+krullDim: 3 | join-irred: 3 ['2=lower', '3=upper', '1=short'] | meet-irred: 3 ['2=lower', '3=upper', '1=short']
