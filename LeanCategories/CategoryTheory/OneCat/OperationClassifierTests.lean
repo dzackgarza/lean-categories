@@ -302,4 +302,124 @@ to the magma its operation defines is full, faithful and essentially surjective.
 noncomputable def opTwoEquivMagmaCat : ↥(operationObj 2 Sets.{u}) ≌ MagmaCat.{u} :=
   opTwoToMagma.asEquivalence
 
+
+/-! ## The associativity stage is the category of semigroups
+
+An object of `associahedralAssociator.matchingObj` is an object of `Op_2(𝐒𝐞𝐭)` together with a
+filler identifying the two composite sides of its square (`Example 11.1`). The two sides agree, so
+the multiplication is associative, and the category is `Semigrp`. -/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The boundary inclusion sends both arrows of the boundary to the same arrow of the interval. -/
+theorem collapseInclusion_map_left_eq_right :
+    collapseInclusion.map WalkingParallelPairHom.left =
+      collapseInclusion.map WalkingParallelPairHom.right := by
+  show CategoryTheory.homOfLE _ = CategoryTheory.homOfLE _
+  exact Subsingleton.elim _ _
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The restriction of an interval diagram along the boundary inclusion sends both boundary arrows
+to the same arrow. -/
+theorem restrict_map_left_eq_right (S : diagramObj intervalCell Sets.{u}) :
+    (associahedralAssociator.datum.restrict.toFunctor.obj S).map
+        WalkingParallelPairHom.left =
+      (associahedralAssociator.datum.restrict.toFunctor.obj S).map
+        WalkingParallelPairHom.right := by
+  exact congrArg (fun t => S.map t) collapseInclusion_map_left_eq_right
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **The two composite sides of the associativity square agree**: the filler of the arity-3 cell
+identifies them (`Example 11.1`). -/
+theorem assocStage_sides (y : ↥(associahedralAssociator.matchingObj)) :
+    assocLeft y.fst = assocRight y.fst := by
+  have hL := (y.iso.hom).naturality WalkingParallelPairHom.left
+  have hR := (y.iso.hom).naturality WalkingParallelPairHom.right
+  have h1 : assocLeft y.fst ≫ (y.iso.hom).app WalkingParallelPair.one =
+      (y.iso.hom).app WalkingParallelPair.zero ≫
+        (associahedralAssociator.datum.restrict.toFunctor.obj y.snd).map
+          WalkingParallelPairHom.left := by
+    exact hL
+  have h2 : assocRight y.fst ≫ (y.iso.hom).app WalkingParallelPair.one =
+      (y.iso.hom).app WalkingParallelPair.zero ≫
+        (associahedralAssociator.datum.restrict.toFunctor.obj y.snd).map
+          WalkingParallelPairHom.right := by
+    exact hR
+  have hmap := restrict_map_left_eq_right y.snd
+  have h1' : assocLeft y.fst ≫ (y.iso.hom).app WalkingParallelPair.one =
+      (y.iso.hom).app WalkingParallelPair.zero ≫
+        (associahedralAssociator.datum.restrict.toFunctor.obj y.snd).map
+          WalkingParallelPairHom.right :=
+    h1.trans (congrArg (fun t => (y.iso.hom).app WalkingParallelPair.zero ≫ t) hmap)
+  exact (cancel_mono ((y.iso.hom).app WalkingParallelPair.one)).mp (h1'.trans h2.symm)
+
+
+/-- The base projection of the associativity stage, as a functor to `Op_2(Sets)`. -/
+noncomputable abbrev assocBase : ↥(associahedralAssociator.matchingObj) ⥤
+    ↥(operationObj 2 Sets.{u}) :=
+  (associativityDatum.baseProjection).toFunctor
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The two composite sides agree when the multiplication is associative. -/
+theorem assocLeft_eq_assocRight_of_mul_assoc (x : operationObj 2 Sets.{u})
+    (h : ∀ a b c : OpTwoCarrier x, (a * b) * c = a * (b * c)) :
+    assocLeft x = assocRight x := by
+  refine ConcreteCategory.hom_ext (C := Type u) (CC := fun X => X) _ _ ?_
+  intro p
+  rw [prod_triple_eta p]
+  simp only [assocLeft_apply, assocRight_apply]
+  rw [← opTwoCarrier_mul, ← opTwoCarrier_mul, ← opTwoCarrier_mul, ← opTwoCarrier_mul, h]
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The semigroup structure that an object of the associativity stage carries, on the carrier of
+the object of `Op_2(Sets)` it lies over. -/
+@[instance_reducible]
+noncomputable def assocSemigroup (y : ↥(associahedralAssociator.matchingObj)) :
+    Semigroup (opTwoCarrier (assocBase.obj y)) where
+  mul := fun a b => opTwoMul (assocBase.obj y) (prodPair a b)
+  mul_assoc a b c := by
+    have h : assocLeft (assocBase.obj y) = assocRight (assocBase.obj y) := assocStage_sides y
+    rw [opTwoCarrier_mul, opTwoCarrier_mul, opTwoCarrier_mul, opTwoCarrier_mul]
+    rw [← assocLeft_apply (assocBase.obj y) a b c, ← assocRight_apply (assocBase.obj y) a b c, h]
+
+/-- The semigroup structure of an object of the associativity stage, as an instance. -/
+noncomputable instance assocSemigroupInstance (y : ↥(associahedralAssociator.matchingObj)) :
+    Semigroup (opTwoCarrier (assocBase.obj y)) :=
+  assocSemigroup y
+
+/-- The base component of a morphism of the associativity stage, at the carrier. -/
+noncomputable abbrev assocBaseApply {y z : ↥(associahedralAssociator.matchingObj)} (f : y ⟶ z)
+    (a : opTwoCarrier (assocBase.obj y)) : opTwoCarrier (assocBase.obj z) :=
+  baseApply (assocBase.map f) a
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The base component of the identity of the associativity stage. -/
+theorem assocBaseApply_id (y : ↥(associahedralAssociator.matchingObj))
+    (a : opTwoCarrier (assocBase.obj y)) : assocBaseApply (𝟙 y) a = a := by
+  rw [assocBaseApply, CategoryTheory.Functor.map_id]
+  exact baseApply_id (assocBase.obj y) a
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The base component of a composite of the associativity stage. -/
+theorem assocBaseApply_comp {y z w : ↥(associahedralAssociator.matchingObj)} (f : y ⟶ z)
+    (g : z ⟶ w) (a : opTwoCarrier (assocBase.obj y)) :
+    assocBaseApply (f ≫ g) a = assocBaseApply g (assocBaseApply f a) := by
+  rw [assocBaseApply, assocBaseApply, assocBaseApply, CategoryTheory.Functor.map_comp]
+  exact baseApply_comp (assocBase.map f) (assocBase.map g) a
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **The functor from the associativity stage to semigroups.** -/
+noncomputable def assocToSemigrp :
+    ↥(associahedralAssociator.matchingObj) ⥤ Semigrp.{u} where
+  obj y := Semigrp.of (opTwoCarrier (assocBase.obj y))
+  map {y z} f :=
+    Semigrp.ofHom
+      { toFun := fun a => assocBaseApply f a
+        map_mul' := fun a b => opTwoMul_apply (assocBase.map f) a b }
+  map_id y := by
+    ext a
+    exact assocBaseApply_id y a
+  map_comp f g := by
+    ext a
+    exact assocBaseApply_comp f g a
+
 end LeanCategories.OperationClassifierTests
