@@ -1,0 +1,1837 @@
+run: d3b693f862cf-20261204T103607.618109216Z
+revision: d3b693f862cf8d5df64ef088d0eb6355f680fd07
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.Catalogue.Registry.ClassifierIdentityTests
+build-timing: durable log -> build-logs/d3b693f862cf-20261204T103607.618109216Z.log
+build-timing: timing log -> build-timings/d3b693f862cf-20261204T103607.618109216Z.log
+⚠ [2292/2301] Replayed LeanCategories.Catalogue.Syntax
+warning: LeanCategories/Catalogue/Syntax.lean:88:0: `Parameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: LeanCategories/Catalogue/Syntax.lean:97:0: `indexTypeParameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [2294/2301] Replayed LeanCategories.Catalogue.Registry.Entry
+warning: LeanCategories/Catalogue/Registry/Entry.lean:245:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Entry.lean:252:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Entry.lean:424:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [3120/3436] Replayed LeanCategories.Catalogue.Registry.Semantic
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:136:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:208:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:269:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:272:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:339:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:352:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:356:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:359:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:362:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:366:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:395:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:522:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:526:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:544:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:559:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:598:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:612:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:622:4: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:715:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:733:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:732:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:741:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:748:9: Private declaration `semanticExt` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:835:16: Private declaration `apply` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:868:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:927:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1097:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1106:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1161:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1163:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1261:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1265:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1271:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1420:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1428:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1510:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1533:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1594:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2279:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2290:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2364:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2440:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2441:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2445:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2458:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2728:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3109:17: Private declaration `constructorFunctorType` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3110:17: Private declaration `constructorFunctorType` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3114:23: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3115:23: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3116:23: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3117:23: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3118:23: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3120:21: Private declaration `constructorFunctorType` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3123:29: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3124:16: Private declaration `checkConstructorIso` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3125:33: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3127:63: Private declaration `constructorIdentity` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3127:19: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3128:19: Private declaration `constructorIdentity` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3126:14: Private declaration `checkConstructorIso` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3129:36: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3131:19: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3130:14: Private declaration `checkConstructorIso` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3136:15: Private declaration `semanticExt` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3148:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3217:13: Private declaration `semanticExt` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3232:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3314:2: Private declaration `persistSemanticEntry` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3303:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [3146/3436] Replayed LeanCategories.Foundation.Mathlib
+warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+⚠ [3148/3436] Replayed LeanCategories.Algebra.Concrete.Magmas
+warning: LeanCategories/Algebra/Concrete/Magmas.lean:119:1: '/-- Forgetful to the selected unital-magma host. -/
+def toUnitalMagmaFunctor : UnitalMagmaWithInv.{u} ⥤ UnitalMagma.{u}
+    where
+  obj A := A.toUnitalMagma
+  map {A B} f := f.toHom' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+✖ [6805/6806] Building LeanCategories.Catalogue.Registry.ClassifierIdentityTests (973ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/build/lib/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/build/lib/lean/LeanCategories/Catalogue/Registry/ClassifierIdentityTests.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/build/lib/lean/LeanCategories/Catalogue/Registry/ClassifierIdentityTests.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/build/ir/LeanCategories/Catalogue/Registry/ClassifierIdentityTests.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t005/.lake/build/ir/LeanCategories/Catalogue/Registry/ClassifierIdentityTests.setup.json --json
+error: LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean:59:40: unsolved goals
+⊢ (match
+      if
+          (CategoryExpr.atom { raw := "t005.identity.magmas" }).syntacticEq
+              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+            true then
+        some
+          { id := { raw := "clf.regression.superseded" }, declaration := `LeanCategories.Algebra.associative,
+            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+            realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }
+      else none with
+    | some duplicate => some duplicate.id.raw
+    | none => none) =
+    some "clf.regression.superseded"
+error: LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean:66:56: unsolved goals
+⊢ (CategoryExpr.atom { raw := "t005.identity.magmas" }).syntacticEq
+      (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+    true
+error: LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean:76:31: unsolved goals
+⊢ (match
+      match
+        {
+            classifiers :=
+              #[{ id := { raw := "clf.regression.current" }, declaration := `LeanCategories.Algebra.associative,
+                  host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                  realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                { id := { raw := "clf.regression.superseded" }, declaration := `LeanCategories.Algebra.associative,
+                  host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                  realization :=
+                    `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }.duplicateEntryId with
+      | some id => do
+        throw (toString "duplicate normalized-category registry ID " ++ toString id)
+        match
+            {
+                classifiers :=
+                  #[{ id := { raw := "clf.regression.current" }, declaration := `LeanCategories.Algebra.associative,
+                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                      realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                    { id := { raw := "clf.regression.superseded" }, declaration := `LeanCategories.Algebra.associative,
+                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                      realization :=
+                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }.duplicateCategoryExpression with
+          | some val => do
+            throw "duplicate normalized-category registry expression"
+            match
+                duplicateOpaquePortId
+                  {
+                      classifiers :=
+                        #[{ id := { raw := "clf.regression.current" },
+                            declaration := `LeanCategories.Algebra.associative,
+                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                            realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                          { id := { raw := "clf.regression.superseded" },
+                            declaration := `LeanCategories.Algebra.associative,
+                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                            realization :=
+                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }.opaquePortIds with
+              | some id => do
+                throw (toString "duplicate opaque port ID " ++ toString id.raw)
+                match
+                    match
+                      if
+                          (CategoryExpr.atom { raw := "t005.identity.magmas" }).syntacticEq
+                              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                            true then
+                        some
+                          { id := { raw := "clf.regression.superseded" },
+                            declaration := `LeanCategories.Algebra.associative,
+                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                            realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }
+                      else none with
+                    | some duplicate => some duplicate.id.raw
+                    | none => none with
+                  | some id => do
+                    throw (toString "duplicate normalized registry classifier/host identity " ++ toString id)
+                    let x ←
+                      if
+                            CategoryExpr.isRegistered
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true ∧
+                              CategoryExpr.referencesValid
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true then
+                          pure (ForInStep.yield PUnit.unit)
+                        else
+                          (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                            throw
+                              (toString "classifier entry " ++ toString "clf.regression.current" ++
+                                toString " has an unresolved registry reference")
+                    match x with
+                      | ForInStep.done b => pure b
+                      | ForInStep.yield b => do
+                        let x ←
+                          if
+                                CategoryExpr.isRegistered
+                                      {
+                                        classifiers :=
+                                          #[{ id := { raw := "clf.regression.current" },
+                                              declaration := `LeanCategories.Algebra.associative,
+                                              host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                              realization :=
+                                                `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                            { id := { raw := "clf.regression.superseded" },
+                                              declaration := `LeanCategories.Algebra.associative,
+                                              host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                              realization :=
+                                                `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                      (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                    true ∧
+                                  CategoryExpr.referencesValid
+                                      {
+                                        classifiers :=
+                                          #[{ id := { raw := "clf.regression.current" },
+                                              declaration := `LeanCategories.Algebra.associative,
+                                              host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                              realization :=
+                                                `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                            { id := { raw := "clf.regression.superseded" },
+                                              declaration := `LeanCategories.Algebra.associative,
+                                              host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                              realization :=
+                                                `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                      (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                    true then
+                              pure (ForInStep.yield PUnit.unit)
+                            else
+                              (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                                throw
+                                  (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                    toString " has an unresolved registry reference")
+                        match x with
+                          | ForInStep.done b => pure b
+                          | ForInStep.yield b => pure b
+                  | x => do
+                    let x ←
+                      if
+                            CategoryExpr.isRegistered
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true ∧
+                              CategoryExpr.referencesValid
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true then
+                          pure (ForInStep.yield PUnit.unit)
+                        else
+                          (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                            throw
+                              (toString "classifier entry " ++ toString "clf.regression.current" ++
+                                toString " has an unresolved registry reference")
+                    match x with
+                      | ForInStep.done b => pure b
+                      | ForInStep.yield b => do
+                        let x ←
+                          if
+                                CategoryExpr.isRegistered
+                                      {
+                                        classifiers :=
+                                          #[{ id := { raw := "clf.regression.current" },
+                                              declaration := `LeanCategories.Algebra.associative,
+                                              host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                              realization :=
+                                                `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                            { id := { raw := "clf.regression.superseded" },
+                                              declaration := `LeanCategories.Algebra.associative,
+                                              host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                              realization :=
+                                                `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                      (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                    true ∧
+                                  CategoryExpr.referencesValid
+                                      {
+                                        classifiers :=
+                                          #[{ id := { raw := "clf.regression.current" },
+                                              declaration := `LeanCategories.Algebra.associative,
+                                              host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                              realization :=
+                                                `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                            { id := { raw := "clf.regression.superseded" },
+                                              declaration := `LeanCategories.Algebra.associative,
+                                              host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                              realization :=
+                                                `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                      (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                    true then
+                              pure (ForInStep.yield PUnit.unit)
+                            else
+                              (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                                throw
+                                  (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                    toString " has an unresolved registry reference")
+                        match x with
+                          | ForInStep.done b => pure b
+                          | ForInStep.yield b => pure b
+              | x =>
+                match
+                  match
+                    if
+                        (CategoryExpr.atom { raw := "t005.identity.magmas" }).syntacticEq
+                            (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                          true then
+                      some
+                        { id := { raw := "clf.regression.superseded" },
+                          declaration := `LeanCategories.Algebra.associative,
+                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                          realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }
+                    else none with
+                  | some duplicate => some duplicate.id.raw
+                  | none => none with
+                | some id => do
+                  throw (toString "duplicate normalized registry classifier/host identity " ++ toString id)
+                  let x ←
+                    if
+                          CategoryExpr.isRegistered
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true ∧
+                            CategoryExpr.referencesValid
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true then
+                        pure (ForInStep.yield PUnit.unit)
+                      else
+                        (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                          throw
+                            (toString "classifier entry " ++ toString "clf.regression.current" ++
+                              toString " has an unresolved registry reference")
+                  match x with
+                    | ForInStep.done b => pure b
+                    | ForInStep.yield b => do
+                      let x ←
+                        if
+                              CategoryExpr.isRegistered
+                                    {
+                                      classifiers :=
+                                        #[{ id := { raw := "clf.regression.current" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                          { id := { raw := "clf.regression.superseded" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                    (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                  true ∧
+                                CategoryExpr.referencesValid
+                                    {
+                                      classifiers :=
+                                        #[{ id := { raw := "clf.regression.current" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                          { id := { raw := "clf.regression.superseded" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                    (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                  true then
+                            pure (ForInStep.yield PUnit.unit)
+                          else
+                            (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                              throw
+                                (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                  toString " has an unresolved registry reference")
+                      match x with
+                        | ForInStep.done b => pure b
+                        | ForInStep.yield b => pure b
+                | x => do
+                  let x ←
+                    if
+                          CategoryExpr.isRegistered
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true ∧
+                            CategoryExpr.referencesValid
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true then
+                        pure (ForInStep.yield PUnit.unit)
+                      else
+                        (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                          throw
+                            (toString "classifier entry " ++ toString "clf.regression.current" ++
+                              toString " has an unresolved registry reference")
+                  match x with
+                    | ForInStep.done b => pure b
+                    | ForInStep.yield b => do
+                      let x ←
+                        if
+                              CategoryExpr.isRegistered
+                                    {
+                                      classifiers :=
+                                        #[{ id := { raw := "clf.regression.current" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                          { id := { raw := "clf.regression.superseded" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                    (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                  true ∧
+                                CategoryExpr.referencesValid
+                                    {
+                                      classifiers :=
+                                        #[{ id := { raw := "clf.regression.current" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                          { id := { raw := "clf.regression.superseded" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                    (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                  true then
+                            pure (ForInStep.yield PUnit.unit)
+                          else
+                            (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                              throw
+                                (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                  toString " has an unresolved registry reference")
+                      match x with
+                        | ForInStep.done b => pure b
+                        | ForInStep.yield b => pure b
+          | x =>
+            match
+              duplicateOpaquePortId
+                {
+                    classifiers :=
+                      #[{ id := { raw := "clf.regression.current" }, declaration := `LeanCategories.Algebra.associative,
+                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                          realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                        { id := { raw := "clf.regression.superseded" },
+                          declaration := `LeanCategories.Algebra.associative,
+                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                          realization :=
+                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }.opaquePortIds with
+            | some id => do
+              throw (toString "duplicate opaque port ID " ++ toString id.raw)
+              match
+                  match
+                    if
+                        (CategoryExpr.atom { raw := "t005.identity.magmas" }).syntacticEq
+                            (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                          true then
+                      some
+                        { id := { raw := "clf.regression.superseded" },
+                          declaration := `LeanCategories.Algebra.associative,
+                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                          realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }
+                    else none with
+                  | some duplicate => some duplicate.id.raw
+                  | none => none with
+                | some id => do
+                  throw (toString "duplicate normalized registry classifier/host identity " ++ toString id)
+                  let x ←
+                    if
+                          CategoryExpr.isRegistered
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true ∧
+                            CategoryExpr.referencesValid
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true then
+                        pure (ForInStep.yield PUnit.unit)
+                      else
+                        (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                          throw
+                            (toString "classifier entry " ++ toString "clf.regression.current" ++
+                              toString " has an unresolved registry reference")
+                  match x with
+                    | ForInStep.done b => pure b
+                    | ForInStep.yield b => do
+                      let x ←
+                        if
+                              CategoryExpr.isRegistered
+                                    {
+                                      classifiers :=
+                                        #[{ id := { raw := "clf.regression.current" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                          { id := { raw := "clf.regression.superseded" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                    (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                  true ∧
+                                CategoryExpr.referencesValid
+                                    {
+                                      classifiers :=
+                                        #[{ id := { raw := "clf.regression.current" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                          { id := { raw := "clf.regression.superseded" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                    (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                  true then
+                            pure (ForInStep.yield PUnit.unit)
+                          else
+                            (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                              throw
+                                (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                  toString " has an unresolved registry reference")
+                      match x with
+                        | ForInStep.done b => pure b
+                        | ForInStep.yield b => pure b
+                | x => do
+                  let x ←
+                    if
+                          CategoryExpr.isRegistered
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true ∧
+                            CategoryExpr.referencesValid
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true then
+                        pure (ForInStep.yield PUnit.unit)
+                      else
+                        (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                          throw
+                            (toString "classifier entry " ++ toString "clf.regression.current" ++
+                              toString " has an unresolved registry reference")
+                  match x with
+                    | ForInStep.done b => pure b
+                    | ForInStep.yield b => do
+                      let x ←
+                        if
+                              CategoryExpr.isRegistered
+                                    {
+                                      classifiers :=
+                                        #[{ id := { raw := "clf.regression.current" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                          { id := { raw := "clf.regression.superseded" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                    (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                  true ∧
+                                CategoryExpr.referencesValid
+                                    {
+                                      classifiers :=
+                                        #[{ id := { raw := "clf.regression.current" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                          { id := { raw := "clf.regression.superseded" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                    (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                  true then
+                            pure (ForInStep.yield PUnit.unit)
+                          else
+                            (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                              throw
+                                (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                  toString " has an unresolved registry reference")
+                      match x with
+                        | ForInStep.done b => pure b
+                        | ForInStep.yield b => pure b
+            | x =>
+              match
+                match
+                  if
+                      (CategoryExpr.atom { raw := "t005.identity.magmas" }).syntacticEq
+                          (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                        true then
+                    some
+                      { id := { raw := "clf.regression.superseded" },
+                        declaration := `LeanCategories.Algebra.associative,
+                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                        realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }
+                  else none with
+                | some duplicate => some duplicate.id.raw
+                | none => none with
+              | some id => do
+                throw (toString "duplicate normalized registry classifier/host identity " ++ toString id)
+                let x ←
+                  if
+                        CategoryExpr.isRegistered
+                              {
+                                classifiers :=
+                                  #[{ id := { raw := "clf.regression.current" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                    { id := { raw := "clf.regression.superseded" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                            true ∧
+                          CategoryExpr.referencesValid
+                              {
+                                classifiers :=
+                                  #[{ id := { raw := "clf.regression.current" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                    { id := { raw := "clf.regression.superseded" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                            true then
+                      pure (ForInStep.yield PUnit.unit)
+                    else
+                      (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                        throw
+                          (toString "classifier entry " ++ toString "clf.regression.current" ++
+                            toString " has an unresolved registry reference")
+                match x with
+                  | ForInStep.done b => pure b
+                  | ForInStep.yield b => do
+                    let x ←
+                      if
+                            CategoryExpr.isRegistered
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true ∧
+                              CategoryExpr.referencesValid
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true then
+                          pure (ForInStep.yield PUnit.unit)
+                        else
+                          (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                            throw
+                              (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                toString " has an unresolved registry reference")
+                    match x with
+                      | ForInStep.done b => pure b
+                      | ForInStep.yield b => pure b
+              | x => do
+                let x ←
+                  if
+                        CategoryExpr.isRegistered
+                              {
+                                classifiers :=
+                                  #[{ id := { raw := "clf.regression.current" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                    { id := { raw := "clf.regression.superseded" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                            true ∧
+                          CategoryExpr.referencesValid
+                              {
+                                classifiers :=
+                                  #[{ id := { raw := "clf.regression.current" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                    { id := { raw := "clf.regression.superseded" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                            true then
+                      pure (ForInStep.yield PUnit.unit)
+                    else
+                      (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                        throw
+                          (toString "classifier entry " ++ toString "clf.regression.current" ++
+                            toString " has an unresolved registry reference")
+                match x with
+                  | ForInStep.done b => pure b
+                  | ForInStep.yield b => do
+                    let x ←
+                      if
+                            CategoryExpr.isRegistered
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true ∧
+                              CategoryExpr.referencesValid
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true then
+                          pure (ForInStep.yield PUnit.unit)
+                        else
+                          (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                            throw
+                              (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                toString " has an unresolved registry reference")
+                    match x with
+                      | ForInStep.done b => pure b
+                      | ForInStep.yield b => pure b
+      | x =>
+        match
+          {
+              classifiers :=
+                #[{ id := { raw := "clf.regression.current" }, declaration := `LeanCategories.Algebra.associative,
+                    host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                    realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                  { id := { raw := "clf.regression.superseded" }, declaration := `LeanCategories.Algebra.associative,
+                    host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                    realization :=
+                      `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }.duplicateCategoryExpression with
+        | some val => do
+          throw "duplicate normalized-category registry expression"
+          match
+              duplicateOpaquePortId
+                {
+                    classifiers :=
+                      #[{ id := { raw := "clf.regression.current" }, declaration := `LeanCategories.Algebra.associative,
+                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                          realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                        { id := { raw := "clf.regression.superseded" },
+                          declaration := `LeanCategories.Algebra.associative,
+                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                          realization :=
+                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }.opaquePortIds with
+            | some id => do
+              throw (toString "duplicate opaque port ID " ++ toString id.raw)
+              match
+                  match
+                    if
+                        (CategoryExpr.atom { raw := "t005.identity.magmas" }).syntacticEq
+                            (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                          true then
+                      some
+                        { id := { raw := "clf.regression.superseded" },
+                          declaration := `LeanCategories.Algebra.associative,
+                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                          realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }
+                    else none with
+                  | some duplicate => some duplicate.id.raw
+                  | none => none with
+                | some id => do
+                  throw (toString "duplicate normalized registry classifier/host identity " ++ toString id)
+                  let x ←
+                    if
+                          CategoryExpr.isRegistered
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true ∧
+                            CategoryExpr.referencesValid
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true then
+                        pure (ForInStep.yield PUnit.unit)
+                      else
+                        (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                          throw
+                            (toString "classifier entry " ++ toString "clf.regression.current" ++
+                              toString " has an unresolved registry reference")
+                  match x with
+                    | ForInStep.done b => pure b
+                    | ForInStep.yield b => do
+                      let x ←
+                        if
+                              CategoryExpr.isRegistered
+                                    {
+                                      classifiers :=
+                                        #[{ id := { raw := "clf.regression.current" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                          { id := { raw := "clf.regression.superseded" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                    (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                  true ∧
+                                CategoryExpr.referencesValid
+                                    {
+                                      classifiers :=
+                                        #[{ id := { raw := "clf.regression.current" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                          { id := { raw := "clf.regression.superseded" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                    (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                  true then
+                            pure (ForInStep.yield PUnit.unit)
+                          else
+                            (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                              throw
+                                (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                  toString " has an unresolved registry reference")
+                      match x with
+                        | ForInStep.done b => pure b
+                        | ForInStep.yield b => pure b
+                | x => do
+                  let x ←
+                    if
+                          CategoryExpr.isRegistered
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true ∧
+                            CategoryExpr.referencesValid
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true then
+                        pure (ForInStep.yield PUnit.unit)
+                      else
+                        (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                          throw
+                            (toString "classifier entry " ++ toString "clf.regression.current" ++
+                              toString " has an unresolved registry reference")
+                  match x with
+                    | ForInStep.done b => pure b
+                    | ForInStep.yield b => do
+                      let x ←
+                        if
+                              CategoryExpr.isRegistered
+                                    {
+                                      classifiers :=
+                                        #[{ id := { raw := "clf.regression.current" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                          { id := { raw := "clf.regression.superseded" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                    (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                  true ∧
+                                CategoryExpr.referencesValid
+                                    {
+                                      classifiers :=
+                                        #[{ id := { raw := "clf.regression.current" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                          { id := { raw := "clf.regression.superseded" },
+                                            declaration := `LeanCategories.Algebra.associative,
+                                            host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                            realization :=
+                                              `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                    (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                  true then
+                            pure (ForInStep.yield PUnit.unit)
+                          else
+                            (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                              throw
+                                (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                  toString " has an unresolved registry reference")
+                      match x with
+                        | ForInStep.done b => pure b
+                        | ForInStep.yield b => pure b
+            | x =>
+              match
+                match
+                  if
+                      (CategoryExpr.atom { raw := "t005.identity.magmas" }).syntacticEq
+                          (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                        true then
+                    some
+                      { id := { raw := "clf.regression.superseded" },
+                        declaration := `LeanCategories.Algebra.associative,
+                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                        realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }
+                  else none with
+                | some duplicate => some duplicate.id.raw
+                | none => none with
+              | some id => do
+                throw (toString "duplicate normalized registry classifier/host identity " ++ toString id)
+                let x ←
+                  if
+                        CategoryExpr.isRegistered
+                              {
+                                classifiers :=
+                                  #[{ id := { raw := "clf.regression.current" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                    { id := { raw := "clf.regression.superseded" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                            true ∧
+                          CategoryExpr.referencesValid
+                              {
+                                classifiers :=
+                                  #[{ id := { raw := "clf.regression.current" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                    { id := { raw := "clf.regression.superseded" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                            true then
+                      pure (ForInStep.yield PUnit.unit)
+                    else
+                      (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                        throw
+                          (toString "classifier entry " ++ toString "clf.regression.current" ++
+                            toString " has an unresolved registry reference")
+                match x with
+                  | ForInStep.done b => pure b
+                  | ForInStep.yield b => do
+                    let x ←
+                      if
+                            CategoryExpr.isRegistered
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true ∧
+                              CategoryExpr.referencesValid
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true then
+                          pure (ForInStep.yield PUnit.unit)
+                        else
+                          (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                            throw
+                              (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                toString " has an unresolved registry reference")
+                    match x with
+                      | ForInStep.done b => pure b
+                      | ForInStep.yield b => pure b
+              | x => do
+                let x ←
+                  if
+                        CategoryExpr.isRegistered
+                              {
+                                classifiers :=
+                                  #[{ id := { raw := "clf.regression.current" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                    { id := { raw := "clf.regression.superseded" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                            true ∧
+                          CategoryExpr.referencesValid
+                              {
+                                classifiers :=
+                                  #[{ id := { raw := "clf.regression.current" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                    { id := { raw := "clf.regression.superseded" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                            true then
+                      pure (ForInStep.yield PUnit.unit)
+                    else
+                      (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                        throw
+                          (toString "classifier entry " ++ toString "clf.regression.current" ++
+                            toString " has an unresolved registry reference")
+                match x with
+                  | ForInStep.done b => pure b
+                  | ForInStep.yield b => do
+                    let x ←
+                      if
+                            CategoryExpr.isRegistered
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true ∧
+                              CategoryExpr.referencesValid
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true then
+                          pure (ForInStep.yield PUnit.unit)
+                        else
+                          (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                            throw
+                              (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                toString " has an unresolved registry reference")
+                    match x with
+                      | ForInStep.done b => pure b
+                      | ForInStep.yield b => pure b
+        | x =>
+          match
+            duplicateOpaquePortId
+              {
+                  classifiers :=
+                    #[{ id := { raw := "clf.regression.current" }, declaration := `LeanCategories.Algebra.associative,
+                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                        realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                      { id := { raw := "clf.regression.superseded" },
+                        declaration := `LeanCategories.Algebra.associative,
+                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                        realization :=
+                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }.opaquePortIds with
+          | some id => do
+            throw (toString "duplicate opaque port ID " ++ toString id.raw)
+            match
+                match
+                  if
+                      (CategoryExpr.atom { raw := "t005.identity.magmas" }).syntacticEq
+                          (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                        true then
+                    some
+                      { id := { raw := "clf.regression.superseded" },
+                        declaration := `LeanCategories.Algebra.associative,
+                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                        realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }
+                  else none with
+                | some duplicate => some duplicate.id.raw
+                | none => none with
+              | some id => do
+                throw (toString "duplicate normalized registry classifier/host identity " ++ toString id)
+                let x ←
+                  if
+                        CategoryExpr.isRegistered
+                              {
+                                classifiers :=
+                                  #[{ id := { raw := "clf.regression.current" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                    { id := { raw := "clf.regression.superseded" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                            true ∧
+                          CategoryExpr.referencesValid
+                              {
+                                classifiers :=
+                                  #[{ id := { raw := "clf.regression.current" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                    { id := { raw := "clf.regression.superseded" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                            true then
+                      pure (ForInStep.yield PUnit.unit)
+                    else
+                      (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                        throw
+                          (toString "classifier entry " ++ toString "clf.regression.current" ++
+                            toString " has an unresolved registry reference")
+                match x with
+                  | ForInStep.done b => pure b
+                  | ForInStep.yield b => do
+                    let x ←
+                      if
+                            CategoryExpr.isRegistered
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true ∧
+                              CategoryExpr.referencesValid
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true then
+                          pure (ForInStep.yield PUnit.unit)
+                        else
+                          (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                            throw
+                              (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                toString " has an unresolved registry reference")
+                    match x with
+                      | ForInStep.done b => pure b
+                      | ForInStep.yield b => pure b
+              | x => do
+                let x ←
+                  if
+                        CategoryExpr.isRegistered
+                              {
+                                classifiers :=
+                                  #[{ id := { raw := "clf.regression.current" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                    { id := { raw := "clf.regression.superseded" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                            true ∧
+                          CategoryExpr.referencesValid
+                              {
+                                classifiers :=
+                                  #[{ id := { raw := "clf.regression.current" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                    { id := { raw := "clf.regression.superseded" },
+                                      declaration := `LeanCategories.Algebra.associative,
+                                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                      realization :=
+                                        `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                              (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                            true then
+                      pure (ForInStep.yield PUnit.unit)
+                    else
+                      (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                        throw
+                          (toString "classifier entry " ++ toString "clf.regression.current" ++
+                            toString " has an unresolved registry reference")
+                match x with
+                  | ForInStep.done b => pure b
+                  | ForInStep.yield b => do
+                    let x ←
+                      if
+                            CategoryExpr.isRegistered
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true ∧
+                              CategoryExpr.referencesValid
+                                  {
+                                    classifiers :=
+                                      #[{ id := { raw := "clf.regression.current" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                        { id := { raw := "clf.regression.superseded" },
+                                          declaration := `LeanCategories.Algebra.associative,
+                                          host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                          realization :=
+                                            `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                  (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                                true then
+                          pure (ForInStep.yield PUnit.unit)
+                        else
+                          (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                            throw
+                              (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                                toString " has an unresolved registry reference")
+                    match x with
+                      | ForInStep.done b => pure b
+                      | ForInStep.yield b => pure b
+          | x =>
+            match
+              match
+                if
+                    (CategoryExpr.atom { raw := "t005.identity.magmas" }).syntacticEq
+                        (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                      true then
+                  some
+                    { id := { raw := "clf.regression.superseded" }, declaration := `LeanCategories.Algebra.associative,
+                      host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                      realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }
+                else none with
+              | some duplicate => some duplicate.id.raw
+              | none => none with
+            | some id => do
+              throw (toString "duplicate normalized registry classifier/host identity " ++ toString id)
+              let x ←
+                if
+                      CategoryExpr.isRegistered
+                            {
+                              classifiers :=
+                                #[{ id := { raw := "clf.regression.current" },
+                                    declaration := `LeanCategories.Algebra.associative,
+                                    host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                    realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                  { id := { raw := "clf.regression.superseded" },
+                                    declaration := `LeanCategories.Algebra.associative,
+                                    host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                    realization :=
+                                      `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                            (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                          true ∧
+                        CategoryExpr.referencesValid
+                            {
+                              classifiers :=
+                                #[{ id := { raw := "clf.regression.current" },
+                                    declaration := `LeanCategories.Algebra.associative,
+                                    host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                    realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                  { id := { raw := "clf.regression.superseded" },
+                                    declaration := `LeanCategories.Algebra.associative,
+                                    host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                    realization :=
+                                      `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                            (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                          true then
+                    pure (ForInStep.yield PUnit.unit)
+                  else
+                    (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                      throw
+                        (toString "classifier entry " ++ toString "clf.regression.current" ++
+                          toString " has an unresolved registry reference")
+              match x with
+                | ForInStep.done b => pure b
+                | ForInStep.yield b => do
+                  let x ←
+                    if
+                          CategoryExpr.isRegistered
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true ∧
+                            CategoryExpr.referencesValid
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true then
+                        pure (ForInStep.yield PUnit.unit)
+                      else
+                        (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                          throw
+                            (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                              toString " has an unresolved registry reference")
+                  match x with
+                    | ForInStep.done b => pure b
+                    | ForInStep.yield b => pure b
+            | x => do
+              let x ←
+                if
+                      CategoryExpr.isRegistered
+                            {
+                              classifiers :=
+                                #[{ id := { raw := "clf.regression.current" },
+                                    declaration := `LeanCategories.Algebra.associative,
+                                    host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                    realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                  { id := { raw := "clf.regression.superseded" },
+                                    declaration := `LeanCategories.Algebra.associative,
+                                    host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                    realization :=
+                                      `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                            (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                          true ∧
+                        CategoryExpr.referencesValid
+                            {
+                              classifiers :=
+                                #[{ id := { raw := "clf.regression.current" },
+                                    declaration := `LeanCategories.Algebra.associative,
+                                    host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                    realization := `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                  { id := { raw := "clf.regression.superseded" },
+                                    declaration := `LeanCategories.Algebra.associative,
+                                    host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                    realization :=
+                                      `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                            (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                          true then
+                    pure (ForInStep.yield PUnit.unit)
+                  else
+                    (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                      throw
+                        (toString "classifier entry " ++ toString "clf.regression.current" ++
+                          toString " has an unresolved registry reference")
+              match x with
+                | ForInStep.done b => pure b
+                | ForInStep.yield b => do
+                  let x ←
+                    if
+                          CategoryExpr.isRegistered
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true ∧
+                            CategoryExpr.referencesValid
+                                {
+                                  classifiers :=
+                                    #[{ id := { raw := "clf.regression.current" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization },
+                                      { id := { raw := "clf.regression.superseded" },
+                                        declaration := `LeanCategories.Algebra.associative,
+                                        host := CategoryExpr.atom { raw := "t005.identity.magmas" },
+                                        realization :=
+                                          `CasCatalogue.ClassifierIdentityTests.canonicalFixtureRealization }] }
+                                (CategoryExpr.atom { raw := "t005.identity.magmas" }) =
+                              true then
+                        pure (ForInStep.yield PUnit.unit)
+                      else
+                        (fun a ↦ ForInStep.yield PUnit.unit) <$>
+                          throw
+                            (toString "classifier entry " ++ toString "clf.regression.superseded" ++
+                              toString " has an unresolved registry reference")
+                  match x with
+                    | ForInStep.done b => pure b
+                    | ForInStep.yield b => pure b with
+    | Except.error a => true
+    | Except.ok PUnit.unit => false) =
+    true
+error: LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean:109:75: unexpected token 'run_cmd'; expected 'lemma'
+Some required targets logged failures:
+- LeanCategories.Catalogue.Registry.ClassifierIdentityTests
+error: build failed
+build-timing: 0 timed module jobs -> build-timings/d3b693f862cf-20261204T103607.618109216Z.tsv
+build-timing: exit status 1

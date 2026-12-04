@@ -1,0 +1,113 @@
+# Feature 005 T005 — classifier identity (`FR-006`)
+
+Implementation and focused evidence for lean-categories#30 T005. This file records the author's
+checks only. **It is not an independent-alignment verdict and is not a delivery/self-approval.**
+
+## Starting state and scope
+
+* Worktree / branch: `.scratch/wt005-t005` / `wt005-t005`.
+* Starting revision: `d3b693f862cf8d5df64ef088d0eb6355f680fd07` (T004 delivered, T005 open).
+* Native owner-sdd run: `57bc8fd0`, work unit `feature-005-t005-issue-30`; intake routed `analyze`
+  and the requirements analysis returned `consistent` before implementation.
+* Toolchain / Mathlib: `leanprover/lean4:v4.37.0-rc1` /
+  `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd`, with the existing certified dependency links.
+* Scope: exactly the four T005 obligations. T004 source is unchanged. #30 and all later tasks stay
+  open. No dependency, toolchain, linter-suppression, whole-gate or broad-suite change was made.
+
+## Source and search record
+
+The primary requirements are `tasks.md` T005 and #30 comment **5126947443**. The formalization-corpus
+queries and nearest hits are retained under `logs/t005-lc09-*.log`; the batch's timeouts and empty
+results are recorded rather than replaced with invented hits. Reused owners include
+`FreeMagma.lift`, `SupIrred`/`InfIrred`, `Flag`, `Scheme.Hom.fiber`, `topologicalKrullDim`, and
+`LocallyOfFiniteType`. TauCeti `Topology/PureDimension.lean`'s `IsPureDimensional` formula is the
+fibre-equidimension formula, extended only by Stacks' local-finite-type and nonempty-fibre clauses.
+
+Primary mathematical sources checked:
+
+* Sage, [`FiniteLatticePoset.is_trim`, `is_extremal`, `is_left_modular`, `is_stone`,
+  `is_semidistributive`, `is_congruence_uniform`, and `day_doubling`](https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html).
+  The implementation order is the same after transitive closure: Sage's replaced cover `(e,0) →
+  (e',0)` remains the path `(e,0) → (e,1) → (e',0)`.
+* Sage, [`Magmas.FinitelyGeneratedAsMagma`](https://doc.sagemath.org/html/en/reference/categories/sage/categories/magmas.html):
+  every element is a recursive product of finitely many generators, and morphisms need not preserve
+  the selected generating family.
+* Sage, [`LambdaBracketAlgebras`](https://doc.sagemath.org/html/en/reference/categories/sage/categories/lambda_bracket_algebras.html)
+  and [`LieConformalAlgebras`](https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_conformal_algebras.html):
+  a module with translation and finitely supported bilinear products satisfying the two
+  sesquilinearity identities. The stronger subclass's skew-symmetry and Jacobi conditions are not
+  added to the λ-bracket host.
+* The Stacks project, [Definition 29.30.1 (02NJ)](https://stacks.math.columbia.edu/tag/02NJ): local
+  finite type and equidimensional **nonempty** fibres of the stated dimension.
+
+## Implementation by obligation
+
+| T005 item | Production / acceptance |
+| --- | --- |
+| Reject one `(semantic classifier, host)` twice | `sameClassifierAndHost`, `duplicateClassifierAndHostEntries`, and `SemanticState.hasClassifierAndHost`; checked in authored persistence and in replayed-state validation. The duplicate helper reports the later spelling. |
+| Correct real classifier declaration checking | `ensureClassifierDeclaration` checks the actual three arguments of `Classifier B [AmbientModel B] C`, replacing the incorrect one-argument test. All imported existing classifier rows validate after this correction. |
+| Fourteen #30 collisions | `historicalCollisions` has exactly fourteen groups and eighteen alias IDs. Existing canonical rows are used once. Every old spelling is registered as a `PropertyEntry`, and every fresh second classifier spelling is rejected through `addSemanticEntryChecked`. The inverse fixture uses the actual unital-magma host; `withbasis` uses the existing `Module.Free` classifier. |
+| New missing owners | `infinite`, `finitelyGeneratedMagma`, `domainOnCommutativeRings`, `relativeDimensionOne(OverRing)`, and `finitelyGeneratedLambdaBracket`, each with a concrete implementation and its own typed realization. |
+| Six lattice-poset classifiers | `trim`, `stone`, `extremal`, `semidistributive`, `congruenceUniform`, and `chainGraded`, each with an operation-defined total category and realization. The host is `FinBddLat`; Stone's host is the finite bounded distributive category. |
+| Day congruence-uniform construction | `DayDoubling` is one ordinary copy plus the second branch restricted to the interval, under the lexicographic order. Joins, meets, bounds, finiteness and the bounded-lattice structure are implemented. `ConstructibleByIntervalDoubling` generates singleton, interval-doubling and order-isomorphic finite lattices. |
+| Integration | `All.lean` imports `ClassifierIdentityTests.lean`. `Catalogue.lean` was not changed. |
+
+The aliases remain `PropertyEntry` rows with the canonical classifier ID and canonical host; no
+second `ClassifierEntry` is created for an old spelling. The fresh duplicate IDs in the test are not
+already present, so rejection cannot be supplied by the ordinary stable-ID check instead of the new
+structural check. A separate replay assertion verifies the persisted-state boundary.
+
+### Statement audit and correction
+
+The initial relative-dimension predicate was too weak semantically even though it elaborated: it
+required total dimension of every fibre. Review against Stacks 02NJ corrected it to the conjunction
+of `LocallyOfFiniteType f` and, only for every nonempty fibre, equality of every irreducible
+component's dimension to the requested value. No screenshot, synthetic fixture or fabricated red
+build is used for that source-fidelity correction. The final fixture suite passes after the repair.
+
+The other source comparisons found: extremality uses `Order.krullDim` for longest-chain cover count,
+trim requires left-modularity of every element, Stone uses the greatest-disjoint-element definition
+of pseudocomplement, maximal chains are Mathlib `Flag`s, and the Day order has the same relation as
+Sage after cover closure. The λ-bracket host includes no skew-symmetry or Jacobi hypothesis.
+
+## Focused elaboration
+
+All commands use the existing `just test-file` recipe with its 60-second per-file default, under the
+worktree's standard `relaxedAutoImplicit=false` and `weak.linter.mathlibStandardSet=true` options.
+
+| Selector | Raw log | Result / timing |
+| --- | --- | --- |
+| `just test-file LeanCategories/Catalogue/Registry/Semantic.lean` | `logs/semantic-green.log` | exit 0, 5744 jobs, 5.600 s; timing records `semantic-build-timing.{log,tsv}` |
+| `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/classifier-identity-green.log` | exit 0, 7432 jobs, 0.871 s; timing records `classifier-identity-build-timing.{log,tsv}` |
+
+`logs/provisional-acceptance-red.log` retains the earlier real elaboration failure in the provisional
+harness (partial-definition kernel reduction and command syntax); it was not used in the final
+acceptance. The final harness executes the compiled structural predicate through `run_meta` instead
+of incorrectly trying to prove `CategoryExpr.syntacticEq` by kernel reduction. This explains why
+compiled evaluation and `rfl`/`decide` differ; it is not a mathematical exception.
+
+No whole-library `just test` or separate whole-`LeanCategories.All` elaboration was run. The task
+calls for focused modules and no full gate; CI owns broader acceptance. The standalone build's
+remaining warnings are inherited registry/semantics warnings, not new T005 linter suppressions.
+
+## Axiom evidence
+
+`logs/axioms-probe.lean` was elaborated with exactly
+
+```
+lake env lean -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true .scratch/t005-probes/Axioms.lean
+```
+
+and exit status 0. Actual output: `axioms.txt`. There are **68 genuine reports**: **9 declarations
+using no axioms** and **59 with axiom lists drawn only from** `propext`, `Classical.choice`, and
+`Quot.sound` (including subsets). No report uses `sorryAx`, `Lean.ofReduceBool`,
+`Lean.trustCompiler`, or any new project axiom. The probe covers the structural duplicate helpers,
+new collision owners, finite-lattice hosts and formulas, all six classifiers, Day doubling and its
+laws, λ-bracket algebra operations/category/finite generation, and every new realization witness.
+
+## Review and delivery status
+
+All author-run implementation checks above are green. Independent non-author contribution review
+has **not** been performed by this file. The run must not infer `aligned` from candidate greenness.
+Any required remote-main merge is to be completed before that review, and the reviewed revision or
+any semantic change after it must be reported exactly rather than treated as covered automatically.
