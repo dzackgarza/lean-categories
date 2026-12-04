@@ -95,7 +95,10 @@ worktree's standard `relaxedAutoImplicit=false` and `weak.linter.mathlibStandard
 | `just test-file LeanCategories/Catalogue/Registry/Semantic.lean` | `logs/semantic-green.log` | exit 0, 5744 jobs, 5.500 s; timing records `semantic-build-timing.{log,tsv}` |
 | `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/classifier-identity-green.log` | exit 0, 7432 jobs, 0.897 s; timing records `classifier-identity-build-timing.{log,tsv}` |
 
-Both retained green logs have `revision: 6005e6780ec9379bdfc19e55ba5faa94e110fe05`.
+The retained `Semantic` green log has `revision: 6005e6780ec9379bdfc19e55ba5faa94e110fe05`.
+The final acceptance replay at `b1f17bd4f77de45651b73181c1edc14ead8740f9` is also green, as a
+cached no-op replay with zero timed jobs; the immediately preceding full build of the identical
+acceptance source took 0.897 s and is recorded in the acceptance timing files.
 The implementation commit `3df732c9` was followed by a merge of live `main`
 `157b190a2252d4c540debb67f2fced9ffc80f55a`. Its only conflict was the classifier-result guard:
 the merge retained T005's exact `Classifier 3` saturated-application check rather than the upstream
