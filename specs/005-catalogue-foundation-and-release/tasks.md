@@ -50,7 +50,7 @@ precede independent proof work, including across features. Each task records its
   D4. Acceptance in a new `CategoryTheory/OneCat/OperationClassifierTests.lean`:
   $\operatorname{Op}_2(\mathbf{Set})$ is equivalent to `MagmaCat`; the associativity extension
   classifier over it is equivalent to `Semigrp`.
-- [ ] T004 [US1] FR-005: prove $\operatorname{Alg}_{E_1}(\mathbf{Set}) \simeq \mathbf{Mon}$ through
+- [x] T004 [US1] FR-005: prove $\operatorname{Alg}_{E_1}(\mathbf{Set}) \simeq \mathbf{Mon}$ through
   `monTypeEquivalenceMon` and the pseudomonoid case with strong monoidal 1-morphisms; prove the
   role components equivalent to `MagmaCat`; build the two-operation pullback over
   $\mathbf{Set}$ and rings as its iterated refinement; host the inverse classifier on monoids and

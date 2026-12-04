@@ -2,10 +2,11 @@
 
 Evidence for `specs/005-catalogue-foundation-and-release/tasks.md` T004 (lean-categories#30,
 FR-005). This session's GitHub connector cannot comment on #30, so this file is the durable record
-of the search, the decisions and the checks. **T004 stays unchecked and #30 open**. Fresh non-author
-review comment **7407669385** accepted the mathematical implementation and returned
-`tasks_appended` for two evidence defects; the repairs below are banked and await a second
-non-author review.
+of the search, the decisions and the checks. **T004 is complete at
+`f784ed84f492849985252b1ad127419ca307fe6f`**: fresh non-author review returned **aligned**
+(issue comment **7408220931**), and owner-sdd run `c4bda62e` reached **delivered**. #30 and T005
+remain open. The earlier review comment **7407669385** had accepted the mathematical implementation
+and returned `tasks_appended` for two evidence defects; the repairs below were then re-reviewed.
 
 ## Request and starting revision
 
@@ -198,10 +199,9 @@ No mathematical obligation selected for this implementation remains open: both g
 equivalences, the categorical pullback at `𝐂𝐚𝐭`, the role equivalences, the inverse classifier,
 the ring refinement and the negative involution test are proved and focused-green. The remaining
 owner-level obligations are:
-1. **Fresh non-author re-review.** Review 7407669385 returned `tasks_appended`; the two evidence
-   repairs above are now banked. The native run remains blocked (dependency) at
-   `delivery-loop/2/audit-if-converged/audit-contribution`, with no self-alignment recorded by the
-   author. T004 stays unchecked and #30 open.
+1. **Review and delivery are complete.** Comment 7408220931 returned **aligned** for all evidence
+   repairs at `f784ed84…`; owner-sdd run `c4bda62e` is **completed / delivered**. T004 is checked,
+   #30 and T005 remain open.
 2. `just test` and a whole-`LeanCategories.All` elaboration have not been run: the assignment
    required focused elaboration and no full gate, and CI owns the gate.
-3. T005 remains unassigned and #30 stays open.
+3. T005 is the next fresh unit in its own new run and worktree; #30 stays open.

@@ -1,9 +1,9 @@
 {
   "inputs": {
     "work_unit": "feature-005-t004-issue-30",
-    "block_kind": "dependency",
-    "block_reason": "Awaiting fresh non-author re-review of the operation-evidence and axiom-report repairs after comment 7407669385 returned tasks_appended. No self-alignment. T004 unchecked, #30 open, T005 unassigned.",
-    "block_resolution": "",
+    "block_kind": "",
+    "block_reason": "",
+    "block_resolution": "Fresh non-author review returned aligned at f784ed84f492849985252b1ad127419ca307fe6f; full verdict issue comment 7408220931.",
     "intake_result": "",
     "specify_result": "",
     "revise_spec_result": "",
@@ -17,7 +17,7 @@
     "frame_research_result": "",
     "execute_result": "",
     "converge_result": "",
-    "deliver_result": "",
+    "deliver_result": "delivered",
     "audit_contribution_result": ""
   }
 }
