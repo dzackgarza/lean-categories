@@ -650,4 +650,101 @@ theorem assocToSemigrp_faithful : assocToSemigrp.{u}.Faithful where
     exact CategoricalPullback.hom_ext hfst hsnd
 
 
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The restricted diagram's left arrow is the source diagram's arrow at the collapsed boundary
+arrow: the boundary inclusion sends both its vertices to the interval's two vertices. -/
+theorem mapsEqL {S : diagramObj intervalCell Sets.{u}} {f : (false : Bool) ⟶ (true : Bool)} :
+    ((associativityDatum.{u}.restrict).toFunctor.obj S).map WalkingParallelPairHom.left
+      = S.map f := by
+  have h2 : Subsingleton (associativityDatum.{u}.inclusion.toFunctor.obj
+      WalkingParallelPair.zero ⟶ associativityDatum.{u}.inclusion.toFunctor.obj
+        WalkingParallelPair.one) :=
+    inferInstanceAs (Subsingleton ((false : Bool) ⟶ (true : Bool)))
+  have hf : (associativityDatum.{u}.inclusion.toFunctor.map WalkingParallelPairHom.left) = f :=
+    @Subsingleton.elim _ h2 _ _
+  change S.map (associativityDatum.{u}.inclusion.toFunctor.map WalkingParallelPairHom.left)
+    = S.map f
+  rw [hf]
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **A morphism of restricted interval diagrams lifts** to a morphism of the diagrams: the
+boundary sees both vertices of the interval, so a morphism of the restricted diagrams has both
+components of a morphism of the diagrams. -/
+noncomputable def intervalLift {S T : diagramObj intervalCell Sets.{u}}
+    (ρ : (associativityDatum.{u}.restrict).toFunctor.obj S ⟶
+      (associativityDatum.{u}.restrict).toFunctor.obj T) : S ⟶ T where
+  app X := match X with
+    | false => ρ.app WalkingParallelPair.zero
+    | true => ρ.app WalkingParallelPair.one
+  naturality {X Y} f := by
+    cases X with
+    | false =>
+      cases Y with
+      | false =>
+        have h2 : Subsingleton ((false : Bool) ⟶ (false : Bool)) :=
+          inferInstanceAs (Subsingleton (ULift (PLift ((false : Bool) ≤ false))))
+        have hf : f = 𝟙 (false : Bool) := @Subsingleton.elim _ h2 _ _
+        rw [hf, S.map_id, T.map_id, Category.id_comp, Category.comp_id]
+      | true =>
+        have hleft := ρ.naturality WalkingParallelPairHom.left
+        rw [mapsEqL (S := S) (f := f), mapsEqL (S := T) (f := f)] at hleft
+        exact hleft
+    | true =>
+      cases Y with
+      | false =>
+        have hle : (true : Bool) ≤ false := CategoryTheory.leOfHom f
+        exact absurd hle (by decide)
+      | true =>
+        have h2 : Subsingleton ((true : Bool) ⟶ (true : Bool)) :=
+          inferInstanceAs (Subsingleton (ULift (PLift ((true : Bool) ≤ true))))
+        have hf : f = 𝟙 (true : Bool) := @Subsingleton.elim _ h2 _ _
+        rw [hf, S.map_id, T.map_id, Category.id_comp, Category.comp_id]
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The lift restricts back to the morphism it came from. -/
+theorem restrict_intervalLift {S T : diagramObj intervalCell Sets.{u}}
+    (ρ : (associativityDatum.{u}.restrict).toFunctor.obj S ⟶
+      (associativityDatum.{u}.restrict).toFunctor.obj T) :
+    (associativityDatum.{u}.restrict).toFunctor.map (intervalLift ρ) = ρ := by
+  refine NatTrans.ext ?_
+  funext X
+  cases X with
+  | zero => rfl
+  | one => rfl
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **The functor from the associativity stage to semigroups is full.** -/
+theorem assocToSemigrp_full : assocToSemigrp.{u}.Full where
+  map_surjective {y z} φ := by
+    let Φ : opTwoMagma (assocBase.obj y) ⟶ opTwoMagma (assocBase.obj z) :=
+      MagmaCat.ofHom { toFun := fun a => φ.hom a, map_mul' := fun a b => map_mul φ.hom a b }
+    refine ⟨{ fst := magmaOpTwoHom Φ
+              snd := intervalLift (y.iso.inv ≫
+                (associativityDatum.{u}.build).toFunctor.map (magmaOpTwoHom Φ) ≫ z.iso.hom)
+              w := ?_ }, ?_⟩
+    · change (associativityDatum.{u}.build).toFunctor.map (magmaOpTwoHom Φ) ≫ z.iso.hom =
+        y.iso.hom ≫ (associativityDatum.{u}.restrict).toFunctor.map
+          (intervalLift (y.iso.inv ≫
+            (associativityDatum.{u}.build).toFunctor.map (magmaOpTwoHom Φ) ≫ z.iso.hom))
+      rw [restrict_intervalLift, Iso.hom_inv_id_assoc]
+    · ext a
+      rfl
+
+instance : assocToSemigrp.{u}.Faithful := assocToSemigrp_faithful
+
+instance : assocToSemigrp.{u}.Full := assocToSemigrp_full
+
+instance : assocToSemigrp.{u}.EssSurj := assocToSemigrp_essSurj
+
+instance : assocToSemigrp.{u}.IsEquivalence where
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **The associativity extension classifier over `Op_2(𝐒𝐞𝐭)` is equivalent to `Semigrp`**
+(`Example 11.1`): the filler of the arity-3 cell is associativity, and the stage is the category of
+semigroups. -/
+noncomputable def assocEquivSemigrp :
+    ↥(associahedralAssociator.matchingObj) ≌ Semigrp.{u} :=
+  assocToSemigrp.asEquivalence
+
 end LeanCategories.OperationClassifierTests

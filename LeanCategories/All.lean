@@ -345,6 +345,10 @@ public import LeanCategories.CategoryTheory.OneCat.Universes
 public import LeanCategories.CategoryTheory.OneCat.Classifier
 public import LeanCategories.CategoryTheory.OneCat.ClassifierTests
 public import LeanCategories.CategoryTheory.OneCat.ReindexTests
+public import LeanCategories.CategoryTheory.OneCat.OperationClassifier
+public import LeanCategories.CategoryTheory.OneCat.DiagramExtension
+public import LeanCategories.CategoryTheory.OneCat.OperadicMatching
+public import LeanCategories.CategoryTheory.OneCat.OperationClassifierTests
 public import LeanCategories.Modules.Annihilator
 public import LeanCategories.Schemes.OverRationals
 public import LeanCategories.Modules.Mathlib
