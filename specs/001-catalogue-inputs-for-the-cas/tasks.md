@@ -58,9 +58,13 @@ or kernel-private mathematical definitions are acceptable.
 
 - [X] T001 (feedback extension #248, T088–T094) Add the private tier-1 recipe `loop` to `justfile`: `just loop <module> [modules]`
   builds the imports of each module (`lake build +<Module>:deps`), then elaborates the module
-  source afresh with `lake env lean`, under `flock .tmp/lean.lock`, in order, and stops at the
-  first error; no module is elaborated against an import that is older than its source (kernel
-  `CONTRIBUTING.md`, LOOP005). Constitution E1, E4. Check: `just loop
+  source afresh with `lake env lean`, under the repository-shared admission lock
+  (`$(git common-dir)/.tmp/lean.lock`, E10/LC-248-D01), in order, and stops at the first error; no
+  module is elaborated against an import that is older than its source (kernel
+  `CONTRIBUTING.md`, LOOP005). `just test-file` is the public one-file selector: it validates the
+  path, holds the same shared lock, applies `LEAN_TEST_TIMEOUT` (default 60s) to the whole
+  entry-to-exit interval including lock wait, and reports exit/elapsed/acquisition classification
+  (LC-248-E02). Constitution E1, E4. Check: `just loop
   LeanCategories/Catalogue/Registry/OperationBindingTests.lean` finishes under 300 s on the
   research image with the shared cache; after a one-line edit of a module that the test module
   imports, the same command rebuilds that module before it elaborates the test module.

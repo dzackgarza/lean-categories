@@ -30,8 +30,11 @@ loop +MODULES:
     export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
+    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"
+    lock_dir="$common_dir/.tmp"; mkdir -p "$lock_dir"
+    lock="$lock_dir/lean.lock"
     export BUILD_TIMING_INPUT="{{MODULES}}"
-    flock .tmp/lean.lock scripts/build-timing.sh --log bash -c '
+    flock "$lock" scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         for source_path in "$@"; do
             case "$source_path" in
@@ -51,8 +54,7 @@ loop +MODULES:
         done
     ' _ {{MODULES}}
 
-[doc("Elaborate one Lean source path and only its import closure.")]
-[private]
+[doc("Elaborate one Lean source path and only its import closure (60s default bound).")]
 test-file FILE:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -69,9 +71,34 @@ test-file FILE:
     export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
-    echo "test-file: $module (LEAN_TEST_TIMEOUT=${LEAN_TEST_TIMEOUT:-60s})"
-    flock .tmp/lean.lock timeout --signal=TERM "${LEAN_TEST_TIMEOUT:-60s}" \
-        scripts/build-timing.sh "+$module"
+    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"
+    lock_dir="$common_dir/.tmp"
+    mkdir -p "$lock_dir"
+    lock="$lock_dir/lean.lock"
+    budget="${LEAN_TEST_TIMEOUT:-60s}"
+    echo "test-file: $module (LEAN_TEST_TIMEOUT=$budget lock=$lock)"
+    start_ns=$(date +%s%N)
+    acquired="$TMPDIR/test-file.lock-acquired.$$"
+    rm -f "$acquired"
+    set +e
+    timeout --signal=TERM "$budget" bash -c '
+      flock 9
+      echo "acquired" > "$1"
+      echo "test-file: lock acquired"
+      exec scripts/build-timing.sh "+$2"
+    ' _ "$acquired" "$module" 9>"$lock"
+    rc=$?
+    set -e
+    end_ns=$(date +%s%N)
+    elapsed_ms=$(( (end_ns - start_ns) / 1000000 ))
+    if [ "$rc" -eq 124 ] && [ ! -f "$acquired" ]; then
+      echo "test-file: timed out waiting for Lean admission lock after ${budget} (elapsed_ms=${elapsed_ms})" >&2
+    elif [ "$rc" -eq 124 ]; then
+      echo "test-file: timed out during Lean producer after lock acquisition (elapsed_ms=${elapsed_ms})" >&2
+    fi
+    rm -f "$acquired"
+    echo "test-file: exit=$rc elapsed_ms=${elapsed_ms}"
+    exit "$rc"
 
 [doc("Run the complete repository quality gate")]
 [private]
@@ -95,18 +122,25 @@ test:
     '
 
 [doc("Check pinned toolchain, shared store, Beam readiness and resources.")]
+[private]
 doctor:
     @scripts/beam-doctor.sh
 
 [doc("Run a pinned Lean Beam command against this workspace (or BEAM_WORKSPACE_ROOT).")]
+[private]
 beam *ARGS:
     @scripts/beam-loop.sh {{ARGS}}
 
 [doc("Versioned Beam diagnostics for one repository-relative Lean source path.")]
+check-file FILE:
+    @scripts/beam_probe.py verify {{FILE}}
+
+[private]
 check FILE:
     @scripts/beam_probe.py verify {{FILE}}
 
 [doc("Profile elaboration for one Lean source path with Lean profiler options.")]
+[private]
 profile FILE:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -116,36 +150,43 @@ profile FILE:
     source scripts/beam-env.sh
     mkdir -p build-logs
     export BUILD_TIMING_INPUT="profile $source_path"
-    flock .tmp/lean.lock scripts/build-timing.sh --log bash -c '
+    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"; mkdir -p "$common_dir/.tmp"
+    flock "$common_dir/.tmp/lean.lock" scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=50 -Dpp.profiler=true "$1"
     ' _ "$source_path"
 
 [doc("Explain semantic imports for a module (lake shake --explain; no --fix).")]
+[private]
 imports MODULE *ARGS:
     #!/usr/bin/env bash
     set -euo pipefail
     source scripts/beam-env.sh
+    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"; mkdir -p "$common_dir/.tmp"
     export BUILD_TIMING_INPUT="lake shake --explain {{MODULE}} {{ARGS}}"
-    flock .tmp/lean.lock scripts/build-timing.sh --log lake shake --explain {{ARGS}} {{MODULE}}
+    flock "$common_dir/.tmp/lean.lock" scripts/build-timing.sh --log lake shake --explain {{ARGS}} {{MODULE}}
 
 [doc("Run structured Lean linter diagnostics for one source path.")]
+[private]
 lint FILE *ARGS:
     #!/usr/bin/env bash
     set -euo pipefail
     source_path="{{FILE}}"
     case "$source_path" in /*|*..*) echo "lint: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "lint: expected one .lean source path" >&2; exit 2 ;; esac
     source scripts/beam-env.sh
+    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"; mkdir -p "$common_dir/.tmp"
     export BUILD_TIMING_INPUT="lint $source_path {{ARGS}}"
-    flock .tmp/lean.lock scripts/build-timing.sh --log lake env lean -Dlinter.all=true {{ARGS}} "$source_path"
+    flock "$common_dir/.tmp/lean.lock" scripts/build-timing.sh --log lake env lean -Dlinter.all=true {{ARGS}} "$source_path"
 
 [doc("Focused incremental batch verification for changed/selected modules.")]
+[private]
 test-commit +MODULES:
     #!/usr/bin/env bash
     set -euo pipefail
     source scripts/beam-env.sh
+    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"; mkdir -p "$common_dir/.tmp"
     export BUILD_TIMING_INPUT="test-commit {{MODULES}}"
-    flock .tmp/lean.lock scripts/build-timing.sh --log bash -c '
+    flock "$common_dir/.tmp/lean.lock" scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       for source_path in "$@"; do
         case "$source_path" in /*|*..*) echo "test-commit: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "test-commit: expected one or more .lean source paths" >&2; exit 2 ;; esac
@@ -194,12 +235,14 @@ _lean-unused-variables:
     fi
 
 [doc("Affected importers, independent formal checks and relevant catalogue integration.")]
+[private]
 test-push +MODULES:
     #!/usr/bin/env bash
     set -euo pipefail
     source scripts/beam-env.sh
+    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"; mkdir -p "$common_dir/.tmp"
     export BUILD_TIMING_INPUT="test-push {{MODULES}}"
-    flock .tmp/lean.lock scripts/build-timing.sh --log bash -c '
+    flock "$common_dir/.tmp/lean.lock" scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       for source_path in "$@"; do
         case "$source_path" in /*|*..*) echo "test-push: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "test-push: expected one or more .lean source paths" >&2; exit 2 ;; esac

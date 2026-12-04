@@ -51,8 +51,12 @@ owner; the official upstream skill and MCP registration are provisioned by `scri
 under the harness configuration, not copied into the mathematical library. The same scripts take a
 workspace root from the caller for co-development; they never import a consumer into this
 repository's build. `just profile`, `just imports`, `just lint`, `just test-commit` and
-`just test-push` use native Lake/Lean facilities and the existing single-process lock, durable
-logs and timing records. `just test-ci`/`just test` remain the independent full gate.
+`just test-push` use native Lake/Lean facilities and the existing single-process admission lock,
+durable logs and timing records. The admission lock is shared across worktrees of the same
+repository (git common dir) so one Lean/Beam producer is admitted host-wide (E10, LC-248-D01).
+`just test-file` measures elapsed time from entry through lock acquisition and producer completion
+and applies its explicit budget to that whole interval, distinguishing lock-wait timeout from
+producer timeout (LC-248-E02). `just test-ci`/`just test` remain the independent full gate.
 
 **Language/Version**: Lean 4, toolchain of `lean-toolchain` (`leanprover/lean4:v4.37.0-rc1`)
 **Primary Dependencies**: Mathlib (`rev = "master"` in `lakefile.toml`, locked in `lake-manifest.json`), BrauerGroup

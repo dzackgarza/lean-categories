@@ -27,5 +27,16 @@ if pgrep -a -x 'lean|lake|beam-daemon' >/dev/null 2>&1; then
 else
   echo "doctor: lean_processes=none"
 fi
+common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"
+lock="$common_dir/.tmp/lean.lock"
+if [ -f "$lock" ]; then
+  if flock -n "$lock" true 2>/dev/null; then
+    echo "doctor: admission_lock=free ($lock)"
+  else
+    echo "doctor: admission_lock=held ($lock)"
+  fi
+else
+  echo "doctor: admission_lock=absent ($lock)"
+fi
 
 exec "$BEAM_BIN" --root "$(beam_env_absolute_root "${BEAM_WORKSPACE_ROOT:-$PWD}")" doctor "$@"

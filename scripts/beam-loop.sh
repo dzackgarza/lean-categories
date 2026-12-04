@@ -30,6 +30,10 @@ EOF
 
 root="$(beam_env_absolute_root "${BEAM_WORKSPACE_ROOT:-$PWD}")"
 session_dir="${BEAM_SESSION_DIR:-$root/.beam}"
+common_dir="$(git -C "$root" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo "$root/.git")"
+lock_dir="$common_dir/.tmp"
+mkdir -p "$lock_dir"
+lock="$lock_dir/lean.lock"
 cmd="${1:-}"
 if [ -z "$cmd" ] || [ "$cmd" = "-h" ] || [ "$cmd" = "--help" ]; then
   usage
@@ -45,8 +49,12 @@ case "$cmd" in
     exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" status "$@"
     ;;
   serve)
-    "$BEAM_BIN" --root "$root" doctor >/dev/null
-    exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" serve "$@"
+    # A resident Beam producer owns the Lean admission lock for its lifetime
+    # (E10 / LC-248-D01): no external Lake/Lean build may overlap it.
+    exec flock "$lock" bash -c '
+      "$1" --root "$2" doctor >/dev/null
+      exec "$1" --root "$2" --session-dir "$3" serve "${@:4}"
+    ' _ "$BEAM_BIN" "$root" "$session_dir" "$@"
     ;;
   stop)
     exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" stop "$@"
@@ -55,6 +63,8 @@ case "$cmd" in
     exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" recover "$@"
     ;;
   *)
+    # Client commands talk to the running Beam server; they do not start a
+    # separate Lean compiler process, so they do not take the admission lock.
     exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" "$cmd" "$@"
     ;;
 esac
