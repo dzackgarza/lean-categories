@@ -549,4 +549,60 @@ theorem opTwoOfSemigroup_apply (S : Semigrp.{u})
       (a : (S : Type u)) * (b : (S : Type u)) :=
   opTwoOfMagma_mul_apply (MagmaCat.of (S : Type u)) (prodPair a b)
 
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The operation of the stage object of a semigroup, with the semigroup's multiplication named
+explicitly by its instance: the transport that the carrier's own `Mul` spelling cannot express. -/
+theorem assocStage_mul_apply (S : Semigrp.{u})
+    (p : opTwoPair (assocBase.obj (assocStageOfSemigroup S))) :
+    opTwoMul (assocBase.obj (assocStageOfSemigroup S)) p =
+      @Mul.mul (S : Type u) (@Semigroup.toMul (S : Type u) S.str)
+        (Limits.prod.fst (X := (S : Type u)) (Y := (S : Type u)) p)
+        (Limits.prod.snd (X := (S : Type u)) (Y := (S : Type u)) p) :=
+  opTwoOfMagma_mul_apply (MagmaCat.of (S : Type u)) p
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The operation of the stage object of a semigroup at a pair. -/
+theorem assocStage_mul (S : Semigrp.{u})
+    (a b : opTwoCarrier (assocBase.obj (assocStageOfSemigroup S))) :
+    opTwoMul (assocBase.obj (assocStageOfSemigroup S)) (prodPair a b) =
+      @Mul.mul (S : Type u) (@Semigroup.toMul (S : Type u) S.str) a b := by
+  rw [assocStage_mul_apply, prodPair_fst, prodPair_snd]
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The stage object of a semigroup is that semigroup. -/
+noncomputable def assocStageIso (S : Semigrp.{u}) :
+    assocToSemigrp.obj (assocStageOfSemigroup S) ≅ Semigrp.of (S : Type u) :=
+  MulEquiv.toSemigrpIso
+    (X := opTwoCarrier (assocBase.obj (assocStageOfSemigroup S))) (Y := (S : Type u))
+    { toFun := id
+      invFun := id
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl
+      map_mul' := fun a b => assocStage_mul S a b }
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **The functor from the associativity stage to semigroups is essentially surjective.** -/
+theorem assocToSemigrp_essSurj : assocToSemigrp.{u}.EssSurj where
+  mem_essImage S := ⟨assocStageOfSemigroup S, ⟨assocStageIso S⟩⟩
+
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Two morphisms of interval diagrams agree when their restrictions along the boundary inclusion
+do: the boundary sees both vertices and the interval's only arrow. -/
+theorem restrict_injective {S T : diagramObj intervalCell Sets.{u}} {φ ψ : S ⟶ T}
+    (h : (associativityDatum.restrict).toFunctor.map φ =
+      (associativityDatum.restrict).toFunctor.map ψ) : φ = ψ := by
+  refine NatTrans.ext ?_
+  funext X
+  cases X with
+  | false =>
+      have hz := congrArg (fun t => NatTrans.app t WalkingParallelPair.zero) h
+      change φ.app false = ψ.app false
+      exact hz
+  | true =>
+      have ho := congrArg (fun t => NatTrans.app t WalkingParallelPair.one) h
+      change φ.app true = ψ.app true
+      exact ho
+
 end LeanCategories.OperationClassifierTests

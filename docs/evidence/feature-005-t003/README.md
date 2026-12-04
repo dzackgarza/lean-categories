@@ -19,10 +19,15 @@ essentially surjective). The second equivalence has its semigroup structure
 `assocToSemigrp : associahedralAssociator.matchingObj ⤳ Semigrp`, the filler of the arity-3 cell
 over a semigroup (`intervalDiagram`, `assocFillerIso`) and the stage object of a semigroup
 (`assocStageOfSemigroup`); `EssSurj`/`Full`/`Faithful` and `assocEquivSemigrp` are not written.
-The exact first failing goal of `EssSurj` is recorded verbatim in `logs/essSurj-attempt.txt` and in
-`logs/red-essSurj-map_mul.log`: it is the transport of `MulEquiv.map_mul'` between the CARRIER's
-`Mul` and the semigroup's `Mul`, an instance-spelling obstruction, not a mathematical one.
-Nothing here is claimed as T003's acceptance.
+**`EssSurj` is now proved**, by the instance-named transport the previous record prescribed:
+`assocStage_mul_apply`/`assocStage_mul` state the compatibility with the multiplication named
+explicitly as `@Mul.mul (S : Type u) (@Semigroup.toMul (S : Type u) S.str)`, transported by
+term-mode definitional equality from `opTwoOfMagma_mul_apply`; `assocStageIso` and
+`assocToSemigrp_essSurj` assemble it. `Faithful` is in progress: its component
+`restrict_injective` (restriction along the boundary inclusion detects morphisms of interval
+diagrams) is proved, and the base-component ext `assocBase_ext` fails on a universe
+mismatch — recorded verbatim in `logs/red-faithful-assocBase_ext.log`. `Full` and
+`assocEquivSemigrp` are not written. Nothing here is claimed as T003's acceptance.
 
 ## Request and starting revision
 
@@ -120,7 +125,7 @@ Mathlib and the corpus were read at the pinned revision in this worktree's own
 | Hook **instantiated by associativity** (arity 3) | **landed** | `OperadicMatching.lean`: `assocLeft`/`assocRight` with `assocLeft_apply`/`assocRight_apply`, `assocLeft_natural`/`assocRight_natural`, `assocComponent`/`baseComponent` with their identity and composition laws, `associativityBuildFunctor`, `associativityDatum`, `associahedralAssociator` |
 | Hook **instantiated by the pentagon** (arity 4) | **landed** | `leftFour`/`rightFour` (the two outer four-fold paths) with `leftFour_apply`/`rightFour_apply`, `leftFour_natural`/`rightFour_natural`, `quadComponent` with its laws, `pentagonBuildFunctor`, `pentagonDatum` (base = the associativity stage's total), `associahedralPentagon` |
 | `Op_2(𝐒𝐞𝐭) ≌ MagmaCat` | **landed** | `OperationClassifierTests.lean`: `opTwoToMagma` (`opTwoMagma`, `opTwoHom`), `opTwoToMagma_faithful`, `opTwoToMagma_full` (`magmaArrowHom`, `magmaOpTwoHom`), `opTwoToMagma_essSurj` (`opTwoOfMagma`, `opTwoOfMagmaIso`), and `opTwoEquivMagmaCat` |
-| associativity extension classifier `≌ Semigrp` | **not landed**: functor and both directions of the coherence proved, the three equivalence properties are not | `assocStage_sides` (the filler identifies the two sides), `assocSemigroup`, `assocLeft_eq_assocRight_of_mul_assoc`, `assocBase`/`assocBaseApply` with their laws, `assocToSemigrp`, `opTwoOfMagma_mulMap`/`_apply`/`_assoc` (the transported associativity), `intervalDiagram`, `restrictIntervalDiagram(_eq)`, `assocFillerIso` (**the arity-3 filler over an associative multiplication**), `opTwoOfSemigroup(_mul_assoc, _sides, _apply)`, `assocStageOfSemigroup`. Missing: `EssSurj` (its `MulEquiv.map_mul'` transport is the recorded obstruction), `Faithful`, `Full`, `assocEquivSemigrp` |
+| associativity extension classifier `≌ Semigrp` | **partly landed**: functor, both directions of the coherence, and `EssSurj` proved; `Faithful` half-proved; `Full` and `assocEquivSemigrp` not | `assocStage_sides` (the filler identifies the two sides), `assocSemigroup`, `assocLeft_eq_assocRight_of_mul_assoc`, `assocBase`/`assocBaseApply` with their laws, `assocToSemigrp`, `opTwoOfMagma_mulMap`/`_apply`/`_assoc` (the transported associativity), `intervalDiagram`, `restrictIntervalDiagram(_eq)`, `assocFillerIso` (**the arity-3 filler over an associative multiplication**), `opTwoOfSemigroup(_mul_assoc, _sides, _apply)`, `assocStageOfSemigroup`. `assocStage_mul_apply`/`assocStage_mul` (the instance-named multiplication transport), `assocStageIso`, `assocToSemigrp_essSurj`, `restrict_injective`. Missing: `assocBase_ext` (universe mismatch, logged), `assocToSemigrp_faithful`, `assocToSemigrp_full`, `assocEquivSemigrp` |
 
 Three modules and no test module; `LeanCategories/All.lean` is deliberately **not** edited, because
 Contract F step 6 adds a task's modules and its test module together and T003 is incomplete. The
@@ -211,13 +216,11 @@ is banked here: `run/inputs.json`, `run/log.jsonl` (each stage transition) and `
 
 ## Remaining obligations
 
-1. Finish the second equivalence: `EssSurj` (the `MulEquiv.map_mul'` transport between the
-   carrier's `Mul` and the semigroup's `Mul` — spell it with `@Mul.mul (S : Type u)
-   (@Semigroup.toMul (S : Type u) S.str)` in the lemma and transport by term-mode defeq, the same
-   route that worked for `opTwoOfSemigroup_mul_assoc`), then `Faithful` (needs `restrict` to be
-   injective on morphisms of interval diagrams), `Full` and
-   `assocEquivSemigrp : associahedralAssociator.matchingObj ≌ Semigrp`. The verbatim failing goal
-   is in `logs/essSurj-attempt.txt`.
+1. `assocBase_ext`: state the morphism-extensionality at `C := Type (u+1)` (the classifier total
+   lives in `Cat.{u, u+1}`, so `y.fst ⟶ z.fst` is not a `Type u`-hom for `ConcreteCategory.hom_ext
+   (C := Type u)`), or spell the carriers with `opTwoCarrier` as `opTwoCarrier_ext` does. Then
+   `assocToSemigrp_faithful` follows from `restrict_injective`, and `Full` and
+   `assocEquivSemigrp` remain.
 2. Then add the four modules to `LeanCategories/All.lean` (Contract F step 6) and rerun the
    acceptance through the focused recipe.
 3. Resume the Spec Kit run at `delivery-loop/0/execute`, converge, obtain a fresh non-author
