@@ -60,7 +60,11 @@ def classify(code: int, envelope: Any, expected: str | None) -> str:
     if expected == "run":
         return "speculation_success" if result.get("success") is True else "semantic_failure"
     if expected == "checkpoint":
-        return "checkpoint_eligible" if result.get("readiness", {}).get("save_ready") else "checkpoint_ineligible"
+        # `save`/`close-save` report the barrier under `result.sync` (the
+        # checkpoint's own sync), not at the top level; read both spellings so
+        # a real checkpoint is never classified as ineligible.
+        readiness = result.get("readiness") or (result.get("sync") or {}).get("readiness") or {}
+        return "checkpoint_eligible" if readiness.get("save_ready") else "checkpoint_ineligible"
     if expected == "diagnostics":
         return "diagnostic_completion"
     if expected == "verification":
@@ -71,11 +75,14 @@ def classify(code: int, envelope: Any, expected: str | None) -> str:
 def compact_result(code: int, envelope: Any, stderr: list[str]) -> dict[str, Any]:
     result = envelope.get("result") if isinstance(envelope, dict) else None
     error = envelope.get("error") if isinstance(envelope, dict) else None
+    checkpoint = (result or {}).get("sync") if isinstance(result, dict) else None
     return {
         "version": (result or {}).get("version") if isinstance(result, dict) else None,
         "success": (result or {}).get("success") if isinstance(result, dict) else None,
-        "diagnostics": (result or {}).get("diagnostics") if isinstance(result, dict) else None,
-        "readiness": (result or {}).get("readiness") if isinstance(result, dict) else None,
+        "diagnostics": ((result or {}).get("diagnostics")
+                        or (checkpoint or {}).get("diagnostics")),
+        "readiness": ((result or {}).get("readiness")
+                      or (checkpoint or {}).get("readiness")),
         "document_progress": (result or {}).get("document_progress") if isinstance(result, dict) else None,
         "error": error,
         "stderr": stderr,
