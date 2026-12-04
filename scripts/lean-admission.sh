@@ -13,7 +13,12 @@ if [ "$#" -eq 0 ]; then
   exit 2
 fi
 
-clock_ms() { date +%s%3N; }
+# Durations and the entry-to-completion budget need a clock that cannot step
+# backwards. This host's wall clock (`date +%s%3N`) does: it was observed
+# jumping back ~600ms mid-run, which produced a negative recorded lock wait
+# (`wait_ms=-611`) and could hand a producer budget it did not have. `/proc/uptime`
+# is monotonic and cheap; its 10ms resolution is well below every budget here.
+clock_ms() { awk '{printf "%.0f\n", $1 * 1000}' /proc/uptime; }
 lock_ms() { printf '%d.%03d' "$(($1 / 1000))" "$(($1 % 1000))"; }
 command_json() { printf '%q ' "$@"; }
 
@@ -51,8 +56,9 @@ mkdir -p "$(dirname "$LOG")" "$(dirname "$LOCK_FILE")"
 export LEAN_ADMISSION_ACTIVE="$LOCK_FILE"
 export LEAN_ADMISSION_ENTRY_MS="$ENTRY_MS"
 export LEAN_ADMISSION_BUDGET_MS="$BUDGET_MS"
-printf 'lean-admission: entry_ms=%s budget_ms=%s lock=%s command=%s\n' \
-  "$ENTRY_MS" "$BUDGET_MS" "$LOCK_FILE" "$(command_json "$@")" | tee -a "$LOG" >&2
+printf 'lean-admission: entry_utc=%s entry_ms=%s budget_ms=%s lock=%s command=%s\n' \
+  "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$ENTRY_MS" "$BUDGET_MS" "$LOCK_FILE" "$(command_json "$@")" \
+  | tee -a "$LOG" >&2
 
 if [ "$(clock_ms)" -gt "$((ENTRY_MS + BUDGET_MS))" ]; then
   echo "lean-admission: budget expired before admission" >&2
@@ -77,6 +83,10 @@ STATUS=$?
 set -e
 ACQUIRED_MS="$(clock_ms)"
 WAITED_MS=$((ACQUIRED_MS - ENTRY_MS))
+if [ "$WAITED_MS" -lt 0 ]; then
+  echo "lean-admission: clock_went_backwards entry_ms=$ENTRY_MS acquired_ms=$ACQUIRED_MS" >&2
+  WAITED_MS=0
+fi
 if [ "$STATUS" -eq 124 ]; then
   printf 'lean-admission: admission_timed_out ms=%s status=%s\n' "$ACQUIRED_MS" "$STATUS" | tee -a "$LOG" >&2
   printf 'lean-admission: producer_was_not_started=true\n' | tee -a "$LOG" >&2
