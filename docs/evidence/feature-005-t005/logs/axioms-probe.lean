@@ -62,7 +62,22 @@ public import LeanCategories.Catalogue.Registry.ClassifierIdentityTests
 #print axioms CasCatalogue.ClassifierIdentityTests.chainThreeTwoOne
 #print axioms CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_carrier
 #print axioms CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_incomparable
-#print axioms CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_pentagon
+#print axioms CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_fivePointLattice
+#print axioms CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_distinct
+#print axioms CasCatalogue.ClassifierIdentityTests.N5Lattice
+#print axioms CasCatalogue.ClassifierIdentityTests.n5Below
+#print axioms CasCatalogue.ClassifierIdentityTests.mem_n5Below
+#print axioms CasCatalogue.ClassifierIdentityTests.n5bot
+#print axioms CasCatalogue.ClassifierIdentityTests.n5short
+#print axioms CasCatalogue.ClassifierIdentityTests.n5lower
+#print axioms CasCatalogue.ClassifierIdentityTests.n5upper
+#print axioms CasCatalogue.ClassifierIdentityTests.n5top
+#print axioms CasCatalogue.ClassifierIdentityTests.n5_carrier
+#print axioms CasCatalogue.ClassifierIdentityTests.n5_distinct
+#print axioms CasCatalogue.ClassifierIdentityTests.n5_join
+#print axioms CasCatalogue.ClassifierIdentityTests.n5_meet
+#print axioms CasCatalogue.ClassifierIdentityTests.n5_short_not_leftModular
+#print axioms CasCatalogue.ClassifierIdentityTests.n5_not_universally_leftModular
 #print axioms CasCatalogue.ClassifierIdentity.congruenceUniform
 
 #print axioms CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra

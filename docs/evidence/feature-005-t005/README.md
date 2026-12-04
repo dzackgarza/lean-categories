@@ -69,11 +69,13 @@ component's dimension to the requested value. No screenshot, synthetic fixture o
 build is used for that source-fidelity correction. The final fixture suite passes after the repair.
 
 The other source comparisons found: extremality uses `Order.krullDim` for longest-chain cover count,
-trim requires left-modularity of every element, Stone uses the greatest-disjoint-element definition
-of pseudocomplement, and maximal chains are Mathlib `Flag`s. The λ-bracket host includes no
-skew-symmetry or Jacobi hypothesis. Day doubling was compared again against Mühle's printed carrier
-and Theorem 2.4 after independent review falsified the earlier lexicographic implementation; the
-replacement is checked by the concrete pentagon oracle below.
+trim requires extremality and left-modularity along one longest chain, Stone uses the
+greatest-disjoint-element definition of pseudocomplement, and maximal chains are Mathlib `Flag`s.
+The selected trim chain has `Order.krullDim + 1` elements; arbitrary shorter maximal chains do not
+qualify. The λ-bracket host includes no skew-symmetry or Jacobi hypothesis. Day doubling was
+compared again against Mühle's printed carrier and Theorem 2.4 after independent review falsified
+the earlier lexicographic implementation; the replacement has independent non-chain and genuine
+pentagon oracles below.
 
 ### First independent finding and its repair
 
@@ -94,8 +96,8 @@ continues independently.
 
 A second independent DeepSeek reviewer returned **tasks_appended** at `1b8a87ce`: the former
 lexicographic construction generated chains from a singleton and was not Day doubling. The full
-report is `independent-review-day-doubling-tasks-appended.md`; its two-chain/full-interval diamond
-check and the pentagon counterexample were checked directly against Mühle §2.2 before repair.
+report is `independent-review-day-doubling-tasks-appended.md`; its distinction between the
+lexicographic and direct-product orders was checked directly against Mühle §2.2 before repair.
 
 Repair commit `d7a03fed` uses the direct-product subtype with `lowerClosure S` as `P^{≤ S}`.
 The interval upper bound proves closure of the product join. A meet is the finite join of all
@@ -103,9 +105,43 @@ lower bounds in the Day poset; nothing assumes that either ambient product opera
 closed. The acceptance enumerates exactly the five points of the three-chain doubled at `Icc 0 1`,
 shows `(0,1)` and `(1,0)` are incomparable, and proves their join is `(1,1)` and meet `(0,0)`.
 Before repair `logs/pentagon-before-repair.log` records the actual failure: the unchanged
-incomparability proposition is false. The same assertion and complete pentagon oracle are green
-after repair. The production repair was committed before the remaining evidence work, as a
-checkpoint rather than a completion claim.
+incomparability proposition is false. The same assertion is green after repair. This red was
+recorded against the uncommitted oracle at `1b8a87ce`; the green source committed at `d7a03fed` is
+reproducible, but the original uncommitted red fixture is not recoverable from a commit checksum
+alone. The production repair was committed before the remaining evidence work, as a checkpoint
+rather than a completion claim.
+
+### Third independent finding: trim, distinctness, and correction of the pentagon label
+
+The third independent DeepSeek reviewer returned **tasks_appended** at `4053242e`; the full report
+is `independent-review-trim-tasks-appended.md`. It confirmed F0 and F1 but identified that `IsTrim`
+required left-modularity at every element, although Sage's `is_trim` computes a longest chain and
+checks only its elements. The reviewer supplied the standard five-element nonmodular lattice `N5`
+as a counterexample, and also noted that the earlier oracle did not assert distinctness of its
+five points.
+
+While implementing that correction, direct permutation checking revealed a further problem with
+the earlier handoff and both earlier review reports: the three-chain doubled at `Icc 0 1` has five
+points and a genuine non-chain, but its Hasse diagram is **not** Sage's `PentagonPoset`. The check
+is retained in `logs/three-chain-is-not-pentagon.txt` (zero Hasse or order isomorphisms). Every
+element of that particular doubled chain is left-modular, so `N5`'s witness cannot be transplanted
+to it. The chain oracle was therefore renamed rather than retaining a false pentagon label.
+
+Repair commit `7133a8f0`:
+
+* defines `IsTrim` as `IsExtremal` together with a `Flag` of cardinality
+  `Order.krullDim + 1` whose elements are all left-modular;
+* retains the three-chain oracle as a true five-point non-chain test, with all ten pairwise
+  distinctness relations, its incomparable middle points, and their correct join and meet;
+* constructs the genuine pentagon by doubling the diamond `Fin 2 × Fin 2` at the atom `(0,1)`;
+  this has Sage's covers `0 < 1`, `0 < 2 < 3`, `1 < 4`, and `3 < 4`;
+* proves the actual pentagon's five distinct points, `2 ⊔ 1 = 4`, `3 ⊓ 1 = 0`, and Sage's exact
+  failure of left-modularity at `1`: `(2 ⊔ 1) ⊓ 3 = 3` but `2 ⊔ (1 ⊓ 3) = 2`.
+
+Thus both the incorrect all-elements trim condition and the false chain/pentagon label have been
+removed mathematically, not relabelled or waived. Another fresh independent aligned verdict is
+still required. The former flexible-tactic oracle proof was replaced by explicit finite cases
+without adding suppression; the four unused-instance helpers were scoped with `omit`.
 
 ## Focused elaboration
 
@@ -114,14 +150,15 @@ worktree's standard `relaxedAutoImplicit=false` and `weak.linter.mathlibStandard
 
 | Selector | Raw log | Result / timing |
 | --- | --- | --- |
-| `just test-file LeanCategories/Catalogue/Registry/Semantic.lean` | `logs/semantic-day-repair.log` | exit 0, 5744 jobs, 5.200 s; timing records `semantic-build-timing.{log,tsv}` |
-| `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/classifier-identity-day-repair.log` | exit 0, 7432 jobs, 1.100 s, including the complete pentagon oracle; timing records `classifier-identity-build-timing.{log,tsv}` |
+| `just test-file LeanCategories/Catalogue/Registry/Semantic.lean` | `logs/semantic-trim-repair.log` | exit 0, 5744 jobs, 4.900 s; timing records `semantic-build-timing.{log,tsv}` |
+| `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/classifier-identity-trim-repair.log` | exit 0, 7432 jobs, 1.100 s, including the non-chain and genuine pentagon oracles; timing records `classifier-identity-build-timing.{log,tsv}` |
 
-The current green logs at `d7a03fed` were full elaborations of the repaired sources, not cached
-replays. Their recorded HEAD is the parent `1b8a87ce` because both source files were intentionally
+The current green logs at `7133a8f0` were elaborations of the repaired sources, not synthetic
+success transcripts. Their recorded HEAD is the parent `4053242e` because the source files were
 uncommitted during the focused-feedback loop; the paths and contents were then committed unchanged
-as `d7a03fed`. The earlier `semantic-green.log`, `classifier-identity-green.log`, and associated
-historical timings at `6005e678`, `40f24ecc`, and `b1f17bd4` remain as pre-repair evidence only.
+as `7133a8f0`. The `d7a03fed` logs contain the immediately preceding Day-repair evidence. The
+earlier `semantic-green.log`, `classifier-identity-green.log`, and associated historical timings at
+`6005e678`, `40f24ecc`, and `b1f17bd4` remain as pre-repair evidence only.
 The implementation commit `3df732c9` was followed by a merge of live `main`
 `157b190a2252d4c540debb67f2fced9ffc80f55a`. Its only conflict was the classifier-result guard:
 the merge retained T005's exact `Classifier 3` saturated-application check rather than the upstream
@@ -135,8 +172,10 @@ of incorrectly trying to prove `CategoryExpr.syntacticEq` by kernel reduction. T
 compiled evaluation and `rfl`/`decide` differ; it is not a mathematical exception.
 
 No whole-library `just test` or separate whole-`LeanCategories.All` elaboration was run. The task
-calls for focused modules and no full gate; CI owns broader acceptance. The standalone build's
-remaining warnings are inherited registry/semantics warnings, not new T005 linter suppressions.
+calls for focused modules and no full gate; CI owns broader acceptance. The former new
+`linter.flexible` warnings are absent from the current acceptance log, and the four scoped
+`unusedSectionVars` warnings in the Day helpers are absent from the current Semantic log. No T005
+linter suppression was introduced.
 
 ## Axiom evidence
 
@@ -148,19 +187,21 @@ lake env lean -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true 
 ```
 
 and exit status 0 under Lean `4.37.0-rc1`. The step is necessary here: a bare shell `lean` is the
-unrelated `/opt/lean` 4.33.1 toolchain. Actual output: `axioms.txt`. There are **97 genuine
-reports**: **14 declarations using no axioms** and **83 with axiom lists drawn only from**
+unrelated `/opt/lean` 4.33.1 toolchain. Actual output: `axioms.txt`. There are **112 genuine
+reports**: **14 declarations using no axioms** and **98 with axiom lists drawn only from**
 `propext`, `Classical.choice`, and `Quot.sound` (including subsets). No report uses `sorryAx`,
 `Lean.ofReduceBool`, `Lean.trustCompiler`, or any new project axiom. The probe covers the structural
-duplicate helpers, new collision owners, finite-lattice hosts and formulas, all six classifiers,
-Day doubling and all its operations/bounds/lattice instances, every pentagon oracle declaration,
-λ-bracket algebra operations/category/finite generation, and every new realization witness.
+reject helpers, new collision owners, finite-lattice hosts and formulas, all six classifiers,
+Day doubling and all its operations/bounds/lattice instances, the non-chain oracle and its
+distinctness, the genuine pentagon and its join/meet/non-left-modularity facts, λ-bracket algebra
+operations/category/finite generation, and every new realization witness.
 
 ## Review and delivery status
 
-Both independent reviews returned **tasks_appended**, not approval. The first finding has been
-repaired at the acceptance boundary and was independently verified by the second reviewer. The
-second finding, the mathematically incorrect Day construction, is repaired at `d7a03fed` with the
-red-to-green pentagon oracle recorded above. The resulting candidate must still receive a fresh
-non-author aligned verdict; neither earlier verdict establishes alignment. No whole-suite or
-issue-close conclusion is recorded here, and no completion checkbox is inferred.
+All three independent reviews returned **tasks_appended**, not approval. The duplicate-mask repair
+has been independently confirmed. The Day-order defect is repaired at `d7a03fed`, and the
+trim/distinctness defects are repaired at `7133a8f0`. The latter commit also corrects the mistaken
+chain/pentagon identification and tests a genuine diamond-derived pentagon. The resulting candidate
+must still receive a fresh non-author aligned verdict; none of the three earlier verdicts
+establishes alignment. No whole-suite or issue-close conclusion is recorded here, and no completion
+checkbox is inferred.

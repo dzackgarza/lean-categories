@@ -1,17 +1,17 @@
-run: 1b8a87ce6bf3-20261204T122220.834736937Z
-revision: 1b8a87ce6bf37298d9e1685272f6a09b73597089
+run: 4053242e4a7f-20261204T132132.703027685Z
+revision: 4053242e4a7f6224d500cd5f53f375f6d96f0794
 toolchain: leanprover/lean4:v4.37.0-rc1
 host: ubuntu
 mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
 input: +LeanCategories.Catalogue.Registry.Semantic
-⚠ [2292/3182] Replayed LeanCategories.Catalogue.Syntax
+⚠ [2292/3312] Replayed LeanCategories.Catalogue.Syntax
 warning: LeanCategories/Catalogue/Syntax.lean:88:0: `Parameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
 
 Note: This linter can be disabled with `set_option linter.checkUnivs false`
 warning: LeanCategories/Catalogue/Syntax.lean:97:0: `indexTypeParameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
 
 Note: This linter can be disabled with `set_option linter.checkUnivs false`
-⚠ [2294/3182] Replayed LeanCategories.Catalogue.Registry.Entry
+⚠ [2294/3312] Replayed LeanCategories.Catalogue.Registry.Entry
 warning: LeanCategories/Catalogue/Registry/Entry.lean:245:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
@@ -21,11 +21,11 @@ Note: This linter can be disabled with `set_option linter.style.longLine false`
 warning: LeanCategories/Catalogue/Registry/Entry.lean:424:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
-⚠ [4850/5136] Replayed LeanCategories.Foundation.Mathlib
+⚠ [4850/5410] Replayed LeanCategories.Foundation.Mathlib
 warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
 
 import Mathlib.Basic.Countable.Defs
-⚠ [4852/5136] Replayed LeanCategories.Algebra.Concrete.Magmas
+⚠ [4852/5410] Replayed LeanCategories.Algebra.Concrete.Magmas
 warning: LeanCategories/Algebra/Concrete/Magmas.lean:119:1: '/-- Forgetful to the selected unital-magma host. -/
 def toUnitalMagmaFunctor : UnitalMagmaWithInv.{u} ⥤ UnitalMagma.{u}
     where
@@ -33,7 +33,7 @@ def toUnitalMagmaFunctor : UnitalMagmaWithInv.{u} ⥤ UnitalMagma.{u}
   map {A B} f := f.toHom' starts on column 1, but all commands should start at the beginning of the line.
 
 Note: This linter can be disabled with `set_option linter.style.whitespace false`
-⚠ [4854/5136] Replayed LeanCategories.Algebra.Concrete.Rings
+⚠ [4854/5410] Replayed LeanCategories.Algebra.Concrete.Rings
 warning: LeanCategories/Algebra/Concrete/Rings.lean:64:35: Numeric projections are disallowed.
 
   [apply] Instead, use `.obj`.
@@ -62,7 +62,7 @@ warning: LeanCategories/Algebra/Concrete/Rings.lean:119:41: Numeric projections 
 To allow numeric projections for all terms of type `ObjectProperty.FullSubcategory`, add `@[allow_numeric_proj]` at the declaration site of `ObjectProperty.FullSubcategory`.
 
 Note: This linter can be disabled with `set_option linter.style.numericProjections false`
-⚠ [5743/5744] Built LeanCategories.Catalogue.Registry.Semantic (5.2s)
+⚠ [5743/5744] Built LeanCategories.Catalogue.Registry.Semantic (4.9s)
 warning: LeanCategories/Catalogue/Registry/Semantic.lean:148:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
@@ -288,29 +288,5 @@ Disable `backward.privateInPublic.warn` to silence this warning.
 warning: LeanCategories/Catalogue/Registry/Semantic.lean:3265:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
-warning: LeanCategories/Catalogue/Registry/Semantic.lean:3539:0: automatically included section variable(s) unused in theorem `CasCatalogue.ClassifierIdentity.DayDoubling.below_sup_Icc`:
-  [BoundedOrder α]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [BoundedOrder α] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: LeanCategories/Catalogue/Registry/Semantic.lean:3549:0: automatically included section variable(s) unused in theorem `CasCatalogue.ClassifierIdentity.DayDoubling.below_of_le`:
-  [BoundedOrder α]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [BoundedOrder α] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: LeanCategories/Catalogue/Registry/Semantic.lean:3555:0: automatically included section variable(s) unused in theorem `CasCatalogue.ClassifierIdentity.DayDoubling.sup_mem_Icc_of_left`:
-  [BoundedOrder α]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [BoundedOrder α] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: LeanCategories/Catalogue/Registry/Semantic.lean:3562:0: automatically included section variable(s) unused in theorem `CasCatalogue.ClassifierIdentity.DayDoubling.sup_mem_Icc_of_right`:
-  [BoundedOrder α]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [BoundedOrder α] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 Build completed successfully (5744 jobs).
 build-timing: exit status 0

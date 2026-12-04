@@ -68,7 +68,28 @@
 'CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_incomparable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_pentagon' depends on axioms: [propext,
+'CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_fivePointLattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.chainThree_dayDoubling_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.N5Lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.n5Below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.mem_n5Below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.n5bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.n5short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.n5lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.n5upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.n5top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.n5_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.n5_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.n5_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.n5_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.n5_short_not_leftModular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.n5_not_universally_leftModular' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'CasCatalogue.ClassifierIdentity.congruenceUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
