@@ -41,10 +41,10 @@ universe u
 /-- A **boundary-extension datum** (`Def. 9.1`): a shape inclusion `j : ∂K ⟶ K` and a functor
 `R_A : ℬ ⟶ Fun(∂K, ℰ)` building the prescribed boundary from the base `ℬ`. -/
 structure BoundaryExtensionDatum (E : ObjCat.{u + 1, u}) where
-  /-- The boundary shape `∂K`, small like every shape. -/
-  boundary : ObjCat.{u, u}
-  /-- The shape `K` of the diagram to be filled, small like every shape. -/
-  shape : ObjCat.{u, u}
+  /-- The boundary shape `∂K`, a small shape (`ObjCat.{0, 0}`). -/
+  boundary : ObjCat.{0, 0}
+  /-- The shape `K` of the diagram to be filled, a small shape. -/
+  shape : ObjCat.{0, 0}
   /-- The boundary inclusion `j : ∂K ⟶ K`. -/
   inclusion : boundary ⟶ shape
   /-- The base `ℬ`, a category already carrying the operations that build the boundary. -/

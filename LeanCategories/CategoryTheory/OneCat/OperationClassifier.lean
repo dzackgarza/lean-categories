@@ -99,9 +99,11 @@ nothing else (`Def. 5.1`, `Def. 5.2`). -/
 def arrowClassifier (E : ObjCat.{uObj, uHom}) : Classifier (productObj E E) :=
   ⟨arrowObj E, endpointEval E⟩
 
-/-- The diagram object `Fun(K, ℰ)` of a small shape `K` (`Def. 9.1`, `Def. 9.2`): the functor
-category, an object of the same ambient model as `ℰ` because `K` is small. -/
-abbrev diagramObj (K : ObjCat.{u, u}) (E : ObjCat.{u + 1, u}) : ObjCat.{u + 1, u} :=
+/-- The diagram object `Fun(K, ℰ)` of a shape `K` (`Def. 9.1`, `Def. 9.2`): the functor category.
+The shape is an object of `Cat.{0, 0}` — a small shape such as `WalkingParallelPair` or a finite
+poset — so that its natural transformations live in `Type u` and `Fun(K, ℰ)` is an object of the
+same ambient model `ObjCat.{u + 1, u}` as `ℰ`. -/
+abbrev diagramObj (K : ObjCat.{0, 0}) (E : ObjCat.{u + 1, u}) : ObjCat.{u + 1, u} :=
   Cat.of (↥K ⥤ ↥E)
 
 /-! ## The arity functor and the operation classifier -/
