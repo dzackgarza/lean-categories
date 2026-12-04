@@ -13,7 +13,7 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "BrauerGroup"
 git = "https://github.com/Whysoserioushah/BrauerGroup.git"
-rev = "6b89412a0735a61822039bb118ec881293448b9b"
+rev = "3e643ad7ff61ce41d76d277f09af16ec7a75c7d6"
 
 [[require]]
 name = "mathlib"
@@ -23,8 +23,6 @@ rev = "master"
 [[lean_lib]]
 name = "LeanCategories"
 
-# Small, independently useful elaboration targets for the fixed AEGS example. Their
-# roots retain the ordinary module DAG, so Lake reuses every unchanged `.olean`.
 [[lean_lib]]
 name = "LeanCategoriesAEGSFixed"
 roots = ["LeanCategories.Lattices.Valued.FoldingAEGSFixedLattice"]
