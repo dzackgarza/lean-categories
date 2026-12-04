@@ -184,21 +184,29 @@ lint FILE *ARGS:
 
 [doc("Focused incremental batch verification for changed/selected modules.")]
 [private]
-test-commit +MODULES:
+test-commit *MODULES:
     #!/usr/bin/env bash
     set -euo pipefail
     source scripts/beam-env.sh
     common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"; mkdir -p "$common_dir/.tmp"
-    export BUILD_TIMING_INPUT="test-commit {{MODULES}}"
+    files=( {{MODULES}} )
+    if [ ${#files[@]} -eq 0 ]; then
+      while IFS= read -r -d '' f; do files+=("$f"); done < <(git diff --cached --name-only --diff-filter=ACMR -z -- '*.lean')
+    fi
+    if [ ${#files[@]} -eq 0 ]; then
+      echo "test-commit: no staged/selected Lean files; nothing to check"
+      exit 0
+    fi
+    export BUILD_TIMING_INPUT="test-commit ${files[*]}"
     flock "$common_dir/.tmp/lean.lock" scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       for source_path in "$@"; do
-        case "$source_path" in /*|*..*) echo "test-commit: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "test-commit: expected one or more .lean source paths" >&2; exit 2 ;; esac
+        case "$source_path" in /*|*..*) echo "test-commit: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "test-commit: expected .lean source paths" >&2; exit 2 ;; esac
         module="${source_path%.lean}"; module="${module//\//.}"
         echo "test-commit: $module"
         lake build --no-ansi "+$module"
       done
-    ' _ {{MODULES}}
+    ' _ "${files[@]}
 
 [private]
 test-ci: test
@@ -240,24 +248,46 @@ _lean-unused-variables:
 
 [doc("Affected importers, independent formal checks and relevant catalogue integration.")]
 [private]
-test-push +MODULES:
+test-push *MODULES:
     #!/usr/bin/env bash
     set -euo pipefail
     source scripts/beam-env.sh
     common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || pwd)"; mkdir -p "$common_dir/.tmp"
-    export BUILD_TIMING_INPUT="test-push {{MODULES}}"
+    files=( {{MODULES}} )
+    if [ ${#files[@]} -eq 0 ] && [ ! -t 0 ]; then
+      # pre-push hook passes ref lines on stdin: <local ref> <local sha> <remote ref> <remote sha>
+      while read -r local_ref local_sha remote_ref remote_sha; do
+        [ -n "${local_sha:-}" ] || continue
+        [ "${local_sha}" = "0000000000000000000000000000000000000000" ] && continue
+        if [ -z "${remote_sha:-}" ] || [ "${remote_sha}" = "0000000000000000000000000000000000000000" ]; then
+          range="$local_sha"
+        else
+          range="${remote_sha}..${local_sha}"
+        fi
+        while IFS= read -r -d '' f; do files+=("$f"); done < <(git diff --name-only --diff-filter=ACMR -z "$range" -- '*.lean' 2>/dev/null || true)
+      done
+    fi
+    if [ ${#files[@]} -gt 0 ]; then
+      mapfile -t files < <(printf '%s\n' "${files[@]}" | awk '!seen[$0]++')
+    fi
+    if [ ${#files[@]} -eq 0 ]; then
+      echo "test-push: no outgoing/selected Lean files; running no-sorry scan only"
+      just -f {{ai_review_ci}}/justfiles/lean.just -d . lean-no-sorry
+      exit 0
+    fi
+    export BUILD_TIMING_INPUT="test-push ${files[*]}"
     flock "$common_dir/.tmp/lean.lock" scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       for source_path in "$@"; do
-        case "$source_path" in /*|*..*) echo "test-push: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "test-push: expected one or more .lean source paths" >&2; exit 2 ;; esac
+        case "$source_path" in /*|*..*) echo "test-push: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "test-push: expected .lean source paths" >&2; exit 2 ;; esac
         module="${source_path%.lean}"; module="${module//\//.}"
         echo "test-push: build $module"
         lake build --no-ansi "+$module"
         echo "test-push: check $module"
-        lake env lean -c /tmp "$source_path"
+        lake env lean -c "${TMPDIR:-$PWD/.tmp}/lean-c.$$.c" "$source_path"
       done
       just -f {{ai_review_ci}}/justfiles/lean.just -d . lean-no-sorry
-    ' _ {{MODULES}}
+    ' _ "${files[@]}"
 
 [private]
 site-build:
