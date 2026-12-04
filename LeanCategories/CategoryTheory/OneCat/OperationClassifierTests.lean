@@ -422,4 +422,131 @@ noncomputable def assocToSemigrp :
     ext a
     exact assocBaseApply_comp f g a
 
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The operation of the object attached to a magma is its multiplication map. -/
+theorem opTwoOfMagma_mulMap (M : MagmaCat.{u}) :
+    opTwoMul (opTwoOfMagma M) = magmaMulMap M := by
+  rw [opTwoMul, opTwoOfMagma_mulIso, opTwoOfMagma_targetIso]
+  have hcomp : (𝟙 (Limits.prod (M : Type u) (M : Type u)) ≫
+      CategoryTheory.Arrow.hom (opTwoOfMagma M).snd) ≫ 𝟙 (M : Type u) =
+      CategoryTheory.Arrow.hom (opTwoOfMagma M).snd := by
+    rw [Category.assoc, Category.id_comp]
+    exact Category.comp_id _
+  rw [hcomp]
+  rfl
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The operation of the object attached to a magma, at an arbitrary element of its binary
+product: it is the magma's own multiplication on the two projections. -/
+theorem opTwoOfMagma_mul_apply (M : MagmaCat.{u}) (p : opTwoPair (opTwoOfMagma M)) :
+    opTwoMul (opTwoOfMagma M) p =
+      (Limits.prod.fst (X := (M : Type u)) (Y := (M : Type u)) p) *
+        (Limits.prod.snd (X := (M : Type u)) (Y := (M : Type u)) p) := by
+  rw [opTwoOfMagma_mulMap]
+  rfl
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **The transported multiplication is associative** when the magma's own is: the equation is
+proved at the multiplication the object of `Op_2(Sets)` carries, by rewriting the operation to the
+magma's multiplication on the two projections. -/
+theorem opTwoOfMagma_mul_assoc (M : MagmaCat.{u})
+    (hM : ∀ a b c : (M : Type u), (a * b) * c = a * (b * c))
+    (a b c : OpTwoCarrier (opTwoOfMagma M)) : (a * b) * c = a * (b * c) := by
+  change opTwoMul (opTwoOfMagma M)
+      (prodPair (opTwoMul (opTwoOfMagma M) (prodPair a b)) c) =
+    opTwoMul (opTwoOfMagma M) (prodPair a (opTwoMul (opTwoOfMagma M) (prodPair b c)))
+  repeat rw [opTwoOfMagma_mul_apply]
+  simp only [prodPair_fst, prodPair_snd]
+  exact hM _ _ _
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The interval diagram of a ternary-product arrow: the cell of the arity-3 stage built from an
+associative multiplication. Its arrow is the left-hand composite. -/
+noncomputable def intervalDiagram (x : operationObj 2 Sets.{u}) : Bool ⥤ Type u where
+  obj b := match b with
+    | false => opTwoTriple x
+    | true => opTwoCarrier x
+  map {a b} f := match a, b with
+    | false, false => 𝟙 _
+    | false, true => assocLeft x
+    | true, true => 𝟙 _
+    | true, false => absurd f.down.down (by decide)
+  map_id := by rintro (_ | _) <;> simp
+  map_comp := by
+    rintro (_ | _) (_ | _) (_ | _) f g <;>
+      first
+        | rfl
+        | (exfalso; exact absurd f.down.down (by decide))
+        | (exfalso; exact absurd g.down.down (by decide))
+
+/-- The interval diagram restricted along the boundary inclusion, as the composite it is. -/
+noncomputable abbrev restrictIntervalDiagram (x : operationObj 2 Sets.{u}) :
+    WalkingParallelPair ⥤ Type u :=
+  collapseInclusion ⋙ intervalDiagram x
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Restriction along the boundary inclusion is that composite, definitionally. -/
+theorem restrictIntervalDiagram_eq (x : operationObj 2 Sets.{u}) :
+    (associativityDatum.restrict.toFunctor.obj (intervalDiagram x)) =
+      restrictIntervalDiagram x := rfl
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **The filler of the arity-3 cell over an object whose multiplication is associative**: the
+comparison between the two composite sides and the interval diagram, whose two naturality squares
+are the composite sides themselves. -/
+noncomputable def assocFillerIso (x : operationObj 2 Sets.{u})
+    (h : assocLeft x = assocRight x) :
+    associativityBuildFunctor.obj x ≅
+      (associativityDatum.restrict.toFunctor.obj (intervalDiagram x)) :=
+  NatIso.ofComponents
+    (fun X => match X with
+      | WalkingParallelPair.zero => Iso.refl _
+      | WalkingParallelPair.one => Iso.refl _)
+    (by
+      rintro X Y (_ | _ | _)
+      · change (Limits.parallelPair (assocLeft x) (assocRight x)).map
+            WalkingParallelPairHom.left ≫ 𝟙 _ = 𝟙 _ ≫
+          (collapseInclusion ⋙ intervalDiagram x).map WalkingParallelPairHom.left
+        rfl
+      · change (Limits.parallelPair (assocLeft x) (assocRight x)).map
+            WalkingParallelPairHom.right ≫ 𝟙 _ = 𝟙 _ ≫
+          (collapseInclusion ⋙ intervalDiagram x).map WalkingParallelPairHom.right
+        rw [← h]
+        rfl
+      · simp)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The object of `Op_2(Sets)` that a semigroup defines. -/
+noncomputable abbrev opTwoOfSemigroup (S : Semigrp.{u}) : operationObj 2 Sets.{u} :=
+  opTwoOfMagma (MagmaCat.of (S : Type u))
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The multiplication of the object attached to a semigroup is associative. -/
+theorem opTwoOfSemigroup_mul_assoc (S : Semigrp.{u})
+    (a b c : OpTwoCarrier (opTwoOfSemigroup S)) : (a * b) * c = a * (b * c) :=
+  opTwoOfMagma_mul_assoc (MagmaCat.of (S : Type u))
+    (fun a b c => mul_assoc a b c) a b c
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The two composite sides of the object attached to a semigroup agree. -/
+theorem opTwoOfSemigroup_sides (S : Semigrp.{u}) :
+    assocLeft (opTwoOfSemigroup S) = assocRight (opTwoOfSemigroup S) :=
+  assocLeft_eq_assocRight_of_mul_assoc _ (opTwoOfSemigroup_mul_assoc S)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The object of the associativity stage that a semigroup defines. -/
+noncomputable def assocStageOfSemigroup (S : Semigrp.{u}) :
+    ↥(associahedralAssociator.matchingObj) :=
+  ⟨opTwoOfSemigroup S, intervalDiagram (opTwoOfSemigroup S),
+    assocFillerIso (opTwoOfSemigroup S) (opTwoOfSemigroup_sides S)⟩
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The operation of the object attached to a semigroup is the semigroup's multiplication. -/
+theorem opTwoOfSemigroup_apply (S : Semigrp.{u})
+    (a b : opTwoCarrier (opTwoOfSemigroup S)) :
+    opTwoMul (opTwoOfSemigroup S) (prodPair a b) =
+      (a : (S : Type u)) * (b : (S : Type u)) :=
+  opTwoOfMagma_mul_apply (MagmaCat.of (S : Type u)) (prodPair a b)
+
 end LeanCategories.OperationClassifierTests

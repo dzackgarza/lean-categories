@@ -9,6 +9,9 @@ open LeanCategories.OperationClassifierTests
 #print axioms LeanCategories.OperationClassifierTests.opTwoEquivMagmaCat
 #print axioms LeanCategories.OperationClassifierTests.magmaArrowHom
 #print axioms LeanCategories.OperationClassifierTests.magmaOpTwoHom
+#print axioms LeanCategories.OperationClassifierTests.opTwoOfMagma_mulMap
+#print axioms LeanCategories.OperationClassifierTests.opTwoOfMagma_mul_apply
+#print axioms LeanCategories.OperationClassifierTests.opTwoOfMagma_mul_assoc
 #print axioms LeanCategories.OperationClassifierTests.opTwoOfMagma_mul
 #print axioms LeanCategories.OperationClassifierTests.opTwoOfMagmaIso
 #print axioms LeanCategories.OperationClassifierTests.assocStage_sides
@@ -18,3 +21,10 @@ open LeanCategories.OperationClassifierTests
 #print axioms LeanCategories.OperationClassifierTests.assocSemigroup
 #print axioms LeanCategories.OperationClassifierTests.assocToSemigrp
 #print axioms LeanCategories.OperationClassifierTests.assocBaseApply_comp
+#print axioms LeanCategories.OperationClassifierTests.intervalDiagram
+#print axioms LeanCategories.OperationClassifierTests.restrictIntervalDiagram_eq
+#print axioms LeanCategories.OperationClassifierTests.assocFillerIso
+#print axioms LeanCategories.OperationClassifierTests.opTwoOfSemigroup_mul_assoc
+#print axioms LeanCategories.OperationClassifierTests.opTwoOfSemigroup_sides
+#print axioms LeanCategories.OperationClassifierTests.assocStageOfSemigroup
+#print axioms LeanCategories.OperationClassifierTests.opTwoOfSemigroup_apply
