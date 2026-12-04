@@ -4,6 +4,13 @@
 # pinned by this repository, runs doctor before serving, and delegates to the
 # supported lean-beam command surface. It never edits source files and never
 # runs a second compiler server.
+#
+# Admission (constitution E10, LC-248-D01/E02): every producer -- a resident
+# Beam session, the one-shot check below, `just loop`, `just test-file` and the
+# batch gates -- takes the same repository-wide lock in the git common dir, so
+# separate worktrees share one admission boundary. `flock --close` keeps the
+# lock with the flock parent instead of an inherited descriptor, so a server
+# that outlives a wrapper can never strand the lock.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/beam-env.sh
@@ -15,6 +22,7 @@ Usage:
   scripts/beam-loop.sh status
   scripts/beam-loop.sh serve
   scripts/beam-loop.sh stop
+  scripts/beam-loop.sh check FILE [--no-lock]
   scripts/beam-loop.sh recover --generation ID
   scripts/beam-loop.sh <beam-subcommand> [args...]
 
@@ -22,9 +30,12 @@ Runs the toolchain-bundled lean-beam against this repository (or
 BEAM_WORKSPACE_ROOT). Examples:
   scripts/beam-loop.sh doctor --json
   scripts/beam-loop.sh serve
-  scripts/beam-loop.sh update LeanCategories/CategoryTheory/OneCat/Singleton.lean
-  scripts/beam-loop.sh sync LeanCategories/CategoryTheory/OneCat/Singleton.lean
-  scripts/beam-loop.sh run-at LeanCategories/CategoryTheory/OneCat/Singleton.lean 3 10 2 -- "rfl"
+  scripts/beam-loop.sh check LeanCategories/Foundation/Cardinality.lean
+  scripts/beam-loop.sh run-at LeanCategories/Foundation/Cardinality.lean 3 10 2 -- "rfl"
+
+`check` is bounded by BEAM_CHECK_TIMEOUT (default 180s) from entry through
+server start, update, sync and stop. It prints the versioned sync JSON and
+exits 1 when the file has blocking errors.
 EOF
 }
 
@@ -41,6 +52,54 @@ if [ -z "$cmd" ] || [ "$cmd" = "-h" ] || [ "$cmd" = "--help" ]; then
 fi
 shift || true
 
+beam_session_state() {
+  "$BEAM_BIN" --root "$root" --session-dir "$session_dir" status 2>/dev/null \
+    | python3 -c 'import json,sys; print(json.load(sys.stdin).get("result",{}).get("state",""))' 2>/dev/null || true
+}
+
+beam_session_generation() {
+  "$BEAM_BIN" --root "$root" --session-dir "$session_dir" status 2>/dev/null \
+    | python3 -c 'import json,sys; print(json.load(sys.stdin).get("result",{}).get("generation",""))' 2>/dev/null || true
+}
+
+# A killed owner leaves a quarantined generation. Recover only after proving no
+# daemon owns this root any more (the upstream recovery precondition), and
+# report recovery as a tooling event, never as mathematical failure.
+beam_recover_stale() {
+  local state generation
+  state="$(beam_session_state)"
+  [ "$state" = "recoveryRequired" ] || return 0
+  if pgrep -f "beam-daemon --root $root" >/dev/null 2>&1; then
+    echo "beam: session requires recovery but a daemon still owns $root; stop the owner first" >&2
+    exit 3
+  fi
+  generation="$(beam_session_generation)"
+  [ -n "$generation" ] || { echo "beam: recovery required but no generation recorded" >&2; exit 3; }
+  echo "beam: recovering stale session generation $generation" >&2
+  "$BEAM_BIN" --root "$root" --session-dir "$session_dir" recover --generation "$generation" >/dev/null
+}
+
+# Print the diagnostics written to stdout as a JSON object and return 1 when
+# the sync reports blocking errors. A missing or malformed envelope is a
+# transport failure, never a silent success.
+beam_report_sync() {
+  python3 -c '
+import json, sys
+raw = sys.stdin.read()
+try:
+    envelope = json.loads(raw)
+except json.JSONDecodeError:
+    print(json.dumps({"ok": False, "error": "malformed sync output", "raw": raw}))
+    sys.exit(3)
+result = envelope.get("result") or {}
+diagnostics = result.get("diagnostics") or {}
+counts = diagnostics.get("counts") or {}
+errors = counts.get("error", 0)
+print(json.dumps(envelope, sort_keys=True))
+sys.exit(1 if errors else 0)
+'
+}
+
 case "$cmd" in
   doctor)
     exec "$BEAM_BIN" --root "$root" doctor "$@"
@@ -51,8 +110,10 @@ case "$cmd" in
   serve)
     # A resident Beam producer owns the Lean admission lock for its lifetime
     # (E10 / LC-248-D01): no external Lake/Lean build may overlap it.
+    # `--close` means the daemon does not inherit the lock descriptor.
     "$BEAM_BIN" --root "$root" doctor >/dev/null
-    exec flock "$lock" "$BEAM_BIN" --root "$root" --session-dir "$session_dir" serve "$@"
+    beam_recover_stale
+    exec flock --close "$lock" "$BEAM_BIN" --root "$root" --session-dir "$session_dir" serve "$@"
     ;;
   stop)
     exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" stop "$@"
@@ -61,32 +122,53 @@ case "$cmd" in
     exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" recover "$@"
     ;;
   check)
-    # Focused diagnostic for one file. If a Beam session is already running,
-    # use it (preserving warm state). Otherwise start a temporary owner under
-    # the admission lock, update+sync, print JSON, and stop it.
     file="${1:?check requires a repository-relative .lean source path}"
     case "$file" in /*|*..*) echo "beam check: expected a repository-relative .lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "beam check: expected one .lean source path" >&2; exit 2 ;; esac
-    state=$("$BEAM_BIN" --root "$root" --session-dir "$session_dir" status 2>/dev/null | python3 -c 'import sys,json; print(json.load(sys.stdin).get("result",{}).get("state",""))' 2>/dev/null || true)
-    if [ "$state" = "running" ]; then
+    [ -f "$root/$file" ] || { echo "beam check: no such Lean source file: $file" >&2; exit 2; }
+    budget="${BEAM_CHECK_TIMEOUT:-180s}"
+    if [ "$(beam_session_state)" = "running" ]; then
+      # Warm resident session: use it, preserving elaborated state.
       "$BEAM_BIN" --root "$root" --session-dir "$session_dir" update "$file" >/dev/null
-      exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" sync "$file"
+      "$BEAM_BIN" --root "$root" --session-dir "$session_dir" sync "$file" | beam_report_sync
+      exit $?
     fi
     "$BEAM_BIN" --root "$root" doctor >/dev/null
-    exec flock "$lock" bash -c '
+    beam_recover_stale
+    start_ns=$(date +%s%N)
+    log="$TMPDIR/beam-check.$$.log"
+    set +e
+    timeout --signal=TERM "$budget" flock --close "$lock" bash -c '
       set -euo pipefail
-      beam="$1"; root="$2"; session="$3"; file="$4"
-      "$beam" --root "$root" --session-dir "$session" serve >/tmp/lean-beam-serve-$$.log 2>&1 &
+      beam="$1"; root="$2"; session="$3"; file="$4"; log="$5"
+      stop_server() {
+        "$beam" --root "$root" --session-dir "$session" stop >/dev/null 2>&1 || true
+        for _ in $(seq 1 50); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done
+        kill "$pid" 2>/dev/null || true
+        wait "$pid" 2>/dev/null || true
+      }
+      "$beam" --root "$root" --session-dir "$session" serve >"$log" 2>&1 &
       pid=$!
-      cleanup() { "$beam" --root "$root" --session-dir "$session" stop >/dev/null 2>&1 || true; wait "$pid" 2>/dev/null || true; }
-      trap cleanup EXIT
-      for i in $(seq 1 50); do
-        state=$("$beam" --root "$root" --session-dir "$session" status 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get(\"result\",{}).get(\"state\",\"\"))" 2>/dev/null || true)
-        [ "$state" = "running" ] && break
-        sleep 0.2
+      trap stop_server EXIT
+      for _ in $(seq 1 600); do
+        [ "$(  "$beam" --root "$root" --session-dir "$session" status 2>/dev/null \
+              | python3 -c "import json,sys; print(json.load(sys.stdin).get(\"result\",{}).get(\"state\",\"\"))" 2>/dev/null || true)" = running ] && break
+        kill -0 "$pid" 2>/dev/null || { echo "beam check: server exited before becoming ready; log=$log" >&2; cat "$log" >&2; exit 3; }
+        sleep 0.1
       done
       "$beam" --root "$root" --session-dir "$session" update "$file" >/dev/null
-      exec "$beam" --root "$root" --session-dir "$session" sync "$file"
-    ' _ "$BEAM_BIN" "$root" "$session_dir" "$file"
+      "$beam" --root "$root" --session-dir "$session" sync "$file"
+    ' _ "$BEAM_BIN" "$root" "$session_dir" "$file" "$log" | beam_report_sync
+    producer_rcs=("${PIPESTATUS[@]}")
+    set -e
+    rc="${producer_rcs[0]:-0}"
+    if [ "$rc" -eq 0 ]; then rc="${producer_rcs[1]:-0}"; fi
+    end_ns=$(date +%s%N)
+    elapsed_ms=$(( (end_ns - start_ns) / 1000000 ))
+    if [ "$rc" -eq 124 ]; then
+      echo "beam check: timed out after ${budget} (elapsed_ms=${elapsed_ms}, log=$log)" >&2
+    fi
+    echo "beam check: exit=$rc elapsed_ms=${elapsed_ms}" >&2
+    exit "$rc"
     ;;
   *)
     # Client commands talk to the running Beam server; they do not start a
