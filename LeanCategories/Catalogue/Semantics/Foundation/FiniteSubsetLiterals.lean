@@ -159,6 +159,7 @@ theorem cardinality_literal (s : Finset X) :
     setsCardinality.obj (⟨extent X (literal X s)⟩ : Core (Type)) =
       CardinalLiteral.denote (.finite s.card) := by
   apply Discrete.ext
+  rw [CardinalLiteral.denote_finite]
   exact Cardinal.mk_coe_finset
 
 /-- The evaluation of the literal form: the statements whose images of literals it rewrites to

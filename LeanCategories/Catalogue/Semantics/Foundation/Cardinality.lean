@@ -98,10 +98,20 @@ instance (n : ℕ) : OfNat CardinalLiteral n := ⟨.finite n⟩
 /-- `ℵ₀`, as the language spells it. -/
 abbrev CardinalLiteral.«ℵ₀» : CardinalLiteral := .aleph0
 
-/-- The cardinal a literal denotes, an object of `Card`. -/
+/-- The cardinal a literal denotes, an object of `Card`. A finite literal `n` denotes the
+cardinality of the standard `n`-element set `Fin n` through the registered cardinality functor
+`setsCardinality`, so the literal and the method share one source; `ℵ₀` is the first infinite
+cardinal. -/
 noncomputable def CardinalLiteral.denote : CardinalLiteral → cardinalsCategory.{0}
-  | .finite n => ⟨n⟩
+  | .finite n => setsCardinality.obj ⟨Fin n⟩
   | .aleph0 => ⟨Cardinal.aleph0⟩
+
+/-- A finite literal denotes the corresponding numeral cardinal: unfold the registered
+cardinality functor on the `n`-element set `Fin n` and apply `Cardinal.mk_fin`. -/
+@[simp] theorem CardinalLiteral.denote_finite (n : ℕ) :
+    (CardinalLiteral.finite n).denote = ⟨n⟩ := by
+  apply Discrete.ext
+  simp [CardinalLiteral.denote, setsCardinality, Cardinal.mk_fin]
 
 /-- Distinct literals denote distinct cardinals: `n ↦ n` is injective on `ℕ` and no natural
 number is `ℵ₀` (`Nat.cast_injective`, `Cardinal.natCast_lt_aleph0`). So equality of the cardinals
@@ -110,11 +120,19 @@ theorem CardinalLiteral.denote_inj {a b : CardinalLiteral} : a.denote = b.denote
   refine ⟨fun h => ?_, congrArg _⟩
   have h := congrArg Discrete.as h
   cases a with
-  | finite n => cases b with
-    | finite m => exact congrArg _ (Nat.cast_injective h)
-    | aleph0 => exact absurd h (Cardinal.natCast_lt_aleph0 (n := n)).ne
-  | aleph0 => cases b with
-    | finite m => exact absurd h.symm (Cardinal.natCast_lt_aleph0 (n := m)).ne
+  | finite n =>
+    cases b with
+    | finite m =>
+      simp only [CardinalLiteral.denote_finite] at h
+      exact congrArg _ (Nat.cast_injective h)
+    | aleph0 =>
+      simp only [CardinalLiteral.denote_finite] at h
+      exact absurd h (Cardinal.natCast_lt_aleph0 (n := n)).ne
+  | aleph0 =>
+    cases b with
+    | finite m =>
+      simp only [CardinalLiteral.denote_finite] at h
+      exact absurd h.symm (Cardinal.natCast_lt_aleph0 (n := m)).ne
     | aleph0 => rfl
 
 /-- Equality of the cardinals two literals denote is decided on the literals. -/
