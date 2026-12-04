@@ -175,6 +175,9 @@ the delivered sources.
 
 ### Axiom reports
 
+The current declaration name is `operationClassifierSquare` (formerly `operationClassifier_square`).
+The probe uses the current name; the retained raw report below records the original revision and spelling.
+
 `logs/axioms.txt`, from `logs/axioms-probe.lean` (`lake env lean -DrelaxedAutoImplicit=false`,
 exit 0). Twenty-two declarations report exactly
 

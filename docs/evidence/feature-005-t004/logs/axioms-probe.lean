@@ -68,8 +68,8 @@ open LeanCategories
 #print axioms LeanCategories.strongMonoidalEpsIso_inv
 #print axioms LeanCategories.strongMonoidalMuIso_inv
 #print axioms LeanCategories.strongMonoidalMuIso_hom
-#print axioms LeanCategories.strongMonoidal_id
-#print axioms LeanCategories.strongMonoidal_comp
+#print axioms LeanCategories.strongMonoidalId
+#print axioms LeanCategories.strongMonoidalComp
 #print axioms LeanCategories.GroundingTests.roleAdd
 #print axioms LeanCategories.GroundingTests.roleMul
 #print axioms LeanCategories.GroundingTests.inverseClassifier_property

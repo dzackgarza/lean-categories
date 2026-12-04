@@ -5,7 +5,7 @@ open LeanCategories
 #print axioms LeanCategories.productPair_fst
 #print axioms LeanCategories.productPair_snd
 #print axioms LeanCategories.operationClassifier
-#print axioms LeanCategories.operationClassifier_square
+#print axioms LeanCategories.operationClassifierSquare
 #print axioms LeanCategories.operationSourceIso
 #print axioms LeanCategories.operationMorphism
 #print axioms LeanCategories.relativeOperationClassifier

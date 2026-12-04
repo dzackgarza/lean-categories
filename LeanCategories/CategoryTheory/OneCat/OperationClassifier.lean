@@ -166,7 +166,7 @@ noncomputable abbrev operationArrow : operationObj n F ⟶ arrowObj F :=
 
 /-- The 2-cell of the pullback square defining `Op_n(ℰ)`: the operation's endpoints are `Xⁿ` and
 `X`, as an isomorphism of functors `Op_n(ℰ) ⟶ ℰ × ℰ`. -/
-noncomputable def operationClassifier_square :
+noncomputable def operationClassifierSquare :
     (operationBase n F).toFunctor ⋙ arityFunctor ↥F n ≅
       (operationArrow n F).toFunctor ⋙ (endpointEval F).toFunctor :=
   (Classifier.reindex (arityFunctor ↥F n).toCatHom (arrowClassifier F)).square.iso
@@ -175,13 +175,13 @@ noncomputable def operationClassifier_square :
 noncomputable def operationSourceIso (x : operationObj n F) :
     (arrowFst F).toFunctor.obj ((operationArrow n F).toFunctor.obj x) ≅
       (powerFunctor ↥F n).obj ((operationBase n F).toFunctor.obj x) :=
-  (CategoryTheory.Prod.fst (C := ↥F) (D := ↥F)).mapIso ((operationClassifier_square n F).app x).symm
+  (CategoryTheory.Prod.fst (C := ↥F) (D := ↥F)).mapIso ((operationClassifierSquare n F).app x).symm
 
 /-- The target comparison at an operation: `ev₁ μ ≅ X`. -/
 noncomputable def operationTargetIso (x : operationObj n F) :
     (arrowSnd F).toFunctor.obj ((operationArrow n F).toFunctor.obj x) ≅
       ((operationBase n F).toFunctor.obj x) :=
-  (CategoryTheory.Prod.snd (C := ↥F) (D := ↥F)).mapIso ((operationClassifier_square n F).app x).symm
+  (CategoryTheory.Prod.snd (C := ↥F) (D := ↥F)).mapIso ((operationClassifierSquare n F).app x).symm
 
 /-- The operation morphism of an object of `Op_n(ℰ)`, as the arrow `Xⁿ ⟶ X` that `Def. 8.1`
 calls `μ`. The two endpoint comparisons turn the arrow into one between the prescribed endpoints. -/

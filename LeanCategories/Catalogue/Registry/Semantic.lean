@@ -322,7 +322,6 @@ def refinementHostInChainFuel (_state : SemanticState) (target : CategoryExpr) :
       if sameEndpoint target expression then true
       else if _state.functors.any (fun functor =>
           functor.source.syntacticEq expression && functor.target.syntacticEq target) then
-        -- A registered functor from the base to the host is a structural route.
         true
       else match expression with
         | .refine parent classifier =>
@@ -398,11 +397,9 @@ partial def CategoryExpr.isRegistered (state : SemanticState) : CategoryExpr →
             | .functor, .functor id => (state.functor? id).isSome
             | _, _ => false
 
-/- The schema rejects a module whose base is not the selected ring. -/
 example : !CategoryFamilySchema.parameterArgsValid #[.variable ParameterId.r]
     .commRingModule := by decide
 
-/- A ring family cannot accept a dependent module parameter. -/
 example : !CategoryFamilySchema.parameterArgsValid #[.variable ParameterId.r, .variable ParameterId.w]
     .ring := by decide
 
@@ -812,8 +809,6 @@ def SemanticState.unresolvedReference (state : SemanticState) : Option String :=
     if let some refines := object.refines then
       unless objectOk refines.base do return fail object.id.raw "refined object"
       unless edgesOk refines.route do return fail object.id.raw "refinement route"
-    -- A functorially presented object names a functor *and* a route of edges from it to the
-    -- object's own category; both are references.
     if let some presentation := object.functorPresentation then
       unless state.functors.any (·.id == presentation.functor) do
         return fail object.id.raw "presenting functor"
@@ -1126,7 +1121,6 @@ def validateRefinementDeclarationRealization (state : SemanticState)
       hostRealization
     let totalRealization ← withTransparency .all do
       mkAppM ``CasCatalogue.ClassifierRealization.totalRealization #[classifierRealization]
-    -- The total endpoint is the classifier's total category, not the classifier datum.
     let classifierTotal ← withTransparency .all do
       mkAppM ``LeanCategories.Classifier.total #[classifierArgs[3]!]
     validateClassifierTotalEndpointRealization state expectedClassifier classifierTotal
@@ -1139,8 +1133,6 @@ def validateRefinementDeclarationRealization (state : SemanticState)
       mkAppM ``LeanCategories.Classifier.reindex #[baseToHost, classifier]
     unless ← withTransparency .all <| isDefEq reindexed expectedReindexed do
       throwError "refinement realization {refinement} does not use Classifier.reindex"
-    -- Audit finding 5: the pullback must be taken along the structural route from the base to
-    -- the classifier's host. When the base is the host, that route is the identity.
     if expectedBase.syntacticEq classifierEntry.host then
       let identity ← withTransparency .all do
         mkAppM ``CategoryTheory.CategoryStruct.id #[baseCategory]
@@ -1148,8 +1140,6 @@ def validateRefinementDeclarationRealization (state : SemanticState)
         throwError
           "refinement realization {refinement} reindexes along a non-identity functor from its host"
     else
-      -- Otherwise the route must be a registered functor from the base to the host: the
-      -- pullback is along declared structure, never an arbitrary functor.
       let mut matched := false
       for functorEntry in state.functors do
         if !matched && functorEntry.source.syntacticEq expectedBase &&
@@ -1892,10 +1882,6 @@ def applyConstructorInterface (name : Name) (categories inputs : Array Expr) : M
         (← whnfR type).isAppOf ``CategoryTheory.Cat then
       let some category := categories[categoryIndex]?
         | throwError "constructor interface {name} has too many category parameters"
-      -- `ObjCat.{u,v}` is `Cat.{v,max u v}`. Merely comparing those complete
-      -- types can leave `u` hidden beneath `max`; use the actual bundle's
-      -- carrier level as its presentation level before checking both types.
-      -- This changes no carrier or selected category structure.
       if let .const ``LeanCategories.ObjCat [objectLevel, homLevel] := type then
         let categoryType ← whnfR (← inferType category)
         if let .const ``CategoryTheory.Cat [actualHomLevel, actualObjectLevel] :=
@@ -2171,7 +2157,6 @@ def validateFinObjectNamesResult (e : LimitEntry) (index : Expr) (n : Nat) :
       | throwThe LimitObjectNameError (.missingLabel e.id label)
     let actualBase ← mkConstWithFreshMVarLevels declaration
     let expectedBase ← finObjectLiteral n i
-    -- `Fan.proj` consumes the base `Fin n`, not an already `Discrete`-wrapped index.
     unless ← withTransparency .all <| isDefEq (← inferType actualBase) (← inferType expectedBase) do
       throwThe LimitObjectNameError (.wrappedFiniteObject e.id label)
     unless ← withTransparency .all <| isDefEq actualBase expectedBase do
@@ -2192,7 +2177,6 @@ name field is empty. Every other static index must have an `Infinite` witness to
 field: absence of finite-instance evidence is not evidence of infinite extent. A generic diagram
 cannot acquire names by specializing its shape metavariable. -/
 def validateLimitObjectNamesResult (e : LimitEntry) : ExceptT LimitObjectNameError MetaM Unit := do
-  -- Aliases do not evade the finite-shape contract or reject a complete set of names.
   let index ← withTransparency .all <| whnf (← limitShapeIndex e)
   if index.hasExprMVar then
     unless e.objectNames.isEmpty do
@@ -2235,13 +2219,11 @@ def validateLimitObjectNamesResult (e : LimitEntry) : ExceptT LimitObjectNameErr
       let n ← unsafe evalExpr Nat (mkConst ``Nat) base.appArg!
       validateFinObjectNamesResult e index n
       return
-  -- Use base-carrier evidence for `Discrete T`; its wrappers have no automatic witnesses.
   let carrier ←
     if index.isAppOfArity ``CategoryTheory.Discrete 1 then
       withTransparency .all <| whnf index.appArg!
     else
       pure index
-  -- Zero objects require exactly zero names, including `Empty` and aliases of empty types.
   if (← synthInstance? (← mkAppM ``IsEmpty #[carrier])).isSome then
     validateExpectedLimitObjectNamesResult e index #[]
     return
@@ -2289,8 +2271,6 @@ def validateLift (state : SemanticState) (e : LiftEntry) : MetaM Unit := do
         throwError "lift {e.id.raw}: {name} is not a MonoLiftComputation"
       unless ← withTransparency .all <| isDefEq computationType.getAppArgs[4]! type.getAppArgs[4]! do
         throwError "lift {e.id.raw}: callable computation uses a different selected functor"
-      -- Compare entire dependent families under rigid locals, so the check cannot
-      -- specialize the evidence's parameters to a smaller computation domain.
       let selected ← forallTelescopeReducing (← inferType evidence) fun args _ => do
         let data ← mkAppM ``CasCatalogue.MonoLift.computation #[mkAppN evidence args]
         mkLambdaFVars args data
@@ -2351,13 +2331,10 @@ def validateLimit (state : SemanticState) (e : LimitEntry) : MetaM Unit := do
   let declaration ← mkConstWithFreshMVarLevels e.declaration
   let (_, _, type) ← forallMetaTelescopeReducing (← inferType declaration)
   let type ← whnfR type
-  -- `LimitCone (F : J ⥤ C)`, `ColimitCocone (F : J ⥤ C)`: the diagram lands in the category.
   let diagramType ← whnf (← inferType type.appArg!)
   unless ← withTransparency .all <| isDefEq diagramType.getAppArgs[2]!
       (← categoryCarrierInstance category) do
     throwError "limit {e.id.raw}: its diagrams are not in {e.category.raw}"
-  -- Check schemas with every presentation parameter rigid. A comparison may
-  -- not validate by specializing a parameter of the declared family.
   forallTelescopeReducing (← inferType declaration) fun _ result => do
     let result ← whnfR result
     let diagram := result.appArg!
@@ -2455,7 +2432,6 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
         let result ← whnfR result
         unless ← withTransparency .all <| isDefEq result.appFn!.appArg! (mkAppN declaration parameters) do
           throwError "object {e.id.raw}: its projections do not leave that exact object family"
-  -- A generator lands in the object; an application is a family of morphisms out of a product.
   for name in e.generator.toArray ++ e.application.toArray ++ e.constants.toArray ++
       e.inclusion.toArray ++ e.admission.toArray do
     let constant ← mkConstWithFreshMVarLevels name
@@ -2472,8 +2448,6 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
     let constant ← mkConstWithFreshMVarLevels constants
     let (_, _, result) ← forallMetaTelescopeReducing (← inferType constant)
     let (objArgs, _, _) ← forallMetaTelescopeReducing (← inferType declaration)
-    -- A coefficient object retains its chosen structure, e.g. `R : CommRingCat`.
-    -- Its constants start at its underlying set, rather than at a separate type parameter.
     let mut first? : Option Expr := none
     for a in objArgs do
       if (← whnf (← inferType a)).isSort then
@@ -2489,7 +2463,6 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
         isDefEq result.appArg! (mkAppN declaration objArgs)) do
       throwError "object {e.id.raw}: the constants {constants} are not a map from its first \
         parameter's underlying set to it"
-  -- An inclusion leaves the object; an admission lands in it.
   if let some inclusion := e.inclusion then
     let constant ← mkConstWithFreshMVarLevels inclusion
     let (_, _, result) ← forallMetaTelescopeReducing (← inferType constant)
@@ -2502,14 +2475,9 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
     let (_, _, result) ← forallMetaTelescopeReducing (← inferType constant)
     let (objArgs, _, _) ← forallMetaTelescopeReducing (← inferType declaration)
     let target := (← whnfR result).appArg!.headBeta
-    -- Admission belongs to the named object, not to any object with the same carrier.
-    -- In particular, `Maps` and `Vec` remain different even though both may be function types.
     unless target.isAppOf e.declaration &&
         (← withTransparency .reducible <| isDefEq target (mkAppN declaration objArgs)) do
       throwError "object {e.id.raw}: the admission {admission} does not land in it"
-    -- The hypotheses follow the element, the first explicit binder that is not a parameter of
-    -- the object. Each is a proposition, or data with at most one value (the inverse of a unit,
-    -- `Invertible x`): the admitted element is determined by the element alone.
     forallTelescopeReducing (← inferType constant) fun binders result => do
       let target ← instantiateMVars result
       let mut element? : Option Nat := none
@@ -2528,13 +2496,10 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
             throwError "object {e.id.raw}: the hypothesis{indentExpr type}\nof the admission \
               {admission} is neither a proposition nor a subsingleton, so the admitted element \
               would depend on more than the element"
-  -- The evidence of an admission is a proof procedure of `lean-categories`, run on the
-  -- admission's hypotheses: nothing else establishes membership in the domain.
   if let some evidence := e.evidence then
     if e.admission.isNone then
       throwError "object {e.id.raw}: evidence {evidence} is registered without an admission"
     validateProofProcedure s!"object {e.id.raw}" "evidence" evidence
-  -- Comparisons are checked uniformly, with the object's parameters as rigid locals.
   forallTelescopeReducing (← inferType declaration) fun parameters _ => do
     if let some presentation := e.functorPresentation then
       let some entry := state.functor? presentation.functor
@@ -2584,8 +2549,6 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
   unless !refinement.route.isEmpty && at_.syntacticEq baseCategory.expression do
     throwError "object {e.id.raw}: the route does not go from {e.category.raw} to \
       {base.category.raw}"
-  -- Spelling does not prove a presentation. Check the actual comparison with
-  -- all object parameters rigid, so it cannot specialize a family at one size.
   forallTelescopeReducing (← inferType declaration) fun parameters _ => do
     let functor ← state.routeFunctor refinement.route
     let identification ← applyObjectParameters s!"object {e.id.raw}"
@@ -2782,7 +2745,6 @@ def validatePowerObject (state : SemanticState) (e : PowerObjectEntry) : MetaM U
     | throwError "power object {e.id.raw} names an unregistered object {e.omega.raw}"
   let some sets := state.categories.find? (·.id == power.category)
     | throwError "power object {e.id.raw}: {power.id.raw} has an unregistered category"
-  -- The result type of a declaration after all its arguments.
   let result (declaration : Name) : MetaM Expr := do
     let constant ← mkConstWithFreshMVarLevels declaration
     let (_, _, type) ← forallMetaTelescopeReducing (← inferType constant)
@@ -2812,8 +2774,6 @@ def validatePowerObject (state : SemanticState) (e : PowerObjectEntry) : MetaM U
   unless ← withTransparency .all <| isDefEq (← result e.extent) (← categoryCarrierInstance sets) do
     throwError "power object {e.id.raw}: {e.extent} does not return an object of {sets.id.raw}"
   if let some directImage := e.directImage then
-    -- Rigid X, Y and f prevent validation from specializing a family or
-    -- replacing its full power-object source by a global point.
     let carrier ← categoryCarrierInstance sets
     withLocalDeclD `X carrier fun X =>
       withLocalDeclD `Y carrier fun Y => do
@@ -2870,12 +2830,10 @@ def validateBinder (state : SemanticState) (e : BinderEntry) : MetaM Unit := do
     let type ← instantiateMVars (← whnfR type)
     let source := type.appFn!.appArg!
     let target := type.appArg!
-    -- The domain takes exactly the operation's parameters.
     let D ← forallBoundedTelescope (← inferType domain) params.size fun ds result => do
       unless ds.size == params.size && result.getForallBinderNames.isEmpty do
         throwError "binder {e.id.raw}: {e.domain} does not take exactly the parameters of \
           {e.operation}"
-      -- A parameter's type mentions the earlier parameters: compare in one telescope.
       for i in [0:ds.size] do
         let d := (← inferType ds[i]!).replaceFVars ds[:i] params[:i]
         unless ← withTransparency .all <| isDefEq d (← inferType params[i]!) do
@@ -2884,9 +2842,6 @@ def validateBinder (state : SemanticState) (e : BinderEntry) : MetaM Unit := do
       unless ← withTransparency .all <| isDefEq result (← categoryCarrierInstance category) do
         throwError "binder {e.id.raw}: {e.domain} does not return an object of {e.category.raw}"
       return mkAppN domain params
-    -- Identify the actual named source before comparing its parameters: unfolding carriers
-    -- would let a vector object borrow the admission of `Maps` (Foundation/Maps.lean).
-    -- The source's own admission and evidence must admit maps `D → Y`.
     let candidates := state.objects.filter fun o =>
       o.category == e.category && o.admission.isSome && o.evidence.isSome
     let mut found := false
@@ -2897,8 +2852,6 @@ def validateBinder (state : SemanticState) (e : BinderEntry) : MetaM Unit := do
       let (args, infos, result) ← forallMetaTelescopeReducing (← inferType constant)
       let result ← whnfR result
       unless result.isAppOf ``Quiver.Hom do continue
-      -- The element is the first explicit binder the admission's target does not mention, read
-      -- before unification assigns the object's parameters.
       let target' := result.appArg!
       let element? := (List.range args.size).find? fun i =>
         infos[i]!.isExplicit && (target'.findMVar? (· == args[i]!.mvarId!)).isNone
@@ -3112,8 +3065,6 @@ def validateConstructor (e : ConstructorEntry) : MetaM Unit := do
     let (_, binders, _) ← forallMetaTelescopeReducing (← inferType declaration)
     unless (binders.filter (·.isExplicit)).size == arity do
       throwError "constructor {e.id.raw}: {name} has the wrong explicit interface arity"
-  -- These locals are independent of each declaration's own telescope. A declaration
-  -- restricted to automorphisms or endofunctors cannot validate by specializing them.
   withLocalDeclD `C (← mkConstWithFreshMVarLevels ``LeanCategories.ObjCat) fun C => do
     withLocalDeclD `D (← mkConstWithFreshMVarLevels ``LeanCategories.ObjCat) fun D => do
       withLocalDeclD `E (← mkConstWithFreshMVarLevels ``LeanCategories.ObjCat) fun E => do
@@ -3249,7 +3200,6 @@ def SemanticEntry.totalityDeclarations : SemanticEntry → Array Name
       e.compositionComparison.toArray
   | _ => #[]
 
-/- Validate the elaborated declaration and persist exactly one registry entry. -/
 private def persistSemanticEntry (entry : SemanticEntry) : MetaM Unit := do
   validateSemanticEntryDeclaration entry
   ensureTotal entry.stableId entry.totalityDeclarations
