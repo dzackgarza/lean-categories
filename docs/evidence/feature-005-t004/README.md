@@ -2,8 +2,10 @@
 
 Evidence for `specs/005-catalogue-foundation-and-release/tasks.md` T004 (lean-categories#30,
 FR-005). This session's GitHub connector cannot comment on #30, so this file is the durable record
-of the search, the decisions and the checks. **T004 stays unchecked and #30 open**, awaiting a fresh
-non-author review: no independent review of this contribution has been obtained.
+of the search, the decisions and the checks. **T004 stays unchecked and #30 open**. Fresh non-author
+review comment **7407669385** accepted the mathematical implementation and returned
+`tasks_appended` for two evidence defects; the repairs below are banked and await a second
+non-author review.
 
 ## Request and starting revision
 
@@ -126,29 +128,58 @@ and no whole-gate run. The only warnings in the final recipe logs are pre-existi
 
 ### Axiom reports
 
-`logs/axioms-probe.lean`, with actual output `logs/axioms.txt` (72 reports for the first three
-increments, then the final owner-field comparison reports), elaborated with
+`logs/axioms-probe.lean`, with actual output `logs/axioms.txt`, elaborated with
 `lake env lean -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true`, **exit 0**.
-No declaration uses `sorryAx`, `Lean.ofReduceBool` or `Lean.trustCompiler`; all reports use only
+The probe file has exactly **75 `#print axioms` commands**, and the output has **75 genuine
+reports**, plus the seven-line import warning (82 lines total): 67 reports with a nonempty axiom
+list and eight declarations using no axioms. No declaration uses `sorryAx`,
+`Lean.ofReduceBool` or `Lean.trustCompiler`; every report uses only
 `[propext, Classical.choice, Quot.sound]` or a subset of those three.
 
-The central `E_1`, role and inverse declarations, the negative tests, and
-`algE1EquivMonCat`/`algE1EquivMon`/`groundMonInternal` are included, as are every ring refinement
-declaration (`ringToTwoOperations`, `ringRefinementTriangle_obj` and `ringRefinementTriangle_map`,
-`ringToTwoOperations_second_leg`, `ringRefinement_carrier`, `ringRefinementCarrier_map`). The final
-categorical block reports `catObject`, `catSquare`, `catArity`, `binaryOpsOnCat`, `catStar` and
+The set covers the central `E_1`, role and inverse declarations and the negative involution test,
+`algE1EquivMonCat`/`algE1EquivMon`, and the test declarations `groundMonCat`, `groundMonInternal`,
+`roleAdd`, `roleMul`, `inverseClassifier_property`, `grpForget_full` and `grpForget_faithful`.
+It includes `identityInvolution_involutive` (no axioms), all ring refinement declarations
+(`ringToTwoOperations`, `ringRefinementTriangle_obj` and `ringRefinementTriangle_map`,
+`ringToTwoOperations_second_leg`, `ringRefinement_carrier`, `ringRefinementCarrier_map`), and the
+full categorical block: `catObject`, `catSquare`, `catArity`, `binaryOpsOnCat`, `catStar`,
 `unitObjectOnCat`, the three `prodMap` facts, `Pseudomonoid`/`toMonoidal`/`ofMonoidal`,
-`Pseudomonoid.ext`, `monoidalCategory_ext`, both round trips, **and**
-`pseudomonoidEquivMonoidal` (`[propext, Quot.sound]`). It also reports `strongMonoidalEpsIso`,
-`strongMonoidalMuIso`, all four `_hom`/`_inv` owner-field equations, `strongMonoidal_id` and
-`strongMonoidal_comp`, and the three acceptance declarations `groundPseudomonoid`,
-`testStrongMonoidalMuIso` and `testStrongMonoidalEpsIso`.
+`Pseudomonoid.ext`, `monoidalCategory_ext`, both round trips, and
+`pseudomonoidEquivMonoidal` (`[propext, Quot.sound]`). It also reports
+`strongMonoidalEpsIso`, `strongMonoidalMuIso`, all four `_hom`/`_inv` owner-field equations,
+`strongMonoidal_id` and `strongMonoidal_comp`, and the acceptance declarations
+`groundPseudomonoid`, `testStrongMonoidalMuIso` and `testStrongMonoidalEpsIso`.
 
 ### Not run
 
 `just test` (the whole-library gate) and a whole-`LeanCategories.All` elaboration: the task names no
 whole-library gate, the acceptance is the focused elaboration of the modules above, and CI is the
 gate's owner.
+
+## Evidence repairs after review comment 7407669385
+
+The fresh review accepted the mathematical content, including both pseudomonoidal round trips, and
+found two assertions too weak and the reported axiom count inaccurate. This increment changes only
+the two evidence assertions and the evidence files, not `Grounding.lean`, `Magmas.lean` or
+`Pseudomonoid.lean`:
+
+* `GroundingTests.groundMonCat_nat_mul` no longer proves a vacuous reflexive arithmetic identity. It
+  evaluates the **actual transported operation**
+  `opTwoMul (e1AlgOfMonoid (MonCat.of ℕ)).op (prodPair a b)` and compares it with `a * b` evaluated
+  by the identity morphism of `groundMonCat.functor.obj (e1AlgOfMonoid (MonCat.of ℕ))`. Its proof is
+  `opTwoOfMul_mul`; substituting a different reconstructed operation makes the equality false.
+* `GroundingTests.role_different_operations` evaluates the sum of
+  `Multiplicative.ofAdd 2` and `Multiplicative.ofAdd 3` **on `(AddMag.ofRing ...).toMagma`** versus
+  the product of `2` and `3` **on `(MulMag.ofRing ...).toMagma`**, preserving the nontrivial
+  `2 + 3 ≠ 2 * 3` example through the two owned operations.
+* The probe adds `GroundingTests.groundMonCat`, `roleAdd`, `roleMul`,
+  `inverseClassifier_property`, `grpForget_full`, `grpForget_faithful` and
+  `identityInvolution_involutive`, restoring exactly 75 genuine reports.
+
+`just test-file LeanCategories/Algebra/Concrete/GroundingTests.lean` is green again: exit 0, 6724
+jobs, 0.650 s, with `build-timings/3bf2cd62c427-20261204T094509.139287377Z.*` as its durable log
+and timing record. The regenerated axiom probe also exits 0 with 75 reports and no nonstandard
+axioms.
 
 ## The three published increments and the final complete candidate
 
@@ -167,9 +198,10 @@ No mathematical obligation selected for this implementation remains open: both g
 equivalences, the categorical pullback at `𝐂𝐚𝐭`, the role equivalences, the inverse classifier,
 the ring refinement and the negative involution test are proved and focused-green. The remaining
 owner-level obligations are:
-1. **Fresh non-author review.** The native run is blocked (dependency) at
-   `delivery-loop/2/audit-if-converged/audit-contribution`; this session has not obtained such a
-   review. T004 stays unchecked and #30 open.
+1. **Fresh non-author re-review.** Review 7407669385 returned `tasks_appended`; the two evidence
+   repairs above are now banked. The native run remains blocked (dependency) at
+   `delivery-loop/2/audit-if-converged/audit-contribution`, with no self-alignment recorded by the
+   author. T004 stays unchecked and #30 open.
 2. `just test` and a whole-`LeanCategories.All` elaboration have not been run: the assignment
    required focused elaboration and no full gate, and CI owns the gate.
 3. T005 remains unassigned and #30 stays open.

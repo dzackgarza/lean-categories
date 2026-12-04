@@ -29,6 +29,7 @@ open LeanCategories
 #print axioms LeanCategories.GroundingTests.identityInvolution_not_inverse
 #print axioms LeanCategories.GroundingTests.identityInvolution_not_group
 #print axioms LeanCategories.GroundingTests.inverse_unique_on_monoid
+#print axioms LeanCategories.GroundingTests.groundMonCat
 #print axioms LeanCategories.GroundingTests.groundMonInternal
 
 #print axioms LeanCategories.ringHomToMagma
@@ -69,6 +70,12 @@ open LeanCategories
 #print axioms LeanCategories.strongMonoidalMuIso_hom
 #print axioms LeanCategories.strongMonoidal_id
 #print axioms LeanCategories.strongMonoidal_comp
+#print axioms LeanCategories.GroundingTests.roleAdd
+#print axioms LeanCategories.GroundingTests.roleMul
+#print axioms LeanCategories.GroundingTests.inverseClassifier_property
+#print axioms LeanCategories.GroundingTests.grpForget_full
+#print axioms LeanCategories.GroundingTests.grpForget_faithful
+#print axioms LeanCategories.GroundingTests.identityInvolution_involutive
 #print axioms LeanCategories.GroundingTests.groundPseudomonoid
 #print axioms LeanCategories.GroundingTests.testStrongMonoidalMuIso
 #print axioms LeanCategories.GroundingTests.testStrongMonoidalEpsIso
