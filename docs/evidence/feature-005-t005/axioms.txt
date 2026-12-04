@@ -114,3 +114,45 @@
 'CasCatalogue.ClassifierIdentityTests.chainGradedFixtureRealization' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.additiveDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.associativeDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.commutativeDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.domainDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.finiteDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.finitelyGeneratedLambdaBracketDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.finitelyGeneratedMagmaDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.finiteRankDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.gradedDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.infiniteDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.inverseDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.relativeDimensionOneDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.unitalDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.withBasisDuplicateRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
