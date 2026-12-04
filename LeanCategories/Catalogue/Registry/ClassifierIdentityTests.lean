@@ -415,4 +415,68 @@ run_meta
   | .error _ => pure ()
   | .ok () => throwError "replayed-state validation accepted a classifier/host collision"
 
+/-- The bottom of the three-chain doubled at `Icc 0 1`. -/
+def chainThreeZeroZero : DayDoubling (Set.Icc (0 : Fin 3) 1) :=
+  ⟨(0, false), ⟨0, by decide, by decide⟩⟩
+
+/-- The two lower middle points in Day's doubling of the three-chain at `Icc 0 1`. -/
+def chainThreeZeroOne : DayDoubling (Set.Icc (0 : Fin 3) 1) :=
+  ⟨(0, true), Or.inr (by decide)⟩
+
+/-- The other middle point in Day's doubling of the three-chain at `Icc 0 1`. -/
+def chainThreeOneZero : DayDoubling (Set.Icc (0 : Fin 3) 1) :=
+  ⟨(1, false), ⟨1, by decide, by decide⟩⟩
+
+/-- The common join of the two lower middle points in the pentagon. -/
+def chainThreeOneOne : DayDoubling (Set.Icc (0 : Fin 3) 1) :=
+  ⟨(1, true), Or.inr (by decide)⟩
+
+/-- The point above the original interval in the pentagon. -/
+def chainThreeTwoOne : DayDoubling (Set.Icc (0 : Fin 3) 1) :=
+  ⟨(2, true), Or.inl (by
+    rintro ⟨x, hx, h2x⟩
+    exact (by decide : ¬ (2 : Fin 3) ≤ 1) (h2x.trans hx.2))⟩
+
+/-- The three-chain doubled at `Icc 0 1` has exactly these five coordinates. -/
+theorem chainThree_dayDoubling_carrier (x : DayDoubling (Set.Icc (0 : Fin 3) 1)) :
+    x = chainThreeZeroZero ∨ x = chainThreeZeroOne ∨ x = chainThreeOneZero ∨
+      x = chainThreeOneOne ∨ x = chainThreeTwoOne := by
+  rcases x with ⟨⟨a, tag⟩, ha⟩
+  fin_cases a <;> cases tag <;>
+    simp_all [DayDoubling, chainThreeZeroZero, chainThreeZeroOne, chainThreeOneZero,
+      chainThreeOneOne, chainThreeTwoOne]
+  change ∃ y ∈ Set.Icc (0 : Fin 3) 1, (2 : Fin 3) ≤ y at ha
+  obtain ⟨y, hy, h2y⟩ := ha
+  exfalso
+  exact (by decide : ¬ (2 : Fin 3) ≤ 1) (h2y.trans hy.2)
+
+/-- Mühle, arXiv:1708.02104v5, §2.2: these two elements are incomparable in Day's
+product-order doubling. Their comparability is the defect of restricted lexicographic doubling. -/
+theorem chainThree_dayDoubling_incomparable :
+    ¬ chainThreeZeroOne ≤ chainThreeOneZero ∧
+      ¬ chainThreeOneZero ≤ chainThreeZeroOne := by
+  decide
+
+/-- The remaining shape constraints identify the five points as the pentagon, not a chain. -/
+theorem chainThree_dayDoubling_pentagon :
+    chainThreeZeroZero ≤ chainThreeZeroOne ∧
+      chainThreeZeroZero ≤ chainThreeOneZero ∧
+      chainThreeZeroOne ≤ chainThreeOneOne ∧
+      chainThreeOneZero ≤ chainThreeOneOne ∧
+      chainThreeOneOne ≤ chainThreeTwoOne ∧
+      chainThreeZeroOne ⊔ chainThreeOneZero = chainThreeOneOne ∧
+      chainThreeZeroOne ⊓ chainThreeOneZero = chainThreeZeroZero := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, rfl, ?_⟩
+  have lower_iff (z : DayDoubling (Set.Icc (0 : Fin 3) 1)) :
+      z ≤ chainThreeZeroOne ∧ z ≤ chainThreeOneZero ↔ z ≤ chainThreeZeroZero := by
+    constructor
+    · intro h
+      rcases chainThree_dayDoubling_carrier z with hz | hz | hz | hz | hz <;>
+        subst z <;> revert h <;> decide
+    · intro h
+      exact ⟨h.trans (by decide), h.trans (by decide)⟩
+  apply le_antisymm
+  · exact (lower_iff _).1 ⟨inf_le_left, inf_le_right⟩
+  · exact le_inf (by decide) (by decide)
+
 end CasCatalogue.ClassifierIdentityTests

@@ -27,6 +27,7 @@ public import Mathlib.Order.Irreducible
 public import Mathlib.Order.KrullDimension
 public import Mathlib.Order.Preorder.Chain
 public import Mathlib.Order.Prod.Lex.Basic
+public import Mathlib.Order.UpperLower.Closure
 public import Mathlib.Topology.KrullDimension
 public meta import LeanCategories.Catalogue.Syntax
 
@@ -3479,169 +3480,176 @@ noncomputable def chainGraded : Classifier FiniteBoundedLattices where
   total := Cat.of (ObjectProperty.FullSubcategory (C := FinBddLat.{u}) (fun L => IsChainGraded L))
   forget := (ObjectProperty.ι (C := FinBddLat.{u}) (fun L => IsChainGraded L)).toCatHom
 
-/-- The carrier of Day's doubling of a subset `S`: one ordinary copy of the whole lattice and a
-second branch restricted to `S`. The order is the lexicographic order on `α × Bool`. -/
+/-- Day's doubling of `S`, with `lowerClosure S` playing the role of `P^{≤ S}`. This is the
+subposet of the direct product `α × Bool` whose first copy lies below `S` and whose second copy is
+`(α \ lowerClosure S) ∪ S`. It is not the lexicographic product order.
+
+Source: Mühle, *The core label order of a congruence-uniform lattice*, arXiv:1708.02104v5, §2.2.
+-/
 abbrev DayDoubling {α : Type u} [PartialOrder α] (S : Set α) : Type u :=
-  {x : Lex (α × Bool) // (ofLex x).2 = true → (ofLex x).1 ∈ S}
+  {x : α × Bool // cond x.2
+    (x.1 ∉ (lowerClosure S : Set α) ∨ x.1 ∈ S)
+    (x.1 ∈ (lowerClosure S : Set α))}
 
 namespace DayDoubling
 
 variable {α : Type u} [Lattice α] [BoundedOrder α]
 
-/-- Join for the lexicographic order: comparable inputs keep their larger endpoint, inputs at the
-same underlying point take the later branch, and incomparable inputs use the ordinary copy of the
-join. -/
-noncomputable def sup (x y : DayDoubling (α := α) S) : DayDoubling (α := α) S := by
-  by_cases hxy : (ofLex x.val).1 < (ofLex y.val).1
-  · exact y
-  by_cases hyx : (ofLex y.val).1 < (ofLex x.val).1
-  · exact x
-  by_cases heq : (ofLex x.val).1 = (ofLex y.val).1
-  · refine ⟨toLex ((ofLex x.val).1, max (ofLex x.val).2 (ofLex y.val).2), ?_⟩
-    intro h
-    cases hx : (ofLex x.val).2 <;> cases hy : (ofLex y.val).2
-    · simp [hx, hy] at h
-    · simpa [heq] using y.property hy
-    · simpa using x.property hx
-    · simpa using x.property hx
-  · refine ⟨toLex ((ofLex x.val).1 ⊔ (ofLex y.val).1, false), ?_⟩
-    simp
+/-- The least copy in the Day carrier. An empty interval uses the second copy of bottom. -/
+noncomputable def bot (S : Set α) : DayDoubling S := by
+  classical
+  by_cases h : (⊥ : α) ∈ (lowerClosure S : Set α)
+  · exact ⟨(⊥, false), h⟩
+  · exact ⟨(⊥, true), Or.inl h⟩
 
-/-- Meet for the restricted lexicographic order. In the incomparable case the earlier branch is
-used by default; the later branch is selected precisely when the meet lies in `S`. This case split
-is necessary for the universal property in the restricted carrier. -/
-noncomputable def inf (S : Set α) (x y : DayDoubling S) : DayDoubling S := by
-  by_cases hxy : (ofLex x.val).1 < (ofLex y.val).1
-  · exact x
-  by_cases hyx : (ofLex y.val).1 < (ofLex x.val).1
-  · exact y
-  by_cases heq : (ofLex x.val).1 = (ofLex y.val).1
-  · refine ⟨toLex ((ofLex x.val).1, min (ofLex x.val).2 (ofLex y.val).2), ?_⟩
-    intro h
-    cases hx : (ofLex x.val).2 <;> cases hy : (ofLex y.val).2 <;>
-      simp [hx, hy, x.property] at h ⊢
-  · by_cases hm : (ofLex x.val).1 ⊓ (ofLex y.val).1 ∈ S
-    · exact ⟨toLex ((ofLex x.val).1 ⊓ (ofLex y.val).1, true), by simpa using hm⟩
-    · exact ⟨toLex ((ofLex x.val).1 ⊓ (ofLex y.val).1, false), by simp⟩
+/-- The second copy of top is always in the Day carrier. -/
+noncomputable def top (S : Set α) : DayDoubling S := by
+  refine ⟨(⊤, true), ?_⟩
+  by_cases h : (⊤ : α) ∈ (lowerClosure S : Set α)
+  · right
+    obtain ⟨a, ha, htop⟩ := h
+    rw [← top_unique htop]
+    exact ha
+  · exact Or.inl h
 
-noncomputable instance (S : Set α) : Lattice (DayDoubling S) where
-  sup := DayDoubling.sup
-  inf := DayDoubling.inf S
-  le_sup_left x y := by
-    unfold DayDoubling.sup
-    split_ifs with hxy hyx heq
-    · exact Prod.Lex.left _ _ hxy
-    · exact le_rfl
-    · exact Prod.Lex.right _ (le_max_left (ofLex x.val).2 (ofLex y.val).2)
-    · apply Prod.Lex.left _ _
-      apply lt_of_le_of_ne le_sup_left
-      intro hs
-      have hy : (ofLex y.val).1 ≤ (ofLex x.val).1 := hs.symm ▸ le_sup_right
-      exact hyx (lt_of_le_of_ne hy (Ne.symm heq))
-  le_sup_right x y := by
-    unfold DayDoubling.sup
-    split_ifs with hxy hyx heq
-    · exact le_rfl
-    · exact Prod.Lex.left _ _ hyx
-    · apply Prod.Lex.le_iff'.2
-      exact ⟨heq.ge, fun _ => le_max_right (ofLex x.val).2 (ofLex y.val).2⟩
-    · apply Prod.Lex.left _ _
-      apply lt_of_le_of_ne le_sup_right
-      intro hs
-      have hx : (ofLex x.val).1 ≤ (ofLex y.val).1 := hs.symm ▸ le_sup_left
-      exact hxy (lt_of_le_of_ne hx heq)
-  sup_le x y z hx hz := by
-    unfold DayDoubling.sup
-    split_ifs with hxy hyx heq
-    · exact hz
-    · exact hx
-    · apply Prod.Lex.le_iff'.2
-      refine ⟨(Prod.Lex.le_iff'.1 hx).1, fun hs => ?_⟩
-      exact max_le ((Prod.Lex.le_iff'.1 hx).2 hs)
-        ((Prod.Lex.le_iff'.1 hz).2 (heq ▸ hs))
-    · apply Prod.Lex.le_iff'.2
-      exact ⟨sup_le (Prod.Lex.le_iff'.1 hx).1 (Prod.Lex.le_iff'.1 hz).1,
-        fun _ => by simp⟩
-  le_inf x y z hx hz := by
-    unfold DayDoubling.inf
-    split_ifs with hxy hyx heq hm
-    · exact hx
-    · exact hz
-    · apply Prod.Lex.le_iff'.2
-      refine ⟨(Prod.Lex.le_iff'.1 hx).1, fun hs => ?_⟩
-      exact le_min ((Prod.Lex.le_iff'.1 hx).2 hs)
-        ((Prod.Lex.le_iff'.1 hz).2 (heq ▸ hs))
-    all_goals
-      apply Prod.Lex.le_iff'.2
-      refine ⟨le_inf (Prod.Lex.le_iff'.1 hx).1 (Prod.Lex.le_iff'.1 hz).1, fun hs => ?_⟩
-    · simp
-    · change (ofLex x.val).1 = (ofLex y.val).1 ⊓ (ofLex z.val).1 at hs
-      cases hxTag : (ofLex x.val).2 with
-      | false => simp
-      | true =>
+/-- Bounds for interval doubling, under the inherited direct-product order. -/
+noncomputable instance (lower upper : α) : BoundedOrder (DayDoubling (Set.Icc lower upper)) where
+  bot := DayDoubling.bot (Set.Icc lower upper)
+  bot_le x := by
+    classical
+    unfold DayDoubling.bot
+    split_ifs with h
+    · exact ⟨bot_le, by simp⟩
+    · cases hx : x.val.2 with
+      | false =>
         exfalso
-        apply hm
-        rw [← hs]
-        exact x.property hxTag
-  inf_le_left x y := by
-    unfold DayDoubling.inf
-    split_ifs with hxy hyx heq hm
-    · exact le_rfl
-    · exact Prod.Lex.left _ _ hyx
-    · exact Prod.Lex.right _ (min_le_left (ofLex x.val).2 (ofLex y.val).2)
-    all_goals
-      apply Prod.Lex.left _ _
-      apply lt_of_le_of_ne inf_le_left
-      intro hs
-      have hx : (ofLex x.val).1 ≤ (ofLex y.val).1 := hs.symm ▸ inf_le_right
-      exact hxy (lt_of_le_of_ne hx heq)
-  inf_le_right x y := by
-    unfold DayDoubling.inf
-    split_ifs with hxy hyx heq hm
-    · exact Prod.Lex.left _ _ hxy
-    · exact le_rfl
-    · apply Prod.Lex.le_iff'.2
-      exact ⟨heq.le, fun _ => min_le_right _ _⟩
-    all_goals
-      apply Prod.Lex.left _ _
-      apply lt_of_le_of_ne inf_le_right
-      intro hs
-      have hy : (ofLex y.val).1 ≤ (ofLex x.val).1 := hs.symm ▸ inf_le_left
-      exact hyx (lt_of_le_of_ne hy (Ne.symm heq))
+        apply h
+        have hxBelow : x.val.1 ∈
+            (lowerClosure (Set.Icc lower upper) : Set α) := by
+          simpa [hx] using x.property
+        obtain ⟨a, ha, hxa⟩ := hxBelow
+        exact ⟨a, ha, bot_le.trans hxa⟩
+      | true => exact ⟨bot_le, by simp [hx]⟩
+  top := DayDoubling.top (Set.Icc lower upper)
+  le_top x := by
+    change x.val.1 ≤ (⊤ : α) ∧ x.val.2 ≤ true
+    exact ⟨le_top, by cases x.val.2 <;> decide⟩
+
+/-- If two elements lie below an interval, their join also lies below it. -/
+lemma below_sup_Icc {lower upper a b : α}
+    (ha : a ∈ (lowerClosure (Set.Icc lower upper) : Set α))
+    (hb : b ∈ (lowerClosure (Set.Icc lower upper) : Set α)) :
+    a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α) := by
+  obtain ⟨x, hx, hax⟩ := ha
+  obtain ⟨y, hy, hby⟩ := hb
+  exact ⟨upper, ⟨hx.1.trans hx.2, le_rfl⟩,
+    sup_le (hax.trans hx.2) (hby.trans hy.2)⟩
+
+/-- Restricting down preserves membership in a lower closure. -/
+lemma below_of_le {S : Set α} {a b : α} (hb : b ∈ (lowerClosure S : Set α))
+    (hab : a ≤ b) : a ∈ (lowerClosure S : Set α) := by
+  obtain ⟨x, hx, hbx⟩ := hb
+  exact ⟨x, hx, hab.trans hbx⟩
+
+/-- A join above an interval member and below the interval is itself in the interval. -/
+lemma sup_mem_Icc_of_left {lower upper a b : α} (ha : a ∈ Set.Icc lower upper)
+    (hsup : a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α)) :
+    a ⊔ b ∈ Set.Icc lower upper := by
+  obtain ⟨x, hx, hsupx⟩ := hsup
+  exact ⟨ha.1.trans le_sup_left, hsupx.trans hx.2⟩
+
+/-- The corresponding interval-membership proof using the right join argument. -/
+lemma sup_mem_Icc_of_right {lower upper a b : α} (hb : b ∈ Set.Icc lower upper)
+    (hsup : a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α)) :
+    a ⊔ b ∈ Set.Icc lower upper := by
+  obtain ⟨x, hx, hsupx⟩ := hsup
+  exact ⟨hb.1.trans le_sup_right, hsupx.trans hx.2⟩
+
+/-- Join in Day's interval doubling. The product join remains in the carrier, but its analogue for
+meets is false in general, so meet is defined from the Day order below. -/
+noncomputable def sup (lower upper : α) (x y : DayDoubling (Set.Icc lower upper)) :
+    DayDoubling (Set.Icc lower upper) := by
+  rcases x with ⟨⟨a, s⟩, ha⟩
+  rcases y with ⟨⟨b, t⟩, hb⟩
+  refine ⟨(a ⊔ b, s || t), ?_⟩
+  cases s <;> cases t
+  · exact below_sup_Icc ha hb
+  · by_cases h : a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α)
+    · right
+      apply sup_mem_Icc_of_right (hb.resolve_left fun hnb => hnb ?_) h
+      exact below_of_le h le_sup_right
+    · exact Or.inl h
+  · by_cases h : a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α)
+    · right
+      apply sup_mem_Icc_of_left (ha.resolve_left fun hna => hna ?_) h
+      exact below_of_le h le_sup_left
+    · exact Or.inl h
+  · by_cases h : a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α)
+    · right
+      apply sup_mem_Icc_of_left (ha.resolve_left fun hna => hna ?_) h
+      exact below_of_le h le_sup_left
+    · exact Or.inl h
+
+/-- The direct-product join is a semilattice join for Day's interval carrier. -/
+noncomputable instance (lower upper : α) : SemilatticeSup (DayDoubling (Set.Icc lower upper)) where
+  sup := DayDoubling.sup lower upper
+  le_sup_left x y := by
+    change x.val ≤ x.val ⊔ y.val
+    exact le_sup_left
+  le_sup_right x y := by
+    change y.val ≤ x.val ⊔ y.val
+    exact le_sup_right
+  sup_le x y z hx hz := by
+    change x.val ⊔ y.val ≤ z.val
+    exact sup_le hx hz
 
 /-- The restricted carrier is finite whenever the original lattice is finite. -/
 noncomputable instance (S : Set α) [Fintype α] : Fintype (DayDoubling S) := by
   classical infer_instance
 
-/-- Bounds for the doubling construction. The bottom is always its original copy. The top is the
-second copy exactly when the top lattice element belongs to the subset being doubled. -/
-noncomputable instance (S : Set α) : BoundedOrder (DayDoubling S) where
-  bot := ⟨toLex (⊥, false), by simp⟩
-  bot_le x := by
-    apply Prod.Lex.le_iff'.2
-    exact ⟨bot_le, fun _ => by simp⟩
-  top := by
-    by_cases h : (⊤ : α) ∈ S
-    · exact ⟨toLex (⊤, true), by simpa using h⟩
-    · exact ⟨toLex (⊤, false), by simp⟩
-  le_top x := by
-    split_ifs with h
-    · apply Prod.Lex.le_iff'.2
-      exact ⟨le_top, fun _ => by simp⟩
-    · apply Prod.Lex.le_iff'.2
-      refine ⟨le_top, fun hs => ?_⟩
-      change (ofLex x.val).1 = ⊤ at hs
-      cases hx : (ofLex x.val).2 with
-      | false => simp
-      | true =>
-        exfalso
-        apply h
-        rw [← hs]
-        exact x.property hx
+/-- A meet calculated in the Day poset: the join of all its lower bounds. This deliberately does
+not use the ambient product meet, which need not belong to the Day carrier. -/
+noncomputable def inf (lower upper : α) [Fintype α]
+    (x y : DayDoubling (Set.Icc lower upper)) : DayDoubling (Set.Icc lower upper) := by
+  classical
+  exact (Finset.univ.filter fun z : DayDoubling (Set.Icc lower upper) => z ≤ x ∧ z ≤ y).sup id
 
-/-- The doubling of a finite bounded lattice, bundled without assuming distributivity. -/
-noncomputable def bundle (S : Set α) [Fintype α] : FinBddLat :=
-  FinBddLat.of (DayDoubling S)
+/-- Every finite interval doubling is a lattice with its own greatest lower bounds. -/
+noncomputable instance (lower upper : α) [Fintype α] :
+    Lattice (DayDoubling (Set.Icc lower upper)) where
+  sup := DayDoubling.sup lower upper
+  inf := DayDoubling.inf lower upper
+  le_sup_left x y := by
+    change x.val ≤ x.val ⊔ y.val
+    exact le_sup_left
+  le_sup_right x y := by
+    change y.val ≤ x.val ⊔ y.val
+    exact le_sup_right
+  sup_le x y z hx hz := by
+    change x.val ⊔ y.val ≤ z.val
+    exact sup_le hx hz
+  le_inf x y z hxy hxz := by
+    classical
+    unfold DayDoubling.inf
+    apply Finset.le_sup (f := id)
+    exact Finset.mem_filter.2 ⟨Finset.mem_univ _, hxy, hxz⟩
+  inf_le_left x y := by
+    classical
+    unfold DayDoubling.inf
+    apply Finset.sup_le
+    intro z hz
+    exact (Finset.mem_filter.1 hz).2.1
+  inf_le_right x y := by
+    classical
+    unfold DayDoubling.inf
+    apply Finset.sup_le
+    intro z hz
+    exact (Finset.mem_filter.1 hz).2.2
+
+/-- The doubling of a finite bounded lattice at an interval, bundled without assuming
+distributivity. -/
+noncomputable def bundle (lower upper : α) [Fintype α] : FinBddLat :=
+  FinBddLat.of (DayDoubling (Set.Icc lower upper))
 
 end DayDoubling
 
