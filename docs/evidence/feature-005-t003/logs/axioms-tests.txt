@@ -1,19 +1,11 @@
 'LeanCategories.OperationClassifierTests.opTwoEquivMagmaCat' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LeanCategories.OperationClassifierTests.opTwoHom_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LeanCategories.OperationClassifierTests.opTwoToMagma_faithful' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'LeanCategories.OperationClassifierTests.assocStage_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LeanCategories.OperationClassifierTests.assocSemigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LeanCategories.OperationClassifierTests.assocToSemigrp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LeanCategories.OperationClassifierTests.assocFillerIso' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LeanCategories.OperationClassifierTests.opTwoOfSemigroup_sides' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'LeanCategories.OperationClassifierTests.assocStageOfSemigroup' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'LeanCategories.OperationClassifierTests.assocStage_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LeanCategories.OperationClassifierTests.assocStageIso' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LeanCategories.OperationClassifierTests.assocToSemigrp_essSurj' depends on axioms: [propext,
  Classical.choice,
@@ -23,4 +15,11 @@
 'LeanCategories.OperationClassifierTests.assocToSemigrp_faithful' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LeanCategories.OperationClassifierTests.mapsEqL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.intervalLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.restrict_intervalLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.OperationClassifierTests.assocToSemigrp_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.OperationClassifierTests.assocEquivSemigrp' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit=0

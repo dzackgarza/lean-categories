@@ -1,18 +1,18 @@
 test-file: LeanCategories.CategoryTheory.OneCat.OperadicMatching (LEAN_TEST_TIMEOUT=60s)
-run: 0de16fecc09c-20261204T012500.922684165Z
-revision: 0de16fecc09cab5fec67b0e22a20c41093961355
+run: 8bdc8f65c13e-20261204T015431.684901209Z
+revision: 8bdc8f65c13ed510b7373a8ac80b1f9fbf89c148
 toolchain: leanprover/lean4:v4.37.0-rc1
 host: ubuntu
 mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
 input: +LeanCategories.CategoryTheory.OneCat.OperadicMatching
-build-timing: durable log -> build-logs/0de16fecc09c-20261204T012500.922684165Z.log
-build-timing: timing log -> build-timings/0de16fecc09c-20261204T012500.922684165Z.log
+build-timing: durable log -> build-logs/8bdc8f65c13e-20261204T015431.684901209Z.log
+build-timing: timing log -> build-timings/8bdc8f65c13e-20261204T015431.684901209Z.log
 ⚠ [1803/1810] Replayed LeanCategories.Foundation.Mathlib
 warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
 
 import Mathlib.Basic.Countable.Defs
-✔ [1809/1810] Built LeanCategories.CategoryTheory.OneCat.OperadicMatching (686ms)
+✔ [1809/1810] Built LeanCategories.CategoryTheory.OneCat.OperadicMatching (677ms)
 Build completed successfully (1810 jobs).
-build-timing: 1 timed module jobs -> build-timings/0de16fecc09c-20261204T012500.922684165Z.tsv
+build-timing: 1 timed module jobs -> build-timings/8bdc8f65c13e-20261204T015431.684901209Z.tsv
 build-timing: exit status 0
 exit=0

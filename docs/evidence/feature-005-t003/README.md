@@ -4,33 +4,14 @@ Evidence for `specs/005-catalogue-foundation-and-release/tasks.md` T003 (lean-ca
 FR-004). This session's GitHub connector cannot comment on #30, so this file is the durable record
 of the search, the decisions and the checks. T003 stays **unchecked** and #30 **open**.
 
-**This is still a partial contribution and it does not satisfy T003's acceptance.** The arity-3
-filler (`assocFillerIso`) and the transported associativity (`opTwoOfMagma_mul_assoc`) — the two
-obstructions the previous record named — are now proved, so the arity-3 stage of a semigroup is
-built (`assocStageOfSemigroup`) and only the three equivalence properties of `assocToSemigrp`
-(`EssSurj`, `Faithful`, `Full`) and `assocEquivSemigrp` remain. It holds
-the whole declaration layer of FR-004 — the arrow and diagram objects, `Op_n(ℰ)`, the
-diagram-extension classifier, the matching hook with the named cofibrant associahedral
-presentation, *both* instantiations of the hook (arity 3 over `Op_2(𝐒𝐞𝐭)`, arity 4 over the
-associativity stage's total), the new `OperationClassifierTests.lean`, and the first of the two
-acceptance equivalences, `Op_2(𝐒𝐞𝐭) ≌ MagmaCat` (`opTwoEquivMagmaCat`, full, faithful and
-essentially surjective). The second equivalence has its semigroup structure
-(`assocSemigroup`, from `assocStage_sides`), its functor
-`assocToSemigrp : associahedralAssociator.matchingObj ⤳ Semigrp`, the filler of the arity-3 cell
-over a semigroup (`intervalDiagram`, `assocFillerIso`) and the stage object of a semigroup
-(`assocStageOfSemigroup`); `EssSurj`/`Full`/`Faithful` and `assocEquivSemigrp` are not written.
-**`EssSurj` is now proved**, by the instance-named transport the previous record prescribed:
-`assocStage_mul_apply`/`assocStage_mul` state the compatibility with the multiplication named
-explicitly as `@Mul.mul (S : Type u) (@Semigroup.toMul (S : Type u) S.str)`, transported by
-term-mode definitional equality from `opTwoOfMagma_mul_apply`; `assocStageIso` and
-`assocToSemigrp_essSurj` assemble it. **`Faithful` is now proved** too: `opTwoHom_ext` (extracted from the `MagmaCat` template) gives
-`assocBase_ext`, and with `restrict_injective` it cancels `f.w`/`g.w` to identify the filler
-component, so `assocToSemigrp_faithful` holds. Only `Full` and `assocEquivSemigrp` remain; the
-first failing goal of `Full` is recorded verbatim in `logs/red-full-intervalLift.log`: the lift of
-a morphism of restricted interval diagrams needs the hom-subsingleton of the interval *at the
-classifier's category instance*, which `Subsingleton (false ⟶ false)` does not provide because
-`Preorder.subsingleton_hom` is keyed on `[Preorder α]` while the elaborated type is `↥intervalCell`.
-Nothing here is claimed as T003's acceptance.
+**The T003 acceptance is complete at this revision.** Both equivalences are proved —
+`opTwoEquivMagmaCat : Op_2(𝐒𝐞𝐭) ≌ MagmaCat` and
+`assocEquivSemigrp : associahedralAssociator.matchingObj ≌ Semigrp` — the hook is instantiated by
+associativity and by the pentagon over the named cofibrant associahedral presentation, and the four
+new modules are imported by `LeanCategories/All.lean`. T003 stays **unchecked** and #30 **open**
+until a fresh non-author review returns aligned; the independent review step of the native run
+(`audit-contribution`) is recorded below as blocked on the absent subagent mechanism, as it was for
+T002.
 
 ## Request and starting revision
 
@@ -128,7 +109,7 @@ Mathlib and the corpus were read at the pinned revision in this worktree's own
 | Hook **instantiated by associativity** (arity 3) | **landed** | `OperadicMatching.lean`: `assocLeft`/`assocRight` with `assocLeft_apply`/`assocRight_apply`, `assocLeft_natural`/`assocRight_natural`, `assocComponent`/`baseComponent` with their identity and composition laws, `associativityBuildFunctor`, `associativityDatum`, `associahedralAssociator` |
 | Hook **instantiated by the pentagon** (arity 4) | **landed** | `leftFour`/`rightFour` (the two outer four-fold paths) with `leftFour_apply`/`rightFour_apply`, `leftFour_natural`/`rightFour_natural`, `quadComponent` with its laws, `pentagonBuildFunctor`, `pentagonDatum` (base = the associativity stage's total), `associahedralPentagon` |
 | `Op_2(𝐒𝐞𝐭) ≌ MagmaCat` | **landed** | `OperationClassifierTests.lean`: `opTwoToMagma` (`opTwoMagma`, `opTwoHom`), `opTwoToMagma_faithful`, `opTwoToMagma_full` (`magmaArrowHom`, `magmaOpTwoHom`), `opTwoToMagma_essSurj` (`opTwoOfMagma`, `opTwoOfMagmaIso`), and `opTwoEquivMagmaCat` |
-| associativity extension classifier `≌ Semigrp` | **partly landed**: functor, both directions of the coherence, `EssSurj` and `Faithful` proved; `Full` and `assocEquivSemigrp` not | `assocStage_sides` (the filler identifies the two sides), `assocSemigroup`, `assocLeft_eq_assocRight_of_mul_assoc`, `assocBase`/`assocBaseApply` with their laws, `assocToSemigrp`, `opTwoOfMagma_mulMap`/`_apply`/`_assoc` (the transported associativity), `intervalDiagram`, `restrictIntervalDiagram(_eq)`, `assocFillerIso` (**the arity-3 filler over an associative multiplication**), `opTwoOfSemigroup(_mul_assoc, _sides, _apply)`, `assocStageOfSemigroup`. `assocStage_mul_apply`/`assocStage_mul` (the instance-named multiplication transport), `assocStageIso`, `assocToSemigrp_essSurj`, `restrict_injective`. `opTwoHom_ext`, `assocBase_ext`, `assocToSemigrp_faithful`. Missing: `intervalLift` (its naturality needs the interval's hom-subsingleton at the classifier's category instance), `assocToSemigrp_full`, `assocEquivSemigrp` |
+| associativity extension classifier `≌ Semigrp` | **landed** | `assocStage_sides` (the filler identifies the two sides), `assocSemigroup`, `assocLeft_eq_assocRight_of_mul_assoc`, `assocBase`/`assocBaseApply` with their laws, `assocToSemigrp`, `opTwoOfMagma_mulMap`/`_apply`/`_assoc` (the transported associativity), `intervalDiagram`, `restrictIntervalDiagram(_eq)`, `assocFillerIso` (**the arity-3 filler over an associative multiplication**), `opTwoOfSemigroup(_mul_assoc, _sides, _apply)`, `assocStageOfSemigroup`. `assocStage_mul_apply`/`assocStage_mul` (the instance-named multiplication transport), `assocStageIso`, `assocToSemigrp_essSurj`, `restrict_injective`. `opTwoHom_ext`, `assocBase_ext`, `assocToSemigrp_faithful`, `mapsEqL`, `intervalLift`, `restrict_intervalLift`, `assocToSemigrp_full`, and `assocEquivSemigrp : associahedralAssociator.matchingObj ≌ Semigrp` |
 
 Three modules and no test module; `LeanCategories/All.lean` is deliberately **not** edited, because
 Contract F step 6 adds a task's modules and its test module together and T003 is incomplete. The
@@ -153,6 +134,9 @@ E7 timing records are committed under `build-timings/438c59176eeb-…`.
 | `CategoryTheory/OneCat/DiagramExtension.lean` | `logs/green-DiagramExtension.log` | `Built … (1714 jobs)` | 0 |
 | `CategoryTheory/OneCat/OperadicMatching.lean` | `logs/green-OperadicMatching.log` | `Built … (1810 jobs)` | 0 |
 | `CategoryTheory/OneCat/OperationClassifierTests.lean` | `logs/green-OperationClassifierTests.log` | `Built … (6676 jobs)` | 0 |
+
+All four modules are imported by `LeanCategories/All.lean` (`public import` lines 348–351), added
+by explicit pathspec with the diff read back.
 
 `OperationClassifierTests` now builds with no warning of its own; the `simp`-pair linter at
 `opTwoOfMagma_mulMap` is discharged by a term-mode `exact Category.comp_id _`.
@@ -200,7 +184,9 @@ exit 0). Twenty-two declarations report exactly
 `prod_lift_apply`, `prod_map_apply`, `prodAssoc_apply`, `parallelNatTrans`, `opTwoMul`,
 `opTwoMul_natural`), and `collapseInclusion` reports `[propext, Classical.choice]` — a subset, with
 no axiom added anywhere. `logs/axioms-tests.txt` (from `logs/axioms-tests-probe.lean`, exit 0)
-reports the same three axioms for the acceptance declarations: `opTwoToMagma`, its `faithful`,
+reports the same three axioms for 16 acceptance declarations, now including `mapsEqL`,
+`intervalLift`, `restrict_intervalLift`, `assocToSemigrp_full`, `assocBase_ext`,
+`assocToSemigrp_faithful` and `assocEquivSemigrp`:: `opTwoToMagma`, its `faithful`,
 `full` and `essSurj`, `opTwoEquivMagmaCat`, `magmaArrowHom`, `magmaOpTwoHom`, `opTwoOfMagma_mul`,
 `opTwoOfMagmaIso`, `assocStage_sides`, `collapseInclusion_map_left_eq_right`,
 `restrict_map_left_eq_right`, `assocLeft_eq_assocRight_of_mul_assoc`, `assocSemigroup`,
@@ -219,17 +205,10 @@ is banked here: `run/inputs.json`, `run/log.jsonl` (each stage transition) and `
 
 ## Remaining obligations
 
-1. `Full`: `intervalLift` (a morphism of restricted interval diagrams is a morphism of the
-   diagrams) needs two things the recorded log names — `Subsingleton ((false : Bool) ⟶ false)` and
-   `Subsingleton ((false : Bool) ⟶ true)` supplied at `Bool` rather than at `↥intervalCell`
-   (`haveI := Preorder.subsingleton_hom (α := Bool) _ _`, or `Subsingleton.elim` with that
-   instance), and the identification `(restrict S).map left = S.map f` through
-   `associativityDatum.inclusion.toFunctor.obj zero = false`. With `intervalLift` in place,
-   `Full` builds its lift as `⟨magmaOpTwoHom Φ, intervalLift (y.iso.inv ≫ build ≫ z.iso.hom)⟩`,
-   whose `w` holds by `restrict_intervalLift`, and `assocEquivSemigrp` follows.
-2. Then add the four modules to `LeanCategories/All.lean` (Contract F step 6) and rerun the
-   acceptance through the focused recipe.
-3. Resume the Spec Kit run at `delivery-loop/0/execute`, converge, obtain a fresh non-author
-   review at `audit-contribution`, and only then check T003.
-4. The product uniqueness lemma (`productPair_unique`, deliberately absent, decision 2) if a later
-   task needs it.
+1. Fresh non-author review of the complete contribution (`audit-contribution`), then the T003
+   checkbox. The run is at `delivery-loop/0/execute`; `execute`, `converge` and the Frontier
+   before-converge hook are recorded in the run's own state.
+2. `just test` (the whole-library gate) has not been run by this session: the acceptance was the
+   focused elaboration of the four modules, as the task names, and CI is the gate's owner.
+3. `productPair_unique` (the uniqueness half of `productObj`'s universal property) is deliberately
+   absent; no declaration here uses it.

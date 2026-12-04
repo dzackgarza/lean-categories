@@ -1,14 +1,14 @@
 test-file: LeanCategories.CategoryTheory.OneCat.OperationClassifier (LEAN_TEST_TIMEOUT=60s)
-run: 438c59176eeb-20261204T003126.764861489Z
-revision: 438c59176eebd8d02824070c5c77edeb2ceee1f5
+run: 8bdc8f65c13e-20261204T015430.008914452Z
+revision: 8bdc8f65c13ed510b7373a8ac80b1f9fbf89c148
 toolchain: leanprover/lean4:v4.37.0-rc1
 host: ubuntu
 mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
 input: +LeanCategories.CategoryTheory.OneCat.OperationClassifier
-build-timing: durable log -> build-logs/438c59176eeb-20261204T003126.764861489Z.log
-build-timing: timing log -> build-timings/438c59176eeb-20261204T003126.764861489Z.log
-✔ [1711/1712] Built LeanCategories.CategoryTheory.OneCat.OperationClassifier (371ms)
+build-timing: durable log -> build-logs/8bdc8f65c13e-20261204T015430.008914452Z.log
+build-timing: timing log -> build-timings/8bdc8f65c13e-20261204T015430.008914452Z.log
+✔ [1711/1712] Built LeanCategories.CategoryTheory.OneCat.OperationClassifier (378ms)
 Build completed successfully (1712 jobs).
-build-timing: 1 timed module jobs -> build-timings/438c59176eeb-20261204T003126.764861489Z.tsv
+build-timing: 1 timed module jobs -> build-timings/8bdc8f65c13e-20261204T015430.008914452Z.tsv
 build-timing: exit status 0
 exit=0

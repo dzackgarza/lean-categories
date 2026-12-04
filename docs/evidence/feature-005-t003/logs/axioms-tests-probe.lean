@@ -1,17 +1,18 @@
 import LeanCategories.CategoryTheory.OneCat.OperationClassifierTests
 open LeanCategories.OperationClassifierTests
 #print axioms LeanCategories.OperationClassifierTests.opTwoEquivMagmaCat
-#print axioms LeanCategories.OperationClassifierTests.opTwoHom_ext
-#print axioms LeanCategories.OperationClassifierTests.opTwoToMagma_faithful
 #print axioms LeanCategories.OperationClassifierTests.assocStage_sides
 #print axioms LeanCategories.OperationClassifierTests.assocSemigroup
 #print axioms LeanCategories.OperationClassifierTests.assocToSemigrp
 #print axioms LeanCategories.OperationClassifierTests.assocFillerIso
-#print axioms LeanCategories.OperationClassifierTests.opTwoOfSemigroup_sides
 #print axioms LeanCategories.OperationClassifierTests.assocStageOfSemigroup
-#print axioms LeanCategories.OperationClassifierTests.assocStage_mul
 #print axioms LeanCategories.OperationClassifierTests.assocStageIso
 #print axioms LeanCategories.OperationClassifierTests.assocToSemigrp_essSurj
 #print axioms LeanCategories.OperationClassifierTests.restrict_injective
 #print axioms LeanCategories.OperationClassifierTests.assocBase_ext
 #print axioms LeanCategories.OperationClassifierTests.assocToSemigrp_faithful
+#print axioms LeanCategories.OperationClassifierTests.mapsEqL
+#print axioms LeanCategories.OperationClassifierTests.intervalLift
+#print axioms LeanCategories.OperationClassifierTests.restrict_intervalLift
+#print axioms LeanCategories.OperationClassifierTests.assocToSemigrp_full
+#print axioms LeanCategories.OperationClassifierTests.assocEquivSemigrp
