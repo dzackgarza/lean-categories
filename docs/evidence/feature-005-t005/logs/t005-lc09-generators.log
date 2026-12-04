@@ -1,0 +1,60 @@
+files=4 matches=10 returned=4
+
+[1] leanprover-community__mathlib4	Mathlib/Algebra/Free.lean	Lean 4	?
+* `FreeMagmaAssocQuotientEquiv α`: isomorphism between `MagmaAssocQuotient (FreeMagma α)` and
+  `FreeSemigroup α`.
+* `FreeMagma.lift`: the universal property of the free magma, expressing its adjointness.
+-/
+the following universal property: if `M` is any magma, and `f : α → M` is any function,
+then this function is the composite of `FreeMagma.of` and a unique multiplicative homomorphism
+`FreeMagma.lift f : FreeMagma α →ₙ* M`.
+
+A typical element of `FreeMagma α` is a formal non-associative product of
+
+/-- Lifts a function `α → β` to a magma homomorphism `FreeMagma α → β` given a magma `β`. -/
+def FreeMagma.liftAux {α : Type u} {β : Type v} [Mul β] (f : α → β) : FreeMagma α → β
+  | FreeMagma.of x => f x
+  | x * y => liftAux f x * liftAux f y
+  | x + y => liftAux f x + liftAux f y
+
+attribute [to_additive existing] FreeMagma.liftAux
+
+namespace FreeMagma
+/-- The canonical multiplicative morphism from `FreeMagma α` to `FreeSemigroup α`. -/
+@[to_additive /-- The canonical additive morphism from `FreeAddMagma α` to `FreeAddSemigroup α`. -/]
+def toFreeSemigroup : FreeMagma α →ₙ* FreeSemigroup α := FreeMagma.lift FreeSemigroup.of
+
+@[to_additive (attr := simp)]
+
+[2] TauCetiProject__TauCeti	TauCeti/Geometry/ScatteringDiagram/WallSpace/LieWord.lean	Lean 4	?
+Words are Mathlib's `FreeMagma`; their evaluation uses `TauCeti.FreeLieAlgebra.word` and
+Mathlib's `FreeLieAlgebra.lift`, rather than a second evaluator. Total degrees use
+`FreeMagma.lift` into the multiplicative synonym of the degree monoid.
+
+## Main definitions and results
+/-- The total degree of a bracketed word whose leaf `s` has degree `d s`. -/
+def wallWordDegree (d : S → Γ) (w : FreeMagma S) : Γ :=
+  toAdd (FreeMagma.lift (ofAdd ∘ d) w)
+
+/-- A leaf has its prescribed degree. -/
+
+[3] hawkrobe__linglib	Linglib/Core/Algebra/FreeCommMagma.lean	Lean 4	?
+/-- The universal property of the free commutative magma: maps from `α` into a commutative magma
+correspond to magma homomorphisms out of `FreeCommMagma α`. -/
+def lift : (α → M) ≃ (FreeCommMagma α →ₙ* M) := FreeMagma.lift.trans Magma.CommQuotient.lift
+
+@[simp] theorem lift_of (f : α → M) (a : α) : lift f (of a) = f a := rfl
+
+@[simp] theorem lift_toFreeCommMagma (f : α → M) (x : FreeMagma α) :
+    lift f (FreeMagma.toFreeCommMagma x) = FreeMagma.lift f x := rfl
+
+@[simp] theorem lift_symm_apply (F : FreeCommMagma α →ₙ* M) : lift.symm F = F ∘ of := rfl
+
+[4] leanprover-community__mathlib4	Mathlib/Algebra/FreeNonUnitalNonAssocAlgebra.lean	Lean 4	?
+other direction. -/
+def lift : (X → A) ≃ (FreeNonUnitalNonAssocAlgebra R X →ₙₐ[R] A) :=
+  FreeMagma.lift.trans (MonoidAlgebra.liftMagma R)
+
+@[simp]
+files=0 matches=0 returned=0
+files=0 matches=0 returned=0

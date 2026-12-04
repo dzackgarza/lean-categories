@@ -1,0 +1,116 @@
+'CasCatalogue.sameClassifierAndHost' does not depend on any axioms
+'CasCatalogue.duplicateClassifierAndHostEntries' does not depend on any axioms
+'CasCatalogue.SemanticState.duplicateClassifierAndHost' does not depend on any axioms
+'CasCatalogue.SemanticState.hasClassifierAndHost' depends on axioms: [propext]
+'CasCatalogue.ClassifierIdentity.InfiniteSetCat' does not depend on any axioms
+'CasCatalogue.ClassifierIdentity.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.IsFinitelyGeneratedMagma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.FinitelyGeneratedMagmaCat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.finitelyGeneratedMagma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.domainOnCommutativeRings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.HasRelativeDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.relativeDimensionOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.relativeDimensionOneOverRing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentity.FinBddLat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.FinBddLat.Hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.FinBddLat.instCategory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.FiniteBoundedLattices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.FiniteBoundedDistributiveLattices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentity.IsLeftModular' does not depend on any axioms
+'CasCatalogue.ClassifierIdentity.IsExtremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.IsTrim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.IsJoinSemidistributive' does not depend on any axioms
+'CasCatalogue.ClassifierIdentity.IsMeetSemidistributive' does not depend on any axioms
+'CasCatalogue.ClassifierIdentity.IsSemidistributive' does not depend on any axioms
+'CasCatalogue.ClassifierIdentity.IsPseudocomplement' does not depend on any axioms
+'CasCatalogue.ClassifierIdentity.IsStone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.IsChainGraded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.stone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.semidistributive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.chainGraded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.DayDoubling' depends on axioms: [Quot.sound]
+'CasCatalogue.ClassifierIdentity.DayDoubling.sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.DayDoubling.inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.DayDoubling.instLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.DayDoubling.instFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.DayDoubling.instBoundedOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentity.DayDoubling.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.ConstructibleByIntervalDoubling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentity.congruenceUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.bracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.bracket_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.Hom' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.instCategory' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.toModuleCat' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.ClassifierIdentity.LambdaBracketAlgebras' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.Generated' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.IsFinitelyGenerated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentity.FinitelyGeneratedLambdaBracketAlgebraCat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentity.finitelyGeneratedLambdaBracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.lambdaBracketFamilyTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.lambdaBracketFamilyRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.lambdaBracketHostRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.domainFixtureRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.infiniteFixtureRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.finitelyGeneratedMagmaFixtureRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.relativeDimensionOneFixtureRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.finitelyGeneratedLambdaBracketFixtureRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.finiteLatticeHostRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.finiteDistributiveLatticeHostRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.trimFixtureRealization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.stoneFixtureRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.extremalFixtureRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.semidistributiveFixtureRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.congruenceUniformFixtureRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.ClassifierIdentityTests.chainGradedFixtureRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

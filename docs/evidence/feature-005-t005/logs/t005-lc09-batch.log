@@ -1,0 +1,12 @@
+left-modular	status=200	cache=MISS	files=766	matches=35863	error=
+stone	status=200	cache=MISS	files=8	matches=670	error=
+extremal	status=200	cache=MISS	files=0	matches=0	error=
+semidistributive	status=200	cache=MISS	files=0	matches=0	error=
+congruence-uniform	status=500	cache=-	files=0	matches=0	error=context deadline exceeded
+chain-graded	status=500	cache=-	files=0	matches=0	error=context deadline exceeded
+magma-fg	status=500	cache=-	files=0	matches=0	error=context deadline exceeded
+lambda-bracket	status=500	cache=-	files=0	matches=0	error=context deadline exceeded
+infinite	status=200	cache=MISS	files=0	matches=0	error=
+relative-dimension	status=200	cache=MISS	files=4	matches=347	error=
+finite-pseudocomplement	status=200	cache=MISS	files=1	matches=8	error=
+finite-bdd-lat	status=200	cache=MISS	files=0	matches=0	error=

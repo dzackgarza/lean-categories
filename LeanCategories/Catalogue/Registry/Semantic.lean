@@ -16,7 +16,18 @@ public import LeanCategories.CategoryTheory.OneCat.Classifier
 public import LeanCategories.Catalogue.Realization
 public import LeanCategories.Catalogue.FamilyFibration
 public import LeanCategories.ForMathlib.Cofibered
+public import LeanCategories.Algebra.Concrete.Rings
 public import Lean
+public import Mathlib.Algebra.Free
+public import Mathlib.AlgebraicGeometry.Fiber
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Order.Category.FinBddDistLat
+public import Mathlib.Order.Irreducible
+public import Mathlib.Order.KrullDimension
+public import Mathlib.Order.Preorder.Chain
+public import Mathlib.Order.Prod.Lex.Basic
+public import Mathlib.Topology.KrullDimension
 public meta import LeanCategories.Catalogue.Syntax
 
 @[expose] public section
@@ -274,6 +285,31 @@ example : duplicateCategoryExpressionProbeState.category? (.atom ⟨"probe.expre
 /-- Whether an expression denotes the stable category ID of an opaque port endpoint. -/
 def denotesCategory (expression : CategoryExpr) (endpoint : CategoryExpr) : Bool :=
   expression.syntacticEq endpoint
+
+/-- Structural classifier/host identity, independently of the surface spelling of a registry ID.
+
+Two rows share one semantic identity if they name the same actual classifier declaration over the
+same host expression. The classifier ID is not used here: superseded spellings never create a
+second classifier row. -/
+def sameClassifierAndHost (left right : ClassifierEntry) : Bool :=
+  left.declaration == right.declaration && sameEndpoint left.host right.host
+
+/-- The first classifier/host collision in a sequence, naming the second spelling. -/
+def duplicateClassifierAndHostEntries : List ClassifierEntry → Option String
+  | [] => none
+  | row :: rows =>
+      match rows.find? (sameClassifierAndHost row) with
+      | some duplicate => some duplicate.id.raw
+      | none => duplicateClassifierAndHostEntries rows
+
+/-- A second classifier spelling over one host, for registered rows. -/
+def SemanticState.duplicateClassifierAndHost (state : SemanticState) : Option String :=
+  duplicateClassifierAndHostEntries state.classifiers.toList
+
+/-- Whether a row conflicts with the semantic classifier/host identity of an existing row. -/
+def SemanticState.hasClassifierAndHost (state : SemanticState)
+    (entry : ClassifierEntry) : Bool :=
+  state.classifiers.any (sameClassifierAndHost entry)
 
 def refinementDepth : CategoryExpr → Nat
   | .refine parent _ => refinementDepth parent + 1
@@ -604,6 +640,8 @@ def validatePersistedSemanticState (state : SemanticState) : Except String Unit 
     throw "duplicate normalized-category registry expression"
   if let some id := duplicateOpaquePortId state.opaquePortIds then
     throw s!"duplicate opaque port ID {id.raw}"
+  if let some id := state.duplicateClassifierAndHost then
+    throw s!"duplicate normalized registry classifier/host identity {id}"
   for category in state.categories do
     let isSelf := match category.expression with
       | .atom id | .opaque id => id == category.id
@@ -1569,7 +1607,7 @@ def ensureClassifierRealization (realization : Name) : MetaM Unit := do
 /-- Require a declaration to return a classifier after its parameters are supplied. -/
 def ensureClassifierDeclaration (declaration : Name) : MetaM Unit := do
   let result ← declarationResultType declaration
-  unless result.isAppOfArity ``LeanCategories.Classifier 1 do
+  unless result.isAppOfArity ``LeanCategories.Classifier 3 do
     throwError "registry declaration {declaration} must return Classifier _, but returns {result}"
 
 def validateClassifierDeclarationRealization (_state : SemanticState) (entry : ClassifierEntry) :
@@ -3239,7 +3277,9 @@ private def persistSemanticEntry (entry : SemanticEntry) : MetaM Unit := do
           !e.source.referencesValid state || !e.target.referencesValid state ||
           !e.expression.referencesValid state then
         throwError "functor entry {e.id.raw} has an unresolved or unregistered endpoint"
-  | .classifier e =>
+  | .classifier e => do
+      if state.hasClassifierAndHost e then
+        throwError "duplicate normalized registry classifier/host identity: {e.id.raw}"
       unless e.host.isRegistered state && e.host.referencesValid state do
         throwError "classifier entry {e.id.raw} has an unresolved or unregistered host"
   | .opaque e =>
@@ -3304,5 +3344,494 @@ elab_rules : command
           addSemanticEntryChecked $entry)
       elabCommand command
 
+
+/-!
+## Classifier identities and operation-defined collision owners (feature 005 T005)
+
+The declarations below supply the missing mathematical owners used by the #30 collision
+regressions. They are definitions, not extra registry taxonomy: each total category is a full
+subcategory of its actual host unless noted otherwise. Sources are recorded with each operation.
+-/
+
+namespace ClassifierIdentity
+
+open CategoryTheory AlgebraicGeometry
+
+universe u v
+
+/-- Infinite types, as a full subcategory of `Type u`. -/
+abbrev InfiniteSetCat : Type (u + 1) :=
+  ObjectProperty.FullSubcategory (C := Type u) (fun X : Type u => Infinite X)
+
+/-- The infinite-set classifier on sets. -/
+noncomputable def infinite : Classifier LeanCategories.Foundation.Mathlib.Sets where
+  total := Cat.of InfiniteSetCat.{u}
+  forget := (ObjectProperty.ι (C := Type u) (fun X : Type u => Infinite X)).toCatHom
+
+/-- Whether a magma has a finite set whose elements generate it under its own multiplication.
+This is the operation in Sage `Magmas.SubcategoryMethods.FinitelyGeneratedAsMagma`, expressed by
+surjectivity from Mathlib's free magma instead of by a finite-object hypothesis. Morphisms are not
+required to preserve a selected generating family. -/
+def IsFinitelyGeneratedMagma (M : MagmaCat.{u}) : Prop :=
+  ∃ generators : Finset M, Function.Surjective
+    (FreeMagma.lift (fun x : generators => (x : M)) : FreeMagma generators →ₙ* M)
+
+/-- Finitely generated magmas as a full subcategory of `MagmaCat`. -/
+abbrev FinitelyGeneratedMagmaCat : Type (u + 1) :=
+  ObjectProperty.FullSubcategory (C := MagmaCat.{u}) IsFinitelyGeneratedMagma
+
+/-- The finite-generation classifier on magmas. -/
+noncomputable def finitelyGeneratedMagma : Classifier LeanCategories.Algebra.Magmas where
+  total := Cat.of FinitelyGeneratedMagmaCat.{u}
+  forget := (ObjectProperty.ι (C := MagmaCat.{u}) IsFinitelyGeneratedMagma).toCatHom
+
+/-- The domain classifier on its lowest current host, commutative rings. -/
+noncomputable def domainOnCommutativeRings :
+    Classifier LeanCategories.Algebra.CommutativeRings where
+  total := Cat.of LeanCategories.Algebra.DomainCat.{u}
+  forget := (ObjectProperty.ι (C := CommRingCat.{u}) (fun R => IsDomain R)).toCatHom
+
+/-- A scheme morphism of relative dimension `n` in the sense of Stacks 29.30.1 (tag 02NJ):
+it is locally of finite type and every nonempty scheme-theoretic fibre is equidimensional of
+dimension `n`. The formula is the `IsPureDimensional` operation found by the LC-09
+`topologicalKrullDim` search in TauCeti `Topology/PureDimension.lean`, transported to the fibres.
+Empty fibres are allowed. Smoothness is neither added nor replaced by
+`SmoothOfRelativeDimension`. -/
+def HasRelativeDimension (n : ℕ) {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
+  LocallyOfFiniteType f ∧
+    ∀ y : Y, Nonempty (f.fiber y) →
+      ∀ Z ∈ irreducibleComponents (f.fiber y), topologicalKrullDim Z = n
+
+/-- The relative-dimension-one classifier on `Schemes/S`. -/
+noncomputable def relativeDimensionOne (S : Scheme.{u}) : Classifier (Cat.of (Over S)) where
+  total := Cat.of (ObjectProperty.FullSubcategory
+    (C := Over S) (fun X => HasRelativeDimension 1 X.hom))
+  forget := (ObjectProperty.ι (C := Over S) (fun X => HasRelativeDimension 1 X.hom)).toCatHom
+
+/-- The relative-dimension-one classifier on the schemes-over-a-ring host expression. -/
+noncomputable def relativeDimensionOneOverRing (S : CommRingCat.{u}) :
+    Classifier (Cat.of (Over (Spec S))) :=
+  relativeDimensionOne (Spec S)
+
+/-- The category of finite bounded lattices and bounded-lattice homomorphisms. Mathlib supplies
+`BddLat` and the distributive finite variant separately; this is their non-distributive composition,
+needed because trim and extremal lattices need not be distributive. -/
+structure FinBddLat extends BddLat where
+  [isFintype : Fintype carrier]
+
+namespace FinBddLat
+
+instance : CoeSort FinBddLat Type* := ⟨fun X => X.carrier⟩
+
+instance (X : FinBddLat) : Lattice X := X.str
+instance (X : FinBddLat) : BoundedOrder X := X.isBoundedOrder
+
+attribute [instance] FinBddLat.isFintype
+
+/-- Bundle a finite bounded lattice without imposing distributivity. -/
+abbrev of (α : Type*) [Lattice α] [BoundedOrder α] [Fintype α] : FinBddLat where
+  carrier := α
+
+/-- The type of bounded-lattice homomorphisms of finite bounded lattices. -/
+@[ext]
+structure Hom (X Y : FinBddLat.{u}) where
+  _mkInternal ::
+  hom' : BoundedLatticeHom X Y
+
+instance : Category FinBddLat.{u} where
+  Hom X Y := Hom X Y
+  id X := ⟨BoundedLatticeHom.id X⟩
+  comp f g := ⟨g.hom'.comp f.hom'⟩
+
+instance : ConcreteCategory FinBddLat (BoundedLatticeHom · ·) where
+  hom := Hom.hom'
+  ofHom := Hom._mkInternal
+
+/-- Expose a morphism as its underlying bounded-lattice homomorphism. -/
+abbrev Hom.hom {X Y : FinBddLat.{u}} (f : X ⟶ Y) :=
+  ConcreteCategory.hom (C := FinBddLat) f
+
+end FinBddLat
+
+/-- The generating host of the non-distributive finite-lattice classifiers. -/
+noncomputable def FiniteBoundedLattices : ObjCat.{u + 1, u} := Cat.of FinBddLat.{u}
+
+/-- The generating host of the Stone classifier. -/
+noncomputable def FiniteBoundedDistributiveLattices : ObjCat.{u + 1, u} :=
+  Cat.of FinBddDistLat.{u}
+
+/-- Left modularity of one lattice element (Sage `is_left_modular_element`). -/
+def IsLeftModular {α : Type u} [Lattice α] (x : α) : Prop :=
+  ∀ ⦃y z : α⦄, y ≤ z → (y ⊔ x) ⊓ z = y ⊔ (x ⊓ z)
+
+/-- An extremal finite lattice: a longest strict chain has `n` cover relations, and there are `n`
+join-irreducibles and `n` meet-irreducibles. `Order.krullDim` counts exactly those relations;
+Mathlib's `SupIrred` and `InfIrred` exclude the bottom and top respectively, as Sage does. -/
+def IsExtremal (α : Type u) [Lattice α] [BoundedOrder α] [Fintype α] : Prop :=
+  ∃ n : ℕ, Order.krullDim α = n ∧
+    Nat.card {x : α // SupIrred x} = n ∧ Nat.card {x : α // InfIrred x} = n
+
+/-- Trim means extremal and left modular. -/
+def IsTrim (α : Type u) [Lattice α] [BoundedOrder α] [Fintype α] : Prop :=
+  IsExtremal α ∧ ∀ x : α, IsLeftModular x
+
+/-- Join semidistributivity, using the lattice operations directly. -/
+def IsJoinSemidistributive (α : Type u) [Lattice α] : Prop :=
+  ∀ e x y : α, e ⊔ x = e ⊔ y → e ⊔ x = e ⊔ (x ⊓ y)
+
+/-- Meet semidistributivity, the dual operation identity. -/
+def IsMeetSemidistributive (α : Type u) [Lattice α] : Prop :=
+  ∀ e x y : α, e ⊓ x = e ⊓ y → e ⊓ x = e ⊓ (x ⊔ y)
+
+/-- Semidistributivity is the conjunction of its join and meet forms. -/
+def IsSemidistributive (α : Type u) [Lattice α] : Prop :=
+  IsJoinSemidistributive α ∧ IsMeetSemidistributive α
+
+/-- `aStar` is the meet-pseudocomplement: the greatest element whose meet with `a` is bottom. -/
+def IsPseudocomplement {α : Type u} [Lattice α] [OrderBot α] (aStar : α → α) : Prop :=
+  ∀ a b : α, b ≤ aStar a ↔ a ⊓ b = ⊥
+
+/-- A finite Stone lattice is a pseudocomplemented distributive lattice satisfying
+`a* ⊔ a** = ⊤`. The pseudocomplement is data in the defining proposition, not Boolean negation or a
+new parallel class of lattices. -/
+def IsStone (α : Type u) [DistribLattice α] [BoundedOrder α] [Fintype α] : Prop :=
+  ∃ aStar : α → α, IsPseudocomplement aStar ∧
+    ∀ a : α, aStar a ⊔ aStar (aStar a) = ⊤
+
+/-- Every maximal chain has the same number of elements, equivalently the same length. `Flag` is
+Mathlib's maximal-chain type, not an arbitrary finite chain. -/
+def IsChainGraded (α : Type u) [PartialOrder α] [Fintype α] : Prop :=
+  ∀ left right : Flag α, Nat.card left = Nat.card right
+
+/-- The trim classifier on finite bounded lattices. -/
+noncomputable def trim : Classifier FiniteBoundedLattices where
+  total := Cat.of (ObjectProperty.FullSubcategory (C := FinBddLat.{u}) (fun L => IsTrim L))
+  forget := (ObjectProperty.ι (C := FinBddLat.{u}) (fun L => IsTrim L)).toCatHom
+
+/-- The Stone classifier on finite bounded distributive lattices. -/
+noncomputable def stone : Classifier FiniteBoundedDistributiveLattices where
+  total := Cat.of (ObjectProperty.FullSubcategory (C := FinBddDistLat.{u}) (fun L => IsStone L))
+  forget := (ObjectProperty.ι (C := FinBddDistLat.{u}) (fun L => IsStone L)).toCatHom
+
+/-- The extremal classifier on finite bounded lattices. -/
+noncomputable def extremal : Classifier FiniteBoundedLattices where
+  total := Cat.of (ObjectProperty.FullSubcategory (C := FinBddLat.{u}) (fun L => IsExtremal L))
+  forget := (ObjectProperty.ι (C := FinBddLat.{u}) (fun L => IsExtremal L)).toCatHom
+
+/-- The semidistributive classifier on finite bounded lattices. -/
+noncomputable def semidistributive : Classifier FiniteBoundedLattices where
+  total := Cat.of (ObjectProperty.FullSubcategory
+    (C := FinBddLat.{u}) (fun L => IsSemidistributive L))
+  forget := (ObjectProperty.ι (C := FinBddLat.{u}) (fun L => IsSemidistributive L)).toCatHom
+
+/-- The chain-graded classifier on finite bounded lattices. -/
+noncomputable def chainGraded : Classifier FiniteBoundedLattices where
+  total := Cat.of (ObjectProperty.FullSubcategory (C := FinBddLat.{u}) (fun L => IsChainGraded L))
+  forget := (ObjectProperty.ι (C := FinBddLat.{u}) (fun L => IsChainGraded L)).toCatHom
+
+/-- The carrier of Day's doubling of a subset `S`: one ordinary copy of the whole lattice and a
+second branch restricted to `S`. The order is the lexicographic order on `α × Bool`. -/
+abbrev DayDoubling {α : Type u} [PartialOrder α] (S : Set α) : Type u :=
+  {x : Lex (α × Bool) // (ofLex x).2 = true → (ofLex x).1 ∈ S}
+
+namespace DayDoubling
+
+variable {α : Type u} [Lattice α] [BoundedOrder α]
+
+/-- Join for the lexicographic order: comparable inputs keep their larger endpoint, inputs at the
+same underlying point take the later branch, and incomparable inputs use the ordinary copy of the
+join. -/
+noncomputable def sup (x y : DayDoubling (α := α) S) : DayDoubling (α := α) S := by
+  by_cases hxy : (ofLex x.val).1 < (ofLex y.val).1
+  · exact y
+  by_cases hyx : (ofLex y.val).1 < (ofLex x.val).1
+  · exact x
+  by_cases heq : (ofLex x.val).1 = (ofLex y.val).1
+  · refine ⟨toLex ((ofLex x.val).1, max (ofLex x.val).2 (ofLex y.val).2), ?_⟩
+    intro h
+    cases hx : (ofLex x.val).2 <;> cases hy : (ofLex y.val).2
+    · simp [hx, hy] at h
+    · simpa [heq] using y.property hy
+    · simpa using x.property hx
+    · simpa using x.property hx
+  · refine ⟨toLex ((ofLex x.val).1 ⊔ (ofLex y.val).1, false), ?_⟩
+    simp
+
+/-- Meet for the restricted lexicographic order. In the incomparable case the earlier branch is
+used by default; the later branch is selected precisely when the meet lies in `S`. This case split
+is necessary for the universal property in the restricted carrier. -/
+noncomputable def inf (S : Set α) (x y : DayDoubling S) : DayDoubling S := by
+  by_cases hxy : (ofLex x.val).1 < (ofLex y.val).1
+  · exact x
+  by_cases hyx : (ofLex y.val).1 < (ofLex x.val).1
+  · exact y
+  by_cases heq : (ofLex x.val).1 = (ofLex y.val).1
+  · refine ⟨toLex ((ofLex x.val).1, min (ofLex x.val).2 (ofLex y.val).2), ?_⟩
+    intro h
+    cases hx : (ofLex x.val).2 <;> cases hy : (ofLex y.val).2 <;>
+      simp [hx, hy, x.property] at h ⊢
+  · by_cases hm : (ofLex x.val).1 ⊓ (ofLex y.val).1 ∈ S
+    · exact ⟨toLex ((ofLex x.val).1 ⊓ (ofLex y.val).1, true), by simpa using hm⟩
+    · exact ⟨toLex ((ofLex x.val).1 ⊓ (ofLex y.val).1, false), by simp⟩
+
+noncomputable instance (S : Set α) : Lattice (DayDoubling S) where
+  sup := DayDoubling.sup
+  inf := DayDoubling.inf S
+  le_sup_left x y := by
+    unfold DayDoubling.sup
+    split_ifs with hxy hyx heq
+    · exact Prod.Lex.left _ _ hxy
+    · exact le_rfl
+    · exact Prod.Lex.right _ (le_max_left (ofLex x.val).2 (ofLex y.val).2)
+    · apply Prod.Lex.left _ _
+      apply lt_of_le_of_ne le_sup_left
+      intro hs
+      have hy : (ofLex y.val).1 ≤ (ofLex x.val).1 := hs.symm ▸ le_sup_right
+      exact hyx (lt_of_le_of_ne hy (Ne.symm heq))
+  le_sup_right x y := by
+    unfold DayDoubling.sup
+    split_ifs with hxy hyx heq
+    · exact le_rfl
+    · exact Prod.Lex.left _ _ hyx
+    · apply Prod.Lex.le_iff'.2
+      exact ⟨heq.ge, fun _ => le_max_right (ofLex x.val).2 (ofLex y.val).2⟩
+    · apply Prod.Lex.left _ _
+      apply lt_of_le_of_ne le_sup_right
+      intro hs
+      have hx : (ofLex x.val).1 ≤ (ofLex y.val).1 := hs.symm ▸ le_sup_left
+      exact hxy (lt_of_le_of_ne hx heq)
+  sup_le x y z hx hz := by
+    unfold DayDoubling.sup
+    split_ifs with hxy hyx heq
+    · exact hz
+    · exact hx
+    · apply Prod.Lex.le_iff'.2
+      refine ⟨(Prod.Lex.le_iff'.1 hx).1, fun hs => ?_⟩
+      exact max_le ((Prod.Lex.le_iff'.1 hx).2 hs)
+        ((Prod.Lex.le_iff'.1 hz).2 (heq ▸ hs))
+    · apply Prod.Lex.le_iff'.2
+      exact ⟨sup_le (Prod.Lex.le_iff'.1 hx).1 (Prod.Lex.le_iff'.1 hz).1,
+        fun _ => by simp⟩
+  le_inf x y z hx hz := by
+    unfold DayDoubling.inf
+    split_ifs with hxy hyx heq hm
+    · exact hx
+    · exact hz
+    · apply Prod.Lex.le_iff'.2
+      refine ⟨(Prod.Lex.le_iff'.1 hx).1, fun hs => ?_⟩
+      exact le_min ((Prod.Lex.le_iff'.1 hx).2 hs)
+        ((Prod.Lex.le_iff'.1 hz).2 (heq ▸ hs))
+    all_goals
+      apply Prod.Lex.le_iff'.2
+      refine ⟨le_inf (Prod.Lex.le_iff'.1 hx).1 (Prod.Lex.le_iff'.1 hz).1, fun hs => ?_⟩
+    · simp
+    · change (ofLex x.val).1 = (ofLex y.val).1 ⊓ (ofLex z.val).1 at hs
+      cases hxTag : (ofLex x.val).2 with
+      | false => simp
+      | true =>
+        exfalso
+        apply hm
+        rw [← hs]
+        exact x.property hxTag
+  inf_le_left x y := by
+    unfold DayDoubling.inf
+    split_ifs with hxy hyx heq hm
+    · exact le_rfl
+    · exact Prod.Lex.left _ _ hyx
+    · exact Prod.Lex.right _ (min_le_left (ofLex x.val).2 (ofLex y.val).2)
+    all_goals
+      apply Prod.Lex.left _ _
+      apply lt_of_le_of_ne inf_le_left
+      intro hs
+      have hx : (ofLex x.val).1 ≤ (ofLex y.val).1 := hs.symm ▸ inf_le_right
+      exact hxy (lt_of_le_of_ne hx heq)
+  inf_le_right x y := by
+    unfold DayDoubling.inf
+    split_ifs with hxy hyx heq hm
+    · exact Prod.Lex.left _ _ hxy
+    · exact le_rfl
+    · apply Prod.Lex.le_iff'.2
+      exact ⟨heq.le, fun _ => min_le_right _ _⟩
+    all_goals
+      apply Prod.Lex.left _ _
+      apply lt_of_le_of_ne inf_le_right
+      intro hs
+      have hy : (ofLex y.val).1 ≤ (ofLex x.val).1 := hs.symm ▸ inf_le_left
+      exact hyx (lt_of_le_of_ne hy (Ne.symm heq))
+
+/-- The restricted carrier is finite whenever the original lattice is finite. -/
+noncomputable instance (S : Set α) [Fintype α] : Fintype (DayDoubling S) := by
+  classical infer_instance
+
+/-- Bounds for the doubling construction. The bottom is always its original copy. The top is the
+second copy exactly when the top lattice element belongs to the subset being doubled. -/
+noncomputable instance (S : Set α) : BoundedOrder (DayDoubling S) where
+  bot := ⟨toLex (⊥, false), by simp⟩
+  bot_le x := by
+    apply Prod.Lex.le_iff'.2
+    exact ⟨bot_le, fun _ => by simp⟩
+  top := by
+    by_cases h : (⊤ : α) ∈ S
+    · exact ⟨toLex (⊤, true), by simpa using h⟩
+    · exact ⟨toLex (⊤, false), by simp⟩
+  le_top x := by
+    split_ifs with h
+    · apply Prod.Lex.le_iff'.2
+      exact ⟨le_top, fun _ => by simp⟩
+    · apply Prod.Lex.le_iff'.2
+      refine ⟨le_top, fun hs => ?_⟩
+      change (ofLex x.val).1 = ⊤ at hs
+      cases hx : (ofLex x.val).2 with
+      | false => simp
+      | true =>
+        exfalso
+        apply h
+        rw [← hs]
+        exact x.property hx
+
+/-- The doubling of a finite bounded lattice, bundled without assuming distributivity. -/
+noncomputable def bundle (S : Set α) [Fintype α] : FinBddLat :=
+  FinBddLat.of (DayDoubling S)
+
+end DayDoubling
+
+/-- Finite lattices obtainable from a singleton by interval doubling, closed under lattice order
+isomorphism. This is the exact generative meaning of congruence uniformity; it is not a synonym for
+semidistributivity or for constructibility by arbitrary convex subsets. -/
+inductive ConstructibleByIntervalDoubling :
+    ∀ (α : Type u) [Lattice α] [BoundedOrder α] [Fintype α], Prop
+  | singleton {α : Type u} [Lattice α] [BoundedOrder α] [Fintype α] [Subsingleton α] :
+      ConstructibleByIntervalDoubling α
+  | interval_double {α : Type u} [Lattice α] [BoundedOrder α] [Fintype α] (lower upper : α) :
+      ConstructibleByIntervalDoubling α →
+      ConstructibleByIntervalDoubling (DayDoubling (Set.Icc lower upper))
+  | order_iso {α β : Type u} [Lattice α] [Lattice β] [BoundedOrder α] [BoundedOrder β]
+      [Fintype α] [Fintype β] (iso : α ≃o β) :
+      ConstructibleByIntervalDoubling α → ConstructibleByIntervalDoubling β
+
+/-- The congruence-uniform classifier on finite bounded lattices. -/
+noncomputable def congruenceUniform : Classifier FiniteBoundedLattices where
+  total := Cat.of (ObjectProperty.FullSubcategory
+    (C := FinBddLat.{u}) (fun L => ConstructibleByIntervalDoubling L))
+  forget := (ObjectProperty.ι
+    (C := FinBddLat.{u}) (fun L => ConstructibleByIntervalDoubling L)).toCatHom
+
+/-- A λ-bracket algebra over a commutative ring: an `R`-module with a translation and a finitely
+supported family of bilinear `n`-products. The four coefficient equations are exactly
+`[Ta_λ b] = -λ[a_λ b]` and `[a_λ Tb] = (T + λ)[a_λ b]`. No skew-symmetry or Jacobi condition is
+included: those belong to the stronger Lie-conformal-algebra refinement. -/
+structure LambdaBracketAlgebra (R : CommRingCat.{u}) where
+  carrier : Type v
+  [addCommGroup : AddCommGroup carrier]
+  [module : Module R carrier]
+  translation : carrier →ₗ[R] carrier
+  nproduct : ℕ → carrier →ₗ[R] carrier →ₗ[R] carrier
+  finiteSupport : ∀ a b, {n | nproduct n a b ≠ 0}.Finite
+  sesqui_left_zero : ∀ a b, nproduct 0 (translation a) b = 0
+  sesqui_left_succ : ∀ n a b, nproduct (n + 1) (translation a) b = -nproduct n a b
+  sesqui_right_zero : ∀ a b, nproduct 0 a (translation b) = translation (nproduct 0 a b)
+  sesqui_right_succ : ∀ n a b,
+    nproduct (n + 1) a (translation b) = translation (nproduct (n + 1) a b) + nproduct n a b
+
+attribute [instance] LambdaBracketAlgebra.addCommGroup LambdaBracketAlgebra.module
+
+namespace LambdaBracketAlgebra
+
+variable {R : CommRingCat.{u}}
+
+/-- The finitely supported λ-bracket associated with the `n`-products. -/
+noncomputable def bracket (A : LambdaBracketAlgebra R) (a b : A.carrier) : ℕ →₀ A.carrier :=
+  Finsupp.ofSupportFinite (fun n => A.nproduct n a b) (A.finiteSupport a b)
+
+@[simp]
+theorem bracket_apply (A : LambdaBracketAlgebra R) (a b : A.carrier) (n : ℕ) :
+    A.bracket a b n = A.nproduct n a b := by
+  rfl
+
+/-- Morphisms are linear maps preserving translation and every `n`-product. -/
+@[ext]
+structure Hom (A B : LambdaBracketAlgebra R) extends A.carrier →ₗ[R] B.carrier where
+  map_translation : ∀ a, toLinearMap (A.translation a) = B.translation (toLinearMap a)
+  map_nproduct : ∀ n a b,
+    toLinearMap (A.nproduct n a b) = B.nproduct n (toLinearMap a) (toLinearMap b)
+
+/-- The host category of λ-bracket algebras over `R`. -/
+instance : Category (LambdaBracketAlgebra R) where
+  Hom := Hom
+  id A :=
+    { toLinearMap := .id
+      map_translation := by intro a; rfl
+      map_nproduct := by intro n a b; rfl }
+  comp f g :=
+    { toLinearMap := g.toLinearMap.comp f.toLinearMap
+      map_translation := by
+        intro a
+        change g.toLinearMap (f.toLinearMap _) = _
+        rw [f.map_translation, g.map_translation]
+        simp only [LinearMap.comp_apply]
+      map_nproduct := by
+        rename_i X Y Z
+        intro n a b
+        change g.toLinearMap (f.toLinearMap (X.nproduct n a b)) =
+          Z.nproduct n (g.toLinearMap (f.toLinearMap a)) (g.toLinearMap (f.toLinearMap b))
+        rw [f.map_nproduct, g.map_nproduct] }
+  id_comp := by intros; apply Hom.ext; ext; rfl
+  comp_id := by intros; apply Hom.ext; ext; rfl
+  assoc := by
+    intro W X Y Z f g h
+    apply Hom.ext
+    funext x
+    rfl
+
+/-- The underlying-module functor, retaining the actual object and morphism operations. -/
+def toModuleCat : LambdaBracketAlgebra R ⥤ ModuleCat.{v} R where
+  obj A := ModuleCat.of R A.carrier
+  map f := ModuleCat.ofHom f.toLinearMap
+
+end LambdaBracketAlgebra
+
+/-- The generating host of λ-bracket algebras over `R`. -/
+noncomputable def LambdaBracketAlgebras (R : CommRingCat.{u}) : ObjCat.{max u (v + 1), v} :=
+  Cat.of (LambdaBracketAlgebra.{u, v} R)
+
+namespace LambdaBracketAlgebra
+
+variable (A : LambdaBracketAlgebra R)
+
+/-- The carrier generated by a set under all λ-bracket-algebra operations. -/
+inductive Generated (generators : Set A.carrier) : A.carrier → Prop
+  | generator {x : A.carrier} : x ∈ generators → Generated generators x
+  | zero : Generated generators 0
+  | add {x y : A.carrier} : Generated generators x → Generated generators y →
+      Generated generators (x + y)
+  | neg {x : A.carrier} : Generated generators x → Generated generators (-x)
+  | smul (r : R) {x : A.carrier} : Generated generators x → Generated generators (r • x)
+  | translation {x : A.carrier} : Generated generators x →
+      Generated generators (A.translation x)
+  | nproduct (n : ℕ) {x y : A.carrier} : Generated generators x → Generated generators y →
+      Generated generators (A.nproduct n x y)
+
+/-- Finite generation by all operations, not merely finite presentation records and not the
+stronger Lie-conformal category's `R[T]`-module-only specialization. -/
+def IsFinitelyGenerated : Prop :=
+  ∃ generators : Finset A.carrier,
+    ∀ x : A.carrier, Generated A (generators : Set A.carrier) x
+
+end LambdaBracketAlgebra
+
+/-- Finitely generated λ-bracket algebras as a full subcategory of their generating host. -/
+abbrev FinitelyGeneratedLambdaBracketAlgebraCat (R : CommRingCat.{u}) :
+    Type (max u (v + 1)) :=
+  ObjectProperty.FullSubcategory
+    (C := LambdaBracketAlgebra.{u, v} R) LambdaBracketAlgebra.IsFinitelyGenerated
+
+/-- The finite-generation classifier on `LambdaBracketAlgebras(R)`. -/
+noncomputable def finitelyGeneratedLambdaBracket (R : CommRingCat.{u}) :
+    Classifier (LambdaBracketAlgebras.{u, v} R) where
+  total := Cat.of (FinitelyGeneratedLambdaBracketAlgebraCat.{u, v} R)
+  forget := (ObjectProperty.ι
+    (C := LambdaBracketAlgebra.{u, v} R) LambdaBracketAlgebra.IsFinitelyGenerated).toCatHom
+
+end ClassifierIdentity
 
 end CasCatalogue

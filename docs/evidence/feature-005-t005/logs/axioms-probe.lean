@@ -1,0 +1,80 @@
+module
+public import LeanCategories.Catalogue.Registry.ClassifierIdentityTests
+
+/-!
+# Standard-axiom probe for feature 005 T005 declarations and realizations
+-/
+
+#print axioms CasCatalogue.sameClassifierAndHost
+#print axioms CasCatalogue.duplicateClassifierAndHostEntries
+#print axioms CasCatalogue.SemanticState.duplicateClassifierAndHost
+#print axioms CasCatalogue.SemanticState.hasClassifierAndHost
+
+#print axioms CasCatalogue.ClassifierIdentity.InfiniteSetCat
+#print axioms CasCatalogue.ClassifierIdentity.infinite
+#print axioms CasCatalogue.ClassifierIdentity.IsFinitelyGeneratedMagma
+#print axioms CasCatalogue.ClassifierIdentity.FinitelyGeneratedMagmaCat
+#print axioms CasCatalogue.ClassifierIdentity.finitelyGeneratedMagma
+#print axioms CasCatalogue.ClassifierIdentity.domainOnCommutativeRings
+#print axioms CasCatalogue.ClassifierIdentity.HasRelativeDimension
+#print axioms CasCatalogue.ClassifierIdentity.relativeDimensionOne
+#print axioms CasCatalogue.ClassifierIdentity.relativeDimensionOneOverRing
+
+#print axioms CasCatalogue.ClassifierIdentity.FinBddLat
+#print axioms CasCatalogue.ClassifierIdentity.FinBddLat.Hom
+#print axioms CasCatalogue.ClassifierIdentity.FinBddLat.instCategory
+#print axioms CasCatalogue.ClassifierIdentity.FiniteBoundedLattices
+#print axioms CasCatalogue.ClassifierIdentity.FiniteBoundedDistributiveLattices
+#print axioms CasCatalogue.ClassifierIdentity.IsLeftModular
+#print axioms CasCatalogue.ClassifierIdentity.IsExtremal
+#print axioms CasCatalogue.ClassifierIdentity.IsTrim
+#print axioms CasCatalogue.ClassifierIdentity.IsJoinSemidistributive
+#print axioms CasCatalogue.ClassifierIdentity.IsMeetSemidistributive
+#print axioms CasCatalogue.ClassifierIdentity.IsSemidistributive
+#print axioms CasCatalogue.ClassifierIdentity.IsPseudocomplement
+#print axioms CasCatalogue.ClassifierIdentity.IsStone
+#print axioms CasCatalogue.ClassifierIdentity.IsChainGraded
+#print axioms CasCatalogue.ClassifierIdentity.trim
+#print axioms CasCatalogue.ClassifierIdentity.stone
+#print axioms CasCatalogue.ClassifierIdentity.extremal
+#print axioms CasCatalogue.ClassifierIdentity.semidistributive
+#print axioms CasCatalogue.ClassifierIdentity.chainGraded
+
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.sup
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.inf
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.instLattice
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.instFintype
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.instBoundedOrder
+#print axioms CasCatalogue.ClassifierIdentity.DayDoubling.bundle
+#print axioms CasCatalogue.ClassifierIdentity.ConstructibleByIntervalDoubling
+#print axioms CasCatalogue.ClassifierIdentity.congruenceUniform
+
+#print axioms CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra
+#print axioms CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.bracket
+#print axioms CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.bracket_apply
+#print axioms CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.Hom
+#print axioms CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.instCategory
+#print axioms CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.toModuleCat
+#print axioms CasCatalogue.ClassifierIdentity.LambdaBracketAlgebras
+#print axioms CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.Generated
+#print axioms CasCatalogue.ClassifierIdentity.LambdaBracketAlgebra.IsFinitelyGenerated
+#print axioms CasCatalogue.ClassifierIdentity.FinitelyGeneratedLambdaBracketAlgebraCat
+#print axioms CasCatalogue.ClassifierIdentity.finitelyGeneratedLambdaBracket
+
+#print axioms CasCatalogue.ClassifierIdentityTests.lambdaBracketFamilyTransport
+#print axioms CasCatalogue.ClassifierIdentityTests.lambdaBracketFamilyRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.lambdaBracketHostRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.domainFixtureRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.infiniteFixtureRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.finitelyGeneratedMagmaFixtureRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.relativeDimensionOneFixtureRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.finitelyGeneratedLambdaBracketFixtureRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.finiteLatticeHostRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.finiteDistributiveLatticeHostRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.trimFixtureRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.stoneFixtureRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.extremalFixtureRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.semidistributiveFixtureRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.congruenceUniformFixtureRealization
+#print axioms CasCatalogue.ClassifierIdentityTests.chainGradedFixtureRealization
