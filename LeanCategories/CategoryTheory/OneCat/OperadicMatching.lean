@@ -318,4 +318,193 @@ theorem opTwoMul_natural {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) :
           (Y := opTwoCarrier y) (Z := opTwoCarrier y) f.fst f.fst ≫ opTwoMul y := by
           rw [opTwoMul]; simp only [Category.assoc]
 
+
+/-! ## The associativity stage over `Op_2(Sets)`
+
+The two composite sides of `Example 11.1`, their naturality, and the stage that the arity-3 cell of
+the Stasheff presentation attaches (`Def. 10.2`). -/
+
+
+/-- Apply a morphism of `Sets` at an element. `Sets` is `Type u` written as the bundle, and the
+concrete-category instance on `Type u` needs its carrier family named explicitly. -/
+noncomputable abbrev setsApply {X Y : Type u} (f : X ⟶ Y) (x : X) : Y :=
+  ConcreteCategory.hom (C := Type u) (CC := fun X => X) f x
+
+/-- `setsApply` composes. -/
+theorem setsApply_comp {X Y Z : Type u} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
+    setsApply (f ≫ g) x = setsApply g (setsApply f x) :=
+  ConcreteCategory.comp_apply f g x
+
+/-- The binary product of a carrier. -/
+abbrev opTwoPair (x : operationObj 2 Sets.{u}) : Type u :=
+  (Limits.prod (opTwoCarrier x) (opTwoCarrier x) : Type u)
+
+/-- The ternary product of a carrier, the source of the associativity composites. -/
+abbrev opTwoTriple (x : operationObj 2 Sets.{u}) : Type u :=
+  (Limits.prod (opTwoPair x) (opTwoCarrier x) : Type u)
+
+/-- The base component of a morphism of `Op_2(Sets)`, at the carrier. -/
+noncomputable abbrev opTwoBaseHom {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) :
+    opTwoCarrier x ⟶ opTwoCarrier y := f.fst
+
+/-- The base component of a morphism of `Op_2(Sets)` applied at an element. -/
+noncomputable abbrev baseApply {x y : operationObj 2 Sets.{u}} (f : x ⟶ y)
+    (a : opTwoCarrier x) : opTwoCarrier y :=
+  setsApply (X := opTwoCarrier x) (Y := opTwoCarrier y) f.fst a
+
+/-- The operation of `Op_2(Sets)` is natural, elementwise: a morphism of `Op_2(Sets)` is
+multiplicative for the operations its objects carry (`Example 8.2`). -/
+theorem opTwoMul_apply {x y : operationObj 2 Sets.{u}} (f : x ⟶ y)
+    (a b : opTwoCarrier x) :
+    baseApply f (opTwoMul x (prodPair a b)) =
+      opTwoMul y (prodPair (baseApply f a) (baseApply f b)) := by
+  have h := congrArg
+    (fun t => setsApply (X := opTwoPair x) (Y := opTwoCarrier y) t (prodPair a b))
+    (opTwoMul_natural f)
+  simpa [setsApply, baseApply, setsApply_comp, prod_map_apply] using h
+
+/-- The left-hand composite `(a * b) * c` of an object of `Op_2(Sets)`. -/
+noncomputable def assocLeft (x : operationObj 2 Sets.{u}) : opTwoTriple x ⟶ opTwoCarrier x :=
+  Limits.prod.map (opTwoMul x) (𝟙 (opTwoCarrier x)) ≫ opTwoMul x
+
+/-- The right-hand composite `a * (b * c)` of an object of `Op_2(Sets)`. -/
+noncomputable def assocRight (x : operationObj 2 Sets.{u}) : opTwoTriple x ⟶ opTwoCarrier x :=
+  prodAssoc (opTwoCarrier x) (opTwoCarrier x) (opTwoCarrier x) ≫
+    Limits.prod.map (𝟙 (opTwoCarrier x)) (opTwoMul x) ≫ opTwoMul x
+
+theorem prod_triple_eta {X : Type u} (p : (Limits.prod (Limits.prod X X) X : Type u)) :
+    p = prodPair
+      (prodPair
+        (Limits.prod.fst (X := X) (Y := X)
+          (Limits.prod.fst (X := Limits.prod X X) (Y := X) p))
+        (Limits.prod.snd (X := X) (Y := X)
+          (Limits.prod.fst (X := Limits.prod X X) (Y := X) p)))
+      (Limits.prod.snd (X := Limits.prod X X) (Y := X) p) := by
+  conv_lhs =>
+    rw [← prodPair_eta p]
+    rw [← prodPair_eta (Limits.prod.fst (X := Limits.prod X X) (Y := X) p)]
+
+theorem assocLeft_apply (x : operationObj 2 Sets.{u}) (a b c : opTwoCarrier x) :
+    setsApply (assocLeft x) (prodPair (prodPair a b) c) =
+      opTwoMul x (prodPair (opTwoMul x (prodPair a b)) c) := by
+  simp only [assocLeft, setsApply, ConcreteCategory.comp_apply, ConcreteCategory.id_apply,
+    prod_map_apply]
+
+theorem assocRight_apply (x : operationObj 2 Sets.{u}) (a b c : opTwoCarrier x) :
+    setsApply (assocRight x) (prodPair (prodPair a b) c) =
+      opTwoMul x (prodPair a (opTwoMul x (prodPair b c))) := by
+  simp only [assocRight, setsApply, ConcreteCategory.comp_apply, ConcreteCategory.id_apply,
+    prod_map_apply, prodAssoc_apply]
+
+theorem assocLeft_natural {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) :
+    assocLeft x ≫ f.fst =
+      Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
+        (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst ≫
+        assocLeft y := by
+  refine ConcreteCategory.hom_ext _ _ ?_
+  intro p
+  show setsApply (assocLeft x ≫ f.fst) p =
+    setsApply (Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
+      (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst ≫
+      assocLeft y) p
+  rw [setsApply_comp, setsApply_comp, prod_triple_eta p]
+  simp only [prod_map_apply, assocLeft_apply, opTwoMul_apply]
+
+theorem assocRight_natural {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) :
+    assocRight x ≫ f.fst =
+      Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
+        (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst ≫
+        assocRight y := by
+  refine ConcreteCategory.hom_ext _ _ ?_
+  intro p
+  show setsApply (assocRight x ≫ f.fst) p =
+    setsApply (Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
+      (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst ≫
+      assocRight y) p
+  rw [setsApply_comp, setsApply_comp, prod_triple_eta p]
+  simp only [prod_map_apply, assocRight_apply, opTwoMul_apply]
+
+
+/-- The identity product map. -/
+theorem prod_map_id {X Y : Type u} :
+    Limits.prod.map (𝟙 X) (𝟙 Y) = 𝟙 (Limits.prod X Y : Type u) := by
+  refine Limits.prod.hom_ext ?_ ?_
+  · simp
+  · simp
+
+/-- The zero-component of the comparison that a morphism of `Op_2(Sets)` induces between the
+ternary products: `(f × f) × f`. -/
+noncomputable def assocComponent {x y : operationObj 2 Sets.{u}} (f : x ⟶ y) :
+    opTwoTriple x ⟶ opTwoTriple y :=
+  Limits.prod.map (W := opTwoPair x) (Y := opTwoPair y)
+    (Limits.prod.map (W := opTwoCarrier x) (Y := opTwoCarrier y) f.fst f.fst) f.fst
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The binary component of the identity morphism is the identity. -/
+theorem baseComponent_id (x : operationObj 2 Sets.{u}) :
+    opTwoBaseHom (𝟙 x) = 𝟙 (opTwoCarrier x) :=
+  CategoryTheory.Limits.CategoricalPullback.id_fst x
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The binary component of a composite is the composite of the components. -/
+theorem baseComponent_comp {x y z : operationObj 2 Sets.{u}} (f : x ⟶ y) (g : y ⟶ z) :
+    opTwoBaseHom (f ≫ g) = opTwoBaseHom f ≫ opTwoBaseHom g :=
+  CategoryTheory.Limits.CategoricalPullback.comp_fst f g
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The comparison of the identity morphism is the identity. The `respectTransparency` setting is
+the one Mathlib itself uses for `Type`-level products (`Limits/Types/Products.lean`): a term of
+`↥(operationObj 2 Sets)` is a term of the pullback only at default transparency. -/
+theorem assocComponent_id (x : operationObj 2 Sets.{u}) :
+    assocComponent (𝟙 x) = 𝟙 (opTwoTriple x) := by
+  rw [assocComponent, CategoryTheory.Limits.CategoricalPullback.id_fst,
+    prod_map_id, prod_map_id]
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The comparison of a composite is the composite of the comparisons. -/
+theorem assocComponent_comp {x y z : operationObj 2 Sets.{u}} (f : x ⟶ y) (g : y ⟶ z) :
+    assocComponent (f ≫ g) = assocComponent f ≫ assocComponent g := by
+  rw [assocComponent, assocComponent, assocComponent,
+    CategoryTheory.Limits.CategoricalPullback.comp_fst]
+  rw [← prod_map_comp_map, ← prod_map_comp_map]
+
+/-- The associativity boundary of an object of `Op_2(Sets)` as a parallel pair of diagrams: the two
+composite sides of `Example 11.1` in the `0`-truncated presentation of `Remark 9.3`. -/
+noncomputable def associativityBuildFunctor :
+    ↥(operationObj 2 Sets.{u}) ⥤ (WalkingParallelPair ⥤ Type u) where
+  obj x := Limits.parallelPair (assocLeft x) (assocRight x)
+  map {x y} f := parallelNatTrans (assocComponent f) f.fst
+    (assocLeft_natural f).symm (assocRight_natural f).symm
+  map_id x := by
+    refine NatTrans.ext ?_
+    funext X
+    cases X with
+    | zero => simp only [parallelNatTrans, assocComponent_id, NatTrans.id_app,
+        Limits.parallelPair_obj_zero]
+    | one => simp only [parallelNatTrans, baseComponent_id, NatTrans.id_app,
+        Limits.parallelPair_obj_one]
+  map_comp f g := by
+    refine NatTrans.ext ?_
+    funext X
+    cases X with
+    | zero => simp only [parallelNatTrans, assocComponent_comp, NatTrans.comp_app]
+    | one => simp only [parallelNatTrans, baseComponent_comp, NatTrans.comp_app]
+
+/-- **The boundary-extension datum of the associativity cell** (`Example 11.1`): the base is
+`Op_2(Sets)`, the boundary is the pair of composite sides, and the cell is the interval whose
+arrow is the filler. -/
+noncomputable def associativityDatum : BoundaryExtensionDatum Sets.{u} where
+  boundary := parallelBoundary
+  shape := intervalCell
+  inclusion := collapse
+  base := operationObj 2 Sets.{u}
+  build := associativityBuildFunctor.toCatHom
+
+/-- **The arity-3 stage of the Stasheff presentation over `Sets`**: associativity and its square
+(`Example 11.1`), as the matching hook of `Def. 10.2` over the named cofibrant model. -/
+noncomputable def associahedralAssociator : OperadicMatchingHook Sets.{u} where
+  presentation := CofibrantOperadModel.stasheffAssociahedra
+  arity := 3
+  datum := associativityDatum
+
 end LeanCategories
