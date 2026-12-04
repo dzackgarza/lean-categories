@@ -3422,9 +3422,14 @@ def IsExtremal (α : Type u) [Lattice α] [BoundedOrder α] [Fintype α] : Prop 
   ∃ n : ℕ, Order.krullDim α = n ∧
     Nat.card {x : α // SupIrred x} = n ∧ Nat.card {x : α // InfIrred x} = n
 
-/-- Trim means extremal and left modular. -/
+/-- A trim finite lattice is extremal and has a longest chain of left-modular elements.
+`Order.krullDim` counts cover relations, whereas `Nat.card` counts the selected chain's elements.
+This is Sage's `height(certificate=True)` computation followed by `is_left_modular_element` along
+its selected chain, not the strictly stronger condition that every lattice element is left modular.
+-/
 def IsTrim (α : Type u) [Lattice α] [BoundedOrder α] [Fintype α] : Prop :=
-  IsExtremal α ∧ ∀ x : α, IsLeftModular x
+  IsExtremal α ∧ ∃ chain : Flag α,
+    Nat.card chain = Order.krullDim α + 1 ∧ ∀ x ∈ chain, IsLeftModular x
 
 /-- Join semidistributivity, using the lattice operations directly. -/
 def IsJoinSemidistributive (α : Type u) [Lattice α] : Prop :=
@@ -3535,6 +3540,7 @@ noncomputable instance (lower upper : α) : BoundedOrder (DayDoubling (Set.Icc l
     change x.val.1 ≤ (⊤ : α) ∧ x.val.2 ≤ true
     exact ⟨le_top, by cases x.val.2 <;> decide⟩
 
+omit [BoundedOrder α] in
 /-- If two elements lie below an interval, their join also lies below it. -/
 lemma below_sup_Icc {lower upper a b : α}
     (ha : a ∈ (lowerClosure (Set.Icc lower upper) : Set α))
@@ -3545,12 +3551,14 @@ lemma below_sup_Icc {lower upper a b : α}
   exact ⟨upper, ⟨hx.1.trans hx.2, le_rfl⟩,
     sup_le (hax.trans hx.2) (hby.trans hy.2)⟩
 
+omit [BoundedOrder α] in
 /-- Restricting down preserves membership in a lower closure. -/
 lemma below_of_le {S : Set α} {a b : α} (hb : b ∈ (lowerClosure S : Set α))
     (hab : a ≤ b) : a ∈ (lowerClosure S : Set α) := by
   obtain ⟨x, hx, hbx⟩ := hb
   exact ⟨x, hx, hab.trans hbx⟩
 
+omit [BoundedOrder α] in
 /-- A join above an interval member and below the interval is itself in the interval. -/
 lemma sup_mem_Icc_of_left {lower upper a b : α} (ha : a ∈ Set.Icc lower upper)
     (hsup : a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α)) :
@@ -3558,6 +3566,7 @@ lemma sup_mem_Icc_of_left {lower upper a b : α} (ha : a ∈ Set.Icc lower upper
   obtain ⟨x, hx, hsupx⟩ := hsup
   exact ⟨ha.1.trans le_sup_left, hsupx.trans hx.2⟩
 
+omit [BoundedOrder α] in
 /-- The corresponding interval-membership proof using the right join argument. -/
 lemma sup_mem_Icc_of_right {lower upper a b : α} (hb : b ∈ Set.Icc lower upper)
     (hsup : a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α)) :

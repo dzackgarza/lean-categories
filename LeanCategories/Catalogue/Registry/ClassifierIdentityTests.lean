@@ -427,11 +427,11 @@ def chainThreeZeroOne : DayDoubling (Set.Icc (0 : Fin 3) 1) :=
 def chainThreeOneZero : DayDoubling (Set.Icc (0 : Fin 3) 1) :=
   ⟨(1, false), ⟨1, by decide, by decide⟩⟩
 
-/-- The common join of the two lower middle points in the pentagon. -/
+/-- The common join of the two lower middle points in the five-element doubled chain. -/
 def chainThreeOneOne : DayDoubling (Set.Icc (0 : Fin 3) 1) :=
   ⟨(1, true), Or.inr (by decide)⟩
 
-/-- The point above the original interval in the pentagon. -/
+/-- The point above the original interval in the five-element doubled chain. -/
 def chainThreeTwoOne : DayDoubling (Set.Icc (0 : Fin 3) 1) :=
   ⟨(2, true), Or.inl (by
     rintro ⟨x, hx, h2x⟩
@@ -442,13 +442,19 @@ theorem chainThree_dayDoubling_carrier (x : DayDoubling (Set.Icc (0 : Fin 3) 1))
     x = chainThreeZeroZero ∨ x = chainThreeZeroOne ∨ x = chainThreeOneZero ∨
       x = chainThreeOneOne ∨ x = chainThreeTwoOne := by
   rcases x with ⟨⟨a, tag⟩, ha⟩
-  fin_cases a <;> cases tag <;>
-    simp_all [DayDoubling, chainThreeZeroZero, chainThreeZeroOne, chainThreeOneZero,
-      chainThreeOneOne, chainThreeTwoOne]
-  change ∃ y ∈ Set.Icc (0 : Fin 3) 1, (2 : Fin 3) ≤ y at ha
-  obtain ⟨y, hy, h2y⟩ := ha
-  exfalso
-  exact (by decide : ¬ (2 : Fin 3) ≤ 1) (h2y.trans hy.2)
+  fin_cases a
+  · cases tag
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+  · cases tag
+    · exact Or.inr (Or.inr (Or.inl rfl))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+  · cases tag
+    · exfalso
+      change ∃ y ∈ Set.Icc (0 : Fin 3) 1, (2 : Fin 3) ≤ y at ha
+      obtain ⟨y, hy, h2y⟩ := ha
+      exact (by decide : ¬ (2 : Fin 3) ≤ 1) (h2y.trans hy.2)
+    · exact Or.inr (Or.inr (Or.inr (Or.inr rfl)))
 
 /-- Mühle, arXiv:1708.02104v5, §2.2: these two elements are incomparable in Day's
 product-order doubling. Their comparability is the defect of restricted lexicographic doubling. -/
@@ -457,8 +463,9 @@ theorem chainThree_dayDoubling_incomparable :
       ¬ chainThreeOneZero ≤ chainThreeZeroOne := by
   decide
 
-/-- The remaining shape constraints identify the five points as the pentagon, not a chain. -/
-theorem chainThree_dayDoubling_pentagon :
+/-- The remaining shape constraints describe this five-element nondistributive doubled chain.
+This is a genuine non-chain oracle; its Hasse diagram is not Sage's `PentagonPoset`. -/
+theorem chainThree_dayDoubling_fivePointLattice :
     chainThreeZeroZero ≤ chainThreeZeroOne ∧
       chainThreeZeroZero ≤ chainThreeOneZero ∧
       chainThreeZeroOne ≤ chainThreeOneOne ∧
@@ -478,5 +485,127 @@ theorem chainThree_dayDoubling_pentagon :
   apply le_antisymm
   · exact (lower_iff _).1 ⟨inf_le_left, inf_le_right⟩
   · exact le_inf (by decide) (by decide)
+
+/-- The five named points are pairwise distinct, so the carrier really has five elements. -/
+theorem chainThree_dayDoubling_distinct :
+    chainThreeZeroZero ≠ chainThreeZeroOne ∧
+      chainThreeZeroZero ≠ chainThreeOneZero ∧
+      chainThreeZeroZero ≠ chainThreeOneOne ∧
+      chainThreeZeroZero ≠ chainThreeTwoOne ∧
+      chainThreeZeroOne ≠ chainThreeOneZero ∧
+      chainThreeZeroOne ≠ chainThreeOneOne ∧
+      chainThreeZeroOne ≠ chainThreeTwoOne ∧
+      chainThreeOneZero ≠ chainThreeOneOne ∧
+      chainThreeOneZero ≠ chainThreeTwoOne ∧
+      chainThreeOneOne ≠ chainThreeTwoOne := by
+  decide
+
+/-! A genuine pentagon: double the two-chain diamond at the atom `(0,1)`.
+
+Sage's `PentagonPoset` has covers `0 < 1`, `0 < 2 < 3`, and `1 < 4`, `3 < 4`.
+The interval-doubling carrier realizes those covers directly; the five-point three-chain above is
+a different order and is intentionally not used for the trim counterexample.
+-/
+
+abbrev N5Lattice : Type := DayDoubling
+  (Set.Icc ((0, 1) : Fin 2 × Fin 2) (0, 1))
+
+abbrev n5Below : Set (Fin 2 × Fin 2) :=
+  (lowerClosure (Set.Icc ((0, 1) : Fin 2 × Fin 2) (0, 1)) : Set (Fin 2 × Fin 2))
+
+lemma mem_n5Below (z : Fin 2 × Fin 2) : z ∈ n5Below ↔ z.1 = 0 := by
+  constructor
+  · rintro ⟨y, hy, hzy⟩
+    have h1 : z.1.val ≤ y.1.val := hzy.1
+    have h2 : y.1.val ≤ 0 := hy.2.1
+    ext
+    omega
+  · intro hz
+    refine ⟨(0, 1), ⟨by decide, by decide⟩, ?_⟩
+    exact ⟨by simp [hz], Nat.le_of_lt_succ z.2.isLt⟩
+
+/-- Sage's pentagon bottom `0`. -/
+def n5bot : N5Lattice :=
+  ⟨((0, 0), false), (mem_n5Below ((0, 0) : Fin 2 × Fin 2)).2 rfl⟩
+
+/-- Sage's pentagon off-chain element `1`. -/
+def n5short : N5Lattice :=
+  ⟨((1, 0), true),
+    Or.inl (fun h => absurd ((mem_n5Below ((1, 0) : Fin 2 × Fin 2)).1 h) (by decide))⟩
+
+/-- Sage's lower long-chain element `2`. -/
+def n5lower : N5Lattice :=
+  ⟨((0, 1), false), (mem_n5Below ((0, 1) : Fin 2 × Fin 2)).2 rfl⟩
+
+/-- Sage's upper long-chain element `3`. -/
+def n5upper : N5Lattice :=
+  ⟨((0, 1), true), Or.inr (by decide)⟩
+
+/-- Sage's pentagon top `4`. -/
+def n5top : N5Lattice :=
+  ⟨((1, 1), true),
+    Or.inl (fun h => absurd ((mem_n5Below ((1, 1) : Fin 2 × Fin 2)).1 h) (by decide))⟩
+
+/-- Every point of the actual pentagon fixture is one of its five named points. -/
+theorem n5_carrier (x : N5Lattice) : x = n5bot ∨ x = n5short ∨ x = n5lower ∨
+    x = n5upper ∨ x = n5top := by
+  rcases x with ⟨⟨⟨u, w⟩, t⟩, h⟩
+  fin_cases u <;> fin_cases w <;> cases t
+  · exact Or.inl (Subtype.ext rfl)
+  · rcases h with h | h
+    · exact absurd ((mem_n5Below ((0, 0) : Fin 2 × Fin 2)).2 rfl) h
+    · exact absurd h (by decide)
+  · exact Or.inr (Or.inr (Or.inl (Subtype.ext rfl)))
+  · exact Or.inr (Or.inr (Or.inr (Or.inl (Subtype.ext rfl))))
+  · exact absurd ((mem_n5Below ((1, 0) : Fin 2 × Fin 2)).1 h) (by decide)
+  · exact Or.inr (Or.inl (Subtype.ext rfl))
+  · exact absurd ((mem_n5Below ((1, 1) : Fin 2 × Fin 2)).1 h) (by decide)
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Subtype.ext rfl))))
+
+/-- The named pentagon points are pairwise distinct. -/
+theorem n5_distinct :
+    n5bot ≠ n5short ∧ n5bot ≠ n5lower ∧ n5bot ≠ n5upper ∧ n5bot ≠ n5top ∧
+      n5short ≠ n5lower ∧ n5short ≠ n5upper ∧ n5short ≠ n5top ∧
+      n5lower ≠ n5upper ∧ n5lower ≠ n5top ∧ n5upper ≠ n5top := by
+  have ne_of_val_ne {a b : N5Lattice} (h : a.val ≠ b.val) : a ≠ b :=
+    fun hab => h (congrArg Subtype.val hab)
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    exact ne_of_val_ne (by decide)
+
+/-- `2 ⊔ 1 = 4` in the pentagon. -/
+theorem n5_join : n5lower ⊔ n5short = n5top := by
+  have upper_iff (z : N5Lattice) : n5lower ≤ z ∧ n5short ≤ z ↔ n5top ≤ z := by
+    constructor
+    · intro hz
+      rcases n5_carrier z with h | h | h | h | h <;> subst z <;> revert hz <;> decide
+    · intro h
+      exact ⟨(by decide : n5lower ≤ n5top).trans h, (by decide : n5short ≤ n5top).trans h⟩
+  exact le_antisymm (sup_le (by decide) (by decide))
+    ((upper_iff _).1 ⟨le_sup_left, le_sup_right⟩)
+
+/-- `3 ⊓ 1 = 0` in the pentagon. -/
+theorem n5_meet : n5upper ⊓ n5short = n5bot := by
+  have lower_iff (z : N5Lattice) : z ≤ n5upper ∧ z ≤ n5short ↔ z ≤ n5bot := by
+    constructor
+    · intro hz
+      rcases n5_carrier z with h | h | h | h | h <;> subst z <;> revert hz <;> decide
+    · intro h
+      exact ⟨h.trans (by decide), h.trans (by decide)⟩
+  exact le_antisymm ((lower_iff _).1 ⟨inf_le_left, inf_le_right⟩) (le_inf (by decide) (by decide))
+
+/-- Sage's exact counterexample: the off-chain pentagon element `1` is not left modular.
+At `y = 2`, `z = 3`, the two sides are `4 ⊓ 3 = 3` and `2 ⊔ 0 = 2`. -/
+theorem n5_short_not_leftModular : ¬ IsLeftModular n5short := by
+  intro hmodular
+  have hleft : (n5lower ⊔ n5short) ⊓ n5upper = n5upper := by
+    rw [n5_join, inf_eq_right.2 (by decide)]
+  have hright : n5lower ⊔ (n5short ⊓ n5upper) = n5lower := by
+    rw [inf_comm, n5_meet, sup_eq_left.2 (by decide)]
+  have hbad := hmodular (show n5lower ≤ n5upper by decide)
+  exact (by decide : n5upper ≠ n5lower) (hleft.symm.trans (hbad.trans hright))
+
+/-- Universal left-modularity excludes this genuine trim pentagon; it is not the trim classifier. -/
+theorem n5_not_universally_leftModular : ¬ ∀ x : N5Lattice, IsLeftModular x :=
+  fun hmodular => n5_short_not_leftModular (hmodular n5short)
 
 end CasCatalogue.ClassifierIdentityTests
