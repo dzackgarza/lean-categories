@@ -70,6 +70,21 @@ trim requires left-modularity of every element, Stone uses the greatest-disjoint
 of pseudocomplement, maximal chains are Mathlib `Flag`s, and the Day order has the same relation as
 Sage after cover closure. The λ-bracket host includes no skew-symmetry or Jacobi hypothesis.
 
+### First independent finding and its repair
+
+An independent DeepSeek reviewer returned **tasks_appended** at `40f24ecc` (full report:
+`independent-review-tasks-appended.md`). It confirmed the other requirements but found that the
+fourteen authored-boundary duplicate assertions reused the canonical realization, so realization-ID
+validation at `Semantic.lean:1614-1615` rejected each row before the new structural check at
+`:3230-3232`.
+
+The acceptance now supplies fourteen explicit realization witnesses, one per fresh duplicate ID. These use the same actual category/classifier and the existing host realization,
+but each has its own identifier and empty total realization. The duplicate hypothesis is asserted
+positively first, and every public-path refusal must equal exactly
+`duplicate normalized registry classifier/host identity: <fresh ID>`; an unrelated exception fails
+the acceptance. The production duplicate guard was not changed to pass a test. The replay test
+continues independently.
+
 ## Focused elaboration
 
 All commands use the existing `just test-file` recipe with its 60-second per-file default, under the
@@ -78,7 +93,7 @@ worktree's standard `relaxedAutoImplicit=false` and `weak.linter.mathlibStandard
 | Selector | Raw log | Result / timing |
 | --- | --- | --- |
 | `just test-file LeanCategories/Catalogue/Registry/Semantic.lean` | `logs/semantic-green.log` | exit 0, 5744 jobs, 5.500 s; timing records `semantic-build-timing.{log,tsv}` |
-| `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/classifier-identity-green.log` | exit 0, 7432 jobs, 0.865 s; timing records `classifier-identity-build-timing.{log,tsv}` |
+| `just test-file LeanCategories/Catalogue/Registry/ClassifierIdentityTests.lean` | `logs/classifier-identity-green.log` | exit 0, 7432 jobs, 0.897 s; timing records `classifier-identity-build-timing.{log,tsv}` |
 
 Both retained green logs have `revision: 6005e6780ec9379bdfc19e55ba5faa94e110fe05`.
 The implementation commit `3df732c9` was followed by a merge of live `main`
@@ -105,8 +120,8 @@ remaining warnings are inherited registry/semantics warnings, not new T005 linte
 lake env lean -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true .scratch/t005-probes/Axioms.lean
 ```
 
-and exit status 0. Actual output: `axioms.txt`. There are **68 genuine reports**: **9 declarations
-using no axioms** and **59 with axiom lists drawn only from** `propext`, `Classical.choice`, and
+and exit status 0. Actual output: `axioms.txt`. There are **82 genuine reports**: **9 declarations
+using no axioms** and **73 with axiom lists drawn only from** `propext`, `Classical.choice`, and
 `Quot.sound` (including subsets). No report uses `sorryAx`, `Lean.ofReduceBool`,
 `Lean.trustCompiler`, or any new project axiom. The probe covers the structural duplicate helpers,
 new collision owners, finite-lattice hosts and formulas, all six classifiers, Day doubling and its
@@ -114,7 +129,7 @@ laws, λ-bracket algebra operations/category/finite generation, and every new re
 
 ## Review and delivery status
 
-All author-run implementation checks above are green. Independent non-author contribution review
-has **not** been performed by this file. The run must not infer `aligned` from candidate greenness.
-Any required remote-main merge is to be completed before that review, and the reviewed revision or
-any semantic change after it must be reported exactly rather than treated as covered automatically.
+The first independent review at `40f24ecc` returned **tasks_appended**, not approval. Its finding
+has been repaired at the acceptance boundary. The new candidate must receive a fresh non-author
+verdict; the first verdict does not establish alignment. No whole-suite or issue-close conclusion is
+recorded here.

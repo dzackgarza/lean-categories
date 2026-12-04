@@ -85,7 +85,7 @@ noncomputable def domainFixtureRealization :
 
 /-- Infinite-set realization at its own historical canonical identifier. -/
 noncomputable def infiniteFixtureRealization :
-    ClassifierRealization infiniteHost ⟨"clf.sets_infinite"⟩
+    ClassifierRealization Foundation.Sets ⟨"clf.sets_infinite"⟩
       LeanCategories.Foundation.Mathlib.Sets infinite :=
   { hostRealization := {}, totalRealization := {} }
 
@@ -216,24 +216,135 @@ normalized_registry .classifier
     declaration := ``chainGraded, host := finiteLatticeHost
     realization := ``chainGradedFixtureRealization }
 
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def additiveDuplicateRealization :
+    ClassifierRealization Algebra.Catalogue.Magmas.Magmas
+      ⟨"clf.regression.clf.magmas.additive.as_classifier"⟩
+      LeanCategories.Algebra.Magmas LeanCategories.Algebra.additive :=
+  { hostRealization := Algebra.CatalogueRegistration.magmasRealization, totalRealization := {} }
+
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def associativeDuplicateRealization :
+    ClassifierRealization Algebra.Catalogue.Magmas.Magmas
+      ⟨"clf.regression.clf.magmas.associative.as_classifier"⟩
+      LeanCategories.Algebra.Magmas LeanCategories.Algebra.associative :=
+  { hostRealization := Algebra.CatalogueRegistration.magmasRealization, totalRealization := {} }
+
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def commutativeDuplicateRealization :
+    ClassifierRealization Algebra.Catalogue.Magmas.Magmas
+      ⟨"clf.regression.clf.magmas.commutative.as_classifier"⟩
+      LeanCategories.Algebra.Magmas LeanCategories.Algebra.commutative :=
+  { hostRealization := Algebra.CatalogueRegistration.magmasRealization, totalRealization := {} }
+
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def domainDuplicateRealization :
+    ClassifierRealization domainHost
+      ⟨"clf.regression.clf.rings.domain.as_classifier"⟩
+      LeanCategories.Algebra.CommutativeRings domainOnCommutativeRings :=
+  { hostRealization := {}, totalRealization := {} }
+
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def finiteDuplicateRealization :
+    ClassifierRealization Foundation.Sets
+      ⟨"clf.regression.clf.sets.finite.as_classifier"⟩
+      LeanCategories.Foundation.Mathlib.Sets LeanCategories.Foundation.Mathlib.finite :=
+  { hostRealization := Foundation.CatalogueRegistration.setsRealization, totalRealization := {} }
+
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def finitelyGeneratedLambdaBracketDuplicateRealization :
+    ClassifierRealization lambdaBracketHost
+      ⟨"clf.regression.clf.finitelygenerated_lambdabracket.as_classifier"⟩
+      (LambdaBracketAlgebras.{u, v} R) (finitelyGeneratedLambdaBracket R) :=
+  { hostRealization := lambdaBracketHostRealization R, totalRealization := {} }
+
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def finitelyGeneratedMagmaDuplicateRealization :
+    ClassifierRealization magmaGenerationHost
+      ⟨"clf.regression.clf.magmas.finitelygenerated.as_classifier"⟩
+      LeanCategories.Algebra.Magmas finitelyGeneratedMagma :=
+  { hostRealization := {}, totalRealization := {} }
+
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def finiteRankDuplicateRealization :
+    ClassifierRealization Modules.Modules
+      ⟨"clf.regression.clf.modules_finiterank.as_classifier"⟩
+      (Modules.Mathlib.ModulesOf R) (Modules.Mathlib.finiteRank R) :=
+  { hostRealization := Modules.CatalogueRegistration.modulesRealization R, totalRealization := {} }
+
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def gradedDuplicateRealization :
+    ClassifierRealization Foundation.Sets
+      ⟨"clf.regression.clf.sets.graded.as_classifier"⟩
+      LeanCategories.Foundation.Mathlib.Sets LeanCategories.Foundation.Mathlib.graded :=
+  { hostRealization := Foundation.CatalogueRegistration.setsRealization, totalRealization := {} }
+
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def infiniteDuplicateRealization :
+    ClassifierRealization Foundation.Sets
+      ⟨"clf.regression.clf.sets_infinite.as_classifier"⟩
+      LeanCategories.Foundation.Mathlib.Sets infinite :=
+  { hostRealization := {}, totalRealization := {} }
+
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def inverseDuplicateRealization :
+    ClassifierRealization (.classifierTotal ClassifierId.magmasUnital)
+      ⟨"clf.regression.clf.magmas.inverse.as_classifier"⟩
+      LeanCategories.Algebra.UnitalMagmas LeanCategories.Algebra.inverse :=
+  { hostRealization := {}, totalRealization := {} }
+
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def relativeDimensionOneDuplicateRealization :
+    ClassifierRealization Algebra.Schemes.SchemesOverRingExpr
+      ⟨"clf.regression.clf.schemes_s.relativedimension.as_classifier"⟩
+      (Algebra.Schemes.schemesOverRingCategory S) (relativeDimensionOneOverRing S) :=
+  { hostRealization := Algebra.Schemes.schemesOverRingRealization S, totalRealization := {} }
+
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def unitalDuplicateRealization :
+    ClassifierRealization Algebra.Catalogue.Magmas.Magmas
+      ⟨"clf.regression.clf.magmas.unital.as_classifier"⟩
+      LeanCategories.Algebra.Magmas LeanCategories.Algebra.unital :=
+  { hostRealization := Algebra.CatalogueRegistration.magmasRealization, totalRealization := {} }
+
+/-- Realization of a duplicate classifier row with the fresh duplicate identifier. -/
+noncomputable def withBasisDuplicateRealization :
+    ClassifierRealization Modules.Modules
+      ⟨"clf.regression.clf.modules_free.as_classifier"⟩
+      (Modules.Mathlib.ModulesOf R) (Modules.Mathlib.free R) :=
+  { hostRealization := Modules.CatalogueRegistration.modulesRealization R, totalRealization := {} }
+
+
 /-- Fail if a fresh spelling can be registered as a new semantic classifier. The ID is new, so
 rejection is forced by the structural `(declaration, host)` identity, not by the ordinary ID check.
+Each duplicate also has a realization with its fresh ID, so realization-ID validation cannot mask
+that check.
 -/
 meta def requireRejectedDuplicate (entry : ClassifierEntry) : MetaM Unit := do
   let state ← semanticState
   if state.classifiers.any (·.id == entry.id) then
     throwError "the duplicate fixture ID {entry.id.raw} is already registered"
+  unless state.hasClassifierAndHost entry do
+    throwError "the duplicate fixture {entry.id.raw} has no canonical classifier/host collision"
   let rejected ← withoutModifyingState do
     try
       let _ ← addSemanticEntryChecked (.classifier entry)
       pure false
-    catch _ => pure true
+    catch error =>
+      let message ← error.toMessageData.toString
+      let expected :=
+        "duplicate normalized registry classifier/host identity: " ++ entry.id.raw
+      unless message == expected do
+        throwError
+          "registration rejected {entry.id.raw} for an unrelated reason: {message}"
+      pure true
   unless rejected do
     throwError "the public registration path accepted a duplicate classifier/host identity"
 
 /-- Register one historical collection of old spellings as aliases, verify that none creates a
 second classifier, and reject that identity as a fresh classifier spelling. -/
-meta def runHistoricalCollision (operation canonicalId : String) (aliases : Array String) :
+meta def runHistoricalCollision (operation canonicalId : String) (aliases : Array String)
+    (realization : Name) :
     MetaM Unit := do
   let state ← semanticState
   let canonicalRows := state.classifiers.filter (·.id.raw == canonicalId)
@@ -252,36 +363,44 @@ meta def runHistoricalCollision (operation canonicalId : String) (aliases : Arra
     if afterAlias.classifiers.any (·.id.raw == oldSpelling) then
       throwError "the alias {oldSpelling} created a second classifier identity"
   requireRejectedDuplicate
-    { canonical with id := ⟨"clf.regression." ++ canonicalId ++ ".as_classifier"⟩ }
+    { id := ⟨"clf.regression." ++ canonicalId ++ ".as_classifier"⟩,
+      declaration := canonical.declaration, host := canonical.host
+      realization := realization }
 
 /-- The complete fourteen-collision corpus from issue comment 5126947443. Canonical identifiers are
 retained where current mathematics already has them; every historical ID is then either that row or
 an alias. `withbasis` uses the existing free-module classifier, the actual `Module.Free` owner. -/
-meta def historicalCollisions : Array (String × String × Array String) := #[
-  ("additive", "clf.magmas.additive", #["clf.additive"]),
-  ("associative", "clf.magmas.associative", #["clf.ax_associative", "clf.associative"]),
-  ("commutative", "clf.magmas.commutative", #["clf.ax_commutative", "clf.commutative"]),
-  ("domain", "clf.rings.domain", #["clf.ax_domain"]),
-  ("finite", "clf.sets.finite", #["clf.finite"]),
+meta def historicalCollisions : Array (String × String × Array String × Name) := #[
+  ("additive", "clf.magmas.additive", #["clf.additive"], ``additiveDuplicateRealization),
+  ("associative", "clf.magmas.associative",
+    #["clf.ax_associative", "clf.associative"], ``associativeDuplicateRealization),
+  ("commutative", "clf.magmas.commutative",
+    #["clf.ax_commutative", "clf.commutative"], ``commutativeDuplicateRealization),
+  ("domain", "clf.rings.domain", #["clf.ax_domain"], ``domainDuplicateRealization),
+  ("finite", "clf.sets.finite", #["clf.finite"], ``finiteDuplicateRealization),
   ("lambda-bracket finite generation", "clf.finitelygenerated_lambdabracket",
-    #["clf.lambdabracketalgebras_r.finitelygenerated"]),
-  ("magma finite generation", "clf.magmas.finitelygenerated", #["clf.ax_finitelygenerated"]),
-  ("finite rank", "clf.modules_finiterank", #["clf.finiterank"]),
-  ("graded", "clf.sets.graded", #["clf.graded"]),
-  ("infinite", "clf.sets_infinite", #["clf.infinite"]),
-  ("inverse", "clf.magmas.inverse", #["clf.ax_inverse"]),
+    #["clf.lambdabracketalgebras_r.finitelygenerated"],
+    ``finitelyGeneratedLambdaBracketDuplicateRealization),
+  ("magma finite generation", "clf.magmas.finitelygenerated",
+    #["clf.ax_finitelygenerated"], ``finitelyGeneratedMagmaDuplicateRealization),
+  ("finite rank", "clf.modules_finiterank", #["clf.finiterank"], ``finiteRankDuplicateRealization),
+  ("graded", "clf.sets.graded", #["clf.graded"], ``gradedDuplicateRealization),
+  ("infinite", "clf.sets_infinite", #["clf.infinite"], ``infiniteDuplicateRealization),
+  ("inverse", "clf.magmas.inverse", #["clf.ax_inverse"], ``inverseDuplicateRealization),
   ("relative dimension one", "clf.schemes_s.relativedimension",
-    #["clf.schemes.relative_dimension_1"]),
-  ("unital", "clf.magmas.unital", #["clf.ax_unital", "clf.unital"]),
-  ("with basis", "clf.modules_free", #["clf.modules.with_basis", "clf.withbasis"])]
+    #["clf.schemes.relative_dimension_1"], ``relativeDimensionOneDuplicateRealization),
+  ("unital", "clf.magmas.unital",
+    #["clf.ax_unital", "clf.unital"], ``unitalDuplicateRealization),
+  ("with basis", "clf.modules_free",
+    #["clf.modules.with_basis", "clf.withbasis"], ``withBasisDuplicateRealization),]
 
 -- Each canonical row is already registered exactly once; every older spelling becomes an alias,
 -- and a fresh second spelling of every semantic identity is refused by the real public path.
 run_meta
   unless historicalCollisions.size = 14 do
     throwError "the fourteen historical collisions were not all retained"
-  for (operation, canonicalId, aliases) in historicalCollisions do
-    runHistoricalCollision operation canonicalId aliases
+  for (operation, canonicalId, aliases, realization) in historicalCollisions do
+    runHistoricalCollision operation canonicalId aliases realization
 
 -- Persisted/replayed state validation also refuses the structural collision rather than relying on
 -- the authored-registration boundary alone.
