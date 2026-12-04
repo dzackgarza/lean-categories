@@ -148,13 +148,19 @@ without adding suppression; the four unused-instance helpers were scoped with `o
 The fourth independent DeepSeek review independently established the functional obligations but
 returned **tasks_appended** for one mathematical misstatement in a comment. The retained
 three-chain oracle had been described as “nondistributive”; it is instead the down-set lattice of
-`x < z, y < z` with a new bottom and is distributive. The full report is
+`x < z, y < z` and is distributive. The full report is
 `independent-review-chain-tasks-appended.md`, and `logs/day-distributivity-check.txt` verifies the
 distributive law on all 125 triples while returning false on the genuine `N5` fixture. The docstring
 now says **distributive**, retains the true non-chain assertion, and distinguishes it from the
-pentagon. No definition, proof statement or mathematical classifier was changed by this final
-comment-only repair. The previous all-five-left-modularity observation was therefore also telling:
+pentagon. No definition, proof statement or mathematical classifier was changed by these
+comment-only repairs. The previous all-five-left-modularity observation was therefore also telling:
 this particular five-point lattice is not the non-left-modular pentagon.
+
+A follow-up independent review caught an introduced error in the replacement wording: the down-set
+lattice already has five elements, and “adjoined with a new bottom” would yield six. The report is
+`independent-review-downset-tasks-appended.md`; `logs/down-set-check.txt` reproduces the five points
+and the order isomorphism. The wording now gives only the exact identification, with
+`∅ = (0,false)` and `{x,y,z} = (2,true)`, without claiming any adjoined element.
 
 ## Focused elaboration
 
@@ -211,10 +217,10 @@ operations/category/finite generation, and every new realization witness.
 
 ## Review and delivery status
 
-Each of the four independent reviews returned **tasks_appended**, not approval; none is a prior
-aligned verdict that can be reused. The fourth review independently established the functional
-obligations and isolated only the retained chain's incorrect nondistributivity label, corrected
-above. The duplicate-mask repair has been independently confirmed. The Day-order defect is repaired
-at `d7a03fed`, and the trim/distinctness defects at `7133a8f0`. A fresh non-author aligned verdict
+Each of the five independent reviews returned **tasks_appended**, not approval; none is a prior
+aligned verdict that can be reused. The fifth review independently established the functional
+obligations and isolated only the erroneous down-set/adjunction description, corrected above. The
+duplicate-mask repair has been independently confirmed. The Day-order defect is repaired at
+`d7a03fed`, and the trim/distinctness defects at `7133a8f0`. A fresh non-author aligned verdict
 on the comment-corrected candidate is still required before delivery. No whole-suite or issue-close
 conclusion is recorded here, and no completion checkbox is inferred.
