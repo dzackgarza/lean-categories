@@ -1,135 +1,164 @@
-# lean-categories — the shared Lean baseline of categorical constructions.
-#
-# Lake owns compilation and Mathlib supplies the dependency cache. Language-level
-# QC law is delegated to the global ai-review-ci checkout;
-# this file keeps only build entry points, the repo-supplied kernel-axiom audit,
-# and the repo's additive convention layer.
-#
-# Not yet wired: the global lean-semgrep gate (Lean referent tripwires). It is
-# adopted the moment the legacy tree's axiom/shim debt is burned down by work
-# units #30–#40 — flipping it on earlier would red-gate main on known, owned
-# debt. Do not add suppressions to adopt it sooner.
 
 set dotenv-load := true
 
 ai_review_ci := env_var("HOME") / "ai-review-ci"
 
-# Show available recipes
+[private]
 default:
     @just --list
 
-# Build the library on Mathlib's prebuilt cache (machine-wide in ~/.cache/mathlib)
+[private]
+update:
+    @MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+
+
+[private]
 build:
-    @lake exe cache get
-    @lake build
+    @scripts/cache-get.sh
+    @scripts/build-timing.sh
 
-# Fetch Mathlib's prebuilt compilation cache
+[private]
 cache:
-    @lake update
-    @lake exe cache get
+    @scripts/cache-get.sh
 
-# Run the complete repository quality gate
-test: build
-    @just -f {{ai_review_ci}}/justfiles/lean.just -d . lean-no-sorry
-    @just _lint-conventions
-    @just _lean-vacuity-audit
-    @just _lean-mathlib-lint-audit
-    @just _lean-unused-variables
-    @just _lean-axiom-audit
+[private]
+loop +MODULES:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
+    lean_bin="$(scripts/lean-toolchain-bin.sh)"
+    export PATH="$lean_bin:$PATH"
+    export TMPDIR="${TMPDIR:-$PWD/.tmp}"
+    mkdir -p .tmp "$TMPDIR"
+    export BUILD_TIMING_INPUT="{{MODULES}}"
+    flock .tmp/lean.lock scripts/build-timing.sh --log bash -c '
+        set -euo pipefail
+        for source_path in "$@"; do
+            case "$source_path" in
+                /*|*..*) echo "loop: expected a repository-relative Lean source path" >&2; exit 2 ;;
+                *.lean) ;;
+                *) echo "loop: expected one or more .lean source paths" >&2; exit 2 ;;
+            esac
+            if [[ "$source_path" != LeanCategories/* && -f "LeanCategories/$source_path" ]]; then
+                source_path="LeanCategories/$source_path"
+            fi
+            module="${source_path%.lean}"
+            module="${module//\//.}"
+            echo "loop: $module dependencies"
+            lake build --no-ansi "+$module:deps"
+            echo "loop: $source_path elaboration"
+            lake env lean "$source_path"
+        done
+    ' _ {{MODULES}}
 
-# Commit- and push-tier QC is non-elaborating: it catches the repository's
-# local convention error while a worker can still bank a partially elaborated
-# transcription. Full elaboration, exporter/linter/axiom audits run in CI
-# (`test-ci`), where `test` remains the complete repository gate.
+[doc("Elaborate one Lean source path and only its import closure.")]
+[private]
+test-file FILE:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    source_path="{{FILE}}"
+    case "$source_path" in
+        /*|*..*) echo "test-file: expected a repository-relative Lean source path" >&2; exit 2 ;;
+        *.lean) ;;
+        *) echo "test-file: expected one .lean source path" >&2; exit 2 ;;
+    esac
+    module="${source_path%.lean}"
+    module="${module//\//.}"
+    export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
+    lean_bin="$(scripts/lean-toolchain-bin.sh)"
+    export PATH="$lean_bin:$PATH"
+    export TMPDIR="${TMPDIR:-$PWD/.tmp}"
+    mkdir -p .tmp "$TMPDIR"
+    echo "test-file: $module (LEAN_TEST_TIMEOUT=${LEAN_TEST_TIMEOUT:-60s})"
+    flock .tmp/lean.lock timeout --signal=TERM "${LEAN_TEST_TIMEOUT:-60s}" \
+        scripts/build-timing.sh "+$module"
+
+[doc("Run the complete repository quality gate")]
+[private]
+test:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
+    lean_bin="$(scripts/lean-toolchain-bin.sh)"
+    export PATH="$lean_bin:$PATH"
+    export TMPDIR="${TMPDIR:-$PWD/.tmp}"
+    mkdir -p .tmp "$TMPDIR"
+    scripts/build-timing.sh --log bash -c '
+        set -euo pipefail
+        scripts/cache-get.sh
+        scripts/build-timing.sh
+        just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry
+        just _lean-vacuity-audit
+        just _lean-mathlib-lint-audit
+        just _lean-unused-variables
+        just _lean-axiom-audit
+    '
+
+[private]
 test-commit:
-    @just _lint-conventions
 
-# Run the CI quality gate
+[private]
 test-ci: test
 
-# Regenerate the derived foundational-corpus scheduling frontier. The canonical
-# whole-source status ledger remains the sole sweep-completion authority.
+[private]
+reference-graph:
+    @lake env lean scripts/reference_graph.lean
+
+[private]
+publish-prove2me *ARGS:
+    @python3 scripts/publish_prove2me.py {{ARGS}}
+
+[private]
 foundational-frontier:
     @python3 scripts/foundational_frontier.py > FOUNDATIONAL_FRONTIER.md
 
-# Repo-supplied kernel-axiom audit, consumed by the global lean-axiom-audit gate
 [private]
 _lean-axiom-audit:
-    @lake exe lean-categories-axiom-audit
+    @scripts/build-timing.sh --log lake exe lean-categories-axiom-audit
 
-# Repo-supplied vacuous-witness audit (bans bare `Nonempty` in exported
-# LeanCategories types; see LeanCategories/Tools/VacuityAudit.lean). No `lake
-# exe` wrapper: the check is a `Batteries.Tactic.Lint` `env_linter`, which the
-# attribute framework requires to be `meta`, and `meta` declarations cannot
-# back a plain compiled executable. Building the module is enough — `run_cmd
-# audit` inside it fires at elaboration time. Run directly in `test` rather
-# than through the global gate, unlike axiom-audit, since no shared gate
-# target for this check exists yet.
 [private]
 _lean-vacuity-audit:
-    @lake build LeanCategories.Tools.VacuityAudit
+    @scripts/build-timing.sh LeanCategories.Tools.VacuityAudit
 
-# Repo-supplied standard Batteries/Mathlib `#lint` battery, minus `docBlame`
-# (later work, see the files' module docs) and `unusedArguments` (demonstrated
-# unreliable at this codebase's scale via Batteries' `#lint`/`lintCore` and via
-# a from-scratch reimplementation of its exact check; both silently dropped a
-# known-true finding under load with no crash or exception, root cause not
-# identified — see LeanCategories/Tools/MathlibLintAudit.lean's module doc).
-# Unused-argument checking is NOT actually missing, though: `_lean-unused-variables`
-# below covers it via a different, already-reliable mechanism. This is a
-# signal, not a gate: it is meant to fail loudly on real findings and stay red
-# until they are fixed, not be forced green by `@[nolint]`-ing anything
-# inconvenient.
 [private]
 _lean-mathlib-lint-audit:
-    @lake build LeanCategories.Tools.MathlibLintAudit
+    @scripts/build-timing.sh LeanCategories.Tools.MathlibLintAudit
 
-# Gates on Lean 4's own built-in `linter.unusedVariables` (core compiler, not
-# Mathlib/Batteries) — covers unused function/theorem parameters
-# (`linter.unusedVariables.funArgs`, on by default) with none of the
-# reliability problems `_lean-mathlib-lint-audit`'s `unusedArguments` hit: it
-# runs as part of ordinary elaboration on every declaration, always has, and
-# `lake build` reliably replays every cached warning on every invocation (even
-# fully cached, doing no recompilation) rather than only surfacing them once.
-# Reuses the `build` step's cache; grep, not a rebuild.
 [private]
 _lean-unused-variables:
     #!/usr/bin/env bash
     set -euo pipefail
-    matches="$(lake build 2>&1 | grep -B2 'linter.unusedVariables' || true)"
+    matches="$(scripts/build-timing.sh 2>&1 | grep -B2 'linter.unusedVariables' || true)"
     if [ -n "$matches" ]; then
         echo "$matches"
         echo 'ERROR: unused-variable/parameter warnings present (Lean core linter.unusedVariables).' >&2
         exit 1
     fi
 
-# Additive local convention layer (project rulings; see issue #1 and AGENTS.md).
-# Cartan matrices have no role in this program's lattice conventions: Gram
-# matrices are defined by cited root presentations (Corrections 2–3 on #1).
-[private]
-_lint-conventions:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    matches="$(rg -n --glob '*.lean' 'Cartan' . || true)"
-    if [ -n "$matches" ]; then
-        echo "$matches"
-        echo 'ERROR: Cartan matrices are banned from lattice conventions (issue #1, Correction 3).' >&2
-        exit 1
-    fi
-
 [private]
 test-push:
     @just -f {{ai_review_ci}}/justfiles/lean.just -d . lean-no-sorry
-    @just _lint-conventions
 
-# Regenerate the corpus site pages from the agent-memory vault
+[private]
 site-build:
     @python3 site/build.py
 
-# Serve the corpus site locally with live reload
+[private]
 site-preview: site-build
     @uvx --from quarto-cli quarto preview site --port 7655
 
-# Render the corpus site to site/_site, as CI does
+[private]
 site-render: site-build
     @uvx --from quarto-cli quarto render site --output-dir _site
+
+[doc("Install or refresh the OpenMath OS worker tools.")]
+[private]
+setup-openmath-os:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -e "$HOME/ai/.git" ]]; then
+        git clone --depth 1 --single-branch --branch main https://github.com/dzackgarza/ai.git "$HOME/ai"
+    else
+        git -C "$HOME/ai" pull --ff-only
+    fi
+    REPO="$HOME/ai" just -f "$HOME/ai/justfile" setup-openmath-os

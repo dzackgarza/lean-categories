@@ -1,0 +1,23 @@
+test-file: LeanCategories.CategoryTheory.OneCat.Universes (LEAN_TEST_TIMEOUT=60s)
+run: 4250e45fe95b-20261203T205027.924610126Z
+revision: 4250e45fe95b5afa0e1c99e642d80548aaf1b732
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.Universes
+build-timing: durable log -> build-logs/4250e45fe95b-20261203T205027.924610126Z.log
+build-timing: timing log -> build-timings/4250e45fe95b-20261203T205027.924610126Z.log
+✖ [1347/1348] Building LeanCategories.CategoryTheory.OneCat.Universes (250ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/build/lib/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/LeanCategories/CategoryTheory/OneCat/Universes.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/build/lib/lean/LeanCategories/CategoryTheory/OneCat/Universes.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/build/lib/lean/LeanCategories/CategoryTheory/OneCat/Universes.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/build/ir/LeanCategories/CategoryTheory/OneCat/Universes.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001-evidence/.lake/build/ir/LeanCategories/CategoryTheory/OneCat/Universes.setup.json --json
+error: LeanCategories/CategoryTheory/OneCat/Universes.lean:46:36: Unknown identifier `Bicategory`
+error: LeanCategories/CategoryTheory/OneCat/Universes.lean:53:30: Unknown identifier `AmbientModel`
+
+Note: It is not possible to treat `AmbientModel` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+Some required targets logged failures:
+- LeanCategories.CategoryTheory.OneCat.Universes
+error: build failed
+build-timing: 0 timed module jobs -> build-timings/4250e45fe95b-20261203T205027.924610126Z.tsv
+build-timing: exit status 1
+error: Recipe `test-file` failed with exit code 1
+Command exited with non-zero status 1
+elapsed=0.66 s wall | exit=1 (status of the command above)

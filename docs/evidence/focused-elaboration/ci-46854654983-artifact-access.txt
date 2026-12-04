@@ -1,0 +1,1 @@
+Official unauthenticated build-timings artifact download: HTTP 401. The job-log endpoint also did not yield usable diagnostics through the authorized channel. No alternate access route was attempted. Detailed Run repository QC errors are therefore unclassified.

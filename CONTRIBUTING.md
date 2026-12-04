@@ -1,37 +1,49 @@
 # Contribution policies
 
-Use [TODO.md](TODO.md) to select work and [AGENTS.md](AGENTS.md) for the detailed
+Use the [Spec Kit execution order](specs/002-foundational-corpus-sweeps/tasks.md#repository-wide-execution-order) for task selection under constitution M11, and [docs/agents/corpus-acceptance.md](docs/agents/corpus-acceptance.md) for the detailed
 corpus acceptance workflow. [FOUNDATIONS.md](FOUNDATIONS.md) owns the mathematical
 constitution. The identifiers here provide stable names for contribution rules;
 the linked sections retain their full requirements.
 
 ## LC-01 — Preserve the source obligation
 
-Apply [corpus acceptance](AGENTS.md#corpus-acceptance-workflow): establish the
+Apply [corpus acceptance](docs/agents/corpus-acceptance.md#corpus-acceptance-workflow): establish the
 complete source-unit population before filtering. Preserve every hypothesis,
 quantifier, construction law, and admitted unit. Formatting and Lean availability
 do not determine mathematical scope.
 
 ## LC-02 — Reuse at the mathematical owner
 
-Apply [mapping acceptance](AGENTS.md#accept-a-mapping-against-the-whole-source-obligation).
+Apply [mapping acceptance](docs/agents/corpus-acceptance.md#accept-a-mapping-against-the-whole-source-obligation).
 Compare actual declaration inputs and conclusions with the source. Reuse valid
 canonical owners and preserve port provenance; a property of a supplied object
 does not construct the required object.
 
 ## LC-03 — Establish meaning before dependent use
 
-Apply [definition acceptance](AGENTS.md#establish-the-definition-before-dependent-use).
-Compare all defining clauses with the source, supply an intended and a separating
-example, and prove intrinsic construction laws before export or downstream use.
-Compilation establishes formal derivability, not fidelity to the named concept.
+Apply [definition acceptance](docs/agents/corpus-acceptance.md#establish-the-definition-before-dependent-use).
+Compare all defining clauses with the source and preserve the source's actual
+declaration/construction data before export or downstream use. Source examples may
+be used as semantic checks. Sweep III contains no proof work: if a proposed Lean
+representation requires a law, identity, well-definedness theorem, descent proof,
+existence/uniqueness result, or other proposition in order to build the value, use a
+source-faithful data-level representation instead. All proposition/result clauses remain
+Sweep IV work. Compilation establishes formal derivability, not fidelity to the named
+concept.
 
 ## LC-04 — Follow the execution DAG
 
-Use [TODO.md's DAG](TODO.md#execution-dag) and its existing source records.
+Use the repository-wide Spec Kit execution order and the selected task's feature and source
+records. Definition-bearing work precedes independent theorem and lemma work throughout the
+repository (constitution M11). In mixed work, construct first; independent proof work follows
+the definition layer, with all original obligations intact.
 Resume valid delivered work and respect active claims. Dependencies name required
 mathematical outputs, not shared filenames or preferred subject order. Preserve
 all unresolved obligations and reject dangling references and cycles.
+Defective: prove a standalone lemma while a missing construction remains ready, or add a false
+blocker to force queue order. Replacement: put the construction in the definition band of its
+owning Spec Kit feature and the independent proof in the later band. An issue links to the tasks;
+it does not duplicate their execution state.
 
 ## LC-05 — Record mathematical issues and papercuts when encountered
 
@@ -41,24 +53,31 @@ and concrete workflow friction, including discoveries outside the selected unit.
 Give the mathematical need, observed evidence, affected owner and consumer, and
 the precise uncertainty. Extend an existing entry for the same underlying issue.
 Link the existing source unit or TODO owner. Recording a prerequisite defect does
-not authorize using it or complete its repair; continue independent work.
+not authorize using it or complete its repair: its repair is a task before its
+consumers, and the workstream that needs the repair does that task first
+(constitution M11). Defective: an entry for a missing lemma, then work on other
+units while the consumer stays open. Replacement: the entry, the task that proves
+the lemma in its owning feature, and that task done before its consumer.
 
 ## LC-06 — Preserve concurrent work and prove delivery
 
 Read the current target before editing and preserve other workers' changes.
 Commit only the intended files after inspecting their complete diff. Use existing
 repository checks for implementation and the prose-only commit route for prose.
-Close a source only under the [whole-source closure rule](AGENTS.md#close-a-source-from-its-complete-obligations),
+Close a source only under the [whole-source closure rule](docs/agents/corpus-acceptance.md#close-a-source-from-its-complete-obligations),
 with actual declarations and checks in its existing handoff.
 
 ## LC-07 — Diagnose a red gate before further authoring
 
 The first time a commit gate, hook, or check goes red, diagnosing that failure
-becomes the current task. Stop authoring; root-cause and fix the gate, or record
-it as a blocker with a reproducer. Never continue authoring behind a red gate,
+becomes the current task. Stop authoring; root-cause and fix the gate. A gate
+defect that another repository owns is a task of that repository, which the
+workstream does first and then returns (constitution M11). Never continue authoring behind a red gate,
 and never accumulate uncommitted work around one. A gate that is red on two
 consecutive commit attempts is a defect to diagnose, not an environment
-condition to wait out.
+condition to wait out. Defective: a red axiom audit recorded as a blocker while
+authoring continues on other modules. Replacement: the audit failure root-caused
+and repaired in the next commit, before any further authoring.
 
 ## LC-08 — Verify a long-running process before waiting on it again
 
@@ -85,7 +104,7 @@ whole index (Mathlib, other Lean 4 libraries, UniMath, 1Lab, agda-categories, th
 Lean hit is imported or ported with provenance; a non-Lean hit is the reference
 implementation. Only the glue between hits and the residue no source supplies is written
 by hand, and the search record ships with the commit
-([lean-cas-dsl specs/computational-core.md](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/computational-core.md#cc-reuse--every-obligation-is-first-discharged-by-search-only-glue-and-residue-are-written), CC-REUSE).
+(constitution M8; lean-cas-dsl constitution C17).
 
 ## LC-10 — Work out the general mathematics before any special-case construction
 
@@ -216,21 +235,31 @@ an element of the units, formed there or admitted there by the evidence this lib
 with the units (LC-18), never by a claim from a caller or a leaf; one not established
 to be invertible cannot even be written as an argument of `⁻¹`.
 
-A row that violates this is ill-defined mathematics, and the registry must refuse it at
-registration (gate owed: `lean-cas-dsl` plan node `gov-registry-gates`). Until that gate exists,
-a reviewer refuses it.
+A row that violates this is ill-defined mathematics: the registry refuses it at registration
+(constitution M7; the gate of feature 001 T087), and a reviewer refuses it (constitution M10).
 
-## LC-17 — Formalization is authored blind to computation, tests and leaves
+## LC-17 — Independent mathematical authority and abstract computational API
 
 Mathematics here is written by the formalization author only, from the mathematical requirement
 and its sources. That author never reads the kernel, the language, an acceptance test or a leaf
-to decide what to write, and no agent who writes those writes here
-([`lean-cas-dsl/specs/architecture.md`](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/architecture.md),
-"Authors: one role per agent"). A downstream difficulty arrives as a written request for
+to decide what to write. A missing declaration that a consumer needs is a task of this
+repository; the consumer's workstream does it here at once as a formalization author, under
+[constitution M9](.specify/memory/constitution.md#m9-authorship-permitted-inputs-and-immediate-intake). A downstream difficulty arrives as a written request for
 mathematics, and it never shapes the answer. Formalizing an API to fit what a kernel can
 elaborate or a leaf can compute lets an implementation shape the mathematics, which the evidence
-model forbids ([AGENTS.md](AGENTS.md), "The evidence model"). Such work is not accepted however it
-reads: `bd31fe3` (2026-09-30) was authored this way and awaits independent review.
+model forbids ([AGENTS.md](AGENTS.md), "The evidence model"). Defective: an API formalized to fit
+what a kernel can elaborate (`bd31fe3`, 2026-09-30). Replacement: the API stated from its
+mathematical requirement and sources; a change authored the defective way is accepted only after
+an independent review clears it (constitution M10).
+
+The mathematical API includes abstract computational obligations: required data and operations,
+dependent signatures, their composition, and the interface that publishes these distinctions.
+Their owner may improve schemas, metadata and elaboration mechanisms. Backend independence
+forbids installed implementations from deciding meaning; it does not forbid computational API
+design. Formal laws are distinct from what a computational implementation must provide. Keep
+mathematical source comparison, totality and proof standards; never reshape a definition or proof
+statement to make a downstream generated goal succeed. An independently assessed API deficiency
+is resolved here from its mathematical need, not left indefinitely as a downstream limitation.
 
 ## LC-18 — Membership in a domain is established by the domain's own evidence
 
@@ -250,6 +279,45 @@ unit is unique, so `Invertible x` is a subsingleton and the admitted unit depend
 
 No consumer supplies that proof: the language and the kernel of `lean-cas-dsl` run the registered
 evidence and nothing else, and their build refuses any reference to mathematics or any tactic
-they could run instead (`lean-cas-dsl/specs/architecture.md`, "What must be impossible"). A
+they could run instead (lean-cas-dsl constitution C22). A
 statement whose evidence does not establish its hypotheses is invalid. The fix is never a proof
 written downstream.
+
+## LC-19 — Exhaust prior art before greenfield definitions
+
+Apply the two-stage negative-search rule in
+[docs/agents/corpus-acceptance.md](docs/agents/corpus-acceptance.md#a-bundled-row-is-matched-clause-by-clause-and-unmatched-is-the-last-resort).
+`[negative-search-complete]` closes only the bounded source-local search pass and
+does not authorize authorship. Before any definitional row may remain greenfield,
+the corpus-wide residue audit must search beyond the known indexes and local
+engines, follow newly discovered repositories/projects/branches/PRs and other
+proof-assistant implementations, and record reproducible dated search evidence in
+the canonical mapping row. Only `unmatched [residue-search-audited]` may enter the
+new-mathematics queue. A declaration that a consumer needs keeps the search of LC-09 and does
+not wait for that audit ([constitution M9](.specify/memory/constitution.md#m9-authorship-permitted-inputs-and-immediate-intake)). A worker that cannot access a relevant search surface leaves
+that part open rather than treating absence of access as a negative result.
+
+## LC-20 — Match every realized definition to the complete prose source
+
+Apply [definition acceptance](docs/agents/corpus-acceptance.md#establish-the-definition-before-dependent-use)
+locally and the final corpus-wide `definition-source-conformance` milestone in
+[TODO.md](TODO.md#execution-dag). Re-read the original prose reference and inspect
+the actual reused/imported/ported/authored Lean realization clause-by-clause. Preserve
+all declaration data, hypotheses, quantifiers, variance, universe/generalization
+choices, quotient or representative data, and claimed generality. Well-definedness,
+identities, functoriality, existence/uniqueness, exactness, square-zero, universality,
+comparison statements, and analogous propositions remain Sweep IV work without a
+Sweep-III exception. If a proposed representation requires any such proposition to
+construct the value, use the source-faithful data-level representation required by the
+[construction boundary](docs/agents/corpus-execution.md#sweep-iii-construction-boundary). Reuse existing
+formalizations first. Build success, familiar names,
+downstream theorems, and absence of `sorry` do not establish semantic fidelity.
+
+## LC-21 — Keep bulk execution state repository-local
+
+Apply [build and probe storage locality](AGENTS.md#build-and-probe-storage-stays-inside-this-repository).
+Lean build state belongs in `.lake/`; probes and disposable package experiments
+belong in repository-owned ignored scratch such as `.tmp-*/`. Do not create
+global-`/tmp` checkouts, throwaway worktrees/environments, or user-global caches
+for repository work. A workflow that would write hundreds of megabytes outside
+the repository must be redirected or redesigned before it runs.

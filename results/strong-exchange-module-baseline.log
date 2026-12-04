@@ -1,0 +1,14 @@
+run: 9aba4509ef74-20261203T174843.142887763Z
+revision: 9aba4509ef74b10f4b6ae42ba6326e844616784f
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: LeanCategories/ForMathlib/Coxeter/StrongExchange.lean
+build-timing: durable log -> build-logs/9aba4509ef74-20261203T174843.142887763Z.log
+build-timing: timing log -> build-timings/9aba4509ef74-20261203T174843.142887763Z.log
+loop: LeanCategories.ForMathlib.Coxeter.StrongExchange dependencies
+✔ [2853/2855] Built LeanCategories.ForMathlib.Coxeter.Basic (375ms)
+Build completed successfully (2855 jobs).
+loop: LeanCategories/ForMathlib/Coxeter/StrongExchange.lean elaboration
+build-timing: 1 timed module jobs -> build-timings/9aba4509ef74-20261203T174843.142887763Z.tsv
+build-timing: exit status 0

@@ -1,0 +1,430 @@
+files=98 matches=3043 returned=3
+
+[1] facebookresearch__atlas-lean	MathlibExt/Algebra/Module/AlgHomAction.lean	Lean 4	?
+
+public import Mathlib.Algebra.Algebra.Tower
+public import Mathlib.Algebra.Module.RingHom
+
+/-!
+universe u v w
+
+namespace AlgHom
+
+variable {R : Type u} {E : Type v} {M : Type w}
+• e) • m=r • (e • m)`. -/
+theorem moduleEnd_compHom_isScalarTower (ρ : E →ₐ[R] Module.End R M) :
+    letI : Module E M := Module.compHom M ρ.toRingHom
+    IsScalarTower R E M := by
+  let : Module E M := Module.compHom M ρ.toRingHom
+  apply IsScalarTower.of_algebraMap_smul
+  intro r m
+  change ρ (algebraMap R E r) m = r • m
+  simpa only [Module.algebraMap_end_apply] using
+    congrArg (fun f : Module.End R M => f m) (ρ.commutes r)
+
+end AlgHom
+
+[2] TauCetiProject__TauCeti	TauCeti/LinearAlgebra/Dual/CompRingHom.lean	Lean 4	?
+# Transporting the coefficients of linear forms
+
+`Module.Dual.compRingHom` applies a ring homomorphism to the coefficients of a linear
+form on a finite coordinate module. It treats extension of scalars and conjugation by a
+field automorphism uniformly, without choosing an algebra structure or forming a tensor
+product in its interface. Evaluation commutes with mapping the coordinates, and transport
+respects identity homomorphisms, composition, addition and scalar multiplication.
+/-- Apply a ring homomorphism to the coefficients of a linear form on a finite
+coordinate module. -/
+noncomputable def compRingHom [Finite ι] (L : Dual R (ι → R)) (f : R →+* S) : Dual S (ι → S) := by
+  classical
+  exact (Pi.basisFun S ι).constr ℕ fun i ↦ f (L (Pi.basisFun R ι i))
+
+/-- Evaluate a transported form as a sum of its transported coefficients. -/
+theorem compRingHom_apply [Fintype ι] (L : Dual R (ι → R)) (f : R →+* S) (x : ι → S) :
+    L.compRingHom f x = ∑ i, x i * f (L (Pi.basisFun R ι i)) := by
+  classical
+  simp [compRingHom, Basis.constr_apply_fintype, Pi.basisFun_equivFun, smul_eq_mul]
+
+variable [Finite ι]
+/-- Evaluation at a standard basis vector gives the corresponding transported coefficient. -/
+@[simp]
+theorem compRingHom_basisFun (L : Dual R (ι → R)) (f : R →+* S) (i : ι) :
+    L.compRingHom f (Pi.basisFun S ι i) = f (L (Pi.basisFun R ι i)) := by
+  classical
+  cases nonempty_fintype ι
+  simp [compRingHom_apply, Pi.single_apply]
+
+/-- A transported form on a single coordinate is determined by the image of that coefficient. -/
+@[simp]
+theorem compRingHom_single [DecidableEq ι] (L : Dual R (ι → R)) (f : R →+* S) (i : ι) (a : S) :
+    L.compRingHom f (Pi.single i a) = a * f (L (Pi.single i 1)) := by
+  classical
+  cases nonempty_fintype ι
+  rw [compRingHom_apply]
+  simp [Pi.single_apply]
+
+/-- Mapping the coordinates and the coefficients commutes with evaluation. -/
+@[simp]
+theorem compRingHom_apply_comp (L : Dual R (ι → R)) (f : R →+* S) (x : ι → R) :
+    L.compRingHom f (f ∘ x) = f (L x) := by
+  classical
+  cases nonempty_fintype ι
+  conv_rhs => rw [← (Pi.basisFun R ι).sum_repr x, map_sum, map_sum]
+  simp [compRingHom_apply, map_smul, smul_eq_mul]
+
+/-- Evaluation commutes with applying the homomorphism to each coordinate. -/
+@[simp]
+theorem compRingHom_apply_fun_comp (L : Dual R (ι → R)) (f : R →+* S) (x : ι → R) :
+    L.compRingHom f (fun i ↦ f (x i)) = f (L x) :=
+  L.compRingHom_apply_comp f x
+
+/-- Evaluation commutes with a bundled homomorphism acting on the coordinates. -/
+@[simp]
+theorem compRingHom_toRingHom_apply_comp {F : Type*} [FunLike F R S] [RingHomClass F R S]
+    (L : Dual R (ι → R)) (f : F) (x : ι → R) :
+    L.compRingHom (f : R →+* S) (f ∘ x) = f (L x) := by
+  simpa only [RingHom.coe_coe] using L.compRingHom_apply_comp (f : R →+* S) x
+
+/-- Evaluation commutes with a bundled homomorphism applied to each coordinate. -/
+@[simp]
+theorem compRingHom_toRingHom_apply_fun_comp {F : Type*} [FunLike F R S] [RingHomClass F R S]
+    (L : Dual R (ι → R)) (f : F) (x : ι → R) :
+    L.compRingHom (f : R →+* S) (fun i ↦ f (x i)) = f (L x) :=
+  L.compRingHom_toRingHom_apply_comp f x
+
+/-- Transport along the identity leaves a form unchanged. -/
+@[simp]
+theorem compRingHom_id (L : Dual R (ι → R)) : L.compRingHom (RingHom.id R) = L := by
+  classical
+  exact (Pi.basisFun R ι).ext fun i ↦ by simp
+
+/-- Successive coefficient transports compose. -/
+theorem compRingHom_compRingHom (L : Dual R (ι → R)) (f : R →+* S) (g : S →+* T) :
+    (L.compRingHom f).compRingHom g = L.compRingHom (g.comp f) := by
+  classical
+  exact (Pi.basisFun T ι).ext fun i ↦ by simp
+/-- Transport preserves the zero form. -/
+@[simp]
+theorem compRingHom_zero (f : R →+* S) : (0 : Dual R (ι → R)).compRingHom f = 0 := by
+  classical
+  exact (Pi.basisFun S ι).ext fun i ↦ by simp
+/-- Transport preserves addition of forms. -/
+@[simp]
+theorem compRingHom_add (L M : Dual R (ι → R)) (f : R →+* S) :
+    (L + M).compRingHom f = L.compRingHom f + M.compRingHom f := by
+  classical
+  exact (Pi.basisFun S ι).ext fun i ↦ by simp
+/-- Transport preserves finite sums of forms. -/
+@[simp]
+theorem compRingHom_sum {κ : Type*} (s : Finset κ) (L : κ → Dual R (ι → R))
+    (f : R →+* S) :
+    (∑ i ∈ s, L i).compRingHom f = ∑ i ∈ s, (L i).compRingHom f := by
+  classical
+  exact (Pi.basisFun S ι).ext fun i ↦ by simp
+/-- Coordinate projections are unchanged by coefficient transport. -/
+@[simp]
+theorem compRingHom_proj (f : R →+* S) (i : ι) :
+    compRingHom (LinearMap.proj i : Dual R (ι → R)) f = LinearMap.proj i := by
+  classical
+  exact (Pi.basisFun S ι).ext fun j ↦ by simp [Pi.basisFun_apply, Pi.single_apply]
+
+/-- An injective coefficient homomorphism gives an injective transport on forms. -/
+theorem compRingHom_injective (f : R →+* S) (hf : Function.Injective f) :
+    Function.Injective (fun L : Dual R (ι → R) ↦ L.compRingHom f) := by
+  classical
+  intro L M h
+
+/-- Transport along an injective homomorphism detects the zero form. -/
+theorem compRingHom_eq_zero_iff_of_injective {L : Dual R (ι → R)} {f : R →+* S}
+    (hf : Function.Injective f) : L.compRingHom f = 0 ↔ L = 0 :=
+  (compRingHom_injective f hf).eq_iff' (compRingHom_zero f)
+
+/-- Transport along an injective homomorphism detects equality of forms. -/
+theorem compRingHom_inj_of_injective {L M : Dual R (ι → R)} {f : R →+* S}
+    (hf : Function.Injective f) : L.compRingHom f = M.compRingHom f ↔ L = M :=
+  (compRingHom_injective f hf).eq_iff
+
+end Semiring
+/-- Coefficient transport from a simple ring, such as a division ring, detects the zero form. -/
+@[simp]
+theorem compRingHom_eq_zero_iff {L : Dual R (ι → R)} {f : R →+* S} :
+    L.compRingHom f = 0 ↔ L = 0 :=
+  compRingHom_eq_zero_iff_of_injective f.injective
+
+/-- Coefficient transport from a simple ring, such as a division ring, detects equality of
+forms. -/
+@[simp]
+theorem compRingHom_inj {L M : Dual R (ι → R)} {f : R →+* S} :
+    L.compRingHom f = M.compRingHom f ↔ L = M :=
+  compRingHom_inj_of_injective f.injective
+
+end SimpleRing
+/-- Transport preserves negation of forms. -/
+@[simp]
+theorem compRingHom_neg (L : Dual R (ι → R)) (f : R →+* S) :
+    (-L).compRingHom f = -L.compRingHom f := by
+  classical
+  exact (Pi.basisFun S ι).ext fun i ↦ by simp
+/-- Transport preserves subtraction of forms. -/
+@[simp]
+theorem compRingHom_sub (L M : Dual R (ι → R)) (f : R →+* S) :
+    (L - M).compRingHom f = L.compRingHom f - M.compRingHom f := by
+  simp [sub_eq_add_neg]
+/-- Transport applies the coefficient homomorphism to scalars. -/
+@[simp]
+theorem compRingHom_smul (L : Dual R (ι → R)) (f : R →+* S) (a : R) :
+    (a • L).compRingHom f = f a • L.compRingHom f := by
+  classical
+  exact (Pi.basisFun S ι).ext fun i ↦ by simp [smul_eq_mul]
+/-- A coefficient homomorphism commuting with the base-ring maps preserves evaluation
+on base-ring points. -/
+theorem compRingHom_apply_algebraMap_comp_of_commutes (L : Dual R (ι → R)) (f : R →+* S)
+    (hf : ∀ a, f (algebraMap A R a) = algebraMap A S a) (x : ι → A) :
+    L.compRingHom f (algebraMap A S ∘ x) = f (L (algebraMap A R ∘ x)) := by
+  have h : algebraMap A S ∘ x = f ∘ (algebraMap A R ∘ x) := by
+    ext i
+    exact (hf (x i)).symm
+  rw [h, compRingHom_apply_comp]
+
+/-- Transport along an algebra homomorphism commutes with evaluation on points over the
+base ring. In particular this applies to conjugation fixing the base field. -/
+@[simp]
+theorem compRingHom_apply_algebraMap_comp {F : Type*} [FunLike F R S] [AlgHomClass F A R S]
+    (L : Dual R (ι → R)) (f : F) (x : ι → A) :
+    L.compRingHom (f : R →+* S) (algebraMap A S ∘ x) =
+      f (L (algebraMap A R ∘ x)) := by
+  exact L.compRingHom_apply_algebraMap_comp_of_commutes (f : R →+* S)
+    (AlgHomClass.commutes f) x
+
+/-- Evaluation on base-ring coordinates commutes with transport by an algebra homomorphism. -/
+@[simp]
+theorem compRingHom_apply_fun_algebraMap {F : Type*} [FunLike F R S] [AlgHomClass F A R S]
+    (L : Dual R (ι → R)) (f : F) (x : ι → A) :
+    L.compRingHom (f : R →+* S) (fun i ↦ algebraMap A S (x i)) =
+      f (L (fun i ↦ algebraMap A R (x i))) :=
+  L.compRingHom_apply_algebraMap_comp f x
+
+end Algebra
+/-- Extension of coefficients in an algebra tower preserves evaluation on base-ring points. -/
+@[simp]
+theorem compRingHom_algebraMap_apply_algebraMap_comp (L : Dual R (ι → R)) (x : ι → A) :
+    L.compRingHom (algebraMap R S) (algebraMap A S ∘ x) =
+      algebraMap R S (L (algebraMap A R ∘ x)) :=
+  L.compRingHom_apply_algebraMap_comp_of_commutes (algebraMap R S)
+    (fun a ↦ (IsScalarTower.algebraMap_apply A R S a).symm) x
+
+/-- Evaluation on base-ring coordinates commutes with extension along an algebra tower. -/
+@[simp]
+theorem compRingHom_algebraMap_apply_fun_algebraMap (L : Dual R (ι → R)) (x : ι → A) :
+    L.compRingHom (algebraMap R S) (fun i ↦ algebraMap A S (x i)) =
+      algebraMap R S (L (fun i ↦ algebraMap A R (x i))) :=
+  L.compRingHom_algebraMap_apply_algebraMap_comp x
+
+end ScalarTower
+applied entrywise. -/
+@[simp]
+theorem toMatrix'_pi_compRingHom (L : κ → Dual R (ι → R)) (f : R →+* S) :
+    LinearMap.toMatrix' (LinearMap.pi fun i ↦ (L i).compRingHom f) =
+      (LinearMap.toMatrix' (LinearMap.pi L)).map f := by
+  ext i j
+/-- A transported system of forms is linearly independent exactly when the transported
+coefficient vectors of its forms are. -/
+theorem linearIndependent_compRingHom_iff_comp {L : κ → Dual R (ι → R)} {f : R →+* S} :
+    LinearIndependent S (fun i ↦ (L i).compRingHom f) ↔
+      LinearIndependent S (fun i ↦ f ∘ fun j ↦ L i (Pi.basisFun R ι j)) := by
+  rw [linearIndependent_iff_apply_basis (Pi.basisFun S ι)]
+  simp only [compRingHom_basisFun, Function.comp_def]
+
+end LinearIndependent
+variable {R S ι κ : Type*} [CommRing R] [CommRing S] [Finite ι]
+
+/-- The determinant of a square system of forms commutes with coefficient transport. -/
+@[simp]
+theorem det_pi_compRingHom (L : ι → Dual R (ι → R)) (f : R →+* S) :
+    LinearMap.det (LinearMap.pi fun i ↦ (L i).compRingHom f) =
+      f (LinearMap.det (LinearMap.pi L)) := by
+  classical
+  cases nonempty_fintype ι
+  rw [← LinearMap.det_toMatrix', toMatrix'_pi_compRingHom, ← RingHom.mapMatrix_apply,
+    ← RingHom.map_det, LinearMap.det_toMatrix']
+
+/-- An injective homomorphism into an integral domain preserves and reflects linear
+independence of forms. The system need not be square, nor have finitely many forms. -/
+theorem linearIndependent_compRingHom_iff_of_injective [IsDomain S]
+    {L : κ → Dual R (ι → R)} {f : R →+* S} (hf : Function.Injective f) :
+    LinearIndependent S (fun i ↦ (L i).compRingHom f) ↔ LinearIndependent R L := by
+  let := f.toAlgebra
+  have : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).2 hf
+  rw [linearIndependent_compRingHom_iff_comp, linearIndependent_iff_apply_basis (Pi.basisFun R ι),
+    ← f.algebraMap_toAlgebra]
+  exact linearIndependent_algebraMap_comp_iff
+/-- Transport from a field preserves and reflects linear independence of forms. -/
+@[simp]
+theorem linearIndependent_compRingHom_iff {L : κ → Dual R (ι → R)} {f : R →+* S} :
+    LinearIndependent S (fun i ↦ (L i).compRingHom f) ↔ LinearIndependent R L := by
+  let := f.toAlgebra
+  rw [linearIndependent_compRingHom_iff_comp, linearIndependent_iff_apply_basis (Pi.basisFun R ι),
+    ← f.algebraMap_toAlgebra]
+  exact TauCeti.linearIndependent_algebraMap_comp_iff_of_field
+example (L : κ → Dual F (ι → F)) (hL : LinearIndependent F L) (f : F →ₐ[K] E)
+    (σ : E ≃ₐ[K] E) :
+    LinearIndependent E (fun i ↦ ((L i).compRingHom f.toRingHom).compRingHom σ.toRingHom) := by
+  simpa using hL
+-- On base-field points, the new value is the conjugate of the extended original value.
+example (L : Dual F (ι → F)) (f : F →ₐ[K] E) (σ : E ≃ₐ[K] E) (x : ι → K) :
+    (L.compRingHom ((σ : E →+* E).comp (f : F →+* E)))
+      (fun i ↦ algebraMap K E (x i)) = σ (f (L (fun i ↦ algebraMap K F (x i)))) := by
+  rw [← compRingHom_compRingHom]
+  simp
+
+[3] TauCetiProject__TauCeti	TauCeti/Algebra/Algebra/Pi.lean	Lean 4	?
+module
+
+-- Public: `Pi.evalAlgHom` and `AlgHom.eq_piEvalAlgHom` both occur in the statements below.
+public import Mathlib.Algebra.Algebra.Pi
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+
+Let `R` be a nontrivial commutative semiring without zero divisors and `ι` a finite index type.
+Mathlib's `AlgHom.eq_piEvalAlgHom` says that every `R`-algebra homomorphism `(ι → R) →ₐ[R] R` is a
+coordinate evaluation `Pi.evalAlgHom R _ s`. Distinct coordinates give distinct evaluations, since
+they disagree on `Pi.single s 1`, so the evaluations enumerate those homomorphisms **without
+repetition**: `Pi.evalAlgHomEquiv` packages that as an equivalence `ι ≃ ((ι → R) →ₐ[R] R)`.
+More generally, `AlgHom.sigmaEquivPi` identifies algebra maps from a finite product into a
+nontrivial semiring without zero divisors with maps from one factor, precomposed with its
+projection, so a sum over the maps from a finite product splits along the factors
+(`AlgHom.finsum_apply_pi`).
+
+The injectivity half, `Pi.evalAlgHom_injective`, is what Mathlib does not record, and it is what
+makes the equivalence useful for counting: a split commutative algebra has exactly as many
+characters as it has factors. The Burnside--Dixon--Schneider algorithm consumes it in that form, to
+count the central characters of a group algebra whose centre has been split into coordinates.
+
+For any algebra over a field, `AlgHom.surjective_pi_of_injective` supplies finite
+interpolation at distinct augmentations, without commutativity or finite generation. It follows
+from Mathlib's `linearIndependent_monoidHom` (Dedekind independence) and
+Over any nontrivial commutative semiring, an algebra map `φ : (ι → T) →ₐ[T] (κ → T)` whose matrix
+entries `φ (Pi.single i 1) j` are all `0` or `1` is induced by a map of index sets `κ → ι`
+(`AlgHom.exists_apply_eq_comp_of_entries`). This computes equalizers of algebra maps between split
+algebras.
+
+For a finite-dimensional algebra over a field, `TauCeti.AlgHom.pi_bijective_of_injective`
+identifies evaluation at a finite family of distinct characters with the function algebra,
+provided those characters separate elements. The same evaluation, at all characters, is bijective
+as soon as there are at least as many characters as the dimension
+(`TauCeti.AlgHom.pi_id_bijective_of_finrank_le_card`): such an algebra is split, a finite product
+of copies of the base field. This is how a finite scheme over a field with as many rational points
+as its degree is shown to be étale. Over any commutative ring `A`, evaluation at sections
+`sᵢ : B →ₐ[A] A` is bijective as soon as their matrix `(sᵢ(bⱼ))` on a basis `(bⱼ)` of `B` has unit
+determinant (`TauCeti.AlgHom.pi_bijective_of_isUnit_det`); for a finite étale algebra or the
+splitting of `R ⊗ 𝓞 L`, that determinant squares to a discriminant.
+## Main definitions
+
+* `AlgHom.surjective_pi_of_injective`: distinct finitely many augmentations admit arbitrary
+  simultaneous values.
+* `AlgHom.exists_apply_eq_comp_of_entries`: an algebra map `(ι → T) →ₐ[T] (κ → T)` whose matrix
+  entries are all `0` or `1` is induced by a map `κ → ι`.
+* `AlgHom.exists_eq_comp_piEvalAlgHom`: an algebra homomorphism from a finite product of algebras
+  into a domain factors through one of the projections.
+* `AlgHom.sigmaEquivPi`: maps from a finite product into a nontrivial semiring without zero divisors
+  are precisely maps from one factor, precomposed with its projection.
+* `AlgHom.finsum_apply_pi`: `∑_{φ : ∏ Aᵢ → B} φ x = ∑ᵢ ∑_{σ : Aᵢ → B} σ (xᵢ)`.
+* `Pi.evalAlgHom_injective`: distinct coordinates give distinct evaluation homomorphisms.
+* `Pi.evalAlgHomEquiv`: the coordinates of `ι → R` are exactly the `R`-algebra homomorphisms
+  `(ι → R) →ₐ[R] R`.
+* `Algebra.TensorProduct.eq_of_pi_injective_of_pi_bijective`: separating characters of `C` and
+  characters identifying `D` with a function algebra give separating characters of `C ⊗[R] D`.
+* `TauCeti.AlgHom.pi_id_bijective_of_finrank_le_card`: a finite-dimensional algebra over a field
+  with at least as many characters as its dimension is the algebra of functions on its characters.
+* `TauCeti.AlgHom.funLeft`: precomposition of a dependent product algebra with an index map.
+* `TauCeti.AlgHom.pi_bijective_of_isUnit_det`: over any commutative ring, evaluation at sections
+  whose matrix on some basis has unit determinant is bijective.
+* `Pi.single_one_eq_algebraMap_comp`: a standard basis vector of `ι → A` is the image of a
+/-- Distinct coordinates give distinct evaluation homomorphisms out of a power of a nontrivial
+`R`-algebra. -/
+theorem evalAlgHom_injective (A : Type*) [Semiring A] [Algebra R A] [Nontrivial A] :
+    Function.Injective (Pi.evalAlgHom R fun _ : ι => A) := by
+  classical
+  intro s t hst
+  by_contra hne
+  have h := DFunLike.congr_fun hst (Pi.single s 1)
+  rw [evalAlgHom_apply, evalAlgHom_apply, Pi.single_eq_same,
+    Pi.single_eq_of_ne (Ne.symm hne)] at h
+  exact one_ne_zero h
+
+/-- **The `R`-algebra homomorphisms out of `ι → R` are the coordinate evaluations, each occurring
+once.** Surjectivity is Mathlib's `AlgHom.eq_piEvalAlgHom`; injectivity holds because the
+evaluations at two distinct coordinates take the values `1` and `0` on `Pi.single`. -/
+noncomputable def evalAlgHomEquiv : ι ≃ ((ι → R) →ₐ[R] R) :=
+  Equiv.ofBijective (Pi.evalAlgHom R fun _ => R)
+    ⟨evalAlgHom_injective R ι R,
+      fun φ => φ.eq_piEvalAlgHom.imp fun _ hs => hs.symm⟩
+
+@[simp]
+theorem evalAlgHomEquiv_apply (s : ι) :
+    evalAlgHomEquiv R ι s = Pi.evalAlgHom R (fun _ => R) s :=
+  (rfl)
+end Pi
+
+namespace AlgHom
+
+/-- Distinct finitely many augmentations to the ground field admit arbitrary simultaneous
+theorem surjective_pi_of_injective {K A ι : Type*} [Field K] [Semiring A] [Algebra K A]
+    [_root_.Finite ι] (f : ι → A →ₐ[K] K) (hf : Function.Injective f) :
+    Function.Surjective (AlgHom.pi f) := by
+  have hli : LinearIndependent K (fun i : ι ↦ (f i : A → K)) :=
+    (linearIndependent_monoidHom A K).comp
+      (fun i ↦ (f i).toRingHom.toMonoidHom)
+      (fun i j hij ↦ hf <| AlgHom.ext fun x ↦ congrArg (fun m : A →* K ↦ m x) hij)
+  have hspan : Submodule.span K (Set.range (AlgHom.pi f).toLinearMap) = ⊤ :=
+    span_flip_eq_top_iff_linearIndependent.mpr hli
+  have hr : LinearMap.range (AlgHom.pi f).toLinearMap = ⊤ := by
+    simpa only [← LinearMap.coe_range, Submodule.span_eq] using hspan
+  exact LinearMap.range_eq_top.mp hr
+    conv_lhs => rw [hs]
+    rw [map_sum, Finset.sum_apply]
+    exact Finset.sum_congr rfl fun i _ ↦ by rw [map_smul, Pi.smul_apply, smul_eq_mul]
+  rw [hφs, Finset.sum_eq_single (u j) (fun i _ hi ↦ ?_) (by simp), hu j, mul_one]
+  have hprod : (Pi.single i 1 : ι → T) * Pi.single (u j) 1 = 0 := by
+/-- **An algebra homomorphism from a finite product into a domain factors through a projection.**
+For a finite family of `R`-algebras `A i` and an `R`-algebra `B` without zero divisors, every
+`φ : (Π i, A i) →ₐ[R] B` is `ψ ∘ Pi.evalAlgHom R A i` for some `i` and `ψ : A i →ₐ[R] B`. This
+generalises Mathlib's `AlgHom.eq_piEvalAlgHom`, the case `A i = B = R`. -/
+theorem exists_eq_comp_piEvalAlgHom {R ι : Type*} [CommSemiring R] [_root_.Finite ι]
+    {A : ι → Type*} [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)] {B : Type*} [Semiring B]
+    [Algebra R B] [NoZeroDivisors B] [Nontrivial B] (φ : (Π i, A i) →ₐ[R] B) :
+    ∃ i, ∃ ψ : A i →ₐ[R] B, φ = ψ.comp (Pi.evalAlgHom R A i) := by
+  classical
+  have := Fintype.ofFinite ι
+      map_zero' := by simp
+      map_add' a b := by rw [Pi.single_add, map_add]
+      commutes' r := by rw [← Pi.algebraMap_apply ι A r i, ← h4, AlgHom.commutes] },
+    AlgHom.ext h4⟩
+
+/-- Maps from a finite product into a nontrivial domain are precisely maps from one factor,
+    (Σ i, A i →ₐ[R] B) ≃ ((Π i, A i) →ₐ[R] B) := by
+  classical
+  refine Equiv.ofBijective (fun f ↦ f.2.comp (Pi.evalAlgHom R A f.1)) ⟨?_, ?_⟩
+  · rintro ⟨i, φ⟩ ⟨j, ψ⟩ h
+    have hij : i = j := by
+    simpa using this
+  · intro φ
+    obtain ⟨i, ψ, rfl⟩ := φ.exists_eq_comp_piEvalAlgHom
+    exact ⟨⟨i, ψ⟩, rfl⟩
+    (B : Type*) [Semiring B] [Algebra R B] [NoZeroDivisors B] [Nontrivial B]
+    (i : ι) (φ : A i →ₐ[R] B) :
+    sigmaEquivPi A B ⟨i, φ⟩ = φ.comp (Pi.evalAlgHom R A i) :=
+  (rfl)
+  simp [finsum_eq_sum_of_fintype]
+
+end AlgHom
+
+open scoped TensorProduct
+coordinates. -/
+theorem eq_of_pi_injective_of_pi_bijective {χ : ι → C →ₐ[R] R} {ψ : κ → D →ₐ[R] R}
+    (hχ : Function.Injective (AlgHom.pi χ)) (hψ : Function.Bijective (AlgHom.pi ψ))
+    {x y : C ⊗[R] D}
+    (h : ∀ i j,
+        rw [hz, hz']
+  exact F.injective <| funext fun j ↦ hχ <| funext fun i ↦ by
+    rw [_root_.AlgHom.pi_apply, _root_.AlgHom.pi_apply, hF, hF, h]
+
+end Algebra.TensorProduct

@@ -83,23 +83,33 @@ noncomputable def algebrasForgetRealization (K : Algebra.CommutativeRings.{u}) :
   { sourceRealization := algebrasRealization K
     targetRealization := commutativeRingsRealization }
 
+/-- The chosen scalar extension determined by the actual coefficient ring map. -/
+def scalarAlgebra (R S : CommRingCat.{0}) (f : R ⟶ S) : algebrasCategory R :=
+  Under.mk f
+
+/-- Evaluation in the chosen scalar algebra uses precisely its defining coefficient map. -/
+theorem evaluation_scalarAlgebra (R S : CommRingCat.{0}) (f : R ⟶ S)
+    (p : Polynomial R) (x : S) :
+    ConcreteCategory.hom (C := Type) (Polynomials.evaluation R (scalarAlgebra R S f)) (p, x) =
+      Polynomial.eval₂ f.hom x p := rfl
+
 /-- `K[x₀, …, xₙ₋₁]` as a `K`-algebra. -/
-noncomputable def mvAlgebra (n : ℕ) (K : Type) [CommRing K] :
-    algebrasCategory (CommRingCat.of K) :=
+noncomputable def mvAlgebra (n : ℕ) (K : CommRingCat.{0}) :
+    algebrasCategory K :=
   Under.mk (CommRingCat.ofHom (MvPolynomial.C : K →+* MvPolynomial (Fin n) K))
 
 /-- The underlying set of the `K`-algebra `K[x₀, …, xₙ₋₁]` is `K[x₀, …, xₙ₋₁]`. -/
-def mvAlgebraIdentification (n : ℕ) (K : Type) [CommRing K] :
+def mvAlgebraIdentification (n : ℕ) (K : CommRingCat.{0}) :
     (MvPolynomials.mvPolynomials n K : Foundation.PowerSets.SetsCat.{0}) ≅
       MvPolynomials.mvPolynomials n K :=
   Iso.refl _
 
 /-- `K[x]` as a `K`-algebra. -/
-noncomputable def polyAlgebra (K : Type) [CommRing K] : algebrasCategory (CommRingCat.of K) :=
+noncomputable def polyAlgebra (K : CommRingCat.{0}) : algebrasCategory K :=
   Under.mk (CommRingCat.ofHom (Polynomial.C : K →+* Polynomial K))
 
 /-- The underlying set of the `K`-algebra `K[x]` is `K[x]`. -/
-def polyAlgebraIdentification (K : Type) [CommRing K] :
+def polyAlgebraIdentification (K : CommRingCat.{0}) :
     (Polynomials.polynomials K : Foundation.PowerSets.SetsCat.{0}) ≅ Polynomials.polynomials K :=
   Iso.refl _
 
@@ -126,6 +136,10 @@ normalized_registry .functor
     realization := `CasCatalogue.Algebra.Algebras.algebrasForgetRealization
     expression := Algebra.Algebras.AlgebrasForgetExpr
     structural := true }
+
+normalized_registry .object
+  { id := ⟨"obj.algebras.scalar_extension"⟩, category := CategoryId.algebras
+    name := "ScalarAlgebra", declaration := `CasCatalogue.Algebra.Algebras.scalarAlgebra }
 
 normalized_registry .object
   { id := ⟨"obj.algebras.mv_polynomials"⟩, category := CategoryId.algebras, name := "MvPoly"

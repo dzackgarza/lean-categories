@@ -1,5 +1,7 @@
 .lake/
+/.tmp/
 .tmp-*
+/build-logs/
 __pycache__/
 /.agents
 /.hermes

@@ -1,0 +1,12 @@
+fixed_generator_basis: byte-identical original span
+fixed_gram: byte-identical original span
+coord_matrices: byte-identical original span
+FixedTests: byte-identical at base and candidate
+pairing_sum_left: exactly one public declaration, retained through Arithmetic
+pairing_sum_right: exactly one public declaration, retained through Arithmetic
+pairing_sum_sum: exactly one public declaration, retained through Arithmetic
+tdp_pairing_involution_self: only in private-helper owner
+tdp_fold_square_of_orthogonal: only in private-helper owner
+No native_decide, axiom or sorry added in the final repair files
+All 15 final axiom reports: exactly [propext, Classical.choice, Quot.sound]
+Import graph: exactly 50 project modules

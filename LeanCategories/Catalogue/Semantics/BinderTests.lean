@@ -6,6 +6,7 @@ module
 
 public import LeanCategories.Catalogue.Semantics.Algebra.Calculus
 public import LeanCategories.Catalogue.Semantics.Algebra.FiniteSums
+public import LeanCategories.Catalogue.Semantics.Algebra.CommutativeMonoids
 public import LeanCategories.Catalogue.Semantics.Algebra.Series
 public import LeanCategories.Catalogue.Semantics.Algebra.RealLimits
 public import LeanCategories.Catalogue.Semantics.Algebra.NamedRings
@@ -64,7 +65,7 @@ theorem realNumeral_zero : ConcreteCategory.hom (C := Type) (realNumeral 0) 0 = 
 /-- `t ↦ sin t / t` on `ℝ ∖ {0}`: `sin` of the inclusion `ℝ ∖ {0} ↪ ℝ`, divided by the unit `t`
 (`ℝ ∖ {0} ↪ ℝˣ`). -/
 noncomputable def sinOverT : puncturedLine (realNumeral 0) → ℝ := fun t =>
-  ConcreteCategory.hom (C := Type) (Units.divide ℝ)
+  ConcreteCategory.hom (C := Type) (Units.divide (MonCat.of ℝ))
     (ConcreteCategory.hom (C := Type) Calculus.sin
       (ConcreteCategory.hom (C := Type) (puncturedInclusion (realNumeral 0)) t),
      ConcreteCategory.hom (C := Type) (puncturedUnits (realNumeral 0) rfl) t)
@@ -83,8 +84,8 @@ theorem limit_sin_div_self (h : ∃ L, Tendsto sinOverT (approach (realNumeral 0
   simp [sinOverT, Units.divide, Calculus.sin, puncturedInclusion, puncturedUnits, div_eq_mul_inv]
 
 /-- `u ↦ 1/u` on `ℝˣ`: the division of `1` by the unit `u`. -/
-noncomputable def reciprocal : Units.units ℝ → ℝ := fun u =>
-  ConcreteCategory.hom (C := Type) (Units.divide ℝ)
+noncomputable def reciprocal : Units.units (MonCat.of ℝ) → ℝ := fun u =>
+  ConcreteCategory.hom (C := Type) (Units.divide (MonCat.of ℝ))
     (ConcreteCategory.hom (C := Type) (realNumeral 1) 0, u)
 
 /-- **`lim_{t → ∞} 1/t = 0`.** -/
@@ -124,10 +125,10 @@ build their maps with `puncturedUnits _ rfl` there. -/
 example : id (NamedRings.ringNumeral NumberSystems.ringReals 0) = zeroPoint := rfl
 
 /-- `t ↦ sin t / t` on `ℝˣ`: `sin` of the units' inclusion, divided by the unit `t`. -/
-noncomputable def sinOverUnit : Units.units ℝ → ℝ := fun t =>
-  ConcreteCategory.hom (C := Type) (Units.divide ℝ)
+noncomputable def sinOverUnit : Units.units (MonCat.of ℝ) → ℝ := fun t =>
+  ConcreteCategory.hom (C := Type) (Units.divide (MonCat.of ℝ))
     (ConcreteCategory.hom (C := Type) Calculus.sin
-      (ConcreteCategory.hom (C := Type) (Units.inclusion ℝ) t), t)
+      (ConcreteCategory.hom (C := Type) (Units.inclusion (MonCat.of ℝ)) t), t)
 
 /-- **`lim_{t → 0} sin t / t = 1`**, the map read on `ℝˣ`. -/
 theorem limitOnUnits_sin_div_self
@@ -151,6 +152,33 @@ example (L : ℝ) :
   tendsto_approach_iff_approachUnits _ _ _ (fun t _ => by
     simp [sinOverT, sinOverUnit, Units.divide, Calculus.sin, puncturedInclusion, puncturedUnits,
       Units.inclusion]) L
+
+/-- The actual values agree on the two presentations of the same map. -/
+example (f : convergentMaps (realNumeral 0)) (g : convergentMapsOnUnits (realNumeral 0))
+    (agree : ∀ (x : puncturedLine (realNumeral 0)) (y : Units.units (MonCat.of ℝ)),
+      x.val = (y : ℝ) → f.toFun x = g.toFun y) :
+    ConcreteCategory.hom (C := Type) (limit (realNumeral 0)) f =
+      ConcreteCategory.hom (C := Type) (limitOnUnits (realNumeral 0)) g :=
+  limitOn_compare _ _ (puncturedInclusion (realNumeral 0))
+    (Units.inclusion (MonCat.of ℝ)) (realNumeral 0)
+    (puncturedInclusion_mono _) unitsInclusion_mono
+    (punctured_mem_nhdsNE _) (units_mem_nhdsNE _) f g agree
+
+/-- The whole real line is another instance, without a new binder declaration. -/
+example (a : fin 1 ⟶ reals) (c : ℝ) (p : fin 1) :
+    ∃ (m : Mono (𝟙 reals))
+      (h : Set.range (ConcreteCategory.hom (C := Type) (𝟙 reals)) ∈
+        𝓝[≠] ConcreteCategory.hom (C := Type) a 0),
+    ConcreteCategory.hom (C := Type)
+      (admitConvergentOn reals (𝟙 reals) a m h (fun _ => c) ⟨c, tendsto_const_nhds⟩ ≫
+        limitOn reals (𝟙 reals) a m h) p = c := by
+  have m : Mono (𝟙 reals) := inferInstance
+  have h : Set.range (ConcreteCategory.hom (C := Type) (𝟙 reals)) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0 := by
+    change Set.range (id : ℝ → ℝ) ∈ _
+    rw [Set.range_id]
+    exact Filter.univ_mem
+  exact ⟨m, h, limitOn_eq _ _ _ m h _ c tendsto_const_nhds⟩
 
 end Limits
 
@@ -197,27 +225,29 @@ noncomputable def squaresTimesPowers : ℕ → PowerSeries ℤ :=
 `k²`. -/
 theorem powerSeriesSum_squares (h : Summable squaresTimesPowers) (p : fin 1) :
     ConcreteCategory.hom (C := Type)
-      (Series.admit (PowerSeries ℤ) naturals squaresTimesPowers h ≫ powerSeriesSum ℤ naturals) p =
+      (Series.admit (powerSeriesTAdic (CommRingCat.of ℤ)) naturals squaresTimesPowers h ≫
+        powerSeriesSum (CommRingCat.of ℤ) naturals) p =
       PowerSeries.mk fun n => (n : ℤ) ^ 2 :=
   tsum_C_mul_X_pow fun n => (n : ℤ) ^ 2
 
 theorem powerSeriesSum_squares_coeff (h : Summable squaresTimesPowers) (p : fin 1) (k : ℕ) :
     PowerSeries.coeff k (ConcreteCategory.hom (C := Type)
-      (Series.admit (PowerSeries ℤ) naturals squaresTimesPowers h ≫ powerSeriesSum ℤ naturals) p) =
+      (Series.admit (powerSeriesTAdic (CommRingCat.of ℤ)) naturals squaresTimesPowers h ≫
+        powerSeriesSum (CommRingCat.of ℤ) naturals) p) =
       (k : ℤ) ^ 2 := by
   rw [powerSeriesSum_squares h p, PowerSeries.coeff_mk]
 
 /-- **`∑_{n ∈ ℕ} (1/2)ⁿ = 2`** in `ℝ` (Mathlib `tsum_geometric_two`). -/
 theorem realSeriesSum_geometric (h : Summable fun n : ℕ => ((1 : ℝ) / 2) ^ n) (p : fin 1) :
     ConcreteCategory.hom (C := Type)
-      (Series.admit ℝ naturals (fun n => ((1 : ℝ) / 2) ^ n) h ≫ realSeriesSum naturals) p = 2 :=
+      (Series.admit realsTop naturals (fun n => ((1 : ℝ) / 2) ^ n) h ≫ realSeriesSum naturals) p = 2 :=
   tsum_geometric_two
 
 /-- `∑_{n ∈ ℕ} (1/2)ⁿ = 2` in `ℂ`: the sum of the complex series is that of the real one, along
 `ℝ ↪ ℂ` (Mathlib `Complex.ofReal_tsum`). -/
 theorem complexSeriesSum_geometric (h : Summable fun n : ℕ => ((1 : ℂ) / 2) ^ n) (p : fin 1) :
     ConcreteCategory.hom (C := Type)
-      (Series.admit ℂ naturals (fun n => ((1 : ℂ) / 2) ^ n) h ≫ complexSeriesSum naturals) p =
+      (Series.admit complexesTop naturals (fun n => ((1 : ℂ) / 2) ^ n) h ≫ complexSeriesSum naturals) p =
       2 := by
   change ∑' n : ℕ, ((1 : ℂ) / 2) ^ n = 2
   have : (fun n : ℕ => ((1 : ℂ) / 2) ^ n) = fun n => ((((1 : ℝ) / 2) ^ n : ℝ) : ℂ) := by
@@ -231,23 +261,33 @@ end Series
 
 section FiniteSums
 
-open CasCatalogue.Algebra.FiniteSums
+open CasCatalogue.Algebra.FiniteSums CasCatalogue.Algebra.CommMonoids
 
 /-- The finite subset `{1, 2, 3} ⊆ ℤ`. -/
 def oneTwoThree : fin 1 ⟶ CasCatalogue.Foundation.FiniteSubsets.finiteSubsets ℤ :=
   TypeCat.ofHom fun _ => {1, 2, 3}
 
+/-- The additive commutative monoid of the ring `ℤ`, along `Ring → AddCommMon`. -/
+abbrev integersAdditive : AdditiveCommutativeMonoids.{0} :=
+  ringsAdditiveCommutative.toFunctor.obj NamedRings.ringIntegers
+
+/-- The multiplicative commutative monoid of the commutative ring `ℤ`, along `CommRing → CommMon`. -/
+abbrev integersMultiplicative : CommutativeMonoids.{0} :=
+  commutativeRingsMultiplicative.toFunctor.obj (CommRingCat.of ℤ)
+
 /-- **`∑_{t ∈ {1, 2, 3}} t² = 14`.** -/
 theorem sumOver_squares (p : fin 1) :
     ConcreteCategory.hom (C := Type)
-      (Foundation.Maps.admit ℤ ℤ (fun t => t ^ 2) ≫ sumOver ℤ ℤ oneTwoThree) p = 14 := by
+      (Foundation.Maps.admit ℤ (addCommMonoidCarrier integersAdditive) (fun t => t ^ 2) ≫
+        sumOver ℤ integersAdditive oneTwoThree) p = (14 : ℤ) := by
   change ∑ t ∈ ({1, 2, 3} : Finset ℤ), t ^ 2 = 14
   decide
 
 /-- **`∏_{t ∈ {1, 2, 3}} t = 6`.** -/
 theorem prodOver_id (p : fin 1) :
     ConcreteCategory.hom (C := Type)
-      (Foundation.Maps.admit ℤ ℤ (fun t => t) ≫ prodOver ℤ ℤ oneTwoThree) p = 6 := by
+      (Foundation.Maps.admit ℤ (commMonoidCarrier integersMultiplicative) (fun t => t) ≫
+        prodOver ℤ integersMultiplicative oneTwoThree) p = (6 : ℤ) := by
   change ∏ t ∈ ({1, 2, 3} : Finset ℤ), t = 6
   decide
 
@@ -268,8 +308,6 @@ run_meta expectRegistered "obj.sets.convergent_maps_at_infinity" ``RealLimits.co
 #guard_msgs in
 run_meta expectRegistered "obj.sets.summable_families" ``Series.summableEvidence
 
--- The maps convergent at their points: `sin t / t` at `0`, `1/t` at `±∞`, `1/t + 3` at `−∞`,
--- `t² + 1` at `2`, `exp t` at `1`.
 #guard_msgs in
 run_elab do
   expectEstablished RealLimits.convergenceEvidence
@@ -279,7 +317,8 @@ run_elab do
           (RealLimits.approachInfinity RealLimits.infinity) (𝓝 L)),
      ← `(∃ L, Tendsto CasCatalogue.BinderTests.reciprocal
           (RealLimits.approachInfinity RealLimits.negInfinity) (𝓝 L)),
-     ← `(∃ L, Tendsto (fun u : Units.units ℝ => CasCatalogue.BinderTests.reciprocal u + 3)
+     ← `(∃ L, Tendsto
+          (fun u : Units.units (MonCat.of ℝ) => CasCatalogue.BinderTests.reciprocal u + 3)
           (RealLimits.approachInfinity RealLimits.negInfinity) (𝓝 L)),
      ← `(∃ L, Tendsto (fun t : RealLimits.puncturedLine (CasCatalogue.BinderTests.realNumeral 2) =>
             (ConcreteCategory.hom (C := Type)
@@ -291,14 +330,10 @@ run_elab do
                 (RealLimits.puncturedInclusion (CasCatalogue.BinderTests.realNumeral 1)) t))
           (RealLimits.approach (CasCatalogue.BinderTests.realNumeral 1)) (𝓝 L))]
 
--- The statements as a consumer forms them: the numeral `1 ∈ ℝ` as the image of `1` under the
--- initial ring map `ℤ → ℝ` presented through its monoid homomorphism, the unit coerced, the point
--- wrapped in `id`: `lim_{t → ∞} 1/t`, and `lim_{t → 0} sin t / t` with `t ∈ ℝ ∖ {0}`, its
--- quotient written in `ℝ` and as the division by the unit `t ∈ ℝˣ`.
 #guard_msgs in
 run_elab do
   expectEstablished RealLimits.convergenceEvidence
-    [← `(∃ L, Tendsto (fun x : Units.units ℝ =>
+    [← `(∃ L, Tendsto (fun x : Units.units (MonCat.of ℝ) =>
             (Int.castRingHom (NamedRings.asRing NumberSystems.ringReals)).toMonoidHom.toOneHom.toFun
               ((1 : ℕ) : ℤ) * ((x⁻¹ : ℝˣ) : ℝ))
           (RealLimits.approachInfinity (id RealLimits.infinity)) (𝓝 L)),
@@ -313,17 +348,14 @@ run_elab do
               rfl) x)⁻¹ : ℝˣ))
           (RealLimits.approach (id (NamedRings.ringNumeral NumberSystems.ringReals 0))) (𝓝 L))]
 
--- `lim_{t → 0} sin t / t` with `t` carried into `ℝˣ` by `ℝ ∖ {0} ↪ ℝˣ` (`puncturedUnits _ rfl`)
--- and back to `ℝ` by the units' inclusion, the quotient the division by the unit `t`; once as
--- that composite of maps, once reduced to `sin ↑(Units.mk0 ↑t _) * ↑(Units.mk0 ↑t _)⁻¹`.
 #guard_msgs in
 run_elab do
   expectEstablished RealLimits.convergenceEvidence
     [← `(∃ L, Tendsto (fun x : RealLimits.puncturedLine
               (id (NamedRings.ringNumeral NumberSystems.ringReals 0)) =>
-            ConcreteCategory.hom (C := Type) (Units.divide ℝ)
+            ConcreteCategory.hom (C := Type) (Units.divide (MonCat.of ℝ))
               (Real.sin (ConcreteCategory.hom (C := Type)
-                  (RealLimits.puncturedUnits _ rfl ≫ Units.inclusion ℝ) x),
+                  (RealLimits.puncturedUnits _ rfl ≫ Units.inclusion (MonCat.of ℝ)) x),
                ConcreteCategory.hom (C := Type) (RealLimits.puncturedUnits _ rfl) x))
           (RealLimits.approach (id (NamedRings.ringNumeral NumberSystems.ringReals 0))) (𝓝 L)),
      ← `(∃ L, Tendsto (fun x : RealLimits.puncturedLine
@@ -334,12 +366,6 @@ run_elab do
                 x.2 (h0.trans (RealLimits.value_eq_zero_of_eq rfl).symm) : ℝˣ)⁻¹ : ℝˣ) : ℝ))
           (RealLimits.approach (id (NamedRings.ringNumeral NumberSystems.ringReals 0))) (𝓝 L))]
 
--- The same statement in the exact form the consumer's kernel produces: the variable passed
--- through the identity morphism of `ℝ ∖ {0}` wrapped in `id` (`.hom'.toFun`), `puncturedUnits`
--- unfolded to `Units.mk0 x.val h` with `h` its own proof of `t ≠ 0` applied to that image of `x`.
--- The proof is read off the definition of `puncturedUnits`, not named. Its type is `x.val ≠ 0`
--- only up to unfolding, so `Units.val_mk0` does not rewrite it; the evidence reads
--- `↑(Units.mk0 a _)` as `a` by definition (`RealLimits.collapseUnits`).
 open Lean Meta Elab Term in
 /-- `∃ L, Tendsto (fun x => sin ↑(Units.mk0 ↑x h) * ↑(Units.mk0 ↑x h)⁻¹) (t → 0) (𝓝 L)`, with `h`
 the proof inside `puncturedUnits` at `t = (id (𝟙 (ℝ ∖ {0}))).hom'.toFun x`. -/
@@ -371,26 +397,35 @@ meta def kernelSincStatement : TermElabM Term := do
 run_elab do
   expectEstablished RealLimits.convergenceEvidence [← kernelSincStatement]
 
--- `lim_{t → a}` read on `ℝˣ`: `sin t / t` at `0` as the division by the unit `t`, `t² + 1` at `2`,
--- `1/t` at `3`.
 #guard_msgs in
 run_elab do
   expectEstablished RealLimits.convergenceEvidence
-    [← `(∃ L, Tendsto (fun x : Units.units ℝ =>
-            ConcreteCategory.hom (C := Type) (Units.divide ℝ)
-              (Real.sin (ConcreteCategory.hom (C := Type) (Units.inclusion ℝ) x), x))
+    [← `(∃ L, Tendsto (fun x : Units.units (MonCat.of ℝ) =>
+            ConcreteCategory.hom (C := Type) (Units.divide (MonCat.of ℝ))
+              (Real.sin (ConcreteCategory.hom (C := Type) (Units.inclusion (MonCat.of ℝ)) x), x))
           (RealLimits.approachUnits (id (NamedRings.ringNumeral NumberSystems.ringReals 0)))
           (𝓝 L)),
-     ← `(∃ L, Tendsto (fun x : Units.units ℝ => (x : ℝ) ^ 2 + 1)
+     ← `(∃ L, Tendsto (fun x : Units.units (MonCat.of ℝ) => (x : ℝ) ^ 2 + 1)
           (RealLimits.approachUnits (CasCatalogue.BinderTests.realNumeral 2)) (𝓝 L)),
-     ← `(∃ L, Tendsto (fun x : Units.units ℝ => ((x⁻¹ : ℝˣ) : ℝ))
+     ← `(∃ L, Tendsto (fun x : Units.units (MonCat.of ℝ) => ((x⁻¹ : ℝˣ) : ℝ))
           (RealLimits.approachUnits (CasCatalogue.BinderTests.realNumeral 3)) (𝓝 L))]
-  -- `sin(1/t)` at `0` does not converge.
   expectRefused RealLimits.convergenceEvidence
-    [← `(∃ L, Tendsto (fun x : Units.units ℝ => Real.sin ((x⁻¹ : ℝˣ) : ℝ))
+    [← `(∃ L, Tendsto (fun x : Units.units (MonCat.of ℝ) => Real.sin ((x⁻¹ : ℝˣ) : ℝ))
           (RealLimits.approachUnits (CasCatalogue.BinderTests.realNumeral 0)) (𝓝 L))]
 
--- Maps that do not converge: `sin(1/t)` at `0`, `t` and `sin t` at `∞`.
+#guard_msgs in
+run_elab do
+  expectEstablished RealLimits.convergenceEvidence
+    [← `(∃ L, Tendsto (fun x : Units.units (MonCat.of ℝ) => Real.sin (x : ℝ) / (x : ℝ))
+          (RealLimits.approachOn _ (Units.inclusion (MonCat.of ℝ))
+            (CasCatalogue.BinderTests.realNumeral 0)) (𝓝 L)),
+     ← `(∃ L, Tendsto (fun x : ℝ => x ^ 2 + 1)
+          (RealLimits.approachOn reals (𝟙 reals) (CasCatalogue.BinderTests.realNumeral 2)) (𝓝 L))]
+  expectRefused RealLimits.convergenceEvidence
+    [← `(∃ L, Tendsto (fun x : Units.units (MonCat.of ℝ) => Real.sin ((x⁻¹ : ℝˣ) : ℝ))
+          (RealLimits.approachOn _ (Units.inclusion (MonCat.of ℝ))
+            (CasCatalogue.BinderTests.realNumeral 0)) (𝓝 L))]
+
 #guard_msgs in
 run_elab do
   expectRefused RealLimits.convergenceEvidence
@@ -398,14 +433,13 @@ run_elab do
             Real.sin (ConcreteCategory.hom (C := Type) (RealLimits.puncturedUnits
               (CasCatalogue.BinderTests.realNumeral 0) rfl) t)⁻¹.1)
           (RealLimits.approach (CasCatalogue.BinderTests.realNumeral 0)) (𝓝 L)),
-     ← `(∃ L, Tendsto (fun u : Units.units ℝ => (u : ℝ))
+     ← `(∃ L, Tendsto (fun u : Units.units (MonCat.of ℝ) => (u : ℝ))
           (RealLimits.approachInfinity RealLimits.infinity) (𝓝 L)),
-     ← `(∃ L, Tendsto (fun u : Units.units ℝ => Real.sin (u : ℝ))
+     ← `(∃ L, Tendsto (fun u : Units.units (MonCat.of ℝ) => Real.sin (u : ℝ))
           (RealLimits.approachInfinity RealLimits.infinity) (𝓝 L))]
 
 attribute [local instance] Series.tAdic
 
--- Summable families: `n² tⁿ`, `n tⁿ + tⁿ⁺¹` in `ℤ[[t]]`, `(1/2)ⁿ`, `1/n²` in `ℝ`.
 #guard_msgs in
 run_elab do
   expectEstablished Series.summableEvidence
@@ -415,7 +449,19 @@ run_elab do
      ← `(Summable fun n : ℕ => ((1 : ℝ) / 2) ^ n),
      ← `(Summable fun n : ℕ => (1 : ℝ) / (n : ℝ) ^ 2)]
 
--- Families that are not summable: `t⁰` repeated in `ℤ[[t]]`, `1` and `1/n` in `ℝ`.
+#guard_msgs in
+run_elab do
+  expectEstablished Series.summableEvidence
+    [← `(Summable (fun n : ℕ =>
+            (((1 : ℝ) / 2) ^ n : Series.asTopMonoid Series.realsTop))),
+     ← `(Summable (CasCatalogue.BinderTests.squaresTimesPowers :
+            ℕ → Series.asTopMonoid (Series.powerSeriesTAdic (CommRingCat.of ℤ))))]
+
+#guard_msgs in
+run_elab do
+  expectRefused Series.summableEvidence
+    [← `(Summable (fun _ : ℕ => ((1 : ℝ) : Series.asTopMonoid Series.realsTop)))]
+
 #guard_msgs in
 run_elab do
   expectRefused Series.summableEvidence

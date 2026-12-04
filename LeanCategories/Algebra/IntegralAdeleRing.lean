@@ -127,31 +127,33 @@ local instance (p : Nat.Primes) : Fact p.1.Prime := ⟨p.2⟩
 /-- The standard product presentation of the integral finite adeles of `ℚ`. -/
 abbrev PadicIntegerProduct := (p : Nat.Primes) → ℤ_[p]
 
-/-- The local integer completion at a prime ideal of `ℤ` is the corresponding `ℤ_p`. -/
-def adicCompletionIntegersEquivPadicInt (v : HeightOneSpectrum ℤ) :
-    v.adicCompletionIntegers ℚ ≃+* ℤ_[Rat.HeightOneSpectrum.primesEquiv v] := by
-  let e := Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v
-  exact @AlgEquiv.toRingEquiv ℤ _ _ _ _ _
-    (Ring.toIntAlgebra _)
-    (Ring.toIntAlgebra _)
-    (@ContinuousAlgEquiv.toAlgEquiv ℤ _ _ _ _ _ _ _
-      (Ring.toIntAlgebra _)
-      (Ring.toIntAlgebra _) e)
+/-- The local integer completion at a prime ideal is the corresponding `ℤ_p`.
 
-theorem continuous_adicCompletionIntegersEquivPadicInt (v : HeightOneSpectrum ℤ) :
-    Continuous (adicCompletionIntegersEquivPadicInt v) := by
-  let e := Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v
-  exact @ContinuousAlgEquiv.continuous ℤ _ _ _ _ _ _ _
-    (Ring.toIntAlgebra _) (Ring.toIntAlgebra _) e
+The `ℤ`-algebra structure is pinned to `Ring.toIntAlgebra` because that is the instance path
+`padicIntEquiv` itself was elaborated against; the ambient subtype instance is not definitionally
+equal to it. -/
+def adicCompletionIntegersEquivPadicInt {S : Type u} [CommRing S] [IsDedekindDomain S]
+    [Algebra S ℚ] [IsFractionRing S ℚ] [IsIntegralClosure S ℤ ℚ] (v : HeightOneSpectrum S) :
+    v.adicCompletionIntegers ℚ ≃+* ℤ_[Rat.HeightOneSpectrum.primesEquiv v] :=
+  letI : Algebra ℤ (v.adicCompletionIntegers ℚ) := Ring.toIntAlgebra _
+  (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v).toAlgEquiv.toRingEquiv
 
-theorem continuous_adicCompletionIntegersEquivPadicInt_symm (v : HeightOneSpectrum ℤ) :
-    Continuous (adicCompletionIntegersEquivPadicInt v).symm := by
-  let e := Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v
-  exact @ContinuousAlgEquiv.continuous_invFun ℤ _ _ _ _ _ _ _
-    (Ring.toIntAlgebra _) (Ring.toIntAlgebra _) e
+theorem continuous_adicCompletionIntegersEquivPadicInt {S : Type u} [CommRing S]
+    [IsDedekindDomain S] [Algebra S ℚ] [IsFractionRing S ℚ] [IsIntegralClosure S ℤ ℚ]
+    (v : HeightOneSpectrum S) :
+    Continuous (adicCompletionIntegersEquivPadicInt v) :=
+  (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v).continuous_toFun
+
+theorem continuous_adicCompletionIntegersEquivPadicInt_symm {S : Type u} [CommRing S]
+    [IsDedekindDomain S] [Algebra S ℚ] [IsFractionRing S ℚ] [IsIntegralClosure S ℤ ℚ]
+    (v : HeightOneSpectrum S) :
+    Continuous (adicCompletionIntegersEquivPadicInt v).symm :=
+  (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v).continuous_invFun
 
 /-- The local integer completion at `v` is homeomorphic to the corresponding `ℤ_p`. -/
-def adicCompletionIntegersHomeomorphPadicInt (v : HeightOneSpectrum ℤ) :
+def adicCompletionIntegersHomeomorphPadicInt {S : Type u} [CommRing S] [IsDedekindDomain S]
+    [Algebra S ℚ] [IsFractionRing S ℚ] [IsIntegralClosure S ℤ ℚ]
+    (v : HeightOneSpectrum S) :
     v.adicCompletionIntegers ℚ ≃ₜ ℤ_[Rat.HeightOneSpectrum.primesEquiv v] where
   toEquiv := (adicCompletionIntegersEquivPadicInt v).toEquiv
   continuous_toFun := continuous_adicCompletionIntegersEquivPadicInt v
@@ -169,10 +171,9 @@ def finiteIntegralAdeleRingEquivPadicIntegerProduct :
 def finiteIntegralAdeleRingContinuousAlgEquivPadicIntegerProduct :
     FiniteIntegralAdeleRing ℤ ℚ ≃A[ℤ] PadicIntegerProduct where
   toAlgEquiv :=
-    { toRingEquiv := finiteIntegralAdeleRingEquivPadicIntegerProduct
-      commutes' := by
-        intro n
-        simp }
+    AlgEquiv.ofCommutes finiteIntegralAdeleRingEquivPadicIntegerProduct (by
+      intro n
+      simp)
   continuous_toFun := by
     let h : FiniteIntegralAdeleRing ℤ ℚ ≃ₜ PadicIntegerProduct :=
       Homeomorph.piCongr (Rat.HeightOneSpectrum.primesEquiv (R := ℤ)) fun v ↦
@@ -189,11 +190,7 @@ def finiteIntegralAdeleRingContinuousAlgEquivPadicIntegerProduct :
 /-- The integral finite adeles of the ring of integers of `ℚ` are the product of all `ℤ_p`. -/
 def ringOfIntegersFiniteIntegralAdeleRingEquiv :
     FiniteIntegralAdeleRing (𝓞 ℚ) ℚ ≃+* PadicIntegerProduct :=
-  (RingEquiv.piCongrRight fun v ↦
-    @AlgEquiv.toRingEquiv ℤ _ _ _ _ _ (Ring.toIntAlgebra _) (Ring.toIntAlgebra _)
-      (@ContinuousAlgEquiv.toAlgEquiv ℤ _ _ _ _ _ _ _ (Ring.toIntAlgebra _)
-        (Ring.toIntAlgebra _)
-        (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v))).trans
+  (RingEquiv.piCongrRight fun v ↦ adicCompletionIntegersEquivPadicInt v).trans
     (RingEquiv.piCongrLeft (fun p : Nat.Primes ↦ ℤ_[p])
       (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)))
 
@@ -201,19 +198,18 @@ def ringOfIntegersFiniteIntegralAdeleRingEquiv :
 def ringOfIntegersFiniteIntegralAdeleRingContinuousAlgEquiv :
     FiniteIntegralAdeleRing (𝓞 ℚ) ℚ ≃A[ℤ] PadicIntegerProduct where
   toAlgEquiv :=
-    { toRingEquiv := ringOfIntegersFiniteIntegralAdeleRingEquiv
-      commutes' := by
-        intro n
-        simp }
+    AlgEquiv.ofCommutes ringOfIntegersFiniteIntegralAdeleRingEquiv (by
+      intro n
+      simp)
   continuous_toFun := by
     let h : FiniteIntegralAdeleRing (𝓞 ℚ) ℚ ≃ₜ PadicIntegerProduct :=
       Homeomorph.piCongr (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)) fun v ↦
-        (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v).toHomeomorph
+        adicCompletionIntegersHomeomorphPadicInt v
     exact h.continuous
   continuous_invFun := by
     let h : FiniteIntegralAdeleRing (𝓞 ℚ) ℚ ≃ₜ PadicIntegerProduct :=
       Homeomorph.piCongr (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)) fun v ↦
-        (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v).toHomeomorph
+        adicCompletionIntegersHomeomorphPadicInt v
     exact h.symm.continuous
 
 /-- The infinite adele ring of `ℚ` is its real completion. -/
@@ -226,8 +222,7 @@ def infiniteAdeleRingEquivReal : NumberField.InfiniteAdeleRing ℚ ≃+* ℝ :=
 def infiniteAdeleRingContinuousAlgEquivReal :
     NumberField.InfiniteAdeleRing ℚ ≃A[ℤ] ℝ where
   toAlgEquiv :=
-    { toRingEquiv := infiniteAdeleRingEquivReal
-      commutes' := by intro n; simp }
+    AlgEquiv.ofCommutes infiniteAdeleRingEquivReal (by intro n; simp)
   continuous_toFun := by
     let h : NumberField.InfiniteAdeleRing ℚ ≃ₜ ℝ :=
       (Homeomorph.piUnique
@@ -294,8 +289,7 @@ def Rat.ringAdeleRingEquivModel : RingAdeleRing ℚ ≃+* Rat.RingAdeleModel :=
 def Rat.ringAdeleRingContinuousAlgEquivModel :
     RingAdeleRing ℚ ≃A[ℤ] Rat.RingAdeleModel where
   toAlgEquiv :=
-    { toRingEquiv := Rat.ringAdeleRingEquivModel
-      commutes' := by intro n; simp }
+    AlgEquiv.ofCommutes Rat.ringAdeleRingEquivModel (by intro n; simp)
   continuous_toFun :=
     (Rat.infiniteAdeleRingContinuousAlgEquivReal.toHomeomorph.prodCongr
       Rat.ringOfIntegersFiniteIntegralAdeleRingContinuousAlgEquiv.toHomeomorph).continuous
@@ -404,10 +398,11 @@ def pullbackAlgEquiv : RingAdeleRing K ≃ₐ[𝓞 K] Pullback K where
     · rfl
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
-  commutes' _ := by
+  map_smul' := by
+    intro r x
     apply Subtype.ext
     apply Prod.ext
-    · exact (inclusion K).commutes _
+    · exact (inclusion K).map_smul r x
     · rfl
 
 set_option backward.isDefEq.respectTransparency.types false in

@@ -43,12 +43,36 @@ def subobjectsBilinModule : CategoryId := ⟨"cat.subobjects_bilin_module"⟩
 end CategoryId
 
 namespace FunctorId
+def subobjectsBilinDomain : FunctorId := ⟨"fun.subobjects_bilin_module.domain"⟩
+def subobjectsBilinInclusion : FunctorId := ⟨"fun.subobjects_bilin_module.inclusion"⟩
 def arrowsModulesKernel : FunctorId := ⟨"fun.arrows_modules.kernel"⟩
 end FunctorId
 
 namespace Modules.Bilinear.Valued.Kernels
 
 universe u
+
+/-- Restrict the selected form to a selected submodule. This is a callable object
+construction, separate from the formal cartesian-lift laws. -/
+noncomputable def restricted (R : CommRingCat.{u}) (W : ModuleCat.{u} R)
+    (X : BilinModuleCat R W) (N : Submodule R X.carrier) : BilinModuleCat R W :=
+  X.restrict N
+
+/-- The defining formed inclusion of the computed restriction. -/
+noncomputable def restrictedInclusion (R : CommRingCat.{u}) (W : ModuleCat.{u} R)
+    (X : BilinModuleCat R W) (N : Submodule R X.carrier) : restricted R W X N ⟶ X :=
+  X.restrictInclusion N
+
+/-- Compute the restricted pairing in the original selected value module. -/
+noncomputable def restrictedPairing (R : CommRingCat.{u}) (W : ModuleCat.{u} R)
+    (X : BilinModuleCat R W) (N : Submodule R X.carrier) :
+    (N × N : Type u) ⟶ (W : Type u) :=
+  TypeCat.ofHom fun xy => (restricted R W X N).pairing xy.1 xy.2
+
+/-- Restriction preserves the actual selected form, not merely its symmetry class. -/
+theorem restrictedPairing_apply (R : CommRingCat.{u}) (W : ModuleCat.{u} R)
+    (X : BilinModuleCat R W) (N : Submodule R X.carrier) (x y : N) :
+    restrictedPairing R W X N (x, y) = X.pairing x.val y.val := rfl
 
 def ArrowsModules : CategoryExpr := .construct ConstructorId.arrow #[.category Modules.Modules]
 def SubobjectsModules : CategoryExpr :=
@@ -57,6 +81,10 @@ def ArrowsBilin : CategoryExpr :=
   .construct ConstructorId.arrow #[.category Modules.Bilinear.Valued.Catalogue.BilinModule]
 def SubobjectsBilin : CategoryExpr :=
   .construct ConstructorId.subobjects #[.category Modules.Bilinear.Valued.Catalogue.BilinModule]
+def SubobjectsBilinDomainExpr : FunctorExpr SubobjectsBilin
+    Modules.Bilinear.Valued.Catalogue.BilinModule := .atomic FunctorId.subobjectsBilinDomain
+def SubobjectsBilinInclusionExpr : FunctorExpr SubobjectsBilin ArrowsBilin :=
+  .atomic FunctorId.subobjectsBilinInclusion
 def KernelExpr : FunctorExpr ArrowsModules SubobjectsModules := .atomic FunctorId.arrowsModulesKernel
 
 noncomputable section
@@ -77,6 +105,32 @@ def subobjectsBilinCategory (R : Type u) [CommRing R] (W : Type u) [AddCommGroup
     [Module R W] := Constructors.subobjects (bilinModuleCategory R W)
 def subobjectsBilinRealization (R : Type u) [CommRing R] (W : Type u) [AddCommGroup W]
     [Module R W] : CategoryRealization SubobjectsBilin (subobjectsBilinCategory R W) := {}
+
+/-- A formed subobject retains its selected restricted form on its domain. -/
+def subobjectsBilinDomainDeclaration (R : Type u) [CommRing R] (W : Type u)
+    [AddCommGroup W] [Module R W] :
+    subobjectsBilinCategory R W ⥤ bilinModuleCategory R W :=
+  (Constructors.isMonoArrow (bilinModuleCategory R W)).ι ⋙ Arrow.leftFunc
+
+def subobjectsBilinDomainRealization (R : Type u) [CommRing R] (W : Type u)
+    [AddCommGroup W] [Module R W] :
+    FunctorRealization SubobjectsBilinDomainExpr (subobjectsBilinCategory R W)
+      (bilinModuleCategory R W) (subobjectsBilinDomainDeclaration R W) :=
+  { sourceRealization := subobjectsBilinRealization R W
+    targetRealization := bilinModuleRealization R W }
+
+/-- The actual defining inclusion of a formed subobject, with both formed endpoints. -/
+def subobjectsBilinInclusionDeclaration (R : Type u) [CommRing R] (W : Type u)
+    [AddCommGroup W] [Module R W] :
+    subobjectsBilinCategory R W ⥤ arrowsBilinCategory R W :=
+  (Constructors.isMonoArrow (bilinModuleCategory R W)).ι
+
+def subobjectsBilinInclusionRealization (R : Type u) [CommRing R] (W : Type u)
+    [AddCommGroup W] [Module R W] :
+    FunctorRealization SubobjectsBilinInclusionExpr (subobjectsBilinCategory R W)
+      (arrowsBilinCategory R W) (subobjectsBilinInclusionDeclaration R W) :=
+  { sourceRealization := subobjectsBilinRealization R W
+    targetRealization := arrowsBilinRealization R W }
 
 /-- The kernel of a module map, with its inclusion. -/
 def kernelDeclaration (R : RingCat.{u}) :
@@ -101,6 +155,43 @@ def forgetMonoLift (R : Type u) [CommRing R] (W : Type u) [AddCommGroup W] [Modu
     ext x
     exact (LinearEquiv.ofInjective_symm_apply (f := i.hom)
       (h := (ModuleCat.mono_iff_injective i).mp hi) x).symm
+  universal X K i hi Y g f hf := by
+    let e := LinearEquiv.ofInjective i.hom ((ModuleCat.mono_iff_injective i).mp hi)
+    have range : ∀ y, BilinModuleCat.underlyingMap f y ∈ LinearMap.range i.hom := by
+      intro y
+      exact ⟨g.hom y, (LinearMap.congr_fun (ModuleCat.hom_ext_iff.mp hf) y).symm⟩
+    let h : Y ⟶ X.restrict (LinearMap.range i.hom) :=
+      BilinModuleCat.homMk ((BilinModuleCat.underlyingMap f).codRestrict _ range)
+        (fun x y ↦ BilinModuleCat.map_pairing f x y)
+    have hcomp : h ≫ X.restrictInclusion (LinearMap.range i.hom) = f := by
+      apply Quiver.Hom.unop_inj
+      apply CategoryOfElements.ext
+      apply Quiver.Hom.unop_inj
+      apply ModuleCat.hom_ext
+      rfl
+    refine ⟨h, ⟨?_, hcomp⟩, ?_⟩
+    · apply (cancel_mono i).mp
+      have he : e.symm.toModuleIso.hom ≫ i =
+          (forget R W).map (X.restrictInclusion (LinearMap.range i.hom)) := by
+        ext x
+        exact LinearEquiv.ofInjective_symm_apply (f := i.hom)
+          (h := (ModuleCat.mono_iff_injective i).mp hi) x
+      erw [Category.assoc, he, ← Functor.map_comp, hcomp, hf]
+    · intro k hk
+      apply Quiver.Hom.unop_inj
+      apply CategoryOfElements.ext
+      apply Quiver.Hom.unop_inj
+      apply ModuleCat.hom_ext
+      ext y
+      apply Subtype.ext
+      exact LinearMap.congr_fun (ModuleCat.hom_ext_iff.mp
+        (congrArg (forget R W).map (hk.2.trans hcomp.symm))) y
+
+/-- Required lift computations, with the full selected dependent inputs. The registered
+formal evidence supplies their laws; this record supplies only the object and callable maps. -/
+def forgetMonoLiftComputation (R : Type u) [CommRing R] (W : Type u)
+    [AddCommGroup W] [Module R W] : MonoLiftComputation (forget R W) :=
+  (forgetMonoLift R W).computation
 
 variable {R : Type u} [CommRing R] {W : Type u} [AddCommGroup W] [Module R W]
 
@@ -132,11 +223,40 @@ theorem kernelSubmodule_map {L L' : BilinModuleCat R W} (f : L ⟶ L') (x : kern
   rw [← hk]
   exact LinearMap.congr_fun (congrArg ModuleCat.Hom.hom (kernel.condition ((forget R W).map f))) k
 
+/-- The defining inclusion of the structured kernel into the selected source. -/
+def formedKernelInclusion {L L' : BilinModuleCat R W} (f : L ⟶ L') :
+    formedKernel f ⟶ L :=
+  (forgetMonoLift R W).hom L (kernel.ι ((forget R W).map f))
+
+/-- The defining inclusion sends a kernel element to that same source element. -/
+@[simp] theorem formedKernelInclusion_apply {L L' : BilinModuleCat R W}
+    (f : L ⟶ L') (x : kernelSubmodule f) :
+    BilinModuleCat.underlyingMap (formedKernelInclusion f)
+      (show (formedKernel f).carrier from x) = x.1 := rfl
+
+/-- The retained inclusion is annihilated by the original underlying map. -/
+theorem formedKernelInclusion_condition {L L' : BilinModuleCat R W} (f : L ⟶ L') :
+    (forget R W).map (formedKernelInclusion f) ≫ (forget R W).map f = 0 := by
+  ext x
+  exact kernelSubmodule_map f x
+
 end
 
 end Modules.Bilinear.Valued.Kernels
 
 open Modules.Bilinear.Valued.Kernels
+
+normalized_registry .object
+  { id := ⟨"obj.bilin_module.restriction"⟩, category := CategoryId.bilinModule
+    name := "RestrictedForm", declaration := `CasCatalogue.Modules.Bilinear.Valued.Kernels.restricted }
+normalized_registry .morphism
+  { id := ⟨"mor.bilin_module.restriction_inclusion"⟩, category := CategoryId.bilinModule
+    name := "restriction_inclusion"
+    declaration := `CasCatalogue.Modules.Bilinear.Valued.Kernels.restrictedInclusion }
+normalized_registry .morphism
+  { id := ⟨"mor.sets.restricted_form_pairing"⟩, category := CategoryId.sets
+    name := "restricted_pairing"
+    declaration := `CasCatalogue.Modules.Bilinear.Valued.Kernels.restrictedPairing }
 
 normalized_registry .category
   { id := CategoryId.arrowsModules
@@ -159,6 +279,21 @@ normalized_registry .category
     expression := SubobjectsBilin
     realization := `CasCatalogue.Modules.Bilinear.Valued.Kernels.subobjectsBilinRealization }
 normalized_registry .functor
+  { id := FunctorId.subobjectsBilinDomain, source := SubobjectsBilin
+    target := Modules.Bilinear.Valued.Catalogue.BilinModule
+    declaration := `CasCatalogue.Modules.Bilinear.Valued.Kernels.subobjectsBilinDomainDeclaration
+    realization := `CasCatalogue.Modules.Bilinear.Valued.Kernels.subobjectsBilinDomainRealization
+    expression := SubobjectsBilinDomainExpr, structural := true }
+normalized_registry .functor
+  { id := FunctorId.subobjectsBilinInclusion, source := SubobjectsBilin, target := ArrowsBilin
+    declaration := `CasCatalogue.Modules.Bilinear.Valued.Kernels.subobjectsBilinInclusionDeclaration
+    realization := `CasCatalogue.Modules.Bilinear.Valued.Kernels.subobjectsBilinInclusionRealization
+    expression := SubobjectsBilinInclusionExpr }
+normalized_registry .method
+  { id := ⟨"meth.bilin_module.inclusion"⟩, name := "inclusion", owner := SubobjectsBilin
+    functor := FunctorId.subobjectsBilinInclusion, shape := .object }
+
+normalized_registry .functor
   { id := FunctorId.arrowsModulesKernel, source := ArrowsModules, target := SubobjectsModules
     declaration := `CasCatalogue.Modules.Bilinear.Valued.Kernels.kernelDeclaration
     realization := `CasCatalogue.Modules.Bilinear.Valued.Kernels.kernelRealization
@@ -169,6 +304,29 @@ normalized_registry .method
 normalized_registry .lift
   { id := ⟨"lift.bilin_module.restrict"⟩
     edge := .constructMap ConstructorId.arrow (.functor FunctorId.bilinModuleForget)
-    evidence := `CasCatalogue.Modules.Bilinear.Valued.Kernels.forgetMonoLift }
+    evidence := `CasCatalogue.Modules.Bilinear.Valued.Kernels.forgetMonoLift
+    computation := some `CasCatalogue.Modules.Bilinear.Valued.Kernels.forgetMonoLiftComputation }
+
+/-- An actual specialization of the selected computation, used only to check that a
+generic public obligation cannot silently be replaced by one coefficient fibre. -/
+private noncomputable def integerLiftComputation :
+    MonoLiftComputation (LeanCategories.Modules.Bilinear.Valued.forget ℤ ℤ) :=
+  Modules.Bilinear.Valued.Kernels.forgetMonoLiftComputation ℤ ℤ
+
+open Lean Meta Elab Command in
+run_cmd liftTermElabM do
+  let state ← semanticState
+  let some row := state.lifts.find? (·.id.raw == "lift.bilin_module.restrict")
+    | throwError "missing actual selected restriction lift"
+  validateLift state row
+  let rejects (candidate : LiftEntry) : MetaM Bool := do
+    try
+      validateLift state candidate
+      return false
+    catch _ => return true
+  unless ← rejects { row with computation := none } do
+    throwError "a selected restriction lift must publish its required callable components"
+  unless ← rejects { row with computation := some ``integerLiftComputation } do
+    throwError "a generic selected restriction signature must retain all coefficient fibres"
 
 end CasCatalogue

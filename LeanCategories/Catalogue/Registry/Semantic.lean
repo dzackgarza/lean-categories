@@ -53,6 +53,8 @@ inductive SemanticEntry
   | opaque (e : OpaqueCategoryEntry)
   | fibration (e : FibrationEntry)
   | constructor (e : ConstructorEntry)
+  | presentation (e : PresentationComparisonEntry)
+  | construction (e : ConstructionEntry)
   | method (e : MethodEntry)
   | property (e : PropertyEntry)
   | lift (e : LiftEntry)
@@ -80,6 +82,8 @@ def SemanticEntry.stableId : SemanticEntry → String
   | .opaque e => e.id.raw
   | .fibration e => e.id.raw
   | .constructor e => e.id.raw
+  | .presentation e => e.id.raw
+  | .construction e => e.id.raw
   | .method e => e.id.raw
   | .property e => e.id.raw
   | .lift e => e.id.raw
@@ -108,22 +112,29 @@ def SemanticEntry.declarations : SemanticEntry → Array Name
   | .opaque e => #[e.declaration, e.realization] ++
       e.ports.flatMap fun p => #[p.declaration, p.realization]
   | .fibration e => #[e.evidence]
-  | .constructor e => #[e.semantics] ++ e.functorialAction.toArray
+  | .constructor e => #[e.semantics] ++ e.functorialAction.toArray ++
+      e.comparisonAction.toArray ++ e.identityComparison.toArray ++
+      e.compositionComparison.toArray
+  | .presentation e => #[e.declaration] ++ e.evaluation.toArray
+  | .construction e => #[e.declaration]
   | .method _ => #[]
   | .property _ => #[]
-  | .lift e => #[e.evidence]
+  | .lift e => #[e.evidence] ++ e.computation.toArray
   | .cell e => #[e.declaration]
-  | .limit e => #[e.declaration]
+  | .limit e => #[e.declaration] ++ e.standardization.toArray ++ e.dataConstructor.toArray
   | .adjunction e => #[e.declaration]
-  | .object e => #[e.declaration] ++ e.evidence.toArray
+  | .object e => #[e.declaration] ++ e.evidence.toArray ++
+      e.components.toArray.flatMap (fun components => #[components.arity, components.projection]) ++
+      (e.functorPresentation.toArray.flatMap fun p => #[p.argument, p.identification])
   | .literal e => #[e.type, e.denotation] ++ e.evaluation.toArray
   | .numeral e => #[e.declaration]
   | .graphLiteral e => #[e.denotation]
   | .morphism e => #[e.declaration]
-  | .operation e => #[e.declaration]
+  | .operation e => #[e.declaration] ++ e.refines.toArray.map (·.identification)
   | .inclusion e => #[e.declaration, e.mono]
   | .powerObject e =>
-      #[e.truth, e.member, e.transpose, e.extent, e.empty, e.singleton, e.terminal, e.image]
+      #[e.truth, e.point, e.member, e.transpose, e.extent, e.empty, e.singleton, e.terminal, e.image] ++
+        e.directImage.toArray
   | .subsetLiteral e => #[e.type, e.denotation] ++ e.evaluation.toArray
   | .binder e => #[e.operation, e.domain]
 
@@ -135,6 +146,8 @@ structure SemanticState where
   opaqueCategories : Array OpaqueCategoryEntry := #[]
   fibrations : Array FibrationEntry := #[]
   constructors : Array ConstructorEntry := #[]
+  presentations : Array PresentationComparisonEntry := #[]
+  constructions : Array ConstructionEntry := #[]
   methods : Array MethodEntry := #[]
   properties : Array PropertyEntry := #[]
   lifts : Array LiftEntry := #[]
@@ -174,6 +187,18 @@ def SemanticState.category? (state : SemanticState) (expression : CategoryExpr) 
     Option NamedCategoryEntry :=
   let candidates := state.categories.filter fun entry => entry.expression.syntacticEq expression;
   (if candidates.size == 1 then candidates[0]? else none)
+
+/-- The explicit operator binding at this exact registered owner expression.
+The key is the surface name, independently of arity. This lookup neither forgets
+structure nor substitutes a category with an equal underlying carrier. The
+consumer retains the complete typed bundle and parameters of the selected owner. -/
+def SemanticState.operationBindings (state : SemanticState) (owner : CategoryExpr)
+    (surfaceName : String) : Array OperationEntry :=
+  match state.category? owner with
+  | none => #[]
+  | some category =>
+      state.operations.filter fun entry =>
+        entry.category == category.id && entry.name == surfaceName
 
 def SemanticState.classifier? (state : SemanticState) (id : ClassifierId) :
     Option ClassifierEntry :=
@@ -396,6 +421,8 @@ private def SemanticState.apply : SemanticState → SemanticEntry → SemanticSt
   | s, .opaque e => { s with opaqueCategories := s.opaqueCategories.push e }
   | s, .fibration e => { s with fibrations := s.fibrations.push e }
   | s, .constructor e => { s with constructors := s.constructors.push e }
+  | s, .presentation e => { s with presentations := s.presentations.push e }
+  | s, .construction e => { s with constructions := s.constructions.push e }
   | s, .method e => { s with methods := s.methods.push e }
   | s, .property e => { s with properties := s.properties.push e }
   | s, .lift e => { s with lifts := s.lifts.push e }
@@ -421,6 +448,8 @@ def SemanticState.entries (state : SemanticState) : List SemanticEntry :=
     state.opaqueCategories.toList.map SemanticEntry.opaque ++
     state.fibrations.toList.map SemanticEntry.fibration ++
     state.constructors.toList.map SemanticEntry.constructor ++
+    state.presentations.toList.map SemanticEntry.presentation ++
+    state.constructions.toList.map SemanticEntry.construction ++
     state.methods.toList.map SemanticEntry.method ++
     state.properties.toList.map SemanticEntry.property ++
     state.lifts.toList.map SemanticEntry.lift ++
@@ -690,6 +719,106 @@ private initialize semanticExt : SimplePersistentEnvExtension SemanticEntry Sema
 `addSemanticEntryChecked`, through the `normalized_registry` command. -/
 def semanticState : CoreM SemanticState :=
   return semanticExt.getState (← getEnv)
+
+/-- The first cross-entry reference that does not resolve, as `row: unresolved field`.
+
+`validatePersistedSemanticState` covers a subset of the registry's references; this covers every
+ID-bearing field the entry types hold, so a consumer folding derived rows cannot carry a dangling
+ownership edge: an inclusion over an unregistered superobject, a power object over an
+unregistered object or truth object, an operation refining an unregistered operation, a subset
+literal over an unregistered power object, a presentation over unregistered endpoints, an object
+refinement over an unregistered base, a numeral over an unregistered category, or a category
+expression naming an unregistered category. -/
+def SemanticState.unresolvedReference (state : SemanticState) : Option String := Id.run do
+  let categoryOk (c : CategoryId) : Bool := state.categories.any (·.id == c)
+  let objectOk (o : ObjectId) : Bool := state.objects.any (·.id == o)
+  let operationOk (o : OperationId) : Bool := state.operations.any (·.id == o)
+  let edgeOk (e : EdgeRef) : Bool := e.isRegisteredIn state
+  let edgesOk (es : Array EdgeRef) : Bool := es.all edgeOk
+  let exprOk (e : CategoryExpr) : Bool := e.isRegistered state && e.referencesValid state
+  let fail (owner field : String) : Option String := some s!"{owner}: unresolved {field}"
+  for limit in state.limits do
+    unless categoryOk limit.category do return fail limit.id.raw "category"
+  for literal in state.literals do
+    unless categoryOk literal.category do return fail literal.id.raw "category"
+  for numeral in state.numerals do
+    if let some over := numeral.over then
+      unless categoryOk over do return fail numeral.id.raw "category"
+  for literal in state.graphLiterals do
+    unless categoryOk literal.category do return fail literal.id.raw "category"
+  for binder in state.binders do
+    unless categoryOk binder.category do return fail binder.id.raw "category"
+  for inclusion in state.inclusions do
+    unless categoryOk inclusion.category do return fail inclusion.id.raw "category"
+    unless objectOk inclusion.sub do return fail inclusion.id.raw "subobject"
+    unless objectOk inclusion.super do return fail inclusion.id.raw "superobject"
+  for operation in state.operations do
+    unless categoryOk operation.category do return fail operation.id.raw "category"
+    if let some result := operation.result then
+      unless objectOk result do return fail operation.id.raw "result object"
+    if let some refines := operation.refines then
+      unless operationOk refines.base do return fail operation.id.raw "refined operation"
+      unless edgesOk refines.route do return fail operation.id.raw "refinement route"
+  for morphism in state.morphisms do
+    unless categoryOk morphism.category do return fail morphism.id.raw "category"
+  for power in state.powerObjects do
+    unless objectOk power.object do return fail power.id.raw "object"
+    unless objectOk power.omega do return fail power.id.raw "truth object"
+  for literal in state.subsetLiterals do
+    unless state.powerObjects.any (·.id == literal.powerObject) do
+      return fail literal.id.raw "power object"
+  for presentation in state.presentations do
+    unless objectOk presentation.source do return fail presentation.id.raw "source object"
+    unless objectOk presentation.target do return fail presentation.id.raw "target object"
+  for object in state.objects do
+    if let some refines := object.refines then
+      unless objectOk refines.base do return fail object.id.raw "refined object"
+      unless edgesOk refines.route do return fail object.id.raw "refinement route"
+    -- A functorially presented object names a functor *and* a route of edges from it to the
+    -- object's own category; both are references.
+    if let some presentation := object.functorPresentation then
+      unless state.functors.any (·.id == presentation.functor) do
+        return fail object.id.raw "presenting functor"
+      unless edgesOk presentation.route do
+        return fail object.id.raw "functorial presentation route"
+  for opaqueRow in state.opaqueCategories do
+    for port in opaqueRow.ports do
+      unless exprOk port.source do return fail port.id.raw "source category"
+      unless exprOk port.target do return fail port.id.raw "target category"
+  for method in state.methods do
+    unless exprOk method.owner do return fail method.id.raw "owner category"
+  for property in state.properties do
+    if let some receiver := property.receiver then
+      unless exprOk receiver do return fail property.id.raw "receiver category"
+  for lift in state.lifts do
+    unless edgeOk lift.edge do return fail lift.id.raw "edge"
+  for construction in state.constructions do
+    unless exprOk construction.target do return fail construction.id.raw "target category"
+  for classifier in state.classifiers do
+    unless exprOk classifier.host do return fail classifier.id.raw "host category"
+  for cell in state.cells do
+    unless exprOk cell.source do return fail cell.id.raw "source category"
+    unless exprOk cell.target do return fail cell.id.raw "target category"
+  return none
+
+/-- The registry state obtained by replaying checked entries in registration order. A
+downstream consumer replays the rows it read (see `RegistrySnapshot`) together with the rows
+it derives, then validates the result. -/
+def SemanticState.ofEntries (entries : Array SemanticEntry) : SemanticState :=
+  entries.foldl SemanticState.apply {}
+
+/-- Fail-loud check of a whole entry sequence: duplicate stable IDs, duplicate category
+expressions, unresolved registry references, unbalanced opaque companions, and every
+ID-bearing field of every row (`SemanticState.unresolvedReference`). This is the check a
+consumer's fold runs over a snapshot plus its own derived rows. -/
+def validateEntries (entries : Array SemanticEntry) : Except String Unit :=
+  let state := SemanticState.ofEntries entries
+  match validatePersistedSemanticState state with
+  | .error message => .error message
+  | .ok () =>
+      match state.unresolvedReference with
+      | some message => .error s!"dangling registry reference: {message}"
+      | none => .ok ()
 
 /-- The result type of a declaration after exposing all of its parameters. -/
 def declarationResultType (declaration : Name) : MetaM Expr := do
@@ -1596,20 +1725,28 @@ def Route.functorIds (route : Route) : Array FunctorId := route.steps.filterMap 
 /-- The steps of a route. -/
 def Route.refs (route : Route) : Array EdgeRef := route.steps.map (·.ref)
 
+/-- The continuations of the simple-route enumeration from `current`, as edge chains. The recursion
+is structural in `fuel`, so the enumeration terminates by construction (no `partial`), and
+`routeSteps_steps_le` bounds every chain it returns by the fuel. -/
+def SemanticState.routeSteps (state : SemanticState) (target : CategoryExpr)
+    (current : CategoryExpr) (visited : List CategoryExpr) :
+    Nat → Array (Array StructuralEdge)
+  | 0 => if current.syntacticEq target then #[#[]] else #[]
+  | fuel + 1 =>
+      if current.syntacticEq target then #[#[]]
+      else
+        (state.edgesFrom current).flatMap fun edge =>
+          if visited.any (·.syntacticEq edge.target) then #[]
+          else
+            (state.routeSteps target edge.target (edge.target :: visited) fuel).map
+              fun steps => #[edge] ++ steps
+
 /-- All simple structural routes from `source` to `target`. A route never revisits a category,
-so the enumeration is finite; `fuel` bounds its length. -/
-partial def SemanticState.routes (state : SemanticState) (source target : CategoryExpr)
+so the enumeration is finite; `fuel` bounds its length, and no simple route is longer than that
+bound under a certified enclosure (`RouteDiscovery.walk_length_le_card`). -/
+def SemanticState.routes (state : SemanticState) (source target : CategoryExpr)
     (fuel : Nat := 32) : Array Route :=
-  let rec go (current : CategoryExpr) (visited : List CategoryExpr) (fuel : Nat) :
-      Array (Array StructuralEdge) :=
-    if current.syntacticEq target then #[#[]]
-    else if fuel = 0 then #[]
-    else
-      (state.edgesFrom current).foldl (init := #[]) fun acc edge =>
-        if !(visited.any (·.syntacticEq edge.target)) then
-          acc ++ (go edge.target (edge.target :: visited) (fuel - 1)).map (#[edge] ++ ·)
-        else acc
-  (go source [source] fuel).map fun steps => { source, target, steps }
+  (state.routeSteps target source [source] fuel).map fun steps => { source, target, steps }
 
 /-- The edges along `steps` if they form a structural route from `source` to `target`. -/
 def SemanticState.routeEdges? (state : SemanticState) (source target : CategoryExpr)
@@ -1622,16 +1759,40 @@ def SemanticState.routeEdges? (state : SemanticState) (source target : CategoryE
     current := edge.target
   if current.syntacticEq target then some out else none
 
+/-- A route to the first explicit binding of this operator name on its path.
+All steps must belong to the existing structural graph; their actual sources
+are reconstructed from that graph. A binding at any proper prefix ends lookup
+there, even when a farther row has a different arity or declaration ID.
+
+This predicate supplies no ordering among incomparable surviving routes. Their
+complete typed requests remain ambiguous unless accepted whole-operation
+comparisons identify them. Classifier forgetful and derived constructor edges
+obey precisely the same rule as registered structural functors. -/
+def SemanticState.isFirstOperationBindingRoute (state : SemanticState)
+    (surfaceName : String) (route : Route) : Bool :=
+  match state.routeEdges? route.source route.target route.refs with
+  | none => false
+  | some steps =>
+      !(state.operationBindings route.target surfaceName).isEmpty &&
+        steps.all fun edge => (state.operationBindings edge.source surfaceName).isEmpty
+
+/-- A classifier-shaped value as a `Classifier`. A property or structure classifier is an
+abbreviation for a subtype of `Classifier` (#30), so its value normalizes through the subtype's own
+projection; any other value is already a classifier. -/
+def classifierOfValue (value : Expr) : MetaM Expr := do
+  let type ← whnf (← inferType value)
+  let isClassifierSubtype : Bool :=
+    match type with
+    | .app (.app (.const ``Subtype _) carrier) _ =>
+        carrier.isAppOf ``LeanCategories.Classifier
+    | _ => false
+  if isClassifierSubtype then mkAppM ``Subtype.val #[value] else pure value
+
 /-- The Mathlib functor of a classifier's forgetful functor `total → host`. -/
 def classifierForgetInstance (entry : ClassifierEntry) : MetaM Expr := do
   let classifier ← mkConstWithFreshMVarLevels entry.declaration
   let (args, _, _) ← forallMetaTelescopeReducing (← inferType classifier)
-  let mut value := mkAppN classifier args
-  let type ← whnf (← inferType value)
-  if type.isAppOf ``LeanCategories.PropertyClassifier then
-    value ← mkAppM ``LeanCategories.PropertyClassifier.toClassifier #[value]
-  else if type.isAppOf ``LeanCategories.StructureClassifier then
-    value ← mkAppM ``LeanCategories.StructureClassifier.toClassifier #[value]
+  let value ← classifierOfValue (mkAppN classifier args)
   mkAppM ``CategoryTheory.Cat.Hom.toFunctor #[← mkAppM ``LeanCategories.Classifier.forget #[value]]
 
 /-- `F ⋙ G` for functor terms with metavariables: unify `F`'s target with `G`'s source at the
@@ -1669,6 +1830,60 @@ def mkAppHere (name : Name) (explicitArgs : Array Expr) : MetaM Expr := do
       k := k + 1
   instantiateMVars (mkAppN constant args)
 
+/-- Package a functor's exact carrier types and selected category structures. These bundles
+are supplied explicitly when an interface cannot infer a bundle by inverting its projections. -/
+def functorCategoryBundles (F : Expr) : MetaM (Expr × Expr) := do
+  let type ← whnfR (← inferType F)
+  unless type.isAppOfArity ``CategoryTheory.Functor 4 do
+    throwError "the constructor interface requires an ordinary functor"
+  let args := type.getAppArgs
+  return (← mkAppOptM ``CategoryTheory.Cat.of #[some args[0]!, some args[1]!],
+    ← mkAppOptM ``CategoryTheory.Cat.of #[some args[2]!, some args[3]!])
+
+/-- Apply a declared constructor interface with its full category parameters in source-to-target
+order, before its explicit inputs. This preserves the selected dictionaries when category
+bundle projections alone cannot infer the bundle. Registration checks this complete interface
+on independent rigid categories; no mathematical category is selected by this applicator. -/
+def applyConstructorInterface (name : Name) (categories inputs : Array Expr) : MetaM Expr := do
+  let constant ← mkConstWithFreshMVarLevels name
+  let (args, binders, _) ← forallMetaTelescopeReducing (← inferType constant)
+  let mut categoryIndex := 0
+  for arg in args do
+    let type ← inferType arg
+    if type.isConstOf ``LeanCategories.ObjCat ||
+        (← whnfR type).isAppOf ``CategoryTheory.Cat then
+      let some category := categories[categoryIndex]?
+        | throwError "constructor interface {name} has too many category parameters"
+      -- `ObjCat.{u,v}` is `Cat.{v,max u v}`. Merely comparing those complete
+      -- types can leave `u` hidden beneath `max`; use the actual bundle's
+      -- carrier level as its presentation level before checking both types.
+      -- This changes no carrier or selected category structure.
+      if let .const ``LeanCategories.ObjCat [objectLevel, homLevel] := type then
+        let categoryType ← whnfR (← inferType category)
+        if let .const ``CategoryTheory.Cat [actualHomLevel, actualObjectLevel] :=
+            categoryType.getAppFn then
+          unless ← isLevelDefEq objectLevel actualObjectLevel <&&>
+              isLevelDefEq homLevel actualHomLevel do
+            throwError "constructor interface {name} has incompatible category universes"
+      unless ← withTransparency .all <| (isDefEq type (← inferType category) <&&>
+          isDefEq arg category) do
+        throwError "constructor interface {name} has a different complete category parameter"
+      categoryIndex := categoryIndex + 1
+  unless categoryIndex == categories.size do
+    throwError "constructor interface {name} has too few category parameters"
+  let mut inputIndex := 0
+  for i in [0:args.size] do
+    if binders[i]!.isExplicit then
+      let some input := inputs[inputIndex]?
+        | throwError "constructor interface {name} has too many explicit inputs"
+      unless ← withTransparency .all <| (isDefEq (← inferType args[i]!) (← inferType input) <&&>
+          isDefEq args[i]! input) do
+        throwError "constructor interface {name} rejects its complete input {inputIndex}"
+      inputIndex := inputIndex + 1
+  unless inputIndex == inputs.size do
+    throwError "constructor interface {name} has too few explicit inputs"
+  instantiateMVars (mkAppN constant args)
+
 /-- The Mathlib functor of one structural edge. -/
 partial def SemanticState.edgeFunctor (state : SemanticState) : EdgeRef → MetaM Expr
   | .functor id => match state.functor? id with
@@ -1680,7 +1895,9 @@ partial def SemanticState.edgeFunctor (state : SemanticState) : EdgeRef → Meta
   | .constructMap constructor inner => do
       let some action := (state.constructor? constructor).bind (·.functorialAction)
         | throwError "constructor {constructor.raw} has no registered action on functors"
-      mkAppHere action #[← state.edgeFunctor inner]
+      let F ← state.edgeFunctor inner
+      let (source, target) ← functorCategoryBundles F
+      applyConstructorInterface action #[source, target] #[F]
 
 /-- The Mathlib composite of a structural route. -/
 def SemanticState.routeFunctor (state : SemanticState) (steps : Array EdgeRef) :
@@ -1742,13 +1959,7 @@ def validateMethodLevel (state : SemanticState) (e : MethodEntry) (functor : Fun
 def classifierInstance (entry : ClassifierEntry) : MetaM Expr := do
   let classifier ← mkConstWithFreshMVarLevels entry.declaration
   let (args, _, _) ← forallMetaTelescopeReducing (← inferType classifier)
-  let value := mkAppN classifier args
-  let type ← whnf (← inferType value)
-  if type.isAppOf ``LeanCategories.PropertyClassifier then
-    mkAppM ``LeanCategories.PropertyClassifier.toClassifier #[value]
-  else if type.isAppOf ``LeanCategories.StructureClassifier then
-    mkAppM ``LeanCategories.StructureClassifier.toClassifier #[value]
-  else pure value
+  classifierOfValue (mkAppN classifier args)
 
 /-- A property row names a registered classifier; an alias's receiver must reach the classifier's
 host by a structural route. -/
@@ -1762,10 +1973,36 @@ def validateProperty (state : SemanticState) (e : PropertyEntry) : MetaM Unit :=
       throwError "property {e.id.raw}: its receiver has no structural route to the host of \
         {e.classifier.raw}"
 
+/-- The registered atom category that `e`'s declaration is a property subcategory of, if any.
+
+Everything here runs in one elaboration scope, and only a `CategoryId` — plain data — leaves it: the
+metavariables standing for the declaration's universes must not escape. They did when the ambient
+category was returned as an `Expr`, so an ambient matching no registered category (for instance
+`ObjectProperty.FullSubcategory (C := LinOrd) …`) left an unassigned universe metavariable for the
+enclosing command to report, instead of answering the question this check asks. -/
+def propertySubcategoryAmbient? (state : SemanticState) (e : NamedCategoryEntry) :
+    MetaM (Option (Option CategoryId)) := do
+  let declared ← mkConstWithFreshMVarLevels e.declaration
+  let (args, _, _) ← forallMetaTelescopeReducing (← inferType declared)
+  let carrier ← whnf (← mkAppM ``CategoryTheory.Bundled.α #[mkAppN declared args])
+  unless carrier.isAppOf ``CategoryTheory.ObjectProperty.FullSubcategory do return none
+  let ambient := carrier.getAppArgs[0]!
+  for other in state.categories do
+    unless other.expression matches .atom _ do continue
+    if other.id == e.id then continue
+    let otherDeclared ← mkConstWithFreshMVarLevels other.declaration
+    let (otherArgs, _, _) ← forallMetaTelescopeReducing (← inferType otherDeclared)
+    let otherCarrier ← mkAppM ``CategoryTheory.Bundled.α #[mkAppN otherDeclared otherArgs]
+    if ← withTransparency .all <| isDefEq otherCarrier ambient then
+      return some (some other.id)
+  return some none
+
 /-- CC-PROP: a property category is owned by its classifier. An atom category whose declaration is
 a registered classifier's total, or a full subcategory of a registered atom category cut out by a
 property, is rejected: the property must be a classifier and the category its total or a
-refinement, so that no category can be introduced as a label. -/
+refinement, so that no category can be introduced as a label. The ambient comparison runs in one
+scope with all of its metavariables, so a category that is not a property subcategory of anything
+registered is admitted without leaving an unassigned universe metavariable behind. -/
 def validateNotPropertyAtom (state : SemanticState) (e : NamedCategoryEntry) : MetaM Unit := do
   unless e.expression matches .atom _ do return
   for classifier in state.classifiers do
@@ -1778,25 +2015,11 @@ def validateNotPropertyAtom (state : SemanticState) (e : NamedCategoryEntry) : M
     if isTotal then
       throwError "category {e.id.raw} is the total of classifier {classifier.id.raw}: register it \
         as its classifier total, not as an atom"
-  let carrier? ← withoutModifyingState do
-    let declared ← mkConstWithFreshMVarLevels e.declaration
-    let (args, _, _) ← forallMetaTelescopeReducing (← inferType declared)
-    let carrier ← whnf (← mkAppM ``CategoryTheory.Bundled.α #[mkAppN declared args])
-    if carrier.isAppOf ``CategoryTheory.ObjectProperty.FullSubcategory then
-      return some (← instantiateMVars carrier.getAppArgs[0]!)
-    return none
-  let some ambient := carrier? | return
-  for other in state.categories do
-    unless other.expression matches .atom _ do continue
-    if other.id == e.id then continue
-    let isAmbient ← withoutModifyingState do
-      let declared ← mkConstWithFreshMVarLevels other.declaration
-      let (args, _, _) ← forallMetaTelescopeReducing (← inferType declared)
-      let otherCarrier ← mkAppM ``CategoryTheory.Bundled.α #[mkAppN declared args]
-      withTransparency .all <| isDefEq otherCarrier ambient
-    if isAmbient then
-      throwError "category {e.id.raw} is a property subcategory of {other.id.raw}: register the \
-        property as a classifier on {other.id.raw}"
+  match ← withoutModifyingState <| propertySubcategoryAmbient? state e with
+  | some (some other) =>
+      throwError "category {e.id.raw} is a property subcategory of {other.raw}: register the \
+        property as a classifier on {other.raw}"
+  | _ => pure ()
 
 /-- The index category `J` of a registered limit row: its declaration is a family of
 `LimitCone (F : J ⥤ C)`. -/
@@ -1809,6 +2032,193 @@ def limitShapeIndex (e : LimitEntry) : MetaM Expr := do
   unless type.isAppOf expected do
     throwError "limit {e.id.raw}: {e.declaration} is not a family of {expected}s"
   return (← whnf (← inferType type.appArg!)).getAppArgs[0]!
+
+/-- Put a declared object label into the index category of a registered limit. Pair diagrams use
+`Discrete.mk`, matching `Cone.π.app` and its dual; `WalkingCospan` and `WalkingParallelPair`
+labels need no wrapper. -/
+def limitObjectExpression (e : LimitEntry) (index object : Expr) : MetaM Expr := do
+  if ← withTransparency .all <| isDefEq (← inferType object) index then
+    return object
+  let wrapped ← mkAppM ``CategoryTheory.Discrete.mk #[object]
+  unless ← withTransparency .all <| isDefEq (← inferType wrapped) index do
+    throwError "limit {e.id.raw}: {object} is not an object of the registered index shape"
+  return wrapped
+
+/-- Structured failures in a written finite-shape naming contract. These are returned at the
+public checked-registration boundary; diagnostic text is only a rendering of the error value. -/
+inductive LimitObjectNameError where
+  | nonStaticIndex (id : LimitId)
+  | unknownLabel (id : LimitId) (written : String)
+  | wrongObjectCount (id : LimitId) (actual expected : Nat)
+  | missingLabel (id : LimitId) (label : String)
+  | wrongDeclaration (id : LimitId) (label : String) (actual expected : Name)
+  | wrongFiniteObject (id : LimitId) (label : String)
+  | wrappedFiniteObject (id : LimitId) (label : String)
+  | finiteShapeWithoutNamingScheme (id : LimitId)
+  | unsupportedNamingScheme (id : LimitId)
+
+/-- Render a structured naming failure for the exception-based elaboration interface. -/
+def LimitObjectNameError.toMessageData : LimitObjectNameError → MessageData
+  | .nonStaticIndex id =>
+    m!"limit {id.raw}: object names require a statically known finite index shape"
+  | .unknownLabel id written =>
+    m!"limit {id.raw}: object name {written} is not declared for this shape"
+  | .wrongObjectCount id actual expected =>
+    m!"limit {id.raw}: objectNames has {actual} entries, expected {expected} for this shape"
+  | .missingLabel id label =>
+    m!"limit {id.raw}: objectNames is missing {label}"
+  | .wrongDeclaration id label actual expected =>
+    m!"limit {id.raw}: objectNames maps {label} to {actual}, expected {expected}"
+  | .wrongFiniteObject id label =>
+    m!"limit {id.raw}: objectNames maps finite index {label} to another object"
+  | .wrappedFiniteObject id label =>
+    m!"limit {id.raw}: objectNames finite index {label} is not the unwrapped Fin object"
+  | .finiteShapeWithoutNamingScheme id =>
+    m!"limit {id.raw}: no finite object naming scheme is registered and the index is not \
+      known to be Infinite"
+  | .unsupportedNamingScheme id =>
+    m!"limit {id.raw}: no finite object naming scheme is registered for this index type"
+
+/-- Lift the structured naming result to the exception-based elaboration interface. -/
+def liftLimitObjectNameResult {α : Type} : Except LimitObjectNameError α → MetaM α
+  | .ok value => pure value
+  | .error error => throwError error.toMessageData
+
+/-- Resolve a written label through `LimitEntry.objectNames`, then place it in the actual index
+category. A label outside the declared shape is a structured failure, not constructor-order
+inference. Other elaboration failures remain exceptions. -/
+def resolveLimitObjectNameResult (e : LimitEntry) (index : Expr) (written : String) :
+    ExceptT LimitObjectNameError MetaM Expr := do
+  if index.hasExprMVar then
+    throwThe LimitObjectNameError (.nonStaticIndex e.id)
+  let some declaration := e.objectName? written
+    | throwThe LimitObjectNameError (.unknownLabel e.id written)
+  let object ← mkConstWithFreshMVarLevels declaration
+  limitObjectExpression e index object
+
+/-- Exception-based resolver retained for ordinary cone/cocone elaboration. -/
+def resolveLimitObjectName (e : LimitEntry) (index : Expr) (written : String) : MetaM Expr := do
+  liftLimitObjectNameResult (← (resolveLimitObjectNameResult e index written).run)
+
+/-- Expected walking-shape names, with a typed result for checked negative tests. -/
+def validateExpectedLimitObjectNamesResult (e : LimitEntry) (index : Expr)
+    (expected : Array (String × Name)) : ExceptT LimitObjectNameError MetaM Unit := do
+  unless e.objectNames.size == expected.size do
+    throwThe LimitObjectNameError (.wrongObjectCount e.id e.objectNames.size expected.size)
+  for (label, declaration) in expected do
+    let some actual := e.objectName? label
+      | throwThe LimitObjectNameError (.missingLabel e.id label)
+    unless actual == declaration do
+      throwThe LimitObjectNameError (.wrongDeclaration e.id label actual declaration)
+    discard <| resolveLimitObjectNameResult e index label
+
+/-- Exception-based walking-shape validation retained for `validateLimit`. -/
+def validateExpectedLimitObjectNames (e : LimitEntry) (index : Expr)
+    (expected : Array (String × Name)) : MetaM Unit := do
+  liftLimitObjectNameResult (← (validateExpectedLimitObjectNamesResult e index expected).run)
+
+def finObjectLiteral (n value : Nat) : MetaM Expr := do
+  let bound ← mkAppM ``LT.lt #[mkNatLit value, mkNatLit n]
+  let proof ← mkDecideProof bound
+  mkAppM ``Fin.mk #[mkNatLit value, proof]
+
+/-- Numeric finite-shape names, with separate wrong-value and pre-wrapped-declaration errors. -/
+def validateFinObjectNamesResult (e : LimitEntry) (index : Expr) (n : Nat) :
+    ExceptT LimitObjectNameError MetaM Unit := do
+  unless e.objectNames.size == n do
+    throwThe LimitObjectNameError (.wrongObjectCount e.id e.objectNames.size n)
+  for i in List.range n do
+    let label := toString i
+    let some declaration := e.objectName? label
+      | throwThe LimitObjectNameError (.missingLabel e.id label)
+    let actualBase ← mkConstWithFreshMVarLevels declaration
+    let expectedBase ← finObjectLiteral n i
+    -- `Fan.proj` consumes the base `Fin n`, not an already `Discrete`-wrapped index.
+    unless ← withTransparency .all <| isDefEq (← inferType actualBase) (← inferType expectedBase) do
+      throwThe LimitObjectNameError (.wrappedFiniteObject e.id label)
+    unless ← withTransparency .all <| isDefEq actualBase expectedBase do
+      throwThe LimitObjectNameError (.wrongFiniteObject e.id label)
+    let actual ← resolveLimitObjectNameResult e index label
+    let expected ← limitObjectExpression e index expectedBase
+    unless ← withTransparency .all <| isDefEq actual expected do
+      throwThe LimitObjectNameError (.wrongFiniteObject e.id label)
+
+/-- Exception-based numeric-name validation retained for `validateLimit`. -/
+def validateFinObjectNames (e : LimitEntry) (index : Expr) (n : Nat) : MetaM Unit := do
+  liftLimitObjectNameResult (← (validateFinObjectNamesResult e index n).run)
+
+/-- Validate the complete finite-shape naming field at its only schema owner. Aliases are
+normalized before dispatch. Recognized finite shapes must declare every object; zero-object shapes
+declare none; another concretely `Finite` index without a naming scheme is refused even when its
+name field is empty. Every other static index must have an `Infinite` witness to use the empty
+field: absence of finite-instance evidence is not evidence of infinite extent. A generic diagram
+cannot acquire names by specializing its shape metavariable. -/
+def validateLimitObjectNamesResult (e : LimitEntry) : ExceptT LimitObjectNameError MetaM Unit := do
+  -- Aliases do not evade the finite-shape contract or reject a complete set of names.
+  let index ← withTransparency .all <| whnf (← limitShapeIndex e)
+  if index.hasExprMVar then
+    unless e.objectNames.isEmpty do
+      throwThe LimitObjectNameError (.nonStaticIndex e.id)
+    return
+  if index.isAppOfArity ``CategoryTheory.Discrete 1 then
+    let base ← withTransparency .all <| whnf index.appArg!
+    if base.isConstOf ``PEmpty then
+      validateExpectedLimitObjectNamesResult e index #[]
+      return
+  let pairType ← mkAppM ``CategoryTheory.Discrete #[mkConst ``CategoryTheory.Limits.WalkingPair]
+  if ← withTransparency .all <| isDefEq index pairType then
+    validateExpectedLimitObjectNamesResult e index #[
+      ("left", ``CategoryTheory.Limits.WalkingPair.left),
+      ("right", ``CategoryTheory.Limits.WalkingPair.right)]
+    return
+  let cospanType := mkConst ``CategoryTheory.Limits.WalkingCospan
+  if ← withTransparency .all <| isDefEq index cospanType then
+    validateExpectedLimitObjectNamesResult e index #[
+      ("left", ``CategoryTheory.Limits.WalkingCospan.left),
+      ("right", ``CategoryTheory.Limits.WalkingCospan.right),
+      ("one", ``CategoryTheory.Limits.WalkingCospan.one)]
+    return
+  let spanType := mkConst ``CategoryTheory.Limits.WalkingSpan
+  if ← withTransparency .all <| isDefEq index spanType then
+    validateExpectedLimitObjectNamesResult e index #[
+      ("zero", ``CategoryTheory.Limits.WalkingSpan.zero),
+      ("left", ``CategoryTheory.Limits.WalkingSpan.left),
+      ("right", ``CategoryTheory.Limits.WalkingSpan.right)]
+    return
+  let parallelType := mkConst ``CategoryTheory.Limits.WalkingParallelPair
+  if ← withTransparency .all <| isDefEq index parallelType then
+    validateExpectedLimitObjectNamesResult e index #[
+      ("zero", ``CategoryTheory.Limits.WalkingParallelPair.zero),
+      ("one", ``CategoryTheory.Limits.WalkingParallelPair.one)]
+    return
+  if index.isAppOfArity ``CategoryTheory.Discrete 1 then
+    let base ← withTransparency .all <| whnf index.appArg!
+    if base.isAppOfArity ``Fin 1 && !base.appArg!.hasExprMVar then
+      let n ← unsafe evalExpr Nat (mkConst ``Nat) base.appArg!
+      validateFinObjectNamesResult e index n
+      return
+  -- Use base-carrier evidence for `Discrete T`; its wrappers have no automatic witnesses.
+  let carrier ←
+    if index.isAppOfArity ``CategoryTheory.Discrete 1 then
+      withTransparency .all <| whnf index.appArg!
+    else
+      pure index
+  -- Zero objects require exactly zero names, including `Empty` and aliases of empty types.
+  if (← synthInstance? (← mkAppM ``IsEmpty #[carrier])).isSome then
+    validateExpectedLimitObjectNamesResult e index #[]
+    return
+  let finiteType ← mkAppM ``Finite #[index]
+  if (← synthInstance? finiteType).isSome then
+    throwThe LimitObjectNameError (.finiteShapeWithoutNamingScheme e.id)
+  if (← synthInstance? (← mkAppM ``Infinite #[carrier])).isSome then
+    unless e.objectNames.isEmpty do
+      throwThe LimitObjectNameError (.unsupportedNamingScheme e.id)
+    return
+  throwThe LimitObjectNameError (.finiteShapeWithoutNamingScheme e.id)
+
+/-- Exception-based finite-name validation retained for `validateLimit`. -/
+def validateLimitObjectNames (e : LimitEntry) : MetaM Unit := do
+  liftLimitObjectNameResult (← (validateLimitObjectNamesResult e).run)
 
 /-- The structural edge of a route step: its source and target categories. -/
 def SemanticState.structuralEdge? (state : SemanticState) (ref : EdgeRef) :
@@ -1831,6 +2241,23 @@ def validateLift (state : SemanticState) (e : LiftEntry) : MetaM Unit := do
       unless ← withTransparency .all <| isDefEq onArrows edge do
         throwError "lift {e.id.raw}: {e.evidence} lifts along a functor whose action on arrows \
           is not {e.edge.label}"
+      let some name := e.computation
+        | throwError "lift {e.id.raw}: missing required callable MonoLiftComputation signature"
+      let computation ← mkConstWithFreshMVarLevels name
+      let (_, _, computationType) ←
+        forallMetaTelescopeReducing (← inferType computation)
+      let computationType ← whnfR computationType
+      unless computationType.isAppOfArity ``CasCatalogue.MonoLiftComputation 5 do
+        throwError "lift {e.id.raw}: {name} is not a MonoLiftComputation"
+      unless ← withTransparency .all <| isDefEq computationType.getAppArgs[4]! type.getAppArgs[4]! do
+        throwError "lift {e.id.raw}: callable computation uses a different selected functor"
+      -- Compare entire dependent families under rigid locals, so the check cannot
+      -- specialize the evidence's parameters to a smaller computation domain.
+      let selected ← forallTelescopeReducing (← inferType evidence) fun args _ => do
+        let data ← mkAppM ``CasCatalogue.MonoLift.computation #[mkAppN evidence args]
+        mkLambdaFVars args data
+      unless ← withTransparency .all <| isDefEq computation selected do
+        throwError "lift {e.id.raw}: callable computation does not retain the specified lift data"
   | .createsLimits shape =>
       unless type.isAppOfArity ``CategoryTheory.CreatesLimitsOfShape 7 do
         throwError "lift {e.id.raw}: {e.evidence} is not a creation of limits (CreatesLimitsOfShape)"
@@ -1853,12 +2280,36 @@ def categoryCarrierInstance (entry : NamedCategoryEntry) : MetaM Expr := do
   let (args, _, _) ← forallMetaTelescopeReducing (← inferType declared)
   mkAppM ``CategoryTheory.Bundled.α #[mkAppN declared args]
 
+/-- The type `X ⟶ Y` of morphisms of the registered category `category`, for fresh `X`, `Y`. -/
+def categoryHomType (category : NamedCategoryEntry) : MetaM Expr := do
+  let carrier ← categoryCarrierInstance category
+  let X ← mkFreshExprMVar carrier
+  let Y ← mkFreshExprMVar carrier
+  mkAppM ``Quiver.Hom #[X, Y]
+
+/-- The chosen category structure, not merely its object carrier. -/
+def categoryStructureInstance (entry : NamedCategoryEntry) : MetaM Expr := do
+  let declared ← mkConstWithFreshMVarLevels entry.declaration
+  let (args, _, _) ← forallMetaTelescopeReducing (← inferType declared)
+  mkAppM ``CategoryTheory.Bundled.str #[mkAppN declared args]
+
+/-- Check that a comparison lives in the registered category, including its
+chosen category structure on the carrier. -/
+def checkIsoCategory (row : String) (category : NamedCategoryEntry) (type : Expr) :
+    MetaM Unit := do
+  let #[carrier, instance_, _, _] := type.getAppArgs
+    | throwError "{row}: its comparison is not an isomorphism"
+  unless ← withTransparency .all <| (isDefEq carrier (← categoryCarrierInstance category) <&&>
+      isDefEq instance_ (← categoryStructureInstance category)) do
+    throwError "{row}: its comparison has the wrong chosen category structure"
+
 /-- A limit row names a family of Mathlib `LimitCone`s (a colimit row, of `ColimitCocone`s) of
 diagrams in its registered category. -/
 def validateLimit (state : SemanticState) (e : LimitEntry) : MetaM Unit := do
   let some category := state.categories.find? (·.id == e.category)
     | throwError "limit {e.id.raw} names an unregistered category {e.category.raw}"
   discard <| limitShapeIndex e
+  validateLimitObjectNames e
   let declaration ← mkConstWithFreshMVarLevels e.declaration
   let (_, _, type) ← forallMetaTelescopeReducing (← inferType declaration)
   let type ← whnfR type
@@ -1867,6 +2318,23 @@ def validateLimit (state : SemanticState) (e : LimitEntry) : MetaM Unit := do
   unless ← withTransparency .all <| isDefEq diagramType.getAppArgs[2]!
       (← categoryCarrierInstance category) do
     throwError "limit {e.id.raw}: its diagrams are not in {e.category.raw}"
+  -- Check schemas with every presentation parameter rigid. A comparison may
+  -- not validate by specializing a parameter of the declared family.
+  forallTelescopeReducing (← inferType declaration) fun _ result => do
+    let result ← whnfR result
+    let diagram := result.appArg!
+    if let some name := e.standardization then
+      let comparison ← mkAppM name #[diagram]
+      let expected ← mkAppM ``CategoryTheory.Iso #[diagram, diagram]
+      unless ← withTransparency .all <| isDefEq (← inferType comparison) expected do
+        throwError "limit {e.id.raw}: its standardization changes the complete declared diagram"
+    if let some name := e.dataConstructor then
+      let constructor ← mkConstWithFreshMVarLevels name
+      let (_, _, conclusion) ← forallMetaTelescopeReducing (← inferType constructor)
+      let expected ← mkAppM (if e.colimit then ``CategoryTheory.Limits.Cocone
+        else ``CategoryTheory.Limits.Cone) #[diagram]
+      unless ← withTransparency .all <| isDefEq conclusion expected do
+        throwError "limit {e.id.raw}: its data constructor has a different complete diagram or direction"
 
 /-- The library root that authors semantics. -/
 def semanticAuthorRoots : List Name := [`LeanCategories]
@@ -1891,12 +2359,33 @@ def validateProofProcedure (row role : String) (procedure : Name) : MetaM Unit :
     throwError "{row}: the {role} {procedure} is declared in {module}; the {role} of a domain is \
       formalized with the domain, in `lean-categories`"
 
+/-- Apply a declaration at the rigid parameters of an object family, checking
+all binder types and dependencies. No parameter may be silently specialized. -/
+def applyObjectParameters (row : String) (name : Name) (parameters : Array Expr) :
+    MetaM Expr := do
+  let mut value ← mkConstWithFreshMVarLevels name
+  let mut type ← inferType value
+  for parameter in parameters do
+    let .forallE _ domain body _ ← whnf type
+      | throwError "{row}: {name} takes fewer parameters than the object"
+    unless ← withTransparency .all <| isDefEq domain (← inferType parameter) do
+      throwError "{row}: {name} has incompatible object parameters"
+    value := mkApp value parameter
+    type := body.instantiate1 parameter
+  if (← whnf type).isForall then
+    throwError "{row}: {name} takes more parameters than the object"
+  return value
+
 /-- An object row's declaration returns, after its parameters, an object of its registered
 category. -/
 def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
   let some category := state.categories.find? (·.id == e.category)
     | throwError "object {e.id.raw} names an unregistered category {e.category.raw}"
   if e.name.isEmpty then throwError "object {e.id.raw} has no surface name"
+  for surfaceForm in e.notations do
+    if surfaceForm.isEmpty then throwError "object {e.id.raw} has an empty notation"
+    if state.objects.any (·.notations.contains surfaceForm) then
+      throwError "object {e.id.raw}: the notation {surfaceForm} already selects an object"
   if state.objects.any fun o => o.category == e.category && o.name == e.name then
     throwError "object {e.id.raw}: {e.category.raw} already has an object named {e.name}"
   if e.refines.isNone && state.objects.any fun o => o.refines.isNone && o.name == e.name then
@@ -1905,9 +2394,29 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
   if state.morphisms.any fun m => m.category == e.category && m.name == e.name then
     throwError "object {e.id.raw}: {e.category.raw} already has a morphism named {e.name}"
   let declaration ← mkConstWithFreshMVarLevels e.declaration
-  let (args, _, type) ← forallMetaTelescopeReducing (← inferType declaration)
+  let (_, _, type) ← forallMetaTelescopeReducing (← inferType declaration)
   unless ← withTransparency .all <| isDefEq type (← categoryCarrierInstance category) do
     throwError "object {e.id.raw}: {e.declaration} does not return an object of {e.category.raw}"
+  if let some components := e.components then
+    forallTelescopeReducing (← inferType declaration) fun parameters _ => do
+      let arity ← applyObjectParameters s!"object {e.id.raw}" components.arity parameters
+      unless ← isDefEq (← inferType arity) (mkConst ``Nat) do
+        throwError "object {e.id.raw}: its component arity does not return ℕ"
+      let projection ← mkConstWithFreshMVarLevels components.projection
+      let mut application := projection
+      for parameter in parameters do
+        let signature ← whnf (← inferType application)
+        unless signature.isForall && (← isDefEq signature.bindingDomain! (← inferType parameter)) do
+          throwError "object {e.id.raw}: its projections have different dependent parameters"
+        application := mkApp application parameter
+      forallTelescopeReducing (← inferType application) fun indices result => do
+        unless indices.size == 1 && (← isDefEq (← inferType indices[0]!) (← mkAppM ``Fin #[arity])) do
+          throwError "object {e.id.raw}: its projections are not indexed by their declared finite arity"
+        unless ← withTransparency .all <| isDefEq result (← categoryHomType category) do
+          throwError "object {e.id.raw}: its components are not morphisms of {e.category.raw}"
+        let result ← whnfR result
+        unless ← withTransparency .all <| isDefEq result.appFn!.appArg! (mkAppN declaration parameters) do
+          throwError "object {e.id.raw}: its projections do not leave that exact object family"
   -- A generator lands in the object; an application is a family of morphisms out of a product.
   for name in e.generator.toArray ++ e.application.toArray ++ e.constants.toArray ++
       e.inclusion.toArray ++ e.admission.toArray do
@@ -1925,13 +2434,23 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
     let constant ← mkConstWithFreshMVarLevels constants
     let (_, _, result) ← forallMetaTelescopeReducing (← inferType constant)
     let (objArgs, _, _) ← forallMetaTelescopeReducing (← inferType declaration)
-    let first? ← objArgs.findM? fun a => return (← whnf (← inferType a)).isSort
-    let some first := first? | throwError "object {e.id.raw} has constants but no set parameter"
+    -- A coefficient object retains its chosen structure, e.g. `R : CommRingCat`.
+    -- Its constants start at its underlying set, rather than at a separate type parameter.
+    let mut first? : Option Expr := none
+    for a in objArgs do
+      if (← whnf (← inferType a)).isSort then
+        first? := some a
+        break
+      if let some carrier ← coerceToSort? a then
+        first? := some carrier
+        break
+    let some first := first?
+      | throwError "object {e.id.raw} has constants but no set or structured object parameter"
     let result ← whnfR result
     unless ← withTransparency .all <| (isDefEq result.appFn!.appArg! first <&&>
         isDefEq result.appArg! (mkAppN declaration objArgs)) do
-      throwError "object {e.id.raw}: the constants {constants} are not a map from its first set \
-        parameter to it"
+      throwError "object {e.id.raw}: the constants {constants} are not a map from its first \
+        parameter's underlying set to it"
   -- An inclusion leaves the object; an admission lands in it.
   if let some inclusion := e.inclusion then
     let constant ← mkConstWithFreshMVarLevels inclusion
@@ -1944,8 +2463,11 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
     let constant ← mkConstWithFreshMVarLevels admission
     let (_, _, result) ← forallMetaTelescopeReducing (← inferType constant)
     let (objArgs, _, _) ← forallMetaTelescopeReducing (← inferType declaration)
-    unless ← withTransparency .all <|
-        isDefEq (← whnfR result).appArg! (mkAppN declaration objArgs) do
+    let target := (← whnfR result).appArg!.headBeta
+    -- Admission belongs to the named object, not to any object with the same carrier.
+    -- In particular, `Maps` and `Vec` remain different even though both may be function types.
+    unless target.isAppOf e.declaration &&
+        (← withTransparency .reducible <| isDefEq target (mkAppN declaration objArgs)) do
       throwError "object {e.id.raw}: the admission {admission} does not land in it"
     -- The hypotheses follow the element, the first explicit binder that is not a parameter of
     -- the object. Each is a proposition, or data with at most one value (the inverse of a unit,
@@ -1974,12 +2496,44 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
     if e.admission.isNone then
       throwError "object {e.id.raw}: evidence {evidence} is registered without an admission"
     validateProofProcedure s!"object {e.id.raw}" "evidence" evidence
+  -- Comparisons are checked uniformly, with the object's parameters as rigid locals.
+  forallTelescopeReducing (← inferType declaration) fun parameters _ => do
+    if let some presentation := e.functorPresentation then
+      let some entry := state.functor? presentation.functor
+        | throwError "object {e.id.raw}: its presentation names an unregistered functor"
+      let argument ← applyObjectParameters e.id.raw presentation.argument parameters
+      let functor ← registeredFunctorInstance entry
+      let functorType ← whnf (← inferType functor)
+      unless ← withTransparency .all <| isDefEq (← inferType argument)
+          functorType.getAppArgs[0]! do
+        throwError "object {e.id.raw}: its argument is not in the functor's source"
+      let mut at_ := entry.target
+      for step in presentation.route do
+        let some edge := state.structuralEdge? step
+          | throwError "object {e.id.raw}: its presentation route is not structural"
+        unless edge.source.syntacticEq at_ do
+          throwError "object {e.id.raw}: its presentation route does not compose"
+        at_ := edge.target
+      unless at_.syntacticEq category.expression do
+        throwError "object {e.id.raw}: its presentation ends in the wrong category"
+      let functor ← if presentation.route.isEmpty then pure functor
+        else mkFunctorComp functor (← state.routeFunctor presentation.route)
+      let image ← mkAppM ``Prefunctor.obj
+        #[← mkAppM ``CategoryTheory.Functor.toPrefunctor #[← instantiateMVars functor], argument]
+      let comparison ← applyObjectParameters e.id.raw presentation.identification parameters
+      let comparisonType ← whnfR (← inferType comparison)
+      checkIsoCategory e.id.raw category comparisonType
+      let valid ← match comparisonType.getAppFn.constName?, comparisonType.getAppArgs with
+        | some ``CategoryTheory.Iso, #[_, _, x, y] => withTransparency .all do
+            pure ((← isDefEq x image) && (← isDefEq y (mkAppN declaration parameters)))
+        | _, _ => pure false
+      unless valid do
+        throwError "object {e.id.raw}: its comparison does not identify the declared functor value"
   let some refinement := e.refines | return
   let some base := state.objects.find? (·.id == refinement.base)
     | throwError "object {e.id.raw} refines an unregistered object {refinement.base.raw}"
-  unless base.name == e.name && base.refines.isNone do
-    throwError "object {e.id.raw} refines {base.id.raw}, which is not the unrefined object named \
-      {e.name}"
+  unless base.refines.isNone do
+    throwError "object {e.id.raw} refines {base.id.raw}, which is not an unrefined object"
   let some baseCategory := state.categories.find? (·.id == base.category)
     | throwError "object {e.id.raw}: {base.id.raw} has an unregistered category"
   let mut at_ := category.expression
@@ -1992,29 +2546,29 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
   unless !refinement.route.isEmpty && at_.syntacticEq baseCategory.expression do
     throwError "object {e.id.raw}: the route does not go from {e.category.raw} to \
       {base.category.raw}"
-  let functor ← state.routeFunctor refinement.route
-  let identification ← mkConstWithFreshMVarLevels refinement.identification
-  let (idArgs, _, idType) ← forallMetaTelescopeReducing (← inferType identification)
-  unless idArgs.size == args.size do
-    throwError "object {e.id.raw}: {refinement.identification} does not take its parameters"
-  for (a, b) in idArgs.zip args do discard <| isDefEq a b
-  let baseDeclaration ← mkConstWithFreshMVarLevels base.declaration
-  let (baseArgs, _, _) ← forallMetaTelescopeReducing (← inferType baseDeclaration)
-  let idType ← whnfR (← instantiateMVars idType)
-  -- Assign the functor's universe levels at this depth, then apply it to the object.
-  let object := mkAppN declaration args
-  let functorType ← whnf (← inferType functor)
-  discard <| withTransparency .all <| isDefEq (← inferType object) functorType.getAppArgs[0]!
-  let functor ← instantiateMVars functor
-  let image ← mkAppM ``Prefunctor.obj
-    #[← mkAppM ``CategoryTheory.Functor.toPrefunctor #[functor], object]
-  let ok ← match idType.getAppFn.constName?, idType.getAppArgs with
-    | some ``CategoryTheory.Iso, #[_, _, x, y] => withTransparency .all do
-        pure ((← isDefEq x image) && (← isDefEq y (mkAppN baseDeclaration baseArgs)))
-    | _, _ => pure false
-  unless ok do
-    throwError "object {e.id.raw}: {refinement.identification} is not an isomorphism from the \
-      image of {e.declaration} along {renderSteps refinement.route} to {base.declaration}"
+  -- Spelling does not prove a presentation. Check the actual comparison with
+  -- all object parameters rigid, so it cannot specialize a family at one size.
+  forallTelescopeReducing (← inferType declaration) fun parameters _ => do
+    let functor ← state.routeFunctor refinement.route
+    let identification ← applyObjectParameters s!"object {e.id.raw}"
+      refinement.identification parameters
+    let idType ← whnfR (← inferType identification)
+    checkIsoCategory e.id.raw baseCategory idType
+    let baseDeclaration ← mkConstWithFreshMVarLevels base.declaration
+    let (baseArgs, _, _) ← forallMetaTelescopeReducing (← inferType baseDeclaration)
+    let object := mkAppN declaration parameters
+    let functorType ← whnf (← inferType functor)
+    discard <| withTransparency .all <| isDefEq (← inferType object) functorType.getAppArgs[0]!
+    let functor ← instantiateMVars functor
+    let image ← mkAppM ``Prefunctor.obj
+      #[← mkAppM ``CategoryTheory.Functor.toPrefunctor #[functor], object]
+    let ok ← match idType.getAppFn.constName?, idType.getAppArgs with
+      | some ``CategoryTheory.Iso, #[_, _, x, y] => withTransparency .all do
+          pure ((← isDefEq x image) && (← isDefEq y (mkAppN baseDeclaration baseArgs)))
+      | _, _ => pure false
+    unless ok do
+      throwError "object {e.id.raw}: {refinement.identification} is not an isomorphism from the \
+        image of {e.declaration} along {renderSteps refinement.route} to {base.declaration}"
 
 /-- A literal row's `denotation` sends its literal `type`, which has decidable equality, to the
 objects of its registered category; one literal form per category. -/
@@ -2031,13 +2585,6 @@ def validateLiteral (state : SemanticState) (e : LiteralEntry) : MetaM Unit := d
     throwError "literal {e.id.raw}: {e.denotation} is not a map {e.type} → {e.category.raw}"
   if let some evaluation := e.evaluation then
     validateProofProcedure s!"literal {e.id.raw}" "evaluation" evaluation
-
-/-- The type `X ⟶ Y` of morphisms of the registered category `category`, for fresh `X`, `Y`. -/
-def categoryHomType (category : NamedCategoryEntry) : MetaM Expr := do
-  let carrier ← categoryCarrierInstance category
-  let X ← mkFreshExprMVar carrier
-  let Y ← mkFreshExprMVar carrier
-  mkAppM ``Quiver.Hom #[X, Y]
 
 /-- A numeral row's `declaration : ∀ params (k : ℕ) (obligations), 1 ⟶ X` lands in elements of a
 set; with `over := some C` its first explicit parameter is an object of `C` (LC-15). -/
@@ -2085,9 +2632,10 @@ def validateMorphism (state : SemanticState) (e : MorphismEntry) : MetaM Unit :=
   unless ← withTransparency .all <| isDefEq type (← categoryHomType category) do
     throwError "morphism {e.id.raw}: {e.declaration} is not a morphism of {e.category.raw}"
 
-/-- An inclusion row's `declaration : ∀ params, sub params ⟶ super params` is a morphism of its
-category between its two registered objects there, at the same parameters, and `mono` proves it a
-monomorphism at every parameter. -/
+/-- An inclusion is a morphism between its registered object families in the selected category.
+Shared families use the common telescope; dependent families retain their actual endpoint
+parameters in the arrow signature. The mono proof uses precisely the same rigid parameters
+and obligations as the actual arrow. -/
 def validateInclusion (state : SemanticState) (e : InclusionEntry) : MetaM Unit := do
   let some category := state.categories.find? (·.id == e.category)
     | throwError "inclusion {e.id.raw} names an unregistered category {e.category.raw}"
@@ -2099,31 +2647,32 @@ def validateInclusion (state : SemanticState) (e : InclusionEntry) : MetaM Unit 
     throwError "inclusion {e.id.raw}: {e.sub.raw} and {e.super.raw} are not objects of \
       {e.category.raw}"
   let declaration ← mkConstWithFreshMVarLevels e.declaration
-  let (args, _, type) ← forallMetaTelescopeReducing (← inferType declaration)
-  let subDecl ← mkConstWithFreshMVarLevels sub.declaration
-  let superDecl ← mkConstWithFreshMVarLevels super.declaration
-  let ok ← withTransparency .all do
+  forallTelescopeReducing (← inferType declaration) fun args type => do
     let expected ← categoryHomType category
-    unless ← isDefEq type expected do return false
+    unless ← withTransparency .all <| isDefEq type expected do
+      throwError "inclusion {e.id.raw}: its declaration is not a morphism of its category"
     let type ← instantiateMVars type
-    let #[_, _, x, y] := type.getAppArgs | return false
-    pure ((← isDefEq x (mkAppN subDecl args)) && (← isDefEq y (mkAppN superDecl args)))
-  unless ok do
-    throwError "inclusion {e.id.raw}: {e.declaration} is not a family of morphisms \
-      {sub.declaration} ⟶ {super.declaration} at its parameters"
-  let mono ← mkConstWithFreshMVarLevels e.mono
-  let (monoArgs, _, monoType) ← forallMetaTelescopeReducing (← inferType mono)
-  unless monoArgs.size == args.size do
-    throwError "inclusion {e.id.raw}: {e.mono} does not take the parameters of {e.declaration}"
-  for (a, b) in monoArgs.zip args do discard <| isDefEq a b
-  let monoType ← whnfR (← instantiateMVars monoType)
-  unless monoType.isAppOf ``CategoryTheory.Mono &&
-      (← withTransparency .all <| isDefEq monoType.appArg! (mkAppN declaration args)) do
-    throwError "inclusion {e.id.raw}: {e.mono} does not prove {e.declaration} a monomorphism"
+    let #[_, _, x, y] := type.getAppArgs
+      | throwError "inclusion {e.id.raw}: its declaration is not a morphism"
+    match e.parameterization with
+    | .shared =>
+      let source ← applyObjectParameters e.id.raw sub.declaration args
+      let target ← applyObjectParameters e.id.raw super.declaration args
+      unless ← withTransparency .all <| (isDefEq x source <&&> isDefEq y target) do
+        throwError "inclusion {e.id.raw}: its endpoints do not use the shared parameters"
+    | .dependent =>
+      unless x.headBeta.isAppOf sub.declaration && y.headBeta.isAppOf super.declaration do
+        throwError "inclusion {e.id.raw}: its dependent endpoints are not the named families"
+    let mono ← applyObjectParameters e.id.raw e.mono args
+    let monoType ← whnfR (← inferType mono)
+    unless monoType.isAppOf ``CategoryTheory.Mono &&
+        (← withTransparency .all <| isDefEq monoType.appArg! (mkAppN declaration args)) do
+      throwError "inclusion {e.id.raw}: {e.mono} does not prove its actual arrow monic"
 
-/-- An operation row's `declaration : ∀ X, P ⟶ A` is, at each object `X` of its category, a
-morphism of `Sets` into the set `A` underlying `X`, from `A × A` (arity 2), `A` (arity 1) or a
-terminal set (arity 0); its name is unique among the category's operations. -/
+/-- Validate the registered owner, unique nonempty surface name, supported arity, optional
+result registration, object indexing and morphism-family shape of an operation row.
+The declaration supplies its actual fixed operand product, which may be heterogeneous
+(for example `R × M` for scalar action); arity does not assert a power of one carrier. -/
 def validateOperation (state : SemanticState) (e : OperationEntry) : MetaM Unit := do
   let some category := state.categories.find? (·.id == e.category)
     | throwError "operation {e.id.raw} names an unregistered category {e.category.raw}"
@@ -2144,6 +2693,45 @@ def validateOperation (state : SemanticState) (e : OperationEntry) : MetaM Unit 
   let type ← whnfR type
   unless type.isAppOf ``Quiver.Hom do
     throwError "operation {e.id.raw}: {e.declaration} is not a family of morphisms"
+  let some refinement := e.refines | return
+  let some base := state.operations.find? (·.id == refinement.base)
+    | throwError "operation {e.id.raw} refines an unregistered operation {refinement.base.raw}"
+  unless base.refines.isNone && base.name == e.name && base.arity == e.arity &&
+      base.result == e.result && base.numerals == e.numerals do
+    throwError "operation {e.id.raw} does not retain the name, arity and result of its general owner"
+  let some baseCategory := state.categories.find? (·.id == base.category)
+    | throwError "operation {e.id.raw}: its general owner has no registered category"
+  unless !refinement.route.isEmpty &&
+      (state.routeEdges? category.expression baseCategory.expression refinement.route).isSome do
+    throwError "operation {e.id.raw}: its restriction is not along a structural route from \
+      {e.category.raw} to {base.category.raw}"
+  let comparison ← mkConstWithFreshMVarLevels refinement.identification
+  let (comparisonArgs, _, comparisonType) ← forallMetaTelescopeReducing
+    (← inferType comparison)
+  unless comparisonArgs.size == args.size do
+    throwError "operation {e.id.raw}: its identification has different parameters"
+  let objectIndex := args.size - 1 - e.numerals
+  let object := comparisonArgs[objectIndex]!
+  unless ← withTransparency .all <| isDefEq (← inferType object)
+      (← categoryCarrierInstance category) do
+    throwError "operation {e.id.raw}: its identification has the wrong source object"
+  let route ← state.routeFunctor refinement.route
+  let routeType ← whnf (← inferType route)
+  unless ← withTransparency .all <| isDefEq (← inferType object)
+      routeType.getAppArgs[0]! do
+    throwError "operation {e.id.raw}: its identification object is not in the route's source"
+  let route ← instantiateMVars route
+  let image ← mkAppM ``Prefunctor.obj
+    #[← mkAppM ``CategoryTheory.Functor.toPrefunctor #[route], object]
+  let restricted := mkAppN declaration comparisonArgs
+  let general ← mkAppHere base.declaration
+    ((comparisonArgs.extract objectIndex args.size).set! 0 image)
+  unless ← withTransparency .all <| isDefEq (← inferType restricted) (← inferType general) do
+    throwError "operation {e.id.raw}: the restricted operations have different morphism families"
+  let expected ← mkAppM ``Eq #[restricted, general]
+  unless ← withTransparency .all <| isDefEq comparisonType expected do
+    throwError "operation {e.id.raw}: {refinement.identification} does not identify the \
+      restriction along {renderSteps refinement.route} with {base.id.raw}"
 
 /-- A power-object row names a registered object family `𝒫` and truth values `Ω` of `Sets`, and
 declarations whose types are those its fields state: `truth` and `member` land in `Ω`; `empty`,
@@ -2174,11 +2762,32 @@ def validatePowerObject (state : SemanticState) (e : PowerObjectEntry) : MetaM U
     unless ← withTransparency .all <| isDefEq (← target declaration) (← family entry) do
       throwError "power object {e.id.raw}: {declaration} does not land in {entry.id.raw}"
   lands e.truth omega
+  let truthType ← result e.truth
+  let source := truthType.appFn!.appArg!
+  let point ← mkConstWithFreshMVarLevels e.point
+  unless ← withTransparency .all <| isDefEq (← inferType point) source do
+    throwError "power object {e.id.raw}: {e.point} is not a point of the source of {e.truth}"
   lands e.member omega
   for declaration in #[e.empty, e.singleton, e.transpose, e.image] do lands declaration power
-  discard <| target e.terminal
+  unless ← withTransparency .all <| isDefEq (← target e.terminal) source do
+    throwError "power object {e.id.raw}: {e.terminal} does not land in the source of {e.truth}"
   unless ← withTransparency .all <| isDefEq (← result e.extent) (← categoryCarrierInstance sets) do
     throwError "power object {e.id.raw}: {e.extent} does not return an object of {sets.id.raw}"
+  if let some directImage := e.directImage then
+    -- Rigid X, Y and f prevent validation from specializing a family or
+    -- replacing its full power-object source by a global point.
+    let carrier ← categoryCarrierInstance sets
+    withLocalDeclD `X carrier fun X =>
+      withLocalDeclD `Y carrier fun Y => do
+        let maps ← mkAppM ``Quiver.Hom #[X, Y]
+        withLocalDeclD `f maps fun f => do
+          let actual ← applyObjectParameters e.id.raw directImage #[X, Y, f]
+          let source ← applyObjectParameters e.id.raw power.declaration #[X]
+          let target ← applyObjectParameters e.id.raw power.declaration #[Y]
+          let expected ← mkAppM ``Quiver.Hom #[source, target]
+          unless ← withTransparency .all <| isDefEq (← inferType actual) expected do
+            throwError "power object {e.id.raw}: {directImage} is not the full \
+              direct-image map from its power object at X to its power object at Y"
 
 /-- A subset-literal row names a registered power object, at most one literal form for it, and a
 `denotation : ∀ X [DecidableEq X], T X → (1 ⟶ 𝒫 X)` whose literal argument is of its `type`
@@ -2237,11 +2846,14 @@ def validateBinder (state : SemanticState) (e : BinderEntry) : MetaM Unit := do
       unless ← withTransparency .all <| isDefEq result (← categoryCarrierInstance category) do
         throwError "binder {e.id.raw}: {e.domain} does not return an object of {e.category.raw}"
       return mkAppN domain params
-    -- The source is a registered object with an admission and evidence, admitting maps `D → Y`.
+    -- Identify the actual named source before comparing its parameters: unfolding carriers
+    -- would let a vector object borrow the admission of `Maps` (Foundation/Maps.lean).
+    -- The source's own admission and evidence must admit maps `D → Y`.
     let candidates := state.objects.filter fun o =>
       o.category == e.category && o.admission.isSome && o.evidence.isSome
     let mut found := false
     for o in candidates do
+      unless source.headBeta.isAppOf o.declaration do continue
       let some admission := o.admission | continue
       let constant ← mkConstWithFreshMVarLevels admission
       let (args, infos, result) ← forallMetaTelescopeReducing (← inferType constant)
@@ -2253,7 +2865,8 @@ def validateBinder (state : SemanticState) (e : BinderEntry) : MetaM Unit := do
       let element? := (List.range args.size).find? fun i =>
         infos[i]!.isExplicit && (target'.findMVar? (· == args[i]!.mvarId!)).isNone
       let some i := element? | continue
-      unless ← withTransparency .all <| isDefEq result.appArg! source do continue
+      unless target'.headBeta.isAppOf o.declaration do continue
+      unless ← withTransparency .reducible <| isDefEq target' source do continue
       let maps ← mkArrow D target
       unless ← withTransparency .all <| isDefEq (← inferType args[i]!) maps do
         throwError "binder {e.id.raw}: the object {o.id.raw} that {e.operation} is defined on \
@@ -2324,6 +2937,54 @@ def validateCell (state : SemanticState) (e : CellEntry) : MetaM Unit := do
   unless ← withTransparency .all <| isDefEq actualRight right do
     throwError "cell {e.id.raw}: its target functor is not the composite {renderSteps e.right}"
 
+/-- A presentation comparison is a typed isomorphism between the declared
+object families, at its actual dependent parameters, checked under rigid locals. -/
+def validatePresentation (state : SemanticState) (e : PresentationComparisonEntry) :
+    MetaM Unit := do
+  if e.name.isEmpty then throwError "presentation {e.id.raw} has no surface name"
+  if let some evaluation := e.evaluation then
+    validateProofProcedure s!"presentation {e.id.raw}" "evaluation" evaluation
+  if state.presentations.any (·.name == e.name) then
+    throwError "presentation {e.id.raw}: its surface name is already registered"
+  let some source := state.objects.find? (·.id == e.source)
+    | throwError "presentation {e.id.raw}: its source object is not registered"
+  let some target := state.objects.find? (·.id == e.target)
+    | throwError "presentation {e.id.raw}: its target object is not registered"
+  unless source.category == target.category do
+    throwError "presentation {e.id.raw}: its endpoints have different categories"
+  let some category := state.categories.find? (·.id == source.category)
+    | throwError "presentation {e.id.raw}: its category is not registered"
+  let declaration ← mkConstWithFreshMVarLevels e.declaration
+  forallTelescopeReducing (← inferType declaration) fun _ result => do
+    let result ← whnfR result
+    checkIsoCategory e.id.raw category result
+    let some ``CategoryTheory.Iso := result.getAppFn.constName?
+      | throwError "presentation {e.id.raw}: its declaration is not an isomorphism"
+    let #[_, _, x, y] := result.getAppArgs
+      | throwError "presentation {e.id.raw}: its declaration is not an isomorphism"
+    unless x.headBeta.isAppOf source.declaration && y.headBeta.isAppOf target.declaration do
+      throwError "presentation {e.id.raw}: its isomorphism does not retain its named endpoints"
+
+/-- Validate a directly applied construction at its full, rigid dependent signature.
+Its source is the declared source, retaining the selected categories and functors. -/
+def validateConstruction (state : SemanticState) (e : ConstructionEntry) : MetaM Unit := do
+  if e.name.isEmpty then throwError "construction {e.id.raw} has no surface name"
+  if state.constructions.any (·.name == e.name) then
+    throwError "construction {e.id.raw}: its surface name is already registered"
+  let some target := state.category? e.target
+    | throwError "construction {e.id.raw}: its target category is not registered"
+  let declaration ← mkConstWithFreshMVarLevels e.declaration
+  forallTelescopeReducing (← inferType declaration) fun _ result => do
+    let result ← whnf result
+    unless result.isAppOfArity ``CategoryTheory.Functor 4 do
+      throwError "construction {e.id.raw}: its declaration is not a family of functors"
+    unless ← withTransparency .all <| isDefEq result.getAppArgs[2]!
+        (← categoryCarrierInstance target) do
+      throwError "construction {e.id.raw}: its functor has the wrong target"
+    unless ← withTransparency .all <| isDefEq result.getAppArgs[3]!
+        (← categoryStructureInstance target) do
+      throwError "construction {e.id.raw}: its target has the wrong category structure"
+
 /-- A method row names a registered functor whose source is its owner (`.object`) or the core
 of its owner (`.isoInvariant`, the registered constructor whose semantics is
 `CasCatalogue.Constructors.core`). -/
@@ -2348,6 +3009,100 @@ def validateMethodEntry (state : SemanticState) (e : MethodEntry) : MetaM Unit :
         throwError
           "method {e.id.raw}: functor {e.functor.raw} is not defined on the core of its owner"
   validateMethodLevel state e functor
+
+/-- An identity functor retains the category structure selected by its bundled category. -/
+private def constructorIdentity (category : Expr) : MetaM Expr := do
+  let carrier ← mkAppM ``CategoryTheory.Bundled.α #[category]
+  let instance_ ← mkAppM ``CategoryTheory.Bundled.str #[category]
+  mkAppOptM ``CategoryTheory.Functor.id #[some carrier, some instance_]
+
+private def constructorFunctorType (source target : Expr) : MetaM Expr := do
+  let C ← mkAppM ``CategoryTheory.Bundled.α #[source]
+  let D ← mkAppM ``CategoryTheory.Bundled.α #[target]
+  let instC ← mkAppM ``CategoryTheory.Bundled.str #[source]
+  let instD ← mkAppM ``CategoryTheory.Bundled.str #[target]
+  mkAppOptM ``CategoryTheory.Functor #[some C, some instC, some D, some instD]
+
+/-- Applying an interface must determine every ordinary parameter from its required inputs.
+An extra assumption invisible in the result type is not an action on all those inputs. -/
+private def constructorApplication (e : ConstructorEntry) (name : Name)
+    (categories arguments : Array Expr) : MetaM Expr := do
+  let value ← instantiateMVars (← applyConstructorInterface name categories arguments)
+  if value.hasExprMVar then
+    throwError "constructor {e.id.raw}: {name} requires parameters outside its declared interface"
+  return value
+
+private def checkConstructorIso (e : ConstructorEntry) (field : String)
+    (type left right : Expr) : MetaM Unit := do
+  let type ← whnfR type
+  unless type.isAppOfArity ``CategoryTheory.Iso 4 do
+    throwError "constructor {e.id.raw}: {field} is not a natural isomorphism"
+  unless ← withTransparency .all <| isDefEq type.getAppArgs[2]! left do
+    throwError "constructor {e.id.raw}: {field} has the wrong source functor"
+  unless ← withTransparency .all <| isDefEq type.getAppArgs[3]! right do
+    throwError "constructor {e.id.raw}: {field} has the wrong target functor"
+  let expected ← mkAppHere ``CategoryTheory.Iso #[left, right]
+  unless ← withTransparency .all <| isDefEq type expected do
+    throwError "constructor {e.id.raw}: {field} uses a different category structure"
+
+/-- Check the complete action of a unary category constructor against its registered
+semantics. Its comparisons are checked under rigid category, functor and isomorphism locals;
+an isomorphism on a different construction cannot stand in for one of these fields. -/
+def validateConstructor (e : ConstructorEntry) : MetaM Unit := do
+  let semanticsConstant ← mkConstWithFreshMVarLevels e.semantics
+  let (_, binderInfos, result) ←
+    forallMetaTelescopeReducing (← inferType semanticsConstant)
+  unless (binderInfos.filter (·.isExplicit)).size == e.signature.size do
+    throwError "constructor {e.id.raw} semantics does not have its signature's arity"
+  unless (← whnfR result).isAppOf ``CategoryTheory.Cat do
+    throwError "constructor {e.id.raw} semantics does not return a category"
+  let some action := e.functorialAction | do
+    unless e.comparisonAction.isNone && e.identityComparison.isNone &&
+        e.compositionComparison.isNone do
+      throwError "constructor {e.id.raw}: comparisons require an action on functors"
+    return
+  unless e.signature == #[.category] do
+    throwError "constructor {e.id.raw}: a functorial action requires one category argument"
+  let some comparison := e.comparisonAction
+    | throwError "constructor {e.id.raw}: its functorial action requires a comparison action"
+  let some identity := e.identityComparison
+    | throwError "constructor {e.id.raw}: its functorial action requires an identity comparison"
+  let some composition := e.compositionComparison
+    | throwError "constructor {e.id.raw}: its functorial action requires a composition comparison"
+  for (name, arity) in #[(action, 1), (comparison, 1), (identity, 1), (composition, 2)] do
+    let declaration ← mkConstWithFreshMVarLevels name
+    let (_, binders, _) ← forallMetaTelescopeReducing (← inferType declaration)
+    unless (binders.filter (·.isExplicit)).size == arity do
+      throwError "constructor {e.id.raw}: {name} has the wrong explicit interface arity"
+  -- These locals are independent of each declaration's own telescope. A declaration
+  -- restricted to automorphisms or endofunctors cannot validate by specializing them.
+  withLocalDeclD `C (← mkConstWithFreshMVarLevels ``LeanCategories.ObjCat) fun C => do
+    withLocalDeclD `D (← mkConstWithFreshMVarLevels ``LeanCategories.ObjCat) fun D => do
+      withLocalDeclD `E (← mkConstWithFreshMVarLevels ``LeanCategories.ObjCat) fun E => do
+        let CD ← constructorFunctorType C D
+        let DE ← constructorFunctorType D E
+        withLocalDeclD `F CD fun F => do
+          withLocalDeclD `G CD fun G => do
+            withLocalDeclD `H DE fun H => do
+              let KC ← constructorApplication e e.semantics #[C] #[C]
+              let KD ← constructorApplication e e.semantics #[D] #[D]
+              let KF ← constructorApplication e action #[C, D] #[F]
+              let KG ← constructorApplication e action #[C, D] #[G]
+              let KH ← constructorApplication e action #[D, E] #[H]
+              unless ← withTransparency .all <| isDefEq (← inferType KF)
+                  (← constructorFunctorType KC KD) do
+                throwError "constructor {e.id.raw}: its action changes its declared categories"
+              withLocalDeclD `α (← mkAppHere ``CategoryTheory.Iso #[F, G]) fun α => do
+                let mapped ← constructorApplication e comparison #[C, D] #[α]
+                checkConstructorIso e "comparison action" (← inferType mapped) KF KG
+              let identityCell ← constructorApplication e identity #[C] #[C]
+              checkConstructorIso e "identity comparison" (← inferType identityCell)
+                (← constructorApplication e action #[C, C] #[← constructorIdentity C])
+                (← constructorIdentity KC)
+              let compositionCell ← constructorApplication e composition #[C, D, E] #[F, H]
+              checkConstructorIso e "composition comparison" (← inferType compositionCell)
+                (← constructorApplication e action #[C, E] #[← mkFunctorComp F H])
+                (← mkFunctorComp KF KH)
 
 /-- Inspect declaration types before atomically persisting a semantic row. -/
 def validateSemanticEntryDeclaration (entry : SemanticEntry) : MetaM Unit := do
@@ -2404,6 +3159,8 @@ def validateSemanticEntryDeclaration (entry : SemanticEntry) : MetaM Unit := do
         ensureFunctorRealization port.realization
         validateOpaquePortRealization state port
   | .fibration e => validateFibrationEvidence state e
+  | .presentation e => validatePresentation state e
+  | .construction e => validateConstruction state e
   | .method e => validateMethodEntry state e
   | .property e => validateProperty state e
   | .lift e => validateLift state e
@@ -2420,19 +3177,7 @@ def validateSemanticEntryDeclaration (entry : SemanticEntry) : MetaM Unit := do
   | .powerObject e => validatePowerObject state e
   | .subsetLiteral e => validateSubsetLiteral state e
   | .binder e => validateBinder state e
-  | .constructor e => do
-      let semanticsConstant ← mkConstWithFreshMVarLevels e.semantics
-      let (_, binderInfos, result) ←
-        forallMetaTelescopeReducing (← inferType semanticsConstant)
-      unless (binderInfos.filter (·.isExplicit)).size == e.signature.size do
-        throwError "constructor {e.id.raw} semantics does not have its signature's arity"
-      unless (← whnfR result).isAppOf ``CategoryTheory.Cat do
-        throwError "constructor {e.id.raw} semantics does not return a category"
-      if let some action := e.functorialAction then
-        let actionConstant ← mkConstWithFreshMVarLevels action
-        let (_, _, actionResult) ← forallMetaTelescopeReducing (← inferType actionConstant)
-        unless (← whnf actionResult).isAppOf ``CategoryTheory.Functor do
-          throwError "constructor {e.id.raw}: its action {action} does not return a functor"
+  | .constructor e => validateConstructor e
 
 /-! ### Who may write the semantic registry
 
@@ -2448,6 +3193,7 @@ def semanticRowsByModule (env : Environment) : Array (Name × Array SemanticEntr
 gate reads (LC-14, LC-16). -/
 def SemanticEntry.totalityDeclarations : SemanticEntry → Array Name
   | .object e => #[e.declaration] ++ e.generator.toArray ++ e.application.toArray ++
+      e.components.toArray.flatMap (fun components => #[components.arity, components.projection]) ++
       e.constants.toArray ++ e.inclusion.toArray ++ e.admission.toArray
   | .numeral e => #[e.declaration]
   | .morphism e => #[e.declaration]
@@ -2456,9 +3202,13 @@ def SemanticEntry.totalityDeclarations : SemanticEntry → Array Name
   | .graphLiteral e => #[e.denotation]
   | .literal e => #[e.denotation]
   | .powerObject e =>
-      #[e.truth, e.member, e.transpose, e.extent, e.empty, e.singleton, e.terminal, e.image]
+      #[e.truth, e.point, e.member, e.transpose, e.extent, e.empty, e.singleton, e.terminal, e.image] ++
+        e.directImage.toArray
   | .subsetLiteral e => #[e.denotation]
   | .binder e => #[e.operation, e.domain]
+  | .constructor e => #[e.semantics] ++ e.functorialAction.toArray ++
+      e.comparisonAction.toArray ++ e.identityComparison.toArray ++
+      e.compositionComparison.toArray
   | _ => #[]
 
 /- Validate the elaborated declaration and persist exactly one registry entry. -/
@@ -2520,15 +3270,23 @@ private def persistSemanticEntry (entry : SemanticEntry) : MetaM Unit := do
       throwError "registry entry {entry.stableId} refers to unknown declaration {declaration}"
   modifyEnv (semanticExt.addEntry · entry)
 
-/-- Register one semantic row. Only `lean-categories` may: semantics are mathematics, and every
-other repository reads them from a pinned release. -/
-def addSemanticEntryChecked (entry : SemanticEntry) : MetaM Unit := do
+/-- Register one semantic row, returning finite-shape naming failures as structured values. Only
+`lean-categories` may register semantics. Other schema and elaboration failures remain exceptions. -/
+def addSemanticEntryCheckedResult (entry : SemanticEntry) :
+    ExceptT LimitObjectNameError MetaM Unit := do
   let module := (← getEnv).mainModule
   unless semanticAuthorRoots.contains module.getRoot do
     throwError "semantic row {entry.stableId}: {module} is not a `lean-categories` module; the \
       semantics of the CAS are registered only in `lean-categories` (normalized_registry); a leaf \
       registers an opaque implementation for a catalogue operation and contributes no semantics"
+  match entry with
+  | .limit e => validateLimitObjectNamesResult e
+  | _ => pure ()
   persistSemanticEntry entry
+
+/-- Register one semantic row through the exception-based elaboration interface. -/
+def addSemanticEntryChecked (entry : SemanticEntry) : MetaM Unit := do
+  liftLimitObjectNameResult (← (addSemanticEntryCheckedResult entry).run)
 
 /--
 Atomically elaborate and register one authored registry declaration.

@@ -7,7 +7,7 @@ The repository owns as little Lean as possible. It uses Mathlib directly, import
 libraries as Lake dependencies, and ports reference implementations with provenance when no
 package exists. It authors new Lean only for mathematics that a documented search has shown to
 exist nowhere else. A shorter repository that imports more is the better repository.
-[AGENTS.md](AGENTS.md) owns the reuse gate and the formalization source registry.
+[docs/agents/reuse-gate.md](docs/agents/reuse-gate.md) owns the reuse gate and the formalization source registry.
 
 `LeanCategories` is one category-theory library and one Lean namespace. The source tree
 uses mathematical owners and support roles:
@@ -43,6 +43,38 @@ implementation supplies is consulted for meaning; its answers are judged only by
 (`LeanCategories/Catalogue/`, namespace `CasCatalogue`). The contract is
 [`lean-cas-dsl/specs/architecture.md`](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/architecture.md).
 
+## Consuming the registry (#49)
+
+A downstream package depends on the head of `main` of this repository (`rev = "main"` in its
+`[[require]]`) and reads the checked catalogue at elaboration time.
+[`Integration/RegistryConsumer/`](Integration/RegistryConsumer/) is the minimal worked example:
+it requires this package as a Lake dependency on the same toolchain and Mathlib pin, and fails
+loudly if a row it needs is missing.
+
+Consumption is staged, and each release names the stages it supports:
+
+| Stage | Surface it exposes | Owned by |
+| --- | --- | --- |
+| 1 | registry rows resolved by stable ID (`cat.`, `fun.`, `cell.`, `obj.`, `op.`, `mor.`, …) | this repository |
+| 2 | typed category and functor expressions | #31, #54 |
+| 3 | operation declarations and inherited-method resolution inputs | #28, #53 |
+
+`CasCatalogue.RegistrySnapshot.snapshot` returns the rows of the current environment;
+`findEntry?`, `hasEntry` and `declarationNames?` resolve one row and the Lean declarations it
+names; `idsWithPrefix` selects a layer. A consumer that re-registers or derives rows folds them
+through `RegistrySnapshot.validateDerived`, which is fail-loud: a stable ID that already exists,
+and any unresolved registry reference, are refused. A consumer row never overwrites a checked
+row, and a derived row acquires no meaning from the consumer that wrote it.
+
+Rows exist only when the catalogue modules are imported, so a consumer imports
+`LeanCategories.Catalogue` (the rows) together with
+`LeanCategories.Catalogue.Registry.Snapshot` (the read surface, re-exported by the catalogue),
+and resolves everything else by stable ID. No generated Sage mapping, Python seed, hand-authored
+DOT file or research branch artifact is an input to that resolution.
+
+The consumers of this contract are the tasks of the lean-cas-dsl task list
+(`specs/001-categorical-research-language/tasks.md`, "Upstream inputs recorded as missing").
+
 The support directories describe the same mathematical library. They do not define a
 second category system. `Core` and `Model` define the common language. `Realization`
 connects it to Mathlib. `Registry`, `Specimen`, and `Tools` inspect and export that
@@ -68,13 +100,15 @@ explicit v2/v3 amendments, and is developed
 in four separate passes: catalogue every formal source unit; exhaustively map every unit against
 Mathlib and the broader formalization ecosystem; realize the remaining definitional layer at its correct
 categorical owners; then formalize the remaining source lemmas and theorems. Only units that
-survive the mapping sweep as genuinely unmatched are greenfield formalization. The theorem pass
-is deliberately independent so long proof programmes do not freeze growth of the mathematical
-DSL. [`TODO.md`](TODO.md), the
-[source/snapshot manifest](corpus/foundational-source-corpus.md), the
-[central four-phase status ledger](corpus/foundational-corpus-status.md), and
-[FEATURE-FOUNDATIONAL-CORPUS](.agents/plans/features/FEATURE-FOUNDATIONAL-CORPUS/FEATURE-FOUNDATIONAL-CORPUS.md)
-own the current corpus execution state.
+survive the mapping sweep as genuinely unmatched are greenfield formalization. The
+definition layer must close before the theorem pass opens; independent ready definitions
+can proceed without waiting for source-order predecessors. The same definition-first rule governs
+all repository work: the [Spec Kit execution order](specs/002-foundational-corpus-sweeps/tasks.md#repository-wide-execution-order)
+selects the next task under [constitution M11](.specify/memory/constitution.md#m11-definition-first-spec-kit-execution).
+The feature task lists own implementation and acceptance; GitHub issues retain source requirements
+and links, not a separate work order. For the corpus, the
+[source/snapshot manifest](corpus/foundational-source-corpus.md) and the
+[central four-phase status ledger](corpus/foundational-corpus-status.md) own the corpus state.
 
 Definition-layer ecosystem discovery is deliberately bulk rather than source-serial. The generated
 [`FOUNDATIONAL_DEFINITIONS.tsv`](FOUNDATIONAL_DEFINITIONS.tsv) joins every Sweep-III definition,
@@ -89,7 +123,7 @@ python scripts/foundational_definition_candidates.py
 The second command uses the live Formalization Corpus batch operation resolved from its OpenAPI
 document and writes resumable candidate checkpoints under `.tmp/`. Candidate hits are discovery
 evidence only; canonical semantic routes remain in `corpus/` mapping records. A greenfield
-`unmatched` disposition requires the finite negative-search gate recorded in `AGENTS.md`.
+`unmatched` disposition requires the finite negative-search gate recorded in `docs/agents/corpus-acceptance.md`.
 
 Method exposure, backend routing and the execution of registered implementations belong to
 [`dzackgarza/lean-cas-dsl`](https://github.com/dzackgarza/lean-cas-dsl). Sage labels, category
@@ -100,10 +134,17 @@ just cache
 just build
 ```
 
+The `just build`, `just loop`, `just test` and `just test-file` recipes keep each run's
+revision, environment, input and Lake per-module elaboration times in tracked `build-timings/`
+records (a `.log` and a `.tsv` per run, named by commit and start time, outside the build tree;
+the `just test` step that builds `LeanCategories.All` records the whole library) -- see
+[`docs/build-timings.md`](docs/build-timings.md), which also carries the CI artifact step
+(retention 90 days) that still has to be added to `.github/workflows/ci.yml`.
+
 ## The foundational corpus
 
 <https://dzackgarza.github.io/lean-categories/> publishes the survey behind the reuse
-gate: 16 graduate textbooks read unit by unit, each definition and theorem routed to the
+gate: the admitted foundational sources read unit by unit, each definition and theorem routed to the
 Lean declaration that owns it or recorded as having no owner, at a pinned Mathlib commit.
 Its unmatched rows are this repository's formalization roadmap.
 
@@ -142,8 +183,9 @@ standard mathematics auditable by a working mathematician, such that later domai
 (monoidal categories, stacks, spectra, derived objects, general limits) become instances
 rather than refactors.
 
-The full orientation — including the anatomy of agent drift and the alignment lens every
-task should pass through — is [AGENTS.md](AGENTS.md). The **mathematical constitution** —
+The full orientation — including the anatomy of agent drift — is
+[docs/agents/mathematical-simplicity.md](docs/agents/mathematical-simplicity.md). The alignment lens every task should pass through
+stays in [AGENTS.md](AGENTS.md). The **mathematical constitution** —
 the definitions, variance conventions, truncations, exact sequences, and settled
 conventions this repository formalizes — is [FOUNDATIONS.md](FOUNDATIONS.md)
 ("Mathematical Foundations of the Categorical Research Language", 66 sections: the

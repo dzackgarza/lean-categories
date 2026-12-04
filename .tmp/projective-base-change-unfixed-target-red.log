@@ -1,0 +1,193 @@
+⚠ [5165/5230] Replayed LeanCategories.RingTheory.GradedAlgebra.Homogeneous.Maps
+warning: LeanCategories/RingTheory/GradedAlgebra/Homogeneous/Maps.lean:176:38: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [5221/5230] Built LeanCategories.RingTheory.Localization.TensorProduct (16s)
+warning: LeanCategories/RingTheory/Localization/TensorProduct.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5223/5230] Built LeanCategories.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic (22s)
+warning: LeanCategories/RingTheory/GradedAlgebra/HomogeneousLocalization/Basic.lean:297:32: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/RingTheory/GradedAlgebra/HomogeneousLocalization/Basic.lean:310:76: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/RingTheory/GradedAlgebra/HomogeneousLocalization/Basic.lean:316:39: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [5225/5230] Built LeanCategories.AlgebraicGeometry.ProjectiveSpectrum.Basic (27s)
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:126:31: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:127:30: Numeric projections are disallowed.
+
+  [apply] Instead, use `.map_mem`.
+
+To allow numeric projections for all terms of type `GradedRingHom`, add `@[allow_numeric_proj]` at the declaration site of `GradedRingHom`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:128:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.map_mem`.
+
+To allow numeric projections for all terms of type `GradedRingHom`, add `@[allow_numeric_proj]` at the declaration site of `GradedRingHom`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:204:74: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:255:57: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:257:60: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:259:12: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:263:64: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:264:52: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:264:57: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:276:44: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:287:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:288:42: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:288:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+✔ [5227/5230] Built LeanCategories.RingTheory.GradedAlgebra.HomogeneousLocalization.BaseChange (37s)
+✖ [5229/5230] Building LeanCategories.AlgebraicGeometry.ProjectiveSpectrum.BaseChange (79s)
+trace: .> LEAN_PATH=/repos/lean-categories/.scratch/wt244-red/.lake/packages/Cli/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/checkdecls/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/batteries/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/Qq/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/aesop/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/proofwidgets/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/importGraph/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/plausible/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/BrauerGroup/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/mathlib/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean /repos/lean-categories/.scratch/wt244-red/LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.lean -o /repos/lean-categories/.scratch/wt244-red/.lake/build/lib/lean/LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.olean -i /repos/lean-categories/.scratch/wt244-red/.lake/build/lib/lean/LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.ilean -c /repos/lean-categories/.scratch/wt244-red/.lake/build/ir/LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.c --setup /repos/lean-categories/.scratch/wt244-red/.lake/build/ir/LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.setup.json --json
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.lean:80:64: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.lean:94:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.lean:102:44: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+error: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.lean:282:51: Invalid field `toLinearMap`: The environment does not contain `Function.toLinearMap`, so it is not possible to project the field `toLinearMap` from an expression
+  AlgHom.mk (↑f) hfR
+of type
+  (∀ (r : R) (a : A), (↑↑↑f).toFun (r • a) = r • (↑↑↑f).toFun a) → A →ₐ[R] B
+error: LeanCategories/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.lean:292:82: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Some required targets logged failures:
+- LeanCategories.AlgebraicGeometry.ProjectiveSpectrum.BaseChange
+error: build failed
+Command exited with non-zero status 1
+	Command being timed: "lake build LeanCategories.AlgebraicGeometry.ProjectiveSpectrum.BaseChange"
+	User time (seconds): 0.14
+	System time (seconds): 0.21
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:30.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 27264
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 302
+	Minor (reclaiming a frame) page faults: 9341
+	Voluntary context switches: 1769
+	Involuntary context switches: 281
+	Swaps: 0
+	File system inputs: 41984
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

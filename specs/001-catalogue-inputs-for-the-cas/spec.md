@@ -1,0 +1,828 @@
+# Feature Specification: Catalogue inputs for the computer-algebra roadmap
+
+**Feature Branch**: `001-catalogue-inputs-for-the-cas` (work lands on `main`)
+**Created**: 2026-11-25
+**Status**: Draft
+**Input**: The 44 lean-categories issues #182 to #225. Each is a mathematical declaration that a
+task of the lean-cas-dsl task list consumes and that `main` (`443fba9`; `f009120` for #201 to
+#211; `fc549ba` for #212 to #225) does not have. In addition, the registry and catalogue defects
+that [COMPLAINTS.md](../../COMPLAINTS.md) records against the rows that the language reads
+(FR-047 to FR-052; read at `a3a66fba`).
+
+Read with the [constitution](../../.specify/memory/constitution.md), the [plan](plan.md) and the
+[tasks](tasks.md). Paths are relative to `LeanCategories/`. `Sem/` is `Catalogue/Semantics/`.
+`Reg/` is `Catalogue/Registry/`.
+
+## Mathematical interfaces of the category versions
+
+The original [statement-to-operation analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md)
+is a concrete source of requirements. Work backwards from those actual
+questions and their later uses of the returned objects and maps, and the
+actual basic CAS construction requirements, to the missing accepted
+mathematical declarations and comparisons. Its historical route-home
+convention is not a new authority for mathematical ownership. The
+category-local introduction versions follow the required concrete
+domains of those mathematical dependencies; additional native
+construction obligations do not gate an unrelated spike question.
+
+The requested computational domains and their version-tagged mathematical
+APIs are specified in the [category-local specifications and research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs).
+They are inputs to the mathematical design here, not an independent
+semantic authority. Use FOUNDATIONS.md, the research foundations, and
+the existing formal mathematics to establish each actual definition,
+domain, codomain, universal property and comparison. The existing issue
+requirements remain due in full.
+
+For every admitted category version, expose its actual mapping objects,
+evaluation and composition; selected algebraic operations and coherent
+arity families; universal constructions and mediating maps; property
+classifiers; invariants on the core; and the fibres of noncanonical
+presentations and choices that it requires. Use the actual generating
+category of each operation. Derive inherited and coordinate operations
+from the intrinsic construction with their selected comparisons.
+
+In particular, retain free versus chosen basis versus finite generation
+and the actual abstract-map, basis-preserving and chosen-lift categories
+of FOUNDATIONS §§13 and 73–81. The formal rank and ideal invariants retain
+their actual targets. The ordinary solution, subquotient, tensor, form,
+and affine constructions are the stated classical realizations of the
+higher/derived framework, not replacements for it. Each noncanonical
+choice has its actual selection fibre. Computational availability at
+a particular concrete input domain does not change these definitions.
+
+The first real computational interface requires the following exact
+formal dependency closure, before its leaf is implemented. It is a finite
+restriction of the accepted set mathematics, not a replacement definition
+of Sets. Use the existing Fin, terminal, truth/power-object, finite-subset,
+graph-map, core and cardinality declarations; add only the missing actual
+formal interfaces.
+
+- Symbols is the object of strings in Sets with the injective literal map
+  sending the decoded string to its actual point. It is infinite. The
+  finite literal is a point of Finset Symbols, not a finite Symbols object.
+  Its subtype extent is the actual finite set, with its mono into Symbols.
+  Use the finite-subset literal and extent construction, and prove/retain
+  the comparison with the chosen finite representation. Include the empty
+  literal, repeated entries and arbitrary finite lengths. Cardinality acts
+  on the extent as an object of Core(Sets), with target the discrete
+  cardinal category. The finite-cardinal/ordinary natural observation is
+  the actual restricted comparison.
+- A finite graph consists of actual endpoints A,B and a finite relation in
+  A×B that is total and single-valued on A. Its selected map has those
+  exact endpoints; application, identity, composition, extensional
+  equality, and a supplied inverse use that map. Retain the defining
+  relation and inverse equations. Membership and subset equality use
+  the actual subobject/predicate and truth-value routes. Prove the
+  relevant comparison with the finite graph representation. Finite
+  symbolic literals alone are not an unrestricted power-set algorithm.
+- For each computationally restricted form, publish the actual declaration
+  or typed domain restriction of the accepted operation, with its
+  hypotheses, ordered parameters and dependent results. Its mathematical
+  interpretation is restriction/composition of the original family, not
+  an additional operation meaning. For example, the named finite-object
+  cardinality action uses the actual setsCardinality functor at
+  Core(Sets); no second cardinality operation is introduced at the
+  surface method's receiver. The version annotation belongs to the
+  computational contract's resolved ports, not the mathematical registry.
+
+The independent consumer cases are
+[sets-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/sets-v0.cas),
+[sets-maps-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/sets-maps-v0.cas),
+and the first [finite interface milestone](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/category-versions.md#a-finite-mathematical-interface).
+They require actual set/graph/extent and cardinal declarations, with their
+continuations, rather than special-purpose cardinality formulas for those
+examples. The same formal inputs serve the first direct Lean calls and the
+subsequent DSL.
+
+The initial mathematical frontier is the ordinary categorical construction
+calculus, independently of specialized research examples. Establish the
+actual finite diagram and functor calculus, slice/coslice/pointed categories,
+subobject/quotient maps, elementary algebraic structures and free objects,
+the complete selected ordinary module and presentation interfaces, both
+scalar-change variances, group actions, handed modules, free algebras,
+monoid/group bialgebra, grading, filtration, parity and bounded complex
+models. The category-local specifications give the concrete required
+domains and their dependent mathematical maps. For a family without a
+registry ID, use its actual mathematical construction, not a name invented
+by a consumer. Sage's native construction surface provides evidence of the
+basic operations users need; it determines neither the formal ontology nor
+the semantics. Reuse the existing typed constructors and definitions
+before adding missing mathematical interfaces. The original later
+specialized and parity obligations are retained at their full scope.
+
+The concrete ordinary construction continuations in the successor's
+[versioned acceptance](https://github.com/dzackgarza/cas-dsl/tree/f02d154/tests/category-versions)
+fix the demanded mathematical signatures and comparisons:
+exponential variance, direct/preimage and singleton naturality;
+fixed-size subset actions on the actual wide mono subcategory;
+ordered cardinal arithmetic and ordinal order comparisons;
+group-action orbit/fixed objects, torsor transporter and chosen regular
+comparison; both scalar-change adjunctions, including coextension
+as Hom_R(S,M) with its S-action; degreewise tensor, symmetric, exterior
+and divided powers with actual functor maps, the invariant comparison
+on finite free modules and integral torsion relations; group algebra
+basis maps, augmentation, comultiplication and antipode; graded
+projections, filtration quotients, signed tensor products, and
+cohomology with cycle/boundary/class maps; group-module invariants
+and coinvariants, selected continuous and nonexpansive maps, and
+two-operation and division structures with both ordered scalar actions.
+Use the exact domain restrictions and required equations in the
+category-local specifications. In particular divided powers on torsion
+modules are not invariant tensors, and coextension is not scalar
+extension. The new family expressions MonoSets and Torsors(G) are
+actual mathematical constructions, not preassigned registry IDs.
+Expose their actual typed restrictions and comparisons before the
+corresponding leaf port. Do not place those definitions in the kernel.
+
+The catalogue work for a selected version comprises the mathematical
+obligations of all its specified operations on that domain. Use existing
+declarations and compositions when they give the required interface;
+establish missing mathematical definitions and comparisons here rather
+than author them in the kernel, contract or leaves. This extends the
+mathematical scope beyond the original spike without creating a separate
+registry or planning mechanism.
+
+## User Scenarios & Testing *(mandatory)*
+
+The reader of the registry is the consumer. Three readers occur:
+
+- the **kernel**, which reads a written statement and selects its meaning from the registry;
+- the **leaf author**, who reads the published catalogue and implements its operations;
+- the **mathematician**, who inspects a definition against its source.
+
+### User Story 1 - The kernel reads arithmetic through one owner of each operation (Priority: P1)
+
+The kernel reads `2 * 3 = 6 in ℤ`, `0` in `ℚⁿ`, `7` in `ℤ/12` and `{1, 3, …}`. Each symbol
+must reach exactly one declared operation or numeral family, at its generating category, along
+a structural route with a registered comparison for every parallel route.
+
+**Why this priority**: the first kernel consumers (T055, T056, T034, T068) read these forms.
+Without one owner, the reading of `·` on a ring has competing routes and the kernel must choose
+by order, which constitution M6 forbids.
+
+**Independent Test**: elaborate the registry test modules; each written form resolves to one
+row, and each competing route has its cell.
+
+**Acceptance Scenarios**:
+
+1. **Given** the ring $\mathbb{Z}$, **When** a reader looks up `·`, **Then** it finds the
+   multiplication of magmas at $U_\times(\mathbb{Z})$ and the ring row as its restriction, and no
+   route gives `·` the meaning of `+`.
+2. **Given** the additive monoid $\mathbb{Q}^n$, **When** a reader reads `0`, **Then** it finds
+   the numeral row of additive monoids and the zero vector.
+3. **Given** a ring $R$ and $k \in \mathbb{N}$, **When** a reader compares the numeral $k$ of
+   $R$ with the numeral $k$ of its underlying semiring, **Then** a registered theorem states
+   their equality for the whole family.
+4. **Given** the written set `{1, 3, …}` in $\mathbb{N}$, **When** a reader asks for its meaning,
+   **Then** it finds the progression $\{1 + 2k \mid k \in \mathbb{N}\}$, its enumeration
+   $k \mapsto 1 + 2k$, and the procedure that settled the constant difference.
+5. **Given** a set $X$, **When** the route family from $X$ to `Sets` passes through
+   `Subobjects(Sets)` any number of times, **Then** one registered cell identifies every such
+   route with the identity.
+
+### User Story 2 - The kernel and the leaf author name every computation by one reference (Priority: P1)
+
+The kernel prepares a request with an operation address. The leaf author implements the family
+at that address. Every computation that a statement can need must have such an address:
+application of an object of maps, binder operations, power-object maps, proof procedures of
+literal obligations, choice-producing operations with their fibres.
+
+**Why this priority**: T032, T037, T113, T035 and T115 cannot prepare a request for a family that
+has no reference.
+
+**Independent Test**: a checked computation derivation names each new reference as target or
+prerequisite and passes the registry validator; the registry snapshot lists the reference.
+
+**Acceptance Scenarios**:
+
+1. **Given** `obj.sets.polynomials`, **When** a derivation names its application, **Then** the
+   validator accepts it and the snapshot lists the application as a family.
+2. **Given** the binder `∫`, **When** a derivation states `sumOver_eq_sum` or `limit_eq`, **Then**
+   the binder operation is its named target.
+3. **Given** a set $X$, **When** a reader asks for membership $X \times \mathcal{P}X \to \Omega$,
+   the transpose at a stage $Y$, the extent, the image or the inverse image, **Then** each is a
+   named family.
+4. **Given** the closed statements `7 < 12`, a graph literal on `Fin 3`, and `2 + 3 = 5` after
+   literal evaluation, **When** the kernel asks for the registered procedure, **Then** the
+   procedure proves or refutes each, and an instance that it does not settle stays unsettled.
+5. **Given** a finitely generated module $M$, **When** a reader asks for its generating family,
+   **Then** the row states kind `choice`, the fibre of surjections $R^n \twoheadrightarrow M$, and
+   the type of each later construction as a family over that fibre.
+
+### User Story 3 - The kernel reads written forms, readings and constructions from declarations (Priority: P2)
+
+The kernel reads `|X|`, `p / q`, `Spec A`, `X ∖ 0`, `X in C/Y`, `K.leg(left)`, `p(a)` and a named
+set used as a subset. Each written form and each change of reading must come from a declaration.
+
+**Why this priority**: T035, T036, T048, T059 and T075 otherwise keep private tables of
+notation and readings, a second source of meaning (constitution M7).
+
+**Independent Test**: for each written form, a registry query from the form returns the one row
+that it denotes.
+
+**Acceptance Scenarios**:
+
+1. **Given** the written form `|x|` at the reals, **When** a reader queries the notation index,
+   **Then** it finds the absolute value row; `|X|` at finite sets gives the cardinality row.
+2. **Given** `Spec A` for a commutative ring $A$, **When** a reader asks for its meaning,
+   **Then** it finds the value of the registered functor $\operatorname{Spec}$ at $A$.
+3. **Given** the walking cospan, **When** a reader asks for the leg at `one`, **Then** it finds
+   the leg at the object `WalkingCospan.one`.
+4. **Given** the one-point set $X$ and $Y = \{0, 1\}$, **When** $X$ is written where a subset of
+   $Y$ is needed and no inclusion is declared, **Then** no reading applies; with the inclusion
+   $i_0$ declared, the reading gives $\{0\}$.
+5. **Given** $p \in R[x]$ and $a \in R$, **When** a reader reads `p(a)`, **Then** it finds the
+   evaluation at the algebra $(R, \mathrm{id}_R)$ and `evaluation_own` as its identification.
+
+### User Story 4 - The kernel continues through lifts, refinements and constructors (Priority: P2)
+
+The kernel continues a computation through change of values, the refinement of an object along a
+classifier, and the arrow and core constructors (T046, T057, T061).
+
+**Why this priority**: these continuations need the morphism of the parameter, the refined
+object, and the universal data of the constructor.
+
+**Independent Test**: the test module of each mechanism elaborates a continuation from the
+declarations only.
+
+**Acceptance Scenarios**:
+
+1. **Given** a linear map $f : W \to W'$ of $R$-modules with its proof of linearity, **When** it
+   is admitted as an element of $\operatorname{Hom}_{\mathbf{Mod}_R}(W, W')$, **Then** change of
+   values of bilinear modules, quadratic modules and lattices accepts it.
+2. **Given** a ring $X$ and a proof that it is commutative, **When** a reader refines $X$, **Then**
+   it obtains the commutative ring $\tilde{X}$ with the comparison $p(\tilde{X}) = X$.
+3. **Given** a structure classifier and a proof that its fibre over $X$ is inhabited, **When** a
+   reader asks for a point, **Then** no declaration supplies one.
+4. **Given** the row `ctor.core`, **When** the validator or a consumer looks for the core
+   constructor, **Then** it finds it by its declared role and universal data, not by a name.
+
+### User Story 5 - The leaf author reads one category for each kind of order (Priority: P3)
+
+The leaf author implements the order categories that the kernel category tasks reach: Linear
+orders (kernel T207) and Boolean algebras (kernel T249). Each kind of order must be registered
+once, with its forgetful functors and operations.
+
+**Why this priority**: the consumer is after the kernel functionality.
+
+**Independent Test**: the snapshot holds one row for each of preorders, partial orders, linear
+orders, join- and meet-semilattices, order lattices, bounded order lattices and Boolean algebras,
+and every pair of parallel routes has its cell.
+
+**Acceptance Scenarios**:
+
+1. **Given** `0 ≤ 1 in FinOrder(5)`, **When** a reader reads `≤`, **Then** it finds the relation
+   of preorders and its restriction to linear orders.
+2. **Given** $(\mathbb{Z}, \max)$, **When** a reader asks whether it is a join-semilattice,
+   **Then** it is an object of the registered category, with no bottom element required.
+
+### User Story 7 - The leaf author reaches every category from sets (Priority: P3)
+
+The leaf author of a kernel category task implements a category after the categories that its
+structural functors reach: Ideals V1 (kernel T252) for #203, and the V3 category tasks of the
+kernel task list for #201, #202 and #204 to #210. A category whose objects are objects of another
+category with more data needs the structural functor that forgets the data.
+
+**Why this priority**: the consumers follow the kernel functionality; all except T252 follow the V1
+delivery.
+
+**Independent Test**: following the structural edges of the snapshot, each category of the
+scaffolding table reaches `cat.sets`, or the table states why it needs no such functor.
+
+**Acceptance Scenarios**:
+
+1. **Given** `cat.lattices_over_rings`, a refinement of `cat.bilin_forms_over_rings`, **When** a
+   reader follows its structural edges, **Then** it reaches the forms, their underlying modules,
+   the modules over rings and `cat.sets`.
+2. **Given** a cusp $(L, \Gamma)$, **When** a reader applies the structural functor, **Then** the
+   result is the integral lattice $L$.
+3. **Given** a scheme, **When** a reader follows its structural edges, **Then** it reaches the
+   underlying topological space and then the set of points.
+
+### User Story 8 - The leaf author computes the spike computations through declared rows (Priority: P3)
+
+The leaf author of a kernel category task implements a row that a spike computation needs and that
+the catalogue lacks: a power of cardinals, a rational approximation of a real number, a square
+root in $\mathbb{C}$, the factorization and primality of an integer, the roots of a polynomial
+with multiplicity, the truncation and the coefficient change of a power series, the invertibility
+of a matrix, a linear map given by a formula, the module $\mathbb{Z}/n$, the derivative as a
+linear map, the enumeration of a denumerable set and a principal ideal.
+
+**Why this priority**: the consumers are the V1 category tasks, after the kernel functionality.
+
+**Independent Test**: for each issue #212 to #225, the test module of the requirement elaborates
+the row and its stated value at the example of the issue from the registered declarations.
+
+**Acceptance Scenarios**:
+
+1. **Given** a finite set $A$ with $|A| = 3$, **When** a reader asks for $|\mathcal{P}(A)|$,
+   **Then** the registry gives $2^{|A|} = 8$ through the power of cardinals.
+2. **Given** $-4 \in \mathbb{Q}$, **When** a reader asks for $\sqrt{-4}$ in $\mathbb{C}$,
+   **Then** the registered principal square root gives $2i$.
+3. **Given** $-12 \in \mathbb{Z}$, **When** a reader asks for its factorization, **Then** it
+   finds the unit $-1$ and the factors $2, 2, 3$.
+4. **Given** $x \in \mathbb{R}$ and $\varepsilon \in \mathbb{Q}_{>0}$, **When** a reader asks
+   for an approximation, **Then** the row is a `choice` operation whose fibre is
+   $\{a \in \mathbb{Q} \mid |x - a| < \varepsilon\}$.
+5. **Given** the formula $(x, y) \mapsto (x + y, x - y)$ on $\mathbb{Q}^2$, **When** a reader
+   forms its linear map, **Then** it is a morphism of $\mathbf{Mod}_{\mathbb{Q}}$ with its
+   kernel through the existing kernel row.
+
+### User Story 9 - The language reads every catalogue row in its categorical form (Priority: P2)
+
+The language reads `/`, `M⁻¹`, `∑`, `lim`, numerals, units, products of groups, automorphism
+groups and the membership of a written element in a domain. Each row takes its object in the
+category that carries its structure, is total on its domain, establishes membership by its own
+evidence, and is checked by a test module that the gate builds.
+
+**Why this priority**: the rows are on `main` and in use; the defects that COMPLAINTS.md records
+against them give the language a reading that the constitution forbids (M4, M5, M7).
+
+**Independent Test**: for each entry of FR-047 to FR-052, the test module named by its task
+elaborates the repaired row at the example of the entry.
+
+**Acceptance Scenarios**:
+
+1. **Given** $p = 2^{31} - 1$, **When** the language asks whether $p$ is prime, **Then** the
+   registered procedure proves it by a Pratt certificate at the default recursion depth.
+2. **Given** two groups $G$, $H$, **When** a reader asks for their product, **Then** it finds
+   `lim.groups.product` with its cone and universal property.
+3. **Given** a group $G$, **When** a reader asks for its automorphism group, **Then** it finds
+   $\operatorname{Aut}_{\mathbf{Grp}}(G)$, not $\operatorname{Aut}_{\mathbf{Set}}$ of its
+   underlying set.
+
+### User Story 6 - The mathematician inspects each definition against its source (Priority: P1)
+
+The mathematician opens any declaration of this feature and finds its source, its generality and
+its search record.
+
+**Why this priority**: constitution M2 and M8 apply to every requirement.
+
+**Independent Test**: for each new declaration, the docstring cites the source and the owning
+issue holds the search record.
+
+**Acceptance Scenarios**:
+
+1. **Given** any new declaration, **When** the mathematician follows its citation, **Then** the
+   cited statement matches the declaration clause by clause.
+
+### Edge Cases
+
+- The numeral `7` of $\mathbb{Z}/7$ is the class $0$; the position `7` of `Fin 7` is invalid.
+  The numeral `7` of $\mathbb{Z}/7$ needs no evidence; the admission of `7` into
+  $\operatorname{Fin} 7 \hookrightarrow \mathbb N$ is refuted by its evidence procedure.
+- `whole ∘ dom` on `Subobjects(Sets)` sends $A \subseteq X$ to $A \subseteq A$; it is not the
+  identity, and no cell may say so.
+- The subtraction `2 - 5` in $\mathbb{N}$ is outside the domain $b \le a$; it has no value.
+- Two refinements of one object along two property classifiers both exist, and their images
+  agree.
+- An ellipsis `{1, 2, 4, …}` has no constant difference; it denotes no progression.
+- $\sqrt{-4}$ is $2i$, the principal value, and not $-2i$; both square to $-4$.
+- In $\mathbb{Z}$, $-7$ is prime; $0$ and $1$ are not.
+- $\ker(d/dx)$ on $\mathbb{Q}[x]$ is the constants $\mathbb{Q}$; the root multiset of
+  $(x - 1)^2 (x + 2)$ is $\{1, 1, -2\}$, and its root set is $\{1, -2\}$.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+Each requirement states the declaration, its generality and its standard source. The plan gives
+files, rows, searches and checks. The task list orders the work by the first consumers in the
+kernel task list.
+
+- **FR-001 (#193)**: The binary operation $\mu_X : X \times X \to X$, natural in magma
+  homomorphisms, MUST be declared once at `cat.magmas`, and the addition once at
+  `cat.additive_magmas`. The unit MUST be declared at `cat.monoids`, zero at
+  `cat.additive_monoids`, the inverse at `cat.groups`, negation at `cat.additive_groups`, and
+  $x \mapsto x^k$ at `cat.monoids`. Each operation row of semigroups, monoids, groups,
+  semirings, rings and modules MUST be the restriction of its owner along a stated structural
+  functor, with the equality of the whole families proved. The structural chain
+  $\mathbf{AddMon} \to \mathbf{AddSemigrp} \to \mathbf{AddMag} \to \mathbf{Set}$ and the
+  functor $\mathbf{SemiRing} \to \mathbf{AddCommMon}$ MUST be registered, with a cell for the two
+  routes $\mathbf{Ring} \to \mathbf{AddMon}$. The functor $\mathbf{AddGrp} \to \mathbf{Grp}$ that
+  reads addition as multiplication MUST NOT be structural. The two magmas of a set with two
+  operations (`cat.magmaswithtwooperations`) MUST be its structural functors to
+  `cat.magmas` and `cat.additive_magmas`. Sources: `FOUNDATIONS.md` Def. 12.1-12.3; Bourbaki,
+  *Algebra I*, I.1; Mathlib `MagmaCat`, `Semigrp`, `MonCat`, `AddMagmaCat`, `AddSemigrp`,
+  `AddMonCat`, `forget₂`.
+- **FR-002 (#200)**: The natural isomorphism $\mathrm{dom} \circ \mathrm{whole} \cong
+  1_{\mathbf{Set}}$ with identity components MUST be a registered invertible cell. The registry
+  MUST state that $\mathrm{whole} \circ \mathrm{dom}$ on $\operatorname{Sub}(\mathbf{Set})$ is
+  not the identity. The registry validator MUST refuse a structural cycle whose composite has no
+  registered cell to the identity. Sources: `Foundation/Subsets.lean` (`wholeSubset`,
+  `subsetCarrier`); Mathlib `Subobject`, `MonoOver`.
+- **FR-003 (#185)**: The application declared by `ObjectEntry.application` MUST be a
+  computation that `ComputationRef` names by its object row, with no second row. A checked
+  derivation MUST accept it as target or prerequisite. Source: the evaluation map
+  $\mathrm{ev} : Y^X \times X \to Y$ of a cartesian closed category (Mac Lane, *CWM*, IV.6).
+- **FR-004 (#183)**: The registry MUST name a proof procedure for: (a) the hypothesis of each
+  admission into a domain that a written element needs; the position $k$ of $\operatorname{Fin} n$
+  is the element $k \in \mathbb N$ admitted into $\operatorname{Fin} n \hookrightarrow \mathbb N$
+  with evidence $k < n$, and the numeral row `num.sets.fin` is replaced by that admission
+  (research D24); (b) totality and distinct arguments of a graph literal on a finite domain;
+  (c) the closed statement between literals that a literal evaluation leaves. A ring numeral has
+  no domain condition: the numeral $k$ of $\mathbb{Z}/n$ is total. A procedure that does not
+  settle an instance leaves it unsettled. Sources: Mathlib `ZMod.natCast_self`, `Fin`,
+  `Decidable`; `CONTRIBUTING.md` LC-14, LC-15; audit LC-183-F01 on #183.
+- **FR-005 (#191)**: For every set $X$: membership $\in_X : X \times \mathcal{P}X \to \Omega$,
+  natural in $X$; for every stage $Y$ the bijection $\operatorname{Hom}(Y \times X, \Omega)
+  \cong \operatorname{Hom}(Y, \mathcal{P}X)$ with its two inverse laws, of which the present
+  global transpose is the case $Y = 1$; the extent with its inclusion into $X$; the image of
+  $f : X \to Y$ as the direct image of the whole of $X$; the inverse image $f^{-1} :
+  \mathcal{P}Y \to \mathcal{P}X$ with the adjunction $\exists_f \dashv f^{-1}$ — each MUST be a
+  named family. A theorem MUST relate $\in_X$ to `fun.subsets.contains`. Sources: Mac Lane and
+  Moerdijk, *Sheaves in Geometry and Logic*, IV.1; Mathlib `Set.image`, `Set.preimage`,
+  `Set.range`, `Set.image_subset_iff`.
+- **FR-006 (#186)**: An additive monoid $A$ MUST have exactly one numeral, `0`, the image of the
+  unique map from the initial (zero) additive monoid, read through a registered numeral row.
+  Sources: `CONTRIBUTING.md` LC-15; Mathlib `AddMonCat`, `Zero`.
+- **FR-007 (#194)**: The numerals $k \in \mathbb{N}$ MUST be generated at the coslice
+  $\mathbb{N}/\mathbf{AddMon}$ (an additive monoid with a chosen element $1$, Mathlib
+  `AddMonoidWithOne`), as the image of $k$ under the unique map from $\mathbb{N}$. The numerals of
+  semirings MUST be their restriction along $S \mapsto (U_+(S), 1)$, and the numerals $k \in
+  \mathbb{N}$ of rings the restriction along $\mathbf{Ring} \to \mathbf{SemiRing}$, with the
+  theorems $\iota_R(k) = \iota_{U(R)}(k)$, $\iota(0) = 0$, $\iota(1) = 1$. Sources: Mathlib
+  `Nat.cast`, `Int.cast_natCast`, `Nat.cast_zero`, `Nat.cast_one`; `FOUNDATIONS.md`, initial
+  objects of rings.
+- **FR-008 (#184)**: The `name` of a morphism or method row MUST stay the one authority for its
+  function-call form. A row whose written form is not a function call (delimited `|x|`, infix
+  `/`, postfix) MUST declare that form in one structured notation field. The registry MUST
+  project an index from written form to rows and MUST refuse two rows with one written form at
+  one owner. Source: audit LC-184-F01 on #184.
+- **FR-009 (#189)**: For a commutative ring $R$ and an index type $\sigma$, $R[x_s : s \in
+  \sigma]$ MUST be an object of `cat.commutative_rings`, with its comparisons to
+  `obj.rings.mv_polynomials` and `obj.algebras.mv_polynomials`, so that Krull dimension applies.
+  Sources: `FOUNDATIONS.md` Def. 10.3; Mathlib `MvPolynomial`, `MvPolynomial.instCommRing`,
+  `ringKrullDim`.
+- **FR-010 (#198)**: The constructor $C \mapsto C^{\mathrm{op}}$ MUST be registered.
+  $\operatorname{Spec} : \mathbf{CRing}^{\mathrm{op}} \to \mathbf{Sch}$ and its relative form
+  $\mathbf{Alg}_K^{\mathrm{op}} \to \mathbf{Sch}/\operatorname{Spec} K$ MUST be registered
+  functors, and each registered spectrum MUST be presented as a value of them. The nonzero
+  elements $X \setminus \{0\}$ of an object with a zero MUST be one construction with its
+  inclusion and admission. An object of a slice $C/Y$ MUST be formed from $X$ and $X \to Y$,
+  retaining both, with the forgetful functor $C/Y \to C$ structural. Each written form (`X ∖ 0`,
+  `Spec A`, `X in C/Y`) MUST be declared on its construction. Sources: Hartshorne, *Algebraic
+  Geometry*, II.2; Mathlib `Opposite`, `AlgebraicGeometry.Scheme.Spec`, `Spec.map`, `Over.mk`,
+  `Over.forget`.
+- **FR-011 (#188)**: A reading of one written term as a related one MUST be a declared rule
+  with typed source, typed target and the selected map or route: (a) a global element $1 \to X$
+  as its point; (b) an object as its carrier along the selected structural route; (c) a named set
+  as a subset of $Y$, only with a declared inclusion $X \hookrightarrow Y$, as its image; (d)
+  $p(a)$ for $p \in R[x]$, $a \in R$, as the evaluation at $(R, \mathrm{id}_R)$ with
+  `evaluation_own`. No reading exists without its data. Sources: `FOUNDATIONS.md` Def. 1.4,
+  Def. 45.2; audit LC-188-F01 and the comment of 2026-11-25 on #188; Mathlib `Polynomial.eval`.
+- **FR-012 (#190)**: The operation of each of the eight binder rows MUST be a family that
+  `ComputationRef` names by the binder row, with its parameters and its object of maps. The sum
+  and product over a finite subset $A$ MUST be the values at $A$ of $\sum$ and $\prod$; the real
+  and complex series the sum of a summable family in a Hausdorff commutative topological monoid;
+  the power-series sum that sum in $R[[t]]$; the limit with its uniqueness. The identities
+  `sumOver_eq_sum`, `prodOver_eq_prod`, `realSeriesSum_eq`, `complexSeriesSum_eq`,
+  `powerSeriesSum_eq`, `limit_eq` MUST be registered derivations. Sources: Bourbaki, *Algebra I*,
+  I.2.1; Bourbaki, *General Topology*, III.5; Mathlib `Finset.sum`, `tsum`, `intervalIntegral`,
+  `Filter.Tendsto`, `tendsto_nhds_unique`.
+- **FR-013 (#192)**: For a commutative ring $R$, the parameter of change of values MUST be an
+  element of $\operatorname{Hom}_{\mathbf{Mod}_R}(W, W')$ (through $\mathbf{CRing} \to
+  \mathbf{Ring}$), admitted by the existing linearity procedure. $W \mapsto \mathrm{Bil}_R(W)$,
+  $W \mapsto \mathrm{Quad}_R(W)$ and the lattice categories MUST be declared functors
+  $\mathbf{Mod}_R \to \mathbf{Cat}$ with the proved identity and composition laws, and the lift
+  of subobjects stated at the same morphism. Sources: `FOUNDATIONS.md` Def. 15.5, Prop. 31.2;
+  Mathlib `ModuleCat.ofHom`, `ModuleCat.Hom.hom`, `LinearMap.compr₂`.
+- **FR-014 (#187)**: Each registered limit and colimit shape with finitely many objects MUST
+  declare a name for each object; the leg at a written name MUST be the leg at that object. The
+  names are those of Mathlib: `left`, `right` (walking pair); `left`, `right`, `one` (walking
+  cospan); `zero`, `left`, `right` (walking span); `zero`, `one` (walking parallel pair);
+  $0, \dots, n-1$ for `Fin n`. Source: Mathlib `WalkingPair`, `WalkingCospan`, `WalkingSpan`,
+  `WalkingParallelPair`.
+- **FR-015 (#197)**: For each registered property classifier $p : A \to C$ and object $X$ with
+  a proof of `Holds`, the refined object $\tilde{X}$ with $p(\tilde{X}) = X$, unique up to unique
+  isomorphism, MUST be declared. A structure classifier MUST have no such declaration. Two
+  refinements of one object MUST both exist, with the comparison of their images. Each property
+  row (`is_finite`, `is_commutative`, `is_abelian`, `is_lattice`, `is_alternating`) MUST name the
+  procedure that proves or refutes it for a closed object. Sources: `FOUNDATIONS.md` Def. 46.3,
+  Def. 46.4; Mathlib `ObjectProperty.FullSubcategory`, `Functor.Fiber`.
+- **FR-016 (#196)**: Each registered constructor MUST declare the universal data that identify
+  it: arrow ($\mathrm{dom}$, $\mathrm{cod}$, $\operatorname{Mor}(C) \cong \operatorname{Ob}(
+  \operatorname{Arr} C)$); core (the inclusion $\operatorname{Core}(C) \to C$, structural, and
+  $\operatorname{Iso}_C(X, Y) \cong \operatorname{Hom}_{\operatorname{Core} C}(X, Y)$); slice
+  and coslice (forget, structure map); elements (projection, point); subobjects (domain,
+  inclusion); functor category (evaluation); opposite ($\mathrm{op}$, $\mathrm{unop}$). Each
+  datum MUST be natural in $C$. A constructor row MUST state its role by these data, and the
+  validator MUST find a constructor by its role. Sources: Mac Lane, *CWM*, II.4; Mathlib `Arrow`,
+  `Core`, `Over`, `Under`, `CategoryOfElements`, `Subobject`, `evaluation`, `Opposite`.
+- **FR-017 (#182)**: Each registered operation MUST state its kind, `fixed` or `choice`. A
+  `choice` operation MUST declare its fibre over each input, the admissibility of a candidate,
+  and the type of each later construction as a family over the fibre. The declarations MUST
+  cover the generating family of a finitely generated $R$-module (fibre $\coprod_n$ of
+  surjections $R^n \twoheadrightarrow M$), the basis of a finite free module (fibre of bases), the
+  free cover, and one `fixed` operation whose definition uses `Classical.choice` (the rank,
+  `fun.modules.rank`). The fibre inclusions of `fam.based_module`, `fam.free_cover` and
+  `fam.coord_indexed` MUST be structural. Sources: `FOUNDATIONS.md` Def. 46.3, Def. 73.2-73.6;
+  kernel constitution C5; Mathlib `Basis`, `Module.Finite`, `Module.rank`.
+- **FR-018 (#199)**: The progression with first term $a$ and difference $d$ in an additive monoid
+  MUST be the image of $\mathbb{N}$ under $k \mapsto a + k \cdot d$, with its finite sections and
+  that map as its selected enumeration. The proposition that written terms begin exactly one
+  progression (constant difference) MUST have a procedure that settles it for closed terms.
+  Subtraction $a - b = a + (-b)$ MUST be declared at `cat.additive_groups`, and the subtraction
+  of $\mathbb{N}$ on its domain $b \le a$. Sources: Mathlib `nsmul`, `sub_eq_add_neg`,
+  `Nat.sub`, `Set.range`; `CONTRIBUTING.md` LC-14.
+- **FR-019 (#195)**: Each kind of order MUST be registered once: preorders, partial orders
+  (`cat.partial_orders`), linear orders (`cat.linear_orders`), join-semilattices and
+  meet-semilattices without bounds, order lattices, bounded order lattices and Boolean algebras,
+  with the forgetful functors $\mathbf{LinOrd} \to \mathbf{Lat} \to \mathbf{SemiLat}_\vee,
+  \mathbf{SemiLat}_\wedge \to \mathbf{PartOrd} \to \mathbf{Preord} \to \mathbf{Set}$ and
+  $\mathbf{BoolAlg} \to \mathbf{BddLat} \to \mathbf{Lat}$ structural and a cell for every pair of
+  parallel routes. `≤` and `<` MUST be declared at preorders; join and meet at the
+  semilattices; $\min$, $\max$ of a linear order as its meet and join; $\bot$, $\top$ at bounded
+  lattices; `⊆`, `∪`, `∩` of a Boolean algebra as restrictions. The well-order classifier MUST be
+  hosted by `cat.linear_orders`. `cat.partially_ordered_sets` and `cat.totally_ordered_sets` MUST
+  be removed. Sources: Davey and Priestley, *Introduction to Lattices and Order*, ch. 1-2;
+  Mathlib `Order/Category/{Preord,PartOrd,LinOrd,Semilat,Lat,BddLat,BoolAlg}`.
+- **FR-020 (scaffolding)**: Each of the 51 categories with no structural chain to `cat.sets` at
+  `443fba9` MUST either receive its missing structural functor from the requirement that owns it
+  (table below) or need none for the stated reason.
+- **FR-022 (#201)**: `cat.crystals` MUST be a registered category that is not opaque, with its
+  underlying-set functor $\mathbf{Crys} \to \mathbf{Set}$ as a structural functor row; the opaque
+  port `oport.crystals.sets` MUST be deleted when the row replaces it. Sources: Kashiwara, *On
+  crystal bases* (1995); Hong and Kang, *Introduction to Quantum Groups and Crystal Bases*, ch. 4.
+- **FR-023 (#202)**: The category of topological spaces MUST be registered with its structural
+  forget to `cat.sets`, and $\mathbf{Sch} \to \mathbf{Top}$, $X \mapsto |X|$, MUST be a structural
+  functor row. Sources: Hartshorne, *Algebraic Geometry*, II.2; Mathlib
+  `AlgebraicGeometry.Scheme.forgetToTop`.
+- **FR-024 (#203)**: Register the actual ideal inclusion category
+  (Algebra/Ideals.Ideals) and the structural functor from it to
+  subobjects of the regular module, I↦(I↪R), with its action on
+  inclusions. The current discrete ideal catalogue category is the
+  core realization of this poset; retain/prove the actual comparison
+  and the annihilator's target action. Use Ideal R = Submodule R R,
+  the actual inclusion and existing principal/FG refinements.
+  See FOUNDATIONS 49.1–49.1b.
+- **FR-025 (#204)**: For each category row whose expression is $\mathrm{refine}(B, c)$, the registry
+  MUST derive the structural edge $\mathrm{refine}(B, c) \to B$ that forgets the evidence, as it
+  derives the forget of a classifier total, and MUST refuse a structural functor row equal to such
+  an edge. Sources: Mac Lane, *Categories for the Working Mathematician*, I.3; Mathlib
+  `ObjectProperty.ι`.
+- **FR-026 (#205)**: The functor $(R, M, W, b) \mapsto (R, M)$ from `cat.bilin_forms_over_rings` to
+  `cat.modules_over_rings_ext` MUST be a structural functor row, distinct from the fibration
+  projection `fun.bilin_forms.values`. Source: Bourbaki, *Algèbre*, ch. IX, §1.
+- **FR-027 (#206)**: The functor from `cat.quad_forms_over_rings` to `cat.modules_over_rings_ext`
+  that sends a quadratic form to its module MUST be a structural functor row. Source: Bourbaki,
+  *Algèbre*, ch. IX, §3.
+- **FR-028 (#207)**: The functor $(R, M) \mapsto (R, M)$ from `cat.modules_over_rings_ext`
+  ($\int \mathbf{Mod}$ over $\mathbf{CRing}$, extension of scalars) to `cat.modules_total`
+  ($\int^{c} \mathbf{Mod}$ over $\mathbf{Ring}$, restriction of scalars) over
+  $\mathbf{CRing} \to \mathbf{Ring}$, acting on maps by the transpose of
+  $S \otimes_R - \dashv f^{*}$, MUST be a structural functor row with the theorem that it commutes
+  with the two projections. Sources: Bourbaki, *Algèbre*, ch. II, §5; Mathlib
+  `ModuleCat.extendRestrictScalarsAdj`.
+- **FR-029 (#208)**: The functor $(L, \Gamma) \mapsto L$ from `cat.cusps` to `cat.integral_lattice`
+  MUST be a structural functor row. Source: the declaration `CuspObject`
+  (`LeanCategories/Lattices/Valued/Cusps.lean`).
+- **FR-030 (#209)**: The inclusions of `cat.definite_lattice` and `cat.indefinite_lattice` into
+  `cat.finite_projective_lattice` at $R = W = \mathbb{Z}$ MUST be structural functor rows,
+  declared by `definiteForget` and `indefiniteForget`. Source: Serre, *A Course in Arithmetic*,
+  ch. V.
+- **FR-031 (#210)**: The full-subcategory inclusions $\mathrm{FinFreeLat}_{R,W} \to \mathrm{Lat}_{R,W}$,
+  $\mathrm{EvenLat}_{R} \to \mathrm{IntLat}_{R}$ and $\mathrm{UnimodLat}_{R} \to$ the fraction-field
+  perfect finite projective lattices MUST be structural functor rows at the parameters of each
+  family. Source: Milnor and Husemoller, *Symmetric Bilinear Forms*, ch. I-II.
+- **FR-032 (#211)**: The ring operations `+`, `·`, negation and powers MUST be declared for
+  $R : \mathbf{Rings}_u$ at every universe $u$, and the scalar action for $R : \mathbf{Ring}_u$ and
+  $M : \mathbf{Mod}_v(R)$ in independent universes; the universe-0 uses are instances. Sources:
+  Mathlib `RingCat`, `ModuleCat.{v} R`; Bourbaki, *Algèbre*, ch. I, §8, ch. II, §1.
+- **FR-033 (#216)**: The power $\kappa^{\lambda}$ of cardinals MUST be an operation of
+  `cat.cardinals`, with its value $n^m$ on finite cardinals and the theorem
+  $|\mathcal{P}(A)| = 2^{|A|}$ for every set $A$. Sources: Mathlib `Cardinal.power` (the
+  `HPow Cardinal Cardinal` instance), `Cardinal.mk_set`, `Cardinal.natCast_pow`.
+- **FR-034 (#212)**: For $x \in \mathbb{R}$ and $\varepsilon \in \mathbb{Q}_{>0}$, the
+  approximation MUST be a `choice` operation (FR-017) with the fibre
+  $\{a \in \mathbb{Q} \mid |x - a| < \varepsilon\}$, its admissibility condition and the proof that
+  the fibre is inhabited; its result retains $x$, $\varepsilon$ and the chosen $a$. Sources: Mathlib
+  `exists_rat_btwn`, `Rat.cast`, `abs_sub_lt_iff`; #182.
+  Retain the selected positive rational error bound δ≤ε, with
+  strict error below δ, in the real relation. Original FR-078
+  also asks for a complex approximation: over (z,ε)∈ℂ×ℚ_{>0}
+  the actual fibre is the subobject of ℚ²×ℚ_{>0} of
+  ((a,b),δ) satisfying δ≤ε and abs(z−(a+ib))<δ, using the
+  actual rational embeddings and complex coordinate map.
+  Retain source, rational coordinates, requested and achieved
+  bounds, and the actual value projection to ℂ. The fibre is
+  inhabited by two real coordinate approximations at ε/2;
+  the complex triangle inequality bounds their combined error
+  by the sum of the two actual positive bounds. This is a
+  choice-bearing computation on the admitted exact complex
+  presentations, not a quotient or host approximation type.
+- **FR-035 (#215)**: The square root on $\mathbb{C}$ MUST be the principal value
+  $\sqrt{z} = z^{1/2} = \exp(\tfrac{1}{2} \log z)$, with $\arg z \in (-\pi, \pi]$, as a `fixed`
+  operation, so that $\sqrt{-4} = 2i$. Decision: research D21. Sources: Mathlib `Complex.cpow`,
+  `Complex.log`, `Complex.arg`.
+- **FR-036 (#213)**: For a commutative ring $R$ that is a unique factorization domain with a
+  normalization, the factorization of $a \neq 0$ MUST be a unit $u$ and the multiset of normalized
+  irreducible factors, with $a = u \cdot \prod$ factors; at $\mathbb{Z}$ the factors are positive
+  primes: $-12 = (-1) \cdot 2^2 \cdot 3$. Decision: research D22. Sources: Mathlib
+  `UniqueFactorizationMonoid`, `UniqueFactorizationMonoid.normalizedFactors`,
+  `NormalizationMonoid`, `Int.instUniqueFactorizationMonoid`.
+- **FR-037 (#214)**: The predicate `Prime` on the elements of a commutative ring ($x \neq 0$, $x$
+  not a unit, $x \mid ab \Rightarrow x \mid a \lor x \mid b$; equivalently $(x)$ a nonzero prime
+  ideal) MUST be a registered predicate $R \to \Omega$, with a procedure that settles it at $\mathbb{Z}$ through
+  $|x| \in \mathbb{N}$: $-7$ is prime, $0$ and $1$ are not. Sources: Mathlib `Prime`,
+  `Int.prime_iff_natAbs_prime`, `Ideal.span_singleton_prime`, `Ideal.IsPrime`.
+  The original X10/X11 polynomial questions use the actual
+  irreducibility predicate of ℤ[x] or the admitted field polynomial
+  ring, and normalized divisibility gcd on the UFD locus. The
+  divisibility gcd is the meet on the poset of associate classes
+  (divisibility order); normalized factorization gives componentwise
+  minimum multiplicities over nonzero inputs, with zero top.
+  It agrees with the normalized generator of the generated ideal
+  only on the admitted principal locus. Register or derive the actual
+  mathematical operation and comparison, not a polynomial-specific
+  native result type. In particular ℤ[x] is not presumed a PID.
+- **FR-038 (#218)**: For a commutative domain $R$, the map $R[x] \setminus \{0\} \to
+  \operatorname{Multiset} R$ of the roots with multiplicity MUST be a registered row, with the
+  theorem that the count of $a$ is its root multiplicity and that its underlying set is the root
+  set of `mor.sets.polynomial_roots`. Sources: Mathlib `Polynomial.roots`,
+  `Polynomial.rootMultiplicity`, `Polynomial.count_roots`, `Polynomial.mem_roots`.
+- **FR-039 (#219)**: For a commutative ring $R$ and $n \in \mathbb{N}$, the quotient map
+  $R[[t]] \to R[[t]]/(t^n)$ MUST be a registered morphism of $R$-algebras, with the identification
+  of its target with the polynomials of degree $< n$ by the truncation and the written form
+  $\sum_{k<n} a_k t^k + O(t^n)$. Sources: Mathlib `PowerSeries.trunc`, `PowerSeries.X`,
+  `Ideal.Quotient.mkₐ`, `Ideal.span`.
+- **FR-040 (#220)**: For an injective ring map $f : R \to S$, the induced map $R[[t]] \to S[[t]]$
+  MUST be a registered inclusion, at $\mathbb{Q} \subseteq \mathbb{R}$. Sources: Mathlib
+  `PowerSeries.map`, `algebraMap ℚ ℝ`.
+- **FR-041 (#221)**: For a commutative ring $R$, membership of $M \in \mathrm{Mat}_n(R)$ in its unit
+  group MUST be a decided predicate, with $M$ a unit exactly when $\det M$ is a unit (over a field:
+  $\det M \neq 0$) and a procedure that settles it for a closed matrix over $\mathbb{Q}$. Sources:
+  Mathlib `IsUnit`, `Matrix.isUnit_iff_isUnit_det`, `Matrix.GeneralLinearGroup`.
+- **FR-042 (#217)**: For a commutative ring $R$, a function $R^n \to R^m$ given by a formula in its
+  binders MUST form a morphism of `cat.modules_r` once the proposition that it is linear holds,
+  with that proposition, the procedure that settles it for a formula linear in its binders, and its
+  kernel and image through the existing kernel and image rows. Decision: research D23. Sources:
+  Mathlib `IsLinearMap`, `LinearMap`, `LinearMap.pi`, `Matrix.toLin'`, `LinearMap.ker`,
+  `LinearMap.range`.
+  The rank and span-dimension interfaces are the actual
+  cardinal-valued invariants of the selected image/submodule
+  followed by the rank functor. Register that composition at
+  the appropriate source and compare the existing natural-valued
+  matrix and span observations through the finite-cardinal
+  comparison (FOUNDATIONS 46.2a; LinearAlgebra.rank_cardinal_image).
+  Preserve the actual linear map and its image, not only the
+  numerical projection.
+- **FR-043 (#222)**: For $n \in \mathbb{N}$, $\mathbb{Z}/n$ MUST be an object of `cat.modules_r` at
+  $\mathbb{Z}$, with its written form `ℤ/n in Modules(ℤ)` and its underlying set $\mathbb{Z}/n$.
+  Sources: Mathlib `ZMod`, `ModuleCat.of ℤ (ZMod n)`.
+  Preserve the original cyclic-module reading: for the selected left-module
+  family over R, the cyclic property is existence of an epi from the
+  regular left R-module, equivalently existence of a point m with
+  r↦rm surjective. This is a full property subcategory with the actual
+  forgetful inclusion and an optional chosen rank-one cover, not a
+  chosen generator by default. The named ℤ/n module in the original
+  CyclicModules(ℤ) reading uses the actual scalar restriction of the
+  regular ℤ/n module along the quotient, with the quotient map as
+  cyclicity witness. Its carrier, annihilator ideal and all selected
+  actions are those of that module. See the
+  [category-local specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs/085-cyclic-modules).
+- **FR-044 (#223)**: For a commutative ring $R$, the derivative $d/dx : R[x] \to R[x]$ MUST be a
+  morphism of $R$-modules, with its kernel through the existing kernel row; over $\mathbb{Q}$ the
+  kernel is the constants. Sources: Mathlib `Polynomial.derivative` (an `R[X] →ₗ[R] R[X]`),
+  `LinearMap.ker`.
+- **FR-045 (#224)**: $\mathbb{N}$, $\mathbb{Z}$ and $\mathbb{Q}$ MUST be objects of
+  `cat.enumerated_sets` with the enumeration `Denumerable.ofNat` ($\mathbb{Z}$: $0, -1, 1, -2, 2,
+  \ldots$), the map $k \mapsto X[k] : \mathbb{N} \to X$ of an enumerated set and its value at a
+  numeral; the progressions of FR-018 are objects with their enumeration. Sources: Mathlib
+  `Denumerable`, `Denumerable.ofNat`, `Encodable`, the `Denumerable ℤ` and `Denumerable ℚ`
+  instances.
+  For the later [cas-dsl #10 object-discovery consumer](https://github.com/dzackgarza/cas-dsl/issues/10), expose the actual finite based-module augmentation and its carrier comparison to the registered set vector object. For a selected augmentation e:(Fin n →₀ R) ≅ M, the two maps are the underlying inverse augmentation followed by `Finsupp.linearEquivFunOnFinite R R (Fin n)`, and its inverse followed by the underlying augmentation. The selected standard vector frame and the exact source and target projections are required, including n=0. Expose the corresponding RankingData for canonical residue representatives, mixed-radix finite powers, the total-rank-then-lexicographic ranking of positive finite powers of a selected denumerable set, the singleton empty power without ranked factors, and transport along an actual selected isomorphism. Prove both inverse laws for each ranking and comparison. No enumeration follows from freeness or countability alone, and no positive finite power of ℝ admits a natural-number ranking. These are the formal declarations required by [the recovered source contract](https://github.com/dzackgarza/cas-dsl/blob/d89b416/specs/001-categorical-research-language/contracts/dsl.md#object-directed-discovery-and-selected-carrier-comparisons); they do not gate the earlier named enumeration workload.
+- **FR-046 (#225)**: For a commutative ring R, register the
+  principal ideal (a)=Ideal.span{a} and arbitrary finite-family
+  ideal generation span(range a), with actual regular-module image,
+  epi–mono factorization and chosen free-cover interface. Expose
+  the generator-presentation fibre and selected normalization
+  (nonnegative integer generator), with its actual projections.
+  The n-ary gcd on the integer domain is the composition of
+  finite-family generation and this selected section, with binary
+  comparison span_gcd. Admit the ideal-valued annihilator result
+  in the same ideal category/core comparison; Ann_Z(Z/4)=(4).
+  Sources: FOUNDATIONS 8.5, 49.1a–49.1b; Mathlib Ideal.span,
+  Finsupp.range_linearCombination, Ideal.span_singleton_generator,
+  span_gcd, Module.annihilator, and the existing FreeCover family.
+- **FR-047 (LC-13)**: Every catalogue declaration MUST take its object in the category that
+  carries the structure it uses (an object of `MonCat`, `CommRingCat`, $\operatorname{Mod}(R)$),
+  never a bare carrier with an instance argument; the rows that COMPLAINTS.md, "Catalogue review
+  of bd31fe3", item 1, lists as open and every later row of that shape MUST be moved. Source:
+  `CONTRIBUTING.md` LC-13; constitution M4.
+- **FR-048 (LC-14, LC-15)**: Every partial operation that COMPLAINTS.md, "Catalogue rows in
+  violation of LC-13, LC-14 and LC-15", lists MUST be a total morphism out of its domain
+  subobject ($\mathrm{GL}_n \hookrightarrow \operatorname{Mat}_n$, $K^\times \hookrightarrow K$,
+  the finite subsets, the convergent, integrable or smooth maps); $K \setminus \{0\}$ MUST be the
+  units $K^\times$; the element-literal rows $\mathbb N \to \operatorname{Option} X$ MUST be
+  replaced by numerals as images of the initial map. Sources: `CONTRIBUTING.md` LC-14, LC-15;
+  constitution M5.
+- **FR-049 (LC-18)**: The evidence procedures MUST establish, beyond their present cases:
+  (a) primality of $p$ by a Pratt certificate through Mathlib `lucas_primality`; (b) units of
+  polynomial rings with nilpotent coefficients, of products $M \times N$ and $\Pi$-types, of
+  rings of integers such as $\mathbb Z[i]$, and of matrices given by transposes, products or
+  diagonals; (c) nonzero real values that are neither evaluable nor of known sign, by certified
+  interval bounds; (d) nonvanishing and monicity of polynomials built by composition, derivative,
+  evaluation-built coefficients and finite sums, and of images under non-injective maps; (e)
+  continuity and smoothness of piecewise maps whose pieces agree on the boundary, of removable
+  quotients, and of $\log$, $\sqrt{\ }$ away from $0$ and $\arctan$ (research D28). Source:
+  COMPLAINTS.md, "Membership evidence (LC-18)"; `CONTRIBUTING.md` LC-18.
+- **FR-050**: The binary product of groups MUST be the registered limit row `lim.groups.product`
+  declared by `groupProductFan` and `groupProductIsLimit` (`Algebra/GroupProduct.lean`). Source:
+  COMPLAINTS.md, "Missing construction: no registered binary product in the category of groups";
+  Mathlib `BinaryFan`.
+- **FR-051 (registry gates)**: (a) $\operatorname{Aut}_{\mathcal C}$ and
+  $\operatorname{Stab}_U$ MUST be registered once as constructions generic in the category and
+  not inherited along structural functors (research D25); (b) the object row `obj.sets.units` MUST
+  cite its identification with the underlying set of the value of `fun.monoids.units`, and
+  `mor.sets.units_inverse` its identification with group inversion (research D26); (c) the
+  numeral kind MUST mean only images of initial maps (FR-004, research D24); (d) the totality gate
+  MUST refuse a row whose declaration unfolds to a registered totalized Mathlib function on a
+  domain wider than that function's domain (research D27); (e) the registration gate MUST refuse
+  an operation, method or endofunctor row whose declaration does not take its object in the
+  declared category, so that some object of that category lacks the structure that the row uses
+  (LC-16; constitution M7). Source: COMPLAINTS.md, "Non-inherited constructions (`Aut`, `Stab`)
+  have no method presentation", "An object row cannot be identified with a functor value",
+  "Catalogue review of bd31fe3", items 2 and 3; `CONTRIBUTING.md` LC-16.
+- **FR-052 (#95)**: Every catalogue test module MUST be elaborated by `just test`; the modules
+  `Sem/Foundation/PowerSetsTests.lean` and `Sem/Foundation/FiniteOrdersTests.lean` MUST be
+  imported and their failures repaired. Source: COMPLAINTS.md, "#95 — two catalogue test modules
+  in `Foundation/` are outside the build".
+- **FR-021 (process)**: Every requirement MUST pass the checks of constitution M2, M3, M8 and
+  E1: a search record in its issue, a clause-by-clause source comparison, tier-1 elaboration of
+  its modules and test modules, and the full gate `just test` at the milestone.
+
+### Structural scaffolding of the 51 categories with no chain to `cat.sets`
+
+Source: `scaffolding.md` of the planning research, computed from `443fba9`. "Structural" means a
+functor that sends an object to its underlying object (`Reg/Entry.lean`, `FunctorEntry.structural`).
+
+| Categories | Count | Owner | Missing structural functor or reason for none |
+| --- | --- | --- | --- |
+| `cat.additive_magmas`, `cat.additive_semigroups` | 2 | FR-001 (#193) | $\mathbf{AddSemigrp} \to \mathbf{AddMag} \to \mathbf{Set}$ |
+| `cat.magmaswithtwooperations` | 1 | FR-001 (#193) | its two magmas, to `cat.magmas` and `cat.additive_magmas` |
+| `cat.coslice_sets` | 1 | FR-007 (#194) | the coslice forget $X/\mathbf{C} \to \mathbf{C}$, declared for the constructor |
+| `cat.schemes_over`, `cat.schemes_over_ring` | 2 | FR-010 (#198) | slice forget to `cat.schemes`; fibre inclusion of `family.schemes_over_ring` |
+| `cat.core_groups`, `cat.core_modules_r`, `cat.core_pointed_sets`, `cat.core_sets`, `cat.core_subobjects_modules_r`, `cat.core_subobjects_sets` | 6 | FR-016 (#196) | the inclusion $\operatorname{Core}(C) \to C$ |
+| `cat.core_well_ordered_sets` | 1 | FR-016 (#196), FR-019 (#195) | the core inclusion, and the host of the well-order classifier on `cat.linear_orders` |
+| `cat.based_module`, `cat.free_cover`, `cat.coord_indexed` | 3 | FR-017 (#182) | the fibre inclusion of each choice fibre |
+| `cat.partially_ordered_sets`, `cat.totally_ordered_sets` | 2 | FR-019 (#195) | removed; `cat.partial_orders`, `cat.linear_orders` have the chain |
+| `cat.well_ordered_sets` | 1 | FR-019 (#195) | the forget of the classifier, once its host is `cat.linear_orders` |
+| `cat.enumerated_monotone_sets` | 1 | FR-019 (#195) | its functors to `cat.enumerated_sets` and `cat.well_ordered_sets` as structural, with their cell |
+| `cat.arrows_bilin_module`, `cat.arrows_groups`, `cat.arrows_modules_r`, `cat.arrows_sets` | 4 | none needed | an object of $\operatorname{Arr}(C)$ is a morphism, not a structured object; $\mathrm{dom}$ and $\mathrm{cod}$ are universal data (FR-016), not underlying objects |
+| `cat.endofunctors_sets`, `cat.sets.pair_diagrams` | 2 | none needed | functor categories; evaluation is universal data (FR-016), not an underlying object |
+| `cat.subsets.point_predicates`, `cat.subsets.subset_predicates` | 2 | none needed | categories of elements; the projection is the projection of a fibration, which `FunctorEntry.structural` excludes |
+| `cat.walking_pair` | 1 | none needed | an index shape; FR-014 names its objects |
+| `cat.cardinals`, `cat.cardinalities`, `cat.ordinals` | 3 | none needed | codomains of invariants; an object is a value, not a structured set |
+| the refinements `cat.even_integral_lattices`, `cat.finite_free_lattices_over_rings`, `cat.finite_projective_lattices_over_rings`, `cat.integral_forms`, `cat.integral_lattices`, `cat.lattices_over_rings`, `cat.unimodular_lattices_over_rings` | 7 | FR-025 (#204); FR-026 (#205) and FR-028 (#207) for their bases | the inclusion $\mathrm{refine}(B, c) \to B$ |
+| `cat.bilin_forms_over_rings` | 1 | FR-026 (#205), FR-028 (#207) | the underlying module, then modules over rings |
+| `cat.quad_forms_over_rings` | 1 | FR-027 (#206), FR-028 (#207) | the underlying module, then modules over rings |
+| `cat.modules_over_rings_ext` | 1 | FR-028 (#207) | $(R, M) \mapsto (R, M)$ to `cat.modules_total` |
+| `cat.ideals_r` | 1 | FR-024 (#203) | an ideal as a submodule of the regular module |
+| `cat.definite_lattice`, `cat.indefinite_lattice` | 2 | FR-030 (#209) | the inclusion into `cat.finite_projective_lattice` |
+| `cat.schemes` | 1 | FR-023 (#202) | $\mathbf{Sch} \to \mathbf{Top} \to \mathbf{Set}$ |
+| `cat.cusps` | 1 | FR-029 (#208) | $(L, \Gamma) \mapsto L$ to `cat.integral_lattice` |
+| `cat.crystals` | 1 | FR-022 (#201) | the underlying set |
+| the fibres `cat.even_lattice`, `cat.finite_free_lattice`, `cat.unimodular_lattice` | 3 | FR-031 (#210) | the full-subcategory inclusion of each family |
+| **Total** | **51** | | |
+
+### Key Entities
+
+- **Registry row**: an entry of `normalized_registry` (category, functor, operation, numeral,
+  binder, morphism, method, object, limit, constructor, classifier, property, cell, derivation).
+- **Computation reference** (`ComputationRef`): the address of a computation family that a
+  derivation and a consumer name.
+- **Structural route**: a path of structural functors, classifier forgets and derived images; two
+  parallel routes need a cell (M6).
+- **Choice fibre**: the type of admissible answers of a `choice` operation over an input.
+- **Proof procedure**: a registered `meta` procedure of this library that proves or refutes a
+  closed proposition (LC-18).
+- **Reading rule**: a declared change of reading of a written term, with its typed data.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+| ID | Outcome | Measure |
+| --- | --- | --- |
+| SC-001 | Every issue #182 to #225 closes on its own acceptance | 44 of 44 issues closed |
+| SC-002 | Each kernel task T118 to T125, T128 to T138, T146, T225 to T234 and T328 to T341 has its input on `main` | 44 of 44 inputs present |
+| SC-003 | No new `sorry`, axiom or `native_decide` | axiom audit and `lean-no-sorry` report 0 new sites |
+| SC-004 | One owner per operation symbol | 0 symbols with two unrestricted rows on one structural route |
+| SC-005 | Every pair of parallel structural routes has a cell | 0 uncompared pairs among the routes that this feature adds |
+| SC-006 | Categories with no chain to `cat.sets` | 51 at `443fba9`; 0 with an owner in the scaffolding table left without its functor; 0 without an owner or a stated reason |
+| SC-007 | Tier-1 loop of each task | each loop completes in under 300 s on the research image |
+| SC-008 | Search records | 44 of 44 issues hold a reproducible search record |
+| SC-009 | Source fidelity | each new declaration cites a source checked clause by clause |
+| SC-010 | COMPLAINTS.md registry and catalogue entries of FR-047 to FR-052 | 7 of 7 closed with their evidence |
+
+## Assumptions
+
+- The consumer reads lean-categories at a pinned revision. A declaration on `main` reaches the
+  kernel when the kernel pins a revision that contains it; the pin and the toolchain port belong
+  to kernel issue #90.
+- `main` at `443fba9` is the base. Open pull requests #77, #79, #81 and #111 touch rows of
+  FR-012, FR-014 and FR-005. A task extends the row as it is on `main`; a merged pull request
+  changes that row, not the requirement.
+- The present Lean toolchain (`lean-toolchain`) and Mathlib `master` of `lakefile.toml` are the
+  build environment.

@@ -1,0 +1,20 @@
+.tmp/StrongExchangeAuditContextProbe.lean:5:0: warning: 
+'Batteries.Tactic.Lint' has been deprecated: please replace this import by
+
+import Batteries.Linter
+.tmp/StrongExchangeAuditContextProbe.lean:7:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `@[expose] public meta section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+.tmp/StrongExchangeAuditContextProbe.lean:11:0: error: -- Found 3 errors in 18 declarations (plus 2 automatically generated ones) in LeanCategories.ForMathlib.Coxeter.StrongExchange with 1 linters
+
+/- The `checkType` linter reports:
+THE STATEMENTS OF THE FOLLOWING DECLARATIONS DO NOT TYPE-CHECK.
+This linter can be disabled with `@[nolint checkType]`. -/
+-- LeanCategories.ForMathlib.Coxeter.StrongExchange
+#check @CoxeterSystem.reflectionParity.eq_1✝ /- the statement doesn't type check. -/
+#check @CoxeterSystem.reflectionSwapFun.eq_1✝ /- the statement doesn't type check. -/
+#check @CoxeterSystem.reflectionSwapHom.eq_1✝ /- the statement doesn't type check. -/

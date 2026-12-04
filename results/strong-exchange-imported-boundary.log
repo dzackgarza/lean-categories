@@ -1,0 +1,15 @@
+.tmp/StrongExchangeImportedCheckTypeProbe.lean:5:0: warning: 
+'Batteries.Tactic.Lint' has been deprecated: please replace this import by
+
+import Batteries.Linter
+.tmp/StrongExchangeImportedCheckTypeProbe.lean:7:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `@[expose] public meta section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+-- Found 0 errors in 41 declarations (plus 41 automatically generated ones) in LeanCategories.ForMathlib.Coxeter.StrongExchange with 1 linters
+
+
+-- All linting checks passed!

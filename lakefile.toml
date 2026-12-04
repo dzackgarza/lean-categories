@@ -4,29 +4,49 @@ keywords = ["math"]
 defaultTargets = ["LeanCategories"]
 
 [leanOptions]
-pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+pp.unicode.fun = true
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
-# The header linter enforces Mathlib's internal copyright-block + module-docstring
-# placement convention, which this downstream repo does not adopt; disable just it.
 weak.linter.style.header = false
 maxSynthPendingDepth = 3
 
 [[require]]
-name = "mathlib"
-scope = "leanprover-community"
-rev = "v4.33.0"
-
-[[require]]
 name = "BrauerGroup"
 git = "https://github.com/Whysoserioushah/BrauerGroup.git"
-rev = "v4.33.0"
+rev = "6b89412a0735a61822039bb118ec881293448b9b"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
 
 [[lean_lib]]
 name = "LeanCategories"
 
+# Small, independently useful elaboration targets for the fixed AEGS example. Their
+# roots retain the ordinary module DAG, so Lake reuses every unchanged `.olean`.
+[[lean_lib]]
+name = "LeanCategoriesAEGSFixed"
+roots = ["LeanCategories.Lattices.Valued.FoldingAEGSFixedLattice"]
+
+[[lean_lib]]
+name = "LeanCategoriesAEGSFixedTests"
+roots = ["LeanCategories.Lattices.Valued.FoldingAEGSCuspQuotientFixedTests"]
+
+[[lean_lib]]
+name = "LeanCategoriesAEGSWallsAxioms"
+roots = ["LeanCategories.Lattices.Valued.FoldingAEGSWallsAxioms"]
+
+[[lean_lib]]
+name = "LeanCategoriesAEGSAxioms"
+roots = ["LeanCategories.Lattices.Valued.FoldingAEGSCuspQuotientAxioms"]
 
 [[lean_exe]]
 name = "lean-categories-axiom-audit"
 root = "LeanCategories.Tools.AxiomAuditMain"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "lean-categories-reference-graph"
+root = "LeanCategories.Tools.ReferenceGraphMain"
 supportInterpreter = true

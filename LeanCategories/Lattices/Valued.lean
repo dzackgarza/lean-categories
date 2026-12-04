@@ -9,17 +9,23 @@ public import LeanCategories.Lattices.Valued.Based
 public import LeanCategories.Lattices.Valued.BaseChangeIsometry
 public import LeanCategories.Lattices.Valued.Radical
 public import LeanCategories.Lattices.Valued.Sublattice
+public import LeanCategories.Lattices.Valued.ArrowLoci
 public import LeanCategories.Lattices.Valued.Discriminant
 public import LeanCategories.Lattices.Valued.DeterminantLine
 public import LeanCategories.Lattices.Valued.FittingIdeal
 public import LeanCategories.Lattices.Valued.DiscriminantFunctor
 public import LeanCategories.Lattices.Valued.Gluing
 public import LeanCategories.Lattices.Valued.EvenGluing
+public import LeanCategories.Lattices.Valued.OrthogonalSumDiscriminant
+public import LeanCategories.Lattices.Valued.OverlatticeLattice
+public import LeanCategories.Lattices.Valued.OverlatticeDiscriminant
+public import LeanCategories.Lattices.Valued.OverlatticePrimitive
 public import LeanCategories.Lattices.Valued.GluingAction
 public import LeanCategories.Lattices.Valued.SmithNormalForm
 public import LeanCategories.Lattices.Valued.DiscriminantQuadratic
 public import LeanCategories.Lattices.Valued.Elementary
 public import LeanCategories.Lattices.Valued.OrthogonalGroup
+public import LeanCategories.Lattices.Valued.FamilyStabilizer
 public import LeanCategories.Lattices.Valued.DiscriminantAction
 public import LeanCategories.Lattices.Valued.Standard
 public import LeanCategories.Lattices.Valued.Topological
@@ -46,6 +52,7 @@ public import LeanCategories.Lattices.Valued.Residue
 public import LeanCategories.Lattices.Valued.LocalGlobal
 public import LeanCategories.Lattices.Valued.LocalInvariants
 public import LeanCategories.Lattices.Valued.Dyadic
+public import LeanCategories.Lattices.Valued.DyadicScaledLatticeData
 public import LeanCategories.Lattices.Valued.Jordan
 public import LeanCategories.Lattices.Valued.JordanSplitting
 public import LeanCategories.Lattices.Valued.RankOneDual
@@ -94,5 +101,8 @@ public import LeanCategories.Lattices.Valued.AdelicClass
 public import LeanCategories.Lattices.Valued.LocalDensity
 public import LeanCategories.Lattices.Valued.DensityProduct
 public import LeanCategories.Lattices.Valued.AdelicSpinorNorm
+public import LeanCategories.Lattices.Valued.K3WeylChamberData
+public import LeanCategories.Lattices.Valued.K3GenericPeriodData
+public import LeanCategories.Lattices.Valued.K3EnriquesPeriodData
 
 @[expose] public section

@@ -7,10 +7,13 @@ public import LeanCategories.Modules.TruncatedResolutions
 public import LeanCategories.Modules.Total
 public import LeanCategories.Catalogue.FamilyFibration
 public import LeanCategories.Catalogue.Semantics.Foundation.CatalogueRegistration
+public import LeanCategories.Catalogue.Semantics.Algebra.Ports
 public meta import LeanCategories.Catalogue.Registry.Semantic
 public meta import LeanCategories.Catalogue.Semantics.Modules.Expressions
 public meta import LeanCategories.Catalogue.Semantics.Modules.Catalogue
 public meta import LeanCategories.Catalogue.Semantics.Foundation.Expressions
+public meta import LeanCategories.Catalogue.Semantics.Algebra.Catalogue.Magmas
+public meta import LeanCategories.Catalogue.Semantics.Algebra.Ports
 
 @[expose] public section
 
@@ -47,6 +50,21 @@ noncomputable def modulesRealization (R : RingCat.{u}) :
     parameter := R
     parameterQuotation := .ringR R
     category_eq := by rfl })
+
+/-- The left regular module of the selected scalar ring: its additive group is the
+ring's own additive group, and scalar action is its multiplication. This is Mathlib's
+canonical `ModuleCat.of R R`, with the self-module structure `Semiring.toModule`.
+It is an object of the actual fibre `Modules(R)`, without choosing coordinates. -/
+def regularModule (R : RingCat.{u}) : ModuleCat.{u} R :=
+  ModuleCat.of R R
+
+/-- The regular module retains the scalar ring's actual additive structure. -/
+theorem regularModule_addCommGroup (R : RingCat.{u}) :
+    (regularModule R).isAddCommGroup = R.ring.toAddCommGroup := rfl
+
+/-- The scalar action of the regular module is multiplication in the chosen ring. -/
+theorem regularModule_smul (R : RingCat.{u}) (r : R) (x : regularModule R) :
+    r • x = (r * (show R from x) : R) := rfl
 
 /-! ### The module fibration (CC-FIB)
 
@@ -87,6 +105,19 @@ noncomputable def modulesUnderlyingRealization :
       Foundation.Mathlib.Sets.{w} modulesUnderlyingDeclaration :=
   { sourceRealization := modulesTotalRealization
     targetRealization := Foundation.CatalogueRegistration.setsRealization }
+
+/-- The selected additive group of a module over a varying scalar ring. -/
+def modulesAdditiveGroupDeclaration : modulesTotalCategory.{u, w} ⥤ Algebra.AdditiveGroups.{w} :=
+  ModulesOverRings.additiveGroup.{u, w}
+
+def modulesAdditiveGroupRealization :
+    FunctorRealization Modules.ModulesAdditiveGroupExpr modulesTotalCategory.{u, w}
+      Algebra.AdditiveGroups.{w} modulesAdditiveGroupDeclaration :=
+  { sourceRealization := modulesTotalRealization
+    targetRealization := Algebra.CatalogueRegistration.additiveGroupsRealization }
+
+/-- The new structural group projection retains the existing module carrier route. -/
+def modulesAdditiveGroupCarrierComparison := ModulesOverRings.additiveGroupCarrierIso.{u, w}
 
 noncomputable def freeCoverFamilyTransport :
     Pseudofunctor
@@ -417,10 +448,14 @@ normalized_registry .classifier
     realization := `CasCatalogue.Modules.CatalogueRegistration.finiteRankRealization}
 
 normalized_registry .category
-  { id := CategoryId.modulesR,
+  { id := CategoryId.modulesR, name := "Modules"
     declaration := `LeanCategories.Modules.Mathlib.ModulesOf
     expression := Modules.Modules
     realization := `CasCatalogue.Modules.CatalogueRegistration.modulesRealization}
+
+normalized_registry .object
+  { id := ⟨"obj.modules.regular"⟩, category := CategoryId.modulesR, name := "RegularModule"
+    declaration := `CasCatalogue.Modules.CatalogueRegistration.regularModule }
 normalized_registry .category
   { id := CategoryId.freeModules,
     declaration := `LeanCategories.Modules.Mathlib.FreeModules
@@ -540,7 +575,27 @@ normalized_registry .functor
     declaration := `CasCatalogue.Modules.CatalogueRegistration.modulesUnderlyingDeclaration
     realization := `CasCatalogue.Modules.CatalogueRegistration.modulesUnderlyingRealization
     expression := Modules.ModulesUnderlyingExpr
+    -- Keep the named projection and its comparison, not a duplicate structural edge.
+    structural := false }
+
+normalized_registry .functor
+  { id := FunctorId.modulesAdditiveGroup
+    source := Modules.ModulesTotal, target := Algebra.Catalogue.Magmas.AdditiveGroups
+    declaration := `CasCatalogue.Modules.CatalogueRegistration.modulesAdditiveGroupDeclaration
+    realization := `CasCatalogue.Modules.CatalogueRegistration.modulesAdditiveGroupRealization
+    expression := Modules.ModulesAdditiveGroupExpr
     structural := true }
+
+normalized_registry .cell
+  { id := ⟨"cell.modules.additive_group_carrier"⟩
+    source := Modules.ModulesTotal, target := Foundation.Sets
+    left := #[.functor FunctorId.modulesAdditiveGroup, .functor FunctorId.additiveGroupsToGroups,
+      .functor FunctorId.groupsMonoid, .functor FunctorId.monoidsSemigroup,
+      .classifierForget ClassifierId.magmasAssociative,
+      .classifierForget ClassifierId.setsBinaryOperation]
+    right := #[.functor FunctorId.modulesUnderlying]
+    declaration := `CasCatalogue.Modules.CatalogueRegistration.modulesAdditiveGroupCarrierComparison
+    invertible := true }
 
 end
 end CasCatalogue.Modules.CatalogueRegistration

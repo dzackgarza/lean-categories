@@ -86,6 +86,9 @@ structure LiftEntry where
   id : LiftId
   edge : EdgeRef
   evidence : Lean.Name
+  /-- For subobjects, a checked `MonoLiftComputation` declaration publishing exactly
+  the required object and callable maps, independently of the formal lift laws. -/
+  computation : Option Lean.Name := none
   kind : LiftKind := .subobjects
   deriving Repr
 
@@ -97,9 +100,29 @@ structure LimitEntry where
   category : CategoryId
   shape : String
   declaration : Lean.Name
+  /-- Written names of objects of a finitely enumerated index shape. Each name denotes an object
+  before any `Discrete.mk` wrapping required by the index category; it is never inferred from
+  constructor order. Empty for zero-object shapes and for shapes with no declared finite
+  presentation. Registration checks eligibility and completeness at one owner. -/
+  objectNames : Array (String × Lean.Name) := #[]
   /-- A colimit presentation: `declaration` is a family of Mathlib `ColimitCocone`s. -/
   colimit : Bool := false
+  /-- A natural isomorphism from any diagram of this shape to the presentation's
+  diagram constructor. Its full typed signature, including the category and its
+  chosen structure, determines the action; consumers do not select it by shape. -/
+  standardization : Option Lean.Name := none
+  /-- The complete constructor of a cone/cocone over the declared diagram. Its
+  dependent non-propositional fields are the computational data ports. -/
+  dataConstructor : Option Lean.Name := none
   deriving Repr
+
+/-- Resolve a written object label to its declared object of a limit shape, without consulting
+its position in `objectNames`. A consumer needing an ordinary cone or cocone leg applies
+`resolveLimitObjectName`; a consumer of `Fan.proj` uses the returned declaration directly, because
+Mathlib supplies `Discrete.mk` internally. -/
+def LimitEntry.objectName? (entry : LimitEntry) (written : String) : Option Lean.Name :=
+  entry.objectNames.findSome? fun (label, declaration) =>
+    if label == written then some declaration else none
 
 /-- An adjunction row (CC-CALC): `declaration` is a Mathlib `Adjunction L R` between the registered
 functors `left` and `right` (unit, counit, and the transpose `homEquiv`), e.g. `constLimAdj`. -/
@@ -126,17 +149,46 @@ structure ObjectRefinement where
   identification : Lean.Name
   deriving Repr
 
+/-- A named object presented as the value of a registered functor, followed by a
+structural route. The argument and comparison are families at exactly the object's
+parameters; the comparison is an isomorphism in the object's category. This records
+mathematical presentation, rather than recovering structure from a carrier match. -/
+structure ObjectFunctorPresentation where
+  functor : FunctorId
+  argument : Lean.Name
+  route : Array EdgeRef := #[]
+  identification : Lean.Name
+  deriving Repr
+
+/-- A declared finite collection of coordinates of an object family. `arity` takes exactly
+the object's parameters and returns `ℕ`; `projection` takes those same dependent parameters
+and `i : Fin (arity params)`, and is a morphism from that exact object to its selected `i`th
+component. This supplies binding projections without identifying objects by their carriers. -/
+structure ObjectComponents where
+  arity : Lean.Name
+  projection : Lean.Name
+  deriving Repr
+
 structure ObjectEntry where
   id : ObjectId
   category : CategoryId
   declaration : Lean.Name
   /-- Its surface name in the language (`ℤ`, `Fin`, `ZMod`), applied to its parameters. An
-  unrefined object's name is unique among unrefined objects; a refinement bears its base's name,
-  and is named in the language by `X in C`. -/
+  unrefined object's name is unique among unrefined objects. A refinement may share its base's
+  name (`X in C`) or have a distinct explicit name for its selected structure. The actual
+  underlying-object comparison is determined by `refines`, not by spelling. -/
   name : String
   /-- When this object is another one with more structure: `Fin(n)` in `FiniteSets` refines
-  `Fin(n)` in `Sets` along the forgetful functor. -/
+  `Fin(n)` in `Sets` along the forgetful functor. Distinct selected structures can have distinct
+  names while retaining presentations over the same base, e.g. `FinOrder(n)` and
+  `ReverseFinOrder(n)` over the set `Fin(n)`. -/
   refines : Option ObjectRefinement := none
+  /-- Additional surface forms selecting this exact mathematical object family. The reader
+  owns their syntax; the registry owns which family they denote, including its chosen
+  structure. A form is globally unique, so registration order never selects its meaning. -/
+  notations : Array String := #[]
+  /-- Its independently proved presentation as a functor value. -/
+  functorPresentation : Option ObjectFunctorPresentation := none
   /-- A distinguished element `∀ params, 1 ⟶ obj params` that the language names by a bound
   variable: the variable `x` of `R[x]`; or a family of them `∀ params (i : Fin n), 1 ⟶ obj params`
   indexed below a numeral parameter (the variables `xᵢ` of `R[x₀, …, xₙ₋₁]`). -/
@@ -144,8 +196,11 @@ structure ObjectEntry where
   /-- How the elements of `obj params` act on arguments: `∀ params args, obj params × A ⟶ B`
   (a polynomial's evaluation `R[x] × A → A` at an `R`-algebra `A`). -/
   application : Option Lean.Name := none
-  /-- The constants: a monomorphism `∀ params, p ⟶ obj params` from the object's first parameter
-  `p` that is a set (the constant polynomials `R ↪ R[x]`, `R ↪ R[x₀, …, xₙ₋₁]`). -/
+  /-- Declared finite components, used when a bound argument is destructured. -/
+  components : Option ObjectComponents := none
+  /-- The constants: a monomorphism `∀ params, p ⟶ obj params` from the underlying set of the
+  object's first set or structured object parameter `p` (the constant polynomials
+  `R ↪ R[x]`, `R ↪ R[x₀, …, xₙ₋₁]`, with `R` an object of commutative rings). -/
   constants : Option Lean.Name := none
   /-- The object as a subobject: a monomorphism `∀ params, obj params ⟶ B` into a registered object
   (the units `Mˣ ↪ M`, the finite subsets of `X` in `𝒫(X)`). -/
@@ -191,8 +246,10 @@ structure LiteralEntry where
 its first explicit parameter is an object `R` of the category `C` and `X` is `R`'s underlying set:
 the image of `k` under the map out of `C`'s initial object (`ℕ → S` in semirings, `ℤ → R` in
 rings), for every object of `C` and so for every named set refined in `C`. Without it, it names the
-points of the sets it lands in, those points being numerals themselves (`k ∈ ℕ`, the position `k`
-of `Fin n`). Its explicit `Prop` parameters are obligations on `k` (`k < n`): they are established
+points of the object its declaration lands in, those points being numerals themselves (`k ∈ ℕ`,
+the position `k` of `Fin n`), and of no other object: that a Lean definition of another object
+unfolds to the same type (`ZMod (m + 1)` is `Fin (m + 1)`) does not make the points of one points
+of the other; they are related only by the catalogue's maps (`Fin n ↪ ℤ/n`). Its explicit `Prop` parameters are obligations on `k` (`k < n`): they are established
 when a statement is read, or the statement is invalid; a numeral never denotes nothing. -/
 structure NumeralEntry where
   id : LiteralId
@@ -258,23 +315,54 @@ structure BinderEntry where
   domain : Lean.Name
   deriving Repr
 
+/-- How an inclusion's dependent signature selects its endpoint families. -/
+inductive InclusionParameterization
+  /-- Both families receive the full common parameter telescope. -/
+  | shared
+  /-- The declared arrow supplies each endpoint's actual parameters and obligations. -/
+  | dependent
+  deriving DecidableEq, Repr, Inhabited
+
 /-- A registered inclusion of named objects of one category, `sub ⊆ super`: a monomorphism
 `declaration : ∀ params, sub params ⟶ super params` with `mono : ∀ params, Mono (declaration
-params)`, at the same parameters (`ℤ ⊆ ℚ ⊆ ℝ ⊆ ℂ` in `Sets`, by the casts). -/
+params)`. Shared parameterization applies both families to the common telescope.
+Dependent parameterization retains the actual endpoint applications in the declaration, including
+conditional proof binders and selected fixed structures. -/
 structure InclusionEntry where
   id : InclusionId
   category : CategoryId
   sub : ObjectId
   super : ObjectId
+  parameterization : InclusionParameterization := .shared
   declaration : Lean.Name
   mono : Lean.Name
   deriving Repr
 
-/-- An element operation of a registered category `C` whose objects refine sets: `declaration :
-∀ X, (U X)^arity ⟶ U X` in `Sets`, natural in `X`, where `U X` is the set `X` refines and the power
-is Lean's product (`U X × U X` for arity 2, `U X` for arity 1, the terminal set for arity 0). Its
-surface name is the language's operator (`+`, `·`, `-`). For rings: addition, multiplication and
-negation of elements. -/
+/-- A named operation is the restriction of `base` along a structural route. The identification
+proves equality of the two operations on each object of the more structured category. -/
+structure OperationRefinement where
+  base : OperationId
+  route : Array EdgeRef
+  identification : Lean.Name
+  deriving Repr
+
+/-- An element operation of a registered category `C` whose objects refine sets:
+`declaration : ∀ params X, P X ⟶ A X` in `Sets`, natural in `X`, where `P X` is the
+operation's actual fixed operand product. A binary source may be `U X × U X`, or a
+heterogeneous product such as `R × U X` for scalar action on an `R`-module. A unary source
+has one operand; a nullary source is terminal. Unless `result` selects another object,
+`A X` is the underlying set `U X`. The checked declaration retains each operand's selected
+parameters and structure. Its surface name is the language's operator (`+`, `·`, `-`, `•`).
+
+This row binds that name on the complete selected owner category. The binding key is the
+surface name alone: a validated owner has at most one row of a given name. Arity and numeral
+parameters belong to that binding's signature and cannot be used to skip it. Inherited lookup
+stops at the first explicit binding on each structural path, including classifier-forget and
+functorial-constructor paths. A farther binding cannot replace a selected one. Incomparable
+surviving bindings remain distinct unless accepted comparison data establishes agreement of
+their complete transported operations, with the exact operand and result structures. Neither
+equal carriers nor equal values at particular arguments identifies two bindings. This is a
+scoped name binding, not a precedence ordering of categories or registration rows. -/
 structure OperationEntry where
   id : OperationId
   category : CategoryId
@@ -286,6 +374,8 @@ structure OperationEntry where
   result : Option ObjectId := none
   /-- The number of numeral parameters the declaration takes after the object (`x^k`: one). -/
   numerals : Nat := 0
+  /-- Preserve a public operation identity while identifying it with its general owner. -/
+  refines : Option OperationRefinement := none
   deriving Repr
 
 /-- A power object of `Sets` in the sense of elementary topos theory (Mac Lane–Moerdijk, *Sheaves
@@ -303,6 +393,10 @@ structure PowerObjectEntry where
   object : ObjectId
   omega : ObjectId
   truth : Lean.Name
+  /-- The selected global point of the terminal source of `truth`. Consumers use this
+  declaration when extracting a value from a global element; no numeral or representation
+  of the terminal object is part of the language or computational contract. -/
+  point : Lean.Name
   member : Lean.Name
   transpose : Lean.Name
   extent : Lean.Name
@@ -310,6 +404,11 @@ structure PowerObjectEntry where
   singleton : Lean.Name
   terminal : Lean.Name
   image : Lean.Name
+  /-- The whole direct-image action, when published:
+  `∀ (X Y : Sets) (f : X ⟶ Y), 𝒫 X ⟶ 𝒫 Y`.
+  A generalized subset `A : S ⟶ 𝒫 X` composes with it without losing its original stage `S`.
+  This is separate from `image`, whose result is a global image of the entire domain. -/
+  directImage : Option Lean.Name := none
   union : String
   deriving Repr
 
@@ -364,8 +463,19 @@ structure ConstructorEntry where
   signature : Array ConstructorArgKind
   semantics : Lean.Name
   /-- For a unary category constructor that is functorial, its action on functors
-  (`F : C ⥤ D` to `semantics C ⥤ semantics D`), e.g. `Functor.mapArrow` for `Arr`. -/
+  (`F : C ⥤ D` to `semantics C ⥤ semantics D`), e.g. `Functor.mapArrow` for `Arr`.
+  The category parameters precede the explicit inputs, in source-to-target order `C, D`. -/
   functorialAction : Option Lean.Name := none
+  /-- Action on a natural isomorphism `F ≅ G`, with result
+  `functorialAction F ≅ functorialAction G`, with category parameters `C, D`. -/
+  comparisonAction : Option Lean.Name := none
+  /-- The comparison from the image of an identity functor to the identity on the
+  constructed category: `functorialAction (𝟭 C) ≅ 𝟭 (semantics C)`. -/
+  identityComparison : Option Lean.Name := none
+  /-- The comparison from the image of a composite to the composite of the images:
+  `functorialAction (F ⋙ G) ≅ functorialAction F ⋙ functorialAction G`,
+  with category parameters `C, D, E` for `F : C ⥤ D` and `G : D ⥤ E`. -/
+  compositionComparison : Option Lean.Name := none
   deriving Repr
 
 /-- Named category registry row. -/
@@ -420,6 +530,38 @@ structure FunctorEntry where
   (`∫ Mod → Ring`, `Bil → ∫ Mod` by values), which reads a parameter of the object rather than
   an object it *is*: a module is not a ring, so it must not inherit the ring's cardinality. -/
   structural : Bool := false
+  deriving Repr
+
+/-- Identifier of a directly applied, parameterized construction. -/
+structure ConstructionId where
+  raw : String
+  deriving DecidableEq, Repr, Hashable
+
+/-- A selected isomorphism between named object families. Its dependent signature
+retains all parameters at both endpoints and any hypotheses on the comparison.
+It never identifies the presentations by equality. -/
+structure PresentationComparisonEntry where
+  id : NaturalTransformationId
+  name : String
+  source : ObjectId
+  target : ObjectId
+  declaration : Lean.Name
+  /-- Optional domain-owned proof procedure for the selected comparison’s point action,
+  in either direction. It rewrites or proves the actual goal using intrinsic mathematical laws;
+  it supplies no alternative comparison, endpoint, coefficient structure, or equality test.
+  Validated as a `meta` declaration of type `Lean.Elab.Tactic.TacticM Unit`. -/
+  evaluation : Option Lean.Name := none
+  deriving Repr
+
+/-- A category-sensitive family of functors. Its full dependent Lean signature
+specifies the selected category, functor, base parameters, and source category.
+It is applied directly at these arguments, never inherited along structural routes.
+For example `∀ C : Cat, Core(C) ⥤ Grp` is the one generic automorphism construction. -/
+structure ConstructionEntry where
+  id : ConstructionId
+  name : String
+  declaration : Lean.Name
+  target : CategoryExpr
   deriving Repr
 
 /-- Opaque category with typed structural ports. -/

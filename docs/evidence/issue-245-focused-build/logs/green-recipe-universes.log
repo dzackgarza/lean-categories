@@ -1,0 +1,19 @@
+resolved toolchain bin: /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+
+test-file: LeanCategories.CategoryTheory.OneCat.Universes (LEAN_TEST_TIMEOUT=60s)
+run: ec55c235380d-20261203T213653.645837377Z
+revision: ec55c235380df70a51928779cb1b64102e69c648
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.Universes
+build-timing: durable log -> build-logs/ec55c235380d-20261203T213653.645837377Z.log
+build-timing: timing log -> build-timings/ec55c235380d-20261203T213653.645837377Z.log
+Build completed successfully (1348 jobs).
+build-timing: 0 timed module jobs -> build-timings/ec55c235380d-20261203T213653.645837377Z.tsv
+build-timing: exit status 0
+
+real	0m0.509s
+user	0m0.343s
+sys	0m0.231s

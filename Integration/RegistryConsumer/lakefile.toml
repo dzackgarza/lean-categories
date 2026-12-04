@@ -1,0 +1,12 @@
+name = "registry_consumer"
+packagesDir = "../../../../.local/share/lean/v4.36.0/packages"
+version = "0.1.0"
+defaultTargets = ["RegistryConsumer"]
+
+[[require]]
+name = "lean_categories"
+git = "https://github.com/dzackgarza/lean-categories.git"
+rev = "main"
+
+[[lean_lib]]
+name = "RegistryConsumer"

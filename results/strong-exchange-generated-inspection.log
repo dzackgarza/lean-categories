@@ -1,0 +1,53 @@
+.tmp/StrongExchangeGeneratedEquationInspection.lean:5:0: warning: 
+'Batteries.Tactic.Lint' has been deprecated: please replace this import by
+
+import Batteries.Linter
+.tmp/StrongExchangeGeneratedEquationInspection.lean:7:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `@[expose] public meta section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+STORED: _private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionSwapFun.eq_1
+AUTO: false
+MODULE: some (7709)
+TYPE: ∀ {B : Type u_1} {W : Type u_2} [inst : Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
+  [inst_1 : DecidableEq W] (i : B) (p : W × ZMod 2),
+  @_private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionSwapFun B W inst M cs inst_1 i
+      p =
+    (cs.simple i * p.1 * cs.simple i, p.2 + if p.1 = cs.simple i then 1 else 0)
+META.CHECK REJECTED: _private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionSwapFun.eq_1
+Unknown constant `_private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionSwapFun`
+STORED: _private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionSwapHom.eq_1
+AUTO: false
+MODULE: some (7709)
+TYPE: ∀ {B : Type u_1} {W : Type u_2} [inst : Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
+  [inst_1 : DecidableEq W],
+  @_private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionSwapHom B W inst M cs inst_1 =
+    cs.lift
+      ⟨@_private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionSwap B W inst M cs inst_1,
+        @_private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.isLiftable_reflectionSwap B W inst M
+          cs inst_1⟩
+META.CHECK REJECTED: _private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionSwapHom.eq_1
+Unknown constant `_private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionSwapHom`
+STORED: _private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionParity.eq_1
+AUTO: false
+MODULE: some (7709)
+TYPE: ∀ {B : Type u_1} {W : Type u_2} [inst : Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
+  [inst_1 : DecidableEq W] (v t : W),
+  @_private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionParity B W inst M cs inst_1 v t =
+    (((@_private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionSwapHom B W inst M cs
+            inst_1)
+          v)
+        (t, 0)).2
+META.CHECK REJECTED: _private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionParity.eq_1
+Unknown constant `_private.LeanCategories.ForMathlib.Coxeter.StrongExchange.0.CoxeterSystem.reflectionParity`
+.tmp/StrongExchangeGeneratedEquationInspection.lean:23:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.tmp/StrongExchangeGeneratedEquationInspection.lean:25:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

@@ -1,0 +1,7 @@
+run: feature-001-t005-issue-193
+phase: one required phase gate after independently reviewed StrongExchange audit repair
+revision: 27f98511f1a25160db853c7ba0dbb0ebc332ac17
+command: flock --nonblock .tmp/lean.lock /usr/bin/time -v -o .tmp/t005-after-checktype-just-test.time scripts/build-timing.sh --log just test
+started: 2026-12-03T18:48:03Z
+terminal_status: 0
+finished: 2026-12-03T18:51:49Z

@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LeanCategories.Lattices.Valued.Arithmetic
+public import LeanCategories.Modules.Bilinear.Valued.OrthogonalSum
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.LinearAlgebra.Basis.Prod
 public import Mathlib.LinearAlgebra.DFinsupp
@@ -47,6 +48,12 @@ def oppositeLattice (L : LatticeCat R W) : LatticeCat R W :=
 def oppositeFiniteProjectiveLattice (L : FiniteProjectiveLatticeCat R W) :
     FiniteProjectiveLatticeCat R W :=
   ⟨oppositeLattice L.obj, L.property⟩
+
+/-- The pairing of a scaled lattice is the scaled pairing. -/
+theorem scaleLattice_pairing (L : LatticeCat R W) (a : R)
+    (x y : L.obj.carrier) :
+    (scaleLattice L a).obj.pairing x y = a • L.obj.pairing x y :=
+  rfl
 
 @[simp]
 theorem oppositeLattice_pairing (L : LatticeCat R W) (x y : L.obj.carrier) :
@@ -110,6 +117,18 @@ theorem gramMatrix_opposite {I : Type*} [Fintype I] [DecidableEq I]
   ext i j
   simp [gramMatrix, LinearMap.BilinForm.toMatrix_apply]
   rfl
+
+set_option backward.isDefEq.respectTransparency.types false in
+/-- The Gram matrix of a scaled lattice in a basis is the scaled Gram matrix. -/
+theorem gramMatrix_scaleLattice {I : Type*} [Fintype I] [DecidableEq I]
+    (L : IntegralLatticeCat R) (b : Module.Basis I R L.obj.carrier) (a : R) :
+    gramMatrix (scaleLattice L a) b = a • gramMatrix L b := by
+  ext i j
+  rw [Matrix.smul_apply, smul_eq_mul]
+  unfold gramMatrix
+  rw [LinearMap.BilinForm.toMatrix_apply, LinearMap.BilinForm.toMatrix_apply]
+  change (scaleLattice L a).obj.pairing (b i) (b j) = a * L.obj.pairing (b i) (b j)
+  exact scaleLattice_pairing L a (b i) (b j)
 
 /-- The determinant of a finite Gram matrix. -/
 noncomputable def determinant {I : Type*} [Fintype I] [DecidableEq I]
@@ -387,6 +406,18 @@ theorem indexedOrthogonalSum_pairing {I : Type} [Fintype I]
       ∑ i, (L i).obj.pairing (x i) (y i) :=
   rfl
 
+/-- A finite indexed orthogonal sum of nondegenerate lattices has zero left and right
+radicals. This includes the empty indexed sum. -/
+theorem indexedOrthogonalSum_isNondegenerate {I : Type} [Fintype I]
+    (L : I → LatticeCat R W) (hL : ∀ i, (L i).obj.IsNondegenerate) :
+    (indexedOrthogonalSum L).obj.IsNondegenerate := by
+  change (indexedOrthogonalSumBilinMap fun i ↦ (L i).obj).Nondegenerate
+  apply isNondegenerate_of_indexedOrthogonalPairing
+    (fun i : I ↦ (L i).obj) (indexedOrthogonalSumBilinMap fun i : I ↦ (L i).obj)
+  · intro x y
+    rfl
+  · exact hL
+
 /-- The orthogonal sum of a finite indexed family of finite symmetric forms. -/
 noncomputable def finiteFormIndexedOrthogonalSum {I : Type} [Fintype I]
     (L : I → FiniteFormCat R W) : FiniteFormCat R W := by
@@ -408,6 +439,18 @@ theorem finiteFormIndexedOrthogonalSum_pairing {I : Type} [Fintype I]
     (finiteFormIndexedOrthogonalSum L).obj.pairing x y =
       ∑ i, (L i).obj.pairing (x i) (y i) :=
   rfl
+
+/-- A finite indexed orthogonal sum of nondegenerate finite symmetric forms is
+nondegenerate, including the empty indexed sum. -/
+theorem finiteFormIndexedOrthogonalSum_isNondegenerate {I : Type} [Fintype I]
+    (L : I → FiniteFormCat R W) (hL : ∀ i, (L i).obj.IsNondegenerate) :
+    (finiteFormIndexedOrthogonalSum L).obj.IsNondegenerate := by
+  change (indexedOrthogonalSumBilinMap fun i ↦ (L i).obj).Nondegenerate
+  apply isNondegenerate_of_indexedOrthogonalPairing
+    (fun i : I ↦ (L i).obj) (indexedOrthogonalSumBilinMap fun i : I ↦ (L i).obj)
+  · intro x y
+    rfl
+  · exact hL
 
 /-- The `n`-fold orthogonal power of a finite symmetric form. -/
 noncomputable def finiteFormOrthogonalPower (L : FiniteFormCat R W) (n : ℕ) :

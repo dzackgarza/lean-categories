@@ -1,0 +1,7 @@
+run: feature-001-t005-issue-193
+phase: focused red regression for required semiring-factor cell
+revision: 47f9f0bbd03abce6e656ab08ab361dc59c4a5c79
+command: just loop LeanCategories/Catalogue/Registry/OperationBindingTests.lean
+started: 2026-12-03T19:10:31Z
+terminal_status: 1
+finished: 2026-12-03T19:10:34Z

@@ -11,7 +11,8 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 public import Mathlib.RingTheory.SimpleRing.Basic
 public import Mathlib.Data.Int.CharZero
-public import LeanCategories.Catalogue.Semantics.Algebra.Units
+public import Mathlib.Algebra.Category.Ring.Under.Basic
+public import LeanCategories.Catalogue.Semantics.Algebra.PolynomialEvidence
 public import Mathlib.Tactic.ComputeDegree
 public import Mathlib.Tactic.ReduceModChar
 public import Mathlib.Tactic.Ring
@@ -42,7 +43,7 @@ Functions of polynomials, as named morphism families of `Sets` over their rings:
 * `roots : R[x] ∖ {0} → 𝒫_fin(R)`, the roots in a domain `R` (Mathlib `Polynomial.roots`),
   finitely many for a nonzero polynomial. Every element of `R` is a root of `0`, so `0` is not in
   the domain (Mathlib's `roots 0 = ∅` is a convention, LC-14);
-* `map : R[x] → S[x]` along an `R`-algebra `S` (Mathlib `Polynomial.map (algebraMap R S)`).
+* `map : R[x] → S[x]` along an `R`-algebra `S` (Mathlib `Polynomial.map f.hom`).
 -/
 
 open CategoryTheory Polynomial
@@ -52,27 +53,83 @@ namespace CasCatalogue.Algebra.Polynomials
 open CasCatalogue.Foundation.PowerSets CasCatalogue.Foundation.Objects
 
 /-- `R[x]`. -/
-abbrev polynomials (R : Type) [CommRing R] : SetsCat.{0} := Polynomial R
+abbrev polynomials (R : CommRingCat.{0}) : SetsCat.{0} := Polynomial R
 
 /-- The variable `x ∈ R[x]`. -/
-noncomputable def generator (R : Type) [CommRing R] : fin 1 ⟶ polynomials R :=
+noncomputable def generator (R : CommRingCat.{0}) : fin 1 ⟶ polynomials R :=
   TypeCat.ofHom fun _ => X
 
 /-- The constants `R ↪ R[x]` (Mathlib `Polynomial.C`), injective. -/
-noncomputable def coefficients (R : Type) [CommRing R] : (R : SetsCat.{0}) ⟶ polynomials R :=
+noncomputable def coefficients (R : CommRingCat.{0}) : (R : SetsCat.{0}) ⟶ polynomials R :=
   TypeCat.ofHom (C : R →+* Polynomial R)
 
 /-- `(p, a) ↦ p(a)`, `R[x] × A → A`. -/
-noncomputable def evaluation (R A : Type) [CommRing R] [CommRing A] [Algebra R A] :
+noncomputable def evaluation (R : CommRingCat.{0}) (A : Under R) :
     (polynomials R × A : SetsCat.{0}) ⟶ (A : SetsCat.{0}) :=
   TypeCat.ofHom fun p => aeval p.2 p.1
 
+/-- Evaluation in the selected coefficient ring itself, using its identity map.
+No further algebra structure or coefficient homomorphism is inferred from a carrier. -/
+noncomputable def ownEvaluation (R : CommRingCat.{0}) :
+    (polynomials R × R : SetsCat.{0}) ⟶ (R : SetsCat.{0}) :=
+  TypeCat.ofHom fun pa => pa.1.eval pa.2
+
+/-- Evaluation along an explicitly selected coefficient map. An endomorphism of the
+same ring is retained just as any other map; it is not replaced by the identity. -/
+noncomputable def evaluationAlong (R A : CommRingCat.{0}) (f : R ⟶ A) :
+    (polynomials R × A : SetsCat.{0}) ⟶ (A : SetsCat.{0}) :=
+  TypeCat.ofHom fun pa => pa.1.eval₂ f.hom pa.2
+
+/-- The existing algebra application uses precisely the selected coefficient map. -/
+theorem evaluation_selected (R : CommRingCat.{0}) (A : Under R) :
+    evaluation R A = evaluationAlong R A.right A.hom := rfl
+
+/-- Canonical coefficient-ring evaluation is exactly the identity-map specialization. -/
+theorem evaluationAlong_identity (R : CommRingCat.{0}) :
+    evaluationAlong R R (𝟙 R) = ownEvaluation R := rfl
+
+/-- The canonical selected algebra for own-ring evaluation has identity coefficient map. -/
+theorem evaluation_own (R : CommRingCat.{0}) :
+    evaluation R (Under.mk (𝟙 R)) = ownEvaluation R := rfl
+
+@[simp] theorem ownEvaluation_constant (R : CommRingCat.{0}) (c a : R) :
+    ownEvaluation R (C c, a) = c := Polynomial.eval_C
+
+@[simp] theorem evaluationAlong_constant (R A : CommRingCat.{0}) (f : R ⟶ A)
+    (c : R) (a : A) : evaluationAlong R A f (C c, a) = f.hom c := Polynomial.eval₂_C f.hom a
+
+@[simp] theorem evaluationAlong_variable (R A : CommRingCat.{0}) (f : R ⟶ A) (a : A) :
+    evaluationAlong R A f (X, a) = a := Polynomial.eval₂_X f.hom a
+
+/-- Polynomial operations and their results can be evaluated along the same selected map. -/
+theorem evaluationAlong_mul (R A : CommRingCat.{0}) (f : R ⟶ A)
+    (p q : Polynomial R) (a : A) :
+    evaluationAlong R A f (p * q, a) =
+      evaluationAlong R A f (p, a) * evaluationAlong R A f (q, a) :=
+  Polynomial.eval₂_mul f.hom a
+
+/-- Distinct maps on one carrier give distinct coefficient evaluations. -/
+example :
+    let R := CommRingCat.of (ℤ × ℤ)
+    let swap : R ⟶ R :=
+      CommRingCat.ofHom (RingEquiv.prodComm : (ℤ × ℤ) ≃+* (ℤ × ℤ)).toRingHom
+    evaluationAlong R R swap (C (1, 0), (0, 0)) = (0, 1) ∧
+      ownEvaluation R (C (1, 0), (0, 0)) = (1, 0) := by
+  constructor <;> simp [evaluationAlong, ownEvaluation]
+
+/-- Evaluation transports along a composite of the actual selected coefficient maps. -/
+theorem evaluationAlong_composition (R A B : CommRingCat.{0}) (f : R ⟶ A) (g : A ⟶ B)
+    (p : Polynomial R) (a : A) :
+    g.hom (evaluationAlong R A f (p, a)) =
+      evaluationAlong R B (f ≫ g) (p, g.hom a) :=
+  Polynomial.hom_eval₂ p f.hom g.hom a
+
 /-- `R[x]` as a ring. -/
-noncomputable abbrev ringPolynomials (R : Type) [CommRing R] : LeanCategories.Algebra.Rings.{0} :=
+noncomputable abbrev ringPolynomials (R : CommRingCat.{0}) : LeanCategories.Algebra.Rings.{0} :=
   RingCat.of (Polynomial R)
 
 /-- The underlying set of the ring `R[x]` is `R[x]`. -/
-def ringPolynomialsIdentification (R : Type) [CommRing R] :
+def ringPolynomialsIdentification (R : CommRingCat.{0}) :
     (polynomials R : SetsCat.{0}) ≅ polynomials R :=
   Iso.refl _
 
@@ -86,147 +143,138 @@ theorem naturalsDegrees_mono : Mono naturalsDegrees :=
   NumberSystems.mono_of_injective _ WithBot.coe_injective
 
 /-- `deg : R[x] → ℕ ∪ {-∞}`. -/
-noncomputable def degree (R : Type) [CommRing R] : (polynomials R : SetsCat.{0}) ⟶ degrees :=
+noncomputable def degree (R : CommRingCat.{0}) : (polynomials R : SetsCat.{0}) ⟶ degrees :=
   TypeCat.ofHom Polynomial.degree
 
 /-- `R[x] ∖ {0}`, the nonzero polynomials. -/
-abbrev nonzeroPolynomials (R : Type) [CommRing R] : SetsCat.{0} := {p : Polynomial R // p ≠ 0}
+abbrev nonzeroPolynomials (R : CommRingCat.{0}) : SetsCat.{0} := {p : Polynomial R // p ≠ 0}
 
 /-- `R[x] ∖ {0} ↪ R[x]`. -/
-def nonzeroPolynomialsInclusion (R : Type) [CommRing R] :
+def nonzeroPolynomialsInclusion (R : CommRingCat.{0}) :
     nonzeroPolynomials R ⟶ polynomials R :=
   TypeCat.ofHom Subtype.val
 
 /-- The nonzero polynomial `p`, with the evidence that `p ≠ 0`. -/
-def admitNonzeroPolynomial (R : Type) [CommRing R] (p : Polynomial R) (h : p ≠ 0) :
+def admitNonzeroPolynomial (R : CommRingCat.{0}) (p : Polynomial R) (h : p ≠ 0) :
     fin 1 ⟶ nonzeroPolynomials R :=
   TypeCat.ofHom fun _ => ⟨p, h⟩
 
-open Lean Elab Tactic in
-/-- Close each remaining goal, a closed arithmetic fact about coefficients or degrees
-(`Units.closedArithmeticEvidence`). -/
-meta def closeCoefficientGoals : TacticM Unit := do
-  for goal in ← getUnsolvedGoals do
-    setGoals [goal]
-    CasCatalogue.Algebra.Units.closedArithmeticEvidence
-
-open Lean Elab Tactic in
-/-- Put a closed polynomial expression in normal form: coefficients reduced modulo the
-characteristic of `ℤ/n`, and the expression expanded into a sum of monomials `c·xᵏ` with like
-terms collected (commutative-ring normalization), so that cancelling leading terms disappear. -/
-meta def normalizePolynomial : TacticM Unit := do
-  evalTactic (← `(tactic| try reduce_mod_char))
-  evalTactic (← `(tactic| try ring_nf))
-
-open Lean Elab Tactic in
-/-- `p ≠ 0` because `deg p = d` for a natural number `d` (`Polynomial.ne_zero_of_coe_le_degree`):
-the degree of the closed expression is computed from its terms (Mathlib `compute_degree`), which
-leaves the leading coefficient `≠ 0` as a closed arithmetic fact. -/
-meta def nonzeroByDegree : TacticM Unit := do
-  evalTactic (← `(tactic|
-    refine Polynomial.ne_zero_of_coe_le_degree (n := ?_) (le_of_eq (Eq.symm ?_))))
-  -- The degree `d` is the one `compute_degree` reads off `deg p = d`.
-  let goals ← getGoals
-  let some degreeGoal ← goals.findM? fun goal => return (← goal.getType).isAppOf ``Eq
-    | throwError "no degree equation `deg p = d`"
-  setGoals [degreeGoal]
-  evalTactic (← `(tactic| compute_degree!))
-  closeCoefficientGoals
-  setGoals (← goals.filterM fun goal => return !(← goal.isAssigned))
-
-/-- A ring map `f : R → S` out of a simple ring `R` (every division ring: `ℚ`, `ℝ`, `ℂ`) into a
-ring with `0 ≠ 1` is injective: its kernel is a two-sided ideal of `R` not containing `1`, hence
-`0` (Mathlib `RingHom.injective`). -/
-theorem injective_of_isSimpleRing {R S : Type*} [NonAssocRing R] [IsSimpleRing R]
-    [NonAssocSemiring S] (f : R →+* S) (h : (0 : S) ≠ 1) : Function.Injective f :=
-  haveI := nontrivial_of_ne _ _ h
-  f.injective
-
-open Lean Elab Tactic in
-/-- The evidence that a ring map `f : R → S` between closed rings is injective, by the structure
-of `f` and of its domain:
-
-* a map out of a simple ring (a division ring: `ℚ`, `ℝ`, `ℂ`) into a ring in which `0 ≠ 1`
-  (`injective_of_isSimpleRing`; `0 ≠ 1` in `S` is a closed arithmetic fact);
-* a map out of `ℤ` into a ring of characteristic zero: it is `n ↦ n · 1`, injective exactly in
-  characteristic zero (Mathlib `RingHom.injective_int`);
-* the structure map `R → A` of a faithful `R`-algebra (Mathlib `FaithfulSMul.algebraMap_injective`);
-* the identity, and a composite of injective maps (`RingHom.coe_comp`, `Function.Injective.comp`).
-
-It fails on a map not established to be injective (`ℤ → ℤ/n`). -/
-meta partial def injectiveRingHomEvidence : TacticM Unit :=
-  CasCatalogue.Evidence.closeByFirst m!"the ring map is not established to be injective"
-    [do
-      evalTactic (← `(tactic|
-        refine CasCatalogue.Algebra.Polynomials.injective_of_isSimpleRing _ ?_))
-      closeCoefficientGoals,
-     do evalTactic (← `(tactic| exact RingHom.injective_int _)),
-     do evalTactic (← `(tactic| exact FaithfulSMul.algebraMap_injective _ _)),
-     do
-      evalTactic (← `(tactic| rw [RingHom.coe_id]))
-      evalTactic (← `(tactic| exact Function.injective_id)),
-     do
-      evalTactic (← `(tactic| rw [RingHom.coe_comp]))
-      evalTactic (← `(tactic| refine Function.Injective.comp ?_ ?_))
-      for goal in ← getGoals do
-        setGoals [goal]
-        injectiveRingHomEvidence]
-
-open Lean Elab Tactic in
-/-- The evidence that a closed polynomial `p ∈ R[x]` is nonzero, by the structure of `p`:
-
-* `p` an expression in `x`, constants `C r`, numerals, `+`, `-`, `·`, `^` over a closed
-  commutative ring `R` (`ℤ`, `ℚ`, `ℝ`, `ℂ`, `ℤ/n`): a polynomial is nonzero exactly when it has a
-  degree `d ∈ ℕ`, i.e. a nonzero leading coefficient. The degree is read off the expression, and,
-  when its naive leading terms cancel, off its normal form;
-* `p = q.map f` the image of `q ∈ R[x]` along an injective ring map `f : R → S`: it is nonzero
-  exactly when `q` is (Mathlib `Polynomial.map_ne_zero_iff`), so `q ≠ 0` is established by this
-  procedure and the injectivity of `f` by `injectiveRingHomEvidence`.
-
-It fails on the zero polynomial. -/
-meta partial def nonzeroPolynomialEvidence : TacticM Unit :=
-  CasCatalogue.Evidence.establish "R[x] ∖ {0}" nonzeroCases
-where
-  /-- The cases above, tried in turn on the main goal `p ≠ 0`. -/
-  nonzeroCases : TacticM Unit :=
-    CasCatalogue.Evidence.closeByFirst m!"the polynomial is not established to be nonzero"
-      [nonzeroOfMap, nonzeroByDegree, do normalizePolynomial; nonzeroByDegree]
-  /-- `q.map f ≠ 0` from `q ≠ 0` and the injectivity of `f`. -/
-  nonzeroOfMap : TacticM Unit := do
-    let target := (← instantiateMVars (← getMainTarget)).consumeMData
-    unless target.isAppOfArity ``Ne 3 && (target.getArg! 1).isAppOfArity ``Polynomial.map 6 do
-      throwError "not the image of a polynomial along a ring map"
-    evalTactic (← `(tactic| refine (Polynomial.map_ne_zero_iff ?_).mpr ?_))
-    for goal in ← getGoals do
-      setGoals [goal]
-      if (← instantiateMVars (← goal.getType)).consumeMData.isAppOf ``Function.Injective then
-        injectiveRingHomEvidence
-      else
-        nonzeroCases
-
 open Classical in
 /-- The normalized irreducible factors `R[x] ∖ {0} → 𝒫_fin(R[x])`. -/
-noncomputable def factors (R : Type) [CommRing R] [IsDomain R] [NormalizationMonoid R]
+noncomputable def factors (R : CommRingCat.{0}) [IsDomain R] [NormalizationMonoid R]
     [UniqueFactorizationMonoid R] :
     nonzeroPolynomials R ⟶ Foundation.FiniteSubsets.finiteSubsets (Polynomial R) :=
   TypeCat.ofHom fun p => (UniqueFactorizationMonoid.normalizedFactors p.1).toFinset
 
+/-- Reusable factorization data over the selected coefficient ring. Multiplicities and the
+unit are data. Product and irreducibility laws are specifications, not fields to be supplied
+by a computational implementation. -/
+abbrev factorizationData (R : CommRingCat.{0}) : SetsCat.{0} :=
+  (Polynomial R)ˣ × Multiset (Polynomial R)
+
+/-- Polynomial multisets retain repeated factors. -/
+abbrev factorMultisets (R : CommRingCat.{0}) : SetsCat.{0} := Multiset (Polynomial R)
+
+/-- Full factorization, unlike `factors`, retains multiplicity and the unit. -/
+noncomputable def factorization (R : CommRingCat.{0}) [IsDomain R] [NormalizationMonoid R]
+    [UniqueFactorizationMonoid R] : nonzeroPolynomials R ⟶ factorizationData R :=
+  TypeCat.ofHom fun p =>
+    ⟨Classical.choose (UniqueFactorizationMonoid.prod_normalizedFactors p.2),
+      UniqueFactorizationMonoid.normalizedFactors p.1⟩
+
+/-- The unit as a polynomial, immediately usable by polynomial operations. -/
+def factorizationUnit (R : CommRingCat.{0}) : factorizationData R ⟶ polynomials R :=
+  TypeCat.ofHom fun d => (d.1 : Polynomial R)
+
+/-- The factors with their multiplicities. -/
+def factorizationFactors (R : CommRingCat.{0}) : factorizationData R ⟶ factorMultisets R :=
+  TypeCat.ofHom Prod.snd
+
+/-- Reconstruct a polynomial from reusable data; this operation is defined for every datum. -/
+noncomputable def factorizationProduct (R : CommRingCat.{0}) :
+    factorizationData R ⟶ polynomials R :=
+  TypeCat.ofHom fun d => d.2.prod * (d.1 : Polynomial R)
+
+/-- The full factorization reconstructs the actual input polynomial. -/
+theorem factorization_product (R : CommRingCat.{0}) [IsDomain R] [NormalizationMonoid R]
+    [UniqueFactorizationMonoid R] (p : nonzeroPolynomials R) :
+    (factorization R ≫ factorizationProduct R) p = p.1 :=
+  Classical.choose_spec (UniqueFactorizationMonoid.prod_normalizedFactors p.2)
+
+/-- The factor entries of the canonical result are irreducible. This law is not a
+proof-producing component of the computational result. -/
+theorem factorization_irreducible (R : CommRingCat.{0}) [IsDomain R]
+    [NormalizationMonoid R] [UniqueFactorizationMonoid R] (p : nonzeroPolynomials R)
+    (q : Polynomial R) (hq : q ∈ (factorization R p).2) : Irreducible q :=
+  (UniqueFactorizationMonoid.prime_of_normalized_factor q hq).irreducible
+
+/-- Repeated factors survive reconstruction and can be reused by ordinary evaluation. -/
+example :
+    let R := CommRingCat.of ℤ
+    let d : factorizationData R := (1, {X - 1, X - 1})
+    (factorizationProduct R d).eval 3 = 4 := by
+  simp [factorizationProduct, Polynomial.eval_sub, Polynomial.eval_X]
+
+/-- Change coefficients of reusable data, preserving its unit and repeated factors.
+The mapped factors need not remain irreducible over the new ring. -/
+noncomputable def factorizationMap (R S : CommRingCat.{0}) (f : R ⟶ S) :
+    factorizationData R ⟶ factorizationData S :=
+  TypeCat.ofHom fun d =>
+    ⟨Units.map (Polynomial.mapRingHom f.hom).toMonoidHom d.1,
+      d.2.map (Polynomial.map f.hom)⟩
+
+
 open Classical in
 /-- The roots `R[x] ∖ {0} → 𝒫_fin(R)`, finitely many for a nonzero polynomial over a domain `R`
 (Mathlib `Polynomial.roots`, `Polynomial.mem_roots`). -/
-noncomputable def roots (R : Type) [CommRing R] [IsDomain R] :
+noncomputable def roots (R : CommRingCat.{0}) [IsDomain R] :
     nonzeroPolynomials R ⟶ Foundation.FiniteSubsets.finiteSubsets R :=
   TypeCat.ofHom fun p => p.1.roots.toFinset
 
 /-- The roots of a nonzero `p` are exactly the `a` with `p(a) = 0`. -/
-theorem mem_roots (R : Type) [CommRing R] [IsDomain R] (p : nonzeroPolynomials R) (a : R) :
+theorem mem_roots (R : CommRingCat.{0}) [IsDomain R] (p : nonzeroPolynomials R) (a : R) :
     a ∈ ConcreteCategory.hom (C := Type) (roots R) p ↔ IsRoot p.1 a := by
   simp [roots, Polynomial.mem_roots p.2]
 
+/-- The existing finite root operation retains precisely its defining comprehension.
+It is the same extent admitted by `FiniteSubsets.admit`, rather than a new root set. -/
+theorem roots_extent (R : CommRingCat.{0}) [IsDomain R] (p : nonzeroPolynomials R) :
+    (ConcreteCategory.hom (C := Type) (roots R) p : Set R) =
+      {a | p.1.eval a = 0} := by
+  ext a
+  exact mem_roots R p a
+
+/-- Admitting the root comprehension recovers exactly the existing finite-root value. -/
+theorem admit_roots (R : CommRingCat.{0}) [IsDomain R] (p : nonzeroPolynomials R)
+    (x : CasCatalogue.Foundation.Objects.fin 1) :
+    ConcreteCategory.hom (C := Type)
+      (Foundation.FiniteSubsets.admit R {a | p.1.eval a = 0}
+        (Foundation.FiniteSubsets.finite_polynomial_zeros p.1 p.2)) x =
+      ConcreteCategory.hom (C := Type) (roots R) p := by
+  apply Finset.coe_injective
+  exact (Set.Finite.coe_toFinset _).trans (roots_extent R p).symm
+
 /-- `map : R[x] → S[x]` along `R → S`. -/
-noncomputable def map (R S : Type) [CommRing R] [CommRing S] [Algebra R S] :
+noncomputable def map (R S : CommRingCat.{0}) (f : R ⟶ S) :
     (polynomials R : SetsCat.{0}) ⟶ polynomials S :=
-  TypeCat.ofHom (Polynomial.map (algebraMap R S))
+  TypeCat.ofHom (Polynomial.map f.hom)
+
+/-- Coefficient change followed by own-ring evaluation equals evaluation along that
+actual selected coefficient map, including nonidentity same-carrier maps. -/
+theorem evaluationAlong_map (R A : CommRingCat.{0}) (f : R ⟶ A)
+    (p : Polynomial R) (a : A) :
+    evaluationAlong R A f (p, a) = ownEvaluation A (map R A f p, a) :=
+  Polynomial.eval₂_eq_eval_map f.hom
+
+/-- Reconstruction commutes with coefficient change. -/
+theorem factorizationMap_product (R S : CommRingCat.{0}) (f : R ⟶ S)
+    (d : factorizationData R) :
+    (factorizationMap R S f ≫ factorizationProduct S) d =
+      (factorizationProduct R ≫ map R S f) d := by
+  change (d.2.map (Polynomial.mapRingHom f.hom)).prod *
+      (Polynomial.mapRingHom f.hom) (d.1 : Polynomial R) =
+    (Polynomial.mapRingHom f.hom) (d.2.prod * (d.1 : Polynomial R))
+  rw [map_mul, map_multiset_prod]
 
 end CasCatalogue.Algebra.Polynomials
 
@@ -271,6 +319,37 @@ normalized_registry .morphism
   { id := ⟨"mor.sets.polynomial_factors"⟩, category := CategoryId.sets, name := "factors"
     declaration := `CasCatalogue.Algebra.Polynomials.factors }
 
+normalized_registry .object
+  { id := ⟨"obj.sets.polynomial_factorization_data"⟩, category := CategoryId.sets
+    name := "PolynomialFactorization"
+    declaration := `CasCatalogue.Algebra.Polynomials.factorizationData }
+
+normalized_registry .object
+  { id := ⟨"obj.sets.polynomial_factor_multisets"⟩, category := CategoryId.sets
+    name := "PolynomialFactorMultiset"
+    declaration := `CasCatalogue.Algebra.Polynomials.factorMultisets }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.polynomial_factorization"⟩, category := CategoryId.sets
+    name := "factorization", declaration := `CasCatalogue.Algebra.Polynomials.factorization }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.polynomial_factorization_unit"⟩, category := CategoryId.sets
+    name := "unit", declaration := `CasCatalogue.Algebra.Polynomials.factorizationUnit }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.polynomial_factorization_factors"⟩, category := CategoryId.sets
+    name := "factors_with_multiplicity"
+    declaration := `CasCatalogue.Algebra.Polynomials.factorizationFactors }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.polynomial_factorization_product"⟩, category := CategoryId.sets
+    name := "product", declaration := `CasCatalogue.Algebra.Polynomials.factorizationProduct }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.polynomial_factorization_map"⟩, category := CategoryId.sets
+    name := "map_factorization", declaration := `CasCatalogue.Algebra.Polynomials.factorizationMap }
+
 normalized_registry .morphism
   { id := ⟨"mor.sets.polynomial_roots"⟩, category := CategoryId.sets, name := "roots"
     declaration := `CasCatalogue.Algebra.Polynomials.roots }
@@ -278,5 +357,13 @@ normalized_registry .morphism
 normalized_registry .morphism
   { id := ⟨"mor.sets.polynomial_map"⟩, category := CategoryId.sets, name := "map"
     declaration := `CasCatalogue.Algebra.Polynomials.map }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.polynomial_own_evaluation"⟩, category := CategoryId.sets
+    name := "evaluate", declaration := `CasCatalogue.Algebra.Polynomials.ownEvaluation }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.polynomial_selected_evaluation"⟩, category := CategoryId.sets
+    name := "evaluate_along", declaration := `CasCatalogue.Algebra.Polynomials.evaluationAlong }
 
 end CasCatalogue

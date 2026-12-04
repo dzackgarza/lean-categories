@@ -23,7 +23,6 @@ The conversations form a derivation record rather than a linear manuscript. Many
 - that a theorem such as “alternating implies skew-symmetric” should be encoded by nesting one definition inside another;
 - that the genus is obtained by applying \(\pi_0\) to a homotopy fiber;
 - that the algebraic-geometric sign convention takes \(E_8\) positive definite;
-- that the negative-definite ADE lattices are defined by negated Cartan matrices rather than constructed from root realizations;
 - that a morphism of generated or presented modules is defined by a matrix, rather than represented by a compatible matrix lift that descends;
 - that the opposite-ring involution alone yields a functor from left modules to right modules, or that an \((R,\mathbb Z)\)-bimodule carries a noncontractible choice of \(\mathbb Z\)-action;
 - that the functors forgetting one bimodule action are natural for simultaneous extension of scalars in both rings; they are natural for restriction and only lax for extension.
@@ -618,6 +617,40 @@ It is the category of objects \(c\in\mathcal C\) equipped with an \(n\)-ary oper
 It is the same oriented fiber product after reindexing [@Lur18c, §2.1.4,
 Not. 2.1.4.19].
 
+### Definition 8.5 (Coherent arity and finite families)
+
+An operation of arity n is a point of the mapping object
+Map_E(X^n,X), with its actual domain. The endomorphism operad
+has these mapping objects in all arities and substitution
+given by products and composition. An associative algebra
+structure supplies the compatible ordered finite-arity
+operations through its associative operadic action, including
+the higher associativity cells. A nullary operation and its
+unit coherences belong to the unital structure. An operation
+on unordered finite families uses the commutative/symmetric
+operadic action, including its permutation coherences.
+
+In the set-valued realization, a binary associative operation
+defines the unique iterated nonempty ordered product: by
+induction, associativity identifies the product of any
+contiguous two blocks with the iterated product of their
+concatenation, so all parenthesizations agree. If a two-sided
+unit is specified, the empty product is that unit. If the
+operation is commutative, adjacent transpositions leave the
+product unchanged; hence all enumerations of a finite family
+agree. These are the ordinary shadows of the corresponding
+coherent operadic operations. The presence of a binary or
+product-domain morphism alone does not specify a coherent
+finite-arity operation.
+
+Use a selected index object S and an actual family S→X;
+an ordered n-tuple is the specialization S=Fin(n).
+Reindexing along a bijection uses its actual map. In a
+nontruncated ambient retain the specified operadic coherence
+rather than substitute a strict equality of bracketings.
+This is the operation and boundary-extension framework of
+§§8–11, not a separate collection of computational arities.
+
 ## 9. Diagram-extension classifiers
 
 ### Definition 9.1 (Boundary-extension datum) {#def-boundary-extension}
@@ -848,6 +881,121 @@ opposite-ring involution alone; such a functor requires a chosen anti-homomorphi
 equivalence a chosen anti-isomorphism (Proposition 91.1). The commutative case above is the
 canonical special instance (Corollary 91.2).
 
+The selected scalar action of an object \(M\in R\text{-}\mathbf{Mod}\) is the map
+\[
+a_M:U(R)\times U(M)\longrightarrow U(M),\qquad (r,m)\longmapsto r\cdot m.
+\]
+Here \(U\) denotes the underlying set of the selected ring or module. For an
+\(R\)-linear map \(f:M\to N\), the defining linearity law gives
+\(f(a_M(r,m))=a_N(r,f(m))\). For a ring homomorphism \(\varphi:R\to S\)
+and an \(S\)-module \(N\), restriction of scalars gives
+\(a_{\varphi^*N}(r,n)=a_N(\varphi(r),n)\). These statements use the actual
+chosen module structure and chosen ring homomorphism.
+
+**Lean realization and sources.** The existing `ModuleCat.smul` is the ring
+homomorphism from the scalars to endomorphisms of the module's additive group;
+`ModuleCat.smul_naturality` is its compatibility with linear maps, and
+`ModuleCat.smul_restrictScalars` is its restriction-of-scalars law. Their actual
+declarations were inspected in the pinned Mathlib revision
+`db584cd6d46c92f209a44c0f1c829460d327499d` (Apache-2.0), in
+[`Mathlib/Algebra/Category/ModuleCat/Basic.lean`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Category/ModuleCat/Basic.lean)
+and
+[`Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.lean`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.lean).
+Formalization Corpus searches on 2026-10-24 used `ModuleCat smul`, `ModuleCat.smul`,
+`restrictScalars smul`, and `map_smul ModuleCat`, excluding downstream
+`lean-cas-dsl*` repositories, then refined to the two Mathlib files and these
+lemma names. The catalogue's `CasCatalogue.Modules.Operations.scalarAction`
+uncurries `ModuleCat.smul` as `(r, m) ↦ (M.smul r).hom m`; its apply,
+naturality and reindexing laws expose these existing declarations.
+The row `op.modules.scalar_action` is owned by `cat.modules_r`, with surface
+name `•` and arity two. Its source is the heterogeneous product \(U(R)\times U(M)\).
+This selected operation is explicitly scoped to `R : RingCat.{u}` and
+`M : ModuleCat.{u} R`, so both operands and the result lie in `Sets.{u}`.
+The category named `Modules` still realizes `ModulesOf.{u,w}` with independent
+ring and module universes; this common-universe operation does not restrict that family.
+
+An independent source review on 2026-10-24 retained this registration unchanged.
+Its complete parameter telescope is `(R : RingCat.{u}) (M : ModuleCat.{u} R)`;
+the morphism is in `Sets.{u}`, with source the selected `R × M` and target the
+selected `M`. The naturality law additionally takes `(N : ModuleCat.{u} R)`,
+`(f : M ⟶ N)`, `(r : R)` and `(m : M)`. The reindexing law takes
+`{R S : RingCat.{u}}`, `(φ : R ⟶ S)`, `(N : ModuleCat.{u} S)`, `(r : R)` and
+`(n : N)`. There are no commutativity, freeness, dimension or finiteness
+hypotheses. In particular, a scalar acts as an endomorphism of the underlying
+additive group; over a noncommutative ring it is not asserted to be an
+endomorphism of the left module. The source comparison found no mathematical
+defect in these declarations or their stated universe scope.
+
+**Formation of actual module morphisms from functions.** For fixed selected modules
+\(M,N\in R\text{-}\mathbf{Mod}\), a function \(f:U(M)\to U(N)\) defines a module
+morphism precisely when it preserves addition and the selected scalar action:
+\(f(x+y)=f(x)+f(y)\) and \(f(rx)=rf(x)\), for every \(x,y\in M\) and \(r\in R\).
+These are the two fields of Mathlib's `IsLinearMap R f`; `IsLinearMap.mk' f h`
+bundles the same function, and `ModuleCat.ofHom` makes it a morphism with the
+original module endpoints. The actual hom set embeds injectively in the set of
+all functions by forgetting the laws. This is formation from checked laws, not
+an identification of categories or a retagging of an arbitrary set map.
+
+The defining authorities are `IsLinearMap`, `IsLinearMap.mk'`, and
+`IsLinearMap.mk'_apply` in
+[`Algebra/Module/LinearMap/Defs.lean`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Module/LinearMap/Defs.lean),
+and `ModuleCat.Hom`, `ModuleCat.ofHom`, and `ModuleCat.hom_injective` in the
+above `ModuleCat/Basic.lean`, inspected before adding the catalogue interface.
+Formalization Corpus searches on 2026-10-24 used `IsLinearMap` and
+`IsLinearMap.mk'`, followed by direct inspection of those Mathlib definitions.
+The catalogue's `Modules.LinearMaps` interface publishes the actual hom set,
+its evaluation and injective underlying-function map, and admission by the
+exact `IsLinearMap` proposition. It retains independent ring and module
+universes and requires no commutativity, freeness, or finiteness. Its evidence
+procedure proves the defining laws with ordinary module identities; failure
+to establish them does not supply a module morphism. In particular, scalar
+multiplication by an arbitrary element of a noncommutative ring is not assumed
+to be linear. Translation by one on the regular integer module is excluded
+because it does not preserve zero.
+
+**Ordered Cartesian products in a selected module fibre.** For a selected ring
+\(R\) and complete objects \(M,N\in R\text{-}\mathbf{Mod}\), their ordered
+Cartesian product has carrier \(U(M)\times U(N)\), with
+\[
+(m,n)+(m',n')=(m+m',n+n'),\qquad
+r\cdot(m,n)=(r\cdot m,r\cdot n).
+\]
+Zero and additive inverse are componentwise as well. Each operation uses the
+actual selected component structures. The projections
+\(\pi_M:M\times N\to M\) and \(\pi_N:M\times N\to N\) are linear. For
+every complete \(R\)-module \(P\) and linear maps \(f:P\to M\), \(g:P\to N\),
+the unique linear map with these two projections is
+\(\langle f,g\rangle(p)=(f(p),g(p))\). This is the binary product in the fixed
+fibre \(R\text{-}\mathbf{Mod}\), without a basis, finiteness, freeness or
+commutativity hypothesis. Its chosen Cartesian carrier is not a finite-function
+or vector carrier; any other presentation requires an explicit comparison.
+
+The exact existing formalization is Mathlib's
+`ModuleCat.binaryProductLimitCone` in
+[`Algebra/Category/ModuleCat/Biproducts.lean`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Category/ModuleCat/Biproducts.lean)
+(revision `db584cd6d46c92f209a44c0f1c829460d327499d`, Apache-2.0). Its apex is
+`ModuleCat.of R (M × N)`, its legs are `LinearMap.fst` and `LinearMap.snd`, and
+its `IsLimit` contains `LinearMap.prod` together with both factorization equations
+and uniqueness. The underlying linear maps and their product identities are in
+`Mathlib/LinearAlgebra/Prod.lean`; no new algebra or universal-property proof is
+needed. The catalogue exposes this complete family as
+`Limits.Registration.modulesProduct`, registered by `lim.modules.product` in
+`cat.modules_r`. The existing `LimitEntry` publishes its apex, legs and universal
+mediator together. `diagramIsoPair` and `BinaryFan.mk` supply the existing generic
+diagram comparison and cone-data constructor. Ring universe `u` and module
+universe `v` remain independent, with the full telescope
+`(R : RingCat.{u}) (M N : ModuleCat.{v} R)`.
+
+Formalization Corpus searches on 2026-10-26 first used `"ModuleCat"
+"binaryBicone"`, `"module" "cartesian product"`, `"binaryProductLimitCone"
+"ModuleCat"`, and `"fst_prod" "snd_prod"` across the corpus, then the generic
+`"BinaryFan.IsLimit" "lift_fst"` formulation and focused Mathlib owners. The
+exact product-limit hit was inspected at the pinned revision above, including
+its complete selected ring/module parameters, ordered carrier, projection
+definitions and universal proof. The catalogue equations expose that existing
+construction's chosen object, componentwise operations, projections and pairing;
+they do not substitute a different product presentation.
+
 ### Definition 13.2 (The total family of modules) {#def-total-module-family}
 
 Let \(\mathbf{Ring}^{\simeq}\) be the core of the category of rings. Extension of scalars along ring isomorphisms gives a functor
@@ -893,8 +1041,9 @@ free modules and their equivalence with finite projectivity are [@The25, tags 00
 ### Definition 13.5 (Framed generators and framed bases) {#def-module-generators-bases}
 
 > **Superseded (2026-09-28)** by Definition 13.10 (resolutions). "Frame" conflicts with its
-> standard meaning (a framing of a bundle, Remark 13.12); a chosen surjection \(R^n\to M\) is the
-> augmentation of a free resolution, and a chosen basis is a free resolution of length zero.
+> categorical meaning (Remark 13.12); a chosen surjection \(R^n\twoheadrightarrow M\)
+> is a free cover, while a chosen isomorphism \(R^n\xrightarrow{\sim}M\) is a
+> categorical framing relative to the free-module adjunction.
 > The code realizing them was renamed accordingly (2026-09-28): `LeanCategories.Modules.TruncatedResolutions`
 > defines `FreeCover R I` (1-truncated free resolutions \(R^{(I)}\twoheadrightarrow M\)) and
 > `BasedModule R I` (free resolutions of length zero \(R^{(I)}\cong M\)), registered as
@@ -989,9 +1138,62 @@ Sections 73--77 develop this uniform theory and the accompanying descent of matr
 The conversations used “based,” “with generators,” and “with basis” in several provisional
 senses. This report therefore names the morphism convention whenever it matters.
 
+### Governing construction: augmentations, cofibers, and categorical framings (2026-10-13)
+
+**A selected augmentation is not automatically a resolution.** For an arbitrary
+infinity-category C and object X, begin with the category of augmented
+simplicial objects over X. No epimorphism or equivalence is demanded by
+the existence of the augmentation. When an appropriate stable enhancement
+E and comparison j:C -> E are specified, the realized augmentation is an
+arrow ε:R^bullet -> j(X) in the slice E_{/j(X)}. Every such arrow determines
+a canonical cofiber sequence
+
+\[
+R^\bullet\xrightarrow{\varepsilon}j(X)\longrightarrow
+Q_\varepsilon\longrightarrow\Sigma R^\bullet,\qquad
+Q_\varepsilon=\operatorname{cofib}(\varepsilon).
+\]
+
+**Q_eps = 0 is an additional condition**, equivalent to ε being an
+equivalence in E; it is not part of the definition of the augmented object.
+Epimorphy in C does not imply it. For example, the epimorphism
+\(\mathbb Z\twoheadrightarrow\mathbb Z/2\) has a nonzero cofiber
+in \(D(\mathbb Z)\) (kernel class \(H^{-1}\cong 2\mathbb Z\)); it
+exhibits a free cover, not a full resolution or a framing.
+In general Sp(C) and D(C) are not interchangeable, nor does an
+arbitrary C have a chain-complex category or derived enhancement.
+Epimorphy is interpreted in C or via an explicitly justified comparison.
+
+The **truncation level**, **amplitude/length**, **termwise conditions**
+(free relative to a chosen adjunction, projective, flat, flasque,
+F-acyclic), **arrow conditions** (epi, isomorphism, etc.) and
+**conditions on the cofiber** (connectivity, vanishing) are independent
+classifiers of an augmented object. A truncation imposes no automatic
+exactness on its last retained term. The selected graded/filtered/chain/
+simplicial presentation and its maps must be retained if predicates refer
+to individual degrees: the derived equivalence class alone does not
+remember selected terms. Right/coaugmented resolutions use the dual
+orientation.
+
+Given a specified free--forgetful adjunction F:D <-> C:U, a
+**categorical framing** of X is precisely a chosen pair (S,φ)
+with S in D and an isomorphism \(\phi:F(S)\xrightarrow{\sim}X\).
+It is the **length-zero free-resolution** case. Replacing the
+isomorphism by an epimorphism produces a **free cover** instead.
+Such choices are structures, whereas existence of a cover or framing
+is a separate property.
+
+The presently implemented FreeCover, BasedModule and Coord in
+LeanCategories/Modules/TruncatedResolutions.lean use separate structured
+arrow categories; the index I in those definitions indexes generators,
+**not** a truncation degree. Their registration does not supply the
+general n-truncated augmented-object/cofiber classifier or the
+specialization/forgetful functors from it. This remains the formalization
+obligation of GitHub issue dzackgarza/lean-categories#62.
+
 ### Definition 13.10 (Resolutions) {#def-resolution}
 
-Let \(\mathcal A\) be an abelian category and \(M\in\mathcal A\). A **(left) resolution** of \(M\) is a
+The general augmented-object construction above needs no exactness. For an abelian category \(\mathcal A\) and \(M\in\mathcal A\), a **full (left) resolution** of \(M\) is an augmented
 chain complex \(P_\bullet=(\cdots\to P_2\to P_1\to P_0)\) with \(P_i=0\) for \(i<0\), together with an
 augmentation \(\varepsilon:P_0\to M\), such that the augmented complex
 \[
@@ -1003,8 +1205,11 @@ Introduction to Homological Algebra* (1994), §2.2]. Morphisms of resolutions ov
 \(M\to N\) are chain maps compatible with the augmentations; by the comparison theorem any two
 projective resolutions of \(M\) are chain homotopy equivalent over \(\mathrm{id}_M\) [Weibel 1994, §2.2].
 
-The \(k\)-**truncation** of a resolution keeps \(P_{k-1}\to\cdots\to P_0\to M\to0\), exact at every
-displayed spot except the leftmost term; a resolution is the limit of its truncations.
+The \(k\)-**truncation** of a chosen augmented complex retains the \(k\) indicated terms
+\(P_{k-1}\to\cdots\to P_0\to M\to0\) and their maps; it does not by itself
+require exactness at any degree. The truncation of a *full resolution* inherits
+exactness at the displayed interior terms but not necessarily the last one.
+Truncation degree and resolution length/amplitude are different invariants.
 
 ### Definition 13.11 (Presentations and bases as truncated resolutions) {#def-presentation}
 
@@ -1026,17 +1231,28 @@ and comonadic (bar / cotriple) resolutions from an adjunction [Weibel 1994, Ch. 
 presentation of an algebraic object other than a module (a group, a ring, an operad algebra)
 is a truncation of such a simplicial or comonadic resolution.
 
-### Remark 13.12 (Framings of bundles) {#rem-framing}
+### Remark 13.12 (Categorical framings of bundles and sheaves) {#rem-framing}
 
-A **framing** of a rank-\(n\) vector bundle \(E\to X\) is a trivialization \(X\times\mathbb R^n\cong E\),
-equivalently a global frame of sections; a **stable framing** is a trivialization of
-\(E\oplus\underline{\mathbb R}^k\) for some \(k\), and a framed manifold is a manifold with a (stable)
-framing of its tangent bundle. In the language of Definition 13.10, a framing is a free
-resolution of length zero of the module of sections, \(\mathcal O_X^n\xrightarrow{\sim}\Gamma(E)\);
-a framed bundle is a bundle with such a resolution. The further conditions the owner ruling
-refers to ("a bundle with a resolution satisfying other properties as well as the
-trivialization condition") are **not yet stated**: their exact list and sources remain open
-work of `cc-resolutions`, and no definition here fixes them.
+For a smooth n-manifold X, with structure sheaf
+\(\mathcal O_X(U)=C^\infty(U,\mathbb R)\) and tangent sheaf
+\(\mathcal T_X=\operatorname{Der}_{\mathbb R}(\mathcal O_X,\mathcal O_X)\),
+a **framing** is a chosen isomorphism of sheaves of O_X-modules
+
+\[
+\mathcal O_X^{\oplus n}\xrightarrow{\sim}\mathcal T_X.
+\]
+
+Under the equivalence of vector bundles and locally free sheaves this
+corresponds to a bundle isomorphism
+\(X\times\mathbb R^n\xrightarrow{\sim}TX\). It is the
+categorical framing relative to the appropriate free O_X-module
+adjunction, not a separately named kind of resolution. A
+**stable framing** is a selected isomorphism after adjoining a
+trivial summand. Applying global sections afterward produces a
+\(C^\infty(X,\mathbb R)\)-module map, but the resulting module
+isomorphism is **not** the definition or a replacement of the
+sheaf/bundle datum. An epimorphic free cover of the tangent sheaf
+would not be a framing.
 
 ### Definition 13.8 (Bimodules) {#def-bimodule-category}
 
@@ -3552,6 +3768,51 @@ More generally, a categorified invariant may take values in any specified target
 but then it is not determined by \(\pi_0\). Cardinality, rank, determinant, signature, and
 isometry-class invariants are set-valued invariants on their natural domains.
 
+### Remark 46.2a (Rank and finite cardinal comparison)
+
+The rank functor Core(Mod_R)→Disc(Cardinal) is the actual
+Module.rank invariant, as in Modules/RankFunctor.lean.
+For a free module with an admitted basis the rank is the
+cardinality of its basis index set, independently of the
+chosen basis under the corresponding rank theorem.
+The general module definition does not presume a basis.
+
+The rank of an arrow f:M→N is the rank of the domain
+of its image mono, a composite of the core of the arrow
+category through the image functor and subobject-domain
+functor to Core(Mod_R). For a matrix presentation, apply
+this invariant to the actual linear map represented by
+the matrix. Basis changes use the induced actual square
+of isomorphisms. Span dimension is the rank of the
+generated submodule. These are cardinal-valued invariants,
+not two unrelated natural-number and cardinal operations.
+Local rank of a finite locally free module at primes,
+and derived virtual rank, are distinct declared invariants.
+
+The finite-cardinal comparison is the functor
+Disc(ℕ)→Disc(Cardinal), n↦⟨Cardinal.mk(Fin n)⟩.
+It is an equivalence onto the full subcategory on finite
+cardinals: it is injective by Nat.cast_injective (using the CharZero instance for Cardinal),
+and every finite cardinal has that form by definition.
+Its inverse on that subcategory gives the finite natural
+observation. The inverse is not defined on arbitrary
+infinite cardinals. The corresponding ordered comparison
+uses the natural and cardinal preorder categories.
+
+For the existing selected square-matrix domain over a
+nontrivial commutative ring, Algebra/LinearAlgebra proves
+rank_matrixLinearMap, rank_le_size and rank_cardinal_image:
+the natural Matrix.rank of the matrix, mapped to Cardinal,
+equals Module.rank of the image of the actual matrix
+linear map, and the natural rank is bounded by the size.
+Over fields the same interpretation follows from the
+basis theorem for the finite-dimensional image. Use
+the exact admitted hypotheses of these comparisons;
+do not assume every module or ring satisfies the same
+finite-rank theorem. The natural-valued matrix/span
+observations are the finite comparison of the intrinsic
+rank, not its mathematical codomain.
+
 ### Definition 46.3 (Operation with noncanonical output) {#def-noncanonical-output}
 
 Suppose \(p:\mathcal E\to\mathcal C\) is a structure classifier.  An operation that chooses
@@ -3658,6 +3919,123 @@ modules over finite rings, and finite based bilinear spaces.
 
 For a commutative ring \(R\), let \(\operatorname{Ideal}(R)\) denote the poset category of
 ideals ordered by inclusion.  A selected ideal is a point \(I\in\operatorname{Ideal}(R)\).
+
+### Definition 49.1a (Generated ideals and selected free covers)
+
+For a commutative ring R and index set S, the free-module
+adjunction gives
+
+    Hom_R(R^(S), R) ≅ Map_Set(S, U(R)).
+
+For a family a:S→U(R), let ã:R^(S)→R be the linear
+extension, e_s↦a(s). The generated ideal is I=im(ã)
+=Ideal.span(range a) as an ideal of R. Retain the actual
+factorization ã=i∘q with q:R^(S)↠I and i:I↪R. This is
+the ordinary image factorization in Mod_R, not a derived
+equivalence of the free cover with I. Its equality with
+the ideal span follows directly: the image consists of
+the finite linear combinations of the elements a(s).
+Mathlib formalizes this as Finsupp.range_linearCombination.
+For finite S, the finite-support free module R^(S) is
+canonically equivalent to R^S; for general S use the
+free module, not the product.
+
+For fixed S, the category of ideal generating presentations
+is the pullback of FreeCover(R,S)→Mod_R along the functor
+I↦the module of the actual ideal inclusion into R.
+FreeCover(R,S) is Definition 13.11 and the actual
+Modules/TruncatedResolutions.FreeCover. Its objects are
+epimorphic augmentations with fixed free source; its maps
+preserve that augmentation. An object of the pullback is
+an ideal I with a selected cover q and the identification
+of its target with I. Recover the family a by evaluating
+i∘q on the canonical free generators. Conversely a
+recovers the image and cover, up to the unique comparison
+of the image factorizations preserving the actual maps.
+These constructions are inverse on the corresponding
+presentations up to that comparison. Forgetting the
+presentation to the ideal is not an equivalence: a
+chosen generator family is structure, and finite generation
+is the existence of some finite free cover.
+
+To vary S, use the actual family of free covers at selected
+index objects, with reindexing comparisons induced by
+bijections. The finite-index locus is the finitely generated
+ideal refinement. The underlying full ideal inclusion
+category already exists in Algebra/Ideals.lean, together
+with PrincipalIdealCat, FinitelyGeneratedIdealCat and
+their inclusions. A selected R is a point of the ring
+category, and the fixed-ring ideal category is its fibre.
+The full one-object subcategory on R retains its ring
+endomorphisms and is not the same point/fibre construction.
+
+### Definition 49.1b (Principal generators and gcd)
+
+For the principal-ideal locus, the singleton-index generating
+presentation has fibre
+
+    Gen_R(I) = {d ∈ U(R) : Ideal.span {d} = I}.
+
+Its projection to Core(Ideal(R)) is the family of generator
+choices, and its evaluation projection returns the selected
+point of U(R). For a principal ideal, the fibre is nonempty
+by definition. The generator choice of Mathlib
+Submodule.IsPrincipal.generator satisfies
+Ideal.span_singleton_generator. A normalized generator is
+a selected section on an admitted domain (e.g. the
+nonnegative generator in Z, monic generator in K[x]
+for a field K, with zero for the zero ideal).
+
+If R is a domain and (a)=(b) is nonzero, write a=rb and
+b=sa. Then (1−rs)a=0, hence rs=1, so a and b differ by
+a unit. Conversely a unit multiple generates the same
+ideal. Thus the principal ideal poset is the poset of
+associate classes with reverse divisibility order; the
+zero ideal has generator zero. A selection of generators
+need not be natural in R: the automorphism x↦−x of the
+PID Q[x] fixes (x) but sends each generator cx, c≠0, to
+−cx. No section selecting a generator can be natural under
+all PID isomorphisms. Such a section is not a nonconstant
+functor from the full inclusion poset to the discrete
+underlying set either: the arrow 0→I for every ideal
+would force its value to be constant.
+
+For a finite family a:S→U(R), its generated ideal is
+the finite join of the principal ideals (a(s)) in Ideal(R).
+Indeed, J contains the generated ideal iff J contains
+each a(s). Consequently ideal sum, this join operation,
+is associative, commutative and idempotent; the zero
+ideal is its unit. In a PID (or for the admitted finitely
+generated principal ideals of a Bézout domain), gcd is
+the normalized generator choice, when that convention
+is supplied, after this canonical ideal generation.
+The binary integer gcd is its two-element specialization.
+Mathlib RingTheory/PrincipalIdealDomain proves span_gcd:
+the principal ideal generated by gcd(a,b) is span{a,b}
+on the admitted Bézout/GCD-monoid domain. The normalized
+n-ary integer operation therefore agrees with every
+binary bracketing, by the join law and uniqueness of the
+nonnegative generator. An empty family gives the zero
+ideal, hence zero under the integer normalization.
+
+In a general GCD domain the divisibility gcd instead
+belongs to the divisibility poset of associate classes.
+These notions need not agree: Q[x,y] is a UFD and gcd(x,y)=1,
+but (x,y) is a proper ideal since evaluation at the origin
+sends x and y to zero and 1 to 1. Do not identify the
+divisibility gcd with a principal generator of (x,y).
+
+For varying rings the existing ideal extension and
+contraction functors in Algebra/Ideals.lean use Ideal.map
+and Ideal.comap; their adjunction is Ideal.map_le_iff_le_comap.
+The chosen generator or cover data are transported only
+with their actual comparisons; a normalization over one
+ring is not automatically preserved by every ring map.
+The fixed-ring constructions above are their classical
+truncated realizations. In the stable/derived setting
+retain the actual homotopy-coherent augmentations,
+fibres/cofibres and comparison to any classical image
+or quotient being computed.
 
 ### Definition 49.2 (Quotient ring) {#def-quotient-ring}
 
@@ -3921,6 +4299,57 @@ X\twoheadrightarrow\operatorname{coim}(f)
 \overset{\sim}{\longrightarrow}
 \operatorname{im}(f)\hookrightarrow Y.
 \]
+
+For a morphism \(f:M\to N\) of left modules over an arbitrary ring \(R\), let
+\(K_f\xrightarrow{\iota_f}M\) be the chosen categorical kernel, and let
+\(L_f=\{m\in M:f(m)=0\}\) carry its induced module structure and subtype
+inclusion \(j_f:L_f\hookrightarrow M\). The universal property gives the
+canonical isomorphism
+\[
+e_f:K_f\overset{\sim}{\longrightarrow}L_f,
+\qquad e_f\,;j_f=\iota_f,
+\qquad e_f^{-1}\,;\iota_f=j_f.
+\]
+The two directions are inverse with these actual endpoints. This compares the
+chosen kernel and its concrete presentation; it does not replace the chosen
+kernel or its inclusion. A commutative square \((a,b):f\to g\) induces the
+kernel map on \(K_f\), and the restriction \(a|_{L_f}:L_f\to L_g\) on the
+concrete kernels. Both inclusions commute with these maps, and the comparison
+and its inverse are natural with respect to the square.
+
+**Lean realization and sources.** Mathlib's `ModuleCat.kernelCone` and
+`ModuleCat.kernelIsLimit` construct the concrete kernel and its universal
+property. `ModuleCat.kernelIsoKer` compares it with the chosen categorical
+kernel; `kernelIsoKer_hom_ker_subtype` and `kernelIsoKer_inv_kernel_ι` are the
+two displayed inclusion equations. The induced concrete map is
+`KernelFork.mapOfIsLimit` applied to those concrete kernel forks, with
+`KernelFork.mapOfIsLimit_ι` its inclusion equation. The chosen kernel's
+equation is `kernel.lift_ι` applied to `kernel.map`. Naturality of the inverse
+follows from forward naturality by `Iso.eq_inv_comp` and `Iso.eq_comp_inv` in
+`Mathlib/CategoryTheory/Iso.lean`. These declarations were
+read in Mathlib revision `db584cd6d46c92f209a44c0f1c829460d327499d`
+(Apache-2.0), in
+[`Algebra/Category/ModuleCat/Kernels.lean`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Category/ModuleCat/Kernels.lean)
+and
+[`CategoryTheory/Limits/Shapes/Kernels.lean`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/CategoryTheory/Limits/Shapes/Kernels.lean).
+Formalization Corpus searches on 2026-10-24 included `kernelIsoKer`,
+`kernelIsLimit`, `mapOfIsLimit`, `kernel.lift_ι`, and `eq_comp_inv`, excluding downstream
+`lean-cas-dsl*` repositories; a refined `kernelIsoKer repo:mathlib4
+file:ModuleCat/Kernels` search returned the canonical comparison and both
+inclusion equations. The actual pinned source, rather than the index's newer
+notation, supplies the declarations used here.
+
+`Modules/Operations.lean` exposes the concrete module as `linearKernel(R,f)`
+and records its `ObjectFunctorPresentation` by the existing domain functor
+applied to the already chosen kernel subobject. Its identification is exactly
+`ModuleCat.kernelIsoKer f.hom`. The morphism rows `kernelInclusion`,
+`linearKernelInclusion`, `kernelToLinearKernel` and `linearKernelToKernel`
+retain both defining inclusions and both comparison directions. Their formal
+inclusion, inverse and naturality laws reuse the preceding Mathlib declarations.
+This catalogue interface has parameters `R : RingCat.{u}` and
+`f : Arrow (ModuleCat.{u} R)`, as does its existing chosen-kernel functor.
+The underlying Mathlib comparison allows independent ring and module universes;
+neither statement assumes commutativity, coordinates, a basis or a dimension.
 
 ### Definition 54.2 (Defect package of a morphism) {#def-defect-package}
 
@@ -5539,7 +5968,7 @@ A resolution is:
 - **finite in degree \(i\)** if \(P_i\) is finitely generated;
 - **finite free in degree \(i\)** if \(P_i\) is finite-rank free.
 
-A chosen resolution is a point of a category of exact augmented complexes. It is additional data, not an intrinsic replacement for \(M\). Projective resolutions are treated in [@Wei94, §2.2].
+A chosen **full** resolution is an augmented object satisfying an additional exactness condition. The ambient augmented-object category has no automatic exactness requirement; the selected terms and maps are data, not an intrinsic replacement for \(M\). Projective resolutions are treated in [@Wei94, §2.2].
 
 ### Definition 76.3 (Modules of type \(FP_n\)) {#def-fp-n}
 
@@ -5569,7 +5998,7 @@ P_1\twoheadrightarrow K_1,
 \]
 then repeats with its kernel.
 
-Thus a generating frame can be extended to a free resolution when enough free objects and the required choices are available, but the extension is not implicit or canonical. The iterated syzygies and the choices of their generators are part of the resolution datum.
+Thus a selected free cover can be extended to a free resolution when enough free objects and the required choices are available, but the extension is not implicit or canonical. The iterated syzygies and the choices of their generators are part of the resolution datum.
 
 ### Remark 76.5 (A chain complex is not a DGA)
 
