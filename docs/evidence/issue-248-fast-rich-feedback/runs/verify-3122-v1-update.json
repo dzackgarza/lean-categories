@@ -1,0 +1,18 @@
+{
+  "classification": "operation_result",
+  "command": "scripts/beam-loop.sh update LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean",
+  "diagnostics": null,
+  "document_progress": null,
+  "error": null,
+  "exit_status": 0,
+  "host": "runnervm5g69j",
+  "operation": "update",
+  "readiness": null,
+  "revision": "3122a91d12093bed114faafe4be43811ac604118",
+  "run": "20261204T223243.519578Z",
+  "stderr": [],
+  "success": null,
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "version": 1,
+  "wall_ms": 108.258
+}
