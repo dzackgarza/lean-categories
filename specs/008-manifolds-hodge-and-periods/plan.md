@@ -39,7 +39,7 @@ the milestone.
 | M8 | Search before authoring | Contract O |
 | M9 | Consumer intake, at once | D1 |
 | M10–M13 | Independent review; records under LC-05, LC-11, LC-12 | Contract O |
-| E1–E10 | Tier 1 per change; logs of feature 001 T001, T002 | Checks |
+| E1–E10 | Tier 1 per change; logs and timing of feature 001 T001–T003 | Checks |
 
 Gate result: pass.
 

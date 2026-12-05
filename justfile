@@ -15,7 +15,7 @@ update:
 [private]
 build:
     @scripts/cache-get.sh
-    @scripts/build-log.sh
+    @scripts/build-timing.sh
 
 [private]
 cache:
@@ -30,8 +30,9 @@ loop +MODULES:
     export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
+    export BUILD_TIMING_INPUT="{{MODULES}}"
     export LEAN_ADMISSION_BUDGET="${LEAN_LOOP_BUDGET:-300s}"
-    scripts/lean-admission.sh scripts/build-log.sh --log bash -c '
+    scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         for source_path in "$@"; do
             case "$source_path" in
@@ -72,7 +73,7 @@ test-file FILE:
     mkdir -p .tmp "$TMPDIR"
     echo "test-file: $module (LEAN_TEST_TIMEOUT=${LEAN_TEST_TIMEOUT:-60s})"
     export LEAN_ADMISSION_BUDGET="${LEAN_TEST_TIMEOUT:-60s}"
-    scripts/lean-admission.sh scripts/build-log.sh "+$module"
+    scripts/lean-admission.sh scripts/build-timing.sh "+$module"
 
 [doc("Run the complete repository quality gate")]
 [private]
@@ -85,10 +86,10 @@ test:
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
     export LEAN_ADMISSION_BUDGET="${LEAN_GATE_BUDGET:-1h}"
-    scripts/lean-admission.sh scripts/build-log.sh --log bash -c '
+    scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         scripts/cache-get.sh
-        scripts/build-log.sh
+        scripts/build-timing.sh
         just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry
         just _lean-vacuity-audit
         just _lean-mathlib-lint-audit
@@ -124,7 +125,7 @@ test-prepare TARGET:
         status=$?
         set -e
         if [ "$status" -ne 0 ] && [ "$status" -ne 3 ]; then exit "$status"; fi
-        scripts/cache-get.sh && scripts/build-log.sh "+$module:deps"
+        scripts/cache-get.sh && scripts/build-timing.sh "+$module:deps"
     '
 
 [private]
@@ -144,21 +145,21 @@ foundational-frontier:
 
 [private]
 _lean-axiom-audit:
-    @scripts/build-log.sh --log lake exe lean-categories-axiom-audit
+    @scripts/build-timing.sh --log lake exe lean-categories-axiom-audit
 
 [private]
 _lean-vacuity-audit:
-    @scripts/build-log.sh LeanCategories.Tools.VacuityAudit
+    @scripts/build-timing.sh LeanCategories.Tools.VacuityAudit
 
 [private]
 _lean-mathlib-lint-audit:
-    @scripts/build-log.sh LeanCategories.Tools.MathlibLintAudit
+    @scripts/build-timing.sh LeanCategories.Tools.MathlibLintAudit
 
 [private]
 _lean-unused-variables:
     #!/usr/bin/env bash
     set -euo pipefail
-    matches="$(scripts/build-log.sh 2>&1 | grep -B2 'linter.unusedVariables' || true)"
+    matches="$(scripts/build-timing.sh 2>&1 | grep -B2 'linter.unusedVariables' || true)"
     if [ -n "$matches" ]; then
         echo "$matches"
         echo 'ERROR: unused-variable/parameter warnings present (Lean core linter.unusedVariables).' >&2

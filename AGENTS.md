@@ -278,7 +278,7 @@ Before you select, map, or accept a corpus unit, read the reasoning traps in [co
 machine-wide QC slot across interactive, focused, batch, gate and cache producers, includes lock
 wait in the total budget, and classifies tool/setup failures separately from proof failures. Nested
 producer steps reuse the same bounded logical group. Full entry/acquisition/completion metadata is
-in `build-logs/*.admission.log`. The focused default is 60 seconds; T001's complete dependent
+in `build-timings/*.admission.log`. The focused default is 60 seconds; T001's complete dependent
 check has a separate 300-second budget. Never kill an active producer to obtain a green run.
 
 A single `lean` elaborating a non-trivial file holds one to two gigabytes here, and this

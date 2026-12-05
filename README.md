@@ -134,9 +134,12 @@ just cache
 just build
 ```
 
-The `just build`, `just loop`, `just test` and `just test-file` recipes write a durable log of
-each run to `build-logs/<commit>-<UTC start time>.log`, inside the repository and outside the
-build tree (constitution E6). `scripts/build-log.sh` writes it.
+The `just build`, `just loop`, `just test` and `just test-file` recipes keep each run's
+revision, environment, input and Lake per-module elaboration times in tracked `build-timings/`
+records (a `.log` and a `.tsv` per run, named by commit and start time, outside the build tree;
+the `just test` step that builds `LeanCategories.All` records the whole library) -- see
+[`docs/build-timings.md`](docs/build-timings.md), which also carries the CI artifact step
+(retention 90 days) that still has to be added to `.github/workflows/ci.yml`.
 
 ## The foundational corpus
 
@@ -209,7 +212,7 @@ supported dependency build. Its complete dependent check is separately bounded a
 `AGENTS.md` documents `scripts/lean-admission.sh`, the common admission owner for interactive,
 focused, batch, gate and cache producers. It acquires one shared heavy-QC slot across worktrees,
 includes admission wait in the total budget, and records command, entry, wait, completion and
-status in `build-logs/*.admission.log`. Nested producer steps inherit the outer group's lock
+status in `build-timings/*.admission.log`. Nested producer steps inherit the outer group's lock
 and deadline. A stuck producer or dead worker is a tooling problem, never evidence of a proof
 failure; shutdown and independent Lake batch verification remain distinct concerns.
 

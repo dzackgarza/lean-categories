@@ -44,7 +44,7 @@ a projective variety.
 | E1, E2, E4, E10 | Tier 1 per change; positive and separating examples; one Lean process | Contract O |
 | E3 | No contribution policy changes in this feature | none |
 | E5 | One platform: Linux and the research image | Technical Context |
-| E6 | Durable logs | feature 001 T002 |
+| E6, E7 | Durable logs and timing records | feature 001 T002, T003 |
 | E8 | No optimization without a triage table | none |
 
 Gate result: pass.

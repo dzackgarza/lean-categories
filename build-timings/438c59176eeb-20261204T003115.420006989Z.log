@@ -1,0 +1,8 @@
+run: 438c59176eeb-20261204T003115.420006989Z
+revision: 438c59176eebd8d02824070c5c77edeb2ceee1f5
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.OperationClassifier
+Build completed successfully (1712 jobs).
+build-timing: exit status 0

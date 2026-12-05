@@ -57,7 +57,7 @@ owner; `just test` at the end of each phase; CI `just test-ci`
 | E2 | Mathematical assertions at the owners: positive and separating examples | Contract O |
 | E5 | One platform: Linux and the research image | Technical Context |
 | E3 | No policy change in this feature | none |
-| E6 | Durable logs | feature 001 T002 |
+| E6, E7 | Durable logs and timing records | feature 001 T002, T003 |
 | E8 | No optimization in this feature without a triage table | none |
 | E10 | One Lean process; forward history | Checks |
 

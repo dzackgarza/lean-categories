@@ -67,7 +67,7 @@ not introduce new meanings of the formal declarations.
 | M9 | Consumer workstream works here from the issue and sources | tasks name no kernel file as an input |
 | M10 | Independent review of each change | task acceptance includes review by an author who did not write the change |
 | M11 | Repository-wide definition-first Spec Kit order (002 tasks.md); actual prerequisites first | pass |
-| E1-E8 | Tier-1 loop, durable logs | Phase 1 tasks T001, T002 |
+| E1-E8 | Tier-1 loop, durable logs, timing records | Phase 1 tasks T001-T003 |
 
 Gate result: pass. No violation is justified in Complexity Tracking.
 

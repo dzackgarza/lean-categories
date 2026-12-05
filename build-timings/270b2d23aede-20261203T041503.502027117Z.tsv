@@ -1,0 +1,11 @@
+verb	caption	seconds
+Built	LeanCategories.Catalogue.Registry.Semantic	4.000
+Built	LeanCategories.Catalogue.Semantics.Foundation.CatalogueRegistration	0.607
+Built	LeanCategories.Catalogue.Semantics.Foundation.Objects	0.610
+Built	LeanCategories.Catalogue.Semantics.Algebra.CatalogueRegistration	0.797
+Built	LeanCategories.Catalogue.Semantics.Foundation.Terminals	0.580
+Built	LeanCategories.Catalogue.Semantics.Exceptional.CatalogueRegistration	0.651
+Built	LeanCategories.Catalogue.Semantics.Algebra.Ports	0.697
+Built	LeanCategories.Catalogue.Semantics.Modules.CatalogueRegistration	1.000
+Built	LeanCategories.Catalogue.Semantics.Modules.Bilinear.Valued.CatalogueRegistration	0.791
+Built	LeanCategories.Catalogue.Semantics.Limits.Registration	1.200
