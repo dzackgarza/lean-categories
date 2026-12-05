@@ -129,14 +129,16 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   supported CLI as the single development default with real versioned diagnostics and checkpoints;
   combine compatible Lake artifacts without duplicate trees; give all interactive, focused and
   ordinary batch producers one shared admission point whose full entry-to-completion budget and
-  diagnostics include lock waits; expose one-file/one-case focused checks with a 60-second default
+  diagnostics include lock waits; expose the one-file focused check (native elaboration assertions within that file) with a 60-second default
   and real staged-index/outgoing-ref verification; preserve T001's separate 300-second complete
   dependency check, CI quality gates, shared cache/store lifetimes and agent privacy.
   Reproduce D01/E02 before correction and preserve named declarations for source/reuse checks.
   Acceptance: all #248 acceptance bullets hold on real shared-worktree producers, including
   actual positive/separating controls, dependent-interface refresh, native profile/check/lint checks,
   one substantive source-derived definition/interface change and proof repair, ordinary batch
-  verification and paired end-to-end latency/RSS/cache measurements. Keep feature 002 T128–T131
+  verification and actual fresh dependent results without unnecessary setup or rebuilding.
+  Diagnose concrete bottlenecks when they obstruct the workflow; do not add a benchmarking gate.
+  Keep feature 002 T128–T131
   obligations and #118/#144/#150/#148/#149/#160/#245 intact. Update this task list, plan,
   quickstart, existing README and agent guidance in place. Complete through native owner-sdd with
   independent non-author M10 review, not from setup, transport success, no-edit timing or
@@ -544,7 +546,7 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 
 - [ ] T047 [US7] #203: run and record in the issue the search of plan.md "Search before
   authoring" (row #203). Acceptance: the record names each query, each surface and each hit.
-- [ ] T048 [US7] #203 (FR-024): add the structural functor from `cat.ideals_r` to `cat.subobjects_modules_r`, $I \mapsto (I \hookrightarrow R)$, from `Ideal R = Submodule R R`. Files: `Sem/Modules/Operations.lean`. Acceptance in a new `Reg/ScaffoldingReachTests.lean`: `cat.ideals_r` reaches `cat.sets`; the actual ideal inclusion poset and core/discrete comparison are present; the functor sends each ideal and inclusion to the actual regular-module mono and square. Consumer: cas-dsl Ideals@0.
+- [ ] T048 [US7] #203 (FR-024): add the structural functor from `cat.ideal_inclusions_r` to `cat.subobjects_modules_r`, $I \mapsto (I \hookrightarrow R)$, from `Ideal R = Submodule R R`. Files: `Sem/Modules/Operations.lean`. Acceptance in a new `Reg/ScaffoldingReachTests.lean`: `cat.ideal_inclusions_r` reaches `cat.sets` through the actual regular-module subobject functor; the core of that preorder compares with `cat.ideals_r`; the functor sends each ideal and inclusion to the actual regular-module mono and square. Consumer: cas-dsl Ideals@0.
 
 ## Phase 36: #211, ring operations and the scalar action at every universe (US1, for kernel T146 and T143)
 

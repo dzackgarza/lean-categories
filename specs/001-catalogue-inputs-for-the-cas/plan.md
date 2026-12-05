@@ -76,7 +76,7 @@ not introduce new meanings of the formal declarations.
 | E5 | Use the shared research image and its pinned dependencies | Feature 002 T131 |
 | E6 | Durable logs identify the tested revision and outcome | T002 |
 | E7 | Timing records retain run, revision, environment and input | T003; `scripts/build-timing.sh` |
-| E8 | Optimize observed bottlenecks, not guessed performance | T088 paired measurements |
+| E8 | Optimize observed bottlenecks, not guessed performance | T088: repair concrete obstructions to the real edit loop |
 | E10 | One admitted Lean producer; forward Git history; repository-local state | T001, T088, feature 002 T131; explicit pathspec commits |
 
 These checks are requirements for execution, not evidence that unfinished tasks have passed.
@@ -429,7 +429,7 @@ Each requirement adds a structural edge that the [computational milestones](http
 | --- | --- | --- | --- |
 | FR-022 | #201 | `Sem/Exceptional/CatalogueRegistration.lean`: `cat.crystals` with a non-opaque expression; a structural functor row to `cat.sets` declared by `crystalsToSets` (`Exceptional/Mathlib.lean:153`); delete `oport.crystals.sets` | T225, before the V3 task of `cat.crystals` |
 | FR-023 | #202 | `Sem/Foundation/`: `cat.topological_spaces` (Mathlib `TopCat`) with its structural forget; `Sem/Algebra/Schemes.lean`: structural `fun.schemes.space` declared by `Scheme.forgetToTop` | T226, before the V3 task of `cat.schemes` |
-| FR-024 | #203 | `Sem/Modules/Operations.lean`: structural functor from `cat.ideals_r` to `cat.subobjects_modules_r` at the regular module | T227, before Ideals V1 (T252) |
+| FR-024 | #203 | `Sem/Modules/Operations.lean`: structural functor from the ideal inclusion preorder `cat.ideal_inclusions_r` to `cat.subobjects_modules_r` at the regular module, with the core comparison to `cat.ideals_r` | T227, before Ideals V1 (T252) |
 | FR-025 | #204 | `Reg/Semantic.lean` `SemanticState.structuralEdges` (`:1680-1693`): derive `refine(B, c) → B`; the immediate-functor validation (`validateImmediateFunctor`) refuses a row equal to it | T228, before the V3 task of the first refined category of forms over rings |
 | FR-026 | #205 | `Sem/FibrationRegistration.lean`: structural `fun.bilin_forms.module` from `cat.bilin_forms_over_rings` to `cat.modules_over_rings_ext` | T229, before the V3 task of `cat.bilin_forms_over_rings` |
 | FR-027 | #206 | `Sem/QuadFibrationRegistration.lean`: structural `fun.quad_forms.module` to `cat.modules_over_rings_ext` | T230, before the V3 task of `cat.quad_forms_over_rings` |

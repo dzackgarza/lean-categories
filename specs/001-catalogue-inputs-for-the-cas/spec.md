@@ -232,9 +232,10 @@ meaning.
 in the shared environment, stale-version/failure rejection, resource-safe
 producer admission, exact dependency identity and artifact reuse, targeted
 invalidation and dependent refresh, the native profile/check/lint results,
-public/private focused commands and exact staged/outgoing scopes. Compare
-paired actual repeated edit-to-result latency, RSS, disk and cache behavior;
-a warm no-edit probe or a successful tool installation is insufficient.
+public/private focused commands and exact staged/outgoing scopes. Demonstrate
+current feedback on real edits without unnecessary rebuilds or setup; a warm
+no-edit probe or a successful tool installation is insufficient. Follow the
+current #248 fast-feedback-by-construction requirement, not a benchmark campaign.
 The full mathematical quality and independent source-review gates remain.
 
 
@@ -486,7 +487,9 @@ kernel task list.
   service. Shared builds must retain compatible artifacts, reject stale
   or incompatible inputs, preserve useful caches on failure, and coordinate
   all producers under the shared admission mechanism. The focused public
-  entry point selects exactly one small real Lean test file or one exact case, rejects missing or zero cases, and
+  entry point selects exactly one small real Lean test file (the file is the
+unit of elaboration and its native assertions are the cases); it rejects a
+missing, empty or multiple-file selection, and
   reports actionable results within its ordinary 60-second total budget,
   including admission waits; T001's 300-second complete dependency check and
   all full-gate assertions remain. In D01, independently located worktree locks admitted
@@ -494,20 +497,19 @@ kernel task list.
   In E02, a bound did not account for total elapsed entry-to-completion time; verify that
   a contended request expires within its declared total budget with an actionable admission
   diagnostic while the admitted producer retains its successful result. Staged/outgoing/candidate checks use their
-  exact scopes without hidden preparation. Measure actual paired repeated
-  source-edit loops and repair demonstrated bottlenecks. Demonstrate the
+  exact scopes without hidden preparation. Diagnose and repair a concrete
+  bottleneck only when it obstructs ordinary development. Demonstrate the
   native workflow on a real definition/interface change and proof repair,
   with actual dependent modules, positive/separating controls, source and
   reuse review, independent batch verification and cross-owner interface
   consumption. Preserve feature 002 T128–T131 and #118/#144/#150/#148/#149/
   #160/#245; keep the current task/plan/quickstart/README/agent guidance as
-  the one workflow. The six acceptance bullets in #248 apply in full: actual successful and
+  the one workflow. The current acceptance bullets in #248 apply in full: actual successful and
   failed non-mutating speculation with useful versioned diagnostics and stale/failure
   controls; native import/target/profiling/lint checks, `lake check` and the applicable independent `comparator` checks, using their machine-readable
   results; real staged/outgoing/candidate scope and failure controls; independent
-  formal definition and proof edits with dependent consumers; paired measurements
-  including entry-to-result latency and peak RSS, disk and cache state, with the
-  actual demonstrated bottlenecks repaired; and the reconciled default workflow
+  formal definition and proof edits with dependent consumers; real targeted
+  invalidation and resource-safe reuse, and the reconciled default workflow
   in the existing guidance.
 - **FR-054 (initial finite mathematical interface)**: Realize the finite
   set, extent, graph and core/cardinal requirements in the opening
@@ -681,9 +683,10 @@ kernel task list.
   functor row. Sources: Hartshorne, *Algebraic Geometry*, II.2; Mathlib
   `AlgebraicGeometry.Scheme.forgetToTop`.
 - **FR-024 (#203)**: Register the actual ideal inclusion category
-  (Algebra/Ideals.Ideals) and the structural functor from it to
+  (`cat.ideal_inclusions_r`, the preorder of `Ideal R`, as in
+  `Algebra/Ideals.Ideals` on its commutative domain) and the structural functor from it to
   subobjects of the regular module, I↦(I↪R), with its action on
-  inclusions. The current discrete ideal catalogue category is the
+  inclusions. The current discrete ideal catalogue category `cat.ideals_r` is the
   core realization of this poset; retain/prove the actual comparison
   and the annihilator's target action. Use Ideal R = Submodule R R,
   the actual inclusion and existing principal/FG refinements.
@@ -782,8 +785,9 @@ kernel task list.
   MUST be a registered inclusion, at $\mathbb{Q} \subseteq \mathbb{R}$. Sources: Mathlib
   `PowerSeries.map`, `algebraMap ℚ ℝ`.
 - **FR-041 (#221)**: For a commutative ring $R$, membership of $M \in \mathrm{Mat}_n(R)$ in its unit
-  group MUST be a decided predicate, with $M$ a unit exactly when $\det M$ is a unit (over a field:
-  $\det M \neq 0$) and a procedure that settles it for a closed matrix over $\mathbb{Q}$. Sources:
+  group MUST be a predicate, with $M$ a unit exactly when $\det M$ is a unit (over a field:
+  $\det M \neq 0$) and a decision procedure on closed matrices over $\mathbb{Q}$;
+  no decision procedure is asserted for arbitrary coefficient rings. Sources:
   Mathlib `IsUnit`, `Matrix.isUnit_iff_isUnit_det`, `Matrix.GeneralLinearGroup`.
 - **FR-042 (#217)**: For a commutative ring $R$, a function $R^n \to R^m$ given by a formula in its
   binders MUST form a morphism of `cat.modules_r` once the proposition that it is linear holds,
@@ -949,7 +953,7 @@ functor that sends an object to its underlying object (`Reg/Entry.lean`, `Functo
 | SC-009 | Source fidelity | each new declaration cites a source checked clause by clause |
 | SC-010 | COMPLAINTS.md registry and catalogue entries of FR-047 to FR-052 | 7 of 7 closed with their evidence |
 | SC-011 | Initial finite mathematical interface (FR-054) | T089 and its exact prerequisites pass all stated formal tests, source review and registration |
-| SC-012 | Real author feedback (#248, FR-053) | All T088 and US10 controls pass, with paired measurements and independent batch verification; the full original gates remain green |
+| SC-012 | Real author feedback (#248, FR-053) | All T088 and US10 controls pass on real edits with independent batch verification; the full original gates remain green |
 | SC-013 | Ordinary mathematical construction interfaces and selected ranking comparisons | Every named owner task in the opening mathematical-interface section has its actual checked object and map declarations, source reviews and stated comparisons; T077 includes the selected #10 ranking comparisons. Apply the respective task acceptance and independent review, not downstream fixtures as definition evidence. |
 
 ## Assumptions

@@ -23,6 +23,6 @@ default total admission budget; this is distinct from T001's 300-second complete
 Cross-worktree and cross-repository admission use the machine-wide shared QC slot, preserving compatible shared cache
 artifacts and independent mutable traces. Public setup, profile, build, server, broad lint and CI
 commands remain private; only focused checks and explicit changed-input preparation are public.
-The D01/E02 red witnesses and subsequent paired controls are retained under
+The D01/E02 red witnesses and subsequent behavioral controls are retained under
 `docs/evidence/issue-248-fast-rich-feedback/`. They do not replace the complete #248 acceptance or
 M10 independent review.
