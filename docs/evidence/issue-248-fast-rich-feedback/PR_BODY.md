@@ -36,7 +36,9 @@ independently.
 
 All figures below are from this branch on `runnervm5g69j`,
 `leanprover/lean4:v4.37.0-rc1`, Mathlib `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd`,
-under the single shared admission slot.
+under the single shared admission slot. They are observations of the demonstrated edits, not
+latency targets or acceptance thresholds; the delivery-pin rerun at `v4.37.0-rc2` is recorded in
+[`rc2-verification.md`](rc2-verification.md).
 
 | Check | Result |
 | --- | --- |

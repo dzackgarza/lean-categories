@@ -85,9 +85,9 @@ refreshed through Beam: `FiniteSubsetLiterals.lean` and the test module
 The same checkpoint carries a warning (`linter.style.numericProjections`), which is reported and
 kept: save-ready is a checkpoint, not an acceptance verdict.
 
-## Paired measurements
+## Observed edit-loop timings (bounded observations, not acceptance thresholds)
 
-Measured on the shared research image (`runnervm5g69j`), toolchain `leanprover/lean4:v4.37.0-rc1`,
+Observed on the shared research image (`runnervm5g69j`), toolchain `leanprover/lean4:v4.37.0-rc1`,
 Mathlib `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd`, with the existing warm build tree.
 
 | Scenario | What it measures | Result |
