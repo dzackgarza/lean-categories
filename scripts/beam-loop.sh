@@ -34,7 +34,7 @@ BEAM_WORKSPACE_ROOT). Examples:
   scripts/beam-loop.sh check LeanCategories/Foundation/Cardinality.lean
   scripts/beam-loop.sh run-at LeanCategories/Foundation/Cardinality.lean 3 10 2 -- "rfl"
 
-`check` is bounded by BEAM_CHECK_TIMEOUT (default 180s) from entry through
+`check` is bounded by BEAM_CHECK_TIMEOUT (default 60s) from entry through
 server start, update, sync and stop. It prints the versioned sync JSON and
 exits 1 when the file has blocking errors.
 EOF
@@ -124,7 +124,8 @@ case "$cmd" in
     file="${1:?check requires a repository-relative .lean source path}"
     case "$file" in /*|*..*) echo "beam check: expected a repository-relative .lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "beam check: expected one .lean source path" >&2; exit 2 ;; esac
     [ -f "$root/$file" ] || { echo "beam check: no such Lean source file: $file" >&2; exit 2; }
-    budget="${BEAM_CHECK_TIMEOUT:-180s}"
+    [ -s "$root/$file" ] || { echo "beam check: an empty source file selects no elaboration case" >&2; exit 2; }
+    budget="${BEAM_CHECK_TIMEOUT:-60s}"
     if [ "$(beam_session_state)" = "running" ]; then
       # Warm resident session: use it, preserving elaborated state.
       "$BEAM_BIN" --root "$root" --session-dir "$session_dir" update "$file" >/dev/null
