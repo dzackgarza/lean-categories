@@ -11,8 +11,8 @@ Every invocation of `scripts/build-timing.sh` also writes a verbatim stdout/stde
 nanosecond resolution so separate invocations do not truncate an earlier record.
 
 `just loop` uses one file for its complete ordered module sequence. `just test` uses one shared file
-for cache preparation, the ordinary build, the no-sorry scan, all remaining audits and their module
-messages. Nested timing steps append to that file through `BUILD_RUN_LOG`; they still write their
+for the Python regressions, cache preparation, the ordinary build, the no-sorry scan,
+all remaining audits and their module messages. Nested timing steps append to that file through `BUILD_RUN_LOG`; they still write their
 separate timing records. `build-logs/` is ignored like other generated run records.
 
 ## Where the timing records are
@@ -70,9 +70,9 @@ By Lake, not by us. Lake times each build job it runs (`Lake/Build/Common.lean:3
 elapsed time of the job's action) and prints that time beside the job's caption when it prints
 the caption at all (`Lake/Build/Run.lean:230`, `showTime := isVerbose || !useAnsi`; `Run.lean:138`
 prints `<verb> <caption> (<time>)`). `scripts/build-timing.sh` writes its metadata header and the
-complete command output into the `.log`, and extracts the module lines into the `.tsv`; it takes
-no timing of its own. Lake builds use `--no-ansi`; loop elaboration then runs `lake env lean` on
-the source afresh under the same lock, so its ordered source messages are in the same record.
+complete command output into the `.log`, and extracts the module lines into the `.tsv`. It records
+elapsed wall time for generic test and audit commands using Bash’s `time` keyword. Lake builds use
+`--no-ansi`; loop elaboration then runs `lake env lean` on the source afresh under the same lock, so its ordered source messages are in the same record.
 `--no-ansi` matters: a job's caption is printed only when Lake is not in ANSI
 mode (`Run.lean:130`, `showJob := ... || showProgress && !useAnsi && ...`), and its mode is
 `--ansi=auto`, which reads `TERM` — unset under `just`, so the captions were withheld there and a
@@ -116,8 +116,9 @@ grep -h '^Built\tLeanCategories' build-timings/*.tsv | sort -t $'\t' -k3,3gr | h
 ## Focused elaboration of the fixed AEGS example (#244)
 
 `just test-file FILE` elaborates one repository-relative `.lean` path and only that module's import
-closure. It serializes access through `.tmp/lean.lock`, applies a visible 60-second process budget by
-default, and uses the same `.lake/build` inputs and `.olean` outputs as every other Lake build. It
+closure. It uses the machine-wide shared QC admission slot through `scripts/lean-admission.sh`,
+with a visible 60-second total budget including admission wait by default, and uses the same
+`.lake/build` inputs and `.olean` outputs as every other Lake build. It
 neither cleans this store nor starts a daemon or second cache. Set `LEAN_TEST_TIMEOUT=600s` only for
 the measured finite fixed-lattice proofs; a timeout remains an error in the full log.
 

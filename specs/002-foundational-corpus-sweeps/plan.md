@@ -3,7 +3,7 @@
 **Branch**: `002-foundational-corpus-sweeps` (work lands on `main`) | **Date**: 2026-11-25 | **Spec**: [spec.md](spec.md)
 **Input**: Feature specification from `specs/002-foundational-corpus-sweeps/spec.md`
 
-Revision of record: `fc549baa`. The decisions D1–D24 are in [research.md](research.md); the
+Revision of record: `fc549baa`. The decisions D1–D25 are in [research.md](research.md); the
 record formats in [data-model.md](data-model.md); the unit populations in [units.md](units.md);
 the validation runs in [quickstart.md](quickstart.md).
 
@@ -17,19 +17,20 @@ independent proofs and the remaining whole-feature acceptance. The original corp
 counts at the revision of record, and continuations remain intact.
 
 The book intake (D25) uses the same source and reuse comparison at each mathematical owner.
-T134 maps each pinned label and realizes missing definitional requirements in the owning feature;
-T135 proves the remaining independent results. Existing feature tasks are reused, not copied.
+T134 maps each pinned label and verifies the owning definition tasks;
+T135 verifies the owning independent proof tasks. Existing feature tasks execute the
+mathematics once, not through a second completion state.
 
 ## Technical Context
 
-**Language/Version**: Lean 4, toolchain of `lean-toolchain` (`leanprover/lean4:v4.36.0`)
-**Primary Dependencies**: Mathlib (`rev = "master"`, locked in `lake-manifest.json`), BrauerGroup (`bb53b6f9`)
+**Language/Version**: Lean 4, toolchain of `lean-toolchain`
+**Primary Dependencies**: Mathlib (`rev = "master"`, locked in `lake-manifest.json`), BrauerGroup (locked in `lake-manifest.json`)
 **Storage**: Lean source under `LeanCategories/`; the corpus record under `corpus/` (Markdown, parsed by the tools of D21)
 **Testing**: tier-1 elaboration of each changed module; the selector commands of [data-model.md](data-model.md); `just test` at milestones; CI `just test-ci`
 **Target Platform**: Linux, research image `ghcr.io/dzackgarza/sage:develop` (constitution E5)
 **Project Type**: Lean library (formal mathematics and its source record)
 **Performance Goals**: tier-1 loop of each change under 300 s (constitution E1, E4)
-**Constraints**: one Lean process under `flock .tmp/lean.lock` (E10); no `sorry`, no project axiom (M3); source statements read from the live library (D16)
+**Constraints**: one Lean process through the machine-wide admission mechanism (see E10); no `sorry`, no project axiom (M3); source statements read from the live library (D16)
 **Scale/Scope**: 17 sources; 19,004 catalogue units at `fc549baa`: 5,054 definitional and 15,363 non-definitional, of which 1,413 mixed units count in both
 
 ## Constitution Check
@@ -44,7 +45,7 @@ T135 proves the remaining independent results. Existing feature tasks are reused
 | M6 | Typed identity; comparison cells; chosen structure as data | Contract D |
 | M7 | Registry rows name the corpus declaration | FR-024; Contract D |
 | M8 | Search record before authoring, in the mapping row | Search before authoring; D4 |
-| M9 | Consumer requests taken in at once | T004–T008 (D9), T112–T125 (D23), T132, T133 (D24) |
+| M9 | Consumer requests taken in at once | T004–T005 immediately; T006–T008 in the proof band unless an actual M9 prerequisite (D9); T112–T125 (D23), T132, T133 (D24) |
 | M10 | Independent review; content changes go to the mathematician | Contract R; D17 |
 | M11 | Definition-first Spec Kit order across features; issues and TODO.md order nothing | D1, D11, D25; constitution 4.0.0 |
 | M12 | Issues in COMPLAINTS.md; workarounds with the five fields of LC-12 | FR-020; every contract |
@@ -162,14 +163,17 @@ write the source record of mathematical-simplicity.md, "Source the definition be
 theorems", in the row. Split
 the definitional clause from the result clauses. For `reference-port`, port the recorded reference
 with its provenance; for `package-import`, import the package; for `unmatched`
-`[residue-search-audited]`, author. Place the declaration at its generating category (M4); obtain
+`[residue-search-audited]`, author. For an actual M9 consumer prerequisite, complete the same
+unit-local M8/LC-09 search and source comparison immediately, recording the actual positive
+route or the audited negative row; do not await any unrelated corpus residue audit (FR-005). Place the declaration at its generating category (M4); obtain
 richer cases by structural functors; take each object in the category that carries its structure
 (LC-13); keep every operation total on its domain (LC-14). Include the proofs that the
-construction's own data needs (D2); make no result a prerequisite (D3). Search each substantial
+construction's own data needs (D2); make no result a prerequisite (D3). Search each reusable
 support layer first (FR-011). State the source's convention and compare it with a FOUNDATIONS
 convention where they differ (D17). Run the wrong-model test and one positive and one separating
-example from the source (mathematical-simplicity.md). Add new modules to `LeanCategories/All.lean`.
-Append `[realized]` to the verdict, keep the route and `[residue-search-audited]`, and record the
+example from the source where present, otherwise examples derived from its
+clauses as specified in US3 (mathematical-simplicity.md). Add new modules to `LeanCategories/All.lean`.
+Append `[realized]` to the verdict, keep the route and any existing `[residue-search-audited]` marker, and record the
 clause comparison. A registry row of `LeanCategories/Catalogue/` for the same object names this
 declaration (M7); a second declaration of the same object is a duplicate owner (D19). Regenerate
 the definition index and the frontier in the same commit. Check:
@@ -186,7 +190,8 @@ regenerate the frontier in that commit.
 **Contract R (review).** A reviewer who did not write the change compares the source clause with
 the declaration: data, constructors, fields, hypotheses, quantified parameters, variance,
 universes and generality, quotient or representative data, notation. The reviewer reads the
-meaning of each project-owned premise and applies the unfolding and theorem-survival tests of
+meaning of each project-owned premise, checks the positive and separating examples
+of US3 and applies the unfolding and theorem-survival tests of
 mathematical-simplicity.md. A mismatch removes `[realized]`, is recorded under LC-05,
 and reopens the owner and every dependent realization (corpus-acceptance.md, "Repair the defeated
 assumption"). A change of mathematical content goes to the mathematician (M10).
@@ -196,13 +201,16 @@ file of the unit: route class, provenance, comparison of the whole source obliga
 candidate declarations, or the scoped dated search. Check: the row parses (the generator exits 0)
 and the unit leaves the missing population.
 
-**Contract T (theorem unit).** If the route is `unmatched` without `[residue-search-audited]`, run
-the search (D4) first. Write the Lean statement with the source's exact hypotheses and conclusion
+**Contract T (theorem unit).** If an ordinary corpus route is `unmatched` without `[residue-search-audited]`, run
+the search (D4) first. Actual M9 prerequisites retain the required M8 search and source
+comparison without waiting for unrelated corpus milestones or residue audits (FR-005, FR-016). Write the Lean statement with the source's exact hypotheses and conclusion
 over the corpus definitions; record it in the row; have it reviewed (Contract R, statement only)
 before proof work (D13). Reuse a `mathlib`, `project-existing` or `package-import` proof; port a
 `reference-port` proof with provenance; else prove. Never change a completed definition to make a
 proof easier; never add an axiom, a theorem-shaped field or a stronger definition. Append
-`[realized]` to the row. Check: tier 1; the unit leaves the pending population; the axiom audit at
+`[realized]` to a theorem-only row, or `[theorems-realized]` to a mixed row
+while retaining its `[definition-only]` classification and definition evidence.
+Check: tier 1; the unit leaves the pending population; the axiom audit at
 the next full gate.
 
 ## How the frontier is regenerated
@@ -232,7 +240,7 @@ order. No tool input moves, so no task moves one.
 specs/002-foundational-corpus-sweeps/
 ├── spec.md              # requirements, user stories, success criteria
 ├── plan.md              # this file
-├── research.md          # decisions D1–D24 with their sources
+├── research.md          # decisions D1–D25 with their sources
 ├── data-model.md        # formats of the corpus record
 ├── quickstart.md        # validation runs
 ├── units.md             # unit populations at fc549baa

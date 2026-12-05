@@ -68,11 +68,12 @@ if [ "$GENERIC" = true ] && [ "$#" -eq 0 ]; then
   echo "build-timing: --log requires a command" | emit >&2
   STATUS=2
 elif [ "$GENERIC" = true ]; then
+  TIMEFORMAT='elapsed_seconds: %R'
   if [ -n "$PARENT_LOG" ]; then
-    "$@" 2>&1
-    STATUS=$?
+    { time "$@"; } 2>&1 | tee -a "$LOG"
+    STATUS="${PIPESTATUS[0]}"
   else
-    "$@" 2>&1 | tee -a "$RUN_LOG" "$LOG"
+    { time "$@"; } 2>&1 | tee -a "$RUN_LOG" "$LOG"
     STATUS="${PIPESTATUS[0]}"
   fi
 elif [ -n "$PARENT_LOG" ]; then

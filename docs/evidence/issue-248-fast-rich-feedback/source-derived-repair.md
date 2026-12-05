@@ -1,4 +1,4 @@
-# One source-derived definition and proof repair (#248, feature 001 T091)
+# One source-derived definition and proof repair (#248, feature 001 T091; now T345)
 
 This is the narrowed continuation record requested by
 [issue comment 7425517946](https://github.com/dzackgarza/lean-categories/issues/248#issuecomment-7425517946):

@@ -1,8 +1,9 @@
-# The fast Lean Beam/Lake feedback loop (feature 001 T088–T094, issue #248)
+# The fast Lean Beam/Lake feedback loop (feature 001 T088 umbrella and T342–T348, issue #248)
 
 This is the durable record for the development feedback loop added by
 [#248](https://github.com/dzackgarza/lean-categories/issues/248) and owned by feature 001 phase 51
-(T088–T094). It records what the loop is, which checks run where, and the evidence from a real
+(T088 umbrella and its execution tasks T342–T348). It records what the loop is, which checks run
+where, and the evidence from a real
 definition edit and proof repair. It is development tooling: Beam diagnostics, checkpoints and
 probes are never mathematical or acceptance authority, and they never replace an independent Lake
 build, the repository audits or the `lean-cas-dsl` acceptance suite

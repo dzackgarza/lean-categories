@@ -27,7 +27,7 @@ generated from `RegistrySnapshot`
 **Target Platform**: Linux, research image `ghcr.io/dzackgarza/sage:develop` (constitution E5)
 **Project Type**: Lean library (formal mathematics and its registry)
 **Performance Goals**: tier-1 loop of each task under 300 s (constitution E1, E4)
-**Constraints**: one Lean process under `flock .tmp/lean.lock` (E10); no `sorry`, no project axiom (M3)
+**Constraints**: one Lean process through the machine-wide admission mechanism (see E10); no `sorry`, no project axiom (M3)
 **Scale/Scope**: 10 issues; 24 requirements; 26 tasks
 
 ## Constitution Check

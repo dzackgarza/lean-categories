@@ -67,9 +67,6 @@ def is_negative_verdict(verdict: str) -> bool:
     )
 POSITIVE_LEGACY_VERDICT_MARKERS = ("exact", "broad")
 DEFINITION_MARKERS = ("definition", "construction", "convention", "notation", "terminology")
-# Labels that unambiguously announce result content.  If one of these is the
-# source-unit label, a word such as "constructions" appearing only in the title
-# must not promote the row into Sweep III.
 STRICT_RESULT_LABEL_MARKERS = (
     "lemma",
     "proposition",
@@ -84,9 +81,6 @@ STRICT_RESULT_LABEL_MARKERS = (
     "addendum",
     "calculation",
 )
-# Every admitted source now carries source-audited phase labels.  Classification
-# uses the label before the descriptive title, so theorem/result prose appearing
-# later in a title cannot promote a result-only unit into Sweep III.
 CONTENT_CLASSIFIED_DEFINITION_SOURCES = frozenset({f"FC{i:02d}" for i in range(1, 18)})
 THEOREM_MARKERS = (
     "lemma",
@@ -124,10 +118,6 @@ class Mapping:
     def delivered(self) -> bool:
         """Whether the mapping already supplies a canonical usable owner."""
         if self.realized:
-            # Sweep-II provenance is causal and does not change when a later
-            # port/import/greenfield definition is realized.  `[realized]`
-            # therefore closes Sweep III without rewriting the historical
-            # route to `project-existing`.
             return True
         verdict = self.verdict.lower()
         if is_negative_verdict(verdict):
@@ -135,9 +125,6 @@ class Mapping:
         if self.route is not None:
             return self.route in DIRECT_ROUTES or self.realized
 
-        # FC01 C00/C01 predate the explicit Route column. Positive legacy rows
-        # are direct pinned/project matches unless provenance says the code only
-        # exists in an external package/reference.
         row = self.row.lower()
         if "external package" in row or "reference-port" in row:
             return False
@@ -149,10 +136,6 @@ class Mapping:
         verdict = self.verdict.lower()
         if "[realized]" in verdict:
             return True
-        # Two legacy rows predate the rule that completion markers live in the
-        # canonical verdict cell and record the state as ``[realized] by ...``
-        # in their provenance cell.  Keep accepting that exact historical form,
-        # but do not let prose such as ``not marked [realized]`` close a unit.
         return re.search(r"\[realized\]\s+by\b", self.row, re.I) is not None
 
     @property
@@ -211,10 +194,6 @@ def clean_cell(cell: str) -> str:
 
 
 def split_table_row(line: str) -> list[str]:
-    # Split only on actual Markdown delimiters.  Source prose frequently
-    # contains LaTeX `\|` (for norms, field extensions, restrictions, etc.);
-    # treating those pipes as column separators silently truncates the
-    # mathematical statement and poisons downstream retrieval queries.
     text = line.strip().strip("|")
     cells: list[str] = []
     start = 0
@@ -280,7 +259,6 @@ def parse_catalogue(path: Path) -> list[Unit]:
     units: list[Unit] = []
     seen: set[str] = set()
 
-    # FC01/FC02 use one subsection per source unit.
     for index, line in enumerate(lines):
         match = HEADING_UNIT_RE.match(line)
         if match is None:
@@ -307,8 +285,6 @@ def parse_catalogue(path: Path) -> list[Unit]:
         units.append(Unit(unit_id, kind, source_data, dependencies(deps)))
         seen.add(unit_id)
 
-    # FC03+ use Markdown tables. Track the kind-column index from each table
-    # header; dependencies are consistently the final column.
     kind_index: int | None = None
     data_index: int | None = None
     for line in lines:
@@ -364,9 +340,6 @@ def mapping_from_row(path: Path, line: str) -> tuple[str, Mapping] | None:
         return None
 
     verdict = cells[1]
-    # Some legacy mapping verdict text contains unescaped `|x|` notation, which
-    # shifts the physical Markdown cells before the route column. Route tokens
-    # are closed vocabulary, so locate the first exact token after the verdict.
     route = next((cell for cell in cells[2:] if cell in ROUTES), None)
     verdict_lower = verdict.lower()
     looks_like_mapping = (
@@ -388,9 +361,6 @@ def parse_mappings(reference_dir: Path) -> dict[str, Mapping]:
     found: dict[str, Mapping] = {}
     for path in sorted(reference_dir.glob("*.md")):
         text = path.read_text(encoding="utf-8")
-        # A few canonical mapping records have adjacent Markdown rows serialized
-        # onto one physical line as `... | | `FCxx-...``. Recover those logical
-        # row boundaries without rewriting the canonical record.
         text = re.sub(r"\|\s+\|\s+(?=`?FC\d{2}-[A-Z0-9]+-U\d+)", "|\n| ", text)
         for line in text.splitlines():
             parsed = mapping_from_row(path, line)
@@ -461,28 +431,15 @@ def is_definition(unit: Unit, mapping: Mapping | None = None) -> bool:
     if mapping is not None and mapping.definition_only:
         return True
     label = kind_label(unit.kind)
-    # An explicit definitional source label wins, including mixed labels such
-    # as `Construction/result`; the theorem clause is classified separately.
     if any(marker in label for marker in DEFINITION_MARKERS):
         return True
-    # Do not let descriptive theorem titles such as "Derived and Koszul
-    # constructions ..." masquerade as definitions.
     if any(marker in label for marker in STRICT_RESULT_LABEL_MARKERS):
         return False
-    # Examples and remarks sometimes introduce genuine notation/constructions
-    # without using a Definition heading (e.g. FC05-C01-U029 and C02-U035).
     return any(marker in kind for marker in DEFINITION_MARKERS)
 
 
 def is_theorem(unit: Unit, mapping: Mapping | None = None) -> bool:
     kind = unit.kind.lower()
-    # Mixed rows can contribute both a Sweep-III definition and a Sweep-IV
-    # theorem clause; the definition sweep explicitly leaves theorem clauses to IV.
-    # `[definition-only]` is itself a source-audited assertion that the positive
-    # mapping discharges only the definitional part, so it must force the row into
-    # Sweep IV even when Sweep I gave it a plain `Definition / construction` label.
-    # A mapping that records its own result layer is mixed by its own account; its theorem part
-    # belongs to Sweep IV whatever other markers the row carries.
     return (
         mapping is not None
         and (mapping.definition_only or mapping.sweep_iii_blocked or mapping_declares_result_layer(mapping))
@@ -590,12 +547,6 @@ def phase_units(
     if phase == "Theorems":
         return [unit for unit in units if is_theorem(unit, mappings.get(unit.unit_id))]
     if phase == "Mapping":
-        # Sweep-II ultimately maps every corpus unit, but only definitional rows
-        # can force Sweep III to invent an object.  Discovery for that gate is
-        # therefore definition-focused even for a newly admitted source.  Theorem
-        # mapping remains an obligation and is visible when Sweep IV opens; it is
-        # not allowed to serialize the definition layer behind thousands of
-        # unrelated theorem/remark/example searches.
         return [unit for unit in units if is_definition(unit, mappings.get(unit.unit_id))]
     raise ValueError(f"unsupported frontier phase {phase}")
 
@@ -630,14 +581,11 @@ def definition_mapping_incomplete(
 def unit_delivered(phase: str, unit: Unit, mappings: dict[str, Mapping]) -> bool:
     mapping = mappings.get(unit.unit_id)
     if phase == "Mapping":
-        # A reference/package route completes Mapping even when later realization
-        # still needs a port/import.  Only absent records and explicit `unmatched`
-        # verdicts remain source-discovery work here.
         return mapping is not None and (
             mapping.route != "unmatched" or mapping.residue_search_audited
         )
     if phase == "Theorems" and mapping is not None and mapping.definition_only:
-        return False
+        return mapping.delivered and "[theorems-realized]" in mapping.verdict.lower()
     return mapping is not None and mapping.delivered
 
 
@@ -683,7 +631,9 @@ def mapping_label(mapping: Mapping | None, phase: str) -> str:
             return "unmatched; search existing formalizations"
         return f"{route}; source already found"
     if phase == "Theorems" and mapping.definition_only:
-        return f"{route}; theorem clause pending"
+        return f"{route}; theorem clauses " + (
+            "realized" if "[theorems-realized]" in mapping.verdict.lower() else "pending"
+        )
     return f"{route}; {mapping.action}"
 
 
@@ -701,8 +651,6 @@ def unit_blockers(
     Sweep III; surface the result-layer stop instead of scheduling the theorem.
     """
     if phase == "Mapping":
-        # Discovery of an existing implementation does not depend on whether a
-        # prerequisite unit has itself been realized locally.
         return ()
 
     mapping = mappings.get(unit.unit_id)
@@ -846,10 +794,6 @@ def render(reference_dir: Path, limit: int) -> str:
         )
         units = phase_units(phase, source_units, mappings)
         if initial_mapping_coverage:
-            # During initial row coverage, every explicit route — including an
-            # exhaustively searched `unmatched` verdict — is a delivered Sweep-II
-            # record.  The later definition-focused correction reopens only the
-            # unmatched definitional rows after complete row coverage exists.
             delivered = [unit for unit in units if unit.unit_id in mappings]
             pending = [unit for unit in units if unit.unit_id not in mappings]
         else:

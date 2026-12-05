@@ -96,6 +96,7 @@ precede independent proof work, including across features. Each task records its
   equivalences in the snapshot. Files: `Reg/{Entry,Semantic,Snapshot}.lean`. Acceptance in
   `Reg/SnapshotTests.lean`: a consumer rebuilds the pullback of a refinement from the snapshot
   alone; a classifier row with no leg is refused.
+  Acceptance also includes the two-operation/division classifier and actual operation projections, as specified in the [ordinary mathematical interfaces](../001-catalogue-inputs-for-the-cas/spec.md#mathematical-interfaces-of-the-category-versions).
 
 ## Phase 3: Constructors and families (US3, #54)
 
@@ -107,6 +108,7 @@ precede independent proof work, including across features. Each task records its
   `Sem/ConstructorRegistration.lean`, `Reg/Entry.lean`. Acceptance in a new
   `Reg/ConstructorTests.lean`: each example elaborates through the generic constructor and its
   export reconstructs it; the coslice of `Cat` at the point is not a compatibility host.
+  Acceptance also includes the Sets exponential variance, singleton naturality and fixed-size subset functor on the wide mono subcategory, as specified in the [ordinary mathematical interfaces](../001-catalogue-inputs-for-the-cas/spec.md#mathematical-interfaces-of-the-category-versions).
 - [ ] T011 [US3] FR-012: declare the families of FR-012 as Grothendieck constructions with typed
   parameters and variance (`data-model.md` `CategoryFamilyEntry.base`, `.variance`,
   `.fibration`), the comparison of left $R$-modules with $\operatorname{Bimodules}(R, \mathbb Z)$,
@@ -116,6 +118,7 @@ precede independent proof work, including across features. Each task records its
   `Sem/Modules/FamilyTests.lean`: $\operatorname{VectorSpaces}(\mathbb C)$ and
   $\operatorname{Bimodules}(\mathbb C, \mathbb C)$ are distinct applications;
   $\operatorname{VectorSpaces}(\mathbb Q)$ projects to the left modules over $\mathbb Q$.
+  Acceptance also includes the ordered commuting scalar actions and scalar-change families, as specified in the [ordinary mathematical interfaces](../001-catalogue-inputs-for-the-cas/spec.md#mathematical-interfaces-of-the-category-versions).
 - [ ] T012 [US3] FR-013: resolve composed and refined heads at their exact host; the five
   fixtures of #54 (`Cellular`, `Stratified`, `Supercocommutative`, `Supercommutative`,
   `WellGenerated`) resolve or report the named missing declaration. Files: `Reg/Semantic.lean`.
@@ -133,6 +136,7 @@ precede independent proof work, including across features. Each task records its
   `Sem/OperationTests.lean`: $|(\mathbb Z/2)^4| = 16$ through the route from modules; the domain
   transporter satisfies $\sigma \circ (\sigma^{-1} \circ \tau) = \tau$; additive and
   multiplicative commutativity of a ring are distinct rows.
+  Acceptance also includes the selected transporter and inverse comparisons, as specified in the [ordinary mathematical interfaces](../001-catalogue-inputs-for-the-cas/spec.md#mathematical-interfaces-of-the-category-versions).
 - [ ] T014 [US4] FR-015: make the method row name a normalized functor expression
   (`data-model.md` `MethodEntry.semantic`); refuse a row that does not typecheck; inherit only
   along structural functors; record the cells that relate parallel routes. Files:
@@ -149,6 +153,7 @@ precede independent proof work, including across features. Each task records its
   Files: `Reg/Entry.lean`, a new `Sem/Vocabulary/Adjunctions.lean`. Acceptance in a new
   `Sem/Vocabulary/VocabularyTests.lean`: the free–forgetful adjunction of modules satisfies its
   triangle identities; the essential image of a fully faithful functor is replete.
+  Acceptance also includes both scalar-change adjunctions and their natural bijections and triangles, as specified in the [ordinary mathematical interfaces](../001-catalogue-inputs-for-the-cas/spec.md#mathematical-interfaces-of-the-category-versions).
 - [ ] T016 [US5] FR-016: register reflective and coreflective localizations with recognition by
   the unit (`data-model.md` `ReflectiveLocalizationEntry.recognition`), sheafification as the
   reflective localization of Mathlib, and stackification ([FOUNDATIONS.md](../../FOUNDATIONS.md)
@@ -163,6 +168,7 @@ precede independent proof work, including across features. Each task records its
   a new `Sem/Vocabulary/FreeAlgebras.lean`. Acceptance in `Sem/Vocabulary/VocabularyTests.lean`:
   the group algebra of $\mathbb Z/2$ over $\mathbb Q$ is recognized; a basis condition alone is
   refused as a definition of a monoid algebra.
+  Acceptance also includes the tensor, symmetric, exterior and divided-power maps and comparisons, monoid/group-algebra comultiplication, augmentation and antipode, as specified in the [ordinary mathematical interfaces](../001-catalogue-inputs-for-the-cas/spec.md#mathematical-interfaces-of-the-category-versions).
 - [ ] T018 FR-017: fold Amendments 18.1–18.6 of the first addendum of `FOUNDATIONS.md` into the
   places they name and delete the amendment list; the mathematics is unchanged
   (constitution M10). File: `FOUNDATIONS.md`. Acceptance: each amendment's content is at its

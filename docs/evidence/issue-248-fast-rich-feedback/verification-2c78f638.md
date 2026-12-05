@@ -1,4 +1,4 @@
-# Final verification at `2c78f638` (T094)
+# Final verification at `2c78f638` (now T348)
 
 This note records the verification commands run on the branch head that carries this file's
 parent commit, `2c78f63878b9ef4238972182ab6ca93ab34ec771` (`itree/248`), on the worker host

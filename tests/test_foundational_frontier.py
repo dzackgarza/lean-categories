@@ -1,5 +1,7 @@
 import re
+import subprocess
 import sys
+import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
@@ -176,6 +178,36 @@ class DefinitionReadinessTest(unittest.TestCase):
             "local source transcription 2026-09-20",
         )
         frontier.validate_phase_classification([unit], {unit.unit_id: mapping})
+
+    def test_mixed_unit_preserves_definition_and_theorem_classification_at_completion(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            corpus = Path(directory)
+            (corpus / "foundational-corpus-status.md").write_text(
+                "| FC15 | Synthetic source | [x] | [x] | [ ] | [ ] |\n"
+            )
+            (corpus / "foundational-corpus-units-fc15-fixture.md").write_text(
+                "| ID | Kind | Source statement | Dependencies |\n"
+                "| FC15-C07-U004 | Definition: mixed unit | A construction with laws | |\n"
+            )
+            mapping = corpus / "mapping.md"
+            mapping.write_text(
+                "| FC15-C07-U004 | [definition-only] [realized] | reference-port | theorem clauses |\n"
+            )
+            command = [sys.executable, str(REPO_ROOT / "scripts/foundational_frontier.py"),
+                       "--references", str(corpus)]
+            before = subprocess.check_output(command, text=True, timeout=25)
+            mapping.write_text(
+                "| FC15-C07-U004 | [definition-only] [realized] [theorems-realized] | reference-port | theorem clauses |\n"
+            )
+            after = subprocess.check_output(command, text=True, timeout=25)
+            definitions = "## FC15 — Definitions\n\nDelivered/directly reusable by mapping: **1/1**"
+            self.assertIn(definitions, before)
+            self.assertIn(definitions, after)
+            self.assertIn("## FC15 — Theorems\n\nDelivered/directly reusable by mapping: **0/1**", before)
+            self.assertIn("## FC15 — Theorems\n\nDelivered/directly reusable by mapping: **1/1**", after)
+            after_section = after.split("## FC15 — Theorems\n", 1)[1]
+            spans = after_section.split("Delivered/direct-reuse spans: ", 1)[1].splitlines()[0]
+            self.assertIn("`FC15-C07-U004`", spans)
 
     def test_independent_reference_port_remains_ready(self) -> None:
         self.assertEqual(self.blockers("FC05-C09-U124"), ())

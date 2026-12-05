@@ -15,12 +15,12 @@ update:
 
 [private]
 build:
-    @scripts/cache-get.sh
+    @just cache
     @LEAN_BATCH_BUDGET="${LEAN_BUILD_BUDGET:-600s}" scripts/build-timing.sh
 
 [private]
 cache:
-    @scripts/cache-get.sh
+    @if [ -f /opt/lean-image.json ]; then exec python3 scripts/check-shared-image.py; fi; exec scripts/cache-get.sh
 
 [private]
 loop +MODULES:
@@ -94,10 +94,12 @@ test:
     scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
-        scripts/cache-get.sh
+        scripts/build-timing.sh --log python3 -m unittest discover -s tests -p test_lean_admission.py
+        scripts/build-timing.sh --log python3 -m unittest discover -s tests -p test_foundational_frontier.py
+        scripts/build-timing.sh --log just cache
         scripts/build-timing.sh
         scripts/build-timing.sh LeanCategories.All
-        just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry
+        scripts/build-timing.sh --log just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry
         just _lean-vacuity-audit
         just _lean-mathlib-lint-audit
         just _lean-unused-variables
@@ -244,11 +246,15 @@ test-prepare TARGET:
         status=$?
         set -e
         if [ "$status" -ne 0 ] && [ "$status" -ne 3 ]; then exit "$status"; fi
-        scripts/cache-get.sh && scripts/build-timing.sh "+$module:deps"
+        just cache && scripts/build-timing.sh "+$module:deps"
     '
 
 [private]
-test-ci: test
+test-ci: test-image-lock test
+
+[private]
+test-image-lock:
+    @scripts/build-timing.sh --log python3 -m unittest discover -s tests -p test_research_image_lock.py
 
 [private]
 reference-graph:

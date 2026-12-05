@@ -1,4 +1,6 @@
-# Acceptance evidence at `22b20c24`: budgets, independent checks, consumer (T091/T092)
+# Acceptance evidence at `22b20c24`: budgets, independent checks, consumer (now T345/T346)
+
+> Historical task IDs: the current task list numbers these execution tasks T345/T346.
 
 This record closes the two caller-budget defects from
 [issue comment 7427352534](https://github.com/dzackgarza/lean-categories/issues/248#issuecomment-7427352534)

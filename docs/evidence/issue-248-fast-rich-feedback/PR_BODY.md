@@ -1,7 +1,7 @@
 ## Summary
 
 Implements the fast, rich Lean Beam/Lake feedback loop for mathematical formalization
-(issue #248, feature 001 T088–T094).
+(issue #248, feature 001 T088 umbrella and its execution tasks T342–T348).
 
 The loop is a pinned native Lean `beam` server plus bounded Lake producers, wired into
 public and private `just` recipes and the shared `ai-review-ci` hooks:
@@ -65,7 +65,7 @@ and `build-timings/`.
 `specs/002-foundational-corpus-sweeps/tasks.md`, `README.md`, `AGENTS.md`,
 `docs/beam-feedback.md` and the build-timing records now name the real commands and
 evidence; `AGENTS.md` sends Lean edits through `just check-file`/`just test-file`
-instead of CI. T091/T092 are ticked; T094 is this delivery.
+instead of CI. T345/T346 are ticked; T348 is this delivery.
 
 `scripts/lean-admission.sh` also accepts `m`/`h` duration units. The delivery gate's
 `LEAN_GATE_BUDGET` default is `1h`, which the earlier parser rejected, so `just test`

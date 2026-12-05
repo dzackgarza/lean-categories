@@ -24,7 +24,7 @@ stable graphs and $\overline{\mathcal M}_{g,n}$; registry rows; the milestone.
 **Target Platform**: Linux, research image `ghcr.io/dzackgarza/sage:develop`
 **Project Type**: Lean library (formal mathematics)
 **Performance Goals**: tier-1 loop of each change under 300 s
-**Constraints**: one Lean process under `flock .tmp/lean.lock`; no `sorry`, no project axiom
+**Constraints**: one Lean process through the machine-wide admission mechanism (see E10); no `sorry`, no project axiom
 **Scale/Scope**: 3 issues; 16 requirements; 20 tasks
 
 ## Constitution Check

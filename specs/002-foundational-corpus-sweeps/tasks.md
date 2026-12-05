@@ -36,10 +36,11 @@ of their definition-bearing tasks; tier-1 and independent source review still ap
 
 | Band | Owning feature | Task IDs in selection order |
 | --- | --- | --- |
-| Groundwork | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T001–T003, T084, T088–T094 |
+| Groundwork | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T001–T003, T084, T088, T342–T348 |
 | Groundwork | [002](tasks.md) | T001–T003, T130, T129, T126–T128, T131 |
+| Definitions | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T012–T013, T089 (initial finite mathematical interface; follow exact prerequisites) |
 | Definitions | [005](../005-catalogue-foundation-and-release/tasks.md) | T001–T018 |
-| Definitions | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T040–T041, T004–T005, T026–T027, T012–T013, T030–T031, T008–T009, T010–T011, T014–T015, T018–T019, T020–T021, T024–T025, T036–T037, T034–T035, T032–T033, T049–T050, T006–T007, T055–T056, T028–T029, T051–T052, T053–T054, T063–T064, T016–T017, T043–T044, T045–T046, T047–T048, T057–T058, T059–T060, T061–T062, T022–T023, T038–T039, T065–T083, T085–T087 |
+| Definitions | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T040–T041, T004–T005, T026–T027, T030–T031, T008–T009, T010–T011, T014–T015, T018–T019, T020–T021, T024–T025, T036–T037, T034–T035, T032–T033, T049–T050, T006–T007, T055–T056, T028–T029, T051–T052, T053–T054, T063–T064, T016–T017, T043–T044, T045–T046, T047–T048, T057–T058, T059–T060, T061–T062, T022–T023, T038–T039, T065–T083, T085–T087 |
 | Definitions | [009](../009-algebraic-category-catalogue/tasks.md) | T001–T004, T006–T013 |
 | Definitions | [002](tasks.md) | T004–T005, T112–T113, T115, T117, T119–T121, T137, T123–T125, T009–T086, T134 |
 | Definitions | [003](../003-arithmetic-lattice-foundations/tasks.md) | T001–T002, T050–T051, T003–T006, T052–T053, T007–T008, T010–T011, T013–T014, T017–T018, T054, T020–T021, T023, T025, T027, T030–T031, T033–T037, T040, T043–T044, T047 |
@@ -47,7 +48,7 @@ of their definition-bearing tasks; tier-1 and independent source review still ap
 | Definitions | [006](../006-reflection-and-toric-geometry/tasks.md) | T001–T002, T004, T006, T009–T012 |
 | Definitions | [008](../008-manifolds-hodge-and-periods/tasks.md) | T001–T016 |
 | Definitions | [004](../004-abelian-projectivity/tasks.md) | T001–T004, T006 |
-| Independent proofs | [002](tasks.md) | T087–T106, T006–T008, T114, T116, T118, T136, T122, T132–T133, T135 |
+| Independent proofs | [002](tasks.md) | T006–T008, T114, T116, T118, T136, T122, T132–T133, T087–T106, T135 (actual M9 prerequisites are followed immediately as above) |
 | Independent proofs | [003](../003-arithmetic-lattice-foundations/tasks.md) | T015, T024, T028, T032, T041, T045–T046, T055–T059, T048 |
 | Independent proofs | [006](../006-reflection-and-toric-geometry/tasks.md) | T003, T005, T007–T008 |
 | Independent proofs | [009](../009-algebraic-category-catalogue/tasks.md) | T005 |
@@ -107,7 +108,9 @@ they do not create duplicate implementations.
   (data-model.md `MappingRow.construction_prerequisites`). Regenerate `FOUNDATIONAL_FRONTIER.md`
   and `FOUNDATIONAL_DEFINITIONS.tsv` in the same commit. Decision: D18. Check: `just
   foundational-frontier` and `python3 scripts/foundational_definition_index.py` exit 0; the three
-  units keep their routes and `[realized]`. Consumer: every later task.
+  units keep their routes and `[realized]`. The mixed-unit completion transition in
+  Contract T has a focused regression in `tests/test_foundational_frontier.py`.
+  Consumer: every later task.
 - [ ] T002 [P] Record for each source its Zotero item key and the key of its extraction
   attachment in `corpus/foundational-source-corpus.md` (data-model.md `Source.item_key`), read
   through the live library (the `zotero` skill, `health()` first); for FC17 name
@@ -150,11 +153,15 @@ they do not create duplicate implementations.
   and an explicit report of `ENOSPC` (COMPLAINTS.md, "Full host volume can kill Lean gates and strand
   otherwise-green staged work"; GitHub #150). Decision: D23. Check: a run below the threshold stops
   before the step with the diagnostic.
-- [ ] T131 [P] #118: run `.github/workflows/ci.yml` in the research image container with no
+- [x] T131 #118: run `.github/workflows/ci.yml` in the research image container with no
   installation of Lean, elan, uv or ripgrep and no Mathlib cache fetch; keep `lean-toolchain` and
   `lake-manifest.json` at the revisions that the image records, with the lakefile requiring
   Mathlib at `master`. Decision: D24. Check: `just test` passes inside the published image on the
-  Mathlib revision that it records, and the workflow runs in that image.
+  Mathlib revision that it records, and the workflow runs in that image from an unprepared
+  checkout. Acceptance: the reviewed repair is integrated into `origin/main`, with a successful
+  image CI run for the integrated revision. Consumer: leaf-contracts T022. The image repair
+  uses the complete existing `just test` gate; T130 and T129 still widen and repair its module
+  coverage independently and are not prerequisites of this environment repair.
 
 ## Phase 2: Consumer intake (US5, constitution M9)
 
@@ -162,7 +169,9 @@ Each consumer request is taken in at once (D9, D23, D24). A task of this phase f
 COMPLAINTS.md entry with the source at its own revision; a repair that has landed closes the entry
 with its evidence (LC-05, "On resolution"). The task then delivers what remains, with the search of
 plan.md "Search before authoring", the source statements read from the library, Contract D for a
-definition and Contract T for a theorem.
+definition and Contract T for a theorem. T006–T008 and other independent proofs in this
+phase retain the independent-proof band; only the exact proof needed as an actual M9
+prerequisite precedes its consumer. Their intake and source searches do not delay definitions.
 
 - [ ] T004 [US5] Search and source the request of COMPLAINTS.md, "Orthogonal groups of orthogonal
   direct sums need their structure theorem": run the search of plan.md "Search before authoring"
@@ -300,12 +309,15 @@ definition and Contract T for a theorem.
   upstream Mathlib, the existing corpus mappings, formalization-corpus API and wider ecosystem
   under M8; compare actual hypotheses, conclusions and definitions. Reuse/import/port first.
   Add each missing requirement to its existing feature's spec.md, plan.md and tasks.md, with
-  source passage, exact obligation, actual prerequisite IDs and acceptance proposition. Construct
-  all outstanding definitional clauses at their mathematical owners under Contract D, including
-  mixed entries; route independent proof clauses to their proof tasks under T135. Do not treat
+  source passage, exact obligation, actual prerequisite IDs and acceptance proposition. Execute all outstanding definitional clauses, including mixed entries, through their
+  existing or newly identified owning feature tasks under Contract D; T134 records intake and
+  verifies their results, not a second implementation. Its intake is performed at the listed
+  position; completion requires all of those owning definition tasks to have delivered.
+  Follow their exact prerequisites even when their feature occurs later in the definition band. Route independent proof clauses to
+  their owning proof tasks, verified under T135. Do not treat
   conjectures as theorems, or an absent citation as an axiom. Files: the owning feature artifacts,
   source record in #226 and the actual owner modules in `LeanCategories/`; include source mapping
-  rows where applicable. Check: every label in the SHA-256-pinned catalogue has a traceable
+  rows where applicable. Check: every label in the FR-027 SHA-256-pinned catalogue has a traceable
   disposition, each missing definition has a verified source-faithful declaration, and no proof
   gap is disguised as a definition or a source ambiguity. Tier 1 and Contract R.
 - [ ] T137 [US5] #86: establish the definitions at `LeanCategories/Algebra/{SatakeDiagramData,RealFormData}.lean`:
@@ -468,7 +480,10 @@ exits 0 and the unit leaves the pending population; Contract R.
   keeping a local declaration only where the source interface requires it, with that argument in
   the row. Inputs: every Definitions cell ticked (T009, T011, T013, T015, T017, T019, T023, T025,
   T028, T037, T048, T065, T067). Decision: D19. Check: a final source-ordered pass over the
-  selection finds no duplicate owner; tier 1 on each changed module.
+  selection finds no duplicate owner. In the same pass check the entire catalogue's
+  corpus-citing registry rows (FR-024), not just rows changed by this feature: at the reviewed
+  revision each cited unit resolves to exactly its mapping declaration; missing or mismatched
+  rows fail and are corrected at their owner. Tier 1 on each changed module.
 
 ## Phase 6: Sweep III, the source-conformance pass and Milestone 2 (US3)
 
@@ -495,7 +510,7 @@ revision.
 - [ ] T084 [P] [US3] FC16 (162 units). Inputs: T068.
 - [ ] T085 [P] [US3] FC17 (861 units). Inputs: T068.
 - [ ] T086 [US3] Milestone 2 (`definition-realization-convergence`): every Definitions cell is
-  ticked, T069–T085 found no plausible, partial, weakened or over-specialized row, and `just test`
+  ticked, T069–T085 recorded every clause comparison and found no merely plausible, partial, weakened or over-specialized row, and `just test`
   passes on that revision. Files: `corpus/foundational-corpus-status.md` (unchanged if all
   ticks hold). Performs no other work.
 
@@ -517,7 +532,8 @@ revision.
 Each task applies Contract T to every pending theorem unit of its source (units.md, "Sweep IV:
 pending theorem units"), in dependency order with source order as the tie-break, and ends with
 Contract C for the source's Theorems cell (data-model.md `LedgerCell.ticked`); each unit's search
-record and `[realized]` go in data-model.md `MappingRow.verdict`. Files: the source's mapping
+record and `[realized]` (theorem-only) or `[theorems-realized]` (mixed) go in
+data-model.md `MappingRow.verdict`. Preserve both clauses and their evidence. Files: the source's mapping
 records and the Lean owners of its definitions. Inputs: T086; per source, its ticked Mapping cell. Decisions: D4, D12,
 D13. Check: tier 1 per unit; the source leaves the pending population; `just test` at the cell's
 closure.
@@ -552,9 +568,9 @@ closure.
   `LeanCategories/Lattices/Valued/WythoffCoarsenedFamily.lean`. Acceptance: discharge
   `ParabolicReduced`, `reduced_gallery` and `gallery` from the original datum, not new hypotheses.
   Tier 1 and Contract R. This is an actual prerequisite of T121's fan laws.
-- [ ] T135 [US5] #226, research-book foundations (FR-027, D25): prove or reuse/import/port every
-  remaining independent source result routed by T134, at its general mathematical owner and
-  with its exact hypotheses and conclusion (Contract T). The cited book proof requirements are
+- [ ] T135 [US5] #226, research-book foundations (FR-027, D25): verify every remaining independent
+  source result routed by T134 through its owning proof task, which proves or
+  reuses/imports/ports it with its exact hypotheses and conclusion (Contract T). The cited book proof requirements are
   inputs, not hypotheses to add silently. For `prop:coble-boundary-intersections`, verify the
   general intersection and canonical-degree formulas, additivity in the divisor and invariance
   under linear equivalence at their owners, and the applicability of their hypotheses. Preserve
@@ -595,7 +611,9 @@ closure.
 
 - Phase 1 comes before every later phase (T001: the selector; T002: the source locators; T003: the
   acceptance rules that reviewers apply; T130 then T129: a green full gate over every module).
-  No task uses the results of T126–T128 or T131.
+  No internal corpus task uses the results of T126–T128. T131 supplies the compatible
+  published formal revision required by leaf-contracts T022; under M11, follow this
+  exact prerequisite before its consumer without waiting for unrelated work.
 - Phase 2 (M9 intake) depends only on Phase 1. T113 and T114 share `Cusp*.lean` with T112 and run
   after it; the other intake tasks are independent.
 - Phases 3 and 4 produce the Definitions cells; Phase 5 needs all of them; Phase 6 needs Phase 5;
@@ -617,7 +635,7 @@ T036 secant and tangent lines
 ```
 
 These drafts touch different files and have no open input. Their Lean checks run one at a time
-under `flock .tmp/lean.lock`. T031 comes before T032, and T029 before T030.
+through the machine-wide admission mechanism (E10). T031 comes before T032, and T029 before T030.
 
 ## Implementation Strategy
 

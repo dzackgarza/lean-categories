@@ -59,14 +59,14 @@ host-wide across worktrees (E10, LC-248-D01); Beam's resident owner takes the sa
 and applies its explicit budget to that whole interval, distinguishing lock-wait timeout from
 producer timeout (LC-248-E02). `just test-ci`/`just test` remain the independent full gate.
 
-**Language/Version**: Lean 4, toolchain of `lean-toolchain` (`leanprover/lean4:v4.37.0-rc1`)
+**Language/Version**: Lean 4, toolchain of `lean-toolchain`
 **Primary Dependencies**: Mathlib (`rev = "master"` in `lakefile.toml`, locked in `lake-manifest.json`), BrauerGroup
 **Storage**: Lean source files; registry rows through `normalized_registry`
 **Testing**: Lean test modules with `example`, `#guard_msgs` and theorems (`Reg/*Tests.lean`, `Reg/*Probes.lean`, `Sem/*Tests.lean`); `just test`
 **Target Platform**: Linux, research image `ghcr.io/dzackgarza/sage:develop` (constitution E5)
 **Project Type**: Lean library (formal mathematics and its registry)
 **Performance Goals**: tier-1 loop of each task under 300 s (constitution E1, E4)
-**Constraints**: one admitted Lean producer through the machine-wide admission slot (E10); no `sorry`, no axiom (M3). T088 precedes later large formalization batches, preserves the separate T001 300-second dependent check, and keeps focused feedback's full entry-to-completion timeout and lock-wait evidence under a 60-second ordinary budget. The pinned bundled Beam/CLI and independent Lake batch verification use distinct roles, never competing defaults; no new semantic service or bespoke protocol is introduced.
+**Constraints**: one admitted Lean producer through the machine-wide shared QC admission slot (E10); no `sorry`, no axiom (M3). T088 precedes later large formalization batches, preserves the separate T001 300-second dependent check, and keeps focused feedback's full entry-to-completion timeout and lock-wait evidence under a 60-second ordinary budget. The pinned bundled Beam/CLI and independent Lake batch verification use distinct roles, never competing defaults; no new semantic service or bespoke protocol is introduced.
 **Scale/Scope**: 44 mathematical issues (#182 to #225) and 7 COMPLAINTS.md entries; the
 separate #248 feedback-loop amendment (engineering support, not a 45th mathematical input);
 100 registered categories; 675 registry rows at `443fba9`
@@ -89,8 +89,8 @@ evidence mechanism.
 step only when explicitly requested. `just profile`, `just imports` and `just lint` call the
 native Lake options without editing source (`lake shake --explain`, `lake query`, structured
 `lake env lean -Dlinter...`), while `just test-commit`, `just test-push`, `just test-ci` and
-`just test` are separate, progressively stronger gates. The measured paired-edit record is a
-small script writing the existing `build-timings/` records; no second report system is added.
+`just test` are separate, progressively stronger gates. The edit-to-result record is written through the existing `build-timings/` writer; no second
+report system and no paired timing campaign is added.
 
 The declaration/proof demonstration uses an existing registry module and one real importing module.
 A scratch source edit under `.tmp-*` supplies the paired before/after consumer; it is never added to
@@ -110,15 +110,34 @@ workspace-root argument and does not add a downstream import to this package.
 | M6 | A cell for every parallel route; chosen data never from existence | FR-001, FR-002, FR-015, FR-017, FR-019 |
 | M7 | One field per meaning; schema changes owned here | data-model.md: references by existing rows; notation migrates `name` |
 | M8 | Search record per issue | first task of each issue |
-| M9 | Consumer workstream works here from the issue and sources | tasks name no kernel file as an input |
+| M9 | Formal authors use the owning issue and mathematical sources; acceptance cases never shape a definition | Source review and reuse record per task |
 | M10 | Independent review of each change | task acceptance includes review by an author who did not write the change |
 | M11 | Repository-wide definition-first Spec Kit order (002 tasks.md); actual prerequisites first | pass; the #248 feedback extension is a prerequisite of dependent work, not a change to definition-first mathematical order |
-| E1-E8 | Tier-1 loop, durable logs, timing records | Phase 1 tasks T001-T003 |
-| E10 | Single Lean process, shared lock, bounded resources | pass; every Beam/Lake/build recipe uses the existing lock and store, with no second compiler server or fan-out |
-| M12 | Defect records and workarounds | pass; this is development tooling and adds no mathematical defect or workaround; the Actions-PR delivery block is recorded in its evidence file, not worked around |
-| M13 | Evidence model | pass; Beam diagnostics, checkpoints and probes are development feedback only, never mathematical or acceptance authority |
+| M12 | Record observed failures with the five-field workaround record where applicable | pass; this is development tooling and adds no mathematical defect or workaround; the Actions-PR delivery block is recorded in its evidence file, not worked around |
+| M13 | Distinguish implementation evidence, source review and consumer acceptance | pass; Beam diagnostics, checkpoints and probes are development feedback only, never mathematical or acceptance authority |
+| E1 | Bounded real focused elaboration and full dependency check | T001, T088 |
+| E2 | Public mathematical interfaces tested without mocks | Named acceptance modules per task |
+| E3 | Corrections preserve the lessons in CONTRIBUTING.md | Review each correction against the applicable LC rules |
+| E4 | Short focused edit/check cycles before widening work | T001, T088 |
+| E5 | Use the shared research image and its pinned dependencies | Feature 002 T131 |
+| E6 | Durable logs identify the tested revision and outcome | T002 |
+| E7 | Timing records retain run, revision, environment and input | T003; `scripts/build-timing.sh` |
+| E8 | Optimize observed bottlenecks, not guessed performance | T088: repair concrete obstructions to the real edit loop |
+| E10 | One admitted Lean producer; forward Git history; repository-local state | T001, T088, feature 002 T131; explicit pathspec commits |
 
-Gate result: pass. No violation is justified in Complexity Tracking.
+These checks are requirements for execution, not evidence that unfinished tasks have passed.
+No constitutional exception is authorized.
+
+## Initial finite interface and rich feedback
+
+T089 owns FR-054, after the exact predicate/extent prerequisites and groundwork
+identified in tasks.md under the repository-wide M11 order.
+It extends the existing Foundation Objects, Morphisms, FiniteObjects,
+FiniteSubsetLiterals and Cardinality modules with the missing mathematical
+interfaces and the focused tests named by T089. The ordinary finite
+representation is a comparison with the actual subtype extent, not a
+replacement for it. T088 owns FR-053/US10 and preserves T001–T003, with
+acceptance SC-012; neither task is marked complete by successful setup.
 
 ## Checks of this repository
 
@@ -128,7 +147,8 @@ Gate result: pass. No violation is justified in Complexity Tracking.
 | Full gate | `just test` (build, `lean-no-sorry`, vacuity audit, Mathlib lint audit, unused-variable check, axiom audit) | `justfile` |
 | CI | `just test-ci` on push | `.github/workflows/ci.yml` |
 
-Every task passes tier 1 at each change. The full gate runs at the end of each phase.
+Every task passes tier 1 at each change. CI runs the full gate on push; T042 is
+the final full-gate milestone on main.
 
 ## Search before authoring
 
@@ -276,8 +296,8 @@ Each row gives the files to add or change and the registry rows. New modules are
 
 ### FR-008 (#184): written forms of morphisms and methods
 
-- `Reg/Entry.lean`: `NotationForm` (prefix, infix, postfix, delimited with open and close
-  tokens) and `notation : Option NotationForm` on `MorphismEntry` and `MethodEntry`.
+- `Reg/Entry.lean`: `NotationForm` and the single notation field on rows declaring written
+  forms, using the typed patterns in data-model.md (including construction forms).
 - `Reg/Semantic.lean`: the projected index from written form to rows; refusal of two rows with one
   form at one owner; refusal of a notation equal to the function-call form of `name`.
 - Rows: absolute value (`|x|`) and square root in `Sem/Algebra/NumberSystems.lean`; cardinality
@@ -413,10 +433,10 @@ its category holds the row); the kernel upstream task precedes that category tas
 | Requirement | Issue | Files and registry rows | Test module | Kernel upstream task, consumer |
 | --- | --- | --- | --- | --- |
 | FR-033 | #216 | `Sem/Foundation/Cardinality.lean`: an operation `op.cardinals.power` at `cat.cardinals` declared by `Cardinal.power`; the theorem $\lvert\mathcal{P}(A)\rvert = 2^{\lvert A \rvert}$ from `Cardinal.mk_set`; the finite value from `Cardinal.natCast_pow` | a new `Sem/Foundation/CardinalArithmeticTests.lean` | T332, Cardinals V1 (T201) |
-| FR-034 | #212 | `Sem/Algebra/NumberSystems.lean`: a `choice` operation `mor.sets.real_approximation` on $\mathbb{R} \times \mathbb{Q}_{>0}$ with its `ChoiceFibre` (FR-017): fibre $\{a \in \mathbb{Q} \mid \lvert x - a \rvert < \varepsilon\}$, admissibility, inhabitation from `exists_rat_btwn`; the result retains $x$, $\varepsilon$ and $a$ | a new `Sem/Algebra/NumberSystemsTests.lean` | T328, Sets V1 (T202) |
+| FR-034 | #212 | `Sem/Algebra/NumberSystems.lean`: a `choice` operation `mor.sets.real_approximation` on $\mathbb{R} \times \mathbb{Q}_{>0}$ with its `ChoiceFibre` (FR-017): real fibre $(a,\delta)$ with $0<\delta\leq\varepsilon$, $\lvert x-a\rvert<\delta$; retain $x,\varepsilon,a,\delta$; complex fibre of FR-034 with rational coordinate/value projections and selected positive bound; inhabitation by rational density and the triangle inequality | a new `Sem/Algebra/NumberSystemsTests.lean` | T328, Sets V1 (T202) |
 | FR-035 | #215 | `Sem/Algebra/NumberSystems.lean`: a `fixed` morphism `mor.sets.complex_sqrt` $\mathbb{C} \to \mathbb{C}$, $z \mapsto z^{1/2}$ by `Complex.cpow`, next to `mor.sets.real_sqrt`, with the theorem $\sqrt{-4} = 2i$ and the notation of FR-008 (`√`) | `Sem/Algebra/NumberSystemsTests.lean` | T331, Sets V1 (T202) |
 | FR-036 | #213 | `Sem/Algebra/NamedCommutativeRings.lean`: a morphism `mor.sets.ufd_factorization` at the unique factorization domains with a normalization (unit and multiset of normalized factors, `normalizedFactors`); its value at $\mathbb{Z}$ | a new `Sem/Algebra/FactorizationTests.lean` | T329, Commutative rings V1 (T221) |
-| FR-037 | #214 | `Sem/Algebra/NamedCommutativeRings.lean`: a predicate `mor.sets.is_prime` $R \to \Omega$ on the elements of a commutative ring, declared by `Prime`, with the procedure at $\mathbb{Z}$ through `Int.prime_iff_natAbs_prime` and `mor.sets.nat_is_prime` (`Sem/Algebra/Semirings.lean:199`) | `Sem/EvidenceTests.lean` | T330, Commutative rings V1 (T221) |
+| FR-037 | #214 | `Sem/Algebra/NamedCommutativeRings.lean`: a predicate `mor.sets.is_prime` $R \to \Omega$ on the elements of a commutative ring, declared by `Prime`, with the procedure at $\mathbb{Z}$ through `Int.prime_iff_natAbs_prime` and `mor.sets.nat_is_prime` (`Sem/Algebra/Semirings.lean:199`); at the actual UFD owner, irreducibility and normalized divisibility gcd including zero, multiplicity minima on nonzero inputs and comparison with a normalized generator only on the principal locus, as specified in FR-037 | `Sem/EvidenceTests.lean` (including the nonprincipal ideal $(2,x)$ in $\mathbb{Z}[x]$ as in T069) | T330, Commutative rings V1 (T221) |
 | FR-038 | #218 | `Sem/Algebra/Polynomials.lean`: a morphism `mor.sets.polynomial_root_multiset` next to `mor.sets.polynomial_roots` (`:354`), declared by `Polynomial.roots`, with the count and root-set theorems | `Sem/PolynomialContractTests.lean` | T334, Commutative rings V1 (T221) |
 | FR-039 | #219 | `Sem/Algebra/Series.lean`: a morphism `mor.sets.power_series_truncation` $R[[t]] \to R[[t]]/(t^n)$ declared by the $R$-algebra map `Ideal.Quotient.mkₐ R (Ideal.span {X ^ n})`, the identification of the target with `PowerSeries.trunc n`, and the notation $\sum_{k<n} a_k t^k + O(t^n)$ | a new `Sem/Algebra/SeriesTests.lean` | T335, Commutative rings V1 (T221) |
 | FR-040 | #220 | `Sem/Algebra/Series.lean`: an inclusion row `incl.sets.power_series_map` declared by `PowerSeries.map f` for injective $f$, at `algebraMap ℚ ℝ` | `Sem/Algebra/SeriesTests.lean` | T336, Commutative rings V1 (T221) |
@@ -424,7 +444,7 @@ its category holds the row); the kernel upstream task precedes that category tas
 | FR-042 | #217 | `Sem/Modules/LinearMaps.lean`, `Sem/Algebra/LinearAlgebra.lean`: a morphism row `mor.modules.formula_linear_map` from a function $R^n \to R^m$ and a proof of `IsLinearMap`, with the procedure that settles linearity for a formula linear in its binders; kernel and image through `mor.sets.matrix_ker` and the image row by `LinearMap.toMatrix'` | `Sem/Modules/LinearMapsTests.lean` | T333, Modules V1 (T224) |
 | FR-043 | #222 | `Sem/Modules/CatalogueRegistration.lean`: an object row `obj.modules.integers_mod` next to `obj.modules.regular` (`:457`), `ModuleCat.of ℤ (ZMod n)`, with its written form | `Sem/Modules/LinearMapsTests.lean` | T338, Modules V1 (T224) |
 | FR-044 | #223 | `Sem/Algebra/Differentials.lean`: a morphism row `mor.modules.polynomial_derivative` next to `mor.sets.polynomial_derivative` (`:172`), declared by `Polynomial.derivative` as a linear map, with the theorem that its underlying map is the set map | `Sem/Modules/LinearMapsTests.lean` | T339, Modules V1 (T224) |
-| FR-045 | #224 | `Sem/Foundation/Catalogue.lean`: object rows `obj.enumerated_sets.naturals`, `obj.enumerated_sets.integers` and `obj.enumerated_sets.rationals` of `cat.enumerated_sets` (`:13`) with `Denumerable.ofNat`; the morphism `mor.sets.enumeration_at` $k \mapsto X[k]$; the progressions of FR-018 as objects | a new `Sem/Foundation/EnumeratedSetsTests.lean` | T340, Enumerated sets V1 (T250) |
+| FR-045 | #224 | `Sem/Foundation/Catalogue.lean`: object rows `obj.enumerated_sets.naturals`, `obj.enumerated_sets.integers` and `obj.enumerated_sets.rationals` of `cat.enumerated_sets` (`:13`) with `Denumerable.ofNat`; the morphism `mor.sets.enumeration_at` $k \mapsto X[k]$; the progressions of FR-018 as objects; the selected finite frame, inverse carrier comparisons and rankings of FR-045 (#10) at `Modules/TruncatedResolutions.lean`, `Sem/Foundation/Rankings.lean` and the catalogue | `Sem/Foundation/EnumeratedSetsTests.lean` and the mathematical ranking/finite-frame tests of T077 | T340, Enumerated sets V1 (T250), cas-dsl T153 |
 | FR-046 | #225 | `Sem/Modules/Operations.lean`: the actual ideal poset/core interface, principal object and finite-family image/selected cover and generator-fibre operations of FR-046, using `Ideal.span {a}` and the actual free-module map, with the principal ideal written form `(a)`, and the theorem $\operatorname{Ann}_{\mathbb{Z}}(\mathbb{Z}/4) = (4)$ for `fun.modules.annihilator` (`:59`) | a new `Sem/Modules/IdealTests.lean` | T341, Ideals V1 (T252) |
 
 The row identifiers of this table are the catalogue IDs of the rows; the leaves specs of
@@ -455,7 +475,7 @@ Each requirement adds a structural edge that the [computational milestones](http
 | --- | --- | --- | --- |
 | FR-022 | #201 | `Sem/Exceptional/CatalogueRegistration.lean`: `cat.crystals` with a non-opaque expression; a structural functor row to `cat.sets` declared by `crystalsToSets` (`Exceptional/Mathlib.lean:153`); delete `oport.crystals.sets` | T225, before the V3 task of `cat.crystals` |
 | FR-023 | #202 | `Sem/Foundation/`: `cat.topological_spaces` (Mathlib `TopCat`) with its structural forget; `Sem/Algebra/Schemes.lean`: structural `fun.schemes.space` declared by `Scheme.forgetToTop` | T226, before the V3 task of `cat.schemes` |
-| FR-024 | #203 | `Sem/Modules/Operations.lean`: structural functor from `cat.ideals_r` to `cat.subobjects_modules_r` at the regular module | T227, before Ideals V1 (T252) |
+| FR-024 | #203 | `Sem/Modules/Operations.lean`: structural functor from the ideal inclusion preorder `cat.ideal_inclusions_r` to `cat.subobjects_modules_r` at the regular module, with the core comparison to `cat.ideals_r` | T227, before Ideals V1 (T252) |
 | FR-025 | #204 | `Reg/Semantic.lean` `SemanticState.structuralEdges` (`:1680-1693`): derive `refine(B, c) → B`; the immediate-functor validation (`validateImmediateFunctor`) refuses a row equal to it | T228, before the V3 task of the first refined category of forms over rings |
 | FR-026 | #205 | `Sem/FibrationRegistration.lean`: structural `fun.bilin_forms.module` from `cat.bilin_forms_over_rings` to `cat.modules_over_rings_ext` | T229, before the V3 task of `cat.bilin_forms_over_rings` |
 | FR-027 | #206 | `Sem/QuadFibrationRegistration.lean`: structural `fun.quad_forms.module` to `cat.modules_over_rings_ext` | T230, before the V3 task of `cat.quad_forms_over_rings` |

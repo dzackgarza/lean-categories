@@ -1,5 +1,8 @@
 # Delivery blocker: the Actions token cannot open the pull request
 
+> Task IDs in this historical record predate the integration of main's own #248 umbrella task.
+> `T094` below is now `T348`; `T091`/`T092` are now `T345`/`T346`.
+
 The branch `itree/248` is pushed and every change is committed. The remaining delivery step is
 opening the pull request with `Closes #248`, and this environment cannot do it.
 

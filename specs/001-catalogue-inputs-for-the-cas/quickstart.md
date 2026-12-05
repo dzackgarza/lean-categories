@@ -23,12 +23,12 @@ project root, real source updates and completed current-version diagnostics, fol
 Lake verification. A checkpoint is not batch authority and may retain warnings or invalid content.
 The ordinary focused selector remains `just test-file` on one real Lean file under the 60-second
 default total admission budget; this is distinct from T001's 300-second complete dependent check.
-Cross-worktree admission uses the repository's Git-common lock, preserving compatible shared cache
+Cross-worktree and cross-repository admission use the machine-wide shared QC slot, preserving compatible shared cache
 artifacts and independent mutable traces. Public setup, profile, build, server, broad lint and CI
 commands remain private; only focused checks and explicit changed-input preparation are public.
-The D01/E02 red witnesses and subsequent paired controls are retained under
+The D01/E02 red witnesses and subsequent behavioral controls are retained under
 `docs/evidence/issue-248-fast-rich-feedback/`. The durable record of the loop, its public/private
-surface and the measured evidence is [`docs/beam-feedback.md`](../../docs/beam-feedback.md); the
+surface and the recorded evidence is [`docs/beam-feedback.md`](../../docs/beam-feedback.md); the
 one source-derived definition/proof repair and its dependent evidence are in
 [`source-derived-repair.md`](../../docs/evidence/issue-248-fast-rich-feedback/source-derived-repair.md).
 They do not replace the complete #248 acceptance or M10 independent review.

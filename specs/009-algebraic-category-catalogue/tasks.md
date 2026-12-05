@@ -61,6 +61,7 @@ precede independent proof work, including across features. Each task records its
   `Sem/Algebra/GroupActions.lean`. Inputs: 001 T086. Acceptance in a new
   `Sem/Algebra/GroupTests.lean`: the permutation representation of $\mathbf{Sym}(3)$ on
   $\{1, 2, 3\}$; $\langle a \mid a^n \rangle \cong \mathbb Z/n$.
+  Acceptance also includes the equivariant action on orbits and fixed points, as specified in the [ordinary mathematical interfaces](../001-catalogue-inputs-for-the-cas/spec.md#mathematical-interfaces-of-the-category-versions).
 - [ ] T007 [US3] #103 FR-005: invariant factors of finite abelian groups as an invariant on the core
   with the chosen decomposition. Files: `Algebra/FiniteAbelian.lean`. Decision: D4. Acceptance in
   `Sem/Algebra/GroupTests.lean`: $\mathbb Z/4 \times \mathbb Z/6$ has invariant factors $(2, 12)$.
@@ -68,6 +69,7 @@ precede independent proof work, including across features. Each task records its
   saturation theorem. Files: a new `Modules/GroupModules.lean`. Decision: D5. Acceptance in a new
   `Modules/GroupModulesTests.lean`: the swap on $\mathbb Z^2$ has invariants the diagonal and
   coinvariants $\mathbb Z$.
+  Acceptance also includes the invariant/coinvariant restriction and descent and their adjunctions, as specified in the [ordinary mathematical interfaces](../001-catalogue-inputs-for-the-cas/spec.md#mathematical-interfaces-of-the-category-versions).
 - [ ] T009 [US3] #106 FR-007: finitely generated groups, the subgroup constructions, the Schreier
   theorem and generating families as `choice` operations. Files: `Algebra/GroupGeneration.lean`,
   `Sem/Algebra/GroupActions.lean`. Inputs: 001 T037. Acceptance in `Sem/Algebra/GroupTests.lean`:
@@ -81,15 +83,18 @@ precede independent proof work, including across features. Each task records its
   long exact sequence at their FC05 owners. Files: `Homological/`, a new
   `Sem/Modules/Complexes.lean`. Decision: D6. Acceptance in a new `Sem/Modules/ComplexesTests.lean`:
   a differential with $d^2 \neq 0$ is refused; the sequence of $0 \to \mathbb Z \xrightarrow{2} \mathbb Z \to \mathbb Z/2 \to 0$.
+  Acceptance also includes the signed tensor and actual cycle/boundary/class maps, as specified in the [ordinary mathematical interfaces](../001-catalogue-inputs-for-the-cas/spec.md#mathematical-interfaces-of-the-category-versions).
 - [ ] T011 [US4] #107 FR-008: register singular, group, sheaf and de Rham cohomology as composites
   through complexes and homology, at their corpus owners. Files: `Sem/Modules/Complexes.lean`.
   Inputs: T010. Acceptance in `Sem/Modules/ComplexesTests.lean`: each cohomology row is a composite
   that names the homology functor.
+  Acceptance also includes the induced cohomology maps, as specified in the [ordinary mathematical interfaces](../001-catalogue-inputs-for-the-cas/spec.md#mathematical-interfaces-of-the-category-versions).
 - [ ] T012 [US4] #108 FR-009: graded and differential graded algebras, Lie algebras, Clifford and
   exterior algebras and the cohomology ring. Files: `Algebra/GradedAntiderivation.lean`, a new
   `Sem/Algebra/GradedAlgebras.lean`. Inputs: 005 T017. Decision: D7. Acceptance in a new
   `Sem/Algebra/GradedAlgebrasTests.lean`: the Clifford algebra of $x^2 + y^2$ over $\mathbb R$ has
   its universal property; a degree-zero differential is refused.
+  Acceptance also includes the selected graded components and filtration-quotient maps, as specified in the [ordinary mathematical interfaces](../001-catalogue-inputs-for-the-cas/spec.md#mathematical-interfaces-of-the-category-versions).
 
 ## Phase 5: Registry and milestone
 

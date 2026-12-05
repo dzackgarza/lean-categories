@@ -138,8 +138,7 @@ The `just build`, `just loop`, `just test` and the public `just test-file`/`just
 revision, environment, input and Lake per-module elaboration times in tracked `build-timings/`
 records (a `.log` and a `.tsv` per run, named by commit and start time, outside the build tree;
 the `just test` step that builds `LeanCategories.All` records the whole library) -- see
-[`docs/build-timings.md`](docs/build-timings.md), which also carries the CI artifact step
-(retention 90 days) that still has to be added to `.github/workflows/ci.yml`.
+[`docs/build-timings.md`](docs/build-timings.md), and the CI artifact step in `.github/workflows/ci.yml` (retention 90 days).
 
 ## The foundational corpus
 

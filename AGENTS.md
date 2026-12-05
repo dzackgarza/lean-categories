@@ -1,11 +1,11 @@
 ## Mandatory shared Spec Kit workflow
 
-Every authorized repository assignment, including research, review, diagnosis, bug fixes and small source edits, uses the shared [owner-sdd workflow](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md). Before work, ensure the global `speckit-flow` command and native Spec Kit project are available; use the runbook to provision missing global tools once per host. Start or resume `speckit-flow start <stable-work-unit-identity>` in the owning repository/worktree. Use itree to select issue-owned work; execute every stage returned by the native workflow, with its required skills, global Frontier hooks, project hooks, convergence and contribution alignment, until verified delivery or a genuine recorded blocker. Do not manually select stages, start a substitute workflow, skip a stage, or copy Frontier or owner-sdd into this repository. Reuse the run and its work-unit identity on handoff. Independent review assignments use their own stable identity tied to the exact reviewed result; they do not advance the implementation run or authorize repairs. The existing constitution, mathematical requirements, work order and evidence obligations remain binding.
+Every authorized repository assignment, including research, review, diagnosis, bug fixes and small source edits, uses the shared [owner-sdd workflow](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md). Before work, ensure the global `speckit-flow` command and native Spec Kit project are available; use the runbook to provision missing global tools once per host. Start or resume `speckit-flow start <stable-work-unit-identity>` in the owning repository/worktree. Use itree to locate the issue owning the task selected by the repository-wide Spec Kit order under M11; execute every stage returned by the native workflow, with its required skills, global Frontier hooks, project hooks, convergence and contribution alignment, until verified delivery or a genuine recorded blocker. Do not manually select stages, start a substitute workflow, skip a stage, or copy Frontier or owner-sdd into this repository. Reuse the run and its work-unit identity on handoff. Independent review assignments use their own stable identity tied to the exact reviewed result; they do not advance the implementation run or authorize repairs. The existing constitution, mathematical requirements, work order and evidence obligations remain binding.
 
 > **Planning migration — Spec Kit and itree**
 >
-> Select the work-unit issue with itree. Use Spec Kit to plan and execute the work.
-> The issue body and comments hold the current plan, tasks, progress and evidence.
+> Select the task under M11 and locate its owning issue with itree. Use Spec Kit to plan and execute the work.
+> The issue body and comments hold the intake, source and acceptance evidence; the owning Spec Kit artifacts hold the plan, tasks and completion state.
 > Earlier instructions that assign this work to vault cards or a separate task list
 > identify records to migrate. Match each obligation to its owning issue. Preserve
 > task IDs, order, prerequisites, acceptance criteria and evidence. Verify the transfer
@@ -436,7 +436,7 @@ agent-memory add --scope project --type context --title <title> --content <conte
 agent-memory add --scope project --type reference --title <title> --content <content>
 ```
 
-Use Spec Kit to plan each itree work unit. Its GitHub issue owns the current plan, tasks and progress.
+Use Spec Kit to plan each work unit selected under M11. Its GitHub issue holds intake, source and acceptance evidence; its owning feature holds the plan and tasks.
 
 Use `agent-memory retrieve <key>`, `agent-memory update <key>`, and `agent-memory delete <key>` for memory CRUD.
 

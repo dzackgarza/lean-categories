@@ -264,8 +264,9 @@ Sources: `AGENTS.md`, "The evidence model"; kernel constitution C2, C10.
 
 ### E10. Process invariants
 
-- One Lean process at a time on the host, through `flock .tmp/lean.lock` (`AGENTS.md`, "One Lean
-  process at a time").
+- One admitted Lean producer at a time on the host, through the machine-wide shared QC
+  slot used by `scripts/lean-admission.sh` (`AGENTS.md`, "One Lean process at a time").
+  Nested steps reuse that admitted group; the total budget includes admission wait.
 - Bank work in commits before a wait; verify that a process is alive before waiting on it again
   (LC-08).
 - Build and probe state stays inside the repository (LC-21). `just update`, never a bare
@@ -300,4 +301,9 @@ the owner’s definition-first directive without weakening mathematical acceptan
 The definition-first requirement remains; the feature task lists now own cross-feature execution
 and completion. The issue tree is a navigation and intake record, not a competing work queue.
 
-**Version**: 5.1.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-05
+**Amendment (2026-12-05, E10).** The former repository-local `.tmp/lean.lock` path is
+replaced by the already-required machine-wide QC admission mechanism documented in AGENTS.md.
+The one-producer invariant is unchanged; the shared slot enforces it across repositories and
+worktrees, with the same bounded producer group for nested steps.
+
+**Version**: 5.1.1 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-05
