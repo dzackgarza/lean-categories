@@ -42,7 +42,8 @@ The dependency tree was provisioned by `scripts/cache-get.sh` in 3 m 13 s: 8,765
 The same gate was rerun at the evidence commit `e8e1dc57` (same Lean tree) and exited 0 in 21.3 s;
 its `build-timings/e8e1dc57…` records are retained. After the audit repairs it was rerun at
 `48934411`: exit 0 in 40.0 s with one timed module job (the candidate-scope witness had invalidated
-one olean), and its `build-timings/48934411…` records are retained.
+one olean), and its `build-timings/48934411…` records are retained. A further warm gate at `63475e67` exits 0
+in 19.8 s after the empty-ref and consumer repairs.
 
 The fresh cold build ran in the first gate attempt: `LeanCategories.All` reached 13,094 jobs and
 `Build completed successfully` in the `c1cca72b` log (2.8 MB retained). That attempt then stopped at
