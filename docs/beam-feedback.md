@@ -11,8 +11,9 @@ build, the repository audits or the `lean-cas-dsl` acceptance suite
 
 ## One loop, one admission slot
 
-The toolchain pinned in `lean-toolchain` (`leanprover/lean4:v4.37.0-rc1`) bundles `lean-beam` and
-`lean-beam-mcp`. `scripts/beam-loop.sh` is the only owner of that CLI: it resolves the pinned
+The toolchain pinned in `lean-toolchain` (`leanprover/lean4:v4.37.0-rc2` at this delivery) bundles
+`lean-beam` and `lean-beam-mcp` in its own `bin`; `scripts/beam-env.sh` prepends that directory, so
+no separate Beam installation or ambient PATH entry is used. `scripts/beam-loop.sh` is the only owner of that CLI: it resolves the pinned
 toolchain, runs `lean-beam doctor`, and exposes `status`, `serve`, `stop`, `recover`, `check` and
 the supported probe/client subcommands. `scripts/beam_probe.py` prints the returned operation as
 classified JSON (transport failure, Lean semantic failure, partial progress, diagnostic completion,
@@ -40,7 +41,7 @@ The five layers are the existing ones, not a menu:
 
 | Layer | Caller | Command |
 | --- | --- | --- |
-| Edit | agent, one file | `just test-file FILE` (public, 60 s default), `just check-file FILE` (public Beam diagnostics) |
+| Edit | agent, one file | `just test-file FILE` (public, 60 s default), `just check-file FILE` (public, 60 s default Beam update+sync diagnostics; goals/speculation/checkpoint/refresh via the private `just beam` surface) |
 | Commit | pre-commit hook | `just test-commit` (private, staged index only) |
 | Push | pre-push hook | `just test-push` (private, outgoing refs only) |
 | CI / delivery | CI and the milestone | `just test-ci` / `just test` (private, full build and audits) |
@@ -115,7 +116,7 @@ outputs in its `logs/`. Host `runnervm5g69j`, toolchain `leanprover/lean4:v4.37.
 | Check | Command | Result |
 | --- | --- | --- |
 | Positive diagnostic on the committed source | `scripts/beam-loop.sh check …/Foundation/Cardinality.lean` | version 2, 0 errors, `save_ready: true`; after re-check, version 4, 0 errors |
-| Protected negative at the same declaration | pre-repair proof restored, same path/workspace | version 3, 3 real Lean type errors, not save-ready; restored blob equals `HEAD:` (`a8dbbcf4…`) |
+| Protected negative at the same declaration | pre-repair proof restored, same path/workspace | version 3, 3 real Lean type errors, not save-ready; restored blob equals the then-`HEAD` (`a8dbbcf4…` at `3122a91d`) |
 | Checkpoint | `save` on that file | `checkpoint_eligible`, 2 121 ms |
 | Dependent sync barrier | `sync …/FiniteSubsetLiterals.lean` before the checkpoint | `syncBarrierIncomplete`, naming the stale direct dependency and the `save → refresh` plan |
 | Dependent importer | `save` then `refresh …/FiniteSubsetLiterals.lean` | 2 800 ms, 0 diagnostics, save-ready |
@@ -132,7 +133,7 @@ proved by the blob hash matching `HEAD`, so the green result belongs to the publ
 than to a scratch file. Beam checkpoints remain server state; the ordinary `lake build` and the
 audits are the independent verdict.
 
-## Co-development with a consumer workspace (T092)
+## Co-development with a consumer workspace (T346)
 
 A consumer workspace on the same pinned toolchain is exercised with a real file outside the package,
 `.tmp-consumer/Consumer.lean` (source retained at
@@ -147,8 +148,10 @@ The run exits 0 in 1 720 ms: it prints the types of `CardinalLiteral.denote_fini
 `CardinalLiteral.denote_inj`, proves the positive finite denotation, and proves the two separating
 cases (`finite 3 ≠ finite 4`, `finite 3 ≠ ℵ₀`). The transcript and admission record are
 `logs/acceptance-22b20c24-consumer-check.log` and
-`logs/acceptance-22b20c24-consumer-admission.log`. The same script can inspect the consumer root
-with `BEAM_WORKSPACE_ROOT=/path/to/consumer scripts/beam-loop.sh check <file>`.
+`logs/acceptance-22b20c24-consumer-admission.log`. The script accepts a separate consumer workspace root with
+`BEAM_WORKSPACE_ROOT=/path/to/consumer scripts/beam-loop.sh check <file>`; the recorded run above
+is the module-outside-the-package form, because no separately pinned consumer Lake workspace is
+provisioned in this environment.
 
 The consumer is never imported into this package, `just test-ci` remains buildable without any
 downstream package, and a downstream answer is evidence at its own owner, never mathematical

@@ -58,7 +58,8 @@ loop +MODULES:
 test-file FILE:
     #!/usr/bin/env bash
     set -euo pipefail
-    source_path="{{FILE}}"
+    [ "$#" -eq 1 ] || { echo "test-file: expected one .lean source path" >&2; exit 2; }
+    source_path="$1"
     case "$source_path" in
         /*|*..*) echo "test-file: expected a repository-relative Lean source path" >&2; exit 2 ;;
         *.lean) ;;
@@ -118,13 +119,17 @@ beam *ARGS:
 
 [doc("Versioned Beam diagnostics for one repository-relative Lean source path.")]
 check-file FILE:
-    @scripts/beam-loop.sh check {{FILE}}
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [ "$#" -eq 1 ] || { echo "check-file: expected one .lean source path" >&2; exit 2; }
+    exec scripts/beam-loop.sh check "$1"
 
 [private]
 profile FILE:
     #!/usr/bin/env bash
     set -euo pipefail
-    source_path="{{FILE}}"
+    [ "$#" -eq 1 ] || { echo "profile: expected one .lean source path" >&2; exit 2; }
+    source_path="$1"
     case "$source_path" in /*|*..*) echo "profile: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "profile: expected one .lean source path" >&2; exit 2 ;; esac
     source scripts/beam-env.sh
     mkdir -p build-logs
@@ -170,7 +175,7 @@ test-commit *MODULES:
     set -euo pipefail
     source scripts/beam-env.sh
     sorry_scan="$HOME/ai-review-ci/tool-artifacts/scripts/lean_sorry_scan.py"
-    files=( {{MODULES}} )
+    files=( "$@" )
     if [ ${#files[@]} -eq 0 ]; then
       if ! git rev-parse --git-dir >/dev/null 2>&1; then
         echo "test-commit: not a git work tree; refusing to guess a staged set" >&2
@@ -228,7 +233,8 @@ test-prepare TARGET:
     export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
     lean_bin="$(scripts/lean-toolchain-bin.sh)"
     export PATH="$lean_bin:$PATH"
-    source_path="{{TARGET}}"
+    [ "$#" -eq 1 ] || { echo "test-prepare: expected one .lean source path" >&2; exit 2; }
+    source_path="$1"
     case "$source_path" in
         /*|*..*) echo "test-prepare: expected a repository-relative Lean source path" >&2; exit 2 ;;
         *.lean) ;;
@@ -302,7 +308,7 @@ test-push *MODULES:
     source scripts/beam-env.sh
     sorry_scan="$HOME/ai-review-ci/tool-artifacts/scripts/lean_sorry_scan.py"
     git rev-parse --git-dir >/dev/null 2>&1 || { echo "test-push: not a git work tree" >&2; exit 2; }
-    files=( {{MODULES}} )
+    files=( "$@" )
     if [ ${#files[@]} -eq 0 ] && [ ! -t 0 ]; then
       refs="$(mktemp)"
       trap 'rm -f -- "$refs"' EXIT

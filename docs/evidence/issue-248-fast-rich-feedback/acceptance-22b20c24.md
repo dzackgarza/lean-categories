@@ -123,9 +123,11 @@ records `budget_ms=600000` and `elapsed_ms=2580 status=0`.
 
 ## T092: a consumer workspace on the same pin
 
-The consumer lives outside the package, at `.tmp-consumer/Consumer.lean` (copy retained at
+The consumer module lives outside the package, at `.tmp-consumer/Consumer.lean` (copy retained at
 [`consumer/Consumer.lean.txt`](consumer/Consumer.lean.txt)). It imports only the published module and
-checks the changed interface the way a downstream consumer does after re-pinning:
+checks the changed interface the way a downstream consumer does after re-pinning. It is a module
+outside `LeanCategories/`, compiled in this workspace against the built library, not a separately
+pinned consumer Lake workspace:
 
 ```lean
 import LeanCategories.Catalogue.Semantics.Foundation.Cardinality

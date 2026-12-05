@@ -19,6 +19,11 @@ else
   echo "doctor: shared_store=$store (missing; run just cache)"
 fi
 
+if [ -f /opt/lean-image.json ]; then
+  echo "doctor: shared_image=$(tr -d '\n' < /opt/lean-image.json)"
+else
+  echo "doctor: shared_image=absent (no /opt/lean-image.json)"
+fi
 echo "doctor: memory_available_mb=$(free -m | awk '/^Mem:/ {print $7}')"
 echo "doctor: disk_available=$(df -h . | awk 'NR==2 {print $4}')"
 if pgrep -a -x 'lean|lake|beam-daemon' >/dev/null 2>&1; then

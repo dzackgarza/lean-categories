@@ -63,9 +63,10 @@ acceptance of #248.
   `f32678fb6c`. The worktree has no provisioned `.lake/packages` or build
   store yet, so delivery-boundary verification at the main pin requires
   provisioning before any Lean run is meaningful.
-- `lean-beam` is not installed on this host; `scripts/setup-beam.sh` and
-  `scripts/beam-loop.sh` must be exercised before Beam acceptance can be
-  claimed.
+- `lean-beam` 0.2.0 is bundled in the installed rc1 toolchain (not on the
+  ambient `PATH`); the merged pin is rc2, whose toolchain was absent and is
+  being installed. `scripts/beam-loop.sh` must be exercised at the merged pin
+  before Beam acceptance is claimed.
 
 ## Route
 

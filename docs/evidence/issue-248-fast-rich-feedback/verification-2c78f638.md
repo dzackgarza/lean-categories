@@ -21,10 +21,12 @@ per-file budget, entry-to-completion elapsed time from the admission record:
 | `LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean` | exit 0, `Build completed successfully (6650 jobs)` | `elapsed_ms=1520 status=0` |
 | `LeanCategories/Catalogue/Semantics/FiniteSubsetLiteralTests.lean` | exit 0, `Build completed successfully (6652 jobs)` | `elapsed_ms=1510 status=0` |
 
-The changed-file warnings are retained: `linter.unusedSimpArgs` at
-`Foundation/Cardinality.lean` (`Cardinal.mk_fin`) and `Foundation/FiniteSubsetLiterals.lean`
-(`NatTrans.comp_app`). They are redundant simp arguments, not changed hypotheses or hidden
-elaboration errors.
+The `linter.unusedSimpArgs` warning for `Cardinal.mk_fin` belongs to the earlier
+`a8dbbcf4`/`3122a91d` source: commit `c9cf1384` drops that unused argument, and no
+`Cardinal.mk_fin` occurrence appears in the `2c78f638` logs. The remaining
+`linter.unusedSimpArgs` warnings in the whole-library log are from unrelated modules
+(`Registry/RouteSearchCompleteness.lean`, `ForMathlib/GrothendieckFibers.lean`), not from the two
+changed files.
 
 `just check-file LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean` started a
 pinned Beam session under the same slot, returned document `version: 1` with

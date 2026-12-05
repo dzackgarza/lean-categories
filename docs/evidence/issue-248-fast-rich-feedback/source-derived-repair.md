@@ -5,6 +5,12 @@ This is the narrowed continuation record requested by
 one genuine repair on current Lean source, performed through the loop already on `itree/248`, with
 the dependent evidence. It is not a claim that #248 or feature 001 phase 51 is complete.
 
+> Revision note. The Beam sequence below was recorded at `3122a91d`, where the changed file's
+> blob was `a8dbbcf4…`; every "equals `HEAD:`" statement in this record is relative to that
+> revision. The final Lean revision is `c9cf1384`, which drops the then-unused `Cardinal.mk_fin`
+> argument from `denote_finite`; the committed blob at the recovery head is `423d9abb…`
+> (`git rev-parse HEAD:LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean`).
+
 ## Revision and environment
 
 | item | value |
@@ -42,10 +48,18 @@ theorem cardinality_literal (s : Finset X) :
       CardinalLiteral.denote (.finite s.card)
 ```
 
-was therefore true by the literal's definition rather than by the functor's action: the definitional
-shortcut hid the very comparison the consumer is supposed to state. This is a definition-ownership
-defect (one registered cardinality method, everything else reaches it), not an invented goal and not
-a weakened statement.
+was a real proof (`exact Cardinal.mk_coe_finset`) and its comparison was stated; what was duplicated
+was the finite cardinal's *source*, not the proof. Correcting that source is a definition-ownership
+repair under the repository's one-owner rule (M2/M8): after the edit the literal reaches the same
+registered functor as every other category, and the two dependent proofs must be rewritten because
+the definitional transparency they used is gone. The red diagnostics below are therefore caused by
+the source correction itself, and repairing them is the proof-repair half; the change is not a
+repair of a previously broken consumer and is not claimed to be one.
+
+The repair also adds the usable interface lemma `CardinalLiteral.denote_finite`, which states the
+functor's action on `Fin n` (`⟨n⟩`) and is used by both dependents. `denote_finite` proves the old
+and new bodies agree extensionally, as a source correction should; nothing is weakened or
+redefined.
 
 ### Source and reuse record (M8, M2, M11)
 
@@ -53,7 +67,7 @@ a weakened statement.
 
 | query / surface | result | use |
 | --- | --- | --- |
-| Mathlib `.lake/packages/mathlib`, `rg 'mk_fin' Mathlib/SetTheory/Cardinal` | `Mathlib/SetTheory/Cardinal/Order.lean:601 theorem mk_fin (n : ℕ) : #(Fin n) = n` | reused verbatim in `denote_finite` |
+| Mathlib `.lake/packages/mathlib`, `rg 'mk_fin' Mathlib/SetTheory/Cardinal` | `Mathlib/SetTheory/Cardinal/Order.lean:601 theorem mk_fin (n : ℕ) : #(Fin n) = n` | the source warrant that `#(Fin n) = n`; the final `denote_finite` closes by `simp [CardinalLiteral.denote, setsCardinality]` (commit `c9cf1384`) |
 | Mathlib, `rg 'mk_fintype'` | `Mathlib/SetTheory/Cardinal/Order.lean:208` | the general finite-cardinality statement behind `mk_fin` |
 | Mathlib, `rg 'CardinalLiteral' Mathlib` | 0 hits | no existing literal denotation to import |
 | Mathlib, `rg 'def .*cardinality.*Functor' Mathlib` | 0 hits | Mathlib has no `Sets → Card` cardinality functor; the local registration owns it |
@@ -81,7 +95,7 @@ No unrelated proof phase was opened.
 
 Commit `67497100` changes `CardinalLiteral.denote` to `setsCardinality.obj ⟨Fin n⟩` for finite
 literals, adds `@[simp] theorem CardinalLiteral.denote_finite (n) : (finite n).denote = ⟨n⟩`,
-and repairs the two proofs that had been written against the old definitional shortcut:
+and repairs the two proofs that relied on the old definition's transparency:
 
 - `CardinalLiteral.denote_inj` must now normalise `(finite n).denote` before applying
   `Nat.cast_injective` / `Cardinal.natCast_lt_aleph0`;
@@ -182,7 +196,7 @@ single-producer peak memory: `/usr/bin/time -v just test-file
 **maximum resident set size 1 937 904 KB (≈1.85 GiB)**, exit 0
 (`logs/verify-3122-focused-rss.log`, `.time`).
 
-The remaining `T090` recipes were exercised on the repaired module, each through admission and with a
+The remaining recipes (now T344) were exercised on the repaired module, each through admission and with a
 durable log:
 
 | recipe | command | exit | wall | result |
@@ -228,6 +242,14 @@ replay. Full log: `logs/batch-3122a91d-lake-build.log`.
   `sorryAx` occurrences. Full log: `logs/axiom-audit.log`.
 - Statement preservation: the `denote_inj` and `cardinality_literal` statements are unchanged from
   `main`; only proof terms change and `denote_finite` is added.
+
+## Negative-control limitation
+
+`FiniteSubsetLiteralTests.lean:70-104` returns `none` for any exception in the registered evaluation
+and treats `none` as "refused". The positive statements are kernel-checked and would catch a
+globally broken evaluator, but a failure selective to the negative statements is indistinguishable
+from a proper refusal. This is a pre-existing test helper, unchanged by the contribution; it is
+recorded here rather than silently counted as a stronger negative guarantee than it is.
 
 ## What this does not claim
 

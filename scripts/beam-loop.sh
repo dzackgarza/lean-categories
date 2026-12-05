@@ -134,10 +134,10 @@ case "$cmd" in
     fi
     "$BEAM_BIN" --root "$root" doctor >/dev/null
     beam_recover_stale
-    start_ns=$(date +%s%N)
+    start_ms=$(awk '{printf "%.0f\n", $1 * 1000}' /proc/uptime)
     log="$TMPDIR/beam-check.$$.log"
     set +e
-    LEAN_ADMISSION_BUDGET="$budget" "$root/scripts/lean-admission.sh" bash -c '
+    LEAN_ADMISSION_BUDGET="$budget" "$beam_env_root/scripts/lean-admission.sh" bash -c '
       set -euo pipefail
       beam="$1"; root="$2"; session="$3"; file="$4"; log="$5"
       stop_server() {
@@ -162,13 +162,40 @@ case "$cmd" in
     set -e
     rc="${producer_rcs[0]:-0}"
     if [ "$rc" -eq 0 ]; then rc="${producer_rcs[1]:-0}"; fi
-    end_ns=$(date +%s%N)
-    elapsed_ms=$(( (end_ns - start_ns) / 1000000 ))
+    end_ms=$(awk '{printf "%.0f\n", $1 * 1000}' /proc/uptime)
+    elapsed_ms=$(( end_ms - start_ms ))
     if [ "$rc" -eq 124 ]; then
       echo "beam check: timed out after ${budget} (elapsed_ms=${elapsed_ms}, log=$log)" >&2
     fi
     echo "beam check: exit=$rc elapsed_ms=${elapsed_ms}" >&2
     exit "$rc"
+    ;;
+  run-at|run-at-handle|run-with)
+    # Client commands talk to the running Beam server; they do not start a
+    # separate Lean compiler process, so they do not take the admission lock.
+    # A Lean-level speculation failure is reported inside an ok envelope with
+    # `success: false` and the CLI exits 0; surface it as a nonzero status so a
+    # caller cannot mistake it for success.
+    out="$TMPDIR/beam-$cmd.$$.json"
+    set +e
+    "$BEAM_BIN" --root "$root" --session-dir "$session_dir" "$cmd" "$@" >"$out"
+    status=$?
+    set -e
+    cat "$out"
+    if [ "$status" -eq 0 ]; then
+      if ! python3 - "$out" <<'PY'
+import json, sys
+try:
+    data = json.load(open(sys.argv[1]))
+except Exception:
+    sys.exit(0)
+sys.exit(1 if data.get("result", {}).get("success") is False else 0)
+PY
+      then
+        status=1
+      fi
+    fi
+    exit "$status"
     ;;
   *)
     # Client commands talk to the running Beam server; they do not start a

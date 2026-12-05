@@ -272,7 +272,9 @@ Before you select a unit from a scheduling document, read [corpus-execution.md](
 
 The working loop for a Lean edit is the pinned Beam/Lake loop of issue #248, recorded in
 [docs/beam-feedback.md](docs/beam-feedback.md). Its public interface is deliberately two selectors:
-`just check-file FILE` (pinned Beam diagnostics, goals, speculation, checkpoint, dependent refresh)
+`just check-file FILE` (pinned Beam update+sync diagnostics on one file; goals, speculation,
+checkpoints and dependent refresh are exposed through the private `just beam` surface and
+`scripts/beam_probe.py`)
 and `just test-file FILE` (one real admitted compiler check with a 60-second default). Both reject a
 missing, empty, non-`.lean` or multiple selector. `just test-commit` runs the cheap staged-index
 checks and `just test-push` the outgoing-ref checks; the full `just test` gate is the delivery
