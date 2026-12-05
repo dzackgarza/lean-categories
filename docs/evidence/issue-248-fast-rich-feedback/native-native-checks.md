@@ -1,6 +1,30 @@
-# Native Lake diagnostics on the changed declaration
+# Native Beam and Lake diagnostics at the delivery pin
 
 Run at `v4.37.0-rc2` / Mathlib `f32678fb6cd3`, under the shared admission slot.
+
+## Beam operation sequence on real source
+
+`native-beam-ops-rc2.log` records the full sequence against
+`LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean` with a live pinned Beam
+session:
+
+| operation | result |
+| --- | --- |
+| `update` | document version 1 |
+| `goals before 160:3` | one real goal with `X`, `DecidableEq X`, `s` hypotheses and the `setsCardinality`/`denote` target |
+| `run-at` with `rw [denote_finite]; exact Cardinal.mk_coe_finset` | `success: true`, 0 goals |
+| `run-at` with `exact Nat.zero_ne_one` | `success: false`, real `Type mismatch` message, goal preserved |
+| `run-at-handle` | `next_handle` with session/epoch and one residual goal |
+| `run-with` that handle | `success: true`, 0 goals |
+| `save` | version 1; `olean`, `ilean`, `trace`, `c` and `ir` artifacts written |
+| `refresh` on `FiniteSubsetLiteralTests.lean` | document version 1, 0 diagnostics, `save_ready: true` |
+| stale `run-at` at version 1 after an edit | `contentModified`, expected 1 / accepted 2 |
+| restore + `update` | version 3, then `stop` |
+
+This is the current-pin counterpart of the rc1 records; the rc1 envelopes remain historical.
+`native-lint-code-quality.log` holds the machine-readable lint run below.
+
+## Lake diagnostics
 
 ## `lake lint --code-quality`
 

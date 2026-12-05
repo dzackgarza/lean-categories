@@ -143,3 +143,12 @@ checks the registered `setsCardinality` functor and object families. The exact r
 command and log are in `downstream-contract-consumer.md`; the checkout is scratch, not vendored, and
 not an input to `just test-ci`. The local consumer package remains as the explicit
 positive/separating use.
+
+### M2-03/M2-04 — current-pin Beam and native checks
+
+The rc2 Beam sequence on real source (`native-beam-ops-rc2.log`) now covers goals, successful and
+failing speculation, handle continuation with `run-with`, checkpoint artifacts, dependent refresh
+and a `contentModified` stale control. `just profile` (0.98 s), `lake query --json`,
+`lake lint --code-quality` and `just imports` (`lake shake --explain`, exit 1 with suggestions, not
+a failure) are recorded at rc2 in `native-native-checks.log`/`native-lint-code-quality.log`; the
+export/kernel replay at rc2 is recorded with them.

@@ -9,10 +9,10 @@ from `c87b8134` plus the merge of main `439a47cc` and the repairs recorded in
 
 - `just check-file` at `v4.37.0-rc2` returns document version 1, zero diagnostics and
   `save_ready: true` in 3.81 s, under the 60 s focused budget (`rc2-focused.log`).
-- The rc1 records retain successful and failing `run-at`, `run-at-handle` -> `run-with`
-  continuation, version invalidation (`contentModified`), checkpoint eligibility and dependent
-  refresh (`docs/evidence/issue-248-fast-rich-feedback/runs/`). Those are bounded evidence for
-  rc1, not re-labelled as rc2 results.
+- The same operations are now recorded at rc2 on real source: goals, successful and failing
+  `run-at`, `run-at-handle` -> `run-with`, `save` with olean/ilean/trace/c artifacts, `refresh` of
+  the dependent test with 0 diagnostics and `save_ready`, and a stale `contentModified` after an
+  edit (`native-beam-ops-rc2.log`). The rc1 records remain historical.
 - No hidden stale success: a failed speculation now exits nonzero through
   `scripts/beam-loop.sh`; a warm check is bounded by the same 60 s; a stale document is rejected
   by Beam itself with `documentVersionMismatch`.

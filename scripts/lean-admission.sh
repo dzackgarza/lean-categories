@@ -4,23 +4,40 @@ cd "$(dirname "$0")/.."
 
 unset LEAN_PATH LEAN_SRC_PATH
 
+lock_held() { ! flock -n "$1" true 2>/dev/null; }
+is_ancestor() {
+  # True when pid $1 is this process or one of its ancestors. A recorded pid
+  # that is dead or foreign is a stale record, not proof of group ownership.
+  local target="$1" current="$$" parent
+  [ -n "$target" ] || return 1
+  while [ "$current" -gt 1 ] 2>/dev/null; do
+    [ "$current" = "$target" ] && return 0
+    parent="$(awk '/^PPid:/{print $2}' "/proc/$current/status" 2>/dev/null)" || return 1
+    [ -n "$parent" ] && [ "$parent" != "$current" ] || return 1
+    current="$parent"
+  done
+  [ "$current" = "$target" ]
+}
+
 # A nested helper (build-timing, cache preparation) asks whether it is inside a
 # verified producer group. A nonempty marker alone is not proof: the token must
 # match the owner record and the lock must still be held, or a shared heavy gate
 # must be recorded in the Lean slot itself.
 if [ "${1:-}" = "--verify-group" ]; then
   lock="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"
-  if [ -n "${LEAN_ADMISSION_TOKEN:-}" ] && [ -f "$lock.owner" ] \
-     && [ "$(cat "$lock.owner" 2>/dev/null)" = "$LEAN_ADMISSION_TOKEN" ] \
-     && ! flock -n "$lock" true 2>/dev/null; then
-    exit 0
+  if [ -n "${LEAN_ADMISSION_TOKEN:-}" ] && [ -f "$lock.owner" ] && lock_held "$lock"; then
+    read -r owner_pid owner_token < "$lock.owner" || true
+    if [ "$owner_token" = "$LEAN_ADMISSION_TOKEN" ] && is_ancestor "$owner_pid"; then
+      exit 0
+    fi
   fi
-  if [ -n "${AI_REVIEW_CI_HEAVY_GATE_HELD:-}" ]; then
+  if [ -n "${AI_REVIEW_CI_HEAVY_GATE_HELD:-}" ] && lock_held "$lock"; then
     slot_dir="${AI_REVIEW_CI_HEAVY_GATE_LOCK_DIR:-/tmp/ai-review-ci-heavy-gate}"
     for candidate in "$slot_dir"/slot-*.lock; do
       [ -f "$candidate" ] || continue
       if [ "$candidate" = "$lock" ] \
-         && head -n 1 "$candidate" 2>/dev/null | grep -q "^pid ${AI_REVIEW_CI_HEAVY_GATE_HELD} "; then
+         && head -n 1 "$candidate" 2>/dev/null | grep -q "^pid ${AI_REVIEW_CI_HEAVY_GATE_HELD} " \
+         && is_ancestor "$AI_REVIEW_CI_HEAVY_GATE_HELD"; then
         exit 0
       fi
     done
@@ -73,9 +90,10 @@ if [ "${LEAN_ADMISSION_ACTIVE:-}" = "$LOCK_FILE" ]; then
   # The marker is exported into every producer's environment. It only means
   # "inside this group" while the exported token matches the owner record and
   # the lock is still held; a stale or forged marker must not skip the lock.
-  owner="$(cat "$LOCK_FILE.owner" 2>/dev/null || true)"
-  if [ -n "${LEAN_ADMISSION_TOKEN:-}" ] && [ "$owner" = "$LEAN_ADMISSION_TOKEN" ] \
-     && ! flock -n "$LOCK_FILE" true 2>/dev/null; then
+  owner_pid=""; owner_token=""
+  [ -f "$LOCK_FILE.owner" ] && read -r owner_pid owner_token < "$LOCK_FILE.owner" || true
+  if [ -n "${LEAN_ADMISSION_TOKEN:-}" ] && [ "$owner_token" = "$LEAN_ADMISSION_TOKEN" ] \
+     && is_ancestor "$owner_pid" && lock_held "$LOCK_FILE"; then
     exec "$@"
   fi
   echo "lean-admission: LEAN_ADMISSION_ACTIVE is set but does not own the held admission lock; refusing a stale marker" >&2
@@ -111,7 +129,8 @@ if [ -n "${AI_REVIEW_CI_HEAVY_GATE_HELD:-}" ]; then
     echo "lean-admission: AI_REVIEW_CI_HEAVY_GATE_HELD=${AI_REVIEW_CI_HEAVY_GATE_HELD} is not recorded in any slot under ${slot_dir}; refusing to assume the Lean slot" >&2
     exit 2
   fi
-  if [ "$parent_slot" = "$LOCK_FILE" ]; then
+  if [ "$parent_slot" = "$LOCK_FILE" ] && lock_held "$LOCK_FILE" \
+     && is_ancestor "$AI_REVIEW_CI_HEAVY_GATE_HELD"; then
     export LEAN_ADMISSION_ACTIVE="$LOCK_FILE"
     export LEAN_ADMISSION_ENTRY_MS="$ENTRY_MS"
     export LEAN_ADMISSION_BUDGET_MS="$BUDGET_MS"
@@ -181,10 +200,11 @@ else
     STATUS=124
   else
     GROUP_TOKEN="$$-$(clock_ms)"
-    printf '%s\n' "$GROUP_TOKEN" > "$LOCK_FILE.owner"
+    printf '%s %s\n' "$$" "$GROUP_TOKEN" > "$LOCK_FILE.owner"
     export LEAN_ADMISSION_TOKEN="$GROUP_TOKEN"
     cleanup_owner() {
-      if [ "$(cat "$LOCK_FILE.owner" 2>/dev/null)" = "$GROUP_TOKEN" ]; then
+      read -r _ recorded_token < "$LOCK_FILE.owner" 2>/dev/null || true
+      if [ "$recorded_token" = "$GROUP_TOKEN" ]; then
         rm -f "$LOCK_FILE.owner"
       fi
     }
