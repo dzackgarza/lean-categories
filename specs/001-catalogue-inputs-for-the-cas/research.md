@@ -276,6 +276,8 @@ alternative that the reason excludes. Evidence of the present state is in the is
   coefficient outside $\ker f$ (`Polynomial.degree_map_eq_of_leadingCoeff_ne_zero`); piecewise
   continuity by the pasting lemma `Continuous.if_le` and removable quotients by their extension,
   with $\log$, $\sqrt{\ }$ and $\arctan$ added to the registered class on their domains.
+- **Resource bound**: certificate-verification exhaustion leaves the primality query unsettled,
+  not refuted. T080 exercises a fresh prime with a zero certificate-verification budget.
 - **Source**: COMPLAINTS.md, "Membership evidence (LC-18)", items 1–5.
 
 ## D29 (FR-047 to FR-052): position in the task list

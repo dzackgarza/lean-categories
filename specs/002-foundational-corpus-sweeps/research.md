@@ -54,7 +54,7 @@ marker `[sweep-iii-blocked]` never removes a row from the Definitions population
 
 **Decision**: A theorem unit whose route is `unmatched` without `[residue-search-audited]` gets the
 two-stage search (first-stage `[negative-search-complete]`, then the open-ended residue audit and
-`[residue-search-audited]`) as the first step of its Sweep-IV task. Only then is it proved locally.
+`[residue-search-audited]`) as the first step of its ordinary Sweep-IV task. An actual M9 prerequisite gets this same source-specific search immediately, without waiting for the corpus-wide residue audit or Milestone 2. Only then is it proved locally.
 A hit sends the row back to semantic adjudication and the route changes.
 
 **Source**: constitution M8; LC-09; corpus-acceptance.md, "Negative search has two stages"; the
@@ -118,9 +118,11 @@ on the cost of subagent fan-out.
 ## D9. The orthogonal-group structure theorem
 
 **Decision**: `orthogonal-group-direct-sum-structure` is a consumer request (the research preamble
-and the lattice database consume it). It is taken in at once under constitution M9 and does not
-wait for Sweep IV. It uses only existing source-faithful definitions; a definition that it needs
-and that is missing is realized first, with its source and mapping row.
+and the lattice database consume it). T004–T005 are taken in at once under constitution M9;
+T006–T008 are independent result tasks in the M11 proof band, except where an actual
+construction/consumer requires that exact proof. In that case execute the required proof and
+its exact prerequisites before that consumer, without waiting for Sweep IV or unrelated residue
+audit. Missing source-faithful definitions are realized first, with their sources and mapping rows.
 
 **Source**: constitution M9, M11; corpus-acceptance.md ("a consumer that genuinely uses an
 unproved theorem must depend on that theorem specifically"); the source manifest, "Sweep-IV
@@ -150,7 +152,7 @@ before Sweep IV); constitution M11 (definition-first Spec Kit order).
 
 ## D12. Order inside Sweeps III and IV
 
-**Decision**: Sweep IV opens only after Milestone 2 (corpus-wide). Inside a sweep, a unit is ready
+**Decision**: Ordinary Sweep IV opens only after Milestone 2 (corpus-wide); actual consumer prerequisites follow M9 and D4. Inside a sweep, a unit is ready
 after the units that it records as prerequisites, which the workstream does first; the v3
 traversal order (FC01, FC02, FC03, FC04, FC05, FC13, FC06, FC07, FC08, FC09, FC10, FC11, FC12,
 FC14, FC15, FC16, FC17) breaks ties. A unit follows only its own prerequisites.
@@ -323,7 +325,7 @@ source-entry counts, not counts of missing declarations. The admitted FC01–FC1
 unchanged.
 
 **Decision:** Apply M2, M4, M8–M11 and LC-02/09/17/19 to all labels, including statement and proof
-citations separately. T134 owns source intake and the definition layer; T135 owns the proof
-layer. Route each uncovered obligation to an existing feature before creating any new feature.
+citations separately. T134 owns source intake and verification of the definition layer; T135 verifies the proof
+layer. The actual declarations and proofs are delivered only by their owning feature tasks. Route each uncovered obligation to an existing feature before creating any new feature.
 No new axiom, unproved conjecture or false definition is inferred from the book's unresolved
 uses. Only the actual reviewed declarations and original acceptance discharge #226.

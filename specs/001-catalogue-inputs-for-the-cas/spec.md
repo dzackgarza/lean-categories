@@ -27,8 +27,10 @@ construction obligations do not gate an unrelated spike question.
 
 The requested computational domains and their version-tagged mathematical
 APIs are specified in the [category-local specifications and research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs).
-They are inputs to the mathematical design here, not an independent
-semantic authority. Use FOUNDATIONS.md, the research foundations, and
+They identify consumer requests, not inputs to mathematical authorship. The
+formal author works from the owning issue, mathematical sources and this
+repository (M9). Downstream code, acceptance cases and expected answers
+are excluded from definition authorship. Use FOUNDATIONS.md, the research foundations, and
 the existing formal mathematics to establish each actual definition,
 domain, codomain, universal property and comparison. The existing issue
 requirements remain due in full.
@@ -101,8 +103,7 @@ subobject/quotient maps, elementary algebraic structures and free objects,
 the complete selected ordinary module and presentation interfaces, both
 scalar-change variances, group actions, handed modules, free algebras,
 monoid/group bialgebra, grading, filtration, parity and bounded complex
-models. The category-local specifications give the concrete required
-domains and their dependent mathematical maps. For a family without a
+models. The category-local specifications identify the requested computational domains. The formal mathematical domains and maps are determined by the source-grounded declarations at their existing owners. For a family without a
 registry ID, use its actual mathematical construction, not a name invented
 by a consumer. Sage's native construction surface provides evidence of the
 basic operations users need; it determines neither the formal ontology nor
@@ -110,9 +111,10 @@ the semantics. Reuse the existing typed constructors and definitions
 before adding missing mathematical interfaces. The original later
 specialized and parity obligations are retained at their full scope.
 
-The concrete ordinary construction continuations in the successor's
+The mathematical requirements for ordinary constructions include the following
+source-derived signatures and comparisons. The successor's
 [versioned acceptance](https://github.com/dzackgarza/cas-dsl/tree/f02d154/tests/category-versions)
-fix the demanded mathematical signatures and comparisons:
+independently tests them; it is not an authority for their definitions (M9):
 exponential variance, direct/preimage and singleton naturality;
 fixed-size subset actions on the actual wide mono subcategory;
 ordered cardinal arithmetic and ordinal order comparisons;
@@ -126,8 +128,7 @@ projections, filtration quotients, signed tensor products, and
 cohomology with cycle/boundary/class maps; group-module invariants
 and coinvariants, selected continuous and nonexpansive maps, and
 two-operation and division structures with both ordered scalar actions.
-Use the exact domain restrictions and required equations in the
-category-local specifications. In particular divided powers on torsion
+Derive each domain restriction and comparison from the mathematical source and owning formal declaration, not the downstream tests. For example, in Sets the exponential takes $(A,B)$ to $B^A$ and $(u:A' \to A,v:B\to B')$ to $f\mapsto v\circ f\circ u$; the evaluation/currying bijection is natural. For a ring homomorphism $R\to S$, on left modules use $S\otimes_R(-)\dashv\operatorname{Res}\dashv\operatorname{Hom}_R(S,-)$ with left $S$-action $(s\cdot f)(t)=f(ts)$. The adjunctions retain their natural Hom bijections and triangle identities (FOUNDATIONS §94 for extension and restriction; Mathlib adjunction and scalar-change interfaces; M8 applies to any missing coextension). In particular divided powers on torsion
 modules are not invariant tensors, and coextension is not scalar
 extension. The new family expressions MonoSets and Torsors(G) are
 actual mathematical constructions, not preassigned registry IDs.
@@ -149,6 +150,28 @@ The reader of the registry is the consumer. Three readers occur:
 - the **kernel**, which reads a written statement and selects its meaning from the registry;
 - the **leaf author**, who reads the published catalogue and implements its operations;
 - the **mathematician**, who inspects a definition against its source.
+
+### User Story 10 - A formalization author obtains checked feedback (#248, Priority: P1)
+
+The author makes a substantive definition/interface edit and a proof repair
+with actual importing dependents, using the installed pinned native Beam
+workflow. The author can inspect declarations and obligations, speculate
+successfully and unsuccessfully without mutation, synchronize the exact
+document version, inspect actionable diagnostics, checkpoint eligible
+artifacts and refresh real dependents. Ordinary independent batch builds
+remain the acceptance authority. The changed formal interface reaches the
+dependent contract/kernel consumer without downstream authorship of its
+meaning.
+
+**Independent test**: exercise real changes and positive/separating controls
+in the shared environment, stale-version/failure rejection, resource-safe
+producer admission, exact dependency identity and artifact reuse, targeted
+invalidation and dependent refresh, the native profile/check/lint results,
+public/private focused commands and exact staged/outgoing scopes. Compare
+paired actual repeated edit-to-result latency, RSS, disk and cache behavior;
+a warm no-edit probe or a successful tool installation is insufficient.
+The full mathematical quality and independent source-review gates remain.
+
 
 ### User Story 1 - The kernel reads arithmetic through one owner of each operation (Priority: P1)
 
@@ -344,7 +367,7 @@ elaborates the repaired row at the example of the entry.
 **Acceptance Scenarios**:
 
 1. **Given** $p = 2^{31} - 1$, **When** the language asks whether $p$ is prime, **Then** the
-   registered procedure proves it by a Pratt certificate at the default recursion depth.
+   registered procedure proves it by a Pratt certificate with the ordinary default evidence procedure.
 2. **Given** two groups $G$, $H$, **When** a reader asks for their product, **Then** it finds
    `lim.groups.product` with its cone and universal property.
 3. **Given** a group $G$, **When** a reader asks for its automorphism group, **Then** it finds
@@ -389,6 +412,43 @@ issue holds the search record.
 Each requirement states the declaration, its generality and its standard source. The plan gives
 files, rows, searches and checks. The task list orders the work by the first consumers in the
 kernel task list.
+
+- **FR-053 (#248)**: Implement the fast, rich feedback requirements of
+  [#248](https://github.com/dzackgarza/lean-categories/issues/248) through T088
+  and the existing T001–T003 workflow. Use the pinned bundled Beam or supported
+  CLI, actual versioned diagnostics, eligible checkpoints and dependent
+  refresh, and independent Lake verification; never a competing semantic
+  service. Shared builds must retain compatible artifacts, reject stale
+  or incompatible inputs, preserve useful caches on failure, and coordinate
+  all producers under the shared admission mechanism. The focused public
+  entry point selects a real file/case, rejects missing or zero cases, and
+  reports actionable results within its ordinary 60-second total budget,
+  including admission waits; T001's 300-second complete dependency check and
+  all full-gate assertions remain. In D01, independently located worktree locks admitted
+  two real Lean producers; verify a single host-wide admission identity across those worktrees.
+  In E02, a bound did not account for total elapsed entry-to-completion time; verify that
+  a contended request expires within its declared total budget with an actionable admission
+  diagnostic while the admitted producer retains its successful result. Staged/outgoing/candidate checks use their
+  exact scopes without hidden preparation. Measure actual paired repeated
+  source-edit loops and repair demonstrated bottlenecks. Demonstrate the
+  native workflow on a real definition/interface change and proof repair,
+  with actual dependent modules, positive/separating controls, source and
+  reuse review, independent batch verification and cross-owner interface
+  consumption. Preserve feature 002 T128–T131 and #118/#144/#150/#148/#149/
+  #160/#245; keep the current task/plan/quickstart/README/agent guidance as
+  the one workflow. The six acceptance bullets in #248 apply in full: actual successful and
+  failed non-mutating speculation with useful versioned diagnostics and stale/failure
+  controls; native import/target/profiling/lint checks, `lake check` and the applicable independent `comparator` checks, using their machine-readable
+  results; real staged/outgoing/candidate scope and failure controls; independent
+  formal definition and proof edits with dependent consumers; paired measurements
+  including entry-to-result latency and peak RSS, disk and cache state, with the
+  actual demonstrated bottlenecks repaired; and the reconciled default workflow
+  in the existing guidance.
+- **FR-054 (initial finite mathematical interface)**: Realize the finite
+  set, extent, graph and core/cardinal requirements in the opening
+  mathematical-interface section at their actual generating categories.
+  Retain the actual inclusion, finiteness, graph and inverse data, and
+  exact cardinal comparison, rather than a cardinal-only result.
 
 - **FR-001 (#193)**: The binary operation $\mu_X : X \times X \to X$, natural in magma
   homomorphisms, MUST be declared once at `cat.magmas`, and the addition once at
@@ -514,7 +574,14 @@ kernel task list.
   and the type of each later construction as a family over the fibre. The declarations MUST
   cover the generating family of a finitely generated $R$-module (fibre $\coprod_n$ of
   surjections $R^n \twoheadrightarrow M$), the basis of a finite free module (fibre of bases), the
-  free cover, and one `fixed` operation whose definition uses `Classical.choice` (the rank,
+  free cover, and the following dependent continuations: the selected indexed generators induce
+  their actual free cover and surjection to $M$; a selected basis $b:I\to M$ induces its coordinate
+  isomorphism $R^{(I)}\cong M$, its inverse and the coordinates and matrices of maps with
+  that selected basis as parameter; a selected free cover retains the actual surjection and
+  its kernel with inclusion into the free source. No continuation is typed over an unselected
+  carrier in place of the selected datum. Every registered continuation consuming these
+  fibres MUST be typed over its actual selected point (not merely these examples). Include one
+  `fixed` operation whose definition uses `Classical.choice` (the rank,
   `fun.modules.rank`). The fibre inclusions of `fam.based_module`, `fam.free_cover` and
   `fam.coord_indexed` MUST be structural. Sources: `FOUNDATIONS.md` Def. 46.3, Def. 73.2-73.6;
   kernel constitution C5; Mathlib `Basis`, `Module.Finite`, `Module.rank`.
@@ -595,11 +662,11 @@ kernel task list.
   `HPow Cardinal Cardinal` instance), `Cardinal.mk_set`, `Cardinal.natCast_pow`.
 - **FR-034 (#212)**: For $x \in \mathbb{R}$ and $\varepsilon \in \mathbb{Q}_{>0}$, the
   approximation MUST be a `choice` operation (FR-017) with the fibre
-  $\{a \in \mathbb{Q} \mid |x - a| < \varepsilon\}$, its admissibility condition and the proof that
-  the fibre is inhabited; its result retains $x$, $\varepsilon$ and the chosen $a$. Sources: Mathlib
-  `exists_rat_btwn`, `Rat.cast`, `abs_sub_lt_iff`; #182.
-  Retain the selected positive rational error bound δ≤ε, with
-  strict error below δ, in the real relation. Original FR-078
+  of pairs $(a,\delta)$ of rational $a$ and positive rational $\delta$
+  with $\delta\leq\varepsilon$ and $|x-a|<\delta$, its admissibility
+  condition and proof of inhabitation (choose $\delta=\varepsilon$).
+  Its result retains $x$, $\varepsilon$, $a$ and $\delta$. Sources:
+  Mathlib `exists_rat_btwn`, `Rat.cast`, `abs_sub_lt_iff`; #182. Original FR-078
   also asks for a complex approximation: over (z,ε)∈ℂ×ℚ_{>0}
   the actual fibre is the subobject of ℚ²×ℚ_{>0} of
   ((a,b),δ) satisfying δ≤ε and abs(z−(a+ib))<δ, using the
@@ -650,8 +717,9 @@ kernel task list.
   MUST be a registered inclusion, at $\mathbb{Q} \subseteq \mathbb{R}$. Sources: Mathlib
   `PowerSeries.map`, `algebraMap ℚ ℝ`.
 - **FR-041 (#221)**: For a commutative ring $R$, membership of $M \in \mathrm{Mat}_n(R)$ in its unit
-  group MUST be a decided predicate, with $M$ a unit exactly when $\det M$ is a unit (over a field:
-  $\det M \neq 0$) and a procedure that settles it for a closed matrix over $\mathbb{Q}$. Sources:
+  group MUST be the registered predicate given by IsUnit, with $M$ a unit exactly when $\det M$ is a unit (over a field:
+  $\det M \neq 0$). The required decision procedure settles closed rational matrices;
+  no generic decidability of units over arbitrary commutative rings is asserted. Sources:
   Mathlib `IsUnit`, `Matrix.isUnit_iff_isUnit_det`, `Matrix.GeneralLinearGroup`.
 - **FR-042 (#217)**: For a commutative ring $R$, a function $R^n \to R^m$ given by a formula in its
   binders MUST form a morphism of `cat.modules_r` once the proposition that it is linear holds,
@@ -707,18 +775,29 @@ kernel task list.
   span_gcd, Module.annihilator, and the existing FreeCover family.
 - **FR-047 (LC-13)**: Every catalogue declaration MUST take its object in the category that
   carries the structure it uses (an object of `MonCat`, `CommRingCat`, $\operatorname{Mod}(R)$),
-  never a bare carrier with an instance argument; the rows that COMPLAINTS.md, "Catalogue review
-  of bd31fe3", item 1, lists as open and every later row of that shape MUST be moved. Source:
+  never a bare carrier with an instance argument. The recorded LC-13 inventory (COMPLAINTS.md,
+  "Catalogue review of bd31fe3", item 1, at `a3a66fba`) comprises `Units`,
+  `FiniteSums`, `Series`, `LinearAlgebra`, `Calculus`, `Polynomials`, `MvPolynomials`,
+  `Differentials`, `Algebras`, `Schemes`, `Automorphisms.actionHom`, and
+  `Foundation.FiniteSubsetLiterals.literal`, and the bare-carrier ring parameters in
+  `Lattices/Valued/CatalogueRegistration.lean` and `Property.lean` identified in the plan.
+  Check the named operations and all catalogue
+  declarations of that shape, including later rows; previously repaired rows require
+  source verification, not reimplementation. Source:
   `CONTRIBUTING.md` LC-13; constitution M4.
 - **FR-048 (LC-14, LC-15)**: Every partial operation that COMPLAINTS.md, "Catalogue rows in
-  violation of LC-13, LC-14 and LC-15", lists MUST be a total morphism out of its domain
+  violation of LC-13, LC-14 and LC-15", at `a3a66fba`, lists (`Fractions.nonzero` and
+  `nonzeroElement`, `LinearAlgebra.vectors`, `vectorsElement`, `companion`, `inverse`,
+  `FiniteSums.sum`/`prod`, `Calculus.divide`, `limitAt`, `limitAtTop`, `integral`, `taylor`,
+  `formalSum`, `PartialMaps.partialValues`, `lift`, `liftLeft`, `liftRight`, `join`, and
+  every `…Element : ℕ → Option X`) MUST be a total morphism out of its domain
   subobject ($\mathrm{GL}_n \hookrightarrow \operatorname{Mat}_n$, $K^\times \hookrightarrow K$,
   the finite subsets, the convergent, integrable or smooth maps); $K \setminus \{0\}$ MUST be the
   units $K^\times$; the element-literal rows $\mathbb N \to \operatorname{Option} X$ MUST be
   replaced by numerals as images of the initial map. Sources: `CONTRIBUTING.md` LC-14, LC-15;
   constitution M5.
 - **FR-049 (LC-18)**: The evidence procedures MUST establish, beyond their present cases:
-  (a) primality of $p$ by a Pratt certificate through Mathlib `lucas_primality`; (b) units of
+  (a) primality of $p$ by a Pratt certificate (resource exhaustion leaves it unsettled) through Mathlib `lucas_primality`; (b) units of
   polynomial rings with nilpotent coefficients, of products $M \times N$ and $\Pi$-types, of
   rings of integers such as $\mathbb Z[i]$, and of matrices given by transposes, products or
   diagonals; (c) nonzero real values that are neither evaluable nor of known sign, by certified
@@ -738,7 +817,10 @@ kernel task list.
   `mor.sets.units_inverse` its identification with group inversion (research D26); (c) the
   numeral kind MUST mean only images of initial maps (FR-004, research D24); (d) the totality gate
   MUST refuse a row whose declaration unfolds to a registered totalized Mathlib function on a
-  domain wider than that function's domain (research D27); (e) the registration gate MUST refuse
+  domain wider than that function's domain (research D27). The initial
+  totalization rules are Polynomial.roots, UniqueFactorizationMonoid.normalizedFactors,
+  Nat.primeFactors, Nat.factorization (each off the nonzero locus), Matrix.rank
+  (over the zero ring) and taylorCoeffWithin (its field inverse). (e) the registration gate MUST refuse
   an operation, method or endofunctor row whose declaration does not take its object in the
   declared category, so that some object of that category lacks the structure that the row uses
   (LC-16; constitution M7). Source: COMPLAINTS.md, "Non-inherited constructions (`Aut`, `Stab`)
@@ -815,6 +897,8 @@ functor that sends an object to its underlying object (`Reg/Entry.lean`, `Functo
 | SC-008 | Search records | 44 of 44 issues hold a reproducible search record |
 | SC-009 | Source fidelity | each new declaration cites a source checked clause by clause |
 | SC-010 | COMPLAINTS.md registry and catalogue entries of FR-047 to FR-052 | 7 of 7 closed with their evidence |
+| SC-011 | Initial finite mathematical interface (FR-054) | T089 and its exact prerequisites pass all stated formal tests, source review and registration |
+| SC-012 | Real author feedback (#248, FR-053) | All T088 and US10 controls pass, with paired measurements and independent batch verification; the full original gates remain green |
 
 ## Assumptions
 

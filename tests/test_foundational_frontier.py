@@ -177,6 +177,22 @@ class DefinitionReadinessTest(unittest.TestCase):
         )
         frontier.validate_phase_classification([unit], {unit.unit_id: mapping})
 
+    def test_mixed_unit_preserves_definition_and_theorem_classification_at_completion(self) -> None:
+        corpus = REPO_ROOT / "corpus"
+        unit = next(u for u in frontier.parse_catalogue(
+            frontier.source_file(corpus, "foundational-corpus-units", "FC15")
+        ) if u.unit_id == "FC15-C07-U004")
+        mapping = self.mappings[unit.unit_id]
+        self.assertTrue(mapping.definition_only)
+        self.assertTrue(frontier.unit_delivered("Definitions", unit, {unit.unit_id: mapping}))
+        self.assertFalse(frontier.unit_delivered("Theorems", unit, {unit.unit_id: mapping}))
+        complete = replace(mapping, verdict=mapping.verdict + " [theorems-realized]")
+        rows = {unit.unit_id: complete}
+        self.assertTrue(frontier.is_definition(unit, complete))
+        self.assertTrue(frontier.is_theorem(unit, complete))
+        self.assertTrue(frontier.unit_delivered("Definitions", unit, rows))
+        self.assertTrue(frontier.unit_delivered("Theorems", unit, rows))
+
     def test_independent_reference_port_remains_ready(self) -> None:
         self.assertEqual(self.blockers("FC05-C09-U124"), ())
 

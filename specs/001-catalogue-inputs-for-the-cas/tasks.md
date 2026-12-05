@@ -27,7 +27,12 @@ under constitution M11. The task IDs here are the implementation units and their
 own completion. The phase headings group related requirements, not a competing scheduler.
 Do the exact prerequisites of the selected task first, in their owning features. Definitions
 precede independent proof work, including across features. The phase headings retain the kernel consumer IDs for traceability; their numbering is not a
-second schedule. Run each issue's source/reuse search before its declaration task; #212–#225
+second schedule. Run each issue's source/reuse search before its declaration task;
+for the complaint obligations of FR-047–FR-052, use the existing task as the
+implementation owner and record the M8 source/reuse search in its named issue.
+Where a complaint has no separate issue, use the existing catalogue roadmap #4
+as its issue record, identifying the exact complaint and task ID in the comment.
+This is not a separate implementation unit. #212–#225
 include that search in their own task. Every declaration task adds its modules to
 `LeanCategories/All.lean`, passes tier 1 and receives independent review (M10).
 
@@ -43,16 +48,46 @@ comparisons at their actual restricted domains. This is the first
 Sets/Core(Sets)/Cardinals mathematical input, not a dependency on the
 completion of the later issue phases. The cyclic property refinement and
 its rank-one cover from FR-043 are required by the original module
-workload. All ordinary construction interfaces and maps are established
-at the actual category-local domains in the linked successor roadmap.
-In the ordinary construction milestones, use the exact typed
-continuations in the [versioned source](https://github.com/dzackgarza/cas-dsl/tree/51d8f81/tests/category-versions),
+workload (T075), not by the initial finite contract release. Establish the ordinary construction interfaces and maps in the domains specified by the
+owning mathematical requirements and sources, with computational restrictions derived from
+those declarations. The successor roadmap is evidence of requests, not mathematical authority.
+In the ordinary construction milestones, realize the mathematical requirements
+of spec.md from their owning issues and sources,
 including the actual exponential variance, mono and torsor restrictions,
 both scalar-change adjunctions, divided-power relation and invariant
 comparisons, grading/filtration maps, cohomology class maps, and
-group-module, topology and metric actions. The independent equations
-in those files fix the needed formal input; no leaf-owned new semantics
+group-module, topology and metric actions. The independent consumer equations test the resulting declarations; no leaf-owned new semantics
 or kernel-private mathematical definitions are acceptable.
+
+- [ ] T089 (FR-054): implement the initial finite mathematical interface at its
+  existing mathematical owners, before the first contract release. Search every
+  definition and proof under M8, with the record in #191 for predicate/extent
+  interfaces and #4 for the remaining catalogue interfaces, and source comparison
+  under M2. Consumer: leaf-contracts T021 (initial forms) and T019, cas-dsl T002–T004. Reuse T012–T013 for the exact needed predicate/extent
+  routes; do not duplicate their registry rows. In
+  `Sem/Foundation/Objects.lean` and `Morphisms.lean`, expose Symbols
+  (strings), its literal point family and injectivity and infinitude, and the
+  exact total single-valued graph map and its defining relation, extensional
+  equality, composition, identity and supplied inverse equations. In
+  `Sem/Foundation/FiniteSubsetLiterals.lean` and `FiniteObjects.lean`,
+  expose the existing Finset literal's actual extent, finite witness, inclusion
+  and comparison with its finite presentation. Repair the exact LC-13 binder
+  defect of `FiniteSubsetLiterals.literal` here in its actual registered
+  category; T079 reuses that repair and checks the remaining inventory. Use
+  `Sem/Foundation/Cardinality.lean` and the existing cardinality functor
+  for the comparison to ordinary natural cardinality. Register the actual
+  typed interfaces without a parallel operation. Check the declarations in
+  `Sem/Foundation/FiniteSubsetsTests.lean` and `Sem/Foundation/GraphMapsTests.lean`:
+  empty, repeated and arbitrary-length literal input denotes the same
+  Finset extent, its inclusion is mono, its actual finite presentation
+  compares with the extent and its cardinal is the Finset cardinal. Test membership
+  and subset equality through the registered predicate/truth-value routes, proving
+  agreement with the Finset presentation for both equal and distinct extents.
+  Check graphs with unequal endpoint sizes, distinct maps and composition, and prove
+  that the selected map has precisely the supplied total single-valued graph;
+  reject missing arguments, conflicting values and false inverse equations
+  through their actual hypotheses. Source review and tier 1; full
+  registration acceptance and independent review before delivery.
 
 ## Phase 1: Setup (fast feedback, logs and timing)
 
@@ -95,7 +130,7 @@ or kernel-private mathematical definitions are acceptable.
 
 ## Phase 1.5: Rich feedback for mathematical development (issue #248)
 
-- [ ] T088 Extend T001's existing loop for #248, without treating its historical checkbox as
+- [ ] T088 [US10] (FR-053) Extend T001's existing loop for #248, without treating its historical checkbox as
   satisfying the new multi-worktree or total-admission obligations. Use the pinned bundled Beam or
   supported CLI as the single development default with real versioned diagnostics and checkpoints;
   combine compatible Lake artifacts without duplicate trees; give all interactive, focused and
@@ -313,7 +348,11 @@ or kernel-private mathematical definitions are acceptable.
   `Reg/Semantic.lean`, `Catalogue/Lift.lean`, `Modules/TruncatedResolutions.lean`,
   `Modules/Bilinear/Valued/Based.lean`, `Sem/Modules/Rank.lean`. Decision: research D14.
   Acceptance in a new `Reg/ChoiceFibreTests.lean`: two distinct bases of $\mathbb{Q}^2$ are both
-  admissible points; a later construction has the dependent type over the fibre; `#print axioms`
+  admissible points; inspect every registered continuation consuming these fibres, checking
+  its actual dependent input and result types against FR-017; exercise the free cover/surjection,
+  basis coordinate isomorphism and inverse, coordinate/matrix actions, and cover kernel with
+  inclusion, retaining each selected input. Refuse a continuation for a different selected
+  basis or cover unless an explicit comparison supplies it. `#print axioms`
   of the rank shows `Classical.choice` and the row is `fixed`. Consumer: kernel T115.
 
 ## Phase 19: #196, universal data of the constructors (US4, for kernel T134 and T061)
@@ -358,11 +397,18 @@ or kernel-private mathematical definitions are acceptable.
 
 - [ ] T066 [US8] #212 (FR-034): run and record the search (plan.md row #212); then add the
   `choice` operation `mor.sets.real_approximation` on $\mathbb{R} \times \mathbb{Q}_{>0}$ with its
-  `ChoiceFibre` (fibre $\{a \in \mathbb{Q} \mid |x - a| < \varepsilon\}$, admissibility,
-  inhabitation by `exists_rat_btwn`) and a result that retains $x$, $\varepsilon$ and $a$. File:
+  `ChoiceFibre` (fibre $(a,\delta)$ with $0<\delta\leq\varepsilon$ and $|x-a|<\delta$,
+  admissibility, inhabitation by rational density) and a result retaining
+  $x$, $\varepsilon$, $a$, $\delta$. Realize the complex fibre of FR-034 in the
+  same module with two rational coordinates and positive selected bound;
+  use coordinate density and the complex triangle inequality for inhabitation.
+  File:
   `Sem/Algebra/NumberSystems.lean`. Decision: FR-017 (#182). Acceptance in a new
   `Sem/Algebra/NumberSystemsTests.lean`: two distinct rationals within $1/1000$ of $\sqrt{2}$ are
-  both admissible points; $1$ is not admissible for $\sqrt{2}$ at $\varepsilon = 1/10$; the issue
+  both admissible points with their positive bounds; $1$ is not admissible for
+  $\sqrt{2}$ at $\varepsilon = 1/10$, and a bound above the requested bound is rejected.
+  For the complex fibre check both coordinate/value projections and the strict error
+  and selected bound inequalities, including a rejected candidate; the issue
   holds the search record. Consumer: kernel T202.
 
 ## Phase 23: #215, the square root on ℂ (US8, for kernel T331 and T202)
@@ -392,7 +438,13 @@ or kernel-private mathematical definitions are acceptable.
   predicate `mor.sets.is_prime` $R \to \Omega$ declared by `Prime`, and its procedure at
   $\mathbb{Z}$ through `Int.prime_iff_natAbs_prime` and `mor.sets.nat_is_prime`. File:
   `Sem/Algebra/NamedCommutativeRings.lean`. Acceptance in `Sem/EvidenceTests.lean`: the procedure
-  proves that $-7$ is prime and refutes it for $0$ and $1$; the issue holds the search record.
+  proves that $-7$ is prime and refutes it for $0$ and $1$. Realize FR-037's
+  polynomial irreducibility and normalized divisibility gcd at their actual UFD
+  owners, including zero as the top associate class and multiplicity-wise minimum
+  for nonzero inputs. Test the principal comparison where admitted and a
+  nonprincipal generated ideal in $\mathbb Z[x]$ (e.g. $(2,x)$), without
+  interpreting divisibility gcd as an ideal generator there. Test the actual
+  predicates and comparison declarations. The issue holds the search record.
   Consumer: kernel T221.
 
 ## Phase 26: #218, the roots of a polynomial with multiplicity (US8, for kernel T334 and T221)
@@ -442,15 +494,24 @@ or kernel-private mathematical definitions are acceptable.
   `Sem/Algebra/LinearAlgebra.lean`. Decision: research D23. Acceptance in
   `Sem/Modules/LinearMapsTests.lean`: $(x, y) \mapsto (x + y, x - y)$ on $\mathbb{Q}^2$ is
   admitted with its kernel $0$ through the kernel row; $(x, y) \mapsto (xy, 0)$ is not admitted;
-  the issue holds the search record. Consumer: kernel T224.
+  also check the selected image and submodule-to-rank composition and the
+  finite-cardinal comparisons with the natural matrix-rank and span-dimension
+  observations (FR-042), retaining the map and image themselves. The issue
+  holds the search record. Consumer: kernel T224.
 
 ## Phase 31: #222, the module ℤ/n (US8, for kernel T338 and T224)
 
 - [ ] T075 [US8] #222 (FR-043): run and record the search (plan.md row #222); then add the object
   row `obj.modules.integers_mod` of `cat.modules_r` at $\mathbb{Z}$, `ModuleCat.of ℤ (ZMod n)`,
-  with its written form `ℤ/n in Modules(ℤ)` and its underlying set. File:
+  with its written form `ℤ/n in Modules(ℤ)` and its underlying set.
+  Realize FR-043's full cyclic-property subcategory, forgetful inclusion,
+  optional chosen cover, and scalar restriction of the regular quotient
+  module with its cyclicity witness. File:
   `Sem/Modules/CatalogueRegistration.lean`. Acceptance in `Sem/Modules/LinearMapsTests.lean`:
-  `ℤ/4 in Modules(ℤ)` reads to the row, and $5 \cdot 1 = 1$ in it; the issue holds the search
+  `ℤ/4 in Modules(ℤ)` reads to the row, and $5 \cdot 1 = 1$ in it; check that the quotient
+  map gives the actual cyclicity witness, the annihilator and selected
+  actions agree with scalar restriction, and the property object does not
+  require a chosen generator. The issue holds the search
   record. Consumer: kernel T224.
 
 ## Phase 32: #223, the derivative as a linear map (US8, for kernel T339 and T224)
@@ -556,7 +617,7 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 
 ## Phase 46: Catalogue rows in their categorical form (US9, FR-047, FR-048)
 
-- [ ] T079 [US9] FR-047, FR-048: find every catalogue declaration that takes a bare carrier with an
+- [ ] T079 [US9] Search and record each missing definition and proof in #4 (catalogue rows), #31 (registry validation); acceptance includes the cited M8 search and source comparison. FR-047, FR-048: find every catalogue declaration that takes a bare carrier with an
   instance argument (a binder `(X : Type …) [inst]`) and move it onto an object of the category
   that carries the structure, with its units and operations along the structural routes; confirm
   at the task revision that each row of the COMPLAINTS.md entry "Catalogue rows in violation of
@@ -567,12 +628,11 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 
 ## Phase 47: Membership evidence (US9, FR-049)
 
-- [ ] T080 [US9] FR-049 (a), (b): the Pratt-certificate procedure for primes and the unit
+- [ ] T080 [US9] Search and record each missing definition and proof in #183 (evidence procedures), #4 (remaining membership evidence); acceptance includes the cited M8 search and source comparison. FR-049 (a), (b): the Pratt-certificate procedure for primes and the unit
   characterizations of research D28. Files: `Sem/Algebra/{Semirings,Units,LinearAlgebra}.lean`.
-  Decision: D28. Acceptance in `Sem/EvidenceTests.lean`: $2^{31} - 1$ is proved prime at the default
-  recursion depth; $1 + 2x \in (\mathbb Z/4)[x]$, $(u, v) \in M \times N$ for units $u, v$, $i \in \mathbb Z[i]$
+  Decision: D28. Acceptance in `Sem/EvidenceTests.lean`: $2^{31} - 1$ is proved prime with the ordinary default procedure; with a zero certificate-verification budget, a fresh query for the same prime with no retained certificate is unsettled (not false); $1 + 2x \in (\mathbb Z/4)[x]$, $(u, v) \in M \times N$ for units $u, v$, $i \in \mathbb Z[i]$
   and the transpose of a unit matrix are units; $2x$ is refused over $\mathbb Z$.
-- [ ] T081 [US9] FR-049 (c), (d), (e): certified interval bounds for real nonzero values after the
+- [ ] T081 [US9] Search and record each missing definition and proof in #4 (remaining membership evidence); acceptance includes the cited M8 search and source comparison. FR-049 (c), (d), (e): certified interval bounds for real nonzero values after the
   search of constitution M8, the polynomial expressions and non-injective images of research D28,
   and the piecewise and removable continuity and smoothness cases. Files:
   `Sem/Algebra/{PolynomialEvidence,LinearAlgebra,Calculus}.lean`. Decision: D28. Acceptance in
@@ -583,7 +643,7 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 
 ## Phase 48: The product of groups (US9, FR-050)
 
-- [ ] T082 [US9] FR-050: register `lim.groups.product` with `standardization := diagramIsoPair` and
+- [ ] T082 [US9] Search and record each missing definition and proof in #91 (product of groups); acceptance includes the cited M8 search and source comparison. FR-050: register `lim.groups.product` with `standardization := diagramIsoPair` and
   `dataConstructor := BinaryFan.mk` from `groupProductFan` and `groupProductIsLimit`. Files:
   `Sem/Limits/Registration.lean`. Acceptance in `Algebra/GroupProductTests.lean`: the product of
   $\mathbb Z/2$ and $\mathbb Z/3$ through the row is $\mathbb Z/2 \times \mathbb Z/3$ with its universal
@@ -591,23 +651,25 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 
 ## Phase 49: Registry gates (US9, FR-051)
 
-- [ ] T083 [US9] FR-051 (d): the totality table of research D27 in `Reg/Totality.lean` and the
+- [ ] T083 [US9] Search and record each missing definition and proof in #31 (registry validation); acceptance includes the cited M8 search and source comparison. FR-051 (d): the totality table of research D27 in `Reg/Totality.lean` and the
   refusal it drives; the gate's docstring states its scope. Files: `Reg/Totality.lean`. Decision:
   D27. Acceptance in `Sem/TotalityProbes.lean`: a row declaring `Polynomial.roots` on all of $R[x]$
   is refused and the registered row on $R[x] \setminus \{0\}$ is accepted.
-- [ ] T085 [US9] FR-051 (b): `obj.sets.units` and `mor.sets.units_inverse` cite their
+  Apply the same positive and separating domain check to each of the other five
+  FR-051 seed functions, without banning their actual mathematical domains.
+- [ ] T085 [US9] Search and record each missing definition and proof in #28 (operation/functor registry; retain #78 provenance); acceptance includes the cited M8 search and source comparison. FR-051 (b): `obj.sets.units` and `mor.sets.units_inverse` cite their
   identifications with the units functor (`data-model.md` `ObjectFunctorPresentation`). Files:
   `Reg/Entry.lean`, `Sem/Algebra/Units.lean`. Decision: D26. Acceptance in
   `Sem/UnitInverseTests.lean`: a reader finds the identification of `Units` with the underlying set
   of $(-)^\times(M)$ through the row; the COMPLAINTS.md entry closes with its evidence.
-- [ ] T086 [US9] FR-051 (a): $\operatorname{Aut}$ and $\operatorname{Stab}$ as constructions generic in
+- [ ] T086 [US9] Search and record each missing definition and proof in #28 and #53 (construction and method semantics); acceptance includes the cited M8 search and source comparison. FR-051 (a): $\operatorname{Aut}$ and $\operatorname{Stab}$ as constructions generic in
   the category (`data-model.md` `ConstructionEntry` category parameter); the per-category rows
   become its applications. Files: `Reg/Entry.lean`, `Reg/Semantic.lean`,
   `Sem/Algebra/Automorphisms.lean`. Decision: D25. Acceptance in a new
   `Reg/GenericConstructionTests.lean`: $\operatorname{Aut}_{\mathbf{Grp}}(\mathbb Z/3) \cong \mathbb Z/2$ while
   $\operatorname{Aut}_{\mathbf{Set}}$ of its underlying set is $\mathbf{Sym}(3)$; no structural route
   transports the construction; the COMPLAINTS.md entry closes with its evidence.
-- [ ] T087 [US9] FR-051 (e): the registration gate of LC-16: the registry refuses an operation,
+- [ ] T087 [US9] Search and record each missing definition and proof in #31 (registry validation); acceptance includes the cited M8 search and source comparison. FR-051 (e): the registration gate of LC-16: the registry refuses an operation,
   method or endofunctor row whose declaration does not take its object in the declared category,
   so that some object of that category lacks the structure that the row uses (constitution M7).
   Files: `Reg/Semantic.lean`. Acceptance in `Sem/TotalityProbes.lean`: a row of `⁻¹` at

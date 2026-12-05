@@ -43,9 +43,10 @@ appendix or source mapping file under `corpus/`.
 | Marker | Meaning | Set by |
 | --- | --- | --- |
 | `[negative-search-complete]` | the bounded first-stage search is done; the row is provisional residue | Sweep II |
-| `[residue-search-audited]` | the open-ended residue audit is done, with its reproducible record; authorship or local proof is allowed | Sweep II, Sweep IV (D4) |
+| `[residue-search-audited]` | the open-ended search for this unit is done, with its reproducible record; authorship or local proof is allowed | Sweep II, Sweep IV (D4), or immediate M9 prerequisite intake |
 | `[definition-only]` | the route discharges only the definitional clause of a mixed unit | Sweep II |
-| `[realized]` | the Sweep-III realization is accepted; appended, the route and `[residue-search-audited]` stay | Sweep III |
+| `[realized]` | definition realization or theorem-only realization is accepted; route and any residue audit stay | Sweep III or IV |
+| `[theorems-realized]` | all result clauses of a mixed `[definition-only]` row have accepted exact proofs | Sweep IV |
 | `[construction-confirmed: Name]` | `Name` is a non-predicate, non-`Prop` declaration in one of the row's Lean files that constructs the row's object | realization-stub audit |
 | `[sweep-iii-blocked]` | the recorded route needs a result; the row stays in the population and is re-encoded (D3) | generator rule |
 
@@ -59,6 +60,14 @@ positive route (mathlib | project-existing | package-import | reference-port)
         -> ... [realized]                                                    (for port or import)
 [realized] with a word-net hit -> [construction-confirmed: Name]            (stub audit)
 ```
+
+For a mixed row, preserve `[definition-only]` as its causal route and phase
+classification. Accept the definition as usual; after all independent result clauses
+have accepted proofs, append `[theorems-realized]` with their declaration and source
+comparison records. This leaves both phase populations unchanged and closes only
+the theorem work; a marker without a delivered definition does not close it.
+
+For a specific M9 prerequisite, perform the M8 search and source comparison for that unit immediately. A negative result with its complete open-ended search record enters the same audited state without waiting for any unrelated unit or corpus-wide audit; a positive result enters its actual reuse route. Independent requested proofs retain the M11 order. The generator consumes the same provenance and realization markers; there is no exception that allows an unaudited realized row.
 
 A transition that removes `[residue-search-audited]` from an `unmatched` row stops the generator
 (`validate_phase_classification`).
@@ -85,4 +94,4 @@ A transition that removes `[residue-search-audited]` from an `unmatched` row sto
 | Milestone | Holds when | Performs work |
 | --- | --- | --- |
 | Milestone 1, `definition-mapping-convergence` | every definitional positive route is verified and every surviving negative row carries `[residue-search-audited]` | no; closed 2026-09-18 |
-| Milestone 2, `definition-realization-convergence` | every Definitions cell is ticked and the source-conformance pass found no plausible, partial, weakened or over-specialized row | no |
+| Milestone 2, `definition-realization-convergence` | every Definitions cell is ticked and every row has a recorded clause-by-clause source comparison and no row is partial, weakened or over-specialized | no |
