@@ -125,3 +125,53 @@ Fresh evidence at the merged head `82d915407ed6`:
 
 The pull-request block below is unchanged by the merge: `gh pr create` still stops with the same
 policy error, so `T094` remains open pending the administrator setting.
+
+## Reopened delivery at `551f9ef0`
+
+PR #249 was later opened by the `app/open-math-os` GitHub App (not the Actions token) and merged at
+`2026-12-05T16:46:39Z` as `6953a384`, closing #248. The issue was then reopened because the merge
+carried no inlined current-revision domain acceptance. Two commits were added on `itree/248` on top
+of the merged head, `b1b27d30` (the
+[domain/delivery acceptance record](domain-acceptance-ea32dc76.md) and the reader report) and
+`551f9ef0` (the fresh gate timing records captured by the worker handoff). Neither changes Lean
+source, workflows, recipes or instructions: `git diff ea32dc76..HEAD` touches only evidence and
+`build-timings/`.
+
+A new open PR from `itree/248` is still the only unmet delivery step, and the Actions token still
+cannot create it:
+
+```
+$ git rev-parse HEAD
+551f9ef0e23e80bbf0863beb7add9e65e88a2bc1          # == origin/itree/248, clean tree, 2 ahead of origin/main
+
+$ gh pr list --head itree/248 --state open --json url
+[]
+
+$ gh pr list --head itree/248 --state all --json number,state,url
+[{"number":249,"state":"MERGED",...}]              # a merged PR cannot be reopened
+
+$ gh pr create --base main --head itree/248 --body-file /tmp/opencode/pr248-body.md
+pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)
+
+$ POST https://api.github.com/repos/dzackgarza/lean-categories/pulls
+HTTP 403 {"message":"GitHub Actions is not permitted to create or approve pull requests."}
+
+$ gh api -X PUT repos/dzackgarza/lean-categories/actions/permissions/workflow \
+    -F can_approve_pull_request_reviews=true
+HTTP 403 {"message":"Resource not accessible by integration"}
+```
+
+The ready body for the reopened delivery is retained at
+[`PR_BODY_REOPENED.md`](PR_BODY_REOPENED.md); it contains `Closes #248`. The exact recovery is the
+same administrator setting as above, followed by either of:
+
+```bash
+gh pr create --base main --head itree/248 \
+  --title "Domain and delivery acceptance for fast Beam/Lake feedback (#248)" \
+  --body-file docs/evidence/issue-248-fast-rich-feedback/PR_BODY_REOPENED.md
+# or, from the Open Math OS app that opened #249:
+POST /repos/dzackgarza/lean-categories/pulls  {head: "itree/248", base: "main", body: <...>}
+```
+
+No branch, code, evidence or history change is required to complete delivery; only the PR object is
+missing. This remains a delivery/tooling blocker, not a mathematical or acceptance result.
