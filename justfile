@@ -309,6 +309,7 @@ test-push *MODULES:
     sorry_scan="$HOME/ai-review-ci/tool-artifacts/scripts/lean_sorry_scan.py"
     git rev-parse --git-dir >/dev/null 2>&1 || { echo "test-push: not a git work tree" >&2; exit 2; }
     files=( "$@" )
+    head_sha="$(git rev-parse HEAD)"
     if [ ${#files[@]} -eq 0 ] && [ ! -t 0 ]; then
       refs="$(mktemp)"
       trap 'rm -f -- "$refs"' EXIT
@@ -319,8 +320,25 @@ test-push *MODULES:
         case "$local_sha" in ''|*[!0-9a-fA-F]*) echo "test-push: invalid outgoing sha: '$local_sha'" >&2; exit 2 ;; esac
         [ "${local_sha}" = "0000000000000000000000000000000000000000" ] && continue
         git cat-file -e "${local_sha}^{commit}" 2>/dev/null || { echo "test-push: unresolved outgoing sha: $local_sha" >&2; exit 2; }
+        [ "$local_sha" = "$head_sha" ] || {
+          echo "test-push: pushed candidate $local_sha is not the checked-out HEAD $head_sha; check it out before pushing" >&2
+          exit 2
+        }
         if [ -z "${remote_sha:-}" ] || [ "${remote_sha}" = "0000000000000000000000000000000000000000" ]; then
-          range="$local_sha"
+          # A new branch has no remote base in the pre-push line. Select the
+          # outgoing commits against every remote-tracking ref, then diff from
+          # the parent of the oldest one; a single sha would diff the working
+          # tree and silently select nothing.
+          first="$(git rev-list --reverse "$local_sha" --not --remotes --topo-order | head -1)"
+          if [ -z "$first" ]; then
+            echo "test-push: no outgoing commits for $local_sha; nothing new to check"
+            continue
+          fi
+          if base="$(git rev-parse "$first^" 2>/dev/null)"; then
+            range="$base..$local_sha"
+          else
+            range="4b825dc642cb6eb9a060e54bf8d69288fbee4904..$local_sha"
+          fi
         else
           git cat-file -e "${remote_sha}^{commit}" 2>/dev/null || { echo "test-push: unresolved remote sha: $remote_sha" >&2; exit 2; }
           range="${remote_sha}..${local_sha}"
