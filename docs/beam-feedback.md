@@ -22,8 +22,9 @@ checkpoint eligibility, verification) so a transport success is never read as a 
 Every producer takes the same machine-wide admission slot through
 `scripts/lean-admission.sh`: a resident Beam server, `just test-file`, `just loop`, the batch gates
 and the cache preparation. The lock is outside any one worktree, so distinct worktrees contend for
-one boundary instead of each holding a private lock; admission wait and producer completion share
-the caller's budget, and `build-timings/*.admission.log` records entry, acquisition, wait and
+one boundary instead of each holding a private lock; the recipe's entry instant is captured
+before the Beam release step, and the release wait, admission wait and producer completion all
+share the caller's budget. `build-timings/*.admission.log` records entry, acquisition, wait and
 completion. A resident server inherits and keeps the lock for its lifetime; the focused and batch
 recipes call `scripts/beam-release-workspace.sh`, which stops the owner before an external Lake
 build, as Beam's own setup and sync contracts require (`just beam stop` does the same by hand).
