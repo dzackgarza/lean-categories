@@ -49,3 +49,15 @@ evidence or history change is required to complete delivery. The worker's prior 
 
 This is a delivery/tooling blocker, not a mathematical or acceptance result. It does not change
 the verified state of the branch and is recorded here so it is not mistaken for unfinished work.
+
+## State at the final retry
+
+- `itree/248` = `origin/itree/248` = `b9957c65`, clean working tree, no open or closed PR for the
+  head (verified again after the final push).
+- `just test` is green end to end on this tree: default-target and `LeanCategories.All` builds,
+  no-sorry, vacuity, mathlib-lint, unused-variable and axiom stages all `exit status 0`; only
+  `propext`, `Classical.choice`, `Quot.sound`, zero `SorryAx`
+  ([`admission-budget-units.md`](admission-budget-units.md), `build-timings/`).
+- The same three 403s reproduce unchanged (`pr create`, `POST /pulls`, `PUT
+  /actions/permissions/workflow`). `GET /actions/permissions/workflow` is also `403`, so the
+  token cannot even read the setting.
