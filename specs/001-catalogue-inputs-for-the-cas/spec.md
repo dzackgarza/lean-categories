@@ -946,7 +946,7 @@ functor that sends an object to its underlying object (`Reg/Entry.lean`, `Functo
 | --- | --- | --- |
 | SC-001 | Every issue #182 to #225 closes on its own acceptance | 44 of 44 issues closed |
 | SC-002 | Each kernel task T118 to T125, T128 to T138, T146, T225 to T234 and T328 to T341 has its input on `main` | 44 of 44 inputs present |
-| SC-011 | Issue #248 feedback loop is executable and evidenced on real formal modules | `doctor/beam/check/profile/imports/lint/test-commit/test-push` run with recorded outputs; full `just test` remains independent |
+| SC-014 | Issue #248 feedback loop is executable and evidenced on real formal modules | `doctor/beam/check-file/profile/imports/lint/test-commit/test-push` run with recorded outputs; full `just test` remains independent |
 | SC-003 | No new `sorry`, axiom or `native_decide` | axiom audit and `lean-no-sorry` report 0 new sites |
 | SC-004 | One generating owner per mathematical operation family | 0 operation families with a second unrestricted owner, on any route; overloaded spelling for distinct typed operations is permitted (FR-008) |
 | SC-005 | Every pair of parallel structural routes has a cell | 0 uncompared pairs among the routes that this feature adds |
@@ -961,7 +961,7 @@ functor that sends an object to its underlying object (`Reg/Entry.lean`, `Functo
 
 ## Fast, rich Lean Beam/Lake feedback for mathematical formalization (issue #248)
 
-Source: issue #248 and the bundled Lean 4.37.0-rc1 toolchain (`lean-toolchain`). This section
+Source: issue #248 and the pinned toolchain in `lean-toolchain` (`v4.37.0-rc2` at this delivery). This section
 amends Phase 1 of this feature; it does not replace any mathematical requirement. The loop is an
 engineering means for authoring and repairing the declarations of this feature, never evidence
 about their mathematics. A Beam probe, checkpoint or diagnostic is not a proof, and no batch or
@@ -1014,7 +1014,7 @@ of the intended mathematics is reported as such, not as a transport error or an 
   catalogue tests. A closed goal for a weakened statement, a vacuous proof or a passing registry
   helper is not acceptance.
 - **FR-053e (gates)**: Distinct operations MUST exist: `setup`/`doctor` verifies pinned Lean,
-  shared image/Mathlib, cache/store, resources and Beam readiness; `beam`/`check FILE` gives
+  shared image/Mathlib, cache/store, resources and Beam readiness; `beam`/`check-file FILE` gives
   persistent inspection and versioned diagnostics with ordinary batch checking available;
   `loop`/`test-file` give focused real changes, import closures and public dependent modules with
   negative controls; `test-commit` is a focused incremental batch verification; `test-push` adds

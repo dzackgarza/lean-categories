@@ -93,4 +93,7 @@ The first independent review (`smxahdrwz`, Kimi K3.1 Pro) returned `tasks_append
 blocking findings (false historical blob ids, remaining paired/statistical timing text, no separate
 consumer, `reference-graph` outside admission, and heavy-gate slot identification). Each is
 corrected at its owner in `audit-repairs.md`; the affected focused, consumer, slot and gate checks
-are rerun before the next independent review.
+are rerun before the next independent review. The sibling reports `m2` and `m3` added candidate
+isolation, stale-marker/owner-token, inherited-budget, native-lint/comparator, hook/privacy-guard and
+documentation findings; those are corrected in the same document and the focused, consumer, hook and
+slot controls are rerun.

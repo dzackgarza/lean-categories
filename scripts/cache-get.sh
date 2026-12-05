@@ -94,7 +94,7 @@ MIN_FREE_GB="${MATHLIB_BUILD_STORE_MIN_FREE_GB:-7}"
 # Every actual Lake producer crosses the shared admission boundary. Tasks inside an already
 # admitted group reuse that group's lock and deadline; a fresh preparation gets its own budget.
 run_lake() {
-  if [ -n "${LEAN_ADMISSION_ACTIVE:-}" ]; then
+  if scripts/lean-admission.sh --verify-group >/dev/null 2>&1; then
     command lake "$@"
   else
     LEAN_ADMISSION_BUDGET="${LEAN_CACHE_BUDGET:-300s}" \

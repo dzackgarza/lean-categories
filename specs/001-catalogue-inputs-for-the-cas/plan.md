@@ -84,7 +84,7 @@ existing lock, cache store, timing writer and log directories remain the only se
 evidence mechanism.
 
 `just doctor` checks the pin, cache/store, resources and Beam readiness before any loop.
-`just beam SUBCOMMAND ...` and `just check FILE` use the persistent session; `just loop` and
+`just beam SUBCOMMAND ...` and `just check-file FILE` use the persistent session; `just loop` and
 `just test-file` keep their current import-first semantics, gaining a Beam inspection/preparation
 step only when explicitly requested. `just profile`, `just imports` and `just lint` call the
 native Lake options without editing source (`lake shake --explain`, `lake query`, structured

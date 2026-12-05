@@ -4,6 +4,30 @@ cd "$(dirname "$0")/.."
 
 unset LEAN_PATH LEAN_SRC_PATH
 
+# A nested helper (build-timing, cache preparation) asks whether it is inside a
+# verified producer group. A nonempty marker alone is not proof: the token must
+# match the owner record and the lock must still be held, or a shared heavy gate
+# must be recorded in the Lean slot itself.
+if [ "${1:-}" = "--verify-group" ]; then
+  lock="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"
+  if [ -n "${LEAN_ADMISSION_TOKEN:-}" ] && [ -f "$lock.owner" ] \
+     && [ "$(cat "$lock.owner" 2>/dev/null)" = "$LEAN_ADMISSION_TOKEN" ] \
+     && ! flock -n "$lock" true 2>/dev/null; then
+    exit 0
+  fi
+  if [ -n "${AI_REVIEW_CI_HEAVY_GATE_HELD:-}" ]; then
+    slot_dir="${AI_REVIEW_CI_HEAVY_GATE_LOCK_DIR:-/tmp/ai-review-ci-heavy-gate}"
+    for candidate in "$slot_dir"/slot-*.lock; do
+      [ -f "$candidate" ] || continue
+      if [ "$candidate" = "$lock" ] \
+         && head -n 1 "$candidate" 2>/dev/null | grep -q "^pid ${AI_REVIEW_CI_HEAVY_GATE_HELD} "; then
+        exit 0
+      fi
+    done
+  fi
+  exit 1
+fi
+
 if [ "$#" -eq 0 ]; then
   echo "lean-admission: a producer command is required" >&2
   exit 2
@@ -46,12 +70,14 @@ fi
 LOCK_FILE="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"
 if [ "${LEAN_ADMISSION_ACTIVE:-}" = "$LOCK_FILE" ]; then
   # The marker is exported into every producer's environment. It only means
-  # "inside an admitted group" while that group actually holds the lock: a
-  # stale or forged marker would otherwise skip both the lock and the deadline.
-  if ! flock -n "$LOCK_FILE" true 2>/dev/null; then
+  # "inside this group" while the exported token matches the owner record and
+  # the lock is still held; a stale or forged marker must not skip the lock.
+  owner="$(cat "$LOCK_FILE.owner" 2>/dev/null || true)"
+  if [ -n "${LEAN_ADMISSION_TOKEN:-}" ] && [ "$owner" = "$LEAN_ADMISSION_TOKEN" ] \
+     && ! flock -n "$LOCK_FILE" true 2>/dev/null; then
     exec "$@"
   fi
-  echo "lean-admission: LEAN_ADMISSION_ACTIVE is set but the admission lock is free; refusing a stale marker" >&2
+  echo "lean-admission: LEAN_ADMISSION_ACTIVE is set but does not own the held admission lock; refusing a stale marker" >&2
   exit 2
 fi
 
@@ -88,12 +114,17 @@ if [ -n "${AI_REVIEW_CI_HEAVY_GATE_HELD:-}" ]; then
     export LEAN_ADMISSION_ACTIVE="$LOCK_FILE"
     export LEAN_ADMISSION_ENTRY_MS="$ENTRY_MS"
     export LEAN_ADMISSION_BUDGET_MS="$BUDGET_MS"
+    REMAINING_MS=$(( ENTRY_MS + BUDGET_MS - $(clock_ms) ))
+    if [ "$REMAINING_MS" -le 0 ]; then
+      printf 'lean-admission: inherited_group_budget_expired remaining_ms=%s\n' "$REMAINING_MS" | tee -a "$LOG" >&2
+      exit 124
+    fi
     printf 'lean-admission: inherited_heavy_gate_pid=%s lock=%s\n' \
       "$AI_REVIEW_CI_HEAVY_GATE_HELD" "$LOCK_FILE" | tee -a "$LOG" >&2
     printf 'lean-admission: acquired_ms=%s wait_ms=0 remaining_ms=%s\n' \
-      "$(clock_ms)" "$BUDGET_MS" | tee -a "$LOG" >&2
+      "$(clock_ms)" "$REMAINING_MS" | tee -a "$LOG" >&2
     set +e
-    timeout --signal=TERM --kill-after=5s "$(lock_ms "$BUDGET_MS")" "$@"
+    timeout --signal=TERM --kill-after=5s "$(lock_ms "$REMAINING_MS")" "$@"
     STATUS=$?
     set -e
     printf 'lean-admission: finished_ms=%s elapsed_ms=%s status=%s\n' \
@@ -148,6 +179,15 @@ else
   if [ "$REMAINING_MS" -le 0 ]; then
     STATUS=124
   else
+    GROUP_TOKEN="$$-$(clock_ms)"
+    printf '%s\n' "$GROUP_TOKEN" > "$LOCK_FILE.owner"
+    export LEAN_ADMISSION_TOKEN="$GROUP_TOKEN"
+    cleanup_owner() {
+      if [ "$(cat "$LOCK_FILE.owner" 2>/dev/null)" = "$GROUP_TOKEN" ]; then
+        rm -f "$LOCK_FILE.owner"
+      fi
+    }
+    trap cleanup_owner EXIT
     printf 'lean-admission: acquired_ms=%s wait_ms=%s remaining_ms=%s\n' \
       "$ACQUIRED_MS" "$WAITED_MS" "$REMAINING_MS" | tee -a "$LOG" >&2
     timeout --signal=TERM --kill-after=5s "$(lock_ms "$REMAINING_MS")" "$@"

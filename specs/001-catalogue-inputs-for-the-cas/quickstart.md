@@ -24,8 +24,8 @@ Lake verification. A checkpoint is not batch authority and may retain warnings o
 The ordinary focused selector remains `just test-file` on one real Lean file under the 60-second
 default total admission budget; this is distinct from T001's 300-second complete dependent check.
 Cross-worktree and cross-repository admission use the machine-wide shared QC slot, preserving compatible shared cache
-artifacts and independent mutable traces. Public setup, profile, build, server, broad lint and CI
-commands remain private; only focused checks and explicit changed-input preparation are public.
+artifacts and independent mutable traces. Only the two focused selectors are public; setup,
+profile, build, server, broad lint, CI and changed-input preparation remain private.
 The D01/E02 red witnesses and subsequent behavioral controls are retained under
 `docs/evidence/issue-248-fast-rich-feedback/`. The durable record of the loop, its public/private
 surface and the recorded evidence is [`docs/beam-feedback.md`](../../docs/beam-feedback.md); the

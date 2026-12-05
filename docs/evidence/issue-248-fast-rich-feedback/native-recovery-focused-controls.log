@@ -70,3 +70,11 @@ lean-admission: finished_ms=156728060 elapsed_ms=10 status=0
 lean-admission: inherited_heavy_gate_pid=4153912 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slots/slot-1.lock
 lean-admission: acquired_ms=156847910 wait_ms=0 remaining_ms=2000
 lean-admission: finished_ms=156847910 elapsed_ms=10 status=0
+
+# candidate isolation at ca97931f342f8e6411afeca8ceb6428edccb9c9b
+## test-push with an untracked Lean file
+elapsed_seconds: 3.194
+build-timing: 0 timed module jobs -> build-timings/ca97931f342f-20261205T141733.621986305Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=157115420 elapsed_ms=3350 status=0
+exit=0

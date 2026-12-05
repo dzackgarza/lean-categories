@@ -1,0 +1,32 @@
+# actual ai-review-ci pre-push hook at ca97931f342f8e6411afeca8ceb6428edccb9c9b
+lean-admission: entry_utc=2026-12-05T14:15:56Z entry_ms=157014540 budget_ms=600000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=scripts/build-timing.sh --log bash -c $'\n  set -euo pipefail\n  tmp="${TMPDIR:-$PWD/.tmp}"\n  mkdir -p "$tmp"\n  check_file() {\n    local source_path="$1" module out\n    case "$source_path" in *.lean) ;; *) echo "test-push: not a .lean path: $source_path" >&2; exit 2 ;; esac\n    module="${source_path%.lean}"; module="${module//\\//.}"\n    out="$tmp/lean-push-$$-$(printf "%s" "$module" | tr "/." "__").olean"\n    echo "test-push: compile $module"\n    lake build --no-ansi "+$module"\n    echo "test-push: elaborate $source_path"\n    lake env lean -o "$out" "$source_path"\n  }\n  for source_path in "$@"; do\n    case "$source_path" in\n      LeanCategories/*) check_file "$source_path" ;;\n      *) echo "test-push: elaborate standalone $source_path"\n         lake env lean "$source_path" ;;\n    esac\n  done\n  if [ -n "${LEAN_CATEGORIES_PUSH_IMPORTERS:-}" ]; then\n    while IFS= read -r importer; do\n      [ -n "$importer" ] && check_file "$importer"\n    done <<< "$LEAN_CATEGORIES_PUSH_IMPORTERS"\n  fi\n  just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry\n' _ docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/Consumer.lean 
+lean-admission: acquired_ms=157014630 wait_ms=90 remaining_ms=599910
+run: ca97931f342f-20261205T141556.063749878Z
+revision: ca97931f342f8e6411afeca8ceb6428edccb9c9b
+toolchain: leanprover/lean4:v4.37.0-rc2
+host: ubuntu
+mathlib_revision: f32678fb6cd34a4a6cd8eb0f89cab6197b079716
+input: test-push  docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/Consumer.lean
+build-timing: durable log -> build-logs/ca97931f342f-20261205T141556.063749878Z.log
+build-timing: timing log -> build-timings/ca97931f342f-20261205T141556.063749878Z.log
+test-push: elaborate standalone docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/Consumer.lean
+CardinalLiteral.denote_finite : ∀ (n : ℕ), (CardinalLiteral.finite n).denote = { as := ↑n }
+@CardinalLiteral.denote_inj : ∀ {a b : CardinalLiteral}, a.denote = b.denote ↔ a = b
+=== Running: Lean no-sorry scan ===
+No sorry declarations in tracked Lean sources.
+elapsed_seconds: 3.327
+build-timing: 0 timed module jobs -> build-timings/ca97931f342f-20261205T141556.063749878Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=157017990 elapsed_ms=3450 status=0
+# Push publication directive
+
+Let the push hook run its declared bounded checks once. Read their actual scope:
+syntax checks do not establish behavioral correctness.
+
+The shared Spec Kit contribution-alignment stage owns the substantive review before
+final delivery. Reuse its evidence while the relevant inputs are unchanged.
+Checkpoint pushes do not restart that review, a full suite, a build, or provisioning.
+After a hook changes files, inspect the diff and repeat only the checks and review
+whose inputs changed. Correct every actual finding before claiming completion.
+pre-push: checks took 3.7s
+hook_exit=0

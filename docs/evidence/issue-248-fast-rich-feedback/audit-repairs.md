@@ -60,3 +60,51 @@ unidentifiable marker is refused. Witness with two real slot holders:
 - unknown marker: exit 2.
 
 Full transcript appended to `native-recovery-focused-controls.log`.
+
+## Additional reports from the same review (`m2`, `m3`)
+
+Both returned `tasks_appended`; their findings are also corrected here.
+
+### Candidate isolation (`test-commit`, `test-push`)
+
+- `test-commit` now refuses a selected staged Lean file whose worktree blob differs, and refuses any
+  unstaged or untracked Lean file while a staged candidate is being checked.
+- `test-push` refuses any tracked Lean change or untracked Lean file before selecting the outgoing
+  range. The actual `ai-review-ci/repo-hooks/pre-push` caller was run on the final candidate and
+  exits 0 after elaborating the consumer file: `ai-review-ci-pre-push.log`.
+- A Lean file outside `LeanCategories/` is elaborated standalone (`lake env lean`) instead of being
+  treated as an unrooted library module; this is what the consumer package needs.
+
+### Stale marker and nested producers
+
+The marker alone is no longer trusted. On acquiring the lock the producer writes an owner token and
+exports it; a nested call passes only when the token matches that record and the lock is still held.
+`build-timing.sh` and `cache-get.sh` call `--verify-group` instead of testing whether the variable is
+nonempty. A stale marker with a free lock or with an unrelated holder is refused (witness in
+`native-recovery-focused-controls.log`).
+
+### Heavy-gate budget
+
+The inherited-group path computes the remaining entry-to-exit time and exits 124 when it has already
+expired; a live group gets only the remaining budget (`remaining_ms=1940` for a 2 s budget).
+
+### Hooks and the existing privacy guard
+
+The issue names `just-privacy.py`; it is not in the research image, but it is in `dzackgarza/ai` at
+commit `26275f9a…`. It was run with the `just 1.58.0` it requires: it denies `just test`, `just
+build`, `just _lean-axiom-audit` and `bash -c "just test"`, and allows `just test-file` and
+`just check-file` (`just-privacy.log`). The actual `ai-review-ci` pre-push hook was run and exits 0
+(`ai-review-ci-pre-push.log`). The pre-commit hook additionally needs the ai-review-ci Python venv,
+which this image does not carry; that shared check is exercised through the hook recipe path it
+calls.
+
+### Native diagnostics and documentation
+
+- `lake lint --code-quality` ran on the changed module, exit 0 in 2.33 s, with machine-readable
+  records (`native-lint-code-quality.log`, `native-native-checks.md`). `lake comparator` is recorded
+  as inapplicable at this pin: it needs a challenge/solution pair and a clean second build, which
+  issue #248 forbids duplicating; statement preservation is covered by byte-identical statements,
+  the retained `lake check --from-export` and the axiom audit.
+- `just check` references are now `just check-file`, the section source names the pinned rc2
+  toolchain, the duplicate feedback success criterion is SC-014, and the quickstart no longer calls
+  preparation public.

@@ -84,7 +84,11 @@ test-file *FILES:
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     export LEAN_ADMISSION_BUDGET="${LEAN_TEST_TIMEOUT:-60s}"
     scripts/beam-release-workspace.sh
-    scripts/lean-admission.sh scripts/build-timing.sh "+$module"
+    if [[ "$source_path" == LeanCategories/* ]]; then
+      scripts/lean-admission.sh scripts/build-timing.sh "+$module"
+    else
+      scripts/lean-admission.sh scripts/build-timing.sh --log lake env lean "$source_path"
+    fi
 
 [doc("Run the complete repository quality gate")]
 [private]
@@ -218,12 +222,22 @@ test-commit *MODULES:
         echo "ERROR: staged source contains sorry declarations: $source_path" >&2
         exit 1
       }
-      if git diff --quiet -- "$source_path"; then
-        build_files+=("$source_path")
-      else
-        echo "test-commit: $source_path differs between index and working tree; staged-for-hashcheck only, no compile" >&2
+      if ! git diff --quiet -- "$source_path"; then
+        echo "test-commit: $source_path differs between the index and the working tree; the staged candidate cannot be compiled from this tree" >&2
+        exit 2
       fi
+      build_files+=("$source_path")
     done
+    if [ -n "$(git diff --name-only -- '*.lean')" ]; then
+      echo "test-commit: the working tree has unstaged Lean changes; the staged candidate is not isolated" >&2
+      git diff --name-only -- '*.lean' >&2
+      exit 2
+    fi
+    if [ -n "$(git ls-files --others --exclude-standard -- '*.lean')" ]; then
+      echo "test-commit: untracked Lean files are present; the staged candidate is not isolated" >&2
+      git ls-files --others --exclude-standard -- '*.lean' >&2
+      exit 2
+    fi
     echo "test-commit: index checked for: ${files[*]}"
     if [ ${#build_files[@]} -eq 0 ]; then
       echo "test-commit: no staged Lean file matches the working tree; nothing to compile"
@@ -335,6 +349,16 @@ test-push *MODULES:
     git rev-parse --git-dir >/dev/null 2>&1 || { echo "test-push: not a git work tree" >&2; exit 2; }
     files=( "$@" )
     head_sha="$(git rev-parse HEAD)"
+    if [ -n "$(git diff --name-only HEAD -- '*.lean')" ]; then
+      echo "test-push: the working tree has Lean changes not present in the candidate $head_sha" >&2
+      git diff --name-only HEAD -- '*.lean' >&2
+      exit 2
+    fi
+    if [ -n "$(git ls-files --others --exclude-standard -- '*.lean')" ]; then
+      echo "test-push: untracked Lean files are present; the candidate is not isolated" >&2
+      git ls-files --others --exclude-standard -- '*.lean' >&2
+      exit 2
+    fi
     if [ ${#files[@]} -eq 0 ] && [ ! -t 0 ]; then
       refs="$(mktemp)"
       trap 'rm -f -- "$refs"' EXIT
@@ -379,8 +403,8 @@ test-push *MODULES:
       just -f {{ai_review_ci}}/justfiles/lean.just -d . lean-no-sorry
       exit 0
     fi
-    head_sha="$(git rev-parse HEAD)"
     build_files=()
+    standalone_files=()
     for source_path in "${files[@]}"; do
       case "$source_path" in
         /*|*..*) echo "test-push: expected repository-relative Lean paths, got: $source_path" >&2; exit 2 ;;
@@ -395,12 +419,15 @@ test-push *MODULES:
         echo "ERROR: outgoing source contains sorry declarations: $source_path" >&2
         exit 1
       }
-      if git diff --quiet HEAD -- "$source_path"; then
-        build_files+=("$source_path")
-      else
+      if ! git diff --quiet HEAD -- "$source_path"; then
         echo "test-push: $source_path differs from HEAD; commit it before pushing, or select the committed path" >&2
         exit 2
       fi
+      case "$source_path" in
+        LeanCategories/*) build_files+=("$source_path") ;;
+        *) echo "test-push: $source_path is outside the package library; it will be elaborated standalone" >&2
+           standalone_files+=("$source_path") ;;
+      esac
     done
     echo "test-push: outgoing Lean files: ${files[*]}"
     importers=()
@@ -416,7 +443,7 @@ test-push *MODULES:
     else
       echo "test-push: no direct importing modules in LeanCategories"
     fi
-    export BUILD_TIMING_INPUT="test-push ${build_files[*]}"
+    export BUILD_TIMING_INPUT="test-push ${build_files[*]} ${standalone_files[*]}"
     export LEAN_CATEGORIES_PUSH_IMPORTERS="$(printf '%s\n' "${importers[@]}")"
     export LEAN_ADMISSION_BUDGET="${LEAN_PUSH_BUDGET:-600s}"
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
@@ -436,14 +463,20 @@ test-push *MODULES:
         echo "test-push: elaborate $source_path"
         lake env lean -o "$out" "$source_path"
       }
-      for source_path in "$@"; do check_file "$source_path"; done
+      for source_path in "$@"; do
+        case "$source_path" in
+          LeanCategories/*) check_file "$source_path" ;;
+          *) echo "test-push: elaborate standalone $source_path"
+             lake env lean "$source_path" ;;
+        esac
+      done
       if [ -n "${LEAN_CATEGORIES_PUSH_IMPORTERS:-}" ]; then
         while IFS= read -r importer; do
           [ -n "$importer" ] && check_file "$importer"
         done <<< "$LEAN_CATEGORIES_PUSH_IMPORTERS"
       fi
       just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry
-    ' _ "${build_files[@]}"
+    ' _ "${build_files[@]}" "${standalone_files[@]}"
 
 [private]
 site-build:

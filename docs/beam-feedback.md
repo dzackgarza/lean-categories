@@ -172,6 +172,10 @@ revision; an interactive checkpoint is not a release.
 * `just test-ci` / `just test`: the full independent build, `lean-no-sorry`, vacuity, Mathlib-lint,
   unused-variable and axiom audits.
 * `lake check --json` and the axiom audit over the declared public surface.
+* `lake lint --code-quality` on the changed module (machine-readable records, exit 0) is recorded in
+  [`native-native-checks.md`](evidence/issue-248-fast-rich-feedback/native-native-checks.md), which
+  also states why `lake comparator` is inapplicable at this pin (it needs a challenge export and a
+  clean second build).
 * Source review against the cited mathematics: a green build does not show that a definition models
   the source.
 
