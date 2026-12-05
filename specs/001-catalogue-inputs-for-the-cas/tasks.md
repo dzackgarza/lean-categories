@@ -766,13 +766,15 @@ compilation counts.
   plan, quickstart, tasks and relevant 002 tasks note) so the working feedback loop is the
   default. Files: this feature's files, `specs/002-foundational-corpus-sweeps/tasks.md` note only
   if needed. Acceptance: records name the real commands and evidence; no duplicate workflow/spec.
-- [ ] T348 [US10] #248: verify the changed workflow at the current `main` pin, commit by coherent
+- [X] T348 [US10] #248: verify the changed workflow at the current `main` pin, commit by coherent
   units, push the recovery branch, and open a PR whose body contains `Closes #248`. Acceptance:
   pushed branch, open PR with closing text, and recorded command outputs for the demonstrated
   workflow at the merged pin. The delivery gate must be rerun when the Lean/toolchain/dependency
   inputs differ from the recorded run. The earlier Actions-token 403s are retained in
   `docs/evidence/issue-248-fast-rich-feedback/delivery-blocker.md`; the platform connector, not a
-  repository setting change, is the PR route.
+  repository setting change, is the PR route. Evidence: `itree/248` at `bd84f484` was pushed and
+  PR https://github.com/dzackgarza/lean-categories/pull/249 was opened against `main` with
+  `Closes #248`; the final independent review is `aligned` (`final-alignment-review.md`).
 
 Evidence requirements for T347/T348 (analysis U2): `docs/beam-feedback.md` must include command,
 revision, host/toolchain, cache state, and exit status for doctor/beam inspection, successful and
