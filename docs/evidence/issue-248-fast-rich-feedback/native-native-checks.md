@@ -60,3 +60,18 @@ This is a concrete inapplicability reason at the pinned toolchain, not a silent 
 Whole-project `lake check` does not fit the 600 s ordinary budget (the attempt is retained at rc1);
 the targeted export replay above is the applicable kernel check. The rc2 full gate runs the ordinary
 build, no-sorry, vacuity, Mathlib-lint, unused-variable and axiom stages.
+
+## Current-pin export and kernel replay
+
+The rc2 export of the changed module was generated at the delivery tree:
+
+- 2,604,904,711 bytes, SHA-256 `bc096d738a3b4bf9620336ed19e3a0f77af0dd1d5119b81becb01baea1a2f366`
+  (`.tmp/cardinality-rc2.ndjson`, not committed);
+- the sandboxed `lake check --from-export … --json` run reached the export and reported
+  `check_axioms` success (`propext, Classical.choice, Quot.sound`) but its kernel report was an
+  **operational failure**: `bwrap: Can't mkdir /run/user: Read-only file system`. The VM's `/run`
+  is read-only, so the bwrap sandbox cannot start; this is not a Lean rejection.
+- The fallback `lake check --from-export … --inadvisably-no-sandbox --json` is run and recorded in
+  `native-native-checks-unsandboxed.log`, explicitly labelled as an unsandboxed kernel replay forced
+  by that VM restriction. It is not presented as a sandboxed acceptance result; the sandboxed rc1
+  replay remains the sandboxed evidence, and CI performs the sandboxed check at its boundary.
