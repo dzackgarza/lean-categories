@@ -122,3 +122,16 @@ class AdmissionOwnershipTest(unittest.TestCase):
                 cwd=ROOT, env=env, capture_output=True, text=True, timeout=10,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_producer_failure_is_recorded(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            record = Path(directory) / "admission.log"
+            env = dict(os.environ, LEAN_ADMISSION_BUDGET="10s",
+                       LEAN_ADMISSION_LOCK_FILE=f"{directory}/slot.lock",
+                       LEAN_ADMISSION_RECORD=str(record))
+            result = subprocess.run(
+                [str(ROOT / "scripts/lean-admission.sh"), "bash", "-c", "exit 7"],
+                cwd=ROOT, env=env, capture_output=True, text=True, timeout=10,
+            )
+            self.assertEqual(result.returncode, 7, result.stderr)
+            self.assertIn("status=7", record.read_text())

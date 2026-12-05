@@ -51,9 +51,12 @@ from `c87b8134` plus the merge of main `439a47cc` and the repairs recorded in
   pushed candidate that is not the checked-out HEAD, and scans/compiles the candidate's blob.
   Both were exercised, including a wrong-candidate refusal.
 - CI runs `just test-ci` (`test-image-lock test`) on the research image; it will exercise the
-  opened PR. Limit: `just-privacy.py` is absent from the whole image and the ai-review-ci hooks
-  are not installed in this checkout, so the guard was not invoked here and the hook recipes were
-  exercised directly. This is recorded, not replaced by new machinery.
+  opened PR. The existing `just-privacy.py` was recovered from its owning `dzackgarza/ai` commit
+  `26275f9a` and run with the `just 1.58.0` it requires: it denies private recipes and allows the two
+  public selectors. The actual `ai-review-ci` pre-push and pre-commit hooks were run: pre-push with
+  valid refs exits 0 and elaborates the standalone consumer file, empty stdin exits 1 with the
+  refusal, and pre-commit with a staged non-package Lean file exits 0. No replacement enforcement
+  machinery is added.
 
 ## Criterion 4 — substantive definition edit and proof repair
 

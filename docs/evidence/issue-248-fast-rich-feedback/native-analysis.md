@@ -44,7 +44,9 @@ main `439a47cc`).
   not installed in this checkout (`git config core.hooksPath` unset, no
   `.git/hooks`). The public surface is enforced by `[private]` annotations and
   `just --list`; the private hook recipes will be exercised directly and the
-  absence recorded. No replacement machinery is invented.
+  absence recorded. No replacement machinery is invented. (Later in this run the guard was
+  recovered from `dzackgarza/ai` and run, and the actual hooks were exercised; see
+  `audit-repairs.md` and `just-privacy.log`.)
 - **A7 (delivery route).** `T094`'s recorded blocker is real for an Actions
   token, but this session's platform connector can open the PR. `T348` records
   the connector route and forbids changing repository settings.

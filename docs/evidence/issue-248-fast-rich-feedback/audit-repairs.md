@@ -175,3 +175,13 @@ comment-only file and accept an ordinary module (witness in the repair record).
 dirty/untracked refusals. The actual `ai-review-ci` pre-commit hook was run with a temporary index
 staging the consumer file: exit 0, standalone elaboration in 1.66 s. The consumer evidence file's
 comments were removed because the shared comment policy correctly rejected them.
+
+### D2-01/D2-02 and the final documentation sweep
+
+- A failing producer now records its status: `lean-admission.sh` disables `set -e` around the
+  producer, so a `exit 7` child returns 7 and the durable log contains `status=7`
+  (`test_producer_failure_is_recorded`, 8 admission tests pass).
+- The rc2 `save` envelope is retained complete at `runs/rc2-save-checkpoint.json` (2.4 KB, parses,
+  version 1, `save_ready: true`, olean/ilean/ir/c/olean_server/trace); the text log points at it.
+- `tasks.md` T342 names `check-file`, and the convergence record now cites the recovered privacy
+  guard and the actual hook runs instead of the earlier "not invoked" limit.

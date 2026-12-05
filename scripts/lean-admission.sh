@@ -211,8 +211,12 @@ else
     trap cleanup_owner EXIT
     printf 'lean-admission: acquired_ms=%s wait_ms=%s remaining_ms=%s\n' \
       "$ACQUIRED_MS" "$WAITED_MS" "$REMAINING_MS" | tee -a "$LOG" >&2
+    # The producer is allowed to fail; record that status rather than letting
+    # `set -e` abort before the durable completion line is written.
+    set +e
     timeout --signal=TERM --kill-after=5s "$(lock_ms "$REMAINING_MS")" "$@"
     STATUS=$?
+    set -e
   fi
 fi
 FINISHED_MS="$(clock_ms)"

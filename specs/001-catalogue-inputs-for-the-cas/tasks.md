@@ -717,7 +717,7 @@ compilation counts.
   doctor, foreground session, inspect/sync/run-at/run-at-handle/run-with/goals/save/refresh/close
   subcommands, stop on exit) and `scripts/setup-beam.sh` (install upstream `lean-beam` skill and
   MCP registration for the actual harness using bundled paths; no vendored skill copy in library).
-  Files: `scripts/beam-loop.sh`, `scripts/setup-beam.sh`, `justfile` (`doctor`, `beam`, `check`).
+  Files: `scripts/beam-loop.sh`, `scripts/setup-beam.sh`, `justfile` (`doctor`, `beam`, `check-file`).
   Acceptance: `just doctor` reports pinned toolchain, cache/store, resources and Beam readiness;
   `just beam doctor --json` and `just beam status` run against the actual workspace; setup makes
   the skill/MCP visible to the agent harness or reports the exact supported CLI path.
