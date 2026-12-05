@@ -206,3 +206,11 @@ real `test-push` on a valid ref stream exits 0.
   valid JSON; warnings are separate in `rc2-query-olean.stderr.log`.
 - The kernel-replay `.json` now contains only the parsed object (the admission/timing prose remains
   in the `.log`), so the shared JSON syntax check passes and the real `test-push` exits 0.
+
+### Final review: raw MCP registration would bypass admission
+
+The upstream `lean-beam-mcp` creates its own broker runtime and does not attach to the CLI daemon,
+so registering the raw binary would let an MCP client run Lean outside the shared slot. The
+supported path here is the CLI; `scripts/setup-beam.sh` now prints the reason and refuses
+`--install-mcp` (`setup-beam-mcp-refusal.log`), and the spec/plan/tasks/beam-feedback documents say
+so explicitly. The MCP refusal is a lifecycle decision, not a reduction of the CLI requirements.

@@ -31,7 +31,7 @@
 
 - [x] CHK248-001 FR-053a/053c/053d name the actual toolchain-bundled Beam (`lean-beam` 0.2.0), supported operations and lifecycle; no second server/wrapper is introduced.
 - [x] CHK248-002 FR-053b states version-associated, source-located result classes (transport, semantic failure, partial progress, diagnostic completion, checkpoint eligibility, verification) and forbids stale-success reporting.
-- [x] CHK248-003 FR-053c states the supported external-build/refresh boundary (CLI owner stop or MCP workspace drop, producer settlement, importer refresh) and that accepted probes/checkpoints are not proofs or saved source.
+- [x] CHK248-003 FR-053c states the supported external-build/refresh boundary (CLI owner stop, producer settlement, importer refresh; raw MCP is not registered because it would bypass the slot) and that accepted probes/checkpoints are not proofs or saved source.
 - [x] CHK248-004 FR-053e distinguishes doctor/beam/check, loop/test-file, test-commit, test-push and test-ci/test with independent full formal verification.
 - [x] CHK248-005 FR-053f preserves existing single-process lock, hardlink store, local mutable traces, preflight, no second Mathlib/toolchain install, and native Lake/Lean tooling.
 - [x] CHK248-006 FR-053g records the command, revision, pinned identity, cache state, first diagnostic, rebuilt modules, complete edit-to-result interval and exit status for the demonstrated edits, with unchanged consumer/negative controls, and does not introduce paired timing or acceptance targets.

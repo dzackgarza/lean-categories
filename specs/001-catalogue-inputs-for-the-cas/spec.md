@@ -1004,9 +1004,10 @@ of the intended mathematics is reported as such, not as a transport error or an 
   identity. A document update is not a diagnostic barrier; an accepted probe is not saved to
   source. Checkpoint reuse MUST be limited to states the server accepts; warnings, including
   `sorry`, are not proof of the intended statement. External Lake builds and Lake/toolchain/
-  config/plugin changes MUST coordinate the CLI owner's stop or the MCP workspace drop with
-  confirmed producer settlement before they start, and affected importers MUST be refreshed
-  through the supported Beam path afterwards.
+  config/plugin changes MUST coordinate the CLI owner's stop with confirmed producer settlement
+  before they start, and affected importers MUST be refreshed through the supported Beam path
+  afterwards. The upstream MCP server is not registered here because it creates its own broker
+  runtime outside the shared admission slot; the supported interface is the CLI.
 - **FR-053d (definition and proof)**: Both definitions/constructions and theorem repairs MUST use
   this loop: inspect pinned Mathlib and canonical declarations first, elaborate the precise
   intended dependent signature, explore candidate terms at the real goal, then test the actual

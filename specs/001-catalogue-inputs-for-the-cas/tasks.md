@@ -715,12 +715,14 @@ compilation counts.
 
 - [X] T342 [US10] #248 FR-053a/FR-053f: add `scripts/beam-loop.sh` (pinned toolchain, `lean-beam`
   doctor, foreground session, inspect/sync/run-at/run-at-handle/run-with/goals/save/refresh/close
-  subcommands, stop on exit) and `scripts/setup-beam.sh` (install upstream `lean-beam` skill and
-  MCP registration for the actual harness using bundled paths; no vendored skill copy in library).
+  subcommands, stop on exit) and `scripts/setup-beam.sh` (install the upstream `lean-beam` skill
+  using bundled paths, report client state, and refuse raw MCP registration because the upstream
+  MCP server creates its own runtime outside the shared admission slot; no vendored skill copy).
   Files: `scripts/beam-loop.sh`, `scripts/setup-beam.sh`, `justfile` (`doctor`, `beam`, `check-file`).
   Acceptance: `just doctor` reports pinned toolchain, cache/store, resources and Beam readiness;
   `just beam doctor --json` and `just beam status` run against the actual workspace; setup makes
-  the skill/MCP visible to the agent harness or reports the exact supported CLI path.
+  the skill visible to the agent harness and reports the supported CLI path, with MCP refused for
+  the admission reason above.
 - [X] T343 [US10] #248 FR-053a/FR-053b/FR-053c/FR-053d: add a small probe/record helper that prints
   versioned JSON results with distinct classes (transport/request, Lean semantic failure, partial
   progress, diagnostic completion, checkpoint eligibility, verification). Demonstrate on a real

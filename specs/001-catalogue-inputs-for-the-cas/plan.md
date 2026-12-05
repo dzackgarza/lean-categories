@@ -47,8 +47,10 @@ the pinned toolchain. `just beam` starts one foreground Beam session at this wor
 inspection/versioned speculation through the supported CLI, applies only the caller's real source
 edit, then synchronizes, checkpoints and refreshes the named importer. A separate `just doctor`
 checks the toolchain, store and Beam readiness. `scripts/beam-loop.sh` is the private lifecycle
-owner; the official upstream skill and MCP registration are provisioned by `scripts/setup-beam.sh`
-under the harness configuration, not copied into the mathematical library. The same scripts take a
+owner; the official upstream skill is provisioned by `scripts/setup-beam.sh` under the harness
+configuration, not copied into the mathematical library. The upstream MCP server is not registered:
+it creates its own broker runtime and would bypass the shared admission slot, so the supported path
+here is the CLI. The same scripts take a
 workspace root from the caller for co-development; they never import a consumer into this
 repository's build. `just profile`, `just imports`, `just lint`, `just test-commit` and
 `just test-push` use native Lake/Lean facilities and `scripts/lean-admission.sh`, the existing
@@ -76,8 +78,9 @@ separate #248 feedback-loop amendment (engineering support, not a 45th mathemati
 Phase 1 is extended in place. One private script, `scripts/beam-loop.sh`, owns the supported Beam
 CLI lifecycle for a caller's workspace: resolve the pinned toolchain, require `lean-beam doctor`,
 start a foreground server with an explicit session directory, run only named inspection/probe
-subcommands, and stop the owner at exit. `scripts/setup-beam.sh` provisions the upstream skill and
-MCP registration using the bundled binary's own `doctor clients` remediation; it does not vendor a
+subcommands, and stop the owner at exit. `scripts/setup-beam.sh` provisions the upstream skill
+using the bundled binary's own discovery, reports client state, and refuses raw MCP registration
+because that server creates its own runtime outside the shared admission slot; it does not vendor a
 second skill into the mathematical library. A companion probe driver consumes JSON results and
 prints the current version, diagnostics, goals and classification separately. The repository's
 existing lock, cache store, timing writer and log directories remain the only serialization and

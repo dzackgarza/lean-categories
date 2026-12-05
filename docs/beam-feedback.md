@@ -19,9 +19,12 @@ the supported probe/client subcommands. `scripts/beam_probe.py` prints the retur
 classified JSON (transport failure, Lean semantic failure, partial progress, diagnostic completion,
 checkpoint eligibility, verification) so a transport success is never read as a Lean success.
 
-Every producer takes the same machine-wide admission slot through
+Every CLI producer takes the same machine-wide admission slot through
 `scripts/lean-admission.sh`: a resident Beam server, `just test-file`, `just loop`, the batch gates
-and the cache preparation. The lock is outside any one worktree, so distinct worktrees contend for
+and the cache preparation. The upstream `lean-beam-mcp` server is deliberately not registered:
+it creates its own broker runtime and does not attach to the CLI daemon, so it would run Lean
+outside this slot. `scripts/setup-beam.sh` says so and refuses `--install-mcp`; the supported harness
+path here is the CLI (`scripts/beam-loop.sh`, `just beam …`). The lock is outside any one worktree, so distinct worktrees contend for
 one boundary instead of each holding a private lock; the recipe's entry instant is captured
 before the Beam release step, and the release wait, admission wait and producer completion all
 share the caller's budget. `build-timings/*.admission.log` records entry, acquisition, wait and

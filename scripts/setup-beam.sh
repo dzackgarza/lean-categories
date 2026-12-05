@@ -77,15 +77,15 @@ install_skill() {
   echo "installed official skill: $1 -> $dest (source $source_commit)"
 }
 
-mcp_command() {
-  case "$1" in
-    codex) printf 'codex mcp add lean-beam -- %q\n' "$BEAM_MCP_BIN" ;;
-    claude) printf 'claude mcp add --scope user lean-beam -- %q\n' "$BEAM_MCP_BIN" ;;
-    agy) printf 'agy mcp add lean-beam -- %q\n' "$BEAM_MCP_BIN" ;;
-    opencode) printf 'opencode mcp add --global lean-beam -- %q\n' "$BEAM_MCP_BIN" ;;
-    vibe) printf '# add to ~/.vibe/config.toml: [[mcp_servers]] name="lean-beam" command=%q\n' "$BEAM_MCP_BIN" ;;
-    *) echo "setup-beam: unknown mcp target: $1" >&2; exit 2 ;;
-  esac
+mcp_refusal() {
+  cat >&2 <<'EOF'
+setup-beam: MCP registration is not installed.
+The upstream lean-beam-mcp creates its own broker runtime and does not attach to the CLI daemon
+(the pinned lean-beam docs, Setup "Sandbox and network permissions" and MCP "Transport Lifetime").
+It would therefore run Lean outside this repository's shared admission slot and could overlap an
+external Lake build. The supported harness path here is the CLI: scripts/beam-loop.sh or
+`just beam <subcommand>`.
+EOF
 }
 
 expand_all() {
@@ -112,16 +112,10 @@ for target in "${skill_targets[@]}"; do install_skill "$target"; done
 for target in "${mcp_targets[@]}"; do
   if [ "$check_only" = true ]; then
     "$BEAM_BIN" doctor clients "$target" --json || true
-  elif [ "$install_mcp" = true ]; then
-    case "$target" in
-      codex) codex mcp add lean-beam -- "$BEAM_MCP_BIN" ;;
-      claude) claude mcp add --scope user lean-beam -- "$BEAM_MCP_BIN" ;;
-      agy) agy mcp add lean-beam -- "$BEAM_MCP_BIN" ;;
-      opencode) opencode mcp add --global lean-beam -- "$BEAM_MCP_BIN" ;;
-      vibe) echo "setup-beam: Vibe registration is manual (see command above)" >&2; exit 2 ;;
-    esac
-    echo "registered MCP: $target -> $BEAM_MCP_BIN"
-  else
-    mcp_command "$target"
   fi
+  mcp_refusal
 done
+if [ "$install_mcp" = true ]; then
+  echo "setup-beam: refusing --install-mcp; no raw MCP registration is supported in this repository" >&2
+  exit 2
+fi

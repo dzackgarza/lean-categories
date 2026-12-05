@@ -28,7 +28,8 @@ from `c87b8134` plus the merge of main `439a47cc` and the repairs recorded in
   `v4.37.0-rc2`/Mathlib `f32678fb6cd3` (cold log retained).
 - Deleting exactly `Cardinality.olean` rebuilt exactly `Cardinality` (0.967 s) and then
   elaborated its unchanged dependent; no wider rebuild.
-- One absolute admission slot serialises producers across worktrees; the release wait, lock wait
+- One absolute admission slot serialises CLI producers across worktrees; the upstream MCP server is
+  not registered because it creates its own broker runtime outside that slot; the release wait, lock wait
   and producer share one entry-to-exit budget; a resident Beam server's startup is bounded by
   `BEAM_SERVE_WAIT` and recorded, and the server inherits the lock for its lifetime; a shared heavy
   gate's already-held slot is reused instead of deadlocking.
