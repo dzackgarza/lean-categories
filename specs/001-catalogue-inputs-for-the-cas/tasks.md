@@ -133,6 +133,7 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   and real staged-index/outgoing-ref verification; preserve T001's separate 300-second complete
   dependency check, CI quality gates, shared cache/store lifetimes and agent privacy.
   Reproduce D01/E02 before correction and preserve named declarations for source/reuse checks.
+  Record the applicable M8 search in #248.
   Acceptance: all #248 acceptance bullets hold on real shared-worktree producers, including
   actual positive/separating controls, dependent-interface refresh, native profile/check/lint checks,
   one substantive source-derived definition/interface change and proof repair, ordinary batch
@@ -220,7 +221,8 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
 
 - [ ] T018 [US3] #184: record the search (plan.md row #184) in the issue.
 - [ ] T019 [US3] #184: add `NotationForm` and the `notation` field, the projected index and its
-  refusals (`data-model.md` `MorphismEntry.notation`, `MethodEntry.notation`, `NotationForm`);
+  refusals (the single notation field and `NotationForm` in `data-model.md`, including the
+  contextual construction patterns required by the later owner tasks);
   declare the forms of absolute value (`mor.sets.complex_abs`), square root,
   cardinality (`meth.cardinality`), image (`mor.sets.direct_image`), coefficient
   (`mor.sets.power_series_coefficient`), derivative and division (`mor.sets.divide`, infix). Files:
@@ -622,7 +624,7 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
   LC-13, LC-14 and LC-15" is total out of its domain object and repair any that is not. Files:
   plan.md "Catalogue defects recorded in COMPLAINTS.md", rows FR-047 and FR-048. Acceptance in
   `Sem/BinderTests.lean` and `Sem/TotalityProbes.lean`: no catalogue declaration has a bare-carrier
-  binder; both entries close with their evidence.
+  binder; both entries close with their evidence. T079 uses the LC-13 literal repair T089.
 
 ## Phase 47: Membership evidence (US9, FR-049)
 
@@ -693,6 +695,10 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
   work order between issues (constitution M11).
 - T068 needs 009 T001 (the divisibility tower). Every task of this feature writes its new
   rows in the LC-13 form; T079 moves the rows that are already on `main`.
+- T079 follows T089 for the finite literal repair. Feature 002 T129 supplies the axiom-clean
+  acceptance prerequisites of T019 and T035. SC-013 requires the named owner tasks in the
+  opening mathematical-interface section of spec.md: feature 005 T009–T017, feature 009
+  T006, T008, T010–T012, and feature 007 T010, with the precise obligations stated there.
 - T084 is in Phase 1; T080–T087 follow the scaffolding phases (research D29).
 
 ## Implementation Strategy

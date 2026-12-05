@@ -241,7 +241,7 @@ The full mathematical quality and independent source-review gates remain.
 
 ### User Story 1 - The kernel reads arithmetic through one owner of each operation (Priority: P1)
 
-The kernel reads `2 * 3 = 6 in ℤ`, `0` in `ℚⁿ`, `7` in `ℤ/12` and `{1, 3, …}`. Each symbol
+The kernel reads `2 * 3 = 6 in ℤ`, `0` in `ℚⁿ`, `7` in `ℤ/12` and `{1, 3, …}`. Each symbol in its typed context
 must reach exactly one declared operation or numeral family, at its generating category, along
 a structural route with a registered comparison for every parallel route.
 
@@ -249,8 +249,8 @@ a structural route with a registered comparison for every parallel route.
 Without one owner, the reading of `·` on a ring has competing routes and the kernel must choose
 by order, which constitution M6 forbids.
 
-**Independent Test**: elaborate the registry test modules; each written form resolves to one
-row, and each competing route has its cell.
+**Independent Test**: elaborate the registry test modules; each written form in its typed context resolves to one
+operation family, and each competing route has its cell.
 
 **Acceptance Scenarios**:
 
@@ -306,8 +306,8 @@ set used as a subset. Each written form and each change of reading must come fro
 **Why this priority**: T035, T036, T048, T059 and T075 otherwise keep private tables of
 notation and readings, a second source of meaning (constitution M7).
 
-**Independent Test**: for each written form, a registry query from the form returns the one row
-that it denotes.
+**Independent Test**: a query from the written form returns its owner-indexed rows;
+with the stated typed context it resolves to the one applicable operation family.
 
 **Acceptance Scenarios**:
 
@@ -412,7 +412,7 @@ the row and its stated value at the example of the issue from the registered dec
    finds the unit $-1$ and the factors $2, 2, 3$.
 4. **Given** $x \in \mathbb{R}$ and $\varepsilon \in \mathbb{Q}_{>0}$, **When** a reader asks
    for an approximation, **Then** the row is a `choice` operation whose fibre is
-   $\{a \in \mathbb{Q} \mid |x - a| < \varepsilon\}$.
+   $\{(a,\delta)\in\mathbb Q\times\mathbb Q_{>0}\mid \delta\le\varepsilon,\ |x-a|<\delta\}$, retaining the selected achieved bound $\delta$ (FR-034).
 5. **Given** the formula $(x, y) \mapsto (x + y, x - y)$ on $\mathbb{Q}^2$, **When** a reader
    forms its linear map, **Then** it is a morphism of $\mathbf{Mod}_{\mathbb{Q}}$ with its
    kernel through the existing kernel row.
@@ -662,8 +662,10 @@ missing, empty or multiple-file selection, and
 - **FR-019 (#195)**: Each kind of order MUST be registered once: preorders, partial orders
   (`cat.partial_orders`), linear orders (`cat.linear_orders`), join-semilattices and
   meet-semilattices without bounds, order lattices, bounded order lattices and Boolean algebras,
-  with the forgetful functors $\mathbf{LinOrd} \to \mathbf{Lat} \to \mathbf{SemiLat}_\vee,
-  \mathbf{SemiLat}_\wedge \to \mathbf{PartOrd} \to \mathbf{Preord} \to \mathbf{Set}$ and
+  with the forgetful functors $\mathbf{LinOrd} \to \mathbf{Lat}$, both chains
+  $\mathbf{Lat}\to\mathbf{SemiLat}_\vee\to\mathbf{PartOrd}$ and
+  $\mathbf{Lat}\to\mathbf{SemiLat}_\wedge\to\mathbf{PartOrd}$,
+  $\mathbf{PartOrd}\to\mathbf{Preord}\to\mathbf{Set}$ and
   $\mathbf{BoolAlg} \to \mathbf{BddLat} \to \mathbf{Lat}$ structural and a cell for every pair of
   parallel routes. `≤` and `<` MUST be declared at preorders; join and meet at the
   semilattices; $\min$, $\max$ of a linear order as its meet and join; $\bot$, $\top$ at bounded
@@ -945,7 +947,7 @@ functor that sends an object to its underlying object (`Reg/Entry.lean`, `Functo
 | SC-001 | Every issue #182 to #225 closes on its own acceptance | 44 of 44 issues closed |
 | SC-002 | Each kernel task T118 to T125, T128 to T138, T146, T225 to T234 and T328 to T341 has its input on `main` | 44 of 44 inputs present |
 | SC-003 | No new `sorry`, axiom or `native_decide` | axiom audit and `lean-no-sorry` report 0 new sites |
-| SC-004 | One owner per operation symbol | 0 symbols with two unrestricted rows on one structural route |
+| SC-004 | One generating owner per mathematical operation family | 0 operation families with a second unrestricted owner, on any route; overloaded spelling for distinct typed operations is permitted (FR-008) |
 | SC-005 | Every pair of parallel structural routes has a cell | 0 uncompared pairs among the routes that this feature adds |
 | SC-006 | Categories with no chain to `cat.sets` | 51 at `443fba9`; 0 with an owner in the scaffolding table left without its functor; 0 without an owner or a stated reason |
 | SC-007 | Tier-1 loop of each task | each loop completes in under 300 s on the research image |

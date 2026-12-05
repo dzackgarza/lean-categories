@@ -250,8 +250,8 @@ Each row gives the files to add or change and the registry rows. New modules are
 
 ### FR-008 (#184): written forms of morphisms and methods
 
-- `Reg/Entry.lean`: `NotationForm` (prefix, infix, postfix, delimited with open and close
-  tokens) and `notation : Option NotationForm` on `MorphismEntry` and `MethodEntry`.
+- `Reg/Entry.lean`: `NotationForm` and the single notation field on rows declaring written
+  forms, using the typed patterns in data-model.md (including construction forms).
 - `Reg/Semantic.lean`: the projected index from written form to rows; refusal of two rows with one
   form at one owner; refusal of a notation equal to the function-call form of `name`.
 - Rows: absolute value (`|x|`) and square root in `Sem/Algebra/NumberSystems.lean`; cardinality
