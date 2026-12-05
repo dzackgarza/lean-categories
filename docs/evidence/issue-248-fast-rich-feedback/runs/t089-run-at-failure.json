@@ -1,2 +1,1 @@
-beam: run-at probe failed inside Lean; the request completed and returned result.success=false
 {"ok":true,"result":{"success":false,"messages":[{"severity":"error","text":"Type mismatch\n  rfl\nhas type\n  ?m.6 = ?m.6\nbut is expected to have type\n  s.parameterMetadata.size = 0"}],"traces":[],"document_progress":{"done":true,"updates":86,"range_end_line":368},"workspace":{"root":"/home/runner/work/lean-categories/lean-categories"}}}
