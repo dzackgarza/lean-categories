@@ -1,0 +1,21 @@
+run: 22b20c24df86-20261205T002648.324909988Z
+revision: 22b20c24df8624669defffb5d4cbbec895af4b3d
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: runnervm5g69j
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: lake check --from-export .tmp/cardinality.ndjson --json
+{"version": "0.1.0",
+ "sandboxed": true,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "kernel_reports":
+  {"Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "check_axioms":
+  {"output":
+   {"str": {"string": "Uses axioms: propext, Classical.choice, Quot.sound"}},
+   "judgement": "success"},
+  "build_report": {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "accepted"}
+build-timing: exit status 0

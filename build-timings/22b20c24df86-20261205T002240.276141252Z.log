@@ -1,0 +1,17 @@
+run: 22b20c24df86-20261205T002240.276141252Z
+revision: 22b20c24df8624669defffb5d4cbbec895af4b3d
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: runnervm5g69j
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: lake env lean .tmp-consumer/Consumer.lean
+CardinalLiteral.denote_finite : ∀ (n : ℕ), (CardinalLiteral.finite n).denote = { as := ↑n }
+@CardinalLiteral.denote_inj : ∀ {a b : CardinalLiteral}, a.denote = b.denote ↔ a = b
+.tmp-consumer/Consumer.lean:21:24: error: Application type mismatch: The argument
+  CardinalLiteral.denote_inj.mp h
+has type
+  CardinalLiteral.finite 3 = CardinalLiteral.finite 4
+but is expected to have type
+  ?m.8 = ?m.9
+in the application
+  Nat.noConfusion ⋯
+build-timing: exit status 1

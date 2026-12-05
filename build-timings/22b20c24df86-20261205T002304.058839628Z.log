@@ -1,0 +1,8 @@
+run: 22b20c24df86-20261205T002304.058839628Z
+revision: 22b20c24df8624669defffb5d4cbbec895af4b3d
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: runnervm5g69j
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: lake query --json LeanCategories:olean
+error: unknown lean_lib facet `olean`
+build-timing: exit status 1

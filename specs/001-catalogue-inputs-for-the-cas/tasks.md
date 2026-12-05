@@ -661,7 +661,7 @@ compilation counts.
   `specs/001-catalogue-inputs-for-the-cas/quickstart.md`. Acceptance: a documented command shows
   a changed declaration inspected/checked against a consumer workspace path while `just test-ci`
   remains downstream-independent. Evidence: `.tmp-consumer/Consumer.lean`, retained at
-  `docs/evidence/issue-248-fast-rich-feedback/consumer/Consumer.lean`, run in 1 720 ms.
+  `docs/evidence/issue-248-fast-rich-feedback/consumer/Consumer.lean.txt`, run in 1 720 ms.
 - [X] T093 [US10] #248: update existing feature 001/002 planning records in place (this spec,
   plan, quickstart, tasks and relevant 002 tasks note) so the working feedback loop is the
   default. Files: this feature's files, `specs/002-foundational-corpus-sweeps/tasks.md` note only
