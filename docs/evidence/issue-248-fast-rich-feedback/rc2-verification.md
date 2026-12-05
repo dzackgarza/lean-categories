@@ -38,6 +38,9 @@ The dependency tree was provisioned by `scripts/cache-get.sh` in 3 m 13 s: 8,765
 | unused variables | exit 0 |
 | axiom audit | `lake env lean LeanCategories/Tools/AxiomAudit.lean`, exit 0, 1.65 s warm |
 
+The same gate was rerun at the evidence commit `e8e1dc57` (same Lean tree) and exited 0 in 21.3 s;
+its `build-timings/e8e1dc57…` records are retained.
+
 The fresh cold build ran in the first gate attempt: `LeanCategories.All` reached 13,094 jobs and
 `Build completed successfully` in the `c1cca72b` log (2.8 MB retained). That attempt then stopped at
 the final audit because the recovery session rewrote `scripts/lean-admission.sh` while it was being
