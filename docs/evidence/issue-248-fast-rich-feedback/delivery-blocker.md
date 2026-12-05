@@ -52,12 +52,18 @@ the verified state of the branch and is recorded here so it is not mistaken for 
 
 ## State at the final retry
 
-- `itree/248` = `origin/itree/248` = `b9957c65`, clean working tree, no open or closed PR for the
-  head (verified again after the final push).
+- The pushed branch head is `2c78f63878b9ef4238972182ab6ca93ab34ec771`; the commits after it
+  add this note and [`verification-2c78f638.md`](verification-2c78f638.md) only, so the Lean
+  tree is unchanged. The working tree is clean, and no open or closed pull request exists for
+  the head.
 - `just test` is green end to end on this tree: default-target and `LeanCategories.All` builds,
   no-sorry, vacuity, mathlib-lint, unused-variable and axiom stages all `exit status 0`; only
   `propext`, `Classical.choice`, `Quot.sound`, zero `SorryAx`
-  ([`admission-budget-units.md`](admission-budget-units.md), `build-timings/`).
+  ([`verification-2c78f638.md`](verification-2c78f638.md),
+  [`admission-budget-units.md`](admission-budget-units.md), `build-timings/`).
+- The focused selectors are green at the same head: three `just test-file` runs (1.4–1.5 s each
+  under the 60 s budget) and one `just check-file` from a pinned Beam session (version 1, zero
+  diagnostics, 4.3 s).
 - The same three 403s reproduce unchanged (`pr create`, `POST /pulls`, `PUT
   /actions/permissions/workflow`). `GET /actions/permissions/workflow` is also `403`, so the
   token cannot even read the setting.
