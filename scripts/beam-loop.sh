@@ -108,13 +108,42 @@ case "$cmd" in
     ;;
   serve)
     # A resident Beam producer owns the Lean admission lock for its lifetime
-    # (E10 / LC-248-D01): no external Lake/Lean build may overlap it. The
-    # serve process inherits the lock descriptor, so killing the flock wrapper
-    # does not release admission while the server is still alive; `just beam
-    # stop` ends the server and the lock with it.
+    # (E10 / LC-248-D01): no external Lake/Lean build may overlap it. Startup
+    # uses the same bounded admission identity as every other producer; once
+    # acquired, the server inherits the descriptor and keeps the lock until it
+    # stops, so killing a wrapper cannot release it early.
     "$BEAM_BIN" --root "$root" doctor >/dev/null
     beam_recover_stale
-    exec flock "$lock" "$BEAM_BIN" --root "$root" --session-dir "$session_dir" serve "$@"
+    wait_budget="${BEAM_SERVE_WAIT:-60s}"
+    wait_ms="$(python3 "$beam_env_root/scripts/duration-ms.py" "$wait_budget")" || exit 2
+    entry_ms=$(awk '{printf "%.0f\n", $1 * 1000}' /proc/uptime)
+    serve_log="${LEAN_ADMISSION_RECORD:-$beam_env_root/build-timings/$(git -C "$beam_env_root" rev-parse --short=12 HEAD 2>/dev/null || echo unknown)-$(date -u +%Y%m%dT%H%M%S.%NZ).serve.admission.log}"
+    mkdir -p "$(dirname "$serve_log")"
+    {
+      printf 'beam-serve: entry_utc=%s entry_ms=%s wait_budget_ms=%s lock=%s\n' \
+        "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$entry_ms" "$wait_ms" "$lock"
+    } | tee -a "$serve_log" >&2
+    exec {FD}<>"$lock"
+    set +e
+    flock -w "$(printf '%d.%03d' "$((wait_ms / 1000))" "$((wait_ms % 1000))")" -E 124 "$FD"
+    status=$?
+    set -e
+    acquired_ms=$(awk '{printf "%.0f\n", $1 * 1000}' /proc/uptime)
+    if [ "$status" -eq 124 ]; then
+      printf 'beam-serve: admission_timed_out ms=%s status=124\nbeam-serve: producer_was_not_started=true\n' "$acquired_ms" \
+        | tee -a "$serve_log" >&2
+      exit 124
+    fi
+    if [ "$status" -ne 0 ]; then
+      printf 'beam-serve: lock_error status=%s\n' "$status" | tee -a "$serve_log" >&2
+      exit "$status"
+    fi
+    token="serve-$$-$acquired_ms"
+    printf '%s %s\n' "$$" "$token" > "$lock.owner"
+    export LEAN_ADMISSION_ACTIVE="$lock" LEAN_ADMISSION_TOKEN="$token"
+    printf 'beam-serve: acquired_ms=%s wait_ms=%s\n' "$acquired_ms" "$((acquired_ms - entry_ms))" \
+      | tee -a "$serve_log" >&2
+    exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" serve "$@"
     ;;
   stop)
     exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" stop "$@"

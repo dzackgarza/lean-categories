@@ -66,3 +66,9 @@ build-timing: 0 timed module jobs -> build-timings/445c250be0a8-20261205T144104.
 build-timing: exit status 1
 error: Recipe `imports` failed with exit code 1
 exit=1
+
+## corrected current-pin target query
+input: lake query +LeanCategories.Catalogue.Semantics.Foundation.Cardinality:olean --json
+exit=0 elapsed=0.88s
+stdout (valid JSON): "/…/.lake/build/lib/lean/LeanCategories/Catalogue/Semantics/Foundation/Cardinality.olean"
+full stdout/stderr: runs/rc2-query-olean.json, runs/rc2-query-olean.stderr.log

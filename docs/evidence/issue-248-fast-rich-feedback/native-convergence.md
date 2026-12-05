@@ -29,8 +29,9 @@ from `c87b8134` plus the merge of main `439a47cc` and the repairs recorded in
 - Deleting exactly `Cardinality.olean` rebuilt exactly `Cardinality` (0.967 s) and then
   elaborated its unchanged dependent; no wider rebuild.
 - One absolute admission slot serialises producers across worktrees; the release wait, lock wait
-  and producer share one entry-to-exit budget; a resident Beam server holds the lock for its
-  lifetime; a shared heavy gate's already-held slot is reused instead of deadlocking.
+  and producer share one entry-to-exit budget; a resident Beam server's startup is bounded by
+  `BEAM_SERVE_WAIT` and recorded, and the server inherits the lock for its lifetime; a shared heavy
+  gate's already-held slot is reused instead of deadlocking.
 - The rc2 export of the changed module (2,604,904,711 bytes, SHA-256 `bc096d73…`) was replayed
   through `lake check --from-export`: `judgement: accepted`, exit 0, 395.8 s, only the standard
   axioms. The sandbox could not start (`bwrap: Can't mkdir /run/user: Read-only file system`), so the

@@ -192,3 +192,17 @@ comments were removed because the shared comment policy correctly rejected them.
 appended after the JSON object, so the shared JSON syntax check rejected it and `test-push` failed.
 The file now contains only the parsed object (636 bytes); `python3 -m json.tool` accepts it and the
 real `test-push` on a valid ref stream exits 0.
+
+### Fourth re-review: resident startup, target query and JSON purity
+
+- Resident Beam startup now acquires the same lock with an explicit wait budget
+  (`BEAM_SERVE_WAIT`, default 60 s), writes entry/acquisition diagnostics to a durable
+  `*.serve.admission.log`, and records an owner pid/token before exec'ing the server with the
+  inherited descriptor. A contended start with a 1 s budget exits 124 with
+  `producer_was_not_started=true`; a positive start is `running`, records the owner, and `stop`
+  returns `absent` (`native-serve-admission.log`).
+- The current-pin target query is retained as `runs/rc2-query-olean.json`: `lake query
+  +LeanCategories…Cardinality:olean --json` exits 0 in 0.88 s and outputs the exact olean path as
+  valid JSON; warnings are separate in `rc2-query-olean.stderr.log`.
+- The kernel-replay `.json` now contains only the parsed object (the admission/timing prose remains
+  in the `.log`), so the shared JSON syntax check passes and the real `test-push` exits 0.
