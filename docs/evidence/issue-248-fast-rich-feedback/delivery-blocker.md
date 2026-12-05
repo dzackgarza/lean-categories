@@ -137,6 +137,11 @@ of the merged head, `b1b27d30` (the
 source, workflows, recipes or instructions: `git diff ea32dc76..HEAD` touches only evidence and
 `build-timings/`.
 
+The worker handoff had committed 30 uncited timing files (19.7 MB, including the 8.4 MB gate log
+that `domain-acceptance-ea32dc76.md` explicitly says stays untracked). They are removed again in a
+delivery commit so the PR diff carries only the cited summary and the raw Beam envelopes; the
+handoff's add-then-delete leaves no net change against `origin/main`.
+
 A new open PR from `itree/248` is still the only unmet delivery step, and the Actions token still
 cannot create it:
 

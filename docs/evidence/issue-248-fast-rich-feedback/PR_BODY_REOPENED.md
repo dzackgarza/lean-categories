@@ -2,7 +2,8 @@
 
 Delivers the reopened domain and delivery acceptance for issue #248 on `itree/248`, on top of the
 already-merged implementation PR #249 (`6953a384`, no source delta). This PR adds the inlined
-current-revision domain acceptance record and the fresh gate timing records.
+current-revision domain acceptance record, the retained gate summary and the raw Beam envelopes;
+the handoff's uncited multi-megabyte build logs are left untracked as the record says.
 
 `docs/evidence/issue-248-fast-rich-feedback/domain-acceptance-ea32dc76.md` assesses the delivered
 implementation at `ea32dc76` against all five original acceptance bullets, using fresh commands run
