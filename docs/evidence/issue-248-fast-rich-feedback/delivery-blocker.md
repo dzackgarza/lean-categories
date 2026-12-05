@@ -53,9 +53,9 @@ the verified state of the branch and is recorded here so it is not mistaken for 
 ## State at the final retry
 
 - The pushed branch head is `2c78f63878b9ef4238972182ab6ca93ab34ec771`; the commits after it
-  add this note and [`verification-2c78f638.md`](verification-2c78f638.md) only, so the Lean
-  tree is unchanged. The working tree is clean, and no open or closed pull request exists for
-  the head.
+  add only verification records (this note, [`verification-2c78f638.md`](verification-2c78f638.md)
+  and the raw `build-timings/` output), so the Lean tree is unchanged. The working tree is
+  clean, and no open or closed pull request exists for the head.
 - `just test` is green end to end on this tree: default-target and `LeanCategories.All` builds,
   no-sorry, vacuity, mathlib-lint, unused-variable and axiom stages all `exit status 0`; only
   `propext`, `Classical.choice`, `Quot.sound`, zero `SorryAx`
