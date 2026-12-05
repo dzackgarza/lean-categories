@@ -1,0 +1,83 @@
+# Convergence check against the original #248 acceptance
+
+Run `a5734ff5`, occurrence `delivery-loop/0/converge`. The contribution is the recovery branch
+from `c87b8134` plus the merge of main `439a47cc` and the repairs recorded in
+`native-analysis.md`, `rc2-verification.md` and the audit reports. Lean tree
+`a530b92467fbe7254af2e8d75a489e8a4337dfaf`.
+
+## Criterion 1 — pinned native Beam workflow on real source
+
+- `just check-file` at `v4.37.0-rc2` returns document version 1, zero diagnostics and
+  `save_ready: true` in 3.81 s, under the 60 s focused budget (`rc2-focused.log`).
+- The rc1 records retain successful and failing `run-at`, `run-at-handle` -> `run-with`
+  continuation, version invalidation (`contentModified`), checkpoint eligibility and dependent
+  refresh (`docs/evidence/issue-248-fast-rich-feedback/runs/`). Those are bounded evidence for
+  rc1, not re-labelled as rc2 results.
+- No hidden stale success: a failed speculation now exits nonzero through
+  `scripts/beam-loop.sh`; a warm check is bounded by the same 60 s; a stale document is rejected
+  by Beam itself with `documentVersionMismatch`.
+- Limit: the agent harness here uses the supported CLI path. `scripts/setup-beam.sh --check`
+  reports no configured skill/MCP for opencode; the CLI is the documented fallback the issue
+  permits. No second compiler server or daemon source is added.
+
+## Criterion 2 — shared-environment builds, reuse, invalidation, identity
+
+- `scripts/cache-get.sh` provisioned Mathlib `f32678fb6cd3` (8,765 oleans) and every package in
+  3 m 13 s, keyed by revision and toolchain, in the shared store.
+- A fresh `LeanCategories.All` build at the merged pin completed 13,094 jobs, exit 0, at
+  `v4.37.0-rc2`/Mathlib `f32678fb6cd3` (cold log retained).
+- Deleting exactly `Cardinality.olean` rebuilt exactly `Cardinality` (0.967 s) and then
+  elaborated its unchanged dependent; no wider rebuild.
+- One absolute admission slot serialises producers across worktrees; the release wait, lock wait
+  and producer share one entry-to-exit budget; a resident Beam server holds the lock for its
+  lifetime; a shared heavy gate's already-held slot is reused instead of deadlocking.
+- The existing fail-closed cache/store ownership from #245 and the independent-worktree package
+  layout from #143/#148 are preserved; this contribution adds no second store or tree.
+
+## Criterion 3 — public/private surface, hooks, CI
+
+- `just --list` exposes exactly `check-file` and `test-file`; builds, loop, tests, hooks, server,
+  profiling, import and lint recipes are private.
+- Both public selectors reject missing, zero, multiple, non-`.lean`, absolute, parent-relative and
+  comment-only input, and read their argument through `$1`, so a selector cannot execute shell
+  text or a second recipe.
+- `test-commit` checks the staged index only; `test-push` derives a real outgoing range for a new
+  branch (oldest commit not reachable from any remote ref, diffed from its parent), refuses a
+  pushed candidate that is not the checked-out HEAD, and scans/compiles the candidate's blob.
+  Both were exercised, including a wrong-candidate refusal.
+- CI runs `just test-ci` (`test-image-lock test`) on the research image; it will exercise the
+  opened PR. Limit: `just-privacy.py` is absent from the whole image and the ai-review-ci hooks
+  are not installed in this checkout, so the guard was not invoked here and the hook recipes were
+  exercised directly. This is recorded, not replaced by new machinery.
+
+## Criterion 4 — substantive definition edit and proof repair
+
+- `CardinalLiteral.denote` now sends finite literals through the registered `setsCardinality`
+  functor on `Fin n`; `denote_finite` records the functor's action and is used by both dependents.
+  The base consumer proof was real (`Cardinal.mk_coe_finset`), so this is a source-ownership
+  repair, not a fabricated failure (corrected in `source-derived-repair.md`).
+- `denote_inj` and `cardinality_literal` statements are unchanged; the diff adds no hypothesis and
+  no `sorry`, `admit`, `native_decide` or axiom. The axiom audit exits 0 over 20,742 declarations.
+- The fresh dependent build, the targeted invalidation row and the consumer module (compiled
+  outside `LeanCategories/`, positive plus two separating cases) are retained.
+- Limit: the edit does not change the interface type or the extensional function; the independent
+  audit graded the "interface" half as limited. A consumer *workspace* is not pinned here, so the
+  co-development evidence is the module-outside-the-package form plus the now-correct
+  `BEAM_WORKSPACE_ROOT` code path.
+
+## Criterion 5 — Spec Kit, plan, quickstart and agent guidance
+
+- Main's `T088` umbrella and `FR-053`/`FR-054` identities are preserved; the contribution's
+  detailed requirements are `FR-053a`–`FR-053h` and its execution tasks `T342`–`T348`, with
+  Phase 51 explicitly refining the umbrella.
+- `FR-053g`/`T345` no longer require paired timing experiments, statistical reporting or latency
+  targets; the recorded timings are labelled bounded observations.
+- `AGENTS.md`, README, `docs/beam-feedback.md`, plan and quickstart name the real public commands,
+  the 60 s default, the 600 s ordinary cap and the two selectors; no competing workflow document
+  is added.
+
+## Remaining
+
+`T348` is the delivery step: push the recovery branch, open the PR with `Closes #248`, record its
+URL, and observe the CI result. The independent non-author alignment review is the next stage.
+No substantive gap remains in the implementation, evidence or documentation.
