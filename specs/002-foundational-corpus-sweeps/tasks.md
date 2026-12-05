@@ -510,7 +510,7 @@ revision.
 - [ ] T084 [P] [US3] FC16 (162 units). Inputs: T068.
 - [ ] T085 [P] [US3] FC17 (861 units). Inputs: T068.
 - [ ] T086 [US3] Milestone 2 (`definition-realization-convergence`): every Definitions cell is
-  ticked, T069–T085 recorded every clause comparison and found no partial, weakened or over-specialized row, and `just test`
+  ticked, T069–T085 recorded every clause comparison and found no merely plausible, partial, weakened or over-specialized row, and `just test`
   passes on that revision. Files: `corpus/foundational-corpus-status.md` (unchanged if all
   ticks hold). Performs no other work.
 

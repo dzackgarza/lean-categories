@@ -30,7 +30,7 @@ mathematics once, not through a second completion state.
 **Target Platform**: Linux, research image `ghcr.io/dzackgarza/sage:develop` (constitution E5)
 **Project Type**: Lean library (formal mathematics and its source record)
 **Performance Goals**: tier-1 loop of each change under 300 s (constitution E1, E4)
-**Constraints**: one Lean process through the machine-wide admission mechanism (see E10) (E10); no `sorry`, no project axiom (M3); source statements read from the live library (D16)
+**Constraints**: one Lean process through the machine-wide admission mechanism (see E10); no `sorry`, no project axiom (M3); source statements read from the live library (D16)
 **Scale/Scope**: 17 sources; 19,004 catalogue units at `fc549baa`: 5,054 definitional and 15,363 non-definitional, of which 1,413 mixed units count in both
 
 ## Constitution Check

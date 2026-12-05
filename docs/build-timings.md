@@ -116,7 +116,7 @@ grep -h '^Built\tLeanCategories' build-timings/*.tsv | sort -t $'\t' -k3,3gr | h
 ## Focused elaboration of the fixed AEGS example (#244)
 
 `just test-file FILE` elaborates one repository-relative `.lean` path and only that module's import
-closure. It serializes access through `.tmp/lean.lock`, applies a visible 60-second process budget by
+closure. It uses the machine-wide admission slot of constitution E10, applies a visible 60-second total budget by
 default, and uses the same `.lake/build` inputs and `.olean` outputs as every other Lake build. It
 neither cleans this store nor starts a daemon or second cache. Set `LEAN_TEST_TIMEOUT=600s` only for
 the measured finite fixed-lattice proofs; a timeout remains an error in the full log.

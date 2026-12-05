@@ -1,5 +1,8 @@
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
@@ -178,20 +181,29 @@ class DefinitionReadinessTest(unittest.TestCase):
         frontier.validate_phase_classification([unit], {unit.unit_id: mapping})
 
     def test_mixed_unit_preserves_definition_and_theorem_classification_at_completion(self) -> None:
-        corpus = REPO_ROOT / "corpus"
-        unit = next(u for u in frontier.parse_catalogue(
-            frontier.source_file(corpus, "foundational-corpus-units", "FC15")
-        ) if u.unit_id == "FC15-C07-U004")
-        mapping = self.mappings[unit.unit_id]
-        self.assertTrue(mapping.definition_only)
-        self.assertTrue(frontier.unit_delivered("Definitions", unit, {unit.unit_id: mapping}))
-        self.assertFalse(frontier.unit_delivered("Theorems", unit, {unit.unit_id: mapping}))
-        complete = replace(mapping, verdict=mapping.verdict + " [theorems-realized]")
-        rows = {unit.unit_id: complete}
-        self.assertTrue(frontier.is_definition(unit, complete))
-        self.assertTrue(frontier.is_theorem(unit, complete))
-        self.assertTrue(frontier.unit_delivered("Definitions", unit, rows))
-        self.assertTrue(frontier.unit_delivered("Theorems", unit, rows))
+        with tempfile.TemporaryDirectory() as directory:
+            corpus = Path(directory) / "corpus"
+            shutil.copytree(REPO_ROOT / "corpus", corpus)
+            mapping = corpus / "chapter-7-hecke-algebras-and-kazhdan-lusztig-polynomials-fc15.md"
+            command = [sys.executable, str(REPO_ROOT / "scripts/foundational_frontier.py"),
+                       "--references", str(corpus), "--limit", "300"]
+            before = subprocess.check_output(command, text=True, timeout=25)
+            text = mapping.read_text()
+            prefix = "| `FC15-C07-U004` | `[definition-only] [realized]`"
+            self.assertEqual(text.count(prefix), 1)
+            mapping.write_text(text.replace(prefix, prefix[:-1] + " [theorems-realized]`"))
+            after = subprocess.check_output(command, text=True, timeout=25)
+            definitions = r"(?m)^## FC15 — Definitions\n\nDelivered/directly reusable by mapping: \*\*(\d+)/(\d+)\*\*"
+            theorems = definitions.replace("Definitions", "Theorems")
+            before_definitions = re.search(definitions, before).groups()
+            after_definitions = re.search(definitions, after).groups()
+            self.assertEqual(after_definitions, before_definitions)
+            old_done, total = map(int, re.search(theorems, before).groups())
+            new_done, new_total = map(int, re.search(theorems, after).groups())
+            self.assertEqual((new_done, new_total), (old_done + 1, total))
+            after_section = after.split("## FC15 — Theorems\n", 1)[1].split("\n## ", 1)[0]
+            spans = after_section.split("Delivered/direct-reuse spans: ", 1)[1].splitlines()[0]
+            self.assertIn("`FC15-C07-U004`", spans)
 
     def test_independent_reference_port_remains_ready(self) -> None:
         self.assertEqual(self.blockers("FC05-C09-U124"), ())

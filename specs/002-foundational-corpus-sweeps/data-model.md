@@ -94,4 +94,4 @@ A transition that removes `[residue-search-audited]` from an `unmatched` row sto
 | Milestone | Holds when | Performs work |
 | --- | --- | --- |
 | Milestone 1, `definition-mapping-convergence` | every definitional positive route is verified and every surviving negative row carries `[residue-search-audited]` | no; closed 2026-09-18 |
-| Milestone 2, `definition-realization-convergence` | every Definitions cell is ticked and every row has a recorded clause-by-clause source comparison and no row is partial, weakened or over-specialized | no |
+| Milestone 2, `definition-realization-convergence` | every Definitions cell is ticked and every row has a recorded clause-by-clause source comparison and no row is merely plausible, partial, weakened or over-specialized | no |

@@ -19,7 +19,7 @@ build:
 
 [private]
 cache:
-    @if [ -f /opt/lean-image.json ]; then python3 scripts/check-shared-image.py; else scripts/cache-get.sh; fi
+    @if [ -f /opt/lean-image.json ]; then exec python3 scripts/check-shared-image.py; fi; exec scripts/cache-get.sh
 
 [private]
 loop +MODULES:
@@ -85,6 +85,8 @@ test:
     export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
+    python3 -m unittest discover -s tests -p test_lean_admission.py
+    python3 -m unittest discover -s tests -p test_foundational_frontier.py
     export LEAN_ADMISSION_BUDGET="${LEAN_GATE_BUDGET:-1h}"
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
@@ -129,7 +131,11 @@ test-prepare TARGET:
     '
 
 [private]
-test-ci: test
+test-ci: test-image-lock test
+
+[private]
+test-image-lock:
+    @python3 -m unittest discover -s tests -p test_research_image_lock.py
 
 [private]
 reference-graph:

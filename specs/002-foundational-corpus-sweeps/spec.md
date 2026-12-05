@@ -258,7 +258,7 @@ definition is duplicated.
   owner that duplicates a checked external owner, unless the source interface requires it.
 - **FR-015**: A final source-conformance pass MUST compare every definitional unit with its
   source and its realization. Milestone 2 MUST hold only when every row has a recorded clause-by-clause comparison
-  and no row is partial, weakened or over-specialized under that comparison.
+  and no row is merely plausible, partial, weakened or over-specialized under that comparison.
 
 **Theorems (Sweep IV)**
 

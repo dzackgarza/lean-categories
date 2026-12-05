@@ -432,7 +432,7 @@ elaborates the repaired row at the example of the entry.
 **Acceptance Scenarios**:
 
 1. **Given** $p = 2^{31} - 1$, **When** the language asks whether $p$ is prime, **Then** the
-   registered procedure proves it by a Pratt certificate with the ordinary default evidence procedure.
+   registered procedure proves it by a Pratt certificate at the default recursion depth.
 2. **Given** two groups $G$, $H$, **When** a reader asks for their product, **Then** it finds
    `lim.groups.product` with its cone and universal property.
 3. **Given** a group $G$, **When** a reader asks for its automorphism group, **Then** it finds
@@ -782,9 +782,8 @@ kernel task list.
   MUST be a registered inclusion, at $\mathbb{Q} \subseteq \mathbb{R}$. Sources: Mathlib
   `PowerSeries.map`, `algebraMap ℚ ℝ`.
 - **FR-041 (#221)**: For a commutative ring $R$, membership of $M \in \mathrm{Mat}_n(R)$ in its unit
-  group MUST be the registered predicate given by IsUnit, with $M$ a unit exactly when $\det M$ is a unit (over a field:
-  $\det M \neq 0$). The required decision procedure settles closed rational matrices;
-  no generic decidability of units over arbitrary commutative rings is asserted. Sources:
+  group MUST be a decided predicate, with $M$ a unit exactly when $\det M$ is a unit (over a field:
+  $\det M \neq 0$) and a procedure that settles it for a closed matrix over $\mathbb{Q}$. Sources:
   Mathlib `IsUnit`, `Matrix.isUnit_iff_isUnit_det`, `Matrix.GeneralLinearGroup`.
 - **FR-042 (#217)**: For a commutative ring $R$, a function $R^n \to R^m$ given by a formula in its
   binders MUST form a morphism of `cat.modules_r` once the proposition that it is linear holds,
@@ -862,7 +861,7 @@ kernel task list.
   replaced by numerals as images of the initial map. Sources: `CONTRIBUTING.md` LC-14, LC-15;
   constitution M5.
 - **FR-049 (LC-18)**: The evidence procedures MUST establish, beyond their present cases:
-  (a) primality of $p$ by a Pratt certificate (resource exhaustion leaves it unsettled) through Mathlib `lucas_primality`; (b) units of
+  (a) primality of $p$ by a Pratt certificate through Mathlib `lucas_primality`; (b) units of
   polynomial rings with nilpotent coefficients, of products $M \times N$ and $\Pi$-types, of
   rings of integers such as $\mathbb Z[i]$, and of matrices given by transposes, products or
   diagonals; (c) nonzero real values that are neither evaluable nor of known sign, by certified

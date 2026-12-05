@@ -9,7 +9,7 @@ permissions:
   contents: read
   packages: read
 env:
-  RESEARCH_IMAGE: ghcr.io/dzackgarza/sage@sha256:79202880481a3da66523dddb333c641c9d8f7c7d56e83b0658ee18084adaf5b1
+  RESEARCH_IMAGE: ghcr.io/dzackgarza/sage:develop
 jobs:
   test:
     name: Run repository QC in the shared research image
@@ -17,26 +17,25 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Check the published image lock before pulling
-        run: |
-          python3 -m unittest discover -s tests -p test_research_image_lock.py
-          python3 -m unittest discover -s tests -p test_lean_admission.py
       - name: Free the runner's disk
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
           df -h /
       - name: Clone QC infrastructure
         run: git clone --depth 1 https://github.com/dzackgarza/ai-review-ci.git "$HOME/ai-review-ci"
-      - name: Pull the immutable research image
+      - name: Resolve and pull the published research image
         env:
           GHCR_TOKEN: ${{ github.token }}
         run: |
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker pull "$RESEARCH_IMAGE"
+          digest="$(docker manifest inspect "$RESEARCH_IMAGE" | jq -er '[.manifests[] | select(.platform.os == "linux" and .platform.architecture == "amd64") | .digest] | select(length == 1) | .[0]')"
+          image="ghcr.io/dzackgarza/sage@$digest"
+          docker pull "$image"
+          echo "RESEARCH_IMAGE=$image" >> "$GITHUB_ENV"
           df -h /
       - name: Run repository QC
         run: |
-          docker run --rm \
+          docker run --rm --env RESEARCH_IMAGE \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/workspace" \
             --mount "type=bind,source=$HOME/ai-review-ci,target=/root/ai-review-ci,readonly" \
             --workdir /workspace "$RESEARCH_IMAGE" /bin/bash -euc '

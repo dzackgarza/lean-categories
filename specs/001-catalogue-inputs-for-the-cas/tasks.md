@@ -639,7 +639,8 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 
 - [ ] T080 [US9] Search and record each missing definition and proof in #183 (evidence procedures), #4 (remaining membership evidence); acceptance includes the cited M8 search and source comparison. FR-049 (a), (b): the Pratt-certificate procedure for primes and the unit
   characterizations of research D28. Files: `Sem/Algebra/{Semirings,Units,LinearAlgebra}.lean`.
-  Decision: D28. Acceptance in `Sem/EvidenceTests.lean`: $2^{31} - 1$ is proved prime with the ordinary default procedure; with a zero certificate-verification budget, a fresh query for the same prime with no retained certificate is unsettled (not false); $1 + 2x \in (\mathbb Z/4)[x]$, $(u, v) \in M \times N$ for units $u, v$, $i \in \mathbb Z[i]$
+  Decision: D28. Acceptance in `Sem/EvidenceTests.lean`: $2^{31} - 1$ is proved prime at the default
+  recursion depth; $1 + 2x \in (\mathbb Z/4)[x]$, $(u, v) \in M \times N$ for units $u, v$, $i \in \mathbb Z[i]$
   and the transpose of a unit matrix are units; $2x$ is refused over $\mathbb Z$.
 - [ ] T081 [US9] Search and record each missing definition and proof in #4 (remaining membership evidence); acceptance includes the cited M8 search and source comparison. FR-049 (c), (d), (e): certified interval bounds for real nonzero values after the
   search of constitution M8, the polynomial expressions and non-injective images of research D28,
