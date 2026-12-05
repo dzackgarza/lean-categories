@@ -1,0 +1,83 @@
+run: 385af375bfd3-20261204T204450.640392524Z
+revision: 385af375bfd374172b9cebeb544311db7c2234d7
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: runnervm5g69j
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: lake shake --explain LeanCategories.Catalogue.Syntax 
+✖ [1346/2028] Building LeanCategories.CategoryTheory.OneCat.Universes
+error: target is out-of-date and needs to be rebuilt
+✖ [1360/2028] Building LeanCategories.Tools.Linters
+error: target is out-of-date and needs to be rebuilt
+✖ [1370/2028] Building LeanCategories.ForMathlib.CocartesianCancellation
+error: target is out-of-date and needs to be rebuilt
+✖ [1466/2028] Building LeanCategories.CategoryTheory.OneCat.KernelFunctor
+error: target is out-of-date and needs to be rebuilt
+⚠ [2324/2696] Replayed LeanCategories.Catalogue.Syntax
+warning: LeanCategories/Catalogue/Syntax.lean:88:0: `Parameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: LeanCategories/Catalogue/Syntax.lean:97:0: `indexTypeParameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+✖ [3124/3374] Building LeanCategories.Catalogue.Lift
+error: target is out-of-date and needs to be rebuilt
+✖ [3126/3374] Building LeanCategories.Catalogue.Registry.Entry
+error: target is out-of-date and needs to be rebuilt
+✖ [3132/3374] Building LeanCategories.ForMathlib.Cofibered
+error: target is out-of-date and needs to be rebuilt
+✖ [5764/5958] Building LeanCategories.Catalogue.Semantics.Foundation.Catalogue
+error: target is out-of-date and needs to be rebuilt
+✖ [5768/5958] Building LeanCategories.Catalogue.Semantics.Modules.Catalogue
+error: target is out-of-date and needs to be rebuilt
+✖ [5770/5958] Building LeanCategories.Catalogue.Semantics.Algebra.Catalogue
+error: target is out-of-date and needs to be rebuilt
+✖ [5856/5958] Building LeanCategories.Catalogue.Semantics.Exceptional.Catalogue
+error: target is out-of-date and needs to be rebuilt
+✖ [5880/5958] Building LeanCategories.Algebra.GroupKernel
+error: target is out-of-date and needs to be rebuilt
+✖ [5882/5958] Building LeanCategories.Algebra.GroupProduct
+error: target is out-of-date and needs to be rebuilt
+✖ [5896/5958] Building LeanCategories.Modules.Bilinear.Valued.Fixed
+error: target is out-of-date and needs to be rebuilt
+✖ [6058/6614] Building LeanCategories.ForMathlib.LocallyDiscreteStrongTrans
+error: target is out-of-date and needs to be rebuilt
+✖ [6060/6614] Building LeanCategories.ForMathlib.GrothendieckFibers
+error: target is out-of-date and needs to be rebuilt
+✖ [6064/6614] Building LeanCategories.Catalogue.Semantics.Modules.Bilinear.Valued.Catalogue
+error: target is out-of-date and needs to be rebuilt
+✖ [6166/6614] Building LeanCategories.Algebra.Concrete.RingCarrierComparison
+error: target is out-of-date and needs to be rebuilt
+✖ [6174/6614] Building LeanCategories.Foundation.Cardinality
+error: target is out-of-date and needs to be rebuilt
+✖ [6178/6614] Building LeanCategories.Modules.RankFunctor
+error: target is out-of-date and needs to be rebuilt
+✖ [6670/7278] Building LeanCategories.Catalogue.Semantics.Foundation.Evidence
+error: target is out-of-date and needs to be rebuilt
+✖ [6690/7278] Building LeanCategories.Algebra.Concrete.PolynomialPresentation
+error: target is out-of-date and needs to be rebuilt
+✖ [6720/7278] Building LeanCategories.ForMathlib.OrdinalNaturalSum
+error: target is out-of-date and needs to be rebuilt
+✖ [6736/7278] Building LeanCategories.Foundation.ListFunctor
+error: target is out-of-date and needs to be rebuilt
+✖ [6766/7278] Building LeanCategories.Modules.Annihilator
+error: target is out-of-date and needs to be rebuilt
+✖ [7832/7936] Building LeanCategories.Foundation.SectionsAdjunction
+error: target is out-of-date and needs to be rebuilt
+✖ [7844/7936] Building LeanCategories.Catalogue.Semantics.Lattices.Valued.Catalogue
+error: target is out-of-date and needs to be rebuilt
+✖ [7890/7936] Building LeanCategories.Algebra.FractionalIdeals
+error: target is out-of-date and needs to be rebuilt
+✖ [7904/7936] Building LeanCategories.Modules.FractionRingQuotient
+error: target is out-of-date and needs to be rebuilt
+✖ [7920/7936] Building LeanCategories.Modules.Quadratic.Valued.Fixed
+error: target is out-of-date and needs to be rebuilt
+✖ [7941/8585] Building LeanCategories.Catalogue.Semantics.Modules.Quadratic.Valued.Catalogue
+error: target is out-of-date and needs to be rebuilt
+✖ [7965/8585] Building LeanCategories.ForMathlib.QuadraticBaseChange
+error: target is out-of-date and needs to be rebuilt
+✖ [8043/8585] Building LeanCategories.Catalogue.Semantics.Modules.CoordinateLinearity
+error: target is out-of-date and needs to be rebuilt
+✖ [8579/8585] Building LeanCategories.LatticeResearch.Divisibility
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+build-timing: exit status 1

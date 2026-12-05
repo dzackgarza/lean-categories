@@ -1,0 +1,81 @@
+# actual ai-review-ci pre-commit hook at 4893441166ccc6df22071dfe612d355c025e721f
+Not checked (unsupported syntax): README.md
+Staged syntax: 0 file(s) checked; 0 syntax error(s); 1 file(s) not checked.
+Parsers: Python, Sage, JSON, TOML. Behavioral tests were not run; full language checks and suites run in CI.
+test-commit: no staged/selected Lean files; shared non-Lean check already ran
+# Commit checkpoint directive
+
+Read this at every commit.
+
+Remove all code comments from each changed file before committing. Keep design rationale in the specification.
+
+- Autoformatter output is canonical. Re-stage and commit formatter rewrites.
+- Commit everything this session produced. No undecided untracked files.
+- A checkpoint may be red when it marks a step toward a fix.
+- A deliberately failing red proof uses `ai-review-ci red-commit` with the focused test command and its fresh native test report; consult its help for the required arguments. A passing syntax hook is compatible with a failing behavioral regression.
+- Keep commit and push hooks bounded to their declared changed-file checks. Move builds, test suites, dependency installation, and provisioning into explicit preparation or milestone/CI recipes. Keep hooks active; repair an expensive hook at its owner rather than bypassing it or manually duplicating it.
+- The commit message body carries the reasoning: what changed and why, what was ruled out, what evidence settled it.
+pre-commit: checks took 0.2s
+hook_exit=0
+
+# actual pre-commit hook with a staged non-package Lean file at 34a0a614465aff2f53b1b2f7cd031b1df99120e5
+warning: proofwidgets: repository has local changes:
+  /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/packages/batteries
+warning: checkdecls: repository has local changes:
+  /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/packages/checkdecls
+warning: Cli: repository has local changes:
+  /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/packages/Cli
+CardinalLiteral.denote_finite : ∀ (n : ℕ), (CardinalLiteral.finite n).denote = { as := ↑n }
+@CardinalLiteral.denote_inj : ∀ {a b : CardinalLiteral}, a.denote = b.denote ↔ a = b
+elapsed_seconds: 1.884
+build-timing: 0 timed module jobs -> build-timings/34a0a614465a-20261205T150639.455402542Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=160059940 elapsed_ms=2010 status=0
+docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/Consumer.lean:3: remove code comment
+pre-commit: checks took 2.6s
+hook_exit=1
+
+# green pre-commit with a staged non-package Lean file at 34a0a614465aff2f53b1b2f7cd031b1df99120e5
+warning: checkdecls: repository has local changes:
+  /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/packages/checkdecls
+warning: Cli: repository has local changes:
+  /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/packages/Cli
+CardinalLiteral.denote_finite : ∀ (n : ℕ), (CardinalLiteral.finite n).denote = { as := ↑n }
+@CardinalLiteral.denote_inj : ∀ {a b : CardinalLiteral}, a.denote = b.denote ↔ a = b
+elapsed_seconds: 1.538
+build-timing: 0 timed module jobs -> build-timings/34a0a614465a-20261205T150648.065147366Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=160068200 elapsed_ms=1660 status=0
+docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/Consumer.lean:3: remove code comment
+pre-commit: checks took 2.2s
+hook_exit=1
+
+# green pre-commit with a staged non-package Lean file (comment-free) at 34a0a614465aff2f53b1b2f7cd031b1df99120e5
+warning: Cli: repository has local changes:
+  /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/packages/Cli
+CardinalLiteral.denote_finite : ∀ (n : ℕ), (CardinalLiteral.finite n).denote = { as := ↑n }
+@CardinalLiteral.denote_inj : ∀ {a b : CardinalLiteral}, a.denote = b.denote ↔ a = b
+elapsed_seconds: 1.538
+build-timing: 0 timed module jobs -> build-timings/34a0a614465a-20261205T150658.522431987Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=160078660 elapsed_ms=1660 status=0
+docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/Consumer.lean:8: remove code comment
+pre-commit: checks took 2.2s
+hook_exit=1
+
+# green pre-commit with a staged non-package Lean file (no comments) at 34a0a614465aff2f53b1b2f7cd031b1df99120e5
+
+- Autoformatter output is canonical. Re-stage and commit formatter rewrites.
+- Commit everything this session produced. No undecided untracked files.
+- A checkpoint may be red when it marks a step toward a fix.
+- A deliberately failing red proof uses `ai-review-ci red-commit` with the focused test command and its fresh native test report; consult its help for the required arguments. A passing syntax hook is compatible with a failing behavioral regression.
+- Keep commit and push hooks bounded to their declared changed-file checks. Move builds, test suites, dependency installation, and provisioning into explicit preparation or milestone/CI recipes. Keep hooks active; repair an expensive hook at its owner rather than bypassing it or manually duplicating it.
+- The commit message body carries the reasoning: what changed and why, what was ruled out, what evidence settled it.
+pre-commit: checks took 2.2s
+hook_exit=0

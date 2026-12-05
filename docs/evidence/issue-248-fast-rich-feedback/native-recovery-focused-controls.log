@@ -1,0 +1,80 @@
+# focused admission controls at 3999ab3bdad63738fe3a61e94915da12c9bc2ef6
+## admitted producer waits then succeeds (2s holder, 60s budget)
+lean-admission: entry_utc=2026-12-05T13:44:48Z entry_ms=155146930 budget_ms=60000 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/controls.lock command=true 
+lean-admission: acquired_ms=155148690 wait_ms=1760 remaining_ms=58240
+lean-admission: finished_ms=155148700 elapsed_ms=1770 status=0
+exit=0
+lean-admission: entry_utc=2026-12-05T13:44:48Z entry_ms=155146930 budget_ms=60000 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/controls.lock command=true 
+lean-admission: acquired_ms=155148690 wait_ms=1760 remaining_ms=58240
+lean-admission: finished_ms=155148700 elapsed_ms=1770 status=0
+
+## contended request expires in its declared 1s budget
+lean-admission: entry_utc=2026-12-05T13:44:50Z entry_ms=155148990 budget_ms=1000 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/controls.lock command=true 
+lean-admission: admission_timed_out ms=155150010 status=124
+lean-admission: producer_was_not_started=true
+lean-admission: finished_ms=155150020 elapsed_ms=1030 status=124
+exit=124
+lean-admission: entry_utc=2026-12-05T13:44:50Z entry_ms=155148990 budget_ms=1000 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/controls.lock command=true 
+lean-admission: admission_timed_out ms=155150010 status=124
+lean-admission: producer_was_not_started=true
+lean-admission: finished_ms=155150020 elapsed_ms=1030 status=124
+
+## inherited heavy-gate slot
+lean-admission: inherited_heavy_gate_pid=3469630 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/controls.lock
+lean-admission: acquired_ms=155152050 wait_ms=0 remaining_ms=2000
+lean-admission: finished_ms=155152070 elapsed_ms=70 status=0
+exit=0
+lean-admission: inherited_heavy_gate_pid=3464085 lock=/tmp/wt248-hg.lock
+lean-admission: acquired_ms=155135380 wait_ms=0 remaining_ms=2000
+lean-admission: finished_ms=155135390 elapsed_ms=40 status=0
+lean-admission: inherited_heavy_gate_pid=3469630 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/controls.lock
+lean-admission: acquired_ms=155152050 wait_ms=0 remaining_ms=2000
+lean-admission: finished_ms=155152070 elapsed_ms=70 status=0
+
+## entry before admission counts
+lean-admission: entry_utc=2026-12-05T13:44:55Z entry_ms=1 budget_ms=60000 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/controls.lock command=true 
+lean-admission: budget expired before admission
+exit=124 wall=104ms
+lean-admission: entry_utc=2026-12-05T13:44:55Z entry_ms=1 budget_ms=60000 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/controls.lock command=true 
+
+## stale marker refused
+lean-admission: LEAN_ADMISSION_ACTIVE is set but the admission lock is free; refusing a stale marker
+exit=2
+
+# heavy-gate slot identification at 49824b76c19ebdbf1ad00abc186b9b6afb62df37
+## parent holds slot-2, slot-1 held by another (1s budget)
+lean-admission: parent_heavy_gate_pid=4153913 holds /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slots/slot-2.lock, not the Lean slot /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slots/slot-1.lock; acquiring the Lean slot
+lean-admission: entry_utc=2026-12-05T14:13:08Z entry_ms=156846880 budget_ms=1000 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slots/slot-1.lock command=true 
+lean-admission: admission_timed_out ms=156847880 status=124
+lean-admission: producer_was_not_started=true
+lean-admission: finished_ms=156847880 elapsed_ms=1000 status=124
+exit=124
+lean-admission: parent_heavy_gate_pid=4113499 holds /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slots/slot-2.lock, not the Lean slot /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slots/slot-1.lock; acquiring the Lean slot
+lean-admission: entry_utc=2026-12-05T14:11:08Z entry_ms=156727020 budget_ms=1000 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slots/slot-1.lock command=true 
+lean-admission: admission_timed_out ms=156728020 status=124
+lean-admission: producer_was_not_started=true
+lean-admission: finished_ms=156728030 elapsed_ms=1010 status=124
+lean-admission: parent_heavy_gate_pid=4153913 holds /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slots/slot-2.lock, not the Lean slot /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slots/slot-1.lock; acquiring the Lean slot
+lean-admission: entry_utc=2026-12-05T14:13:08Z entry_ms=156846880 budget_ms=1000 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slots/slot-1.lock command=true 
+lean-admission: admission_timed_out ms=156847880 status=124
+lean-admission: producer_was_not_started=true
+lean-admission: finished_ms=156847880 elapsed_ms=1000 status=124
+## parent holds slot-1
+lean-admission: inherited_heavy_gate_pid=4153912 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slots/slot-1.lock
+lean-admission: acquired_ms=156847910 wait_ms=0 remaining_ms=2000
+lean-admission: finished_ms=156847910 elapsed_ms=10 status=0
+exit=0
+lean-admission: inherited_heavy_gate_pid=4113498 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slots/slot-1.lock
+lean-admission: acquired_ms=156728060 wait_ms=0 remaining_ms=2000
+lean-admission: finished_ms=156728060 elapsed_ms=10 status=0
+lean-admission: inherited_heavy_gate_pid=4153912 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slots/slot-1.lock
+lean-admission: acquired_ms=156847910 wait_ms=0 remaining_ms=2000
+lean-admission: finished_ms=156847910 elapsed_ms=10 status=0
+
+# candidate isolation at ca97931f342f8e6411afeca8ceb6428edccb9c9b
+## test-push with an untracked Lean file
+elapsed_seconds: 3.194
+build-timing: 0 timed module jobs -> build-timings/ca97931f342f-20261205T141733.621986305Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=157115420 elapsed_ms=3350 status=0
+exit=0

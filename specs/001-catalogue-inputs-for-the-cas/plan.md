@@ -42,6 +42,25 @@ not introduce new meanings of the formal declarations.
 
 ## Technical Context
 
+**Feedback loop (issue #248)**: The bundled tools are `lean-beam` 0.2.0 and `lean-beam-mcp` in
+the pinned toolchain. `just beam` starts one foreground Beam session at this workspace, performs
+inspection/versioned speculation through the supported CLI, applies only the caller's real source
+edit, then synchronizes, checkpoints and refreshes the named importer. A separate `just doctor`
+checks the toolchain, store and Beam readiness. `scripts/beam-loop.sh` is the private lifecycle
+owner; the official upstream skill is provisioned by `scripts/setup-beam.sh` under the harness
+configuration, not copied into the mathematical library. The upstream MCP server is not registered:
+it creates its own broker runtime and would bypass the shared admission slot, so the supported path
+here is the CLI. The same scripts take a
+workspace root from the caller for co-development; they never import a consumer into this
+repository's build. `just profile`, `just imports`, `just lint`, `just test-commit` and
+`just test-push` use native Lake/Lean facilities and `scripts/lean-admission.sh`, the existing
+machine-wide QC admission slot, durable logs and timing records. The admission lock is shared by
+interactive, focused, batch, gate and cache producers, so one Lean/Beam producer is admitted
+host-wide across worktrees (E10, LC-248-D01); Beam's resident owner takes the same lock.
+`just test-file` measures elapsed time from entry through lock acquisition and producer completion
+and applies its explicit budget to that whole interval, distinguishing lock-wait timeout from
+producer timeout (LC-248-E02). `just test-ci`/`just test` remain the independent full gate.
+
 **Language/Version**: Lean 4, toolchain of `lean-toolchain`
 **Primary Dependencies**: Mathlib (`rev = "master"` in `lakefile.toml`, locked in `lake-manifest.json`), BrauerGroup
 **Storage**: Lean source files; registry rows through `normalized_registry`
@@ -50,7 +69,37 @@ not introduce new meanings of the formal declarations.
 **Project Type**: Lean library (formal mathematics and its registry)
 **Performance Goals**: tier-1 loop of each task under 300 s (constitution E1, E4)
 **Constraints**: one admitted Lean producer through the machine-wide shared QC admission slot (E10); no `sorry`, no axiom (M3). T088 precedes later large formalization batches, preserves the separate T001 300-second dependent check, and keeps focused feedback's full entry-to-completion timeout and lock-wait evidence under a 60-second ordinary budget. The pinned bundled Beam/CLI and independent Lake batch verification use distinct roles, never competing defaults; no new semantic service or bespoke protocol is introduced.
-**Scale/Scope**: 44 issues and 7 COMPLAINTS.md entries; 100 registered categories; 675 registry rows at `443fba9`
+**Scale/Scope**: 44 mathematical issues (#182 to #225) and 7 COMPLAINTS.md entries; the
+separate #248 feedback-loop amendment (engineering support, not a 45th mathematical input);
+100 registered categories; 675 registry rows at `443fba9`
+
+## Feedback-loop design (issue #248)
+
+Phase 1 is extended in place. One private script, `scripts/beam-loop.sh`, owns the supported Beam
+CLI lifecycle for a caller's workspace: resolve the pinned toolchain, require `lean-beam doctor`,
+start a foreground server with an explicit session directory, run only named inspection/probe
+subcommands, and stop the owner at exit. `scripts/setup-beam.sh` provisions the upstream skill
+using the bundled binary's own discovery, reports client state, and refuses raw MCP registration
+because that server creates its own runtime outside the shared admission slot; it does not vendor a
+second skill into the mathematical library. A companion probe driver consumes JSON results and
+prints the current version, diagnostics, goals and classification separately. The repository's
+existing lock, cache store, timing writer and log directories remain the only serialization and
+evidence mechanism.
+
+`just doctor` checks the pin, cache/store, resources and Beam readiness before any loop.
+`just beam SUBCOMMAND ...` and `just check-file FILE` use the persistent session; `just loop` and
+`just test-file` keep their current import-first semantics, gaining a Beam inspection/preparation
+step only when explicitly requested. `just profile`, `just imports` and `just lint` call the
+native Lake options without editing source (`lake shake --explain`, `lake query`, structured
+`lake env lean -Dlinter...`), while `just test-commit`, `just test-push`, `just test-ci` and
+`just test` are separate, progressively stronger gates. The edit-to-result record is written through the existing `build-timings/` writer; no second
+report system and no paired timing campaign is added.
+
+The declaration/proof demonstration uses an existing registry module and one real importing module.
+A scratch source edit under `.tmp-*` supplies the paired before/after consumer; it is never added to
+`LeanCategories/All.lean`, and the final source is restored before the ordinary gate. Negative
+controls are existing `#guard_msgs` refusals. Cross-workspace co-development uses only the same
+workspace-root argument and does not add a downstream import to this package.
 
 ## Constitution Check
 
@@ -66,9 +115,9 @@ not introduce new meanings of the formal declarations.
 | M8 | Search record per issue | first task of each issue |
 | M9 | Formal authors use the owning issue and mathematical sources; acceptance cases never shape a definition | Source review and reuse record per task |
 | M10 | Independent review of each change | task acceptance includes review by an author who did not write the change |
-| M11 | Repository-wide definition-first Spec Kit order (002 tasks.md); actual prerequisites first | pass |
-| M12 | Record observed failures with the five-field workaround record where applicable | FR-047–FR-052 and COMPLAINTS.md; no workaround exemption |
-| M13 | Distinguish implementation evidence, source review and consumer acceptance | Each declaration requires tier 1 and independent review; downstream acceptance is independent evidence only |
+| M11 | Repository-wide definition-first Spec Kit order (002 tasks.md); actual prerequisites first | pass; the #248 feedback extension is a prerequisite of dependent work, not a change to definition-first mathematical order |
+| M12 | Record observed failures with the five-field workaround record where applicable | pass; this is development tooling and adds no mathematical defect or workaround; the Actions-PR delivery block is recorded in its evidence file, not worked around |
+| M13 | Distinguish implementation evidence, source review and consumer acceptance | pass; Beam diagnostics, checkpoints and probes are development feedback only, never mathematical or acceptance authority |
 | E1 | Bounded real focused elaboration and full dependency check | T001, T088 |
 | E2 | Public mathematical interfaces tested without mocks | Named acceptance modules per task |
 | E3 | Corrections preserve the lessons in CONTRIBUTING.md | Review each correction against the applicable LC rules |

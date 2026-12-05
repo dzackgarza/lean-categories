@@ -1,0 +1,17 @@
+budget=600s  boundary=ordinary rc=0 lean-admission: entry_utc=2026-12-05T05:47:18Z entry_ms=2891610 budget_ms=600000 lock=/tmp/opencode/admission-units.lock command=true 
+budget=601s  boundary=ordinary rc=2 lean-admission: refusing budget_ms=601000: the ordinary caller limit is 600000 ms entry-to-completion; only an explicit delivery/CI boundary may request more
+budget=10m   boundary=ordinary rc=0 lean-admission: entry_utc=2026-12-05T05:47:19Z entry_ms=2891700 budget_ms=600000 lock=/tmp/opencode/admission-units.lock command=true 
+budget=1h    boundary=ordinary rc=2 lean-admission: refusing budget_ms=3600000: the ordinary caller limit is 600000 ms entry-to-completion; only an explicit delivery/CI boundary may request more
+budget=1h    boundary=delivery rc=0 lean-admission: entry_utc=2026-12-05T05:47:19Z entry_ms=2891800 budget_ms=3600000 lock=/tmp/opencode/admission-units.lock command=true 
+budget=250ms boundary=ordinary rc=0 lean-admission: entry_utc=2026-12-05T05:47:19Z entry_ms=2891860 budget_ms=250 lock=/tmp/opencode/admission-units.lock command=true 
+budget=0     boundary=ordinary rc=1 lean-admission: duration must be positive and finite; got '0'
+budget=abc   boundary=ordinary rc=1 lean-admission: expected a positive duration such as 60s, 300s, 10m or 1h; got 'abc'
+=== just test gate on this branch (pre-fix HEAD 61392a4b, fix present in the working tree) ===
+build-timing: exit status 0
+Build completed successfully (13094 jobs).
+build-timing: exit status 0
+Build completed successfully (13096 jobs).
+build-timing: exit status 0
+build-timing: exit status 0
+build-timing: exit status 0
+lean-admission: finished_ms=2871120 elapsed_ms=1113510 status=0

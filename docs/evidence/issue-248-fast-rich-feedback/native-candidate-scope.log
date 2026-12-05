@@ -1,0 +1,27 @@
+# candidate-scope red/green at 39f69a14d59a6c24984ed71f44b91b9f5bedeb62
+## (a) staged Lean blob differs from the worktree
+Parsers: Python, Sage, JSON, TOML. Behavioral tests were not run; full language checks and suites run in CI.
+test-commit: LeanCategories/Foundation/ProbeStaged.lean differs between the index and the working tree; the staged candidate cannot be compiled from this tree
+error: Recipe `test-commit` failed with exit code 2
+exit=2
+
+## (b) unselected imported dependency modified
+Staged syntax: 0 file(s) checked; 0 syntax error(s); 1 file(s) not checked.
+Parsers: Python, Sage, JSON, TOML. Behavioral tests were not run; full language checks and suites run in CI.
+test-commit: LeanCategories/Foundation/ProbeStaged.lean differs between the index and the working tree; the staged candidate cannot be compiled from this tree
+error: Recipe `test-commit` failed with exit code 2
+exit=2
+
+## green: staged candidate matches the worktree
+elapsed_seconds: 2.185
+build-timing: 1 timed module jobs -> build-timings/39f69a14d59a-20261205T142004.246192410Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=157265030 elapsed_ms=2310 status=0
+exit=0
+
+## (b) retry: unselected imported dependency modified, candidate otherwise clean
+Parsers: Python, Sage, JSON, TOML. Behavioral tests were not run; full language checks and suites run in CI.
+test-commit: the working tree has unstaged Lean changes; the staged candidate is not isolated
+LeanCategories/Foundation/Cardinality.lean
+error: Recipe `test-commit` failed with exit code 2
+exit=2

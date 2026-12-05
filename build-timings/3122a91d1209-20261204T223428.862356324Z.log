@@ -1,0 +1,43 @@
+run: 3122a91d1209-20261204T223428.862356324Z
+revision: 3122a91d12093bed114faafe4be43811ac604118
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: runnervm5g69j
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: profile LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean
+import took 540ms
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:114:49: warning: This simp argument is unused:
+  Cardinal.mk_fin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CardinalLiteral.denote, setsCardinality]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+cumulative profiling times:
+	attribute application 0.939ms
+	blocked (unaccounted) 70.4ms
+	compilation (IR) 1.42ms
+	compilation (LCNF base) 13.8ms
+	compilation (LCNF impure) 5.15ms
+	compilation (LCNF mono) 7.05ms
+	congr simp thm 3.13ms
+	declTypeLinter 12.3ms
+	do element elaborator 5.08ms
+	elaboration 75ms
+	fix level params 0.248ms
+	import 540ms
+	initialization 27.2ms
+	instantiate metavars 0.414ms
+	interpretation 213ms
+	let-to-have transformation 0.218ms
+	linting 11ms
+	module linting 0.0225ms
+	parsing 7.88ms
+	process pre-definitions 4.72ms
+	share common exprs 0.931ms
+	simp 6.48ms
+	stateful linting 0.887ms
+	tactic execution 13.2ms
+	tacticAnalysis 3.91ms
+	type checking 5.66ms
+	typeclass inference 66.5ms
+build-timing: exit status 0

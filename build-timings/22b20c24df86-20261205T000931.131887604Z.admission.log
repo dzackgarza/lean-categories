@@ -1,0 +1,3 @@
+lean-admission: entry_utc=2026-12-05T00:09:31Z entry_ms=1748390 budget_ms=300000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=lake exe cache get LeanSearchClient 
+lean-admission: acquired_ms=1748410 wait_ms=20 remaining_ms=299980
+lean-admission: finished_ms=1751420 elapsed_ms=3030 status=0

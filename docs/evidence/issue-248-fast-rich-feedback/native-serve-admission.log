@@ -1,0 +1,11 @@
+# resident Beam admission at e6f1a34d4e6b5837e97adb5bac3abd42395d13b9
+## contended startup, 1 s wait budget
+beam-serve: entry_utc=2026-12-05T15:28:53Z entry_ms=161392390 wait_budget_ms=1000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock
+beam-serve: admission_timed_out ms=161393400 status=124
+beam-serve: producer_was_not_started=true
+exit=124
+
+## positive startup and lifetime lock
+state=running
+owner=565160 serve-565160-161395210
+after_stop=absent

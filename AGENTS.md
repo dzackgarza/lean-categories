@@ -268,6 +268,20 @@ Commit in coherent groups as you go, not in one batch at the end. One definition
 
 Before you select a unit from a scheduling document, read [corpus-execution.md](docs/agents/corpus-execution.md).
 
+## Edit through the focused loop, not through CI
+
+The working loop for a Lean edit is the pinned Beam/Lake loop of issue #248, recorded in
+[docs/beam-feedback.md](docs/beam-feedback.md). Its public interface is deliberately two selectors:
+`just check-file FILE` (pinned Beam update+sync diagnostics on one file; goals, speculation,
+checkpoints and dependent refresh are exposed through the private `just beam` surface and
+`scripts/beam_probe.py`)
+and `just test-file FILE` (one real admitted compiler check with a 60-second default). Both reject a
+missing, empty, non-`.lean` or multiple selector. `just test-commit` runs the cheap staged-index
+checks and `just test-push` the outgoing-ref checks; the full `just test` gate is the delivery
+boundary, not an edit step. Private recipes stay private, and Beam diagnostics, checkpoints and
+probes are development feedback, never mathematical or acceptance evidence. Ordinary producers are
+capped at 600,000 ms entry-to-completion; only the delivery gate may request more.
+
 ## Reasoning traps to catch while executing
 
 Before you select, map, or accept a corpus unit, read the reasoning traps in [corpus-execution.md](docs/agents/corpus-execution.md).

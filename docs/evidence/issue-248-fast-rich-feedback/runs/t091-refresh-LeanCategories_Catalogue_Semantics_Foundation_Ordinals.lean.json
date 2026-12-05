@@ -1,0 +1,54 @@
+{
+  "classification": "diagnostic_completion",
+  "command": "scripts/beam-loop.sh refresh LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean",
+  "diagnostics": {
+    "counts": {
+      "error": 0,
+      "hint": 0,
+      "information": 0,
+      "total": 1,
+      "unknown": 0,
+      "warning": 1
+    }
+  },
+  "document_progress": {
+    "done": true,
+    "range_end_line": 195,
+    "updates": 232
+  },
+  "error": null,
+  "exit_status": 0,
+  "host": "runnervm5g69j",
+  "operation": "refresh",
+  "readiness": {
+    "blocking_diagnostics": [],
+    "blocking_error_count": 0,
+    "blocking_messages": [],
+    "reason": "ok",
+    "save_ready": true
+  },
+  "revision": "2aca63321ea33bebabad8d8a1e3bd1a86a21b518",
+  "run": "20261204T205635.322944Z",
+  "stderr": [
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [2302/2780] Replayed LeanCategories.Catalogue.Semantics.Algebra.Catalogue.Magmas",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [2304/2780] Replayed LeanCategories.Catalogue.Semantics.Modules.Expressions",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [2316/2780] Replayed LeanCategories.Catalogue.Registry.Entry",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [4868/5364] Replayed LeanCategories.Foundation.Mathlib",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [4870/5364] Replayed LeanCategories.Algebra.Concrete.Magmas",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [4872/5364] Replayed LeanCategories.Algebra.Concrete.Rings",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [5761/5857] Replayed LeanCategories.Catalogue.Registry.Semantic",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [5765/5857] Replayed LeanCategories.Foundation.Sets",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [5767/5857] Replayed LeanCategories.Catalogue.Semantics.Foundation.CatalogueRegistration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [5825/5857] Replayed LeanCategories.Modules.TruncatedResolutions",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [5835/5857] Replayed LeanCategories.Catalogue.Semantics.Algebra.Catalogue.Rings",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [5837/5857] Replayed LeanCategories.Catalogue.Semantics.Algebra.CatalogueRegistration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [5839/5857] Replayed LeanCategories.Exceptional.Mathlib",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [5847/5857] Replayed LeanCategories.Catalogue.Semantics.Modules.CatalogueRegistration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [5849/5857] Replayed LeanCategories.Catalogue.Semantics.ConstructorRegistration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean:1:1: \u26a0 [5855/5857] Replayed LeanCategories.ForMathlib.OrdinalNaturalSum"
+  ],
+  "success": null,
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "version": 1,
+  "wall_ms": 3631.532
+}

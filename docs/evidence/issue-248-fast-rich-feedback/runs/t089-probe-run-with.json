@@ -1,0 +1,22 @@
+{
+  "classification": "speculation_success",
+  "command": "scripts/beam-loop.sh run-with LeanCategories/Catalogue/Syntax.lean {\"epoch\": 1, \"raw\": {\"value\": \"runAt:11552067187711804769:22285-860865332652:0\"}, \"session\": \"21419-856103068233\", \"workspaceId\": \"beam-cli-project\"} example : beamProbeTemp + 1 = 42 := rfl",
+  "diagnostics": null,
+  "document_progress": {
+    "done": true,
+    "range_end_line": 368,
+    "updates": 86
+  },
+  "error": null,
+  "exit_status": 0,
+  "host": "runnervm5g69j",
+  "operation": "run-with",
+  "readiness": null,
+  "revision": "2aca63321ea33bebabad8d8a1e3bd1a86a21b518",
+  "run": "20261204T205155.783310Z",
+  "stderr": [],
+  "success": true,
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "version": null,
+  "wall_ms": 115.737
+}

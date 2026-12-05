@@ -1,0 +1,2 @@
+lean-admission: entry_utc=2026-12-04T23:56:44Z entry_ms=981560 budget_ms=600000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=scripts/build-timing.sh --log lake env lean LeanCategories/Tools/AxiomAudit.lean 
+lean-admission: acquired_ms=981580 wait_ms=20 remaining_ms=599980

@@ -4132,3 +4132,26 @@ downstream assertions, computational observations, or downstream diagnostics.
   followed by the unsolved prefix-nesting goal at line 616;
   no full suite or CI was run.  This is a reproducible blocked declaration, not a completed fan
   theorem or a source-fidelity claim about `wall_preserving`.
+
+### #248 — a cardinal literal carried its own cardinality value instead of reaching the registered functor (RESOLVED)
+
+- **Need:** the module `Catalogue/Semantics/Foundation/Cardinality.lean` registers exactly one
+  cardinality method, `card : Core(Sets) ⥤ Disc(Card)` as `fun.sets.cardinality`, and says nothing
+  else declares a cardinality. A finite literal `n` must therefore denote the cardinality that the
+  registered functor `setsCardinality` gives the standard `n`-element set `Fin n`.
+- **Evidence:** at `0bd43a2d` (and at `main`), `CardinalLiteral.denote` was
+  `| .finite n => ⟨n⟩`, a private value with no route through `setsCardinality`. The consumer
+  `FiniteSubsetLiterals.cardinality_literal` relates `setsCardinality.obj (extent …)` to
+  `CardinalLiteral.denote (.finite s.card)` and was true by that definition rather than by the
+  functor's action. `Cardinal.mk_fin` (`Mathlib/SetTheory/Cardinal/Order.lean:601`) is the Mathlib
+  identity `#(Fin n) = n`; the corpus API has no `CardinalLiteral` (0 matches), so the local
+  registration is the owner.
+- **Gap and impact:** a definition-level duplicate of the semantic source, invisible because the
+  consumer's equation held definitionally. It would let later literal arithmetic and the
+  cardinality method diverge while both remained green, so every consumer of `cardinality_literal`
+  and of the literal form was affected.
+- **Repair:** commit `67497100` sends finite literals through `setsCardinality.obj ⟨Fin n⟩`, adds
+  `denote_finite`, and repairs the two proofs written against the shortcut (`denote_inj`,
+  `cardinality_literal`). Statements are unchanged; the Beam red→green, dependent importer and
+  batch evidence is `docs/evidence/issue-248-fast-rich-feedback/source-derived-repair.md`
+  (feature 001 T091).

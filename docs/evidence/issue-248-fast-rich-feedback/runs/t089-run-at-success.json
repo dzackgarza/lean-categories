@@ -1,0 +1,1 @@
+{"ok":true,"result":{"success":true,"messages":[{"severity":"warning","text":"This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`"}],"traces":[],"document_progress":{"done":true,"updates":86,"range_end_line":368},"workspace":{"root":"/home/runner/work/lean-categories/lean-categories"}}}

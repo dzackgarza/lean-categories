@@ -83,11 +83,15 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
 
 ## Phase 1: Setup (fast feedback, logs and timing)
 
-- [X] T001 Add the private tier-1 recipe `loop` to `justfile`: `just loop <module> [modules]`
+- [X] T001 (feedback extension #248, T342–T348) Add the private tier-1 recipe `loop` to `justfile`: `just loop <module> [modules]`
   builds the imports of each module (`lake build +<Module>:deps`), then elaborates the module
-  source afresh with `lake env lean`, through the machine-wide admission mechanism (E10), in order, and stops at the
-  first error; no module is elaborated against an import that is older than its source (kernel
-  `CONTRIBUTING.md`, LOOP005). Constitution E1, E4. Check: `just loop
+  source afresh with `lake env lean`, through the machine-wide Lean admission mechanism
+  (`scripts/lean-admission.sh`, E10/LC-248-D01), in order, and stops at the first error; no
+  module is elaborated against an import that is older than its source (kernel
+  `CONTRIBUTING.md`, LOOP005). `just test-file` is the public one-file selector: it validates the
+  path, takes the same admission slot, applies `LEAN_TEST_TIMEOUT` (default 60s) to the whole
+  entry-to-exit interval including lock wait, and reports exit/elapsed/acquisition classification
+  (LC-248-E02). Constitution E1, E4. Check: `just loop
   LeanCategories/Catalogue/Registry/OperationBindingTests.lean` finishes under 300 s on the
   research image with the shared cache; after a one-line edit of a module that the test module
   imports, the same command rebuilds that module before it elaborates the test module.
@@ -146,6 +150,9 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   compilation counts. Files: recipe/coordination/timing code, relevant current Lean definitions,
   native acceptance/probe modules imported in `LeanCategories/All.lean`, existing guidance and
   `docs/evidence/issue-248-fast-rich-feedback/`.
+
+  The detailed execution tasks are `T342`–`T348` in Phase 51; they refine this umbrella and are
+  not alternatives to it.
 
 ## Phase 3: #193, one multiplication and one addition (US1, for kernel T131 and T055)
 
@@ -683,6 +690,98 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
   T003). Acceptance: the gate is green for every file of this feature, and the axiom audit shows
   no new site. Consumer: the kernel pin of a lean-categories revision that holds the 44 inputs.
 
+## Phase 51: Fast Lean Beam/Lake feedback (T088 umbrella, FR-053a–FR-053h)
+
+This phase refines the `T088` umbrella of Phase 1.5; its tasks keep that umbrella's acceptance in
+force and add the concrete implementation and evidence.
+
+Umbrella acceptance for T342–T348: extend T001's loop without treating its historical checkbox as
+satisfying the new multi-worktree or total-admission obligations. Use the pinned bundled Beam or
+supported CLI as the single development default with real versioned diagnostics and checkpoints;
+combine compatible Lake artifacts without duplicate trees; give all interactive, focused and
+ordinary batch producers one shared admission point whose full entry-to-completion budget and
+diagnostics include lock waits; expose one-file/one-case focused checks with a 60-second default
+and real staged-index/outgoing-ref verification; preserve T001's separate 300-second complete
+dependency check, CI quality gates, shared cache/store lifetimes and agent privacy. Reproduce
+D01/E02 before correction and preserve named declarations for source/reuse checks. All #248
+acceptance bullets must hold on real shared-worktree producers, including actual
+positive/separating controls, dependent-interface refresh, native profile/check/lint checks, one
+substantive source-derived definition/interface change and proof repair, ordinary batch
+verification, and single bounded edit-to-result observations of the demonstrated edits (no paired
+timing experiment, statistical report or latency target). Keep feature 002 T128–T131
+obligations and #118/#144/#150/#148/#149/#160/#245 intact. Complete through native owner-sdd with
+independent non-author M10 review, not from setup, transport success, no-edit timing or
+compilation counts.
+
+- [X] T342 [US10] #248 FR-053a/FR-053f: add `scripts/beam-loop.sh` (pinned toolchain, `lean-beam`
+  doctor, foreground session, inspect/sync/run-at/run-at-handle/run-with/goals/save/refresh/close
+  subcommands, stop on exit) and `scripts/setup-beam.sh` (install the upstream `lean-beam` skill
+  using bundled paths, report client state, and refuse raw MCP registration because the upstream
+  MCP server creates its own runtime outside the shared admission slot; no vendored skill copy).
+  Files: `scripts/beam-loop.sh`, `scripts/setup-beam.sh`, `justfile` (`doctor`, `beam`, `check-file`).
+  Acceptance: `just doctor` reports pinned toolchain, cache/store, resources and Beam readiness;
+  `just beam doctor --json` and `just beam status` run against the actual workspace; setup makes
+  the skill visible to the agent harness and reports the supported CLI path, with MCP refused for
+  the admission reason above.
+- [X] T343 [US10] #248 FR-053a/FR-053b/FR-053c/FR-053d: add a small probe/record helper that prints
+  versioned JSON results with distinct classes (transport/request, Lean semantic failure, partial
+  progress, diagnostic completion, checkpoint eligibility, verification). Demonstrate on a real
+  catalogue/registry module and an unchanged importing consumer: declaration/signature/reference
+  inspection, successful and failing speculation, `run-at-handle`/`run-with` continuation,
+  version invalidation after source edit, save/checkpoint reuse, affected importer refresh, and a
+  required negative control. Files: `scripts/beam_probe.py` (or equivalent), `build-timings/` or
+  `docs/` evidence record. Acceptance: recorded command outputs show the real module names,
+  versions, goals/diagnostics, one failing and one successful probe, and the unchanged consumer
+  result; no source contamination remains.
+- [X] T344 [US10] #248 FR-053e/FR-053f: add `profile`, `imports`, `lint`, `test-commit`, `test-push`
+  recipes and reconcile naming with existing `loop`/`test-file`/`test`/`test-ci`. `imports` uses
+  `lake shake --explain` without `--fix` by default; `profile` captures Lean profiler/`--profile`
+  output; `lint` runs structured linter checks; `test-commit` is focused incremental batch
+  verification; `test-push` adds affected importers/independent checks. Files: `justfile`,
+  `scripts/build-timing.sh` only if needed. Acceptance: each recipe runs on a real module and
+  writes a durable log; `test-ci` remains the full independent gate.
+- [X] T345 [US10] #248 FR-053g: record the observed edit-to-result evidence for the demonstrated
+  definition/interface edit and proof repair on this host/toolchain: commands, revision, pinned
+  dependency identity, cache state, rebuilt modules, first useful diagnostic, complete interval
+  and final exit status, with the unchanged consumer and negative controls. This is not a paired
+  timing experiment, statistical report or acceptance threshold (issue #248 excludes those).
+  Files: `build-timings/`, `docs/beam-feedback.md`. Acceptance: the evidence names the unchanged
+  consumer and negative controls and distinguishes setup from ordinary edit-loop time;
+  missing/stale/partial execution is marked as such. Evidence:
+  `docs/evidence/issue-248-fast-rich-feedback/acceptance-22b20c24.md` and
+  `docs/evidence/issue-248-fast-rich-feedback/runs/`, retained as bounded observations.
+- [X] T346 [US10] #248 FR-053h: document co-development with a compatible consumer workspace using
+  the same pinned toolchain and shared store conventions, without importing downstream packages or
+  making formal gates depend on Beam/runtime artifacts. Files: `docs/beam-feedback.md`,
+  `specs/001-catalogue-inputs-for-the-cas/quickstart.md`. Acceptance: a documented command shows
+  a changed declaration inspected/checked against a consumer workspace path while `just test-ci`
+  remains downstream-independent. Evidence: the actual `lean-cas-dsl-leaf-contracts` consumer at
+  revision `1c598685` builds `CasContract` against this worktree through a path dependency on the
+  same pin and store, `Build completed successfully (5879 jobs)`, exit 0; its
+  `CasContract/InterfaceTests.lean` imports the changed module and checks the registered
+  `setsCardinality` functor. The separate `consumer-workspace/` package adds the explicit positive
+  and two separating uses (exit 0, 4.1 s first run / 1.09 s warm); the earlier same-workspace module
+  at `consumer/Consumer.lean.txt` ran in 1 720 ms.
+- [X] T347 [US10] #248: update existing feature 001/002 planning records in place (this spec,
+  plan, quickstart, tasks and relevant 002 tasks note) so the working feedback loop is the
+  default. Files: this feature's files, `specs/002-foundational-corpus-sweeps/tasks.md` note only
+  if needed. Acceptance: records name the real commands and evidence; no duplicate workflow/spec.
+- [X] T348 [US10] #248: verify the changed workflow at the current `main` pin, commit by coherent
+  units, push the recovery branch, and open a PR whose body contains `Closes #248`. Acceptance:
+  pushed branch, open PR with closing text, and recorded command outputs for the demonstrated
+  workflow at the merged pin. The delivery gate must be rerun when the Lean/toolchain/dependency
+  inputs differ from the recorded run. The earlier Actions-token 403s are retained in
+  `docs/evidence/issue-248-fast-rich-feedback/delivery-blocker.md`; the platform connector, not a
+  repository setting change, is the PR route. Evidence: `itree/248` at `bd84f484` was pushed and
+  PR https://github.com/dzackgarza/lean-categories/pull/249 was opened against `main` with
+  `Closes #248`; the final independent review is `aligned` (`final-alignment-review.md`).
+
+Evidence requirements for T347/T348 (analysis U2): `docs/beam-feedback.md` must include command,
+revision, host/toolchain, cache state, and exit status for doctor/beam inspection, successful and
+failing speculation, version invalidation/refresh, checkpoint/save result, focused batch check, and
+the unchanged consumer/negative control. T348 verification is complete only when those outputs and
+the PR URL are recorded; push/PR are delivery steps, not substitutes for verification.
+
 ## Dependencies & Execution Order
 
 - Phase 1 comes first: it gives the tier-1 loop that every later task uses.
@@ -695,7 +794,7 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
   work order between issues (constitution M11).
 - T068 needs 009 T001 (the divisibility tower). Every task of this feature writes its new
   rows in the LC-13 form; T079 moves the rows that are already on `main`.
-- T079 follows T089 for the finite literal repair. Feature 002 T129 supplies the axiom-clean
+- T079 follows T343 for the finite literal repair. Feature 002 T129 supplies the axiom-clean
   acceptance prerequisites of T019 and T035. SC-013 requires the named owner tasks in the
   opening mathematical-interface section of spec.md: feature 005 T009, T010, T011, T013,
   T015, T017; feature 009

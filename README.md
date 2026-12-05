@@ -134,7 +134,7 @@ just cache
 just build
 ```
 
-The `just build`, `just loop`, `just test` and `just test-file` recipes keep each run's
+The `just build`, `just loop`, `just test` and the public `just test-file`/`just check-file` selectors keep each run's
 revision, environment, input and Lake per-module elaboration times in tracked `build-timings/`
 records (a `.log` and a `.tsv` per run, named by commit and start time, outside the build tree;
 the `just test` step that builds `LeanCategories.All` records the whole library) -- see

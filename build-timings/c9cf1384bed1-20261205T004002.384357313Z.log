@@ -1,0 +1,9 @@
+run: c9cf1384bed1-20261205T004002.384357313Z
+revision: c9cf1384bed121caa209f9edc930142933bc08aa
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: runnervm5g69j
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: test-commit docs/evidence/issue-248-fast-rich-feedback/consumer/Consumer.lean
+test-commit: compile docs.evidence.issue-248-fast-rich-feedback.consumer.Consumer
+error: unknown module `[anonymous]`
+build-timing: exit status 1

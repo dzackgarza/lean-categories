@@ -1,0 +1,13 @@
+# A compatible consumer workspace on the same pinned toolchain and shared store.
+# The path dependency consumes this repository as a package; the formal gate
+# does not depend on this directory and never imports it.
+name = "consumer"
+version = "0.1.0"
+packagesDir = "../../../../.lake/packages"
+
+[[require]]
+name = "lean_categories"
+path = "../../../.."
+
+[[lean_lib]]
+name = "Consumer"

@@ -1,0 +1,72 @@
+# rc2 focused checks at d90936e1e6b0c8c9d9bf2fadd7d49642e4be51dc
+toolchain leanprover/lean4:v4.37.0-rc2
+mathlib f32678fb6cd34a4a6cd8eb0f89cab6197b079716
+
+## just test-file LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean
+  C̵a̵t̵e̵g̵o̵r̵y̵O̵f̵E̵l̵e̵m̵e̵n̵t̵s̵.̵π̵F̲u̲n̲c̲t̲o̲r̲.̲E̲l̲e̲m̲e̲n̲t̲s̲.̲π̲
+Build completed successfully (5858 jobs).
+build-timing: 0 timed module jobs -> build-timings/d90936e1e6b0-20261205T135744.123894709Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=155923850 elapsed_ms=1280 status=0
+exit=0 wall_ms=1310
+
+## just test-file LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (6654 jobs).
+build-timing: 0 timed module jobs -> build-timings/d90936e1e6b0-20261205T135745.438583856Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=155925250 elapsed_ms=1360 status=0
+exit=0 wall_ms=1400
+
+## just test-file LeanCategories/Catalogue/Semantics/FiniteSubsetLiteralTests.lean
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (6656 jobs).
+build-timing: 0 timed module jobs -> build-timings/d90936e1e6b0-20261205T135746.821273276Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=155926680 elapsed_ms=1400 status=0
+exit=0 wall_ms=1430
+
+## targeted invalidation: removed Cardinality.olean then just test-file FiniteSubsetLiterals.lean
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [6651/6654] Built LeanCategories.Catalogue.Semantics.Foundation.Cardinality (967ms)
+Build completed successfully (6654 jobs).
+build-timing: 1 timed module jobs -> build-timings/d90936e1e6b0-20261205T135752.824251251Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=155933620 elapsed_ms=2340 status=0
+exit=0 wall_ms=2390
+## rebuilt rows
+verb	caption	seconds
+Built	LeanCategories.Catalogue.Semantics.Foundation.Cardinality	0.967
+
+## just check-file (cold Beam server, 60s default)
+beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:1:1: ⚠ [5839/5857] Replayed LeanCategories.Catalogue.Semantics.Algebra.Catalogue.Rings
+beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:1:1: ⚠ [5841/5857] Replayed LeanCategories.Catalogue.Semantics.Algebra.CatalogueRegistration
+beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:1:1: ⚠ [5843/5857] Replayed LeanCategories.Exceptional.Mathlib
+beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:1:1: ⚠ [5851/5857] Replayed LeanCategories.Catalogue.Semantics.Modules.CatalogueRegistration
+beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:1:1: ⚠ [5853/5857] Replayed LeanCategories.Catalogue.Semantics.ConstructorRegistration
+lean-admission: finished_ms=155940250 elapsed_ms=3800 status=0
+{"ok": true, "result": {"diagnostics": {"counts": {"error": 0, "hint": 0, "information": 0, "total": 0, "unknown": 0, "warning": 0}, "items": []}, "document_progress": {"done": true, "range_end_line": 176, "updates": 289}, "path": "LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean", "readiness": {"blocking_error_count": 0, "blocking_messages": [], "reason": "ok", "save_ready": true}, "version": 1, "workspace": {"root": "/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
+beam check: exit=0 elapsed_ms=3810
+exit=0 wall_ms=3850
+
+# post-audit rerun at 80464049a52e593318bd39dbc81f263bc99d23dc
+## just test-file Cardinality
+build-timing: 0 timed module jobs -> build-timings/80464049a52e-20261205T141331.556652732Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=156871210 elapsed_ms=1200 status=0
+exit=0 wall_ms=1230
+## just check-file Cardinality
+lean-admission: finished_ms=156874270 elapsed_ms=3030 status=0
+{"ok": true, "result": {"diagnostics": {"counts": {"error": 0, "hint": 0, "information": 0, "total": 0, "unknown": 0, "warning": 0}, "items": []}, "document_progress": {"done": true, "range_end_line": 176, "updates": 241}, "path": "LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean", "readiness": {"blocking_error_count": 0, "blocking_messages": [], "reason": "ok", "save_ready": true}, "version": 1, "workspace": {"root": "/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
+beam check: exit=0 elapsed_ms=3030
+exit=0 wall_ms=3070
+
+# final revision 4893441166ccc6df22071dfe612d355c025e721f
+## test-file
+build-timing: exit status 0
+lean-admission: finished_ms=157362890 elapsed_ms=2010 status=0
+exit=0
+## check-file
+{"ok": true, "result": {"diagnostics": {"counts": {"error": 0, "hint": 0, "information": 0, "total": 0, "unknown": 0, "warning": 0}, "items": []}, "document_progress": {"done": true, "range_end_line": 176, "updates": 220}, "path": "LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean", "readiness": {"blocking_error_count": 0, "blocking_messages": [], "reason": "ok", "save_ready": true}, "version": 1, "workspace": {"root": "/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
+beam check: exit=0 elapsed_ms=3020
+exit=0

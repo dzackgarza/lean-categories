@@ -1,0 +1,19 @@
+# setup-beam MCP policy at f30f774b49ac5e25ca5c1505baf02db741dc6851
+## --mcp codex
+setup-beam: MCP registration is not installed.
+The upstream lean-beam-mcp creates its own broker runtime and does not attach to the CLI daemon
+(the pinned lean-beam docs, Setup "Sandbox and network permissions" and MCP "Transport Lifetime").
+It would therefore run Lean outside this repository's shared admission slot and could overlap an
+external Lake build. The supported harness path here is the CLI: scripts/beam-loop.sh or
+`just beam <subcommand>`.
+exit=0
+
+## --install-mcp --mcp codex
+setup-beam: MCP registration is not installed.
+The upstream lean-beam-mcp creates its own broker runtime and does not attach to the CLI daemon
+(the pinned lean-beam docs, Setup "Sandbox and network permissions" and MCP "Transport Lifetime").
+It would therefore run Lean outside this repository's shared admission slot and could overlap an
+external Lake build. The supported harness path here is the CLI: scripts/beam-loop.sh or
+`just beam <subcommand>`.
+setup-beam: refusing --install-mcp; no raw MCP registration is supported in this repository
+exit=2
