@@ -153,7 +153,7 @@ they do not create duplicate implementations.
   and an explicit report of `ENOSPC` (COMPLAINTS.md, "Full host volume can kill Lean gates and strand
   otherwise-green staged work"; GitHub #150). Decision: D23. Check: a run below the threshold stops
   before the step with the diagnostic.
-- [ ] T131 #118: run `.github/workflows/ci.yml` in the research image container with no
+- [x] T131 #118: run `.github/workflows/ci.yml` in the research image container with no
   installation of Lean, elan, uv or ripgrep and no Mathlib cache fetch; keep `lean-toolchain` and
   `lake-manifest.json` at the revisions that the image records, with the lakefile requiring
   Mathlib at `master`. Decision: D24. Check: `just test` passes inside the published image on the
