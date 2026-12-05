@@ -1,5 +1,4 @@
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -182,26 +181,31 @@ class DefinitionReadinessTest(unittest.TestCase):
 
     def test_mixed_unit_preserves_definition_and_theorem_classification_at_completion(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            corpus = Path(directory) / "corpus"
-            shutil.copytree(REPO_ROOT / "corpus", corpus)
-            mapping = corpus / "chapter-7-hecke-algebras-and-kazhdan-lusztig-polynomials-fc15.md"
+            corpus = Path(directory)
+            (corpus / "foundational-corpus-status.md").write_text(
+                "| FC15 | Synthetic source | [x] | [x] | [ ] | [ ] |\n"
+            )
+            (corpus / "foundational-corpus-units-fc15-fixture.md").write_text(
+                "| ID | Kind | Source statement | Dependencies |\n"
+                "| FC15-C07-U004 | Definition: mixed unit | A construction with laws | |\n"
+            )
+            mapping = corpus / "mapping.md"
+            mapping.write_text(
+                "| FC15-C07-U004 | [definition-only] [realized] | reference-port | theorem clauses |\n"
+            )
             command = [sys.executable, str(REPO_ROOT / "scripts/foundational_frontier.py"),
-                       "--references", str(corpus), "--limit", "300"]
+                       "--references", str(corpus)]
             before = subprocess.check_output(command, text=True, timeout=25)
-            text = mapping.read_text()
-            prefix = "| `FC15-C07-U004` | `[definition-only] [realized]`"
-            self.assertEqual(text.count(prefix), 1)
-            mapping.write_text(text.replace(prefix, prefix[:-1] + " [theorems-realized]`"))
+            mapping.write_text(
+                "| FC15-C07-U004 | [definition-only] [realized] [theorems-realized] | reference-port | theorem clauses |\n"
+            )
             after = subprocess.check_output(command, text=True, timeout=25)
-            definitions = r"(?m)^## FC15 — Definitions\n\nDelivered/directly reusable by mapping: \*\*(\d+)/(\d+)\*\*"
-            theorems = definitions.replace("Definitions", "Theorems")
-            before_definitions = re.search(definitions, before).groups()
-            after_definitions = re.search(definitions, after).groups()
-            self.assertEqual(after_definitions, before_definitions)
-            old_done, total = map(int, re.search(theorems, before).groups())
-            new_done, new_total = map(int, re.search(theorems, after).groups())
-            self.assertEqual((new_done, new_total), (old_done + 1, total))
-            after_section = after.split("## FC15 — Theorems\n", 1)[1].split("\n## ", 1)[0]
+            definitions = "## FC15 — Definitions\n\nDelivered/directly reusable by mapping: **1/1**"
+            self.assertIn(definitions, before)
+            self.assertIn(definitions, after)
+            self.assertIn("## FC15 — Theorems\n\nDelivered/directly reusable by mapping: **0/1**", before)
+            self.assertIn("## FC15 — Theorems\n\nDelivered/directly reusable by mapping: **1/1**", after)
+            after_section = after.split("## FC15 — Theorems\n", 1)[1]
             spans = after_section.split("Delivered/direct-reuse spans: ", 1)[1].splitlines()[0]
             self.assertIn("`FC15-C07-U004`", spans)
 
