@@ -1,0 +1,8 @@
+run: ea32dc76034a-20261205T183109.357784353Z
+revision: ea32dc76034a42254990c6e51996258e39613ad6
+toolchain: leanprover/lean4:v4.37.0-rc2
+host: runnervm5g69j
+mathlib_revision: f32678fb6cd34a4a6cd8eb0f89cab6197b079716
+input: lake env lean LeanCategories/Tools/AxiomAudit.lean
+elapsed_seconds: 4.326
+build-timing: exit status 0

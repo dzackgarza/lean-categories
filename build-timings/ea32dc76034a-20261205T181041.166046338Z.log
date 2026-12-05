@@ -1,0 +1,13 @@
+run: ea32dc76034a-20261205T181041.166046338Z
+revision: ea32dc76034a42254990c6e51996258e39613ad6
+toolchain: leanprover/lean4:v4.37.0-rc2
+host: runnervm5g69j
+mathlib_revision: f32678fb6cd34a4a6cd8eb0f89cab6197b079716
+input: python3 -m unittest discover -s tests -p test_lean_admission.py
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.832s
+
+OK
+elapsed_seconds: 0.900
+build-timing: exit status 0
