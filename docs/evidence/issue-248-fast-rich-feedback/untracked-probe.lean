@@ -1,1 +1,0 @@
-theorem probe : True := trivial
