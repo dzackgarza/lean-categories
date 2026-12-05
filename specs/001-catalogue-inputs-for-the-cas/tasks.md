@@ -36,32 +36,17 @@ This is not a separate implementation unit. #212–#225
 include that search in their own task. Every declaration task adds its modules to
 `LeanCategories/All.lean`, passes tier 1 and receives independent review (M10).
 
-Before the first computational contract is released, establish the exact
-finite set/graph/extent and cardinality prerequisites described in the
-opening mathematical-interface section of spec.md, using the existing
-Fin, finite-subset, graph, subobject, core and cardinality families.
-In the same formal library, expose Symbols and its literal map, the finite
-symbolic extent with its actual inclusion and finite witness, and the
-total single-valued graph with its actual maps, evaluation, composition
-and extensional equality. Prove the representation and finite-cardinal
-comparisons at their actual restricted domains. This is the first
-Sets/Core(Sets)/Cardinals mathematical input, not a dependency on the
-completion of the later issue phases. The cyclic property refinement and
-its rank-one cover from FR-043 are required by the original module
-workload (T075), not by the initial finite contract release. Establish the ordinary construction interfaces and maps in the domains specified by the
-owning mathematical requirements and sources, with computational restrictions derived from
-those declarations. The successor roadmap is evidence of requests, not mathematical authority.
-The [ordinary construction interfaces](spec.md#mathematical-interfaces-of-the-category-versions)
-name their existing owner tasks, source declarations and required maps and
-comparisons. Those clauses form part of the acceptance of those tasks
-(including the named tasks of features 005, 007 and 009), not separate
-implementation units. The exact finite-release prerequisites are T012, the membership, extent,
-transpose and membership-comparison declarations and corresponding
-registry fields of T013, and T089, together with the shared groundwork.
-T013 itself remains unchecked until its full acceptance, including
-direct/inverse image and their adjunction, holds. Establish later interfaces at the named owner, rather than
-extending the finite leaf or delaying it for a specialized consumer.
-
+The [initial finite mathematical interface](spec.md#mathematical-interfaces-of-the-category-versions)
+is owned by T089 and its exact prerequisites T012 and the membership, extent,
+transpose and membership-comparison declarations and corresponding registry
+fields of T013. The two Groundwork rows of the
+[repository-wide order](../002-foundational-corpus-sweeps/tasks.md#repository-wide-execution-order)
+govern execution under M11; they are not new mathematical hypotheses.
+T013 remains unchecked until its full acceptance, including direct/inverse
+image and their adjunction, holds. The later cyclic property refinement and
+rank-one cover belong to T075, not to the initial finite contract release.
+The ordinary construction interfaces in the same spec section supply acceptance
+at the named existing owner tasks, including those in features 005, 007 and 009.
 - [ ] T089 (FR-054): implement the initial finite mathematical interface at its
   existing mathematical owners, before the first contract release. Search every
   definition and proof under M8, with the record in #191 for predicate/extent

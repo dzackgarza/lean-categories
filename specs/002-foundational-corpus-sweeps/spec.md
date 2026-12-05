@@ -194,9 +194,8 @@ definition is duplicated.
 
 **Scope and sources**
 
-- **FR-001**: The corpus MUST be exactly FC01–FC17 with the editions and bounded scopes
-  in the [v3 source manifest at fc549baa](https://github.com/dzackgarza/lean-categories/blob/fc549baa/corpus/foundational-source-corpus.md).
-  FC01–FC16 exclude exercises; FC17 includes the exercises of its pinned snapshot.
+- **FR-001**: The corpus MUST be exactly the sources, editions and scopes of the
+  [source manifest](../../corpus/foundational-source-corpus.md).
   A change of membership, order, edition or scope MUST be a new corpus-version amendment.
 - **FR-002**: Every acceptance decision that compares a declaration with its source MUST rest on
   the source statement read from the admitted source, located by its library item key and page
@@ -240,20 +239,8 @@ definition is duplicated.
   from a FOUNDATIONS convention, the realization MUST carry an explicit comparison and MUST NOT
   switch convention silently.
 - **FR-013**: A source's Definitions cell MUST be ticked only after the whole-source closure check
-  of [corpus-acceptance.md at 533e9259](https://github.com/dzackgarza/lean-categories/blob/533e9259e805f2935d1df089f31a18098726d2e4/docs/agents/corpus-acceptance.md#close-a-source-from-its-complete-obligations).
-  Use the entire admitted source population, not a residual worklist. Catalogue closure
-  requires identities, statements, hypotheses/data and dependencies for every admitted unit.
-  Mapping closure requires an inspected route and comparison or scoped dated negative search
-  for every unit; definitional negatives remain provisional until the open-ended audit at
-  Milestone 1. Direct positive routes require accepted semantic matches; imports require the
-  actual dependency; reference ports require the integrated declaration. Definition closure
-  requires every definitional clause realized and reachable, with full source agreement,
-  including the definitional clauses of mixed units, but not their independent result clauses.
-  The final global source comparison follows integration of all definitions. Theorem closure
-  requires the remaining exact source results with their original hypotheses and conclusions.
-  Required integration checks must apply to the delivered revision; no known invalidated
-  claim may remain. Counts, export success, no-sorry, a clean tree and a selected batch
-  cannot establish closure. The ledger MUST stay the only completion authority.
+  of [corpus-acceptance.md](../../docs/agents/corpus-acceptance.md#close-a-source-from-its-complete-obligations).
+  The ledger MUST stay the only completion authority.
 - **FR-014**: After every Definitions cell closes, an ownership audit MUST replace every project
   owner that duplicates a checked external owner, unless the source interface requires it.
 - **FR-015**: A final source-conformance pass MUST compare every definitional unit with its

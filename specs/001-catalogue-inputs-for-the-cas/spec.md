@@ -486,7 +486,7 @@ kernel task list.
   service. Shared builds must retain compatible artifacts, reject stale
   or incompatible inputs, preserve useful caches on failure, and coordinate
   all producers under the shared admission mechanism. The focused public
-  entry point selects a real file/case, rejects missing or zero cases, and
+  entry point selects exactly one small real Lean test file or one exact case, rejects missing or zero cases, and
   reports actionable results within its ordinary 60-second total budget,
   including admission waits; T001's 300-second complete dependency check and
   all full-gate assertions remain. In D01, independently located worktree locks admitted
@@ -839,22 +839,12 @@ kernel task list.
   span_gcd, Module.annihilator, and the existing FreeCover family.
 - **FR-047 (LC-13)**: Every catalogue declaration MUST take its object in the category that
   carries the structure it uses (an object of `MonCat`, `CommRingCat`, $\operatorname{Mod}(R)$),
-  never a bare carrier with an instance argument. The recorded LC-13 inventory (COMPLAINTS.md,
-  "Catalogue review of bd31fe3", item 1, at `a3a66fba`) comprises `Units`,
-  `FiniteSums`, `Series`, `LinearAlgebra`, `Calculus`, `Polynomials`, `MvPolynomials`,
-  `Differentials`, `Algebras`, `Schemes`, `Automorphisms.actionHom`, and
-  `Foundation.FiniteSubsetLiterals.literal`, and the bare-carrier ring parameters in
-  `Sem/Lattices/Valued/CatalogueRegistration.lean` and `Sem/Lattices/Valued/Property.lean` identified in the plan.
-  Check the named operations and all catalogue
-  declarations of that shape, including later rows; previously repaired rows require
-  source verification, not reimplementation. Source:
-  `CONTRIBUTING.md` LC-13; constitution M4.
+  never a bare carrier with an instance argument. All rows in COMPLAINTS.md, "Catalogue review
+  of bd31fe3", item 1, the additional rows identified in the plan, and every later row of that
+  shape MUST satisfy LC-13. Previously repaired rows require source verification, not
+  reimplementation. Source: `CONTRIBUTING.md` LC-13; constitution M4.
 - **FR-048 (LC-14, LC-15)**: Every partial operation that COMPLAINTS.md, "Catalogue rows in
-  violation of LC-13, LC-14 and LC-15", at `a3a66fba`, lists (`Fractions.nonzero` and
-  `nonzeroElement`, `LinearAlgebra.vectors`, `vectorsElement`, `companion`, `inverse`,
-  `FiniteSums.sum`/`prod`, `Calculus.divide`, `limitAt`, `limitAtTop`, `integral`, `taylor`,
-  `formalSum`, `PartialMaps.partialValues`, `lift`, `liftLeft`, `liftRight`, `join`, and
-  every `…Element : ℕ → Option X`) MUST be a total morphism out of its domain
+  violation of LC-13, LC-14 and LC-15", lists MUST be a total morphism out of its domain
   subobject ($\mathrm{GL}_n \hookrightarrow \operatorname{Mat}_n$, $K^\times \hookrightarrow K$,
   the finite subsets, the convergent, integrable or smooth maps); $K \setminus \{0\}$ MUST be the
   units $K^\times$; the element-literal rows $\mathbb N \to \operatorname{Option} X$ MUST be
@@ -881,10 +871,7 @@ kernel task list.
   `mor.sets.units_inverse` its identification with group inversion (research D26); (c) the
   numeral kind MUST mean only images of initial maps (FR-004, research D24); (d) the totality gate
   MUST refuse a row whose declaration unfolds to a registered totalized Mathlib function on a
-  domain wider than that function's domain (research D27). The initial
-  totalization rules are Polynomial.roots, UniqueFactorizationMonoid.normalizedFactors,
-  Nat.primeFactors, Nat.factorization (each off the nonzero locus), Matrix.rank
-  (over the zero ring) and taylorCoeffWithin (its field inverse). (e) the registration gate MUST refuse
+  domain wider than that function's domain (including every initial table entry of research D27); (e) the registration gate MUST refuse
   an operation, method or endofunctor row whose declaration does not take its object in the
   declared category, so that some object of that category lacks the structure that the row uses
   (LC-16; constitution M7). Source: COMPLAINTS.md, "Non-inherited constructions (`Aut`, `Stab`)

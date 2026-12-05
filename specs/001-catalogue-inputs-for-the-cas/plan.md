@@ -85,7 +85,8 @@ No constitutional exception is authorized.
 
 ## Initial finite interface and rich feedback
 
-T089 owns FR-054, after the exact T012–T013 predicate/extent prerequisites.
+T089 owns FR-054, after the exact predicate/extent prerequisites and groundwork
+identified in tasks.md under the repository-wide M11 order.
 It extends the existing Foundation Objects, Morphisms, FiniteObjects,
 FiniteSubsetLiterals and Cardinality modules with the missing mathematical
 interfaces and the focused tests named by T089. The ordinary finite
