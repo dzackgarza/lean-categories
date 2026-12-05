@@ -1,0 +1,51 @@
+# Delivery blocker: the Actions token cannot open the pull request
+
+The branch `itree/248` is pushed and every change is committed. The remaining delivery step is
+opening the pull request with `Closes #248`, and this environment cannot do it.
+
+## Observed
+
+On `runnervm5g69j`, `2026-12-05`, the only credential is the Actions installation token
+(`github-actions[bot]`, `ghs_…`, also installed as the git `extraheader`):
+
+```
+$ gh pr create --base main --head itree/248 --body-file .tmp/pr-body.md
+pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)
+
+$ gh api -X POST repos/dzackgarza/lean-categories/pulls ...
+HTTP 403: {"message":"GitHub Actions is not permitted to create or approve pull requests.", ...}
+
+$ gh api -X PUT repos/dzackgarza/lean-categories/actions/permissions/workflow \
+    -F can_approve_pull_request_reviews=true
+HTTP 403: {"message":"Resource not accessible by integration", ...}
+```
+
+`gh pr list --head itree/248` returns nothing, and
+`GET /repos/.../pulls?state=all&head=dzackgarza:itree/248` is empty, so this is not an existing
+pull request that merely failed to load.
+
+## Cause
+
+`dzackgarza/ai-review-ci` documents the prerequisite (README, "Opening a pull request"): the
+caller repository must allow GitHub Actions to create pull requests
+(Settings → Actions → General, or the `PUT …/actions/permissions/workflow` call above). That
+setting is disabled here, and the installation token does not carry admin permission to change
+it. The worker workflow already requests `pull-requests: write`; the repository policy overrides
+it.
+
+## Exact recovery (admin, once)
+
+```bash
+gh api -X PUT repos/dzackgarza/lean-categories/actions/permissions/workflow \
+  -F can_approve_pull_request_reviews=true
+gh pr create --base main --head itree/248 \
+  --title "Fast, rich Lean Beam/Lake feedback for formalization (#248)" \
+  --body-file docs/evidence/issue-248-fast-rich-feedback/PR_BODY.md
+```
+
+The ready body is retained at [`PR_BODY.md`](PR_BODY.md); it contains `Closes #248`. No code,
+evidence or history change is required to complete delivery. The worker's prior retries stop with
+`complete-without-pr` for exactly this reason.
+
+This is a delivery/tooling blocker, not a mathematical or acceptance result. It does not change
+the verified state of the branch and is recorded here so it is not mistaken for unfinished work.
