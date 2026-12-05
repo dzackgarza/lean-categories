@@ -62,9 +62,10 @@ and `build-timings/`.
 ## Documentation reconciled
 
 `specs/001-catalogue-inputs-for-the-cas/{spec,plan,quickstart,tasks}.md`,
-`specs/002-foundational-corpus-sweeps/tasks.md`, `README.md`, `docs/beam-feedback.md`
-and the build-timing records now name the real commands and evidence. T091/T092 are
-ticked; T094 is this delivery.
+`specs/002-foundational-corpus-sweeps/tasks.md`, `README.md`, `AGENTS.md`,
+`docs/beam-feedback.md` and the build-timing records now name the real commands and
+evidence; `AGENTS.md` sends Lean edits through `just check-file`/`just test-file`
+instead of CI. T091/T092 are ticked; T094 is this delivery.
 
 `scripts/lean-admission.sh` also accepts `m`/`h` duration units. The delivery gate's
 `LEAN_GATE_BUDGET` default is `1h`, which the earlier parser rejected, so `just test`
