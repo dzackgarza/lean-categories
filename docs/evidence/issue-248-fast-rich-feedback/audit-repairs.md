@@ -108,3 +108,12 @@ calls.
 - `just check` references are now `just check-file`, the section source names the pinned rc2
   toolchain, the duplicate feedback success criterion is SC-014, and the quickstart no longer calls
   preparation public.
+
+### Structured budget refusal and candidate-scope regressions
+
+- The ordinary-budget refusal now exits 3 (policy refusal), distinct from 2 (usage) and 124
+  (expiry). `test_ordinary_budget_cap` asserts that status and that the producer did not run,
+  instead of matching error prose.
+- Candidate-scope red/green witnesses with a temporary index (`native-candidate-scope.log`):
+  a staged Lean blob that differs from the worktree is refused; an unselected dirty imported
+  dependency is refused; and a staged candidate identical to the worktree compiles and exits 0.

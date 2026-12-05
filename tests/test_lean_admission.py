@@ -21,15 +21,17 @@ class LeanAdmissionTest(unittest.TestCase):
 
     def test_ordinary_budget_cap(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
+            produced = Path(directory) / "produced"
             env = dict(os.environ, LEAN_ADMISSION_BUDGET="1h",
                        LEAN_ADMISSION_LOCK_FILE=f"{directory}/slot.lock", LEAN_ADMISSION_RECORD=f"{directory}/admission.log")
             env.pop("LEAN_ADMISSION_BOUNDARY", None)
             result = subprocess.run(
-                [str(ROOT / "scripts/lean-admission.sh"), "true"],
+                [str(ROOT / "scripts/lean-admission.sh"), "touch", str(produced)],
                 cwd=ROOT, env=env, capture_output=True, text=True, timeout=10,
             )
-            self.assertEqual(result.returncode, 2, result.stderr)
-            self.assertIn("refusing budget_ms=3600000", result.stderr)
+            # 3 is the policy-refusal status; the producer must not run.
+            self.assertEqual(result.returncode, 3, result.stderr)
+            self.assertFalse(produced.exists())
 
     def test_nested_timing_retains_actual_test_output(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

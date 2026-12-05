@@ -97,3 +97,6 @@ are rerun before the next independent review. The sibling reports `m2` and `m3` 
 isolation, stale-marker/owner-token, inherited-budget, native-lint/comparator, hook/privacy-guard and
 documentation findings; those are corrected in the same document and the focused, consumer, hook and
 slot controls are rerun.
+
+The budget-refusal test now asserts the structured policy status (3) and that the producer did not
+run, and the candidate-scope red/green witnesses are retained.

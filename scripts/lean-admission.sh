@@ -55,7 +55,8 @@ MAX_BUDGET_MS="${LEAN_ADMISSION_MAX_BUDGET_MS:-600000}"
 BOUNDARY="${LEAN_ADMISSION_BOUNDARY:-ordinary}"
 if [ "$BUDGET_MS" -gt "$MAX_BUDGET_MS" ] && [ "$BOUNDARY" != "delivery" ]; then
   echo "lean-admission: refusing budget_ms=${BUDGET_MS}: the ${BOUNDARY} caller limit is ${MAX_BUDGET_MS} ms entry-to-completion; only an explicit delivery/CI boundary may request more" >&2
-  exit 2
+  # 3 is the policy-refusal status, distinct from 2 (usage) and 124 (expiry).
+  exit 3
 fi
 
 # A recipe that must do work before admission (stop a resident Beam owner,
