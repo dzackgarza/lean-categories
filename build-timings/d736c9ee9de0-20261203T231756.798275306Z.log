@@ -1,0 +1,8 @@
+run: d736c9ee9de0-20261203T231756.798275306Z
+revision: d736c9ee9de03cf1694d3370a905d6dcb6112c82
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.CategoricalPullback
+Build completed successfully (1358 jobs).
+build-timing: exit status 0

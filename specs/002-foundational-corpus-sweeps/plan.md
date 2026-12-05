@@ -54,7 +54,7 @@ mathematics once, not through a second completion state.
 | E2 | Tests through the public declarations; no stand-in rows | Contracts D, T |
 | E5 | One platform: Linux and the research image | Technical Context |
 | E3 | Policy corrections show a defective contribution beside its replacement | T003 |
-| E6 | Durable logs | feature 001 T002; `scripts/build-log.sh` |
+| E6, E7 | Durable logs and timing records | feature 001 T002, T003; `scripts/build-timing.sh` |
 | E8 | Optimization only from a timing triage table | D14 |
 | E10 | One Lean process; forward history; state inside the repository | Checks of this repository |
 

@@ -39,7 +39,7 @@ the milestone.
 | M8 | Search before authoring, recorded in the issue | Contract F |
 | M9 | Feature 001 T068 takes T001 at once | D1 |
 | M10–M13 | Independent review; records | Contract F |
-| E1–E10 | Tier 1 per change; logs of feature 001 T001, T002 | Checks |
+| E1–E10 | Tier 1 per change; logs and timing of feature 001 T001–T003 | Checks |
 
 Gate result: pass.
 

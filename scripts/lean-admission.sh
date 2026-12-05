@@ -36,7 +36,7 @@ fi
 
 LOG="${LEAN_ADMISSION_RECORD:-}"
 if [ -z "$LOG" ]; then
-  DIR="${BUILD_LOG_DIR:-build-logs}"
+  DIR="${BUILD_TIMING_DIR:-build-timings}"
   mkdir -p "$DIR"
   SHA="$(git rev-parse --short=12 HEAD 2>/dev/null || echo unknown)"
   START="$(date -u +%Y%m%dT%H%M%S.%NZ)"

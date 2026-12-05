@@ -75,6 +75,7 @@ not introduce new meanings of the formal declarations.
 | E4 | Short focused edit/check cycles before widening work | T001, T088 |
 | E5 | Use the shared research image and its pinned dependencies | Feature 002 T131 |
 | E6 | Durable logs identify the tested revision and outcome | T002 |
+| E7 | Timing records retain run, revision, environment and input | T003; `scripts/build-timing.sh` |
 | E8 | Optimize observed bottlenecks, not guessed performance | T088 paired measurements |
 | E10 | One admitted Lean producer; forward Git history; repository-local state | T001, T088, feature 002 T131; explicit pathspec commits |
 
