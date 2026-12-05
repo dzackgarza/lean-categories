@@ -148,7 +148,7 @@ cannot create it:
 
 ```
 $ git rev-parse HEAD
-1c58fc967ddb9c2ba6bc97c6c711eb45b69ffa95          # == origin/itree/248, clean tree, 1 behind / 4 ahead of origin/main
+1c58fc967ddb9c2ba6bc97c6c711eb45b69ffa95          # head at capture; later commits touch only this record
 
 $ gh pr list --head itree/248 --state open --json url
 []
@@ -172,8 +172,8 @@ HTTP 403 {"message":"Resource not accessible by integration"}
 
 `git merge-tree` reports no conflict against `origin/main`, and
 `git diff --name-only ea32dc76..HEAD -- LeanCategories lean-toolchain lakefile.toml
-lake-manifest.json justfile scripts specs .github README.md AGENTS.md` is empty, so the four
-commits since the merged head are evidence only.
+lake-manifest.json justfile scripts specs .github README.md AGENTS.md` is empty, so every commit
+since the merged head is evidence only.
 
 The ready body for the reopened delivery is retained at
 [`PR_BODY_REOPENED.md`](PR_BODY_REOPENED.md); it contains `Closes #248`. The exact recovery is the
