@@ -19,21 +19,7 @@ lock_ms() { printf '%d.%03d' "$(($1 / 1000))" "$(($1 % 1000))"; }
 command_json() { printf '%q ' "$@"; }
 
 BUDGET="${LEAN_ADMISSION_BUDGET:-${LEAN_TEST_TIMEOUT:-60s}}"
-BUDGET_MS="$(python3 - "$BUDGET" <<'PY'
-import math, re, sys
-text = sys.argv[1]
-match = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)(ms|s|m|h)?", text)
-if match is None:
-    raise SystemExit(
-        f"lean-admission: expected a positive duration such as 60s, 300s, 10m or 1h; got {text!r}"
-    )
-units = {"ms": 1, "s": 1000, "m": 60_000, "h": 3_600_000}
-value = float(match.group(1)) * units[match.group(2) or "s"]
-if not math.isfinite(value) or value <= 0:
-    raise SystemExit(f"lean-admission: duration must be positive and finite; got {text!r}")
-print(math.ceil(value))
-PY
-)" || exit "$?"
+BUDGET_MS="$(python3 "$(dirname "$0")/duration-ms.py" "$BUDGET")" || exit "$?"
 
 # Ordinary producers -- a focused check, a resident session, an audit or an ordinary
 # `lake build` -- get one ten-minute entry-to-completion allowance. A longer allowance
@@ -57,7 +43,6 @@ if [ "$ENTRY_MS" -gt "$NOW_MS" ] 2>/dev/null; then
   echo "lean-admission: LEAN_ADMISSION_ENTRY_MS is in the future: $ENTRY_MS > $NOW_MS" >&2
   exit 2
 fi
-COMMON_DIR="$(git rev-parse --path-format=absolute --git-common-dir)"
 LOCK_FILE="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"
 if [ "${LEAN_ADMISSION_ACTIVE:-}" = "$LOCK_FILE" ]; then
   # The marker is exported into every producer's environment. It only means

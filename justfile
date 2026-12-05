@@ -34,8 +34,8 @@ loop +MODULES:
     export BUILD_TIMING_INPUT="$*"
     export LEAN_ADMISSION_BUDGET="${LEAN_LOOP_BUDGET:-300s}"
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
-    scripts/beam-release-workspace.sh
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
+    scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         for source_path in "$@"; do
@@ -81,9 +81,9 @@ test-file *FILES:
     mkdir -p .tmp "$TMPDIR"
     echo "test-file: $module (LEAN_TEST_TIMEOUT=${LEAN_TEST_TIMEOUT:-60s})"
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
-    scripts/beam-release-workspace.sh
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     export LEAN_ADMISSION_BUDGET="${LEAN_TEST_TIMEOUT:-60s}"
+    scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh "+$module"
 
 [doc("Run the complete repository quality gate")]
@@ -100,8 +100,8 @@ test:
     export LEAN_ADMISSION_BOUNDARY=delivery
     export LEAN_ADMISSION_BUDGET="${LEAN_GATE_BUDGET:-1h}"
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
-    scripts/beam-release-workspace.sh
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
+    scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         scripts/build-timing.sh --log python3 -m unittest discover -s tests -p test_lean_admission.py
@@ -145,8 +145,8 @@ profile FILE:
     export BUILD_TIMING_INPUT="profile $source_path"
     export LEAN_ADMISSION_BUDGET="${LEAN_PROFILE_BUDGET:-300s}"
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
-    scripts/beam-release-workspace.sh
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
+    scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=50 --profile "$1"
@@ -161,8 +161,8 @@ imports MODULE *ARGS:
     export BUILD_TIMING_INPUT="lake shake --explain $mod $*"
     export LEAN_ADMISSION_BUDGET="${LEAN_IMPORTS_BUDGET:-300s}"
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
-    scripts/beam-release-workspace.sh
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
+    scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh --log lake shake --explain "$@" "$mod"
 
 [private]
@@ -175,8 +175,8 @@ lint FILE *ARGS:
     export BUILD_TIMING_INPUT="lint $source_path $*"
     export LEAN_ADMISSION_BUDGET="${LEAN_LINT_BUDGET:-300s}"
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
-    scripts/beam-release-workspace.sh
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
+    scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh --log lake env lean -Dlinter.all=true "$@" "$source_path"
 
 [private]
@@ -232,8 +232,8 @@ test-commit *MODULES:
     export BUILD_TIMING_INPUT="test-commit ${build_files[*]}"
     export LEAN_ADMISSION_BUDGET="${LEAN_COMMIT_BUDGET:-120s}"
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
-    scripts/beam-release-workspace.sh
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
+    scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       for source_path in "$@"; do
@@ -263,8 +263,8 @@ test-prepare TARGET:
     export LEAN_ADMISSION_BUDGET="${LEAN_PREPARATION_BUDGET:-300s}"
     export module
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
-    scripts/beam-release-workspace.sh
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
+    scripts/beam-release-workspace.sh
     scripts/lean-admission.sh bash -c '
         set +e
         lake build --no-build "+$module:deps"
@@ -414,8 +414,8 @@ test-push *MODULES:
     export LEAN_CATEGORIES_PUSH_IMPORTERS="$(printf '%s\n' "${importers[@]}")"
     export LEAN_ADMISSION_BUDGET="${LEAN_PUSH_BUDGET:-600s}"
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
-    scripts/beam-release-workspace.sh
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
+    scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       tmp="${TMPDIR:-$PWD/.tmp}"

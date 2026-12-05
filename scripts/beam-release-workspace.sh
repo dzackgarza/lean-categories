@@ -32,9 +32,24 @@ if [ "$state" = "running" ]; then
   "$BEAM_BIN" --root "$root" --session-dir "$session_dir" stop >/dev/null 2>&1 || true
 fi
 
-for i in $(seq 0 "${BEAM_RELEASE_WAIT_STEPS:-30}"); do
+steps="${BEAM_RELEASE_WAIT_STEPS:-30}"
+if [ -n "${LEAN_ADMISSION_ENTRY_MS:-}" ] && [ -n "${LEAN_ADMISSION_BUDGET:-}" ]; then
+  budget_ms="$(python3 "$(dirname "$0")/duration-ms.py" "$LEAN_ADMISSION_BUDGET")" || budget_ms=0
+  now_ms="$(awk '{printf "%.0f\n", $1 * 1000}' /proc/uptime)"
+  remaining_ms=$(( budget_ms - (now_ms - LEAN_ADMISSION_ENTRY_MS) ))
+  [ "$remaining_ms" -lt 0 ] && remaining_ms=0
+  steps=$(( remaining_ms / 100 ))
+  [ "$steps" -gt 30 ] && steps=30
+  deadline_ms=$(( LEAN_ADMISSION_ENTRY_MS + budget_ms ))
+fi
+
+for i in $(seq 0 "$steps"); do
   lock_is_free && exit 0
-  [ "$i" -lt "${BEAM_RELEASE_WAIT_STEPS:-30}" ] && sleep 0.1
+  if [ -n "${deadline_ms:-}" ]; then
+    now_ms="$(awk '{printf "%.0f\n", $1 * 1000}' /proc/uptime)"
+    [ "$now_ms" -ge "$deadline_ms" ] && break
+  fi
+  [ "$i" -lt "$steps" ] && sleep 0.1
 done
 
 echo "beam: another producer still holds $lock after stopping this workspace's Beam owner" >&2
