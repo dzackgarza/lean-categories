@@ -189,3 +189,20 @@ POST /repos/dzackgarza/lean-categories/pulls  {head: "itree/248", base: "main", 
 
 No branch, code, evidence or history change is required to complete delivery; only the PR object is
 missing. This remains a delivery/tooling blocker, not a mathematical or acceptance result.
+
+## Why another worker session cannot clear it
+
+The worker's own workflow fixes the identity that hits the policy, so no change on `itree/248` can
+alter the outcome:
+
+- `.github/workflows/issue-worker.yml` calls the reusable workflow with `pull-requests: write`.
+- `dzackgarza/ai-review-ci/.github/workflows/_opencode.yml` nevertheless sets
+  `GH_TOKEN: ${{ github.token }}` for the `Run the OpenCode goal` step, i.e. the
+  `github-actions[bot]` installation token that the repository setting rejects.
+- The reusable workflow's only post-worker job (`handoff`) has `issues: write` and `actions: write`
+  and runs `gh issue comment` plus `gh workflow run`; it has no pull-request step and no app token.
+
+PR #249 was therefore opened by the external `app/open-math-os` identity, not by this workflow. A
+new worker run retries the same token, reaches `complete-without-pr`, and comments the same
+handoff; that repetition is the loop this record exists to stop. The recovery is an administrator
+setting change, or an external app/human opening the PR with the retained body.
