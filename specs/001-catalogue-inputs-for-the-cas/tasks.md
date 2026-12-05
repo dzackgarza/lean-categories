@@ -99,7 +99,9 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   Mathlib revision from `lake-manifest.json`, host) and the input (module list), record `just loop`
   runs as well, and track `build-timings/` in Git by removing `/build-timings/` from `.gitignore`;
   update `docs/build-timings.md`. Constitution E7. Acceptance: one committed record per run with
-  run, revision, environment and input. Consumer: timing triage (E8).
+  run, revision, environment and input. The Python regressions, cache preparation and no-sorry scan
+  run through the same timing writer; nested generic steps retain their own output and elapsed
+  time. Consumer: timing triage (E8).
 - [X] T084 [US9] FR-052: import `Sem/Foundation/PowerSetsTests.lean` and
   `Sem/Foundation/FiniteOrdersTests.lean` from `Catalogue.lean` and repair what they then report.
   Files: `Catalogue.lean`, the rows the two modules cover. Decision: research D29. Check: `just

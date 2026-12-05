@@ -85,14 +85,14 @@ test:
     export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
-    python3 -m unittest discover -s tests -p test_lean_admission.py
-    python3 -m unittest discover -s tests -p test_foundational_frontier.py
     export LEAN_ADMISSION_BUDGET="${LEAN_GATE_BUDGET:-1h}"
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
-        just cache
+        scripts/build-timing.sh --log python3 -m unittest discover -s tests -p test_lean_admission.py
+        scripts/build-timing.sh --log python3 -m unittest discover -s tests -p test_foundational_frontier.py
+        scripts/build-timing.sh --log just cache
         scripts/build-timing.sh
-        just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry
+        scripts/build-timing.sh --log just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry
         just _lean-vacuity-audit
         just _lean-mathlib-lint-audit
         just _lean-unused-variables
@@ -127,7 +127,7 @@ test-prepare TARGET:
         status=$?
         set -e
         if [ "$status" -ne 0 ] && [ "$status" -ne 3 ]; then exit "$status"; fi
-        scripts/cache-get.sh && scripts/build-timing.sh "+$module:deps"
+        just cache && scripts/build-timing.sh "+$module:deps"
     '
 
 [private]
@@ -135,7 +135,7 @@ test-ci: test-image-lock test
 
 [private]
 test-image-lock:
-    @python3 -m unittest discover -s tests -p test_research_image_lock.py
+    @scripts/build-timing.sh --log python3 -m unittest discover -s tests -p test_research_image_lock.py
 
 [private]
 reference-graph:

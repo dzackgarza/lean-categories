@@ -90,7 +90,7 @@ It extends the existing Foundation Objects, Morphisms, FiniteObjects,
 FiniteSubsetLiterals and Cardinality modules with the missing mathematical
 interfaces and the focused tests named by T089. The ordinary finite
 representation is a comparison with the actual subtype extent, not a
-replacement for it. T088 owns FR-053/US10 and preserves T001–T002, with
+replacement for it. T088 owns FR-053/US10 and preserves T001–T003, with
 acceptance SC-012; neither task is marked complete by successful setup.
 
 ## Checks of this repository
