@@ -697,7 +697,8 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
   rows in the LC-13 form; T079 moves the rows that are already on `main`.
 - T079 follows T089 for the finite literal repair. Feature 002 T129 supplies the axiom-clean
   acceptance prerequisites of T019 and T035. SC-013 requires the named owner tasks in the
-  opening mathematical-interface section of spec.md: feature 005 T009–T017, feature 009
+  opening mathematical-interface section of spec.md: feature 005 T009, T010, T011, T013,
+  T015, T017; feature 009
   T006, T008, T010–T012, and feature 007 T010, with the precise obligations stated there.
 - T084 is in Phase 1; T080–T087 follow the scaffolding phases (research D29).
 
