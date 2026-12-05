@@ -1,12 +1,5 @@
-# consumer workspace run at 49824b76c19ebdbf1ad00abc186b9b6afb62df37
+# consumer workspace run at 80464049a52e593318bd39dbc81f263bc99d23dc
 # toolchain leanprover/lean4:v4.37.0-rc2
-info: consumer: no previous manifest, creating one from scratch
-info: toolchain not updated; already up-to-date
-info: mathlib: running post-update hooks
-Current branch: HEAD
-Using cache from origin: (some leanprover-community/mathlib4)
-No files to download
-Already decompressed 9168 file(s)
 CardinalLiteral.denote_finite : ∀ (n : ℕ), (CardinalLiteral.finite n).denote = { as := ↑n }
 @CardinalLiteral.denote_inj : ∀ {a b : CardinalLiteral}, a.denote = b.denote ↔ a = b
-exit=0 wall_ms=4120
+exit=0 wall_ms=1090

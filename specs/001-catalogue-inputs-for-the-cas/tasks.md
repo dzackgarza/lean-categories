@@ -755,7 +755,7 @@ compilation counts.
   a changed declaration inspected/checked against a consumer workspace path while `just test-ci`
   remains downstream-independent. Evidence: the separate Lake package at
   `docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/` (path dependency, same pin and
-  store) runs `lake env lean Consumer.lean` in 4.1 s with the positive and two separating cases;
+  store) runs `lake env lean Consumer.lean` with exit 0 (4.1 s first run, 1.09 s warm) and the positive and two separating cases;
   the earlier same-workspace module at `consumer/Consumer.lean.txt` ran in 1 720 ms.
 - [X] T347 [US10] #248: update existing feature 001/002 planning records in place (this spec,
   plan, quickstart, tasks and relevant 002 tasks note) so the working feedback loop is the

@@ -36,7 +36,7 @@ top of the document. The final source is `423d9abb…` at `c9cf1384` and is not 
 Added `consumer-workspace/`: a separate Lake package whose `lakefile.toml` declares a `path`
 dependency on this repository, its own `lean-toolchain` at `v4.37.0-rc2`, the same package store,
 and `Consumer.lean` with the changed declarations, one positive and two separating examples. Run
-from that directory, `lake env lean Consumer.lean` exits 0 in 4.1 s and prints both signatures
+from that directory, `lake env lean Consumer.lean` exits 0 (4.1 s first run, 1.09 s warm) and prints both signatures
 (`consumer-workspace/consumer-workspace-run.log`, `lake-manifest.json`). It is not imported by this
 package and not an input to `just test-ci`. No external downstream repository is available in this
 environment; downstream owners remain the authority for their own acceptance.

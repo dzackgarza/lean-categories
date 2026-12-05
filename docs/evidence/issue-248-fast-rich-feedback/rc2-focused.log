@@ -48,3 +48,15 @@ lean-admission: finished_ms=155940250 elapsed_ms=3800 status=0
 {"ok": true, "result": {"diagnostics": {"counts": {"error": 0, "hint": 0, "information": 0, "total": 0, "unknown": 0, "warning": 0}, "items": []}, "document_progress": {"done": true, "range_end_line": 176, "updates": 289}, "path": "LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean", "readiness": {"blocking_error_count": 0, "blocking_messages": [], "reason": "ok", "save_ready": true}, "version": 1, "workspace": {"root": "/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
 beam check: exit=0 elapsed_ms=3810
 exit=0 wall_ms=3850
+
+# post-audit rerun at 80464049a52e593318bd39dbc81f263bc99d23dc
+## just test-file Cardinality
+build-timing: 0 timed module jobs -> build-timings/80464049a52e-20261205T141331.556652732Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=156871210 elapsed_ms=1200 status=0
+exit=0 wall_ms=1230
+## just check-file Cardinality
+lean-admission: finished_ms=156874270 elapsed_ms=3030 status=0
+{"ok": true, "result": {"diagnostics": {"counts": {"error": 0, "hint": 0, "information": 0, "total": 0, "unknown": 0, "warning": 0}, "items": []}, "document_progress": {"done": true, "range_end_line": 176, "updates": 241}, "path": "LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean", "readiness": {"blocking_error_count": 0, "blocking_messages": [], "reason": "ok", "save_ready": true}, "version": 1, "workspace": {"root": "/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
+beam check: exit=0 elapsed_ms=3030
+exit=0 wall_ms=3070

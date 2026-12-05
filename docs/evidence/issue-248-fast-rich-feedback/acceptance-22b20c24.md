@@ -173,7 +173,8 @@ The command is recorded in [`quickstart.md`](../../../specs/001-catalogue-inputs
 A separate compatible Lake package at
 [`consumer-workspace/`](consumer-workspace/) later consumes the same declaration through a `path`
 dependency on the same toolchain and package store; its `lake env lean Consumer.lean` run is exit 0
-in 4.1 s with the positive and separating cases (`consumer-workspace-run.log`).
+(4.1 s first run, 1.09 s warm) with the positive and separating cases
+(`consumer-workspace-run.log`).
 
 ## Historical raw samples (not acceptance evidence)
 

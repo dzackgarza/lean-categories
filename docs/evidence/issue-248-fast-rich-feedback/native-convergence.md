@@ -63,7 +63,7 @@ from `c87b8134` plus the merge of main `439a47cc` and the repairs recorded in
 - A separate compatible consumer Lake package now consumes this revision through a `path`
   dependency on the same `v4.37.0-rc2` toolchain and package store:
   `docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/` runs `lake env lean
-  Consumer.lean` in 4.1 s, exit 0, with the positive and two separating cases
+  Consumer.lean` with exit 0 (4.1 s first run, 1.09 s warm) and the positive and two separating cases
   (`consumer-workspace-run.log`).
 - Limit: the edit does not change the interface type or the extensional function; the independent
   audit graded the "interface" half as limited. No external downstream repository (for example the
