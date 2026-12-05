@@ -284,7 +284,7 @@ definition is duplicated.
 
 - **FR-021**: Each change MUST pass tier 1 (constitution E1); each milestone MUST pass `just test`;
   the library MUST hold no `sorry` and no project axiom (constitution M3).
-- **FR-022**: Only one Lean process MUST run on the host, under `flock .tmp/lean.lock`
+- **FR-022**: Only one Lean process MUST run on the host, through the machine-wide shared QC admission slot
   (constitution E10).
 
 **Consumers and work order**

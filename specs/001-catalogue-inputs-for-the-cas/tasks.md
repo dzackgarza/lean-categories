@@ -55,9 +55,11 @@ The [ordinary construction interfaces](spec.md#mathematical-interfaces-of-the-ca
 name their existing owner tasks, source declarations and required maps and
 comparisons. Those clauses form part of the acceptance of those tasks
 (including the named tasks of features 005, 007 and 009), not separate
-implementation units. The exact finite-release prerequisites are still only
-the demanded parts of T012–T013 and T089, together with the shared
-groundwork. Establish later interfaces at the named owner, rather than
+implementation units. The exact finite-release prerequisites are T012, the membership, extent,
+transpose and membership-comparison declarations and corresponding
+registry fields of T013, and T089, together with the shared groundwork.
+T013 itself remains unchecked until its full acceptance, including
+direct/inverse image and their adjunction, holds. Establish later interfaces at the named owner, rather than
 extending the finite leaf or delaying it for a specialized consumer.
 
 - [ ] T089 (FR-054): implement the initial finite mathematical interface at its
@@ -83,9 +85,13 @@ extending the finite leaf or delaying it for a specialized consumer.
   Finset extent, its inclusion is mono, its actual finite presentation
   compares with the extent and its cardinal is the Finset cardinal. Test membership
   and subset equality through the registered predicate/truth-value routes, proving
-  agreement with the Finset presentation for both equal and distinct extents.
-  Check graphs with unequal endpoint sizes, distinct maps and composition, and prove
-  that the selected map has precisely the supplied total single-valued graph;
+  agreement with the Finset presentation for both equal and distinct extents
+  and with the characteristic-map graph on finite ambient sets. Prove
+  Symbols literal injectivity and infinitude. Check graph evaluation, the
+  actual identity map, equality of maps with equal graphs, distinct maps
+  with unequal endpoint sizes where appropriate, and composition. Check a
+  genuine inverse pair with both inverse equations, and prove that the
+  selected map has precisely the supplied total single-valued graph;
   reject missing arguments, conflicting values and false inverse equations
   through their actual hypotheses. Source review and tier 1; full
   registration acceptance and independent review before delivery.
@@ -94,7 +100,7 @@ extending the finite leaf or delaying it for a specialized consumer.
 
 - [X] T001 Add the private tier-1 recipe `loop` to `justfile`: `just loop <module> [modules]`
   builds the imports of each module (`lake build +<Module>:deps`), then elaborates the module
-  source afresh with `lake env lean`, under `flock .tmp/lean.lock`, in order, and stops at the
+  source afresh with `lake env lean`, through the machine-wide admission mechanism (E10), in order, and stops at the
   first error; no module is elaborated against an import that is older than its source (kernel
   `CONTRIBUTING.md`, LOOP005). Constitution E1, E4. Check: `just loop
   LeanCategories/Catalogue/Registry/OperationBindingTests.lean` finishes under 300 s on the
@@ -363,7 +369,7 @@ extending the finite leaf or delaying it for a specialized consumer.
   `ConstructorEntry.role`); declare the data of
   each constructor, with the structural core inclusion and its naturality cell; replace the name
   test of `Reg/Semantic.lean` (core row) by the role. Files: `Reg/Entry.lean`, `Reg/Semantic.lean`,
-  `Sem/ConstructorRegistration.lean`. Decision: research D13. Acceptance in
+  `Sem/ConstructorRegistration.lean`. Inputs: T017 and T023. Decision: research D13. Acceptance in
   `Reg/ComparisonProbes.lean`: the validator finds the core row by its role; the seven `cat.core_*`
   categories reach their base; the two routes $\operatorname{Core}(\mathbf{Grp}) \to \mathbf{Mon}$
   agree by the cell. Consumer: kernel T061.
@@ -536,7 +542,7 @@ extending the finite leaf or delaying it for a specialized consumer.
   acceptance also includes the #10 finite-frame and ranking comparisons in the following
   paragraph. Consumer: kernel T250 for the named enumeration; cas-dsl T153 for the #10 interface.
 
-For the later #10 consumer of FR-045, complete the selected standard finite frame, the actual carrier comparison and its inverse, product/residue/singleton rankings and transport using `Modules/TruncatedResolutions.lean`, the existing finite-support equivalence used in `Lattices/Valued/Based.lean`, `Foundation/Rankings` and the catalogue declarations. The existing BasedModule and Coord routes of FR-017 determine the source carrier; the target is the selected set vector construction. In the same mathematical test owners prove the two inverse compositions and the transported ranking equations; instantiate the finite ZMod(5)^3, integer-square, positive real rank and empty real rank cases of the linked independent source. The real positive-rank non-enumerability follows from the injection of ℝ in its first coordinate; the empty rank uses the unique empty tuple. The new consumer is cas-dsl T153, not a dependency of the existing T250 named enumeration acceptance.
+For the later #10 consumer of FR-045, complete the selected standard finite frame, the actual carrier comparison and its inverse, product/residue/singleton rankings and transport using `Modules/TruncatedResolutions.lean`, the existing finite-support equivalence used in `Lattices/Valued/Based.lean`, `Sem/Foundation/Rankings.lean` and the catalogue declarations. The existing BasedModule and Coord routes of FR-017 determine the source carrier; the target is the selected set vector construction. In `Foundation/RankingDataTests.lean` and the selected finite-frame mathematical test owner prove the two inverse compositions and the transported ranking equations; instantiate the finite ZMod(5)^3, integer-square, positive real rank and empty real rank cases of the linked independent source. The real positive-rank non-enumerability follows from the injection of ℝ in its first coordinate; the empty rank uses the unique empty tuple. The new consumer is cas-dsl T153, not a dependency of the existing T250 named enumeration acceptance.
 
 ## Phase 34: #225, principal ideals as objects (US8, for kernel T341 and T252)
 
@@ -574,7 +580,7 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 
 - [ ] T045 [US7] #202: run and record in the issue the search of plan.md "Search before
   authoring" (row #202). Acceptance: the record names each query, each surface and each hit.
-- [ ] T046 [US7] #202 (FR-023): register the category of topological spaces (`TopCat`) with its structural forget to `cat.sets`, and `Scheme.forgetToTop` as the structural row from `cat.schemes`. Files: a new `Sem/Foundation/TopologicalSpaces.lean`, `Sem/Algebra/Schemes.lean`. Decision: research D18. Acceptance in a new `Reg/ScaffoldingReachTests.lean`: `cat.schemes` reaches `cat.sets` through the category of topological spaces; `cat.schemes_over` reaches it through the slice forget of #198. Consumer: the V3 task of `cat.schemes` (kernel T226). For the ordinary Top and metric interfaces in spec.md (roadmap #4), establish the actual continuous and nonexpansive maps, with their forgetful actions and identity and composition. Check a noncontinuous map in Top and a distance-expanding map in the metric category are refused by their own hypotheses; do not impose metric data on Top.
+- [ ] T046 [US7] #202 (FR-023): register the category of topological spaces (`TopCat`) with its structural forget to `cat.sets`, and `Scheme.forgetToTop` as the structural row from `cat.schemes`. Files: a new `Sem/Foundation/TopologicalSpaces.lean`, `Sem/Algebra/Schemes.lean`. Inputs: T023. Decision: research D18. Acceptance in a new `Reg/ScaffoldingReachTests.lean`: `cat.schemes` reaches `cat.sets` through the category of topological spaces; `cat.schemes_over` reaches it through the slice forget of #198. Consumer: the V3 task of `cat.schemes` (kernel T226). For the ordinary Top and metric interfaces in spec.md (roadmap #4), establish the actual continuous and nonexpansive maps, with their forgetful actions and identity and composition. Check a noncontinuous map in Top and a distance-expanding map in the metric category are refused by their own hypotheses; do not impose metric data on Top.
 
 ## Phase 39: #204, the inclusion of a refinement into its base (US7, for kernel T228 and the V3 task of the first refined category of forms over rings)
 
@@ -688,9 +694,9 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 ## Dependencies & Execution Order
 
 - Phase 1 comes first: it gives the tier-1 loop that every later task uses.
-- Each issue phase depends on Phase 1 only, except: T017 uses `ctor.coslice` rows that T035 later
-  gives a role; T035 gives roles to `ctor.opposite` (T023) and the slice and coslice forgets (T017,
-  T023); T039 uses the additive owners of T005.
+- Each issue phase depends on Phase 1 only, except: T035 follows T017 and T023, which establish
+  the constructor rows whose roles it records. T046 follows T023 for the structural slice
+  forget. These actual dependencies override the phase sequence under M11. T039 uses the additive owners of T005.
 - T056 (#207) gives `cat.modules_over_rings_ext` its chain; the rows of T052 and T054 (#205,
   #206) reach `cat.sets` through it, and the refinements of T050 (#204) reach it through them.
 - The phase order records the kernel consumers; it is neither a dependency order nor the

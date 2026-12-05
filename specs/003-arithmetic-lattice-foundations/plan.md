@@ -32,7 +32,7 @@ owner; `just test` at the end of each phase; CI `just test-ci`
 **Target Platform**: Linux, research image `ghcr.io/dzackgarza/sage:develop` (constitution E5)
 **Project Type**: Lean library (formal mathematics)
 **Performance Goals**: tier-1 loop of each change under 300 s (constitution E1, E4)
-**Constraints**: one Lean process under `flock .tmp/lean.lock` (E10); no `sorry`, no project axiom
+**Constraints**: one Lean process through the machine-wide admission mechanism (see E10) (E10); no `sorry`, no project axiom
 (M3); source statements read from the live library (002 research D16)
 **Scale/Scope**: 32 owner rows; 9 foundation phases and 4 theorem programmes
 

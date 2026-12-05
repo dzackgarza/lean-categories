@@ -635,7 +635,7 @@ T036 secant and tangent lines
 ```
 
 These drafts touch different files and have no open input. Their Lean checks run one at a time
-under `flock .tmp/lean.lock`. T031 comes before T032, and T029 before T030.
+through the machine-wide admission mechanism (E10). T031 comes before T032, and T029 before T030.
 
 ## Implementation Strategy
 

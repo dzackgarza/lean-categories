@@ -74,8 +74,11 @@ formal interfaces.
   exact endpoints; application, identity, composition, extensional
   equality, and a supplied inverse use that map. Retain the defining
   relation and inverse equations. Membership and subset equality use
-  the actual subobject/predicate and truth-value routes. Prove the
-  relevant comparison with the finite graph representation. Finite
+  the actual subobject/predicate and truth-value routes. For a finite
+  ambient set, prove agreement with the graph of the characteristic map
+  to the truth-value object. For a finite extent in Symbols, prove
+  agreement with the selected Finset presentation; the characteristic
+  map on the infinite ambient object is not a finite total graph. Finite
   symbolic literals alone are not an unrestricted power-set algorithm.
 - For each computationally restricted form, publish the actual declaration
   or typed domain restriction of the accepted operation, with its
@@ -636,7 +639,7 @@ kernel task list.
   and the type of each later construction as a family over the fibre. The declarations MUST
   cover the generating family of a finitely generated $R$-module (fibre $\coprod_n$ of
   surjections $R^n \twoheadrightarrow M$), the basis of a finite free module (fibre of bases), the
-  free cover, and the following dependent continuations: the selected indexed generators induce
+  free-cover fibre (a selected indexing set $I$ and epimorphism $R^{(I)}\twoheadrightarrow M$, retaining both; the finite generating-family case takes $I=\operatorname{Fin} n$), and the following dependent continuations: the selected indexed generators induce
   their actual free cover and surjection to $M$; a selected basis $b:I\to M$ induces its coordinate
   isomorphism $R^{(I)}\cong M$, its inverse and the coordinates and matrices of maps with
   that selected basis as parameter; a selected free cover retains the actual surjection and
@@ -821,7 +824,7 @@ kernel task list.
   numeral; the progressions of FR-018 are objects with their enumeration. Sources: Mathlib
   `Denumerable`, `Denumerable.ofNat`, `Encodable`, the `Denumerable ℤ` and `Denumerable ℚ`
   instances.
-  For the later [cas-dsl #10 object-discovery consumer](https://github.com/dzackgarza/cas-dsl/issues/10), expose the actual finite based-module augmentation and its carrier comparison to the registered set vector object. For a selected augmentation e:(Fin n →₀ R) ≅ M, the two maps are the underlying inverse augmentation followed by `Finsupp.linearEquivFunOnFinite R R (Fin n)`, and its inverse followed by the underlying augmentation. The selected standard vector frame and the exact source and target projections are required, including n=0. Expose the corresponding RankingData for canonical residue representatives, mixed-radix finite powers, the total-rank-then-lexicographic ranking of positive finite powers of a selected denumerable set, the singleton empty power without ranked factors, and transport along an actual selected isomorphism. Prove both inverse laws for each ranking and comparison. No enumeration follows from freeness or countability alone, and no positive finite power of ℝ admits a natural-number ranking. These are the formal declarations required by [the recovered source contract](https://github.com/dzackgarza/cas-dsl/blob/d89b416/specs/001-categorical-research-language/contracts/dsl.md#object-directed-discovery-and-selected-carrier-comparisons); they do not gate the earlier named enumeration workload.
+  For the later [cas-dsl #10 object-discovery consumer](https://github.com/dzackgarza/cas-dsl/issues/10), expose the actual finite based-module augmentation and its carrier comparison to the registered set vector object. For a selected augmentation e:(Fin n →₀ R) ≅ M, the two maps are the underlying inverse augmentation followed by `Finsupp.linearEquivFunOnFinite R R (Fin n)`, and its inverse followed by the underlying augmentation. The selected standard vector frame and the exact source and target projections are required, including n=0. Expose the corresponding RankingData for canonical residue representatives, mixed-radix finite powers, the total-rank-then-lexicographic ranking of positive finite powers of a selected denumerable set, the singleton empty power without ranked factors, and transport along an actual selected isomorphism. For a positive power of a finite ranked carrier of size $m>0$, the rank of digits $(a_0,\ldots,a_{n-1})$ is $\sum_{i=0}^{n-1}a_i m^{n-1-i}$ (last coordinate least significant). For a positive power of a denumerable carrier, order the tuples of factor ranks by increasing sum and then lexicographically; the rank counts the preceding tuples in this order. The zero-fold power is the singleton and a positive power of an empty finite carrier is empty. Prove both inverse laws for each ranking and comparison. No enumeration follows from freeness or countability alone, and no positive finite power of ℝ admits a natural-number ranking. These are the formal declarations required by [the recovered source contract](https://github.com/dzackgarza/cas-dsl/blob/d89b416/specs/001-categorical-research-language/contracts/dsl.md#object-directed-discovery-and-selected-carrier-comparisons); they do not gate the earlier named enumeration workload.
 - **FR-046 (#225)**: For a commutative ring R, register the
   principal ideal (a)=Ideal.span{a} and arbitrary finite-family
   ideal generation span(range a), with actual regular-module image,
@@ -842,7 +845,7 @@ kernel task list.
   `FiniteSums`, `Series`, `LinearAlgebra`, `Calculus`, `Polynomials`, `MvPolynomials`,
   `Differentials`, `Algebras`, `Schemes`, `Automorphisms.actionHom`, and
   `Foundation.FiniteSubsetLiterals.literal`, and the bare-carrier ring parameters in
-  `Lattices/Valued/CatalogueRegistration.lean` and `Property.lean` identified in the plan.
+  `Sem/Lattices/Valued/CatalogueRegistration.lean` and `Sem/Lattices/Valued/Property.lean` identified in the plan.
   Check the named operations and all catalogue
   declarations of that shape, including later rows; previously repaired rows require
   source verification, not reimplementation. Source:

@@ -71,6 +71,7 @@ precede independent proof work, including across features. Immediate intake reta
 - [ ] T010 [US2] FR-007: group objects and actions, torsors, $BG$ and $[X/G]$ with their stack
   conditions and the coarse orbit sheaf. Files: a new `AlgebraicGeometry/Stacks/Quotient.lean`.
   Inputs: T009. Check: $[\operatorname{Spec} k / G]$ is $BG$ for a finite group $G$.
+  Acceptance also includes the geometric torsor transport and inverse comparisons, as specified in the [ordinary mathematical interfaces](../001-catalogue-inputs-for-the-cas/spec.md#mathematical-interfaces-of-the-category-versions).
 - [ ] T011 [US2] FR-008: moduli problems, fine moduli objects and coarse moduli spaces. Files: a
   new `AlgebraicGeometry/Stacks/Moduli.lean`. Inputs: T009. Check: the moduli problem of
   $G$-torsors is the stack $BG$, which has no fine moduli scheme for a nontrivial finite $G$.
