@@ -67,3 +67,27 @@ the verified state of the branch and is recorded here so it is not mistaken for 
 - The same three 403s reproduce unchanged (`pr create`, `POST /pulls`, `PUT
   /actions/permissions/workflow`). `GET /actions/permissions/workflow` is also `403`, so the
   token cannot even read the setting.
+
+## Re-confirmation at `437adeb4`
+
+A later worker session on the same host repeated the delivery attempt and the focused checks at
+the current branch head `437adeb405b2fed76a49c6df1ea99f1b941e0d1e`; the commits after
+`2c78f638` add verification records only.
+
+- `gh pr create --base main --head itree/248 --body-file
+  docs/evidence/issue-248-fast-rich-feedback/PR_BODY.md` still stops with `GraphQL: GitHub
+  Actions is not permitted to create or approve pull requests (createPullRequest)`.
+  `gh pr list --head itree/248 --state all` is `[]`; `GET
+  /repos/dzackgarza/lean-categories/actions/permissions/workflow` is still `403 Resource not
+  accessible by integration`. `gh api repos/dzackgarza/lean-categories` reports
+  `permissions.admin=false`.
+- `LEAN_TEST_TIMEOUT=600s just test-file` on `Foundation/Cardinality.lean`,
+  `Foundation/FiniteSubsetLiterals.lean` and `FiniteSubsetLiteralTests.lean` exited 0 with
+  `elapsed_ms=33000`, `41040`, `4350` and `Build completed successfully` at 5,854, 6,650 and
+  6,652 jobs respectively.
+- `just check-file LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean` returned
+  Beam document `version: 1`, `save_ready: true`, all diagnostic counts zero and
+  `beam check: exit=0 elapsed_ms=5867`.
+
+This confirms the blocked delivery step is the repository setting, not a change to the branch,
+the toolchain, or the focused loop.
