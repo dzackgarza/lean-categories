@@ -283,7 +283,13 @@ test-image-lock:
 
 [private]
 reference-graph:
-    @lake env lean scripts/reference_graph.lean
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export LEAN_ADMISSION_BUDGET="${LEAN_REFERENCE_GRAPH_BUDGET:-300s}"
+    entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
+    export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
+    scripts/beam-release-workspace.sh
+    scripts/lean-admission.sh scripts/build-timing.sh --log lake env lean scripts/reference_graph.lean
 
 [private]
 publish-prove2me *ARGS:

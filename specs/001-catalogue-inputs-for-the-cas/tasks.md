@@ -707,7 +707,8 @@ D01/E02 before correction and preserve named declarations for source/reuse check
 acceptance bullets must hold on real shared-worktree producers, including actual
 positive/separating controls, dependent-interface refresh, native profile/check/lint checks, one
 substantive source-derived definition/interface change and proof repair, ordinary batch
-verification and paired end-to-end latency/RSS/cache measurements. Keep feature 002 T128–T131
+verification, and single bounded edit-to-result observations of the demonstrated edits (no paired
+timing experiment, statistical report or latency target). Keep feature 002 T128–T131
 obligations and #118/#144/#150/#148/#149/#160/#245 intact. Complete through native owner-sdd with
 independent non-author M10 review, not from setup, transport success, no-edit timing or
 compilation counts.
@@ -752,8 +753,10 @@ compilation counts.
   making formal gates depend on Beam/runtime artifacts. Files: `docs/beam-feedback.md`,
   `specs/001-catalogue-inputs-for-the-cas/quickstart.md`. Acceptance: a documented command shows
   a changed declaration inspected/checked against a consumer workspace path while `just test-ci`
-  remains downstream-independent. Evidence: `.tmp-consumer/Consumer.lean`, retained at
-  `docs/evidence/issue-248-fast-rich-feedback/consumer/Consumer.lean.txt`, run in 1 720 ms.
+  remains downstream-independent. Evidence: the separate Lake package at
+  `docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/` (path dependency, same pin and
+  store) runs `lake env lean Consumer.lean` in 4.1 s with the positive and two separating cases;
+  the earlier same-workspace module at `consumer/Consumer.lean.txt` ran in 1 720 ms.
 - [X] T347 [US10] #248: update existing feature 001/002 planning records in place (this spec,
   plan, quickstart, tasks and relevant 002 tasks note) so the working feedback loop is the
   default. Files: this feature's files, `specs/002-foundational-corpus-sweeps/tasks.md` note only

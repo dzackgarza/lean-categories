@@ -1,6 +1,13 @@
 # Acceptance evidence at `22b20c24`: budgets, independent checks, consumer (now T345/T346)
 
 > Historical task IDs: the current task list numbers these execution tasks T345/T346.
+>
+> Correction (native run `a5734ff5`): an earlier version of the table below named three object ids
+> that do not exist in this repository. The ids now shown are exactly `git rev-parse
+> 22b20c24:<path>`. The earlier statistical timing summary in this document and its
+> `#paired-measurements` link were removed because issue #248 excludes paired timing experiments and
+> statistical reporting; the raw sample files remain historical records and are not acceptance
+> evidence. The delivery-pin single observations are in `rc2-verification.md`.
 
 This record closes the two caller-budget defects from
 [issue comment 7427352534](https://github.com/dzackgarza/lean-categories/issues/248#issuecomment-7427352534)
@@ -16,9 +23,9 @@ document do not accept mathematics. The source-derived repair and its independen
 | --- | --- |
 | evidence-producing revision | `22b20c24df8624669defffb5d4cbbec895af4b3d` (`itree/248`) |
 | policy/source banked as | `c9cf1384bed121caa209f9edc930142933bc08aa` |
-| changed module blob | `LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean` = `ca684929dfd754bfe2abeec4787182e104d7c030fd9256fa699f59ca13a3c9f1` |
-| dependent blob | `Foundation/FiniteSubsetLiterals.lean` = `f0405408333f8809970dbd61786f41b7069990e522269d8d15b539e5f94ee39c` |
-| consumer-test blob | `FiniteSubsetLiteralTests.lean` = `564a39655ba09e5c14a8c825f5ff1a62c166afd720b2ec05a3fb0e8d6bd65ebb` |
+| changed module blob | `LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean` = `a8dbbcf493016db83eae6eaa796ab9b137e48488` |
+| dependent blob | `Foundation/FiniteSubsetLiterals.lean` = `1cc19247fc6d9550a3eed2e3d6149eeefc60c18b` |
+| consumer-test blob | `FiniteSubsetLiteralTests.lean` = `4fa584197c5b68f482f149733af441b437f284a9` |
 | host | `runnervm5g69j` |
 | toolchain | `leanprover/lean4:v4.37.0-rc1` |
 | Mathlib | `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd` |
@@ -87,8 +94,9 @@ lake check --from-export .tmp/cardinality.ndjson --json
 
 The export is 2,603,626,330 bytes / 45,741,650 NDJSON lines with SHA-256
 `5a932cfc2ea133cf18cb5870a1f4a451a44ed520e09122676d7302ffa13ad268`
-([identity record](logs/acceptance-22b20c24-export-identity.txt)); it is reproducible from the
-source blob above and is not committed because of its size. The check completed in `elapsed_ms=580220`,
+([identity record](logs/acceptance-22b20c24-export-identity.txt)); the identity record names the
+producing revision `22b20c24` and the `Cardinality.lean` blob `a8dbbcf4…`, so the input is
+established even though the 2.6 GB export itself is not committed. The check completed in `elapsed_ms=580220`,
 exit 0, and returned:
 
 ```json
@@ -162,28 +170,19 @@ Exit 0, `elapsed_ms=1720`. The output confirms both signatures and elaborates al
 downstream-independent; the consumer is evidence at its own owner, not mathematical authority here.
 The command is recorded in [`quickstart.md`](../../../specs/001-catalogue-inputs-for-the-cas/quickstart.md).
 
-## Repeated warm samples (T091)
+A separate compatible Lake package at
+[`consumer-workspace/`](consumer-workspace/) later consumes the same declaration through a `path`
+dependency on the same toolchain and package store; its `lake env lean Consumer.lean` run is exit 0
+in 4.1 s with the positive and separating cases (`consumer-workspace-run.log`).
 
-Warm tree, same host/pin, after the preparation build. Raw samples are
-[`runs/paired-22b20c24/samples.tsv`](runs/paired-22b20c24/samples.tsv); the forced-rebuild
-samples delete the three module `.olean`s before each run, so they measure actual elaboration rather
-than a cache hit.
+## Historical raw samples (not acceptance evidence)
 
-| scenario | n | min | median | p95 | max | exits |
-| --- | --- | --- | --- | --- | --- | --- |
-| focused `just test-file` on `FiniteSubsetLiteralTests.lean` | 5 | 727 ms | 2,065 ms | 2,232 ms | 2,232 ms | all 0 |
-| Beam `just check-file` on `Cardinality.lean` | 5 | 3,906 ms | 4,434 ms | 4,919 ms | 4,919 ms | all 0 |
-| forced three-module dependent rebuild | 3 | 5,717 ms | 5,721 ms | 6,090 ms | 6,090 ms | all 0 |
-
-Each forced rebuild re-elaborates `Foundation.Cardinality` (1.1 s), `FiniteSubsetLiterals`
-(1.3–1.7 s) and `FiniteSubsetLiteralTests` (1.9 s) and replays the 6,652-job import closure without
-rebuilding it. The earlier per-version Beam diagnostics (118–165 ms), checkpoint (2,121 ms) and
-dependent refresh (2,800–4,828 ms) are in
-[`docs/beam-feedback.md`](../../beam-feedback.md#paired-measurements).
-
-These are warm samples of the repeated loop, not cold provisioning. The `LeanCategories.All`
-preparation (553 s) and the export generation (about 119 s) are setup/independent-check costs and
-are reported separately, as T091 requires.
+The earlier rc1 five-sample and three-sample records remain at
+[`runs/paired-22b20c24/samples.tsv`](runs/paired-22b20c24/samples.tsv) as raw historical files. They
+are not reproduced or summarised here and are not acceptance evidence: issue #248 excludes paired
+timing experiments and statistical reporting. The delivery-pin single observations (focused run,
+targeted rebuild, Beam check, warm gate) are in
+[`rc2-verification.md`](rc2-verification.md).
 
 ## Acceptance-criteria map
 
@@ -193,7 +192,7 @@ are reported separately, as T091 requires.
 | 2. shared-environment builds: reuse, invalidation, concurrency, pin, cache preservation, refresh, native diagnostics, independent checks | forced three-module rebuild (targeted invalidation), `lake check --from-export` acceptance, axiom audit, `lake query --json`, imports/profile/lint logs, contention witness `red-witnesses.md`, blob/pin identity above |
 | 3. public/private surface, hooks, CI exercised with exact scope and rejection | `logs/verify-3122-just-list.txt`, `verify-3122-test-commit.log`, `verify-3122-test-push.log`, `selection-budget-controls.log`; `just test` is the full gate |
 | 4. substantive definition/interface edit and proof repair with dependents and controls | `source-derived-repair.md`, blobs above, positive/separating tests, dependent `cardinality_literal` rewrite, independent batch and this kernel check |
-| 5. paired end-to-end measurements and bottleneck remedy | this document: ten-minute caller cap and direct-source audit remedy; warm median/p95; separate cold/setup costs |
+| 5. single bounded edit-to-result observations and the bottleneck remedy | this document: the ten-minute caller cap and direct-source audit remedy; delivery-pin single observations in `rc2-verification.md` |
 | 6. reconcile Spec Kit, plan/quickstart, README, agent instructions | `specs/001-catalogue-inputs-for-the-cas/{tasks,plan,quickstart}.md`, `README.md`, `AGENTS.md`, `docs/beam-feedback.md` |
 
 ## Limits kept explicit

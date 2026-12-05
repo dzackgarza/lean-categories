@@ -92,10 +92,10 @@ Mathlib `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd`, with the existing warm build
 
 | Scenario | What it measures | Result |
 | --- | --- | --- |
-| Red witness, old worktree-local lock (`docs/evidence/.../red-witnesses.md`) | two actual Lean producers started together | second exited 124 after 120 ms while its inner bound began after acquisition; the first ran 39 090 ms |
-| Focused check after the repair (`just test-file`) | one real compiler check, entry through admission + completion | median 2 065 ms, p95 2 232 ms over 5 warm samples (`runs/paired-22b20c24/samples.tsv`) |
-| Beam diagnostics (`just check-file`) | pinned Beam server start, update and completed diagnostics on one file | median 4 434 ms, p95 4 919 ms over 5 warm samples |
-| Forced dependent rebuild | three module `.olean`s removed, then real elaboration of the changed module and both dependents | median 5 721 ms, p95 6 090 ms over 3 samples; module times 1.1 s / 1.3–1.7 s / 1.9 s |
+| Red witness, old worktree-local lock (`docs/evidence/.../red-witnesses.md`) | two actual Lean producers started together | one run: second exited 124 after 120 ms while its inner bound began after acquisition; the first ran 39 090 ms |
+| Focused check at the delivery pin (`just test-file`) | one compiler check, entry through admission and completion | 1.31 s, exit 0 (`rc2-verification.md`) |
+| Beam check at the delivery pin (`just check-file`) | server start, update, sync and stop on one file | 3.81 s, version 1, 0 diagnostics, `save_ready: true` |
+| Targeted invalidation at the delivery pin | one dependency `.olean` removed, dependent re-elaborated | exactly `Cardinality` rebuilt in 0.967 s; dependent exit 0 |
 | Beam versioned diagnostics | edit → completed diagnostics on the warm session | 118–165 ms per `sync` at versions 2–5 |
 | Small checkpoint | checkpoint eligibility on the elaborated file | 3 075 ms (`t091-save-Cardinality2.json`); 2 121 ms re-verified at `3122a91d` |
 | Dependent refresh | affected importer reopened through Beam | 3 494 ms (`Cardinality`), 4 828 ms (`FiniteSubsetLiteralTests`); importer `FiniteSubsetLiterals` re-verified at 2 800 ms |
@@ -150,10 +150,17 @@ The run exits 0 in 1 720 ms: it prints the types of `CardinalLiteral.denote_fini
 `CardinalLiteral.denote_inj`, proves the positive finite denotation, and proves the two separating
 cases (`finite 3 ≠ finite 4`, `finite 3 ≠ ℵ₀`). The transcript and admission record are
 `logs/acceptance-22b20c24-consumer-check.log` and
-`logs/acceptance-22b20c24-consumer-admission.log`. The script accepts a separate consumer workspace root with
-`BEAM_WORKSPACE_ROOT=/path/to/consumer scripts/beam-loop.sh check <file>`; the recorded run above
-is the module-outside-the-package form, because no separately pinned consumer Lake workspace is
-provisioned in this environment.
+`logs/acceptance-22b20c24-consumer-admission.log`.
+
+A separate compatible Lake package is also exercised at the delivery pin:
+[`consumer-workspace/`](evidence/issue-248-fast-rich-feedback/consumer-workspace/) has its own
+`lakefile.toml` with a `path` dependency on this repository, its own `lean-toolchain` at
+`v4.37.0-rc2`, and the same package store. `lake env lean Consumer.lean` from that directory
+prints both changed signatures and elaborates the positive and two separating examples, exit 0 in
+4.1 s (`consumer-workspace-run.log` and `lake-manifest.json` are retained). The script also accepts
+a consumer root with `BEAM_WORKSPACE_ROOT=/path/to/consumer scripts/beam-loop.sh check <file>`; the
+separate package is the co-development run recorded here, and no downstream package is an input to
+`just test-ci`.
 
 The consumer is never imported into this package, `just test-ci` remains buildable without any
 downstream package, and a downstream answer is evidence at its own owner, never mathematical

@@ -10,7 +10,7 @@ Prerequisites: the research image (constitution E5); `just cache`; no other Lean
 | Tier 1 of a task | `just loop <modules>` (T001, the first task) for each changed module and its test modules | no error; the test module's `#guard_msgs` and `example` checks hold; under 300 s |
 | Registry state | elaborate `Catalogue/Registry/SnapshotTests.lean` | the new rows are in the snapshot |
 | Milestone | `just test` | all audits green for the files of this feature |
-| Consumer check | `lake env lean .tmp-consumer/Consumer.lean` (build it from the import-only source under `docs/evidence/issue-248-fast-rich-feedback/consumer/`) | the changed interface elaborates outside the package without making `just test-ci` depend on it |
+| Consumer check | `(cd docs/evidence/issue-248-fast-rich-feedback/consumer-workspace && lake env lean Consumer.lean)` (separate package with a `path` dependency on this repository) | the changed interface elaborates in a compatible consumer without making `just test-ci` depend on it |
 | Independent kernel replay | `lake env leanexport <Module> > export.ndjson && lake check --from-export export.ndjson --json` | `judgement: accepted` with only `propext`, `Classical.choice`, `Quot.sound` |
 
 The acceptance scenarios of [spec.md](spec.md) are the assertions of the test modules named in

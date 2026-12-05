@@ -6,9 +6,9 @@ Implements the fast, rich Lean Beam/Lake feedback loop for mathematical formaliz
 The loop is a pinned native Lean `beam` server plus bounded Lake producers, wired into
 public and private `just` recipes and the shared `ai-review-ci` hooks:
 
-- **`just check-file FILE`** — pinned Beam diagnostics for exactly one repository-relative
-  Lean source (inspection, goals, valid/invalid speculation, versioned diagnostics,
-  checkpoint, dependent refresh).
+- **`just check-file FILE`** — pinned Beam update+sync diagnostics for exactly one
+  repository-relative Lean source; goals, valid/invalid speculation, checkpointing and dependent
+  refresh are exposed through the private `just beam` surface and `scripts/beam_probe.py`.
 - **`just test-file FILE`** — one real compiler check through the shared admission slot,
   rejecting missing, empty, non-`.lean`, or multiple selectors.
 - **`just test-commit` / `just test-push`** — exact staged-index and outgoing-ref scope,
@@ -34,32 +34,22 @@ independently.
 
 ## Verification
 
-All figures below are from this branch on `runnervm5g69j`,
-`leanprover/lean4:v4.37.0-rc1`, Mathlib `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd`,
-under the single shared admission slot. They are observations of the demonstrated edits, not
-latency targets or acceptance thresholds; the delivery-pin rerun at `v4.37.0-rc2` is recorded in
-[`rc2-verification.md`](rc2-verification.md).
+Delivery-pin figures are from this branch at `leanprover/lean4:v4.37.0-rc2`, Mathlib
+`f32678fb6cd34a4a6cd8eb0f89cab6197b079716`, under the single shared admission slot. They are
+single observations of the demonstrated edits, not latency targets or acceptance thresholds. The
+rc1 records remain bounded historical evidence in `docs/evidence/issue-248-fast-rich-feedback/`.
 
 | Check | Result |
 | --- | --- |
-| Forced three-module dependent rebuild | exit 0; 6,652 jobs; median 5.7 s (3 samples) |
-| Focused `just test-file` on the changed + dependent modules | exit 0 each; 60 s budget; 1.3–1.4 s |
-| Repeated focused / Beam diagnostics | `test-file` median 2,065 ms, p95 2,232 ms; `check-file` median 4,434 ms, p95 4,919 ms |
-| Exported-declaration axiom audit | exit 0, `elapsed_ms=6040`, `budget_ms=600000`; only `propext`, `Classical.choice`, `Quot.sound` |
-| `lake check --from-export` of the changed module | `judgement: accepted`, kernel success, same three axioms, 580 s |
-| `lake build LeanCategories.All` | `Build completed successfully (13092 jobs)`, 553 s, exit 0 |
-| Consumer workspace (`.tmp-consumer/Consumer.lean`) | exit 0 in 1,720 ms; positive and two separating cases |
-| `just test-commit` staged scope | exit 0; staged syntax and elaboration |
-| `just test-push` outgoing refs | exit 0; 7,942 jobs; no `sorry` |
-| Budget refusal control | `601s` refused, `600s` accepted |
-
-Durable record: [`docs/evidence/issue-248-fast-rich-feedback/acceptance-22b20c24.md`](docs/evidence/issue-248-fast-rich-feedback/acceptance-22b20c24.md),
-[`source-derived-repair.md`](docs/evidence/issue-248-fast-rich-feedback/source-derived-repair.md),
-[`red-witnesses.md`](docs/evidence/issue-248-fast-rich-feedback/red-witnesses.md), and
-[`docs/beam-feedback.md`](docs/beam-feedback.md). Raw command output, Beam JSON, admission
-logs and timing samples are retained under
-[`docs/evidence/issue-248-fast-rich-feedback/`](docs/evidence/issue-248-fast-rich-feedback/)
-and `build-timings/`.
+| Cold `LeanCategories.All` | `Build completed successfully (13094 jobs)`, exit 0 |
+| Warm full `just test`, all ten stages | exit 0 in 21.3 s; no-sorry, vacuity, Mathlib lint, unused, axiom audit |
+| Axiom audit | exit 0; only `propext`, `Classical.choice`, `Quot.sound` |
+| Focused `just test-file`, three modules | exit 0, 1.31–1.43 s each under the 60 s budget |
+| Targeted invalidation | one `Cardinality.olean` removed, exactly `Cardinality` rebuilt (0.967 s) for its dependent |
+| Compatible consumer package | separate Lake package with a `path` dependency, same pin/store; `lake env lean Consumer.lean` exit 0 in 4.1 s, positive and two separating cases |
+| `just check-file .../Cardinality.lean` | Beam version 1, 0 diagnostics, `save_ready: true`, 3.81 s |
+| Public surface | `just --list` shows exactly `check-file` and `test-file` |
+| Selectors / admission | missing, empty, comment-only, multiple and malformed inputs rejected; contended budget expires with `producer_was_not_started`; stale marker refused |
 
 ## Documentation reconciled
 

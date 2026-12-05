@@ -65,25 +65,43 @@ if [ -z "$LOG" ]; then
 fi
 mkdir -p "$(dirname "$LOG")" "$(dirname "$LOCK_FILE")"
 
-# A shared ai-review-ci heavy gate that sourced heavy-gate-lock.sh already holds
-# the machine-wide slot and exports the holder pid. Reusing it is one logical
-# gate, not a nested acquisition; re-locking here is the self-deadlock the
-# shared profile warns about. The budget still applies.
+# A shared ai-review-ci heavy gate that sourced heavy-gate-lock.sh exports its
+# holder pid but not which slot it took. Reuse it only when the pid is recorded
+# in the Lean slot's own file; a JOBS=2 parent may hold another slot while an
+# unrelated gate holds slot-1, and treating any marker as inherited would admit
+# a Lean producer beside that holder. Otherwise acquire the Lean slot normally.
 if [ -n "${AI_REVIEW_CI_HEAVY_GATE_HELD:-}" ]; then
-  export LEAN_ADMISSION_ACTIVE="$LOCK_FILE"
-  export LEAN_ADMISSION_ENTRY_MS="$ENTRY_MS"
-  export LEAN_ADMISSION_BUDGET_MS="$BUDGET_MS"
-  printf 'lean-admission: inherited_heavy_gate_pid=%s lock=%s\n' \
-    "$AI_REVIEW_CI_HEAVY_GATE_HELD" "$LOCK_FILE" | tee -a "$LOG" >&2
-  printf 'lean-admission: acquired_ms=%s wait_ms=0 remaining_ms=%s\n' \
-    "$(clock_ms)" "$BUDGET_MS" | tee -a "$LOG" >&2
-  set +e
-  timeout --signal=TERM --kill-after=5s "$(lock_ms "$BUDGET_MS")" "$@"
-  STATUS=$?
-  set -e
-  printf 'lean-admission: finished_ms=%s elapsed_ms=%s status=%s\n' \
-    "$(clock_ms)" "$(( $(clock_ms) - ENTRY_MS ))" "$STATUS" | tee -a "$LOG" >&2
-  exit "$STATUS"
+  slot_dir="${AI_REVIEW_CI_HEAVY_GATE_LOCK_DIR:-/tmp/ai-review-ci-heavy-gate}"
+  parent_slot=""
+  for candidate in "$slot_dir"/slot-*.lock; do
+    [ -f "$candidate" ] || continue
+    if head -n 1 "$candidate" 2>/dev/null | grep -q "^pid ${AI_REVIEW_CI_HEAVY_GATE_HELD} "; then
+      parent_slot="$candidate"
+      break
+    fi
+  done
+  if [ -z "$parent_slot" ]; then
+    echo "lean-admission: AI_REVIEW_CI_HEAVY_GATE_HELD=${AI_REVIEW_CI_HEAVY_GATE_HELD} is not recorded in any slot under ${slot_dir}; refusing to assume the Lean slot" >&2
+    exit 2
+  fi
+  if [ "$parent_slot" = "$LOCK_FILE" ]; then
+    export LEAN_ADMISSION_ACTIVE="$LOCK_FILE"
+    export LEAN_ADMISSION_ENTRY_MS="$ENTRY_MS"
+    export LEAN_ADMISSION_BUDGET_MS="$BUDGET_MS"
+    printf 'lean-admission: inherited_heavy_gate_pid=%s lock=%s\n' \
+      "$AI_REVIEW_CI_HEAVY_GATE_HELD" "$LOCK_FILE" | tee -a "$LOG" >&2
+    printf 'lean-admission: acquired_ms=%s wait_ms=0 remaining_ms=%s\n' \
+      "$(clock_ms)" "$BUDGET_MS" | tee -a "$LOG" >&2
+    set +e
+    timeout --signal=TERM --kill-after=5s "$(lock_ms "$BUDGET_MS")" "$@"
+    STATUS=$?
+    set -e
+    printf 'lean-admission: finished_ms=%s elapsed_ms=%s status=%s\n' \
+      "$(clock_ms)" "$(( $(clock_ms) - ENTRY_MS ))" "$STATUS" | tee -a "$LOG" >&2
+    exit "$STATUS"
+  fi
+  printf 'lean-admission: parent_heavy_gate_pid=%s holds %s, not the Lean slot %s; acquiring the Lean slot\n' \
+    "$AI_REVIEW_CI_HEAVY_GATE_HELD" "$parent_slot" "$LOCK_FILE" | tee -a "$LOG" >&2
 fi
 
 export LEAN_ADMISSION_ACTIVE="$LOCK_FILE"

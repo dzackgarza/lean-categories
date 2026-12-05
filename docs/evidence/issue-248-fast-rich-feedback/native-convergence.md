@@ -60,10 +60,15 @@ from `c87b8134` plus the merge of main `439a47cc` and the repairs recorded in
   no `sorry`, `admit`, `native_decide` or axiom. The axiom audit exits 0 over 20,742 declarations.
 - The fresh dependent build, the targeted invalidation row and the consumer module (compiled
   outside `LeanCategories/`, positive plus two separating cases) are retained.
+- A separate compatible consumer Lake package now consumes this revision through a `path`
+  dependency on the same `v4.37.0-rc2` toolchain and package store:
+  `docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/` runs `lake env lean
+  Consumer.lean` in 4.1 s, exit 0, with the positive and two separating cases
+  (`consumer-workspace-run.log`).
 - Limit: the edit does not change the interface type or the extensional function; the independent
-  audit graded the "interface" half as limited. A consumer *workspace* is not pinned here, so the
-  co-development evidence is the module-outside-the-package form plus the now-correct
-  `BEAM_WORKSPACE_ROOT` code path.
+  audit graded the "interface" half as limited. No external downstream repository (for example the
+  cas-dsl consumer) is available in this environment; the separate package is the compatible
+  consumer workspace, and downstream owners remain the authority for their own acceptance.
 
 ## Criterion 5 — Spec Kit, plan, quickstart and agent guidance
 
@@ -81,3 +86,11 @@ from `c87b8134` plus the merge of main `439a47cc` and the repairs recorded in
 `T348` is the delivery step: push the recovery branch, open the PR with `Closes #248`, record its
 URL, and observe the CI result. The independent non-author alignment review is the next stage.
 No substantive gap remains in the implementation, evidence or documentation.
+
+## Post-audit repairs
+
+The first independent review (`smxahdrwz`, Kimi K3.1 Pro) returned `tasks_appended` with five
+blocking findings (false historical blob ids, remaining paired/statistical timing text, no separate
+consumer, `reference-graph` outside admission, and heavy-gate slot identification). Each is
+corrected at its owner in `audit-repairs.md`; the affected focused, consumer, slot and gate checks
+are rerun before the next independent review.
