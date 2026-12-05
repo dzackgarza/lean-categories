@@ -42,8 +42,6 @@ jobs:
             --workdir /workspace "$RESEARCH_IMAGE" /bin/bash -euc '
               git config --global --add safe.directory /workspace
               test -f /opt/lean-image.json
-              mkdir -p .lake
-              ln -s /repos/lean-categories/.lake/packages .lake/packages
               just test-ci
             '
       - name: Upload the per-module elaboration times of this run
