@@ -60,15 +60,17 @@ from `c87b8134` plus the merge of main `439a47cc` and the repairs recorded in
   no `sorry`, `admit`, `native_decide` or axiom. The axiom audit exits 0 over 20,742 declarations.
 - The fresh dependent build, the targeted invalidation row and the consumer module (compiled
   outside `LeanCategories/`, positive plus two separating cases) are retained.
-- A separate compatible consumer Lake package now consumes this revision through a `path`
-  dependency on the same `v4.37.0-rc2` toolchain and package store:
-  `docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/` runs `lake env lean
-  Consumer.lean` with exit 0 (4.1 s first run, 1.09 s warm) and the positive and two separating cases
-  (`consumer-workspace-run.log`).
+- The actual downstream contract consumer, `dzackgarza/lean-cas-dsl-leaf-contracts` at revision
+  `1c598685`, builds `CasContract` against this worktree through a Lake path dependency on the same
+  `v4.37.0-rc2` toolchain and package store: 5,879 jobs, exit 0. Its `CasContract/InterfaceTests.lean`
+  imports the changed module and checks the registered `setsCardinality` functor; the consumer
+  checkout is not vendored and is not an input to `just test-ci`
+  (`downstream-contract-consumer.md`, `.log`).
+- The separate `consumer-workspace/` package adds the explicit positive and two separating uses of
+  `denote_finite`/`denote_inj` (exit 0, 4.1 s first run / 1.09 s warm).
 - Limit: the edit does not change the interface type or the extensional function; the independent
-  audit graded the "interface" half as limited. No external downstream repository (for example the
-  cas-dsl consumer) is available in this environment; the separate package is the compatible
-  consumer workspace, and downstream owners remain the authority for their own acceptance.
+  audit graded the "interface" half as limited. Downstream owners remain the authority for their own
+  acceptance.
 
 ## Criterion 5 — Spec Kit, plan, quickstart and agent guidance
 

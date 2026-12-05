@@ -38,8 +38,11 @@ dependency on this repository, its own `lean-toolchain` at `v4.37.0-rc2`, the sa
 and `Consumer.lean` with the changed declarations, one positive and two separating examples. Run
 from that directory, `lake env lean Consumer.lean` exits 0 (4.1 s first run, 1.09 s warm) and prints both signatures
 (`consumer-workspace/consumer-workspace-run.log`, `lake-manifest.json`). It is not imported by this
-package and not an input to `just test-ci`. No external downstream repository is available in this
-environment; downstream owners remain the authority for their own acceptance.
+package and not an input to `just test-ci`. The actual dependent contract consumer,
+`dzackgarza/lean-cas-dsl-leaf-contracts` at `1c598685`, also builds `CasContract` against this
+worktree through a path dependency on the same pin and store: 5,879 jobs, exit 0; its
+`InterfaceTests.lean` imports the changed module and checks the registered cardinality functor
+(`downstream-contract-consumer.md`).
 
 ## M1-04 — `reference-graph` ran full-library Lean outside admission
 

@@ -152,6 +152,12 @@ cases (`finite 3 ≠ finite 4`, `finite 3 ≠ ℵ₀`). The transcript and admis
 `logs/acceptance-22b20c24-consumer-check.log` and
 `logs/acceptance-22b20c24-consumer-admission.log`.
 
+The actual dependent contract consumer, `dzackgarza/lean-cas-dsl-leaf-contracts` at revision
+`1c598685`, is also built against this worktree: `lake build CasContract` through a path dependency
+on the same pin and store completes 5,879 jobs, exit 0, and its `InterfaceTests.lean` imports the
+changed module and checks the registered cardinality functor (`downstream-contract-consumer.md`).
+The consumer checkout is not vendored and is not an input to `just test-ci`.
+
 A separate compatible Lake package is also exercised at the delivery pin:
 [`consumer-workspace/`](evidence/issue-248-fast-rich-feedback/consumer-workspace/) has its own
 `lakefile.toml` with a `path` dependency on this repository, its own `lean-toolchain` at

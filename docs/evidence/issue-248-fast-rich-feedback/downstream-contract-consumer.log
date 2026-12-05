@@ -1,0 +1,48 @@
+# actual downstream contract consumer: lean-cas-dsl-leaf-contracts
+consumer_revision: 1c59868581f6a1d1cdeadf12063b282e6ff800ef
+consumer_source: https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts
+toolchain: leanprover/lean4:v4.37.0-rc2
+mathlib: f32678fb6cd34a4a6cd8eb0f89cab6197b079716
+override: require lean_categories from "../.." (this worktree), packagesDir "../../.lake/packages"
+command: lake build CasContract
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5865/5879] Replayed LeanCategories.Catalogue.Semantics.Modules.CatalogueRegistration
+warning: LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean:76:0: `modulesTotalCategory`: universes `w`, `u` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [5867/5879] Replayed LeanCategories.Catalogue.Semantics.ConstructorRegistration
+warning: LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean:77:2: `CategoryTheory.CategoryOfElements.π` has been deprecated: Use `CategoryTheory.Functor.Elements.π` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.π` to `Functor.Elements.π x`).
+
+Hint: Replace the deprecated name:
+  C̵a̵t̵e̵g̵o̵r̵y̵O̵f̵E̵l̵e̵m̵e̵n̵t̵s̵.̵π̵F̲u̲n̲c̲t̲o̲r̲.̲E̲l̲e̲m̲e̲n̲t̲s̲.̲π̲
+⚠ [5875/5879] Replayed CasContract.InterfaceTests
+warning: CasContract/InterfaceTests.lean:123:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5877/5879] Replayed CasContract.RegistrationTests
+warning: CasContract/RegistrationTests.lean:29:0: `#`-commands, such as '#eval', are not allowed in 'Mathlib'
+
+Note: This linter can be disabled with `set_option linter.hashCommand false`
+warning: CasContract/RegistrationTests.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: CasContract/RegistrationTests.lean:48:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: CasContract/RegistrationTests.lean:50:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: CasContract/RegistrationTests.lean:1:0: The current module only contains private declarations.
+
+Consider adding `public section` at the beginning of the module, or selectively marking declarations as `public`. Mark a `def` with `@[expose]` if downstream code needs it to be definitionally equal to its body (e.g. for `unfold`). Alternatively, add `@[expose] public section` to mark every definition as exposed.
+
+Note: This linter can be disabled with `set_option linter.privateModule false`
+Build completed successfully (5879 jobs).
+lean-admission: finished_ms=158164430 elapsed_ms=890 status=0
+exit=0 wall_ms=920

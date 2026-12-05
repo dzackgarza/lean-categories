@@ -753,10 +753,13 @@ compilation counts.
   making formal gates depend on Beam/runtime artifacts. Files: `docs/beam-feedback.md`,
   `specs/001-catalogue-inputs-for-the-cas/quickstart.md`. Acceptance: a documented command shows
   a changed declaration inspected/checked against a consumer workspace path while `just test-ci`
-  remains downstream-independent. Evidence: the separate Lake package at
-  `docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/` (path dependency, same pin and
-  store) runs `lake env lean Consumer.lean` with exit 0 (4.1 s first run, 1.09 s warm) and the positive and two separating cases;
-  the earlier same-workspace module at `consumer/Consumer.lean.txt` ran in 1 720 ms.
+  remains downstream-independent. Evidence: the actual `lean-cas-dsl-leaf-contracts` consumer at
+  revision `1c598685` builds `CasContract` against this worktree through a path dependency on the
+  same pin and store, `Build completed successfully (5879 jobs)`, exit 0; its
+  `CasContract/InterfaceTests.lean` imports the changed module and checks the registered
+  `setsCardinality` functor. The separate `consumer-workspace/` package adds the explicit positive
+  and two separating uses (exit 0, 4.1 s first run / 1.09 s warm); the earlier same-workspace module
+  at `consumer/Consumer.lean.txt` ran in 1 720 ms.
 - [X] T347 [US10] #248: update existing feature 001/002 planning records in place (this spec,
   plan, quickstart, tasks and relevant 002 tasks note) so the working feedback loop is the
   default. Files: this feature's files, `specs/002-foundational-corpus-sweeps/tasks.md` note only

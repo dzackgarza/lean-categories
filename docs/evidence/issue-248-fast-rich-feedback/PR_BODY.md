@@ -46,6 +46,7 @@ rc1 records remain bounded historical evidence in `docs/evidence/issue-248-fast-
 | Axiom audit | exit 0; only `propext`, `Classical.choice`, `Quot.sound` |
 | Focused `just test-file`, three modules | exit 0, 1.31–1.43 s each under the 60 s budget |
 | Targeted invalidation | one `Cardinality.olean` removed, exactly `Cardinality` rebuilt (0.967 s) for its dependent |
+| Actual downstream contract consumer | `lean-cas-dsl-leaf-contracts` at `1c598685`, path dependency on this worktree, same pin/store; `lake build CasContract` 5,879 jobs, exit 0; its `InterfaceTests` imports the changed module |
 | Compatible consumer package | separate Lake package with a `path` dependency, same pin/store; `lake env lean Consumer.lean` exit 0 (4.1 s first run, 1.09 s warm), positive and two separating cases |
 | `just check-file .../Cardinality.lean` | Beam version 1, 0 diagnostics, `save_ready: true`, 3.81 s |
 | Public surface | `just --list` shows exactly `check-file` and `test-file` |
