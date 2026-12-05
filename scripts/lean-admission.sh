@@ -48,11 +48,26 @@ if [ "$BUDGET_MS" -gt "$MAX_BUDGET_MS" ] && [ "$BOUNDARY" != "delivery" ]; then
   exit 2
 fi
 
-ENTRY_MS="$(clock_ms)"
+# A recipe that must do work before admission (stop a resident Beam owner,
+# for example) passes the real entry instant here so the declared budget covers
+# that work as well as lock wait and producer completion.
+ENTRY_MS="${LEAN_ADMISSION_ENTRY_MS:-$(clock_ms)}"
+NOW_MS="$(clock_ms)"
+if [ "$ENTRY_MS" -gt "$NOW_MS" ] 2>/dev/null; then
+  echo "lean-admission: LEAN_ADMISSION_ENTRY_MS is in the future: $ENTRY_MS > $NOW_MS" >&2
+  exit 2
+fi
 COMMON_DIR="$(git rev-parse --path-format=absolute --git-common-dir)"
 LOCK_FILE="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"
 if [ "${LEAN_ADMISSION_ACTIVE:-}" = "$LOCK_FILE" ]; then
-  exec "$@"
+  # The marker is exported into every producer's environment. It only means
+  # "inside an admitted group" while that group actually holds the lock: a
+  # stale or forged marker would otherwise skip both the lock and the deadline.
+  if ! flock -n "$LOCK_FILE" true 2>/dev/null; then
+    exec "$@"
+  fi
+  echo "lean-admission: LEAN_ADMISSION_ACTIVE is set but the admission lock is free; refusing a stale marker" >&2
+  exit 2
 fi
 
 LOG="${LEAN_ADMISSION_RECORD:-}"
@@ -64,6 +79,28 @@ if [ -z "$LOG" ]; then
   LOG="$DIR/$SHA-$START.admission.log"
 fi
 mkdir -p "$(dirname "$LOG")" "$(dirname "$LOCK_FILE")"
+
+# A shared ai-review-ci heavy gate that sourced heavy-gate-lock.sh already holds
+# the machine-wide slot and exports the holder pid. Reusing it is one logical
+# gate, not a nested acquisition; re-locking here is the self-deadlock the
+# shared profile warns about. The budget still applies.
+if [ -n "${AI_REVIEW_CI_HEAVY_GATE_HELD:-}" ]; then
+  export LEAN_ADMISSION_ACTIVE="$LOCK_FILE"
+  export LEAN_ADMISSION_ENTRY_MS="$ENTRY_MS"
+  export LEAN_ADMISSION_BUDGET_MS="$BUDGET_MS"
+  printf 'lean-admission: inherited_heavy_gate_pid=%s lock=%s\n' \
+    "$AI_REVIEW_CI_HEAVY_GATE_HELD" "$LOCK_FILE" | tee -a "$LOG" >&2
+  printf 'lean-admission: acquired_ms=%s wait_ms=0 remaining_ms=%s\n' \
+    "$(clock_ms)" "$BUDGET_MS" | tee -a "$LOG" >&2
+  set +e
+  timeout --signal=TERM --kill-after=5s "$(lock_ms "$BUDGET_MS")" "$@"
+  STATUS=$?
+  set -e
+  printf 'lean-admission: finished_ms=%s elapsed_ms=%s status=%s\n' \
+    "$(clock_ms)" "$(( $(clock_ms) - ENTRY_MS ))" "$STATUS" | tee -a "$LOG" >&2
+  exit "$STATUS"
+fi
+
 export LEAN_ADMISSION_ACTIVE="$LOCK_FILE"
 export LEAN_ADMISSION_ENTRY_MS="$ENTRY_MS"
 export LEAN_ADMISSION_BUDGET_MS="$BUDGET_MS"
@@ -110,7 +147,7 @@ else
   else
     printf 'lean-admission: acquired_ms=%s wait_ms=%s remaining_ms=%s\n' \
       "$ACQUIRED_MS" "$WAITED_MS" "$REMAINING_MS" | tee -a "$LOG" >&2
-    timeout --signal=TERM "$(lock_ms "$REMAINING_MS")" "$@"
+    timeout --signal=TERM --kill-after=5s "$(lock_ms "$REMAINING_MS")" "$@"
     STATUS=$?
   fi
 fi

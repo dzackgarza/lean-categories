@@ -23,7 +23,7 @@ Usage:
   scripts/beam-loop.sh status
   scripts/beam-loop.sh serve
   scripts/beam-loop.sh stop
-  scripts/beam-loop.sh check FILE [--no-lock]
+  scripts/beam-loop.sh check FILE
   scripts/beam-loop.sh recover --generation ID
   scripts/beam-loop.sh <beam-subcommand> [args...]
 
@@ -123,23 +123,40 @@ case "$cmd" in
     exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" recover "$@"
     ;;
   check)
-    file="${1:?check requires a repository-relative .lean source path}"
-    case "$file" in /*|*..*) echo "beam check: expected a repository-relative .lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "beam check: expected one .lean source path" >&2; exit 2 ;; esac
+    [ "$#" -eq 1 ] || { echo "beam check: expected exactly one .lean source path" >&2; exit 2; }
+    file="$1"
+    [ -n "$file" ] || { echo "beam check: expected one .lean source path" >&2; exit 2; }
+    case "$file" in /*|*..*) echo "beam check: expected a repository-relative Lean source path" >&2; exit 2 ;; *.lean) ;; *) echo "beam check: expected one .lean source path" >&2; exit 2 ;; esac
     [ -f "$root/$file" ] || { echo "beam check: no such Lean source file: $file" >&2; exit 2; }
     [ -s "$root/$file" ] || { echo "beam check: an empty source file selects no elaboration case" >&2; exit 2; }
+    python3 "$beam_env_root/scripts/lean-source-has-content.py" "$root/$file" || {
+      echo "beam check: an empty or comment-only source file selects no elaboration case" >&2; exit 2
+    }
     budget="${BEAM_CHECK_TIMEOUT:-60s}"
+    check_entry_ms=$(awk '{printf "%.0f\n", $1 * 1000}' /proc/uptime)
     if [ "$(beam_session_state)" = "running" ]; then
-      # Warm resident session: use it, preserving elaborated state.
-      "$BEAM_BIN" --root "$root" --session-dir "$session_dir" update "$file" >/dev/null
-      "$BEAM_BIN" --root "$root" --session-dir "$session_dir" sync "$file" | beam_report_sync
-      exit $?
+      # Warm resident session: use it, preserving elaborated state. The same
+      # entry-to-exit budget still bounds update and sync on this path.
+      set +e
+      timeout --signal=TERM --kill-after=5s "$budget" bash -c '
+        set -euo pipefail
+        beam="$1"; root="$2"; session="$3"; file="$4"
+        "$beam" --root "$root" --session-dir "$session" update "$file" >/dev/null
+        "$beam" --root "$root" --session-dir "$session" sync "$file"
+      ' _ "$BEAM_BIN" "$root" "$session_dir" "$file" | beam_report_sync
+      rcs=("${PIPESTATUS[@]}")
+      set -e
+      rc="${rcs[0]:-0}"
+      [ "$rc" -eq 0 ] && rc="${rcs[1]:-0}"
+      echo "beam check: exit=$rc elapsed_ms=$(( $(awk '{printf "%.0f", $1 * 1000}' /proc/uptime) - check_entry_ms ))" >&2
+      exit "$rc"
     fi
     "$BEAM_BIN" --root "$root" doctor >/dev/null
     beam_recover_stale
-    start_ms=$(awk '{printf "%.0f\n", $1 * 1000}' /proc/uptime)
+    start_ms="$check_entry_ms"
     log="$TMPDIR/beam-check.$$.log"
     set +e
-    LEAN_ADMISSION_BUDGET="$budget" "$beam_env_root/scripts/lean-admission.sh" bash -c '
+    LEAN_ADMISSION_ENTRY_MS="$check_entry_ms" LEAN_ADMISSION_BUDGET="$budget" "$beam_env_root/scripts/lean-admission.sh" bash -c '
       set -euo pipefail
       beam="$1"; root="$2"; session="$3"; file="$4"; log="$5"
       stop_server() {

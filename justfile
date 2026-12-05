@@ -31,9 +31,11 @@ loop +MODULES:
     export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
-    export BUILD_TIMING_INPUT="{{MODULES}}"
+    export BUILD_TIMING_INPUT="$*"
     export LEAN_ADMISSION_BUDGET="${LEAN_LOOP_BUDGET:-300s}"
+    entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     scripts/beam-release-workspace.sh
+    export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         for source_path in "$@"; do
@@ -55,10 +57,10 @@ loop +MODULES:
     ' _ {{MODULES}}
 
 [doc("Elaborate one small Lean file, rejecting missing, empty or multiple selectors.")]
-test-file FILE:
+test-file *FILES:
     #!/usr/bin/env bash
     set -euo pipefail
-    [ "$#" -eq 1 ] || { echo "test-file: expected one .lean source path" >&2; exit 2; }
+    [ "$#" -eq 1 ] || { echo "test-file: expected exactly one .lean source path" >&2; exit 2; }
     source_path="$1"
     case "$source_path" in
         /*|*..*) echo "test-file: expected a repository-relative Lean source path" >&2; exit 2 ;;
@@ -67,6 +69,9 @@ test-file FILE:
     esac
     [ -f "$source_path" ] || { echo "test-file: no such Lean file: $source_path" >&2; exit 2; }
     [ -s "$source_path" ] || { echo "test-file: an empty source file selects no elaboration case" >&2; exit 2; }
+    python3 scripts/lean-source-has-content.py "$source_path" || {
+        echo "test-file: an empty or comment-only source file selects no elaboration case" >&2; exit 2
+    }
     module="${source_path%.lean}"
     module="${module//\//.}"
     export ELAN_HOME="${ELAN_HOME:-$HOME/.elan}"
@@ -75,7 +80,9 @@ test-file FILE:
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
     echo "test-file: $module (LEAN_TEST_TIMEOUT=${LEAN_TEST_TIMEOUT:-60s})"
+    entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     scripts/beam-release-workspace.sh
+    export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     export LEAN_ADMISSION_BUDGET="${LEAN_TEST_TIMEOUT:-60s}"
     scripts/lean-admission.sh scripts/build-timing.sh "+$module"
 
@@ -92,7 +99,9 @@ test:
     # The complete gate is the delivery boundary, not an ordinary edit-loop producer.
     export LEAN_ADMISSION_BOUNDARY=delivery
     export LEAN_ADMISSION_BUDGET="${LEAN_GATE_BUDGET:-1h}"
+    entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     scripts/beam-release-workspace.sh
+    export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         scripts/build-timing.sh --log python3 -m unittest discover -s tests -p test_lean_admission.py
@@ -118,10 +127,10 @@ beam *ARGS:
     exec scripts/beam-loop.sh "$@"
 
 [doc("Versioned Beam diagnostics for one repository-relative Lean source path.")]
-check-file FILE:
+check-file *FILES:
     #!/usr/bin/env bash
     set -euo pipefail
-    [ "$#" -eq 1 ] || { echo "check-file: expected one .lean source path" >&2; exit 2; }
+    [ "$#" -eq 1 ] || { echo "check-file: expected exactly one .lean source path" >&2; exit 2; }
     exec scripts/beam-loop.sh check "$1"
 
 [private]
@@ -135,7 +144,9 @@ profile FILE:
     mkdir -p build-logs
     export BUILD_TIMING_INPUT="profile $source_path"
     export LEAN_ADMISSION_BUDGET="${LEAN_PROFILE_BUDGET:-300s}"
+    entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     scripts/beam-release-workspace.sh
+    export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=50 --profile "$1"
@@ -149,7 +160,9 @@ imports MODULE *ARGS:
     mod="$1"; shift
     export BUILD_TIMING_INPUT="lake shake --explain $mod $*"
     export LEAN_ADMISSION_BUDGET="${LEAN_IMPORTS_BUDGET:-300s}"
+    entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     scripts/beam-release-workspace.sh
+    export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     scripts/lean-admission.sh scripts/build-timing.sh --log lake shake --explain "$@" "$mod"
 
 [private]
@@ -161,7 +174,9 @@ lint FILE *ARGS:
     source scripts/beam-env.sh
     export BUILD_TIMING_INPUT="lint $source_path $*"
     export LEAN_ADMISSION_BUDGET="${LEAN_LINT_BUDGET:-300s}"
+    entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     scripts/beam-release-workspace.sh
+    export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     scripts/lean-admission.sh scripts/build-timing.sh --log lake env lean -Dlinter.all=true "$@" "$source_path"
 
 [private]
@@ -216,7 +231,9 @@ test-commit *MODULES:
     fi
     export BUILD_TIMING_INPUT="test-commit ${build_files[*]}"
     export LEAN_ADMISSION_BUDGET="${LEAN_COMMIT_BUDGET:-120s}"
+    entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     scripts/beam-release-workspace.sh
+    export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       for source_path in "$@"; do
@@ -245,7 +262,9 @@ test-prepare TARGET:
     module="${module//\//.}"
     export LEAN_ADMISSION_BUDGET="${LEAN_PREPARATION_BUDGET:-300s}"
     export module
+    entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     scripts/beam-release-workspace.sh
+    export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     scripts/lean-admission.sh bash -c '
         set +e
         lake build --no-build "+$module:deps"
@@ -394,7 +413,9 @@ test-push *MODULES:
     export BUILD_TIMING_INPUT="test-push ${build_files[*]}"
     export LEAN_CATEGORIES_PUSH_IMPORTERS="$(printf '%s\n' "${importers[@]}")"
     export LEAN_ADMISSION_BUDGET="${LEAN_PUSH_BUDGET:-600s}"
+    entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     scripts/beam-release-workspace.sh
+    export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       tmp="${TMPDIR:-$PWD/.tmp}"
