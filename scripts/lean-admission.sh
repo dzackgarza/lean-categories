@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
-# Admit one logical Lean producer across worktrees while preserving the shared QC gate.
-# Time spent waiting for admission is part of the producer's budget, not free setup time.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Lake computes this workspace's dependency paths. Inherited host paths otherwise contaminate
-# Beam's import-basis check with duplicate, incompatible or trace-less roots.
 unset LEAN_PATH LEAN_SRC_PATH
 
 if [ "$#" -eq 0 ]; then
@@ -35,13 +31,12 @@ ENTRY_MS="$(clock_ms)"
 COMMON_DIR="$(git rev-parse --path-format=absolute --git-common-dir)"
 LOCK_FILE="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"
 if [ "${LEAN_ADMISSION_ACTIVE:-}" = "$LOCK_FILE" ]; then
-  # An already admitted producer group owns its slot before executing this nested helper.
   exec "$@"
 fi
 
 LOG="${LEAN_ADMISSION_RECORD:-}"
 if [ -z "$LOG" ]; then
-  DIR="${BUILD_TIMING_DIR:-build-timings}"
+  DIR="${BUILD_LOG_DIR:-build-logs}"
   mkdir -p "$DIR"
   SHA="$(git rev-parse --short=12 HEAD 2>/dev/null || echo unknown)"
   START="$(date -u +%Y%m%dT%H%M%S.%NZ)"
@@ -59,8 +54,6 @@ if [ "$(clock_ms)" -gt "$((ENTRY_MS + BUDGET_MS))" ]; then
   exit 124
 fi
 
-# A caller within an admitted logical producer can invoke nested helpers without taking the
-# same lock a second time. The outer holder remains responsible for settling all children.
 if [ -n "${LEAN_ADMISSION_NESTED:-}" ]; then
   echo "lean-admission: nested coordination is not supported; use an active producer group" >&2
   exit 2

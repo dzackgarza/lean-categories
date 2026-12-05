@@ -1,7 +1,0 @@
-run: 2066aa991995-20261203T083924.807458609Z
-revision: 2066aa991995ec41f66d03ce0553b2eebea7c908
-toolchain: leanprover/lean4:v4.37.0-rc1
-host: ubuntu
-mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
-input: LeanCategories/Catalogue.lean LeanCategories/Catalogue/Registry/OperationBindingTests.lean
-build-timing: exit status 0
