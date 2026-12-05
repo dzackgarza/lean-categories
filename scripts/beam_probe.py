@@ -92,8 +92,11 @@ def compact_result(code: int, envelope: Any, stderr: list[str]) -> dict[str, Any
 
 def record(payload: dict[str, Any]) -> None:
     """Append to the existing durable log and timing directories."""
+    # Ordinary probes are untracked development feedback (issue #248); both
+    # records go to the ignored build-logs directory. Promoted evidence is
+    # copied into docs/evidence by the task that owns it.
     log_dir = ROOT / "build-logs"
-    timing_dir = ROOT / "build-timings"
+    timing_dir = ROOT / "build-logs"
     log_dir.mkdir(exist_ok=True)
     timing_dir.mkdir(exist_ok=True)
     commit = subprocess.run(

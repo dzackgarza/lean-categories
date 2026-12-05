@@ -17,3 +17,7 @@ lean-admission: acquired_ms=154597630 wait_ms=1820 remaining_ms=58180
 lean-admission: finished_ms=154597630 elapsed_ms=1820 status=0
 -- default lock path
 53:LOCK_FILE="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"
+
+# flock --close versus inherited descriptor at 282428436ed12cf1578b987eae0027a56d9f055f
+inherited: HELD (server lifetime)
+close: FREE while child alive (the defect)

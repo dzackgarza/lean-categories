@@ -24,8 +24,9 @@ Every producer takes the same machine-wide admission slot through
 and the cache preparation. The lock is outside any one worktree, so distinct worktrees contend for
 one boundary instead of each holding a private lock; admission wait and producer completion share
 the caller's budget, and `build-timings/*.admission.log` records entry, acquisition, wait and
-completion. A resident server keeps the lock for its lifetime; stop it (`just beam stop`) before an
-external Lake build, as Beam's own setup and sync contracts require.
+completion. A resident server inherits and keeps the lock for its lifetime; the focused and batch
+recipes call `scripts/beam-release-workspace.sh`, which stops the owner before an external Lake
+build, as Beam's own setup and sync contracts require (`just beam stop` does the same by hand).
 
 Ordinary producers get one ten-minute entry-to-completion allowance. `scripts/lean-admission.sh`
 refuses a larger budget unless the caller states `LEAN_ADMISSION_BOUNDARY=delivery`; only the full

@@ -37,6 +37,6 @@ for i in $(seq 0 "${BEAM_RELEASE_WAIT_STEPS:-30}"); do
   [ "$i" -lt "${BEAM_RELEASE_WAIT_STEPS:-30}" ] && sleep 0.1
 done
 
-echo "beam: admission lock is still held after stopping the Beam owner: $lock" >&2
-echo "beam: inspect the surviving producer (pgrep -a -f 'lean|lake|beam-daemon'); a producer that waits is safe, a second producer is not" >&2
+echo "beam: another producer still holds $lock after stopping this workspace's Beam owner" >&2
+echo "beam: the next step waits for admission inside its own budget; inspect a surviving owner with pgrep -a -f 'lean|lake|beam-daemon' and stop it with 'just beam stop'" >&2
 exit 0

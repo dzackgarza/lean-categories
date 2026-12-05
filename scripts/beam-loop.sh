@@ -108,11 +108,13 @@ case "$cmd" in
     ;;
   serve)
     # A resident Beam producer owns the Lean admission lock for its lifetime
-    # (E10 / LC-248-D01): no external Lake/Lean build may overlap it.
-    # `--close` means the daemon does not inherit the lock descriptor.
+    # (E10 / LC-248-D01): no external Lake/Lean build may overlap it. The
+    # serve process inherits the lock descriptor, so killing the flock wrapper
+    # does not release admission while the server is still alive; `just beam
+    # stop` ends the server and the lock with it.
     "$BEAM_BIN" --root "$root" doctor >/dev/null
     beam_recover_stale
-    exec flock --close "$lock" "$BEAM_BIN" --root "$root" --session-dir "$session_dir" serve "$@"
+    exec flock "$lock" "$BEAM_BIN" --root "$root" --session-dir "$session_dir" serve "$@"
     ;;
   stop)
     exec "$BEAM_BIN" --root "$root" --session-dir "$session_dir" stop "$@"
