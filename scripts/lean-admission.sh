@@ -26,10 +26,13 @@ BUDGET="${LEAN_ADMISSION_BUDGET:-${LEAN_TEST_TIMEOUT:-60s}}"
 BUDGET_MS="$(python3 - "$BUDGET" <<'PY'
 import math, re, sys
 text = sys.argv[1]
-match = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)(ms|s)?", text)
+match = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)(ms|s|m|h)?", text)
 if match is None:
-    raise SystemExit(f"lean-admission: expected a positive duration such as 60s, 300s or 0.1s; got {text!r}")
-value = float(match.group(1)) * (1 if match.group(2) == "ms" else 1000)
+    raise SystemExit(
+        f"lean-admission: expected a positive duration such as 60s, 300s, 10m or 1h; got {text!r}"
+    )
+units = {"ms": 1, "s": 1000, "m": 60_000, "h": 3_600_000}
+value = float(match.group(1)) * units[match.group(2) or "s"]
 if not math.isfinite(value) or value <= 0:
     raise SystemExit(f"lean-admission: duration must be positive and finite; got {text!r}")
 print(math.ceil(value))
