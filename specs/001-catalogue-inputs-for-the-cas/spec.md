@@ -480,7 +480,7 @@ kernel task list.
 
 - **FR-053 (#248)**: Implement the fast, rich feedback requirements of
   [#248](https://github.com/dzackgarza/lean-categories/issues/248) through T088
-  and the existing T001–T003 workflow. Use the pinned bundled Beam or supported
+  and the existing T001–T002 workflow. Use the pinned bundled Beam or supported
   CLI, actual versioned diagnostics, eligible checkpoints and dependent
   refresh, and independent Lake verification; never a competing semantic
   service. Shared builds must retain compatible artifacts, reject stale

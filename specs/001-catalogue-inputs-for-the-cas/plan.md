@@ -75,9 +75,7 @@ not introduce new meanings of the formal declarations.
 | E4 | Short focused edit/check cycles before widening work | T001, T088 |
 | E5 | Use the shared research image and its pinned dependencies | Feature 002 T131 |
 | E6 | Durable logs identify the tested revision and outcome | T002 |
-| E7 | Record timings, environment and inputs | T003 |
 | E8 | Optimize observed bottlenecks, not guessed performance | T088 paired measurements |
-| E9 | Cheap construction; defer expensive computation | Review construction and its actual operation cost separately |
 | E10 | One admitted Lean producer; forward Git history; repository-local state | T001, T088, feature 002 T131; explicit pathspec commits |
 
 These checks are requirements for execution, not evidence that unfinished tasks have passed.
@@ -91,7 +89,7 @@ It extends the existing Foundation Objects, Morphisms, FiniteObjects,
 FiniteSubsetLiterals and Cardinality modules with the missing mathematical
 interfaces and the focused tests named by T089. The ordinary finite
 representation is a comparison with the actual subtype extent, not a
-replacement for it. T088 owns FR-053/US10 and preserves T001–T003, with
+replacement for it. T088 owns FR-053/US10 and preserves T001–T002, with
 acceptance SC-012; neither task is marked complete by successful setup.
 
 ## Checks of this repository

@@ -36,7 +36,7 @@ of their definition-bearing tasks; tier-1 and independent source review still ap
 
 | Band | Owning feature | Task IDs in selection order |
 | --- | --- | --- |
-| Groundwork | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T001–T003, T084, T088 |
+| Groundwork | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T001–T002, T084, T088 |
 | Groundwork | [002](tasks.md) | T001–T003, T130, T129, T126–T128, T131 |
 | Definitions | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T012–T013, T089 (initial finite mathematical interface; follow exact prerequisites) |
 | Definitions | [005](../005-catalogue-foundation-and-release/tasks.md) | T001–T018 |

@@ -249,24 +249,11 @@ Sources: `AGENTS.md`, "The evidence model"; kernel constitution C2, C10.
 - Every test run must write a durable log file of that run inside the repository tree (LC-21),
   never only to a terminal or to `/tmp`.
 
-### E7. Timing history
-
-- Every test and every build step must leave a timing record with the run, the revision, the
-  environment (toolchain, Mathlib revision, host) and the input (module or test).
-- The records are kept in the repository and shipped with it. `scripts/build-timing.sh` is the
-  present writer for Lake's per-module times (`docs/build-timings.md`).
-
 ### E8. Timing triage
 
 - Optimization work is selected from a triage table of measured costs: operation, cost per call,
   multiplicative factors, aggregate cost, priority, remedy, remaining measured cost.
 - No optimization is started from a hunch.
-
-### E9. Construction cost
-
-- Constructing a mathematical object must be close to instant. Expensive computation is deferred
-  until it is queried, unless an explicit flag asks for it eagerly.
-- Elaboration of a registry row must not dominate the cost of the mathematics it registers.
 
 ### E10. Process invariants
 
@@ -312,4 +299,4 @@ replaced by the already-required machine-wide QC admission mechanism documented 
 The one-producer invariant is unchanged; the shared slot enforces it across repositories and
 worktrees, with the same bounded producer group for nested steps.
 
-**Version**: 4.0.1 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-05
+**Version**: 5.0.1 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-05

@@ -46,7 +46,7 @@ generated from `RegistrySnapshot`
 | M10 | Independent review of each change | Contract F, step 7 |
 | M11 | Repository-wide definition-first Spec Kit order (002 tasks.md) | Execution order |
 | M12, M13 | Records under LC-05, LC-11, LC-12; no artifact certifies itself | Contract F |
-| E1–E10 | Tier-1 loop, logs and timing of feature 001 T001–T003; one Lean process | Checks |
+| E1–E10 | Tier-1 loop, logs of feature 001 T001, T002; one Lean process | Checks |
 
 Gate result: pass. No violation is justified in Complexity Tracking.
 

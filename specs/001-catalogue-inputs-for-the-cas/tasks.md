@@ -81,7 +81,7 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   through their actual hypotheses. Source review and tier 1; full
   registration acceptance and independent review before delivery.
 
-## Phase 1: Setup (fast feedback, logs and timing)
+## Phase 1: Setup (fast feedback and logs)
 
 - [X] T001 Add the private tier-1 recipe `loop` to `justfile`: `just loop <module> [modules]`
   builds the imports of each module (`lake build +<Module>:deps`), then elaborates the module
@@ -93,13 +93,8 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   imports, the same command rebuilds that module before it elaborates the test module.
   Consumer: every later task.
 - [X] T002 Make `just loop` and `just test` write a durable log of each run to `build-logs/<commit>-<start time>.log`
-  in the repository tree, through `scripts/build-timing.sh`. Constitution E6, LC-21. Acceptance:
+  in the repository tree, through `scripts/build-log.sh`. Constitution E6, LC-21. Acceptance:
   after a run, the log holds every elaborated module and its messages. Consumer: every later task.
-- [X] T003 Extend the timing record of `scripts/build-timing.sh` with the environment (toolchain,
-  Mathlib revision from `lake-manifest.json`, host) and the input (module list), record `just loop`
-  runs as well, and track `build-timings/` in Git by removing `/build-timings/` from `.gitignore`;
-  update `docs/build-timings.md`. Constitution E7. Acceptance: one committed record per run with
-  run, revision, environment and input. Consumer: timing triage (E8).
 - [X] T084 [US9] FR-052: import `Sem/Foundation/PowerSetsTests.lean` and
   `Sem/Foundation/FiniteOrdersTests.lean` from `Catalogue.lean` and repair what they then report.
   Files: `Catalogue.lean`, the rows the two modules cover. Decision: research D29. Check: `just
@@ -673,8 +668,7 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 
 ## Phase 50: Milestone
 
-- [ ] T042 Run `just test` on `main` with all tasks above landed; record its log and timing (T002,
-  T003). Acceptance: the gate is green for every file of this feature, and the axiom audit shows
+- [ ] T042 Run `just test` on `main` with all tasks above landed; record its log (T002). Acceptance: the gate is green for every file of this feature, and the axiom audit shows
   no new site. Consumer: the kernel pin of a lean-categories revision that holds the 44 inputs.
 
 ## Dependencies & Execution Order
