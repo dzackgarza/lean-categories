@@ -1,0 +1,10 @@
+run: d90936e1e6b0-20261205T135550.608281123Z
+revision: d90936e1e6b0c8c9d9bf2fadd7d49642e4be51dc
+toolchain: leanprover/lean4:v4.37.0-rc2
+host: ubuntu
+mathlib_revision: f32678fb6cd34a4a6cd8eb0f89cab6197b079716
+input: just -f /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/ai-review-ci/justfiles/lean.just -d . lean-no-sorry
+=== Running: Lean no-sorry scan ===
+No sorry declarations in tracked Lean sources.
+elapsed_seconds: 2.187
+build-timing: exit status 0

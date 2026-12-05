@@ -1,0 +1,13 @@
+run: d90936e1e6b0-20261205T135537.148387963Z
+revision: d90936e1e6b0c8c9d9bf2fadd7d49642e4be51dc
+toolchain: leanprover/lean4:v4.37.0-rc2
+host: ubuntu
+mathlib_revision: f32678fb6cd34a4a6cd8eb0f89cab6197b079716
+input: python3 -m unittest discover -s tests -p test_foundational_frontier.py
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.585s
+
+OK
+elapsed_seconds: 0.628
+build-timing: exit status 0

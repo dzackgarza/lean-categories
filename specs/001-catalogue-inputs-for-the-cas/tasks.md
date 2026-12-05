@@ -151,6 +151,9 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   native acceptance/probe modules imported in `LeanCategories/All.lean`, existing guidance and
   `docs/evidence/issue-248-fast-rich-feedback/`.
 
+  The detailed execution tasks are `T342`–`T348` in Phase 51; they refine this umbrella and are
+  not alternatives to it.
+
 ## Phase 3: #193, one multiplication and one addition (US1, for kernel T131 and T055)
 
 - [X] T004 [US1] #193: run and record in the issue the search of plan.md "Search before
@@ -688,6 +691,9 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
   no new site. Consumer: the kernel pin of a lean-categories revision that holds the 44 inputs.
 
 ## Phase 51: Fast Lean Beam/Lake feedback (T088 umbrella, FR-053a–FR-053h)
+
+This phase refines the `T088` umbrella of Phase 1.5; its tasks keep that umbrella's acceptance in
+force and add the concrete implementation and evidence.
 
 Umbrella acceptance for T342–T348: extend T001's loop without treating its historical checkbox as
 satisfying the new multi-worktree or total-admission obligations. Use the pinned bundled Beam or
