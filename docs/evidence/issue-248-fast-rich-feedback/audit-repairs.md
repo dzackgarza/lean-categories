@@ -157,3 +157,21 @@ The stale-owner finding has four negative/positive regressions in
 `tests/test_lean_admission.py`: a stale token with a free lock and with an unrelated holder are
 refused, `--verify-group` rejects a free heavy slot, and it accepts a real admitted group (7 tests
 pass).
+
+## Third re-review (`smxajcg99`)
+
+### D1-01 — nested block comments bypassed the zero-case selectors
+
+`scripts/lean-source-has-content.py` is now a depth-aware scanner: it tracks nested `/- … -/`
+comments and leaves comment markers inside string literals as content. `tests/test_selector_content.py`
+covers line comments, plain and nested block comments, comment markers in strings and a real
+declaration; `just test` runs it. `just test-file` and `just check-file` both reject a nested
+comment-only file and accept an ordinary module (witness in the repair record).
+
+### D1-02 — the commit path treated non-package Lean as a library module
+
+`test-commit` now splits package files (`lake build +module`) from files outside `LeanCategories`
+(`lake env lean`), as `test-push` already did, while keeping staged-index/worktree identity and the
+dirty/untracked refusals. The actual `ai-review-ci` pre-commit hook was run with a temporary index
+staging the consumer file: exit 0, standalone elaboration in 1.66 s. The consumer evidence file's
+comments were removed because the shared comment policy correctly rejected them.

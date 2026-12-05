@@ -110,6 +110,7 @@ test:
         set -euo pipefail
         scripts/build-timing.sh --log python3 -m unittest discover -s tests -p test_lean_admission.py
         scripts/build-timing.sh --log python3 -m unittest discover -s tests -p test_foundational_frontier.py
+        scripts/build-timing.sh --log python3 -m unittest discover -s tests -p test_selector_content.py
         scripts/build-timing.sh --log just cache
         scripts/build-timing.sh
         scripts/build-timing.sh LeanCategories.All
@@ -208,6 +209,7 @@ test-commit *MODULES:
       exit 0
     fi
     build_files=()
+    standalone_files=()
     for source_path in "${files[@]}"; do
       case "$source_path" in
         /*|*..*) echo "test-commit: expected repository-relative Lean paths, got: $source_path" >&2; exit 2 ;;
@@ -226,7 +228,11 @@ test-commit *MODULES:
         echo "test-commit: $source_path differs between the index and the working tree; the staged candidate cannot be compiled from this tree" >&2
         exit 2
       fi
-      build_files+=("$source_path")
+      case "$source_path" in
+        LeanCategories/*) build_files+=("$source_path") ;;
+        *) echo "test-commit: $source_path is outside the package library; it will be elaborated standalone" >&2
+           standalone_files+=("$source_path") ;;
+      esac
     done
     if [ -n "$(git diff --name-only -- '*.lean')" ]; then
       echo "test-commit: the working tree has unstaged Lean changes; the staged candidate is not isolated" >&2
@@ -239,11 +245,11 @@ test-commit *MODULES:
       exit 2
     fi
     echo "test-commit: index checked for: ${files[*]}"
-    if [ ${#build_files[@]} -eq 0 ]; then
+    if [ ${#build_files[@]} -eq 0 ] && [ ${#standalone_files[@]} -eq 0 ]; then
       echo "test-commit: no staged Lean file matches the working tree; nothing to compile"
       exit 0
     fi
-    export BUILD_TIMING_INPUT="test-commit ${build_files[*]}"
+    export BUILD_TIMING_INPUT="test-commit ${build_files[*]} ${standalone_files[*]}"
     export LEAN_ADMISSION_BUDGET="${LEAN_COMMIT_BUDGET:-120s}"
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
@@ -251,11 +257,17 @@ test-commit *MODULES:
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
       for source_path in "$@"; do
-        module="${source_path%.lean}"; module="${module//\//.}"
-        echo "test-commit: compile $module"
-        lake build --no-ansi "+$module"
+        case "$source_path" in
+          LeanCategories/*)
+            module="${source_path%.lean}"; module="${module//\//.}"
+            echo "test-commit: compile $module"
+            lake build --no-ansi "+$module" ;;
+          *)
+            echo "test-commit: elaborate standalone $source_path"
+            lake env lean "$source_path" ;;
+        esac
       done
-    ' _ "${build_files[@]}"
+    ' _ "${build_files[@]}" "${standalone_files[@]}"
 
 [private]
 test-prepare TARGET:
