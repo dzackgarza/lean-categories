@@ -1,0 +1,29 @@
+# Fresh delivery gate: just test at ea32dc76 (delivery boundary, LEAN_GATE_BUDGET=1h)
+log: .tmp/domain-248/full-gate.log (8.4M, untracked; this summary is the retained record)
+
+Ran 8 tests in 0.832s
+Ran 16 tests in 1.226s
+Ran 4 tests in 0.074s
+
+## successful builds
+Build completed successfully (18358 jobs).
+Build completed successfully (8130 jobs).
+Build completed successfully (28 jobs).
+Build completed successfully (10 jobs).
+Build completed successfully (106 jobs).
+Build completed successfully (62 jobs).
+Build completed successfully (346 jobs).
+Build completed successfully (30 jobs).
+Build completed successfully (402 jobs).
+Build completed successfully (4 jobs).
+Build completed successfully (9 jobs).
+Build completed successfully (8587 jobs).
+Build completed successfully (13094 jobs).
+Build completed successfully (13096 jobs).
+Build completed successfully (13098 jobs).
+
+## final admission record
+lean-admission: finished_ms=2392660 elapsed_ms=1232940 status=0
+
+## error scan
+no error or failed-recipe lines

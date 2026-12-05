@@ -1,0 +1,14 @@
+# Selector controls at ea32dc76 (no Lean process started by any rejection)
+fresh: empty/comment/parent/directory/dotdot; same run: missing/two/nonlean/absolute/absent
+
+case             rc   message
+missing          2    test-file: expected exactly one .lean source path
+two              2    test-file: expected exactly one .lean source path
+nonlean          2    test-file: expected one .lean source path
+absolute         2    test-file: expected a repository-relative Lean source path
+absent           2    test-file: no such Lean file: LeanCategories/Foundation/NoSuchFile.lean
+empty            2    test-file: an empty source file selects no elaboration case
+comment          2    test-file: an empty or comment-only source file selects no elaboration case
+parent           2    test-file: expected a repository-relative Lean source path
+directory        2    test-file: expected one .lean source path
+dotdot           2    test-file: expected a repository-relative Lean source path

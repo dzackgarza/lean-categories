@@ -1,0 +1,3 @@
+Available recipes:
+    check-file *FILES # Versioned Beam diagnostics for one repository-relative Lean source path.
+    test-file *FILES  # Elaborate one small Lean file, rejecting missing, empty or multiple selectors.

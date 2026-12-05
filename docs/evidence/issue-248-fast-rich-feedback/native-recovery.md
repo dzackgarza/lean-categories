@@ -58,6 +58,12 @@ acceptance of #248.
   The public surface is enforced only by `[private]` annotations plus
   `just --list`; this is recorded as an unavailable upstream obligation rather
   than replaced by new machinery.
+
+  Correction: this was the intake state. The guard was later recovered from
+  `dzackgarza/ai` commit `26275f9a` and run; `audit-repairs.md` and
+  `just-privacy.log` record the recovery and the actual allow/deny matrix, and
+  `native-convergence.md` names the recovered guard. The intake statement is
+  retained as the intake fact rather than rewritten.
 - The contribution's evidence is at `leanprover/lean4:v4.37.0-rc1` and
   Mathlib `7b706cc67e`; current main pins `v4.37.0-rc2` and Mathlib
   `f32678fb6c`. The worktree has no provisioned `.lake/packages` or build

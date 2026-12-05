@@ -1,0 +1,1 @@
+{"ok":true,"result":{"document_progress":{"done":false,"updates":183,"range_start_line":90,"range_end_line":176},"goals":[{"goal_prefix":"⊢ ","hyps":[{"names":["n"],"type":"ℕ"}],"target":"(finite n).denote = { as := ↑n }"}],"workspace":{"root":"/home/runner/work/lean-categories/lean-categories"}}}

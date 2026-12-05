@@ -97,7 +97,15 @@ from `c87b8134` plus the merge of main `439a47cc` and the repairs recorded in
 
 `T348` is the delivery step: push the recovery branch, open the PR with `Closes #248`, record its
 URL, and observe the CI result. The independent non-author alignment review is the next stage.
-No substantive gap remains in the implementation, evidence or documentation.
+
+Correction (domain assessment `ea32dc76`): an earlier version of this paragraph said "No
+substantive gap remains in the implementation, evidence or documentation." That overstates the
+branch's own record. The interface half of the source-derived repair is graded limited
+(`source-derived-repair.md`), the negative-control helper is weaker than a selective refusal
+(`source-derived-repair.md`, "Negative-control limitation"), and the rc2 kernel replay is
+unsandboxed because this VM's `/run` is read-only. The implementation, evidence and documentation
+are complete as far as this branch can establish; the remaining acceptance is the owner's separate
+read-only domain/delivery review, not a claim made by this document.
 
 ## Post-audit repairs
 

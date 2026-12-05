@@ -1,0 +1,5 @@
+# Targeted invalidation at ea32dc76: removed Cardinality.olean, rebuilt its dependent
+test-file: LeanCategories.Catalogue.Semantics.Foundation.FiniteSubsetLiterals (LEAN_TEST_TIMEOUT=60s)
+✔ [6651/6654] Built LeanCategories.Catalogue.Semantics.Foundation.Cardinality (1.3s)
+Build completed successfully (6654 jobs).
+lean-admission: finished_ms=2566160 elapsed_ms=3280 status=0

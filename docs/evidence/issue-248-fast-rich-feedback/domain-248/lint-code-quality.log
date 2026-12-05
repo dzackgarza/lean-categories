@@ -1,0 +1,63 @@
+lean-admission: entry_utc=2026-12-05T18:34:07Z entry_ms=2566210 budget_ms=300000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=lake lint --code-quality LeanCategories.Catalogue.Semantics.Foundation.Cardinality 
+lean-admission: acquired_ms=2566240 wait_ms=30 remaining_ms=299970
+{"value": {"scalar": {"value": 4}},
+ "source": {"module": {"name": "LeanCategories.Catalogue.Syntax"}},
+ "name": "linter.checkUnivs"}
+{"value": {"scalar": {"value": 2}},
+ "source":
+ {"module":
+  {"name": "LeanCategories.Catalogue.Semantics.Algebra.Catalogue.Magmas"}},
+ "name": "linter.dupNamespace"}
+{"value": {"scalar": {"value": 2}},
+ "source":
+ {"module": {"name": "LeanCategories.Catalogue.Semantics.Modules.Expressions"}},
+ "name": "linter.dupNamespace"}
+{"value": {"scalar": {"value": 6}},
+ "source": {"module": {"name": "LeanCategories.Catalogue.Registry.Entry"}},
+ "name": "linter.style.longLine"}
+{"value": {"scalar": {"value": 2}},
+ "source": {"module": {"name": "LeanCategories.Algebra.Concrete.Magmas"}},
+ "name": "linter.style.whitespace"}
+{"value": {"scalar": {"value": 8}},
+ "source": {"module": {"name": "LeanCategories.Algebra.Concrete.Rings"}},
+ "name": "linter.style.numericProjections"}
+{"value": {"scalar": {"value": 28}},
+ "source": {"module": {"name": "LeanCategories.Catalogue.Registry.Semantic"}},
+ "name": "linter.style.native"}
+{"value": {"scalar": {"value": 66}},
+ "source": {"module": {"name": "LeanCategories.Catalogue.Registry.Semantic"}},
+ "name": "linter.style.longLine"}
+{"value": {"scalar": {"value": 8}},
+ "source": {"module": {"name": "LeanCategories.Foundation.Sets"}},
+ "name": "linter.style.numericProjections"}
+{"value": {"scalar": {"value": 2}},
+ "source": {"module": {"name": "LeanCategories.Foundation.Sets"}},
+ "name": "linter.style.longLine"}
+{"value": {"scalar": {"value": 4}},
+ "source":
+ {"module":
+  {"name":
+   "LeanCategories.Catalogue.Semantics.Foundation.CatalogueRegistration"}},
+ "name": "linter.style.longLine"}
+{"value": {"scalar": {"value": 4}},
+ "source": {"module": {"name": "LeanCategories.Modules.TruncatedResolutions"}},
+ "name": "linter.style.haveILetI"}
+{"value": {"scalar": {"value": 2}},
+ "source":
+ {"module":
+  {"name": "LeanCategories.Catalogue.Semantics.Algebra.Catalogue.Rings"}},
+ "name": "linter.dupNamespace"}
+{"value": {"scalar": {"value": 2}},
+ "source":
+ {"module":
+  {"name": "LeanCategories.Catalogue.Semantics.Algebra.CatalogueRegistration"}},
+ "name": "linter.style.longLine"}
+{"value": {"scalar": {"value": 2}},
+ "source": {"module": {"name": "LeanCategories.Exceptional.Mathlib"}},
+ "name": "linter.style.longLine"}
+{"value": {"scalar": {"value": 2}},
+ "source":
+ {"module":
+  {"name": "LeanCategories.Catalogue.Semantics.Modules.CatalogueRegistration"}},
+ "name": "linter.checkUnivs"}
+lean-admission: finished_ms=2570270 elapsed_ms=4060 status=0

@@ -1,0 +1,6 @@
+revision ea32dc76034a42254990c6e51996258e39613ad6
+lean_tree a530b92467fbe7254af2e8d75a489e8a4337dfaf
+toolchain leanprover/lean4:v4.37.0-rc2
+mathlib f32678fb6cd34a4a6cd8eb0f89cab6197b079716
+host runnervm5g69j
+started 2026-12-05T18:33:44Z

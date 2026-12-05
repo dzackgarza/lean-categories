@@ -1,0 +1,26 @@
+# lake shake import analysis on the changed module (exit 1 = findings, consumed as data)
+full log: .tmp/domain-248/shake.log (untracked, 293K)
+
+/home/runner/work/lean-categories/lean-categories/LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:
+  remove #[public import Mathlib.CategoryTheory.Category.Preorder, public import Mathlib.SetTheory.Cardinal.Arithmetic, public import Mathlib.Data.ZMod.Basic, public meta import LeanCategories.Catalogue.Registry.Semantic, public meta import LeanCategories.Catalogue.Semantics.ConstructorCatalogue]
+  add #[import LeanCategories.Catalogue.Registry.Semantic, import Mathlib.Combinatorics.Matroid.Init, import Mathlib.Algebra.Order.BigOperators.Ring.Finset, import Std.Internal.Order.Automation]
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `public import LeanCategories.Catalogue.Semantics.ConstructorRegistration` required
+    because `CasCatalogue.Foundation.Cardinality.setsCardinality` refers to `CasCatalogue.Catalogue.ConstructorRegistration.coreSetsCategory`
+  note: `public import LeanCategories.Foundation.Cardinality` required
+    because `CasCatalogue.Foundation.Cardinality.setsCardinality` refers to `LeanCategories.Foundation.cardinality`
+  note: `import LeanCategories.Catalogue.Registry.Semantic` required
+    because of additional compile-time dependencies
+  note: `import Mathlib.Combinatorics.Matroid.Init` required
+    because of `--keep-downstream`/extra rev use in `Mathlib.Combinatorics.Matroid.Init`
+  note: `import Mathlib.Algebra.Order.BigOperators.Ring.Finset` required
+    because of `--keep-downstream`/extra rev use in `Mathlib.Algebra.Order.BigOperators.Ring.Finset`
+  note: `import Std.Internal.Order.Automation` required
+    because of additional compile-time dependencies
+...
+elapsed_seconds: 14.918
+lean-admission: finished_ms=2585530 elapsed_ms=15220 status=1
+error: recipe `imports` failed with exit code 1

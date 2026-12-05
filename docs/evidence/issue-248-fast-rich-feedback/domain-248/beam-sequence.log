@@ -1,0 +1,45 @@
+2026-12-05T18:35:47Z START beam-serve
+2026-12-05T18:35:48Z beam-serve state=running pid=117933
+2026-12-05T18:35:48Z START update :: update LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean
+2026-12-05T18:35:48Z END update exit=0
+2026-12-05T18:35:48Z beam version=1
+2026-12-05T18:35:48Z START goals-before :: goals before LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean 1 112 3
+2026-12-05T18:35:51Z END goals-before exit=0
+2026-12-05T18:35:51Z START run-at-success :: run-at LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean 1 112 3 --text-file .tmp/domain-248/spec-success.txt
+2026-12-05T18:35:51Z END run-at-success exit=0
+2026-12-05T18:35:51Z START run-at-failure :: run-at LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean 1 112 3 --text-file .tmp/domain-248/spec-failure.txt
+2026-12-05T18:35:52Z END run-at-failure exit=1
+2026-12-05T18:35:52Z START run-at-handle :: run-at-handle LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean 1 112 3 --text-file .tmp/domain-248/spec-partial.txt
+2026-12-05T18:35:52Z END run-at-handle exit=0
+2026-12-05T18:35:52Z handle={"epoch": 1, "raw": {"value": "runAt:10381036475295373454:118849-2667234742513:0"}, "session": "117995-2667004723443", "workspaceId": "beam-cli-project"}
+2026-12-05T18:35:52Z START run-with :: run-with LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean {"epoch": 1, "raw": {"value": "runAt:10381036475295373454:118849-2667234742513:0"}, "session": "117995-2667004723443", "workspaceId": "beam-cli-project"} simp [setsCardinality]
+2026-12-05T18:35:52Z END run-with exit=0
+2026-12-05T18:35:52Z START todo :: todo LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean 1
+2026-12-05T18:35:52Z END todo exit=0
+2026-12-05T18:35:52Z START hover :: hover LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean 1 106 3
+2026-12-05T18:35:52Z END hover exit=0
+2026-12-05T18:35:52Z START save :: save LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean
+2026-12-05T18:35:55Z END save exit=0
+2026-12-05T18:35:55Z START update-v2 :: update LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean
+2026-12-05T18:35:55Z END update-v2 exit=0
+2026-12-05T18:35:55Z START update-v3 :: update LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean
+2026-12-05T18:35:56Z END update-v3 exit=0
+2026-12-05T18:35:56Z START stale-goals :: goals before LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean 1 112 3
+2026-12-05T18:35:56Z END stale-goals exit=1
+2026-12-05T18:35:56Z source restored clean
+2026-12-05T18:35:56Z START refresh-dependent :: refresh LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean
+2026-12-05T18:36:00Z END refresh-dependent exit=0
+2026-12-05T18:36:00Z START stop :: stop
+2026-12-05T18:36:00Z END stop exit=0
+2026-12-05T18:36:01Z beam session stopped
+2026-12-05T18:36:01Z START empty :: just test-file .tmp/domain-248/empty.lean
+2026-12-05T18:36:01Z END empty exit=2
+2026-12-05T18:36:01Z START comment :: just test-file .tmp/domain-248/comment.lean
+2026-12-05T18:36:01Z END comment exit=2
+2026-12-05T18:36:01Z START parent :: just test-file ../itree-248-outside.lean
+2026-12-05T18:36:01Z END parent exit=2
+2026-12-05T18:36:01Z START directory :: just test-file LeanCategories/Foundation
+2026-12-05T18:36:01Z END directory exit=2
+2026-12-05T18:36:01Z START dotdot :: just test-file LeanCategories/../LeanCategories/Foundation/Cardinality.lean
+2026-12-05T18:36:01Z END dotdot exit=2
+2026-12-05T18:36:01Z DONE

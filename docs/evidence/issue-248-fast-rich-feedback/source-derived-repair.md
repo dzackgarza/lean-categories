@@ -230,9 +230,12 @@ replay. Full log: `logs/batch-3122a91d-lake-build.log`.
 
 ## Audits aimed at the publication conditions
 
-- No `sorry`, no `admit`, no `native_decide` added: `git diff main...HEAD -- '*.lean'` touches only
-  `Cardinality.lean` and `FiniteSubsetLiterals.lean` (26 insertions, 7 deletions) and contains none
-  of those tokens; the shared `lean_sorry_scan.py` accepts both committed blobs (exit 0).
+- No `sorry`, no `admit`, no `native_decide` added: `git diff 439a47cc..HEAD -- LeanCategories`
+  touches only the library sources `Cardinality.lean` and `FiniteSubsetLiterals.lean` (26
+  insertions, 7 deletions) and contains none of those tokens; the shared `lean_sorry_scan.py`
+  accepts both committed blobs (exit 0). The broader `*.lean` pathspec also lists the
+  evidence-workspace consumer `docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/Consumer.lean`
+  (18 added lines), which is a separate-package probe, not library source.
 - No project axiom added: the Lean diff adds no `axiom` declaration.
 - Axiom audit: `just _lean-axiom-audit` ran to completion under the admission slot,
   `exit 0`, `Build completed successfully (19632 jobs)`,
