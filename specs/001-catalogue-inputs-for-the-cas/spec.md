@@ -985,9 +985,9 @@ speculation, a continued speculative handle, a version invalidation, a changed d
 checkpoint reuse and the focused consumer all produce typed, source-located results; the failure
 of the intended mathematics is reported as such, not as a transport error or an old success.
 
-### Feedback-loop requirements (FR-053aa–FR-053ah)
+### Feedback-loop requirements (FR-053a–FR-053h)
 
-- **FR-053aa (loop)**: The repository MUST expose a documented `just beam` operation using the
+- **FR-053a (loop)**: The repository MUST expose a documented `just beam` operation using the
   toolchain-bundled `lean-beam` and its supported MCP/CLI interface, with the upstream agent
   skill, the exact workspace root and lifecycle commands. The default repeated sequence MUST be
   inspect → synchronize → first actionable failure/goal → position-bound speculation → selected

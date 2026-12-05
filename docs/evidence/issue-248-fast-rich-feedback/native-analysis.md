@@ -67,3 +67,21 @@ main `439a47cc`).
 verification obligation now named by T348, A5 is an execution fix, and A6/A7
 are recorded environment/delivery facts. Reanalysis after repair checks that no
 duplicate identity or contradicted requirement remains.
+
+## Reanalysis after repair
+
+- Requirement identities are unique in `spec.md`: `FR-053` (main's umbrella),
+  `FR-053a`–`FR-053h` (feedback-loop details) and `FR-054` (main's finite
+  interface) each occur once.
+- Task identities are unique in `tasks.md`: `T088` (main's umbrella) and `T089`
+  (finite interface) each occur once; the contribution's execution tasks
+  `T342`–`T348` each occur once. `T342`–`T347` are checked with evidence and
+  `T348` remains open for delivery.
+- The Phase 51 heading names the `T088` umbrella and `FR-053a`–`FR-053h`; every
+  `FR-05x` reference in the phase exists in the specification.
+- The checklist's `CHK248-*` items use the same sub-identities, and the
+  feature 002 groundwork row names `T088, T342–T348`.
+- No paired-timing, statistical or latency-target requirement remains in the
+  specification or task list.
+- The remaining open items are execution/delivery obligations (T348 and A4–A7
+  above), not artifact contradictions.

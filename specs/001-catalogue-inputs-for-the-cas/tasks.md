@@ -687,7 +687,7 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
   T003). Acceptance: the gate is green for every file of this feature, and the axiom audit shows
   no new site. Consumer: the kernel pin of a lean-categories revision that holds the 44 inputs.
 
-## Phase 51: Fast Lean Beam/Lake feedback (T342 umbrella, FR-053aa–FR-053ah)
+## Phase 51: Fast Lean Beam/Lake feedback (T088 umbrella, FR-053a–FR-053h)
 
 Umbrella acceptance for T342–T348: extend T001's loop without treating its historical checkbox as
 satisfying the new multi-worktree or total-admission obligations. Use the pinned bundled Beam or
