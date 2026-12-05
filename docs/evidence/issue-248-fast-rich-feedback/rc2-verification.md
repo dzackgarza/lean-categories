@@ -44,7 +44,8 @@ The same gate was rerun at the evidence commit `e8e1dc57` (same Lean tree) and e
 its `build-timings/e8e1dc57…` records are retained. After the audit repairs it was rerun at
 `48934411`: exit 0 in 40.0 s with one timed module job (the candidate-scope witness had invalidated
 one olean), and its `build-timings/48934411…` records are retained. A further warm gate at `63475e67` exits 0
-in 19.8 s after the empty-ref and consumer repairs.
+in 19.8 s after the empty-ref and consumer repairs, and the final gate at `6be68552` exits 0 in
+48.7 s with the seven-test admission suite and three rebuilt modules.
 
 The fresh cold build ran in the first gate attempt: `LeanCategories.All` reached 13,094 jobs and
 `Build completed successfully` in the `c1cca72b` log (2.8 MB retained). That attempt then stopped at
