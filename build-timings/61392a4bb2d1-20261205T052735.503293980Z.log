@@ -1,0 +1,8 @@
+run: 61392a4bb2d1-20261205T052735.503293980Z
+revision: 61392a4bb2d137b1d1a7bd93045b7cebd7568a72
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: runnervm5g69j
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: lake env lean LeanCategories/Tools/AxiomAudit.lean
+LeanCategories/Tools/AxiomAudit.lean:5:0: error: object file '/home/runner/work/lean-categories/lean-categories/.lake/build/lib/lean/LeanCategories/All.olean' of module LeanCategories.All does not exist
+build-timing: exit status 1
