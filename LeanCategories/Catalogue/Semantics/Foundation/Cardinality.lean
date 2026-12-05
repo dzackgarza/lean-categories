@@ -111,7 +111,7 @@ cardinality functor on the `n`-element set `Fin n` and apply `Cardinal.mk_fin`. 
 @[simp] theorem CardinalLiteral.denote_finite (n : ℕ) :
     (CardinalLiteral.finite n).denote = ⟨n⟩ := by
   apply Discrete.ext
-  simp [CardinalLiteral.denote, setsCardinality, Cardinal.mk_fin]
+  simp [CardinalLiteral.denote, setsCardinality]
 
 /-- Distinct literals denote distinct cardinals: `n ↦ n` is injective on `ℕ` and no natural
 number is `ℵ₀` (`Nat.cast_injective`, `Cardinal.natCast_lt_aleph0`). So equality of the cardinals

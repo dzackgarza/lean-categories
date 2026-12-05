@@ -36,6 +36,19 @@ print(math.ceil(value))
 PY
 )" || exit "$?"
 
+# Ordinary producers -- a focused check, a resident session, an audit or an ordinary
+# `lake build` -- get one ten-minute entry-to-completion allowance. A longer allowance
+# is a delivery/CI boundary, which must say so explicitly; it is never the default and
+# never a way to keep an edit-loop producer waiting. This is the caller policy that
+# issue #248's review found violated by the 1,800,000 ms axiom-audit and 7,200,000 ms
+# ordinary-build allowances.
+MAX_BUDGET_MS="${LEAN_ADMISSION_MAX_BUDGET_MS:-600000}"
+BOUNDARY="${LEAN_ADMISSION_BOUNDARY:-ordinary}"
+if [ "$BUDGET_MS" -gt "$MAX_BUDGET_MS" ] && [ "$BOUNDARY" != "delivery" ]; then
+  echo "lean-admission: refusing budget_ms=${BUDGET_MS}: the ${BOUNDARY} caller limit is ${MAX_BUDGET_MS} ms entry-to-completion; only an explicit delivery/CI boundary may request more" >&2
+  exit 2
+fi
+
 ENTRY_MS="$(clock_ms)"
 COMMON_DIR="$(git rev-parse --path-format=absolute --git-common-dir)"
 LOCK_FILE="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"

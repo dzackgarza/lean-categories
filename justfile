@@ -16,7 +16,7 @@ update:
 [private]
 build:
     @scripts/cache-get.sh
-    @scripts/build-timing.sh
+    @LEAN_BATCH_BUDGET="${LEAN_BUILD_BUDGET:-600s}" scripts/build-timing.sh
 
 [private]
 cache:
@@ -88,12 +88,15 @@ test:
     export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
+    # The complete gate is the delivery boundary, not an ordinary edit-loop producer.
+    export LEAN_ADMISSION_BOUNDARY=delivery
     export LEAN_ADMISSION_BUDGET="${LEAN_GATE_BUDGET:-1h}"
     scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
         set -euo pipefail
         scripts/cache-get.sh
         scripts/build-timing.sh
+        scripts/build-timing.sh LeanCategories.All
         just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry
         just _lean-vacuity-audit
         just _lean-mathlib-lint-audit
@@ -261,7 +264,7 @@ foundational-frontier:
 
 [private]
 _lean-axiom-audit:
-    @scripts/build-timing.sh --log lake exe lean-categories-axiom-audit
+    @LEAN_BATCH_BUDGET="${LEAN_AXIOM_AUDIT_BUDGET:-600s}" scripts/build-timing.sh --log lake env lean LeanCategories/Tools/AxiomAudit.lean
 
 [private]
 _lean-vacuity-audit:
