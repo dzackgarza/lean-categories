@@ -214,3 +214,9 @@ so registering the raw binary would let an MCP client run Lean outside the share
 supported path here is the CLI; `scripts/setup-beam.sh` now prints the reason and refuses
 `--install-mcp` (`setup-beam-mcp-refusal.log`), and the spec/plan/tasks/beam-feedback documents say
 so explicitly. The MCP refusal is a lifecycle decision, not a reduction of the CLI requirements.
+
+### MCP-DOC-01: setup-beam header/help reconciled with the refusal
+
+The script header and `--help` text now state that raw MCP is not registered because it would
+bypass the shared admission slot and that `--install-mcp` exits 2. `scripts/setup-beam.sh --help`
+reproduces the new text; no behavior changed.

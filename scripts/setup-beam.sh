@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Provision the toolchain-bundled Lean Beam skill/MCP for the selected harness.
+# Provision the toolchain-bundled Lean Beam skill for the selected harness.
 # The skill is fetched from the exact source commit reported by the pinned
 # `lean-beam`, never from this repository and never from an ambient Beam install.
-# MCP registration is emitted/performed with the harness' own command; no server
-# is vendored into the mathematical library.
+# The upstream MCP server is NOT registered: it creates its own broker runtime and
+# does not attach to the CLI daemon, so it would bypass the shared admission slot.
+# The supported path is the CLI (scripts/beam-loop.sh); --install-mcp is refused.
+# No server is vendored into the mathematical library.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/beam-env.sh
@@ -15,8 +17,9 @@ Usage:
 
 The official Lean Beam skill is installed from the exact commit reported by
 the pinned toolchain's `lean-beam version`. --check reports harness discovery
-through `lean-beam doctor clients`. MCP registration is printed by default;
---install-mcp calls the harness command where supported.
+through `lean-beam doctor clients`. Raw MCP registration is refused because the
+upstream server creates its own runtime outside the shared admission slot; the
+supported path is the CLI. --install-mcp prints that reason and exits 2.
 EOF
 }
 
