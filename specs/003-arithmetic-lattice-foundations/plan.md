@@ -59,7 +59,6 @@ owner; `just test` at the end of each phase; CI `just test-ci`
 | E3 | No policy change in this feature | none |
 | E6, E7 | Durable logs and timing records | feature 001 T002, T003 |
 | E8 | No optimization in this feature without a triage table | none |
-| E9 | Construction of a lattice object close to instant | Contract O |
 | E10 | One Lean process; forward history | Checks |
 
 Gate result: pass. No violation is justified in Complexity Tracking.

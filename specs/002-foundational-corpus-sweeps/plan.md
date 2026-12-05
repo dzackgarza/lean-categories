@@ -55,7 +55,6 @@ T135 proves the remaining independent results. Existing feature tasks are reused
 | E3 | Policy corrections show a defective contribution beside its replacement | T003 |
 | E6, E7 | Durable logs and timing records | feature 001 T002, T003; `scripts/build-timing.sh` |
 | E8 | Optimization only from a timing triage table | D14 |
-| E9 | Construction close to instant; expensive work deferred | Contract D |
 | E10 | One Lean process; forward history; state inside the repository | Checks of this repository |
 
 Gate result: pass. No violation is justified in Complexity Tracking.

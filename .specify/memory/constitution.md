@@ -262,12 +262,6 @@ Sources: `AGENTS.md`, "The evidence model"; kernel constitution C2, C10.
   multiplicative factors, aggregate cost, priority, remedy, remaining measured cost.
 - No optimization is started from a hunch.
 
-### E9. Construction cost
-
-- Constructing a mathematical object must be close to instant. Expensive computation is deferred
-  until it is queried, unless an explicit flag asks for it eagerly.
-- Elaboration of a registry row must not dominate the cost of the mathematics it registers.
-
 ### E10. Process invariants
 
 - One Lean process at a time on the host, through `flock .tmp/lean.lock` (`AGENTS.md`, "One Lean
@@ -306,4 +300,4 @@ the owner’s definition-first directive without weakening mathematical acceptan
 The definition-first requirement remains; the feature task lists now own cross-feature execution
 and completion. The issue tree is a navigation and intake record, not a competing work queue.
 
-**Version**: 4.0.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-11-27
+**Version**: 5.1.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-05

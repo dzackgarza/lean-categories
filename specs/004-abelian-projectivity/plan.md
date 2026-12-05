@@ -46,7 +46,6 @@ a projective variety.
 | E5 | One platform: Linux and the research image | Technical Context |
 | E6, E7 | Durable logs and timing records | feature 001 T002, T003 |
 | E8 | No optimization without a triage table | none |
-| E9 | Construction of a torus, a bundle or an embedding close to instant | Contract O |
 
 Gate result: pass.
 
