@@ -152,3 +152,8 @@ and a `contentModified` stale control. `just profile` (0.98 s), `lake query --js
 `lake lint --code-quality` and `just imports` (`lake shake --explain`, exit 1 with suggestions, not
 a failure) are recorded at rc2 in `native-native-checks.log`/`native-lint-code-quality.log`; the
 export/kernel replay at rc2 is recorded with them.
+
+The stale-owner finding has four negative/positive regressions in
+`tests/test_lean_admission.py`: a stale token with a free lock and with an unrelated holder are
+refused, `--verify-group` rejects a free heavy slot, and it accepts a real admitted group (7 tests
+pass).
