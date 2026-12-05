@@ -185,3 +185,10 @@ comments were removed because the shared comment policy correctly rejected them.
   version 1, `save_ready: true`, olean/ilean/ir/c/olean_server/trace); the text log points at it.
 - `tasks.md` T342 names `check-file`, and the convergence record now cites the recovered privacy
   guard and the actual hook runs instead of the earlier "not invoked" limit.
+
+### Fourth re-review: the kernel-replay JSON contained trailing prose
+
+`runs/rc2-lake-check-from-export-unsandboxed.json` had the admission and `real/user/sys` lines
+appended after the JSON object, so the shared JSON syntax check rejected it and `test-push` failed.
+The file now contains only the parsed object (636 bytes); `python3 -m json.tool` accepts it and the
+real `test-push` on a valid ref stream exits 0.
