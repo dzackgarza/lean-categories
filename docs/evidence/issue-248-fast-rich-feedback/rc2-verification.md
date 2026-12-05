@@ -38,6 +38,7 @@ The dependency tree was provisioned by `scripts/cache-get.sh` in 3 m 13 s: 8,765
 | unused variables | exit 0 |
 | axiom audit | `lake env lean LeanCategories/Tools/AxiomAudit.lean`, exit 0, 1.65 s warm |
 | `lake lint --code-quality` on the changed module | exit 0 in 2.33 s, machine-readable records (`native-lint-code-quality.log`) |
+| `lake check --from-export` of the changed module | export 2,604,904,711 bytes / SHA-256 `bc096d73…`; unsandboxed replay `judgement: accepted`, exit 0, 395.8 s (bwrap blocked by read-only `/run`; labelled) |
 
 The same gate was rerun at the evidence commit `e8e1dc57` (same Lean tree) and exited 0 in 21.3 s;
 its `build-timings/e8e1dc57…` records are retained. After the audit repairs it was rerun at

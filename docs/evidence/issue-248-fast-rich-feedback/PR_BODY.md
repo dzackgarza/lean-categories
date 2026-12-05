@@ -75,4 +75,7 @@ is unchanged.
 - Beam checkpoints are development state, never acceptance; independent Lake builds and
   the axiom/kernel checks remain the evidence.
 
+- The rc2 `lake check --from-export` replay is unsandboxed because this VM's `/run` is read-only and
+  bwrap cannot start; the result is labelled, and CI runs the sandboxed check.
+
 Closes #248

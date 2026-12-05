@@ -31,6 +31,11 @@ from `c87b8134` plus the merge of main `439a47cc` and the repairs recorded in
 - One absolute admission slot serialises producers across worktrees; the release wait, lock wait
   and producer share one entry-to-exit budget; a resident Beam server holds the lock for its
   lifetime; a shared heavy gate's already-held slot is reused instead of deadlocking.
+- The rc2 export of the changed module (2,604,904,711 bytes, SHA-256 `bc096d73…`) was replayed
+  through `lake check --from-export`: `judgement: accepted`, exit 0, 395.8 s, only the standard
+  axioms. The sandbox could not start (`bwrap: Can't mkdir /run/user: Read-only file system`), so the
+  run is explicitly labelled unsandboxed; the sandboxed rc1 replay remains the sandboxed evidence and
+  CI runs the sandboxed check at its boundary.
 - The existing fail-closed cache/store ownership from #245 and the independent-worktree package
   layout from #143/#148 are preserved; this contribution adds no second store or tree.
 

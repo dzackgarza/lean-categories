@@ -1,0 +1,68 @@
+# rc2 native diagnostics at 445c250be0a8bf59862905e387bb19c1ae23a3a7
+## just profile
+	process pre-definitions 3.47ms
+	share common exprs 0.618ms
+	simp 5.97ms
+	stateful linting 0.875ms
+	tactic execution 10.6ms
+	tacticAnalysis 2.5ms
+	type checking 4.51ms
+	typeclass inference 66.1ms
+elapsed_seconds: 0.982
+build-timing: 0 timed module jobs -> build-timings/445c250be0a8-20261205T144048.304221506Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=158507890 elapsed_ms=1140 status=0
+exit=0
+
+## just imports
+info: LeanCategories/LatticeResearch/Divisibility.lean:674:0: 'LatticeResearch.forall_dvd_form_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanCategories/LatticeResearch/Divisibility.lean:675:0: 'LatticeResearch.divis_eq_one_iff_forall_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanCategories/LatticeResearch/Divisibility.lean:676:0: 'LatticeResearch.divis_two_smul_eq_two_iff_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanCategories/LatticeResearch/Divisibility.lean:677:0: 'LatticeResearch.primitive_iff_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanCategories/LatticeResearch/Divisibility.lean:678:0: 'LatticeResearch.divis_eq_vecGcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanCategories/LatticeResearch/Divisibility.lean:679:0: 'LatticeResearch.divis_two_smul_eq_two_iff_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanCategories/LatticeResearch/Divisibility.lean:680:0: 'LatticeResearch.isPrimitive_iff_vecGcd_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanCategories/LatticeResearch/Divisibility.lean:681:0: 'LatticeResearch.divis_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanCategories/LatticeResearch/Divisibility.lean:682:0: 'LatticeResearch.divis_G2_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeanCategories/LatticeResearch/Divisibility.lean:683:0: 'LatticeResearch.not_dvd_two_divis_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+elapsed_seconds: 1.134
+build-timing: 0 timed module jobs -> build-timings/445c250be0a8-20261205T144049.428652059Z.tsv
+build-timing: exit status 1
+error: Recipe `imports` failed with exit code 1
+exit=1
+
+## lake query --json
+⚠ [2324/3230] Replayed LeanCategories.Catalogue.Syntax
+warning: LeanCategories/Catalogue/Syntax.lean:88:0: `Parameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: LeanCategories/Catalogue/Syntax.lean:97:0: `indexTypeParameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [3126/3230] Replayed LeanCategories.Catalogue.Registry.Entry
+warning: LeanCategories/Catalogue/Registry/Entry.lean:245:100: This line exceeds th
+exit=0
+
+## just imports (after a settling lake build)
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `public import LeanCategories.Catalogue.Semantics.ConstructorRegistration` required
+    because `CasCatalogue.Foundation.Cardinality.setsCardinality` refers to `CasCatalogue.Catalogue.ConstructorRegistration.coreSetsCategory`
+  note: `public import LeanCategories.Foundation.Cardinality` required
+    because `CasCatalogue.Foundation.Cardinality.setsCardinality` refers to `LeanCategories.Foundation.cardinality`
+  note: `import LeanCategories.Catalogue.Registry.Semantic` required
+    because of additional compile-time dependencies
+  note: `import Mathlib.Combinatorics.Matroid.Init` required
+    because of `--keep-downstream`/extra rev use in `Mathlib.Combinatorics.Matroid.Init`
+  note: `import Mathlib.Algebra.Order.BigOperators.Ring.Finset` required
+    because of `--keep-downstream`/extra rev use in `Mathlib.Algebra.Order.BigOperators.Ring.Finset`
+  note: `import Std.Internal.Order.Automation` required
+    because of additional compile-time dependencies
+elapsed_seconds: 6.671
+build-timing: 0 timed module jobs -> build-timings/445c250be0a8-20261205T144104.391927279Z.tsv
+build-timing: exit status 1
+error: Recipe `imports` failed with exit code 1
+exit=1

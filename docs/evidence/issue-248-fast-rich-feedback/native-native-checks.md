@@ -71,7 +71,9 @@ The rc2 export of the changed module was generated at the delivery tree:
   `check_axioms` success (`propext, Classical.choice, Quot.sound`) but its kernel report was an
   **operational failure**: `bwrap: Can't mkdir /run/user: Read-only file system`. The VM's `/run`
   is read-only, so the bwrap sandbox cannot start; this is not a Lean rejection.
-- The fallback `lake check --from-export … --inadvisably-no-sandbox --json` is run and recorded in
-  `native-native-checks-unsandboxed.log`, explicitly labelled as an unsandboxed kernel replay forced
-  by that VM restriction. It is not presented as a sandboxed acceptance result; the sandboxed rc1
-  replay remains the sandboxed evidence, and CI performs the sandboxed check at its boundary.
+- The fallback `lake check --from-export … --inadvisably-no-sandbox --json` was run and is recorded
+  in `native-native-checks-unsandboxed.log` / `runs/rc2-lake-check-from-export-unsandboxed.json`:
+  `judgement: accepted`, exit 0, 395.8 s, `Uses axioms: propext, Classical.choice, Quot.sound`. It is
+  an unsandboxed kernel replay forced by the VM's read-only `/run`, explicitly labelled as such; it
+  is not presented as a sandboxed acceptance result. The sandboxed rc1 replay remains the sandboxed
+  evidence, and CI performs the sandboxed check at its boundary.
