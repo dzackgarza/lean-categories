@@ -57,3 +57,68 @@ class LeanAdmissionTest(unittest.TestCase):
             self.assertIn("Ran 1 test", child)
             self.assertRegex(child, r"elapsed_seconds: [0-9]+\.[0-9]+")
             self.assertIn("exit status 0", child)
+
+
+class AdmissionOwnershipTest(unittest.TestCase):
+    """Stale or foreign owner records must not be accepted as group ownership."""
+
+    def test_stale_token_with_free_lock_is_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            lock = Path(directory) / "slot.lock"
+            owner = Path(directory) / "slot.lock.owner"
+            owner.write_text("999999 stale-token\n")
+            produced = Path(directory) / "produced"
+            env = dict(os.environ, LEAN_ADMISSION_LOCK_FILE=str(lock),
+                       LEAN_ADMISSION_RECORD=str(Path(directory) / "admission.log"),
+                       LEAN_ADMISSION_ACTIVE=str(lock), LEAN_ADMISSION_TOKEN="stale-token")
+            result = subprocess.run(
+                [str(ROOT / "scripts/lean-admission.sh"), "touch", str(produced)],
+                cwd=ROOT, env=env, capture_output=True, text=True, timeout=10,
+            )
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertFalse(produced.exists())
+
+    def test_stale_token_with_unrelated_holder_is_refused(self) -> None:
+        import fcntl
+        with tempfile.TemporaryDirectory() as directory:
+            lock = Path(directory) / "slot.lock"
+            owner = Path(directory) / "slot.lock.owner"
+            owner.write_text("999999 stale-token\n")
+            produced = Path(directory) / "produced"
+            with lock.open("w") as handle:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+                env = dict(os.environ, LEAN_ADMISSION_LOCK_FILE=str(lock),
+                           LEAN_ADMISSION_RECORD=str(Path(directory) / "admission.log"),
+                           LEAN_ADMISSION_ACTIVE=str(lock), LEAN_ADMISSION_TOKEN="stale-token")
+                result = subprocess.run(
+                    [str(ROOT / "scripts/lean-admission.sh"), "touch", str(produced)],
+                    cwd=ROOT, env=env, capture_output=True, text=True, timeout=10,
+                )
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertFalse(produced.exists())
+
+    def test_verify_group_rejects_free_heavy_slot(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            lock = Path(directory) / "slot-1.lock"
+            lock.write_text("pid 999999 since now\n")
+            env = dict(os.environ, LEAN_ADMISSION_LOCK_FILE=str(lock),
+                       AI_REVIEW_CI_HEAVY_GATE_LOCK_DIR=directory,
+                       AI_REVIEW_CI_HEAVY_GATE_HELD="999999")
+            result = subprocess.run(
+                [str(ROOT / "scripts/lean-admission.sh"), "--verify-group"],
+                cwd=ROOT, env=env, capture_output=True, text=True, timeout=10,
+            )
+            self.assertEqual(result.returncode, 1, result.stderr)
+
+    def test_verify_group_accepts_an_admitted_group(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            lock = Path(directory) / "slot.lock"
+            env = dict(os.environ, LEAN_ADMISSION_LOCK_FILE=str(lock),
+                       LEAN_ADMISSION_RECORD=str(Path(directory) / "admission.log"),
+                       LEAN_ADMISSION_BUDGET="10s")
+            result = subprocess.run(
+                [str(ROOT / "scripts/lean-admission.sh"), "bash", "-c",
+                 f'"{ROOT}/scripts/lean-admission.sh" --verify-group'],
+                cwd=ROOT, env=env, capture_output=True, text=True, timeout=10,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
