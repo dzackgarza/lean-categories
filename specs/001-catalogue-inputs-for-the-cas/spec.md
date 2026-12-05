@@ -26,7 +26,7 @@ domains of those mathematical dependencies; additional native
 construction obligations do not gate an unrelated spike question.
 
 The requested computational domains and their version-tagged mathematical
-APIs are specified in the [category-local specifications and research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs).
+APIs are specified in the [category-local specifications and research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/d083c206e875422073cd50e50a365b0858829b15/specs).
 They identify consumer requests, not inputs to mathematical authorship. The
 formal author works from the owning issue, mathematical sources and this
 repository (M9). Downstream code, acceptance cases and expected answers
@@ -88,9 +88,9 @@ formal interfaces.
   computational contract's resolved ports, not the mathematical registry.
 
 The independent consumer cases are
-[sets-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/sets-v0.cas),
-[sets-maps-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/sets-maps-v0.cas),
-and the first [finite interface milestone](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/category-versions.md#a-finite-mathematical-interface).
+[sets-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/83ee3146e7c9c57c93f03ca2ab6ab40665245528/tests/category-versions/sets-v0.cas),
+[sets-maps-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/83ee3146e7c9c57c93f03ca2ab6ab40665245528/tests/category-versions/sets-maps-v0.cas),
+and the first [finite interface milestone](https://github.com/dzackgarza/cas-dsl/blob/83ee3146e7c9c57c93f03ca2ab6ab40665245528/specs/001-categorical-research-language/category-versions.md#a-finite-mathematical-interface).
 They require actual set/graph/extent and cardinal declarations, with their
 continuations, rather than special-purpose cardinality formulas for those
 examples. The same formal inputs serve the first direct Lean calls and the
@@ -111,29 +111,90 @@ the semantics. Reuse the existing typed constructors and definitions
 before adding missing mathematical interfaces. The original later
 specialized and parity obligations are retained at their full scope.
 
-The mathematical requirements for ordinary constructions include the following
-source-derived signatures and comparisons. The successor's
-[versioned acceptance](https://github.com/dzackgarza/cas-dsl/tree/f02d154/tests/category-versions)
-independently tests them; it is not an authority for their definitions (M9):
-exponential variance, direct/preimage and singleton naturality;
-fixed-size subset actions on the actual wide mono subcategory;
-ordered cardinal arithmetic and ordinal order comparisons;
-group-action orbit/fixed objects, torsor transporter and chosen regular
-comparison; both scalar-change adjunctions, including coextension
-as Hom_R(S,M) with its S-action; degreewise tensor, symmetric, exterior
-and divided powers with actual functor maps, the invariant comparison
-on finite free modules and integral torsion relations; group algebra
-basis maps, augmentation, comultiplication and antipode; graded
-projections, filtration quotients, signed tensor products, and
-cohomology with cycle/boundary/class maps; group-module invariants
-and coinvariants, selected continuous and nonexpansive maps, and
-two-operation and division structures with both ordered scalar actions.
-Derive each domain restriction and comparison from the mathematical source and owning formal declaration, not the downstream tests. For example, in Sets the exponential takes $(A,B)$ to $B^A$ and $(u:A' \to A,v:B\to B')$ to $f\mapsto v\circ f\circ u$; the evaluation/currying bijection is natural. For a ring homomorphism $R\to S$, on left modules use $S\otimes_R(-)\dashv\operatorname{Res}\dashv\operatorname{Hom}_R(S,-)$ with left $S$-action $(s\cdot f)(t)=f(ts)$. The adjunctions retain their natural Hom bijections and triangle identities (FOUNDATIONS §94 for extension and restriction; Mathlib adjunction and scalar-change interfaces; M8 applies to any missing coextension). In particular divided powers on torsion
-modules are not invariant tensors, and coextension is not scalar
-extension. The new family expressions MonoSets and Torsors(G) are
-actual mathematical constructions, not preassigned registry IDs.
-Expose their actual typed restrictions and comparisons before the
-corresponding leaf port. Do not place those definitions in the kernel.
+The ordinary construction obligations below refine the existing owner tasks.
+The [versioned acceptance](https://github.com/dzackgarza/cas-dsl/tree/f02d154/tests/category-versions)
+tests their applications independently; it is not mathematical authority (M9).
+The stated owner tasks must establish the checked definitions and comparisons
+on their admitted domains, using the source/reuse procedure.
+
+- Sets: the exponential takes $(A,B)$ to $B^A$ and $(u:A'\to A,v:B\to B')$
+  to $f\mapsto v\circ f\circ u$, with the natural evaluation/currying bijection.
+  Direct and inverse image on power objects satisfy the subset adjunction;
+  the singleton map is natural for direct image. On the wide subcategory of
+  injections, the family $A\mapsto\{S\subseteq A: |S|=n\}$ sends an injection
+  to direct image. Its inclusion into the power functor is natural, and its
+  restriction at $n=2$ along the core inclusion agrees with the existing
+  TwoSubsets functor, by the identity on extents. Noninjective arrows are
+  refused even at $n=0$. Sources: Mathlib `Set.powersetCard.map`,
+  `Set.powersetCard.coe_map`, the existing PowerSets and TwoSubsets declarations.
+  Owners: 001 T013 (power adjunction); 005 T010 (exponential, singleton
+  naturality and mono-family construction).
+- Ordered invariants: cardinal addition, multiplication and power come from
+  disjoint union, product and function sets; cardinal inequality is existence
+  of an embedding. Keep the discrete cardinal invariant separate from the
+  ordered target. Order type sends well orders and order isomorphisms to
+  ordinals, and ordinal inequality has an initial-segment comparison; a
+  merely monotone map is insufficient. Sources: Mathlib Cardinal and
+  `Ordinal.type_le_iff`, FOUNDATIONS §§47–48. Owners: 001 T041, T065.
+- Actions: for a group $G$ acting on $X$, equivariant maps send orbits to
+  orbits and fixed points to fixed points. A nonempty set torsor has
+  $(g,x)\mapsto(gx,x)$ invertible from $G\times X$ to $X\times X$;
+  a selected point $x$ gives the actual equivariant bijection $g\mapsto gx$.
+  Preserve the transporter and inverse comparisons. Sources: FOUNDATIONS
+  Def. 2.5 and §§28, 34. Owners: 005 T013, 009 T006, 007 T010 (geometric torsors).
+- Scalar change: for $R\to S$, on left modules retain
+  $S\otimes_R(-)\dashv\operatorname{Res}\dashv\operatorname{Hom}_R(S,-)$,
+  with the $S$-action $(s\cdot f)(t)=f(ts)$ on the coextension and
+  postcomposition on maps. Retain the two natural Hom bijections and
+  triangle identities. Right actions use the opposite-ring construction.
+  Sources: FOUNDATIONS §§83–86, 94, Mathlib
+  [ModuleCat.ChangeOfRings](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.html),
+  especially `ModuleCat.restrictCoextendScalarsAdj`. Owners: 005 T011, T015.
+- Powers and algebras: tensor, symmetric and exterior powers act on maps
+  through the tensor functor and the defining quotient maps. Divided powers
+  use the universal divided-power algebra, with
+  $\gamma_n(x+y)=\sum_{i+j=n}\gamma_i(x)\gamma_j(y)$,
+  $\gamma_n(ax)=a^n\gamma_n(x)$ and
+  $\gamma_i(x)\gamma_j(x)=\binom{i+j}{i}\gamma_{i+j}(x)$.
+  The map sends $\gamma_n(x)$ to $\gamma_n(f(x))$. Establish the
+  comparison to invariant tensors on finite free modules, and retain the
+  defining integral torsion relations rather than defining divided powers
+  by invariants on arbitrary modules. Monoid algebra sends $[m]$ to
+  $[f(m)]$, with $\Delta[m]=[m]\otimes[m]$ and $\epsilon[m]=1$;
+  group algebra has antipode $[g]\mapsto[g^{-1}]$. Sources: FOUNDATIONS
+  addendum §§10–13, `Modules/DividedPowers/Basic.lean` and its Mathlib
+  universal algebra, Dokas, *Glasgow Math. J.* 52 (2010), §5
+  (citing Roby's comparison for free modules). Owner: 005 T017.
+- Graded, filtered and homological constructions: retain the graded
+  component maps, filtration inclusions and induced quotient maps
+  $F_iM/F_{i-1}M\to F_iN/F_{i-1}N$ for filtration-preserving maps,
+  the graded tensor with degree addition and the signed complex tensor
+  differential. Homology has cycles, boundaries and the selected class
+  map $\ker d/\operatorname{im}d$ in the corresponding degree; the map
+  on homology comes from the actual chain map. Sources: FOUNDATIONS
+  §80 and the existing FC05 owners. Owners: 009 T010–T012.
+- Group modules: invariants $M^G$ and coinvariants $M_G$ are the fixed
+  submodule and the quotient by the submodule generated by $gm-m$;
+  equivariant linear maps restrict and descend, with the two adjunctions
+  to the trivial-action functor. Source: FC05 and FOUNDATIONS §28.
+  Owner: 009 T008.
+- Topology and metric: the objects are spaces with their selected
+  structures; the maps of Top are continuous and the maps of the
+  nonexpansive metric category satisfy $d(fx,fy)\le d(x,y)$.
+  Identity, composition and the actual forgetful action retain these
+  maps. Sources: Mathlib TopCat, Continuous, MetricSpace,
+  `LipschitzWith 1`. Owner: 001 T046.
+- Two operations and division, and the two ordered scalar actions:
+  use the classifier pullbacks and actual operation projections, and
+  the two actions of the bimodule category with their commuting law,
+  not a second carrier-based operation. Sources: FOUNDATIONS §§11–13,
+  83–86. Owners: 005 T009, T011 (using the earlier classifier construction).
+
+The new family expressions MonoSets and Torsors(G) denote actual mathematical
+constructions, not preassigned registry IDs. Expose their typed restrictions
+and comparisons at the formal owner before the corresponding leaf port.
+None of the later ordinary-construction obligations widens the exact initial
+finite release prerequisites.
 
 The catalogue work for a selected version comprises the mathematical
 obligations of all its specified operations on that domain. Use existing
@@ -145,11 +206,12 @@ registry or planning mechanism.
 
 ## User Scenarios & Testing *(mandatory)*
 
-The reader of the registry is the consumer. Three readers occur:
+The readers of the registry and checked declarations are:
 
 - the **kernel**, which reads a written statement and selects its meaning from the registry;
 - the **leaf author**, who reads the published catalogue and implements its operations;
-- the **mathematician**, who inspects a definition against its source.
+- the **mathematician**, who inspects a definition against its source;
+- the **formalization author**, who checks the current declarations and their dependent consumers.
 
 ### User Story 10 - A formalization author obtains checked feedback (#248, Priority: P1)
 
@@ -748,7 +810,7 @@ kernel task list.
   regular ℤ/n module along the quotient, with the quotient map as
   cyclicity witness. Its carrier, annihilator ideal and all selected
   actions are those of that module. See the
-  [category-local specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs/085-cyclic-modules).
+  [category-local specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/d083c206e875422073cd50e50a365b0858829b15/specs/085-cyclic-modules).
 - **FR-044 (#223)**: For a commutative ring $R$, the derivative $d/dx : R[x] \to R[x]$ MUST be a
   morphism of $R$-modules, with its kernel through the existing kernel row; over $\mathbb{Q}$ the
   kernel is the constants. Sources: Mathlib `Polynomial.derivative` (an `R[X] →ₗ[R] R[X]`),
@@ -894,11 +956,12 @@ functor that sends an object to its underlying object (`Reg/Entry.lean`, `Functo
 | SC-005 | Every pair of parallel structural routes has a cell | 0 uncompared pairs among the routes that this feature adds |
 | SC-006 | Categories with no chain to `cat.sets` | 51 at `443fba9`; 0 with an owner in the scaffolding table left without its functor; 0 without an owner or a stated reason |
 | SC-007 | Tier-1 loop of each task | each loop completes in under 300 s on the research image |
-| SC-008 | Search records | 44 of 44 issues hold a reproducible search record |
+| SC-008 | Search records | All task-named issue records, including the original 44 issues, hold the reproducible M8 searches for their obligations |
 | SC-009 | Source fidelity | each new declaration cites a source checked clause by clause |
 | SC-010 | COMPLAINTS.md registry and catalogue entries of FR-047 to FR-052 | 7 of 7 closed with their evidence |
 | SC-011 | Initial finite mathematical interface (FR-054) | T089 and its exact prerequisites pass all stated formal tests, source review and registration |
 | SC-012 | Real author feedback (#248, FR-053) | All T088 and US10 controls pass, with paired measurements and independent batch verification; the full original gates remain green |
+| SC-013 | Ordinary mathematical construction interfaces and selected ranking comparisons | Every named owner task in the opening mathematical-interface section has its actual checked object and map declarations, source reviews and stated comparisons; T077 includes the selected #10 ranking comparisons. Apply the respective task acceptance and independent review, not downstream fixtures as definition evidence. |
 
 ## Assumptions
 

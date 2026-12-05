@@ -51,13 +51,14 @@ its rank-one cover from FR-043 are required by the original module
 workload (T075), not by the initial finite contract release. Establish the ordinary construction interfaces and maps in the domains specified by the
 owning mathematical requirements and sources, with computational restrictions derived from
 those declarations. The successor roadmap is evidence of requests, not mathematical authority.
-In the ordinary construction milestones, realize the mathematical requirements
-of spec.md from their owning issues and sources,
-including the actual exponential variance, mono and torsor restrictions,
-both scalar-change adjunctions, divided-power relation and invariant
-comparisons, grading/filtration maps, cohomology class maps, and
-group-module, topology and metric actions. The independent consumer equations test the resulting declarations; no leaf-owned new semantics
-or kernel-private mathematical definitions are acceptable.
+The [ordinary construction interfaces](spec.md#mathematical-interfaces-of-the-category-versions)
+name their existing owner tasks, source declarations and required maps and
+comparisons. Those clauses form part of the acceptance of those tasks
+(including the named tasks of features 005, 007 and 009), not separate
+implementation units. The exact finite-release prerequisites are still only
+the demanded parts of T012–T013 and T089, together with the shared
+groundwork. Establish later interfaces at the named owner, rather than
+extending the finite leaf or delaying it for a specialized consumer.
 
 - [ ] T089 (FR-054): implement the initial finite mathematical interface at its
   existing mathematical owners, before the first contract release. Search every
@@ -381,7 +382,7 @@ or kernel-private mathematical definitions are acceptable.
   research D16. Acceptance in a new `Sem/Foundation/OrderTowerTests.lean`: `0 ≤ 1 in FinOrder(5)`
   reads the relation of preorders; $(\mathbb{Z}, \max)$ is a join-semilattice; every pair of
   parallel routes has its cell; `cat.well_ordered_sets` and `cat.enumerated_monotone_sets` reach
-  `cat.sets`. Consumer: kernel T207.
+  `cat.sets`. Include the order-type action on well-order isomorphisms and the initial-segment ordinal comparison of the ordinary construction interfaces; verify the comparison and reject an arbitrary monotone map as its witness. Consumer: kernel T207.
 
 ## Phase 21: #216, the power of cardinals (US8, for kernel T332 and T201)
 
@@ -390,7 +391,7 @@ or kernel-private mathematical definitions are acceptable.
   by `Cardinal.power`, with its value $n^m$ on finite cardinals and the theorem
   $|\mathcal{P}(A)| = 2^{|A|}$. File: `Sem/Foundation/Cardinality.lean`. Acceptance in a new
   `Sem/Foundation/CardinalArithmeticTests.lean`: $|\mathcal{P}(A)| = 8$ for a set $A$ with three
-  elements through the row; $2^3 = 8$ in `cat.cardinals`; the issue holds the search record.
+  elements through the row; $2^3 = 8$ in `cat.cardinals`; the issue holds the search record. Include the ordered cardinal arithmetic and embedding comparison of the ordinary construction interfaces, with the discrete cardinal invariant retained.
   Consumer: kernel T201.
 
 ## Phase 22: #212, a rational approximation of a real number (US8, for kernel T328 and T202)
@@ -531,7 +532,9 @@ or kernel-private mathematical definitions are acceptable.
   $k \mapsto X[k]$, and the progressions of FR-018 as objects with their enumeration. File:
   `Sem/Foundation/Catalogue.lean`. Acceptance in a new `Sem/Foundation/EnumeratedSetsTests.lean`:
   the first five terms of $\mathbb{Z}$ are $0, -1, 1, -2, 2$; the progression $\{1, 3, \ldots\}$
-  has the term $5$ at $k = 2$; the issue holds the search record. Consumer: kernel T250.
+  has the term $5$ at $k = 2$; the issue holds the search record. The complete T077
+  acceptance also includes the #10 finite-frame and ranking comparisons in the following
+  paragraph. Consumer: kernel T250 for the named enumeration; cas-dsl T153 for the #10 interface.
 
 For the later #10 consumer of FR-045, complete the selected standard finite frame, the actual carrier comparison and its inverse, product/residue/singleton rankings and transport using `Modules/TruncatedResolutions.lean`, the existing finite-support equivalence used in `Lattices/Valued/Based.lean`, `Foundation/Rankings` and the catalogue declarations. The existing BasedModule and Coord routes of FR-017 determine the source carrier; the target is the selected set vector construction. In the same mathematical test owners prove the two inverse compositions and the transported ranking equations; instantiate the finite ZMod(5)^3, integer-square, positive real rank and empty real rank cases of the linked independent source. The real positive-rank non-enumerability follows from the injection of ℝ in its first coordinate; the empty rank uses the unique empty tuple. The new consumer is cas-dsl T153, not a dependency of the existing T250 named enumeration acceptance.
 
@@ -571,7 +574,7 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 
 - [ ] T045 [US7] #202: run and record in the issue the search of plan.md "Search before
   authoring" (row #202). Acceptance: the record names each query, each surface and each hit.
-- [ ] T046 [US7] #202 (FR-023): register the category of topological spaces (`TopCat`) with its structural forget to `cat.sets`, and `Scheme.forgetToTop` as the structural row from `cat.schemes`. Files: a new `Sem/Foundation/TopologicalSpaces.lean`, `Sem/Algebra/Schemes.lean`. Decision: research D18. Acceptance in a new `Reg/ScaffoldingReachTests.lean`: `cat.schemes` reaches `cat.sets` through the category of topological spaces; `cat.schemes_over` reaches it through the slice forget of #198. Consumer: the V3 task of `cat.schemes` (kernel T226).
+- [ ] T046 [US7] #202 (FR-023): register the category of topological spaces (`TopCat`) with its structural forget to `cat.sets`, and `Scheme.forgetToTop` as the structural row from `cat.schemes`. Files: a new `Sem/Foundation/TopologicalSpaces.lean`, `Sem/Algebra/Schemes.lean`. Decision: research D18. Acceptance in a new `Reg/ScaffoldingReachTests.lean`: `cat.schemes` reaches `cat.sets` through the category of topological spaces; `cat.schemes_over` reaches it through the slice forget of #198. Consumer: the V3 task of `cat.schemes` (kernel T226). For the ordinary Top and metric interfaces in spec.md (roadmap #4), establish the actual continuous and nonexpansive maps, with their forgetful actions and identity and composition. Check a noncontinuous map in Top and a distance-expanding map in the metric category are refused by their own hypotheses; do not impose metric data on Top.
 
 ## Phase 39: #204, the inclusion of a refinement into its base (US7, for kernel T228 and the V3 task of the first refined category of forms over rings)
 
