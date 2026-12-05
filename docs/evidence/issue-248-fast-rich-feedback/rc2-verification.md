@@ -47,8 +47,10 @@ one olean), and its `build-timings/48934411…` records are retained. A further 
 in 19.8 s after the empty-ref and consumer repairs, the final gate at `6be68552` exits 0 in
 48.7 s with the seven-test admission suite and three rebuilt modules, and the gate at `a2c8e7c8`
 exits 0 in 18.9 s including the nested-comment selector tests, and the gate at `a4a40791`
-exits 0 in 20.3 s with the eight-test admission suite, and the gate at `dd63fef3` exits 0 in
-20.1 s after the bounded-serve repair.
+exits 0 in 20.3 s with the eight-test admission suite, the gate at `dd63fef3` exits 0 in
+20.1 s after the bounded-serve repair, and the gate at `e2ede269` exits 0 in 19.4 s after the MCP
+policy repair. The final independent review returned `aligned` at `170f8e68`
+(`final-alignment-review.md`).
 
 The fresh cold build ran in the first gate attempt: `LeanCategories.All` reached 13,094 jobs and
 `Build completed successfully` in the `c1cca72b` log (2.8 MB retained). That attempt then stopped at
