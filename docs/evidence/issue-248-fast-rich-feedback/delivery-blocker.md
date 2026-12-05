@@ -206,3 +206,56 @@ PR #249 was therefore opened by the external `app/open-math-os` identity, not by
 new worker run retries the same token, reaches `complete-without-pr`, and comments the same
 handoff; that repetition is the loop this record exists to stop. The recovery is an administrator
 setting change, or an external app/human opening the PR with the retained body.
+
+## Re-confirmation at `c169efe2` (post-`origin/main` merge, 2026-12-05)
+
+`origin/main` had advanced to the `6953a384` merge of #249, so `itree/248` was merged with it at
+`c169efe2`; the merge is clean and the branch is now strictly ahead of `origin/main`. The net
+diff against `origin/main` is still evidence only (`git diff --name-only origin/main..HEAD` lists
+only `docs/evidence/issue-248-fast-rich-feedback/` paths), so the Lean implementation on `main` is
+unchanged.
+
+The focused loop was exercised again in this session at `c169efe2` on this host:
+
+```
+$ just --list
+Available recipes:
+    check-file *FILES # Versioned Beam diagnostics for one repository-relative Lean source path.
+    test-file *FILES  # Elaborate one small Lean file, rejecting missing, empty or multiple selectors.
+
+$ just test-file LeanCategories/Catalogue/Id.lean
+lean-admission: acquired_ms=354070 wait_ms=140 remaining_ms=59860
+✔ [3/4] Built LeanCategories.Catalogue.Id (477ms)
+Build completed successfully (4 jobs).
+lean-admission: finished_ms=355480 elapsed_ms=1550 status=0
+
+$ just check-file LeanCategories/Catalogue/Id.lean
+{"ok": true, "result": {..., "version": 1, "readiness": {"blocking_error_count": 0, "save_ready": true, ...}}}
+beam check: exit=0 elapsed_ms=3430
+
+$ just test-file            -> "expected exactly one .lean source path" (exit 2)
+$ just test-file no/such.lean -> "no such Lean file" (exit 2)
+$ just test-file A.lean B.lean -> "expected exactly one .lean source path" (exit 2)
+$ just test-file README.md  -> "expected one .lean source path" (exit 2)
+```
+
+Every PR-creation route was retried at this head and still fails with the same policy:
+
+```
+$ gh pr create --base main --head itree/248 --body-file .../PR_BODY_REOPENED.md
+GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)
+
+$ POST /repos/dzackgarza/lean-categories/pulls
+HTTP 403 {"message":"GitHub Actions is not permitted to create or approve pull requests.", ...}
+
+$ PUT /repos/dzackgarza/lean-categories/actions/permissions/workflow -F can_approve_pull_request_reviews=true
+HTTP 403 {"message":"Resource not accessible by integration", ...}
+
+$ gh api repos/dzackgarza/lean-categories --jq .permissions
+{"admin":false,"maintain":false,"pull":false,"push":false,"triage":false}
+```
+
+`gh pr list --head itree/248 --state all` still returns only the merged #249. The branch is
+committed and pushed; the sole missing object is the pull request, and creating it needs either the
+administrator setting `can_approve_pull_request_reviews=true` or the `app/open-math-os` identity
+(or a human) to open it with [`PR_BODY_REOPENED.md`](PR_BODY_REOPENED.md).

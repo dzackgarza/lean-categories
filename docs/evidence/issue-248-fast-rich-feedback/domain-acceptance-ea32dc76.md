@@ -47,8 +47,11 @@ the fresh executable observations it could not run are the second half of this r
 
 The earlier reopen note recorded the `6953a384` gate as `IN_PROGRESS`; it has since completed
 successfully, and that is stated here as the later observed fact rather than as a retroactive
-claim. A new PR from `itree/248` carrying this record is opened with `Closes #248`; PR #249 is the
-earlier delivery, not a substitute for the reopened acceptance.
+claim. A new PR from `itree/248` carrying this record is required, with `Closes #248`; PR #249 is
+the earlier delivery, not a substitute for the reopened acceptance. The PR object is not yet
+created because this environment's Actions token is refused by the repository setting; the exact
+observed failure and the one-step recovery are in
+[`delivery-blocker.md`](delivery-blocker.md).
 
 ## The five original acceptance bullets
 
