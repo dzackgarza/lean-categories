@@ -101,4 +101,6 @@ documentation findings; those are corrected in the same document and the focused
 slot controls are rerun.
 
 The budget-refusal test now asserts the structured policy status (3) and that the producer did not
-run, and the candidate-scope red/green witnesses are retained.
+run, and the candidate-scope red/green witnesses are retained. The second re-review added the
+empty-ref-stream refusal and the actual leaf-contracts consumer; both are recorded in
+`audit-repairs.md`, with the full pre-push hook log and the leaf-contracts build log.

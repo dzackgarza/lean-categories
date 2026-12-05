@@ -363,6 +363,10 @@ test-push *MODULES:
       refs="$(mktemp)"
       trap 'rm -f -- "$refs"' EXIT
       cat > "$refs"
+      if [ ! -s "$refs" ]; then
+        echo "test-push: no ref lines on stdin; refusing to guess the outgoing candidate" >&2
+        exit 2
+      fi
       just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . test-push < "$refs"
       while read -r local_ref local_sha remote_ref remote_sha; do
         [ -n "${local_ref:-}" ] || continue

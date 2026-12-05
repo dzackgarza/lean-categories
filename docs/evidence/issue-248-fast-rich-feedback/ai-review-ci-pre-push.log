@@ -1,4 +1,705 @@
-# actual ai-review-ci pre-push hook at 4893441166ccc6df22071dfe612d355c025e721f
+# actual ai-review-ci pre-push hook at 5f52fce9a0249bf69f7c098d450a7af690e80a4e
+## valid new-branch ref stream
+Checked: docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/lake-manifest.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/lakefile.toml
+Checked: docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-beam-doctor.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-beam-status.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/acceptance-22b20c24-check-cardinality.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/acceptance-22b20c24-lake-check-from-export.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t088-beam-doctor.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t088-beam-status.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-definition.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-document-symbols.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-goals-after.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-goals-before.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-handle.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-hover.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-probe-refresh.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-probe-run-at-failure.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-probe-run-at-success.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-probe-run-with.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-probe-save.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-references.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-run-at-failure.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-run-at-handle.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-run-at-success.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-signature-help.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-sync.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t089-update.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-check-file-Cardinality.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-check-file-FiniteSubsetLiterals.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-refresh-Cardinality.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-refresh-FiniteSubsetLiteralTests.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-refresh-LeanCategories_Catalogue_Semantics_Algebra_PrimeResidueFields.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-refresh-LeanCategories_Catalogue_Semantics_Foundation_FiniteOrders.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-refresh-LeanCategories_Catalogue_Semantics_Foundation_FiniteSubsetLiterals.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-refresh-LeanCategories_Catalogue_Semantics_Foundation_Ordinals.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-refresh-LeanCategories_Catalogue_Semantics_Foundation_TwoSubsets.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-refresh-LeanCategories_Catalogue_Semantics_Modules_Rank.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-save-Cardinality.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-save-Cardinality2.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-save-FiniteSubsetLiterals.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-stale-version.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-sync-FiniteSubsetLiterals-repair.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-sync-LeanCategories_Catalogue_Semantics_Algebra_PrimeResidueFields.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-sync-LeanCategories_Catalogue_Semantics_Foundation_FiniteOrders.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-sync-LeanCategories_Catalogue_Semantics_Foundation_FiniteSubsetLiterals.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-sync-LeanCategories_Catalogue_Semantics_Foundation_Ordinals.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-sync-LeanCategories_Catalogue_Semantics_Foundation_TwoSubsets.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-sync-LeanCategories_Catalogue_Semantics_Modules_Rank.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-sync-before-repair.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-sync-repair.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-sync-repair2.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-sync-repair3.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-update-FiniteSubsetLiterals2.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-update-LeanCategories_Catalogue_Semantics_Algebra_PrimeResidueFields.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-update-LeanCategories_Catalogue_Semantics_Foundation_FiniteOrders.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-update-LeanCategories_Catalogue_Semantics_Foundation_FiniteSubsetLiterals.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-update-LeanCategories_Catalogue_Semantics_Foundation_Ordinals.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-update-LeanCategories_Catalogue_Semantics_Foundation_TwoSubsets.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-update-LeanCategories_Catalogue_Semantics_Modules_Rank.lean.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-update-after-edit.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-update.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-update2.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-update3.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/t091-update4.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-FiniteSubsetLiteralTests-green.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-FiniteSubsetLiteralTests-post-save.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-FiniteSubsetLiterals-barrier.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-FiniteSubsetLiterals-green.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-cardinality-green.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-cardinality-red.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-cardinality-restored-green.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-dirty-update.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-refresh-dependency.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-save-cardinality.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-update-restored.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-v1-sync-red.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-v1-update.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-v2-save.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-v2-sync-green.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-v2-update.json
+Checked: scripts/beam_probe.py
+Checked: scripts/duration-ms.py
+Checked: scripts/lean-source-has-content.py
+Checked: tests/test_lean_admission.py
+Not checked (unsupported syntax): .gitignore
+Not checked (unsupported syntax): AGENTS.md
+Not checked (unsupported syntax): COMPLAINTS.md
+Not checked (unsupported syntax): LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean
+Not checked (unsupported syntax): LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean
+Not checked (unsupported syntax): README.md
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004040.411044528Z.admission.log
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004040.444145405Z.log
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004040.444145405Z.tsv
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004127.196982314Z.admission.log
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004127.230377811Z.log
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004127.230377811Z.tsv
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004128.605036633Z.admission.log
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004128.638257030Z.log
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004128.638257030Z.tsv
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004130.116630804Z.admission.log
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004130.149591524Z.log
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004130.149591524Z.tsv
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004133.342048538Z.admission.log
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004133.375081688Z.log
+Not checked (unsupported syntax): build-timings/1b26d60c2b51-20261205T004133.375081688Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261204T234627.073382283Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261204T234627.106295478Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261204T235644.301297978Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261204T235644.333827100Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261204T235644.333827100Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261204T235702.338742460Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261204T235702.371927881Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261204T235702.371927881Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000617.490485871Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000617.523764515Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000617.523764515Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000633.714417233Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000633.748947380Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000633.748947380Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000658.306230983Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000742.098633529Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000746.793934632Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000750.027561090Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000927.435350740Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000930.461563679Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000931.131887604Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000934.197376313Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000934.943594897Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000938.403983570Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000940.091017116Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000943.330536324Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000944.243990005Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000947.614448780Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000948.301412215Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000951.364250183Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000952.401592080Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000956.890017004Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000957.556376462Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T000958.261017091Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001000.818920176Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001004.006454169Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001005.164579042Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001009.228408053Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001010.778809903Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001011.422615543Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001012.064754570Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001012.712920072Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001013.360432893Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001014.009670400Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001014.659162456Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001015.317102290Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001015.966297418Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001016.725087249Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001048.680869846Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001050.938559201Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001051.664102968Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001052.367231704Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001053.204400830Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001053.959269994Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001055.011597884Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001055.736047222Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001056.990301009Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001057.655569304Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001058.720676557Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001058.753318564Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001058.753318564Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001111.959788305Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001111.993487690Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001111.993487690Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001123.680813488Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001134.758458833Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001134.791325333Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001134.791325333Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001137.262001110Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001137.294528864Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001137.294528864Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001142.640943147Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001142.673233412Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001142.673233412Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001149.405404139Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001149.438416624Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001149.438416624Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001156.285846218Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001156.318650774Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001156.318650774Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001204.041278896Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001204.074101033Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001204.074101033Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001209.807982720Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T001209.840904966Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002240.242532685Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002240.276141252Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002240.276141252Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002248.670637861Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002248.703346128Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002248.703346128Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002258.183133300Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002258.215768246Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002258.215768246Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002304.026194436Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002304.058839628Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002304.058839628Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002307.025578157Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002307.058146423Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002307.058146423Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002314.648896725Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002314.681736690Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002314.681736690Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002648.291664912Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002648.324909988Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T002648.324909988Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003637.741976586Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003712.482147192Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003712.515135072Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003712.515135072Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003714.690790255Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003714.723301951Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003714.723301951Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003716.197082871Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003716.229544994Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003716.229544994Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003717.707336998Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003717.740168454Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003717.740168454Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003719.215571183Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003719.248339643Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003719.248339643Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003720.798689711Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003725.245803286Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003729.683565617Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003734.124887653Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003738.581221026Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003745.859210189Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003745.896646168Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003745.896646168Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003751.959760720Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003751.992610269Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003751.992610269Z.tsv
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003757.686811274Z.admission.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003757.719527982Z.log
+Not checked (unsupported syntax): build-timings/22b20c24df86-20261205T003757.719527982Z.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205016.056714Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205019.914551Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205152.167174Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205152.381135Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205155.787234Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205206.300984Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205209.603466Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205323.065847Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205355.400004Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205355.651426Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205431.953263Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205432.184028Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205447.746517Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205447.953920Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205455.657994Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205455.872891Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205504.301763Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205509.034332Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205509.253232Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205513.301131Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205513.517166Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205517.045122Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205517.236365Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205520.785118Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205520.996981Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205524.655194Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205524.869331Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205528.443856Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205538.540304Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205542.272331Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205546.444604Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205550.225075Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205553.925129Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205557.693865Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205601.241999Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205611.280276Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205616.563424Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205623.537235Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205627.833164Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205631.596163Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205635.326831Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205639.077613Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205642.674053Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205654.933963Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205655.277484Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205703.885840Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2aca63321ea3-20261204T205708.809093Z-beam.tsv
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062846.106847456Z.admission.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062846.139165463Z.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062846.139165463Z.tsv
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062847.674817924Z.admission.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062847.706664788Z.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062847.706664788Z.tsv
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062853.423537672Z.admission.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062853.454689983Z.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062853.454689983Z.tsv
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062901.913335890Z.admission.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062911.806141523Z.admission.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062911.837674746Z.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062911.837674746Z.tsv
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062924.819833919Z.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062924.819833919Z.tsv
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062926.597594453Z.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062926.597594453Z.tsv
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062932.480526793Z.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062932.480526793Z.tsv
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062935.003857366Z.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062935.003857366Z.tsv
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062937.607189456Z.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062937.607189456Z.tsv
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062939.392865242Z.log
+Not checked (unsupported syntax): build-timings/2c78f63878b9-20261205T062939.392865242Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T220841.192642818Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221332.685792187Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221332.717437193Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221332.717437193Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221334.328457349Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221334.359452140Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221334.359452140Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221352.122501264Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221352.154188387Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221352.154188387Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221353.794946886Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221353.826894393Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221353.826894393Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221358.866804879Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221358.898124447Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221358.898124447Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221401.704955593Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221401.737158560Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221401.737158560Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221418.215247513Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221418.250616499Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221525.298732405Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221525.338658139Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T221525.338658139Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223327.665767039Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223327.695929182Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223327.695929182Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223329.688916617Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223329.717976273Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223329.717976273Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223414.106114718Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223414.137627722Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223414.137627722Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223428.830945577Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223428.862356324Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223428.862356324Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223434.589819594Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223434.621372329Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223434.621372329Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223500.370268393Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223500.403666047Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223500.403666047Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223503.512771185Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223503.545289836Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223503.545289836Z.tsv
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223543.751234735Z.admission.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223543.783402490Z.log
+Not checked (unsupported syntax): build-timings/3122a91d1209-20261204T223543.783402490Z.tsv
+Not checked (unsupported syntax): build-timings/375737799237-20261204T194232.343730439Z.log
+Not checked (unsupported syntax): build-timings/375737799237-20261204T194232.343730439Z.tsv
+Not checked (unsupported syntax): build-timings/375737799237-20261204T195010.200192214Z.log
+Not checked (unsupported syntax): build-timings/375737799237-20261204T195010.200192214Z.tsv
+Not checked (unsupported syntax): build-timings/385af375bfd3-20261204T204259.275455845Z.admission.log
+Not checked (unsupported syntax): build-timings/385af375bfd3-20261204T204259.320276920Z.log
+Not checked (unsupported syntax): build-timings/385af375bfd3-20261204T204259.320276920Z.tsv
+Not checked (unsupported syntax): build-timings/385af375bfd3-20261204T204329.081934208Z.admission.log
+Not checked (unsupported syntax): build-timings/385af375bfd3-20261204T204344.863050418Z.admission.log
+Not checked (unsupported syntax): build-timings/385af375bfd3-20261204T204344.943386919Z.admission.log
+Not checked (unsupported syntax): build-timings/385af375bfd3-20261204T204345.024221152Z.admission.log
+Not checked (unsupported syntax): build-timings/385af375bfd3-20261204T204450.598108838Z.admission.log
+Not checked (unsupported syntax): build-timings/385af375bfd3-20261204T204450.640392524Z.log
+Not checked (unsupported syntax): build-timings/385af375bfd3-20261204T204450.640392524Z.tsv
+Not checked (unsupported syntax): build-timings/385af375bfd3-20261204T204459.554752403Z.admission.log
+Not checked (unsupported syntax): build-timings/385af375bfd3-20261204T204459.597492575Z.log
+Not checked (unsupported syntax): build-timings/385af375bfd3-20261204T204459.597492575Z.tsv
+Not checked (unsupported syntax): build-timings/437adeb405b2-20261205T115105.159395124Z.admission.log
+Not checked (unsupported syntax): build-timings/437adeb405b2-20261205T115105.198321431Z.log
+Not checked (unsupported syntax): build-timings/437adeb405b2-20261205T115105.198321431Z.tsv
+Not checked (unsupported syntax): build-timings/437adeb405b2-20261205T115141.490933003Z.admission.log
+Not checked (unsupported syntax): build-timings/437adeb405b2-20261205T115141.529854655Z.log
+Not checked (unsupported syntax): build-timings/437adeb405b2-20261205T115141.529854655Z.tsv
+Not checked (unsupported syntax): build-timings/437adeb405b2-20261205T115222.671336700Z.admission.log
+Not checked (unsupported syntax): build-timings/437adeb405b2-20261205T115222.709492646Z.log
+Not checked (unsupported syntax): build-timings/437adeb405b2-20261205T115222.709492646Z.tsv
+Not checked (unsupported syntax): build-timings/437adeb405b2-20261205T115238.000070027Z.admission.log
+Not checked (unsupported syntax): build-timings/4893441166cc-20261205T142051.767568725Z.log
+Not checked (unsupported syntax): build-timings/4893441166cc-20261205T142051.767568725Z.tsv
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T051859.068417091Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T051943.011799392Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T051949.664356890Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T051952.359878457Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052146.667879493Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052149.217845948Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052149.842437946Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052152.387164830Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052153.090079666Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052155.850822585Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052157.600376246Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052200.539287469Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052201.436823776Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052204.327625374Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052204.973892329Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052207.587868074Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052208.619858685Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052212.971396734Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052213.579673804Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052214.243663555Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052215.333089032Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052218.008179233Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052219.109665727Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052224.739966337Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052226.548342200Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052227.176858287Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052227.775441756Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052228.387763435Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052228.996669650Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052229.607000918Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052230.202213283Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052230.808987006Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052231.406556687Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052232.090751055Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052302.843796152Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052304.992764618Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052305.640705880Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052306.279762447Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052307.029667183Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052307.718627309Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052308.686777214Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052309.346824831Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052310.489756807Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052311.117622557Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052312.109637395Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052312.142260291Z.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052312.142260291Z.tsv
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052707.451179436Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052707.483806334Z.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052707.483806334Z.tsv
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052711.122576697Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052711.155582702Z.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052711.155582702Z.tsv
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052716.426257701Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052716.458406743Z.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052716.458406743Z.tsv
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052721.453976659Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052724.848546041Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052735.467499049Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052735.503293980Z.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052735.503293980Z.tsv
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052824.962585217Z.admission.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052824.994475885Z.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052824.994475885Z.tsv
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052838.272545106Z.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052838.272545106Z.tsv
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052840.158665402Z.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T052840.158665402Z.tsv
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T054605.001823596Z.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T054605.001823596Z.tsv
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T054610.813114342Z.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T054610.813114342Z.tsv
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T054653.186884805Z.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T054653.186884805Z.tsv
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T054655.007004352Z.log
+Not checked (unsupported syntax): build-timings/61392a4bb2d1-20261205T054655.007004352Z.tsv
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T205801.529963Z-beam.tsv
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T205841.968088570Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T205922.994980254Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T205928.691524053Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T205932.374474969Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210143.639962963Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210147.185374922Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210147.935231373Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210151.424713948Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210152.224500608Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210156.033915072Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210158.118498007Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210201.894947945Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210202.819446926Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210206.689346671Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210207.455349227Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210211.009270442Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210211.989681485Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210217.470860426Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210218.240760130Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210219.064620641Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210222.817180895Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210226.578327529Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210227.725853445Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210232.794403023Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210234.747025812Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210235.488204611Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210236.226400902Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210236.973437958Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210237.709903671Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210238.452889196Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210239.195772858Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210239.953368290Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210240.694247012Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210241.564788702Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210316.310566085Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210318.878927600Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210319.695561512Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210320.489767015Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210321.438361052Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210322.304693376Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210323.511312637Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210324.329923281Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210325.861705384Z.admission.log
+Not checked (unsupported syntax): build-timings/6749710040a0-20261204T210326.632347698Z.admission.log
+Not checked (unsupported syntax): build-timings/82d915407ed6-20261205T115941.472328785Z.admission.log
+Not checked (unsupported syntax): build-timings/82d915407ed6-20261205T115941.511952826Z.log
+Not checked (unsupported syntax): build-timings/82d915407ed6-20261205T115941.511952826Z.tsv
+Not checked (unsupported syntax): build-timings/82d915407ed6-20261205T115943.572497764Z.admission.log
+Not checked (unsupported syntax): build-timings/82d915407ed6-20261205T115943.610658199Z.log
+Not checked (unsupported syntax): build-timings/82d915407ed6-20261205T115943.610658199Z.tsv
+Not checked (unsupported syntax): build-timings/82d915407ed6-20261205T115945.756973443Z.admission.log
+Not checked (unsupported syntax): build-timings/82d915407ed6-20261205T115945.795561240Z.log
+Not checked (unsupported syntax): build-timings/82d915407ed6-20261205T115945.795561240Z.tsv
+Not checked (unsupported syntax): build-timings/82d915407ed6-20261205T115951.257890877Z.admission.log
+Not checked (unsupported syntax): build-timings/c1cca72b94a5-20261205T134528.246869038Z.log
+Not checked (unsupported syntax): build-timings/c1cca72b94a5-20261205T134528.246869038Z.tsv
+Not checked (unsupported syntax): build-timings/c9cf1384bed1-20261205T004002.351719601Z.admission.log
+Not checked (unsupported syntax): build-timings/c9cf1384bed1-20261205T004002.384357313Z.log
+Not checked (unsupported syntax): build-timings/c9cf1384bed1-20261205T004002.384357313Z.tsv
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135536.826681660Z.log
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135536.826681660Z.tsv
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135536.853832076Z.log
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135536.853832076Z.tsv
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135537.148387963Z.log
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135537.148387963Z.tsv
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135537.810737533Z.log
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135537.810737533Z.tsv
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135547.042534186Z.log
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135547.042534186Z.tsv
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135548.482566320Z.log
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135548.482566320Z.tsv
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135550.608281123Z.log
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135550.608281123Z.tsv
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135552.837311413Z.log
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135552.837311413Z.tsv
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135554.866707563Z.log
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135554.866707563Z.tsv
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135556.798578720Z.log
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135556.798578720Z.tsv
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135558.220985017Z.log
+Not checked (unsupported syntax): build-timings/d90936e1e6b0-20261205T135558.220985017Z.tsv
+Not checked (unsupported syntax): build-timings/e8e1dc5784be-20261205T135929.932031571Z.log
+Not checked (unsupported syntax): build-timings/e8e1dc5784be-20261205T135929.932031571Z.tsv
+Not checked (unsupported syntax): docs/beam-feedback.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/PR_BODY.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/acceptance-22b20c24.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/admission-budget-units.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/ai-review-ci-pre-commit.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/ai-review-ci-pre-push.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/audit-repairs.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/Consumer.lean
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/README.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/consumer-workspace-run.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/lean-toolchain
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/consumer/Consumer.lean.txt
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/delivery-blocker.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/downstream-contract-consumer.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/downstream-contract-consumer.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/just-privacy.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-1b26d60c-axiom-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-1b26d60c-axiom-audit.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-1b26d60c-focused-cardinality-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-1b26d60c-focused-checks.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-1b26d60c-focused-fsl-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-1b26d60c-focused-tests-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-1b26d60c-test-push.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-axiom-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-axiom-audit.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-batch-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-batch-forced-three.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-build-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-check-cardinality.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-consumer-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-consumer-check.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-export-identity.txt
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-lake-check-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-lake-check-default-target.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-lake-check-default-target.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-lake-check-from-export.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-lake-check-from-export.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-ordinary-build.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-prepare-all-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-prepare-all.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-prepare-all.timing.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-query-module.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-rss.time
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-selection-budget-controls.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-test-file-Cardinality.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-test-file-FiniteSubsetLiteralTests.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-test-file-FiniteSubsetLiterals.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-c9cf1384-test-commit.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/admission-budget-units.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/axiom-audit.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/batch-3122a91d-lake-build.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/failed-gate-race.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-beam-doctor.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-doctor.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-focused-rss.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-focused-rss.time
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-imports-Cardinality.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-just-list.txt
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-lint-Cardinality.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-profile-Cardinality.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-reelaborate-FiniteSubsetLiteralTests.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-reelaborate-FiniteSubsetLiterals.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-test-commit.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-test-file-FiniteSubsetLiteralTests.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-test-file-FiniteSubsetLiterals.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/verify-3122-test-push.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/native-analysis.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/native-candidate-scope.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/native-convergence.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/native-lint-code-quality.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/native-native-checks.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/native-recovery-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/native-recovery-focused-controls.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/native-recovery-hooks.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/native-recovery-selectors.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/native-recovery.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/rc2-focused.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/rc2-verification.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/paired-22b20c24/samples.tsv
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/paired-22b20c24/targeted-rebuild-run1.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/paired-22b20c24/targeted-rebuild-run2.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/paired-22b20c24/targeted-rebuild-run3.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/t088-doctor.txt
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/t089-run-at-failure.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/t089-serve.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/t089-update.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/t091-check-file-Cardinality.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/t091-check-file-FiniteSubsetLiterals.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/t091-stale-version.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-FiniteSubsetLiteralTests-green.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-FiniteSubsetLiteralTests-post-save.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-FiniteSubsetLiterals-barrier.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-FiniteSubsetLiterals-green.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-cardinality-green.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-cardinality-red.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-check-cardinality-restored-green.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-dirty-update.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-refresh-dependency.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-save-cardinality.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-update-restored.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-v1-sync-red.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-v1-update.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-v2-save.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-v2-sync-green.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/verify-3122-v2-update.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/source-derived-repair.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/verification-2c78f638.md
+Not checked (unsupported syntax): justfile
+Not checked (unsupported syntax): scripts/beam-doctor.sh
+Not checked (unsupported syntax): scripts/beam-env.sh
+Not checked (unsupported syntax): scripts/beam-loop.sh
+Not checked (unsupported syntax): scripts/beam-release-workspace.sh
+Not checked (unsupported syntax): scripts/build-timing.sh
+Not checked (unsupported syntax): scripts/cache-get.sh
+Not checked (unsupported syntax): scripts/lean-admission.sh
+Not checked (unsupported syntax): scripts/setup-beam.sh
+Not checked (unsupported syntax): specs/001-catalogue-inputs-for-the-cas/checklists/requirements.md
+Not checked (unsupported syntax): specs/001-catalogue-inputs-for-the-cas/plan.md
+Not checked (unsupported syntax): specs/001-catalogue-inputs-for-the-cas/quickstart.md
+Not checked (unsupported syntax): specs/001-catalogue-inputs-for-the-cas/spec.md
+Not checked (unsupported syntax): specs/001-catalogue-inputs-for-the-cas/tasks.md
+Not checked (unsupported syntax): specs/002-foundational-corpus-sweeps/tasks.md
+Push syntax: 83 file(s) checked; 0 syntax error(s); 588 file(s) not checked.
+Parsers: Python, Sage, JSON, TOML. Behavioral tests were not run; full language checks and suites run in CI.
+test-push: docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/Consumer.lean is outside the package library; it will be elaborated standalone
+test-push: outgoing Lean files: docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/Consumer.lean
+test-push: no direct importing modules in LeanCategories
+lean-admission: entry_utc=2026-12-05T14:35:56Z entry_ms=158215170 budget_ms=600000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=scripts/build-timing.sh --log bash -c $'\n  set -euo pipefail\n  tmp="${TMPDIR:-$PWD/.tmp}"\n  mkdir -p "$tmp"\n  check_file() {\n    local source_path="$1" module out\n    case "$source_path" in *.lean) ;; *) echo "test-push: not a .lean path: $source_path" >&2; exit 2 ;; esac\n    module="${source_path%.lean}"; module="${module//\\//.}"\n    out="$tmp/lean-push-$$-$(printf "%s" "$module" | tr "/." "__").olean"\n    echo "test-push: compile $module"\n    lake build --no-ansi "+$module"\n    echo "test-push: elaborate $source_path"\n    lake env lean -o "$out" "$source_path"\n  }\n  for source_path in "$@"; do\n    case "$source_path" in\n      LeanCategories/*) check_file "$source_path" ;;\n      *) echo "test-push: elaborate standalone $source_path"\n         lake env lean "$source_path" ;;\n    esac\n  done\n  if [ -n "${LEAN_CATEGORIES_PUSH_IMPORTERS:-}" ]; then\n    while IFS= read -r importer; do\n      [ -n "$importer" ] && check_file "$importer"\n    done <<< "$LEAN_CATEGORIES_PUSH_IMPORTERS"\n  fi\n  just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry\n' _ docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/Consumer.lean 
+lean-admission: acquired_ms=158215270 wait_ms=100 remaining_ms=599900
+run: 5f52fce9a024-20261205T143556.718018845Z
+revision: 5f52fce9a0249bf69f7c098d450a7af690e80a4e
+toolchain: leanprover/lean4:v4.37.0-rc2
+host: ubuntu
+mathlib_revision: f32678fb6cd34a4a6cd8eb0f89cab6197b079716
+input: test-push  docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/Consumer.lean
+build-timing: durable log -> build-logs/5f52fce9a024-20261205T143556.718018845Z.log
+build-timing: timing log -> build-timings/5f52fce9a024-20261205T143556.718018845Z.log
+test-push: elaborate standalone docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/Consumer.lean
+CardinalLiteral.denote_finite : ∀ (n : ℕ), (CardinalLiteral.finite n).denote = { as := ↑n }
+@CardinalLiteral.denote_inj : ∀ {a b : CardinalLiteral}, a.denote = b.denote ↔ a = b
+=== Running: Lean no-sorry scan ===
+No sorry declarations in tracked Lean sources.
+elapsed_seconds: 3.021
+build-timing: 0 timed module jobs -> build-timings/5f52fce9a024-20261205T143556.718018845Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=158218340 elapsed_ms=3170 status=0
+# Push publication directive
+
+Let the push hook run its declared bounded checks once. Read their actual scope:
+syntax checks do not establish behavioral correctness.
+
 The shared Spec Kit contribution-alignment stage owns the substantive review before
 final delivery. Reuse its evidence while the relevant inputs are unchanged.
 Checkpoint pushes do not restart that review, a full suite, a build, or provisioning.
@@ -6,3 +707,10 @@ After a hook changes files, inspect the diff and repeat only the checks and revi
 whose inputs changed. Correct every actual finding before claiming completion.
 pre-push: checks took 3.4s
 hook_exit=0
+
+## empty stdin
+test-push: no ref lines on stdin; refusing to guess the outgoing candidate
+error: Recipe `test-push` failed with exit code 2
+ai-review-ci push gate failed: just test-push; see the output above.
+pre-push: checks took 0.0s
+hook_exit=1

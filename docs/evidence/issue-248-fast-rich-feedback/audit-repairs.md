@@ -120,3 +120,26 @@ calls.
 - Candidate-scope red/green witnesses with a temporary index (`native-candidate-scope.log`):
   a staged Lean blob that differs from the worktree is refused; an unselected dirty imported
   dependency is refused; and a staged candidate identical to the worktree compiles and exits 0.
+
+## Second re-review (`smxai4nrh`)
+
+### D2-01 — empty pre-push stdin was a vacuous green
+
+`test-push` now rejects an empty ref stream before running the shared checks or claiming a
+zero-file success: `test-push: no ref lines on stdin; refusing to guess the outgoing candidate`,
+exit 2. The actual `ai-review-ci` pre-push hook was rerun with full output:
+- valid new-branch refs: exit 0, outgoing range c87b8134..HEAD, consumer `Consumer.lean` elaborated
+  standalone (`ai-review-ci-pre-push.log`);
+- empty stdin: hook exits 1 with the same refusal.
+`just test-push </dev/null` independently exits 2.
+
+### D3-01 — actual downstream contract consumer
+
+The public `dzackgarza/lean-cas-dsl-leaf-contracts` repository at revision `1c598685` is the actual
+dependent contract consumer. It builds `CasContract` against this worktree through a Lake path
+dependency on the same rc2 toolchain and package store: `Build completed successfully (5879 jobs)`,
+exit 0; `CasContract/InterfaceTests.lean` imports the changed `Foundation.Cardinality` module and
+checks the registered `setsCardinality` functor and object families. The exact revision, override,
+command and log are in `downstream-contract-consumer.md`; the checkout is scratch, not vendored, and
+not an input to `just test-ci`. The local consumer package remains as the explicit
+positive/separating use.
