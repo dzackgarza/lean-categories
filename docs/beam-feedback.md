@@ -25,6 +25,16 @@ the caller's budget, and `build-timings/*.admission.log` records entry, acquisit
 completion. A resident server keeps the lock for its lifetime; stop it (`just beam stop`) before an
 external Lake build, as Beam's own setup and sync contracts require.
 
+Ordinary producers get one ten-minute entry-to-completion allowance. `scripts/lean-admission.sh`
+refuses a larger budget unless the caller states `LEAN_ADMISSION_BOUNDARY=delivery`; only the full
+`just test` gate is the delivery boundary. This is the remedy for the two caller-budget defects the
+#248 evidence review found (a 1,800,000 ms axiom audit and a 7,200,000 ms ordinary build). The
+routine axiom audit runs `LeanCategories/Tools/AxiomAudit.lean` through the already built library
+instead of `lake exe`, whose native compilation of every module was the measured reason the old
+audit needed an extended allowance. The exact compliant entries, refusal control and the
+`LeanCategories.All` preparation are in
+[`docs/evidence/issue-248-fast-rich-feedback/acceptance-22b20c24.md`](evidence/issue-248-fast-rich-feedback/acceptance-22b20c24.md).
+
 The five layers are the existing ones, not a menu:
 
 | Layer | Caller | Command |
@@ -79,11 +89,15 @@ Mathlib `7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd`, with the existing warm build
 | Scenario | What it measures | Result |
 | --- | --- | --- |
 | Red witness, old worktree-local lock (`docs/evidence/.../red-witnesses.md`) | two actual Lean producers started together | second exited 124 after 120 ms while its inner bound began after acquisition; the first ran 39 090 ms |
-| Focused check after the repair (`just test-file`) | one real compiler check, entry through admission + completion | see the table under "Re-verification at `3122a91d`" |
+| Focused check after the repair (`just test-file`) | one real compiler check, entry through admission + completion | median 2 065 ms, p95 2 232 ms over 5 warm samples (`runs/paired-22b20c24/samples.tsv`) |
+| Beam diagnostics (`just check-file`) | pinned Beam server start, update and completed diagnostics on one file | median 4 434 ms, p95 4 919 ms over 5 warm samples |
+| Forced dependent rebuild | three module `.olean`s removed, then real elaboration of the changed module and both dependents | median 5 721 ms, p95 6 090 ms over 3 samples; module times 1.1 s / 1.3–1.7 s / 1.9 s |
 | Beam versioned diagnostics | edit → completed diagnostics on the warm session | 118–165 ms per `sync` at versions 2–5 |
 | Small checkpoint | checkpoint eligibility on the elaborated file | 3 075 ms (`t091-save-Cardinality2.json`); 2 121 ms re-verified at `3122a91d` |
 | Dependent refresh | affected importer reopened through Beam | 3 494 ms (`Cardinality`), 4 828 ms (`FiniteSubsetLiteralTests`); importer `FiniteSubsetLiterals` re-verified at 2 800 ms |
 | Independent batch | existing Lake build of the changed declaration and its dependents | 8 585 jobs, 145 s, exit 0 at `3122a91d` |
+| Independent kernel check | exported changed module replayed through `lake check --from-export` | `judgement: accepted`, kernel success, only `propext`, `Classical.choice`, `Quot.sound`; 580 s, exit 0 |
+| Whole-library preparation | `lake build LeanCategories.All` inside the ten-minute ordinary budget | 13 092 jobs, `elapsed_ms=553160`, exit 0 |
 
 The old failure mode was not a slow compiler alone: a separate process per probe lost the
 elaborated context and a worktree-local lock let a second producer contend. The loop removes the
@@ -119,12 +133,26 @@ audits are the independent verdict.
 
 ## Co-development with a consumer workspace (T092)
 
-A consumer workspace on the same pinned toolchain can be inspected with the same script by passing
-its root: `BEAM_WORKSPACE_ROOT=/path/to/consumer scripts/beam-loop.sh check <file>`. The consumer is
-never imported into this package, `just test-ci` remains buildable without any downstream package,
-and a downstream answer is evidence at its own owner, never mathematical authority here. A changed
-formal interface reaches a consumer by the consumer re-pinning a published revision; an interactive
-checkpoint is not a release.
+A consumer workspace on the same pinned toolchain is exercised with a real file outside the package,
+`.tmp-consumer/Consumer.lean` (source retained at
+`docs/evidence/issue-248-fast-rich-feedback/consumer/Consumer.lean.txt`). It imports only
+`LeanCategories.Catalogue.Semantics.Foundation.Cardinality` and checks the changed interface:
+
+```
+lake env lean .tmp-consumer/Consumer.lean
+```
+
+The run exits 0 in 1 720 ms: it prints the types of `CardinalLiteral.denote_finite` and
+`CardinalLiteral.denote_inj`, proves the positive finite denotation, and proves the two separating
+cases (`finite 3 ≠ finite 4`, `finite 3 ≠ ℵ₀`). The transcript and admission record are
+`logs/acceptance-22b20c24-consumer-check.log` and
+`logs/acceptance-22b20c24-consumer-admission.log`. The same script can inspect the consumer root
+with `BEAM_WORKSPACE_ROOT=/path/to/consumer scripts/beam-loop.sh check <file>`.
+
+The consumer is never imported into this package, `just test-ci` remains buildable without any
+downstream package, and a downstream answer is evidence at its own owner, never mathematical
+authority here. A changed formal interface reaches a consumer by the consumer re-pinning a published
+revision; an interactive checkpoint is not a release.
 
 ## What still has independent authority
 

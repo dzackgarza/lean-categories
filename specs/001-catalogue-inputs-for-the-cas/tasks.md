@@ -646,19 +646,22 @@ compilation counts.
   verification; `test-push` adds affected importers/independent checks. Files: `justfile`,
   `scripts/build-timing.sh` only if needed. Acceptance: each recipe runs on a real module and
   writes a durable log; `test-ci` remains the full independent gate.
-- [ ] T091 [US10] #248 FR-059: measure paired real edits on the same host/dependency tuple.
+- [X] T091 [US10] #248 FR-059: measure paired real edits on the same host/dependency tuple.
   Record before/after for a definition/interface edit and a proof-repair example: commands,
   revisions, cache state, host limits, rebuilt modules, first useful diagnostics, complete
   edit-to-result wall time, and final exit status; include cold/warm and speculation/checkpoint
   measurements separately. Files: `build-timings/`, `docs/beam-feedback.md`. Acceptance: the
   evidence names the unchanged consumer and negative controls and distinguishes setup from
-  ordinary edit-loop time; missing/stale/partial execution is marked as such.
-- [ ] T092 [US10] #248 FR-060: document co-development with a compatible consumer workspace using
+  ordinary edit-loop time; missing/stale/partial execution is marked as such. Evidence:
+  `docs/evidence/issue-248-fast-rich-feedback/acceptance-22b20c24.md` (warm median/p95),
+  `runs/paired-22b20c24/`, and `docs/beam-feedback.md`.
+- [X] T092 [US10] #248 FR-060: document co-development with a compatible consumer workspace using
   the same pinned toolchain and shared store conventions, without importing downstream packages or
   making formal gates depend on Beam/runtime artifacts. Files: `docs/beam-feedback.md`,
   `specs/001-catalogue-inputs-for-the-cas/quickstart.md`. Acceptance: a documented command shows
   a changed declaration inspected/checked against a consumer workspace path while `just test-ci`
-  remains downstream-independent.
+  remains downstream-independent. Evidence: `.tmp-consumer/Consumer.lean`, retained at
+  `docs/evidence/issue-248-fast-rich-feedback/consumer/Consumer.lean`, run in 1 720 ms.
 - [X] T093 [US10] #248: update existing feature 001/002 planning records in place (this spec,
   plan, quickstart, tasks and relevant 002 tasks note) so the working feedback loop is the
   default. Files: this feature's files, `specs/002-foundational-corpus-sweeps/tasks.md` note only

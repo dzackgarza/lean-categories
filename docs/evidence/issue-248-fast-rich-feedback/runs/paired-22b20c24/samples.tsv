@@ -1,0 +1,13 @@
+test-file FiniteSubsetLiteralTests run1	2200	0
+test-file FiniteSubsetLiteralTests run2	2065	0
+test-file FiniteSubsetLiteralTests run3	888	0
+test-file FiniteSubsetLiteralTests run4	2232	0
+test-file FiniteSubsetLiteralTests run5	727	0
+check-file Cardinality run1	4919	0
+check-file Cardinality run2	3906	0
+check-file Cardinality run3	4430	0
+check-file Cardinality run4	4448	0
+check-file Cardinality run5	4434	0
+targeted rebuild run1	6090	0
+targeted rebuild run2	5717	0
+targeted rebuild run3	5721	0

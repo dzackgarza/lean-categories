@@ -1,0 +1,6 @@
+export: .tmp/cardinality.ndjson
+source_module: LeanCategories.Catalogue.Semantics.Foundation.Cardinality
+producer: lake env leanexport LeanCategories.Catalogue.Semantics.Foundation.Cardinality
+bytes: 2603626330
+lines: 45741650
+sha256: 5a932cfc2ea133cf18cb5870a1f4a451a44ed520e09122676d7302ffa13ad268

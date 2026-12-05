@@ -232,5 +232,9 @@ replay. Full log: `logs/batch-3122a91d-lake-build.log`.
 ## What this does not claim
 
 This is one source-derived definition/proof repair with its Beam and Lake evidence. It does not
-close #248 or feature 001 phase 51: the consumer-workspace execution (T092), the complete paired
-RSS/cache study, the remaining controls and native owner-sdd run `4db95419` remain open.
+close #248 or feature 001 phase 51 on its own. The consumer-workspace execution (T092), the
+independent `lake check --from-export` replay, the caller-budget remedy and representative warm
+samples are now recorded in
+[`acceptance-22b20c24.md`](acceptance-22b20c24.md); native owner-sdd run `4db95419`, the independent
+non-author M10 review and the remaining #248 controls stay open. Nothing here is mathematical
+authority beyond the reviewed repair.
