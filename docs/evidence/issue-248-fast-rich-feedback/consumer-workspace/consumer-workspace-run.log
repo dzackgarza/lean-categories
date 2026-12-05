@@ -1,5 +1,5 @@
-# consumer workspace run at 80464049a52e593318bd39dbc81f263bc99d23dc
+# consumer workspace run at 4893441166ccc6df22071dfe612d355c025e721f
 # toolchain leanprover/lean4:v4.37.0-rc2
 CardinalLiteral.denote_finite : ∀ (n : ℕ), (CardinalLiteral.finite n).denote = { as := ↑n }
 @CardinalLiteral.denote_inj : ∀ {a b : CardinalLiteral}, a.denote = b.denote ↔ a = b
-exit=0 wall_ms=1090
+exit=0

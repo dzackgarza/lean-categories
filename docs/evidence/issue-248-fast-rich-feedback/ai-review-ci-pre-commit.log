@@ -1,0 +1,19 @@
+# actual ai-review-ci pre-commit hook at 4893441166ccc6df22071dfe612d355c025e721f
+Not checked (unsupported syntax): README.md
+Staged syntax: 0 file(s) checked; 0 syntax error(s); 1 file(s) not checked.
+Parsers: Python, Sage, JSON, TOML. Behavioral tests were not run; full language checks and suites run in CI.
+test-commit: no staged/selected Lean files; shared non-Lean check already ran
+# Commit checkpoint directive
+
+Read this at every commit.
+
+Remove all code comments from each changed file before committing. Keep design rationale in the specification.
+
+- Autoformatter output is canonical. Re-stage and commit formatter rewrites.
+- Commit everything this session produced. No undecided untracked files.
+- A checkpoint may be red when it marks a step toward a fix.
+- A deliberately failing red proof uses `ai-review-ci red-commit` with the focused test command and its fresh native test report; consult its help for the required arguments. A passing syntax hook is compatible with a failing behavioral regression.
+- Keep commit and push hooks bounded to their declared changed-file checks. Move builds, test suites, dependency installation, and provisioning into explicit preparation or milestone/CI recipes. Keep hooks active; repair an expensive hook at its owner rather than bypassing it or manually duplicating it.
+- The commit message body carries the reasoning: what changed and why, what was ruled out, what evidence settled it.
+pre-commit: checks took 0.2s
+hook_exit=0

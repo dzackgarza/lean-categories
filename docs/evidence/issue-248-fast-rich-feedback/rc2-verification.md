@@ -40,7 +40,9 @@ The dependency tree was provisioned by `scripts/cache-get.sh` in 3 m 13 s: 8,765
 | `lake lint --code-quality` on the changed module | exit 0 in 2.33 s, machine-readable records (`native-lint-code-quality.log`) |
 
 The same gate was rerun at the evidence commit `e8e1dc57` (same Lean tree) and exited 0 in 21.3 s;
-its `build-timings/e8e1dc57…` records are retained.
+its `build-timings/e8e1dc57…` records are retained. After the audit repairs it was rerun at
+`48934411`: exit 0 in 40.0 s with one timed module job (the candidate-scope witness had invalidated
+one olean), and its `build-timings/48934411…` records are retained.
 
 The fresh cold build ran in the first gate attempt: `LeanCategories.All` reached 13,094 jobs and
 `Build completed successfully` in the `c1cca72b` log (2.8 MB retained). That attempt then stopped at
