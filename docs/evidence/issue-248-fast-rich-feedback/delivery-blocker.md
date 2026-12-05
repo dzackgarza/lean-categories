@@ -91,3 +91,34 @@ the current branch head `437adeb405b2fed76a49c6df1ea99f1b941e0d1e`; the commits 
 
 This confirms the blocked delivery step is the repository setting, not a change to the branch,
 the toolchain, or the focused loop.
+
+## Integration of `main` and verification at `82d91540`
+
+`origin/main` had advanced to `7cb2ce37` while this branch was at `6c0db0f4`. That change removed
+constitution article E9 (Construction cost) and its rows from the four feature plans, and reduced
+the plan-template references to `E1-E8`. The merge was performed rather than left as a conflict
+for whoever opens the pull request:
+
+- `git merge --no-ff origin/main` produced one conflict, the `E1-E9` row in
+  `specs/001-catalogue-inputs-for-the-cas/plan.md`. It was resolved to main's `E1-E8`, keeping this
+  feature's `E10` row and its #248 notes. The branch had no other `E9` reference, so the owner's
+  removal is now consistent across the constitution and all four plans.
+- The same resolution corrected a pre-existing false reference: the plan attributed "durable
+  handoff of decisions and evidence" to article M12, whose actual subject is "Defect records and
+  workarounds", and paraphrased M13 as "Non-authoritative computational tools" rather than
+  "Evidence model". The rows now name the real articles and state the corresponding check; the
+  Beam diagnostics remain explicitly non-authoritative.
+- `scripts/lean-admission.sh` auto-merged: main removed comments only, and this branch's nested
+  producer-group logic is intact. `bash -n` passes on every changed shell script.
+
+Fresh evidence at the merged head `82d915407ed6`:
+
+- `LEAN_TEST_TIMEOUT=600s just test-file` on `Foundation/Cardinality.lean`,
+  `Foundation/FiniteSubsetLiterals.lean` and `FiniteSubsetLiteralTests.lean`: exit 0, `Build
+  completed successfully` at 5,854, 6,650 and 6,652 jobs, `elapsed_ms=1960`, `2040`, `2050`.
+- `just check-file LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean`: Beam document
+  `version: 1`, `save_ready: true`, all diagnostic counts zero, `beam check: exit=0
+  elapsed_ms=5557`.
+
+The pull-request block below is unchanged by the merge: `gh pr create` still stops with the same
+policy error, so `T094` remains open pending the administrator setting.

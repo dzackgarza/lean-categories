@@ -669,10 +669,10 @@ compilation counts.
 - [ ] T094 [US10] #248: verify the changed workflow on this branch, commit by coherent units, push
   `itree/248`, and open/update a PR whose body contains `Closes #248`. Acceptance: pushed branch,
   open PR with closing text, and recorded command outputs for the demonstrated workflow.
-  Pushed and green (`just test`, exit 0); the PR cannot be opened with the Actions installation
-  token because the repository disables Actions-created pull requests. Exact 403s and the
-  one-command admin recovery are in
-  `docs/evidence/issue-248-fast-rich-feedback/delivery-blocker.md`.
+  Pushed and green (`just test`, exit 0); `main` is integrated at `82d91540` with the `E9`→`E8`
+  plan reconciliation. The PR cannot be opened with the Actions installation token because the
+  repository disables Actions-created pull requests. Exact 403s and the one-command admin recovery
+  are in `docs/evidence/issue-248-fast-rich-feedback/delivery-blocker.md`.
 
 Evidence requirements for T093/T094 (analysis U2): `docs/beam-feedback.md` must include command,
 revision, host/toolchain, cache state, and exit status for doctor/beam inspection, successful and
