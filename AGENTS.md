@@ -4,7 +4,7 @@ Every authorized repository assignment, including research, review, diagnosis, b
 
 > **Planning migration — Spec Kit and itree**
 >
-> Select the task under M11 and locate its owning issue with itree. Use Spec Kit to plan and execute the work.
+> Select the next task under M11 and locate its owning issue with itree. The separately authorized planner maintains the governing Spec Kit plan and tasks. The execution worker implements the assigned task from those approved artifacts without changing their order, method, or acceptance.
 > The issue body and comments hold the intake, source and acceptance evidence; the owning Spec Kit artifacts hold the plan, tasks and completion state.
 > Earlier instructions that assign this work to vault cards or a separate task list
 > identify records to migrate. Match each obligation to its owning issue. Preserve
@@ -438,7 +438,7 @@ agent-memory add --scope project --type context --title <title> --content <conte
 agent-memory add --scope project --type reference --title <title> --content <content>
 ```
 
-Use Spec Kit to plan each work unit selected under M11. Its GitHub issue holds intake, source and acceptance evidence; its owning feature holds the plan and tasks.
+The separately authorized planner prepares the Spec Kit artifacts for work selected under M11. The owning GitHub issue holds intake, source and acceptance evidence; its owning feature holds the approved plan and tasks. An execution assignment binds the selected task in that feature, not the whole issue.
 
 Use `agent-memory retrieve <key>`, `agent-memory update <key>`, and `agent-memory delete <key>` for memory CRUD.
 
