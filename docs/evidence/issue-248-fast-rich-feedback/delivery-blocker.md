@@ -259,3 +259,21 @@ $ gh api repos/dzackgarza/lean-categories --jq .permissions
 committed and pushed; the sole missing object is the pull request, and creating it needs either the
 administrator setting `can_approve_pull_request_reviews=true` or the `app/open-math-os` identity
 (or a human) to open it with [`PR_BODY_REOPENED.md`](PR_BODY_REOPENED.md).
+
+## Retry at `4dce77ba` (2026-12-06)
+
+The focused loop was re-exercised at the current branch head and recorded in
+[`verification-a4f6cf83.md`](verification-a4f6cf83.md); the record commit is `4dce77ba` on
+`origin/itree/248`. The delivery attempt was repeated immediately after that push:
+
+```
+$ git push origin HEAD:refs/heads/itree/248
+   a4f6cf83..4dce77ba  HEAD -> itree/248
+$ gh pr create --base main --head itree/248 --body-file .../PR_BODY_REOPENED.md
+pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)
+$ gh pr list --head itree/248 --state all
+[{"number":249,"state":"MERGED", ...}]
+```
+
+Nothing about the branch, the recipes or the evidence changed the policy answer; the branch is
+delivery-ready and the same two recovery routes still apply.
