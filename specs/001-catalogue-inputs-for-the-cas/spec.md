@@ -956,7 +956,7 @@ functor that sends an object to its underlying object (`Reg/Entry.lean`, `Functo
 | SC-009 | Source fidelity | each new declaration cites a source checked clause by clause |
 | SC-010 | COMPLAINTS.md registry and catalogue entries of FR-047 to FR-052 | 7 of 7 closed with their evidence |
 | SC-011 | Initial finite mathematical interface (FR-054) | T089 and its exact prerequisites pass all stated formal tests, source review and registration |
-| SC-012 | Real author feedback (#248, FR-053) | Every FR-053a–FR-053s requirement is evidenced at the delivered pin: all T088 and US10 controls pass on real edits with independent batch verification, and the full original gates remain green. No requirement is discharged by a disclosure, a relabelled record or an earlier-pin substitution |
+| SC-012 | Real author feedback (#248, FR-053) | Every FR-053a–FR-053u requirement is evidenced at the delivered pin: all T088 and US10 controls pass on real edits with independent batch verification, and the full original gates remain green. No requirement is discharged by a disclosure, a relabelled record or an earlier-pin substitution |
 | SC-013 | Ordinary mathematical construction interfaces and selected ranking comparisons | Every named owner task in the opening mathematical-interface section has its actual checked object and map declarations, source reviews and stated comparisons; T077 includes the selected #10 ranking comparisons. Apply the respective task acceptance and independent review, not downstream fixtures as definition evidence. |
 
 ## Fast, rich Lean Beam/Lake feedback for mathematical formalization (issue #248)
@@ -985,7 +985,7 @@ speculation, a continued speculative handle, a version invalidation, a changed d
 checkpoint reuse and the focused consumer all produce typed, source-located results; the failure
 of the intended mathematics is reported as such, not as a transport error or an old success.
 
-### Feedback-loop requirements (FR-053a–FR-053s)
+### Feedback-loop requirements (FR-053a–FR-053u)
 
 - **FR-053a (loop)**: The repository MUST expose a documented `just beam` operation using the
   toolchain-bundled `lean-beam` and its supported MCP/CLI interface, with the upstream agent
@@ -1056,9 +1056,14 @@ of the intended mathematics is reported as such, not as a transport error or an 
   declaration with its signature, universe parameters and instance context; its definition;
   its references; the current goals with hypotheses and target; document symbols; workspace
   symbols; and `todo` reporting holes, sorries, errors, code actions and incomplete proofs, each
-  classified. Successful and failed speculation, versioned sync, stale-content rejection,
-  checkpoint and dependent refresh remain separate recorded rows. Earlier-pin evidence is reused
-  only where toolchain, declaration sources, harness and protocol inputs are unchanged.
+  classified. Diagnostics MUST be requested with the supported all-severity selection whenever
+  warnings or information are in scope: the default error-only stream is not a complete diagnostic
+  result. The returned per-severity counts and items MUST be kept distinct from readiness — a
+  `save_ready` document with zero blocking errors is **not** acceptance, and a clean readiness
+  reason is not a completed review. Successful and failed speculation, versioned sync,
+  stale-content rejection, checkpoint and dependent refresh remain separate recorded rows.
+  Earlier-pin evidence is reused only where toolchain, declaration sources, harness and protocol
+  inputs are unchanged.
 - **FR-053k (status contract)**: Every private wrapper subcommand MUST return a non-zero status
   whenever the returned envelope reports Lean failure — `success: false` or non-empty blocking
   diagnostics — for `check`, `run-at*`, `sync` and `refresh` alike. A transport-level success, an
@@ -1126,6 +1131,22 @@ of the intended mathematics is reported as such, not as a transport error or an 
   as an open obligation with its evidence, not silently abandoned. Broad `lake shake` runs and
   automatic or mechanical import rewriting remain forbidden in the hot loop, and adding imports
   merely to turn the diagnostic green is not a decision.
+- **FR-053t (admission budget cap and refusal)**: Every admitted Lean producer MUST run under the
+  existing single machine-wide slot with its budget measured from entry to completion, covering
+  admission wait and producer completion. The **ordinary caller maximum is 600,000 ms**; a request
+  above it MUST be **refused before the producer starts**, with a distinct non-zero policy status
+  and the refusal recorded. Expiry within a longer allowance is not refusal and MUST NOT satisfy
+  this requirement. Only an explicitly declared **delivery/CI boundary** may request a larger
+  budget, and that exception MUST be the only one. The cap, the refusal status and the exception
+  MUST be stated where the caller reads them, so a one-hour ordinary allowance cannot be presented
+  as compliant.
+- **FR-053u (justfile documentation, alias privacy and ownership)**: The private default listing
+  MUST carry a `[doc("…")]` describing its ownership and caller, exactly as each public selector
+  does. Every alias of a private recipe MUST itself be private, so no alias can expose a
+  non-focused recipe. `README.md` MUST state the ownership of the build, test and shared-QC logic —
+  which caller owns each tier and which recipe delegates to the shared profile. These additions
+  MUST NOT expose any non-focused recipe: `just --list` still shows exactly the documented focused
+  selectors.
 
 Issue #248 explicitly does not introduce latency targets, paired timing experiments,
 statistical reporting, profiling campaigns or performance acceptance gates. Any figures recorded

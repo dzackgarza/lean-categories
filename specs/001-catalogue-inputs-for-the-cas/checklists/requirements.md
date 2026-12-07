@@ -18,7 +18,7 @@
 - [x] Success criteria are measurable
 - [x] All acceptance scenarios are defined
 - [x] Edge cases are identified
-- [x] Scope is bounded: issues #182 to #225, the scaffolding of the 51 categories and the seven COMPLAINTS.md entries of FR-047 to FR-052, the LC-16 registration gate of FR-051 (e), FR-053 and FR-053a–FR-053s, and the ordinary mathematical construction interfaces in the opening specification
+- [x] Scope is bounded: issues #182 to #225, the scaffolding of the 51 categories and the seven COMPLAINTS.md entries of FR-047 to FR-052, the LC-16 registration gate of FR-051 (e), FR-053 and FR-053a–FR-053u, and the ordinary mathematical construction interfaces in the opening specification
 - [x] Dependencies and assumptions identified
 
 ## Feature Readiness
@@ -38,7 +38,7 @@
 - [x] CHK248-007 FR-053h keeps the formal gate independent of downstream packages and keeps the one-way evidence firewall (Beam/leaf/runtime not mathematical authority).
 - [x] CHK248-008 Acceptance is tied to real catalogue/registry modules plus unchanged importing consumer and negative controls; proposed warm targets are labelled defaults, not acceptance thresholds.
 - [x] CHK248-009 FR-053i requires the complete upstream skill at its real harness path, the setup script's own check output naming harness, resolved path and bundle identity, and a harness-side invocation of the pinned workflow; a blocker leaves the requirement open and a CLI-only transcript is not a substitute.
-- [x] CHK248-010 FR-053j requires a delivered-pin inspection matrix covering signature/universe/instance context, definitions, references, goals, document and workspace symbols, and `todo` for holes/sorries/errors/actions/incomplete proofs, with speculation, sync, stale, checkpoint and refresh as separate rows; earlier evidence only where its inputs are unchanged.
+- [x] CHK248-010 FR-053j requires a delivered-pin inspection matrix covering signature/universe/instance context, definitions, references, goals, document and workspace symbols, and `todo` for holes/sorries/errors/actions/incomplete proofs, with speculation, sync, stale, checkpoint and refresh as separate rows and earlier evidence only where its inputs are unchanged; it also requires the supported all-severity selection whenever warnings or information are in scope, keeps returned per-severity counts/items distinct from readiness, and treats `save_ready` with zero blocking errors as not acceptance.
 - [x] CHK248-011 FR-053k fixes one status contract: every subcommand returns non-zero on `success: false` or non-empty blocking diagnostics, including `sync`/`refresh`; a transport success or empty stream is never elaboration success.
 - [x] CHK248-012 FR-053l demonstrates failed preparation/certification/replacement preserving and reusing the same certified entry with its marker intact and no unrelated re-elaboration, and evaluates the native artifact-cache, mapping, on-demand restoration and `restoreAllArtifacts` at the delivered pin with a concrete inapplicability reason if ruled out.
 - [x] CHK248-013 FR-053m requires machine-readable target/query JSON with documented building behaviour, real-declaration profiling read as data, `lint --code-quality` consumed as data where exit zero is not zero findings, and `lake check`/`lake comparator` JSON verdicts, with no thresholds or campaign.
@@ -48,6 +48,8 @@
 - [x] CHK248-017 FR-053q requires the dependent's own failing control, a non-vacuous refusal helper, documentation naming the lemmas the final proof uses, and a downstream consumer that builds its contract test rather than replaying it, with no statement rewritten to manufacture an interface change.
 - [x] CHK248-018 FR-053r requires `AxiomAudit` to emit a machine-readable declaration count, the distinct axiom multiset actually observed and an explicit `sorryAx: false`; a silent exit-zero run is not a clean audit, the acceptance evidence quotes the emitted count, unsupported figures are replaced or removed, the lint-audit count is attributed to the lint audit, and deleting a figure alone does not satisfy the requirement.
 - [x] CHK248-019 FR-053s requires import analysis on a settled tree followed by an explicit recorded decision for every suggested direct import (genuine missing import added import-only, deliberate side-effect import preserved with its reason), records any unrepaired incomplete set as an open obligation, and retains the ban on broad hot-loop shake runs, automatic import rewriting and green-by-addition.
+- [x] CHK248-020 FR-053t requires the owner's 600,000 ms ordinary caller maximum measured entry-to-completion including admission wait, refusal before the producer starts with a distinct non-zero policy status, no acceptance by expiry within a longer allowance, and an explicit delivery/CI boundary as the only larger-budget exception, all stated where the caller reads them.
+- [x] CHK248-021 FR-053u requires `[doc("…")]` on the private default listing, privacy for every alias of a private recipe, and README ownership of the build/test/shared-QC logic, without exposing any non-focused recipe (`just --list` unchanged).
 
 ## Notes
 
