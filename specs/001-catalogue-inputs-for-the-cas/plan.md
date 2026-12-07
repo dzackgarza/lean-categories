@@ -142,6 +142,11 @@ the finding it answers.
   `refresh` alike. `run-at*` and `check` already map; the default branch that `exec`s `sync` must
   route through the same mapping. A retained post-change record shows a failed speculation exiting
   non-zero and a `sync` on a document with blocking errors exiting non-zero.
+- **Controls**: the contract is accepted only with three recorded controls together — a **successful**
+  `check`/`sync`/`refresh` that exits 0 on a clean document, a `sync` or `refresh` on a document with
+  blocking errors that exits non-zero, and a failed speculation that exits non-zero. A red-only record
+  cannot distinguish the contract from a wrapper that always fails, and a green-only record cannot
+  distinguish it from one that always passes.
 - **Reason**: the issue requires the agent to "distinguish Lean semantic errors from transport,
   timeout, stale-content and environment failures". Today `runs/t091-sync-before-repair.json`
   carries three errors and a populated `blocking_diagnostics` with `exit_status: 0`, and the only
@@ -165,6 +170,12 @@ the finding it answers.
   | workspace symbols | `workspace-symbols` | cross-file symbol lookup result |
   | outstanding obligations | `todo` | holes, sorries, errors, code actions and incomplete proofs, each classified |
 
+  Each row MUST be accepted on its **semantic content**, not on the presence of an envelope: the
+  signature row must show a real declaration's type with its universe binders and instance
+  arguments; the definitions/references rows must name a real module and position; the goals row
+  must show hypotheses and a target; the symbols rows must return entries; and the `todo` row must
+  either list classified obligations or state, with the file named, that none were found — an empty
+  or absent witness is not a pass.
   Successful and failed speculation, versioned `sync`, stale-content controls, checkpoint and
   dependent refresh remain **separate** rows (D-52.2 owns the status contract; the delivered-pin
   record already covers speculation, save, refresh and the `contentModified` control). A truncated
@@ -212,6 +223,14 @@ the finding it answers.
   plan's evidence quotes the emitted number. The unsupported "233 declarations" figure is replaced
   by that output or deleted, and the "20,742" figure is attributed to the Mathlib lint audit it
   actually comes from.
+- **Controls**: the emitted summary is accepted only when a consumer **parses** it and finds
+  (i) a declaration count that an independent count of the audited constants matches,
+  (ii) the axiom multiset equal to exactly `propext`, `Classical.choice`, `Quot.sound`, and
+  (iii) `sorryAx: false`; plus a **negative** control in which a deliberately `sorry`-bearing or
+  axiom-bearing probe declaration makes the same audit report a violation and exit non-zero, and a
+  **malformed/incomplete-report** control showing that a truncated or unparseable summary is treated
+  as a failure rather than as zero findings. Printing the text `sorryAx: false` without those checks
+  is not a machine-readable true result.
 - **Reason**: the criterion requires "the machine-readable result rather than process-success
   alone"; today the audit's log is eight lines with no output, so "audited and clean" and "audited
   nothing" are indistinguishable. The tool file is not a statement and no mathematics changes.
@@ -219,11 +238,16 @@ the finding it answers.
 
 ### D-52.6 The import diagnostic is exercised only on a settled tree, and decided deliberately
 
-- **Decision**: run the import analysis after the tree is settled so the "out of date oleans"
-  refusal cannot occur, then record either a clean exit-0 result or an explicit decision for each
-  reported direct import: a genuine missing direct import is added (import-only edit), and a
-  deliberate side-effect import is recorded with its reason. The changed module's incomplete direct
-  import set is recorded as an obligation if left unrepaired.
+- **Decision**: run the native import analysis on the **settled** tree — the target is the changed
+  module `LeanCategories.Catalogue.Semantics.Foundation.Cardinality` (the PR's only removed direct
+  import case) with the tree fully built, so the "out of date oleans" refusal cannot occur — and
+  record an explicit decision for every reported suggestion. The record MUST contain **both** decision
+  classes: at least one genuine missing direct import that is added as an import-only edit and
+  verified by the focused consumer of that module, and at least one deliberate side-effect import
+  recorded with its reason and preserved. An empty suggestion set, or a zero-suggestion run, is
+  reported with the exact command and target that produced it but does **not** by itself satisfy the
+  requirement; the changed module's incomplete direct import set is recorded as an obligation if left
+  unrepaired.
 - **Reason**: the retained runs both exit 1 after the diagnostic reports imports; `lake shake`
   suggestions include `public import Init`-style entries that are frequently false positives for
   deliberate side-effect imports, and this repository's policy forbids automatic import edits.
@@ -337,6 +361,43 @@ the finding it answers.
   profiling at all.
 - **Excluded**: a profiling campaign, performance thresholds, statistical reporting, latency gates,
   a second lint driver, or suppressing a finding to go green.
+
+### D-52.14 LC-248-D01/E02 are discharged by named witnesses, not by the cap alone
+
+- **Decision**: two retained witnesses discharge the audit's D01 and E02 findings, and they are
+  distinct from the budget-cap matrix of D-52.7. **D01 (host-wide admission)**: two producers in
+  *different worktrees* contend for the one slot — one ordinary batch caller and one resident Beam
+  owner — and the record shows serialized acquisition with no overlapping hold, the waiting
+  producer's `wait_ms`, and the loser admitted only after the owner finished. **E02 (deadline
+  placement)**: with the lock held by another producer, the focused selector's clock starts at
+  entry, so the record shows the wait inside the budget and distinguishes "refused/expired while
+  waiting" from "producer failed", with a positive uncontended control afterwards. Both witnesses
+  are recorded in `docs/evidence/issue-248-fast-rich-feedback/` and named in `work.md` so the final
+  assessment can cite them without re-deriving them.
+- **Reason**: `LC-248-D01` and `LC-248-E02` are the two findings the specification audit raised at
+  filing, and the existing evidence covers the budget units and a same-lock expiry but neither a
+  cross-worktree contention pair nor the held-lock entry-to-completion witness at the delivered
+  revision.
+- **Excluded**: a second admission mechanism; raising a budget to make a witness pass; treating an
+  uncontended run as a contention witness.
+
+### D-52.15 The phase closes with one integration and delivery task at the exact candidate
+
+- **Decision**: Phase 53 ends with a single integration task that owns the final state, because the
+  intermediate tasks each change Lean source, scripts, tests or the justfile and therefore invalidate
+  each other's verification. That task runs, at the final candidate and only there: the ordinary
+  batch build of the affected targets, the full CI gate (`just test-ci`) with its real result, the
+  exact downstream consumer result at its own owner, and the assembly of the evidence the independent
+  approach, result and delivery assessments consume. Record-level reconciliation (D-52.12) runs
+  **after** that task, since before it there are no final records to reconcile. T088's umbrella
+  closure is defined over T342–T361, so the M11 selector reaches the new sequence and cannot close
+  the umbrella on T342–T348 alone.
+- **Reason**: the plan review found that no task owned the final ordinary batch, full CI result,
+  exact downstream result or the independent assessment, that T354 pushed an intermediate revision
+  while no final delivery step existed, and that the record reconciliation preceded the records it
+  was meant to reconcile.
+- **Excluded**: a second delivery pipeline; publishing a plan as a substitute for the implementation
+  obligations; closing #248 from a green CI report alone.
 
 ### Ordering and scope of this phase
 
