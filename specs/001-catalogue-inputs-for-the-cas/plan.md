@@ -115,22 +115,25 @@ The audit is recorded at `.specify/workflows/runs/ea89d0b9/work.md` §15–§20 
 independently accepted directions plus a planner-run criterion-5 audit); each decision below names
 the finding it answers.
 
-### D-52.1 The supported harness is the pinned CLI **plus** the installed upstream skill
+### D-52.1 The complete upstream skill is installed and used from the real harness
 
-- **Decision**: the supported path is the pinned bundled `lean-beam` CLI with the upstream skill
-  provisioned under the harness actually in use by `scripts/setup-beam.sh`, and the upstream MCP
-  server left unregistered. Acceptance requires a retained `setup-beam.sh --check` (or install)
-  record naming the harness and the resolved skill path, **and** one harness-side invocation of
-  `just check-file` on a repository file. If no harness target can be installed in the research
-  image, the record says "CLI-only" explicitly and the acceptance map stops claiming an installed
-  harness.
-- **Reason**: the issue permits "(native MCP when supported, upstream CLI otherwise)"; the MCP
-  server creates its own broker runtime and would run Lean outside the shared admission slot
-  (`scripts/setup-beam.sh:83-124`, pinned Beam Setup/MCP transport contract). What the merged
-  evidence shows today is a shell invocation, and the only retained run of the setup script is its
-  MCP **refusal** — the criterion's leading clause is therefore unproven, not false.
+- **Decision**: closing criterion 1 **requires**, mandatorily, both (a) the complete upstream
+  `lean-beam` skill installed at its actual harness path in the real shared research image by
+  `scripts/setup-beam.sh`, confirmed by `--check` output that names the harness, the resolved skill
+  path and the bundle/source identity, and (b) a real harness-side invocation of the pinned Beam
+  workflow on a repository file, recorded with its returned version and diagnostics. The upstream
+  MCP server stays unregistered. If installation is genuinely blocked in the image, criterion 1
+  stays **open** with that blocker recorded at its owner; a CLI-only disclosure does not close it,
+  and the acceptance map is not rewritten to claim otherwise.
+- **Reason**: issue §1 requires the official agent skill "in the real shared research image and
+  agents' actual harnesses (native MCP when supported, upstream CLI otherwise)", and acceptance
+  bullet 1 requires "The actual installed agent harness uses the pinned native Beam workflow". The
+  retained baseline shows a shell invocation and an unconfigured OpenCode skill; MCP would create
+  its own broker runtime and run Lean outside the shared admission slot
+  (`scripts/setup-beam.sh:83-124`, pinned Beam Setup/MCP transport contract).
 - **Excluded**: registering `lean-beam-mcp`; vendoring a second skill into the mathematical
-  library; treating an installed binary as an installed harness.
+  library; treating an installed binary, a CLI transcript, or a truthful limitation as an
+  installed-harness result.
 
 ### D-52.2 One status contract for every wrapper subcommand
 
@@ -147,30 +150,60 @@ the finding it answers.
 - **Excluded**: changing Beam's own envelopes; making a checkpoint or a transport success an
   acceptance verdict; raising timeouts to mask a status defect.
 
-### D-52.3 Evidence must name the event it records, and inspection must be at the delivery pin
+### D-52.3 Inspection is a current-pin operation matrix, and evidence names its event
 
-- **Decision**: a truncated operation record is completed only by the save from the **same**
-  session, matched on `document_progress.updates` and version; otherwise the provenance sentence is
-  removed. "Inspection" claims are backed by `hover`, `definition`, `references` and
-  `document-symbols` runs in the delivery-pin session, or are explicitly labelled as earlier-pin
-  evidence.
-- **Reason**: `runs/rc2-save-checkpoint.json` reports `updates: 255` while the session's envelopes
-  report `153` — different save events; and the rc2 record contains only `update`/`goals`, with the
-  inspection family recorded only at rc1.
-- **Excluded**: presenting a second save as the completion of the first; new probe machinery.
+- **Decision**: "inspection" is satisfied only by the following matrix, run in the **delivered-pin**
+  session against real repository declarations, with every row's operation and result recorded:
 
-### D-52.4 Failure preservation of caches is shown as a recorded failure→reuse pair
+  | Required class | Operation | Recorded result |
+  | --- | --- | --- |
+  | declaration, signature, universe parameters, instance context | `hover`, `signature-help`, declaration print | type, universe binders and instance arguments of a real declaration |
+  | definitions | `definition` | defining module and position |
+  | references | `references` | call sites in the tree |
+  | goals | `goals` at a position | hypotheses and target |
+  | document symbols | `document-symbols` | the file's symbol outline |
+  | workspace symbols | `workspace-symbols` | cross-file symbol lookup result |
+  | outstanding obligations | `todo` | holes, sorries, errors, code actions and incomplete proofs, each classified |
 
-- **Decision**: in a scratch copy at the delivered revision, introduce one leaf error, run the
-  admitted build, and retain the non-zero status with its first diagnostic; then show that
-  untouched modules' artifacts still certify without re-elaborating them (an unchanged dependent
-  elaborates, and the unrelated module's olean is byte-identical before and after). No production
-  statement changes.
-- **Reason**: the criterion names "failure preservation of useful caches"; the only retained
-  failure record (`logs/failed-gate-race.err`) is 0 bytes, so the claim currently rests on an
-  inference from a later warm run.
+  Successful and failed speculation, versioned `sync`, stale-content controls, checkpoint and
+  dependent refresh remain **separate** rows (D-52.2 owns the status contract; the delivered-pin
+  record already covers speculation, save, refresh and the `contentModified` control). A truncated
+  operation record is completed only by the save from the **same** session, matched on
+  `document_progress.updates` and version; otherwise the provenance sentence is removed. Earlier
+  evidence is reused only where toolchain, declaration sources, harness and protocol inputs are
+  actually unchanged, and is otherwise re-run at the delivered pin.
+- **Reason**: issue §1 names signature, universe parameters, instance context, definitions,
+  references, goals, document **and workspace** symbols and outstanding obligations, and separately
+  requires `todo` for holes, sorries, errors, actions and incomplete proofs; the pinned Beam
+  `STATUS.md` "Core Lean Surface" lists `workspace-symbols` and `todo` as supported operations. The
+  rc2 record contains only `update`/`goals`, and its save reports `updates: 255` against the
+  session's `153`, so neither the inspection family nor the checkpoint provenance is currently at
+  the delivered pin.
+- **Excluded**: an earlier-pin label as a substitute for a required current-pin row; four
+  operations presented as the complete inspection surface; new probe machinery; presenting a second
+  save as the completion of the first.
+
+### D-52.4 Failed cache preparation preserves the same certified entry, and the native cache is evaluated
+
+- **Decision**: demonstrate preservation on the **preparation/replacement** path, not on a source
+  compile error. Start from a certified useful entry in the shared store; induce a
+  preparation/certification/replacement failure through the existing `scripts/cache-get.sh` — its
+  `adopt` path retains an entry that fails certification and its `seed` path leaves the previous
+  entry alone when the new tree does not certify or the guarded replacement fails; retain the first
+  diagnostic and the non-zero status; then prove the prior entry and its `.complete` marker still
+  certify and are **reused** with no unrelated re-elaboration and without deleting or rehydrating
+  the store. In the same task, evaluate at the delivered rc2 toolchain the native Lake
+  artifact-cache contract against the shared store and an external consumer path with independent
+  mutable traces: `enableArtifactCache` / `LAKE_ARTIFACT_CACHE`, input-to-output mappings, on-demand
+  and package-level restoration, and `restoreAllArtifacts`. Record either the measured behaviour or
+  a concrete current-pin reason the operation is inapplicable to this store layout.
+- **Reason**: the criterion names "failure preservation of useful caches" and requires evaluating
+  the native cache operations; a Lean error that leaves an unrelated `.olean` in place does not show
+  that a failed refill, uncertified candidate or failed replacement preserves a useful shared entry,
+  and older "why not Lake" prose predates the rc2 contract.
 - **Excluded**: a second cache mechanism; deleting or re-hydrating the shared store to manufacture
-  the pair.
+  the pair; a generic older-pin inapplicability claim; hydrating the whole cache or rebuilding
+  unrelated modules.
 
 ### D-52.5 The axiom audit emits a machine-readable result
 
@@ -231,17 +264,25 @@ the finding it answers.
 - **Reason**: the retained log claims `rust-just` 1.58.0; the image has 1.46.0, which rejects
   `--json`, and no 1.58.0 binary exists in the environment, so the guard's verdict is not
   reproducible as recorded.
-- **Excluded**: making a private recipe public to satisfy the guard; replacing the guard.
+- **Excluded**: making a private recipe public to satisfy the guard; replacing the guard. An
+  unavailable guard may be recorded as an environment boundary, but that boundary **cannot itself
+  discharge criterion 3**: the criterion stays open until the guard actually runs against the
+  delivered justfile.
 
 ### D-52.10 Agent-facing documents route through the public selectors
 
 - **Decision**: `plan.md` and `quickstart.md` define **Tier 1 as the edit loop** — `just check-file`
   and `just test-file` on one file under the 60-second entry-to-completion budget — and keep T001's
   complete dependent check (300 s, `just loop <modules>`) as the separate task-level obligation that
-  follows the edit loop. `README.md` and `AGENTS.md` route the agent through the two public
-  selectors; private recipes are described only as their owning callers' surface (`test-commit`
-  under pre-commit, `test-push` under pre-push, `test-ci`/`test` at CI and delivery, preparation
-  under changed inputs).
+  follows the edit loop. The **whole** validation guide is reconciled, not only its tier row: the
+  ordinary route is upstream Beam plus `check-file`/`test-file`; `test-prepare` is named as the
+  private preparation owner for changed required inputs only; there is **no unconditional
+  `just cache` prerequisite**; and staged, outgoing, CI, independent formal, registry and downstream
+  checks are labelled at their actual owners' boundaries instead of being presented as agent hot-loop
+  steps. `README.md` and `AGENTS.md` route the agent through the two public selectors; private
+  recipes are described only as their owning callers' surface (`test-commit` under pre-commit,
+  `test-push` under pre-push, `test-ci`/`test` at CI and delivery, preparation under changed
+  inputs).
 - **Reason**: the issue says "Make this workflow usable by the agent through the authorized tools,
   not an instruction to bypass private recipes"; criterion 5 says "so the working loop is the
   default". Before this phase the tier rows in `plan.md` and `quickstart.md` named the batch loop
@@ -280,6 +321,22 @@ the finding it answers.
   about; the criterion-3 audit found four classes of drift in one pass.
 - **Excluded**: deleting inconvenient history; claiming an external verification that was not
   performed.
+
+### D-52.13 Native target, profiling and lint diagnostics have current-pin owners
+
+- **Decision**: add current-pin rows, each with a machine-readable artifact consumed as data:
+  (a) target/facet identification and `lake query --json` for the exact target output, noting that
+  query may build targets and is therefore not a cheap hot-loop read; (b) Lean/Beam profiling of one
+  real expensive declaration (`-Dtrace.profiler=true --profile`), whose cumulative table is read and
+  cited, not scored; (c) `lake lint --code-quality`, whose per-module or per-declaration report is
+  consumed as data — exit zero is **not** evidence of zero findings. These rows sit beside D-52.6's
+  deliberate `lake shake` decision and the repository's existing formal audits, which are preserved.
+- **Reason**: acceptance bullet 2 names "native import/target/profiling/lint diagnostics" and
+  requires "the machine-readable result rather than process-success alone". The retained profile
+  record is rc1 while the baseline is rc2, and the current-pin bundle has no row for target or
+  profiling at all.
+- **Excluded**: a profiling campaign, performance thresholds, statistical reporting, latency gates,
+  a second lint driver, or suppressing a finding to go green.
 
 ### Ordering and scope of this phase
 

@@ -1,35 +1,58 @@
 # Validation guide
 
-Prerequisites: the research image (constitution E5); `just cache`; no other Lean process
-(`pgrep -a -x 'lean|lake'`).
+Prerequisites: the research image (constitution E5) and the pinned toolchain's bundled Beam
+(`scripts/beam-env.sh` resolves `lean-beam` from the pinned toolchain and never falls back to an
+ambient Lean); no other Lean process (`pgrep -a -x 'lean|lake'`). There is **no cache or
+preparation prerequisite for an ordinary edit**: required inputs are prepared by their private
+owner only when those inputs actually change.
+
+## Ordinary edit loop (the agent's public route)
 
 | Step | Command | Expected outcome |
 | --- | --- | --- |
-| Focused file check | `just test-file <OneFile.lean>` | elaborates that file and its import closure only; default 60s budget covers lock wait + producer; rejects missing/non-.lean paths |
-| Beam diagnostics | `just check-file <OneFile.lean>` | versioned update+sync diagnostics for that one source file via pinned Beam |
-| Tier 1 (edit loop) | `just check-file FILE` and `just test-file FILE`, one file at a time | real current-version diagnostics; no error; 60 s entry-to-completion |
-| Task-level dependent check | `just loop <modules>` (T001) for each changed module and its test modules, after the edit loop | the test module's `#guard_msgs` and `example` checks hold; under 300 s |
-| Registry state | elaborate `Catalogue/Registry/SnapshotTests.lean` | the new rows are in the snapshot |
-| Milestone | `just test` | all audits green for the files of this feature |
-| Consumer check | `lake build CasContract` in `dzackgarza/lean-cas-dsl-leaf-contracts` at `1c598685` with a path dependency on this repository; plus `(cd docs/evidence/issue-248-fast-rich-feedback/consumer-workspace && lake env lean Consumer.lean)` | the changed interface reaches the actual contract consumer and a local positive/separating package without making `just test-ci` depend on either |
-| Independent kernel replay | `lake env leanexport <Module> > export.ndjson && lake check --from-export export.ndjson --json` | `judgement: accepted` with only `propext`, `Classical.choice`, `Quot.sound` |
+| Edit diagnostics | `just check-file <OneFile.lean>` | pinned Beam update+sync diagnostics for that one file, with the returned document version and readiness; 60 s entry-to-completion covering admission wait and producer time |
+| Focused check | `just test-file <OneFile.lean>` | elaborates that file and its import closure only, under the same 60 s bound; rejects missing, non-`.lean`, directory, multiple and union selectors |
+| Inspection, speculation, checkpoint, dependent refresh | the upstream `lean-beam` CLI through the private `scripts/beam-loop.sh` (`just beam …`) | the operation matrix of [plan.md](plan.md) D-52.3; a checkpoint is not batch authority and may retain warnings or invalid content |
+
+`test-prepare TARGET` is the private preparation owner. It runs only when the actual required
+inputs changed; it is never a step of the edit loop and is never hidden inside a focused selector.
+
+## Task-level check
+
+| Step | Command | Expected outcome |
+| --- | --- | --- |
+| Complete dependent check | `just loop <modules>` (T001) for each changed module and its test modules, **after** the edit loop | the test module's `#guard_msgs` and `example` checks hold; under 300 s |
+
+## Checks at their owners' boundaries (not agent hot-loop steps)
+
+| Boundary | Owner | Command | Expected outcome |
+| --- | --- | --- | --- |
+| Commit | pre-commit hook | `just test-commit` (private, staged index only) | bounded staged-file checks |
+| Push | pre-push hook | `just test-push` (private, outgoing refs only) | bounded outgoing checks |
+| CI / delivery | CI | `just test-ci` / `just test` (private) | complete build and mathematical audits |
+| Independent formal | delivery boundary | `lake env leanexport <Module> > export.ndjson && lake check --from-export export.ndjson --json` | `judgement: accepted` with only `propext`, `Classical.choice`, `Quot.sound` |
+| Registry state | delivery boundary | elaborate `Catalogue/Registry/SnapshotTests.lean` | the new rows are in the snapshot |
+| Downstream consumer | `lean-cas-dsl-leaf-contracts` owner | `lake build CasContract` there, at its pinned revision with a path dependency on this repository | the changed interface reaches the contract consumer; this repository's gate never depends on it |
 
 The acceptance scenarios of [spec.md](spec.md) are the assertions of the test modules named in
 [plan.md](plan.md).
 
 ## Rich feedback (issue #248)
 
-T088 extends T001. The intended one-owner development path is the pinned Beam CLI with explicit
-project root, real source updates and completed current-version diagnostics, followed by independent
-Lake verification. A checkpoint is not batch authority and may retain warnings or invalid content.
-The ordinary focused selector remains `just test-file` on one real Lean file under the 60-second
-default total admission budget; this is distinct from T001's 300-second complete dependent check.
-Cross-worktree and cross-repository admission use the machine-wide shared QC slot, preserving compatible shared cache
-artifacts and independent mutable traces. Only the two focused selectors are public; setup,
-profile, build, server, broad lint, CI and changed-input preparation remain private.
-The D01/E02 red witnesses and subsequent behavioral controls are retained under
+T088 extends T001. The ordinary one-owner development path is the pinned upstream Beam workflow —
+explicit project root, real source updates, completed current-version diagnostics — followed by the
+public focused check and, at its own boundary, independent Lake verification. A Beam checkpoint
+captures the server-accepted environment and is not batch authority. The focused selectors run on
+one real Lean file under the 60-second entry-to-completion budget, which is distinct from T001's
+300-second complete dependent check. Cross-worktree and cross-repository admission use the
+machine-wide shared QC slot, preserving compatible shared cache artifacts and independent mutable
+traces. **Only the two focused selectors are public**; setup, profile, build, server, broad lint,
+hooks, CI and changed-input preparation stay private at the callers named above, and no document
+here instructs the agent to run or duplicate them.
+
+The D01/E02 red witnesses and subsequent behavioural controls are retained under
 `docs/evidence/issue-248-fast-rich-feedback/`. The durable record of the loop, its public/private
 surface and the recorded evidence is [`docs/beam-feedback.md`](../../docs/beam-feedback.md); the
-one source-derived definition/proof repair and its dependent evidence are in
+source-derived definition/proof repair and its dependent evidence are in
 [`source-derived-repair.md`](../../docs/evidence/issue-248-fast-rich-feedback/source-derived-repair.md).
-They do not replace the complete #248 acceptance or M10 independent review.
+They do not replace the complete #248 acceptance or the independent review.
