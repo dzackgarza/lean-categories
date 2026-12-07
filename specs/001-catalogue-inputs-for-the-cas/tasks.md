@@ -782,6 +782,128 @@ failing speculation, version invalidation/refresh, checkpoint/save result, focus
 the unchanged consumer/negative control. T348 verification is complete only when those outputs and
 the PR URL are recorded; push/PR are delivery steps, not substitutes for verification.
 
+## Phase 53: Close the audited #248 acceptance gaps (FR-053i–FR-053u)
+
+This phase executes the Phase 52 design decisions and the FR-053i–FR-053u requirements. It follows
+Phase 51 and depends on it: Phase 51 delivered the loop, this phase makes each of the five original
+acceptance bullets actually hold at the delivered pin. Each task repairs a concrete finding of the
+independent audit recorded in `.specify/workflows/runs/ea89d0b9/work.md` §15–§20 at its existing
+owner. **No task adds a new gate, checker, scheduler, registry or process document**; every task
+uses the scripts, recipes and evidence surfaces that already exist. No task rewrites a mathematical
+statement, weakens an audit or relaxes an acceptance bullet.
+
+Umbrella acceptance for T349–T361: every FR-053i–FR-053u requirement is evidenced at the delivered
+toolchain pin with real repository declarations; the five original acceptance bullets of issue #248
+hold verbatim; the no-sorry, axiom, vacuity, Mathlib-lint and unused-variable audits stay green;
+T001's 300-second dependent check and the 60-second public selector budget are unchanged; the
+downstream consumer stays evidence at its own owner and never an input to a definition; feature 002
+T128–T131 and #118/#144/#148/#149/#150/#160/#245 are neither duplicated nor undone. Complete through
+the native execution workflow with a distinct non-author result review and delivery acceptance —
+never from setup, transport success or a green isolated probe.
+
+- [ ] T349 [US10] #248 FR-053i (design D-52.1): install the complete upstream `lean-beam` skill at
+  its actual harness path with `scripts/setup-beam.sh`, retain its own check output naming the
+  harness, the resolved skill path and the bundle/source identity, and record one real harness-side
+  invocation of the pinned workflow on a repository file with the returned document version and
+  diagnostics. Files: `scripts/setup-beam.sh` (only if its discovery is wrong for this harness),
+  `docs/evidence/issue-248-fast-rich-feedback/logs/setup-beam-skill.log`. Acceptance: the skill is
+  present where the harness loads it and the invocation is recorded; MCP stays unregistered. If the
+  image genuinely cannot host the skill, leave FR-053i **open** with the recorded cause — a CLI-only
+  transcript does not close it.
+- [ ] T350 [US10] #248 FR-053j (design D-52.3): record the delivered-pin inspection matrix on a real
+  catalogue/registry module: signature with universe parameters and instance context, definitions,
+  references, goals, document symbols, workspace symbols, and `todo` classifying holes, sorries,
+  errors, code actions and incomplete proofs. Request the supported all-severity diagnostic
+  selection wherever warnings or information are in scope, and keep per-severity counts and items
+  distinct from readiness. Files: `scripts/beam_probe.py`,
+  `docs/evidence/issue-248-fast-rich-feedback/runs/`. Acceptance: one recorded envelope per class at
+  the delivered pin; `save_ready` with zero blocking errors is not presented as acceptance.
+- [ ] T351 [US10] #248 FR-053k (design D-52.2): route every wrapper subcommand through one status
+  contract so `check`, `run-at*`, `sync` and `refresh` all return non-zero when the envelope reports
+  `success: false` or non-empty blocking diagnostics. Files: `scripts/beam-loop.sh` (its default
+  branch currently `exec`s without mapping). Acceptance: a recorded failed speculation exits non-zero
+  and a recorded `sync` on a document with blocking errors exits non-zero; no transport success is
+  readable as elaboration success.
+- [ ] T352 [US10] #248 FR-053l (design D-52.4): show a failed preparation, certification or
+  replacement through `scripts/cache-get.sh` (`adopt`, `seed`) preserving the same certified shared
+  entry — marker intact, first diagnostic and non-zero status retained, no store deletion or
+  rehydration, no unrelated re-elaboration — and then evaluate at this pin
+  `enableArtifactCache`/`LAKE_ARTIFACT_CACHE`, input-to-output mappings, on-demand/package
+  restoration and `restoreAllArtifacts` against the existing store and an external consumer path.
+  Files: `docs/evidence/issue-248-fast-rich-feedback/logs/`, `docs/beam-feedback.md` (the decision
+  record). Acceptance: a recorded failure→reuse pair on the same entry, plus a measured or
+  concretely-reasoned current-pin verdict for each native cache operation. No second cache protocol.
+- [ ] T353 [US10] #248 FR-053m (design D-52.13): record, at this pin, `lake query --json` for a real
+  target with its building behaviour documented, profiling of one real expensive declaration with
+  its cumulative table read as data, and `lake lint --code-quality` with the report consumed as data
+  where exit zero is explicitly not zero findings; keep `lake check --json`/`lake comparator --json`
+  verdicts as the independent formal result. Files: `justfile` private recipes (existing),
+  `build-timings/`, `docs/evidence/issue-248-fast-rich-feedback/logs/`. Acceptance: one
+  machine-readable artifact per operation, cited in `docs/beam-feedback.md`; no threshold, campaign
+  or statistical report is introduced.
+- [ ] T354 [US10] #248 FR-053n (design D-52.8/D-52.9): install the shared `ai-review-ci` hook by its
+  own installer, then record one real `git commit` invoking `test-commit` and one real `git push`
+  invoking `test-push` at the delivered revision with exit statuses; re-record the selector
+  rejections (missing, zero, multiple, directory, non-`.lean`, union, empty/comment-only) and the
+  untracked-Lean refusals of both hook recipes at this revision; assert the `just` version the
+  privacy guard needs where the guard runs and re-record `just-privacy.log` against the delivered
+  justfile. Files: `docs/evidence/issue-248-fast-rich-feedback/`, `docs/beam-feedback.md`.
+  Acceptance: the hook runs from the actual caller, and `just --list` still shows exactly the two
+  documented selectors. An unavailable guard is recorded as a boundary, not as a discharge.
+- [ ] T355 [US10] #248 FR-053o (design D-52.10): route the agent-facing documents through the public
+  selectors — `README.md` (which currently instructs `just cache`/`just build`) and `AGENTS.md` —
+  matching the already-reconciled `plan.md`/`quickstart.md`: upstream Beam plus `check-file`/
+  `test-file` as the ordinary route, `test-prepare` as the private changed-input owner, no
+  unconditional cache prerequisite, other checks at their owners' boundaries. Files: `README.md`,
+  `AGENTS.md`. Acceptance: no agent-facing instruction runs, promotes or duplicates a private
+  recipe as the ordinary route; no competing process document is introduced.
+- [ ] T356 [US10] #248 FR-053p (design D-52.12): make every retained record support its claim or
+  relabel it — fill or drop the 0-byte `logs/failed-gate-race.err`, label the replayed downstream
+  consumer a replay until T357 re-executes it, replace the stale selector log, correct checkpoint
+  provenance to the same save event, and record the export digest and CI conclusions as externally
+  verified rather than locally verified. Files: `docs/evidence/issue-248-fast-rich-feedback/`.
+  Acceptance: no retained prose outruns its artifact; history is relabelled, never deleted.
+- [ ] T357 [US10] #248 FR-053q (design D-52.11): complete the criterion-4 evidence at its owners —
+  record the dependent `cardinality_literal` failing control with the rewrite removed,
+  make `expectRefused` distinguish a failed evaluation from a goal left open
+  (`FiniteSubsetLiteralTests.lean`), correct the `Cardinality.lean` docstring that still names
+  `Cardinal.mk_fin` where the proof uses `mk_fintype`, and re-execute the downstream
+  `lean-cas-dsl-leaf-contracts` consumer so `CasContract.InterfaceTests` is built, not replayed.
+  Files: `LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean` (docstring only),
+  `LeanCategories/Catalogue/Semantics/FiniteSubsetLiteralTests.lean`,
+  `docs/evidence/issue-248-fast-rich-feedback/`. Acceptance: both statements stay byte-identical to
+  `439a47cc`; no `sorry`/`admit`/`native_decide`/axiom is added; the consumer build is recorded at
+  its own owner. No statement is rewritten to manufacture an interface change.
+- [ ] T358 [US10] #248 FR-053r (design D-52.5): make `LeanCategories/Tools/AxiomAudit.lean` emit a
+  machine-readable summary on success — declarations audited, the distinct axiom multiset actually
+  observed, and `sorryAx: false` — then retain that output beside the timing log, replace the
+  unsupported "233 declarations" figure with the emitted count, and attribute the "20,742" figure to
+  the Mathlib lint audit it comes from. Files: `LeanCategories/Tools/AxiomAudit.lean` (tooling, not
+  a statement), `docs/evidence/issue-248-fast-rich-feedback/`. Acceptance: the audit's log contains
+  the emitted summary; deleting a figure alone does not satisfy this task.
+- [ ] T359 [US10] #248 FR-053s (design D-52.6): run the import analysis on a settled tree and record
+  an explicit decision for every suggested direct import — add a genuine missing direct import as an
+  import-only edit, and record a deliberate side-effect import with its reason; record any
+  unrepaired incomplete set as an open obligation. Files: the changed module's import header,
+  `docs/evidence/issue-248-fast-rich-feedback/logs/`. Acceptance: the decision record covers every
+  suggestion; broad hot-loop shake runs and mechanical import rewriting remain forbidden, and no
+  import is added merely to turn the diagnostic green.
+- [ ] T360 [US10] #248 FR-053t: demonstrate the owner's 600,000 ms ordinary caller maximum through
+  `scripts/lean-admission.sh` at this revision — an over-budget ordinary request refused **before**
+  the producer starts with the distinct non-zero policy status, an in-budget request admitted, and
+  the delivery/CI boundary's larger allowance as the only exception — and re-record the matrix so it
+  states the merged script's real statuses. Files:
+  `docs/evidence/issue-248-fast-rich-feedback/logs/admission-budget-units.log`,
+  `docs/evidence/issue-248-fast-rich-feedback/admission-budget-units.md`,
+  `acceptance-22b20c24.md` (historical rows labelled). Acceptance: refusal is shown, not expiry
+  inside a longer allowance; the note matches the code it describes.
+- [ ] T361 [US10] #248 FR-053u: give the private default listing its `[doc("…")]` describing
+  ownership and caller, make every alias of a private recipe private, and state in `README.md` the
+  ownership of the build, test and shared-QC logic (which caller owns each tier, which recipe
+  delegates to the shared profile). Files: `justfile` (listing/alias declarations only),
+  `README.md`. Acceptance: `just --list` still exposes exactly `test-file` and `check-file`;
+  no non-focused recipe becomes reachable, including through an alias.
+
 ## Dependencies & Execution Order
 
 - Phase 1 comes first: it gives the tier-1 loop that every later task uses.
