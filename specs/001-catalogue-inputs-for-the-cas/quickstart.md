@@ -12,7 +12,12 @@ owner only when those inputs actually change.
 | --- | --- | --- |
 | Edit diagnostics | `just check-file <OneFile.lean>` | pinned Beam update+sync diagnostics for that one file, with the returned document version and readiness; 60 s entry-to-completion covering admission wait and producer time |
 | Focused check | `just test-file <OneFile.lean>` | elaborates that file and its import closure only, under the same 60 s bound; rejects missing, non-`.lean`, directory, multiple and union selectors |
-| Inspection, speculation, checkpoint, dependent refresh | the pinned toolchain's bundled **upstream `lean-beam` CLI**, run at this repository root | the operation matrix of [plan.md](plan.md) D-52.3, including a non-empty classified `todo` witness on real source; a checkpoint is not batch authority and may retain warnings or invalid content |
+| Inspection, speculation, checkpoint, dependent refresh | client operations of the pinned upstream `lean-beam` against the **admitted workspace owner** | the operation matrix of [plan.md](plan.md) D-52.3, including a non-empty classified `todo` witness on real source; a checkpoint is not batch authority and may retain warnings or invalid content |
+
+The resident owner is started and stopped **only** by the repository's admitted lifecycle owner, so
+its producer sits inside the shared admission slot; its identity and settled release are recorded.
+Starting a raw `lean-beam serve`, `lean-beam-mcp`, or any replacement lifecycle is prohibited — it
+would run Lean outside that slot and race an ordinary build.
 
 `test-prepare TARGET` is the private preparation owner. It runs only when the actual required
 inputs changed; it is never a step of the edit loop and is never hidden inside a focused selector.

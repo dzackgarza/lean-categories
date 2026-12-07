@@ -117,6 +117,14 @@ the finding it answers.
 
 ### D-52.1 The complete upstream skill is installed and used from the real harness
 
+- **Owner**: a resident Beam producer is started and stopped **only** by the repository's existing
+  admitted lifecycle owner (`scripts/beam-loop.sh` behind the documented `just beam` surface, which
+  is documented in `docs/beam-feedback.md` and this plan but deliberately absent from `just --list`).
+  The agent's direct operations are client operations against that running owner. Starting a raw
+  `lean-beam serve`, `lean-beam-mcp`, or any replacement lifecycle is **prohibited**, because it
+  would run a producer outside the shared admission slot; the owner's identity and its settled
+  release are recorded. This is the only way the ordinary route reaches Beam operations without
+  either exposing a listed private recipe or bypassing admission.
 - **Decision**: closing criterion 1 **requires**, mandatorily, both (a) the complete upstream
   `lean-beam` skill installed at its actual harness path in the real shared research image by
   `scripts/setup-beam.sh`, confirmed by `--check` output that names the harness, the resolved skill
@@ -142,11 +150,14 @@ the finding it answers.
   `refresh` alike. `run-at*` and `check` already map; the default branch that `exec`s `sync` must
   route through the same mapping. A retained post-change record shows a failed speculation exiting
   non-zero and a `sync` on a document with blocking errors exiting non-zero.
-- **Controls**: the contract is accepted only with three recorded controls together — a **successful**
-  `check`/`sync`/`refresh` that exits 0 on a clean document, a `sync` or `refresh` on a document with
-  blocking errors that exits non-zero, and a failed speculation that exits non-zero. A red-only record
-  cannot distinguish the contract from a wrapper that always fails, and a green-only record cannot
-  distinguish it from one that always passes.
+- **Controls**: the contract is accepted only by a **4 × 2 matrix** — `check`, `sync`, `refresh` and
+  `run-at` each recorded in a **successful** form (exit 0) and a **failing** form (non-zero). No
+  family may be covered by another: a `sync`-only failure record and a `refresh`-only success record
+  leave both unmapped in one direction, and a red-only set cannot distinguish the contract from a
+  wrapper that always fails while a green-only set cannot distinguish it from one that always passes.
+  Each row is accepted on **Beam's semantic fields** (`result.success`, the per-severity diagnostic
+  counts, `readiness.blocking_diagnostics`), never on transport success or exit status alone. An
+  **open goal** is distinct from semantic success, and neither is batch acceptance.
 - **Reason**: the issue requires the agent to "distinguish Lean semantic errors from transport,
   timeout, stale-content and environment failures". Today `runs/t091-sync-before-repair.json`
   carries three errors and a populated `blocking_diagnostics` with `exit_status: 0`, and the only
@@ -287,8 +298,12 @@ the finding it answers.
 
 - **Decision**: assert the `just` version the guard's `--json` listing requires where the guard
   actually runs (a CI step or a documented prerequisite), and re-record `just-privacy.log` against
-  the delivered justfile; if the guard cannot run in the research image, the record states that
-  boundary instead of implying a current run.
+  the **final** justfile. Because D-52.12's documentation change edits the justfile's listing and
+  aliases, that edit is ordered **before** the hook and guard recording — or, if it lands later, the
+  guard is re-run at the final candidate — so the recorded guard output always describes the
+  delivered justfile, with the `just` version identity and the exact output retained. If the guard
+  cannot run in the research image, the record states that boundary instead of implying a current
+  run.
 - **Reason**: the retained log claims `rust-just` 1.58.0; the image has 1.46.0, which rejects
   `--json`, and no 1.58.0 binary exists in the environment, so the guard's verdict is not
   reproducible as recorded.
@@ -357,8 +372,14 @@ the finding it answers.
   query may build targets and is therefore not a cheap hot-loop read; (b) Lean/Beam profiling of one
   real expensive declaration (`-Dtrace.profiler=true --profile`), whose cumulative table is read and
   cited, not scored; (c) `lake lint --code-quality`, whose per-module or per-declaration report is
-  consumed as data — exit zero is **not** evidence of zero findings. These rows sit beside D-52.6's
-  deliberate `lake shake` decision and the repository's existing formal audits, which are preserved.
+  consumed as data — exit zero is **not** evidence of zero findings; and (d) the independent formal
+  check, which requires a current-pin result reporting **`sandboxed: true`**, or an exact hosted-CI
+  artifact that contains one. The retained rc2 verdict is `sandboxed: false`, so an **unsandboxed
+  replay is supporting evidence only** and cannot discharge this row; an operational failure of the
+  sandbox is not a Lean rejection and is reported as an operational failure. `lake comparator`
+  remains **conditional** on a real trusted challenge statement existing at its owner; it is never
+  manufactured to fill the row. These rows sit beside D-52.6's deliberate `lake shake` decision and
+  the repository's existing formal audits, which are preserved.
 - **Reason**: acceptance bullet 2 names "native import/target/profiling/lint diagnostics" and
   requires "the machine-readable result rather than process-success alone". The retained profile
   record is rc1 while the baseline is rc2, and the current-pin bundle has no row for target or
@@ -369,15 +390,25 @@ the finding it answers.
 ### D-52.14 LC-248-D01/E02 are discharged by named witnesses, not by the cap alone
 
 - **Decision**: two retained witnesses discharge the audit's D01 and E02 findings, and they are
-  distinct from the budget-cap matrix of D-52.7. **D01 (host-wide admission)**: two producers in
-  *different worktrees* contend for the one slot — one ordinary batch caller and one resident Beam
-  owner — and the record shows serialized acquisition with no overlapping hold, the waiting
-  producer's `wait_ms`, and the loser admitted only after the owner finished. **E02 (deadline
-  placement)**: with the lock held by another producer, the focused selector's clock starts at
-  entry, so the record shows the wait inside the budget and distinguishes "refused/expired while
-  waiting" from "producer failed", with a positive uncontended control afterwards. Both witnesses
-  are recorded in `docs/evidence/issue-248-fast-rich-feedback/` and named in `work.md` so the final
-  assessment can cite them without re-deriving them.
+  distinct from the budget-cap matrix of D-52.7. Both witnesses are **paired records** in one file,
+  `docs/evidence/issue-248-fast-rich-feedback/admission-d01-e02.md`, inlining both records and
+  writing the predicates beside them.
+  **D01 (one host-wide identity)**: two producers in *different worktrees*, both at the delivered
+  revision, contend for the default lock. Each record MUST carry the canonical lock **`dev:inode`**
+  (`stat -c %d:%i`), the producer's **`cwd`**, **`pid`** and **revision**, and the holder's
+  **acquisition, release and `status=0`**. The accepted predicate is **identity**: both records name
+  the same `dev:inode`, which is what the original red witness falsified (two worktree-local locks,
+  same device, different inodes). Serialization alone is *not* the witness.
+  **E02 (deadline placement, holder success preserved)**: with the holder running, the focused
+  selector's clock starts at entry; its record carries `entry_ms`, the budget, and either
+  `admission_timed_out` + `producer_was_not_started=true` (status 124) or an `acquired_ms` with the
+  measured wait, plus a classification that distinguishes wait expiry from producer failure. The
+  accepted predicate is the **true serialized inequality** —
+  `waiter.entry_ms < holder.released_ms ≤ waiter.acquired_ms` for the expiry case — **while the
+  holder's own run retains `status=0` and its successful result**. A later uncontended success is
+  not a substitute for that observation. A focused uncontended **positive control** accompanies the
+  pair. The scripts must therefore record `dev:inode`, `cwd`, `pid`, revision and the holder's
+  release; a record that cannot supply them is not a witness.
 - **Reason**: `LC-248-D01` and `LC-248-E02` are the two findings the specification audit raised at
   filing, and the existing evidence covers the budget units and a same-lock expiry but neither a
   cross-worktree contention pair nor the held-lock entry-to-completion witness at the delivered
