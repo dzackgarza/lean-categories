@@ -18,7 +18,7 @@
 - [x] Success criteria are measurable
 - [x] All acceptance scenarios are defined
 - [x] Edge cases are identified
-- [x] Scope is bounded: issues #182 to #225, the scaffolding of the 51 categories and the seven COMPLAINTS.md entries of FR-047 to FR-052, the LC-16 registration gate of FR-051 (e), FR-053 and FR-053a–FR-053q, and the ordinary mathematical construction interfaces in the opening specification
+- [x] Scope is bounded: issues #182 to #225, the scaffolding of the 51 categories and the seven COMPLAINTS.md entries of FR-047 to FR-052, the LC-16 registration gate of FR-051 (e), FR-053 and FR-053a–FR-053s, and the ordinary mathematical construction interfaces in the opening specification
 - [x] Dependencies and assumptions identified
 
 ## Feature Readiness
@@ -46,6 +46,8 @@
 - [x] CHK248-015 FR-053o routes `plan.md`, `quickstart.md`, `README.md` and agent instructions through the upstream Beam workflow and the two public selectors, names `test-prepare` as the private changed-input-only owner, forbids an unconditional cache prerequisite, and keeps other checks at their owners' boundaries.
 - [x] CHK248-016 FR-053p requires every retained record to support its claim or be relabelled: no empty failure diagnostic, no replayed consumer as execution, no stale selector/admission record as current, no mismatched checkpoint provenance, no unsupported figures, and external-boundary items recorded as such.
 - [x] CHK248-017 FR-053q requires the dependent's own failing control, a non-vacuous refusal helper, documentation naming the lemmas the final proof uses, and a downstream consumer that builds its contract test rather than replaying it, with no statement rewritten to manufacture an interface change.
+- [x] CHK248-018 FR-053r requires `AxiomAudit` to emit a machine-readable declaration count, the distinct axiom multiset actually observed and an explicit `sorryAx: false`; a silent exit-zero run is not a clean audit, the acceptance evidence quotes the emitted count, unsupported figures are replaced or removed, the lint-audit count is attributed to the lint audit, and deleting a figure alone does not satisfy the requirement.
+- [x] CHK248-019 FR-053s requires import analysis on a settled tree followed by an explicit recorded decision for every suggested direct import (genuine missing import added import-only, deliberate side-effect import preserved with its reason), records any unrepaired incomplete set as an open obligation, and retains the ban on broad hot-loop shake runs, automatic import rewriting and green-by-addition.
 
 ## Notes
 

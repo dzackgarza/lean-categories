@@ -956,7 +956,7 @@ functor that sends an object to its underlying object (`Reg/Entry.lean`, `Functo
 | SC-009 | Source fidelity | each new declaration cites a source checked clause by clause |
 | SC-010 | COMPLAINTS.md registry and catalogue entries of FR-047 to FR-052 | 7 of 7 closed with their evidence |
 | SC-011 | Initial finite mathematical interface (FR-054) | T089 and its exact prerequisites pass all stated formal tests, source review and registration |
-| SC-012 | Real author feedback (#248, FR-053) | Every FR-053a–FR-053q requirement is evidenced at the delivered pin: all T088 and US10 controls pass on real edits with independent batch verification, and the full original gates remain green. No requirement is discharged by a disclosure, a relabelled record or an earlier-pin substitution |
+| SC-012 | Real author feedback (#248, FR-053) | Every FR-053a–FR-053s requirement is evidenced at the delivered pin: all T088 and US10 controls pass on real edits with independent batch verification, and the full original gates remain green. No requirement is discharged by a disclosure, a relabelled record or an earlier-pin substitution |
 | SC-013 | Ordinary mathematical construction interfaces and selected ranking comparisons | Every named owner task in the opening mathematical-interface section has its actual checked object and map declarations, source reviews and stated comparisons; T077 includes the selected #10 ranking comparisons. Apply the respective task acceptance and independent review, not downstream fixtures as definition evidence. |
 
 ## Fast, rich Lean Beam/Lake feedback for mathematical formalization (issue #248)
@@ -985,7 +985,7 @@ speculation, a continued speculative handle, a version invalidation, a changed d
 checkpoint reuse and the focused consumer all produce typed, source-located results; the failure
 of the intended mathematics is reported as such, not as a transport error or an old success.
 
-### Feedback-loop requirements (FR-053a–FR-053q)
+### Feedback-loop requirements (FR-053a–FR-053s)
 
 - **FR-053a (loop)**: The repository MUST expose a documented `just beam` operation using the
   toolchain-bundled `lean-beam` and its supported MCP/CLI interface, with the upstream agent
@@ -1109,6 +1109,23 @@ of the intended mathematics is reported as such, not as a transport error or an 
   actually uses, and a downstream consumer execution that builds its contract test rather than
   replaying it. The mathematical statements remain unchanged; no statement is rewritten to
   manufacture an interface change.
+- **FR-053r (machine-readable axiom audit)**: The axiom audit MUST emit, on success, a
+  machine-readable summary at its existing owner `LeanCategories/Tools/AxiomAudit.lean`: the number
+  of declarations audited, the distinct axiom multiset actually observed, and an explicit
+  `sorryAx: false` field. A silent exit-zero run MUST NOT be presented as a completed clean audit,
+  and silence MUST NOT be distinguishable from having audited nothing. The acceptance evidence MUST
+  quote the count the artifact emits. A figure no emitted artifact supports MUST be replaced by that
+  artifact's value or removed, and the Mathlib lint-audit count MUST be attributed to the lint
+  audit, not to the axiom audit. Correcting or deleting an unsupported figure does not by itself
+  satisfy this requirement; the emitted summary is the obligation.
+- **FR-053s (import analysis and deliberate decisions)**: Import analysis MUST be exercised only on
+  a settled tree, so the out-of-date-olean refusal cannot stand in for a result, and it MUST be
+  followed by an explicit recorded decision for **every** suggested direct import: a genuine missing
+  direct import is added as an import-only edit, and a deliberate side-effect import is recorded
+  with its reason and preserved. Any incomplete direct-import set left unrepaired MUST be recorded
+  as an open obligation with its evidence, not silently abandoned. Broad `lake shake` runs and
+  automatic or mechanical import rewriting remain forbidden in the hot loop, and adding imports
+  merely to turn the diagnostic green is not a decision.
 
 Issue #248 explicitly does not introduce latency targets, paired timing experiments,
 statistical reporting, profiling campaigns or performance acceptance gates. Any figures recorded
