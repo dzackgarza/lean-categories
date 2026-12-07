@@ -7,7 +7,8 @@ Prerequisites: the research image (constitution E5); `just cache`; no other Lean
 | --- | --- | --- |
 | Focused file check | `just test-file <OneFile.lean>` | elaborates that file and its import closure only; default 60s budget covers lock wait + producer; rejects missing/non-.lean paths |
 | Beam diagnostics | `just check-file <OneFile.lean>` | versioned update+sync diagnostics for that one source file via pinned Beam |
-| Tier 1 of a task | `just loop <modules>` (T001, the first task) for each changed module and its test modules | no error; the test module's `#guard_msgs` and `example` checks hold; under 300 s |
+| Tier 1 (edit loop) | `just check-file FILE` and `just test-file FILE`, one file at a time | real current-version diagnostics; no error; 60 s entry-to-completion |
+| Task-level dependent check | `just loop <modules>` (T001) for each changed module and its test modules, after the edit loop | the test module's `#guard_msgs` and `example` checks hold; under 300 s |
 | Registry state | elaborate `Catalogue/Registry/SnapshotTests.lean` | the new rows are in the snapshot |
 | Milestone | `just test` | all audits green for the files of this feature |
 | Consumer check | `lake build CasContract` in `dzackgarza/lean-cas-dsl-leaf-contracts` at `1c598685` with a path dependency on this repository; plus `(cd docs/evidence/issue-248-fast-rich-feedback/consumer-workspace && lake env lean Consumer.lean)` | the changed interface reaches the actual contract consumer and a local positive/separating package without making `just test-ci` depend on either |

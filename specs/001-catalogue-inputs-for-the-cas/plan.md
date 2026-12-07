@@ -101,6 +101,197 @@ A scratch source edit under `.tmp-*` supplies the paired before/after consumer; 
 controls are existing `#guard_msgs` refusals. Cross-workspace co-development uses only the same
 workspace-root argument and does not add a downstream import to this package.
 
+## Phase 52 design: closing the audited acceptance gaps (issue #248)
+
+The merged #249 implementation is retained in full. An independent read-only audit of that
+implementation against the five original acceptance bullets found that **no bullet is fully met**:
+the capability is largely present and several demonstrations are reproducible, but the installed
+harness clause is unproven, several retained records are stale, empty, replayed or overstated, two
+status contracts are inconsistent, and the plan/quickstart still designate the batch `just loop` as
+Tier 1. This phase is the plan for closing exactly those findings. It changes no mathematical
+statement, no acceptance bullet and no audit, and it adds no second implementation surface.
+
+The audit is recorded at `.specify/workflows/runs/ea89d0b9/work.md` §15–§20 (four
+independently accepted directions plus a planner-run criterion-5 audit); each decision below names
+the finding it answers.
+
+### D-52.1 The supported harness is the pinned CLI **plus** the installed upstream skill
+
+- **Decision**: the supported path is the pinned bundled `lean-beam` CLI with the upstream skill
+  provisioned under the harness actually in use by `scripts/setup-beam.sh`, and the upstream MCP
+  server left unregistered. Acceptance requires a retained `setup-beam.sh --check` (or install)
+  record naming the harness and the resolved skill path, **and** one harness-side invocation of
+  `just check-file` on a repository file. If no harness target can be installed in the research
+  image, the record says "CLI-only" explicitly and the acceptance map stops claiming an installed
+  harness.
+- **Reason**: the issue permits "(native MCP when supported, upstream CLI otherwise)"; the MCP
+  server creates its own broker runtime and would run Lean outside the shared admission slot
+  (`scripts/setup-beam.sh:83-124`, pinned Beam Setup/MCP transport contract). What the merged
+  evidence shows today is a shell invocation, and the only retained run of the setup script is its
+  MCP **refusal** — the criterion's leading clause is therefore unproven, not false.
+- **Excluded**: registering `lean-beam-mcp`; vendoring a second skill into the mathematical
+  library; treating an installed binary as an installed harness.
+
+### D-52.2 One status contract for every wrapper subcommand
+
+- **Decision**: the private wrapper returns non-zero whenever the returned envelope reports Lean
+  failure — `success: false` or non-empty blocking diagnostics — for `check`, `run-at*`, `sync` and
+  `refresh` alike. `run-at*` and `check` already map; the default branch that `exec`s `sync` must
+  route through the same mapping. A retained post-change record shows a failed speculation exiting
+  non-zero and a `sync` on a document with blocking errors exiting non-zero.
+- **Reason**: the issue requires the agent to "distinguish Lean semantic errors from transport,
+  timeout, stale-content and environment failures". Today `runs/t091-sync-before-repair.json`
+  carries three errors and a populated `blocking_diagnostics` with `exit_status: 0`, and the only
+  recorded failed speculation (`runs/t089-probe-run-at-failure.json`) predates the mapping that
+  `scripts/beam-loop.sh:221-247` now applies.
+- **Excluded**: changing Beam's own envelopes; making a checkpoint or a transport success an
+  acceptance verdict; raising timeouts to mask a status defect.
+
+### D-52.3 Evidence must name the event it records, and inspection must be at the delivery pin
+
+- **Decision**: a truncated operation record is completed only by the save from the **same**
+  session, matched on `document_progress.updates` and version; otherwise the provenance sentence is
+  removed. "Inspection" claims are backed by `hover`, `definition`, `references` and
+  `document-symbols` runs in the delivery-pin session, or are explicitly labelled as earlier-pin
+  evidence.
+- **Reason**: `runs/rc2-save-checkpoint.json` reports `updates: 255` while the session's envelopes
+  report `153` — different save events; and the rc2 record contains only `update`/`goals`, with the
+  inspection family recorded only at rc1.
+- **Excluded**: presenting a second save as the completion of the first; new probe machinery.
+
+### D-52.4 Failure preservation of caches is shown as a recorded failure→reuse pair
+
+- **Decision**: in a scratch copy at the delivered revision, introduce one leaf error, run the
+  admitted build, and retain the non-zero status with its first diagnostic; then show that
+  untouched modules' artifacts still certify without re-elaborating them (an unchanged dependent
+  elaborates, and the unrelated module's olean is byte-identical before and after). No production
+  statement changes.
+- **Reason**: the criterion names "failure preservation of useful caches"; the only retained
+  failure record (`logs/failed-gate-race.err`) is 0 bytes, so the claim currently rests on an
+  inference from a later warm run.
+- **Excluded**: a second cache mechanism; deleting or re-hydrating the shared store to manufacture
+  the pair.
+
+### D-52.5 The axiom audit emits a machine-readable result
+
+- **Decision**: `LeanCategories/Tools/AxiomAudit.lean` prints a machine-readable summary on success
+  — declaration count, the distinct axiom multiset observed, and a `sorryAx: false` field — and the
+  plan's evidence quotes the emitted number. The unsupported "233 declarations" figure is replaced
+  by that output or deleted, and the "20,742" figure is attributed to the Mathlib lint audit it
+  actually comes from.
+- **Reason**: the criterion requires "the machine-readable result rather than process-success
+  alone"; today the audit's log is eight lines with no output, so "audited and clean" and "audited
+  nothing" are indistinguishable. The tool file is not a statement and no mathematics changes.
+- **Excluded**: weakening the audit, adding an allowlist, or suppressing a violation to go green.
+
+### D-52.6 The import diagnostic is exercised only on a settled tree, and decided deliberately
+
+- **Decision**: run the import analysis after the tree is settled so the "out of date oleans"
+  refusal cannot occur, then record either a clean exit-0 result or an explicit decision for each
+  reported direct import: a genuine missing direct import is added (import-only edit), and a
+  deliberate side-effect import is recorded with its reason. The changed module's incomplete direct
+  import set is recorded as an obligation if left unrepaired.
+- **Reason**: the retained runs both exit 1 after the diagnostic reports imports; `lake shake`
+  suggestions include `public import Init`-style entries that are frequently false positives for
+  deliberate side-effect imports, and this repository's policy forbids automatic import edits.
+- **Excluded**: putting broad shake runs or import rewriting in the hot loop; adding imports merely
+  to turn the diagnostic green.
+
+### D-52.7 The admission budget matrix states the merged script's real statuses
+
+- **Decision**: re-record `logs/admission-budget-units.log` against the merged
+  `scripts/lean-admission.sh` — over-cap ordinary budgets exit 3, malformed or zero exit 2 with the
+  `duration-ms:` messages — and update `admission-budget-units.md` and the repeated row in
+  `acceptance-22b20c24.md`; historical rows keep their commit label.
+- **Reason**: the note presents `rc=2`/`rc=1` from `4c5f4d1e` as "real script output" while the
+  merged script returns 3/2 and `tests/test_lean_admission.py:32-34` asserts 3.
+- **Excluded**: changing the script's policy statuses to match the stale log.
+
+### D-52.8 The shared hooks are installed and exercised by their intended callers
+
+- **Decision**: install the shared `ai-review-ci` hook through its own installer (or an explicit,
+  documented repository install step), then record one real `git commit` invoking `just test-commit`
+  and one real `git push` invoking `just test-push` at the delivered revision, with exit statuses.
+  Selector rejections are re-recorded at the delivered revision, and the untracked-Lean refusals of
+  both recipes gain red witnesses.
+- **Reason**: the criterion says "shared hooks … exercised by the intended callers". The retained
+  hook evidence invokes the recipes with a temporary index and hand-written ref lines; a dispatched
+  pre-push run was demonstrated by the planner, but nothing is installed and no `git commit` has
+  ever run the commit tier. `"expected exactly one"` and `"untracked Lean files are present"` appear
+  nowhere in the delivered evidence.
+- **Excluded**: a second enforcement mechanism; stacking hooks by hand; making the hook recipes
+  public.
+
+### D-52.9 The privacy guard is reproducible where it runs
+
+- **Decision**: assert the `just` version the guard's `--json` listing requires where the guard
+  actually runs (a CI step or a documented prerequisite), and re-record `just-privacy.log` against
+  the delivered justfile; if the guard cannot run in the research image, the record states that
+  boundary instead of implying a current run.
+- **Reason**: the retained log claims `rust-just` 1.58.0; the image has 1.46.0, which rejects
+  `--json`, and no 1.58.0 binary exists in the environment, so the guard's verdict is not
+  reproducible as recorded.
+- **Excluded**: making a private recipe public to satisfy the guard; replacing the guard.
+
+### D-52.10 Agent-facing documents route through the public selectors
+
+- **Decision**: `plan.md` and `quickstart.md` define **Tier 1 as the edit loop** — `just check-file`
+  and `just test-file` on one file under the 60-second entry-to-completion budget — and keep T001's
+  complete dependent check (300 s, `just loop <modules>`) as the separate task-level obligation that
+  follows the edit loop. `README.md` and `AGENTS.md` route the agent through the two public
+  selectors; private recipes are described only as their owning callers' surface (`test-commit`
+  under pre-commit, `test-push` under pre-push, `test-ci`/`test` at CI and delivery, preparation
+  under changed inputs).
+- **Reason**: the issue says "Make this workflow usable by the agent through the authorized tools,
+  not an instruction to bypass private recipes"; criterion 5 says "so the working loop is the
+  default". Before this phase the tier rows in `plan.md` and `quickstart.md` named the batch loop
+  as Tier 1 (audit §19), and `README.md:133-137` still instructs `just cache`/`just build`, both
+  private; this phase reconciles the two feature artifacts and plans the README/AGENTS repair.
+- **Excluded**: a competing process document; promoting private recipes to public; removing T001's
+  dependent check.
+
+### D-52.11 Criterion 4 is a definition edit plus an additive interface lemma, not a statement rewrite
+
+- **Decision**: the delivered demonstration is recorded as what it is: a substantive
+  **definition-body** rerouting of `CardinalLiteral.denote` through the registered cardinality
+  functor, an additive `@[simp]` interface lemma `denote_finite`, and the repaired proofs
+  `denote_inj` and `cardinality_literal`, with all statements byte-identical to `439a47cc`.
+  "Definition/interface edit" is read as definition-of-or-interface: a statement-changing edit is
+  **not** required and must not be manufactured. The residual work is evidentiary: record the
+  dependent's own red control (delete the rewrite and record the failure), remove the
+  `expectRefused` vacuity by distinguishing "evaluation threw" from "goal remained open", correct
+  the docstring that still names `Cardinal.mk_fin` where the proof uses `mk_fintype`, and re-execute
+  the external consumer (`CasContract.InterfaceTests` built, not replayed) at its own owner.
+- **Reason**: the audit confirmed the type, both dependent statements and the denotation are
+  unchanged, and reproduced the repair from the rebuilt pre-repair blob; the remaining defects are
+  in the record and in one negative-test helper, not in the mathematics.
+- **Excluded**: weakening or strengthening any statement to produce an "interface" change; touching
+  `CuspMorphism`-class decisions; presenting a replayed consumer as an execution.
+
+### D-52.12 The delivered bundle's records match their claims or say what they are
+
+- **Decision**: every retained record either matches the claim it supports or is relabelled: the
+  0-byte stderr is filled or its claim dropped; the replayed downstream consumer is labelled a
+  replay until D-52.11 re-executes it; the stale selector log is replaced; checkpoint provenance is
+  corrected per D-52.3; the "233"/"20,742" attribution is fixed per D-52.5. Items that cannot be
+  recomputed in this VM — the 2.6 GB export digest and any CI run — are recorded as verified at
+  their external boundary, never as locally verified.
+- **Reason**: a bundle whose prose outruns its artifacts is exactly what the reopened issue is
+  about; the criterion-3 audit found four classes of drift in one pass.
+- **Excluded**: deleting inconvenient history; claiming an external verification that was not
+  performed.
+
+### Ordering and scope of this phase
+
+Phase 52 extends the T001 umbrella in place and follows Phase 51 in execution order; it does not
+create a second queue, a competing order, or a new semantic service. Its repairs precede later
+large formalization batches because constitution E1 makes the slow tier-1 loop the dependency of
+dependent work. Every task keeps the five original acceptance bullets verbatim, the no-sorry,
+axiom, vacuity, Mathlib-lint and unused-variable audits, the owner-directed box scope, and the
+current dependent-consumer bound (`lean-cas-dsl-leaf-contracts@1c598685…` as evidence at its own
+owner, never as mathematical authority here). Sibling obligations #118, #144, #148/#149, #150, #160
+and #245 are coordinated with, never duplicated or undone.
+
 ## Constitution Check
 
 | Article | Check for this feature | Status |
@@ -146,7 +337,8 @@ acceptance SC-012; neither task is marked complete by successful setup.
 
 | Tier | Command | Source |
 | --- | --- | --- |
-| Tier 1 | `just loop <modules>` (T001, the first task) for each changed module and each test module of the changed mechanism | `TODO.md` "One Lean process"; constitution E1 |
+| Tier 1 (edit loop) | `just check-file FILE` and `just test-file FILE` on exactly one file; 60 s entry-to-completion covering admission wait and producer time (public) | issue #248 §1/§3; constitution E1, E4 |
+| Task-level dependent check | `just loop <modules>` (T001) for each changed module and its test modules, **after** the edit loop, when the task needs the complete dependent check | `TODO.md` "One Lean process"; constitution E1; T001 300 s |
 | Full gate | `just test` (build, `lean-no-sorry`, vacuity audit, Mathlib lint audit, unused-variable check, axiom audit) | `justfile` |
 | CI | `just test-ci` on push | `.github/workflows/ci.yml` |
 
