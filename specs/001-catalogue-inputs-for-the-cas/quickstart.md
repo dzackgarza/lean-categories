@@ -35,7 +35,7 @@ inputs changed; it is never a step of the edit loop and is never hidden inside a
 | Commit | pre-commit hook | `just test-commit` (private, staged index only) | bounded staged-file checks |
 | Push | pre-push hook | `just test-push` (private, outgoing refs only) | bounded outgoing checks |
 | CI / delivery | CI | `just test-ci` / `just test` (private) | complete build and mathematical audits |
-| Independent formal | delivery boundary | `lake env leanexport <Module> > export.ndjson && lake check --from-export export.ndjson --json` | `judgement: accepted` with only `propext`, `Classical.choice`, `Quot.sound` |
+| Independent formal | delivery boundary | `lake env leanexport <Module> > export.ndjson && lake check --from-export export.ndjson --json` | `judgement: accepted` **and `sandboxed: true`**, with successful `check_axioms`/`kernel_reports` entries reporting only `propext`, `Classical.choice`, `Quot.sound`, and the exact source and toolchain identity of the checked tree retained with the artifact. An unsandboxed replay is supporting evidence only; a sandbox operational failure is not a Lean rejection |
 | Registry state | delivery boundary | elaborate `Catalogue/Registry/SnapshotTests.lean` | the new rows are in the snapshot |
 | Downstream consumer | `lean-cas-dsl-leaf-contracts` owner | `lake build CasContract` there, at its pinned revision with a path dependency on this repository | the changed interface reaches the contract consumer; this repository's gate never depends on it |
 

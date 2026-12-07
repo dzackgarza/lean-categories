@@ -155,9 +155,14 @@ the finding it answers.
   family may be covered by another: a `sync`-only failure record and a `refresh`-only success record
   leave both unmapped in one direction, and a red-only set cannot distinguish the contract from a
   wrapper that always fails while a green-only set cannot distinguish it from one that always passes.
-  Each row is accepted on **Beam's semantic fields** (`result.success`, the per-severity diagnostic
-  counts, `readiness.blocking_diagnostics`), never on transport success or exit status alone. An
-  **open goal** is distinct from semantic success, and neither is batch acceptance.
+  Each row is accepted on the **pinned serializer's current fields**, never on transport success or
+  exit status alone: `result.success`; `result.proof_state.goals` for an open goal;
+  `result.diagnostics.counts` and `result.diagnostics.items` (each item's severity and
+  `save_blocking`); `readiness.save_ready`, `readiness.blocking_error_count` and
+  `readiness.blocking_messages`; and `error.code`/`error.data` for a failed envelope. The historical
+  `readiness.blocking_diagnostics` key is **not** part of the current-pin schema and may appear only
+  as an additional compatibility field, never as the controlling one. An **open goal** is distinct
+  from semantic success, and neither is batch acceptance.
 - **Reason**: the issue requires the agent to "distinguish Lean semantic errors from transport,
   timeout, stale-content and environment failures". Today `runs/t091-sync-before-repair.json`
   carries three errors and a populated `blocking_diagnostics` with `exit_status: 0`, and the only
@@ -373,10 +378,12 @@ the finding it answers.
   real expensive declaration (`-Dtrace.profiler=true --profile`), whose cumulative table is read and
   cited, not scored; (c) `lake lint --code-quality`, whose per-module or per-declaration report is
   consumed as data — exit zero is **not** evidence of zero findings; and (d) the independent formal
-  check, which requires a current-pin result reporting **`sandboxed: true`**, or an exact hosted-CI
-  artifact that contains one. The retained rc2 verdict is `sandboxed: false`, so an **unsandboxed
-  replay is supporting evidence only** and cannot discharge this row; an operational failure of the
-  sandbox is not a Lean rejection and is reported as an operational failure. `lake comparator`
+  check, which requires **all** of: `judgement: accepted`; **`sandboxed: true`**; successful
+  `check_axioms` and `kernel_reports` entries for the relevant target reporting only the permitted
+  axioms; the **exact source and toolchain identity** of the checked tree; and the exact local or
+  hosted-CI artifact carrying them. The retained rc2 verdict is `sandboxed: false`, so an
+  **unsandboxed replay is supporting evidence only** and cannot discharge this row; an operational
+  failure of the sandbox is not a Lean rejection and is reported as an operational failure. `lake comparator`
   remains **conditional** on a real trusted challenge statement existing at its owner; it is never
   manufactured to fill the row. These rows sit beside D-52.6's deliberate `lake shake` decision and
   the repository's existing formal audits, which are preserved.
@@ -400,15 +407,21 @@ the finding it answers.
   the same `dev:inode`, which is what the original red witness falsified (two worktree-local locks,
   same device, different inodes). Serialization alone is *not* the witness.
   **E02 (deadline placement, holder success preserved)**: with the holder running, the focused
-  selector's clock starts at entry; its record carries `entry_ms`, the budget, and either
-  `admission_timed_out` + `producer_was_not_started=true` (status 124) or an `acquired_ms` with the
-  measured wait, plus a classification that distinguishes wait expiry from producer failure. The
-  accepted predicate is the **true serialized inequality** —
-  `waiter.entry_ms < holder.released_ms ≤ waiter.acquired_ms` for the expiry case — **while the
-  holder's own run retains `status=0` and its successful result**. A later uncontended success is
-  not a substitute for that observation. A focused uncontended **positive control** accompanies the
-  pair. The scripts must therefore record `dev:inode`, `cwd`, `pid`, revision and the holder's
-  release; a record that cannot supply them is not a witness.
+  selector's clock starts at entry. **Two branches are distinguished, and each has its own
+  predicate** — an expiry has no acquisition, so an acquisition field must never be required of it:
+
+  - *Acquiring waiter* (serialized success): `waiter.entry_ms < holder.released_ms ≤
+    waiter.acquired_ms`, with the waiter's own `status=0` and successful result after the holder
+    released.
+  - *Expiring waiter*: `holder.acquired_ms < waiter.entry_ms` (the holder already held when the
+    waiter started) and the waiter's expiry falling **before** the holder's release, evidenced by
+    `status=124`, `admission_timed_out`, `producer_was_not_started=true` and the **declared total
+    budget** in the record; the holder's subsequent release carries `status=0` **and its successful
+    result**.
+
+  A later uncontended success is not a substitute for either observation. A focused uncontended
+  **positive control** accompanies the pair. The scripts must therefore record `dev:inode`, `cwd`,
+  `pid`, revision and the holder's release; a record that cannot supply them is not a witness.
 - **Reason**: `LC-248-D01` and `LC-248-E02` are the two findings the specification audit raised at
   filing, and the existing evidence covers the budget units and a same-lock expiry but neither a
   cross-worktree contention pair nor the held-lock entry-to-completion witness at the delivered
