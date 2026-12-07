@@ -956,7 +956,7 @@ functor that sends an object to its underlying object (`Reg/Entry.lean`, `Functo
 | SC-009 | Source fidelity | each new declaration cites a source checked clause by clause |
 | SC-010 | COMPLAINTS.md registry and catalogue entries of FR-047 to FR-052 | 7 of 7 closed with their evidence |
 | SC-011 | Initial finite mathematical interface (FR-054) | T089 and its exact prerequisites pass all stated formal tests, source review and registration |
-| SC-012 | Real author feedback (#248, FR-053) | All T088 and US10 controls pass on real edits with independent batch verification; the full original gates remain green |
+| SC-012 | Real author feedback (#248, FR-053) | Every FR-053a–FR-053q requirement is evidenced at the delivered pin: all T088 and US10 controls pass on real edits with independent batch verification, and the full original gates remain green. No requirement is discharged by a disclosure, a relabelled record or an earlier-pin substitution |
 | SC-013 | Ordinary mathematical construction interfaces and selected ranking comparisons | Every named owner task in the opening mathematical-interface section has its actual checked object and map declarations, source reviews and stated comparisons; T077 includes the selected #10 ranking comparisons. Apply the respective task acceptance and independent review, not downstream fixtures as definition evidence. |
 
 ## Fast, rich Lean Beam/Lake feedback for mathematical formalization (issue #248)
@@ -985,7 +985,7 @@ speculation, a continued speculative handle, a version invalidation, a changed d
 checkpoint reuse and the focused consumer all produce typed, source-located results; the failure
 of the intended mathematics is reported as such, not as a transport error or an old success.
 
-### Feedback-loop requirements (FR-053a–FR-053h)
+### Feedback-loop requirements (FR-053a–FR-053q)
 
 - **FR-053a (loop)**: The repository MUST expose a documented `just beam` operation using the
   toolchain-bundled `lean-beam` and its supported MCP/CLI interface, with the upstream agent
@@ -1042,6 +1042,73 @@ of the intended mathematics is reported as such, not as a transport error or an 
   see a changed declaration without rebuilding or publishing the formal library for each
   attempt. The formal gate remains independent of downstream packages; no downstream source,
   leaf implementation, acceptance answer or runtime is an input to a definition here.
+
+- **FR-053i (installed harness)**: The complete upstream `lean-beam` agent skill MUST be
+  installed at its actual harness path in the real shared research image, and the installed bundle
+  MUST be confirmed by the setup script's own check output naming the harness, the resolved skill
+  path and the bundle/source identity. A real harness-side invocation of the pinned Beam workflow
+  on a repository file, with its returned document version and diagnostics, MUST be recorded. The
+  upstream MCP server remains unregistered. A genuine installation blocker leaves this requirement
+  open with its recorded cause; a CLI-only transcript, an installed binary or a truthful limita-
+  tion is not an installed-harness result and MUST NOT be presented as one.
+- **FR-053j (inspection and outstanding obligations)**: Inspection MUST be demonstrated at the
+  delivered pin by a recorded operation matrix covering, for real repository declarations: the
+  declaration with its signature, universe parameters and instance context; its definition;
+  its references; the current goals with hypotheses and target; document symbols; workspace
+  symbols; and `todo` reporting holes, sorries, errors, code actions and incomplete proofs, each
+  classified. Successful and failed speculation, versioned sync, stale-content rejection,
+  checkpoint and dependent refresh remain separate recorded rows. Earlier-pin evidence is reused
+  only where toolchain, declaration sources, harness and protocol inputs are unchanged.
+- **FR-053k (status contract)**: Every private wrapper subcommand MUST return a non-zero status
+  whenever the returned envelope reports Lean failure — `success: false` or non-empty blocking
+  diagnostics — for `check`, `run-at*`, `sync` and `refresh` alike. A transport-level success, an
+  `ok: true` envelope or an empty diagnostic stream MUST NOT be readable as elaboration success,
+  and no subcommand may `exec` past this mapping.
+- **FR-053l (cache preservation and native cache evaluation)**: A failed preparation,
+  certification or replacement MUST be shown to preserve and subsequently reuse the same certified
+  shared entry, with its marker intact, the first diagnostic and the non-zero status retained, and
+  no deletion or rehydration of the store and no unrelated re-elaboration. The native Lake
+  artifact-cache contract — `enableArtifactCache`/`LAKE_ARTIFACT_CACHE`, input-to-output mappings,
+  on-demand and package-level restoration and `restoreAllArtifacts` — MUST be evaluated at the
+  delivered toolchain against the existing shared store and an external consumer path with
+  independent mutable traces; any inapplicability conclusion MUST be current-pin and concrete.
+  No second cache protocol is introduced.
+- **FR-053m (native target, profiling, lint and independent formal checks)**: Target and facet
+  identification MUST use machine-readable `lake query --json`, whose building behaviour is
+  documented rather than treated as a cheap read. Profiling MUST be demonstrated on a real
+  expensive declaration and its cumulative table read as data. Lint MUST use `lake lint
+  --code-quality` with the report consumed as data, where exit zero is explicitly not evidence of
+  zero findings. Independent formal checks MUST use `lake check --json` and, where a fixed
+  challenge statement exists, `lake comparator --json`, taking the machine-readable verdict as
+  the result. No performance threshold, statistical report or profiling campaign is introduced,
+  and existing repository formal audits are preserved.
+- **FR-053n (public surface, hooks and intended callers)**: `just --list` MUST expose exactly the
+  documented focused selectors, with every other recipe private. The shared hooks MUST be
+  installed and exercised by their intended callers — a real `git commit` invoking `test-commit`
+  and a real `git push` invoking `test-push` — not by hand-written hook input. Selector
+  rejections (missing, zero, multiple, directory, non-`.lean`, union and empty/comment-only) and
+  the untracked-Lean refusals of both hook recipes MUST be witnessed at the delivered revision.
+  The privacy guard MUST be reproducible at the `just` version it requires; an unavailable guard
+  may be recorded as an environment boundary but cannot itself discharge this requirement.
+- **FR-053o (agent-facing routing)**: `plan.md`, `quickstart.md`, `README.md` and the existing
+  agent instructions MUST route the ordinary edit through the upstream Beam workflow and the two
+  public selectors. `test-prepare` MUST be named as the private preparation owner for changed
+  required inputs only; no unconditional cache or preparation prerequisite may precede the edit
+  loop. Staged, outgoing, CI, independent formal, registry and downstream checks MUST be described
+  at their actual owners' boundaries, never promoted to public recipes or duplicated in the guide.
+- **FR-053p (evidence integrity)**: Every retained record MUST support the claim it accompanies or
+  MUST be relabelled: no empty file standing in for a failure diagnostic, no replayed consumer
+  presented as an execution, no stale selector or admission record presented as current, and no
+  checkpoint provenance naming a different save event. Figures no longer supported by an emitted
+  artifact MUST be replaced by the artifact's value or removed. Items that cannot be recomputed in
+  the working environment — an export digest or a CI conclusion — MUST be recorded as verified at
+  that external boundary, never as locally verified.
+- **FR-053q (criterion-4 evidentiary completeness)**: The demonstrated definition and proof repair
+  MUST include the dependent consumer's own failing control, a refusal helper that distinguishes
+  a failed evaluation from a goal left open, documentation that names the lemmas the final proof
+  actually uses, and a downstream consumer execution that builds its contract test rather than
+  replaying it. The mathematical statements remain unchanged; no statement is rewritten to
+  manufacture an interface change.
 
 Issue #248 explicitly does not introduce latency targets, paired timing experiments,
 statistical reporting, profiling campaigns or performance acceptance gates. Any figures recorded

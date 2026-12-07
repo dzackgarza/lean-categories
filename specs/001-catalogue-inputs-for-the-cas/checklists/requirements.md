@@ -18,7 +18,7 @@
 - [x] Success criteria are measurable
 - [x] All acceptance scenarios are defined
 - [x] Edge cases are identified
-- [x] Scope is bounded: issues #182 to #225, the scaffolding of the 51 categories and the seven COMPLAINTS.md entries of FR-047 to FR-052, the LC-16 registration gate of FR-051 (e), FR-053 and FR-053a–FR-053h, and the ordinary mathematical construction interfaces in the opening specification
+- [x] Scope is bounded: issues #182 to #225, the scaffolding of the 51 categories and the seven COMPLAINTS.md entries of FR-047 to FR-052, the LC-16 registration gate of FR-051 (e), FR-053 and FR-053a–FR-053q, and the ordinary mathematical construction interfaces in the opening specification
 - [x] Dependencies and assumptions identified
 
 ## Feature Readiness
@@ -37,6 +37,15 @@
 - [x] CHK248-006 FR-053g records the command, revision, pinned identity, cache state, first diagnostic, rebuilt modules, complete edit-to-result interval and exit status for the demonstrated edits, with unchanged consumer/negative controls, and does not introduce paired timing or acceptance targets.
 - [x] CHK248-007 FR-053h keeps the formal gate independent of downstream packages and keeps the one-way evidence firewall (Beam/leaf/runtime not mathematical authority).
 - [x] CHK248-008 Acceptance is tied to real catalogue/registry modules plus unchanged importing consumer and negative controls; proposed warm targets are labelled defaults, not acceptance thresholds.
+- [x] CHK248-009 FR-053i requires the complete upstream skill at its real harness path, the setup script's own check output naming harness, resolved path and bundle identity, and a harness-side invocation of the pinned workflow; a blocker leaves the requirement open and a CLI-only transcript is not a substitute.
+- [x] CHK248-010 FR-053j requires a delivered-pin inspection matrix covering signature/universe/instance context, definitions, references, goals, document and workspace symbols, and `todo` for holes/sorries/errors/actions/incomplete proofs, with speculation, sync, stale, checkpoint and refresh as separate rows; earlier evidence only where its inputs are unchanged.
+- [x] CHK248-011 FR-053k fixes one status contract: every subcommand returns non-zero on `success: false` or non-empty blocking diagnostics, including `sync`/`refresh`; a transport success or empty stream is never elaboration success.
+- [x] CHK248-012 FR-053l demonstrates failed preparation/certification/replacement preserving and reusing the same certified entry with its marker intact and no unrelated re-elaboration, and evaluates the native artifact-cache, mapping, on-demand restoration and `restoreAllArtifacts` at the delivered pin with a concrete inapplicability reason if ruled out.
+- [x] CHK248-013 FR-053m requires machine-readable target/query JSON with documented building behaviour, real-declaration profiling read as data, `lint --code-quality` consumed as data where exit zero is not zero findings, and `lake check`/`lake comparator` JSON verdicts, with no thresholds or campaign.
+- [x] CHK248-014 FR-053n requires exactly the focused selectors public, hooks installed and exercised by a real `git commit` and `git push`, selector and untracked-Lean refusals witnessed at the delivered revision, and a reproducible privacy guard whose unavailability is a boundary rather than a discharge.
+- [x] CHK248-015 FR-053o routes `plan.md`, `quickstart.md`, `README.md` and agent instructions through the upstream Beam workflow and the two public selectors, names `test-prepare` as the private changed-input-only owner, forbids an unconditional cache prerequisite, and keeps other checks at their owners' boundaries.
+- [x] CHK248-016 FR-053p requires every retained record to support its claim or be relabelled: no empty failure diagnostic, no replayed consumer as execution, no stale selector/admission record as current, no mismatched checkpoint provenance, no unsupported figures, and external-boundary items recorded as such.
+- [x] CHK248-017 FR-053q requires the dependent's own failing control, a non-vacuous refusal helper, documentation naming the lemmas the final proof uses, and a downstream consumer that builds its contract test rather than replaying it, with no statement rewritten to manufacture an interface change.
 
 ## Notes
 
