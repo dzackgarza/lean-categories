@@ -173,9 +173,13 @@ the finding it answers.
   Each row MUST be accepted on its **semantic content**, not on the presence of an envelope: the
   signature row must show a real declaration's type with its universe binders and instance
   arguments; the definitions/references rows must name a real module and position; the goals row
-  must show hypotheses and a target; the symbols rows must return entries; and the `todo` row must
-  either list classified obligations or state, with the file named, that none were found — an empty
-  or absent witness is not a pass.
+  must show hypotheses and a target; the symbols rows must return entries; and the `todo` row MUST
+  contain **at least one classified item from real repository source**, recording the kind, the range
+  and the file. A clean file's empty result may appear only as an **additional** control for a kind
+  that file genuinely lacks; an empty or absent result is never the witness, and naming a file where
+  nothing was found is not a pass. The witness is taken from the real source as it is: no `sorry`, no
+  manufactured hole, no new obligation is created to populate it — the record names which class
+  actually returned items and which classes were genuinely empty.
   Successful and failed speculation, versioned `sync`, stale-content controls, checkpoint and
   dependent refresh remain **separate** rows (D-52.2 owns the status contract; the delivered-pin
   record already covers speculation, save, refresh and the `contentModified` control). A truncated
@@ -383,15 +387,19 @@ the finding it answers.
 
 ### D-52.15 The phase closes with one integration and delivery task at the exact candidate
 
-- **Decision**: Phase 53 ends with a single integration task that owns the final state, because the
+- **Decision**: Phase 53 ends with **two named tasks**. **T362** (final integration and delivery)
+  owns the final state, because the
   intermediate tasks each change Lean source, scripts, tests or the justfile and therefore invalidate
   each other's verification. That task runs, at the final candidate and only there: the ordinary
   batch build of the affected targets, the full CI gate (`just test-ci`) with its real result, the
   exact downstream consumer result at its own owner, and the assembly of the evidence the independent
-  approach, result and delivery assessments consume. Record-level reconciliation (D-52.12) runs
-  **after** that task, since before it there are no final records to reconcile. T088's umbrella
-  closure is defined over T342–T361, so the M11 selector reaches the new sequence and cannot close
-  the umbrella on T342–T348 alone.
+  approach, result and delivery assessments consume. Record-level reconciliation (D-52.12) is
+  **T363**, which runs after T362 because before it there are no final records to reconcile. T088's
+  umbrella closure is defined over **T342–T363**, and the refinement ID **T362** appears after the
+  repairs in **both** prerequisite orders — T088's own refinement list in `tasks.md` and the
+  repository-wide Groundwork band in `specs/002-foundational-corpus-sweeps/tasks.md` — so the M11
+  selector reaches and completes the whole sequence and cannot close the umbrella on T342–T348
+  alone.
 - **Reason**: the plan review found that no task owned the final ordinary batch, full CI result,
   exact downstream result or the independent assessment, that T354 pushed an intermediate revision
   while no final delivery step existed, and that the record reconciliation preceded the records it

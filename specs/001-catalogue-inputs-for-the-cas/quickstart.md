@@ -12,7 +12,7 @@ owner only when those inputs actually change.
 | --- | --- | --- |
 | Edit diagnostics | `just check-file <OneFile.lean>` | pinned Beam update+sync diagnostics for that one file, with the returned document version and readiness; 60 s entry-to-completion covering admission wait and producer time |
 | Focused check | `just test-file <OneFile.lean>` | elaborates that file and its import closure only, under the same 60 s bound; rejects missing, non-`.lean`, directory, multiple and union selectors |
-| Inspection, speculation, checkpoint, dependent refresh | the upstream `lean-beam` CLI through the private `scripts/beam-loop.sh` (`just beam …`) | the operation matrix of [plan.md](plan.md) D-52.3; a checkpoint is not batch authority and may retain warnings or invalid content |
+| Inspection, speculation, checkpoint, dependent refresh | the pinned toolchain's bundled **upstream `lean-beam` CLI**, run at this repository root | the operation matrix of [plan.md](plan.md) D-52.3, including a non-empty classified `todo` witness on real source; a checkpoint is not batch authority and may retain warnings or invalid content |
 
 `test-prepare TARGET` is the private preparation owner. It runs only when the actual required
 inputs changed; it is never a step of the edit loop and is never hidden inside a focused selector.
@@ -46,9 +46,10 @@ captures the server-accepted environment and is not batch authority. The focused
 one real Lean file under the 60-second entry-to-completion budget, which is distinct from T001's
 300-second complete dependent check. Cross-worktree and cross-repository admission use the
 machine-wide shared QC slot, preserving compatible shared cache artifacts and independent mutable
-traces. **Only the two focused selectors are public**; setup, profile, build, server, broad lint,
-hooks, CI and changed-input preparation stay private at the callers named above, and no document
-here instructs the agent to run or duplicate them.
+traces. **Only the two focused selectors are public.** Setup, profile, build, server lifecycle (including
+the private lifecycle wrapper), broad lint, hooks, CI and changed-input preparation stay private at
+the callers named above: this guide names them only as owners, never as an agent step, and the
+ordinary route above is upstream Beam plus `check-file`/`test-file` alone.
 
 The D01/E02 red witnesses and subsequent behavioural controls are retained under
 `docs/evidence/issue-248-fast-rich-feedback/`. The durable record of the loop, its public/private
