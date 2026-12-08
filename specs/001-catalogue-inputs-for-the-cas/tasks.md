@@ -968,25 +968,39 @@ never from setup, transport success or a green isolated probe.
   and counted**; (b2) a `LeanCategories.Tools.*` fixture, and (b4) a **genuinely generated recursor**
   from an inductive whose constructor type mentions a definition carrying a non-permitted axiom —
   these must be **rejected while absent from the count**, since `.recInfo` exclusion is a counting
-  rule only. That rejection runner necessarily has violations and the audit throws on them, so it is
-  **never** the place where a successful summary is shown. Add **separate clean positive runners**,
-  each in its own environment with its exact invocation and a *successful* summary: one importing
-  only fixtures that use no axiom outside the ordinary kernel basis, whose observed set is
-  **empty**; and one importing a fixture that uses exactly one permitted axiom (e.g. `propext`),
-  whose observed set is that **proper subset**. No fixture is added to `LeanCategories/All.lean`; none
+  rule only.
+  **A real import boundary is required first**: `Tools/AxiomAudit.lean:8` is
+  `public import LeanCategories.All`, so any module importing it brings the production library, whose
+  environment already uses all three permitted axioms — clean fixtures beside it can never show an
+  empty or proper set. Put the audit's predicate, summary emission and rejection in a **core module
+  that does not import `LeanCategories.All`**, keep `AxiomAudit.lean`'s `public import
+  LeanCategories.All` and re-export so the **full-production complete-rejection invocation is
+  unchanged and never pruned** to make a control green.
+  That rejection runner necessarily has violations and the audit throws before any success summary, so
+  its evidence is an **assigned failure report** — the thrown violations, each constant with its
+  axiom — **plus an independent count artifact** enumerating every fixture constant with its name,
+  `.recInfo` kind where applicable, owning module, and explicit *in rejection* / *in count* flags; it
+  is **never** the place where a successful summary is shown.
+  Add **separate clean positive runners in minimal closures with no `LeanCategories.All`**, each with
+  its exact invocation and a *successful* summary: one importing the core plus a fixture that uses no
+  axiom outside the ordinary kernel basis, whose observed set is **empty**; and one importing the core
+  plus a fixture using exactly one permitted axiom (e.g. `propext`), whose observed set is that
+  **proper subset**. No fixture is added to `LeanCategories/All.lean`; none
   becomes production source; the record keeps each fixture module name, its exact build command, its
   own runner module and invocation, with text and the outputs of all these controls; (c) the
   **parser-level control** exercises the summary consumer on synthetic input — a truncated or
   unparseable summary is a failure, not zero findings — asserting consumer behaviour only and
-  implying nothing about audit acceptance showing that a truncated or
-  unparseable summary is a failure, not zero findings. Retain the emitted output with its emitting
+  implying nothing about audit acceptance. Retain the emitted output with its emitting
   revision and toolchain; replace the unsupported "233 declarations" figure with the emitted count and
   attribute the "20,742" figure to the Mathlib lint audit it comes from — including in
   `native-convergence.md` and `admission-budget-units.md`. Files:
   `LeanCategories/Tools/AxiomAudit.lean` (tooling, not a statement),
   `docs/evidence/issue-248-fast-rich-feedback/`. Acceptance: the audit's log contains the emitted
-  summary over the named population with all three controls recorded; deleting a figure alone does
-  not satisfy this task.
+  summary over the named population with **all four controls** recorded — the full-production
+  complete-rejection invocation, the rejection/count-exclusion runner with its assigned failure report
+  and independent count artifact, and the clean empty-set and proper-set positive runners with their
+  successful summaries (plus the parser-level control) — and deleting a figure alone does not satisfy
+  this task.
 - [ ] T359 [US10] #248 FR-053s (design D-52.6): run the import analysis on the **settled** tree against
   the named target `LeanCategories.Catalogue.Semantics.Foundation.Cardinality` — the PR's only removed
   direct import — and record an explicit decision for every suggested direct import. The record must

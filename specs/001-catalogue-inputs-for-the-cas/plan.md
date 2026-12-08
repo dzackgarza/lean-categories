@@ -278,20 +278,27 @@ the finding it answers.
   constructor's type mentions a definition carrying a non-permitted axiom, so the compiled recursor's
   own type depends on that axiom and the entry is a real `.recInfo`, never a name that merely looks
   like one.
-  **Separate runners, separate environments.** A runner importing the violating fixtures necessarily
-  has violations and the audit throws on them, so it can never also emit a successful summary:
-  - *Rejection / count-exclusion runner* imports (1)–(4) and is expected **non-zero** with the
-    violations listed; (1) and (3) are **rejected and counted**, (2) and (4) are **rejected while
-    absent from the count**. Its output is a negative control, never a successful summary.
-  - *Clean positive runner, empty observed set* — its own environment with no axiom outside the
-    ordinary kernel basis, so the audit **succeeds** and the observed set is **empty**, with the exact
-    invocation and successful summary recorded.
-  - *Clean positive runner, proper observed set* — its own environment using exactly one permitted
-    axiom (e.g. `propext`), so the audit **succeeds** and the observed set is that **proper subset**,
-    with the exact invocation and successful summary recorded.
-  - *Parser-level control* — the summary consumer exercised on synthetic input: a truncated or
-    unparseable summary is a failure, not zero findings; this asserts consumer behaviour only and
-    implies nothing about audit acceptance.
+  **A real import boundary is required.** `Tools/AxiomAudit.lean:8` is
+  `public import LeanCategories.All`, so importing the audit always brings the production library,
+  whose environment already uses all three permitted axioms — a "clean" fixture beside it can never
+  yield an empty or proper observed set. The audit's predicate, summary emission and rejection must
+  live in a **core module that does not import `LeanCategories.All`**, with the existing
+  `AxiomAudit.lean` keeping `public import LeanCategories.All` and re-exporting the core. The
+  **full-production audit stays a distinct complete-rejection invocation over the union population and
+  is never pruned** to make a control green. Controls:
+  - *Full-production audit* — existing recipe, whole library, full union rejection; the only
+    complete-rejection invocation.
+  - *Rejection / count-exclusion runner* — core plus violating fixtures (1)–(4) in a minimal closure;
+    since the audit throws before a success summary, its evidence is an **assigned failure report**
+    (the thrown violations, each constant and its axiom) **plus an independent count artifact**
+    enumerating each fixture constant with name, `.recInfo` kind where applicable, owning module, and
+    explicit *in rejection* / *in count* flags.
+  - *Clean positive runner, empty set* — core plus a fixture using no axiom, minimal closure, no
+    `All`; audit succeeds with an **empty** observed set, invocation and summary recorded.
+  - *Clean positive runner, proper set* — core plus a fixture using exactly one permitted axiom (e.g.
+    `propext`); audit succeeds with that **proper subset** recorded.
+  - *Parser-level control* — summary consumer on synthetic input; a truncated or unparseable summary
+    is a failure, not zero findings; consumer behaviour only.
   No fixture is added to `LeanCategories/All.lean` and none becomes production source; the evidence
   records each fixture's module name, its exact build command, its own runner module and invocation,
   with harness text and the outputs of all four controls.
