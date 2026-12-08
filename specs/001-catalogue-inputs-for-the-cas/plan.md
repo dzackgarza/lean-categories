@@ -244,17 +244,22 @@ the finding it answers.
   by that output or deleted, and the "20,742" figure is attributed to the Mathlib lint audit it
   actually comes from.
 - **Controls**: the emitted summary is accepted only when a consumer **parses** it and finds
-  (i) a declaration count that an independent count of the audited constants matches,
-  (ii) the axiom multiset equal to exactly `propext`, `Classical.choice`, `Quot.sound`, and
-  (iii) `sorryAx: false`; plus a **negative** control in which a deliberately `sorry`-bearing or
-  axiom-bearing probe declaration makes the same audit report a violation and exit non-zero, and a
-  **malformed/incomplete-report** control showing that a truncated or unparseable summary is treated
-  as a failure rather than as zero findings. Printing the text `sorryAx: false` without those checks
-  is not a machine-readable true result.
+  (i) a declaration count that an independent count of the audited population matches,
+  (ii) the **observed axiom set is a subset of** the permitted `propext`, `Classical.choice`,
+  `Quot.sound` — not equal to all three. The permitted names are an **allowlist** (as both
+  `LeanCategories/Tools/AxiomAudit.lean:24-41` and the pinned Lake `Check.lean:964-980` treat them), so a
+  sound population may use a **proper subset, or none** of them, and requiring every permitted axiom
+  to occur would reject sound mathematics and invite artificial dependencies; and
+  (iii) `sorryAx: false`. The **actual** emitted set and count are recorded, not a restatement of the
+  allowlist. Plus a **negative** control in which a deliberately `sorry`-bearing or
+  non-allowlisted-axiom-bearing probe declaration makes the same audit report a violation and exit
+  non-zero, and a **malformed/incomplete-report** control showing that a truncated or unparseable
+  summary is treated as a failure rather than as zero findings. Printing the text `sorryAx: false`
+  without those checks is not a machine-readable true result.
 - **Reason**: the criterion requires "the machine-readable result rather than process-success
   alone"; today the audit's log is eight lines with no output, so "audited and clean" and "audited
   nothing" are indistinguishable. The tool file is not a statement and no mathematics changes.
-- **Excluded**: weakening the audit, adding an allowlist, or suppressing a violation to go green.
+- **Excluded**: weakening the audit, **widening** the existing allowlist, or suppressing a violation to go green.
 
 ### D-52.6 The import diagnostic is exercised only on a settled tree, and decided deliberately
 
