@@ -4,8 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import LeanCategories.Catalogue.Semantics.Algebra.AdditiveOperations
-public import LeanCategories.Catalogue.Semantics.Algebra.NamedRings
+public import LeanCategories.Catalogue.Semantics.Algebra.ArithmeticRefinements
 public import LeanCategories.Catalogue.Semantics.Modules.LinearMaps
 public meta import LeanCategories.Catalogue.Registry.Semantic
 public meta import LeanCategories.Catalogue.Semantics.Modules.LinearMaps
@@ -71,10 +70,22 @@ run_meta do
     throwError "the selected additive group must have its actual additive-monoid route"
   let some route := routes[0]?
     | throwError "the selected additive-group route is missing"
-  unless state.isFirstOperationBindingRoute "+" route do
+  let inherited := { state with operations := state.operations.filter fun entry =>
+    entry.id.raw != "op.additive_groups.add" }
+  unless inherited.isFirstOperationBindingRoute "+" route do
     throwError "the generic addition must be available along the additive route"
+  let groupBinding : Route := { source := groups, target := groups, steps := #[] }
+  unless state.isFirstOperationBindingRoute "+" groupBinding &&
+      !state.isFirstOperationBindingRoute "+" route do
+    throwError "the explicit additive group addition binding was not retained"
   let rings := Catalogue.Rings.Rings
-  for route in state.routes rings monoids do
+  let ringBinding : Route := { source := rings, target := rings, steps := #[] }
+  unless state.isFirstOperationBindingRoute "+" ringBinding do
+    throwError "the explicit ring addition binding is missing"
+  let ringRoutes := state.routes rings monoids
+  unless !ringRoutes.isEmpty do
+    throwError "the structural ring-to-additive-monoid routes are missing"
+  for route in ringRoutes do
     if state.isFirstOperationBindingRoute "+" route then
       throwError "a farther additive binding replaced the explicit selected ring addition"
   unless (state.operations.filter fun op =>
