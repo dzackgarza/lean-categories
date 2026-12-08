@@ -47,8 +47,9 @@ the pinned toolchain. A workspace's producer is a **resident admitted owner** (D
 started once by the admitted lifecycle owner inside the shared admission slot, stays warm across
 ordinary iterations, and is released when the owner settles or the workspace is stopped. Clients
 attach to that running owner and perform inspection and versioned speculation against it; starting a
-second owner for the same workspace, or a raw `lean-beam serve`, is prohibited. The owner applies
-only the caller's real source edit, then synchronizes, checkpoints and refreshes the named importer.
+second owner for the same workspace, or a raw `lean-beam serve`, is prohibited. The **caller (client)**
+applies the real source edit to disk; the owner then synchronizes, checkpoints and refreshes the named
+importer — the owner never writes source on the caller's behalf.
 Toolchain, store and readiness **preparation** is private and runs only when its required inputs
 actually changed — never unconditionally before an ordinary step (D-52.10). `scripts/beam-loop.sh`
 is the private lifecycle owner; the official upstream skill is provisioned by `scripts/setup-beam.sh` under the harness

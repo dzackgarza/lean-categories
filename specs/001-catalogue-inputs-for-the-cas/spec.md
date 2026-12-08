@@ -1130,16 +1130,28 @@ of the intended mathematics is reported as such, not as a transport error or an 
   is forbidden, and widening the allowlist to satisfy a check is forbidden. A silent exit-zero run
   MUST NOT be presented as a completed clean audit, and silence MUST NOT be distinguishable from
   having audited nothing.
-  **The audited population MUST be named and enumerated by module, not by constant-name prefix.**
-  It is exactly the repository's existing content rule,
-  `LeanCategories/Tools/ReferenceGraph.lean` `isContent`: every declaration whose defining module is
-  a `LeanCategories` module **and not** a `LeanCategories.Tools.*` module. That population
-  deliberately covers declarations whose names fall outside the `LeanCategories` and `CasCatalogue`
-  prefixes — 186 modules carry such names, for example `AddSubgroup.Completion` in
-  `LeanCategories.ForMathlib.AddSubgroupCompletion` — and it deliberately excludes the audit and
-  reference-graph machinery in `LeanCategories.Tools.*`, so the audit's own declarations are not
-  audited and editing the tool does not change the audited population. No hidden narrowing is
-  permitted: a prefix test, a curated list or a convenience subset is not the population.
+  **The audited population MUST be named by one explicit predicate, applied identically on both
+  sides.** A declaration is audited exactly when **all** of the following hold:
+  (a) its **defining module** is a `LeanCategories` module — the reference graph's own rule
+  `LeanCategories/Tools/ReferenceGraph.lean` `isContent`, which is a module test and deliberately
+  covers the declarations whose names fall outside the `LeanCategories` and `CasCatalogue` prefixes
+  (186 modules carry such names, for example `AddSubgroup.Completion` in
+  `LeanCategories.ForMathlib.AddSubgroupCompletion`);
+  (b) its defining module is **not** a `LeanCategories.Tools.*` module, so the audit and
+  reference-graph machinery is intentionally excluded and editing the tool cannot change the
+  audited population;
+  (c) it is **not a generated recursor** (`Environment.constants` entry of kind `.recInfo`). This
+  exclusion is deliberate and normative: a recursor's axiom dependencies are derived from the
+  inductive it eliminates, so auditing it adds no mathematical coverage, and the reference graph's
+  builder discards exactly these rows as duplicative
+  (`LeanCategories/Tools/ReferenceGraph.lean:100`). The rule is fixed here, not inherited by
+  accident: if recursors are ever to be audited, both the audit and the regenerated counter MUST
+  change together.
+  No hidden narrowing is permitted: a name-prefix test, a curated list, a convenience subset, or any
+  rule that differs between the two sides is not the population. In particular the audit MUST NOT
+  enumerate `Environment.constants` under `isContent` alone while the counter enumerates graph rows,
+  because the graph's builder drops recursors after applying `isContent` and the two counts would
+  then describe different sets.
   **Both** the audit and the independent count MUST enumerate exactly that population; the
   independent count is the reference graph regenerated at the candidate revision, and agreement
   between two prefix counters does not validate either. The acceptance evidence MUST quote the count
