@@ -116,7 +116,7 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   evidence. Consumer: every later task whose
   evidence these modules give.
 
-- [ ] T095 [US8] M9/M11: register the countable integer object and its refinement of the bare
+- [ ] T095 [US8] #4 M9/M11: register the countable integer object and its refinement of the bare
   integer set, so a consumer that needs a checked countable restriction of `obj.sets.integers` has
   an actual mathematical owner rather than a downstream inference. Construct
   `abbrev countableIntegers : CountableSetCat.{0} := CountableSetCat.of ℤ` — the property-only
@@ -129,29 +129,32 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   category := CategoryId.countableSets, name := "ℤ", declaration := `…countableIntegers,
   refines := some { base := ⟨"obj.sets.integers"⟩,
   route := #[.classifierForget ClassifierId.setsCountable],
-  identification := `…countableIntegersIdentification } }`, and import the new module from the
-  owning root import so it is in the build closure (LC-06). Ground the pattern in
+  identification := `…countableIntegersIdentification } }`. Ground the pattern in
   `Foundation/Sets.lean` (`CountableSetCat.of`, the `countableSets` classifier,
-  `finiteToCountable`) and `Foundation/FiniteObjects.lean`. Perform the M8/LC-09 source and reuse
-  search first and record it.
-  **Acceptance**: the row is in the registry with exactly that base and route and resolves; the
-  identification is inhabited and its type names `CountableSetCat.of ℤ` and `Objects.integers`.
-  The cardinal requirements are owner-level denotation comparisons through
-  `CardinalLiteral.denote`, not row-shape or import checks:
-  1. the registered countable integer object's cardinal result **equals** the denotation of
-     `CardinalLiteral.aleph0`, established from denumerability **and** infinitude using the
-     existing `Equiv.intEquivNat`, `Denumerable`, `Infinite` and `Cardinal.mk_int` declarations —
-     not from `Countable` alone and not from an anonymous enumeration;
-  2. `Fin 2`, admitted through `finiteToCountable` at the `fin@2` registration, has cardinal result
-     **equal to the denotation of `CardinalLiteral.finite 2`** and **not** to
-     `CardinalLiteral.aleph0`; the stronger finite restriction of `Fin n` and of the `fin@2`
-     registration is preserved rather than weakened by participation in the larger countable
-     domain;
-  3. a separating assertion states the two differ, so an implementation that assigns `aleph0` to
-     every registered object in the countable domain — while leaving the finite rows superficially
-     present — fails. The checks assert the mathematics at those owners, not the presence of names.
+  `finiteToCountable`) and `Foundation/FiniteObjects.lean`. Record the reproducible M8/LC-09 search
+  in [lean-categories#4](https://github.com/dzackgarza/lean-categories/issues/4) with its query,
+  search surface and hits, linked to this task.
+  **Acceptance**:
+  1. **Public registry resolution.** Import the new registration module into
+     `Catalogue/Semantics.lean` — the module that `Catalogue.lean:28` imports — so the row is in the
+     public surface, and require `obj.countable_sets.integers` to resolve **through
+     `LeanCategories.Catalogue`** with its actual declaration, base `obj.sets.integers`, route
+     `#[.classifierForget ClassifierId.setsCountable]` and the `Iso.refl` identification. Build
+     inclusion alone is not resolution, and no second registry or import mechanism is added.
+  2. **Owner-level cardinal computations.** Through the existing `setsCardinality`:
+     `(countableSets.forget.toFunctor).obj countableIntegers` has
+     `CardinalLiteral.denote .aleph0`, supported by the existing denumerability **and** infinitude
+     evidence (`Equiv.intEquivNat`, `Denumerable`, `Infinite`, `Cardinal.mk_int`) — not
+     `Countable` alone and not an anonymous enumeration; and
+     `(countableSets.forget.toFunctor).obj (Foundation.finiteToCountable.obj
+     (Foundation.FiniteObjects.finiteFin 2))` has `CardinalLiteral.denote (.finite 2)` and **never**
+     `.aleph0`, with an explicit separating inequality between the two denotations. Evaluating
+     cardinals on bare objects or on helper functions instead of those actual forgetful images does
+     not satisfy this.
+  3. The stronger finite restriction of `Fin n`, including the `fin@2` registration in the larger
+     countable domain, is preserved rather than weakened by `finiteToCountable`.
   **Files**: a new `Catalogue/Semantics/Foundation/CountableObjects.lean` (or the owning Foundation
-  module), `LeanCategories/All.lean` or the current root import, its native test module.
+  module), `Catalogue/Semantics.lean`, its native test module.
   **Consumer**: the contract's `specs/001-released-contract-v2:T005` published port for
   `obj.sets.integers`. **After**: T001–T003, T084, T088. This task does not alter T088/#248, T009 or
   T013 and does not complete them.
