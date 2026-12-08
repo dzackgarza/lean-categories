@@ -1088,12 +1088,18 @@ of the intended mathematics is reported as such, not as a transport error or an 
 - **FR-053m (native target, profiling, lint and independent formal checks)**: Target and facet
   identification MUST use machine-readable `lake query --json`, whose building behaviour is
   documented rather than treated as a cheap read. Profiling MUST be demonstrated on a real
-  expensive declaration and its cumulative table read as data. Lint MUST use `lake lint
-  --code-quality` with the report consumed as data, where exit zero is explicitly not evidence of
-  zero findings. Independent formal checks MUST use `lake check --json` and, where a fixed
-  challenge statement exists, `lake comparator --json`, taking the machine-readable verdict as
-  the result. No performance threshold, statistical report or profiling campaign is introduced,
-  and existing repository formal audits are preserved.
+  expensive declaration and its cumulative table read as data. Lint selection MUST be substantive,
+  targeting lints that detect a real defect in the edited code, and MUST use `lake lint`'s builtin
+  linter selection and `--code-quality` reports in the appropriate tier. The per-module counts or
+  per-declaration findings MUST be consumed as data; policy decides whether actual findings fail a
+  gate, and exit zero is explicitly not evidence of zero findings. A missing, malformed, truncated
+  or incomplete report MUST be rejected as invalid evidence, never treated as zero violations. A
+  module selection MUST NOT cause the entire package custom lint driver to run merely because a
+  module was selected: the module selector narrows builtin lints, not the package's custom driver.
+  Independent formal checks MUST use `lake check --json` and, where a fixed challenge statement
+  exists, `lake comparator --json`, taking the machine-readable verdict as the result. No
+  performance threshold, statistical report or profiling campaign is introduced, and existing
+  repository-specific formal audits are preserved without duplication or suppression.
 - **FR-053n (public surface, hooks and intended callers)**: `just --list` MUST expose exactly the
   documented focused selectors, with every other recipe private. The shared hooks MUST be
   installed and exercised by their intended callers — a real `git commit` invoking `test-commit`

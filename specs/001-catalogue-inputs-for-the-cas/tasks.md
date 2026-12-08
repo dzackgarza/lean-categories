@@ -890,9 +890,14 @@ never from setup, transport success or a green isolated probe.
   record). Acceptance: a recorded failure→reuse pair on the same entry, plus a measured or
   concretely-reasoned current-pin verdict for each native cache operation. No second cache protocol.
 - [ ] T353 [US10] #248 FR-053m (design D-52.13): record, at this pin, `lake query --json` for a real
-  target with its building behaviour documented, profiling of one real expensive declaration with
-  its cumulative table read as data, and `lake lint --code-quality` with the report consumed as data
-  where exit zero is explicitly not zero findings. The **independent formal check** is the complete
+  target with its building behaviour documented, and profiling of one real expensive declaration with
+  its cumulative table read as data. Select substantive lints that detect a real defect in the edited
+  code and use `lake lint`'s builtin linter selection and `--code-quality` reports in the appropriate
+  tier. Consume the per-module counts or per-declaration findings as data, with policy deciding whether
+  actual findings fail a gate and exit zero explicitly not implying zero findings. Reject a missing,
+  malformed, truncated or incomplete report as invalid evidence, never as zero violations. Do not run
+  the entire package custom lint driver merely because a module was selected: the module selector
+  narrows builtin lints, not the package's custom driver. The **independent formal check** is the complete
   oracle, not a bare verdict: `judgement: accepted`, **`sandboxed: true`**, successful `check_axioms`
   and `kernel_reports` entries for the relevant target reporting **only the permitted axioms**, and
   the **exact source and toolchain identity** of the checked tree retained with the exact local or
@@ -901,8 +906,12 @@ never from setup, transport success or a green isolated probe.
   never as a Lean rejection. `lake comparator` runs only if a real trusted challenge statement exists
   at its owner, never manufactured to fill the row. Files: `justfile` private recipes (existing),
   `build-timings/`, `docs/evidence/issue-248-fast-rich-feedback/logs/`. Acceptance: one
-  machine-readable artifact per operation, cited in `docs/beam-feedback.md`, with the formal row
-  satisfying every element of the oracle above; no threshold, campaign or statistical report.
+  machine-readable artifact per operation, cited in `docs/beam-feedback.md`; the lint row records the
+  defect-targeted builtin selection and appropriate tier and retains a complete well-formed report, with
+  any missing, malformed, truncated or incomplete report failing the row rather than counting as zero
+  violations; the formal row satisfies every element of the oracle above; existing repository-specific
+  formal audits are preserved without duplication or suppression; no threshold, campaign or statistical
+  report.
 - [ ] T354 [US10] #248 FR-053u: give the private default listing its `[doc("…")]` describing
   ownership and caller, make every alias of a private recipe private, and state in `README.md` the
   ownership of the build, test and shared-QC logic (which caller owns each tier, which recipe

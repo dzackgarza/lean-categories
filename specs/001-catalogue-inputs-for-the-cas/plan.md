@@ -543,8 +543,13 @@ the finding it answers.
   (a) target/facet identification and `lake query --json` for the exact target output, noting that
   query may build targets and is therefore not a cheap hot-loop read; (b) Lean/Beam profiling of one
   real expensive declaration (`-Dtrace.profiler=true --profile`), whose cumulative table is read and
-  cited, not scored; (c) `lake lint --code-quality`, whose per-module or per-declaration report is
-  consumed as data — exit zero is **not** evidence of zero findings; and (d) the independent formal
+  cited, not scored; (c) substantive, defect- and tier-appropriate lint selection using `lake lint`'s
+  builtin linter selection and `--code-quality` in the appropriate tier, with per-module counts or
+  per-declaration findings consumed as data, policy deciding whether actual findings fail a gate, and
+  exit zero **not** evidence of zero findings. A missing, malformed, truncated or incomplete report is
+  rejected as invalid evidence, never treated as zero violations. A module selection never runs the
+  entire package custom lint driver merely because a module was selected: the selector narrows builtin
+  lints, not the package's custom driver. Finally, (d) the independent formal
   check, which requires **all** of: `judgement: accepted`; **`sandboxed: true`**; successful
   `check_axioms` and `kernel_reports` entries for the relevant target reporting only the permitted
   axioms; the **exact source and toolchain identity** of the checked tree; and the exact local or
@@ -555,9 +560,10 @@ the finding it answers.
   manufactured to fill the row. These rows sit beside D-52.6's deliberate `lake shake` decision and
   the repository's existing formal audits, which are preserved.
 - **Reason**: acceptance bullet 2 names "native import/target/profiling/lint diagnostics" and
-  requires "the machine-readable result rather than process-success alone". The retained profile
-  record is rc1 while the baseline is rc2, and the current-pin bundle has no row for target or
-  profiling at all.
+  requires "the machine-readable result rather than process-success alone". The original native-quality
+  clause also fixes defect/tier selection, the builtin-versus-custom-driver boundary and report integrity;
+  report-as-data alone does not preserve those obligations. The retained profile record is rc1 while the
+  baseline is rc2, and the current-pin bundle has no row for target or profiling at all.
 - **Excluded**: a profiling campaign, performance thresholds, statistical reporting, latency gates,
   a second lint driver, or suppressing a finding to go green.
 
