@@ -277,10 +277,24 @@ the finding it answers.
   module; (4) a **genuinely generated recursor** — an inductive in a content fixture whose
   constructor's type mentions a definition carrying a non-permitted axiom, so the compiled recursor's
   own type depends on that axiom and the entry is a real `.recInfo`, never a name that merely looks
-  like one. Acceptance in that environment: (1) and (3) are **rejected and counted**; (2) and (4) are
-  **rejected while absent from the count**. No fixture is added to `LeanCategories/All.lean` and none
-  becomes production source; the evidence records each fixture's module name, its exact build
-  command, the runner module and its invocation, with harness text and output.
+  like one.
+  **Separate runners, separate environments.** A runner importing the violating fixtures necessarily
+  has violations and the audit throws on them, so it can never also emit a successful summary:
+  - *Rejection / count-exclusion runner* imports (1)–(4) and is expected **non-zero** with the
+    violations listed; (1) and (3) are **rejected and counted**, (2) and (4) are **rejected while
+    absent from the count**. Its output is a negative control, never a successful summary.
+  - *Clean positive runner, empty observed set* — its own environment with no axiom outside the
+    ordinary kernel basis, so the audit **succeeds** and the observed set is **empty**, with the exact
+    invocation and successful summary recorded.
+  - *Clean positive runner, proper observed set* — its own environment using exactly one permitted
+    axiom (e.g. `propext`), so the audit **succeeds** and the observed set is that **proper subset**,
+    with the exact invocation and successful summary recorded.
+  - *Parser-level control* — the summary consumer exercised on synthetic input: a truncated or
+    unparseable summary is a failure, not zero findings; this asserts consumer behaviour only and
+    implies nothing about audit acceptance.
+  No fixture is added to `LeanCategories/All.lean` and none becomes production source; the evidence
+  records each fixture's module name, its exact build command, its own runner module and invocation,
+  with harness text and the outputs of all four controls.
 - **Reason**: the previous text claimed the count was a subset of a prefix-only rejection population,
   which `AddSubgroup.Completion` refutes, and it treated an unbuilt scratch file as a control, which
   cannot affect the imported audit environment at all. Separately, no sequence of "unselected"
@@ -304,10 +318,9 @@ the finding it answers.
   sound population may use a **proper subset, or none** of them, and requiring every permitted axiom
   to occur would reject sound mathematics and invite artificial dependencies; and
   (iii) `sorryAx: false`. The **actual** emitted set and count are recorded, not a restatement of the
-  allowlist. Plus a **negative** control in which a deliberately `sorry`-bearing or
-  non-allowlisted-axiom-bearing probe declaration makes the same audit report a violation and exit
-  non-zero, and a **malformed/incomplete-report** control showing that a truncated or unparseable
-  summary is treated as a failure rather than as zero findings. Printing the text `sorryAx: false`
+  allowlist. The populations and every control — violation rejection, the clean empty and proper
+  positive runners, and the parser-level truncated/unparseable control — are fixed by **D-52.5a**;
+  this decision supplies only the emitted summary's content. Printing the text `sorryAx: false`
   without those checks is not a machine-readable true result.
 - **Reason**: the criterion requires "the machine-readable result rather than process-success
   alone"; today the audit's log is eight lines with no output, so "audited and clean" and "audited

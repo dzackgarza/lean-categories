@@ -1162,14 +1162,31 @@ of the intended mathematics is reported as such, not as a transport error or an 
   constructor's type mentions a definition that carries a non-permitted axiom, so the
   compiler-generated recursor's own type depends on that axiom — an actual `ConstantInfo` of kind
   `.recInfo`, never a name that merely looks like a recursor.
-  Acceptance in that environment: the normal-content and outside-prefix fixtures are **rejected and
+  **These violating fixtures and the clean positive controls MUST use separate runners and separate
+  environments.** A runner that imports the violating fixtures necessarily has violations and the
+  audit throws on them, so that environment can never also emit a successful summary; requiring both
+  of one environment is contradictory. The controls are therefore:
+  - **Rejection / count-exclusion runner** — imports the four fixtures (1)–(4). Expected: **non-zero**
+  with the violations listed. The normal-content and outside-prefix fixtures are **rejected and
   counted**; the `Tools` fixture and the generated recursor are **rejected while absent from the
-  count**, which is what shows the two populations are distinct and that `.recInfo` exclusion is a
-  counting rule only. The fixtures are never added to `LeanCategories/All.lean` and never become
-  production source; the evidence records each fixture module's name, its exact build command, the
-  runner module and its invocation, with the harness text and output. The same runner carries the
-  **malformed/incomplete-report** control and the **empty or proper observed-axiom set** acceptance.
-  The harness also carries the **malformed/incomplete-report** control.
+  count**, which shows the two populations are distinct and that `.recInfo` exclusion is a counting
+  rule only. This runner's output is a negative control and is never presented as a successful
+  summary.
+  - **Clean positive runner for the empty observed set** — its own environment, importing only
+  fixtures that use **no** axiom outside the ordinary kernel basis, so the audit **succeeds** and
+  emits a summary whose observed set is **empty**; the exact invocation and the successful summary
+  are recorded.
+  - **Clean positive runner for a proper observed set** — its own environment, importing a fixture
+    that uses **exactly one** permitted axiom (for example `propext`), so the audit **succeeds** and
+    emits a summary whose observed set is that **proper subset**; the exact invocation and the
+    successful summary are recorded.
+  - **Parser-level control** — a consumer of the emitted summary, exercised on synthetic input
+    independently of any audit run: a **truncated or unparseable** summary is a failure, not zero
+    findings. This control asserts the consumer's behaviour only and implies nothing about audit
+    acceptance.
+  The fixtures are never added to `LeanCategories/All.lean` and never become production source; the
+  evidence records each fixture module's name, its exact build command, its own runner module and its
+  invocation, with the harness text and the outputs of all four controls.
   **Both** the audit's count and the independent count MUST enumerate exactly the count population;
   the independent count is the reference graph regenerated at the candidate revision, and agreement
   between two prefix counters does not validate either. The acceptance evidence MUST quote the count

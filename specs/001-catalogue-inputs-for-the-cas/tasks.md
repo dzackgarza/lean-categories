@@ -968,9 +968,17 @@ never from setup, transport success or a green isolated probe.
   and counted**; (b2) a `LeanCategories.Tools.*` fixture, and (b4) a **genuinely generated recursor**
   from an inductive whose constructor type mentions a definition carrying a non-permitted axiom —
   these must be **rejected while absent from the count**, since `.recInfo` exclusion is a counting
-  rule only. No fixture is added to `LeanCategories/All.lean`; none becomes production source; the
-  record keeps each fixture module name, its exact build command, the runner module and invocation,
-  with text and output; the same runner carries (c) the **malformed/incomplete-report** control showing that a truncated or
+  rule only. That rejection runner necessarily has violations and the audit throws on them, so it is
+  **never** the place where a successful summary is shown. Add **separate clean positive runners**,
+  each in its own environment with its exact invocation and a *successful* summary: one importing
+  only fixtures that use no axiom outside the ordinary kernel basis, whose observed set is
+  **empty**; and one importing a fixture that uses exactly one permitted axiom (e.g. `propext`),
+  whose observed set is that **proper subset**. No fixture is added to `LeanCategories/All.lean`; none
+  becomes production source; the record keeps each fixture module name, its exact build command, its
+  own runner module and invocation, with text and the outputs of all these controls; (c) the
+  **parser-level control** exercises the summary consumer on synthetic input — a truncated or
+  unparseable summary is a failure, not zero findings — asserting consumer behaviour only and
+  implying nothing about audit acceptance showing that a truncated or
   unparseable summary is a failure, not zero findings. Retain the emitted output with its emitting
   revision and toolchain; replace the unsupported "233 declarations" figure with the emitted count and
   attribute the "20,742" figure to the Mathlib lint audit it comes from — including in
