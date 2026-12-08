@@ -116,7 +116,7 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   evidence. Consumer: every later task whose
   evidence these modules give.
 
-- [ ] T090 [US8] M9/M11: register the countable integer object and its refinement of the bare
+- [ ] T095 [US8] M9/M11: register the countable integer object and its refinement of the bare
   integer set, so a consumer that needs a checked countable restriction of `obj.sets.integers` has
   an actual mathematical owner rather than a downstream inference. Construct
   `abbrev countableIntegers : CountableSetCat.{0} := CountableSetCat.of ℤ` — the property-only
