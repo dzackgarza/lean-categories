@@ -265,15 +265,22 @@ the finding it answers.
   branch (b) of (i) — the earlier text's subset claim was false only because rejection was
   prefix-only; the union repairs the relation instead of restating it. The `.recInfo` exclusion
   applies **only** to the count and never to rejection.
-- **Scratch harness**: the negative controls cannot be "unselected, unbuilt files", because the audit
-  reads the environment of the module that invokes it. They are produced by a **real scratch
-  harness**: a dedicated module that declares the negative declarations — in a normal content module,
-  in a `LeanCategories.Tools.*` module, **and** a name outside both prefixes — and then runs the audit
-  in that same elaborated environment (a `run_cmd` of the audit from a module that imports those
-  declarations). It is never added to `LeanCategories/All.lean` and never becomes production source;
-  the harness text and its output are retained as evidence. A `.recInfo` entry is exercised in the
-  same harness and must be **rejected** if it carries a non-permitted axiom while remaining
-  **excluded from the count** — that is what distinguishes the two populations in practice.
+- **Fixture modules**: the negative controls cannot be "unselected, unbuilt files", and cannot be one
+  module either. A single module cannot be both a normal-content module and a
+  `LeanCategories.Tools.*` module; and a constant of the module currently being elaborated has **no
+  imported module index** (`Environment.getModuleIdxFor?` returns `none`), so `isContent` cannot
+  classify it and the outside-prefix control would be silently dropped. The controls are therefore
+  **separately elaborated fixture modules**, each compiled to an olean and **imported** by an audit
+  runner that invokes the audit in the resulting environment: (1) a normal-content fixture carrying a
+  non-permitted-axiom declaration; (2) a `LeanCategories.Tools.*` fixture carrying one; (3) an
+  outside-prefix fixture whose constant name is outside both prefixes while its module is a content
+  module; (4) a **genuinely generated recursor** — an inductive in a content fixture whose
+  constructor's type mentions a definition carrying a non-permitted axiom, so the compiled recursor's
+  own type depends on that axiom and the entry is a real `.recInfo`, never a name that merely looks
+  like one. Acceptance in that environment: (1) and (3) are **rejected and counted**; (2) and (4) are
+  **rejected while absent from the count**. No fixture is added to `LeanCategories/All.lean` and none
+  becomes production source; the evidence records each fixture's module name, its exact build
+  command, the runner module and its invocation, with harness text and output.
 - **Reason**: the previous text claimed the count was a subset of a prefix-only rejection population,
   which `AddSubgroup.Completion` refutes, and it treated an unbuilt scratch file as a control, which
   cannot affect the imported audit environment at all. Separately, no sequence of "unselected"

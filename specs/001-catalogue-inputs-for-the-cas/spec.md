@@ -1130,27 +1130,6 @@ of the intended mathematics is reported as such, not as a transport error or an 
   is forbidden, and widening the allowlist to satisfy a check is forbidden. A silent exit-zero run
   MUST NOT be presented as a completed clean audit, and silence MUST NOT be distinguishable from
   having audited nothing.
-  **The audited population MUST be named by one explicit predicate, applied identically on both
-  sides.** A declaration is audited exactly when **all** of the following hold:
-  (a) its **defining module** is a `LeanCategories` module — the reference graph's own rule
-  `LeanCategories/Tools/ReferenceGraph.lean` `isContent`, which is a module test and deliberately
-  covers the declarations whose names fall outside the `LeanCategories` and `CasCatalogue` prefixes
-  (186 modules carry such names, for example `AddSubgroup.Completion` in
-  `LeanCategories.ForMathlib.AddSubgroupCompletion`);
-  (b) its defining module is **not** a `LeanCategories.Tools.*` module — but this exclusion applies
-  **only to the emitted count** (see the two-population rule below), never to axiom rejection;
-  (c) it is **not a generated recursor** (`Environment.constants` entry of kind `.recInfo`). This
-  exclusion is deliberate and normative: a recursor's axiom dependencies are derived from the
-  inductive it eliminates, so auditing it adds no mathematical coverage, and the reference graph's
-  builder discards exactly these rows as duplicative
-  (`LeanCategories/Tools/ReferenceGraph.lean:100`). The rule is fixed here, not inherited by
-  accident: if recursors are ever to be audited, both the audit and the regenerated counter MUST
-  change together.
-  No hidden narrowing is permitted: a name-prefix test, a curated list, a convenience subset, or any
-  rule that differs between the two sides is not the *count* population. In particular the count
-  MUST NOT be taken over `Environment.constants` under `isContent` alone while the independent
-  counter enumerates graph rows, because the graph's builder drops recursors after applying
-  `isContent` and the two counts would then describe different sets.
   **Two populations are named, by their actual set relation.** (i) The **rejection population** MUST
   NOT be weaker than the repository's existing gate: it is the **union** of (a) every constant whose
   name carries the `LeanCategories` or `CasCatalogue` prefix, exactly as
@@ -1165,13 +1144,31 @@ of the intended mathematics is reported as such, not as a transport error or an 
   and whose constant is **not** a `.recInfo` entry; the emitted declaration count and the independent
   count are taken over it, and by construction it **is** a subset of branch (b) of (i). The
   `.recInfo` exclusion applies to the count only.
-  The **negative controls are produced by a real scratch harness**, not by an unbuilt or unselected
-  file, because the audit reads the environment of the module that invokes it: one harness module
-  declares non-permitted-axiom or `sorry`-bearing declarations in a normal content module, in a
-  `LeanCategories.Tools.*` module **and** under a name outside both prefixes, and runs the audit in
-  that same elaborated environment. It is never added to `LeanCategories/All.lean` and never becomes
-  production source. A `.recInfo` entry carrying a non-permitted axiom MUST be **rejected** while
-  remaining **excluded from the count**, which is what demonstrates the two populations are distinct.
+  **The negative controls are produced by separately elaborated fixture modules.** They cannot be
+  one module, and cannot be an unbuilt file: a single module cannot be both a normal-content module
+  and a `LeanCategories.Tools.*` module, and a constant belonging to the module currently being
+  elaborated has **no imported module index** (`Environment.getModuleIdxFor?` returns `none`), so
+  `isContent` cannot classify it and the outside-prefix control would be dropped rather than tested.
+  Each fixture is therefore its **own module, compiled to an olean and imported by the audit runner**,
+  which then invokes the audit in that imported environment:
+  (1) a **normal-content fixture** — a `LeanCategories` module outside `Tools` — carrying a
+  declaration that depends on a non-permitted axiom;
+  (2) a **`LeanCategories.Tools.*` fixture** carrying a declaration that depends on a non-permitted
+  axiom;
+  (3) an **outside-prefix fixture** whose *constant name* is outside both the `LeanCategories` and
+  `CasCatalogue` prefixes while its *module* is a content module, so it is module-owned and belongs to
+  both branch (b) of rejection and the count;
+  (4) a **genuinely generated recursor**: an inductive declared in a content fixture whose
+  constructor's type mentions a definition that carries a non-permitted axiom, so the
+  compiler-generated recursor's own type depends on that axiom — an actual `ConstantInfo` of kind
+  `.recInfo`, never a name that merely looks like a recursor.
+  Acceptance in that environment: the normal-content and outside-prefix fixtures are **rejected and
+  counted**; the `Tools` fixture and the generated recursor are **rejected while absent from the
+  count**, which is what shows the two populations are distinct and that `.recInfo` exclusion is a
+  counting rule only. The fixtures are never added to `LeanCategories/All.lean` and never become
+  production source; the evidence records each fixture module's name, its exact build command, the
+  runner module and its invocation, with the harness text and output. The same runner carries the
+  **malformed/incomplete-report** control and the **empty or proper observed-axiom set** acceptance.
   The harness also carries the **malformed/incomplete-report** control.
   **Both** the audit's count and the independent count MUST enumerate exactly the count population;
   the independent count is the reference graph regenerated at the candidate revision, and agreement

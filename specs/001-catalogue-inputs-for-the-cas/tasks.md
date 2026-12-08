@@ -958,14 +958,19 @@ never from setup, transport success or a green isolated probe.
   and must pass**, requiring every permitted axiom is forbidden, and widening the allowlist is
   forbidden. Controls: (a) an **independent count** from the reference graph **regenerated at this
   revision** equal to the emitted count exactly — a prefix counter, or agreement between two prefix
-  tests, validates nothing; (b) **negative controls from a real scratch harness** — because the audit
-  reads the environment of the module that invokes it, the harness is a module that **declares**
-  non-permitted-axiom or `sorry`-bearing declarations in a normal content module, in a
-  `LeanCategories.Tools.*` module **and** under a name outside both prefixes, **and then runs the
-  audit in that same elaborated environment** (`run_cmd`), never added to `LeanCategories/All.lean` and
-  never production source, with its text and output retained; a `.recInfo` entry carrying a
-  non-permitted axiom must be **rejected** while remaining **excluded from the count**; the harness
-  also carries (c) the **malformed/incomplete-report** control showing that a truncated or
+  tests, validates nothing; (b) **negative controls from separately elaborated fixture modules** —
+  one module cannot be both a normal-content and a `LeanCategories.Tools.*` module, and a constant of
+  the module currently being elaborated has no imported module index (`getModuleIdxFor?` returns
+  `none`), so `isContent` would drop the outside-prefix control. Build **each fixture as its own
+  module to an olean** and have a runner module **import** them and invoke the audit there:
+  (b1) a normal-content fixture with a non-permitted-axiom declaration, and (b3) an outside-prefix
+  fixture (constant name outside both prefixes, module a content module) — these must be **rejected
+  and counted**; (b2) a `LeanCategories.Tools.*` fixture, and (b4) a **genuinely generated recursor**
+  from an inductive whose constructor type mentions a definition carrying a non-permitted axiom —
+  these must be **rejected while absent from the count**, since `.recInfo` exclusion is a counting
+  rule only. No fixture is added to `LeanCategories/All.lean`; none becomes production source; the
+  record keeps each fixture module name, its exact build command, the runner module and invocation,
+  with text and output; the same runner carries (c) the **malformed/incomplete-report** control showing that a truncated or
   unparseable summary is a failure, not zero findings. Retain the emitted output with its emitting
   revision and toolchain; replace the unsupported "233 declarations" figure with the emitted count and
   attribute the "20,742" figure to the Mathlib lint audit it comes from — including in
