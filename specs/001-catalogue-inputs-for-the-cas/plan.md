@@ -314,10 +314,24 @@ the finding it answers.
   | `Wire` | `ContentRecursor` | inductive | `[NonPermitted]` | yes | yes |
   | `Wire.mk` | `ContentRecursor` | constructor | `[NonPermitted]` | yes | yes |
   | **`Wire.rec`** | `ContentRecursor` | **`.recInfo`** | `[NonPermitted]` | **yes (rejected)** | **no (count-excluded)** |
+  | `Wire.recOn` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
+  | `Wire.mk.noConfusion` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
+  | `Wire._sizeOf_1` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
+  | `Wire.mk.sizeOf_spec` | `ContentRecursor` | **theorem** | `[NonPermitted]` | yes | yes |
+  | `Wire.noConfusion` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
+  | `Wire.casesOn` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
+  | `Wire._sizeOf_inst` | `ContentRecursor` | instance | `[NonPermitted]` | yes | yes |
+  | `Wire.ctorIdx` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
+  | `Wire.noConfusionType` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
   | `PublicContract.OutsideNonPermitted` | `OutsidePrefix` | axiom | `[OutsideNonPermitted]` | yes | yes |
   | `PublicContract.outsideCarrier` | `OutsidePrefix` | def | `[OutsideNonPermitted]` | yes | yes |
   | `LeanCategories.Tools.AxiomControls.ToolsNonPermitted` | `ToolsViolating` | axiom | `[ToolsNonPermitted]` | yes | **no (count-excluded)** |
   | `LeanCategories.Tools.AxiomControls.toolsCarrier` | `ToolsViolating` | def | `[ToolsNonPermitted]` | yes | **no (count-excluded)** |
+  Only `Wire.rec` (`.recInfo`) and the two `Tools.*` entries are excluded from the count; every other
+  membership flag is rejected and counted, because those declarations are genuine `.axiomInfo`, `.defnInfo`,
+  `.inductInfo`, `.ctorInfo`, `.thmInfo` or instance declarations in the count population. The complete
+  twelve-entry `Wire` family is what forces the independent count artifact to be generated in its own
+  environment rather than asserted against a prose table.
   A generated recursor and a `Tools.*` declaration
   are therefore both **rejected while absent from the count**, while an outside-prefix declaration is
   rejected and counted because it is module-owned.
@@ -366,9 +380,9 @@ the finding it answers.
 - **Count scoping.** Regenerated-graph equality applies **only** to the production summary, because
   `scripts/reference_graph.lean` imports `All` and cannot see unimported fixtures; each minimal runner
   instead carries a same-environment count artifact or an exact expected count from its named
-  declarations. Terminology throughout is **observed axiom set** over the **count population**, never
-  **a set of axiom names, never a per-declaration multiplicity**, and never an unqualified "audited
-  population".
+  declarations. Terminology throughout is **observed axiom set** over the **count population**:
+  **a set of axiom names over the count population, never a per-declaration multiplicity** — and never
+  an unqualified "audited population".
   No fixture is added to `LeanCategories/All.lean` and none becomes production source; the evidence
   records each fixture's module name, its exact build command, its own runner module and invocation,
   with harness text and the outputs of all five controls.
@@ -410,13 +424,17 @@ the finding it answers.
 - **Decision**: run the native import analysis on the **settled** tree — the target is the changed
   module `LeanCategories.Catalogue.Semantics.Foundation.Cardinality` (the PR's only removed direct
   import case) with the tree fully built, so the "out of date oleans" refusal cannot occur — and
-  record an explicit decision for every reported suggestion. The record MUST contain **both** decision
-  classes: at least one genuine missing direct import that is added as an import-only edit and
-  verified by the focused consumer of that module, and at least one deliberate side-effect import
-  recorded with its reason and preserved. An empty suggestion set, or a zero-suggestion run, is
-  reported with the exact command and target that produced it but does **not** by itself satisfy the
-  requirement; the changed module's incomplete direct import set is recorded as an obligation if left
-  unrepaired.
+  record an explicit decision for every suggestion the native analysis actually returns, **conditional
+  on those results**: a genuine missing direct import, **when identified**, is added as an import-only
+  edit and verified by that module's focused consumer with affected-rebuild evidence; a deliberate
+  side-effect import, **when identified**, is preserved with its recorded reason (an instance,
+  attribute, notation or registration effect — the invalidation-reduction objective never licenses
+  deleting those). **A fully adjudicated no-addition result is acceptable**: if the real analysis
+  returns no suggestions, or only imports already known to be deliberate, the record names the exact
+  target, the invoked command and the output, including an empty set, with its adjudication, and the
+  task passes — no artificial import defect is manufactured to obtain a positive edit, and an empty
+  set is not called insufficient. Any incomplete direct-import set left unrepaired is recorded as an
+  open obligation with its evidence.
 - **Reason**: the retained runs both exit 1 after the diagnostic reports imports; `lake shake`
   suggestions include `public import Init`-style entries that are frequently false positives for
   deliberate side-effect imports, and this repository's policy forbids automatic import edits.

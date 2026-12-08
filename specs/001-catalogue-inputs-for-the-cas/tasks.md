@@ -977,14 +977,28 @@ never from setup, transport success or a green isolated probe.
   **The negative runner's complete expected membership table**:
   | constant | owning module | kind | axiom closure | in rejection | in count |
   | `NonPermitted` | `ContentViolating` | axiom | `[NonPermitted]` | yes | yes |
-  | `Carrier` | `ContentViolating` | def | `NonPermitted` | yes | yes |
-  | `Wire` | `ContentRecursor` | inductive | `NonPermitted` | yes | yes |
-  | `Wire.mk` | `ContentRecursor` | constructor | `NonPermitted` | yes | yes |
-  | **`Wire.rec`** | `ContentRecursor` | **`.recInfo`** | `NonPermitted` | **yes (rejected)** | **no (count-excluded)** |
+  | `Carrier` | `ContentViolating` | def | `[NonPermitted]` | yes | yes |
+  | `Wire` | `ContentRecursor` | inductive | `[NonPermitted]` | yes | yes |
+  | `Wire.mk` | `ContentRecursor` | constructor | `[NonPermitted]` | yes | yes |
+  | **`Wire.rec`** | `ContentRecursor` | **`.recInfo`** | `[NonPermitted]` | **yes (rejected)** | **no (count-excluded)** |
+  | `Wire.recOn` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
+  | `Wire.mk.noConfusion` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
+  | `Wire._sizeOf_1` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
+  | `Wire.mk.sizeOf_spec` | `ContentRecursor` | **theorem** | `[NonPermitted]` | yes | yes |
+  | `Wire.noConfusion` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
+  | `Wire.casesOn` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
+  | `Wire._sizeOf_inst` | `ContentRecursor` | instance | `[NonPermitted]` | yes | yes |
+  | `Wire.ctorIdx` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
+  | `Wire.noConfusionType` | `ContentRecursor` | def | `[NonPermitted]` | yes | yes |
   | `PublicContract.OutsideNonPermitted` | `OutsidePrefix` | axiom | `[OutsideNonPermitted]` | yes | yes |
-  | `PublicContract.outsideCarrier` | `OutsidePrefix` | def | `OutsideNonPermitted` | yes | yes |
-  | `LeanCategories.Tools.AxiomControls.ToolsNonPermitted` | `ToolsViolating` | axiom | `[ToolsNonPermitted]` | yes | **no** |
-  | `LeanCategories.Tools.AxiomControls.toolsCarrier` | `ToolsViolating` | def | `ToolsNonPermitted` | yes | **no** |
+  | `PublicContract.outsideCarrier` | `OutsidePrefix` | def | `[OutsideNonPermitted]` | yes | yes |
+  | `LeanCategories.Tools.AxiomControls.ToolsNonPermitted` | `ToolsViolating` | axiom | `[ToolsNonPermitted]` | yes | **no (count-excluded)** |
+  | `LeanCategories.Tools.AxiomControls.toolsCarrier` | `ToolsViolating` | def | `[ToolsNonPermitted]` | yes | **no (count-excluded)** |
+  Only `Wire.rec` (`.recInfo`) and the two `Tools.*` entries are excluded from the count; every other
+  membership flag is rejected and counted, because those declarations are genuine `.axiomInfo`, `.defnInfo`,
+  `.inductInfo`, `.ctorInfo`, `.thmInfo` or instance declarations in the count population. The complete
+  twelve-entry `Wire` family is what forces the independent count artifact to be generated in its own
+  environment rather than asserted against a prose table.
   **Runners — exact imports, entrypoints, effect order** (imports and re-exports execute nothing, so
   each ends in an explicit `run_cmd`). `RunnerReject.lean` imports only the core plus the four violating
   fixtures and does **count-artifact generation first, which must succeed and write**
