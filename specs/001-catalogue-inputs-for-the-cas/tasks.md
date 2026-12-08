@@ -151,10 +151,11 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   native acceptance/probe modules imported in `LeanCategories/All.lean`, existing guidance and
   `docs/evidence/issue-248-fast-rich-feedback/`.
 
-  The detailed execution tasks are **`T342`–`T363` in Phases 51 and 53**; they refine this umbrella
+  The detailed execution tasks are **`T342`–`T364` in Phases 51 and 53**; they refine this umbrella
   and are not alternatives to it. Umbrella acceptance is **SC-012**: every FR-053a–FR-053u requirement
-  evidenced at the delivered pin by T342–T361, integrated and delivered at one revision by T362, and
-  reconciled by T363. This umbrella MUST NOT be checked while any of T342–T363 is unchecked.
+  evidenced at the delivered pin by T342–T361, the accepted resident-owner lifecycle delivered by
+  T364, integration and delivery at one revision by T362, and reconciliation by T363. This umbrella
+  MUST NOT be checked while any of T342–T364 is unchecked.
 
 ## Phase 3: #193, one multiplication and one addition (US1, for kernel T131 and T055)
 
@@ -726,6 +727,11 @@ compilation counts.
   `just beam doctor --json` and `just beam status` run against the actual workspace; setup makes
   the skill visible to the agent harness and reports the supported CLI path, with MCP refused for
   the admission reason above.
+  **Delivered as a foreground stop-on-exit session. That lifecycle was rejected by the independent
+  plan review and is superseded by T364**, which is unchecked and owns the replacement: T342's checked
+  state records only what it actually delivered, the `exec … serve` path at
+  `scripts/beam-loop.sh:146` with no release record is not the accepted behaviour, and no part of this
+  task is evidence that the resident-owner lifecycle exists.
 - [X] T343 [US10] #248 FR-053a/FR-053b/FR-053c/FR-053d: add a small probe/record helper that prints
   versioned JSON results with distinct classes (transport/request, Lean semantic failure, partial
   progress, diagnostic completion, checkpoint eligibility, verification). Demonstrate on a real
@@ -800,11 +806,16 @@ predicate). **No task adds a new gate, checker, scheduler, registry or process d
 uses the scripts, recipes and evidence surfaces that already exist. No task rewrites a mathematical
 statement, weakens an audit or relaxes an acceptance bullet.
 
-**Execution order.** T349–T353, then T355–T360, then **T361** (justfile listing/aliases and the final
-privacy guard), then **T354** (hook install and the real commit/push recording, which must observe the
-final justfile), then **T362** (final integration and delivery at `<rev>`), then **T363** (final record
-reconciliation). T356 keeps its earlier pre-integration evidence pass. No task may be checked on the
-strength of a later task's evidence.
+**Execution order is ascending by task ID, and the IDs encode the prerequisites.**
+**T364 runs first** among the Phase 53 work, because the resident owner is the lifecycle every other
+ambient-observation task relies on; T349–T360 then run in order; **T354** owns the justfile listing, aliases and README ownership **and the
+final privacy-guard recording**, so it precedes **T361**, which installs the shared hook and records
+the real `git commit`/`git push` — that observation must see the final justfile. Then **T362** (final
+integration and delivery at `<rev>`) and **T363** (final record reconciliation). T356 keeps its earlier
+pre-integration evidence pass. Because the repository-wide order in
+`specs/002-foundational-corpus-sweeps/tasks.md` selects ascending IDs within the Band, no separate
+dependency statement is needed: T354 is selected before T361 there too, and no task may be checked on
+the strength of a later task's evidence.
 
 Umbrella acceptance for T349–T362, reconciled by T363: every FR-053i–FR-053u requirement is evidenced at the delivered
 toolchain pin with real repository declarations; the five original acceptance bullets of issue #248
@@ -879,15 +890,19 @@ never from setup, transport success or a green isolated probe.
   `build-timings/`, `docs/evidence/issue-248-fast-rich-feedback/logs/`. Acceptance: one
   machine-readable artifact per operation, cited in `docs/beam-feedback.md`, with the formal row
   satisfying every element of the oracle above; no threshold, campaign or statistical report.
-- [ ] T354 [US10] #248 FR-053n (design D-52.8/D-52.9): install the shared `ai-review-ci` hook by its
-  own installer, then record one real `git commit` invoking `test-commit` and one real `git push`
-  invoking `test-push` at the delivered revision with exit statuses; re-record the selector
-  rejections (missing, zero, multiple, directory, non-`.lean`, union, empty/comment-only) and the
-  untracked-Lean refusals of both hook recipes at this revision; assert the `just` version the
-  privacy guard needs where the guard runs and re-record `just-privacy.log` against the delivered
-  justfile. Files: `docs/evidence/issue-248-fast-rich-feedback/`, `docs/beam-feedback.md`.
-  Acceptance: the hook runs from the actual caller, and `just --list` still shows exactly the two
-  documented selectors. An unavailable guard is recorded as a boundary, not as a discharge.
+- [ ] T354 [US10] #248 FR-053u: give the private default listing its `[doc("…")]` describing
+  ownership and caller, make every alias of a private recipe private, and state in `README.md` the
+  ownership of the build, test and shared-QC logic (which caller owns each tier, which recipe
+  delegates to the shared profile). **This task also runs the privacy guard last**: because it edits
+  the listing and aliases, it asserts the `just` version the guard's `--json` listing requires and
+  re-records `just-privacy.log` against the **final** justfile, retaining the exact version identity
+  and the exact output; T362 re-confirms it at the final candidate. Files: `justfile` (listing/alias
+  declarations only), `README.md`,
+  `docs/evidence/issue-248-fast-rich-feedback/just-privacy.log`. Acceptance: `just --list` still
+  exposes exactly `test-file` and `check-file`; no non-focused recipe becomes reachable, including
+  through an alias; the guard's recorded output describes this final justfile. If the guard genuinely
+  cannot run in the image, the boundary stays **open** and is not recorded as a discharge.
+
 - [ ] T355 [US10] #248 FR-053o (design D-52.10): route the agent-facing documents through the public
   selectors — `README.md` (which currently instructs `just cache`/`just build`) and `AGENTS.md` —
   matching the already-reconciled `plan.md`/`quickstart.md`: upstream Beam plus `check-file`/
@@ -955,19 +970,36 @@ never from setup, transport success or a green isolated probe.
   `docs/evidence/issue-248-fast-rich-feedback/admission-budget-units.md`,
   `acceptance-22b20c24.md` (historical rows labelled). Acceptance: refusal is shown, not expiry
   inside a longer allowance; the note matches the code it describes.
-- [ ] T361 [US10] #248 FR-053u: give the private default listing its `[doc("…")]` describing
-  ownership and caller, make every alias of a private recipe private, and state in `README.md` the
-  ownership of the build, test and shared-QC logic (which caller owns each tier, which recipe
-  delegates to the shared profile). **This task also runs the privacy guard last**: because it edits
-  the listing and aliases, it asserts the `just` version the guard's `--json` listing requires and
-  re-records `just-privacy.log` against the **final** justfile, retaining the exact version identity
-  and the exact output; T362 re-confirms it at the final candidate. Files: `justfile` (listing/alias
-  declarations only), `README.md`,
-  `docs/evidence/issue-248-fast-rich-feedback/just-privacy.log`. Acceptance: `just --list` still
-  exposes exactly `test-file` and `check-file`; no non-focused recipe becomes reachable, including
-  through an alias; the guard's recorded output describes this final justfile. If the guard genuinely
-  cannot run in the image, the boundary stays **open** and is not recorded as a discharge.
-
+  This task **also owns the complete D-52.14 admission witnesses** — executable evidence, not a
+  restatement — recorded in `docs/evidence/issue-248-fast-rich-feedback/admission-d01-e02.md`:
+  - **Producer-script fields.** `scripts/lean-admission.sh` and the `serve` path of
+    `scripts/beam-loop.sh` must record, for every producer: the canonical lock **`dev:inode`**
+    (`stat -c %d:%i`), the producer's **`cwd`**, **`pid`** and **`revision`**, and for the holder a
+    **release timestamp and `status=0`**. A record that cannot supply these fields is not a witness.
+  - **D01 (one host-wide identity).** Two producers in **different worktrees at this revision** —
+    one ordinary batch caller and one resident Beam owner — each record the **same `dev:inode`**.
+    Identity, not serialization, is the predicate: two independent locks also never overlap when
+    their intervals happen to be disjoint.
+  - **E02 (deadline placement, holder success preserved).** Two predicates, kept separate:
+    an **acquiring waiter** records `waiter.entry_ms < holder.released_ms ≤ waiter.acquired_ms` with
+    its own `status=0` result; an **expiring waiter** records `holder.acquired_ms < waiter.entry_ms`
+    and expiry **before** the holder's release, evidenced by `status=124`, `admission_timed_out`,
+    `producer_was_not_started=true` and the declared total budget — and carries **no `acquired_ms`**,
+    which must not be required of it — with the holder subsequently releasing `status=0` **and
+    retaining its successful result**.
+  - **Non-substitute control.** A focused uncontended run is recorded as a positive control, and
+    substitutes for neither observation above. Acceptance: both witnesses carry the fields, the
+    identical `dev:inode`, the separate predicates and the preserved holder success.
+- [ ] T361 [US10] #248 FR-053n (design D-52.8/D-52.9): install the shared `ai-review-ci` hook by its
+  own installer, then record one real `git commit` invoking `test-commit` and one real `git push`
+  invoking `test-push` at the delivered revision with exit statuses; re-record the selector
+  rejections (missing, zero, multiple, directory, non-`.lean`, union, empty/comment-only) and the
+  untracked-Lean refusals of both hook recipes at this revision. The **privacy guard is owned by
+  T354**, which edits the justfile's listing and aliases and therefore records the guard against the
+  final file; this task runs after T354 and observes that final justfile, so it must not record the
+  guard itself. Files: `docs/evidence/issue-248-fast-rich-feedback/`, `docs/beam-feedback.md`.
+  Acceptance: the hook runs from the actual caller, and `just --list` still shows exactly the two
+  documented selectors.
 - [ ] T362 [US10] #248 (design D-52.15, SC-012): **final integration and delivery at the final
   candidate**. Record `<rev>` = `git rev-parse HEAD` in
   `docs/evidence/issue-248-fast-rich-feedback/final-integration-<rev>.md` and, at `<rev>` only, run and
@@ -993,6 +1025,30 @@ never from setup, transport success or a green isolated probe.
   externally verified. Files: `docs/evidence/issue-248-fast-rich-feedback/`. Acceptance: no retained
   prose outruns its artifact at `<rev>`; history is relabelled, never deleted. T356 keeps the earlier
   pre-integration pass; this task reconciles the final ones.
+
+- [ ] T364 [US10] #248 FR-053a (design D-52.1, accepted): **replace the foreground stop-on-exit Beam
+  lifecycle with the accepted resident admitted owner.** This is the executable obligation the
+  specification's FR-053a and D-52.1 require; T342's checked foreground implementation is its
+  starting point, not its completion. Work, at its production owner:
+  - the owner starts **once** behind the shared admission slot and **stays warm** across ordinary
+    iterations; clients **attach** to the running owner for inspection and speculation instead of
+    starting a server per operation;
+  - the `serve` path stops `exec`-ing past acquisition without a record: it must record
+    `acquired_ms`, and a **release timestamp with `status=0`** when the owner settles, and it removes
+    its `$lock.owner` marker on exit (today `scripts/beam-loop.sh:141-146` `exec`s the server and
+    nothing records the release, so `after_stop=absent` is not produced by `just beam serve`);
+  - the caller (client) applies the real source edit to disk; the owner only synchronises,
+    checkpoints and refreshes, and never writes source on the caller's behalf;
+  - the owner is released on settlement or workspace stop, not per operation, and a second owner for
+    the same workspace or a raw `lean-beam serve` is refused;
+  - preparing or re-verifying toolchain, store or readiness runs **only when its inputs changed**,
+    never unconditionally before an ordinary step.
+  Files: `scripts/beam-loop.sh`, `scripts/beam-release-workspace.sh` if the release needs it,
+  `docs/beam-feedback.md`. Acceptance: a recorded session in which the owner starts once, at least
+  two client operations attach to it without a second server, a caller-performed edit is followed by
+  the owner's sync/checkpoint/refresh, and the owner settles with a recorded release and `status=0`;
+  the unconditional per-operation preparation path and the stop-at-exit fallback are gone. No
+  second owner, daemon or scheduler is introduced.
 
 ## Dependencies & Execution Order
 
