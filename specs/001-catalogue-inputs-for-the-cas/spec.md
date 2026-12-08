@@ -989,7 +989,14 @@ of the intended mathematics is reported as such, not as a transport error or an 
 
 - **FR-053a (loop)**: The repository MUST expose a documented `just beam` operation using the
   toolchain-bundled `lean-beam` and its supported MCP/CLI interface, with the upstream agent
-  skill, the exact workspace root and lifecycle commands. The default repeated sequence MUST be
+  skill, the exact workspace root and lifecycle commands. A workspace's Beam producer is a
+  **resident admitted owner**: it is started once by that owner through the shared admission slot,
+  stays warm across ordinary iterations, and is released when the owner settles or the workspace is
+  stopped. Clients **attach** to the running owner; starting a second owner for the same workspace,
+  or a raw `lean-beam serve` outside the owner, is prohibited. Preparing or re-verifying the
+  toolchain, store or readiness is **not** part of the ordinary sequence and MUST NOT run
+  unconditionally before each step; it happens only when the required inputs actually changed. The
+  default repeated sequence MUST be
   inspect → synchronize → first actionable failure/goal → position-bound speculation → selected
   real source edit → synchronize/checkpoint → refresh affected importers → unchanged focused
   consumer. No second compiler server, semantic wrapper or daemon per probe is introduced.
@@ -1114,15 +1121,33 @@ of the intended mathematics is reported as such, not as a transport error or an 
   actually uses, and a downstream consumer execution that builds its contract test rather than
   replaying it. The mathematical statements remain unchanged; no statement is rewritten to
   manufacture an interface change.
-- **FR-053r (machine-readable axiom audit)**: The axiom audit MUST emit, on success, a
-  machine-readable summary at its existing owner `LeanCategories/Tools/AxiomAudit.lean`: the number
-  of declarations audited, the distinct axiom multiset actually observed, and an explicit
-  `sorryAx: false` field. A silent exit-zero run MUST NOT be presented as a completed clean audit,
-  and silence MUST NOT be distinguishable from having audited nothing. The acceptance evidence MUST
-  quote the count the artifact emits. A figure no emitted artifact supports MUST be replaced by that
-  artifact's value or removed, and the Mathlib lint-audit count MUST be attributed to the lint
-  audit, not to the axiom audit. Correcting or deleting an unsupported figure does not by itself
-  satisfy this requirement; the emitted summary is the obligation.
+- **FR-053r (machine-readable axiom audit over a named population)**: The axiom audit MUST emit, on
+  success, a machine-readable summary at its existing owner `LeanCategories/Tools/AxiomAudit.lean`:
+  the number of declarations audited, the **actual** axiom set observed, and an explicit
+  `sorryAx: false` field. The observed set MUST be a **subset** of the permitted
+  `propext`, `Classical.choice`, `Quot.sound` — those names are an allowlist, so a proper subset or
+  no such axiom at all is sound and MUST NOT be rejected; requiring every permitted axiom to occur
+  is forbidden, and widening the allowlist to satisfy a check is forbidden. A silent exit-zero run
+  MUST NOT be presented as a completed clean audit, and silence MUST NOT be distinguishable from
+  having audited nothing.
+  **The audited population MUST be named and enumerated by module, not by constant-name prefix.**
+  It is exactly the repository's existing content rule,
+  `LeanCategories/Tools/ReferenceGraph.lean` `isContent`: every declaration whose defining module is
+  a `LeanCategories` module **and not** a `LeanCategories.Tools.*` module. That population
+  deliberately covers declarations whose names fall outside the `LeanCategories` and `CasCatalogue`
+  prefixes — 186 modules carry such names, for example `AddSubgroup.Completion` in
+  `LeanCategories.ForMathlib.AddSubgroupCompletion` — and it deliberately excludes the audit and
+  reference-graph machinery in `LeanCategories.Tools.*`, so the audit's own declarations are not
+  audited and editing the tool does not change the audited population. No hidden narrowing is
+  permitted: a prefix test, a curated list or a convenience subset is not the population.
+  **Both** the audit and the independent count MUST enumerate exactly that population; the
+  independent count is the reference graph regenerated at the candidate revision, and agreement
+  between two prefix counters does not validate either. The acceptance evidence MUST quote the count
+  the artifact emits together with the emitting revision and toolchain. A figure no emitted artifact
+  supports MUST be replaced by that artifact's value or removed, and the Mathlib lint-audit count
+  MUST be attributed to the lint audit, not to the axiom audit. Correcting or deleting an
+  unsupported figure does not by itself satisfy this requirement; the emitted summary over the named
+  population is the obligation.
 - **FR-053s (import analysis and deliberate decisions)**: Import analysis MUST be exercised only on
   a settled tree, so the out-of-date-olean refusal cannot stand in for a result, and it MUST be
   followed by an explicit recorded decision for **every** suggested direct import: a genuine missing

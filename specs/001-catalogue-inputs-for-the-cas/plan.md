@@ -43,11 +43,15 @@ not introduce new meanings of the formal declarations.
 ## Technical Context
 
 **Feedback loop (issue #248)**: The bundled tools are `lean-beam` 0.2.0 and `lean-beam-mcp` in
-the pinned toolchain. `just beam` starts one foreground Beam session at this workspace, performs
-inspection/versioned speculation through the supported CLI, applies only the caller's real source
-edit, then synchronizes, checkpoints and refreshes the named importer. A separate `just doctor`
-checks the toolchain, store and Beam readiness. `scripts/beam-loop.sh` is the private lifecycle
-owner; the official upstream skill is provisioned by `scripts/setup-beam.sh` under the harness
+the pinned toolchain. A workspace's producer is a **resident admitted owner** (D-52.1): it is
+started once by the admitted lifecycle owner inside the shared admission slot, stays warm across
+ordinary iterations, and is released when the owner settles or the workspace is stopped. Clients
+attach to that running owner and perform inspection and versioned speculation against it; starting a
+second owner for the same workspace, or a raw `lean-beam serve`, is prohibited. The owner applies
+only the caller's real source edit, then synchronizes, checkpoints and refreshes the named importer.
+Toolchain, store and readiness **preparation** is private and runs only when its required inputs
+actually changed — never unconditionally before an ordinary step (D-52.10). `scripts/beam-loop.sh`
+is the private lifecycle owner; the official upstream skill is provisioned by `scripts/setup-beam.sh` under the harness
 configuration, not copied into the mathematical library. The upstream MCP server is not registered:
 it creates its own broker runtime and would bypass the shared admission slot, so the supported path
 here is the CLI. The same scripts take a
@@ -76,9 +80,12 @@ separate #248 feedback-loop amendment (engineering support, not a 45th mathemati
 ## Feedback-loop design (issue #248)
 
 Phase 1 is extended in place. One private script, `scripts/beam-loop.sh`, owns the supported Beam
-CLI lifecycle for a caller's workspace: resolve the pinned toolchain, require `lean-beam doctor`,
-start a foreground server with an explicit session directory, run only named inspection/probe
-subcommands, and stop the owner at exit. `scripts/setup-beam.sh` provisions the upstream skill
+CLI lifecycle for a caller's workspace: resolve the pinned toolchain, start **one resident** server
+with an explicit session directory behind the shared admission slot, serve only named
+inspection/probe subcommands to **attaching** clients, and release the owner when it settles or the
+workspace is stopped. A second owner for the same workspace is not started, and the readiness check
+is a preparation step that runs only when its inputs changed rather than before every loop
+(D-52.10). `scripts/setup-beam.sh` provisions the upstream skill
 using the bundled binary's own discovery, reports client state, and refuses raw MCP registration
 because that server creates its own runtime outside the shared admission slot; it does not vendor a
 second skill into the mathematical library. A companion probe driver consumes JSON results and
@@ -86,8 +93,9 @@ prints the current version, diagnostics, goals and classification separately. Th
 existing lock, cache store, timing writer and log directories remain the only serialization and
 evidence mechanism.
 
-`just doctor` checks the pin, cache/store, resources and Beam readiness before any loop.
-`just beam SUBCOMMAND ...` and `just check-file FILE` use the persistent session; `just loop` and
+The private readiness check (`just doctor`) verifies the pin, cache/store, resources and Beam
+readiness **only when those inputs changed**, never as an unconditional step before a loop.
+`just beam SUBCOMMAND ...` and `just check-file FILE` use the resident session; `just loop` and
 `just test-file` keep their current import-first semantics, gaining a Beam inspection/preparation
 step only when explicitly requested. `just profile`, `just imports` and `just lint` call the
 native Lake options without editing source (`lake shake --explain`, `lake query`, structured
