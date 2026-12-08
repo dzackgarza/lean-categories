@@ -215,7 +215,7 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
 
 - [x] T012 [US2] #191: record the search (plan.md row #191) in the issue.
   [Recorded search](https://github.com/dzackgarza/lean-categories/issues/191#issuecomment-7452166072).
-- [ ] T013 [US2] #191: add morphism rows `mor.sets.member`, `mor.sets.extent`, `mor.sets.image`,
+- [x] T013 [US2] #191: add morphism rows `mor.sets.member`, `mor.sets.extent`, `mor.sets.image`,
   `mor.sets.inverse_image`, `mor.sets.transpose_at`; the transpose at every stage with its two
   inverse laws, the global transpose as its case $S = 1$; the adjunction of direct and inverse
   image; the theorem `member_extent_contains` relating membership to `fun.subsets.contains`; the fields of

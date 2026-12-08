@@ -371,11 +371,13 @@ example :
         member (Fin 1) (f 1, B)) ∧
       member (Fin 2) (1, inverseImage (Fin 2) (Fin 1) f B) ∧
       member (Fin 1) (f 1, B) ∧
-      member (Fin 1) (f 1, directImage (Fin 2) (Fin 1) f (A point)) := by
+      member (Fin 1) (f 1, directImage (Fin 2) (Fin 1) f (A point)) ∧
+      ¬ (member (Fin 1) (f 1, directImage (Fin 2) (Fin 1) f (A point)) →
+        member (Fin 2) (1, A point)) := by
   dsimp only
   refine ⟨by change (1 : Fin 2) ≠ 0; decide,
     CasCatalogue.Foundation.Subsets.member_extent_contains _ _ _, ?_, ?_, ?_,
-    trivial, trivial, ⟨0, rfl, rfl⟩⟩
+    trivial, trivial, ⟨0, rfl, rfl⟩, ?_⟩
   · ext y
     constructor
     · intro _
@@ -387,5 +389,9 @@ example :
       (fun g : (Fin 2 × powerSet (Fin 1) : Type) ⟶ omega =>
         g ((1 : Fin 2), (Set.univ : powerSet (Fin 1))))
       (member_preimage (Fin 2) (Fin 1) _))
+  · intro reflect
+    have h := reflect ⟨0, rfl, rfl⟩
+    change (1 : Fin 2) = 0 at h
+    exact (by decide : (1 : Fin 2) ≠ 0) h
 
 end CasCatalogue.FiniteSubsetLiteralTests
