@@ -245,6 +245,29 @@ the finding it answers.
   the pair; a generic older-pin inapplicability claim; hydrating the whole cache or rebuilding
   unrelated modules.
 
+### D-52.5a Axiom rejection keeps the full gate population; only the count is content-based
+
+- **Decision**: two populations, named separately, and the second is a **subset** of the first.
+  **(i) Rejection population** — unchanged from the existing gate
+  (`LeanCategories/Tools/AxiomAudit.lean:30-35`): every constant whose name carries the
+  `LeanCategories` or `CasCatalogue` prefix, which **includes `LeanCategories.Tools.*`**. The audit
+  MUST keep rejecting any non-permitted axiom found anywhere in it, so constitution M3 ("No `sorry`,
+  no project axioms, auditable alone") is not weakened and the tooling that enforces it is itself
+  covered. **(ii) Count population** — the content rule of D-52.5: a `LeanCategories` module that is
+  not `LeanCategories.Tools.*` and whose constant is not a generated `.recInfo` recursor. The emitted
+  declaration count and the independent regenerated reference-graph comparison are taken over **(ii)
+  only**, because a count is only meaningful over stable mathematical content; the exclusory predicate
+  applies to the **count**, never to rejection.
+  A **negative control** is required in each population: a deliberately `sorry`-bearing or
+  non-allowlisted-axiom declaration (a) in a normal content module and (b) **in a
+  `LeanCategories.Tools.*` module**, each making the audit report a violation and exit non-zero — the
+  second control is what proves tooling is not excluded from rejection.
+- **Reason**: the earlier text excluded `Tools.*` from the whole population, which narrowed the
+  existing gate and contradicted the unqualified M3 requirement; the reviewer identified that the
+  audit's own filter is a name-prefix test that includes tooling.
+- **Excluded**: dropping tooling from rejection; using the count population as the rejection
+  population; a curated or convenience list on either side; relaxing M3.
+
 ### D-52.5 The axiom audit emits a machine-readable result
 
 - **Decision**: `LeanCategories/Tools/AxiomAudit.lean` prints a machine-readable summary on success
@@ -440,8 +463,16 @@ the finding it answers.
   filing, and the existing evidence covers the budget units and a same-lock expiry but neither a
   cross-worktree contention pair nor the held-lock entry-to-completion witness at the delivered
   revision.
+- **Non-overridable maximum**: the ordinary 600,000 ms maximum is a **policy constant, not a
+  configuration**. Raising it by environment (`LEAN_ADMISSION_MAX_BUDGET_MS`) or any other
+  configuration MUST be **rejected or clamped to 600,000 ms before the producer starts** for an
+  ordinary caller; only the explicit delivery/CI boundary may exceed it. The regression is a focused
+  test in `tests/test_lean_admission.py` that sets `LEAN_ADMISSION_MAX_BUDGET_MS=3600000` together
+  with `LEAN_ADMISSION_BUDGET=1h`, asserts the policy status **3**, and asserts the producer never
+  ran. The task must establish this from the script's real ignition/control flow
+  (`scripts/lean-admission.sh:71-76`), not from the variable's spelling.
 - **Excluded**: a second admission mechanism; raising a budget to make a witness pass; treating an
-  uncontended run as a contention witness.
+  uncontended run as a contention witness; leaving the cap overridable by configuration.
 
 ### D-52.15 The phase closes with one integration and delivery task at the exact candidate
 

@@ -1137,9 +1137,8 @@ of the intended mathematics is reported as such, not as a transport error or an 
   covers the declarations whose names fall outside the `LeanCategories` and `CasCatalogue` prefixes
   (186 modules carry such names, for example `AddSubgroup.Completion` in
   `LeanCategories.ForMathlib.AddSubgroupCompletion`);
-  (b) its defining module is **not** a `LeanCategories.Tools.*` module, so the audit and
-  reference-graph machinery is intentionally excluded and editing the tool cannot change the
-  audited population;
+  (b) its defining module is **not** a `LeanCategories.Tools.*` module — but this exclusion applies
+  **only to the emitted count** (see the two-population rule below), never to axiom rejection;
   (c) it is **not a generated recursor** (`Environment.constants` entry of kind `.recInfo`). This
   exclusion is deliberate and normative: a recursor's axiom dependencies are derived from the
   inductive it eliminates, so auditing it adds no mathematical coverage, and the reference graph's
@@ -1148,12 +1147,24 @@ of the intended mathematics is reported as such, not as a transport error or an 
   accident: if recursors are ever to be audited, both the audit and the regenerated counter MUST
   change together.
   No hidden narrowing is permitted: a name-prefix test, a curated list, a convenience subset, or any
-  rule that differs between the two sides is not the population. In particular the audit MUST NOT
-  enumerate `Environment.constants` under `isContent` alone while the counter enumerates graph rows,
-  because the graph's builder drops recursors after applying `isContent` and the two counts would
-  then describe different sets.
-  **Both** the audit and the independent count MUST enumerate exactly that population; the
-  independent count is the reference graph regenerated at the candidate revision, and agreement
+  rule that differs between the two sides is not the *count* population. In particular the count
+  MUST NOT be taken over `Environment.constants` under `isContent` alone while the independent
+  counter enumerates graph rows, because the graph's builder drops recursors after applying
+  `isContent` and the two counts would then describe different sets.
+  **Two populations are named, and the count population is a subset of the rejection population.**
+  (i) The **rejection population** is the repository's existing gate population and MUST NOT be
+  narrowed: every constant whose name carries the `LeanCategories` or `CasCatalogue` prefix, exactly
+  as `LeanCategories/Tools/AxiomAudit.lean:30-35` filters it, which **includes
+  `LeanCategories.Tools.*`**. The audit MUST continue rejecting every non-permitted axiom found
+  anywhere in it, so constitution **M3** ("No `sorry`, no project axioms, auditable alone") stays
+  unqualified and the tooling that enforces it is itself covered. (ii) The **count population** is
+  the predicate above; the emitted declaration count and the independent count are taken over it,
+  because a count is only meaningful over stable mathematical content. A **negative control is
+  required in both populations**: a deliberately `sorry`-bearing or non-allowlisted-axiom
+  declaration in a normal content module **and one in a `LeanCategories.Tools.*` module**, each
+  making the audit report a violation and exit non-zero.
+  **Both** the audit's count and the independent count MUST enumerate exactly the count population;
+  the independent count is the reference graph regenerated at the candidate revision, and agreement
   between two prefix counters does not validate either. The acceptance evidence MUST quote the count
   the artifact emits together with the emitting revision and toolchain. A figure no emitted artifact
   supports MUST be replaced by that artifact's value or removed, and the Mathlib lint-audit count
@@ -1176,7 +1187,11 @@ of the intended mathematics is reported as such, not as a transport error or an 
   this requirement. Only an explicitly declared **delivery/CI boundary** may request a larger
   budget, and that exception MUST be the only one. The cap, the refusal status and the exception
   MUST be stated where the caller reads them, so a one-hour ordinary allowance cannot be presented
-  as compliant.
+  as compliant. **The ordinary maximum is a policy constant, not a configuration**: raising it for an
+  ordinary caller through `LEAN_ADMISSION_MAX_BUDGET_MS` or any other configuration MUST be
+  **rejected or clamped to 600,000 ms before the producer starts**, and a regression in
+  `tests/test_lean_admission.py` MUST exercise `LEAN_ADMISSION_MAX_BUDGET_MS=3600000` together with
+  `LEAN_ADMISSION_BUDGET=1h` and observe the policy refusal status with no producer execution.
 - **FR-053u (justfile documentation, alias privacy and ownership)**: The private default listing
   MUST carry a `[doc("…")]` describing its ownership and caller, exactly as each public selector
   does. Every alias of a private recipe MUST itself be private, so no alias can expose a

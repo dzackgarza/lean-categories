@@ -691,8 +691,9 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 
 - [ ] T042 Run the delivery boundary `just test-ci` on `main` with **all feature-001 tasks landed,
   including Phases 51 and 53 (T342–T364)**; record its log and timing (T002, T003). Acceptance: the
-  boundary is green for every file of this feature, and the axiom audit over the FR-053r population
-  shows no new site. `just test` alone is not this boundary. Consumer: the kernel pin of a lean-categories revision that holds the 44 inputs.
+  boundary is green for every file of this feature, and the axiom audit shows no new site over the
+  **full gate population including `LeanCategories.Tools.*`** (FR-053r's rejection population), with
+  the emitted count taken over the content population. `just test` alone is not this boundary. Consumer: the kernel pin of a lean-categories revision that holds the 44 inputs.
 
 ## Phase 51: Fast Lean Beam/Lake feedback (T088 umbrella, FR-053a–FR-053h)
 
@@ -939,17 +940,25 @@ never from setup, transport success or a green isolated probe.
   its own owner. No statement is rewritten to manufacture an interface change.
 - [ ] T358 [US10] #248 FR-053r (design D-52.5): make `LeanCategories/Tools/AxiomAudit.lean` emit a
   machine-readable summary on success and audit **exactly the population named in FR-053r**, using
-  **one predicate identical to the counter's**: a `LeanCategories` module that is not
+  **two named populations** (design D-52.5a). **Rejection must NOT be narrowed**: it stays the
+  existing gate population — every constant whose name carries the `LeanCategories` or `CasCatalogue`
+  prefix, exactly as `Tools/AxiomAudit.lean:30-35` filters it, **including `LeanCategories.Tools.*`**
+  — so constitution M3 stays unqualified and the tooling is itself audited. **Counting** uses the
+  content predicate identical to the counter's: a `LeanCategories` module that is not
   `LeanCategories.Tools.*` **and** whose constant is not a generated `.recInfo` recursor — the same
-  exclusion `ReferenceGraph.build` applies at `ReferenceGraph.lean:100`. The summary carries the
+  exclusion `ReferenceGraph.build` applies at `ReferenceGraph.lean:100` — and the emitted count and
+  its independent validation are taken over that set only, which is a subset of the rejection
+  population. The summary carries the
   **declaration count**, the **actual observed axiom set**, and `sorryAx: false`. The observed set must
   be a **subset** of `propext`/`Classical.choice`/`Quot.sound`; a **proper subset, or none, is sound
   and must pass**, requiring every permitted axiom is forbidden, and widening the allowlist is
   forbidden. Controls: (a) an **independent count** from the reference graph **regenerated at this
   revision** equal to the emitted count exactly — a prefix counter, or agreement between two prefix
-  tests, validates nothing; (b) a **negative** control in which an unselected, unbuilt scratch file
-  carries a `sorry`-bearing or non-allowlisted-axiom declaration and the same audit reports a violation
-  and exits non-zero; (c) a **malformed/incomplete-report** control showing that a truncated or
+  tests, validates nothing; (b) **negative controls in both populations** — an unselected, unbuilt
+  scratch file carrying a `sorry`-bearing or non-allowlisted-axiom declaration in a normal content
+  module, **and a second one in a `LeanCategories.Tools.*` module**, each making the same audit report
+  a violation and exit non-zero, the second proving tooling was not dropped from rejection; (c) a
+  **malformed/incomplete-report** control showing that a truncated or
   unparseable summary is a failure, not zero findings. Retain the emitted output with its emitting
   revision and toolchain; replace the unsupported "233 declarations" figure with the emitted count and
   attribute the "20,742" figure to the Mathlib lint audit it comes from — including in
@@ -980,6 +989,15 @@ never from setup, transport success or a green isolated probe.
   `docs/evidence/issue-248-fast-rich-feedback/admission-budget-units.md`,
   `acceptance-22b20c24.md` (historical rows labelled). Acceptance: refusal is shown, not expiry
   inside a longer allowance; the note matches the code it describes.
+  The ordinary maximum is a **policy constant, not a configuration**. `scripts/lean-admission.sh:71`
+  currently reads `MAX_BUDGET_MS="${LEAN_ADMISSION_MAX_BUDGET_MS:-600000}"`, so an ordinary caller can
+  raise it to 3,600,000 ms and run a one-hour ordinary producer without refusal. Make the ordinary
+  maximum **non-overridable above 600,000 ms** — reject or clamp a raised configured maximum **before
+  the producer starts** — deciding it from the script's real ignition/control flow rather than from
+  the variable's spelling, and add the focused regression to `tests/test_lean_admission.py`: with
+  `LEAN_ADMISSION_MAX_BUDGET_MS=3600000` and `LEAN_ADMISSION_BUDGET=1h`, an ordinary caller gets the
+  policy refusal status **3** and **no producer executes**. The delivery/CI boundary keeps its
+  explicit larger allowance.
   This task **also owns the complete D-52.14 admission witnesses** — executable evidence, not a
   restatement — recorded in `docs/evidence/issue-248-fast-rich-feedback/admission-d01-e02.md`:
   - **Producer-script fields.** `scripts/lean-admission.sh` and the `serve` path of
