@@ -116,7 +116,7 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   evidence. Consumer: every later task whose
   evidence these modules give.
 
-- [ ] T090 [US1] M9/M11: register the countable integer object and its refinement of the bare
+- [ ] T090 [US8] M9/M11: register the countable integer object and its refinement of the bare
   integer set, so a consumer that needs a checked countable restriction of `obj.sets.integers` has
   an actual mathematical owner rather than a downstream inference. Construct
   `abbrev countableIntegers : CountableSetCat.{0} := CountableSetCat.of ℤ` — the property-only
@@ -132,20 +132,29 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   identification := `…countableIntegersIdentification } }`, and import the new module from the
   owning root import so it is in the build closure (LC-06). Ground the pattern in
   `Foundation/Sets.lean` (`CountableSetCat.of`, the `countableSets` classifier,
-  `finiteToCountable`) and `Foundation/FiniteObjects.lean`. **Acceptance**: the row is in the
-  registry with exactly that base and route and resolves; the identification is inhabited and its
-  type names `CountableSetCat.of ℤ` and `Objects.integers`; the registered object's cardinal result
-  is `CardinalLiteral.aleph0`, obtained from denumerability **and** infinitude through the existing
-  `Equiv.intEquivNat`, `Denumerable`, `Infinite` and `Cardinal.mk_int` declarations, not from
-  `Countable` alone and not from an anonymous enumeration; `CardinalLiteral.finite n` and the
-  stronger finite refinement of `Fin n`, including the `fin@2` registration that participates in the
-  larger countable domain, remain intact through `finiteToCountable` and are not weakened. Named
-  assertions live at the owner, not only in a downstream guard. Perform the M8/LC-09 source and
-  reuse search first and record it. Files: a new
-  `Catalogue/Semantics/Foundation/CountableObjects.lean` (or the owning Foundation module),
-  `LeanCategories/All.lean` or the current root import, its native test module. Consumer: the
-  contract's `specs/001-released-contract-v2:T005` published port for `obj.sets.integers`. **After**:
-  T001–T003, T084. This task does not alter T088/#248, T009 or T013 and does not complete them.
+  `finiteToCountable`) and `Foundation/FiniteObjects.lean`. Perform the M8/LC-09 source and reuse
+  search first and record it.
+  **Acceptance**: the row is in the registry with exactly that base and route and resolves; the
+  identification is inhabited and its type names `CountableSetCat.of ℤ` and `Objects.integers`.
+  The cardinal requirements are owner-level denotation comparisons through
+  `CardinalLiteral.denote`, not row-shape or import checks:
+  1. the registered countable integer object's cardinal result **equals** the denotation of
+     `CardinalLiteral.aleph0`, established from denumerability **and** infinitude using the
+     existing `Equiv.intEquivNat`, `Denumerable`, `Infinite` and `Cardinal.mk_int` declarations —
+     not from `Countable` alone and not from an anonymous enumeration;
+  2. `Fin 2`, admitted through `finiteToCountable` at the `fin@2` registration, has cardinal result
+     **equal to the denotation of `CardinalLiteral.finite 2`** and **not** to
+     `CardinalLiteral.aleph0`; the stronger finite restriction of `Fin n` and of the `fin@2`
+     registration is preserved rather than weakened by participation in the larger countable
+     domain;
+  3. a separating assertion states the two differ, so an implementation that assigns `aleph0` to
+     every registered object in the countable domain — while leaving the finite rows superficially
+     present — fails. The checks assert the mathematics at those owners, not the presence of names.
+  **Files**: a new `Catalogue/Semantics/Foundation/CountableObjects.lean` (or the owning Foundation
+  module), `LeanCategories/All.lean` or the current root import, its native test module.
+  **Consumer**: the contract's `specs/001-released-contract-v2:T005` published port for
+  `obj.sets.integers`. **After**: T001–T003, T084, T088. This task does not alter T088/#248, T009 or
+  T013 and does not complete them.
 
 ## Phase 2: #187, names of shape objects (US3, for kernel T123 and T308)
 
