@@ -457,11 +457,11 @@ the finding it answers.
   orders — T088's own refinement list in `tasks.md` and the repository-wide Groundwork band in
   `specs/002-foundational-corpus-sweeps/tasks.md`. The order is a **dependency order, not an
   ascending-ID order**: **T364 comes first**, before T349, because it replaces the lifecycle that
-  T360's resident-owner witnesses observe; then T349–T360; then **T354** (justfile, aliases, README
-  and the final privacy guard); then **T361** (hook install and the real commit/push, which must see
-  the final justfile); then **T362** and **T363**, which stay **after every production edit**. The M11
-  selector therefore reaches and completes the whole sequence and cannot close the umbrella on an
-  earlier range.
+  T350/T351/T360 observe; then the sequence **T364 → T349–T353 → T354 → T355–T360 → T361 → T362 →
+  T363** — exactly what feature 002 selects after the already-checked T342–T348, with **T354 appearing
+  once**, before **T361** (hook install and the real commit/push, which must see the final justfile),
+  and **T362/T363 after every production edit**. The M11 selector therefore reaches and completes the
+  whole sequence and cannot close the umbrella on an earlier range.
 - **Reason**: the plan review found that no task owned the final ordinary batch, full CI result,
   exact downstream result or the independent assessment, that T354 pushed an intermediate revision
   while no final delivery step existed, and that the record reconciliation preceded the records it

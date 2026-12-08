@@ -806,16 +806,17 @@ predicate). **No task adds a new gate, checker, scheduler, registry or process d
 uses the scripts, recipes and evidence surfaces that already exist. No task rewrites a mathematical
 statement, weakens an audit or relaxes an acceptance bullet.
 
-**Execution order is a dependency order, not an ascending-ID order.** The order is
-**T364 → T349–T360 → T354 → T361 → T362 → T363**:
+**Execution order is a dependency order, not an ascending-ID order, and it is the same order feature
+002 selects** after the already-checked T342–T348:
+**T364 → T349–T353 → T354 → T355–T360 → T361 → T362 → T363**, with T354 appearing exactly once:
 
 - **T364 first**, before T349: it replaces the foreground stop-on-exit lifecycle with the resident
   admitted owner, and every later task that observes the owner — T350's inspection matrix, T351's
   status matrix and especially T360's resident-owner witnesses — presupposes that lifecycle. Running
   the witnesses before the task that owns their lifecycle would certify the wrong producer.
-- **T349–T360** next, with **T356** keeping its earlier pre-integration evidence pass.
-- **T354** owns the justfile listing, aliases and README ownership **and the final privacy-guard
-  recording**, so it precedes **T361**.
+- **T349–T353** next, then **T354**, which owns the justfile listing, aliases and README ownership
+  **and the final privacy-guard recording**, then **T355–T360** — with **T356** keeping its earlier
+  pre-integration evidence pass. T354 sits in that position exactly once, and precedes **T361**.
 - **T361** installs the shared hook and records the real `git commit`/`git push`, which must see the
   final justfile.
 - **T362** (final integration and delivery at `<rev>`) and **T363** (final record reconciliation) stay
