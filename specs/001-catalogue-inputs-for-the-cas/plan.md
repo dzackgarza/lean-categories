@@ -245,28 +245,42 @@ the finding it answers.
   the pair; a generic older-pin inapplicability claim; hydrating the whole cache or rebuilding
   unrelated modules.
 
-### D-52.5a Axiom rejection keeps the full gate population; only the count is content-based
+### D-52.5a Axiom rejection covers a union population; only the count is content-based
 
-- **Decision**: two populations, named separately, and the second is a **subset** of the first.
-  **(i) Rejection population** — unchanged from the existing gate
-  (`LeanCategories/Tools/AxiomAudit.lean:30-35`): every constant whose name carries the
-  `LeanCategories` or `CasCatalogue` prefix, which **includes `LeanCategories.Tools.*`**. The audit
-  MUST keep rejecting any non-permitted axiom found anywhere in it, so constitution M3 ("No `sorry`,
-  no project axioms, auditable alone") is not weakened and the tooling that enforces it is itself
-  covered. **(ii) Count population** — the content rule of D-52.5: a `LeanCategories` module that is
-  not `LeanCategories.Tools.*` and whose constant is not a generated `.recInfo` recursor. The emitted
-  declaration count and the independent regenerated reference-graph comparison are taken over **(ii)
-  only**, because a count is only meaningful over stable mathematical content; the exclusory predicate
-  applies to the **count**, never to rejection.
-  A **negative control** is required in each population: a deliberately `sorry`-bearing or
-  non-allowlisted-axiom declaration (a) in a normal content module and (b) **in a
-  `LeanCategories.Tools.*` module**, each making the audit report a violation and exit non-zero — the
-  second control is what proves tooling is not excluded from rejection.
-- **Reason**: the earlier text excluded `Tools.*` from the whole population, which narrowed the
-  existing gate and contradicted the unqualified M3 requirement; the reviewer identified that the
-  audit's own filter is a name-prefix test that includes tooling.
-- **Excluded**: dropping tooling from rejection; using the count population as the rejection
-  population; a curated or convenience list on either side; relaxing M3.
+- **Decision**: two populations, stated by their actual set relation.
+  **(i) Rejection population** — this MUST NOT be weaker than the existing gate. It is the **union**
+  of (a) every constant whose name carries the `LeanCategories` or `CasCatalogue` prefix, exactly as
+  `LeanCategories/Tools/AxiomAudit.lean:30-35` filters it, and (b) every constant whose **defining
+  module** is a `LeanCategories` module. Branch (a) keeps the tooling covered —
+  `LeanCategories.Tools.*` is in it — and branch (b) adds the module-owned declarations whose names
+  fall outside both prefixes, such as `AddSubgroup.Completion` in
+  `LeanCategories.ForMathlib.AddSubgroupCompletion`. The audit MUST keep rejecting every
+  non-permitted axiom in that union, so constitution M3 ("No `sorry`, no project axioms, auditable
+  alone") stays unqualified. Generated recursors are **included** here: `.recInfo` is a
+  `ConstantInfo` kind, not a ground for exemption from axiom rejection.
+  **(ii) Count population** — a `LeanCategories` module that is **not** `LeanCategories.Tools.*` and
+  whose constant is **not** a `.recInfo` entry. The emitted declaration count and its independent
+  regenerated reference-graph validation are taken over it, because a count is only meaningful over
+  stable mathematical content. Because (ii) is defined by module, it **is** a genuine subset of
+  branch (b) of (i) — the earlier text's subset claim was false only because rejection was
+  prefix-only; the union repairs the relation instead of restating it. The `.recInfo` exclusion
+  applies **only** to the count and never to rejection.
+- **Scratch harness**: the negative controls cannot be "unselected, unbuilt files", because the audit
+  reads the environment of the module that invokes it. They are produced by a **real scratch
+  harness**: a dedicated module that declares the negative declarations — in a normal content module,
+  in a `LeanCategories.Tools.*` module, **and** a name outside both prefixes — and then runs the audit
+  in that same elaborated environment (a `run_cmd` of the audit from a module that imports those
+  declarations). It is never added to `LeanCategories/All.lean` and never becomes production source;
+  the harness text and its output are retained as evidence. A `.recInfo` entry is exercised in the
+  same harness and must be **rejected** if it carries a non-permitted axiom while remaining
+  **excluded from the count** — that is what distinguishes the two populations in practice.
+- **Reason**: the previous text claimed the count was a subset of a prefix-only rejection population,
+  which `AddSubgroup.Completion` refutes, and it treated an unbuilt scratch file as a control, which
+  cannot affect the imported audit environment at all. Separately, no sequence of "unselected"
+  controls could ever show tooling coverage.
+- **Excluded**: dropping tooling or `.recInfo` entries from rejection; using the count population as
+  the rejection population; a curated or convenience list on either side; relaxing M3; declaring
+  negative declarations as production modules.
 
 ### D-52.5 The axiom audit emits a machine-readable result
 
@@ -468,8 +482,11 @@ the finding it answers.
   configuration MUST be **rejected or clamped to 600,000 ms before the producer starts** for an
   ordinary caller; only the explicit delivery/CI boundary may exceed it. The regression is a focused
   test in `tests/test_lean_admission.py` that sets `LEAN_ADMISSION_MAX_BUDGET_MS=3600000` together
-  with `LEAN_ADMISSION_BUDGET=1h`, asserts the policy status **3**, and asserts the producer never
-  ran. The task must establish this from the script's real ignition/control flow
+  with `LEAN_ADMISSION_BUDGET=1h` **and clears or sets `LEAN_ADMISSION_BOUNDARY=ordinary`** — the
+  full-gate justfile exports `LEAN_ADMISSION_BOUNDARY=delivery` (`justfile:104`), so a test that
+  inherited it would be exempt — asserts the policy status **3**, and asserts the producer never ran.
+  A separate **delivery positive control** keeps the explicit larger allowance working, and T362's
+  `just test-ci` exception is preserved. The task must establish this from the script's real ignition/control flow
   (`scripts/lean-admission.sh:71-76`), not from the variable's spelling.
 - **Excluded**: a second admission mechanism; raising a budget to make a witness pass; treating an
   uncontended run as a contention witness; leaving the cap overridable by configuration.

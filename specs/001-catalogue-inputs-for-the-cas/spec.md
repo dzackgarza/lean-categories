@@ -1151,18 +1151,28 @@ of the intended mathematics is reported as such, not as a transport error or an 
   MUST NOT be taken over `Environment.constants` under `isContent` alone while the independent
   counter enumerates graph rows, because the graph's builder drops recursors after applying
   `isContent` and the two counts would then describe different sets.
-  **Two populations are named, and the count population is a subset of the rejection population.**
-  (i) The **rejection population** is the repository's existing gate population and MUST NOT be
-  narrowed: every constant whose name carries the `LeanCategories` or `CasCatalogue` prefix, exactly
-  as `LeanCategories/Tools/AxiomAudit.lean:30-35` filters it, which **includes
-  `LeanCategories.Tools.*`**. The audit MUST continue rejecting every non-permitted axiom found
-  anywhere in it, so constitution **M3** ("No `sorry`, no project axioms, auditable alone") stays
-  unqualified and the tooling that enforces it is itself covered. (ii) The **count population** is
-  the predicate above; the emitted declaration count and the independent count are taken over it,
-  because a count is only meaningful over stable mathematical content. A **negative control is
-  required in both populations**: a deliberately `sorry`-bearing or non-allowlisted-axiom
-  declaration in a normal content module **and one in a `LeanCategories.Tools.*` module**, each
-  making the audit report a violation and exit non-zero.
+  **Two populations are named, by their actual set relation.** (i) The **rejection population** MUST
+  NOT be weaker than the repository's existing gate: it is the **union** of (a) every constant whose
+  name carries the `LeanCategories` or `CasCatalogue` prefix, exactly as
+  `LeanCategories/Tools/AxiomAudit.lean:30-35` filters it — which keeps `LeanCategories.Tools.*`
+  covered — and (b) every constant whose **defining module** is a `LeanCategories` module, which adds
+  the module-owned declarations outside both prefixes, such as `AddSubgroup.Completion` in
+  `LeanCategories.ForMathlib.AddSubgroupCompletion`. The audit MUST keep rejecting every
+  non-permitted axiom in that union, so constitution **M3** ("No `sorry`, no project axioms, auditable
+  alone") stays unqualified. Generated recursors are **included** in rejection: `.recInfo` is a
+  `ConstantInfo` kind, never a ground for exemption from axiom rejection.
+  (ii) The **count population** is a `LeanCategories` module that is **not** `LeanCategories.Tools.*`
+  and whose constant is **not** a `.recInfo` entry; the emitted declaration count and the independent
+  count are taken over it, and by construction it **is** a subset of branch (b) of (i). The
+  `.recInfo` exclusion applies to the count only.
+  The **negative controls are produced by a real scratch harness**, not by an unbuilt or unselected
+  file, because the audit reads the environment of the module that invokes it: one harness module
+  declares non-permitted-axiom or `sorry`-bearing declarations in a normal content module, in a
+  `LeanCategories.Tools.*` module **and** under a name outside both prefixes, and runs the audit in
+  that same elaborated environment. It is never added to `LeanCategories/All.lean` and never becomes
+  production source. A `.recInfo` entry carrying a non-permitted axiom MUST be **rejected** while
+  remaining **excluded from the count**, which is what demonstrates the two populations are distinct.
+  The harness also carries the **malformed/incomplete-report** control.
   **Both** the audit's count and the independent count MUST enumerate exactly the count population;
   the independent count is the reference graph regenerated at the candidate revision, and agreement
   between two prefix counters does not validate either. The acceptance evidence MUST quote the count
@@ -1191,7 +1201,10 @@ of the intended mathematics is reported as such, not as a transport error or an 
   ordinary caller through `LEAN_ADMISSION_MAX_BUDGET_MS` or any other configuration MUST be
   **rejected or clamped to 600,000 ms before the producer starts**, and a regression in
   `tests/test_lean_admission.py` MUST exercise `LEAN_ADMISSION_MAX_BUDGET_MS=3600000` together with
-  `LEAN_ADMISSION_BUDGET=1h` and observe the policy refusal status with no producer execution.
+  `LEAN_ADMISSION_BUDGET=1h` **and the boundary cleared or explicitly `ordinary`** — the full-gate
+  justfile exports `LEAN_ADMISSION_BOUNDARY=delivery`, so a test inheriting it would be exempt — and
+  observe the policy refusal status with no producer execution, while a separate **delivery positive
+  control** keeps the explicit larger allowance working.
 - **FR-053u (justfile documentation, alias privacy and ownership)**: The private default listing
   MUST carry a `[doc("…")]` describing its ownership and caller, exactly as each public selector
   does. Every alias of a private recipe MUST itself be private, so no alias can expose a

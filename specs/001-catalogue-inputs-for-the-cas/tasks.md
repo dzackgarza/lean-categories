@@ -691,9 +691,11 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 
 - [ ] T042 Run the delivery boundary `just test-ci` on `main` with **all feature-001 tasks landed,
   including Phases 51 and 53 (T342–T364)**; record its log and timing (T002, T003). Acceptance: the
-  boundary is green for every file of this feature, and the axiom audit shows no new site over the
-  **full gate population including `LeanCategories.Tools.*`** (FR-053r's rejection population), with
-  the emitted count taken over the content population. `just test` alone is not this boundary. Consumer: the kernel pin of a lean-categories revision that holds the 44 inputs.
+  boundary is green for every file of this feature, and the axiom audit shows no new site over
+  FR-053r's **rejection union** — the `LeanCategories`/`CasCatalogue` name-prefix population
+  (including `LeanCategories.Tools.*`) plus every module-owned `LeanCategories` declaration, `.recInfo`
+  entries included — while the emitted count is taken over the count population. `just test` alone is
+  not this boundary. Consumer: the kernel pin of a lean-categories revision that holds the 44 inputs.
 
 ## Phase 51: Fast Lean Beam/Lake feedback (T088 umbrella, FR-053a–FR-053h)
 
@@ -940,25 +942,30 @@ never from setup, transport success or a green isolated probe.
   its own owner. No statement is rewritten to manufacture an interface change.
 - [ ] T358 [US10] #248 FR-053r (design D-52.5): make `LeanCategories/Tools/AxiomAudit.lean` emit a
   machine-readable summary on success and audit **exactly the population named in FR-053r**, using
-  **two named populations** (design D-52.5a). **Rejection must NOT be narrowed**: it stays the
-  existing gate population — every constant whose name carries the `LeanCategories` or `CasCatalogue`
-  prefix, exactly as `Tools/AxiomAudit.lean:30-35` filters it, **including `LeanCategories.Tools.*`**
-  — so constitution M3 stays unqualified and the tooling is itself audited. **Counting** uses the
-  content predicate identical to the counter's: a `LeanCategories` module that is not
-  `LeanCategories.Tools.*` **and** whose constant is not a generated `.recInfo` recursor — the same
-  exclusion `ReferenceGraph.build` applies at `ReferenceGraph.lean:100` — and the emitted count and
-  its independent validation are taken over that set only, which is a subset of the rejection
-  population. The summary carries the
+  **two named populations** (design D-52.5a). **Rejection must NOT be narrowed**: it is the **union**
+  of (a) the name-prefix population of `Tools/AxiomAudit.lean:30-35` — `LeanCategories` or
+  `CasCatalogue`, which covers `LeanCategories.Tools.*` — and (b) every constant whose **defining
+  module** is a `LeanCategories` module, which adds outside-prefix declarations such as
+  `AddSubgroup.Completion` in `LeanCategories.ForMathlib.AddSubgroupCompletion`; the audit must keep
+  rejecting non-permitted axioms across that union, so M3 stays unqualified, and `.recInfo` entries
+  are **included** in rejection because `.recInfo` is a `ConstantInfo` kind, not an exemption.
+  **Counting** uses the content predicate: a `LeanCategories` module that is not
+  `LeanCategories.Tools.*` **and** whose constant is not a `.recInfo` entry — the same exclusion
+  `ReferenceGraph.build` applies at `ReferenceGraph.lean:100` — a genuine subset of branch (b), with
+  the `.recInfo` exclusion applying to the count only. The summary carries the
   **declaration count**, the **actual observed axiom set**, and `sorryAx: false`. The observed set must
   be a **subset** of `propext`/`Classical.choice`/`Quot.sound`; a **proper subset, or none, is sound
   and must pass**, requiring every permitted axiom is forbidden, and widening the allowlist is
   forbidden. Controls: (a) an **independent count** from the reference graph **regenerated at this
   revision** equal to the emitted count exactly — a prefix counter, or agreement between two prefix
-  tests, validates nothing; (b) **negative controls in both populations** — an unselected, unbuilt
-  scratch file carrying a `sorry`-bearing or non-allowlisted-axiom declaration in a normal content
-  module, **and a second one in a `LeanCategories.Tools.*` module**, each making the same audit report
-  a violation and exit non-zero, the second proving tooling was not dropped from rejection; (c) a
-  **malformed/incomplete-report** control showing that a truncated or
+  tests, validates nothing; (b) **negative controls from a real scratch harness** — because the audit
+  reads the environment of the module that invokes it, the harness is a module that **declares**
+  non-permitted-axiom or `sorry`-bearing declarations in a normal content module, in a
+  `LeanCategories.Tools.*` module **and** under a name outside both prefixes, **and then runs the
+  audit in that same elaborated environment** (`run_cmd`), never added to `LeanCategories/All.lean` and
+  never production source, with its text and output retained; a `.recInfo` entry carrying a
+  non-permitted axiom must be **rejected** while remaining **excluded from the count**; the harness
+  also carries (c) the **malformed/incomplete-report** control showing that a truncated or
   unparseable summary is a failure, not zero findings. Retain the emitted output with its emitting
   revision and toolchain; replace the unsupported "233 declarations" figure with the emitted count and
   attribute the "20,742" figure to the Mathlib lint audit it comes from — including in
@@ -995,9 +1002,12 @@ never from setup, transport success or a green isolated probe.
   maximum **non-overridable above 600,000 ms** — reject or clamp a raised configured maximum **before
   the producer starts** — deciding it from the script's real ignition/control flow rather than from
   the variable's spelling, and add the focused regression to `tests/test_lean_admission.py`: with
-  `LEAN_ADMISSION_MAX_BUDGET_MS=3600000` and `LEAN_ADMISSION_BUDGET=1h`, an ordinary caller gets the
-  policy refusal status **3** and **no producer executes**. The delivery/CI boundary keeps its
-  explicit larger allowance.
+  `LEAN_ADMISSION_MAX_BUDGET_MS=3600000` and `LEAN_ADMISSION_BUDGET=1h` **and the boundary cleared or
+  set to `LEAN_ADMISSION_BOUNDARY=ordinary`** — the full-gate justfile exports
+  `LEAN_ADMISSION_BOUNDARY=delivery` (`justfile:104`), so a test inheriting it would be exempt — an
+  ordinary caller gets the policy refusal status **3** and **no producer executes**. A separate
+  **delivery positive control** with `LEAN_ADMISSION_BOUNDARY=delivery` keeps the explicit larger
+  allowance working, and T362's `just test-ci` exception is preserved.
   This task **also owns the complete D-52.14 admission witnesses** — executable evidence, not a
   restatement — recorded in `docs/evidence/issue-248-fast-rich-feedback/admission-d01-e02.md`:
   - **Producer-script fields.** `scripts/lean-admission.sh` and the `serve` path of
@@ -1036,7 +1046,9 @@ never from setup, transport success or a green isolated probe.
   refusal recorded per T360's rule rather than read as success; (b) the full boundary `just test-ci`
   (`justfile:304` → image lock + `just test`'s build, no-sorry, vacuity, Mathlib-lint,
   unused-variable and axiom audits) with its log and timing record; (c) the T358 machine-readable
-  axiom summary **as emitted at `<rev>`** over the FR-053r population; (d) the T353 formal oracle at
+  axiom summary **as emitted at `<rev>`**: the count over FR-053r's count population, with rejection
+  evidenced over the full union population (including `LeanCategories.Tools.*` and outside-prefix
+  module-owned declarations); (d) the T353 formal oracle at
   `<rev>` (`judgement: accepted`, `sandboxed: true`, successful `check_axioms`/`kernel_reports`,
   permitted axioms, exact identities) or the exact hosted-CI artifact carrying it; (e) the privacy
   guard re-confirmation at `<rev>` with its `just` version identity; and (f) the downstream
