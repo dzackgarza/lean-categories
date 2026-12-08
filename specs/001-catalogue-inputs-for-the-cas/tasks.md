@@ -151,8 +151,10 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   native acceptance/probe modules imported in `LeanCategories/All.lean`, existing guidance and
   `docs/evidence/issue-248-fast-rich-feedback/`.
 
-  The detailed execution tasks are `T342`–`T348` in Phase 51; they refine this umbrella and are
-  not alternatives to it.
+  The detailed execution tasks are **`T342`–`T363` in Phases 51 and 53**; they refine this umbrella
+  and are not alternatives to it. Umbrella acceptance is **SC-012**: every FR-053a–FR-053u requirement
+  evidenced at the delivered pin by T342–T361, integrated and delivered at one revision by T362, and
+  reconciled by T363. This umbrella MUST NOT be checked while any of T342–T363 is unchecked.
 
 ## Phase 3: #193, one multiplication and one addition (US1, for kernel T131 and T055)
 
@@ -686,9 +688,10 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 
 ## Phase 50: Milestone
 
-- [ ] T042 Run `just test` on `main` with all tasks above landed; record its log and timing (T002,
-  T003). Acceptance: the gate is green for every file of this feature, and the axiom audit shows
-  no new site. Consumer: the kernel pin of a lean-categories revision that holds the 44 inputs.
+- [ ] T042 Run the delivery boundary `just test-ci` on `main` with **all feature-001 tasks landed,
+  including Phases 51 and 53 (T342–T363)**; record its log and timing (T002, T003). Acceptance: the
+  boundary is green for every file of this feature, and the axiom audit over the FR-053r population
+  shows no new site. `just test` alone is not this boundary. Consumer: the kernel pin of a lean-categories revision that holds the 44 inputs.
 
 ## Phase 51: Fast Lean Beam/Lake feedback (T088 umbrella, FR-053a–FR-053h)
 
@@ -786,13 +789,24 @@ the PR URL are recorded; push/PR are delivery steps, not substitutes for verific
 
 This phase executes the Phase 52 design decisions and the FR-053i–FR-053u requirements. It follows
 Phase 51 and depends on it: Phase 51 delivered the loop, this phase makes each of the five original
-acceptance bullets actually hold at the delivered pin. Each task repairs a concrete finding of the
-independent audit recorded in `.specify/workflows/runs/ea89d0b9/work.md` §15–§20 at its existing
-owner. **No task adds a new gate, checker, scheduler, registry or process document**; every task
+acceptance bullets actually hold at the delivered pin. Each task repairs a concrete finding at its
+existing owner. The findings come from two places and a task must cite the right one: the five-criterion
+audit of the merged implementation is `.specify/workflows/runs/ea89d0b9/work.md` §15–§20, and the
+planning reviews that shaped these tasks are
+`.specify/workflows/runs/895a3bba/reviews/7c9dd19b…` (ordering, missing integration task),
+`…/993f6e81…` (routing, todo witness, task identity), `…/93517b48…` (owner lifecycle, D01/E02,
+matrix, privacy ordering, sandbox), `…/dc0a7c2c…` (subset predicate) and `…/6fd68d5c…` (recursor
+predicate). **No task adds a new gate, checker, scheduler, registry or process document**; every task
 uses the scripts, recipes and evidence surfaces that already exist. No task rewrites a mathematical
 statement, weakens an audit or relaxes an acceptance bullet.
 
-Umbrella acceptance for T349–T361: every FR-053i–FR-053u requirement is evidenced at the delivered
+**Execution order.** T349–T353, then T355–T360, then **T361** (justfile listing/aliases and the final
+privacy guard), then **T354** (hook install and the real commit/push recording, which must observe the
+final justfile), then **T362** (final integration and delivery at `<rev>`), then **T363** (final record
+reconciliation). T356 keeps its earlier pre-integration evidence pass. No task may be checked on the
+strength of a later task's evidence.
+
+Umbrella acceptance for T349–T362, reconciled by T363: every FR-053i–FR-053u requirement is evidenced at the delivered
 toolchain pin with real repository declarations; the five original acceptance bullets of issue #248
 hold verbatim; the no-sorry, axiom, vacuity, Mathlib-lint and unused-variable audits stay green;
 T001's 300-second dependent check and the 60-second public selector budget are unchanged; the
@@ -815,15 +829,33 @@ never from setup, transport success or a green isolated probe.
   references, goals, document symbols, workspace symbols, and `todo` classifying holes, sorries,
   errors, code actions and incomplete proofs. Request the supported all-severity diagnostic
   selection wherever warnings or information are in scope, and keep per-severity counts and items
-  distinct from readiness. Files: `scripts/beam_probe.py`,
-  `docs/evidence/issue-248-fast-rich-feedback/runs/`. Acceptance: one recorded envelope per class at
-  the delivered pin; `save_ready` with zero blocking errors is not presented as acceptance.
+  distinct from readiness. Files: `scripts/beam-loop.sh`, `scripts/beam_probe.py` (or the raw
+  envelope), `docs/evidence/issue-248-fast-rich-feedback/runs/`.
+  Acceptance is **semantic content, not the presence of an envelope**, recorded from the raw envelope
+  (`scripts/beam-loop.sh <op> … > runs/<name>.json`) or from a probe that retains `value`/`contents`/
+  `range`: the signature row shows a real declaration's type **with its universe binders and instance
+  arguments literally present**; the definitions/references rows name a real module and position, and
+  the references row contains **at least one hit whose range lies outside the declaration's own
+  range**; the goals row shows hypotheses and a target; the symbols rows return entries; and the
+  `todo` row carries a **non-empty classified witness from real repository source**, naming the kind,
+  range and file — taken from the source as it is, with no `sorry` and no manufactured hole created to
+  populate it — with an empty clean-file result admissible only as an *additional* control. Every row
+  records its `revision` and `toolchain`. `save_ready` with zero blocking errors is not acceptance.
 - [ ] T351 [US10] #248 FR-053k (design D-52.2): route every wrapper subcommand through one status
   contract so `check`, `run-at*`, `sync` and `refresh` all return non-zero when the envelope reports
   `success: false` or non-empty blocking diagnostics. Files: `scripts/beam-loop.sh` (its default
-  branch currently `exec`s without mapping). Acceptance: a recorded failed speculation exits non-zero
-  and a recorded `sync` on a document with blocking errors exits non-zero; no transport success is
-  readable as elaboration success.
+  branch currently `exec`s without mapping), `scripts/beam_probe.py`.
+  Acceptance is a **4 × 2 matrix**: `check`, `sync`, `refresh` and `run-at` are each recorded in a
+  **successful** form (exit 0 on a clean document) and a **failing** form (non-zero on a document with
+  blocking errors, from an unselected scratch file named in the record) — no family may be covered by
+  another, and a red-only or green-only set is not the matrix. Each row is accepted on the pinned
+  serializer's fields: `result.success`, `result.proof_state.goals`,
+  `result.diagnostics.counts`/`items` (with each item's `save_blocking`), `readiness.save_ready`,
+  `readiness.blocking_error_count`, `readiness.blocking_messages`, and `error.code`/`error.data` for a
+  failed envelope — never on exit status or transport success alone. An open goal is distinct from
+  semantic success, and neither is batch acceptance. `scripts/beam_probe.py` must either classify
+  `sync`/`refresh` on the blocking predicate or be declared **display-only**, with its exit status
+  never used as evidence.
 - [ ] T352 [US10] #248 FR-053l (design D-52.4): show a failed preparation, certification or
   replacement through `scripts/cache-get.sh` (`adopt`, `seed`) preserving the same certified shared
   entry — marker intact, first diagnostic and non-zero status retained, no store deletion or
@@ -836,11 +868,17 @@ never from setup, transport success or a green isolated probe.
 - [ ] T353 [US10] #248 FR-053m (design D-52.13): record, at this pin, `lake query --json` for a real
   target with its building behaviour documented, profiling of one real expensive declaration with
   its cumulative table read as data, and `lake lint --code-quality` with the report consumed as data
-  where exit zero is explicitly not zero findings; keep `lake check --json`/`lake comparator --json`
-  verdicts as the independent formal result. Files: `justfile` private recipes (existing),
+  where exit zero is explicitly not zero findings. The **independent formal check** is the complete
+  oracle, not a bare verdict: `judgement: accepted`, **`sandboxed: true`**, successful `check_axioms`
+  and `kernel_reports` entries for the relevant target reporting **only the permitted axioms**, and
+  the **exact source and toolchain identity** of the checked tree retained with the exact local or
+  hosted-CI artifact. The retained rc2 replay is `sandboxed: false`, so an unsandboxed replay is
+  **supporting evidence only**; a sandbox operational failure is reported as an operational failure,
+  never as a Lean rejection. `lake comparator` runs only if a real trusted challenge statement exists
+  at its owner, never manufactured to fill the row. Files: `justfile` private recipes (existing),
   `build-timings/`, `docs/evidence/issue-248-fast-rich-feedback/logs/`. Acceptance: one
-  machine-readable artifact per operation, cited in `docs/beam-feedback.md`; no threshold, campaign
-  or statistical report is introduced.
+  machine-readable artifact per operation, cited in `docs/beam-feedback.md`, with the formal row
+  satisfying every element of the oracle above; no threshold, campaign or statistical report.
 - [ ] T354 [US10] #248 FR-053n (design D-52.8/D-52.9): install the shared `ai-review-ci` hook by its
   own installer, then record one real `git commit` invoking `test-commit` and one real `git push`
   invoking `test-push` at the delivered revision with exit statuses; re-record the selector
@@ -875,19 +913,39 @@ never from setup, transport success or a green isolated probe.
   `439a47cc`; no `sorry`/`admit`/`native_decide`/axiom is added; the consumer build is recorded at
   its own owner. No statement is rewritten to manufacture an interface change.
 - [ ] T358 [US10] #248 FR-053r (design D-52.5): make `LeanCategories/Tools/AxiomAudit.lean` emit a
-  machine-readable summary on success — declarations audited, the distinct axiom multiset actually
-  observed, and `sorryAx: false` — then retain that output beside the timing log, replace the
-  unsupported "233 declarations" figure with the emitted count, and attribute the "20,742" figure to
-  the Mathlib lint audit it comes from. Files: `LeanCategories/Tools/AxiomAudit.lean` (tooling, not
-  a statement), `docs/evidence/issue-248-fast-rich-feedback/`. Acceptance: the audit's log contains
-  the emitted summary; deleting a figure alone does not satisfy this task.
-- [ ] T359 [US10] #248 FR-053s (design D-52.6): run the import analysis on a settled tree and record
-  an explicit decision for every suggested direct import — add a genuine missing direct import as an
-  import-only edit, and record a deliberate side-effect import with its reason; record any
-  unrepaired incomplete set as an open obligation. Files: the changed module's import header,
-  `docs/evidence/issue-248-fast-rich-feedback/logs/`. Acceptance: the decision record covers every
-  suggestion; broad hot-loop shake runs and mechanical import rewriting remain forbidden, and no
-  import is added merely to turn the diagnostic green.
+  machine-readable summary on success and audit **exactly the population named in FR-053r**, using
+  **one predicate identical to the counter's**: a `LeanCategories` module that is not
+  `LeanCategories.Tools.*` **and** whose constant is not a generated `.recInfo` recursor — the same
+  exclusion `ReferenceGraph.build` applies at `ReferenceGraph.lean:100`. The summary carries the
+  **declaration count**, the **actual observed axiom set**, and `sorryAx: false`. The observed set must
+  be a **subset** of `propext`/`Classical.choice`/`Quot.sound`; a **proper subset, or none, is sound
+  and must pass**, requiring every permitted axiom is forbidden, and widening the allowlist is
+  forbidden. Controls: (a) an **independent count** from the reference graph **regenerated at this
+  revision** equal to the emitted count exactly — a prefix counter, or agreement between two prefix
+  tests, validates nothing; (b) a **negative** control in which an unselected, unbuilt scratch file
+  carries a `sorry`-bearing or non-allowlisted-axiom declaration and the same audit reports a violation
+  and exits non-zero; (c) a **malformed/incomplete-report** control showing that a truncated or
+  unparseable summary is a failure, not zero findings. Retain the emitted output with its emitting
+  revision and toolchain; replace the unsupported "233 declarations" figure with the emitted count and
+  attribute the "20,742" figure to the Mathlib lint audit it comes from — including in
+  `native-convergence.md` and `admission-budget-units.md`. Files:
+  `LeanCategories/Tools/AxiomAudit.lean` (tooling, not a statement),
+  `docs/evidence/issue-248-fast-rich-feedback/`. Acceptance: the audit's log contains the emitted
+  summary over the named population with all three controls recorded; deleting a figure alone does
+  not satisfy this task.
+- [ ] T359 [US10] #248 FR-053s (design D-52.6): run the import analysis on the **settled** tree against
+  the named target `LeanCategories.Catalogue.Semantics.Foundation.Cardinality` — the PR's only removed
+  direct import — and record an explicit decision for every suggested direct import. The record must
+  contain **both decision classes**: (i) at least one **genuine missing direct import** added as an
+  import-only edit, verified by that module's **focused consumer** with evidence that the affected
+  dependent rebuilds and still passes; and (ii) at least one **deliberate side-effect import**
+  preserved with its recorded reason (an instance, attribute or registration effect). An empty or
+  zero-suggestion run is recorded with the exact command and target that produced it but **does not by
+  itself satisfy** this task. Any incomplete direct-import set left unrepaired is recorded as an open
+  obligation with its evidence. Files: the changed module's import header,
+  `docs/evidence/issue-248-fast-rich-feedback/logs/`. Acceptance: both decision classes are present
+  with their evidence; broad hot-loop shake runs and mechanical import rewriting remain forbidden, and
+  no import is added merely to turn the diagnostic green.
 - [ ] T360 [US10] #248 FR-053t: demonstrate the owner's 600,000 ms ordinary caller maximum through
   `scripts/lean-admission.sh` at this revision — an over-budget ordinary request refused **before**
   the producer starts with the distinct non-zero policy status, an in-budget request admitted, and
@@ -900,9 +958,41 @@ never from setup, transport success or a green isolated probe.
 - [ ] T361 [US10] #248 FR-053u: give the private default listing its `[doc("…")]` describing
   ownership and caller, make every alias of a private recipe private, and state in `README.md` the
   ownership of the build, test and shared-QC logic (which caller owns each tier, which recipe
-  delegates to the shared profile). Files: `justfile` (listing/alias declarations only),
-  `README.md`. Acceptance: `just --list` still exposes exactly `test-file` and `check-file`;
-  no non-focused recipe becomes reachable, including through an alias.
+  delegates to the shared profile). **This task also runs the privacy guard last**: because it edits
+  the listing and aliases, it asserts the `just` version the guard's `--json` listing requires and
+  re-records `just-privacy.log` against the **final** justfile, retaining the exact version identity
+  and the exact output; T362 re-confirms it at the final candidate. Files: `justfile` (listing/alias
+  declarations only), `README.md`,
+  `docs/evidence/issue-248-fast-rich-feedback/just-privacy.log`. Acceptance: `just --list` still
+  exposes exactly `test-file` and `check-file`; no non-focused recipe becomes reachable, including
+  through an alias; the guard's recorded output describes this final justfile. If the guard genuinely
+  cannot run in the image, the boundary stays **open** and is not recorded as a discharge.
+
+- [ ] T362 [US10] #248 (design D-52.15, SC-012): **final integration and delivery at the final
+  candidate**. Record `<rev>` = `git rev-parse HEAD` in
+  `docs/evidence/issue-248-fast-rich-feedback/final-integration-<rev>.md` and, at `<rev>` only, run and
+  record each with its real exit status: (a) the ordinary batch build of the changed `LeanCategories`
+  targets through `scripts/build-timing.sh <targets>` under `LEAN_BATCH_BUDGET=600s`, with a cap
+  refusal recorded per T360's rule rather than read as success; (b) the full boundary `just test-ci`
+  (`justfile:304` → image lock + `just test`'s build, no-sorry, vacuity, Mathlib-lint,
+  unused-variable and axiom audits) with its log and timing record; (c) the T358 machine-readable
+  axiom summary **as emitted at `<rev>`** over the FR-053r population; (d) the T353 formal oracle at
+  `<rev>` (`judgement: accepted`, `sandboxed: true`, successful `check_axioms`/`kernel_reports`,
+  permitted axioms, exact identities) or the exact hosted-CI artifact carrying it; (e) the privacy
+  guard re-confirmation at `<rev>` with its `just` version identity; and (f) the downstream
+  `dzackgarza/lean-cas-dsl-leaf-contracts` at `1c598685` building `CasContract` through
+  `scripts/lean-admission.sh`, recorded **at that owner** as evidence, never as mathematical
+  authority here. Files: the new evidence file and the records it cites. Acceptance: every named
+  command's real exit status is recorded at `<rev>`; the independent approach, result and delivery
+  assessments cite that file and no earlier revision; a red gate leaves T362 and T088 **open** with
+  the recorded cause and is never checked.
+- [ ] T363 [US10] #248 (design D-52.12/D-52.15): **final record reconciliation, after T362**. Against
+  T362's `<rev>` records only: fill or drop the 0-byte `logs/failed-gate-race.err`, relabel any
+  replayed downstream consumer as a replay unless T362 executed it, replace the stale selector log,
+  correct checkpoint provenance to one save event, and mark the export digest and CI conclusions as
+  externally verified. Files: `docs/evidence/issue-248-fast-rich-feedback/`. Acceptance: no retained
+  prose outruns its artifact at `<rev>`; history is relabelled, never deleted. T356 keeps the earlier
+  pre-integration pass; this task reconciles the final ones.
 
 ## Dependencies & Execution Order
 
