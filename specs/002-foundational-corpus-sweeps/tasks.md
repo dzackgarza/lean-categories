@@ -22,7 +22,10 @@ flags. A range means its inclusive ascending task IDs, in the stated row positio
 headings in the feature lists group user stories and retain their original IDs.
 
 Under M11, take the first unchecked owning task in the first outstanding band, following actual
-prerequisites to their owning tasks before returning. The initial task is 001 T001: the tier-1
+prerequisites to their owning tasks before returning. In the Groundwork band, **001 T364 is a
+prerequisite of 001 T349–T360 and is listed before them**: it replaces the Beam lifecycle that the
+resident-owner observations in T350/T351/T360 depend on, so the first-unchecked rule selects T364
+first, and the row must not be read as an ascending-ID order. The initial task is 001 T001: the tier-1
 loop is needed by every later task. Set `.specify/feature.json` to the feature of the task actually
 being executed. If a definition needs a proof in a later row, do that specific proof, not its
 entire phase. For example, 005 T010 requires 001 T035 and T086; 006 T009 requires 006 T008;
@@ -36,7 +39,7 @@ of their definition-bearing tasks; tier-1 and independent source review still ap
 
 | Band | Owning feature | Task IDs in selection order |
 | --- | --- | --- |
-| Groundwork | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T001–T003, T084, T342–T361, T362, T363, T364, T088 |
+| Groundwork | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T001–T003, T084, T364, T342–T361, T362, T363, T088 |
 | Groundwork | [002](tasks.md) | T001–T003, T130, T129, T126–T128, T131 |
 | Definitions | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T012–T013, T089 (initial finite mathematical interface; follow exact prerequisites) |
 | Definitions | [005](../005-catalogue-foundation-and-release/tasks.md) | T001–T018 |

@@ -453,11 +453,15 @@ the finding it answers.
   exact downstream consumer result at its own owner, and the assembly of the evidence the independent
   approach, result and delivery assessments consume. Record-level reconciliation (D-52.12) is
   **T363**, which runs after T362 because before it there are no final records to reconcile. T088's
-  umbrella closure is defined over **T342–T363**, and the refinement ID **T362** appears after the
-  repairs in **both** prerequisite orders — T088's own refinement list in `tasks.md` and the
-  repository-wide Groundwork band in `specs/002-foundational-corpus-sweeps/tasks.md` — so the M11
-  selector reaches and completes the whole sequence and cannot close the umbrella on T342–T348
-  alone.
+  umbrella closure is defined over **T342–T364**, and that range appears in **both** governing
+  orders — T088's own refinement list in `tasks.md` and the repository-wide Groundwork band in
+  `specs/002-foundational-corpus-sweeps/tasks.md`. The order is a **dependency order, not an
+  ascending-ID order**: **T364 comes first**, before T349, because it replaces the lifecycle that
+  T360's resident-owner witnesses observe; then T349–T360; then **T354** (justfile, aliases, README
+  and the final privacy guard); then **T361** (hook install and the real commit/push, which must see
+  the final justfile); then **T362** and **T363**, which stay **after every production edit**. The M11
+  selector therefore reaches and completes the whole sequence and cannot close the umbrella on an
+  earlier range.
 - **Reason**: the plan review found that no task owned the final ordinary batch, full CI result,
   exact downstream result or the independent assessment, that T354 pushed an intermediate revision
   while no final delivery step existed, and that the record reconciliation preceded the records it

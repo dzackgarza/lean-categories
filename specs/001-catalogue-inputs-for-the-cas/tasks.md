@@ -690,7 +690,7 @@ For the later #10 consumer of FR-045, complete the selected standard finite fram
 ## Phase 50: Milestone
 
 - [ ] T042 Run the delivery boundary `just test-ci` on `main` with **all feature-001 tasks landed,
-  including Phases 51 and 53 (T342–T363)**; record its log and timing (T002, T003). Acceptance: the
+  including Phases 51 and 53 (T342–T364)**; record its log and timing (T002, T003). Acceptance: the
   boundary is green for every file of this feature, and the axiom audit over the FR-053r population
   shows no new site. `just test` alone is not this boundary. Consumer: the kernel pin of a lean-categories revision that holds the 44 inputs.
 
@@ -806,18 +806,27 @@ predicate). **No task adds a new gate, checker, scheduler, registry or process d
 uses the scripts, recipes and evidence surfaces that already exist. No task rewrites a mathematical
 statement, weakens an audit or relaxes an acceptance bullet.
 
-**Execution order is ascending by task ID, and the IDs encode the prerequisites.**
-**T364 runs first** among the Phase 53 work, because the resident owner is the lifecycle every other
-ambient-observation task relies on; T349–T360 then run in order; **T354** owns the justfile listing, aliases and README ownership **and the
-final privacy-guard recording**, so it precedes **T361**, which installs the shared hook and records
-the real `git commit`/`git push` — that observation must see the final justfile. Then **T362** (final
-integration and delivery at `<rev>`) and **T363** (final record reconciliation). T356 keeps its earlier
-pre-integration evidence pass. Because the repository-wide order in
-`specs/002-foundational-corpus-sweeps/tasks.md` selects ascending IDs within the Band, no separate
-dependency statement is needed: T354 is selected before T361 there too, and no task may be checked on
-the strength of a later task's evidence.
+**Execution order is a dependency order, not an ascending-ID order.** The order is
+**T364 → T349–T360 → T354 → T361 → T362 → T363**:
 
-Umbrella acceptance for T349–T362, reconciled by T363: every FR-053i–FR-053u requirement is evidenced at the delivered
+- **T364 first**, before T349: it replaces the foreground stop-on-exit lifecycle with the resident
+  admitted owner, and every later task that observes the owner — T350's inspection matrix, T351's
+  status matrix and especially T360's resident-owner witnesses — presupposes that lifecycle. Running
+  the witnesses before the task that owns their lifecycle would certify the wrong producer.
+- **T349–T360** next, with **T356** keeping its earlier pre-integration evidence pass.
+- **T354** owns the justfile listing, aliases and README ownership **and the final privacy-guard
+  recording**, so it precedes **T361**.
+- **T361** installs the shared hook and records the real `git commit`/`git push`, which must see the
+  final justfile.
+- **T362** (final integration and delivery at `<rev>`) and **T363** (final record reconciliation) stay
+  **after every production edit**.
+
+This same dependency order is written into the repository-wide Groundwork band in
+`specs/002-foundational-corpus-sweeps/tasks.md`, which lists **T364 before T349**, so feature 002's
+first-unchecked rule selects T364 first rather than T349. No task may be checked on the strength of a
+later task's evidence.
+
+Umbrella acceptance for T364 and T349–T362, reconciled by T363: every FR-053i–FR-053u requirement is evidenced at the delivered
 toolchain pin with real repository declarations; the five original acceptance bullets of issue #248
 hold verbatim; the no-sorry, axiom, vacuity, Mathlib-lint and unused-variable audits stay green;
 T001's 300-second dependent check and the 60-second public selector budget are unchanged; the
