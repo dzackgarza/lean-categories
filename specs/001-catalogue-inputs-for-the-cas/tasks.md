@@ -116,6 +116,37 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   evidence. Consumer: every later task whose
   evidence these modules give.
 
+- [ ] T090 [US1] M9/M11: register the countable integer object and its refinement of the bare
+  integer set, so a consumer that needs a checked countable restriction of `obj.sets.integers` has
+  an actual mathematical owner rather than a downstream inference. Construct
+  `abbrev countableIntegers : CountableSetCat.{0} := CountableSetCat.of ℤ` — the property-only
+  object, retaining the bare integer type and its existing `Countable` instance with no chosen
+  enumeration — and the type-correct forgetful identification
+  `countableIntegersIdentification : (countableSets.forget.toFunctor).obj countableIntegers ≅
+  Objects.integers`, by reflexivity as `finiteFinIdentification` does for `Fin n`
+  (`Foundation/FiniteObjects.lean:31-55`). Register
+  `normalized_registry .object { id := ⟨"obj.countable_sets.integers"⟩,
+  category := CategoryId.countableSets, name := "ℤ", declaration := `…countableIntegers,
+  refines := some { base := ⟨"obj.sets.integers"⟩,
+  route := #[.classifierForget ClassifierId.setsCountable],
+  identification := `…countableIntegersIdentification } }`, and import the new module from the
+  owning root import so it is in the build closure (LC-06). Ground the pattern in
+  `Foundation/Sets.lean` (`CountableSetCat.of`, the `countableSets` classifier,
+  `finiteToCountable`) and `Foundation/FiniteObjects.lean`. **Acceptance**: the row is in the
+  registry with exactly that base and route and resolves; the identification is inhabited and its
+  type names `CountableSetCat.of ℤ` and `Objects.integers`; the registered object's cardinal result
+  is `CardinalLiteral.aleph0`, obtained from denumerability **and** infinitude through the existing
+  `Equiv.intEquivNat`, `Denumerable`, `Infinite` and `Cardinal.mk_int` declarations, not from
+  `Countable` alone and not from an anonymous enumeration; `CardinalLiteral.finite n` and the
+  stronger finite refinement of `Fin n`, including the `fin@2` registration that participates in the
+  larger countable domain, remain intact through `finiteToCountable` and are not weakened. Named
+  assertions live at the owner, not only in a downstream guard. Perform the M8/LC-09 source and
+  reuse search first and record it. Files: a new
+  `Catalogue/Semantics/Foundation/CountableObjects.lean` (or the owning Foundation module),
+  `LeanCategories/All.lean` or the current root import, its native test module. Consumer: the
+  contract's `specs/001-released-contract-v2:T005` published port for `obj.sets.integers`. **After**:
+  T001–T003, T084. This task does not alter T088/#248, T009 or T013 and does not complete them.
+
 ## Phase 2: #187, names of shape objects (US3, for kernel T123 and T308)
 
 - [X] T030 [US3] #187: record the search (plan.md row #187) in the issue
