@@ -940,63 +940,73 @@ never from setup, transport success or a green isolated probe.
   `docs/evidence/issue-248-fast-rich-feedback/`. Acceptance: both statements stay byte-identical to
   `439a47cc`; no `sorry`/`admit`/`native_decide`/axiom is added; the consumer build is recorded at
   its own owner. No statement is rewritten to manufacture an interface change.
-- [ ] T358 [US10] #248 FR-053r (design D-52.5, D-52.5a): make the axiom audit emit a machine-readable
-  summary and prove its two populations and five controls with named owners.
-  **Populations.** *Rejection* must NOT be narrowed: the **union** of (a) the name-prefix population of
-  `Tools/AxiomAudit.lean:30-35` — `LeanCategories` or `CasCatalogue`, which covers
-  `LeanCategories.Tools.*` — and (b) every constant whose **defining module** is a `LeanCategories`
-  module, which adds outside-prefix declarations such as `AddSubgroup.Completion` in
-  `LeanCategories.ForMathlib.AddSubgroupCompletion`; `.recInfo` entries are **included** in rejection
-  because `.recInfo` is a `ConstantInfo` kind, not an exemption, and M3 stays unqualified. *Count* is a
-  `LeanCategories` module that is not `LeanCategories.Tools.*` and whose constant is not a `.recInfo`
-  entry — the exclusion `ReferenceGraph.build` applies at `ReferenceGraph.lean:100` — a genuine subset
-  of branch (b), with that exclusion applying to the count only. The **observed axiom set is taken over
-  the count population**, decoupled from rejection: the rejection loop necessarily sees the core and
-  tooling, which transiently depend on all three permitted axioms, so observing it can never yield an
-  empty or proper set. Neither loop may be narrowed to manufacture a result.
-  **Core boundary.** The predicate lives in `LeanCategories/Tools/AxiomAudit/Core.lean`
-  (`LeanCategories.Tools.AxiomAudit.Core`), importing only `Lean.Util.CollectAxioms` and
-  `Lean.Elab.Command`, declaring `permitted`, `inRejection`, `inCount`, `observedAxioms`, `reject` and
-  `emitSummary`. `LeanCategories/Tools/AxiomAudit.lean` keeps `public import LeanCategories.All` and
-  re-exports the core; its `audit` remains the full-production complete-rejection invocation and is
-  never pruned.
-  **Named fixtures and runners** (all built with `lake build <Module>`, run with `lake env lean <path>`,
-  none imported by `LeanCategories/All.lean`, none production source): content fixtures
-  `LeanCategories/AxiomControls/{ContentClean, ContentPropext, ContentViolating, ContentRecursor,
-  OutsidePrefix}.lean`; tooling fixture `LeanCategories/Tools/AxiomControls/ToolsViolating.lean`;
-  runners `LeanCategories/Tools/AxiomControls/{RunnerFull, RunnerReject, RunnerEmpty, RunnerProper}.lean`.
-  `ContentRecursor` is an inductive whose constructor type mentions an axiom-bearing definition, so its
-  compiled recursor is a real `.recInfo` carrying that dependency. `OutsidePrefix` declares in a
-  namespace outside both prefixes while its module is a content module.
-  **Five controls.** (1) *Full-production complete rejection*: `RunnerFull`, whole library, union
-  population, rejects any non-permitted axiom — the only complete-rejection invocation. (2) *Rejection
-  / count exclusion*: `RunnerReject` in a minimal closure; the audit **throws before any summary**, so
-  the evidence is an **assigned failure report** (the thrown violations, each constant with its axiom)
-  **plus** the independently enumerated count artifact
-  `docs/evidence/issue-248-fast-rich-feedback/axiom-controls/count-artifact-<rev>.json` mapping every
-  fixture constant to its owning module, `.recInfo` kind where applicable, and two flags *in rejection*
-  / *in count* — membership and exclusion are proved, not asserted. (3) *Clean empty success*:
-  `RunnerEmpty` (core + `ContentClean`) reports an **empty** observed set. (4) *Clean proper success*:
-  `RunnerProper` (core + `ContentPropext`) reports exactly `{propext}`. For (3) and (4) the **real
-  transitive closures are demonstrated**: `#print axioms` of `ContentClean`'s declarations shows an
-  empty closure and of `ContentPropext`'s propext theorem exactly `{propext}`, recorded beside the
-  summaries. (5) *Synthetic parser rejection*: `tests/test_axiom_summary.py` consumes summaries and must
-  treat each of a missing path, an empty file, malformed JSON, a truncated summary, a syntactically
-  valid summary missing its declaration count, missing its observed set or missing `sorryAx`, and an
-  entirely absent report as a **failure, never zero violations**; no parser-side shortcut may waive
-  controls (1)–(4).
-  The summary carries the **declaration count**, the **actual observed set** and `sorryAx: false`; an
-  observed set that is a **proper subset or empty is sound and must pass**, requiring every permitted
-  axiom is forbidden and widening the allowlist is forbidden. Controls are accepted on the artifacts
-  named above, not on prose. Files: `LeanCategories/Tools/AxiomAudit/Core.lean`,
+- [ ] T358 [US10] #248 FR-053r (design D-52.5, D-52.5a): emit the machine-readable axiom summary over
+  the **count** population and prove the two populations and **five controls** with named owners,
+  entrypoints and effect order.
+  **Populations.** *Rejection* MUST NOT be narrowed: the **union** of (a) the name-prefix population of
+  `Tools/AxiomAudit.lean:30-35` (`LeanCategories` or `CasCatalogue`, covering
+  `LeanCategories.Tools.*`) and (b) every constant whose **defining module** is a `LeanCategories`
+  module, which adds outside-prefix declarations such as `AddSubgroup.Completion`; `.recInfo` entries
+  are **included** in rejection because `.recInfo` is a `ConstantInfo` kind, not an exemption, so M3
+  stays unqualified. *Count* is a `LeanCategories` module excluding `LeanCategories.Tools.*` and
+  `.recInfo` entries — a subset of branch (b) — and that exclusion is a counting rule only. The
+  **observed axiom set is taken over the count population**, decoupled from rejection: the rejection
+  loop sees the core and tooling, which transiently depend on all three permitted axioms, so observing
+  it can never yield an empty or proper set. Neither loop may be narrowed.
+  **Core and production owner.** Predicate in `LeanCategories/Tools/AxiomAudit/Core.lean` (imports only
+  `Lean.Util.CollectAxioms` and `Lean.Elab.Command`; declares `permitted`, `inRejection`, `inCount`,
+  `observedAxioms`, `reject`, `emitSummary`). `LeanCategories/Tools/AxiomAudit.lean` keeps
+  `public import LeanCategories.All` and re-exports it; the **production control is the existing
+  `_lean-axiom-audit` invocation** (`justfile:329-330`), unchanged and never pruned. No redundant
+  `RunnerFull` is added; if one is kept it must carry its own `run_cmd`.
+  **Fixtures — fixed declarations and expected closures.** `LeanCategories/AxiomControls/ContentClean.lean`:
+  `cleanDef : True := True.intro`, `cleanTheorem : True := True.intro` → **no axioms**.
+  `ContentPropext.lean`: `propextOnly : (True ∧ True) = True := propext ⟨And.left, And.intro
+  True.intro⟩` → **`[propext]`**, printed rather than inferred. `ContentViolating.lean`:
+  `axiom NonPermitted : Prop`, `def Carrier : Prop := NonPermitted`. `ContentRecursor.lean`:
+  `inductive Wire : Type where | mk : Carrier → Wire`, with `NonPermitted` in the closures of `Wire`,
+  `Wire.mk` and the genuine generated **`Wire.rec`**. `OutsidePrefix.lean`: violating definition in a
+  namespace outside both prefixes, module a content module. `ToolsViolating.lean` (under
+  `LeanCategories/Tools/AxiomControls/`): violating declaration in a `Tools.*` module. None imported
+  by `LeanCategories/All.lean`; none production source.
+  **Runners — exact imports, entrypoints, effect order** (imports and re-exports execute nothing, so
+  each ends in an explicit `run_cmd`). `RunnerReject.lean` imports only the core plus the four violating
+  fixtures and does **count-artifact generation first, which must succeed and write**
+  `docs/evidence/issue-248-fast-rich-feedback/axiom-controls/count-artifact-<rev>.json` — every fixture
+  constant mapped to owning module, `.recInfo` kind where applicable, and *in rejection* / *in count*
+  flags, including `Wire.rec` as rejected and count-excluded — **then `reject` as the final throwing
+  action**; the write precedes the throw so the artifact cannot be lost. `RunnerEmpty.lean` (core +
+  `ContentClean`) and `RunnerProper.lean` (core + `ContentPropext`) each do `reject` first (passing)
+  **then `emitSummary`**. Record `lake build <Module>` and `lake env lean <path>` outcomes **separately
+  with expected polarity**: the clean and production runners succeed; `RunnerReject` **fails at
+  elaboration** with the thrown report, so a successful build of it is a control failure.
+  **Five controls**: (1) full-production complete rejection; (2) rejection/count exclusion via
+  `RunnerReject`'s artifact plus its failure report; (3) clean empty success with `#print axioms` of
+  `cleanDef`/`cleanTheorem` showing no axioms; (4) clean proper success with `#print axioms` of
+  `propextOnly` showing `[propext]`; (5) synthetic parser rejection in `tests/test_axiom_summary.py`,
+  which treats a missing path, empty file, malformed JSON, truncated summary, a syntactically valid
+  summary missing its declaration count, observed set or `sorryAx`, and an entirely absent report as
+  **failures, never zero violations**, and which is **selected and executable**: invoke it as
+  `scripts/build-timing.sh --log python3 -m unittest discover -s tests -p test_axiom_summary.py` and add
+  `test_axiom_summary.py` to the existing full `test` selection (`justfile:111-113`); no new public
+  recipe and no second framework.
+  **Count scoping**: regenerated-reference-graph equality applies **only** to the production summary
+  (`scripts/reference_graph.lean` imports `All` and cannot see unimported fixtures); every minimal
+  runner carries a same-environment count artifact or an exact expected count from its named
+  declarations. Terminology is **observed axiom set** over the **count population** throughout — never
+  a set of axiom names rather than a per-declaration multiplicity, and never an unqualified "audited
+  population".
+  The summary carries the declaration count, the actual observed set and `sorryAx: false`; a proper
+  subset or empty set is sound and must pass, requiring every permitted axiom is forbidden and widening
+  the allowlist is forbidden. Replace the unsupported "233 declarations" figure with the emitted count
+  and attribute the "20,742" figure to the Mathlib lint audit, including in `native-convergence.md` and
+  `admission-budget-units.md`. Files: `LeanCategories/Tools/AxiomAudit/Core.lean`,
   `LeanCategories/Tools/AxiomAudit.lean`, the fixture and runner modules above,
-  `tests/test_axiom_summary.py`, `docs/evidence/issue-248-fast-rich-feedback/`. Acceptance: the emitted
-  summary is parsed and its count equals the independently regenerated reference-graph count over the
-  count population (a prefix counter, or agreement between two prefix tests, validates nothing); all
-  five controls are recorded with their real exit statuses and printed closures; and the unsupported
-  "233 declarations" figure is replaced by the emitted count while the "20,742" figure is attributed to
-  the Mathlib lint audit — including in `native-convergence.md` and `admission-budget-units.md`.
-
+  `tests/test_axiom_summary.py`, `justfile` (test selection only), and
+  `docs/evidence/issue-248-fast-rich-feedback/`. Acceptance: the production summary's count equals the
+  independently regenerated reference-graph count over the count population; all five controls are
+  recorded with real exit statuses, printed closures and the count artifact; and no report-case is
+  treated as zero violations.
 - [ ] T359 [US10] #248 FR-053s (design D-52.6): run the import analysis on the **settled** tree against
   the named target `LeanCategories.Catalogue.Semantics.Foundation.Cardinality` — the PR's only removed
   direct import — and record an explicit decision for every suggested direct import. The record must
