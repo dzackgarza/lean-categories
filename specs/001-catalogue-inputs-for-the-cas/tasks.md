@@ -42,8 +42,8 @@ transpose and membership-comparison declarations and corresponding registry
 fields of T013. The two Groundwork rows of the
 [repository-wide order](../002-foundational-corpus-sweeps/tasks.md#repository-wide-execution-order)
 govern execution under M11; they are not new mathematical hypotheses.
-T013 remains unchecked until its full acceptance, including direct/inverse
-image and their adjunction, holds. The later cyclic property refinement and
+T089 starts after T013 has passed its full acceptance, including direct/inverse
+image and their adjunction; a subset of the T013 implementation is not sufficient. The later cyclic property refinement and
 rank-one cover belong to T075, not to the initial finite contract release.
 The ordinary construction interfaces in the same spec section supply acceptance
 at the named existing owner tasks, including those in features 005, 007 and 009.
@@ -213,16 +213,37 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
 
 ## Phase 7: #191, power-object maps (US2, for kernel T129 and T113)
 
-- [ ] T012 [US2] #191: record the search (plan.md row #191) in the issue.
+- [x] T012 [US2] #191: record the search (plan.md row #191) in the issue.
+  [Recorded search](https://github.com/dzackgarza/lean-categories/issues/191#issuecomment-7452166072).
 - [ ] T013 [US2] #191: add morphism rows `mor.sets.member`, `mor.sets.extent`, `mor.sets.image`,
-  `mor.sets.inverse_image`; the transpose at every stage with its two inverse laws, the global
-  transpose as its case $Y = 1$; the adjunction of direct and inverse image; the theorem relating
-  membership to `fun.subsets.contains`; the fields of `PowerObjectEntry` name the rows
-  (`data-model.md` `PowerObjectEntry.member`, `.extent`, `.image`, `.inverseImage`, `.transposeAt`). Files:
-  `Sem/Foundation/PowerSets.lean`, `Sem/Foundation/Subsets.lean`, `Reg/Entry.lean`. Decision:
-  research D5. Acceptance in `Sem/FiniteSubsetLiteralTests.lean`: a derivation names each of the
-  five families; $f^{-1}(B) \supseteq A \iff f(A) \subseteq B$ is a registered theorem. Consumer:
-  kernel T113, T035.
+  `mor.sets.inverse_image`, `mor.sets.transpose_at`; the transpose at every stage with its two
+  inverse laws, the global transpose as its case $S = 1$; the adjunction of direct and inverse
+  image; the theorem `member_extent_contains` relating membership to `fun.subsets.contains`; the fields of
+  `PowerObjectEntry` name the rows (`data-model.md` `PowerObjectEntry.member`, `.extent`, `.image`,
+  `.inverseImage`, `.transposeAt`). Preserve the image inclusion and factorization with composition
+  equation ([#191 image correction](https://github.com/dzackgarza/lean-categories/issues/191#issuecomment-7218925164));
+  prove the typed inverse-image membership compatibility and both transpose naturality laws
+  ([#191 variance correction](https://github.com/dzackgarza/lean-categories/issues/191#issuecomment-7426405276)).
+  Files: `Sem/Foundation/PowerSets.lean`, `Sem/Foundation/Subsets.lean`, `Reg/Entry.lean`,
+  `Reg/Semantic.lean`. Decision: research D5. Acceptance in `Sem/FiniteSubsetLiteralTests.lean`:
+  retain the five name-resolution assertions and extend the test to elaborate/apply the
+  actual resolved constants and retrieve/apply the registered `imagePreimageAdjunction`.
+  For $X=\operatorname{Fin}2$, $Y=\operatorname{Fin}1$, constant $f=0$, $A=\{0\}$,
+  $B=Y$, check membership of 1 in $A$ is false, its actual selected extent agrees with
+  `contains`, $f[A]=Y$, $f^{-1}[B]=X$, and the typed membership law is true on both
+  sides whereas direct-image membership reflection is false. Check both transpose inverse
+  laws, terminal case, stage and parameter naturality, image-factor composition,
+  extent inclusion and comparison, and image-of-whole law by the general checked
+  declarations in plan FR-005. Verify image equality of $n\mapsto 2n$ and $n\mapsto-2n$
+  by negation and inequality with $n\mapsto2n+1$ by membership/nonmembership of zero,
+  as formal mathematics through the generic image, not enumeration or backend acceptance.
+  In `Sem/Foundation/PowerSetsTests.lean` retain the direct-image refusals and reject a
+  wrong adjunction type and swapped/wrong-signature row. Use the exact schema and types
+  in data-model/plan FR-005, including `SemanticEntry.declarations`,
+  `totalityDeclarations`, same-category snapshot integrity, ownership of declaration and
+  totality checks by the five morphism rows, and all specified signature/refusal conditions.
+  Migrate existing callers, retain the independent literal-domain selector tests unchanged,
+  and independently review the executable repair before completing T013. Consumer: kernel T113, T035.
 
 ## Phase 8: #184, written forms of morphisms and methods (US3, for kernel T120 and T315)
 

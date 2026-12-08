@@ -48,10 +48,17 @@ alternative that the reason excludes. Evidence of the present state is in the is
 
 ## D5 (#191): power-object maps
 
-- **Decision**: morphism rows for membership, extent, image and inverse image; the transpose at
-  every stage $Y$; the fields of `PowerObjectEntry` point to the rows.
-- **Reason**: Mac Lane and Moerdijk IV.1 define the power object by the natural bijection at every
-  stage; the global form is its case $Y = 1$. `main` already has `fun.sets.power_set`.
+- **Decision**: five morphism rows for membership, extent inclusion, image, inverse image and
+  arbitrary-stage transpose. The existing `pow.sets` references these rows and the checked
+  direct/preimage adjunction; the extent carrier remains the existing subtype. No second registry.
+- **Reason**: Mac Lane–Moerdijk IV.1 defines the power object by the natural bijection at every
+  stage; the global form is its case $S=1$. Direct-image membership reflection fails for a
+  noninjective constant map; use inverse image for the membership law. Preserve the existing
+  covariant `fun.sets.power_set`. Reuse the pinned Mathlib `Set.preimage`, `Set.image_subset_iff`,
+  `Set.image_univ`, `Set.rangeFactorization` and `Set.rangeFactorization_eq` and the existing
+  selected-subobjects section. Source search and comparative UniMath power-object precedent:
+  [T012 evidence](https://github.com/dzackgarza/lean-categories/issues/191#issuecomment-7452166072).
+  Exact types and acceptance: FR-005, T013.
 
 ## D6 (#186, #194): the generating levels of numerals
 

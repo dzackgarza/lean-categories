@@ -5,8 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LeanCategories.Catalogue.Semantics.Foundation.FiniteSubsetLiterals
+public import LeanCategories.Catalogue.Semantics.Foundation.Subsets
 public import LeanCategories.Catalogue.Semantics.Algebra.NamedRings
 public meta import LeanCategories.Catalogue.Registry.Semantic
+public meta import LeanCategories.Catalogue.Registry.Computation
 public meta import LeanCategories.Catalogue.Semantics.Foundation.FiniteSubsetLiterals
 public meta import Lean.Elab.Tactic.BuiltinTactic
 public meta import Lean.Meta.Closure
@@ -85,7 +87,6 @@ meta def evaluateAndDecide (statement : Term) : TermElabM (Option Expr) := do
   let proof ← instantiateMVars goal
   if proof.hasSorry || proof.hasMVar then
     throwError "proved{indentExpr type}\nwith `sorry` or a metavariable"
-  -- The kernel checks the proof.
   discard <| mkAuxTheorem type proof
   return some proof
 
@@ -171,9 +172,9 @@ example : setsCardinality.obj (⟨extent ℤ (applyBinary (union (boolPowerSet �
     (literal ℤ {1, 2, 3}) (literal ℤ {3, 4, 5}))⟩ : Core Type) = CardinalLiteral.denote 5 := by
   (run_tac runRegisteredEvaluation); decide
 
-/-! ## A consumer's term shapes -/
+/-! ## A consumer's term shapes
 
-/- A consumer's statements over `ℤ`, in the term shapes it forms. `A = {1, 2, 3}` and
+A consumer's statements over `ℤ`, in the term shapes it forms. `A = {1, 2, 3}` and
 `B = {3, 4, 5}` are literals of the named set `ℤ` whose elements are the ring numerals of `ℤ`
 (LC-15), and `{a₁, …, aₙ}` is `insert a₁ (… (singleton aₙ))`, as the notation elaborates. `A ∪ B`
 is the composite of the mediator of the product cone and `∪`, each under an expected-type hint
@@ -204,14 +205,11 @@ run_elab do
         (Foundation.PowerSets.boolPowerSet Foundation.Objects.integers)))))
   let object (subset : Term) : TermElabM Term :=
     `(Core.mk (Foundation.PowerSets.extent Foundation.Objects.integers $subset))
-  -- `F.obj X`, `Functor.obj`.
   let card (subset : Term) : TermElabM Term := do
     `(Foundation.Cardinality.setsCardinality.obj $(← object subset))
-  -- `Prefunctor.obj F.toPrefunctor X`.
   let prefunctorCard (subset : Term) : TermElabM Term := do
     `(Prefunctor.obj (Functor.toPrefunctor Foundation.Cardinality.setsCardinality.{0})
         $(← object subset))
-  -- The same over `Core Sets`, with `Core`'s own instances.
   let coreCard (subset : Term) : TermElabM Term := do
     `(@Prefunctor.obj (Core LeanCategories.Foundation.Mathlib.Sets.{0})
         (@CategoryTheory.coreCategory LeanCategories.Foundation.Mathlib.Sets.{0}
@@ -237,7 +235,12 @@ run_elab do
     ← `($(← prefunctorCard A) = $(← denote 2)),
     ← `($(← card union) = $(← denote 6))]
 
-/-! ## Validation of a registered evaluation -/
+/-! ## Validation of a registered evaluation
+
+An evaluation is validated as an object's evidence is: a `meta` declaration
+`Lean.Elab.Tactic.TacticM Unit` of `lean-categories`. The registered one is accepted; the probes
+are refused, on the subset-literal row and on the literal row `lit.cardinals`. Each row is
+validated against the registry without itself (one literal form per power object or category). -/
 
 /-- Not a proof procedure. -/
 meta def probeNotProcedure : Nat := 0
@@ -246,10 +249,6 @@ meta def probeNotProcedure : Nat := 0
 def probeNotMeta : Lean.Elab.Tactic.TacticM Unit := pure ()
 
 open Lean Meta in
-/- An evaluation is validated as an object's evidence is: a `meta` declaration
-`Lean.Elab.Tactic.TacticM Unit` of `lean-categories`. The registered one is accepted; the probes
-are refused, on the subset-literal row and on the literal row `lit.cardinals`. Each row is
-validated against the registry without itself (one literal form per power object or category). -/
 run_meta do
   let state ← semanticState
   let some subset := state.subsetLiterals.find? (·.id.raw == "lit.sets.finite_subsets")
@@ -274,5 +273,119 @@ run_meta do
           unless (message.splitOn fragment).length > 1 do
             throwError "evaluation refused for another reason than '{fragment}': {message}"
       | none => throwError "evaluation {procedure} accepted ('{fragment}')"
+
+/-! The power-object families must be addressable by the same checked computation references
+as other morphisms, not merely stored as private names in the power-object row. -/
+
+open Lean Meta in
+run_meta do
+  let state ← semanticState
+  let families : List (String × Name) :=
+    [("mor.sets.member", `CasCatalogue.Foundation.PowerSets.member),
+     ("mor.sets.extent", `CasCatalogue.Foundation.PowerSets.extentInclusion),
+     ("mor.sets.image", `CasCatalogue.Foundation.PowerSets.image),
+     ("mor.sets.inverse_image", `CasCatalogue.Foundation.PowerSets.inverseImage),
+     ("mor.sets.transpose_at", `CasCatalogue.Foundation.PowerSets.transposeAtMap)]
+  for (id, expected) in families do
+    let actual ← (ComputationRef.morphism ⟨id⟩).declaration state
+    unless actual == expected do
+      throwError "{id} resolves to {actual}, not its mathematical owner {expected}"
+
+open Lean Meta Elab Term in
+run_elab do
+  let state ← semanticState
+  let some row := state.powerObjects.find? (·.id.raw == "pow.sets")
+    | throwError "missing pow.sets"
+  let resolve (id : MorphismId) := (ComputationRef.morphism id).declaration state
+  let X := mkApp (mkConst ``Fin) (mkNatLit 2)
+  let Y := mkApp (mkConst ``Fin) (mkNatLit 1)
+  let A ← mkAppM ``CasCatalogue.Foundation.PowerSets.singleton #[X]
+  let member ← mkAppM (← resolve row.member) #[X]
+  let f ← mkAppM ``TypeCat.ofHom #[← withLocalDeclD `x X fun x => do
+    mkLambdaFVars #[x] (← mkAppOptM ``OfNat.ofNat #[some Y, some (mkNatLit 0), none])]
+  let point ← mkConstWithFreshMVarLevels row.point
+  let selectedImage ← mkAppM ``image #[X, Y, f]
+  let extent ← mkAppM (← resolve row.extent) #[Y, selectedImage]
+  let image ← mkAppM (← resolve row.image) #[X, Y, f]
+  let inverse ← mkAppM (← resolve row.inverseImage) #[X, Y, f]
+  let pred ← mkAppM ``equality #[X]
+  let transpose ← mkAppM (← resolve row.transposeAt) #[X, X, pred]
+  for term in #[A, member, f, extent, image, inverse, transpose, point] do
+    discard <| inferType term
+  unless ← isDefEq image selectedImage do
+    throwError "resolved image differs from the selected image"
+  let direct ← mkAppM row.directImage #[X, Y, f]
+  let applyHom (m x : Expr) : MetaM Expr := do
+    let fn ← mkAppM ``TypeCat.Hom.hom' #[m]
+    return mkApp (← mkAppM ``TypeCat.Fun.toFun #[fn]) x
+  let one ← mkAppOptM ``OfNat.ofNat #[some X, some (mkNatLit 1), none]
+  let zero ← mkAppOptM ``OfNat.ofNat #[some X, some (mkNatLit 0), none]
+  let singleton ← applyHom A zero
+  let targetSubset ← applyHom image point
+  let inverseSubset ← applyHom inverse targetSubset
+  let memberAt (m x subset : Expr) : MetaM Expr := do
+    applyHom m (← mkAppM ``Prod.mk #[x, subset])
+  let memberY ← mkAppM (← resolve row.member) #[Y]
+  let directSubset ← applyHom direct singleton
+  let imageOne ← applyHom f one
+  let claims : Array Expr := #[← memberAt member one inverseSubset,
+    ← memberAt memberY imageOne targetSubset, ← memberAt memberY imageOne directSubset]
+  for claim in claims do
+    let goal ← mkFreshExprMVar claim
+    let remaining ← Elab.Tactic.run goal.mvarId! do
+      Elab.Tactic.evalTactic (← `(tactic| first | exact ⟨1, rfl⟩ | exact ⟨0, rfl, rfl⟩))
+    unless remaining.isEmpty do throwError "unproved finite membership"
+    discard <| mkAuxTheorem claim (← instantiateMVars goal)
+  let falseClaim ← memberAt member one singleton
+  let neg ← mkAppM ``Not #[falseClaim]
+  let goal ← mkFreshExprMVar neg
+  let remaining ← Elab.Tactic.run goal.mvarId! do
+    Elab.Tactic.evalTactic (← `(tactic| change (1 : Fin 2) ≠ 0; decide))
+  unless remaining.isEmpty do throwError "unproved nonmembership"
+  discard <| mkAuxTheorem neg (← instantiateMVars goal)
+  let adj ← mkAppM row.imagePreimageAdjunction #[X, Y, f, singleton, targetSubset]
+  let adjType ← inferType adj
+  let left := adjType.appFn!.appArg!
+  let right := adjType.appArg!
+  let goal ← mkFreshExprMVar left
+  let remaining ← Elab.Tactic.run goal.mvarId! do
+    Elab.Tactic.evalTactic (← `(tactic|
+      rintro y ⟨x, hx, hxy⟩; exact ⟨x, hxy⟩))
+  unless remaining.isEmpty do throwError "unproved direct-image inclusion"
+  let inclusion ← mkAppM ``Iff.mp #[adj, ← instantiateMVars goal]
+  discard <| mkAuxTheorem right inclusion
+
+open LeanCategories.Foundation in
+example :
+    let f : (Fin 2 : Type) ⟶ (Fin 1 : Type) := TypeCat.ofHom fun _ => 0
+    let A : Foundation.Objects.fin 1 ⟶ powerSet (Fin 2) :=
+      TypeCat.ofHom fun _ => {0}
+    let B : powerSet (Fin 1) := Set.univ
+    let M : LeanCategories.Foundation.Subsets :=
+      ⟨Arrow.mk (extentInclusion (Fin 2) A), extentInclusion_mono (Fin 2) A⟩
+    ¬ member (Fin 2) (1, A point) ∧
+      ((subsetContains.obj (Core.mk M)).val (1 : Fin 2) ↔ member (Fin 2) (1, A point)) ∧
+      directImage (Fin 2) (Fin 1) f (A point) = B ∧
+      inverseImage (Fin 2) (Fin 1) f B = Set.univ ∧
+      (member (Fin 2) (1, inverseImage (Fin 2) (Fin 1) f B) ↔
+        member (Fin 1) (f 1, B)) ∧
+      member (Fin 2) (1, inverseImage (Fin 2) (Fin 1) f B) ∧
+      member (Fin 1) (f 1, B) ∧
+      member (Fin 1) (f 1, directImage (Fin 2) (Fin 1) f (A point)) := by
+  dsimp only
+  refine ⟨by change (1 : Fin 2) ≠ 0; decide,
+    CasCatalogue.Foundation.Subsets.member_extent_contains _ _ _, ?_, ?_, ?_,
+    trivial, trivial, ⟨0, rfl, rfl⟩⟩
+  · ext y
+    constructor
+    · intro _
+      trivial
+    · intro _
+      exact ⟨0, rfl, Subsingleton.elim _ _⟩
+  · rfl
+  · exact Iff.of_eq (congrArg
+      (fun g : (Fin 2 × powerSet (Fin 1) : Type) ⟶ omega =>
+        g ((1 : Fin 2), (Set.univ : powerSet (Fin 1))))
+      (member_preimage (Fin 2) (Fin 1) _))
 
 end CasCatalogue.FiniteSubsetLiteralTests

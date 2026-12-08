@@ -270,14 +270,53 @@ Each row gives the files to add or change and the registry rows. New modules are
 
 ### FR-005 (#191): power-object maps
 
-- `Sem/Foundation/PowerSets.lean`: morphism rows `mor.sets.member`, `mor.sets.extent`,
-  `mor.sets.image`, `mor.sets.inverse_image`; the transpose at every stage
-  `transposeAt (Y : Sets) : (Y ⊗ X ⟶ Ω) ≃ (Y ⟶ 𝒫 X)` with both inverse laws; the present
-  `transpose` becomes its case `Y = 1`; adjunction of direct and inverse image.
-- `Reg/Entry.lean` `PowerObjectEntry`: fields keep the declarations; each field also names its
-  morphism row (one authority: the row; the field points to it).
-- `Sem/Foundation/Subsets.lean`: theorem relating `member` to `fun.subsets.contains`.
-- Tests: `Reg/LiteralDomainProbes.lean`, `Sem/FiniteSubsetLiteralTests.lean`.
+- In `Sem/Foundation/PowerSets.lean`, preserve the existing Sets carrier (`Type`),
+  $P X=\operatorname{Set} X$, $1=\operatorname{Fin}1$, $\Omega=\operatorname{Prop}$.
+  Register the following Sets morphism rows before `pow.sets` (name is the final ID segment,
+  declaration namespace `CasCatalogue.Foundation.PowerSets`).
+
+  | Field | Row ID | Declaration | Full dependent signature |
+  | --- | --- | --- | --- |
+  | member | mor.sets.member | member | $\forall X, X\times P X\to\Omega$ |
+  | extent | mor.sets.extent | extentInclusion | $\forall X, A:1\to P X, \{x:X\mid x\in A(0)\}\to X$ |
+  | image | mor.sets.image | image | $\forall X,Y,f:X\to Y, 1\to P Y$ |
+  | inverseImage | mor.sets.inverse_image | inverseImage | $\forall X,Y,f:X\to Y, P Y\to P X$ |
+  | transposeAt | mor.sets.transpose_at | transposeAtMap | $\forall S,X,p:S\times X\to\Omega, S\to P X$ |
+
+  Use the existing extent subtype as the source of its inclusion. Define `imageFactor` by
+  `Set.rangeFactorization`, prove `extentInclusion_mono`, `imageFactor_comp` and
+  `image_eq_directImage_univ` (use `Set.image_univ`).
+  Implement `inverseImage` with `Set.preimage` and prove `directImage_le_iff`
+  using `Set.image_subset_iff`. Define `untransposeAtMap` and the equivalence
+  `transposeAt`; prove `untranspose_transposeAt`, `transpose_untransposeAt`,
+  `transposeAt_terminal`, `transposeAt_stage`, `transposeAt_preimage` and
+  `member_preimage` with the equations in FR-005. These laws are direct Lean declarations,
+  not additional computation rows.
+- In `Reg/Entry.lean` migrate the existing `PowerObjectEntry` as specified in the data model.
+  The five fields in `pow.sets` are the table's MorphismIds; `directImage` is the existing
+  direct-image declaration name (not optional), `imagePreimageAdjunction` names
+  `directImage_le_iff`. In `Reg/Semantic.lean`, resolve the five rows in the same category
+  and compare each complete dependent type against its table signature with rigid universally
+  quantified parameters, not merely its codomain. Form the expected types from the existing
+  category carrier, registered power-object and omega types, terminal source and point,
+  product and subtype. Keep the existing full direct-image and other retained-field checks;
+  check the exact universally quantified adjunction type using the actual resolved actions
+  and subset propositions. Reject missing/wrong-category rows and wrong signatures/theorem types.
+  `SemanticEntry.declarations` lists truth, point, transpose, empty, singleton, terminal,
+  directImage and imagePreimageAdjunction; `totalityDeclarations` lists the same except the
+  theorem. The five morphism rows own their declaration/totality checks. Snapshot integrity
+  checks these same-category references. Migrate existing callers and the direct-image refusal
+  tests (remove `some`); release and repin the changed interface, no parallel registry.
+- In `Sem/Foundation/Subsets.lean`, prove `member_extent_contains` for the selected mono
+  `⟨Arrow.mk (extentInclusion X A), extentInclusion_mono X A⟩`: the predicate in
+  `(subsetContains.obj (Core.mk M)).2` agrees pointwise with `member X` at `(x,A 0)`.
+- Tests: in `Sem/FiniteSubsetLiteralTests.lean`, apply the actual registry-resolved
+  declarations and adjunction to the finite example specified in T013; retain the five
+  existing red assertions. In `Sem/Foundation/PowerSetsTests.lean`, retain
+  global/specialized direct-image refusals and refuse a swapped/wrong-signature
+  morphism row and wrong adjunction type. Check the general law declarations in Lean
+  and the integer range witnesses in T013. The existing `Reg/LiteralDomainProbes.lean`
+  checks unique literal-domain selectors, not power-object signatures; retain it unchanged.
 
 ### FR-006 (#186): the numeral of additive monoids
 
