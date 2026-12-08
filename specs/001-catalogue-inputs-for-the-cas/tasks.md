@@ -976,14 +976,14 @@ never from setup, transport success or a green isolated probe.
   count-excluded. None imported by `LeanCategories/All.lean`; none production source.
   **The negative runner's complete expected membership table**:
   | constant | owning module | kind | axiom closure | in rejection | in count |
-  | `NonPermitted` | `ContentViolating` | axiom | — | yes | yes |
+  | `NonPermitted` | `ContentViolating` | axiom | `[NonPermitted]` | yes | yes |
   | `Carrier` | `ContentViolating` | def | `NonPermitted` | yes | yes |
   | `Wire` | `ContentRecursor` | inductive | `NonPermitted` | yes | yes |
   | `Wire.mk` | `ContentRecursor` | constructor | `NonPermitted` | yes | yes |
   | **`Wire.rec`** | `ContentRecursor` | **`.recInfo`** | `NonPermitted` | **yes (rejected)** | **no (count-excluded)** |
-  | `PublicContract.OutsideNonPermitted` | `OutsidePrefix` | axiom | — | yes | yes |
+  | `PublicContract.OutsideNonPermitted` | `OutsidePrefix` | axiom | `[OutsideNonPermitted]` | yes | yes |
   | `PublicContract.outsideCarrier` | `OutsidePrefix` | def | `OutsideNonPermitted` | yes | yes |
-  | `LeanCategories.Tools.AxiomControls.ToolsNonPermitted` | `ToolsViolating` | axiom | — | yes | **no** |
+  | `LeanCategories.Tools.AxiomControls.ToolsNonPermitted` | `ToolsViolating` | axiom | `[ToolsNonPermitted]` | yes | **no** |
   | `LeanCategories.Tools.AxiomControls.toolsCarrier` | `ToolsViolating` | def | `ToolsNonPermitted` | yes | **no** |
   **Runners — exact imports, entrypoints, effect order** (imports and re-exports execute nothing, so
   each ends in an explicit `run_cmd`). `RunnerReject.lean` imports only the core plus the four violating
@@ -996,6 +996,30 @@ never from setup, transport success or a green isolated probe.
   **then `emitSummary`**. Record `lake build <Module>` and `lake env lean <path>` outcomes **separately
   with expected polarity**: the clean and production runners succeed; `RunnerReject` **fails at
   elaboration** with the thrown report, so a successful build of it is a control failure.
+  **Lifetime and full-gate compatibility.** `lakefile.toml` declares
+  `defaultTargets = ["LeanCategories"]` with **no `roots`**, so every module under `LeanCategories/` is
+  compiled by the default target — and `just test`/`test-ci` builds that target and
+  `LeanCategories.All` before the no-sorry, vacuity, Mathlib-lint, unused-variable and axiom audits. A
+  module that intentionally fails elaboration can therefore **never** be a permanent inhabitant of this
+  tree: it would keep the production gate red. The negative runner cannot be "permanently excluded from
+  `All.lean`" either, because the All-module gate is itself a requirement and exclusion by exclusion is
+  not a resolution. The fixtures and runners therefore have an explicit **lifetime**:
+  (1) they are created as **uncommitted scratch modules** at their named locations, never committed and
+  never imported by `LeanCategories/All.lean`;
+  (2) each is compiled **individually** with `lake build <FixtureModule>` or `lake build <RunnerModule>`
+  — not by the default glob — so the deliberately failing runner never enters a production build;
+  (3) each is executed with `lake env lean <RunnerPath>`, and all artifacts are written to
+  `docs/evidence/issue-248-fast-rich-feedback/axiom-controls/` (membership table, count artifact,
+  failure report, successful summaries, printed `#print axioms` closures, exact commands and exit
+  statuses);
+  (4) they are then **retired before `just test`/`test-ci`**, leaving the production tree clean of
+  intentionally failing modules, so the full gate builds exactly what it built before and stays green
+  on the real library.
+  Replay is exact, not permanent: re-materialise the same modules from the recorded fixture
+  specification (names, declarations, expected closures, import lists, entrypoints) and repeat. No
+  second test framework and no lifecycle daemon is introduced, and no module is permanently excluded
+  from the library's complete `All.lean` import.
+
   **Five controls**: (1) full-production complete rejection; (2) rejection/count exclusion via
   `RunnerReject`'s artifact plus its failure report; (3) clean empty success with `#print axioms` of
   `cleanDef`/`cleanTheorem` showing no axioms; (4) clean proper success with `#print axioms` of
@@ -1025,19 +1049,29 @@ never from setup, transport success or a green isolated probe.
   independently regenerated reference-graph count over the count population; all five controls are
   recorded with real exit statuses, printed closures and the count artifact; and no report-case is
   treated as zero violations.
-- [ ] T359 [US10] #248 FR-053s (design D-52.6): run the import analysis on the **settled** tree against
-  the named target `LeanCategories.Catalogue.Semantics.Foundation.Cardinality` — the PR's only removed
-  direct import — and record an explicit decision for every suggested direct import. The record must
-  contain **both decision classes**: (i) at least one **genuine missing direct import** added as an
-  import-only edit, verified by that module's **focused consumer** with evidence that the affected
-  dependent rebuilds and still passes; and (ii) at least one **deliberate side-effect import**
-  preserved with its recorded reason (an instance, attribute or registration effect). An empty or
-  zero-suggestion run is recorded with the exact command and target that produced it but **does not by
-  itself satisfy** this task. Any incomplete direct-import set left unrepaired is recorded as an open
-  obligation with its evidence. Files: the changed module's import header,
-  `docs/evidence/issue-248-fast-rich-feedback/logs/`. Acceptance: both decision classes are present
-  with their evidence; broad hot-loop shake runs and mechanical import rewriting remain forbidden, and
-  no import is added merely to turn the diagnostic green.
+- [ ] T359 [US10] #248 FR-053s (design D-52.6): run settled-tree import analysis on the named target
+  `LeanCategories.Catalogue.Semantics.Foundation.Cardinality` — the PR's only removed direct import —
+  exercising the native facility that reduces invalidation rather than deleting imports wholesale. Record
+  an explicit recorded decision for **every** suggestion the native analysis returns, and let **actual
+  results decide the action**:
+  (i) if a **genuine missing direct import** is identified, add it as an **import-only** edit and verify
+  that module's **focused consumer**, with evidence that the affected dependent rebuilds and still
+  passes;
+  (ii) if a **deliberate side-effect import** is identified, preserve it and record its reason (an
+  instance, attribute, notation or registration effect) — the semantic-analysis obligation demands that
+  deliberate imports are never removed merely to shrink the invalidation set;
+  (iii) **a fully adjudicated no-addition result is acceptable**: if the real dependency analysis returns
+  no suggestions, or returns only imports already known to be deliberate, the task records the exact
+  target, the command that produced the result and the output (including an empty set) and passes —
+  **no artificial defect is introduced and no import is added to obtain a positive edit**. Requiring a
+  positive edit when the analysis finds nothing would be manufacturing a fault, not discharging FR-053s.
+  Any incomplete direct-import set left unrepaired is recorded as an open obligation with its evidence,
+  never silently abandoned. Broad hot-loop shake runs and mechanical import rewriting stay forbidden in
+  the hot loop, and no import is added merely to turn the diagnostic green.
+  Files: the changed module's import header,
+  `docs/evidence/issue-248-fast-rich-feedback/logs/`. Acceptance: each actual suggestion has a recorded
+  decision with its evidence, a fully adjudicated no-addition result is accepted when the analysis
+  suggests nothing, and either kind of addition has the focused consumer and affected-rebuild evidence.
 - [ ] T360 [US10] #248 FR-053t: demonstrate the owner's 600,000 ms ordinary caller maximum through
   `scripts/lean-admission.sh` at this revision — an over-budget ordinary request refused **before**
   the producer starts with the distinct non-zero policy status, an in-budget request admitted, and

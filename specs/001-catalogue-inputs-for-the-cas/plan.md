@@ -306,14 +306,19 @@ the finding it answers.
   `ToolsViolating` (namespace `LeanCategories.Tools.AxiomControls`):
   `axiom ToolsNonPermitted : Prop` and `def toolsCarrier : Prop := ToolsNonPermitted`.
   None is imported by `LeanCategories/All.lean`; none is production source.
-  **Expected membership table of the negative runner's count artifact**: `NonPermitted` — axiom in
-  `ContentViolating`, rejected and counted; `Carrier` — def, closure `NonPermitted`, rejected and
-  counted; `Wire` — inductive, closure `NonPermitted`, rejected and counted; `Wire.mk` — constructor,
-  rejected and counted; **`Wire.rec` — a real `.recInfo`, closure `NonPermitted`, rejected and
-  count-excluded**; `PublicContract.OutsideNonPermitted` and `PublicContract.outsideCarrier` — rejected
-  and counted; `LeanCategories.Tools.AxiomControls.ToolsNonPermitted` — axiom, rejected and
-  count-excluded; `LeanCategories.Tools.AxiomControls.toolsCarrier` — def, closure
-  `ToolsNonPermitted`, rejected and count-excluded. A generated recursor and a `Tools.*` declaration
+  **Expected membership table of the negative runner's count artifact** — `CollectAxioms` inserts an
+  axiom's own name into its closure, so each axiom's expected closure is its singleton, never a dash:
+  | constant | owning module | kind | expected axiom closure | in rejection | in count |
+  | `NonPermitted` | `ContentViolating` | axiom | `[NonPermitted]` | yes | yes |
+  | `Carrier` | `ContentViolating` | def | `[NonPermitted]` | yes | yes |
+  | `Wire` | `ContentRecursor` | inductive | `[NonPermitted]` | yes | yes |
+  | `Wire.mk` | `ContentRecursor` | constructor | `[NonPermitted]` | yes | yes |
+  | **`Wire.rec`** | `ContentRecursor` | **`.recInfo`** | `[NonPermitted]` | **yes (rejected)** | **no (count-excluded)** |
+  | `PublicContract.OutsideNonPermitted` | `OutsidePrefix` | axiom | `[OutsideNonPermitted]` | yes | yes |
+  | `PublicContract.outsideCarrier` | `OutsidePrefix` | def | `[OutsideNonPermitted]` | yes | yes |
+  | `LeanCategories.Tools.AxiomControls.ToolsNonPermitted` | `ToolsViolating` | axiom | `[ToolsNonPermitted]` | yes | **no (count-excluded)** |
+  | `LeanCategories.Tools.AxiomControls.toolsCarrier` | `ToolsViolating` | def | `[ToolsNonPermitted]` | yes | **no (count-excluded)** |
+  A generated recursor and a `Tools.*` declaration
   are therefore both **rejected while absent from the count**, while an outside-prefix declaration is
   rejected and counted because it is module-owned.
 - **Runners with entrypoints and effect order** (imports and re-exports alone execute nothing, so each
@@ -326,6 +331,30 @@ the finding it answers.
   `reject` first (passing) **then `emitSummary`**. Expected polarities are recorded separately: clean
   and production runners succeed; `RunnerReject` **fails at elaboration** with the thrown report, so a
   successful build of it is a control failure.
+  **Lifetime and full-gate compatibility.** `lakefile.toml` declares
+  `defaultTargets = ["LeanCategories"]` with **no `roots`**, so every module under `LeanCategories/` is
+  compiled by the default target — and `just test`/`test-ci` builds that target and
+  `LeanCategories.All` before the no-sorry, vacuity, Mathlib-lint, unused-variable and axiom audits. A
+  module that intentionally fails elaboration can therefore **never** be a permanent inhabitant of this
+  tree: it would keep the production gate red. The negative runner cannot be "permanently excluded from
+  `All.lean`" either, because the All-module gate is itself a requirement and exclusion by exclusion is
+  not a resolution. The fixtures and runners therefore have an explicit **lifetime**:
+  (1) they are created as **uncommitted scratch modules** at their named locations, never committed and
+  never imported by `LeanCategories/All.lean`;
+  (2) each is compiled **individually** with `lake build <FixtureModule>` or `lake build <RunnerModule>`
+  — not by the default glob — so the deliberately failing runner never enters a production build;
+  (3) each is executed with `lake env lean <RunnerPath>`, and all artifacts are written to
+  `docs/evidence/issue-248-fast-rich-feedback/axiom-controls/` (membership table, count artifact,
+  failure report, successful summaries, printed `#print axioms` closures, exact commands and exit
+  statuses);
+  (4) they are then **retired before `just test`/`test-ci`**, leaving the production tree clean of
+  intentionally failing modules, so the full gate builds exactly what it built before and stays green
+  on the real library.
+  Replay is exact, not permanent: re-materialise the same modules from the recorded fixture
+  specification (names, declarations, expected closures, import lists, entrypoints) and repeat. No
+  second test framework and no lifecycle daemon is introduced, and no module is permanently excluded
+  from the library's complete `All.lean` import.
+
 - **Five controls.** (1) full-production complete rejection via the existing invocation; (2)
   rejection/count exclusion via `RunnerReject`'s artifact plus its failure report; (3) clean empty
   success with `#print axioms` of `cleanDef`/`cleanTheorem`; (4) clean proper success with
@@ -338,7 +367,7 @@ the finding it answers.
   `scripts/reference_graph.lean` imports `All` and cannot see unimported fixtures; each minimal runner
   instead carries a same-environment count artifact or an exact expected count from its named
   declarations. Terminology throughout is **observed axiom set** over the **count population**, never
-  a set of axiom names rather than a per-declaration multiplicity, and never an unqualified "audited
+  **a set of axiom names, never a per-declaration multiplicity**, and never an unqualified "audited
   population".
   No fixture is added to `LeanCategories/All.lean` and none becomes production source; the evidence
   records each fixture's module name, its exact build command, its own runner module and invocation,

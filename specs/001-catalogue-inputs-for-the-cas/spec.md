@@ -1205,14 +1205,14 @@ of the intended mathematics is reported as such, not as a transport error or an 
 
   **Expected membership table for the negative runner's count artifact, complete and with closures:**
   | constant | owning module | kind | axiom closure | in rejection | in count |
-  | `NonPermitted` | `ContentViolating` | axiom | — | yes | yes |
+  | `NonPermitted` | `ContentViolating` | axiom | `[NonPermitted]` | yes | yes |
   | `Carrier` | `ContentViolating` | def | `NonPermitted` | yes | yes |
   | `Wire` | `ContentRecursor` | inductive | `NonPermitted` | yes | yes |
   | `Wire.mk` | `ContentRecursor` | constructor | `NonPermitted` | yes | yes |
   | **`Wire.rec`** | `ContentRecursor` | **`.recInfo`** | `NonPermitted` | **yes (rejected)** | **no (count-excluded)** |
-  | `PublicContract.OutsideNonPermitted` | `OutsidePrefix` | axiom | — | yes | yes |
+  | `PublicContract.OutsideNonPermitted` | `OutsidePrefix` | axiom | `[OutsideNonPermitted]` | yes | yes |
   | `PublicContract.outsideCarrier` | `OutsidePrefix` | def | `OutsideNonPermitted` | yes | yes |
-  | `LeanCategories.Tools.AxiomControls.ToolsNonPermitted` | `ToolsViolating` | axiom | — | yes | **no (count-excluded)** |
+  | `LeanCategories.Tools.AxiomControls.ToolsNonPermitted` | `ToolsViolating` | axiom | `[ToolsNonPermitted]` | yes | **no (count-excluded)** |
   | `LeanCategories.Tools.AxiomControls.toolsCarrier` | `ToolsViolating` | def | `ToolsNonPermitted` | yes | **no (count-excluded)** |
   Two membership rules are therefore demonstrated, not asserted: a generated recursor is **rejected**
   although excluded from the count, and a `Tools.*` declaration is **rejected** although likewise
@@ -1241,6 +1241,30 @@ of the intended mathematics is reported as such, not as a transport error or an 
   with their expected polarity**: the clean and production runners are expected to succeed; the
   negative runner is expected to **fail at elaboration** with the thrown violation report, so a
   successful `lake build` of `RunnerReject` would be a control failure, not a pass.
+
+  **Lifetime and full-gate compatibility.** `lakefile.toml` declares
+  `defaultTargets = ["LeanCategories"]` with **no `roots`**, so every module under `LeanCategories/` is
+  compiled by the default target — and `just test`/`test-ci` builds that target and
+  `LeanCategories.All` before the no-sorry, vacuity, Mathlib-lint, unused-variable and axiom audits. A
+  module that intentionally fails elaboration can therefore **never** be a permanent inhabitant of this
+  tree: it would keep the production gate red. The negative runner cannot be "permanently excluded from
+  `All.lean`" either, because the All-module gate is itself a requirement and exclusion by exclusion is
+  not a resolution. The fixtures and runners therefore have an explicit **lifetime**:
+  (1) they are created as **uncommitted scratch modules** at their named locations, never committed and
+  never imported by `LeanCategories/All.lean`;
+  (2) each is compiled **individually** with `lake build <FixtureModule>` or `lake build <RunnerModule>`
+  — not by the default glob — so the deliberately failing runner never enters a production build;
+  (3) each is executed with `lake env lean <RunnerPath>`, and all artifacts are written to
+  `docs/evidence/issue-248-fast-rich-feedback/axiom-controls/` (membership table, count artifact,
+  failure report, successful summaries, printed `#print axioms` closures, exact commands and exit
+  statuses);
+  (4) they are then **retired before `just test`/`test-ci`**, leaving the production tree clean of
+  intentionally failing modules, so the full gate builds exactly what it built before and stays green
+  on the real library.
+  Replay is exact, not permanent: re-materialise the same modules from the recorded fixture
+  specification (names, declarations, expected closures, import lists, entrypoints) and repeat. No
+  second test framework and no lifecycle daemon is introduced, and no module is permanently excluded
+  from the library's complete `All.lean` import.
 
   **Five controls and their evidence.** (1) *Full-production complete rejection* — the existing
   `_lean-axiom-audit` invocation, whole library, union population. (2) *Rejection / count exclusion* —
@@ -1278,12 +1302,18 @@ of the intended mathematics is reported as such, not as a transport error or an 
   population is the obligation.
 - **FR-053s (import analysis and deliberate decisions)**: Import analysis MUST be exercised only on
   a settled tree, so the out-of-date-olean refusal cannot stand in for a result, and it MUST be
-  followed by an explicit recorded decision for **every** suggested direct import: a genuine missing
-  direct import is added as an import-only edit, and a deliberate side-effect import is recorded
-  with its reason and preserved. Any incomplete direct-import set left unrepaired MUST be recorded
-  as an open obligation with its evidence, not silently abandoned. Broad `lake shake` runs and
-  automatic or mechanical import rewriting remain forbidden in the hot loop, and adding imports
-  merely to turn the diagnostic green is not a decision.
+  followed by an explicit recorded decision for **every** suggested direct import, conditional on the
+  actual results: when a genuine missing direct import is identified it is added as an import-only
+  edit and checked by that module's focused consumer with affected-rebuild evidence, and when a
+  deliberate side-effect import is identified it is recorded with its reason and preserved — the
+  invalidation-reduction objective never licenses deleting notation, attribute, instance or
+  registration imports. **A fully adjudicated no-addition result MUST be accepted**: if the real
+  dependency analysis returns no suggestions, or only imports already known to be deliberate, the task
+  records the exact target, the invoked command and the output (including an empty set) and passes;
+  an artificial defect MUST NOT be introduced to produce a positive edit, and adding imports merely to
+  turn the diagnostic green is not a decision. Any incomplete direct-import set left unrepaired MUST be
+  recorded as an open obligation with its evidence, not silently abandoned. Broad `lake shake` runs and
+  automatic or mechanical import rewriting remain forbidden in the hot loop.
 - **FR-053t (admission budget cap and refusal)**: Every admitted Lean producer MUST run under the
   existing single machine-wide slot with its budget measured from entry to completion, covering
   admission wait and producer completion. The **ordinary caller maximum is 600,000 ms**; a request
