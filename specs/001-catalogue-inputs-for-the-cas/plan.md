@@ -290,15 +290,32 @@ the finding it answers.
   `public import LeanCategories.All` and re-exports it; the **production control is the existing
   `_lean-axiom-audit` invocation** (`justfile:329-330`), never pruned and not replaced by a redundant
   `RunnerFull`.
-- **Fixtures with fixed declarations and expected closures.** `ContentClean`: `cleanDef : True :=
-  True.intro`, `cleanTheorem : True := True.intro` → **no axioms**. `ContentPropext`: `propextOnly :
-  (True ∧ True) = True := propext ⟨And.left, And.intro True.intro⟩` → **`[propext]`** (printed, not
-  inferred). `ContentViolating`: `axiom NonPermitted : Prop`, `def Carrier : Prop := NonPermitted`.
-  `ContentRecursor`: `inductive Wire : Type where | mk : Carrier → Wire`, with `NonPermitted` in the
-  closures of `Wire`, `Wire.mk` and the genuine generated `Wire.rec`. `OutsidePrefix`: violating
-  definition in a namespace outside both prefixes, module a content module. `ToolsViolating`:
-  violating declaration in a `LeanCategories.Tools.*` module. None imported by
-  `LeanCategories/All.lean`; none production source.
+- **Fixtures with fixed declarations and expected closures — distinct names in every fixture**, because
+  `RunnerReject` imports all of them into one environment and a duplicated `NonPermitted`/`Carrier`
+  would collide:
+  `ContentClean`: `theorem cleanDef : True := True.intro`, `theorem cleanTheorem : True := True.intro`
+  → **no axioms**; `ContentPropext`: `theorem propextOnly : (True ∧ True) = True := propext ⟨And.left,
+  And.intro True.intro⟩` → **`[propext]`** (printed, not inferred);
+  `ContentViolating`: `axiom NonPermitted : Prop`, `def Carrier : Prop := NonPermitted`;
+  `ContentRecursor` (imports `ContentViolating`): `inductive Wire : Type where | mk : Carrier → Wire`
+  → `NonPermitted` in the closures of `Wire`, `Wire.mk` and the genuine generated **`Wire.rec`**;
+  `OutsidePrefix`: `axiom OutsideNonPermitted : Prop` and `def outsideCarrier : Prop :=
+  OutsideNonPermitted` in the namespace `PublicContract` (full names
+  `PublicContract.OutsideNonPermitted`, `PublicContract.outsideCarrier`), outside both prefixes while
+  the module is a content module;
+  `ToolsViolating` (namespace `LeanCategories.Tools.AxiomControls`):
+  `axiom ToolsNonPermitted : Prop` and `def toolsCarrier : Prop := ToolsNonPermitted`.
+  None is imported by `LeanCategories/All.lean`; none is production source.
+  **Expected membership table of the negative runner's count artifact**: `NonPermitted` — axiom in
+  `ContentViolating`, rejected and counted; `Carrier` — def, closure `NonPermitted`, rejected and
+  counted; `Wire` — inductive, closure `NonPermitted`, rejected and counted; `Wire.mk` — constructor,
+  rejected and counted; **`Wire.rec` — a real `.recInfo`, closure `NonPermitted`, rejected and
+  count-excluded**; `PublicContract.OutsideNonPermitted` and `PublicContract.outsideCarrier` — rejected
+  and counted; `LeanCategories.Tools.AxiomControls.ToolsNonPermitted` — axiom, rejected and
+  count-excluded; `LeanCategories.Tools.AxiomControls.toolsCarrier` — def, closure
+  `ToolsNonPermitted`, rejected and count-excluded. A generated recursor and a `Tools.*` declaration
+  are therefore both **rejected while absent from the count**, while an outside-prefix declaration is
+  rejected and counted because it is module-owned.
 - **Runners with entrypoints and effect order** (imports and re-exports alone execute nothing, so each
   ends in an explicit `run_cmd`). `RunnerReject` imports only the core plus the four violating
   fixtures and performs **count-artifact generation first, which must succeed and write**
@@ -321,7 +338,8 @@ the finding it answers.
   `scripts/reference_graph.lean` imports `All` and cannot see unimported fixtures; each minimal runner
   instead carries a same-environment count artifact or an exact expected count from its named
   declarations. Terminology throughout is **observed axiom set** over the **count population**, never
-  "multiset" or an unqualified "audited population".
+  a set of axiom names rather than a per-declaration multiplicity, and never an unqualified "audited
+  population".
   No fixture is added to `LeanCategories/All.lean` and none becomes production source; the evidence
   records each fixture's module name, its exact build command, its own runner module and invocation,
   with harness text and the outputs of all five controls.
@@ -336,12 +354,13 @@ the finding it answers.
 ### D-52.5 The axiom audit emits a machine-readable result
 
 - **Decision**: `LeanCategories/Tools/AxiomAudit.lean` prints a machine-readable summary on success
-  — declaration count, the distinct axiom multiset observed, and a `sorryAx: false` field — and the
+  — declaration count, the **observed axiom set** actually emitted (a set of axiom names, not a
+  per-declaration multiplicity), and a `sorryAx: false` field — and the
   plan's evidence quotes the emitted number. The unsupported "233 declarations" figure is replaced
   by that output or deleted, and the "20,742" figure is attributed to the Mathlib lint audit it
   actually comes from.
 - **Controls**: the emitted summary is accepted only when a consumer **parses** it and finds
-  (i) a declaration count that an independent count of the audited population matches,
+  (i) a declaration count that an independent count of the **count population** matches,
   (ii) the **observed axiom set is a subset of** the permitted `propext`, `Classical.choice`,
   `Quot.sound` — not equal to all three. The permitted names are an **allowlist** (as both
   `LeanCategories/Tools/AxiomAudit.lean:24-41` and the pinned Lake `Check.lean:964-980` treat them), so a

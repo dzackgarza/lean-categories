@@ -1179,28 +1179,44 @@ of the intended mathematics is reported as such, not as a transport error or an 
   `_lean-axiom-audit` recipe (`justfile:329-330`) — that invocation is the production control and is
   never pruned or replaced.
 
-  **Fixture declarations and their expected closures (fixed, not "exact equivalents").**
-  - `LeanCategories/AxiomControls/ContentClean.lean` declares
-    `theorem cleanDef : True := True.intro` and `theorem cleanTheorem : True := True.intro`; expected
-    `#print axioms` output: **no axioms** for each.
-  - `LeanCategories/AxiomControls/ContentPropext.lean` declares
-    `theorem propextOnly : (True ∧ True) = True := propext ⟨And.left, And.intro True.intro⟩`; expected
-    output: **`[propext]`**. Using `propext` is *not* taken to imply a singleton closure — the printed
-    result is the evidence.
-  - `LeanCategories/AxiomControls/ContentViolating.lean` declares
-    `axiom NonPermitted : Prop` and `def Carrier : Prop := NonPermitted`; expected: `NonPermitted` in
-    the closure of `Carrier`.
-  - `LeanCategories/AxiomControls/ContentRecursor.lean` declares
-    `inductive Wire : Type where | mk : Carrier → Wire` (importing the violating fixture); expected:
-    `NonPermitted` in the closures of `Wire`, `Wire.mk` and the **genuine generated `Wire.rec`**, which
-    is a real `.recInfo` and must be **rejected** while remaining **excluded from the count**.
-  - `LeanCategories/AxiomControls/OutsidePrefix.lean` declares its violating definition inside a
-    namespace outside both the `LeanCategories` and `CasCatalogue` prefixes while the module is a
-    content module, so it is rejected and counted through the module branch.
-  - `LeanCategories/Tools/AxiomControls/ToolsViolating.lean` declares the same kind of violating
-    declaration in a `LeanCategories.Tools.*` module: rejected, count-excluded.
-  None of these modules is imported by `LeanCategories/All.lean`; none is production source.
+  **Fixture declarations — every fixture has distinct names, because `RunnerReject` imports all of them
+  into one environment and reusing `NonPermitted`/`Carrier` in two modules would collide.** Expected
+  outputs below are fixed, not "or equivalents".
+  - `LeanCategories/AxiomControls/ContentClean.lean`: `theorem cleanDef : True := True.intro` and
+    `theorem cleanTheorem : True := True.intro`. Expected `#print axioms`: **no axioms**.
+  - `LeanCategories/AxiomControls/ContentPropext.lean`: `theorem propextOnly : (True ∧ True) = True :=
+    propext ⟨And.left, And.intro True.intro⟩`. Expected: **`[propext]`**.
+  - `LeanCategories/AxiomControls/ContentViolating.lean`: `axiom NonPermitted : Prop` and
+    `def Carrier : Prop := NonPermitted`. Expected: `NonPermitted` in the closure of `Carrier`.
+  - `LeanCategories/AxiomControls/ContentRecursor.lean` (imports `ContentViolating`):
+    `inductive Wire : Type where | mk : Carrier → Wire`. Expected: `NonPermitted` in the closures of
+    `Wire`, `Wire.mk` and the genuine generated **`Wire.rec`** — a real `.recInfo`.
+  - `LeanCategories/AxiomControls/OutsidePrefix.lean`: `axiom OutsideNonPermitted : Prop` and
+    `def outsideCarrier : Prop := OutsideNonPermitted`, both declared inside the namespace
+    `PublicContract`, so their full names are `PublicContract.OutsideNonPermitted` and
+    `PublicContract.outsideCarrier` — outside both `LeanCategories` and `CasCatalogue`, while the
+    *module* is a content module. Expected: `OutsideNonPermitted` in the closure of
+    `PublicContract.outsideCarrier`.
+  - `LeanCategories/Tools/AxiomControls/ToolsViolating.lean` (namespace
+    `LeanCategories.Tools.AxiomControls`): `axiom ToolsNonPermitted : Prop` and
+    `def toolsCarrier : Prop := ToolsNonPermitted`. Expected: `ToolsNonPermitted` in the closure of
+    `LeanCategories.Tools.AxiomControls.toolsCarrier`.
+  None is imported by `LeanCategories/All.lean`; none is production source.
 
+  **Expected membership table for the negative runner's count artifact, complete and with closures:**
+  | constant | owning module | kind | axiom closure | in rejection | in count |
+  | `NonPermitted` | `ContentViolating` | axiom | — | yes | yes |
+  | `Carrier` | `ContentViolating` | def | `NonPermitted` | yes | yes |
+  | `Wire` | `ContentRecursor` | inductive | `NonPermitted` | yes | yes |
+  | `Wire.mk` | `ContentRecursor` | constructor | `NonPermitted` | yes | yes |
+  | **`Wire.rec`** | `ContentRecursor` | **`.recInfo`** | `NonPermitted` | **yes (rejected)** | **no (count-excluded)** |
+  | `PublicContract.OutsideNonPermitted` | `OutsidePrefix` | axiom | — | yes | yes |
+  | `PublicContract.outsideCarrier` | `OutsidePrefix` | def | `OutsideNonPermitted` | yes | yes |
+  | `LeanCategories.Tools.AxiomControls.ToolsNonPermitted` | `ToolsViolating` | axiom | — | yes | **no (count-excluded)** |
+  | `LeanCategories.Tools.AxiomControls.toolsCarrier` | `ToolsViolating` | def | `ToolsNonPermitted` | yes | **no (count-excluded)** |
+  Two membership rules are therefore demonstrated, not asserted: a generated recursor is **rejected**
+  although excluded from the count, and a `Tools.*` declaration is **rejected** although likewise
+  excluded. The outside-prefix declaration is both rejected and counted because it is module-owned.
   **Runners: exact imports, entrypoints and effect order.** Each runner is a module under
   `LeanCategories/Tools/AxiomControls/` that ends in an explicit
   `run_cmd` entrypoint — imports and re-exports alone execute nothing, so an import-only runner would
@@ -1250,8 +1266,11 @@ of the intended mathematics is reported as such, not as a transport error or an 
   population**: the summary reports a set of axiom names, never a per-declaration multiplicity, and
   never an unqualified "audited population".
   **Both** the audit's count and the independent count MUST enumerate exactly the count population;
-  the independent count is the reference graph regenerated at the candidate revision, and agreement
-  between two prefix counters does not validate either. The acceptance evidence MUST quote the count
+  the independent count **for the full-production summary alone** is the reference graph regenerated at
+  the candidate revision — and agreement between two prefix counters does not validate either. For a
+  minimal-closure runner the oracle is its own same-environment count artifact or the exact expected
+  count from the table above; the production-wide graph cannot see those fixtures at all and MUST NOT
+  be offered as their oracle. The acceptance evidence MUST quote the count
   the artifact emits together with the emitting revision and toolchain. A figure no emitted artifact
   supports MUST be replaced by that artifact's value or removed, and the Mathlib lint-audit count
   MUST be attributed to the lint audit, not to the axiom audit. Correcting or deleting an
