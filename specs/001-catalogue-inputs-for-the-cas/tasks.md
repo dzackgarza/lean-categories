@@ -749,12 +749,17 @@ compilation counts.
   versions, goals/diagnostics, one failing and one successful probe, and the unchanged consumer
   result; any exercised handle is released when unneeded and never reused after release or
   invalidation, while no ordinary acceptance path requires continuation; no source contamination
-  remains. Separate records must show supported recovery data with exact workspace/document identity,
-  `sync` reopening after an explicit `workerExited`/`workerCrashed`, stop-and-confirmed-cleanup
-  after an unanswered crash as tooling (not mathematical) failure, and `saveUnsupportedSetup` for
-  effective `moreLeanArgs` and deferred compilation, preserving prior artifacts/traces and using
-  ordinary independently built verification where setup or server-sensitive elaboration requires it.
-  T350 owns these final-candidate witnesses rather than treating the earlier generic probe as proof.
+  remains. Recovery records distinguish explicit `workerExited`/`workerCrashed` replies and their
+  `error.data.recovery.kind` (`sync`, `newHelper`,
+  `newBackend`, `restartWorkspace`) from the stale-sync-only `error.data.recovery_plan`, preserving
+  `documentClosing` admission, save-state inspection, failed-request uncertainty and supplied
+  `saved`/`operation_response` evidence. A no-reply crash has no inferred kind. Checkpoint records
+  also name the full loaded-import trace, `saveImportsChanged` with
+  `error.data.changed_imports`/`error.data.unresolved_imports`, preserved artifacts/traces/sync and
+  refresh-then-retry, independently of Shake. One successful and one failed probe is not the
+  bounded independent-alternative witness: T350 owns that row with at least two position-bound
+  alternatives at one accepted version in one elaborated context, sequential in one admitted owner,
+  plus their invocations, outcomes, stale-version refusal and resource observations.
 - [X] T344 [US10] #248 FR-053e/FR-053f: add `profile`, `imports`, `lint`, `test-commit`, `test-push`
   recipes and reconcile naming with existing `loop`/`test-file`/`test`/`test-ci`. `imports` uses
   `lake shake --explain` without `--fix` by default; `profile` captures Lean profiler/`--profile`
@@ -895,16 +900,50 @@ never from setup, transport success or a green isolated probe.
   and supported, additionally exercise the existing `run-at-handle`/`run-with` or `run-with-linear`
   declarations and `lean-beam release`, release every unneeded handle, and discard/reacquire after
   edit/update/sync/close/restart without reusing a released, consumed or invalidated handle.
-  Record recovery controls with exact workspace/document identities and supported
-  `error.data.recovery_plan`, `target_path` and `save_deps`: after an explicit
-  `workerExited`/`workerCrashed`, use `sync` to reopen saved source without automatic replay; after
-  an unanswered crash, stop the owning session and confirm cleanup before starting another
-  (`restartWorkspace`). Classify the worker loss as tooling failure, never mathematical failure,
-  timeout inflation or cache destruction. Record `saveUnsupportedSetup` for effective `moreLeanArgs`
-  and for `compiler.postponeCompile`/deferred compilation, before artifact or Lake-trace changes;
-  stop and confirm cleanup, then use ordinary independently built verification whenever setup or
-  server-sensitive elaboration could change the result. No stale or substituted eligible checkpoint
-  is accepted, and valid warm reuse is retained without a cold build for every probe.
+  `error.data.recovery_plan` is reserved for the stale-sync/direct-dependency sequence with exact
+  workspace root, `target_path` and `save_deps`, executed in order through the owning integration
+  with stop-on-first-failure. Worker/backend records for explicit `workerExited`/`workerCrashed` replies instead use
+  `error.data.recovery.kind`: `sync` reopens the affected `uri` with current diagnostics; `newHelper` inspects save state before
+  a repeated save; `newBackend` records that failed-request completion is not established; and
+  `restartWorkspace` stops/releases the owner and confirms cleanup before a new owner is admitted.
+  A no-reply crash has no inferred kind: stop the session and confirm cleanup without calling it a
+  reported `restartWorkspace`. Retain supplied `saved`/`operation_response` and original error data
+  with phase, and preserve `documentClosing` admission if observed; never manufacture it or use a
+  recovery hint for automatic replay, rollback or owner/cleanup bypass. Worker loss is tooling,
+  never mathematical, failure with no timeout inflation or cache destruction. Record
+  `saveUnsupportedSetup` for effective `moreLeanArgs` and for `compiler.postponeCompile`/deferred
+  compilation before artifact or Lake-trace changes, with `readiness.reason: "deferredCompilation"`
+  where applicable; stop and confirm cleanup, then use ordinary independently built verification
+  whenever setup or server-sensitive elaboration could change the result. Checkpoint-import controls
+  use the Lake trace of every workspace module in the **loaded import closure**, not only direct
+  imports. A changed loaded trace rejects with `saveImportsChanged` and
+  `error.data.changed_imports`; an unresolved/unrecorded trace rejects with
+  `error.data.unresolved_imports` where known. Either array may be empty and neither is required to
+  be non-empty. Preserve `error.data.sync`, prior artifacts and the Lake trace, leave a rejected
+  `close-save` document open, then refresh the refused target and retry save without cold
+  re-elaboration or racing external builds. Shake and direct-dependency recovery hints do not
+  substitute for these checkpoint controls. The retained `runs/t091-save-Cardinality.json` and
+  `logs/beam-save-syntax-after-refresh.json` demonstrate the two array polarities and
+  `runs/t091-save-Cardinality2.json` the successful retry, but they are reused only under the
+  unchanged-input rule of this task; otherwise regenerate by saving a loaded dependency in the same
+  owner and then saving its importer to obtain the changed-import refusal. No stale or substituted
+  eligible checkpoint is accepted. **Bounded independent-alternative row (FR-053c/FR-053j).** With
+  the resident owner already admitted and the real module synced at one accepted version, issue at
+  least two independent `run-at` alternatives sequentially, each with its own payload at the same or
+  a distinct position, with no `update`/`sync`/`refresh`/`save` between them and no required
+  continuation. Bind each by its recorded invocation (file, accepted version, zero-based LSP line,
+  UTF-16 character and payload) beside the preceding sync result; do not require the result itself to
+  echo version or range. Keep each returned `result.success`, goals/messages and classification, with
+  at least one genuine Lean semantic failure and one success. Advance the version by a real edit or
+  `update` and re-issue one at the old version: require `contentModified` with
+  `error.data.reason: "documentVersionMismatch"` and expected/accepted/current versions. Record the
+  process/memory regime from existing surfaces: the owner's admission entry/acquisition/wait and
+  held slot, doctor `memory_available_mb`, `disk_available` and `lean|lake|beam-daemon` census before
+  and after, one caller interval from first request to last result inside 600,000 ms, and no second
+  server, backend or external Lake build. These are observations, not thresholds or a performance
+  campaign. A worker error or `documentClosing` refusal during the row voids it and is resolved
+  through the supported recovery before re-taking. No recovery plugin, scheduler or cold build per
+  valid probe is added.
 - [ ] T351 [US10] #248 FR-053k (design D-52.2): route every wrapper subcommand through one status
   contract so `check`, `run-at*`, `sync` and `refresh` all return non-zero when the envelope reports
   `success: false` or non-empty blocking diagnostics. Files: `scripts/beam-loop.sh` (its default
@@ -1265,25 +1304,41 @@ never from setup, transport success or a green isolated probe.
   - the caller (client) applies the real source edit to disk; the owner only synchronises,
     checkpoints and refreshes, and never writes source on the caller's behalf;
   - the owner is released on settlement or workspace stop, not per operation, and a second owner for
-    the same workspace or a raw `lean-beam serve` is refused. After an explicit
-    `workerExited`/`workerCrashed`, the client uses `sync` to reopen the affected saved document;
-    after an unanswered crash, this owning session stops and confirms cleanup before a new owner is
-    admitted through `restartWorkspace`, with no overlapping replacement and no new recovery service.
-    Worker loss remains tooling failure, not mathematical failure, timeout inflation or cache
-    destruction;
+    the same workspace or a raw `lean-beam serve` is refused. For explicit `workerExited`/`workerCrashed`, recovery follows the actual
+    `error.data.recovery.kind`: `sync` reopens the affected `uri`; `newHelper` inspects save state
+    before repeating a save; `newBackend` creates a fresh backend after confirmed exit but does not
+    establish completion of the failed request; and `restartWorkspace` is the unconfirmed-exit path,
+    where this owner stops with recorded release and cleanup before a new owner is admitted. A
+    no-reply crash has no inferred kind: stop and confirm cleanup without labelling it as a reported
+    kind. `documentClosing` admission is never bypassed, and `saved`/`operation_response` receipts
+    plus original error data are retained with phase. No recovery plugin or overlapping owner is
+    created. Worker loss remains tooling failure, not mathematical failure, timeout inflation or
+    cache destruction;
   - checkpoint setup is limited to supported states: effective `moreLeanArgs` and deferred
     compilation (`compiler.postponeCompile`) reject with `saveUnsupportedSetup` before artifacts or
     traces change, then the existing admitted ordinary batch path runs only after stop and confirmed
-    cleanup whenever setup or server-sensitive elaboration requires independent verification. No
-    stale/eligible substitute or cold build per valid probe is introduced;
+    cleanup whenever setup or server-sensitive elaboration requires independent verification. Saves
+    also compare the Lake trace of every workspace module in the **loaded import closure**:
+    `saveImportsChanged` lists changed modules under `error.data.changed_imports` and unresolved or
+    unrecorded ones under `error.data.unresolved_imports` where known (either array may be empty),
+    preserving `error.data.sync`, prior artifacts and Lake trace and leaving a rejected `close-save`
+    document open. Refresh the refused target and retry save; Shake is a different obligation, and
+    no stale/eligible substitute or external build against live documents is accepted;
   - preparing or re-verifying toolchain, store or readiness runs **only when its inputs changed**,
     never unconditionally before an ordinary step.
   Files: `scripts/beam-loop.sh`, `scripts/beam-release-workspace.sh` if the release needs it,
   `docs/beam-feedback.md`. Acceptance: a recorded session in which the owner starts once, at least
   two client operations attach to it without a second server, a caller-performed edit is followed by
   the owner's sync/checkpoint/refresh, and the owner settles with a recorded release and `status=0`;
-  the unconditional per-operation preparation path and the stop-at-exit fallback are gone. No
-  second owner, daemon or scheduler is introduced.
+  the unconditional per-operation preparation path and the stop-at-exit fallback are gone. The
+  acceptance also distinguishes all four recovery kinds, preserves `documentClosing` admission and
+  shows `saveImportsChanged` with full loaded-import identity, preservation and refresh-then-retry.
+  Attached client operations include the FR-053j bounded independent-alternative row: at least two
+  sequential position-bound alternatives at one accepted version with no second owner, backend or
+  external build, bound by invocation with their outcomes and stale-version refusal, and with the
+  owner's admission record plus memory/disk/process observations and the 600,000 ms caller interval.
+  This is not a cap on the owner's warm lifetime and no second owner, daemon or scheduler is
+  introduced.
 
 ## Dependencies & Execution Order
 

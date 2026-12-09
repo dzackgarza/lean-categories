@@ -971,8 +971,9 @@ CI gate may consume a Beam-produced artifact as one.
 
 The author starts one Beam workspace rooted at this repository with the pinned toolchain. They
 inspect the actual declaration, its type, its source and its references; synchronize the exact
-document; locate the first actionable hole or diagnostic; inspect the current proof goal; try
-alternative terms or tactics at that position without editing the source; select one alternative;
+document; locate the first actionable hole or diagnostic; inspect the current proof goal; try at
+least two independent position-bound alternatives at that position without editing the source;
+select one alternative;
 apply the real source edit; synchronize, checkpoint an eligible ordinary development state,
 refresh the affected importers and run the unchanged focused consumer. Transport failures,
 Lean semantic failures, partial progress, diagnostic completion, checkpoint eligibility and
@@ -1017,25 +1018,58 @@ as a transport error or an old success.
   work. Whenever handles are used, unneeded handles MUST be dropped through the supported
   `lean-beam release` operation. After an edit, `update`, `sync`, close or restart, outstanding
   handles MUST be discarded without salvage and fresh roots reacquired when further continuation is
-  useful; released, consumed or invalidated handles MUST NOT be reused. Recovery MUST use the
-  supported `error.data.recovery_plan` with exact workspace root, document URI/version, `target_path`
-  and `save_deps`, executing supported saves/refreshes only in sequence and never guessing missing
-  dependencies. After an explicit `workerExited` or `workerCrashed` reply, `sync` MUST reopen the
-  affected saved document and establish fresh diagnostics; the failed speculative request is not
-  automatically replayed. If no worker-failure reply arrives, the owning CLI session MUST be stopped
-  and its cleanup confirmed before another session starts, following `restartWorkspace` rather than
-  treating the event as an ordinary stale update. Worker loss is a **tooling failure**, never a
-  mathematical failure, and never a reason for longer timeouts, cache destruction or an invented
-  proof failure. Checkpoint reuse MUST be limited to states the server accepts; warnings, including
-  `sorry`, are not proof of the intended statement. Effective batch-only `moreLeanArgs` and deferred
+  useful; released, consumed or invalidated handles MUST NOT be reused. `error.data.recovery_plan`
+  is reserved for the supported stale-sync/direct-dependency sequence, never used as the common
+  worker/backend recovery discriminator. It carries exact workspace root, `target_path` and
+  `save_deps`: execute only the listed dependency saves and then the target refresh through the
+  integration owning the workspace, stopping at the first failure and inspecting diagnostics and
+  readiness. Paths are safely quoted arguments, never evaluated as shell code, and missing
+  dependencies or retry steps are never invented. Worker failures, including explicit `workerExited`/`workerCrashed` replies, instead use
+  `error.data.recovery.kind` where supplied: `sync` reopens the affected document `uri` from saved
+  source and establishes current-version diagnostics; `newHelper` means the next request creates a
+  fresh Lake helper, with save state inspected before any save is repeated; `newBackend` means the
+  confirmed backend exit permits a new backend but establishes **no completion of the failed
+  request**; and `restartWorkspace` means backend exit was not confirmed, so the owning workspace or
+  session is dropped/stopped and cleanup confirmed before another starts, with no overlapping
+  replacement. If no worker-failure reply arrives, no recovery kind is inferred: the owning session
+  stops and confirms cleanup before a new one starts. Worker loss is a **tooling failure**, never a
+  mathematical failure, longer timeout, cache destruction or invented proof failure. An unresolved
+  close-save owner rejects `update`, `sync`, `refresh`, plain `close` and new saves with
+  `documentClosing`; that admission is recorded when observed, never bypassed or manufactured, and
+  recovery may require the owning workspace/session restart with confirmed cleanup. Any supplied
+  `saved` or `operation_response` receipt and `error.data.original_data` is retained with its phase;
+  no recovery hint authorizes automatic replay, rollback or cleanup bypass. Checkpoint reuse MUST be
+  limited to states the server accepts; warnings, including `sorry`, are not proof of the intended
+  statement. Effective batch-only `moreLeanArgs` and deferred
   compilation (`compiler.postponeCompile`, including declaration-scoped use) MUST be recognized as
   unsupported checkpoint setups: `save`/`close-save` rejects them with `saveUnsupportedSetup`
   before changing artifacts or Lake traces, with `readiness.reason: "deferredCompilation"` where
   applicable. Stop and confirm cleanup, then use ordinary independently built verification; when
   server-sensitive elaboration can change the result, no interactive checkpoint is accepted as batch
-  equivalence and no stale or merely eligible substitute is allowed. Valid warm workspaces and
-  checkpoints remain preferred, so this fallback never requires a cold batch build for every probe.
-  External Lake builds and Lake/toolchain/config/plugin changes MUST coordinate the CLI
+  equivalence and no stale or merely eligible substitute is allowed. A checkpoint also records the
+  Lake trace (dependency hash and output hashes) of every workspace module in the **loaded import
+  closure**, not just direct imports. If that loaded trace diverges, `save`/`close-save` refuses
+  with `saveImportsChanged`: changed modules are listed under `error.data.changed_imports`, and
+  modules whose traces are unresolved or were not recorded at load are listed under
+  `error.data.unresolved_imports` where known. Either array may be empty; neither need be non-empty.
+  The refusal preserves `error.data.sync`, prior artifacts and the Lake trace, and a rejected
+  `close-save` leaves the document open. Refresh the refused target and retry save; do not
+  re-elaborate an unchanged closure, race an external build with open documents, or substitute
+  Shake's separate analysis for this checkpoint control. Valid warm workspaces and checkpoints
+  remain preferred, so no fallback requires a cold batch build for every probe. Independent
+  alternatives are sequential client requests to the single admitted owner, not parallel processes:
+  at least two position-bound `run-at` alternatives at one accepted document version and elaborated
+  context, each with its own payload at the same or a distinct position, with no intervening
+  `update`, `sync`, `refresh` or `save` and no required handle continuation. Bind each alternative by
+  its recorded invocation (file, accepted version, zero-based LSP line, UTF-16 character, payload)
+  beside its returned `success`, goals/messages and classification; a `run-at` result need not echo
+  the version or range. Re-issue one at the advanced version's predecessor and require
+  `contentModified` with `error.data.reason: "documentVersionMismatch"` and its expected/accepted
+  versions. The owner's held admission slot excludes a second server or external build; the doctor
+  memory/disk/process observations before and after, and at most one peak-resident-size observation,
+  are retained without a threshold, latency target or timeout increase. A worker recovery or
+  `documentClosing` refusal voids that row, which is re-taken only after supported recovery. The
+  selected alternative is applied by the caller and established by fresh `sync`. External Lake builds and Lake/toolchain/config/plugin changes MUST coordinate the CLI
   owner's stop with confirmed producer settlement before they start, and affected importers MUST be
   refreshed through the supported Beam path afterwards. The upstream MCP server is not registered
   here because it creates its own broker runtime outside the shared admission slot; the supported
@@ -1118,14 +1152,31 @@ as a transport error or an old success.
   `save_ready` document with zero blocking errors is **not** acceptance, and a clean readiness
   reason is not a completed review. Successful and failed speculation, versioned sync,
   stale-content rejection, checkpoint and dependent refresh remain separate recorded rows, as are:
-  the supported `error.data.recovery_plan` with exact workspace/document identity, `target_path` and `save_deps`;
-  `sync` reopening after explicit `workerExited`/`workerCrashed`; and stop-and-confirmed-cleanup
-  after an unanswered crash, classified as tooling failure rather than mathematics. Checkpoint-limit
-  controls MUST show `saveUnsupportedSetup` for effective `moreLeanArgs` and for
-  `compiler.postponeCompile`/deferred compilation, preservation of prior artifacts and traces, and
-  the ordinary independently built fallback used when server-sensitive elaboration could affect
-  equivalence. A stale or substituted eligible checkpoint does not discharge these rows; valid warm
-  reuse is separately retained. Earlier-pin evidence is reused only where toolchain, declaration sources, harness and protocol
+  the stale-sync `error.data.recovery_plan` with exact workspace/document identity, `target_path` and
+  `save_deps`, stopped at its first failure; and every worker/backend `error.data.recovery.kind`
+  actually reported. `sync` reopens its `uri`; `newHelper` inspects save state before a repeated
+  save; `newBackend` records that failed-request completion is not established; and
+  `restartWorkspace` records stop/release/cleanup before a new owner. No-reply recovery has no
+  inferred kind. An observed `documentClosing` refusal remains an admission control, while supplied
+  `saved`/`operation_response` and `error.data.original_data` are retained; no automatic replay,
+  rollback or cleanup bypass is allowed. Checkpoint-limit controls MUST show `saveUnsupportedSetup`
+  for effective `moreLeanArgs` and for `compiler.postponeCompile`/deferred compilation,
+  preservation of prior artifacts and traces, and the ordinary independently built fallback used
+  when setup or server-sensitive elaboration could affect equivalence. Checkpoint-import rows MUST
+  cover the full loaded-import trace, `saveImportsChanged` with modules under
+  `error.data.changed_imports` or `error.data.unresolved_imports` (either array may be empty), the
+  preserved `error.data.sync` verdict, artifacts and Lake trace, and refresh-then-save recovery;
+  these are not Shake rows and never make external builds racing an open document supported. A
+  stale or substituted eligible checkpoint does not discharge these rows; valid warm reuse is
+  separately retained. One bounded-alternative row MUST contain at least two independent
+  position-bound `run-at` requests at one accepted document version and elaborated context, with
+  distinct payloads at the same or distinct positions and no intervening update/sync/refresh/save.
+  It binds outcomes by invocation (version, position and payload), records one success and one
+  genuine Lean semantic failure, and rejects a stale alternative with
+  `contentModified`/`documentVersionMismatch`, including expected and accepted versions. Its bounded
+  process/memory regime is the resident owner's held admission slot, sequential client requests,
+  no second server/backend/external build, and doctor memory/disk/process observations before and
+  after, with no new scheduler, memory limit, latency target or cold build. Earlier-pin evidence is reused only where toolchain, declaration sources, harness and protocol
   inputs are unchanged.
 - **FR-053k (status contract)**: Every private wrapper subcommand MUST return a non-zero status
   whenever the returned envelope reports Lean failure — `success: false` or non-empty blocking

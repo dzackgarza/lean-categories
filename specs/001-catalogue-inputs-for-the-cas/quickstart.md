@@ -16,28 +16,43 @@ one supported default: the pinned upstream CLI. The current inventory and exact 
 | --- | --- | --- |
 | Edit diagnostics | `just check-file <OneFile.lean>` | pinned Beam update+sync diagnostics for that one file, with the returned document version and readiness; 60 s entry-to-completion covering admission wait and producer time |
 | Focused check | `just test-file <OneFile.lean>` | elaborates that file and its import closure only, under the same 60 s bound; rejects missing, non-`.lean`, directory, multiple and union selectors |
-| Inspection, speculation, checkpoint, dependent refresh | client operations of the pinned upstream `lean-beam` against the **admitted workspace owner** | D-52.3's matrix, including a non-empty classified real-source `todo`; continuation is optional, and if used, unneeded handles are dropped with `lean-beam release` and reacquired after edit/update/sync/close/restart; a checkpoint is not batch authority and may retain warnings or invalid content |
+| Inspection, speculation, checkpoint, dependent refresh | client operations of the pinned upstream `lean-beam` against the **admitted workspace owner** | D-52.3's matrix with a non-empty classified real-source `todo` and one bounded alternative row: at least two sequential position-bound alternatives with distinct payloads at the same or distinct positions at one accepted version in one admitted owner, bound by invocation with one success and one semantic failure and stale `contentModified`/`documentVersionMismatch` with expected and accepted versions; no second server, backend or external build; doctor memory/disk/process observations before and after, and the caller interval within 600,000 ms; continuation is optional, with `lean-beam release` for unneeded handles and fresh roots after edit/update/sync/close/restart; checkpoints are not batch authority and may retain warnings or invalid content |
 
 The resident owner is started and stopped **only** by the repository's admitted lifecycle owner, so
 its producer sits inside the shared admission slot; its identity and settled release are recorded.
 Starting a raw `lean-beam serve`, `lean-beam-mcp`, or any replacement lifecycle is prohibited — it
 would run Lean outside that slot and race an ordinary build.
 
-After an explicit `workerExited` or `workerCrashed`, the client uses `sync` to reopen the affected
-saved document with its exact workspace root and document URI/version; the failed speculation is not
-replayed automatically. If no worker-failure reply arrives, the owning session stops and confirms
-cleanup before another starts (`restartWorkspace`), which is not an ordinary stale update. Recovery
-uses supported `error.data.recovery_plan`, `target_path` and `save_deps` data in sequence. A dead
-worker is tooling failure, not mathematical failure, and never grounds timeout inflation or cache
-destruction.
+Worker/backend recovery for explicit `workerExited`/`workerCrashed` replies uses
+`error.data.recovery.kind`: `sync` reopens the affected `uri` from
+saved source and establishes current-version diagnostics; `newHelper` creates a fresh helper on the
+next request but requires save-state inspection before a repeated save; `newBackend` creates a fresh
+backend after confirmed exit but does not establish completion of the failed request; and
+`restartWorkspace` means backend exit was unconfirmed, so the owning session stops with a recorded
+release and confirmed cleanup before a new owner. A no-reply crash supplies no recovery kind: stop
+the session and confirm cleanup without inventing one. Worker loss is tooling failure, not
+mathematical failure, timeout inflation or cache destruction.
+
+Only the stale-sync/direct-dependency sequence uses `error.data.recovery_plan`, with exact workspace
+root, `target_path` and `save_deps`; supported saves/refreshes run in order through the owning
+integration, stopping at the first failure and never guessing missing dependencies. An unresolved
+close-save rejects `update`, `sync`, `refresh`, plain `close` and new saves with `documentClosing`.
+Record that admission if observed and never manufacture or bypass it; supplied `saved`/
+`operation_response` receipts and `error.data.original_data` are kept with their phase. No recovery
+hint authorizes automatic replay, rollback or cleanup bypass.
 
 Effective batch-only `moreLeanArgs` and deferred compilation (`compiler.postponeCompile`, including
 declaration-scoped settings) reject checkpointing with `saveUnsupportedSetup` before artifacts or
 Lake traces change; `readiness.reason: "deferredCompilation"` identifies the latter where applicable.
 Stop and confirm cleanup, then use ordinary independently built verification whenever setup or
-server-sensitive elaboration could change the result. A stale or substituted eligible checkpoint
-does not discharge this control; valid warm workspaces and checkpoints remain the default, not a
-cold build for every probe.
+server-sensitive elaboration could change the result. Checkpoint saves also compare Lake traces of
+every workspace module in the **loaded import closure**, not only direct imports. Changed traces
+refuse with `saveImportsChanged` and `error.data.changed_imports`; unresolved or unrecorded traces
+refuse with `error.data.unresolved_imports` where known. Either array may be empty. Prior artifacts,
+traces and `error.data.sync` are preserved and a rejected `close-save` document stays open. Refresh
+the refused target and retry save; Shake does not substitute for this checkpoint control, and an
+external build never races a live owner. A stale or substituted eligible checkpoint does not count;
+valid warm workspaces and checkpoints remain the default, not a cold build for every probe.
 
 `test-prepare TARGET` is the private preparation owner. It runs only when the actual required
 inputs changed; it is never a step of the edit loop and is never hidden inside a focused selector.

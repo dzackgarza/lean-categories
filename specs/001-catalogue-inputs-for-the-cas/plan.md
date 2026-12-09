@@ -192,8 +192,10 @@ the finding it answers.
 
 ### D-52.3 Inspection is a current-pin operation matrix, and evidence names its event
 
-- **Decision**: "inspection" is satisfied only by the following matrix, run in the **delivered-pin**
-  session against real repository declarations, with every row's operation and result recorded:
+- **Decision**: "inspection" is satisfied only by the following matrix at the **delivered pin**
+  against real repository declarations, with exact workspace and document identity per row group.
+  Not every row is one continuous session: `restartWorkspace` ends its owning session, and batch
+  producers run separately after owner release, never nested.
 
   | Required class | Operation | Recorded result |
   | --- | --- | --- |
@@ -224,20 +226,47 @@ the finding it answers.
   `update`, `sync`, close or restart, discard old handles without salvage and reacquire a fresh
   root when continuation remains useful; released, consumed or invalidated handles must not be
   reused. These use the existing upstream declarations visible in `scripts/beam_probe.py:117-131`,
-  not another service. Recovery and checkpoint setup have their own required rows. Use the
-  supported `error.data.recovery_plan`, exact workspace root, document URI/version, `target_path`
-  and `save_deps`, running supported saves/refreshes in order without inventing missing steps. After
-  an explicit `workerExited`/`workerCrashed`, use `sync` to reopen the affected saved source and do
-  not auto-replay the failed speculation. If no failure reply arrives, stop the owning CLI session
-  and confirm cleanup before creating another one (`restartWorkspace`), not as a stale update. A dead
-  worker is **tooling failure**, never mathematical failure and never permission to raise timeouts,
-  destroy caches or invent proof failure. Explicitly test `saveUnsupportedSetup` for effective
-  `moreLeanArgs` and for `compiler.postponeCompile`/deferred compilation: the checkpoint is rejected
-  before changing artifacts or Lake traces, with `readiness.reason: "deferredCompilation"` where
-  applicable. Stop and confirm cleanup, then use ordinary independently built verification whenever
-  setup or server-sensitive elaboration could change the result; stale or substituted eligible
-  checkpoints do not count. Valid workspaces keep warm state and do not pay a cold build per probe.
-  A truncated
+  not another service. Recovery and checkpoint setup have their own required rows. The supported
+  `error.data.recovery_plan` is reserved for the stale-sync/direct-dependency sequence, with exact
+  workspace root, `target_path` and `save_deps`; execute only its listed saves/refreshes through the
+  owning integration, stopping at the first failure and never inventing missing dependencies. Worker
+  failures, including explicit `workerExited`/`workerCrashed` replies, instead use
+  `error.data.recovery.kind`: `sync` reopens the affected `uri` from saved
+  source; `newHelper` creates a fresh helper on the next request but requires save-state inspection
+  before a repeated save; `newBackend` creates a fresh backend after confirmed exit but establishes
+  no completion of the failed request; and `restartWorkspace` is the unconfirmed-exit path, where
+  the owning session is dropped/stopped with cleanup confirmed and a recorded release before new
+  work. A no-reply crash supplies no recovery kind: stop the session and confirm cleanup without
+  labelling it `restartWorkspace`. Every loss is tooling, never mathematical, failure, with no
+  timeout inflation or cache destruction. `documentClosing` remains an admission refusal while an
+  unresolved close-save owns the document; record it if observed, never manufacture or bypass it,
+  and preserve supplied `saved`/`operation_response` receipts and `error.data.original_data` with
+  their phase. No recovery hint auto-replays, rolls back or erases cleanup failure. Checkpoint setup
+  is limited to supported states: effective `moreLeanArgs` and deferred compilation
+  (`compiler.postponeCompile`) reject with `saveUnsupportedSetup` before artifacts or traces change,
+  with `readiness.reason: "deferredCompilation"` where applicable. Stop and confirm cleanup, then
+  use ordinary independently built verification whenever setup or server-sensitive elaboration
+  requires independent verification; no stale/eligible substitute or cold build per valid probe is
+  introduced. Independently of Shake, checkpoint saves carry the Lake trace of **every workspace
+  module in the loaded import closure**. A changed loaded trace rejects with `saveImportsChanged`
+  and `error.data.changed_imports`; an unresolved or unrecorded one rejects with
+  `error.data.unresolved_imports` where known, with either array allowed to be empty. Prior artifacts,
+  traces and `error.data.sync` are preserved, and a rejected `close-save` leaves the document open.
+  Refresh the target and retry save rather than re-elaborating an unchanged closure or racing an
+  external build against live documents. **Bounded independent speculation** is its own row, not
+  T364's two attached clients or T343's one successful and one failed probe. At one accepted
+  document version in the resident owner's elaborated context, issue at least two independent
+  position-bound `run-at` alternatives sequentially, with distinct payloads at the same or distinct
+  positions and no intervening `update`/`sync`/`refresh`/`save` or required continuation. Bind each
+  by its recorded invocation (file, version, zero-based LSP line, UTF-16 character and payload),
+  retaining `result.success`, goals/messages and classification, including one success and one Lean
+  semantic failure; run-at results need not echo version or range. Re-issue one at the old version
+  and require `contentModified`/`documentVersionMismatch` with expected and accepted versions. The
+  process/memory regime is the existing single admitted owner and its held slot, no second producer
+  or external build, doctor memory/disk/process census before and after, and at most one peak-RSS
+  observation. The caller interval stays inside 600,000 ms. These are observations, never thresholds
+  or latency targets; recovery or `documentClosing` during the row voids it and is resolved before
+  re-taking. A truncated
   operation record is completed only by the save from the **same** session, matched on
   `document_progress.updates` and version; otherwise the provenance sentence is removed. Earlier
   evidence is reused only where toolchain, declaration sources, harness and protocol inputs are
@@ -253,12 +282,22 @@ the finding it answers.
   Development Checkpoints And Batch Validation distinguishes `sync` recovery from stop-and-confirmed
   cleanup and documents `moreLeanArgs` and deferred-compilation rejection, while `docs/STATUS.md`
   section Sync, Save, And Staleness names `saveUnsupportedSetup` and the full-worker-crash limit.
-  The rc2 record contains only `update`/`goals`, and its save reports `updates: 255` against the
+  The same Sync contract scopes `error.data.recovery_plan` to stale-sync dependencies, assigns
+  worker/backend behavior from `error.data.recovery.kind` (`sync`, `newHelper`, `newBackend`,
+  `restartWorkspace`), preserves close-save `documentClosing` admission and supplies
+  `saved`/`operation_response` plus original error data. It requires refresh-then-save after
+  `saveImportsChanged`, not a cold closure rebuild. `docs/STATUS.md:114-121` makes each request
+  position/payload-bound, and :135-139 makes separate run-at calls independent rather than hidden
+  continuation; their invocations, not a promised result version, are the record bound. The rc2
+  record contains only `update`/`goals`, and its save reports `updates: 255` against the
   session's `153`, so neither the inspection family nor the checkpoint provenance is currently at
   the delivered pin.
 - **Excluded**: an earlier-pin label as a substitute for a required current-pin row; four
   operations presented as the complete inspection surface; new probe machinery; presenting a second
-  save as the completion of the first.
+  save as the completion of the first; `recovery_plan` as a worker/backend discriminator; replay,
+  rollback or a close-save-owner/cleanup bypass; manufactured `documentClosing` or broken traces;
+  concurrent Lean producers as "independence" or a distinct-position requirement; a new memory
+  limit, scheduler or performance threshold.
 
 ### D-52.4 Failed cache preparation preserves the same certified entry, and the native cache is evaluated
 
