@@ -1047,7 +1047,7 @@ never from setup, transport success or a green isolated probe.
   the surface actually used, open each plausible candidate at its exact repository/commit/path for the
   hypotheses/instances/imports/generality comparison, check candidate signatures through
   `scripts/beam_probe.py run-at`, and record the reuse decision (direct pinned-Mathlib use, no import,
-  no port, nothing authored) and the full intended generality at its owner/category.
+  no port, and no newly authored substitute for the existing registered cardinality notion) and the full intended generality at its owner/category.
   Files: `LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean` (docstring only),
   `LeanCategories/Catalogue/Semantics/FiniteSubsetLiteralTests.lean`,
   `docs/evidence/issue-248-fast-rich-feedback/`. Acceptance: both statements stay byte-identical to
