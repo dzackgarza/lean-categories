@@ -760,6 +760,8 @@ compilation counts.
   bounded independent-alternative witness: T350 owns that row with at least two position-bound
   alternatives at one accepted version in one elaborated context, sequential in one admitted owner,
   plus their invocations, outcomes, stale-version refusal and resource observations.
+  This task's checked state does not include the source/reuse record D-52.11 now names: T357 owns
+  that row, and the inspection/speculation rows above are not evidence for it.
 - [X] T344 [US10] #248 FR-053e/FR-053f: add `profile`, `imports`, `lint`, `test-commit`, `test-push`
   recipes and reconcile naming with existing `loop`/`test-file`/`test`/`test-ci`. `imports` uses
   `lake shake --explain` without `--fix` by default; `profile` captures Lean profiler/`--profile`
@@ -943,7 +945,9 @@ never from setup, transport success or a green isolated probe.
   server, backend or external Lake build. These are observations, not thresholds or a performance
   campaign. A worker error or `documentClosing` refusal during the row voids it and is resolved
   through the supported recovery before re-taking. No recovery plugin, scheduler or cold build per
-  valid probe is added.
+  valid probe is added. The matrix also records returned semantic traces and per-request timings
+  with their actual outcomes and locations — native payload fields where present, otherwise the
+  existing probe's `wall_ms`, never substituted by a later build interval.
 - [ ] T351 [US10] #248 FR-053k (design D-52.2): route every wrapper subcommand through one status
   contract so `check`, `run-at*`, `sync` and `refresh` all return non-zero when the envelope reports
   `success: false` or non-empty blocking diagnostics. Files: `scripts/beam-loop.sh` (its default
@@ -973,8 +977,9 @@ never from setup, transport success or a green isolated probe.
   carrying the full identity and external consumer, plus a measured or concretely-reasoned current-pin
   verdict for each native cache operation. No second cache protocol or second toolchain is introduced.
 - [ ] T353 [US10] #248 FR-053m (design D-52.13): record, at this pin, `lake query --json` for a real
-  target with its building behaviour documented, and profiling of one real expensive declaration with
-  its cumulative table read as data. Select substantive lints that detect a real defect in the edited
+  target with its building behaviour documented. Profile that same real expensive declaration,
+  retaining elaboration, instance-synthesis and unification observations and reading the actual
+  cumulative table as data. Select substantive lints that detect a real defect in the edited
   code and use `lake lint`'s builtin linter selection and `--code-quality` reports in the appropriate
   tier. Consume the per-module counts or per-declaration findings as data, with policy deciding whether
   actual findings fail a gate and exit zero explicitly not implying zero findings. Reject a missing,
@@ -982,8 +987,9 @@ never from setup, transport success or a green isolated probe.
   the entire package custom lint driver merely because a module was selected: the module selector
   narrows builtin lints, not the package's custom driver. The **independent formal check** is the complete
   oracle, not a bare verdict: `judgement: accepted`, **`sandboxed: true`**, successful `check_axioms`
-  and `kernel_reports` entries for the relevant target reporting **only the permitted axioms**, and
-  the **exact source and toolchain identity** of the checked tree retained with the exact local or
+  and `kernel_reports` entries for the relevant target reporting only the permitted axioms as a
+  **subset** (a proper subset, or no such axiom at all, is sound and MUST NOT be rejected), and the
+  **exact target, source and toolchain identity** of the checked tree retained with the exact local or
   hosted-CI artifact. The retained rc2 replay is `sandboxed: false`, so an unsandboxed replay is
   **supporting evidence only**; a sandbox operational failure is reported as an operational failure,
   never as a Lean rejection. `lake comparator` runs only if a real trusted challenge statement exists
@@ -1029,17 +1035,27 @@ never from setup, transport success or a green isolated probe.
   provenance to the same save event, and record the export digest and CI conclusions as externally
   verified rather than locally verified. Files: `docs/evidence/issue-248-fast-rich-feedback/`.
   Acceptance: no retained prose outruns its artifact; history is relabelled, never deleted.
-- [ ] T357 [US10] #248 FR-053q (design D-52.11): complete the criterion-4 evidence at its owners —
+- [ ] T357 [US10] #248 FR-053q/FR-053d (design D-52.11): complete the criterion-4 evidence at its owners —
   record the dependent `cardinality_literal` failing control with the rewrite removed,
   make `expectRefused` distinguish a failed evaluation from a goal left open
   (`FiniteSubsetLiteralTests.lean`), correct the `Cardinality.lean` docstring that still names
-  `Cardinal.mk_fin` where the proof uses `mk_fintype`, and re-execute the downstream
-  `lean-cas-dsl-leaf-contracts` consumer so `CasContract.InterfaceTests` is built, not replayed.
+  `Cardinal.mk_fin` where the proof uses `mk_fintype`, re-execute the downstream
+  `lean-cas-dsl-leaf-contracts` consumer so `CasContract.InterfaceTests` is built, not replayed, and
+  complete the D-52.11 source/reuse record at the delivered pin: re-confirm the pinned-Mathlib
+  declarations in `.lake/packages/mathlib`, re-issue the applicable live formalization-corpus searches
+  with their surface and actual results, record the applicable Loogle/LeanSearch/other discovery with
+  the surface actually used, open each plausible candidate at its exact repository/commit/path for the
+  hypotheses/instances/imports/generality comparison, check candidate signatures through
+  `scripts/beam_probe.py run-at`, and record the reuse decision (direct pinned-Mathlib use, no import,
+  no port, nothing authored) and the full intended generality at its owner/category.
   Files: `LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean` (docstring only),
   `LeanCategories/Catalogue/Semantics/FiniteSubsetLiteralTests.lean`,
   `docs/evidence/issue-248-fast-rich-feedback/`. Acceptance: both statements stay byte-identical to
   `439a47cc`; no `sorry`/`admit`/`native_decide`/axiom is added; the consumer build is recorded at
-  its own owner. No statement is rewritten to manufacture an interface change.
+  its own owner; the source/reuse record names the date, object, surface, exact query, candidates and
+  the reason each fails, and the realised generality, re-issues applicable live searches instead of
+  quoting earlier counts, and records an unreachable surface as a boundary rather than a negative.
+  No statement is rewritten to manufacture an interface change.
 - [ ] T358 [US10] #248 FR-053r (design D-52.5, D-52.5a): emit the machine-readable axiom summary over
   the **count** population and prove the two populations and **five controls** with named owners,
   entrypoints and effect order.

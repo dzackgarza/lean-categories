@@ -206,6 +206,8 @@ the finding it answers.
   | document symbols | `document-symbols` | the file's symbol outline |
   | workspace symbols | `workspace-symbols` | cross-file symbol lookup result |
   | outstanding obligations | `todo` | holes, sorries, errors, code actions and incomplete proofs, each classified |
+  | semantic traces | request result's `traces` | actual semantic trace payload and its outcome |
+  | request timings | native timing field when present, else existing probe `wall_ms` | operation interval and its outcome, never inferred from a later build |
 
   Each row MUST be accepted on its **semantic content**, not on the presence of an envelope: the
   signature row must show a real declaration's type with its universe binders and instance
@@ -275,6 +277,9 @@ the finding it answers.
   references, goals, document **and workspace** symbols and outstanding obligations, and separately
   requires `todo` for holes, sorries, errors, actions and incomplete proofs; the pinned Beam
   `STATUS.md` "Core Lean Surface" lists `workspace-symbols` and `todo` as supported operations. The
+  issue separately requires returned semantic traces and request timings, which are distinct from
+  later build intervals; the existing probe's `wall_ms` and retained `traces` fields supply those
+  observation surfaces without a new schema. The
   pinned upstream `references/mcts-search.md` at `af3ebb9e7a45ce788762ce1739c5bd0ec165c647`
   (:28-35, :78-85, :113-134) defines `release` as dropping preserved handles, says to release side
   branches aggressively, and requires fresh roots after edit/update/sync, close or restart. At the
@@ -614,12 +619,31 @@ the finding it answers.
   dependent's own red control (delete the rewrite and record the failure), remove the
   `expectRefused` vacuity by distinguishing "evaluation threw" from "goal remained open", correct
   the docstring that still names `Cardinal.mk_fin` where the proof uses `mk_fintype`, and re-execute
-  the external consumer (`CasContract.InterfaceTests` built, not replayed) at its own owner.
+  the external consumer (`CasContract.InterfaceTests` built, not replayed) at its own owner. It
+  also includes the criterion-4 **source/reuse record** through the repository's existing gate
+  (constitution M8/LC-09, `docs/agents/reuse-gate.md`, record fields fixed by
+  `specs/002-foundational-corpus-sweeps/plan.md:125-147`) at the delivered pin: the pinned-Mathlib
+  declarations re-confirmed at that revision, the live formalization-corpus searches re-issued
+  with their surface and actual results, an applicable Loogle/LeanSearch/other discovery row with
+  the surface actually used, each plausible candidate opened at its exact repository/commit/path
+  and compared for hypotheses, instances, imports and generality, its signature checked through
+  the existing `scripts/beam_probe.py run-at`, and the explicit reuse decision for the demonstrated
+  definition — direct pinned-Mathlib use with no import, port or newly authored substitute, and
+  the full intended generality at its owner/category. A search hit remains a candidate, not
+  evidence of the intended mathematics, and an unreachable surface is a boundary, not a negative.
 - **Reason**: the audit confirmed the type, both dependent statements and the denotation are
   unchanged, and reproduced the repair from the rebuilt pre-repair blob; the remaining defects are
-  in the record and in one negative-test helper, not in the mathematics.
+  in the record and in one negative-test helper, not in the mathematics. The independent review F2
+  `9c54c8e1` also finds that FR-053d, this decision and T343 narrow the issue's required reuse gate
+  (`original-request.md:81`) to declaration inspection, leaving no #248 owner for the live corpus,
+  discovery, candidate or generality record required by `original-request.md:92`. The retained
+  record is genuine but earlier-pin and its live counts drift, so its valid source comparisons are
+  retained while applicable live searches are re-issued at the delivered pin rather than frozen.
 - **Excluded**: weakening or strengthening any statement to produce an "interface" change; touching
-  `CuspMorphism`-class decisions; presenting a replayed consumer as an execution.
+  `CuspMorphism`-class decisions; presenting a replayed consumer as an execution; a second search
+  service, index, registry or mapping ledger; a second process document; restating OpenAPI paths or
+  schemas here; counting an unreachable surface as a negative result; or carrying earlier live
+  results forward as current.
 
 ### D-52.12 The delivered bundle's records match their claims or say what they are
 
@@ -639,8 +663,9 @@ the finding it answers.
 - **Decision**: add current-pin rows, each with a machine-readable artifact consumed as data:
   (a) target/facet identification and `lake query --json` for the exact target output, noting that
   query may build targets and is therefore not a cheap hot-loop read; (b) Lean/Beam profiling of one
-  real expensive declaration (`-Dtrace.profiler=true --profile`), whose cumulative table is read and
-  cited, not scored; (c) substantive, defect- and tier-appropriate lint selection using `lake lint`'s
+  real expensive declaration (`-Dtrace.profiler=true --profile`), retaining its elaboration,
+  instance-synthesis and unification observations and reading its cumulative table as data, not
+  scored; (c) substantive, defect- and tier-appropriate lint selection using `lake lint`'s
   builtin linter selection and `--code-quality` in the appropriate tier, with per-module counts or
   per-declaration findings consumed as data, policy deciding whether actual findings fail a gate, and
   exit zero **not** evidence of zero findings. A missing, malformed, truncated or incomplete report is

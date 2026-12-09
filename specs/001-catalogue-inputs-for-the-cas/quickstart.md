@@ -16,7 +16,7 @@ one supported default: the pinned upstream CLI. The current inventory and exact 
 | --- | --- | --- |
 | Edit diagnostics | `just check-file <OneFile.lean>` | pinned Beam update+sync diagnostics for that one file, with the returned document version and readiness; 60 s entry-to-completion covering admission wait and producer time |
 | Focused check | `just test-file <OneFile.lean>` | elaborates that file and its import closure only, under the same 60 s bound; rejects missing, non-`.lean`, directory, multiple and union selectors |
-| Inspection, speculation, checkpoint, dependent refresh | client operations of the pinned upstream `lean-beam` against the **admitted workspace owner** | D-52.3's matrix with a non-empty classified real-source `todo` and one bounded alternative row: at least two sequential position-bound alternatives with distinct payloads at the same or distinct positions at one accepted version in one admitted owner, bound by invocation with one success and one semantic failure and stale `contentModified`/`documentVersionMismatch` with expected and accepted versions; no second server, backend or external build; doctor memory/disk/process observations before and after, and the caller interval within 600,000 ms; continuation is optional, with `lean-beam release` for unneeded handles and fresh roots after edit/update/sync/close/restart; checkpoints are not batch authority and may retain warnings or invalid content |
+| Inspection, speculation, checkpoint, dependent refresh | client operations of the pinned upstream `lean-beam` against the **admitted workspace owner** | D-52.3's matrix with a non-empty classified real-source `todo`, returned semantic traces and per-request timings (native fields where present, otherwise the probe's `wall_ms`), and one bounded alternative row: at least two sequential position-bound alternatives with distinct payloads at the same or distinct positions at one accepted version in one admitted owner, bound by invocation with one success and one semantic failure and stale `contentModified`/`documentVersionMismatch` with expected and accepted versions; no second server, backend or external build; doctor memory/disk/process observations before and after, and the caller interval within 600,000 ms; continuation is optional, with `lean-beam release` for unneeded handles and fresh roots after edit/update/sync/close/restart; checkpoints are not batch authority and may retain warnings or invalid content |
 
 The resident owner is started and stopped **only** by the repository's admitted lifecycle owner, so
 its producer sits inside the shared admission slot; its identity and settled release are recorded.
@@ -70,7 +70,8 @@ inputs changed; it is never a step of the edit loop and is never hidden inside a
 | Commit | pre-commit hook | `just test-commit` (private, staged index only) | bounded staged-index checks, not an aggregate build or unstaged working-tree content |
 | Push | pre-push hook | `just test-push` (private, outgoing refs only) | shared hook input/base contract; malformed, invalid, unresolved or otherwise unusable inputs fail with diagnostics and non-zero status before any success; an empty valid outgoing change set is explicitly distinct from invalid input |
 | CI / delivery | CI | `just test-ci` (private; delegates to the shared Lean QC `just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . test-ci` and retains the repository `test-image-lock test`) / `just test` | exact candidate; production compiled early before expensive engine setup; shared-profile behavior plus all repository-specific mathematical audits; every relevant stdout/stderr, exit status and elapsed result preserved |
-| Independent formal | delivery boundary | `lake env leanexport <Module> > export.ndjson && lake check --from-export export.ndjson --json` | `judgement: accepted` **and `sandboxed: true`**, with successful `check_axioms`/`kernel_reports` entries reporting only `propext`, `Classical.choice`, `Quot.sound`, and the exact source and toolchain identity of the checked tree retained with the artifact. An unsandboxed replay is supporting evidence only; a sandbox operational failure is not a Lean rejection |
+| Native profiling | private owner, at a real expensive declaration | existing `profile` recipe | elaboration, instance-synthesis and unification observations with the actual cumulative table read as data, never a threshold or campaign |
+| Independent formal | delivery boundary | `lake env leanexport <Module> > export.ndjson && lake check --from-export export.ndjson --json` | `judgement: accepted` **and `sandboxed: true`**, with successful `check_axioms`/`kernel_reports` entries reporting only permitted axioms as a **subset** (proper subsets, or no such axioms, including `propext`, `Classical.choice`, `Quot.sound`, are sound), and the exact source and toolchain identity of the checked tree retained with the artifact. An unsandboxed replay is supporting evidence only; a sandbox operational failure is not a Lean rejection; `lake comparator` remains conditional on a real trusted challenge statement at its owner and is never manufactured |
 | Registry state | delivery boundary | elaborate `Catalogue/Registry/SnapshotTests.lean` | the new rows are in the snapshot |
 | Downstream consumer | `lean-cas-dsl-leaf-contracts` owner | `lake build CasContract` there, at its pinned revision with a path dependency on this repository | the changed interface reaches the contract consumer; this repository's gate never depends on it |
 
@@ -100,3 +101,20 @@ surface and the recorded evidence is [`docs/beam-feedback.md`](../../docs/beam-f
 source-derived definition/proof repair and its dependent evidence are in
 [`source-derived-repair.md`](../../docs/evidence/issue-248-fast-rich-feedback/source-derived-repair.md).
 They do not replace the complete #248 acceptance or the independent review.
+
+## Source and reuse search before authorship (M8, LC-09)
+
+Before elaborating an intended signature, run the repository's existing reuse gate
+([reuse-gate.md](../../docs/agents/reuse-gate.md), constitution M8/LC-09, record fields in
+`specs/002-foundational-corpus-sweeps/plan.md:125-147`): pinned Mathlib and canonical declarations,
+then the live formalization-corpus API through `scripts/formalization_corpus.py`, then applicable
+Loogle/LeanSearch/other source discovery. Open each plausible candidate at its exact
+repository/commit/path and compare hypotheses, instances, imports and generality; check its signature
+in the actual environment through the loop's own `hover`/`run-at` rows. Keep the date, object, surface,
+exact query, candidates and the reason each fails, the reuse decision and realised full intended generality at
+its owner/category in the place M8 assigns — for this feature in
+[`source-derived-repair.md`](../../docs/evidence/issue-248-fast-rich-feedback/source-derived-repair.md)
+§"Source and reuse record", completed under T357. A hit is a candidate, never mathematical authority;
+an unreachable surface is a boundary, not a negative; and accepted search evidence is reused only where
+surface, query and pinned inputs are identical, so a pin change re-confirms declarations and re-issues
+live searches instead of quoting earlier counts.

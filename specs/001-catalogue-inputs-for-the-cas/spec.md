@@ -1006,6 +1006,9 @@ as a transport error or an old success.
   consumer. No second compiler server, semantic wrapper or daemon per probe is introduced.
 - **FR-053b (feedback)**: The interface MUST return version-associated, machine-readable and
   source-located diagnostics and progress, live diagnostics where supported, and distinct
+  returned goals, messages, semantic traces, code actions, diagnostic locations and useful
+  progress, plus per-request timings from the native envelope where present or from the existing
+  probe's recorded `wall_ms` rather than a later build interval; and distinct
   classifications for transport/request failure, Lean semantic failure, partial progress,
   current diagnostic completion, checkpoint eligibility and successful verification. Requests
   MUST report the current failure and blocked dependency, never an older success. Cancellation
@@ -1075,11 +1078,30 @@ as a transport error or an old success.
   here because it creates its own broker runtime outside the shared admission slot; the supported
   interface is the CLI.
 - **FR-053d (definition and proof)**: Both definitions/constructions and theorem repairs MUST use
-  this loop: inspect pinned Mathlib and canonical declarations first, elaborate the precise
-  intended dependent signature, explore candidate terms at the real goal, then test the actual
-  source-derived statement in an importing formal module and its required positive/negative
-  catalogue tests. A closed goal for a weakened statement, a vacuous proof or a passing registry
-  helper is not acceptance.
+  this loop. Before authorship the existing reuse gate MUST run and record at the delivered pin,
+  under constitution M8/LC-09 and `docs/agents/reuse-gate.md`, using the record fields fixed by
+  `specs/002-foundational-corpus-sweeps/plan.md:125-147`: pinned Mathlib and canonical
+  declarations, then the live formalization-corpus API through `scripts/formalization_corpus.py`,
+  then applicable Loogle/LeanSearch/other source discovery for material the index does not carry.
+  Each plausible candidate MUST be opened at its exact repository, commit or tag, path and
+  declaration and compared with the intended mathematics for hypotheses, instances, imports and
+  generality; its signature and instance context are checked in the actual environment through
+  this loop's own `hover`/`run-at` rows, not from documentation prose. The record keeps the date,
+  object sought, surface, exact query, returned candidates and the reason each fails, the reuse
+  decision (direct pinned-Mathlib use, package import, or port with exact
+  repository/commit/path/licence provenance) and the realised **full intended generality** at its
+  owner/category, in the place M8 already assigns it — the mapping row for a corpus unit, the
+  owning issue otherwise — and for this demonstration beside its source comparison in the existing
+  `source-derived-repair` record. A hit is a candidate, never evidence of the intended
+  mathematics; an unreachable surface is recorded as an unavailable boundary, not a negative
+  result; and no second index, search service or registry is introduced. The live OpenAPI document
+  remains the sole owner of API paths and schemas. Accepted search evidence is reused unchanged
+  only where surface, query and pinned inputs are identical; a pin change re-confirms the
+  declarations relied on and re-issues the live searches instead of carrying earlier counts
+  forward. With that record in place, elaborate the precise intended dependent signature, explore
+  candidate terms at the real goal, then test the actual source-derived statement in an importing
+  formal module and its required positive/negative catalogue tests. A closed goal for a weakened
+  statement, a vacuous proof or a passing registry helper is not acceptance.
 - **FR-053e (gates)**: Distinct operations MUST exist: `setup`/`doctor` verifies pinned Lean,
   shared image/Mathlib, cache/store, resources and Beam readiness; `beam`/`check-file FILE` gives
   persistent inspection and versioned diagnostics with ordinary batch checking available;
@@ -1100,7 +1122,8 @@ as a transport error or an old success.
   incremental targets, freshly built-artifact `lake shake` analysis of the selected target and its
   full transitive import closure, with every returned suggestion adjudicated, `lake query` for target
   introspection, `lake check` for kernel/axiom checking, `lake comparator` for independent fixed
-  statements under its assumptions, elaboration and instance-search profiling, structured linter
+  statements under its assumptions, elaboration, instance-synthesis and unification profiling on
+  actual expensive declarations, structured linter
   diagnostics and `#guard_msgs` positive/negative public regressions. Module visibility and
   compilation boundaries MUST be explicitly adjudicated: stable interfaces belong below frequently
   edited consumers, production code is separated from test/profiling imports, and boundaries are
@@ -1146,7 +1169,10 @@ as a transport error or an old success.
   declaration with its signature, universe parameters and instance context; its definition;
   its references; the current goals with hypotheses and target; document symbols; workspace
   symbols; and `todo` reporting holes, sorries, errors, code actions and incomplete proofs, each
-  classified. Diagnostics MUST be requested with the supported all-severity selection whenever
+  classified. Returned semantic traces and per-request timings MUST also be retained with their
+  actual outcomes and source locations, using native payload fields where present and the existing
+  probe's `wall_ms` when it is the available timing surface, not inferred from a later build.
+  Diagnostics MUST be requested with the supported all-severity selection whenever
   warnings or information are in scope: the default error-only stream is not a complete diagnostic
   result. The returned per-severity counts and items MUST be kept distinct from readiness — a
   `save_ready` document with zero blocking errors is **not** acceptance, and a clean readiness
@@ -1198,7 +1224,8 @@ as a transport error or an old success.
 - **FR-053m (native target, profiling, lint and independent formal checks)**: Target and facet
   identification MUST use machine-readable `lake query --json`, whose building behaviour is
   documented rather than treated as a cheap read. Profiling MUST be demonstrated on a real
-  expensive declaration and its cumulative table read as data. Lint selection MUST be substantive,
+  expensive declaration, retaining elaboration, instance-synthesis and unification observations
+  and their actual cumulative table read as data. Lint selection MUST be substantive,
   targeting lints that detect a real defect in the edited code, and MUST use `lake lint`'s builtin
   linter selection and `--code-quality` reports in the appropriate tier. The per-module counts or
   per-declaration findings MUST be consumed as data; policy decides whether actual findings fail a
@@ -1206,10 +1233,16 @@ as a transport error or an old success.
   or incomplete report MUST be rejected as invalid evidence, never treated as zero violations. A
   module selection MUST NOT cause the entire package custom lint driver to run merely because a
   module was selected: the module selector narrows builtin lints, not the package's custom driver.
-  Independent formal checks MUST use `lake check --json` and, where a fixed challenge statement
-  exists, `lake comparator --json`, taking the machine-readable verdict as the result. No
-  performance threshold, statistical report or profiling campaign is introduced, and existing
-  repository-specific formal audits are preserved without duplication or suppression.
+  Independent formal checks MUST be more than a generic machine-readable verdict: `judgement:
+  accepted`; `sandboxed: true`; successful `check_axioms` and `kernel_reports` entries for the
+  relevant target, with the observed set a **subset** of permitted axioms (a proper subset or none
+  being sound and no exact-set requirement); and the exact target, source and toolchain identity of
+  the checked tree retained beside the exact local or hosted-CI artifact that carries them. An
+  unsandboxed replay is **supporting evidence only**. An operational sandbox failure is reported as
+  an operational failure, never as a Lean rejection. `lake comparator --json` remains conditional
+  on a real trusted challenge statement existing at its owner and is never manufactured to fill
+  the row. No performance threshold, statistical report or profiling campaign is introduced, and
+  existing repository-specific formal audits are preserved without duplication or suppression.
 - **FR-053n (public surface, hooks and intended callers)**: `just --list` MUST expose exactly the
   documented focused selectors, with every other recipe private. The shared hooks MUST be
   installed and exercised by their intended callers — a real `git commit` invoking `test-commit`
