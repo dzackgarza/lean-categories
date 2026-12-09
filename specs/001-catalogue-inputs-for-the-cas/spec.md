@@ -1025,10 +1025,18 @@ of the intended mathematics is reported as such, not as a transport error or an 
   shared image/Mathlib, cache/store, resources and Beam readiness; `beam`/`check-file FILE` gives
   persistent inspection and versioned diagnostics with ordinary batch checking available;
   `loop`/`test-file` give focused real changes, import closures and public dependent modules with
-  negative controls; `test-commit` is a focused incremental batch verification; `test-push` adds
-  affected importers, independent formal checks and catalogue integration; `test-ci`/`test` is the
-  reproducible complete ordinary build with all existing formal audits, independent of
-  Beam-produced artifacts. No full build is required for an ordinary edit or probe.
+  negative controls; `test-commit` performs bounded checks of the staged index, not an aggregate
+  build or unstaged working-tree content; and `test-push` checks the actual outgoing committed
+  refs/diff and adds affected importers, independent formal checks and catalogue integration. At the
+  exact candidate, `test-ci`/`test` MUST perform complete required build and affected integration,
+  mathematical acceptance, whole-project static/quality checks, applicable independent proofs and
+  full formal audits, independently of Beam-produced artifacts. The repository's private `test-ci`
+  MUST delegate to and exercise the shared Lean QC profile's actual
+  `just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . test-ci`, while retaining the image lock and
+  all repository-specific mathematical audits. A copied subset of the shared recipe or a name-only
+  full-gate label is not compliance. Production MUST be compiled early before expensive engine
+  setup, and all relevant results, including stdout/stderr, full exit statuses and elapsed times,
+  MUST be preserved. No full build is required for an ordinary edit or probe.
 - **FR-053f (native tooling)**: The loop MUST use native Lake/Lean facilities: artifact reuse and
   incremental targets, `lake shake` for semantic import minimization, `lake query` for target
   introspection, `lake check` for kernel/axiom checking, `lake comparator` for independent fixed
@@ -1103,11 +1111,17 @@ of the intended mathematics is reported as such, not as a transport error or an 
 - **FR-053n (public surface, hooks and intended callers)**: `just --list` MUST expose exactly the
   documented focused selectors, with every other recipe private. The shared hooks MUST be
   installed and exercised by their intended callers — a real `git commit` invoking `test-commit`
-  and a real `git push` invoking `test-push` — not by hand-written hook input. Selector
-  rejections (missing, zero, multiple, directory, non-`.lean`, union and empty/comment-only) and
-  the untracked-Lean refusals of both hook recipes MUST be witnessed at the delivered revision.
-  The privacy guard MUST be reproducible at the `just` version it requires; an unavailable guard
-  may be recorded as an environment boundary but cannot itself discharge this requirement.
+  on the staged index and a real `git push` invoking `test-push` on the actual outgoing committed
+  refs/diff — not by hand-written hook input. The pre-push operation MUST use the shared hook
+  input/base contract. Missing or malformed ref lines, invalid or unresolved local/remote object
+  identities, and otherwise unusable input or base ranges MUST fail with diagnostics and non-zero
+  status before any successful result is reported; an empty valid outgoing change set is distinct
+  from invalid input and MUST be reported explicitly as such, never used to excuse an invalid
+  input. Selector rejections (missing, zero, multiple, directory, non-`.lean`, union and
+  empty/comment-only) and the untracked-Lean refusals of both hook recipes MUST be witnessed at
+  the delivered revision. The privacy guard MUST be reproducible at the `just` version it
+  requires; an unavailable guard may be recorded as an environment boundary but cannot itself
+  discharge this requirement.
 - **FR-053o (agent-facing routing)**: `plan.md`, `quickstart.md`, `README.md` and the existing
   agent instructions MUST route the ordinary edit through the upstream Beam workflow and the two
   public selectors. `test-prepare` MUST be named as the private preparation owner for changed

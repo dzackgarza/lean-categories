@@ -817,9 +817,10 @@ statement, weakens an audit or relaxes an acceptance bullet.
   admitted owner, and every later task that observes the owner — T350's inspection matrix, T351's
   status matrix and especially T360's resident-owner witnesses — presupposes that lifecycle. Running
   the witnesses before the task that owns their lifecycle would certify the wrong producer.
-- **T349–T353** next, then **T354**, which owns the justfile listing, aliases and README ownership
-  **and the final privacy-guard recording**, then **T355–T360** — with **T356** keeping its earlier
-  pre-integration evidence pass. T354 sits in that position exactly once, and precedes **T361**.
+- **T349–T353** next, then **T354**, which owns the justfile listing, aliases, private CI
+  shared-profile delegation and production-first ordering, README ownership **and the final
+  privacy-guard recording**, then **T355–T360** — with **T356** keeping its earlier pre-integration
+  evidence pass. T354 sits in that position exactly once, and precedes **T361**.
 - **T361** installs the shared hook and records the real `git commit`/`git push`, which must see the
   final justfile.
 - **T362** (final integration and delivery at `<rev>`) and **T363** (final record reconciliation) stay
@@ -912,18 +913,26 @@ never from setup, transport success or a green isolated probe.
   violations; the formal row satisfies every element of the oracle above; existing repository-specific
   formal audits are preserved without duplication or suppression; no threshold, campaign or statistical
   report.
-- [ ] T354 [US10] #248 FR-053u: give the private default listing its `[doc("…")]` describing
-  ownership and caller, make every alias of a private recipe private, and state in `README.md` the
-  ownership of the build, test and shared-QC logic (which caller owns each tier, which recipe
-  delegates to the shared profile). **This task also runs the privacy guard last**: because it edits
-  the listing and aliases, it asserts the `just` version the guard's `--json` listing requires and
-  re-records `just-privacy.log` against the **final** justfile, retaining the exact version identity
-  and the exact output; T362 re-confirms it at the final candidate. Files: `justfile` (listing/alias
-  declarations only), `README.md`,
-  `docs/evidence/issue-248-fast-rich-feedback/just-privacy.log`. Acceptance: `just --list` still
-  exposes exactly `test-file` and `check-file`; no non-focused recipe becomes reachable, including
-  through an alias; the guard's recorded output describes this final justfile. If the guard genuinely
-  cannot run in the image, the boundary stays **open** and is not recorded as a discharge.
+- [ ] T354 [US10] #248 FR-053u/FR-053e: give the private default listing its `[doc("…")]`
+  describing ownership and caller, make every alias of a private recipe private, and state in
+  `README.md` the ownership of the build, test and shared-QC logic (which caller owns each tier,
+  which recipe delegates to the shared profile). In the private CI recipes, delegate `test-ci` to
+  the shared Lean QC profile's actual
+  `just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . test-ci`, while retaining the image lock and
+  every repository-specific mathematical audit, and order production compilation early before
+  expensive engine setup. Do not copy a shared-recipe subset or use a name-only full-gate label.
+  **This task also runs the privacy guard last**: because it edits the listing and aliases, it
+  asserts the `just` version the guard's `--json` listing requires and re-records `just-privacy.log`
+  against the **final** justfile, retaining the exact version identity and exact output; T362
+  re-confirms it at the final candidate. Files: `justfile` (listing/alias declarations and private CI
+  delegation/ordering only), `README.md`,
+  `docs/evidence/issue-248-fast-rich-feedback/just-privacy.log`. Acceptance: the recipe actually
+  invokes the shared profile's `test-ci` and preserves all repository audits, with production compiled
+  early before expensive engine setup rather than merely documenting those behaviors; `just --list`
+  still exposes exactly `test-file` and `check-file`; no non-focused recipe becomes reachable,
+  including through an alias; and the guard's recorded output describes this final justfile. If the
+  guard genuinely cannot run in the image, the boundary stays **open** and is not recorded as a
+  discharge.
 
 - [ ] T355 [US10] #248 FR-053o (design D-52.10): route the agent-facing documents through the public
   selectors — `README.md` (which currently instructs `just cache`/`just build`) and `AGENTS.md` —
@@ -1137,24 +1146,36 @@ never from setup, transport success or a green isolated probe.
     substitutes for neither observation above. Acceptance: both witnesses carry the fields, the
     identical `dev:inode`, the separate predicates and the preserved holder success.
 - [ ] T361 [US10] #248 FR-053n (design D-52.8/D-52.9): install the shared `ai-review-ci` hook by its
-  own installer, then record one real `git commit` invoking `test-commit` and one real `git push`
-  invoking `test-push` at the delivered revision with exit statuses; re-record the selector
-  rejections (missing, zero, multiple, directory, non-`.lean`, union, empty/comment-only) and the
-  untracked-Lean refusals of both hook recipes at this revision. The **privacy guard is owned by
-  T354**, which edits the justfile's listing and aliases and therefore records the guard against the
-  final file; this task runs after T354 and observes that final justfile, so it must not record the
-  guard itself. Files: `docs/evidence/issue-248-fast-rich-feedback/`, `docs/beam-feedback.md`.
-  Acceptance: the hook runs from the actual caller, and `just --list` still shows exactly the two
-  documented selectors.
+  own installer, then record one real `git commit` invoking `test-commit` on the staged index and one
+  real `git push` invoking `test-push` on the actual outgoing committed refs/diff at the delivered
+  revision with exit statuses. Exercise the shared pre-push input/base contract: missing or malformed
+  ref lines, invalid or unresolved local/remote object identities, and otherwise unusable inputs or
+  base ranges MUST each fail with actionable diagnostics and non-zero status before any successful
+  result is reported. Preserve a separate positive control showing that an empty valid outgoing
+  change set is reported explicitly as valid and empty, not confused with invalid input or used to
+  excuse it. Re-record the selector rejections (missing, zero, multiple, directory, non-`.lean`, union,
+  empty/comment-only) and the untracked-Lean refusals of both hook recipes at this revision. The
+  **privacy guard is owned by T354**, which edits the justfile's listing and aliases and therefore
+  records the guard against the final file; this task runs after T354 and observes that final
+  justfile, so it must not record the guard itself. Files:
+  `docs/evidence/issue-248-fast-rich-feedback/`, `docs/beam-feedback.md`. Acceptance: the hooks run
+  from the actual callers on exact staged/outgoing scopes; every invalid-input red control fails
+  before any success; the valid-empty control remains distinct; and `just --list` still shows
+  exactly the two documented selectors.
 - [ ] T362 [US10] #248 (design D-52.15, SC-012): **final integration and delivery at the final
   candidate**. Record `<rev>` = `git rev-parse HEAD` in
   `docs/evidence/issue-248-fast-rich-feedback/final-integration-<rev>.md` and, at `<rev>` only, run and
-  record each with its real exit status: (a) the ordinary batch build of the changed `LeanCategories`
-  targets through `scripts/build-timing.sh <targets>` under `LEAN_BATCH_BUDGET=600s`, with a cap
-  refusal recorded per T360's rule rather than read as success; (b) the full boundary `just test-ci`
-  (`justfile:304` → image lock + `just test`'s build, no-sorry, vacuity, Mathlib-lint,
-  unused-variable and axiom audits) with its log and timing record; (c) the T358 machine-readable
-  axiom summary **as emitted at `<rev>`**: the count over FR-053r's count population, with rejection
+  record each with its real exit status: (a) **production compilation early before expensive engine
+  setup**, including the ordinary batch build of the changed `LeanCategories` targets through
+  `scripts/build-timing.sh <targets>` under `LEAN_BATCH_BUDGET=600s`, with a cap refusal recorded per
+  T360's rule rather than read as success; (b) the full boundary `just test-ci`, exercising its actual
+  delegation to the shared Lean QC profile's
+  `just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . test-ci` while retaining the image lock and
+  `just test`'s complete required build and affected integration, whole-project static/quality checks,
+  applicable independent proofs and repository-specific no-sorry, vacuity, Mathlib-lint,
+  unused-variable and axiom audits. A copied shared-recipe subset or a log showing only the local
+  recipe name is not evidence of shared-profile exercise. Record (c) the T358 machine-readable axiom
+  summary **as emitted at `<rev>`**: the count over FR-053r's count population, with rejection
   evidenced over the full union population (including `LeanCategories.Tools.*` and outside-prefix
   module-owned declarations); (d) the T353 formal oracle at
   `<rev>` (`judgement: accepted`, `sandboxed: true`, successful `check_axioms`/`kernel_reports`,
@@ -1163,9 +1184,11 @@ never from setup, transport success or a green isolated probe.
   `dzackgarza/lean-cas-dsl-leaf-contracts` at `1c598685` building `CasContract` through
   `scripts/lean-admission.sh`, recorded **at that owner** as evidence, never as mathematical
   authority here. Files: the new evidence file and the records it cites. Acceptance: every named
-  command's real exit status is recorded at `<rev>`; the independent approach, result and delivery
-  assessments cite that file and no earlier revision; a red gate leaves T362 and T088 **open** with
-  the recorded cause and is never checked.
+  command's real exit status and all relevant stdout/stderr, elapsed times and results are recorded at
+  `<rev>`; the production-first ordering and actual shared-profile invocation are both explicit in
+  that evidence; the independent approach, result and delivery assessments cite that file and no
+  earlier revision; a red gate leaves T362 and T088 **open** with the recorded cause and is never
+  checked.
 - [ ] T363 [US10] #248 (design D-52.12/D-52.15): **final record reconciliation, after T362**. Against
   T362's `<rev>` records only: fill or drop the 0-byte `logs/failed-gate-race.err`, relabel any
   replayed downstream consumer as a replay unless T362 executed it, replace the stale selector log,

@@ -455,9 +455,13 @@ the finding it answers.
 
 - **Decision**: install the shared `ai-review-ci` hook through its own installer (or an explicit,
   documented repository install step), then record one real `git commit` invoking `just test-commit`
-  and one real `git push` invoking `just test-push` at the delivered revision, with exit statuses.
-  Selector rejections are re-recorded at the delivered revision, and the untracked-Lean refusals of
-  both recipes gain red witnesses.
+  on the staged index and one real `git push` invoking `just test-push` on the actual outgoing
+  committed refs/diff at the delivered revision, with exit statuses. The pre-push must use the shared
+  hook input/base contract: missing or malformed ref lines, invalid or unresolved local/remote object
+  identities, and otherwise unusable inputs or base ranges fail with diagnostics and non-zero status
+  before any success is reported. Record those red witnesses, distinguishing an explicitly reported
+  empty valid outgoing change set from invalid input. Selector rejections are re-recorded at the
+  delivered revision, and the untracked-Lean refusals of both recipes gain red witnesses.
 - **Reason**: the criterion says "shared hooks … exercised by the intended callers". The retained
   hook evidence invokes the recipes with a temporary index and hand-written ref lines; a dispatched
   pre-push run was demonstrated by the planner, but nothing is installed and no `git commit` has
@@ -618,10 +622,17 @@ the finding it answers.
 - **Decision**: Phase 53 ends with **two named tasks**. **T362** (final integration and delivery)
   owns the final state, because the
   intermediate tasks each change Lean source, scripts, tests or the justfile and therefore invalidate
-  each other's verification. That task runs, at the final candidate and only there: the ordinary
-  batch build of the affected targets, the full CI gate (`just test-ci`) with its real result, the
-  exact downstream consumer result at its own owner, and the assembly of the evidence the independent
-  approach, result and delivery assessments consume. Record-level reconciliation (D-52.12) is
+  each other's verification. Before that run, **T354** owns the private CI recipe wiring: `test-ci`
+  delegates to the shared Lean QC profile's actual
+  `just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . test-ci`, retains the image lock and every
+  repository-specific mathematical audit, and compiles production early before expensive engine
+  setup; no copied shared-recipe subset or name-only gate is permitted. **T362** then runs, at the
+  final candidate and only there: early production compilation before expensive engine setup; the
+  ordinary batch build of affected targets; the full `just test-ci` boundary, exercising its actual
+  shared-profile delegation together with all repository-specific mathematical audits and retaining
+  every relevant stdout/stderr, exit status, elapsed time and result; the exact downstream consumer
+  result at its own owner; and assembly of the evidence the independent approach, result and delivery
+  assessments consume. Record-level reconciliation (D-52.12) is
   **T363**, which runs after T362 because before it there are no final records to reconcile. T088's
   umbrella closure is defined over **T342–T364**, and that range appears in **both** governing
   orders — T088's own refinement list in `tasks.md` and the repository-wide Groundwork band in
@@ -635,7 +646,9 @@ the finding it answers.
 - **Reason**: the plan review found that no task owned the final ordinary batch, full CI result,
   exact downstream result or the independent assessment, that T354 pushed an intermediate revision
   while no final delivery step existed, and that the record reconciliation preceded the records it
-  was meant to reconcile.
+  was meant to reconcile. The original CI row independently requires shared-profile delegation,
+  exact-candidate complete acceptance and production compilation early before expensive engine
+  setup; naming a repository-local `test-ci` recipe does not by itself provide those behaviors.
 - **Excluded**: a second delivery pipeline; publishing a plan as a substitute for the implementation
   obligations; closing #248 from a green CI report alone.
 
