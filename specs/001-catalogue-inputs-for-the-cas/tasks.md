@@ -948,6 +948,23 @@ never from setup, transport success or a green isolated probe.
   valid probe is added. The matrix also records returned semantic traces and per-request timings
   with their actual outcomes and locations — native payload fields where present, otherwise the
   existing probe's `wall_ms`, never substituted by a later build interval.
+  **Cooperative-cancellation row.** Under the same resident owner, first retain a successful prior
+  checkpoint receipt and its document/version/artifact state. Start a genuine request with a fresh
+  caller-selected `BEAM_REQUEST_ID`; the pinned CLI copies that value into the broker request's
+  `clientRequestId`, so pass that exact value—not a filename, position, PID, request ordinal, or an
+  anonymous/internally generated ID—to the existing `cancel` operation while the request is still
+  active. Retain the in-flight invocation and ID, the actual cancellation envelope, and the original
+  request's actual terminal envelope/exit status (or, if its caller stops waiting first, that fact
+  and the observed transport result); require `cancelled: true` as evidence that the matching active
+  request was marked for soft cancellation, not as evidence of interruption, completion, backend
+  settlement, or rollback. Separately inspect current worker/session state and document state, and
+  compare later checkpoint/source/artifact observations with the pre-cancellation receipt; the
+  acknowledgement establishes none of those states and never undoes an already committed checkpoint.
+  Do not prescribe a particular terminal outcome: a request that crossed its commit boundary may
+  still succeed. Only after these observations, apply the applicable supported recovery above when
+  its actual precondition holds; never automatically replay, fabricate process death, claim rollback,
+  or present a stale read as recovery. Keep the whole row within the ordinary 600,000 ms maximum,
+  with no second owner.
 - [ ] T351 [US10] #248 FR-053k (design D-52.2): route every wrapper subcommand through one status
   contract so `check`, `run-at*`, `sync` and `refresh` all return non-zero when the envelope reports
   `success: false` or non-empty blocking diagnostics. Files: `scripts/beam-loop.sh` (its default
