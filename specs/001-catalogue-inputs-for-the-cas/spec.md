@@ -981,9 +981,12 @@ can attach the same workflow to a compatible co-development workspace without ma
 repository depend on a downstream package.
 
 Acceptance: on a real catalogue/registry module, declaration inspection, successful and failing
-speculation, a continued speculative handle, a version invalidation, a changed dependent context,
-checkpoint reuse and the focused consumer all produce typed, source-located results; the failure
-of the intended mathematics is reported as such, not as a transport error or an old success.
+speculation, version invalidation, a changed dependent context, checkpoint reuse and the focused
+consumer all produce typed, source-located results without requiring continuation for ordinary proof
+work. Where exact continuation is useful and supported, a continued speculative handle and its release
+are additionally demonstrated; unneeded handles are released, and invalidated handles are discarded
+and reacquired rather than salvaged. The failure of the intended mathematics is reported as such, not
+as a transport error or an old success.
 
 ### Feedback-loop requirements (FR-053a–FR-053u)
 
@@ -1009,12 +1012,18 @@ of the intended mathematics is reported as such, not as a transport error or an 
   stopped or that a checkpoint was committed.
 - **FR-053c (freshness)**: Document and sync versions MUST stay consistent with imported artifact
   identity. A document update is not a diagnostic barrier; an accepted probe is not saved to
-  source. Checkpoint reuse MUST be limited to states the server accepts; warnings, including
-  `sorry`, are not proof of the intended statement. External Lake builds and Lake/toolchain/
-  config/plugin changes MUST coordinate the CLI owner's stop with confirmed producer settlement
-  before they start, and affected importers MUST be refreshed through the supported Beam path
-  afterwards. The upstream MCP server is not registered here because it creates its own broker
-  runtime outside the shared admission slot; the supported interface is the CLI.
+  source. Continuation/branch handles, `runWith`, release and upstream search helpers MUST be used
+  only where exact continuation is useful and supported, never as prerequisites for ordinary proof
+  work. Whenever handles are used, unneeded handles MUST be dropped through the supported
+  `lean-beam release` operation. After an edit, `update`, `sync`, close or restart, outstanding
+  handles MUST be discarded without salvage and fresh roots reacquired when further continuation is
+  useful; released, consumed or invalidated handles MUST NOT be reused. Checkpoint reuse MUST be
+  limited to states the server accepts; warnings, including `sorry`, are not proof of the intended
+  statement. External Lake builds and Lake/toolchain/config/plugin changes MUST coordinate the CLI
+  owner's stop with confirmed producer settlement before they start, and affected importers MUST be
+  refreshed through the supported Beam path afterwards. The upstream MCP server is not registered
+  here because it creates its own broker runtime outside the shared admission slot; the supported
+  interface is the CLI.
 - **FR-053d (definition and proof)**: Both definitions/constructions and theorem repairs MUST use
   this loop: inspect pinned Mathlib and canonical declarations first, elaborate the precise
   intended dependent signature, explore candidate terms at the real goal, then test the actual
@@ -1041,15 +1050,21 @@ of the intended mathematics is reported as such, not as a transport error or an 
   incremental targets, `lake shake` for semantic import minimization, `lake query` for target
   introspection, `lake check` for kernel/axiom checking, `lake comparator` for independent fixed
   statements under its assumptions, elaboration and instance-search profiling, structured linter
-  diagnostics and `#guard_msgs` positive/negative public regressions. Existing shared
+  diagnostics and `#guard_msgs` positive/negative public regressions. Module visibility and
+  compilation boundaries MUST be explicitly adjudicated: stable interfaces belong below frequently
+  edited consumers, production code is separated from test/profiling imports, and boundaries are
+  selected by mathematical ownership and the actual dependency structure. A documented no-refactor
+  result is valid when the dependency evidence supports it; splitting solely for speculative
+  performance is forbidden. Existing shared
   revision/toolchain hardlink store, local mutable trace state, verified replacement before
   eviction, single-process locking and memory/disk preflight remain in force; no second
   Mathlib/toolchain installation or global cache is added.
 - **FR-053g (evidence for real edits)**: The demonstrated definition/interface edit and proof
   repair MUST record, through the existing `build-timings/` and durable-log mechanism, the
-  command, revision, pinned toolchain and dependency identity, cache state, first useful
-  diagnostic, the modules actually rebuilt, the complete edit-to-result interval and the final
-  exit status, with the unchanged consumer and the negative controls. These are observations of
+  command, actual source and dependency tuple, toolchain, platform and effective options, cache
+  state, first useful diagnostic, the modules actually rebuilt when that identity changes, the
+  complete edit-to-result interval and the final exit status, with the unchanged consumer, its exact
+  external identity, independent mutable traces and the negative controls. These are observations of
   the demonstrated edits, not a paired timing experiment, statistical report, latency target or
   acceptance threshold; issue #248 explicitly excludes those. A missing, skipped, stale or
   partial execution inherits no earlier success.
@@ -1061,11 +1076,16 @@ of the intended mathematics is reported as such, not as a transport error or an 
 - **FR-053i (installed harness)**: The complete upstream `lean-beam` agent skill MUST be
   installed at its actual harness path in the real shared research image, and the installed bundle
   MUST be confirmed by the setup script's own check output naming the harness, the resolved skill
-  path and the bundle/source identity. A real harness-side invocation of the pinned Beam workflow
-  on a repository file, with its returned document version and diagnostics, MUST be recorded. The
-  upstream MCP server remains unregistered. A genuine installation blocker leaves this requirement
-  open with its recorded cause; a CLI-only transcript, an installed binary or a truthful limita-
-  tion is not an installed-harness result and MUST NOT be presented as one.
+  path and the bundle/source identity. Existing Lean/LSP skills and any older `lean-lsp-mcp`
+  registration MUST be inventoried at the actual harness; conflicting legacy server registrations
+  and dependent instructions MUST be migrated or disabled at their configuration-source and
+  generated-config owners. Evidence MUST show one supported default, the pinned upstream CLI,
+  rather than merely showing that no additional MCP server was registered. A real harness-side
+  invocation of the pinned Beam workflow on a repository file, with its returned document version
+  and diagnostics, MUST be recorded. The upstream Beam MCP server and any conflicting legacy
+  `lean-lsp-mcp` server remain unregistered. A genuine installation or migration blocker leaves
+  this requirement open with its recorded cause; a CLI-only transcript, an installed binary or a
+  truthful limitation is not an installed-harness result and MUST NOT be presented as one.
 - **FR-053j (inspection and outstanding obligations)**: Inspection MUST be demonstrated at the
   delivered pin by a recorded operation matrix covering, for real repository declarations: the
   declaration with its signature, universe parameters and instance context; its definition;
@@ -1087,12 +1107,15 @@ of the intended mathematics is reported as such, not as a transport error or an 
 - **FR-053l (cache preservation and native cache evaluation)**: A failed preparation,
   certification or replacement MUST be shown to preserve and subsequently reuse the same certified
   shared entry, with its marker intact, the first diagnostic and the non-zero status retained, and
-  no deletion or rehydration of the store and no unrelated re-elaboration. The native Lake
-  artifact-cache contract — `enableArtifactCache`/`LAKE_ARTIFACT_CACHE`, input-to-output mappings,
-  on-demand and package-level restoration and `restoreAllArtifacts` — MUST be evaluated at the
-  delivered toolchain against the existing shared store and an external consumer path with
-  independent mutable traces; any inapplicability conclusion MUST be current-pin and concrete.
-  No second cache protocol is introduced.
+  no deletion or rehydration of the store and no unrelated re-elaboration. Reuse and invalidation
+  MUST be keyed by the actual source, dependency, toolchain, platform and effective-option tuple;
+  that complete dependency tuple and the external consumer's exact identity MUST be recorded with
+  independent mutable traces. The native Lake artifact-cache contract —
+  `enableArtifactCache`/`LAKE_ARTIFACT_CACHE`, input-to-output mappings, on-demand and package-level
+  restoration and `restoreAllArtifacts` — MUST be evaluated at the delivered toolchain against the
+  existing shared store and that external consumer, with an affected rebuild demonstrated when the
+  tuple changes. Unchanged compatible entries MUST be reused; any inapplicability conclusion MUST be
+  current-pin and concrete. No second cache protocol is introduced.
 - **FR-053m (native target, profiling, lint and independent formal checks)**: Target and facet
   identification MUST use machine-readable `lake query --json`, whose building behaviour is
   documented rather than treated as a cheap read. Profiling MUST be demonstrated on a real
@@ -1346,8 +1369,12 @@ of the intended mathematics is reported as such, not as a transport error or an 
   records the exact target, the invoked command and the output (including an empty set) and passes;
   an artificial defect MUST NOT be introduced to produce a positive edit, and adding imports merely to
   turn the diagnostic green is not a decision. Any incomplete direct-import set left unrepaired MUST be
-  recorded as an open obligation with its evidence, not silently abandoned. Broad `lake shake` runs and
-  automatic or mechanical import rewriting remain forbidden in the hot loop.
+  recorded as an open obligation with its evidence, not silently abandoned. The same evidence MUST
+  include an explicit compilation-boundary decision: stable interfaces below frequently edited
+  consumers, production separated from test/profiling imports, and module boundaries selected by
+  mathematical ownership and actual dependency structure. A documented no-refactor decision is
+  accepted when that structure supports it; performance-only module splitting is forbidden. Broad
+  `lake shake` runs and automatic or mechanical import rewriting remain forbidden in the hot loop.
 - **FR-053t (admission budget cap and refusal)**: Every admitted Lean producer MUST run under the
   existing single machine-wide slot with its budget measured from entry to completion, covering
   admission wait and producer completion. The **ordinary caller maximum is 600,000 ms**; a request
@@ -1385,9 +1412,10 @@ interval.
   broad CI/publication as the inner loop, a second compiler server, and leaf-owned mathematics.
 - **Domain and state**: Lean document versions, workspace roots, imported artifact identity,
   handles, checkpoints, diagnostics and verification states are the entities. Identity is the
-  current document version plus workspace root; a handle is not durable across edits or
-  restarts. State transitions are the ordered sequence in FR-053a; a checkpoint warning is not a
-  proof state.
+  current document version plus workspace root; continuation handles are conditional, unneeded
+  handles are released with `lean-beam release`, and handles are discarded and reacquired after an
+  edit, `update`, `sync`, close or restart rather than reused. State transitions are the ordered
+  sequence in FR-053a; a checkpoint warning is not a proof state.
 - **Interaction**: the interface is a CLI/MCP tool surface, not a graphical screen. Its elements
   are the object list, diagnostics, goals, speculative handles and status fields; they are
   arranged as one versioned result per request and have success, semantic-failure, partial,

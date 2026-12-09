@@ -4,7 +4,11 @@ Prerequisites: the research image (constitution E5) and the pinned toolchain's b
 (`scripts/beam-env.sh` resolves `lean-beam` from the pinned toolchain and never falls back to an
 ambient Lean); no other Lean process (`pgrep -a -x 'lean|lake'`). There is **no cache or
 preparation prerequisite for an ordinary edit**: required inputs are prepared by their private
-owner only when those inputs actually change.
+owner only when those inputs actually change. Before harness installation is accepted, its owner
+inventories existing Lean/LSP skills and any older `lean-lsp-mcp` registration, migrates or disables
+conflicting registrations and dependent instructions at their actual owners, and records evidence of
+one supported default: the pinned upstream CLI. The current inventory and exact legacy owners are in
+[plan.md](plan.md) D-52.1; refusal to add a new MCP server alone does not discharge that reconciliation.
 
 ## Ordinary edit loop (the agent's public route)
 
@@ -12,7 +16,7 @@ owner only when those inputs actually change.
 | --- | --- | --- |
 | Edit diagnostics | `just check-file <OneFile.lean>` | pinned Beam update+sync diagnostics for that one file, with the returned document version and readiness; 60 s entry-to-completion covering admission wait and producer time |
 | Focused check | `just test-file <OneFile.lean>` | elaborates that file and its import closure only, under the same 60 s bound; rejects missing, non-`.lean`, directory, multiple and union selectors |
-| Inspection, speculation, checkpoint, dependent refresh | client operations of the pinned upstream `lean-beam` against the **admitted workspace owner** | the operation matrix of [plan.md](plan.md) D-52.3, including a non-empty classified `todo` witness on real source; a checkpoint is not batch authority and may retain warnings or invalid content |
+| Inspection, speculation, checkpoint, dependent refresh | client operations of the pinned upstream `lean-beam` against the **admitted workspace owner** | D-52.3's matrix, including a non-empty classified real-source `todo`; continuation is optional, and if used, unneeded handles are dropped with `lean-beam release` and reacquired after edit/update/sync/close/restart; a checkpoint is not batch authority and may retain warnings or invalid content |
 
 The resident owner is started and stopped **only** by the repository's admitted lifecycle owner, so
 its producer sits inside the shared admission slot; its identity and settled release are recorded.
@@ -50,8 +54,11 @@ public focused check and, at its own boundary, independent Lake verification. A 
 captures the server-accepted environment and is not batch authority. The focused selectors run on
 one real Lean file under the 60-second entry-to-completion budget, which is distinct from T001's
 300-second complete dependent check. Cross-worktree and cross-repository admission use the
-machine-wide shared QC slot, preserving compatible shared cache artifacts and independent mutable
-traces. **Only the two focused selectors are public.** Setup, profile, build, server lifecycle (including
+machine-wide shared QC slot. Reuse is keyed by the actual source, dependency, toolchain, platform and
+effective-option tuple; the complete dependency tuple and external consumer identity are retained,
+an affected rebuild is demonstrated on tuple change, unchanged compatible entries are reused, and
+independent mutable traces are preserved. **Only the two focused selectors are public.** Setup,
+profile, build, server lifecycle (including
 the private lifecycle wrapper), broad lint, hooks, CI and changed-input preparation stay private at
 the callers named above: this guide names them only as owners, never as an agent step, and the
 ordinary route above is upstream Beam plus `check-file`/`test-file` alone.

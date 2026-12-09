@@ -739,12 +739,17 @@ compilation counts.
   versioned JSON results with distinct classes (transport/request, Lean semantic failure, partial
   progress, diagnostic completion, checkpoint eligibility, verification). Demonstrate on a real
   catalogue/registry module and an unchanged importing consumer: declaration/signature/reference
-  inspection, successful and failing speculation, `run-at-handle`/`run-with` continuation,
-  version invalidation after source edit, save/checkpoint reuse, affected importer refresh, and a
-  required negative control. Files: `scripts/beam_probe.py` (or equivalent), `build-timings/` or
+  inspection and successful/failed speculation on an ordinary no-handle path; only where exact
+  continuation is useful and supported, `run-at-handle`/`run-with` or `run-with-linear` continuation
+  with `lean-beam release` of unneeded handles. Record version invalidation after source edit,
+  discard/reacquisition after edit/update/sync/close/restart, save/checkpoint reuse, affected
+  importer refresh and a required negative control. Files: `scripts/beam_probe.py` (or equivalent),
+  `build-timings/` or
   `docs/` evidence record. Acceptance: recorded command outputs show the real module names,
   versions, goals/diagnostics, one failing and one successful probe, and the unchanged consumer
-  result; no source contamination remains.
+  result; any exercised handle is released when unneeded and never reused after release or
+  invalidation, while no ordinary acceptance path requires continuation; no source contamination
+  remains.
 - [X] T344 [US10] #248 FR-053e/FR-053f: add `profile`, `imports`, `lint`, `test-commit`, `test-push`
   recipes and reconcile naming with existing `loop`/`test-file`/`test`/`test-ci`. `imports` uses
   `lake shake --explain` without `--fix` by default; `profile` captures Lean profiler/`--profile`
@@ -753,9 +758,11 @@ compilation counts.
   `scripts/build-timing.sh` only if needed. Acceptance: each recipe runs on a real module and
   writes a durable log; `test-ci` remains the full independent gate.
 - [X] T345 [US10] #248 FR-053g: record the observed edit-to-result evidence for the demonstrated
-  definition/interface edit and proof repair on this host/toolchain: commands, revision, pinned
-  dependency identity, cache state, rebuilt modules, first useful diagnostic, complete interval
-  and final exit status, with the unchanged consumer and negative controls. This is not a paired
+  definition/interface edit and proof repair: commands and the actual source, dependency,
+  toolchain, platform and effective-option tuple, with the real dependency tuple recorded; cache
+  state and independent mutable traces; affected modules rebuilt on tuple change and unchanged
+  compatible entries reused; first useful diagnostic, complete interval and final exit status, with
+  the unchanged consumer's exact external identity and negative controls. This is not a paired
   timing experiment, statistical report or acceptance threshold (issue #248 excludes those).
   Files: `build-timings/`, `docs/beam-feedback.md`. Acceptance: the evidence names the unchanged
   consumer and negative controls and distinguishes setup from ordinary edit-loop time;
@@ -769,7 +776,9 @@ compilation counts.
   a changed declaration inspected/checked against a consumer workspace path while `just test-ci`
   remains downstream-independent. Evidence: the actual `lean-cas-dsl-leaf-contracts` consumer at
   revision `1c598685` builds `CasContract` against this worktree through a path dependency on the
-  same pin and store, `Build completed successfully (5879 jobs)`, exit 0; its
+  same pin and store, `Build completed successfully (5879 jobs)`, exit 0. Final acceptance also
+  requires the exact source/dependency/toolchain/platform/effective-option tuple and independent
+  mutable traces, which must not be inferred from that historical successful output alone; its
   `CasContract/InterfaceTests.lean` imports the changed module and checks the registered
   `setsCardinality` functor. The separate `consumer-workspace/` package adds the explicit positive
   and two separating uses (exit 0, 4.1 s first run / 1.09 s warm); the earlier same-workspace module
@@ -844,11 +853,22 @@ never from setup, transport success or a green isolated probe.
   its actual harness path with `scripts/setup-beam.sh`, retain its own check output naming the
   harness, the resolved skill path and the bundle/source identity, and record one real harness-side
   invocation of the pinned workflow on a repository file with the returned document version and
-  diagnostics. Files: `scripts/setup-beam.sh` (only if its discovery is wrong for this harness),
+  diagnostics. First inventory existing Lean/LSP skills and older `lean-lsp-mcp` registrations at
+  the actual harness. The current inventory names the legacy registration at
+  `~/ai/opencode/configs/config_skeleton.json:158-164` and generated `opencode.json:98-104`, four
+  dependent agents under `skills/lean4/agents/` using `mcp__lean-lsp__*`, existing project-local
+  `.skill/lean-beam`, and absent `~/.config/opencode` and `~/.agents/skills/lean-beam` paths; refresh
+  those facts rather than assuming them at delivery. Migrate or disable conflicting registrations
+  and dependent instructions at their actual owners, changing the configuration source and
+  regenerating through the existing builder rather than only editing generated output. Files:
+  `scripts/setup-beam.sh` (only if its discovery is wrong for this harness), the actual harness
+  configuration source and dependent agent instructions at their owners, the generated configuration
+  only through its builder, and
   `docs/evidence/issue-248-fast-rich-feedback/logs/setup-beam-skill.log`. Acceptance: the skill is
-  present where the harness loads it and the invocation is recorded; MCP stays unregistered. If the
-  image genuinely cannot host the skill, leave FR-053i **open** with the recorded cause — a CLI-only
-  transcript does not close it.
+  present where the harness loads it, the invocation is recorded, and the inventory plus rebuild
+  proves one supported upstream-CLI default with no active conflicting legacy server or dependent
+  `mcp__lean-lsp__*` instructions. A fresh MCP registration is never used to satisfy this task. If
+  installation or migration is genuinely blocked, leave FR-053i **open** with the recorded cause.
 - [ ] T350 [US10] #248 FR-053j (design D-52.3): record the delivered-pin inspection matrix on a real
   catalogue/registry module: signature with universe parameters and instance context, definitions,
   references, goals, document symbols, workspace symbols, and `todo` classifying holes, sorries,
@@ -866,6 +886,10 @@ never from setup, transport success or a green isolated probe.
   range and file — taken from the source as it is, with no `sorry` and no manufactured hole created to
   populate it — with an empty clean-file result admissible only as an *additional* control. Every row
   records its `revision` and `toolchain`. `save_ready` with zero blocking errors is not acceptance.
+  Continuation is not required. Record an ordinary no-handle path; if exact continuation is useful
+  and supported, additionally exercise the existing `run-at-handle`/`run-with` or `run-with-linear`
+  declarations and `lean-beam release`, release every unneeded handle, and discard/reacquire after
+  edit/update/sync/close/restart without reusing a released, consumed or invalidated handle.
 - [ ] T351 [US10] #248 FR-053k (design D-52.2): route every wrapper subcommand through one status
   contract so `check`, `run-at*`, `sync` and `refresh` all return non-zero when the envelope reports
   `success: false` or non-empty blocking diagnostics. Files: `scripts/beam-loop.sh` (its default
@@ -884,12 +908,16 @@ never from setup, transport success or a green isolated probe.
 - [ ] T352 [US10] #248 FR-053l (design D-52.4): show a failed preparation, certification or
   replacement through `scripts/cache-get.sh` (`adopt`, `seed`) preserving the same certified shared
   entry — marker intact, first diagnostic and non-zero status retained, no store deletion or
-  rehydration, no unrelated re-elaboration — and then evaluate at this pin
-  `enableArtifactCache`/`LAKE_ARTIFACT_CACHE`, input-to-output mappings, on-demand/package
-  restoration and `restoreAllArtifacts` against the existing store and an external consumer path.
+  rehydration, no unrelated re-elaboration. Record the actual **source, dependency, toolchain,
+  platform and effective-option tuple** used for keyed invalidation, with the real dependency tuple,
+  exact external consumer identity and independent mutable traces, and demonstrate an affected
+  rebuild when that identity changes and reuse when it is unchanged and compatible. Then evaluate at
+  this pin `enableArtifactCache`/`LAKE_ARTIFACT_CACHE`, input-to-output mappings, on-demand/package
+  restoration and `restoreAllArtifacts` against the existing store and that external consumer.
   Files: `docs/evidence/issue-248-fast-rich-feedback/logs/`, `docs/beam-feedback.md` (the decision
-  record). Acceptance: a recorded failure→reuse pair on the same entry, plus a measured or
-  concretely-reasoned current-pin verdict for each native cache operation. No second cache protocol.
+  record). Acceptance: a recorded failure→reuse pair on the same entry, an affected-rebuild witness
+  carrying the full identity and external consumer, plus a measured or concretely-reasoned current-pin
+  verdict for each native cache operation. No second cache protocol or second toolchain is introduced.
 - [ ] T353 [US10] #248 FR-053m (design D-52.13): record, at this pin, `lake query --json` for a real
   target with its building behaviour documented, and profiling of one real expensive declaration with
   its cumulative table read as data. Select substantive lints that detect a real defect in the edited
@@ -1098,12 +1126,18 @@ never from setup, transport success or a green isolated probe.
   **no artificial defect is introduced and no import is added to obtain a positive edit**. Requiring a
   positive edit when the analysis finds nothing would be manufacturing a fault, not discharging FR-053s.
   Any incomplete direct-import set left unrepaired is recorded as an open obligation with its evidence,
-  never silently abandoned. Broad hot-loop shake runs and mechanical import rewriting stay forbidden in
-  the hot loop, and no import is added merely to turn the diagnostic green.
+  never silently abandoned. Record an explicit compilation-boundary decision for `Cardinality` and its
+  consumers: stable interfaces below frequently edited consumers, production separated from
+  test/profiling imports, and module visibility/boundaries chosen by mathematical ownership and actual
+  dependency structure. A documented no-refactor result is accepted when the analysis supports it;
+  performance-only splitting is forbidden. Broad hot-loop shake runs and mechanical import rewriting
+  stay forbidden in the hot loop, and no import is added merely to turn the diagnostic green.
   Files: the changed module's import header,
   `docs/evidence/issue-248-fast-rich-feedback/logs/`. Acceptance: each actual suggestion has a recorded
   decision with its evidence, a fully adjudicated no-addition result is accepted when the analysis
-  suggests nothing, and either kind of addition has the focused consumer and affected-rebuild evidence.
+  suggests nothing, either kind of addition has focused-consumer and affected-rebuild evidence, and
+  the boundary decision covers stable interfaces, production/test/profiling separation and actual
+  ownership/dependency structure, including when an adjudicated no-refactor result is accepted.
 - [ ] T360 [US10] #248 FR-053t: demonstrate the owner's 600,000 ms ordinary caller maximum through
   `scripts/lean-admission.sh` at this revision — an over-budget ordinary request refused **before**
   the producer starts with the distinct non-zero policy status, an in-budget request admitted, and

@@ -134,14 +134,24 @@ the finding it answers.
   would run a producer outside the shared admission slot; the owner's identity and its settled
   release are recorded. This is the only way the ordinary route reaches Beam operations without
   either exposing a listed private recipe or bypassing admission.
-- **Decision**: closing criterion 1 **requires**, mandatorily, both (a) the complete upstream
+- **Decision**: closing criterion 1 **requires**, mandatorily, (a) the complete upstream
   `lean-beam` skill installed at its actual harness path in the real shared research image by
   `scripts/setup-beam.sh`, confirmed by `--check` output that names the harness, the resolved skill
-  path and the bundle/source identity, and (b) a real harness-side invocation of the pinned Beam
-  workflow on a repository file, recorded with its returned version and diagnostics. The upstream
-  MCP server stays unregistered. If installation is genuinely blocked in the image, criterion 1
-  stays **open** with that blocker recorded at its owner; a CLI-only disclosure does not close it,
-  and the acceptance map is not rewritten to claim otherwise.
+  path and the bundle/source identity; (b) a real harness-side invocation of the pinned Beam
+  workflow on a repository file, recorded with its returned version and diagnostics; and (c)
+  reconciliation of existing Lean/LSP workflows into **one supported default**, the pinned upstream
+  CLI. The actual inventory found a legacy local `lean-lsp` registration running `uvx
+  lean-lsp-mcp` at `~/ai/opencode/configs/config_skeleton.json:158-164` and at generated
+  `~/ai/opencode/opencode.json:98-104`, plus four legacy agents referencing `mcp__lean-lsp__*`
+  (`skills/lean4/agents/{axiom-eliminator,proof-golfer,proof-repair,sorry-filler-deep}.md`). The
+  project-local `.skill/lean-beam` exists, while `~/.config/opencode` and
+  `~/.agents/skills/lean-beam` are absent in this image. T349 must refresh that inventory at the
+  delivered harness, migrate or disable conflicting registrations and dependent instructions at
+  their actual owners, change the configuration source and regenerate the existing config through
+  its builder rather than editing only generated output, and retain evidence that exactly one
+  default remains. The upstream Beam MCP server and the legacy `lean-lsp-mcp` server stay
+  unregistered. A genuine installation or migration blocker leaves criterion 1 **open**; a CLI-only
+  disclosure does not close it, and the acceptance map is not rewritten to claim otherwise.
 - **Reason**: issue §1 requires the official agent skill "in the real shared research image and
   agents' actual harnesses (native MCP when supported, upstream CLI otherwise)", and acceptance
   bullet 1 requires "The actual installed agent harness uses the pinned native Beam workflow". The
@@ -207,7 +217,14 @@ the finding it answers.
   actually returned items and which classes were genuinely empty.
   Successful and failed speculation, versioned `sync`, stale-content controls, checkpoint and
   dependent refresh remain **separate** rows (D-52.2 owns the status contract; the delivered-pin
-  record already covers speculation, save, refresh and the `contentModified` control). A truncated
+  record already covers speculation, save, refresh and the `contentModified` control). Continuation
+  is conditional, never an ordinary prerequisite: record an ordinary no-handle path, and only when
+  exact continuation is useful and supported exercise `run-at-handle`/`run-with` or
+  `run-with-linear`, followed by `lean-beam release` for every unneeded handle. After an edit,
+  `update`, `sync`, close or restart, discard old handles without salvage and reacquire a fresh
+  root when continuation remains useful; released, consumed or invalidated handles must not be
+  reused. These use the existing upstream declarations visible in `scripts/beam_probe.py:117-131`,
+  not another service. A truncated
   operation record is completed only by the save from the **same** session, matched on
   `document_progress.updates` and version; otherwise the provenance sentence is removed. Earlier
   evidence is reused only where toolchain, declaration sources, harness and protocol inputs are
@@ -216,6 +233,9 @@ the finding it answers.
   references, goals, document **and workspace** symbols and outstanding obligations, and separately
   requires `todo` for holes, sorries, errors, actions and incomplete proofs; the pinned Beam
   `STATUS.md` "Core Lean Surface" lists `workspace-symbols` and `todo` as supported operations. The
+  pinned upstream `references/mcts-search.md` at `af3ebb9e7a45ce788762ce1739c5bd0ec165c647`
+  (:28-35, :78-85, :113-134) defines `release` as dropping preserved handles, says to release side
+  branches aggressively, and requires fresh roots after edit/update/sync, close or restart. The
   rc2 record contains only `update`/`goals`, and its save reports `updates: 255` against the
   session's `153`, so neither the inspection family nor the checkpoint provenance is currently at
   the delivered pin.
@@ -232,9 +252,13 @@ the finding it answers.
   entry alone when the new tree does not certify or the guarded replacement fails; retain the first
   diagnostic and the non-zero status; then prove the prior entry and its `.complete` marker still
   certify and are **reused** with no unrelated re-elaboration and without deleting or rehydrating
-  the store. In the same task, evaluate at the delivered rc2 toolchain the native Lake
-  artifact-cache contract against the shared store and an external consumer path with independent
-  mutable traces: `enableArtifactCache` / `LAKE_ARTIFACT_CACHE`, input-to-output mappings, on-demand
+  the store. Record the **actual source, dependency, toolchain, platform and effective-option
+  tuple** used for keyed reuse and invalidation, including the real dependency tuple and exact
+  external consumer identity with independent mutable traces; demonstrate an affected rebuild when
+  that identity changes and reuse when it is unchanged and compatible. In the same task, evaluate
+  at the delivered rc2 toolchain the native Lake artifact-cache contract against the shared store
+  and that external consumer: `enableArtifactCache` / `LAKE_ARTIFACT_CACHE`, input-to-output
+  mappings, on-demand
   and package-level restoration, and `restoreAllArtifacts`. Record either the measured behaviour or
   a concrete current-pin reason the operation is inapplicable to this store layout.
 - **Reason**: the criterion names "failure preservation of useful caches" and requires evaluating
@@ -434,10 +458,16 @@ the finding it answers.
   target, the invoked command and the output, including an empty set, with its adjudication, and the
   task passes — no artificial import defect is manufactured to obtain a positive edit, and an empty
   set is not called insufficient. Any incomplete direct-import set left unrepaired is recorded as an
-  open obligation with its evidence.
+  open obligation with its evidence. The same record MUST include an explicit compilation-boundary
+  decision: stable interfaces belong below frequently edited consumers, production is separated
+  from test/profiling imports, and module visibility and boundaries are selected by mathematical
+  ownership and the actual dependency structure. A documented no-refactor result is valid when the
+  dependency analysis supports it; no module is split solely for speculative performance.
 - **Reason**: the retained runs both exit 1 after the diagnostic reports imports; `lake shake`
   suggestions include `public import Init`-style entries that are frequently false positives for
-  deliberate side-effect imports, and this repository's policy forbids automatic import edits.
+  deliberate side-effect imports, and this repository's policy forbids automatic import edits. The
+  original clause separately requires stable interfaces, production/test/profiling separation and
+  ownership/dependency-based boundaries, which import suggestion adjudication alone does not decide.
 - **Excluded**: putting broad shake runs or import rewriting in the hot loop; adding imports merely
   to turn the diagnostic green.
 
