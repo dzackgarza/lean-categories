@@ -552,12 +552,25 @@ missing, empty or multiple-file selection, and
   settle an instance leaves it unsettled. Sources: Mathlib `ZMod.natCast_self`, `Fin`,
   `Decidable`; `CONTRIBUTING.md` LC-14, LC-15; audit LC-183-F01 on #183.
 - **FR-005 (#191)**: For every set $X$: membership $\in_X : X \times \mathcal{P}X \to \Omega$,
-  natural in $X$; for every stage $Y$ the bijection $\operatorname{Hom}(Y \times X, \Omega)
-  \cong \operatorname{Hom}(Y, \mathcal{P}X)$ with its two inverse laws, of which the present
-  global transpose is the case $Y = 1$; the extent with its inclusion into $X$; the image of
-  $f : X \to Y$ as the direct image of the whole of $X$; the inverse image $f^{-1} :
+  compatible with inverse image: $\in_X \circ (1_X\times f^{-1}) = \in_Y \circ (f\times 1_{\mathcal{P}Y})$
+  for $f:X\to Y$; for every stage $S$ the bijection $\operatorname{Hom}(S \times X, \Omega)
+  \cong \operatorname{Hom}(S, \mathcal{P}X)$ with its two inverse laws, natural under stage
+  precomposition and inverse-image transport in $X$, of which the present global transpose is
+  the case $S = 1$; the extent with its inclusion into $X$; the image of $f:X\to Y$ as the direct
+  image of the whole of $X$, with its selected inclusion into $Y$ and factor of $f$ through that
+  inclusion; the inverse image $f^{-1} :
   \mathcal{P}Y \to \mathcal{P}X$ with the adjunction $\exists_f \dashv f^{-1}$ — each MUST be a
-  named family. A theorem MUST relate $\in_X$ to `fun.subsets.contains`. Sources: Mac Lane and
+  named family. The transpose $T_{S,X}$ sends $p$ to $s\mapsto\{x:p(s,x)\}$;
+  its inverse $U_{S,X}$ evaluates membership. Require both equalities $UT=1$, $TU=1$,
+  $T_{1,X}(p\circ\pi_X)=\operatorname{transpose}_X(p)$,
+  $T_{S',X}(p\circ(g\times1_X))=T_{S,X}(p)\circ g$ for $g:S'\to S$,
+  and $T_{S,X}(q\circ(1_S\times f))=f^{-1}\circ T_{S,Y}(q)$.
+  For the actual selected extent mono $i:E\hookrightarrow X$ of a subset $A$, require
+  $\operatorname{contains}_{i}(x)\iff x\in A$ using the existing subobjects section
+  `fun.subsets.contains` on that mono, not a new choice of subobject
+  (`member_extent_contains`).
+  Require the registered adjunction theorem $f[A]\subseteq B\iff A\subseteq f^{-1}[B]$
+  for the resolved direct and inverse image families. Sources: Mac Lane and
   Moerdijk, *Sheaves in Geometry and Logic*, IV.1; Mathlib `Set.image`, `Set.preimage`,
   `Set.range`, `Set.image_subset_iff`.
 - **FR-006 (#186)**: An additive monoid $A$ MUST have exactly one numeral, `0`, the image of the

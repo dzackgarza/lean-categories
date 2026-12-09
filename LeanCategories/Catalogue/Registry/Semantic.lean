@@ -145,8 +145,7 @@ def SemanticEntry.declarations : SemanticEntry → Array Name
   | .operation e => #[e.declaration] ++ e.refines.toArray.map (·.identification)
   | .inclusion e => #[e.declaration, e.mono]
   | .powerObject e =>
-      #[e.truth, e.point, e.member, e.transpose, e.extent, e.empty, e.singleton, e.terminal, e.image] ++
-        e.directImage.toArray
+      #[e.truth, e.point, e.transpose, e.empty, e.singleton, e.terminal, e.directImage, e.imagePreimageAdjunction]
   | .subsetLiteral e => #[e.type, e.denotation] ++ e.evaluation.toArray
   | .binder e => #[e.operation, e.domain]
 
@@ -800,6 +799,11 @@ def SemanticState.unresolvedReference (state : SemanticState) : Option String :=
   for power in state.powerObjects do
     unless objectOk power.object do return fail power.id.raw "object"
     unless objectOk power.omega do return fail power.id.raw "truth object"
+    let some obj := state.objects.find? (·.id == power.object)
+      | return fail power.id.raw "object"
+    for id in #[power.member, power.extent, power.image, power.inverseImage, power.transposeAt] do
+      unless state.morphisms.any (fun m => m.id == id && m.category == obj.category) do
+        return fail power.id.raw s!"morphism {id.raw}"
   for literal in state.subsetLiterals do
     unless state.powerObjects.any (·.id == literal.powerObject) do
       return fail literal.id.raw "power object"
@@ -2768,25 +2772,60 @@ def validatePowerObject (state : SemanticState) (e : PowerObjectEntry) : MetaM U
   let point ← mkConstWithFreshMVarLevels e.point
   unless ← withTransparency .all <| isDefEq (← inferType point) source do
     throwError "power object {e.id.raw}: {e.point} is not a point of the source of {e.truth}"
-  lands e.member omega
-  for declaration in #[e.empty, e.singleton, e.transpose, e.image] do lands declaration power
+  for declaration in #[e.empty, e.singleton, e.transpose] do lands declaration power
   unless ← withTransparency .all <| isDefEq (← target e.terminal) source do
     throwError "power object {e.id.raw}: {e.terminal} does not land in the source of {e.truth}"
-  unless ← withTransparency .all <| isDefEq (← result e.extent) (← categoryCarrierInstance sets) do
-    throwError "power object {e.id.raw}: {e.extent} does not return an object of {sets.id.raw}"
-  if let some directImage := e.directImage then
-    let carrier ← categoryCarrierInstance sets
-    withLocalDeclD `X carrier fun X =>
-      withLocalDeclD `Y carrier fun Y => do
-        let maps ← mkAppM ``Quiver.Hom #[X, Y]
-        withLocalDeclD `f maps fun f => do
-          let actual ← applyObjectParameters e.id.raw directImage #[X, Y, f]
-          let source ← applyObjectParameters e.id.raw power.declaration #[X]
-          let target ← applyObjectParameters e.id.raw power.declaration #[Y]
-          let expected ← mkAppM ``Quiver.Hom #[source, target]
-          unless ← withTransparency .all <| isDefEq (← inferType actual) expected do
-            throwError "power object {e.id.raw}: {directImage} is not the full \
-              direct-image map from its power object at X to its power object at Y"
+  let resolve (id : MorphismId) : MetaM Name := do
+    let some m := state.morphisms.find? (·.id == id)
+      | throwError "power object {e.id.raw}: missing morphism {id.raw}"
+    unless m.category == power.category do
+      throwError "power object {e.id.raw}: {id.raw} has the wrong category"
+    return m.declaration
+  let member ← resolve e.member
+  let extent ← resolve e.extent
+  let image ← resolve e.image
+  let inverseImage ← resolve e.inverseImage
+  let transposeAt ← resolve e.transposeAt
+  let carrier ← categoryCarrierInstance sets
+  let omegaObj ← applyObjectParameters e.id.raw omega.declaration #[]
+  let hom (X Y : Expr) := mkAppM ``Quiver.Hom #[X, Y]
+  let pset (X : Expr) := applyObjectParameters e.id.raw power.declaration #[X]
+  let check (name : Name) (params : Array Expr) (expected : Expr) : MetaM Unit := do
+    let constant ← mkConstWithFreshMVarLevels name
+    let expectedType ← mkForallFVars params expected
+    unless ← withTransparency .all <| isDefEq (← inferType constant) expectedType do
+      throwError "power object {e.id.raw}: {name} has the wrong dependent signature, expected {expectedType}"
+  let evaluate (X Y f x : Expr) : MetaM Expr := do
+    let fn ← mkAppOptM ``CategoryTheory.ConcreteCategory.hom
+      #[some carrier, none, none, none, none, none, some X, some Y, some f]
+    return mkApp (← mkAppM ``TypeCat.Fun.toFun #[fn]) x
+  withLocalDeclD `X carrier fun X => do
+    let PX ← pset X
+    let product ← mkAppM ``Prod #[X, PX]
+    check member #[X] (← hom product omegaObj)
+    withLocalDeclD `A (← hom source PX) fun A => do
+      let subset ← evaluate source PX A point
+      let extentType ← withLocalDeclD `x X fun x => do
+        let predicate ← mkLambdaFVars #[x] (← mkAppM ``Membership.mem #[subset, x])
+        mkAppM ``Subtype #[predicate]
+      check extent #[X, A] (← hom extentType X)
+    withLocalDeclD `Y carrier fun Y => do
+      let PY ← pset Y
+      withLocalDeclD `f (← hom X Y) fun f => do
+        check image #[X, Y, f] (← hom source PY)
+        check inverseImage #[X, Y, f] (← hom PY PX)
+        check e.directImage #[X, Y, f] (← hom PX PY)
+        withLocalDeclD `A PX fun A =>
+          withLocalDeclD `B PY fun B => do
+            let direct ← applyObjectParameters e.id.raw e.directImage #[X, Y, f]
+            let inverse ← applyObjectParameters e.id.raw inverseImage #[X, Y, f]
+            let left ← mkAppM ``Set.Subset #[← evaluate PX PY direct A, B]
+            let right ← mkAppM ``Set.Subset #[A, ← evaluate PY PX inverse B]
+            check e.imagePreimageAdjunction #[X, Y, f, A, B] (← mkAppM ``Iff #[left, right])
+    withLocalDeclD `S carrier fun S => do
+      let product ← mkAppM ``Prod #[S, X]
+      withLocalDeclD `p (← hom product omegaObj) fun p => do
+        check transposeAt #[S, X, p] (← hom S PX)
 
 /-- A subset-literal row names a registered power object, at most one literal form for it, and a
 `denotation : ∀ X [DecidableEq X], T X → (1 ⟶ 𝒫 X)` whose literal argument is of its `type`
@@ -3192,8 +3231,7 @@ def SemanticEntry.totalityDeclarations : SemanticEntry → Array Name
   | .graphLiteral e => #[e.denotation]
   | .literal e => #[e.denotation]
   | .powerObject e =>
-      #[e.truth, e.point, e.member, e.transpose, e.extent, e.empty, e.singleton, e.terminal, e.image] ++
-        e.directImage.toArray
+      #[e.truth, e.point, e.transpose, e.empty, e.singleton, e.terminal, e.directImage]
   | .subsetLiteral e => #[e.denotation]
   | .binder e => #[e.operation, e.domain]
   | .constructor e => #[e.semantics] ++ e.functorialAction.toArray ++

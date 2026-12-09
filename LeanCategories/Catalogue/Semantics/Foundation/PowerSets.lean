@@ -184,6 +184,14 @@ def transpose (X : Type) (P : (X : SetsCat.{0}) ⟶ omega) : fin 1 ⟶ powerSet 
 abbrev extent (X : Type) (A : fin 1 ⟶ powerSet X) : SetsCat.{0} :=
   {x : X // x ∈ ConcreteCategory.hom (C := Type) A 0}
 
+/-- The selected inclusion of the actual extent into its ambient set. -/
+def extentInclusion (X : Type) (A : fin 1 ⟶ powerSet X) : extent X A ⟶ (X : SetsCat.{0}) :=
+  TypeCat.ofHom Subtype.val
+
+theorem extentInclusion_mono (X : Type) (A : fin 1 ⟶ powerSet X) :
+    Mono (extentInclusion X A) :=
+  (CategoryTheory.mono_iff_injective _).2 Subtype.val_injective
+
 /-- `∅ ∈ 𝒫 X`. -/
 def empty (X : Type) : fin 1 ⟶ powerSet X := TypeCat.ofHom fun _ => ∅
 
@@ -203,6 +211,77 @@ Mathlib's `Set.image`, whose defining condition is
 def directImage (X Y : Type) (f : (X : SetsCat.{0}) ⟶ (Y : SetsCat.{0})) :
     powerSet X ⟶ powerSet Y :=
   TypeCat.ofHom fun A => (ConcreteCategory.hom (C := Type) f) '' A
+
+/-- The actual factor through the selected image extent. -/
+def imageFactor (X Y : Type) (f : (X : SetsCat.{0}) ⟶ (Y : SetsCat.{0})) :
+    (X : SetsCat.{0}) ⟶ extent Y (image X Y f) :=
+  TypeCat.ofHom (Set.rangeFactorization (ConcreteCategory.hom (C := Type) f))
+
+theorem imageFactor_comp (X Y : Type) (f : (X : SetsCat.{0}) ⟶ (Y : SetsCat.{0})) :
+    imageFactor X Y f ≫ extentInclusion Y (image X Y f) = f := by
+  apply ConcreteCategory.hom_ext
+  intro x
+  rfl
+
+theorem image_eq_directImage_univ (X Y : Type) (f : (X : SetsCat.{0}) ⟶ (Y : SetsCat.{0})) :
+    image X Y f point = directImage X Y f Set.univ :=
+  (Set.image_univ (f := ConcreteCategory.hom (C := Type) f)).symm
+
+/-- The contravariant preimage of subsets under a map. -/
+def inverseImage (X Y : Type) (f : (X : SetsCat.{0}) ⟶ (Y : SetsCat.{0})) :
+    powerSet Y ⟶ powerSet X :=
+  TypeCat.ofHom fun B => (ConcreteCategory.hom (C := Type) f) ⁻¹' B
+
+theorem directImage_le_iff (X Y : Type) (f : (X : SetsCat.{0}) ⟶ (Y : SetsCat.{0}))
+    (A : powerSet X) (B : powerSet Y) :
+    directImage X Y f A ⊆ B ↔ A ⊆ inverseImage X Y f B :=
+  Set.image_subset_iff
+
+/-- Classification of a predicate at an arbitrary stage. -/
+def transposeAtMap (S X : Type) (p : (S × X : SetsCat.{0}) ⟶ omega) :
+    (S : SetsCat.{0}) ⟶ powerSet X :=
+  TypeCat.ofHom fun s => {x | p (s, x)}
+
+/-- Evaluation of a family of subsets at the stage and element. -/
+def untransposeAtMap (S X : Type) (q : (S : SetsCat.{0}) ⟶ powerSet X) :
+    (S × X : SetsCat.{0}) ⟶ omega :=
+  TypeCat.ofHom fun sx => sx.2 ∈ q sx.1
+
+def transposeAt (S X : Type) :
+    ((S × X : SetsCat.{0}) ⟶ omega) ≃ ((S : SetsCat.{0}) ⟶ powerSet X) where
+  toFun := transposeAtMap S X
+  invFun := untransposeAtMap S X
+  left_inv p := by
+    apply ConcreteCategory.hom_ext
+    rintro ⟨s, x⟩
+    rfl
+  right_inv q := by
+    apply ConcreteCategory.hom_ext
+    intro s
+    rfl
+
+theorem untranspose_transposeAt (S X : Type) (p : (S × X : SetsCat.{0}) ⟶ omega) :
+    untransposeAtMap S X (transposeAtMap S X p) = p := (transposeAt S X).left_inv p
+
+theorem transpose_untransposeAt (S X : Type) (q : (S : SetsCat.{0}) ⟶ powerSet X) :
+    transposeAtMap S X (untransposeAtMap S X q) = q := (transposeAt S X).right_inv q
+
+theorem transposeAt_terminal (X : Type) (p : (X : SetsCat.{0}) ⟶ omega) :
+    transposeAtMap (fin 1) X (TypeCat.ofHom fun sx => p sx.2) = transpose X p := rfl
+
+theorem transposeAt_stage (S' S X : Type) (g : (S' : SetsCat.{0}) ⟶ (S : SetsCat.{0}))
+    (p : (S × X : SetsCat.{0}) ⟶ omega) :
+    transposeAtMap S' X (TypeCat.ofHom fun sx => p (g sx.1, sx.2)) =
+      g ≫ transposeAtMap S X p := rfl
+
+theorem transposeAt_preimage (S X Y : Type) (f : (X : SetsCat.{0}) ⟶ (Y : SetsCat.{0}))
+    (q : (S × Y : SetsCat.{0}) ⟶ omega) :
+    transposeAtMap S X (TypeCat.ofHom fun sx => q (sx.1, f sx.2)) =
+      transposeAtMap S Y q ≫ inverseImage X Y f := rfl
+
+theorem member_preimage (X Y : Type) (f : (X : SetsCat.{0}) ⟶ (Y : SetsCat.{0})) :
+    (TypeCat.ofHom (fun xb : X × powerSet Y => (xb.1, inverseImage X Y f xb.2))) ≫ member X =
+      (TypeCat.ofHom (fun xb : X × powerSet Y => (f xb.1, xb.2))) ≫ member Y := rfl
 
 /-- The image family retains its entire original stage and defining relation. -/
 theorem directImage_at_stage (S X Y : Type) (A : (S : Type) ⟶ powerSet X)
@@ -384,18 +463,41 @@ normalized_registry .object
       { base := ⟨"obj.sets.power_set"⟩, route := #[.functor FunctorId.booleanAlgebrasForget]
         identification := `CasCatalogue.Foundation.PowerSets.boolPowerSetIdentification } }
 
+normalized_registry .morphism
+  { id := ⟨"mor.sets.member"⟩, category := CategoryId.sets, name := "member"
+    declaration := `CasCatalogue.Foundation.PowerSets.member }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.extent"⟩, category := CategoryId.sets, name := "extent"
+    declaration := `CasCatalogue.Foundation.PowerSets.extentInclusion }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.image"⟩, category := CategoryId.sets, name := "image"
+    declaration := `CasCatalogue.Foundation.PowerSets.image }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.inverse_image"⟩, category := CategoryId.sets, name := "inverse_image"
+    declaration := `CasCatalogue.Foundation.PowerSets.inverseImage }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.transpose_at"⟩, category := CategoryId.sets, name := "transpose_at"
+    declaration := `CasCatalogue.Foundation.PowerSets.transposeAtMap }
+
 normalized_registry .powerObject
   { id := ⟨"pow.sets"⟩, object := ⟨"obj.sets.power_set"⟩, omega := ⟨"obj.sets.truth_values"⟩
     truth := `CasCatalogue.Foundation.PowerSets.truth
     point := `CasCatalogue.Foundation.PowerSets.point
-    member := `CasCatalogue.Foundation.PowerSets.member
+    member := ⟨"mor.sets.member"⟩
     transpose := `CasCatalogue.Foundation.PowerSets.transpose
-    extent := `CasCatalogue.Foundation.PowerSets.extent
+    extent := ⟨"mor.sets.extent"⟩
     empty := `CasCatalogue.Foundation.PowerSets.empty
     singleton := `CasCatalogue.Foundation.PowerSets.singleton
     terminal := `CasCatalogue.Foundation.PowerSets.terminal
-    image := `CasCatalogue.Foundation.PowerSets.image
-    directImage := some `CasCatalogue.Foundation.PowerSets.directImage
+    image := ⟨"mor.sets.image"⟩
+    inverseImage := ⟨"mor.sets.inverse_image"⟩
+    transposeAt := ⟨"mor.sets.transpose_at"⟩
+    directImage := `CasCatalogue.Foundation.PowerSets.directImage
+    imagePreimageAdjunction := `CasCatalogue.Foundation.PowerSets.directImage_le_iff
     union := "∪" }
 
 normalized_registry .morphism

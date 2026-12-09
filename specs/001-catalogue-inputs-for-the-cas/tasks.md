@@ -42,8 +42,8 @@ transpose and membership-comparison declarations and corresponding registry
 fields of T013. The two Groundwork rows of the
 [repository-wide order](../002-foundational-corpus-sweeps/tasks.md#repository-wide-execution-order)
 govern execution under M11; they are not new mathematical hypotheses.
-T013 remains unchecked until its full acceptance, including direct/inverse
-image and their adjunction, holds. The later cyclic property refinement and
+T089 starts after T013 has passed its full acceptance, including direct/inverse
+image and their adjunction; a subset of the T013 implementation is not sufficient. The later cyclic property refinement and
 rank-one cover belong to T075, not to the initial finite contract release.
 The ordinary construction interfaces in the same spec section supply acceptance
 at the named existing owner tasks, including those in features 005, 007 and 009.
@@ -115,6 +115,49 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   "#95 — two catalogue test modules in `Foundation/` are outside the build" closes with its
   evidence. Consumer: every later task whose
   evidence these modules give.
+
+- [ ] T095 [US8] #4 M9/M11: register the countable integer object and its refinement of the bare
+  integer set, so a consumer that needs a checked countable restriction of `obj.sets.integers` has
+  an actual mathematical owner rather than a downstream inference. Construct
+  `abbrev countableIntegers : CountableSetCat.{0} := CountableSetCat.of ℤ` — the property-only
+  object, retaining the bare integer type and its existing `Countable` instance with no chosen
+  enumeration — and the type-correct forgetful identification
+  `countableIntegersIdentification : (countableSets.forget.toFunctor).obj countableIntegers ≅
+  Objects.integers`, by reflexivity as `finiteFinIdentification` does for `Fin n`
+  (`Foundation/FiniteObjects.lean:31-55`). Register
+  `normalized_registry .object { id := ⟨"obj.countable_sets.integers"⟩,
+  category := CategoryId.countableSets, name := "ℤ", declaration := `…countableIntegers,
+  refines := some { base := ⟨"obj.sets.integers"⟩,
+  route := #[.classifierForget ClassifierId.setsCountable],
+  identification := `…countableIntegersIdentification } }`. Ground the pattern in
+  `Foundation/Sets.lean` (`CountableSetCat.of`, the `countableSets` classifier,
+  `finiteToCountable`) and `Foundation/FiniteObjects.lean`. Record the reproducible M8/LC-09 search
+  in [lean-categories#4](https://github.com/dzackgarza/lean-categories/issues/4) with its query,
+  search surface and hits, linked to this task.
+  **Acceptance**:
+  1. **Public registry resolution.** Import the new registration module into
+     `Catalogue/Semantics.lean` — the module that `Catalogue.lean:28` imports — so the row is in the
+     public surface, and require `obj.countable_sets.integers` to resolve **through
+     `LeanCategories.Catalogue`** with its actual declaration, base `obj.sets.integers`, route
+     `#[.classifierForget ClassifierId.setsCountable]` and the `Iso.refl` identification. Build
+     inclusion alone is not resolution, and no second registry or import mechanism is added.
+  2. **Owner-level cardinal computations.** Through the existing `setsCardinality`:
+     `(countableSets.forget.toFunctor).obj countableIntegers` has
+     `CardinalLiteral.denote .aleph0`, supported by the existing denumerability **and** infinitude
+     evidence (`Equiv.intEquivNat`, `Denumerable`, `Infinite`, `Cardinal.mk_int`) — not
+     `Countable` alone and not an anonymous enumeration; and
+     `(countableSets.forget.toFunctor).obj (Foundation.finiteToCountable.obj
+     (Foundation.FiniteObjects.finiteFin 2))` has `CardinalLiteral.denote (.finite 2)` and **never**
+     `.aleph0`, with an explicit separating inequality between the two denotations. Evaluating
+     cardinals on bare objects or on helper functions instead of those actual forgetful images does
+     not satisfy this.
+  3. The stronger finite restriction of `Fin n`, including the `fin@2` registration in the larger
+     countable domain, is preserved rather than weakened by `finiteToCountable`.
+  **Files**: a new `Catalogue/Semantics/Foundation/CountableObjects.lean` (or the owning Foundation
+  module), `Catalogue/Semantics.lean`, its native test module.
+  **Consumer**: the contract's `specs/001-released-contract-v2:T005` published port for
+  `obj.sets.integers`. **After**: T001–T003, T084, T088. This task does not alter T088/#248, T009 or
+  T013 and does not complete them.
 
 ## Phase 2: #187, names of shape objects (US3, for kernel T123 and T308)
 
@@ -216,16 +259,37 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
 
 ## Phase 7: #191, power-object maps (US2, for kernel T129 and T113)
 
-- [ ] T012 [US2] #191: record the search (plan.md row #191) in the issue.
-- [ ] T013 [US2] #191: add morphism rows `mor.sets.member`, `mor.sets.extent`, `mor.sets.image`,
-  `mor.sets.inverse_image`; the transpose at every stage with its two inverse laws, the global
-  transpose as its case $Y = 1$; the adjunction of direct and inverse image; the theorem relating
-  membership to `fun.subsets.contains`; the fields of `PowerObjectEntry` name the rows
-  (`data-model.md` `PowerObjectEntry.member`, `.extent`, `.image`, `.inverseImage`, `.transposeAt`). Files:
-  `Sem/Foundation/PowerSets.lean`, `Sem/Foundation/Subsets.lean`, `Reg/Entry.lean`. Decision:
-  research D5. Acceptance in `Sem/FiniteSubsetLiteralTests.lean`: a derivation names each of the
-  five families; $f^{-1}(B) \supseteq A \iff f(A) \subseteq B$ is a registered theorem. Consumer:
-  kernel T113, T035.
+- [x] T012 [US2] #191: record the search (plan.md row #191) in the issue.
+  [Recorded search](https://github.com/dzackgarza/lean-categories/issues/191#issuecomment-7452166072).
+- [x] T013 [US2] #191: add morphism rows `mor.sets.member`, `mor.sets.extent`, `mor.sets.image`,
+  `mor.sets.inverse_image`, `mor.sets.transpose_at`; the transpose at every stage with its two
+  inverse laws, the global transpose as its case $S = 1$; the adjunction of direct and inverse
+  image; the theorem `member_extent_contains` relating membership to `fun.subsets.contains`; the fields of
+  `PowerObjectEntry` name the rows (`data-model.md` `PowerObjectEntry.member`, `.extent`, `.image`,
+  `.inverseImage`, `.transposeAt`). Preserve the image inclusion and factorization with composition
+  equation ([#191 image correction](https://github.com/dzackgarza/lean-categories/issues/191#issuecomment-7218925164));
+  prove the typed inverse-image membership compatibility and both transpose naturality laws
+  ([#191 variance correction](https://github.com/dzackgarza/lean-categories/issues/191#issuecomment-7426405276)).
+  Files: `Sem/Foundation/PowerSets.lean`, `Sem/Foundation/Subsets.lean`, `Reg/Entry.lean`,
+  `Reg/Semantic.lean`. Decision: research D5. Acceptance in `Sem/FiniteSubsetLiteralTests.lean`:
+  retain the five name-resolution assertions and extend the test to elaborate/apply the
+  actual resolved constants and retrieve/apply the registered `imagePreimageAdjunction`.
+  For $X=\operatorname{Fin}2$, $Y=\operatorname{Fin}1$, constant $f=0$, $A=\{0\}$,
+  $B=Y$, check membership of 1 in $A$ is false, its actual selected extent agrees with
+  `contains`, $f[A]=Y$, $f^{-1}[B]=X$, and the typed membership law is true on both
+  sides whereas direct-image membership reflection is false. Check both transpose inverse
+  laws, terminal case, stage and parameter naturality, image-factor composition,
+  extent inclusion and comparison, and image-of-whole law by the general checked
+  declarations in plan FR-005. Verify image equality of $n\mapsto 2n$ and $n\mapsto-2n$
+  by negation and inequality with $n\mapsto2n+1$ by membership/nonmembership of zero,
+  as formal mathematics through the generic image, not enumeration or backend acceptance.
+  In `Sem/Foundation/PowerSetsTests.lean` retain the direct-image refusals and reject a
+  wrong adjunction type and swapped/wrong-signature row. Use the exact schema and types
+  in data-model/plan FR-005, including `SemanticEntry.declarations`,
+  `totalityDeclarations`, same-category snapshot integrity, ownership of declaration and
+  totality checks by the five morphism rows, and all specified signature/refusal conditions.
+  Migrate existing callers, retain the independent literal-domain selector tests unchanged,
+  and independently review the executable repair before completing T013. Consumer: kernel T113, T035.
 
 ## Phase 8: #184, written forms of morphisms and methods (US3, for kernel T120 and T315)
 
