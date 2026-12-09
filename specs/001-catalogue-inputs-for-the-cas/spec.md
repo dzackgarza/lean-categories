@@ -1047,7 +1047,8 @@ as a transport error or an old success.
   setup, and all relevant results, including stdout/stderr, full exit statuses and elapsed times,
   MUST be preserved. No full build is required for an ordinary edit or probe.
 - **FR-053f (native tooling)**: The loop MUST use native Lake/Lean facilities: artifact reuse and
-  incremental targets, `lake shake` for semantic import minimization, `lake query` for target
+  incremental targets, freshly built-artifact `lake shake` analysis of the selected target and its
+  full transitive import closure, with every returned suggestion adjudicated, `lake query` for target
   introspection, `lake check` for kernel/axiom checking, `lake comparator` for independent fixed
   statements under its assumptions, elaboration and instance-search profiling, structured linter
   diagnostics and `#guard_msgs` positive/negative public regressions. Module visibility and
@@ -1055,7 +1056,11 @@ as a transport error or an old success.
   edited consumers, production code is separated from test/profiling imports, and boundaries are
   selected by mathematical ownership and the actual dependency structure. A documented no-refactor
   result is valid when the dependency evidence supports it; splitting solely for speculative
-  performance is forbidden. Existing shared
+  performance is forbidden. Shake's public/private and public-meta/private-meta dependency kinds are
+  distinguished, and deliberate public imports and all deliberate side-effect imports are preserved,
+  including notation, attributes, instances, registration and metaprogram effects, without
+  blanket-retaining genuinely unused imports or treating a removal suggestion as self-authorizing.
+  Existing shared
   revision/toolchain hardlink store, local mutable trace state, verified replacement before
   eviction, single-process locking and memory/disk preflight remain in force; no second
   Mathlib/toolchain installation or global cache is added.
@@ -1358,13 +1363,16 @@ as a transport error or an old success.
   unsupported figure does not by itself satisfy this requirement; the emitted summary over the named
   population is the obligation.
 - **FR-053s (import analysis and deliberate decisions)**: Import analysis MUST be exercised only on
-  a settled tree, so the out-of-date-olean refusal cannot stand in for a result, and it MUST be
-  followed by an explicit recorded decision for **every** suggested direct import, conditional on the
-  actual results: when a genuine missing direct import is identified it is added as an import-only
+  freshly built artifacts of the selected target **and all transitive imports**, so the
+  out-of-date-olean refusal cannot stand in for a result, and it MUST be followed by an explicit
+  recorded decision for **every** suggestion returned across that dependency closure, not merely the
+  direct imports, conditional on the actual results: when a genuine missing direct import is
+  identified it is added as an import-only
   edit and checked by that module's focused consumer with affected-rebuild evidence, and when a
-  deliberate side-effect import is identified it is recorded with its reason and preserved — the
-  invalidation-reduction objective never licenses deleting notation, attribute, instance or
-  registration imports. **A fully adjudicated no-addition result MUST be accepted**: if the real
+  deliberate public import or deliberate side-effect import is identified it is recorded with its
+  reason and preserved — the invalidation-reduction objective never licenses deleting deliberate
+  public imports or side-effect imports with notation, attribute, instance, registration or
+  **metaprogram effects**. **A fully adjudicated no-addition result MUST be accepted**: if the real
   dependency analysis returns no suggestions, or only imports already known to be deliberate, the task
   records the exact target, the invoked command and the output (including an empty set) and passes;
   an artificial defect MUST NOT be introduced to produce a positive edit, and adding imports merely to
@@ -1373,8 +1381,9 @@ as a transport error or an old success.
   include an explicit compilation-boundary decision: stable interfaces below frequently edited
   consumers, production separated from test/profiling imports, and module boundaries selected by
   mathematical ownership and actual dependency structure. A documented no-refactor decision is
-  accepted when that structure supports it; performance-only module splitting is forbidden. Broad
-  `lake shake` runs and automatic or mechanical import rewriting remain forbidden in the hot loop.
+  accepted when that structure supports it; performance-only module splitting is forbidden. No
+  outcome permits blanket retention of genuinely unused imports. Broad `lake shake` runs and
+  automatic or mechanical import rewriting remain forbidden in the hot loop.
 - **FR-053t (admission budget cap and refusal)**: Every admitted Lean producer MUST run under the
   existing single machine-wide slot with its budget measured from entry to completion, covering
   admission wait and producer completion. The **ordinary caller maximum is 600,000 ms**; a request

@@ -445,15 +445,17 @@ the finding it answers.
 
 ### D-52.6 The import diagnostic is exercised only on a settled tree, and decided deliberately
 
-- **Decision**: run the native import analysis on the **settled** tree — the target is the changed
-  module `LeanCategories.Catalogue.Semantics.Foundation.Cardinality` (the PR's only removed direct
-  import case) with the tree fully built, so the "out of date oleans" refusal cannot occur — and
-  record an explicit decision for every suggestion the native analysis actually returns, **conditional
-  on those results**: a genuine missing direct import, **when identified**, is added as an import-only
+- **Decision**: run the native import analysis on **freshly built artifacts** — the target is the
+  changed module `LeanCategories.Catalogue.Semantics.Foundation.Cardinality` (the PR's only removed
+  direct import case), **including its full transitive import closure**, so the "out of date oleans"
+  refusal cannot occur — and record an explicit decision for every suggestion the native analysis
+  returns across that closure, not merely direct imports, **conditional on those results**: a genuine
+  missing direct import, **when identified**, is added as an import-only
   edit and verified by that module's focused consumer with affected-rebuild evidence; a deliberate
-  side-effect import, **when identified**, is preserved with its recorded reason (an instance,
-  attribute, notation or registration effect — the invalidation-reduction objective never licenses
-  deleting those). **A fully adjudicated no-addition result is acceptable**: if the real analysis
+  public import or deliberate side-effect import, **when identified**, is preserved with
+  its recorded reason (a public interface, instance, attribute, notation, registration or
+  **metaprogram effect** — the invalidation-reduction objective never licenses deleting those).
+  **A fully adjudicated no-addition result is acceptable**: if the real analysis
   returns no suggestions, or only imports already known to be deliberate, the record names the exact
   target, the invoked command and the output, including an empty set, with its adjudication, and the
   task passes — no artificial import defect is manufactured to obtain a positive edit, and an empty
@@ -462,12 +464,17 @@ the finding it answers.
   decision: stable interfaces belong below frequently edited consumers, production is separated
   from test/profiling imports, and module visibility and boundaries are selected by mathematical
   ownership and the actual dependency structure. A documented no-refactor result is valid when the
-  dependency analysis supports it; no module is split solely for speculative performance.
+  dependency analysis supports it; no module is split solely for speculative performance, and no
+  outcome blanket-retains genuinely unused imports.
 - **Reason**: the retained runs both exit 1 after the diagnostic reports imports; `lake shake`
   suggestions include `public import Init`-style entries that are frequently false positives for
   deliberate side-effect imports, and this repository's policy forbids automatic import edits. The
   original clause separately requires stable interfaces, production/test/profiling separation and
   ownership/dependency-based boundaries, which import suggestion adjudication alone does not decide.
+  Pinned rc2 `Lake/CLI/Shake.lean:18-21` checks the target and all dependencies, :79-99 distinguishes
+  public/private and public-meta/private-meta dependencies, :597-618 computes removal edits, and
+  :697-756 loads the closure and fails while suggested edits remain; these removal suggestions require
+  adjudication, never blanket acceptance.
 - **Excluded**: putting broad shake runs or import rewriting in the hot loop; adding imports merely
   to turn the diagnostic green.
 

@@ -1109,17 +1109,19 @@ never from setup, transport success or a green isolated probe.
   independently regenerated reference-graph count over the count population; all five controls are
   recorded with real exit statuses, printed closures and the count artifact; and no report-case is
   treated as zero violations.
-- [ ] T359 [US10] #248 FR-053s (design D-52.6): run settled-tree import analysis on the named target
-  `LeanCategories.Catalogue.Semantics.Foundation.Cardinality` — the PR's only removed direct import —
-  exercising the native facility that reduces invalidation rather than deleting imports wholesale. Record
-  an explicit recorded decision for **every** suggestion the native analysis returns, and let **actual
-  results decide the action**:
+- [ ] T359 [US10] #248 FR-053s (design D-52.6): run freshly built-artifact `lake shake` analysis on
+  the named target `LeanCategories.Catalogue.Semantics.Foundation.Cardinality` **and its full
+  transitive import closure**, so the analysis uses generated oleans rather than a stale or direct-only
+  view. Exercise the native facility that reduces invalidation rather than deleting imports wholesale,
+  and record an explicit decision for **every** suggestion returned across that closure, with **actual
+  results deciding the action**:
   (i) if a **genuine missing direct import** is identified, add it as an **import-only** edit and verify
   that module's **focused consumer**, with evidence that the affected dependent rebuilds and still
   passes;
-  (ii) if a **deliberate side-effect import** is identified, preserve it and record its reason (an
-  instance, attribute, notation or registration effect) — the semantic-analysis obligation demands that
-  deliberate imports are never removed merely to shrink the invalidation set;
+  (ii) if a **deliberate public import** or other **deliberate side-effect import** is identified,
+  preserve it and record its reason (a public interface, instance, attribute, notation, registration or
+  **metaprogram effect**) — the semantic-analysis obligation demands that deliberate imports are never
+  removed merely to shrink the invalidation set;
   (iii) **a fully adjudicated no-addition result is acceptable**: if the real dependency analysis returns
   no suggestions, or returns only imports already known to be deliberate, the task records the exact
   target, the command that produced the result and the output (including an empty set) and passes —
@@ -1130,14 +1132,17 @@ never from setup, transport success or a green isolated probe.
   consumers: stable interfaces below frequently edited consumers, production separated from
   test/profiling imports, and module visibility/boundaries chosen by mathematical ownership and actual
   dependency structure. A documented no-refactor result is accepted when the analysis supports it;
-  performance-only splitting is forbidden. Broad hot-loop shake runs and mechanical import rewriting
-  stay forbidden in the hot loop, and no import is added merely to turn the diagnostic green.
+  performance-only splitting is forbidden. No outcome blanket-retains genuinely unused imports.
+  Broad hot-loop shake runs and mechanical import rewriting stay forbidden in the hot loop, and no
+  import is added merely to turn the diagnostic green.
   Files: the changed module's import header,
   `docs/evidence/issue-248-fast-rich-feedback/logs/`. Acceptance: each actual suggestion has a recorded
   decision with its evidence, a fully adjudicated no-addition result is accepted when the analysis
   suggests nothing, either kind of addition has focused-consumer and affected-rebuild evidence, and
   the boundary decision covers stable interfaces, production/test/profiling separation and actual
-  ownership/dependency structure, including when an adjudicated no-refactor result is accepted.
+  ownership/dependency structure, including when an adjudicated no-refactor result is accepted. The
+  record identifies the freshly built target and every transitive suggestion, preserves deliberate
+  public and metaprogram imports explicitly, and does not blanket-retain genuinely unused imports.
 - [ ] T360 [US10] #248 FR-053t: demonstrate the owner's 600,000 ms ordinary caller maximum through
   `scripts/lean-admission.sh` at this revision — an over-budget ordinary request refused **before**
   the producer starts with the distinct non-zero policy status, an in-budget request admitted, and
