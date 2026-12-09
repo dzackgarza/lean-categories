@@ -224,7 +224,20 @@ the finding it answers.
   `update`, `sync`, close or restart, discard old handles without salvage and reacquire a fresh
   root when continuation remains useful; released, consumed or invalidated handles must not be
   reused. These use the existing upstream declarations visible in `scripts/beam_probe.py:117-131`,
-  not another service. A truncated
+  not another service. Recovery and checkpoint setup have their own required rows. Use the
+  supported `error.data.recovery_plan`, exact workspace root, document URI/version, `target_path`
+  and `save_deps`, running supported saves/refreshes in order without inventing missing steps. After
+  an explicit `workerExited`/`workerCrashed`, use `sync` to reopen the affected saved source and do
+  not auto-replay the failed speculation. If no failure reply arrives, stop the owning CLI session
+  and confirm cleanup before creating another one (`restartWorkspace`), not as a stale update. A dead
+  worker is **tooling failure**, never mathematical failure and never permission to raise timeouts,
+  destroy caches or invent proof failure. Explicitly test `saveUnsupportedSetup` for effective
+  `moreLeanArgs` and for `compiler.postponeCompile`/deferred compilation: the checkpoint is rejected
+  before changing artifacts or Lake traces, with `readiness.reason: "deferredCompilation"` where
+  applicable. Stop and confirm cleanup, then use ordinary independently built verification whenever
+  setup or server-sensitive elaboration could change the result; stale or substituted eligible
+  checkpoints do not count. Valid workspaces keep warm state and do not pay a cold build per probe.
+  A truncated
   operation record is completed only by the save from the **same** session, matched on
   `document_progress.updates` and version; otherwise the provenance sentence is removed. Earlier
   evidence is reused only where toolchain, declaration sources, harness and protocol inputs are
@@ -235,8 +248,12 @@ the finding it answers.
   `STATUS.md` "Core Lean Surface" lists `workspace-symbols` and `todo` as supported operations. The
   pinned upstream `references/mcts-search.md` at `af3ebb9e7a45ce788762ce1739c5bd0ec165c647`
   (:28-35, :78-85, :113-134) defines `release` as dropping preserved handles, says to release side
-  branches aggressively, and requires fresh roots after edit/update/sync, close or restart. The
-  rc2 record contains only `update`/`goals`, and its save reports `updates: 255` against the
+  branches aggressively, and requires fresh roots after edit/update/sync, close or restart. At the
+  same revision, `docs/SYNC_AND_DIAGNOSTICS.md` sections Worker Errors And Document Recovery and
+  Development Checkpoints And Batch Validation distinguishes `sync` recovery from stop-and-confirmed
+  cleanup and documents `moreLeanArgs` and deferred-compilation rejection, while `docs/STATUS.md`
+  section Sync, Save, And Staleness names `saveUnsupportedSetup` and the full-worker-crash limit.
+  The rc2 record contains only `update`/`goals`, and its save reports `updates: 255` against the
   session's `153`, so neither the inspection family nor the checkpoint provenance is currently at
   the delivered pin.
 - **Excluded**: an earlier-pin label as a substitute for a required current-pin row; four

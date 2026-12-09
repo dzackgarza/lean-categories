@@ -749,7 +749,12 @@ compilation counts.
   versions, goals/diagnostics, one failing and one successful probe, and the unchanged consumer
   result; any exercised handle is released when unneeded and never reused after release or
   invalidation, while no ordinary acceptance path requires continuation; no source contamination
-  remains.
+  remains. Separate records must show supported recovery data with exact workspace/document identity,
+  `sync` reopening after an explicit `workerExited`/`workerCrashed`, stop-and-confirmed-cleanup
+  after an unanswered crash as tooling (not mathematical) failure, and `saveUnsupportedSetup` for
+  effective `moreLeanArgs` and deferred compilation, preserving prior artifacts/traces and using
+  ordinary independently built verification where setup or server-sensitive elaboration requires it.
+  T350 owns these final-candidate witnesses rather than treating the earlier generic probe as proof.
 - [X] T344 [US10] #248 FR-053e/FR-053f: add `profile`, `imports`, `lint`, `test-commit`, `test-push`
   recipes and reconcile naming with existing `loop`/`test-file`/`test`/`test-ci`. `imports` uses
   `lake shake --explain` without `--fix` by default; `profile` captures Lean profiler/`--profile`
@@ -890,6 +895,16 @@ never from setup, transport success or a green isolated probe.
   and supported, additionally exercise the existing `run-at-handle`/`run-with` or `run-with-linear`
   declarations and `lean-beam release`, release every unneeded handle, and discard/reacquire after
   edit/update/sync/close/restart without reusing a released, consumed or invalidated handle.
+  Record recovery controls with exact workspace/document identities and supported
+  `error.data.recovery_plan`, `target_path` and `save_deps`: after an explicit
+  `workerExited`/`workerCrashed`, use `sync` to reopen saved source without automatic replay; after
+  an unanswered crash, stop the owning session and confirm cleanup before starting another
+  (`restartWorkspace`). Classify the worker loss as tooling failure, never mathematical failure,
+  timeout inflation or cache destruction. Record `saveUnsupportedSetup` for effective `moreLeanArgs`
+  and for `compiler.postponeCompile`/deferred compilation, before artifact or Lake-trace changes;
+  stop and confirm cleanup, then use ordinary independently built verification whenever setup or
+  server-sensitive elaboration could change the result. No stale or substituted eligible checkpoint
+  is accepted, and valid warm reuse is retained without a cold build for every probe.
 - [ ] T351 [US10] #248 FR-053k (design D-52.2): route every wrapper subcommand through one status
   contract so `check`, `run-at*`, `sync` and `refresh` all return non-zero when the envelope reports
   `success: false` or non-empty blocking diagnostics. Files: `scripts/beam-loop.sh` (its default
@@ -1250,7 +1265,17 @@ never from setup, transport success or a green isolated probe.
   - the caller (client) applies the real source edit to disk; the owner only synchronises,
     checkpoints and refreshes, and never writes source on the caller's behalf;
   - the owner is released on settlement or workspace stop, not per operation, and a second owner for
-    the same workspace or a raw `lean-beam serve` is refused;
+    the same workspace or a raw `lean-beam serve` is refused. After an explicit
+    `workerExited`/`workerCrashed`, the client uses `sync` to reopen the affected saved document;
+    after an unanswered crash, this owning session stops and confirms cleanup before a new owner is
+    admitted through `restartWorkspace`, with no overlapping replacement and no new recovery service.
+    Worker loss remains tooling failure, not mathematical failure, timeout inflation or cache
+    destruction;
+  - checkpoint setup is limited to supported states: effective `moreLeanArgs` and deferred
+    compilation (`compiler.postponeCompile`) reject with `saveUnsupportedSetup` before artifacts or
+    traces change, then the existing admitted ordinary batch path runs only after stop and confirmed
+    cleanup whenever setup or server-sensitive elaboration requires independent verification. No
+    stale/eligible substitute or cold build per valid probe is introduced;
   - preparing or re-verifying toolchain, store or readiness runs **only when its inputs changed**,
     never unconditionally before an ordinary step.
   Files: `scripts/beam-loop.sh`, `scripts/beam-release-workspace.sh` if the release needs it,

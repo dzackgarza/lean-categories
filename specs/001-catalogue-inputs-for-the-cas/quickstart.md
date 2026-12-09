@@ -23,6 +23,22 @@ its producer sits inside the shared admission slot; its identity and settled rel
 Starting a raw `lean-beam serve`, `lean-beam-mcp`, or any replacement lifecycle is prohibited — it
 would run Lean outside that slot and race an ordinary build.
 
+After an explicit `workerExited` or `workerCrashed`, the client uses `sync` to reopen the affected
+saved document with its exact workspace root and document URI/version; the failed speculation is not
+replayed automatically. If no worker-failure reply arrives, the owning session stops and confirms
+cleanup before another starts (`restartWorkspace`), which is not an ordinary stale update. Recovery
+uses supported `error.data.recovery_plan`, `target_path` and `save_deps` data in sequence. A dead
+worker is tooling failure, not mathematical failure, and never grounds timeout inflation or cache
+destruction.
+
+Effective batch-only `moreLeanArgs` and deferred compilation (`compiler.postponeCompile`, including
+declaration-scoped settings) reject checkpointing with `saveUnsupportedSetup` before artifacts or
+Lake traces change; `readiness.reason: "deferredCompilation"` identifies the latter where applicable.
+Stop and confirm cleanup, then use ordinary independently built verification whenever setup or
+server-sensitive elaboration could change the result. A stale or substituted eligible checkpoint
+does not discharge this control; valid warm workspaces and checkpoints remain the default, not a
+cold build for every probe.
+
 `test-prepare TARGET` is the private preparation owner. It runs only when the actual required
 inputs changed; it is never a step of the edit loop and is never hidden inside a focused selector.
 

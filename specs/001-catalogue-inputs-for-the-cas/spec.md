@@ -1017,9 +1017,25 @@ as a transport error or an old success.
   work. Whenever handles are used, unneeded handles MUST be dropped through the supported
   `lean-beam release` operation. After an edit, `update`, `sync`, close or restart, outstanding
   handles MUST be discarded without salvage and fresh roots reacquired when further continuation is
-  useful; released, consumed or invalidated handles MUST NOT be reused. Checkpoint reuse MUST be
-  limited to states the server accepts; warnings, including `sorry`, are not proof of the intended
-  statement. External Lake builds and Lake/toolchain/config/plugin changes MUST coordinate the CLI
+  useful; released, consumed or invalidated handles MUST NOT be reused. Recovery MUST use the
+  supported `error.data.recovery_plan` with exact workspace root, document URI/version, `target_path`
+  and `save_deps`, executing supported saves/refreshes only in sequence and never guessing missing
+  dependencies. After an explicit `workerExited` or `workerCrashed` reply, `sync` MUST reopen the
+  affected saved document and establish fresh diagnostics; the failed speculative request is not
+  automatically replayed. If no worker-failure reply arrives, the owning CLI session MUST be stopped
+  and its cleanup confirmed before another session starts, following `restartWorkspace` rather than
+  treating the event as an ordinary stale update. Worker loss is a **tooling failure**, never a
+  mathematical failure, and never a reason for longer timeouts, cache destruction or an invented
+  proof failure. Checkpoint reuse MUST be limited to states the server accepts; warnings, including
+  `sorry`, are not proof of the intended statement. Effective batch-only `moreLeanArgs` and deferred
+  compilation (`compiler.postponeCompile`, including declaration-scoped use) MUST be recognized as
+  unsupported checkpoint setups: `save`/`close-save` rejects them with `saveUnsupportedSetup`
+  before changing artifacts or Lake traces, with `readiness.reason: "deferredCompilation"` where
+  applicable. Stop and confirm cleanup, then use ordinary independently built verification; when
+  server-sensitive elaboration can change the result, no interactive checkpoint is accepted as batch
+  equivalence and no stale or merely eligible substitute is allowed. Valid warm workspaces and
+  checkpoints remain preferred, so this fallback never requires a cold batch build for every probe.
+  External Lake builds and Lake/toolchain/config/plugin changes MUST coordinate the CLI
   owner's stop with confirmed producer settlement before they start, and affected importers MUST be
   refreshed through the supported Beam path afterwards. The upstream MCP server is not registered
   here because it creates its own broker runtime outside the shared admission slot; the supported
@@ -1101,8 +1117,15 @@ as a transport error or an old success.
   result. The returned per-severity counts and items MUST be kept distinct from readiness — a
   `save_ready` document with zero blocking errors is **not** acceptance, and a clean readiness
   reason is not a completed review. Successful and failed speculation, versioned sync,
-  stale-content rejection, checkpoint and dependent refresh remain separate recorded rows.
-  Earlier-pin evidence is reused only where toolchain, declaration sources, harness and protocol
+  stale-content rejection, checkpoint and dependent refresh remain separate recorded rows, as are:
+  the supported `error.data.recovery_plan` with exact workspace/document identity, `target_path` and `save_deps`;
+  `sync` reopening after explicit `workerExited`/`workerCrashed`; and stop-and-confirmed-cleanup
+  after an unanswered crash, classified as tooling failure rather than mathematics. Checkpoint-limit
+  controls MUST show `saveUnsupportedSetup` for effective `moreLeanArgs` and for
+  `compiler.postponeCompile`/deferred compilation, preservation of prior artifacts and traces, and
+  the ordinary independently built fallback used when server-sensitive elaboration could affect
+  equivalence. A stale or substituted eligible checkpoint does not discharge these rows; valid warm
+  reuse is separately retained. Earlier-pin evidence is reused only where toolchain, declaration sources, harness and protocol
   inputs are unchanged.
 - **FR-053k (status contract)**: Every private wrapper subcommand MUST return a non-zero status
   whenever the returned envelope reports Lean failure — `success: false` or non-empty blocking
