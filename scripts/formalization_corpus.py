@@ -22,6 +22,7 @@ import os
 import pathlib
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Any, Mapping, Sequence
 
@@ -103,6 +104,9 @@ def call_operation(
 
     body = json.dumps(payload).encode("utf-8")
     url, method = resolve_operation(spec, operation_id)
+    if method == "GET":
+        url += "?" + urllib.parse.urlencode(payload)
+        body = None
     request = urllib.request.Request(
         url,
         data=body,
@@ -298,6 +302,12 @@ def parse_arguments(argv: Sequence[str]) -> argparse.Namespace:
         help="request and decode each complete matching file",
     )
 
+    literature = subparsers.add_parser(
+        "literature", help="look up a literary passage or reverse a declaration citation"
+    )
+    for field in ("work", "locator", "version", "repository", "revision", "declaration",
+                  "relation", "provider"):
+        literature.add_argument(f"--{field}")
     listing = subparsers.add_parser("list", help="run OpenAPI operation listSources")
     listing.add_argument(
         "query",
@@ -319,6 +329,26 @@ def main(argv: Sequence[str] | None = None) -> int:
         spec = load_openapi()
         if arguments.command == "search":
             response = call_operation(spec, "searchCorpus", search_payload(arguments))
+        elif arguments.command == "literature":
+            fields = ("work", "locator", "version", "repository", "revision", "declaration",
+                      "relation", "provider")
+            query = {field: getattr(arguments, field) for field in fields if getattr(arguments, field)}
+            if not query.keys() & {"work", "locator", "version", "repository", "revision", "declaration"}:
+                raise CorpusAPIError("supply a work, locator, version, repository, revision or declaration")
+            records = []
+            offset = 0
+            while True:
+                page = call_operation(spec, "lookupLiterature", {**query, "offset": offset})
+                if not isinstance(page.get("results"), list) or "next_offset" not in page:
+                    raise CorpusAPIError("malformed literature lookup response")
+                records.extend(page["results"])
+                next_offset = page["next_offset"]
+                if next_offset is None:
+                    break
+                if type(next_offset) is not int or next_offset <= offset:
+                    raise CorpusAPIError("literature lookup returned a non-advancing offset")
+                offset = next_offset
+            response = {"results": records, "next_offset": None}
         elif arguments.command == "list":
             response = call_operation(spec, "listSources", {"Q": arguments.query})
         elif arguments.command == "batch":
@@ -337,6 +367,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         if arguments.json:
             json.dump(response, sys.stdout, ensure_ascii=False, indent=2)
             print()
+        elif arguments.command == "literature":
+            for record in response["results"]:
+                print(json.dumps(record, ensure_ascii=False))
         elif arguments.command == "search":
             print_search(response, whole=arguments.whole)
         elif arguments.command == "batch":
