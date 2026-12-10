@@ -1,0 +1,9 @@
+---
+title: "Source-unit correspondences"
+---
+
+[Download the complete corpus (Literature Links 1.0.2 JSONL)](foundational.jsonl)
+
+Choose a source, then a unit to see its original locator, recorded correspondences and evidence.
+
+{{< include _books.md >}}

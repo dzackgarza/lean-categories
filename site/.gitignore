@@ -1,2 +1,4 @@
 /.quarto/
 **/*.quarto_ipynb
+/literature-links/fc*.qmd
+/literature-links/_books.md

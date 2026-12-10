@@ -22,7 +22,7 @@ from pathlib import Path
 
 
 UNIT_RE = re.compile(r"FC\d{2}-[A-Z0-9]+-U\d+")
-HEADING_UNIT_RE = re.compile(r"^###\s+(FC\d{2}-[A-Z0-9]+-U\d+)\b")
+HEADING_UNIT_RE = re.compile(r"^#{3,4}\s+(FC\d{2}-[A-Z0-9]+-U\d+)\b")
 CONSTRUCTION_PREREQUISITES_MARKER = "Construction prerequisites:"
 CONSTRUCTION_PREREQUISITES_RE = re.compile(
     r"Construction prerequisites:\s+"
@@ -105,6 +105,9 @@ class Unit:
     kind: str
     source_data: str
     dependencies: tuple[str, ...]
+    locator: str = ""
+    line: int = 0
+    label: str = ""
 
 
 @dataclass(frozen=True)
@@ -113,6 +116,7 @@ class Mapping:
     route: str | None
     source: str
     row: str
+    line: int = 0
 
     @property
     def delivered(self) -> bool:
@@ -267,6 +271,7 @@ def parse_catalogue(path: Path) -> list[Unit]:
         end = index + 1
         while end < len(lines) and HEADING_UNIT_RE.match(lines[end]) is None:
             end += 1
+        locator = ""
         kind = ""
         source_data = ""
         deps = ""
@@ -274,6 +279,8 @@ def parse_catalogue(path: Path) -> list[Unit]:
             entry_lower = entry.lower()
             if entry_lower.startswith("- **kind:**"):
                 kind = entry.split(":**", 1)[1].strip().rstrip(".")
+            elif entry_lower.startswith(("- **source:**", "- **locator:**")):
+                locator = entry.split(":**", 1)[1].strip().rstrip(".")
             elif entry_lower.startswith("- **statement/data:**"):
                 source_data = entry.split(":**", 1)[1].strip().rstrip(".")
             elif entry_lower.startswith("- **dependencies:**"):
@@ -282,18 +289,23 @@ def parse_catalogue(path: Path) -> list[Unit]:
             raise ValueError(f"{path}: no kind for {unit_id}")
         if not source_data:
             raise ValueError(f"{path}: no statement/data for {unit_id}")
-        units.append(Unit(unit_id, kind, source_data, dependencies(deps)))
+        label = line[match.end():].strip(" —:`")
+        units.append(Unit(unit_id, kind, source_data, dependencies(deps), locator, index + 1, label))
         seen.add(unit_id)
 
     kind_index: int | None = None
     data_index: int | None = None
-    for line in lines:
+    locator_index: int | None = None
+    label_index: int | None = None
+    for number, line in enumerate(lines, 1):
         if not line.startswith("|"):
             continue
         cells = split_table_row(line)
         lowered = [cell.lower() for cell in cells]
         if cells and UNIT_RE.fullmatch(cells[0]) is None:
             if any(cell == "id" or cell.endswith(" id") for cell in lowered):
+                locator_index = next((i for i, h in enumerate(lowered) if h in {"location", "source", "reference"}), None)
+                label_index = next((i for i, h in enumerate(lowered) if h in {"unit", "explicit name"}), None)
                 kind_index = next(
                     (i for i, cell in enumerate(lowered) if cell == "kind" or cell.startswith("kind /")),
                     None,
@@ -323,16 +335,18 @@ def parse_catalogue(path: Path) -> list[Unit]:
         if data_index is None or data_index >= len(cells):
             raise ValueError(f"{path}: cannot locate source-data column for {cells[0]}")
         units.append(
-            Unit(cells[0], cells[kind_index], cells[data_index], dependencies(cells[-1]))
+            Unit(cells[0], cells[kind_index], cells[data_index], dependencies(cells[-1]),
+                 cells[locator_index] if locator_index is not None else "", number,
+                 cells[label_index] if label_index is not None else "")
         )
         seen.add(cells[0])
 
     if not units:
         raise ValueError(f"{path}: no source units parsed")
-    return units
+    return sorted(units, key=lambda unit: unit.line)
 
 
-def mapping_from_row(path: Path, line: str) -> tuple[str, Mapping] | None:
+def mapping_from_row(path: Path, line: str, line_number: int = 0) -> tuple[str, Mapping] | None:
     if not line.startswith("|"):
         return None
     cells = split_table_row(line)
@@ -349,7 +363,7 @@ def mapping_from_row(path: Path, line: str) -> tuple[str, Mapping] | None:
     )
     if not looks_like_mapping:
         return None
-    return cells[0], Mapping(verdict, route, path.name, line)
+    return cells[0], Mapping(verdict, route, path.name, line, line_number)
 
 
 def mapping_rank(mapping: Mapping) -> tuple[bool, bool]:
@@ -360,10 +374,13 @@ def mapping_rank(mapping: Mapping) -> tuple[bool, bool]:
 def parse_mappings(reference_dir: Path) -> dict[str, Mapping]:
     found: dict[str, Mapping] = {}
     for path in sorted(reference_dir.glob("*.md")):
-        text = path.read_text(encoding="utf-8")
-        text = re.sub(r"\|\s+\|\s+(?=`?FC\d{2}-[A-Z0-9]+-U\d+)", "|\n| ", text)
-        for line in text.splitlines():
-            parsed = mapping_from_row(path, line)
+        rows = (
+            (number, row)
+            for number, original in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+            for row in re.sub(r"\|\s+\|\s+(?=`?FC\d{2}-[A-Z0-9]+-U\d+)", "|\n| ", original).splitlines()
+        )
+        for number, line in rows:
+            parsed = mapping_from_row(path, line, number)
             if parsed is None:
                 continue
             unit_id, candidate = parsed

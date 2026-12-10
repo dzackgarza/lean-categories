@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate the corpus website from the agent-memory vault's reference notes.
+"""Publish Literature Links from the checkout's corpus. With --vault, also
+refresh the historical chapter survey from an explicit reference directory.
 
 The corpus is a fixed list of graduate textbooks read cover to cover. Every
 definition, theorem, lemma, example and remark in a read chapter is a numbered
@@ -26,13 +27,14 @@ the checkout alone.
 from __future__ import annotations
 
 import argparse
+import json
 import re
-import shutil
+import subprocess
+import sys
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
-DEFAULT_VAULT = Path.home() / ".agent-memory-vault/projects/github.com__dzackgarza__lean-categories/references"
 SITE = Path(__file__).resolve().parent
 
 FRONTMATTER = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
@@ -53,7 +55,7 @@ COMMIT = re.compile(r"\A[0-9a-f]{40}\Z")
 EXTERNAL = re.compile(r"\A(?P<repo>[\w.-]+/[\w.-]+)@(?P<sha>[0-9a-f]{7,40})(?:::|/)(?P<path>[^:]+\.lean)")
 PULL_REQUEST = re.compile(r"(?<![\w/#])#(\d{4,6})\b")
 
-# How each verdict of the sweep reads to someone who does not work on it.
+
 ROUTE_LABEL = {
     "mathlib": "in Mathlib",
     "project-existing": "in lean-categories",
@@ -70,9 +72,9 @@ ROUTE_MEANING = {
     "unmatched": "A documented search found no Lean statement of it anywhere.",
 }
 
-# The kinds of statement a book contains, as the enumerations record them. A
-# compound kind ("Definition / construction") counts under the word it leads
-# with, which is the one the source itself leads with.
+
+
+
 KINDS = (
     ("definition", "definitions"),
     ("theorem", "theorems"),
@@ -107,6 +109,7 @@ SOURCE_TITLES = {
     "FC14": "FC14 — Humphreys, *Introduction to Lie Algebras and Representation Theory*",
     "FC15": "FC15 — Humphreys, *Reflection Groups and Coxeter Groups*",
     "FC16": "FC16 — Humphreys, *Linear Algebraic Groups*",
+    "FC17": "FC17 — *Kerodon*",
 }
 
 
@@ -194,7 +197,7 @@ class Page:
     body: str
 
 
-# --- reading the vault -------------------------------------------------------
+
 
 
 def read(path: Path) -> str:
@@ -250,8 +253,8 @@ def collapse_repeated_headings(text: str) -> tuple[str, str]:
         break
     body = "\n".join(lines[i:]).strip()
 
-    # A body whose first heading is a lone H1 is titled by it, and repeating it
-    # under the page title just says the same thing twice.
+
+
     rest = body.split("\n")
     first = next((n for n, line in enumerate(rest) if line.strip()), None)
     if first is not None and rest[first].startswith("# "):
@@ -372,7 +375,7 @@ def parse_coverage(text: str) -> tuple[str, dict[str, Route]]:
     return "", routes
 
 
-# --- turning vault prose into web prose --------------------------------------
+
 
 
 def sanitize(text: str, links: dict[str, str], titles: dict[str, str]) -> str:
@@ -421,7 +424,7 @@ def target_url(text: str) -> str:
     if COMMIT.match(text):
         return f"{MATHLIB_REPO}/commit/{text}"
     if LEAN_IDENT.match(text):
-        # A bare declaration name: the docs' own search resolves it.
+
         return f"{MATHLIB_DOCS}/find/?pattern={text}#doc"
     return ""
 
@@ -460,7 +463,7 @@ def linkify(body: str) -> str:
     out: list[str] = []
     for chunk in re.split(r"(\[[^\]]*\]\([^)]*\))", body):
         if chunk.startswith("["):
-            out.append(chunk)  # already a link
+            out.append(chunk)
             continue
         out.append(PULL_REQUEST.sub(rf"[#\1]({MATHLIB_REPO}/pull/\1)", CODE_SPAN.sub(span, chunk)))
     return "".join(out)
@@ -522,7 +525,7 @@ def kind_table(kinds: Counter, heading: str = "Statements") -> str:
     return "\n".join(rows)
 
 
-# --- rendering ---------------------------------------------------------------
+
 
 
 BARE_KIND = re.compile(r"\A(definition|theorem|lemma|proposition|corollary|example|remark|notation|convention|construction|axiom|exercise)s?\Z", re.I)
@@ -537,7 +540,7 @@ def unit_heading(unit: Unit, route: Route | None) -> str:
     opening clause of the statement instead.
     """
     kind = plain(unit.kind) or plain(route.verdict if route else "") or "Statement"
-    # A note that names its units separately has already answered this.
+
     if unit.name:
         named = f"{kind}: {plain(unit.name)}"
         return named if math_balances(named) else kind
@@ -549,8 +552,8 @@ def unit_heading(unit: Unit, route: Route | None) -> str:
         return kind
     if len(opening) > 80:
         opening = opening[:77].rsplit(" ", 1)[0] + "…"
-    # Truncating can cut a formula in half. A heading is no place to find out,
-    # so one that no longer typesets falls back to the bare kind.
+
+
     named = f"{kind}: {opening}"
     return named if math_balances(named) else kind
 
@@ -597,8 +600,8 @@ def render_unit(
         if route.comparison:
             detail.append(route.comparison)
         lines += ["::: {.unit-lean}", f"**{owner}.** " + " — ".join(detail), ":::", ""]
-        # The revisions searched are the chapter's, stated once in its note; only
-        # a unit searched differently says so here.
+
+
         if route.provenance and route.provenance != usual_provenance:
             lines += [f"[Searched: {route.provenance}]{{.unit-provenance}}", ""]
     return "\n".join(lines)
@@ -648,7 +651,7 @@ def render_block(block: Block, known: set[tuple[str, str]]) -> Page:
     for unit in block.units:
         body.append(render_unit(unit, block.routes.get(unit.uid), here, known, usual_provenance))
         unrouted.pop(unit.uid, None)
-    # A routed unit the enumeration does not list still belongs on the page.
+
     for uid, route in unrouted.items():
         found = UNIT_ID.match(uid)
         body.append(
@@ -719,7 +722,7 @@ def write(page: Page) -> None:
     out.write_text(f'---\ntitle: "{title}"\n---\n\n{page.body}\n', encoding="utf-8")
 
 
-# --- assembling the site -----------------------------------------------------
+
 
 
 def build(vault: Path) -> tuple[dict[str, list[Block]], list[Page]]:
@@ -749,8 +752,8 @@ def build(vault: Path) -> tuple[dict[str, list[Block]], list[Page]]:
         elif stem not in {"foundational-source-corpus", "foundational-corpus-status"}:
             other[stem] = path
 
-    # Every destination is reserved before any page is rendered, so that the
-    # vault's own cross-references resolve in a single pass.
+
+
     links: dict[str, str] = {
         "foundational-source-corpus": "/corpus.html",
         "foundational-corpus-status": "/status.html",
@@ -772,7 +775,7 @@ def build(vault: Path) -> tuple[dict[str, list[Block]], list[Page]]:
     def prose(text: str) -> str:
         return linkify(sanitize(text, links, titles))
 
-    # The enumeration is the spine: it holds the mathematics.
+
     blocks: dict[tuple[str, str], Block] = {}
     intros: dict[str, str] = {}
     for source, path in units_notes.items():
@@ -781,7 +784,7 @@ def build(vault: Path) -> tuple[dict[str, list[Block]], list[Page]]:
         for (src, name), (title, units) in parsed.items():
             blocks[(src, name)] = Block(src, name, title or f"{name}", units)
 
-    # The sweeps annotate it.
+
     for path in coverage_notes:
         title, body = collapse_repeated_headings(clean(read(path)))
         _, routes = parse_coverage(body)
@@ -802,8 +805,8 @@ def build(vault: Path) -> tuple[dict[str, list[Block]], list[Page]]:
     for block in blocks.values():
         for unit in block.units:
             unit.truncated = not math_balances(unit.statement)
-            # A broken record is quoted as it stands; interpreting it is what
-            # lets it damage the page, and there is nothing there to interpret.
+
+
             unit.statement = unit.statement if unit.truncated else prose(unit.statement)
             unit.kind = prose(unit.kind)
         for route in block.routes.values():
@@ -867,6 +870,8 @@ def write_section_indexes(pages: list[Page]) -> None:
     ):
         listed = sorted((p for p in pages if p.path.startswith(f"{section}/")), key=lambda p: p.title)
         lines = [blurb, ""]
+        if section == "catalogues":
+            lines += [CATALOGUE_LINKS.replace("](literature-links/", "](../literature-links/"), ""]
         lines += [f"- [{p.title}]({p.path.split('/')[-1]}.html)" for p in listed]
         write(Page(f"{section}/index", title, "\n".join(lines)))
 
@@ -948,6 +953,8 @@ request links to the code.
 
 ## Where to start
 
+{CATALOGUE_LINKS}
+
 - [Every book](coverage.md) — what each one contains and how far it has been checked.
 - [The reading list](corpus.md) — which books, which editions, and the order they
   are read in.
@@ -977,6 +984,12 @@ def write_quarto(by_source: dict[str, list[Block]]) -> None:
         "project:",
         "  type: website",
         "  output-dir: _site",
+        "  resources:",
+        "    - literature-links/foundational.jsonl",
+        "    - literature-links/record.js",
+        "  render:",
+        "    - '**/*.md'",
+        "    - '**/*.qmd'",
         "",
         "website:",
         '  title: "lean-categories · corpus"',
@@ -1033,6 +1046,8 @@ def write_quarto(by_source: dict[str, list[Block]]) -> None:
         "",
         "format:",
         "  html:",
+        "    filters:",
+        "      - correspondence.lua",
         "    theme:",
         "      light: cosmo",
         "      dark: darkly",
@@ -1049,16 +1064,8 @@ def write_quarto(by_source: dict[str, list[Block]]) -> None:
     (SITE / "_quarto.yml").write_text("\n".join(lines), encoding="utf-8")
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
-    args = parser.parse_args()
-    assert args.vault.is_dir(), f"vault reference directory not found: {args.vault}"
-
-    for stale in ("sources", "catalogues", "notes"):
-        shutil.rmtree(SITE / stale, ignore_errors=True)
-
-    by_source, pages = build(args.vault)
+def rebuild_survey(vault: Path) -> None:
+    by_source, pages = build(vault)
     for page in pages:
         write(page)
     write_section_indexes(pages)
@@ -1069,7 +1076,7 @@ def main() -> None:
     statements = sum(b.size for blocks in by_source.values() for b in blocks)
     print(f"{len(pages)} pages · {statements} statements · {sum(grand.values())} checked against Lean")
 
-    # Defects in the notes are the build's business to report, not to hide.
+
     broken = [
         (block, unit)
         for blocks in by_source.values()
@@ -1083,6 +1090,61 @@ def main() -> None:
             print(f"  {unit.uid}  {block.source} {block.title}")
         print("\nEach is marked as incomplete on its page. Fix them in the vault's")
         print("foundational-corpus-units-* notes, against the book's own extraction.")
+
+
+CATALOGUE_LINKS = (
+    "[Browse source-unit correspondences](literature-links/index.qmd) · "
+    "[Download the complete Literature Links JSONL](literature-links/foundational.jsonl)"
+)
+
+
+def write_literature_pages(directory: Path, revision: str) -> None:
+    offsets: dict[str, dict[str, list[str]]] = {}
+    with (directory / "foundational.jsonl").open("rb") as records:
+        for line in records:
+            start = records.tell() - len(line)
+            if not line.strip():
+                continue
+            uid = json.loads(line)["id"]
+            if not re.fullmatch(r"FC\d{2}-[A-Z0-9]+-U\d+", uid):
+                raise ValueError(f"Invalid source-unit ID: {uid!r}")
+            source = uid.split("-", 1)[0]
+            offsets.setdefault(source, {}).setdefault(uid, []).append(f"{start}-{records.tell()-1}")
+
+    books = []
+    for source, units in offsets.items():
+        title = SOURCE_TITLES.get(source, source)
+        books.append(f"- [{title}]({source.lower()}.qmd)")
+        lines = [
+            "---", f'title: "{title.replace("*", "")}"', "search: false", "toc: false", "---", "",
+            "[All sources](index.qmd)", "", "```{=html}",
+            f'<div id="source-units" data-source-tree="{THIS_REPO}/blob/{revision}/">',
+            '<script defer src="record.js"></script>',
+        ]
+        chapter = None
+        for uid, spans in units.items():
+            block = uid.split("-")[1]
+            if chapter != block:
+                lines.append(f"<h2>{block}</h2>")
+                chapter = block
+            lines.append(f'<a id="{uid}" href="#{uid}" data-spans="{",".join(spans)}">{uid}</a>')
+        lines.extend(["</div>", "```", ""])
+        (directory / f"{source.lower()}.qmd").write_text("\n".join(lines), encoding="utf-8")
+    (directory / "_books.md").write_text("\n".join(books) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--vault", type=Path)
+    args = parser.parse_args()
+    if args.vault:
+        if not args.vault.is_dir():
+            parser.error(f"missing reference directory: {args.vault}")
+        rebuild_survey(args.vault)
+    root = SITE.parent
+    subprocess.run([sys.executable, root / "scripts/foundational_literature.py"], cwd=root, check=True)
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    write_literature_pages(SITE / "literature-links", revision)
 
 
 if __name__ == "__main__":
