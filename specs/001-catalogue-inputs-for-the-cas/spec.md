@@ -3,6 +3,7 @@
 **Feature Branch**: `001-catalogue-inputs-for-the-cas` (work lands on `main`)
 **Created**: 2026-11-25
 **Status**: Draft
+Authority: [#248](https://github.com/dzackgarza/lean-categories/issues/248)
 **Input**: The 44 lean-categories issues #182 to #225. Each is a mathematical declaration that a
 task of the lean-cas-dsl task list consumes and that `main` (`443fba9`; `f009120` for #201 to
 #211; `fc549ba` for #212 to #225) does not have. In addition, the registry and catalogue defects

@@ -5,6 +5,7 @@
 **Created**: 2026-11-25
 
 **Status**: Planned
+Authority: [#30](https://github.com/dzackgarza/lean-categories/issues/30)
 
 **Input**: The roadmap of the normalized catalogue and its release (#4) and its open work units:
 the higher classifier foundation (#30), proof-carrying expressions and the registry (#31), typed
