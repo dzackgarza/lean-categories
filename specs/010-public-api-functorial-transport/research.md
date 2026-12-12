@@ -153,6 +153,26 @@ to exhaust the body's computational dependencies. Any additional public-call
 dependencies are discovered from that one expression, not supplied as a second
 hand-maintained semantic list.
 
+A Lean declaration head is not itself an exact public address. The current
+`ComputationRef.declaration` resolves a method through its attached functor;
+distinct `.method` and `.functor` references can therefore return the same
+`Name`. The existing consumer contract requires their exact addresses to remain
+distinct, and the slot-checking implementation preserves each reference before
+substitution even when two families are definitionally equal. A bare head is
+admissible only when the authoritative registration identifies one exact public
+reference, or an actual upstream identity/comparison explicitly licenses the
+intended address. Equal names, types or resulting values do not provide that
+license. Neither provider availability nor registration order chooses it.
+
+Where a head has unresolved aliases, retain the intended tagged reference in
+the existing ordered typed prerequisite slot. The slot may carry a complete
+law-bearing functor or other already published lawful family, rather than an
+arbitrary raw function stripped of its laws. Preserve that exact reference from
+the checked `template` through application and reduction; do not discard it and
+try to infer it again from the substituted `plan`. This uses the existing
+`ComputationDerivationEntry` and `CheckedComputationPrerequisite` boundary, not
+a new alias registry, expression annotation language or primitive operation.
+
 The common consumer in cas-dsl T161/T163 supplies the following missing execution
 closure, using the existing Lean-expression and registration owners:
 
@@ -162,8 +182,12 @@ closure, using the existing Lean-expression and registration owners:
    expansion. Preserve each argument's dependent type and the declared public
    identity of every call. A derived body's own transparent definitions expose
    its program; native primitive implementations remain opaque.
-2. Resolve computational calls from the ordered slots and exact registered public
-   declaration heads, including the new object-family reference. Check each
+2. Resolve computational calls from their retained exact typed slots or uniquely
+   authoritative public-head identity, including the new object-family reference.
+   An applicable upstream identity/comparison must itself preserve the intended
+   tagged operation; a shared declaration head is insufficient. Require an exact
+   slot when that identity remains ambiguous and reject an unaddressed alias
+   before a native call. Check each
    source operation's hypotheses on the declared whole source domain. Keep
    generic administrative projections distinct from public object accessors:
    projecting a checked functor's object/map fields is ordinary interpretation;
@@ -220,7 +244,26 @@ requires no special `F`, pointed-product, diagonal or arrow-source implementatio
 in the kernel or leaf. It also checks a malformed body with an unlisted source
 accessor/private computational leaf, not merely a well-typed declaration name.
 
-T001 owns the exact object-reference completion and its full-family probes;
+The exact-address control uses an alias already present at the pinned source:
+[Semantics/Foundation/Cardinality.lean](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean)
+registers `.method ⟨"meth.cardinality"⟩` and
+`.functor FunctorId.setsCardinality` (`fun.sets.cardinality`), both resolving to
+`CasCatalogue.Foundation.Cardinality.setsCardinality`. The existing
+`ComputationProbes.lean` checks this same method/functor declaration relation.
+In the finite-cardinality restriction, publish a plan taking the whole lawful
+cardinality functor through the explicitly addressed method slot, with the
+checked complete-family equality to the declared finite target. The positive
+consumer case must retain that exact method address and execute through its
+declared finite binding. The corresponding lawful body containing the shared
+bare head without an exact slot or applicable identity license must be rejected
+as ambiguous before native invocation, even if only one candidate has a binding.
+This adds no mathematical domain or cardinality primitive. Apply the same
+address rule to every required sum, product, pointed and Arrow body; all must be
+expressible and admitted with their original dependent laws. An unresolved
+address or unsupported lawful body leaves the core gate open.
+
+T001 owns the exact object-reference completion and preservation of tagged
+addresses. T008 owns the actual cardinality-alias positive/negative probes;
 T002 and T004–T008 publish the required initial derived bodies; T011 exports and
 freshly imports their checked closure. T009/T010 and T012 supply the separate
 extension publication. Every later receiving task applies the same publication
@@ -288,6 +331,10 @@ public coproduct expression with its Option model and the catalogue's actual
 Elements(identity) pointed-set construction, including object/map actions,
 the selected point and the forgetful comparisons. Establish identity and
 composition for arbitrary maps, not only for bijections. Empty input is included.
+The checked derivation equality is to the registered chosen-coproduct model.
+Its comparison to Option/Pointed is a natural isomorphism with the stated object
+and map components, not an equality of different carrier types. Chosen-product
+comparisons retain the same distinction.
 
 ### Forgetting and composites
 
@@ -316,6 +363,11 @@ its domain functor. Objects are actual pointed maps and morphisms are commuting
 squares. An operation available on finite pointed sets composes with domain;
 its map action uses the left component of the square. Existing constructors,
 operations, and foundational definitions do not gain knowledge of this source.
+The initial T001/T011 release already contains the generic parameterized Arrow
+constructor and its source, target, defining-map and square-component public
+families, or checked bodies grounded in initial primitives. T010 supplies the
+genuinely new FinPointed-specific source instance and composed body; it cannot
+add a late native domain/component port to the frozen baseline.
 
 ### Finite parallel routes and a disagreement control
 
@@ -342,7 +394,9 @@ $X=\{0,1,z\}$, $q$ the inclusion, and the endomorphism $e$ fixing $0,1$ and
 sending $z$ to $0$. A natural isomorphism's component $h$ would satisfy
 $h(0)=1$ and $eh=he$. Thus $e(h(z))=h(e(z))=1$; because $e^{-1}(1)=\{1\}$,
 $h(z)=1=h(0)$, contradicting injectivity. Formalize this finite proof through
-the same public declarations. An arbitrary isomorphism at a single object is
+the same public declarations: $K=S(1,1)$, $X=S(K,1)$, $q=i_L$, $z=i_R$ and
+$e=[q,q\circ i_0]$, where $i_0:1\to K$ is the first public injection.
+No private enumeration supplies the control. An arbitrary isomorphism at a single object is
 not a comparison of the route family.
 
 Accordingly, a pointed-level operation with these unlicensed competing routes
