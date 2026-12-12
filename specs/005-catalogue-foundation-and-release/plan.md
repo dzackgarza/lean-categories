@@ -37,7 +37,7 @@ generated from `RegistrySnapshot`
 | M1 | Every classifier, row, constructor, family, operation and method is mathematics of this repository | pass |
 | M2 | Each statement is read from FOUNDATIONS or its cited source | Contract F |
 | M3 | No `sorry`, no axiom; `just test` at the milestone | Contract F; T026 |
-| M4 | Operations at their generating category; inheritance by structural functors | FR-014, FR-015 |
+| M4 | Operations at their generating category; public composition along structural functors | FR-014, FR-015 |
 | M5 | Total operations; numerals as universal images | FR-014 |
 | M6 | Comparison cells are data; chosen structure never from existence | FR-003, FR-008, FR-015 |
 | M7 | One field per meaning; the export comes from the registry | data-model.md; FR-010, FR-019 |
@@ -146,3 +146,10 @@ scripts/                     # publish_prove2me.py, extract_cards.py, export
 ## Complexity Tracking
 
 No constitution violation needs justification.
+
+
+## Complete higher receiving implementation
+
+Use the existing compatible Mathlib simplicial-set/quasi-category definitions and prove the missing concrete model, classifier, nerve, stable realization and compositional comparison facts in `LeanCategories/CategoryTheory/Higher/` and `Catalogue/Higher/`. The exact dependent obligations and source/reuse decision are [higher-obligations.md](higher-obligations.md); task T204–T209 implements them with the existing mathematical workflows and Lean check boundary. The incompatible InfinityCosmos package is source evidence, not an undeclared dependency. Keep the existing syntax, interpretation and registry as the single publication mechanism.
+
+The actual declaration graph is [declaration-dependencies.dot](../010-public-api-functorial-transport/declaration-dependencies.dot). In particular, ordinary complex constructor/action children supply the inputs of the stable comparison; their complete release also includes that comparison. All retained version reductions participate in the full adequacy conjunction without delaying the finite core. No task is complete from a conditional theorem with missing instances or from an ordinary homotopy-category comparison alone. Final publication uses the existing fresh RegistryConsumer with its actual compatible compiler/dependency tuple.

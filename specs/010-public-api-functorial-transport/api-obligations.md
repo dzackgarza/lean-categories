@@ -65,9 +65,13 @@ The constructor, action and release tasks each run their own module with the
 existing admitted `just test-file <module>` / `lake env lean <module>` boundary
 and required independent kernel replay. No new checker or runner is introduced.
 
-The exact members of all products are A01 through the version's last numbered
-row, with earlier ports retained only on their own admitted domains. The explicit
-version-domain paragraph adds every expressly required per-port extension.
+For version v, the exact members of all four products are precisely the individual
+A-rows whose literal `first required at version` (the source Since field) is at
+most v, in the displayed row order. Row numbers need not be ordered by Since;
+neither a prefix ending at a counted row nor the number of rows determines the
+set. The exact members are listed in downstream-owners.md. Earlier ports retain
+only their own admitted domains; the explicit version-domain paragraph adds
+every expressly required per-port extension.
 Statements cannot omit a row or choose easier conjuncts. An empty module,
 `True`, a declaration-existence check, an axiom/sorry, a smaller domain or a
 selected example cannot satisfy any stage. Necessary laws are proved with the
@@ -2991,11 +2995,11 @@ T089 graph controls and T079's broader inventory without a second graph operatio
 
 ### 005-finite-sets-A02
 
-**Fixed dependent statement (first required at version 0).** For X,Y∈Ob(FiniteSets) with decidable equality on U(X), and L∈List(U(X)×U(Y)) listing each first coordinate exactly once, graph.finite_sets denotes f:X⟶_FiniteSets Y with the prescribed function graph.
+**Fixed dependent statement (first required at version 0).** For X,Y : FintypeCat.{u}, and L∈List(X×Y) whose first coordinates list X exactly once, graph.finite_sets denotes f:X⟶_FiniteSets Y with ∀x y, f(x)=y ↔ (x,y)∈L. Its mathematical telescope has no public DecidableEq binder.
 
 **Required equations:** the full parameterized value/function equalities and every proposition in the fixed dependent statement; every free parameter ranges over the stated type and hypotheses.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these old headers do not prescribe the repaired public telescope.
 
 - `graph.finite_sets` (`graphLiteral`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/FiniteObjects.lean).
   `denotation` = [`CasCatalogue.Foundation.FiniteObjects.finiteOfGraph`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/FiniteObjects.lean).
@@ -3006,6 +3010,33 @@ T089 graph controls and T079's broader inventory without a second graph operatio
       (X : LeanCategories.Foundation.Mathlib.FiniteSets.{u}) ⟶
         (Y : LeanCategories.Foundation.Mathlib.FiniteSets.{u})
   ```
+
+**Required public telescope repair.** At the same `graph.finite_sets`
+address, publish the mathematical family
+`{X Y : FintypeCat.{u}} (l : List (X × Y))
+(total : ∀ x, x ∈ l.map Prod.fst) (nodup : (l.map Prod.fst).Nodup) : X ⟶ Y`
+without a public `DecidableEq X` instance. For all x,y require
+`finiteOfGraph l total nodup x = y ↔ (x,y) ∈ l`; totality and uniqueness
+supply the actual function on every admitted input. After the actual finite-set
+forgetful functor, this arrow is the repaired `graph.sets` arrow on the same
+carrier, list and hypotheses. On every old decidable input it agrees with the
+pinned finiteOfGraph body, with actual endpoint and function equality; the
+comparison is independent of the selected decision procedure. Retain all
+original graph/identity/composition and finite-to-countable comparison laws.
+This is one repaired public family, not a second graph operation or primitive.
+
+The original native admission remains the actual supplied finite total
+single-valued graph with its declared public equality/input operations.
+Semantic graph formation neither supplies arbitrary point equality nor requires
+an unmentioned carrier instance. No saved enumeration, constructor recipe or
+private conversion may replace the published function and forgetful comparison.
+
+**Exact receiving owner.** Feature001 T395/T396/T397 delivers respectively
+this lawful telescope/value, the full graph and restriction/forgetful equations,
+and the complete publication. T398/T399/T400 retains the same fields on its
+explicitly extended per-port domain. T395 uses T365's repaired Sets graph
+declaration; T396 uses T366's actual checked body/comparison. Those are formal
+public-telescope dependencies, not extra native primitive providers.
 
 **Original additional interface constraints.** graph.finite_sets; actual total graph and finite endpoints.
 
@@ -12633,6 +12664,18 @@ targets. All existing registered IDs are retained; no parallel operation is adde
 **Fixed dependent statement (first required at version 0).** Bounded finite free tensor complex has degree n the direct sum over i+j=n and differential d⊗id+(-1)^i id⊗d on degree i. For the selected cochain map f:C→D, the mapping cone has terms D^n⊕C^(n+1), signed differential (y,x)↦(d_D y+f^(n+1)x,−d_C x), actual inclusion D→Cone(f), projection Cone(f)→C[1], and retained degreewise biproduct maps. Its triangle is in the homotopy category, with the declared comparison into the derived category. A chosen free resolution is an actual augmented bounded nonpositive complex with selected finite free terms and quasi-isomorphic augmentation to the degree-zero object. Derive Tor/Ext using adequate chosen resolutions, tensor/Hom and homology; the original full #7/#9 workloads remain Modules@2.
 
 **Required standard expansions:** SUBOBJECT. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
+
+**Higher comparison owner and stage.** The `Values`/`Actions` fields
+contain the displayed ordinary complexes, differentials, maps, signed cones,
+ordinary derived comparison and adequate chosen resolutions. The remaining
+`Laws` includes the actual stable realization/cofiber/augmentation and derived
+scalar-extension comparisons fixed in [005 H208](../005-catalogue-foundation-and-release/higher-obligations.md#h208--stablederived-comparison-and-the-existing-complexes).
+It includes their actual maps and coherences, not only a Boolean adequacy claim.
+Thus 009 T159/T160 supplies H208's ordinary inputs, and the complete 009 T161
+release consumes 005 T208. Statement-only types can quantify over the prescribed
+higher interface; they do not assume or import its future proof inhabitants.
+No full higher execution or new native primitive is required for the ordinary
+constructor/action implementation.
 
 **Original additional interface constraints.** FOUNDATIONS stable enhancement and relative tensor; ChainComplexModel/StableEnhancement; explicit sign and indexing comparisons.
 
