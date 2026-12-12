@@ -1,5 +1,16 @@
 # lean-categories
 
+## CAS core and functorial transport
+
+The first cas-dsl prerequisite is the [public API transport specification](specs/010-public-api-functorial-transport/spec.md),
+with [ordered formal tasks](specs/010-public-api-functorial-transport/tasks.md).
+The required witness tests composition from guaranteed source APIs into target constructors using finite
+sets, free pointing, forgetting, products, actual arrow actions, and compositional
+extensions. The [later owner map](specs/010-public-api-functorial-transport/downstream-owners.md)
+retains every category-version request and its separate formal implementation
+tasks. Substantial cas-dsl-directed mathematics follows the kernel's core gate.
+
+
 The centralized Lean baseline of categorical constructions. Downstream projects require
 this package and import the trees they need; no construction is duplicated downstream.
 
@@ -57,7 +68,7 @@ Consumption is staged, and each release names the stages it supports:
 | --- | --- | --- |
 | 1 | registry rows resolved by stable ID (`cat.`, `fun.`, `cell.`, `obj.`, `op.`, `mor.`, …) | this repository |
 | 2 | typed category and functor expressions | #31, #54 |
-| 3 | operation declarations and inherited-method resolution inputs | #28, #53 |
+| 3 | operation declarations and public-functor composition inputs | #28, #53 |
 
 `CasCatalogue.RegistrySnapshot.snapshot` returns the rows of the current environment;
 `findEntry?`, `hasEntry` and `declarationNames?` resolve one row and the Lean declarations it
@@ -173,7 +184,7 @@ assertion of structure is a **lift**; transport is **(homotopy) pullback**; comp
 structures are imposed by a **limit**; comparisons are **higher cells**; equations and
 coherence come from **operation-built diagrams and fillers**; a named special object is
 usually a **value of a generic functor**; a theorem is a **factorization, lift, or
-comparison** — never data baked into a definition; computation is inherited along the
+comparison** — never data baked into a definition; computation is composed through the public APIs of the
 same functorial structure. The current code is a 1-/2-truncated *realization* of that
 foundation, never the foundation itself.
 

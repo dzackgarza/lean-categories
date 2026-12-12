@@ -59,7 +59,7 @@ interactive work"; `docs/agents/citation-sources.md`.
 Sources: `AGENTS.md`, "Auditable as mathematics alone"; `justfile`, recipe `test`;
 `CONTRIBUTING.md` LC-07.
 
-### M4. Declaration at the generating category; inheritance by functorial composition
+### M4. Declaration at the generating category; public API composition
 
 - An operation, property or structural fact must be declared once, at the lowest category at
   which it is generated, at its true generality (least-host ownership).
@@ -316,4 +316,11 @@ and their budgets are specified; now it names `docs/beam-feedback.md` as the fee
 specification and `docs/build-timings.md` for the timing records. Editorial: the obligations are
 unchanged.
 
-**Version**: 5.1.2 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-12
+**Amendment (2026-12-12, M4).** The heading formerly named inheritance by functorial
+composition; it now names public API composition. This editorial correction
+states the existing requirement directly: richer categories use the declared
+structural functor and its public operations. The complete M4 obligations are
+unchanged; the heading does not authorize class inheritance or retained
+constructor state.
+
+**Version**: 5.1.3 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-12

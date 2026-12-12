@@ -11,6 +11,25 @@ Every authorized repository assignment, including research, review, diagnosis, b
 > task IDs, order, prerequisites, acceptance criteria and evidence. Verify the transfer
 > on the issue before retiring the old tracker. An open obligation stays open.
 
+## CAS core prerequisite: public API transport
+
+For cas-dsl-directed work, first complete the mathematical prerequisite
+[feature 010](specs/010-public-api-functorial-transport/spec.md) and its
+[concrete tasks](specs/010-public-api-functorial-transport/tasks.md). A separate
+implementer in this repository owns these declarations and proofs; the cas-dsl
+worker consumes the published pin. Constructors take outputs of public APIs;
+functor actions use only the operations guaranteed on their declared source
+and compose them into target constructors. No class inheritance, ancestral
+payload, packet, or remembered construction history supplies missing structure.
+
+The finite set/pointed-set witness, its map actions, products and compositional
+extension are prerequisites of cas-dsl's core gate T172. For cas-dsl assignments,
+substantial later category mathematics follows that gate. Follow exact missing
+prerequisites immediately; do not require a whole unrelated category, corpus
+sweep, tooling programme or release. Other authorized mathematical work retains
+its existing repository-wide order. The complete later requests and their owner
+tasks are linked by [downstream-owners.md](specs/010-public-api-functorial-transport/downstream-owners.md).
+
 # Ground everything in INTENT.md (read before anything else)
 
 Use the [shared math container](https://github.com/dzackgarza/ai-review-ci/blob/main/SAGE-CONTAINER.md#use-the-image)
@@ -570,10 +589,10 @@ This is not an implementation checklist. It is the set of questions that recover
 - Are multiple mechanisms being introduced where one classifier, pullback, or diagram-of-fillers already covers them?
 - Does the design reduce the number of independent choices future agents must preserve?
 
-### 10.5 Computational inheritance
+### 10.5 Public API composition
 
 - Is the method attached to its mathematical domain?
-- Does an object acquire the method by functorial composition and known structure?
+- Does the computation compose only public operations guaranteed on its whole declared source domain?
 - Is chosen data represented as an honest section or structured object rather than a backend flag?
 - Is the user being exposed to engineering categories or route choices that the mathematics was meant to hide?
 
@@ -605,7 +624,7 @@ Before you apply the alignment lens to a concrete case, read sections 11–12 in
 
 An agent entering this programme can use the following orientation verbatim:
 
-> This project builds one higher-categorical mathematical language, a Lean formalization of that language, leaves that register backend computations (Sage’s among them) for its operations, and a computational DSL whose users see only ordinary mathematics. The purpose of the higher-categorical layer is simplification: classifiers, lifts, pullbacks, higher cells, diagram fillers, truncations, and generic functors replace duplicated nodes, local rules, route metadata, and backend-shaped ontology. Work is aligned when it is stated at the lowest level where it is generated, in standard mathematics auditable by a working mathematician, and when later domains become instances rather than refactors. Values of generic constructions are not primitives; implications are theorems, not definitions; chosen structures are named sections; comparisons are higher cells; invariants retain their correct truncation; homological properties are presented through their governing exact sequences and obstruction objects. Lean proofs and green builds establish internal correctness only after the definitions have been shown to model the intended mathematics. Sage is an implementation and empirical inventory, not the mathematical authority. The DSL user receives a ring, module, lattice, scheme, stack, spectrum, or infinity-category—not an engineering wrapper—and computational methods are inherited invisibly along the same mathematical functors. Before producing code or a plan, recover this long horizon and ask whether the proposed local construction deletes degrees of freedom or merely adds machinery around a symptom. Before authoring any construct, search Mathlib first (the pinned source in `.lake/packages/mathlib` is ground truth), then prior Lean formalizations on the web and specifically `google-deepmind/formal-conjectures`; import, reuse, or extend what already exists, and relate every new definition to the standard construction it sits beside—reinvention is the default failure mode, never the default action.
+> This project builds one higher-categorical mathematical language, a Lean formalization of that language, leaves that register backend computations (Sage’s among them) for its operations, and a computational DSL whose users see only ordinary mathematics. The purpose of the higher-categorical layer is simplification: classifiers, lifts, pullbacks, higher cells, diagram fillers, truncations, and generic functors replace duplicated nodes, local rules, route metadata, and backend-shaped ontology. Work is aligned when it is stated at the lowest level where it is generated, in standard mathematics auditable by a working mathematician, and when later domains become instances rather than refactors. Values of generic constructions are not primitives; implications are theorems, not definitions; chosen structures are named sections; comparisons are higher cells; invariants retain their correct truncation; homological properties are presented through their governing exact sequences and obstruction objects. Lean proofs and green builds establish internal correctness only after the definitions have been shown to model the intended mathematics. Sage is an implementation and empirical inventory, not the mathematical authority. The DSL user receives a ring, module, lattice, scheme, stack, spectrum, or infinity-category—not an engineering wrapper—and computational operations are evaluated by composition through the public APIs of those mathematical functors. Before producing code or a plan, recover this long horizon and ask whether the proposed local construction deletes degrees of freedom or merely adds machinery around a symptom. Before authoring any construct, search Mathlib first (the pinned source in `.lake/packages/mathlib` is ground truth), then prior Lean formalizations on the web and specifically `google-deepmind/formal-conjectures`; import, reuse, or extend what already exists, and relate every new definition to the standard construction it sits beside—reinvention is the default failure mode, never the default action.
 
 ---
 

@@ -14,6 +14,25 @@ Read with the [constitution](../../.specify/memory/constitution.md), the [plan](
 [tasks](tasks.md). Paths are relative to `LeanCategories/`. `Sem/` is `Catalogue/Semantics/`.
 `Reg/` is `Catalogue/Registry/`.
 
+## Core transport before broad category work
+
+The [public API transport feature](../010-public-api-functorial-transport/spec.md)
+and its initial T001–T008/T011 publication provide the mathematical prerequisite
+of cas-dsl T160. After its working baseline is frozen at T168, formal tasks
+T009/T010 and final publication T012 enable the extension acceptance T169 and
+core exit T172. Constructors consume typed outputs of public APIs; executable
+functors use only source-guaranteed operations and target constructors, on both
+objects and maps. They use no inherited state, transport packets or remembered
+constructor arguments. Complete that finite witness before prioritizing the
+broader category interfaces below for cas-dsl. Their full requirements remain.
+
+The [owner map](../010-public-api-functorial-transport/downstream-owners.md)
+binds every existing category version to concrete tasks in this repository.
+Each receiving task includes the constructor-input, arrow-action and law/release
+substeps in its task file. A separately assigned formal implementer completes
+those tasks and returns the published declarations; a downstream worker cannot
+replace them with local semantics.
+
 ## Mathematical interfaces of the category versions
 
 The original [statement-to-operation analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md)
@@ -41,8 +60,8 @@ evaluation and composition; selected algebraic operations and coherent
 arity families; universal constructions and mediating maps; property
 classifiers; invariants on the core; and the fibres of noncanonical
 presentations and choices that it requires. Use the actual generating
-category of each operation. Derive inherited and coordinate operations
-from the intrinsic construction with their selected comparisons.
+category of each operation. Derive transported and coordinate operations
+by composition through the intrinsic public constructions and their selected comparisons.
 
 In particular, retain free versus chosen basis versus finite generation
 and the actual abstract-map, basis-preserving and chosen-lift categories
@@ -100,8 +119,8 @@ continuations, rather than special-purpose cardinality formulas for those
 examples. The same formal inputs serve the first direct Lean calls and the
 subsequent DSL.
 
-The initial mathematical frontier is the ordinary categorical construction
-calculus, independently of specialized research examples. Establish the
+After cas-dsl's core gate T172, the next broad mathematical frontier is the
+ordinary categorical construction calculus, independently of specialized research examples. Establish the
 actual finite diagram and functor calculus, slice/coslice/pointed categories,
 subobject/quotient maps, elementary algebraic structures and free objects,
 the complete selected ordinary module and presentation interfaces, both
