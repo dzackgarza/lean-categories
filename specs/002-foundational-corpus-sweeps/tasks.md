@@ -16,6 +16,10 @@ tasks or units), its check and its decisions. The contracts S, D, C, R, M and T 
 
 ## Repository-wide execution order
 
+For the current cas-dsl-directed programme, apply [CAS-directed precedence](#cas-directed-precedence)
+before the default bands below. That scoped rule selects the actual finite-core
+tasks and their required declarations, without an unrelated whole-band bootstrap.
+
 This is the work order of **all existing Spec Kit features**, not another issue queue. Each entry
 below references the actual task checklist in the named feature; there are no duplicate completion
 flags. A range means its inclusive ascending task IDs, in the stated row position. The phase
@@ -72,6 +76,27 @@ T009–T086 precede independent proofs. Before each new corpus unit run
 `python3 scripts/output_check.py` (corpus-execution.md, "Check output before choosing more work").
 T107 and T111 certify the corresponding feature task lists after their own obligations hold;
 they do not create duplicate implementations.
+
+### CAS-directed precedence
+
+The owner's 2026-12-12 cas-dsl assignment adds the exact public-API transport
+prerequisite [010 T001–T013](../010-public-api-functorial-transport/tasks.md).
+For a cas-dsl-directed assignment, take that closure before broad category or
+corpus work, following only its actual missing prerequisites. Initial T001–T008
+and publication T011 feed cas-dsl T160. Its working baseline is frozen at T168;
+T009/T010 remain absent from that initial pin and unexposed to baseline development.
+Isolated formal preparation may precede the freeze; the separate T012 publication
+follows it and enables the unchanged-consumer trial T169. T013's producer work
+begins early and its current-consumer acceptance follows T168, before T172;
+the whole feedback task is not a bootstrap prerequisite for the first definitions.
+Use the checked [cross-owner dependency graph](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/core-dependencies.dot)
+and the exact authenticated assignments in [Owner task dispatch](../010-public-api-functorial-transport/plan.md#owner-task-dispatch).
+Substantial later cas-dsl-directed mathematical tasks in
+[the complete owner map](../010-public-api-functorial-transport/downstream-owners.md)
+follow cas-dsl T172. Completing a whole unrelated Groundwork or Definitions band
+is not an invented prerequisite of this finite witness. No existing requirement
+or unchecked task is dropped. Independently assigned mathematical research
+continues under the bands above.
 
 ## Open nodes of `TODO.md`, open COMPLAINTS.md items and their tasks
 

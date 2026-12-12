@@ -1460,3 +1460,1859 @@ never from setup, transport success or a green isolated probe.
 
 Deliver in the repository-wide definition-first Spec Kit order (constitution M11).
 Each issue closes when its acceptance holds on `main`; the kernel then pins the revision. The milestone T042 runs once after the last phase.
+
+## Public API substeps for CAS-directed owner tasks
+
+[Feature 010](../010-public-api-functorial-transport/spec.md) establishes the core
+mechanism first. The [complete domain map](../010-public-api-functorial-transport/downstream-owners.md)
+names which category versions consume the tasks below. For each named unchecked
+task, the numbered substeps below are part of its full acceptance. Its original
+checkbox owns its whole scope; the exact domain children below own their named releases. These substeps do not replace its earlier
+requirements. Previously checked tasks referenced by the map remain unchanged:
+they contribute only their actual published results, and do not discharge new
+domain expansion owned by an unchecked task.
+
+For each version, use its complete linked domain and public-signature request,
+including later expansions. Independently establish the mathematics from this
+repository, Mathlib and cited sources. A consumer request is not evidence of a
+theorem. A separate formal implementer is assigned here and returns the exact
+commit, declarations, checks and release pin. For cas-dsl-directed work these
+later substeps follow cas-dsl T172; the exact finite prerequisite is instead
+owned by feature 010 T001–T012.
+
+Each decomposition ends with a checked export at the public mathematical owner.
+Constructor inputs have public producers; object and arrow expressions use only
+their declared source API; laws and comparisons hold on the full domain; positive
+and separating cases use the actual public declarations. Constructor history,
+packets, inherited layout and backend results provide no mathematical structure.
+
+| Task | Substep 1: constructors and inputs | Substep 2: actual map action | Substep 3: laws and publication |
+| --- | --- | --- | --- |
+| T007 | Actual whole-subset/domain constructors and selected inclusions. | Their maps and admitted cycle comparison. | Prove the licensed identity comparison; keep the empty proper-subset separation. |
+| T015 | Zero from the public additive-monoid unit operation. | The selected additive-map action. | Prove unit preservation; no other numeral follows from this source. |
+| T017 | The coslice constructor from the chosen additive unit map. | Its structural and numeral actions. | Prove numeral and coslice comparisons without inferring one from a carrier. |
+| T019 | Each notation's existing typed public operation and inputs. | Its declared operation expression. | Validate the unique mathematical meaning; notation adds no source structure. |
+| T021 | Polynomial coefficient/index parameters and actual algebra structure maps. | Induced coefficient and polynomial maps. | Prove the algebra/presentation comparisons. |
+| T023 | Opposite, Spec, relative Spec and actual slice structure arrows. | Contravariant ring-to-scheme action and induced slice maps. | Prove the variance and selected slice/base comparison equations. |
+| T025 | Global points and declared carrier, inclusion and application operations. | The actual selected reading maps. | Prove selection comparisons and refuse readings without declared maps. |
+| T027 | Actual index families, callable coefficient maps and summability/limit hypotheses. | Binder operations from the public families and maps. | Prove the stated finite/infinite sum, product, series and limit comparisons at their exact domains. |
+| T033 | Property-classifier refinement from declared evidence. | The actual refinement/forgetful maps. | Prove comparison/uniqueness; chosen structure needs its own constructor. |
+| T035 | Generic core constructor at the exact category. | The induced functor action on actual inverse maps. | Prove naturality and core comparisons. |
+| T037 | Actual choice fibre with public projections and comparison maps. | The selected objects' permitted morphism actions. | Prove selection laws; choice is a mathematical object, not stored ancestry. |
+| T039 | Progressions, sections and specified enumerations. | Actual image and selected index/inverse-index maps. | Prove image and index equations on the stated domain. |
+| T041 | Selected order relations, monotone maps, core order isomorphisms and initial-segment data. | Forgetful and order-type actions. | Prove their comparisons and distinguish ordinary from natural ordinal arithmetic. |
+| T046 | Topological/metric objects and actual continuity/nonexpansiveness hypotheses. | Subspace, product, quotient and finite universal-construction maps and factors. | Prove universal equations; separate discontinuous, expanding and invalid-metric cases. |
+| T048 | Ideals as actual subobjects of the regular module. | Inclusions and corresponding commuting squares. | Prove the ideal/core/regular-module comparisons. |
+| T052 | Scalar, carrier and value modules and the actual bilinear map. | The actual carrier and value map actions. | Prove their form compatibility and structural-functor comparisons. |
+| T056 | Supplied ring homomorphism and module action. | Scalar extension/restriction and cartesian comparisons. | Prove base projection and variance laws, preserving selected parameters. |
+| T060 | Actual definite/indefinite formed-lattice property inputs. | The property inclusions and arrow actions. | Prove restricted comparisons without changing the lattice/form. |
+| T062 | Actual free/even/unimodular property hypotheses. | The declared inclusion functors. | Prove comparisons without selecting a basis or isomorphism from a property. |
+| T064 | Ring and scalar operations at declared universe/base generality. | Actual public ring/module operation actions. | Prove operation agreement at the stated generality. |
+| T065 | Cardinal sum, product, power and embedding-comparison inputs. | The declared discrete and ordered cardinal actions. | Prove finite/countable/continuum comparisons without identifying countability with infinity. |
+| T066 | Real/complex approximation choice fibres with actual error bounds. | Public coordinate/value/error projections. | Prove admissibility and existence with all required strict inequalities. |
+| T067 | The specified complex square-root operation and branch convention. | Its declared map on the actual source. | Prove its equations without asserting that arbitrary root choices are canonical. |
+| T068 | Normalization, nonzero inputs, units and factor multisets. | The requested factorization/presentation operations. | Prove reconstruction and UFD-domain restriction comparisons. |
+| T069 | Prime/irreducible predicates and normalized divisibility gcd. | Their declared actions and restricted formal decisions. | Prove comparisons; a gcd need not generate the ideal. |
+| T070 | Nonzero polynomial source and actual root multiplicities. | The root multiset/support and admitted coefficient comparisons. | Prove support/count laws at exact coefficient hypotheses. |
+| T071 | The power-series quotient by its actual power ideal. | Projection and coefficientwise induced maps. | Prove truncation and universal comparisons while preserving the coefficient ring. |
+| T072 | The supplied coefficient-ring homomorphism and injectivity hypothesis. | The induced formal-series map. | Prove coefficient equations and the declared inclusion. |
+| T073 | Actual square matrices, determinant and unit predicate. | The declared matrix operation and formal decision procedure. | Prove determinant/unit comparison and positive/separating decisions. |
+| T074 | Admitted function/linearity inputs and exact source/target frames. | Linear map, image mono and selected matrix comparisons. | Prove image-rank and finite-cardinal observations on the actual maps. |
+| T075 | Cyclic-property domain, quotient and scalar-restriction inputs. | Actual carrier/quotient maps and separately selected generator/cover mediators. | Prove cyclicity, action and mediator laws without choosing a generator from the property. |
+| T076 | Requested polynomial Kähler differential module, universal derivation and linear derivative specialization. | The actual differential comparison, constants kernel and induced maps. | Prove universal/derivative comparisons at the correct hypotheses. |
+| T077 | Selected rankings, inverses, standard indices and frames. | Rank/unrank, transported order and carrier comparison maps. | Prove inverse/order equations, including rank-zero and nonenumerable positive-real-rank cases. |
+| T078 | Actual finite-family/free-module map defining the ideal. | Image inclusion, cover, quotient, generator choice and annihilator maps. | Prove generated-image and selection comparisons, including empty input. |
+| T080 | The actual evidence procedure and admitted mathematical domain. | Its formal operation on declared inputs. | Prove the conclusion at that domain; native computation is not proof and a missing decision is not false. |
+| T081 | Exact supported symbolic predicates/callable maps and their hypotheses. | Polynomial, image, continuity and smoothness comparisons. | Prove the requested restricted decisions without general infinite extensional-equality claims. |
+| T082 | Actual product/limit diagrams in groups. | Projections, equalizer/pullback factors and supplied comparison maps. | Prove universal and nullary equations without epi-only restriction. |
+| T085 | Units through their actual public functor. | Inverse and selected presentation maps. | Prove identification; one invertible element does not make its ring a field. |
+| T086 | Generic automorphism/stabilizer construction at its actual category. | Its licensed actions and selected maps. | Prove the specified comparisons; arbitrary structural functors do not transport category-dependent automorphism objects. |
+| T089 | The full required finite extents, graph maps and literal/structural inputs. | Public application, identity, composition, inclusion and actual finite comparisons. | Prove extensionality, membership and cardinal comparisons; all original Symbols obligations remain. |
+| T095 | The property-only countable integer object. | Its actual forgetful identification. | Prove finite/infinite named cardinal observations without adding a chosen encoder. |
+
+## Exact domain delivery children
+
+The following unchecked tasks are separately assignable mathematical interface
+deliveries. They refine the broader owners named in
+[the complete domain map](../010-public-api-functorial-transport/downstream-owners.md).
+Use the exact authenticated assignments in
+[Owner task dispatch](../010-public-api-functorial-transport/plan.md#owner-task-dispatch).
+No old checkbox is reinterpreted as proving a new requirement. Every version has
+three exact child IDs: public constructors/results; morphism and derived-body
+actions with the laws needed for their types; and remaining laws, comparisons
+and checked publication. All three share the complete version requirements,
+preserving each port's actual admitted domain. A later version extends an earlier
+port only where its specification explicitly requires that extension; admitting
+more carrier objects does not extend every old port to those objects. The version
+scope is the complete collection of these per-port obligations, not their
+Cartesian product with all version carriers. In particular, a finite-only port
+does not become available on arbitrary infinite sets. A transport C→D may use a
+port only when its preconditions hold on every admitted input of C; otherwise
+restrict its source to the corresponding declared subcategory. A partial-method
+fallback cannot establish whole-source transport. The children form one tightly
+coupled commit unit.
+A version is complete only when all three children and every cumulative API row
+satisfy acceptance on that row's precise admitted domain.
+Derived interfaces use the existing normalized computation derivation publication:
+the checked Lean body and whole-family proof are the executable source. Exact
+ordered slots and registered public computational heads retain their owners;
+the common consumer validates public-call closure and grounded availability.
+Each address retains its exact tagged reference. A bare head requires unique
+authoritative identity or an applicable upstream identity/comparison; unresolved
+aliases use the existing exact-reference typed slots, including whole lawful
+families where needed. Equal Names/types and provider order cannot choose an
+address; an unaddressed ambiguity is rejected before native invocation.
+Authority comes from the existing typed publication, not the number of currently
+loaded matching Names; adding an alias cannot reinterpret a published call.
+Required comparison components are genuine morphism families in their actual
+target categories. Publish their exact existing-interface morphism references,
+checked bodies and laws while retaining the owning cell; a derived constructor
+path is not permission for native execution. A whole higher cell is not relabeled
+as a morphism of the base category. The map/release children deliver any missing
+component families before a consumer uses them.
+A declaration name alone, a new bespoke leaf port or a second body registry does
+not complete this obligation.
+
+A child reuses the actual declarations of its listed owners. It does not import
+an umbrella task's unrelated domain or scheduler dependencies. For example,
+finite topology is independent of schemes; finite actions are independent of
+arbitrary presented-group delivery; the selected module/power domains are
+independent of a full non-PID splitting or Clifford/differential-graded programme.
+Missing mathematical prerequisites are completed at their actual declaration
+owner as part of the child's specified closure. Cross-category co-development
+named in the map is coordinated at those exact receiving tasks, with their
+actual public declarations shared; a mutually required declaration is not turned
+into an impossible pair of whole-task completion prerequisites.
+
+All these later CAS-directed tasks follow cas-dsl feature 001 T172. The small
+pre-gate closure is owned separately by feature 010; reusing it does not close a
+full category version. Each child requires a separately assigned implementer in
+lean-categories, independent mathematical source/reuse review and required Lean
+checks. The native implementer receives the resulting formal pin and public
+declarations; native code and expected native answers do not define their meaning.
+
+Each literal Unit below is one attributable commit. The private unit recipe is
+`just test-commit`, applied to its actual staged scope through the existing hook.
+The complete version release is that unit's milestone; its private push recipe
+is `just test-push` through the actual outgoing-ref hook. These existing recipes
+do not replace the task's mathematical acceptance or independent source review.
+Commit/push identities and command results are recorded privately in the owning
+native run, never as a replacement for delivered declarations. No new checker or
+status ledger is introduced.
+
+Every unit below also binds its actual focused Lean acceptance module and three
+named assertion groups, with the complete source API rows numbered A01 onward.
+These are planned source files/check declarations at the existing Catalogue
+semantic-test boundary, not additional mathematical models or a registry of
+signatures. Reuse the definitions and proofs at the listed mathematical owners.
+At the mathematical statement stage, materialize the exact propositions and
+dependent type assertions fixed by those rows in the named module; obtain the
+required independent statement acceptance before allocating proof or executable
+implementation work. The allocation names that module, its exact fully qualified
+proposition/check, the row's complete source hypotheses and the accepted plan pin.
+An assertion-group name is not itself a proposition: its members must have the
+actual general Lean types fixed by the rows, including universe/domain conditions,
+not a constant True, a declaration-existence test or an easier selected example.
+The constructor group checks every row's public input telescope and prescribed
+object/constructor values; the map group checks its actual law-bearing actions
+and full-family derivation equality; the release group checks all remaining
+equations, universal properties, naturality, comparisons and separating cases,
+then resolves and applies the released exact references. The focused command
+executes those checks in Lean. Preserve the complete admitted domain of each port.
+These assertions are independent public semantic expectations, not a copy of
+implementation internals. The existing commit/push hooks are additional gates.
+Run each displayed Lean selector through the existing admitted producer, using
+`just test-file <module>` or the already admitted equivalent; it is not permission
+to start an unadmitted Lean process. Mathematical proof delivery also retains
+independent kernel replay through native Lake's `--paranoid` option at the bound
+target, as required by the statement/proof workflow. Any new declaration updates
+its existing foundational-definition or corpus-mapping row and All.lean import;
+these are the current M9/M11 obligations, not another inventory.
+
+### Unit 365: T365, T366, T367
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.sets@0`.** Domain: finite extents and maps. Domain. Explicit finite extents of the quoted-atom set Symbols (the mathematical set realized by Lean String, with decidable equality); allow empty sets, repetitions in literals and arbitrary labels. Every map between such finite extents is supplied by a total graph, including its actual domain and codomain. Include identity, composition, application and extensional equality of graphs, and explicit finite bijections.
+
+Binding scope for every child: [all version-0 domain clauses and its 14 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-0). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`. Assertion members cover A01–A14 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172. Reuse owners, not wholesale prerequisites: [001 T089](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T010](../005-catalogue-foundation-and-release/tasks.md).
+
+Complete narrow prerequisites: [005 T192, T193, T194](../005-catalogue-foundation-and-release/tasks.md) (selected mono/Arrow/Over objects and commuting squares). Their actual published declarations replace circular whole-version prerequisites.
+
+- [ ] T365 Complete every public object/result and constructor of `cat.sets@0`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V0.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T366 Complete the morphisms and derived public-call bodies of `cat.sets@0`.
+  Use T365's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V0.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T367 Complete all remaining laws, comparisons and checked release of `cat.sets@0`.
+  Require T365 and T366. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V0.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T004; lean-cas-dsl-leaves 001-sets T001, T002, T003. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 368: T368, T369, T370
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.sets@1`.** Domain: finite universal objects. Extend version 0 to Fin(n), finite residue carriers ZMod(n), n > 0, and finite extents of these carriers. Include finite products (also the empty product), tagged coproducts, power objects, subsets, direct images, and actual finite set algebra via the Boolean algebra interface. Include the actual projections, injections, inclusion and application of their maps. Execute both finite pullback cardinal statements in sets.cas and the selected cospan legs and mediator in finite-diagrams-v1.cas, including the created cone in FiniteSets@0.
+
+Binding scope for every child: [all version-1 domain clauses and its 28 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-1). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`. Assertion members cover A01–A28 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172; [001 T367](../001-catalogue-inputs-for-the-cas/tasks.md) for the preceding domain. Reuse owners, not wholesale prerequisites: [001 T007, T013, T065, T089](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T010](../005-catalogue-foundation-and-release/tasks.md).
+
+Complete narrow prerequisites: [005 T192, T193, T194](../005-catalogue-foundation-and-release/tasks.md) (selected mono/Arrow/Over objects and commuting squares); [001 T434, T435, T436](../001-catalogue-inputs-for-the-cas/tasks.md) (selected finite cones/cocones, image and mono-factor interface). Their actual published declarations replace circular whole-version prerequisites.
+
+The map/release children additionally consume the complete selected MonoOver adjunction of formal005 T036–T038 for original API row23; that interface is built from T194/T436 and does not wait for this whole Sets@1 version.
+
+- [ ] T368 Complete every public object/result and constructor of `cat.sets@1`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V1.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T369 Complete the morphisms and derived public-call bodies of `cat.sets@1`.
+  Use T368's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V1.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T370 Complete all remaining laws, comparisons and checked release of `cat.sets@1`.
+  Require T368 and T369. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V1.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T007; lean-cas-dsl-leaves 001-sets T004, T005, T006. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 371: T371, T372, T373
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.sets@2`.** Domain: named countable carriers and finite limits. Extend the admitted named set constructors to naturals, integers and rationals, and their required finite products and powers (including products with empty factors). Distinguish finite and countably infinite cardinal results and retain the selected inclusions. Use Foundation/Objects, Morphisms, Finiteness, Algebra/NamedRings and NumberSystems. Implement graph.sets, num.sets.fin, mor.sets.fin_rev, the named-carrier extensions of the admitted finite constructions and selected finite map equality. FiniteSets and CountableSets supply their actual classifications; only the ranked domain of EnumeratedSets supplies nth.
+
+Binding scope for every child: [all version-2 domain clauses and its 36 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-2). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`. Assertion members cover A01–A36 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172; [001 T370](../001-catalogue-inputs-for-the-cas/tasks.md) for the preceding domain. Reuse owners, not wholesale prerequisites: [001 T007, T013, T041, T065, T077, T089, T095](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T010](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T371 Complete every public object/result and constructor of `cat.sets@2`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V2.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T372 Complete the morphisms and derived public-call bodies of `cat.sets@2`.
+  Use T371's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V2.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T373 Complete all remaining laws, comparisons and checked release of `cat.sets@2`.
+  Require T371 and T372. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V2.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T010; lean-cas-dsl-leaves 001-sets T007, T008, T009. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 374: T374, T375, T376
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.sets@3`.** Domain: exact algebraic maps on the concrete scalar and module domains. Domain. Integers, rationals, finite residue rings, integer/rational univariate polynomials, finite-dimensional rational vector spaces, square matrices over rationals and finite residues as admitted by the individual operations. Include actual integer-to-rational and residue coefficient maps, the exact point/application/equality domain of finite integer localizations and their selected universal factors (co-develop this part with CommutativeRings@0), exact finite folds and callable linear/polynomial maps. Ring and module parameters come from their versions; the declared Sets morphisms are still owned here.
+
+Binding scope for every child: [all version-3 domain clauses and its 56 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-3). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`. Assertion members cover A01–A56 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172; [001 T373](../001-catalogue-inputs-for-the-cas/tasks.md) for the preceding domain. Reuse owners, not wholesale prerequisites: [001 T007, T013, T041, T064, T065, T068, T069, T070, T073, T074, T075, T077, T089, T095](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T010](../005-catalogue-foundation-and-release/tasks.md); [009 T001, T002](../009-algebraic-category-catalogue/tasks.md).
+
+- [ ] T374 Complete every public object/result and constructor of `cat.sets@3`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V3.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T375 Complete the morphisms and derived public-call bodies of `cat.sets@3`.
+  Use T374's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V3.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T376 Complete all remaining laws, comparisons and checked release of `cat.sets@3`.
+  Require T374 and T375. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V3.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T032; lean-cas-dsl-leaves 001-sets T010, T011, T012. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 377: T377, T378, T379
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.sets@4`.** Domain: exact algebraic numbers and symbolic set/function domains. Extend to the selected exact real-algebraic and complex-algebraic points of the actual reals/complexes and their polynomials. Retain the independently declared inclusions, exact algebraic value representation and chosen embeddings. Use NumberSystems mor.sets.complex_re/im/bar/abs, real_sqrt and complex_i, plus the admitted principal complex square root. Implement exact arithmetic through the selected ring/field interfaces, root support and multiset, factorizations and coefficient changes as in version 3 with algebraic coefficients.
+
+Binding scope for every child: [all version-4 domain clauses and its 67 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-4). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`. Assertion members cover A01–A67 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172; [001 T376](../001-catalogue-inputs-for-the-cas/tasks.md) for the preceding domain. Reuse owners, not wholesale prerequisites: [001 T007, T013, T041, T064, T065, T066, T067, T068, T069, T070, T073, T074, T075, T077, T080, T081, T089, T095](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T010](../005-catalogue-foundation-and-release/tasks.md); [009 T001, T002](../009-algebraic-category-catalogue/tasks.md).
+
+- [ ] T377 Complete every public object/result and constructor of `cat.sets@4`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V4.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T378 Complete the morphisms and derived public-call bodies of `cat.sets@4`.
+  Use T377's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V4.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T379 Complete all remaining laws, comparisons and checked release of `cat.sets@4`.
+  Require T377 and T378. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V4.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T048; lean-cas-dsl-leaves 001-sets T013, T014, T015. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 380: T380, T381, T382
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.sets@5`.** Domain: polynomial differentials and elementary analytic maps. Domain. Rational univariate polynomials, their actual Kähler differential module and constant submodule, and the admitted real function expressions of the spike: polynomial functions, sin, cos, exp, the punctured sinc/reciprocal expressions at the selected limit domains, and the specified continuous/smooth functions and intervals. Include function composition/application on these admitted symbolic domains.
+
+Binding scope for every child: [all version-5 domain clauses and its 74 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-5). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`. Assertion members cover A01–A74 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172; [001 T379](../001-catalogue-inputs-for-the-cas/tasks.md) for the preceding domain. Reuse owners, not wholesale prerequisites: [001 T007, T013, T019, T027, T041, T064, T065, T066, T067, T068, T069, T070, T073, T074, T075, T076, T077, T080, T081, T089, T095](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T010](../005-catalogue-foundation-and-release/tasks.md); [009 T001, T002](../009-algebraic-category-catalogue/tasks.md).
+
+- [ ] T380 Complete every public object/result and constructor of `cat.sets@5`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V5.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T381 Complete the morphisms and derived public-call bodies of `cat.sets@5`.
+  Use T380's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V5.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T382 Complete all remaining laws, comparisons and checked release of `cat.sets@5`.
+  Require T380 and T381. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V5.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T091; lean-cas-dsl-leaves 001-sets T016, T017, T018. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 383: T383, T384, T385
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.sets@6`.** Domain: exact callable coefficient families and series. Extend the admitted formal series over Z, Q and R at the actual supported coefficient domains. Use obj.sets.power_series, mor.sets.power_series_coefficient, power_series_of_coefficients, taylor_expansion and bind.sets.power_series_sum, with the selected ring and topological additive-monoid parameters. Retain actual callable coefficient data and selected captured values; invoke the finite demanded coefficient computations. Include the actual quotient by (t^n), its projection and coefficientwise ring maps induced by the selected coefficient inclusions.
+
+Binding scope for every child: [all version-6 domain clauses and its 78 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-6). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`. Assertion members cover A01–A78 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172; [001 T382](../001-catalogue-inputs-for-the-cas/tasks.md) for the preceding domain. Reuse owners, not wholesale prerequisites: [001 T007, T013, T019, T027, T041, T064, T065, T066, T067, T068, T069, T070, T071, T072, T073, T074, T075, T076, T077, T080, T081, T089, T095](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T010](../005-catalogue-foundation-and-release/tasks.md); [009 T001, T002](../009-algebraic-category-catalogue/tasks.md).
+
+- [ ] T383 Complete every public object/result and constructor of `cat.sets@6`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V6.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T384 Complete the morphisms and derived public-call bodies of `cat.sets@6`.
+  Use T383's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V6.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T385 Complete all remaining laws, comparisons and checked release of `cat.sets@6`.
+  Require T383 and T384. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Sets.V6.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Sets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T051; lean-cas-dsl-leaves 001-sets T019, T020, T021. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 386: T386, T387, T388
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.cardinals@0`.** Domain: Discrete Cardinal category with finite values, as in Foundation/Cardinality and lit.cardinals. Exact arbitrary natural-size literals and equality of their denotations. Include the finite restriction of cardinal exponentiation (the actual Pow Cardinal Cardinal instance) (including 0^0 as 1) as required for cardinality of power objects; establish its actual typed map and admission upstream. Inputs/results are cardinal values, not machine integers or raw collection sizes. Core(Sets) supplies the cardinality functor's source.
+
+Binding scope for every child: [all version-0 domain clauses and its 4 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#003-cardinals-version-0). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinals.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinals.lean`. Assertion members cover A01–A04 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172. Reuse owners, not wholesale prerequisites: [001 T065](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T013](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T386 Complete every public object/result and constructor of `cat.cardinals@0`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Cardinals.V0.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinals.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T387 Complete the morphisms and derived public-call bodies of `cat.cardinals@0`.
+  Use T386's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Cardinals.V0.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinals.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T388 Complete all remaining laws, comparisons and checked release of `cat.cardinals@0`.
+  Require T386 and T387. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Cardinals.V0.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinals.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T006; lean-cas-dsl-leaves 003-cardinals T001, T002, T003. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 389: T389, T390, T391
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.cardinals@1`.** Domain: Extend the literal/data domain to aleph0, the specified finite/countable arithmetic, the continuum cardinal 2^aleph0 arising from mapping objects, and comparisons within this domain. No arbitrary uncountable arithmetic is implied. A named infinite carrier must supply the actual cardinal rather than a generic infinity tag; the target ordered category is Cardinalities. Finite and countable domains suffice for the named scalar/polynomial/vector workloads.
+
+Binding scope for every child: [all version-1 domain clauses and its 6 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#003-cardinals-version-1). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinals.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinals.lean`. Assertion members cover A01–A06 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172; [001 T388](../001-catalogue-inputs-for-the-cas/tasks.md) for the preceding domain. Reuse owners, not wholesale prerequisites: [001 T065](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T013](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T389 Complete every public object/result and constructor of `cat.cardinals@1`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Cardinals.V1.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinals.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T390 Complete the morphisms and derived public-call bodies of `cat.cardinals@1`.
+  Use T389's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Cardinals.V1.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinals.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T391 Complete all remaining laws, comparisons and checked release of `cat.cardinals@1`.
+  Require T389 and T390. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Cardinals.V1.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinals.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T008; lean-cas-dsl-leaves 003-cardinals T004, T005, T006. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 392: T392, T393, T394
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.cardinalities@0`.** Domain: Use Foundation/Cardinality: the thin category on Cardinal with an arrow k -> l precisely when k <= l. The functor fun.cardinals.to_cardinalities maps discrete cardinal objects/equality arrows to that order. On finite values, aleph0 and the specified continuum expression, compute the declared comparison where demanded and retain the actual selected inequality arrow. The formal category and its equality/order evidence do not come from an engine infinity sentinel.
+
+Binding scope for every child: [all version-0 domain clauses and its 4 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#004-cardinalities-version-0). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinalities.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinalities.lean`. Assertion members cover A01–A04 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172. Reuse owners, not wholesale prerequisites: [001 T041, T065](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T013](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T392 Complete every public object/result and constructor of `cat.cardinalities@0`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Cardinalities.V0.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinalities.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T393 Complete the morphisms and derived public-call bodies of `cat.cardinalities@0`.
+  Use T392's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Cardinalities.V0.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinalities.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T394 Complete all remaining laws, comparisons and checked release of `cat.cardinalities@0`.
+  Require T392 and T393. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Cardinalities.V0.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Cardinalities.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T009; lean-cas-dsl-leaves 004-cardinalities T001, T002, T003. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 395: T395, T396, T397
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.finite_sets@0`.** Domain: Finite labeled extents of Sets@0/1, including empty extents, Fin(n), finite products/coproducts and created pullbacks with actual legs and mediators, with selected finite witness. Execute both original pullback assertions and the created-cone continuations in finite-diagrams-v1.cas. Use clf.sets.finite, its classifier forget, prop.is_finite, obj.finite_sets.fin and graph.finite_sets in Foundation/FiniteObjects and Finiteness. The finite graph data are the actual function, not an enumeration-dependent index function. Co-develop the finite part of CountableSets@0 and the existing FiniteToCountable functor on these same carriers and maps; named finite carriers extend this action at @1.
+
+Binding scope for every child: [all version-0 domain clauses and its 8 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#005-finite-sets-version-0). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/FiniteSets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/FiniteSets.lean`. Assertion members cover A01–A08 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172. Reuse owners, not wholesale prerequisites: [001 T089](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T010](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T395 Complete every public object/result and constructor of `cat.finite_sets@0`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.FiniteSets.V0.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/FiniteSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T396 Complete the morphisms and derived public-call bodies of `cat.finite_sets@0`.
+  Use T395's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.FiniteSets.V0.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/FiniteSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T397 Complete all remaining laws, comparisons and checked release of `cat.finite_sets@0`.
+  Require T395 and T396. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.FiniteSets.V0.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/FiniteSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T011; lean-cas-dsl-leaves 005-finite-sets T001, T002, T003. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 398: T398, T399, T400
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.finite_sets@1`.** Domain: Extend to finite named domains and their selected constructions from Sets@2, and the registered integer square-bound extent with its finite witness and actual forgetting. The classifier uses mathematical evidence, not the success of a native enumeration.
+
+Binding scope for every child: [all version-1 domain clauses and its 11 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#005-finite-sets-version-1). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/FiniteSets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/FiniteSets.lean`. Assertion members cover A01–A11 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172; [001 T397](../001-catalogue-inputs-for-the-cas/tasks.md) for the preceding domain. Reuse owners, not wholesale prerequisites: [001 T089](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T010](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T398 Complete every public object/result and constructor of `cat.finite_sets@1`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.FiniteSets.V1.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/FiniteSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T399 Complete the morphisms and derived public-call bodies of `cat.finite_sets@1`.
+  Use T398's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.FiniteSets.V1.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/FiniteSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T400 Complete all remaining laws, comparisons and checked release of `cat.finite_sets@1`.
+  Require T398 and T399. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.FiniteSets.V1.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/FiniteSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T070; lean-cas-dsl-leaves 005-finite-sets T004, T005, T006. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 401: T401, T402, T403
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.hausdorff_topological_commutative_monoids@0`.** Domain: The actual additive Hausdorff topological monoids of the admitted real/complex scalar and formal power-series domains. Use fun.hausdorff_topological_commutative_monoids.additive_commutative_monoid and obj.hausdorff_topological_monoids.power_series (Algebra/Series). Summable families carry their actual index object and independent summability evidence. The finite-demand coefficient computations of the power-series sum use the actual declared summability and coefficient interfaces; preserve the full successor family and reject the constant-one nonsummable family before dispatch. Co-develop Rings@3 and Sets@6, not a separate numeric convergence oracle.
+
+Binding scope for every child: [all version-0 domain clauses and its 4 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#038-hausdorff-topological-commutative-monoids-version-0). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/HausdorffTopologicalCommutativeMonoids.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/HausdorffTopologicalCommutativeMonoids.lean`. Assertion members cover A01–A04 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172. Reuse owners, not wholesale prerequisites: [001 T027, T071](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T014](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T401 Complete every public object/result and constructor of `cat.hausdorff_topological_commutative_monoids@0`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.HausdorffTopologicalCommutativeMonoids.V0.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/HausdorffTopologicalCommutativeMonoids.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T402 Complete the morphisms and derived public-call bodies of `cat.hausdorff_topological_commutative_monoids@0`.
+  Use T401's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.HausdorffTopologicalCommutativeMonoids.V0.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/HausdorffTopologicalCommutativeMonoids.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T403 Complete all remaining laws, comparisons and checked release of `cat.hausdorff_topological_commutative_monoids@0`.
+  Require T401 and T402. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.HausdorffTopologicalCommutativeMonoids.V0.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/HausdorffTopologicalCommutativeMonoids.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T049; lean-cas-dsl-leaves 038-hausdorff-topological-commutative-monoids T001, T002, T003. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 404: T404, T405, T406
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.countable_sets@0`.** Domain: Finite labeled carriers and all their supplied finite graph maps come first; check the two source functors and the forgetful comparison on a noninjective composite, and both forgotten mediator equations of the selected finite product. The named ℕ, ℤ, ℚ and finite residue carriers, and their admitted finite products, extend this same interface at Sets@2; exercise mixed-products-v2.cas and the named-power portions of N26. No later polynomial or module computation gates these actions.
+
+Binding scope for every child: [all version-0 domain clauses and its 5 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#045-countable-sets-version-0). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CountableSets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CountableSets.lean`. Assertion members cover A01–A05 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172. Reuse owners, not wholesale prerequisites: [001 T095](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T010, T014](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T404 Complete every public object/result and constructor of `cat.countable_sets@0`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.CountableSets.V0.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CountableSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T405 Complete the morphisms and derived public-call bodies of `cat.countable_sets@0`.
+  Use T404's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.CountableSets.V0.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CountableSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T406 Complete all remaining laws, comparisons and checked release of `cat.countable_sets@0`.
+  Require T404 and T405. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.CountableSets.V0.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CountableSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T061; lean-cas-dsl-leaves 045-countable-sets T001, T002, T003. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 407: T407, T408, T409
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.countable_sets@1`.** Domain: Execute the polynomial and actual module-carrier cases of N26 and B0. Countability is a property, not a selected encoder, not a test for infinity and not a native representation. In the later real-scalar domain reject countable refinement of ℝ while admitting the rank-zero real carrier through its actual singleton comparison; the original #10 ranking and inspection obligations remain separate.
+
+Binding scope for every child: [all version-1 domain clauses and its 6 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#045-countable-sets-version-1). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CountableSets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CountableSets.lean`. Assertion members cover A01–A06 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172; [001 T406](../001-catalogue-inputs-for-the-cas/tasks.md) for the preceding domain. Reuse owners, not wholesale prerequisites: [001 T077, T095](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T010, T014](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T407 Complete every public object/result and constructor of `cat.countable_sets@1`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.CountableSets.V1.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CountableSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T408 Complete the morphisms and derived public-call bodies of `cat.countable_sets@1`.
+  Use T407's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.CountableSets.V1.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CountableSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T409 Complete all remaining laws, comparisons and checked release of `cat.countable_sets@1`.
+  Require T407 and T408. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.CountableSets.V1.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CountableSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T158; lean-cas-dsl-leaves 045-countable-sets T004, T005, T006. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 410: T410, T411, T412
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.enumerated_sets@0`.** Domain: Foundation/Rankings and CatalogueRegistration: ranked_fin, ranked_countable, naturals, realized_positions objects; ranked.rank, index_of, nth and le operations of cat.enumerated_sets. Require selected ranking data and realized positions. Register the named RankedIntegers() and RankedRationals() objects via RankingData X Nat whose ranking and inverse come from the Mathlib Denumerable equivalence. Use obj.enumerated_sets.ranked_fin/ranked_countable/naturals/realized_positions and op.enumerated_sets.ranked.rank/index_of/nth/le. The selected ranking, including its inverse, is a formal parameter and not an engine choice.
+
+Binding scope for every child: [all version-0 domain clauses and its 4 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#046-enumerated-sets-version-0). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedSets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedSets.lean`. Assertion members cover A01–A04 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172. Reuse owners, not wholesale prerequisites: [001 T077](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T014](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T410 Complete every public object/result and constructor of `cat.enumerated_sets@0`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.EnumeratedSets.V0.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T411 Complete the morphisms and derived public-call bodies of `cat.enumerated_sets@0`.
+  Use T410's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.EnumeratedSets.V0.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T412 Complete all remaining laws, comparisons and checked release of `cat.enumerated_sets@0`.
+  Require T410 and T411. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.EnumeratedSets.V0.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T062; lean-cas-dsl-leaves 046-enumerated-sets T001, T002, T003. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 413: T413, T414, T415
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.enumerated_sets@1`.** Domain: Extend the initial ranked finite and named countable domain to the selected progression and singleton extents. A singleton ranking is unique, with actual independent singleton evidence; use the actual realized positions and inverse ranking map. The primitive singleton choices of the rational polynomial workload use this interface.
+
+Binding scope for every child: [all version-1 domain clauses and its 9 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#046-enumerated-sets-version-1). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedSets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedSets.lean`. Assertion members cover A01–A09 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172; [001 T412](../001-catalogue-inputs-for-the-cas/tasks.md) for the preceding domain. Reuse owners, not wholesale prerequisites: [001 T039, T077](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T014](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T413 Complete every public object/result and constructor of `cat.enumerated_sets@1`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.EnumeratedSets.V1.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T414 Complete the morphisms and derived public-call bodies of `cat.enumerated_sets@1`.
+  Use T413's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.EnumeratedSets.V1.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T415 Complete all remaining laws, comparisons and checked release of `cat.enumerated_sets@1`.
+  Require T413 and T414. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.EnumeratedSets.V1.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T082; lean-cas-dsl-leaves 046-enumerated-sets T004, T005, T006. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 416: T416, T417, T418
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.well_ordered_sets@0`.** Domain: Finite linearly ordered labeled extents and the actual named well-order on ℕ; compare selected order and underlying maps.
+
+Binding scope for every child: [all version-0 domain clauses and its 2 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#065-well-ordered-sets-version-0). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/WellOrderedSets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/WellOrderedSets.lean`. Assertion members cover A01–A02 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172. Reuse owners, not wholesale prerequisites: [001 T041](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T014](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T416 Complete every public object/result and constructor of `cat.well_ordered_sets@0`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.WellOrderedSets.V0.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/WellOrderedSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T417 Complete the morphisms and derived public-call bodies of `cat.well_ordered_sets@0`.
+  Use T416's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.WellOrderedSets.V0.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/WellOrderedSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T418 Complete all remaining laws, comparisons and checked release of `cat.well_ordered_sets@0`.
+  Require T416 and T417. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.WellOrderedSets.V0.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/WellOrderedSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T131; lean-cas-dsl-leaves 065-well-ordered-sets T001, T002, T003. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 419: T419, T420, T421
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.core_well_ordered_sets@0`.** Domain: Finite and the named natural well-order, with actual monotone bijection and inverse. Exercise the selected opposite rankings in ordered-cardinals-ordinals-v0.cas: their relabeling and inverse compose to the respective identities, and the actual core map has ordinal arrow 3→3.
+
+Binding scope for every child: [all version-0 domain clauses and its 2 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#066-core-well-ordered-sets-version-0). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CoreWellOrderedSets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CoreWellOrderedSets.lean`. Assertion members cover A01–A02 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172. Reuse owners, not wholesale prerequisites: [001 T035, T041](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T013](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T419 Complete every public object/result and constructor of `cat.core_well_ordered_sets@0`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.CoreWellOrderedSets.V0.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CoreWellOrderedSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T420 Complete the morphisms and derived public-call bodies of `cat.core_well_ordered_sets@0`.
+  Use T419's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.CoreWellOrderedSets.V0.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CoreWellOrderedSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T421 Complete all remaining laws, comparisons and checked release of `cat.core_well_ordered_sets@0`.
+  Require T419 and T420. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.CoreWellOrderedSets.V0.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/CoreWellOrderedSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T132; lean-cas-dsl-leaves 066-core-well-ordered-sets T001, T002, T003. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 422: T422, T423, T424
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.enumerated_monotone_sets@0`.** Domain: The selected finite rankings and monotone maps between their selected carriers, including distinct rankings of one carrier and noninjective maps. Retain the named monotone map presentations already admitted at EnumeratedSets@0; this does not require a decision procedure on arbitrary infinite maps. Execute the ordered_rankings continuation of the linked independent acceptance: the reverse relabeling is invertible between opposite rankings, its composite with the collapsing map has the asserted graph along both forgetful paths, and the same reversal on a single increasing ranking is invalid here but is an actual EnumeratedSets arrow.
+
+Binding scope for every child: [all version-0 domain clauses and its 2 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#067-enumerated-monotone-sets-version-0). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedMonotoneSets.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedMonotoneSets.lean`. Assertion members cover A01–A02 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172. Reuse owners, not wholesale prerequisites: [001 T041, T077](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T014](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T422 Complete every public object/result and constructor of `cat.enumerated_monotone_sets@0`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.EnumeratedMonotoneSets.V0.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedMonotoneSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T423 Complete the morphisms and derived public-call bodies of `cat.enumerated_monotone_sets@0`.
+  Use T422's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.EnumeratedMonotoneSets.V0.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedMonotoneSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T424 Complete all remaining laws, comparisons and checked release of `cat.enumerated_monotone_sets@0`.
+  Require T422 and T423. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.EnumeratedMonotoneSets.V0.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/EnumeratedMonotoneSets.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T133; lean-cas-dsl-leaves 067-enumerated-monotone-sets T001, T002, T003. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 425: T425, T426, T427
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `cat.ordinals@0`.** Domain: Finite ordinals and the named ω with the finite recursive Cantor-normal-form expressions demanded by the source questions: ω+1, ordinary 2·ω and ω·2, 2^ω and ω², and their cardinality and natural arithmetic comparisons. Preserve actual ordinal coefficients and exponents; do not use an infinity sentinel. Keep ordinary and natural sum/product distinct; no general ordinal decision algorithm is promised. Execute the natural sum/product map continuation in ordered-cardinals-ordinals-v0.cas including mixed finite/infinite endpoints, sequential versus composite arrows, and the empty family (0 and 1). The finite controls need only Cardinals@0; the named infinite controls co-develop Cardinals@1.
+
+Binding scope for every child: [all version-0 domain clauses and its 4 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#068-ordinals-version-0). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Ordinals.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Ordinals.lean`. Assertion members cover A01–A04 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172. Reuse owners, not wholesale prerequisites: [001 T041, T065](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T013](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T425 Complete every public object/result and constructor of `cat.ordinals@0`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Ordinals.V0.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Ordinals.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T426 Complete the morphisms and derived public-call bodies of `cat.ordinals@0`.
+  Use T425's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Ordinals.V0.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Ordinals.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T427 Complete all remaining laws, comparisons and checked release of `cat.ordinals@0`.
+  Require T425 and T426. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.Ordinals.V0.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Ordinals.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T134; lean-cas-dsl-leaves 068-ordinals T001, T002, T003. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 428: T428, T429, T430
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `Top@0`.** Domain: Finite spaces with selected finite topology and actual continuous maps; discrete and indiscrete spaces, subspaces, finite product and quotient topology. Finite coproducts and coequalizers with actual continuous legs and factors are included. The relabeled three-point-chain control in finite-topology-maps-v0.cas requires the actual inclusion, exact opens and both factors, including a nonidentity factor. Repair the native open-family and subspace implementations as specified in research; use the ordinary selected set maps.
+
+Binding scope for every child: [all version-0 domain clauses and its 3 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#082-topological-spaces-version-0). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/TopologicalSpaces.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/TopologicalSpaces.lean`. Assertion members cover A01–A03 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172. Reuse owners, not wholesale prerequisites: [001 T046](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T010](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T428 Complete every public object/result and constructor of `Top@0`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.TopologicalSpaces.V0.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/TopologicalSpaces.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T429 Complete the morphisms and derived public-call bodies of `Top@0`.
+  Use T428's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.TopologicalSpaces.V0.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/TopologicalSpaces.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T430 Complete all remaining laws, comparisons and checked release of `Top@0`.
+  Require T428 and T429. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.TopologicalSpaces.V0.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/TopologicalSpaces.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T136; lean-cas-dsl-leaves 082-topological-spaces T001, T002, T003. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Unit 431: T431, T432, T433
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Topology/**, LeanCategories/Analysis/**, LeanCategories/Analytic/**, LeanCategories/Orders/**, LeanCategories/CategoryTheory/**, LeanCategories/Algebra/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**
+
+**Complete version delivery: `MetricSpaces@0`.** Domain: Finite metric spaces with exact nonnegative rational/algebraic distances, including the discrete metric and admitted finite products, equalizers and pullbacks. Selected nonexpansive maps, isometric embeddings and isometries in the above sense. Execute both positive fixtures and the invalid triangle, expansive-map, noninjective-subspace, factor-outside-subspace and non-equalizing-factor negative cases linked from the kernel milestone. Admission must use the actual mathematical hypotheses at the formal owner; an undecided comparison is not a proof or a false result.
+
+Binding scope for every child: [all version-0 domain clauses and its 6 cumulative API rows](../010-public-api-functorial-transport/downstream-owners.md#083-metric-spaces-version-0). The short domain sentence does not narrow that scope.
+
+Fixed focused target: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/MetricSpaces.lean`; command from the repository root: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/MetricSpaces.lean`. Assertion members cover A01–A06 at the full source types and hypotheses. These are planned checked-source targets, not existing implementation evidence.
+
+Inputs: cas-dsl 001 T172. Reuse owners, not wholesale prerequisites: [001 T046](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T010](../005-catalogue-foundation-and-release/tasks.md).
+
+- [ ] T431 Complete every public object/result and constructor of `MetricSpaces@0`.
+  At the actual mathematical owner, define or reuse the entire parameterized
+  constructor telescope and every required selected object/map input. Identify
+  each input's public producer and source hypotheses over that port's
+  declared admitted domain. Extend it only where this version explicitly
+  requires; a larger carrier class alone does not widen an earlier port.
+  Establish all object/constructor well-formedness laws and expose
+  the typed public declarations; a signature with no checked definition fails.
+  Acceptance: every cumulative object/result/constructor row is available at
+  its intended generality and has a checked public-source telescope, including
+  each expressly widened port domain and required selected parameters.
+  Exact check: `CasCatalogue.CategoryVersionChecks.MetricSpaces.V0.publicInputTelescopes` in the fixed module, with each A-row's
+  domain/endpoint objects and prescribed constructor inputs universally typed.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/MetricSpaces.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T432 Complete the morphisms and derived public-call bodies of `MetricSpaces@0`.
+  Use T431's typed constructors to define all required morphisms, object/map
+  actions, defining maps and mediators. Prove identity/composition and all
+  other laws required to construct the actual functor, homomorphism or cone;
+  do not defer a law needed to type this child's delivered mathematical value.
+  For every derived interface, publish its actual transparent Lean body and
+  whole-family equality via normalized_computation_derivation. Preserve the
+  exact typed slots and registered public call heads for the generic consumer's
+  closure audit; no private source accessor or new bespoke native recipe.
+  Acceptance: every cumulative action/map row is a checked mathematical value
+  with correctly dependent endpoints and a checked body wherever derived,
+  on its own admitted domain with only the specified per-port extensions.
+  Exact check: `CasCatalogue.CategoryVersionChecks.MetricSpaces.V0.lawfulPublicBodies` in the fixed module; check each actual
+  dependent action, identity/composition law and derived whole-family equality.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/MetricSpaces.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+- [ ] T433 Complete all remaining laws, comparisons and checked release of `MetricSpaces@0`.
+  Require T431 and T432. Prove the remaining defining/universal/naturality
+  equations, comparisons and required separating cases at their intended
+  generality. Establish every computational-domain restriction explicitly.
+  Publish and freshly import the entire cumulative public interface at an exact
+  release revision, including each derived interface's checkedComputationDerivations
+  and whole-family equality. The release covers all domain clauses while
+  retaining each port's restrictions; prior versions and selected examples
+  do not substitute for an expressly required per-port domain extension.
+  Acceptance: all three child checks hold, all cumulative API rows import,
+  every stipulated law/comparison/control is proved, and the consuming owner
+  receives the exact formal pin and declarations. No declaration-only release.
+  Exact check: `CasCatalogue.CategoryVersionChecks.MetricSpaces.V0.fullDomainPublication` in the fixed module, with every
+  A-row equation/universal property/comparison/control and the actual registry
+  application at the released types. Reuse Integration/RegistryConsumer for
+  the separate fresh remote-pin import; align its existing compiler/dependency
+  tuple rather than treating its baseline v4.36 pin as compatible automatically.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/MetricSpaces.lean`.
+  Private unit check: `just test-commit` through the actual staged-scope hook.
+
+Consumer: cas-dsl 001 T151; lean-cas-dsl-leaves 083-metric-spaces T001, T002, T003. Complete-version milestone: all three children; private push check `just test-push` through the actual outgoing-ref hook. Record exact revisions and command results privately in the owning run.
+
+### Parent completion and domain children
+
+The named parent retains all its original requirements and depends on the
+relevant mathematical output of these children before its full checkbox closes.
+A child may finish first; that does not claim the broader parent is complete.
+Previously checked parent evidence is reused only as recorded and gains no new
+acceptance requirement or implied completion.
+
+| Original unchecked parent | Exact domain deliveries contributing to its scope |
+| --- | --- |
+| T007 | [001 T368, T369, T370](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T371, T372, T373](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T374, T375, T376](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T036, T037, T038](../005-catalogue-foundation-and-release/tasks.md); [005 T039, T040, T041](../005-catalogue-foundation-and-release/tasks.md); [005 T042, T043, T044](../005-catalogue-foundation-and-release/tasks.md); [005 T096, T097, T098](../005-catalogue-foundation-and-release/tasks.md); [005 T099, T100, T101](../005-catalogue-foundation-and-release/tasks.md) |
+| T015 | [005 T078, T079, T080](../005-catalogue-foundation-and-release/tasks.md); [005 T084, T085, T086](../005-catalogue-foundation-and-release/tasks.md) |
+| T017 | [005 T078, T079, T080](../005-catalogue-foundation-and-release/tasks.md); [005 T087, T088, T089](../005-catalogue-foundation-and-release/tasks.md) |
+| T019 | [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md) |
+| T021 | [009 T024, T025, T026](../009-algebraic-category-catalogue/tasks.md); [009 T027, T028, T029](../009-algebraic-category-catalogue/tasks.md); [009 T030, T031, T032](../009-algebraic-category-catalogue/tasks.md); [009 T036, T037, T038](../009-algebraic-category-catalogue/tasks.md); [009 T039, T040, T041](../009-algebraic-category-catalogue/tasks.md); [009 T042, T043, T044](../009-algebraic-category-catalogue/tasks.md); [009 T108, T109, T110](../009-algebraic-category-catalogue/tasks.md); [009 T111, T112, T113](../009-algebraic-category-catalogue/tasks.md) |
+| T023 | [007 T021, T022, T023](../007-scheme-and-stack-geometry/tasks.md); [007 T024, T025, T026](../007-scheme-and-stack-geometry/tasks.md); [007 T027, T028, T029](../007-scheme-and-stack-geometry/tasks.md); [007 T030, T031, T032](../007-scheme-and-stack-geometry/tasks.md) |
+| T025 | [005 T102, T103, T104](../005-catalogue-foundation-and-release/tasks.md); [005 T105, T106, T107](../005-catalogue-foundation-and-release/tasks.md); [005 T108, T109, T110](../005-catalogue-foundation-and-release/tasks.md); [005 T111, T112, T113](../005-catalogue-foundation-and-release/tasks.md); [005 T114, T115, T116](../005-catalogue-foundation-and-release/tasks.md); [005 T117, T118, T119](../005-catalogue-foundation-and-release/tasks.md) |
+| T027 | [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T030, T031, T032](../009-algebraic-category-catalogue/tasks.md); [001 T401, T402, T403](../001-catalogue-inputs-for-the-cas/tasks.md) |
+| T033 | [005 T144, T145, T146](../005-catalogue-foundation-and-release/tasks.md); [005 T147, T148, T149](../005-catalogue-foundation-and-release/tasks.md); [005 T150, T151, T152](../005-catalogue-foundation-and-release/tasks.md); [005 T180, T181, T182](../005-catalogue-foundation-and-release/tasks.md) |
+| T035 | [005 T027, T028, T029](../005-catalogue-foundation-and-release/tasks.md); [005 T030, T031, T032](../005-catalogue-foundation-and-release/tasks.md); [005 T033, T034, T035](../005-catalogue-foundation-and-release/tasks.md); [009 T054, T055, T056](../009-algebraic-category-catalogue/tasks.md); [009 T057, T058, T059](../009-algebraic-category-catalogue/tasks.md); [009 T075, T076, T077](../009-algebraic-category-catalogue/tasks.md); [009 T078, T079, T080](../009-algebraic-category-catalogue/tasks.md); [009 T081, T082, T083](../009-algebraic-category-catalogue/tasks.md); [009 T093, T094, T095](../009-algebraic-category-catalogue/tasks.md); [009 T096, T097, T098](../009-algebraic-category-catalogue/tasks.md); [009 T099, T100, T101](../009-algebraic-category-catalogue/tasks.md); [009 T102, T103, T104](../009-algebraic-category-catalogue/tasks.md); [009 T105, T106, T107](../009-algebraic-category-catalogue/tasks.md); [003 T075, T076, T077](../003-arithmetic-lattice-foundations/tasks.md); [003 T078, T079, T080](../003-arithmetic-lattice-foundations/tasks.md); [003 T081, T082, T083](../003-arithmetic-lattice-foundations/tasks.md); [009 T114, T115, T116](../009-algebraic-category-catalogue/tasks.md); [009 T117, T118, T119](../009-algebraic-category-catalogue/tasks.md); [005 T093, T094, T095](../005-catalogue-foundation-and-release/tasks.md); [005 T096, T097, T098](../005-catalogue-foundation-and-release/tasks.md); [005 T099, T100, T101](../005-catalogue-foundation-and-release/tasks.md); [005 T162, T163, T164](../005-catalogue-foundation-and-release/tasks.md); [001 T419, T420, T421](../001-catalogue-inputs-for-the-cas/tasks.md) |
+| T037 | [005 T120, T121, T122](../005-catalogue-foundation-and-release/tasks.md); [005 T123, T124, T125](../005-catalogue-foundation-and-release/tasks.md); [005 T126, T127, T128](../005-catalogue-foundation-and-release/tasks.md); [005 T129, T130, T131](../005-catalogue-foundation-and-release/tasks.md); [005 T132, T133, T134](../005-catalogue-foundation-and-release/tasks.md); [005 T135, T136, T137](../005-catalogue-foundation-and-release/tasks.md); [005 T147, T148, T149](../005-catalogue-foundation-and-release/tasks.md) |
+| T039 | [005 T042, T043, T044](../005-catalogue-foundation-and-release/tasks.md); [001 T413, T414, T415](../001-catalogue-inputs-for-the-cas/tasks.md) |
+| T041 | [001 T371, T372, T373](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T374, T375, T376](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T392, T393, T394](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T051, T052, T053](../005-catalogue-foundation-and-release/tasks.md); [005 T054, T055, T056](../005-catalogue-foundation-and-release/tasks.md); [005 T057, T058, T059](../005-catalogue-foundation-and-release/tasks.md); [005 T060, T061, T062](../005-catalogue-foundation-and-release/tasks.md); [001 T416, T417, T418](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T419, T420, T421](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T422, T423, T424](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T425, T426, T427](../001-catalogue-inputs-for-the-cas/tasks.md) |
+| T046 | [007 T021, T022, T023](../007-scheme-and-stack-geometry/tasks.md); [007 T024, T025, T026](../007-scheme-and-stack-geometry/tasks.md); [001 T428, T429, T430](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T431, T432, T433](../001-catalogue-inputs-for-the-cas/tasks.md) |
+| T048 | [009 T126, T127, T128](../009-algebraic-category-catalogue/tasks.md); [009 T129, T130, T131](../009-algebraic-category-catalogue/tasks.md) |
+| T052 | [003 T060, T061, T062](../003-arithmetic-lattice-foundations/tasks.md); [003 T063, T064, T065](../003-arithmetic-lattice-foundations/tasks.md); [003 T066, T067, T068](../003-arithmetic-lattice-foundations/tasks.md); [003 T069, T070, T071](../003-arithmetic-lattice-foundations/tasks.md); [003 T072, T073, T074](../003-arithmetic-lattice-foundations/tasks.md); [003 T075, T076, T077](../003-arithmetic-lattice-foundations/tasks.md); [003 T078, T079, T080](../003-arithmetic-lattice-foundations/tasks.md); [003 T081, T082, T083](../003-arithmetic-lattice-foundations/tasks.md); [003 T093, T094, T095](../003-arithmetic-lattice-foundations/tasks.md); [003 T096, T097, T098](../003-arithmetic-lattice-foundations/tasks.md); [003 T099, T100, T101](../003-arithmetic-lattice-foundations/tasks.md) |
+| T056 | [009 T069, T070, T071](../009-algebraic-category-catalogue/tasks.md); [009 T072, T073, T074](../009-algebraic-category-catalogue/tasks.md); [005 T177, T178, T179](../005-catalogue-foundation-and-release/tasks.md) |
+| T060 | [003 T084, T085, T086](../003-arithmetic-lattice-foundations/tasks.md); [003 T087, T088, T089](../003-arithmetic-lattice-foundations/tasks.md); [003 T090, T091, T092](../003-arithmetic-lattice-foundations/tasks.md) |
+| T062 | [003 T084, T085, T086](../003-arithmetic-lattice-foundations/tasks.md); [003 T087, T088, T089](../003-arithmetic-lattice-foundations/tasks.md); [003 T090, T091, T092](../003-arithmetic-lattice-foundations/tasks.md) |
+| T064 | [001 T374, T375, T376](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T087, T088, T089](../005-catalogue-foundation-and-release/tasks.md); [009 T021, T022, T023](../009-algebraic-category-catalogue/tasks.md); [009 T024, T025, T026](../009-algebraic-category-catalogue/tasks.md); [009 T027, T028, T029](../009-algebraic-category-catalogue/tasks.md); [009 T030, T031, T032](../009-algebraic-category-catalogue/tasks.md); [009 T033, T034, T035](../009-algebraic-category-catalogue/tasks.md); [009 T036, T037, T038](../009-algebraic-category-catalogue/tasks.md); [009 T039, T040, T041](../009-algebraic-category-catalogue/tasks.md); [009 T042, T043, T044](../009-algebraic-category-catalogue/tasks.md); [009 T060, T061, T062](../009-algebraic-category-catalogue/tasks.md); [009 T063, T064, T065](../009-algebraic-category-catalogue/tasks.md); [009 T066, T067, T068](../009-algebraic-category-catalogue/tasks.md); [009 T069, T070, T071](../009-algebraic-category-catalogue/tasks.md); [009 T072, T073, T074](../009-algebraic-category-catalogue/tasks.md) |
+| T065 | [001 T368, T369, T370](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T371, T372, T373](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T374, T375, T376](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T386, T387, T388](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T389, T390, T391](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T392, T393, T394](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T425, T426, T427](../001-catalogue-inputs-for-the-cas/tasks.md) |
+| T066 | [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T027, T028, T029](../009-algebraic-category-catalogue/tasks.md); [009 T030, T031, T032](../009-algebraic-category-catalogue/tasks.md); [009 T039, T040, T041](../009-algebraic-category-catalogue/tasks.md); [009 T042, T043, T044](../009-algebraic-category-catalogue/tasks.md); [009 T045, T046, T047](../009-algebraic-category-catalogue/tasks.md); [009 T048, T049, T050](../009-algebraic-category-catalogue/tasks.md); [009 T051, T052, T053](../009-algebraic-category-catalogue/tasks.md) |
+| T067 | [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T027, T028, T029](../009-algebraic-category-catalogue/tasks.md); [009 T030, T031, T032](../009-algebraic-category-catalogue/tasks.md); [009 T039, T040, T041](../009-algebraic-category-catalogue/tasks.md); [009 T042, T043, T044](../009-algebraic-category-catalogue/tasks.md); [009 T045, T046, T047](../009-algebraic-category-catalogue/tasks.md); [009 T048, T049, T050](../009-algebraic-category-catalogue/tasks.md); [009 T051, T052, T053](../009-algebraic-category-catalogue/tasks.md) |
+| T068 | [001 T374, T375, T376](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T021, T022, T023](../009-algebraic-category-catalogue/tasks.md); [009 T024, T025, T026](../009-algebraic-category-catalogue/tasks.md); [009 T027, T028, T029](../009-algebraic-category-catalogue/tasks.md); [009 T030, T031, T032](../009-algebraic-category-catalogue/tasks.md); [009 T033, T034, T035](../009-algebraic-category-catalogue/tasks.md); [009 T036, T037, T038](../009-algebraic-category-catalogue/tasks.md); [009 T039, T040, T041](../009-algebraic-category-catalogue/tasks.md); [009 T042, T043, T044](../009-algebraic-category-catalogue/tasks.md); [009 T045, T046, T047](../009-algebraic-category-catalogue/tasks.md); [009 T048, T049, T050](../009-algebraic-category-catalogue/tasks.md); [009 T051, T052, T053](../009-algebraic-category-catalogue/tasks.md); [009 T126, T127, T128](../009-algebraic-category-catalogue/tasks.md); [009 T129, T130, T131](../009-algebraic-category-catalogue/tasks.md) |
+| T069 | [001 T374, T375, T376](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T021, T022, T023](../009-algebraic-category-catalogue/tasks.md); [009 T024, T025, T026](../009-algebraic-category-catalogue/tasks.md); [009 T027, T028, T029](../009-algebraic-category-catalogue/tasks.md); [009 T030, T031, T032](../009-algebraic-category-catalogue/tasks.md); [009 T033, T034, T035](../009-algebraic-category-catalogue/tasks.md); [009 T036, T037, T038](../009-algebraic-category-catalogue/tasks.md); [009 T039, T040, T041](../009-algebraic-category-catalogue/tasks.md); [009 T042, T043, T044](../009-algebraic-category-catalogue/tasks.md); [009 T045, T046, T047](../009-algebraic-category-catalogue/tasks.md); [009 T048, T049, T050](../009-algebraic-category-catalogue/tasks.md); [009 T051, T052, T053](../009-algebraic-category-catalogue/tasks.md); [009 T126, T127, T128](../009-algebraic-category-catalogue/tasks.md); [009 T129, T130, T131](../009-algebraic-category-catalogue/tasks.md) |
+| T070 | [001 T374, T375, T376](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T024, T025, T026](../009-algebraic-category-catalogue/tasks.md); [009 T027, T028, T029](../009-algebraic-category-catalogue/tasks.md); [009 T030, T031, T032](../009-algebraic-category-catalogue/tasks.md); [009 T036, T037, T038](../009-algebraic-category-catalogue/tasks.md); [009 T039, T040, T041](../009-algebraic-category-catalogue/tasks.md); [009 T042, T043, T044](../009-algebraic-category-catalogue/tasks.md) |
+| T071 | [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T030, T031, T032](../009-algebraic-category-catalogue/tasks.md); [001 T401, T402, T403](../001-catalogue-inputs-for-the-cas/tasks.md) |
+| T072 | [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T030, T031, T032](../009-algebraic-category-catalogue/tasks.md) |
+| T073 | [001 T374, T375, T376](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T024, T025, T026](../009-algebraic-category-catalogue/tasks.md); [009 T027, T028, T029](../009-algebraic-category-catalogue/tasks.md); [009 T030, T031, T032](../009-algebraic-category-catalogue/tasks.md) |
+| T074 | [001 T374, T375, T376](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T060, T061, T062](../009-algebraic-category-catalogue/tasks.md); [009 T063, T064, T065](../009-algebraic-category-catalogue/tasks.md); [009 T066, T067, T068](../009-algebraic-category-catalogue/tasks.md); [009 T075, T076, T077](../009-algebraic-category-catalogue/tasks.md); [009 T078, T079, T080](../009-algebraic-category-catalogue/tasks.md); [009 T081, T082, T083](../009-algebraic-category-catalogue/tasks.md); [009 T084, T085, T086](../009-algebraic-category-catalogue/tasks.md); [009 T087, T088, T089](../009-algebraic-category-catalogue/tasks.md); [009 T090, T091, T092](../009-algebraic-category-catalogue/tasks.md); [009 T093, T094, T095](../009-algebraic-category-catalogue/tasks.md); [009 T096, T097, T098](../009-algebraic-category-catalogue/tasks.md); [005 T138, T139, T140](../005-catalogue-foundation-and-release/tasks.md); [005 T141, T142, T143](../005-catalogue-foundation-and-release/tasks.md) |
+| T075 | [001 T374, T375, T376](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T060, T061, T062](../009-algebraic-category-catalogue/tasks.md); [009 T063, T064, T065](../009-algebraic-category-catalogue/tasks.md); [009 T066, T067, T068](../009-algebraic-category-catalogue/tasks.md); [009 T099, T100, T101](../009-algebraic-category-catalogue/tasks.md); [009 T102, T103, T104](../009-algebraic-category-catalogue/tasks.md); [009 T105, T106, T107](../009-algebraic-category-catalogue/tasks.md); [009 T132, T133, T134](../009-algebraic-category-catalogue/tasks.md); [009 T135, T136, T137](../009-algebraic-category-catalogue/tasks.md); [009 T138, T139, T140](../009-algebraic-category-catalogue/tasks.md); [009 T165, T166, T167](../009-algebraic-category-catalogue/tasks.md) |
+| T076 | [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T075, T076, T077](../009-algebraic-category-catalogue/tasks.md); [009 T078, T079, T080](../009-algebraic-category-catalogue/tasks.md); [009 T081, T082, T083](../009-algebraic-category-catalogue/tasks.md) |
+| T077 | [001 T371, T372, T373](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T374, T375, T376](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T096, T097, T098](../009-algebraic-category-catalogue/tasks.md); [001 T407, T408, T409](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T410, T411, T412](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T413, T414, T415](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T132, T133, T134](../005-catalogue-foundation-and-release/tasks.md); [005 T135, T136, T137](../005-catalogue-foundation-and-release/tasks.md); [005 T138, T139, T140](../005-catalogue-foundation-and-release/tasks.md); [005 T141, T142, T143](../005-catalogue-foundation-and-release/tasks.md); [005 T150, T151, T152](../005-catalogue-foundation-and-release/tasks.md); [001 T422, T423, T424](../001-catalogue-inputs-for-the-cas/tasks.md) |
+| T078 | [009 T033, T034, T035](../009-algebraic-category-catalogue/tasks.md); [009 T036, T037, T038](../009-algebraic-category-catalogue/tasks.md); [009 T039, T040, T041](../009-algebraic-category-catalogue/tasks.md); [009 T042, T043, T044](../009-algebraic-category-catalogue/tasks.md); [009 T060, T061, T062](../009-algebraic-category-catalogue/tasks.md); [009 T063, T064, T065](../009-algebraic-category-catalogue/tasks.md); [009 T066, T067, T068](../009-algebraic-category-catalogue/tasks.md); [009 T084, T085, T086](../009-algebraic-category-catalogue/tasks.md); [009 T087, T088, T089](../009-algebraic-category-catalogue/tasks.md); [009 T090, T091, T092](../009-algebraic-category-catalogue/tasks.md); [009 T126, T127, T128](../009-algebraic-category-catalogue/tasks.md); [009 T129, T130, T131](../009-algebraic-category-catalogue/tasks.md); [009 T132, T133, T134](../009-algebraic-category-catalogue/tasks.md); [009 T135, T136, T137](../009-algebraic-category-catalogue/tasks.md); [009 T138, T139, T140](../009-algebraic-category-catalogue/tasks.md); [005 T120, T121, T122](../005-catalogue-foundation-and-release/tasks.md); [005 T123, T124, T125](../005-catalogue-foundation-and-release/tasks.md); [005 T126, T127, T128](../005-catalogue-foundation-and-release/tasks.md); [005 T129, T130, T131](../005-catalogue-foundation-and-release/tasks.md); [005 T147, T148, T149](../005-catalogue-foundation-and-release/tasks.md); [009 T165, T166, T167](../009-algebraic-category-catalogue/tasks.md) |
+| T080 | [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [009 T045, T046, T047](../009-algebraic-category-catalogue/tasks.md); [009 T048, T049, T050](../009-algebraic-category-catalogue/tasks.md); [009 T051, T052, T053](../009-algebraic-category-catalogue/tasks.md) |
+| T081 | [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T042, T043, T044](../005-catalogue-foundation-and-release/tasks.md); [005 T048, T049, T050](../005-catalogue-foundation-and-release/tasks.md); [009 T027, T028, T029](../009-algebraic-category-catalogue/tasks.md); [009 T030, T031, T032](../009-algebraic-category-catalogue/tasks.md); [009 T039, T040, T041](../009-algebraic-category-catalogue/tasks.md); [009 T042, T043, T044](../009-algebraic-category-catalogue/tasks.md); [009 T051, T052, T053](../009-algebraic-category-catalogue/tasks.md) |
+| T082 | [009 T015, T016, T017](../009-algebraic-category-catalogue/tasks.md); [009 T018, T019, T020](../009-algebraic-category-catalogue/tasks.md); [009 T114, T115, T116](../009-algebraic-category-catalogue/tasks.md); [009 T117, T118, T119](../009-algebraic-category-catalogue/tasks.md); [009 T171, T172, T173](../009-algebraic-category-catalogue/tasks.md) |
+| T085 | [005 T069, T070, T071](../005-catalogue-foundation-and-release/tasks.md); [005 T090, T091, T092](../005-catalogue-foundation-and-release/tasks.md) |
+| T086 | [009 T015, T016, T017](../009-algebraic-category-catalogue/tasks.md); [009 T018, T019, T020](../009-algebraic-category-catalogue/tasks.md); [009 T054, T055, T056](../009-algebraic-category-catalogue/tasks.md); [009 T057, T058, T059](../009-algebraic-category-catalogue/tasks.md); [009 T120, T121, T122](../009-algebraic-category-catalogue/tasks.md); [009 T123, T124, T125](../009-algebraic-category-catalogue/tasks.md) |
+| T089 | [001 T365, T366, T367](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T368, T369, T370](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T371, T372, T373](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T374, T375, T376](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T395, T396, T397](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T398, T399, T400](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T093, T094, T095](../005-catalogue-foundation-and-release/tasks.md) |
+| T095 | [001 T371, T372, T373](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T374, T375, T376](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T033, T034, T035](../005-catalogue-foundation-and-release/tasks.md); [001 T404, T405, T406](../001-catalogue-inputs-for-the-cas/tasks.md); [001 T407, T408, T409](../001-catalogue-inputs-for-the-cas/tasks.md); [005 T168, T169, T170](../005-catalogue-foundation-and-release/tasks.md) |
+
+## Complete selected finite constructions before full version release
+
+### Unit 434: T434, T435, T436
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedFiniteConstructions.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, Integration/RegistryConsumer/**, specs/001-catalogue-inputs-for-the-cas/**, :(glob)records/timing/**, LeanCategories/All.lean, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
+
+This is the complete selected finite cone/cocone, image and mono-factor interface
+required by cas-dsl T175, not the full Sets@1, Subobjects or Quotients version.
+Inputs: cas-dsl T172 and [formal005 T192–T194](../005-catalogue-foundation-and-release/tasks.md).
+Reuse the existing set limit/colimit/diagram, PowerSets image, CoreIsomorphisms
+and generic Arrow/Over declarations, including the valid prior evidence of
+001 T013 and T089. It does not require the later fixed-fibre adjunction or a
+full quotient/span category release. Full general mathematical definitions and
+laws retain the original typed universe/existence hypotheses; only the admitted
+native computation is restricted to the specified finite carriers/diagram shapes.
+
+The fixed check module is
+`LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedFiniteConstructions.lean`,
+namespace `CasCatalogue.CategoryVersionChecks.SelectedFiniteConstructions`.
+The independent statement phase fixes these actual general propositions before
+proof/implementation allocation. The listed names are planned delivery targets.
+
+- [ ] T434 Complete the actual selected constructors and their necessary typing
+  laws. For every admitted finite diagram D:J→Sets, produce its chosen limit
+  cone and colimit cocone with every actual leg, indexed at the same diagram
+  and with its commutativity equations. Include the empty diagrams, finite
+  products/coproducts, equalizers/coequalizers, pullbacks and pushouts. For each
+  actual f:X→Y produce I=im(f), e:X→I and i:I→Y with i∘e=f, Epi(e) and Mono(i);
+  the selected mono is exposed through the T192 constructor. The diagram,
+  carrier and legs are genuine mathematical objects/maps, not replay metadata.
+  Fixed check `selectedConstructors` universally checks these telescopes and
+  laws, including empty carriers and the declared finite computational
+  restriction of the general construction. Reuse source rows 17, 18, 20, 22,
+  24 and 28 of the pinned Sets@1 API for these constructors and actions,
+  retaining their full hypotheses and equations. The separate full power-set
+  direct-image action remains with its complete version task.
+  Focused verification:
+  `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedFiniteConstructions.lean`.
+  Private unit check: `just test-commit`.
+
+- [ ] T435 Complete all compatible mediators, diagram actions, selected factors
+  and their general laws using T434. For every compatible cone/cocone, return
+  the unique map to/from the selected universal object with all leg equations.
+  For every admitted natural transformation, produce the induced limit/colimit
+  map, its defining equations and identity/composition laws. For each mono
+  j:J→Y and h:W→Y, prove that a factor k:W→J with j∘k=h exists exactly when
+  im(h)⊆im(j), and is unique. Its public computational domain includes that
+  actual containment hypothesis; an undecided native predicate is not False.
+  Fixed checks `universalMediators`, `diagramActions` and `monoFactorIff`
+  quantify over all compatible inputs at their stated types.
+  Supply the required effective-quotient continuation of Sets@1 row 25 from the
+  same selected pullback and coequalizer: for f, its kernel-pair quotient
+  q:X→C has a comparison c:C→I with c∘q=e and an actual inverse satisfying
+  both inverse laws. Check `coimageImageComparison` on the general admitted
+  family; a cardinality match is insufficient. Publish all derived bodies
+  through normalized_computation_derivation with whole-family equality and
+  exact references, without a second image/quotient evaluator.
+  Focused verification:
+  `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedFiniteConstructions.lean`.
+  Private unit check: `just test-commit`.
+
+- [ ] T436 Publish and freshly import the whole T434/T435 interface. Fixed check
+  `publicPublication` resolves and applies its exact registered references and
+  verifies every required defining/universal/action/comparison equation over
+  the complete mathematical hypotheses. Controls include both nullary
+  constructions and their unique factors, noninjective/nonsurjective maps,
+  relabeled choices with actual inverse comparison maps, a noncommuting
+  proposed cone, a non-coequalizing proposed cocone factor, and noncontainment:
+  j:Fin(1)→Fin(2) selects 0 while h:Fin(1)→Fin(2) selects 1, so no k satisfies
+  j∘k=h. Reject those false admissions. No invalid factor becomes valid by
+  sharing endpoints or cardinalities. Reuse RegistryConsumer at the exact
+  released compiler/dependency tuple; the unchanged old consumer pin is not
+  evidence for this release. The full fixed-ambient adjunction and quotient
+  span category remain with their complete version tasks.
+  Focused verification:
+  `lake env lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedFiniteConstructions.lean`
+  and the actual fresh `lake env lean RegistryConsumer.lean` in
+  `Integration/RegistryConsumer` after its normal dependency refresh.
+  Private unit check: `just test-commit`.
+
+Consumers: cas-dsl T175; native leaf001 T022–T024; the complete formal Subobjects
+005 T036–T038, Slice005 T153–T155 and Quotients005 T183–T185 versions. Those
+interfaces use these selected primitives rather than waiting for the whole
+Sets@1 release. Full Sets@1 001 T368–T370 also consumes the complete
+Subobjects adjunction for its original row 23 continuation; none of that
+acceptance is removed. Complete-interface milestone: all three children and
+their full acceptance; private push check `just test-push`. Record exact
+commands, source/input identity and the tested release pin in the native run.

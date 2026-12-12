@@ -1,0 +1,322 @@
+# Plan: public API functorial transport
+
+## Sources and current implementation evidence
+
+The planning baseline is lean-categories a1cee9e98fb3c5a0365d1179655783e808c33f6d,
+with Mathlib pinned by lake-manifest.json to
+9f5e3ee2890d150b4b0cd169c90365256c03287b. The [research record](research.md)
+lists declarations actually inspected. Existing declarations are reuse targets;
+their presence does not establish that all required public computational
+interfaces or exports are complete.
+
+The [specification](spec.md) fixes $F$, $U$, pointed products, the diagonal,
+and the arrow-source extension. There is no open choice of witness for an
+implementer to replace with an easier example.
+
+## Technical context
+
+| Field | Bound context |
+| --- | --- |
+| Language and dependencies | The repository's `leanprover/lean4:v4.37.0-rc2` toolchain, pinned Mathlib and existing Catalogue registry. This planning assignment changes documentation only; it does not claim new compiled declarations. |
+| Platform | Existing Linux/research-image scope and admitted shared Lean producer; no additional platform. |
+| Public interface | The dependent mathematical constructors, maps, laws and checked Lean derivations in [spec.md](spec.md), released through the existing registry. The external primitive protocol belongs to its contract owner. |
+| State | No additional application store, semantic table or transport history. Runtime representations stay at their native owners; source meaning comes from the checked public declarations. |
+| Validation | Source/reuse review, focused owner Lean checks, the existing commit/push hooks, clean public consumer imports, and the independent runtime acceptance at cas-dsl T172. |
+| Performance | Formal edit, checkpoint and dependent refresh retain their actual E4/#248 admitted budgets, including the 60-second default edit tier. Separately preserve the original warm CAS cell response below two seconds after initialization on the refreshed current tuple; no combined two-second formal edit-to-consumer bound is introduced. |
+| Scope | One finite core witness and its complete controls, then all 88 category specifications and 149 version domains through 447 exact owner child tasks. Six additional narrow children deliver the complete elementary interfaces needed to order the original set-category obligations without a whole-version cycle. |
+
+## Constitution check
+
+The check is against [constitution 5.1.3](../../.specify/memory/constitution.md).
+M4's heading receives an editorial terminology correction; its operative
+mathematical obligations and every other article are preserved. No article is
+waived. This is a decomposition of future work; the
+mathematical and runtime completion gates remain open.
+
+| Articles | Planning check and implementation obligation |
+| --- | --- |
+| M1, M7, M9, M13 | Mathematical meaning and checked bodies stay at this owner. Contract/native/kernel owners receive declared public releases and have separate implementers; their code and answers do not define mathematics. Extend the existing ObjectId reference and registry, not a second table. |
+| M2, M8 | The inspected sources and reuse comparison are in research.md. Every later author performs the required full source/Mathlib/corpus search and definition comparison at the actual requested generality. |
+| M3 | No new Lean implementation is authored by this planning task. Future definitions and proofs retain the no-sorry/axiom audits, focused checks and full repository delivery gate. |
+| M4 | Constructors and operations live at their generating category. Transport is checked public API composition, with the actual complete-family equality for every derived publication. |
+| M5 | Every operation is total on its exact declared domain; unavailable point/structure and invalid maps are excluded through the actual domain. Option in the standard free-pointing model is a mathematical coproduct carrier, not a failure-valued operation. |
+| M6 | Parameterized chosen sums/products have exact endpoints. Chosen maps and points remain data; registered comparison cells, not route order or existence proofs, identify permitted interpretations. |
+| M10 | Independent native design/specification/plan reviews govern this contribution. Future mathematical authors have their own source-faithfulness and statement/proof review; an author report is not acceptance. |
+| M11 | Existing feature task IDs and states remain. Definition-bearing core tasks and their necessary laws precede later CAS-directed mathematics; every requested later version has actual owner children and a full release condition. Feature002 records the scoped ordering change. |
+| M12 | Concrete missing interfaces are recorded in these owner tasks with their sources and dependents. The plan introduces no workaround or substitute mathematical claim; any new implementation defect uses the existing owner record process. |
+| E1, E2 | Each unit names focused public-interface acceptance at its true types. Fresh registry reads, actual maps and separating cases are required; no mock or declaration-only success replaces them. |
+| E3 | Existing contribution lessons remain binding; no new engineering policy is created. |
+| E4, E8 | T013 requires a real current formal edit/diagnostic/refresh under its actual admitted budgets, then separately measures the original warm CAS cell response below two seconds after initialization on that tuple. Any optimization addresses an observed obstruction at its actual owner, without an invented benchmark programme. |
+| E5 | All implementation remains on the existing supported platform and exact toolchain tuple. |
+| E6, E7 | The first actual core implementation feedback checks consume the published ai-review-ci feature000 T009 recorder/publication tuple. Record actual source/input/environment identity and constituent timings through it, with durable publication at its declared cut. Native work context retains command and revision evidence; no second status or timing ledger is added. |
+| E10 | Implementation uses the shared admitted producer and preserves unrelated work. Delivery is by forward commits at the actual owner; the exact task assignment does not bypass resource admission or another task's prerequisites. |
+
+The formal model and interface are the existing Lean declarations and the
+mathematical tables in spec.md; software data-model or endpoint templates would
+not replace them. The validation/release section below is the guide for this
+planning scope. Future implementation supplies the runnable owner scenarios at
+the specified declarations and gates.
+
+## Milestones and exact order
+
+The cross-repository dependency authority is the checked
+[core dependency DOT](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/core-dependencies.dot).
+This feature supplies its formal nodes and uses the actual prerequisite
+declarations stated in each task; it does not create another scheduler.
+
+| Milestone | Tasks | Exit |
+| --- | --- | --- |
+| Mathematical public interface | T001–T003 | Finite set/map, coproduct and pointed constructors expose their full guaranteed APIs. |
+| Constructive functorial transport | T004–T008 | $F$, $U$, products, composites and separating domains have checked definitions and laws. |
+| Initial formal publication | T011 | T001–T008, including the minimal finite core/cardinality regression, are published at an exact checked pin for cas-dsl T160 and the initial contract/leaves. |
+| Working runtime baseline | cas-dsl T160–T168 | The consumer implements the initial witness and records its baseline freeze at T168. |
+| Compositional growth against the freeze | T009–T010 | Independently supplied derived-operation and source-category bodies use the frozen primitive APIs unchanged; isolated formal preparation is allowed. |
+| Final formal publication | T012 | The extension definitions, laws and fresh import evidence are published for cas-dsl T169. This release enables its runtime acceptance. |
+| Finite-core feedback | T013 | Current-version formal edit/refresh meets its governed budgets, and the refreshed initialized CAS tuple meets its separate original warm-cell response bound; work starts early and its runtime observation follows T168. |
+| Elementary downstream prerequisites | Formal005 T192–T194, then formal001 T434–T436 | After T172, publish selected mono/Arrow/Over objects and squares, followed by selected finite cones/cocones, images, compatible mediators and containment-admitted mono factors. These complete interfaces serve cas-dsl T174/T175 without claiming a full category version. |
+| Later mathematical interfaces | The 447 exact owner child tasks in downstream-owners.md | Each demanded domain's public API and proof obligations are completed at its owner after cas-dsl T172. |
+
+These are implementation milestones. Writing this plan, allocating a worker, or
+checking a documentation link does not close any of them.
+
+T001 follows only its exact missing mathematical and focused-feedback
+prerequisites. In particular, the entire feature-001 tooling programme, feature-005
+catalogue-wide release, and all advanced corpus definitions are not prerequisites
+of the finite witness. When part of an existing umbrella task is used, implement
+that actual prerequisite and record it there; its full checkbox remains open
+until all original acceptance holds.
+
+## Placement and reuse
+
+Use the existing Foundation and Catalogue owners. Mathematical categories and
+functors reuse Mathlib FintypeCat, Pointed, typeToPointed, forget, products,
+coproducts, generic arrows and the minimal fixed two-point coslice. A finite pointed category is the
+appropriate full-subcategory restriction of the existing pointed category.
+Prove its object/map, point and forgetting comparison with the catalogue's
+Elements(identity) realization. Do not create a competing definition of pointedness.
+
+The public constructor/accessor interface is a mathematical declaration
+boundary. An implementation of an accessor may use the model's defining
+projection; a transport expression calls the accessor. The evaluator and leaf
+protocol may not unpack a model or recover old constructor arguments.
+
+Do not add a new mathematical expression ontology merely to label API calls.
+Use the existing `Registry/Computation.lean` checked Lean template and full-family
+correctness interface, through `normalized_computation_derivation` and
+`checkedComputationDerivations`. T001 adds the specific missing `ObjectId`
+reference through existing `ObjectEntry`; T002/T004–T008 publish the initial
+derived bodies and T011 releases them. The current validator checks complete
+types, proofs and use of the listed slots. Cas-dsl T161/T163 additionally check
+all computational public heads and slots exposed by the same term, expanding
+transparent helpers and rejecting remaining unregistered/private leaves, missing
+source APIs and unsupported expression forms. They interpret dependent ordinary
+Lean application and find a finite grounded tree across all alternatives. No
+second call language, signature table or category-specific interpreter is added.
+Exact tagged references survive that interpretation: a shared declaration head
+does not identify a method versus its underlying functor. A bare head requires
+unique authoritative identity or an applicable upstream identity/comparison;
+the existing typed publication supplies that authority, never reverse-lookup
+uniqueness among currently loaded registrations. Later aliases cannot change a
+published call's meaning. Otherwise the body must retain an existing exact-reference slot, which may carry
+the whole lawful family. Equal types/names and provider availability cannot
+choose an address. T008 supplies the actual cardinality-alias addressed success
+and unresolved rejection controls, and T011 publishes them for the common
+consumer and contract admission checks before native invocation.
+The [source comparison and explicit evaluation sequence](research.md#executable-bodies-reuse-the-checked-lean-derivation-interface)
+fix this boundary; named declarations alone do not supply a program. The
+derivation equality is to the registered target in its actual chosen model.
+Comparing that coproduct model with Mathlib's Option/Pointed model uses the
+explicit natural isomorphism of T003/T004, not equality of different carrier
+types. The chosen-product comparisons obey the same distinction.
+
+T007 publishes the required finite comparison components as genuine morphism
+families through the existing morphism reference and checked-body interface,
+retaining their cell ownership and exact endpoints. C14 components reduce to
+identity; T010/T012 publish the FinPointed-specific Arrow comparison using its
+supplied left/right component maps and the initial generic public square
+constructor. The concrete extension control is the component family of the
+existing `arrowIdentityComparison` at FinPointed: the identity square on each
+arrow, with its exact morphism reference and whole-family checked body. It
+uses the initial generic identities and square APIs and introduces no primitive.
+No constructor path grants a native
+component operation. Ordinary checked application of lawful comparison values
+must reduce to the admitted public calls. General higher-cell domains remain
+the responsibility of their exact later receiving children.
+
+Structural selection still stops at each path's first explicit mathematical
+binding. Filter an incompatible argument telescope there without resuming the
+search farther on that path; compare the entire surviving family before checking
+computational availability. The original first-binding semantics do not depend
+on retaining any residual execution descriptor.
+
+## Constructor-input derivations
+
+| Target operation | Public producers for its inputs |
+| --- | --- |
+| Pointed constructor used by $F(X)$ | $X$ is a source object; singleton and parameterized $S(X,1)$ supply the target object and exact public right injection; its application supplies the distinguished point. |
+| Pointed map used by $F(f)$ | Obtain $X,Y$ from the public endpoints of $f$; $S(f,\mathrm{id})$ uses the selected family at those parameters and has the same endpoints as $F(X),F(Y)$. The injection equation proves point preservation; no injection is recovered from a plain pointed carrier. |
+| $U(X,x)$ and $U(f)$ | The public underlying-object and underlying-map operations of the pointed category. |
+| Pointed product | Underlying objects and selected points, parameterized $P(UA,UB)$ and its pairing. |
+| Pointed product map | Underlying maps and $P.map$ at the selected input-object parameters, with its declared projections/pairing; no product cone is recovered from a plain pointed carrier. |
+| Finite Core(Sets) and cardinality regression | Public selected isomorphism construction supplies forward/inverse maps with both inverse laws; the existing cardinality action supplies the finite cardinal object and its morphism in the discrete target. |
+| Parallel-route fixture | The fixed coslice exposes its actual q:K→X and triangle maps u. H returns X/u; E0/E1 construct the point q(0)/q(1). The complete set-level family H,U E0,U E1 has identity natural comparisons; the Pointed family has the specified finite obstruction. |
+| Diagonal | The same object, its identity map twice, and the already available product pairing. |
+| Operation on an arrow-source object | The arrow-domain operation, followed by the existing operation; on a square, its public left component followed by the existing map action. |
+
+This table describes mathematical compositions. It is not a runtime record,
+packet format, forwarding table, or memory of how an object was constructed.
+
+## Cross-repository dependencies
+
+| Consuming task | Formal prerequisite |
+| --- | --- |
+| cas-dsl 001 T160 | T001–T008 and their initial checked publication T011. |
+| cas-dsl 001 T161, T163, T165–T168 | The corresponding public signatures, executable derivations, laws and comparisons delivered by T011. |
+| cas-dsl 001 T169 | Independently supplied T009–T010 through the separate post-freeze publication T012. |
+| cas-dsl 001 T171 | T013, the complete finite-core feedback child; unrelated #248 matrices are not prerequisites. |
+| cas-dsl 001 T174 | Formal005 T192–T194's complete selected mono/Arrow/Over objects and commuting square/triangle actions. |
+| cas-dsl 001 T175 | Formal001 T434–T436's complete selected finite universal constructions, image/corestriction, admitted unique mono factors and required effective-quotient comparison, using formal005 T192–T194. |
+| lean-cas-dsl-leaf-contracts 002 | T011 for the initial contract; T012 for the later extension portion only. |
+| lean-cas-dsl-leaves 089 | The initial contract built from T011; the extension contract built from T012 after T168. No direct reliance on draft declarations. |
+| Later category versions | The three exact owner child IDs per version in downstream-owners.md, covering constructors/APIs, maps/derived bodies and typing laws, and remaining laws/comparisons/publication. All three and every cumulative per-port obligation are required: retain the port's actual admitted domain and apply only its explicitly required domain extensions. |
+
+A separate implementer is commissioned in each owning repository. A coordinator
+cannot satisfy a missing formal prerequisite by writing a kernel or leaf
+substitute. Keep the parent task open while its owner task or publication is
+incomplete. The formal owner finishes T011 before the initial native witness.
+T009/T010 remain absent from the initial release and unexposed to baseline
+development. After cas-dsl T168 records that baseline, T012 supplies their
+separate extension pin for the unchanged runtime trial. Isolated formal work
+may precede the freeze. The publication and consumer ordering prevents a
+baseline/extension cycle without imposing a date on mathematical preparation. Only the
+public-API pin and freeze/control identity cross back to the formal author;
+downstream code and answers remain outside mathematical authority. Cas-dsl T172
+remains open until the entire end-to-end mechanism works.
+
+## Owner task dispatch
+
+Use the existing authenticated assignment to the exact repository, feature,
+ordered task IDs and accepted planning revision. Allocate only after checking
+the actual prerequisite declarations and the core dependency graph. Mathematical
+interface work uses the mathematical statement route of `research-plan`, followed
+by its bound `research-task` proof workflow; the proposition, definitions and
+laws are reviewed at their full intended generality. Software tooling work in
+T013 uses its actual software assignment. Today's planning domain does not
+authorize classifying a future proof as software.
+
+The exact task assignment is essential for the domain children in
+[downstream-owners.md](downstream-owners.md): an earlier unchecked umbrella is
+not an undeclared prerequisite of a narrow child. The feature-wide first
+unchecked Unit selection of `owner-sdd` is not the dispatcher for these bound
+research assignments. Preserve the approved task text and checkbox states;
+do not reorder a task list, sign a worker's own allocation, or bypass an
+unmet mathematical prerequisite. T013's producer work can start when its
+declared early inputs are available, and its whole checkbox closes only after
+the current-consumer acceptance following T168.
+
+## Existing feedback-loop owner
+
+Before the first actual core implementation feedback check, the separate shared
+producer must publish [ai-review-ci feature000 T009][core-recording]. Its exact
+inputs are [ai feature000 T001][timing-contract] and QC feature000
+T001/T002/T003/T006/T008: the shared contract, identity/recording, Python/Sage/native
+subwork, Lean work, and hook/focused integration required by the core. The
+receiving formal implementer consumes that released interface and actual revision.
+Out-of-Git historical hook files without source identity do not satisfy this
+publication. Full QC T010/all-profile delivery and ai T002/T003 retain their
+later complete obligations and are not prerequisites of these core checks.
+This documentation-planning assignment does not wait for that future producer.
+
+Cas-dsl T171's exact formal-tooling counterpart is this feature's T013. It starts
+with the core tooling and completes its current-consumer observation after T168;
+it consumes the same T009 recording release and depends on neither T012 nor T172.
+It reuses feature 001 T088's mechanisms and
+its existing T342–T364 decomposition. Current semantic diagnostics and freshness belong
+to T350; failure/status controls to T351; dependency identity, cache reuse and
+current consumer to T352; the real source/interface-change consumer to T357;
+host-wide admission and total deadlines to T360; and the resident warm owner to
+T364. T362 and T363 own the broader delivered-pin integration and reconciliation.
+T013 requires the exact finite-core tuple and current consumer, without waiting
+for these umbrella tasks or counting them complete. T342–T348
+retain their bounded historical evidence; in particular, T364 replaces T342's
+rejected foreground lifecycle. Full T088 closure still requires all its children.
+
+These tooling obligations may proceed before or alongside the small witness and
+do not wait for broad mathematics. Follow only the prerequisites needed for the
+particular formal step; the entire T088 umbrella is not a new mathematical
+bootstrap gate. The formal edit, checkpoint and required dependent refresh use
+the actual admitted budgets in [E4](../../.specify/memory/constitution.md#e4-feedback-cadence)
+and [docs/beam-feedback.md](../../docs/beam-feedback.md): the edit tier defaults
+to 60 seconds; ordinary producers and the full delivery gate retain their own
+declared boundaries. Separately, after explicit worker/engine initialization on
+the refreshed current tuple, the original warm CAS cell response must remain
+below two seconds. Record both intervals and their actual source/dependency
+identity; a source rebuild or refresh is not silently charged to, or omitted
+from, a falsely combined two-second interval. A separately assigned implementer
+works at the actual tooling owner and returns current revision/consumer evidence.
+
+[core-recording]: https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md
+[timing-contract]: https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/tasks.md
+
+## Validation and release
+
+The initial public composition assembly is
+`LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean`, reusing
+the actual generating owners and the existing checked-derivation mechanism.
+Its fixed assertion groups and complete mathematical obligations are in
+[the task check table](tasks.md#fixed-mathematical-statement-and-focused-check-bindings).
+The initial focused target is
+`lake env lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean`;
+the independent extension uses
+`lake env lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`.
+T001/T008/T011 also use the existing
+`lake env lean LeanCategories/Catalogue/Registry/ComputationProbes.lean`
+for the exact registry extension and addressed/ambiguous controls. None of these
+new planned source targets is claimed to exist or pass at the planning baseline.
+Execute each displayed selector through the existing admitted producer, using
+`just test-file <module>` or its already admitted equivalent. It does not
+authorize a separate Lean process outside admission. The later mathematical
+proof workflow retains independent kernel replay using native Lake's `--paranoid`
+option at the bound target. New declarations also update their existing
+foundational-definition or corpus-mapping row and All.lean import as M9/M11
+require; the task units include those actual paths.
+
+Every version unit binds a source module
+`LeanCategories/Catalogue/Semantics/CategoryVersionChecks/<Category>.lean`
+and its exact constructor, map and release assertion groups. The full pinned API
+rows A01 onward fix their actual dependent types, hypotheses and mathematical
+properties. Their definitions are not a second implementation or signature
+registry. The mathematical statement stage must materialize these exact general
+assertions and obtain independent statement acceptance before proof or executable
+implementation allocation; a group name, a declaration-existence check or a
+selected example cannot substitute for the required proposition. The selected
+prerequisite modules are `SelectedMonoArrows.lean` and
+`SelectedFiniteConstructions.lean` in the same directory. Their explicit
+propositions and separating cases are in formal005 T192–T194 and formal001
+T434–T436. These outputs remove the false requirement that Subobjects, Slice or
+Quotients wait for the whole Sets@1 release. Sets@1 retains its actual selected
+MonoOver adjunction continuation and consumes the complete Subobjects interface
+after the necessary primitive declarations are available.
+
+Use the existing focused Lean check and the required source/reuse review for
+each changed owner. The general equations and universal properties are proved
+for arbitrary admitted objects and maps. Positive and separating declarations
+are assertions through the same public API. Preserve the current evidence
+firewall: these proofs are not certificates of a native leaf.
+
+At each publication, T011 and T012, run the repository's required delivery checks for the touched closure
+and current contribution policy, publish the actual revision and declaration
+manifest, and check a clean consumer import. Reuse
+`Integration/RegistryConsumer` for that actual remote-pin import and run
+`lake env lean RegistryConsumer.lean` there after the normal dependency refresh.
+Its baseline v4.36 compiler/dependency pins are not assumed compatible with the
+release: align them to the actual published tuple before claiming a fresh import.
+This consumer resolves and applies the formal owner's checked declarations; it
+does not become an alternative mathematical model. Do not invent a passing gate or
+waive a failed source comparison. Do not force an unrelated whole-corpus feature
+milestone as the release identity of this finite interface.
+
+The current assignment is planning only. Independent review of this plan uses a
+ChatGPT.com one-shot through chat-on-steroids on rack. Future mathematical
+implementation uses its own authorized statement and execution workflow and an
+independent mathematical reviewer.
