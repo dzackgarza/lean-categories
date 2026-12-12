@@ -1,6 +1,6 @@
 # Higher interfaces and realization adequacy for the retained CAS requirement
 
-This is the fixed mathematical acceptance for [005 T204–T209 and T213–T368](tasks.md),
+This is the fixed mathematical acceptance for [005 T204–T209 and T213–T372](tasks.md),
 the receiving decomposition of cas-dsl001 T001/T056 and FR-012. All these tasks
 follow cas-dsl001 T172. They preserve the original higher mathematical scope;
 the finite core neither waits for them nor establishes them. The actual
@@ -364,6 +364,129 @@ Every literal A-row has its own named NerveValues/NerveActions/NerveObservations
 The version-instance tasks are 005 T220–T368, one independently assignable complete proof per original category/version. Each consumes only its actual ordinary release, the concrete nerve/comparison prerequisites and specifically listed stable fields. The ordinary API release never waits for these later higher comparisons. H207's fixed statement is the conjunction of H217, all 149 concrete instance propositions, H205's full classifier/operadic comparison and the stated separating controls. Its target remains CasCatalogue.HigherChecks.H207.compositionalAdequacy in LeanCategories/Catalogue/Higher/Checks/ReductionAdequacy.lean; T207 publishes that completed conjunction and does not hide an earlier generic proof or unfinished instance inside an indivisible allocation.
 
 
+## H369 — the actual stable model before selected catalogue comparisons
+
+For every ring and universe admitted by H208, construct the actual
+\(L_R:N\operatorname{Ch}(R)\to\mathcal D(R)\) and the full functor-infinity-category
+localization equivalence displayed in H208, natural in the target \(E\).
+Prove stability, the actual zero/shift/cofiber comparisons, and the equivalence
+of \(h\mathcal D(R)\) with the existing ordinary derived category, compatible
+with the actual localization of complexes and maps. Prove the standard heart
+equivalence with \(\operatorname{Mod}_R\); construct the homology observations
+\(H_n^\infty\) with their signed degree conventions. Retain all higher mapping
+data and every original ring/universe domain.
+
+This is a concrete model theorem over the existing ordinary complex definitions
+and constructor publication009 T159. It does not assume the selected
+kernel/image/quotient, tensor/Hom or scalar-extension comparisons as parameters.
+Those conclusions belong to H370–H372 at their actual registered families.
+It imports neither their proof checks nor the final complex release009 T161.
+
+The statement-only module
+`LeanCategories/Catalogue/Higher/Checks/StableModelStatements.lean`
+defines `CasCatalogue.HigherChecks.H369.StableModel`, the entire displayed
+conjunction without an assumed model-law inhabitant. The proof
+`CasCatalogue.HigherChecks.H369.stableModel` in
+`LeanCategories/Catalogue/Higher/Checks/StableModel.lean` inhabits it using
+the accepted statement and completed005 T204/T206 and009 T159.
+
+## H370 — selected homology, quotient and cone comparisons
+
+Use H369 and the actual ordinary action publications009 T082/T160, including
+their constructor/earlier-action inputs. Prove every field of the sections
+"081A01 and ordinary primitive realization", "081A02 and027A08–A13: cycles,
+boundaries and quotient" and "081A03: signed cones, augmentation and cofiber
+continuation" below on each original admitted domain.
+
+The selected \(i,e,b,j,\pi,z_f,b_f,h_f\) are exactly the027A08–A13/081A01–A03
+families, with all four displayed induced-map squares, kernel/image/quotient
+universal properties, unique selected-model comparisons and both inverse
+equations. Construct \(\chi:N(H_n)\simeq H_n^\infty L_R\), its actual
+quotient-to-observation map, boundary-zero and continuation squares.
+Construct \(\kappa_f:L_R\operatorname{Cone}(f)\simeq\operatorname{cofib}(L_Rf)\)
+at the selected signed cone, with inclusion/projection, full mapping-space
+universal property and inverse. Its square-with-homotopy action has the
+specified off-diagonal \(h x\) term. Include the actual augmentation comparison,
+the two-term identity-complex obstruction to descending cycles/boundaries,
+and the acyclic nonsplit control. A chosen representative is never recovered
+from the localized object.
+
+`LeanCategories/Catalogue/Higher/Checks/SelectedHomologyConeStatements.lean`
+binds those actual published families and defines
+`CasCatalogue.HigherChecks.H370.SelectedHomologyAndCones`.
+The proof `CasCatalogue.HigherChecks.H370.selectedHomologyAndCones` in
+`LeanCategories/Catalogue/Higher/Checks/SelectedHomologyCone.lean`
+imports H369 and the actual
+`CategoryVersionChecks/ArrowsModulesR/V2/Actions.lean` and
+`CategoryVersionChecks/ComplexesModules/V0/Actions.lean` checks.
+It does not replace them with arbitrary assumed morphism families or import
+the later H208/009 T161 conjunction.
+
+## H371 — selected scalar extension before homology
+
+Use H369/H370 and the actual009 T067/T073/T160 action publications.
+For every original admitted \(q:R\to S\), construct derived extension from
+actual adequate K-flat/projective replacement data and prove every field of
+"026A06–A07 and081A02–A03: scalar change before homology" below.
+The ordinary \(E_q\), tensor lift, unit/counit, generator/relation maps and
+semilinear transpose are precisely the025/026 published operations; their
+unrestricted ordinary right-exact domain is retained.
+
+For every actual \(\epsilon:P\to C\) and compatible replacement map, construct
+the displayed \(\alpha_{q,P,\epsilon}\) and
+\(\gamma=H_n^\infty(\alpha)\circ\chi_{E_qP}\), with their exact endpoints,
+inverses, augmentation/homotopy/naturality squares and
+\(\gamma\circ\pi_{E_qP}\) continuation. Prove identity/composite base-change
+coherence using the displayed tensor associator and its inverse. Prove the
+stated K-flat admission for bounded finite-free complexes. No arbitrary
+scalar change/homology exchange is asserted. The fixed
+\(\mathbb Z\to\mathbb Z/2\) complex gives the specified actual \(H_1\),
+quotient/class maps and failed exchange equation.
+
+`LeanCategories/Catalogue/Higher/Checks/SelectedScalarChangeStatements.lean`
+defines `CasCatalogue.HigherChecks.H371.SelectedScalarChange` at those bodies.
+Its proof `CasCatalogue.HigherChecks.H371.selectedScalarChange` in
+`LeanCategories/Catalogue/Higher/Checks/SelectedScalarChange.lean` imports
+H369/H370 and the actual `CategoryVersionChecks/ModulesR/V2/Actions.lean`,
+`CategoryVersionChecks/ModulesTotal/V1/Actions.lean` and
+`CategoryVersionChecks/ComplexesModules/V0/Actions.lean`.
+The complete result is not conditional on unproved selected primitive
+comparisons and imports neither009 T161 nor H208.
+
+## H372 — selected tensor, Hom and derived observations
+
+Use H369–H371 and the actual009 T067/T073/T082/T160 actions. Prove every field
+of "025A13,025A27–A29 and081A03: ordinary versus derived tensor/Hom" and
+"Fixed separating control with all actual maps" below.
+Construct the requisite derived tensor/Hom operations and actual
+adequate-model comparisons, retaining each port's original commutativity,
+flatness, projectivity, boundedness and universe hypotheses.
+
+The actual025A13 bilinear map/lift, tensor of arrows, unit/symmetry/associator
+and finite-projective evaluation/coevaluation satisfy the fixed primitive
+equations. Construct
+\(\theta:\iota M\otimes_R^{\mathbb L}\iota N\to\iota(M\otimes_RN)\)
+from the actual augmentations, with its pure-point/coherence equations.
+Prove its \(H_0\) comparison, and a full equivalence only on the specified
+Tor-acyclic domain. Prove the signed bounded finite-free total-tensor
+equivalence \(\beta\), its biproduct/differential/map equations and
+\(\chi\)-based homology continuation.
+Bind025A28 Tor/Ext to the actual selected resolution, tensor/Hom complex
+and lifted maps; Ext has the stated
+\(\pi_0\operatorname{Map}_{\mathcal D}\) observation without discarding higher
+mapping data. Bind025A29 to the \(H_0\) observation of actual scalar extension.
+Retain all ordinary025A27 power functors and exact nerve comparisons without
+an undeclared derived replacement. In the fixed \(\mathbb Z/2\) control,
+\(\theta\) is identity on \(H_0\) and kills the specified nonzero degree-one class.
+
+`LeanCategories/Catalogue/Higher/Checks/SelectedTensorDerivedStatements.lean`
+defines `CasCatalogue.HigherChecks.H372.SelectedTensorAndDerivedObservations`.
+The proof `CasCatalogue.HigherChecks.H372.selectedTensorAndDerivedObservations`
+in `LeanCategories/Catalogue/Higher/Checks/SelectedTensorDerived.lean`
+imports H369–H371 and those four actual action checks. It includes every
+original admissible continuation, not only finite examples, and does not
+import the final H208/009 T161 publication.
+
 ## H208 — stable/derived comparison and the existing complexes
 
 For every ordinary coefficient ring \(R\) at the declared universe, realize the stable
@@ -382,9 +505,14 @@ categories alone does not establish the higher realization.
 
 The ordinary selected complexes/maps remain the exact work of
 [009 T159–T161](../009-algebraic-category-catalogue/tasks.md).
-H208 consumes their constructor/action children T159/T160; the full T161
-release consumes H208 for its remaining higher/cofiber adequacy comparison,
-so the producer never waits for that consumer's complete release. The fixed rows are
+H369 realizes the model after their constructor child T159. H370–H372
+consume the actual constructor/action children T159/T160 and the selected
+ordinary action publications009 T067 (Modules(R) version2), T073 (total modules
+version1) and T082 (arrow modules version2), at the exact boundaries above.
+H208 requires all four completed proofs, with no assumed selected comparison
+premise. The full T161 release consumes the unchanged complete H208 conjunction
+for its remaining higher/cofiber adequacy comparison; none of those producer
+actions waits for T161 or H208. The fixed rows are
 [081 A01–A03](../010-public-api-functorial-transport/api-obligations.md#081-complexes-modules-a01).
 For every such complex, cochain map and supplied homotopy, provide the
 actual localization maps and their coherent comparisons. Homology of the
@@ -417,8 +545,16 @@ questions and all original negative admissions without replacing them by
 these controls. Conventions are translated explicitly when the actual
 cochain library uses cohomological indices.
 
-Fixed check: `CasCatalogue.HigherChecks.H208.derivedRealization` in
-`LeanCategories/Catalogue/Higher/Checks/DerivedRealization.lean`.
+The statement-only target
+`LeanCategories/Catalogue/Higher/Checks/DerivedRealizationStatements.lean`
+retains full H208 and every exact complex/tensor field below. It binds the
+actual published ordinary families and the four fixed child proposition types,
+without importing their proof inhabitants. The final proof
+`CasCatalogue.HigherChecks.H208.derivedRealization` in
+`LeanCategories/Catalogue/Higher/Checks/DerivedRealization.lean`
+imports all four completed H369–H372 proofs and assembles the entire original
+conjunction. H369 alone or arbitrary assumed primitive comparisons cannot
+complete it; no field is removed by this decomposition.
 
 ## Exact complex and tensor reduction instances
 
@@ -577,8 +713,8 @@ Fixed check: `CasCatalogue.HigherChecks.fullFR012Publication` in
 `LeanCategories/Catalogue/Higher/Checks/Release.lean` contains H204–H208,
 every exact CAS FR-012 clause, the original higher/classifier/operadic
 scope, the existing ordinary complex release and the fresh consumer
-checks. The exact receiving tuple is 005 T204–T209 together with 005 T008
-and 009 T159–T161. CAS T001 consumes the full mathematical interface;
+checks. The exact receiving tuple is 005 T204–T209 and their complete T213–T372
+children together with 005 T008 and 009 T159–T161. CAS T001 consumes the full mathematical interface;
 CAS T056 independently checks the complete realization/adequacy and
 product claims. Neither parent is completed merely by this planning text.
 

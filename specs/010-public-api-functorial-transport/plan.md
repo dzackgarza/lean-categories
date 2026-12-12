@@ -351,3 +351,12 @@ The full higher requirement has actual receiving children [005 T204–T209 and T
 
 
 The selected real-order/nonnegative input publication 005 T210–T212 and closed-module publication 009 T180–T182 provide their exact downstream per-port prerequisites. They use actual existing scalar/module objects and public admission, with no new wire proof packet or core dependency. [Fixed statements](declaration-producers.md) give every constructor/action/law and source pin. Each original version retains all its domain requirements. The higher proof tasks are separately assignable: generic comparison precedes concrete instances, ordinary nerve comparison does not wait for the cellular-operad theorem, and none of the 149 ordinary API releases waits for its later higher comparison. The mandatory final higher conjunction includes every instance and the exact stable observations, with the existing full FR012 scope unchanged.
+
+The higher proof boundary is staged at actual declarations:005 T369 proves the
+generic stable realization; T370–T372 prove the fixed selected homology/cone,
+scalar-change and tensor/Hom comparisons after ordinary009 T067/T073/T082/T160
+actions. T208 retains their entire original conjunction; the full complex
+release009 T161 follows it. Those ordinary producers do not wait for T208/T161.
+The declaration DOT contains every dependency. T001 owns thin local adoption
+of QC T009's recorder/reader/publication before its first preparation/build/check;
+T013 retains the later current-consumer qualification.

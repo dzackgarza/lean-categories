@@ -23,13 +23,14 @@ commands, results and revisions privately in the owning native run. These recipe
 are additional existing delivery checks, not substitutes for the mathematical
 laws or independent source review; no new validation runner is introduced.
 
-Before the first actual core implementation feedback check, consume the separate
+Before T001’s first actual preparation, build or check, adopt and consume the separate
 [ai-review-ci feature000 T009][core-recording] producer's published core-ready
 recording tuple. Its inputs are ai feature000 T001 and QC feature000
 T001/T002/T003/T006/T008. Use its actual source/input identity, measured
 constituent events and durable publication at the declared cut. Full QC T010
 and ai T002/T003 remain later obligations; historical out-of-Git hook logs do
-not supply this release. This planning assignment does not require that future
+not supply this release. T001 owns the thin local adoption below; possessing
+the external tuple alone does not make the local entry points use it. This planning assignment does not require that future
 implementation to exist.
 
 ## Fixed mathematical statement and focused check bindings
@@ -90,9 +91,24 @@ and the existing commit/push hooks remain additional checks.
 
 ### Unit 1: T001, T002, T003
 
-Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/Computation.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
+Paths: justfile, scripts/build-timing.sh, docs/build-timings.md, .github/workflows/ci.yml, tests/focused_build/**, tests/test_lean_admission.py, LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/Computation.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
 
-- [ ] T001 Expose the finite set/map public interface at the existing set owners:
+- [ ] T001 First adopt the released QC000 T009 core-ready tuple at this owner's
+  existing `justfile` entry points, `scripts/build-timing.sh` recording boundary,
+  `docs/build-timings.md` reader instructions and CI/publication boundary before
+  this task's first actual preparation, build or check. Assign the software
+  adoption through its actual tooling workflow; retain mathematical statement
+  and proof workflows for the declarations below. Reuse the shared lifecycle/
+  native-observation recorder and reader, without another timing parser,
+  scheduler or history store. Preserve command selection, admission, timeout,
+  native outcomes and exact source/compiler/input identity. The first selected
+  preparation and `just test-file` invocation must produce shared actual
+  constituent events, distinguish fresh work from reuse and failed/interrupted
+  work, and publish/read their durable records under `records/timing/`.
+  Verify that same invocation through the shared reader and existing publication
+  path; an old aggregate log or a second timed run is not its evidence. Preserve
+  E4's focused budget without imposing the CAS warm-cell bound on a rebuild.
+  Expose the finite set/map public interface at the existing set owners:
   exact objects and endpoints, application, identity, composition and extensional
   equality, empty and singleton objects, and finite-domain restrictions of the
   general declarations. Reuse the relevant actual declarations of 001 T089 and
