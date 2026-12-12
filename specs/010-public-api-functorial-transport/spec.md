@@ -54,20 +54,33 @@ exposure to those additions; isolated formal preparation may precede its freeze.
 ### User Story 3 — obtain current feedback while developing the core (Priority: P1)
 
 The formal and language implementers work on a genuine core API edit and receive
-current source-located diagnostics and a refreshed current-consumer result under
-the existing two-second warm-feedback requirement. They reuse the actual shared
-admitted producer and distinguish failure and stale results from current success.
+current source-located diagnostics and a refreshed current-consumer result. The
+formal edit, checkpoint and dependent refresh follow their applicable admitted
+budgets in [E4](../../.specify/memory/constitution.md#e4-feedback-cadence) and the
+[existing feedback specification](../../docs/beam-feedback.md), including the
+60-second default edit tier. Separately, the refreshed initialized CAS tuple must
+meet its original warm-cell response bound below two seconds. They reuse the
+actual shared admitted producer and distinguish failure and stale results from
+current success; the CAS response bound does not become a formal rebuild budget.
 
 **Independent test:** observe the real edit, accepted dependency/toolchain tuple,
 versioned diagnostics and affected consumer after the working runtime baseline.
-The task can begin early and does not await full later tooling or mathematics.
+Measure the formal edit/refresh at its actual governed boundaries, then the warm
+CAS cell response on that refreshed tuple after explicit worker/engine
+initialization. The task can begin early and does not await full later tooling
+or mathematics.
 
 **Acceptance scenarios:**
 
 1. Given the admitted current dependency tuple, when an implementer makes the
-   required finite-core source edit, current diagnostics and the affected CAS
-   consumer reflect that edit within the existing warm-feedback budget.
-2. Given a failing edit or changed dependency, when feedback is requested, the
+   required finite-core source edit, current diagnostics, the required checkpoint
+   and affected dependent consumer reflect that edit within the formal owner's
+   applicable governed edit/producer budgets.
+2. Given that refreshed current tuple and explicit worker/engine initialization,
+   the original warm CAS cell feedback is below two seconds and observes the
+   current mathematical result. Measure this response separately from the formal
+   edit, checkpoint, dependent refresh and initialization intervals.
+3. Given a failing edit or changed dependency, when feedback is requested, the
    returned result identifies that failure or current dependency; an older
    successful result cannot stand in for the current result.
 
@@ -130,9 +143,16 @@ history, and stale/failing feedback. All remain required.
   port's actual admitted domain, with only its explicitly required extensions.
   A larger category carrier class does not widen every earlier port. Preserve
   every original requirement and prior completion state.
-- **FR-009:** The narrow finite-core feedback task must deliver a real warm
-  edit/current-diagnostic/current-consumer loop under the existing timing demand,
-  independent of the complete later #248 programme and broad mathematics.
+- **FR-009:** The narrow finite-core feedback task must deliver a real source edit,
+  current versioned diagnostics and refreshed dependent consumer under the
+  formal owner's applicable E4/#248 admitted budgets. On that current tuple,
+  separately require the original CAS warm-cell response below two seconds after
+  explicit worker/engine initialization. Preserve exact revision/dependency
+  identity and stale/failure controls. Neither interval substitutes for the other;
+  this task remains independent of the complete later #248 programme and broad
+  mathematics. The original response boundary is stated in the
+  [CAS specification](https://github.com/dzackgarza/cas-dsl/blob/74e8aff/specs/001-categorical-research-language/spec.md)
+  and [quickstart](https://github.com/dzackgarza/cas-dsl/blob/74e8aff/specs/001-categorical-research-language/quickstart.md).
 - **FR-010:** Publish each derived public interface through the existing
   `normalized_computation_derivation` and `checkedComputationDerivations` boundary
   as an ordinary checked Lean expression with complete-family correctness. The
@@ -469,7 +489,7 @@ leaves to produce proofs of their answers.
 | SC-004: growth works against the frozen baseline | Independently supplied diagonal and arrow-source bodies use the original primitive APIs; a separate extension pin is exercised against the recorded unchanged kernel/leaf baseline, which was developed without exposure to those additions. |
 | SC-005: both releases are usable | A clean consumer imports each exact public release with its finite restrictions and derivations intact, in the initial/freeze/extension order; no broad unrelated mathematics is required to bootstrap it. |
 | SC-006: later versions have complete owner tasks | Each inventoried category version has three real unchecked receiving child IDs at its formal owner for constructors/APIs, maps/derived bodies with their typing laws, and remaining laws/comparisons/publication. All three cover every cumulative port on its actual admitted domain and only the explicitly required per-port extensions, with a separate implementing worker and consumer; all three must complete for a version release. |
-| SC-007: feedback is current | A genuine finite-core edit produces current diagnostics and a fresh current-consumer result under the existing two-second warm requirement, with actual revision/dependency identity and stale/failure controls. |
+| SC-007: feedback is current | A genuine finite-core edit produces current diagnostics and a refreshed dependent consumer within the formal owner's applicable governed budgets. The original warm CAS cell response is separately below two seconds after initialization on that refreshed tuple, with exact revision/dependency identity and stale/failure controls. |
 | SC-008: the formal body is the executable program | A clean consumer reads the checked Lean templates and complete types, admits their public-call closure, and executes initial and extension bodies generically. A private/unregistered computational leaf is rejected before a native call; no derived target gains a bespoke primitive port. |
 
 Finite examples accompany the general proofs; examples alone do not establish

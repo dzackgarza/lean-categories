@@ -41,8 +41,10 @@ actual owner-local task files, their decompositions and attributable revision.
 - [x] The initial publication precedes baseline construction; the separate extension
   pin is exercised after the freeze without prior exposure to the baseline.
   Isolated formal preparation is not prohibited.
-- [x] No unresolved clarification or invented latency requirement remains; the
-  warm-feedback demand is the consuming programme's existing requirement.
+- [x] Formal edit/checkpoint/refresh uses the actual E4/#248 governed budgets;
+  the separate original CAS warm-cell response remains below two seconds after
+  explicit initialization on the refreshed current tuple. No two-second formal
+  rebuild or edit-to-consumer budget is introduced.
 
 ## Dispatch and acceptance
 
