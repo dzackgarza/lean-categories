@@ -12,6 +12,7 @@ not a report of completed new proofs or executed builds.
 | Finite and chosen structures | [Foundation/Sets.lean](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Foundation/Sets.lean): its FintypeCat import, CountableSetCat, EnumeratedSetCat, finiteToCountable | The code already distinguishes finite/countable properties from chosen encodings. This witness uses finite restrictions; it does not add a chosen enumeration to arbitrary finite or pointed objects as hidden transport state. |
 | Arrow and core constructors | [Catalogue/Constructors.lean](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Constructors.lean): arrow, arrowMap, arrowComparison, arrowIdentityComparison, arrowCompositionComparison, coreMap | Reuse the generic construction and its actual comparison components. Add the finite-pointed domain instantiation and public domain/square-component actions, not a category-specific arrow framework. |
 | Catalogue construction interface | [ConstructorRegistration.lean](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean) and [ConstructorCatalogue.lean](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/ConstructorCatalogue.lean) | Existing typed constructor registration is the first owner to extend. A separately invented list of transport packets is not a solution. |
+| Executable whole-family bodies | [Registry/Computation.lean](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Registry/Computation.lean), its [consumer contract](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Registry/computation-derivations.md), the existing algebra derivations and formal probes | Reuse the checked Lean template, complete dependent target and equality proof. Add the exact existing object-family reference and finite witness publications; source-call closure and grounded execution belong to the generic consumer. |
 | Existing formal obligations | Feature 001 T089; feature 005 T010, T013–T014; the complete owner mapping in downstream-owners.md | Reuse each exact required declaration and proof. These broad tasks are not blanket release gates for the small witness and retain their original acceptance. |
 
 ## Fixed decisions
@@ -26,8 +27,9 @@ not a report of completed new proofs or executed builds.
 4. The diagonal is the new operation used to check growth at an existing owner.
    Arrow(FinPointed) and domain provide the new-source check through an existing
    generic categorical constructor. T011 publishes only the initial witness;
-   both extension assignments begin after cas-dsl T168 freezes that working
-   baseline. T012 publishes their checked outputs for T169.
+   the extension remains unexposed to that working baseline. T168 records its
+   freeze; T012 then supplies the separate extension pin for the unchanged
+   consumer trial T169. Isolated formal preparation may precede the freeze.
 5. Definition authors receive mathematical requirements and formal sources.
    Native software and acceptance outputs do not define the objects or laws.
 6. There is no theorem here that every abstract functor is computational.
@@ -73,6 +75,159 @@ Neither an implementation-specific method nor the accidental presence of a
 chosen point, ordering, basis, presentation, or inverse can enlarge the source.
 A new required operation is first specified and implemented at its actual
 mathematical owner, with its complete domain and laws.
+
+## Executable bodies: reuse the checked Lean derivation interface
+
+The mathematical definition is also the program. Its executable body is an
+ordinary, checked Lean expression from the existing
+[Registry/Computation.lean](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Registry/Computation.lean),
+not a route packet, separately authored call table, or new expression language.
+The existing [consumer contract](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Registry/computation-derivations.md)
+already specifies ordinary Lean application/substitution, checked whole-family
+equality, interpretation of the original expression, and finite grounded
+computational dependency trees. This feature supplies the missing finite witness
+publications and makes the consuming closure requirement concrete.
+
+The conventional substrate was checked against the official
+[Lean elaboration/kernel pipeline](https://lean-lang.org/doc/reference/latest/Elaboration-and-Compilation/)
+and the community's primary [Lean expression guide](https://leanprover-community.github.io/lean4-metaprogramming-book/main/03_expressions.html),
+read on 2026-12-12: elaboration produces fully explicit core terms, including
+implicit arguments, and the kernel checks them. The existing `Lean.Expr`
+constructors already represent application, dependent binders, lambdas, lets
+and projections. No additional source language is needed for these calls.
+As computational prior art, [CAP, Managing Derived Methods, chapter 8](https://homalg-project.github.io/CAP_project/CAP/doc/chap8_mj.html)
+supplies functions derived from other category operations and explicitly keeps
+mathematical applicability independent of `CanCompute`. Its GAP implementation
+and weighting mechanism do not supply this repository's checked dependent Lean
+family/proof boundary. Reuse the existing Lean interface rather than importing
+another derivation registry or selecting semantics by computational cost.
+
+### Reuse comparison and exact missing capability
+
+| Existing mechanism | What it actually provides | Decision for this witness |
+| --- | --- | --- |
+| `ConstructorEntry`, `ConstructionEntry` and `FunctorExpr` in `Registry/Entry.lean` and `Syntax.lean` | Category constructors, named functor families and composition of whole functors. Those names and endpoint expressions do not themselves expose every object/map construction call. | Keep their mathematical identities and realizations. They are not a substitute for an executable body. |
+| `ComputationDerivationEntry` and `CheckedComputationDerivation` in `Registry/Computation.lean` | A transparent Lean plan; ordered, exact public-family slots; the entire dependent target type and rigid universes; the actual lambda `template : Lean.Expr`; the applied `plan`; and a checked equality to the target. | Use this existing interface as the only body publication/read boundary. The common kernel interprets its Lean expression. |
+| `ObjectEntry`, `MorphismEntry` and their existing semantic validators | Parameterized object constructors and map families with exact dependent Lean signatures. | Register the finite public constructors/maps here. Extend the existing `ComputationRef` by an exact `ObjectId` arm, resolved through `SemanticState.objects`, so object-constructor families can be addressed without changing their meaning. |
+| Ordinary Lean elaboration, dependent application, projection and reduction | Checked binder order, dependent types, universe application and the real defining term, including law-bearing functor/cone values. | Reuse these operations. Do not re-encode them as an independently maintained call grammar or reconstruct semantics from names in JSON. |
+
+The new `ObjectId` arm is a specific interface gap: the current
+`ComputationRef` covers operations, functors, methods, constructions and morphisms,
+but not object families. `validateOperation` requires an indexed morphism family;
+`validateConstruction` requires a functor family. Neither is an honest address
+for a constructor of an object such as `Pointed.mk`, `S(X,Y)` or `P(X,Y)`.
+`ObjectEntry` already owns exactly those signatures. Extend the existing reference
+and its whole-family probes; do not invent another object registry or call body.
+
+The inspected source examples are
+[Semantics/Algebra/ComputationDerivations.lean](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ComputationDerivations.lean):
+`ringMultiplicativePlan F G := F ≫ G` and
+`ringMulMonoidPlan F mul R := mul (F.toFunctor.obj R)`, with their whole-family
+correctness and `normalized_computation_derivation` publications. The latter
+retains an intermediate carrier depending on the selected functor. These are
+existing source evidence for the mechanism, not an early dependency on ring
+computation. Its [formal probes](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Registry/ComputationProbes.lean)
+already distinguish full families from selected objects, numerals or universes,
+reject wrong/unused/proof-only prerequisite slots, and retain mathematically valid
+cycles without claiming they supply an algorithm. Their old recorded build
+evidence is not a new build claim by this planning assignment.
+
+### Formal publication and generic consumption
+
+For each derived target `t : T`, publish the transparent definition and
+`normalized_computation_derivation` at its mathematical owner. The required
+correctness has the complete type `plan p₁ … pₙ = t : T`, before specializing
+objects, maps, points or universe parameters. The public read API is
+`checkedComputationDerivations target`; its result retains `template`, `plan`,
+`familyType`, `target`, `correctness`, universe parameters and each ordered slot's
+exact reference, declaration and family type. The consumer reads that checked
+value from the imported formal release. A declaration name or exported signature
+alone does not satisfy this publication.
+
+The plan may retain ordinary law-bearing functor or cone definitions. Do not
+replace every mathematical function by an arbitrary raw function parameter and
+thereby make the functor laws or dependent map endpoints untypeable. Ordered
+primitive slots are one source of public calls; exact registered public heads
+exposed by the same checked body are another. The prefix array is not asserted
+to exhaust the body's computational dependencies. Any additional public-call
+dependencies are discovered from that one expression, not supplied as a second
+hand-maintained semantic list.
+
+The common consumer in cas-dsl T161/T163 supplies the following missing execution
+closure, using the existing Lean-expression and registration owners:
+
+1. Keep the entire family checked first. Select its object or arrow action through
+   the actual public functor interface, instantiate the complete typed telescope,
+   and use ordinary lambda application, beta/let reduction and transparent helper
+   expansion. Preserve each argument's dependent type and the declared public
+   identity of every call. A derived body's own transparent definitions expose
+   its program; native primitive implementations remain opaque.
+2. Resolve computational calls from the ordered slots and exact registered public
+   declaration heads, including the new object-family reference. Check each
+   source operation's hypotheses on the declared whole source domain. Keep
+   generic administrative projections distinct from public object accessors:
+   projecting a checked functor's object/map fields is ordinary interpretation;
+   obtaining a point or carrier of an opaque object calls its published API.
+   No interpreter branch may unpack that object's private representation.
+3. After transparent helpers are expanded, reject any remaining unregistered or
+   private computational leaf, missing public source operation, unresolved
+   dependent endpoint, or unsupported expression. The rejection occurs before a
+   native call. A valid whole-family equality and use of every listed slot do not
+   by themselves prove this public-call closure: the current upstream validator
+   does not check that stronger property. Required witness bodies must all be
+   admitted and run; reporting their unsupported syntax is a failing core gate.
+4. Use all checked derivation alternatives to find a finite dependency tree whose
+   leaves have the actual primitive bindings. A cycle with no grounded alternative
+   provides no computation. Mathematical operation resolution and comparison
+   remain independent of which primitives happen to be installed. A missing
+   primitive cannot change the operation selected or license a different meaning.
+
+Only after whole-family checking may proof/type-only material be erased for
+execution. Selected points, maps, inverses, category parameters and other
+mathematical data remain real values. A checked proposition is not a native
+certificate, and a runtime call to classical choice is not licensed by the proof
+axiom budget. Ordinary local evaluation binds intermediate API results while
+evaluating a function; it does not attach constructor history, a call trace or
+an executable recipe to the returned object for later transport.
+
+### The finite witness as an actual program
+
+The expressions below are equations for the ordinary Lean definitions and their
+checked derivation publications, not a new runtime syntax.
+
+For `F.obj X`, evaluate the public singleton, then `S(X,1)`, then the right
+injection at those exact parameters and its composite with the singleton point.
+Apply the public pointed-object constructor to that returned set and point.
+Each later argument has the dependent type determined by the preceding public
+outputs. For `F.map f`, obtain `X,Y` from the public source/target of the current
+map, evaluate the derived `S(f,id₁)`, and apply the pointed-map constructor with
+its checked point-preservation law at `F(X),F(Y)`. No injection or source object
+is recovered from an earlier `F.obj` result.
+
+Publish `S.map` as the copair of the two composites with the target injections,
+and `P.map` as the pairing of the two composites with the source projections.
+Their bodies call the public copair/pair, injection/projection and composition
+families. They are derived computations, not new native map-action ports.
+Forgetting returns an already typed public carrier/map directly. The pointed
+product and its maps use the same public product and selected-point APIs.
+
+The extension release publishes the pointed diagonal as the existing pairing
+applied to two identity maps, and the arrow-source operation as the existing
+operation composed with the public domain functor and its square-component map.
+The unchanged generic kernel loads those new checked bodies; the primitive
+bindings already installed for the initial release suffice. The trial therefore
+requires no special `F`, pointed-product, diagonal or arrow-source implementation
+in the kernel or leaf. It also checks a malformed body with an unlisted source
+accessor/private computational leaf, not merely a well-typed declaration name.
+
+T001 owns the exact object-reference completion and its full-family probes;
+T002 and T004–T008 publish the required initial derived bodies; T011 exports and
+freshly imports their checked closure. T009/T010 and T012 supply the separate
+extension publication. Every later receiving task applies the same publication
+requirement wherever its public interface is derived. Computational expression
+admission and grounded execution remain cas-dsl T161/T163 obligations; the
+contract generates primitive bindings from the same public owners, and native
+leaves implement only those admitted primitives.
 
 ## First witness
 
@@ -220,11 +375,12 @@ The initial formal publication contains the set/pointed constructor closure,
 free-pointing and forgetting functors, pointed products, comparisons, separating
 domains, and the minimal finite core/cardinality regression. The contract and
 skeleton leaves consume that initial pin to build the real runtime baseline.
-The cas-dsl owner records its baseline freeze before a new formal assignment
-authors the diagonal and Arrow(FinPointed) source instantiation. A second formal
-publication then enables the runtime's extension acceptance. Preparing those
-new definitions before the freeze would not establish the intended extension
-property. Formal authors receive the public-API pin and freeze/control identity;
+The cas-dsl owner records the initial formal pin and working kernel/leaf
+baseline without exposing the diagonal or Arrow(FinPointed) source addition to
+it. The independently supplied second formal pin then enables the extension
+trial against that unchanged implementation. Isolated formal preparation may
+precede the freeze; the evidence is the unexposed initial release, separate
+extension release and unchanged consumer, not the date a proof was written. Formal authors receive the public-API pin and freeze/control identity;
 downstream implementation code and answers do not become mathematical sources.
 
 A separately assigned formal-tooling worker owns the narrow finite-core warm
@@ -237,8 +393,11 @@ remains a consuming acceptance criterion.
 ## Later mathematical owners
 
 The category-version census comprises 88 category specifications and 149 domains.
-Every domain will have an exact receiving task at its actual mathematical
-feature, decomposed into public constructors, map actions and checked laws/release.
+Every domain has three exact receiving child tasks at its actual mathematical
+feature: public constructors/results, map and derived-body actions with their
+typing laws, and remaining laws/comparisons/checked publication. These 447 child
+tasks form 149 tightly coupled commit units; all three children are required
+for completion of a version and its full cumulative interface.
 Existing broad tasks remain the owners of their full acceptance. Their narrow
 children may complete an entire demanded version without requiring unrelated
 advanced domains: topology does not wait for scheme forgetfulness, finite group
