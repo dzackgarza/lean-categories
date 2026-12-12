@@ -314,7 +314,7 @@ aggregate. All row fields, full domains and proof obligations remain fixed by
 proof allocation binds the independently accepted statement revision.
 
 The selected prerequisite triples use the same four stages in the
-`SelectedMonoArrows/`, `SelectedFiniteConstructions/` and six named
+`SelectedMonoArrows/`, `SelectedFiniteConstructions/` and eight named
 [declaration-producer](declaration-producers.md) directories, without a Vn
 segment. Their existing fixed product names and actual owner task IDs are
 unchanged. The complete selected finite outputs remove the false whole-Sets@1
@@ -347,4 +347,7 @@ independent mathematical reviewer.
 
 ## Complete retained higher handoff
 
-The full higher requirement has actual receiving children [005 T204–T209](../005-catalogue-foundation-and-release/tasks.md#complete-higher-interface-and-realization-adequacy), with the fixed [higher mathematical obligations](../005-catalogue-foundation-and-release/higher-obligations.md). They preserve the existing full 005 T008 cell/diagram interface and ordinary 009 T159–T161 complex scope. The declaration graph supplies their precise input and release order. These are downstream mathematical owner deliveries after CAS T172; the initial finite transport publication is unchanged. CAS T001/T056 consumes their complete published tuple, with a separate formal implementer responsible for the actual proofs and source publication.
+The full higher requirement has actual receiving children [005 T204–T209 and T213–T368](../005-catalogue-foundation-and-release/tasks.md#complete-higher-interface-and-realization-adequacy), with the fixed [higher mathematical obligations](../005-catalogue-foundation-and-release/higher-obligations.md). They preserve the existing full 005 T008 cell/diagram interface and ordinary 009 T159–T161 complex scope. The declaration graph supplies their precise input and release order. These are downstream mathematical owner deliveries after CAS T172; the initial finite transport publication is unchanged. CAS T001/T056 consumes their complete published tuple, with a separate formal implementer responsible for the actual proofs and source publication.
+
+
+The selected real-order/nonnegative input publication 005 T210–T212 and closed-module publication 009 T180–T182 provide their exact downstream per-port prerequisites. They use actual existing scalar/module objects and public admission, with no new wire proof packet or core dependency. [Fixed statements](declaration-producers.md) give every constructor/action/law and source pin. Each original version retains all its domain requirements. The higher proof tasks are separately assignable: generic comparison precedes concrete instances, ordinary nerve comparison does not wait for the cellular-operad theorem, and none of the 149 ordinary API releases waits for its later higher comparison. The mandatory final higher conjunction includes every instance and the exact stable observations, with the existing full FR012 scope unchanged.

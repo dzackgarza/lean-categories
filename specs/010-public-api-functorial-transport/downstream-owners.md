@@ -314,6 +314,9 @@ Complete narrow prerequisites: [005 T192, T193, T194](../005-catalogue-foundatio
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T220](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 001-sets version 1
 
 Receiving children (constructors; maps; release): [001 T368, T369, T370](../001-catalogue-inputs-for-the-cas/tasks.md). Consumer: cas-dsl 001 T007 (`cat.sets@1`); leaf 001-sets T004, T005, T006.
@@ -346,6 +349,9 @@ Extend version 0 to Fin(n), finite residue carriers ZMod(n), n > 0, and finite e
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T221](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 001-sets version 2
 
 Receiving children (constructors; maps; release): [001 T371, T372, T373](../001-catalogue-inputs-for-the-cas/tasks.md). Consumer: cas-dsl 001 T010 (`cat.sets@2`); leaf 001-sets T007, T008, T009.
@@ -373,6 +379,9 @@ Extend the admitted named set constructors to naturals, integers and rationals, 
 **Category-owned source corrections:** [001-sets-A03](api-obligations.md#001-sets-a03), [001-sets-A06](api-obligations.md#001-sets-a06). The fixed corrected telescope and full old-input restriction comparison govern these existing source addresses. Their actual formal constructor/action prerequisites are in the task units and [declaration-dependencies.dot](declaration-dependencies.dot); they do not add native primitive providers.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T222](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 001-sets version 3
 
@@ -406,6 +415,9 @@ Exact other interfaces named by this version's consuming task or domain: [009 T0
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T223](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 001-sets version 4
 
 Receiving children (constructors; maps; release): [001 T377, T378, T379](../001-catalogue-inputs-for-the-cas/tasks.md). Consumer: cas-dsl 001 T048 (`cat.sets@4`); leaf 001-sets T013, T014, T015.
@@ -436,6 +448,11 @@ For sets/functions, admit finite graphs, polynomial and coordinate-linear formul
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Additional exact declaration producer:** [005 T210, T211, T212](../005-catalogue-foundation-and-release/tasks.md), with T377 consuming T210, T378 consuming T211, and T379 consuming T212. Full interface: [fixed types and laws](declaration-producers.md#selected-real-order-inputs).
+
+**Separate higher comparison:** [005 T224](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 001-sets version 5
 
 Receiving children (constructors; maps; release): [001 T380, T381, T382](../001-catalogue-inputs-for-the-cas/tasks.md). Consumer: cas-dsl 001 T091 (`cat.sets@5`); leaf 001-sets T016, T017, T018.
@@ -464,6 +481,11 @@ Previous-version release obligation: [001 T379](../001-catalogue-inputs-for-the-
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Additional exact declaration producer:** [005 T210, T211, T212](../005-catalogue-foundation-and-release/tasks.md), with T380 consuming T210, T381 consuming T211, and T382 consuming T212. Full interface: [fixed types and laws](declaration-producers.md#selected-real-order-inputs).
+
+**Separate higher comparison:** [005 T225](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 001-sets version 6
 
 Receiving children (constructors; maps; release): [001 T383, T384, T385](../001-catalogue-inputs-for-the-cas/tasks.md). Consumer: cas-dsl 001 T051 (`cat.sets@6`); leaf 001-sets T019, T020, T021.
@@ -490,6 +512,11 @@ Extend the admitted formal series over Z, Q and R at the actual supported coeffi
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Additional exact declaration producer:** [005 T210, T211, T212](../005-catalogue-foundation-and-release/tasks.md), with T383 consuming T210, T384 consuming T211, and T385 consuming T212. Full interface: [fixed types and laws](declaration-producers.md#selected-real-order-inputs).
+
+**Separate higher comparison:** [005 T226](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 002-core-sets version 0
 
 Receiving children (constructors; maps; release): [005 T027, T028, T029](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T005 (`cat.core_sets@0`); leaf 002-core-sets T001, T002, T003.
@@ -511,6 +538,9 @@ Explicit finite labeled carriers with supplied mutually inverse maps, including 
 **Exact source inputs:** `mor.core_sets.specified_iso` → `CasCatalogue.Foundation.CoreIsomorphisms.setsIso` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/CoreIsomorphisms.lean)); `fun.sets.cardinality` → `CasCatalogue.Foundation.Cardinality.setsCardinality`, `CasCatalogue.Foundation.Cardinality.setsCardinalityRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean)); `meth.cardinality` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T227](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 002-core-sets version 1
 
@@ -536,6 +566,9 @@ Finite objects, selected finite subsets and their direct-image action under actu
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T228](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 002-core-sets version 2
 
 Receiving children (constructors; maps; release): [005 T033, T034, T035](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T079 (`cat.core_sets@2`); leaf 002-core-sets T007, T008, T009.
@@ -560,6 +593,9 @@ Named countable carriers, polynomial and finite-dimensional vector spaces over t
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T229](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 003-cardinals version 0
 
 Receiving children (constructors; maps; release): [001 T386, T387, T388](../001-catalogue-inputs-for-the-cas/tasks.md). Consumer: cas-dsl 001 T006 (`cat.cardinals@0`); leaf 003-cardinals T001, T002, T003.
@@ -577,6 +613,9 @@ Discrete Cardinal category with finite values, as in Foundation/Cardinality and 
 **Exact source inputs:** `lit.cardinals` → `CasCatalogue.Foundation.Cardinality.CardinalLiteral`, `CasCatalogue.Foundation.Cardinality.CardinalLiteral.denote` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean)); `fun.cardinals.to_cardinalities` → `CasCatalogue.Foundation.Cardinality.cardinalsToCardinalities`, `CasCatalogue.Foundation.Cardinality.cardinalsToCardinalitiesRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T230](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 003-cardinals version 1
 
@@ -598,6 +637,9 @@ Extend the literal/data domain to aleph0, the specified finite/countable arithme
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T231](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 004-cardinalities version 0
 
 Receiving children (constructors; maps; release): [001 T392, T393, T394](../001-catalogue-inputs-for-the-cas/tasks.md). Consumer: cas-dsl 001 T009 (`cat.cardinalities@0`); leaf 004-cardinalities T001, T002, T003.
@@ -615,6 +657,9 @@ Use Foundation/Cardinality: the thin category on Cardinal with an arrow k -> l p
 **Exact source inputs:** `fun.cardinals.to_cardinalities` → `CasCatalogue.Foundation.Cardinality.cardinalsToCardinalities`, `CasCatalogue.Foundation.Cardinality.cardinalsToCardinalitiesRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T232](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 005-finite-sets version 0
 
@@ -637,6 +682,9 @@ Finite labeled extents of Sets@0/1, including empty extents, Fin(n), finite prod
 **Finite graph public telescope:** A02 is the same category-owned graph.finite_sets family without a public DecidableEq binder, with the full old-decidable-input and repaired Sets forgetful comparisons. Formal001 T365/T366 supplies the exact declaration/body to T395/T396; these formal-only dependencies add no native primitive.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T233](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 005-finite-sets version 1
 
@@ -662,6 +710,9 @@ Extend to finite named domains and their selected constructions from Sets@2, and
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T234](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 006-subobjects-sets version 0
 
 Receiving children (constructors; maps; release): [005 T036, T037, T038](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T013 (`cat.subobjects_sets@0`); leaf 006-subobjects-sets T001, T002, T003.
@@ -685,6 +736,9 @@ A finite explicit subset of a selected ambient in Sets@0/1 is an actual monomorp
 **Exact source inputs:** `fun.subobjects_sets.domain` → `CasCatalogue.Foundation.Subsets.domainDeclaration`, `CasCatalogue.Foundation.Subsets.domainRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Subsets.lean)); `fun.subsets.contains` → `CasCatalogue.Foundation.Subsets.containsDeclaration`, `CasCatalogue.Foundation.Subsets.containsRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Subsets.lean)); `fun.subsets.set_eq` → `CasCatalogue.Foundation.Subsets.equalsDeclaration`, `CasCatalogue.Foundation.Subsets.equalsRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Subsets.lean)); `meth.contains` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Subsets.lean)); `meth.set_eq` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Subsets.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T235](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 006-subobjects-sets version 1
 
@@ -710,6 +764,9 @@ Extend to named finite and countable ambient objects of Sets@2, explicitly finit
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T236](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 006-subobjects-sets version 2
 
 Receiving children (constructors; maps; release): [005 T042, T043, T044](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T094 (`cat.subobjects_sets@2`); leaf 006-subobjects-sets T007, T008, T009.
@@ -734,6 +791,9 @@ Extend the actual subobject and predicate interfaces to the explicit symbolic do
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T237](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 007-boolean-algebras version 0
 
 Receiving children (constructors; maps; release): [005 T045, T046, T047](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T014 (`cat.boolean_algebras@0`); leaf 007-boolean-algebras T001, T002, T003.
@@ -753,6 +813,9 @@ The finite power object of a selected finite carrier is the admitted full Boolea
 **Exact source inputs:** `fun.boolean_algebras.forget` → `CasCatalogue.Foundation.PowerSets.booleanAlgebrasForget`, `CasCatalogue.Foundation.PowerSets.booleanAlgebrasForgetRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)); `obj.boolean_algebras.power_set` → `CasCatalogue.Foundation.PowerSets.boolPowerSet`, `CasCatalogue.Foundation.PowerSets.boolPowerSetIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)); `op.boolean_algebras.diff` → `CasCatalogue.Foundation.PowerSets.diff` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)); `op.boolean_algebras.inter` → `CasCatalogue.Foundation.PowerSets.inter` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)); `op.boolean_algebras.subset` → `CasCatalogue.Foundation.PowerSets.subset` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)); `op.boolean_algebras.symm_diff` → `CasCatalogue.Foundation.PowerSets.symmDiff` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)); `op.boolean_algebras.union` → `CasCatalogue.Foundation.PowerSets.union` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T238](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 007-boolean-algebras version 1
 
@@ -776,6 +839,9 @@ Extend the subset operations to explicit finite subsets of named countable or al
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T239](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 008-partial-orders version 0
 
 Receiving children (constructors; maps; release): [005 T051, T052, T053](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T015 (`cat.partial_orders@0`); leaf 008-partial-orders T001, T002, T003.
@@ -795,6 +861,9 @@ Finite labeled carriers with supplied partial order relation, including the orde
 **Exact source inputs:** `fun.partial_orders.forget` → `CasCatalogue.Foundation.PowerSets.partialOrdersForget`, `CasCatalogue.Foundation.PowerSets.partialOrdersForgetRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)); `op.partial_orders.le` → `CasCatalogue.Foundation.PowerSets.partialLe` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T240](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 008-partial-orders version 1
 
@@ -816,6 +885,11 @@ Extend comparisons to the named ordered scalar carriers N, Z, Q and the selected
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Additional exact declaration producer:** [005 T210, T211, T212](../005-catalogue-foundation-and-release/tasks.md), with T054 consuming T210, T055 consuming T211, and T056 consuming T212. Full interface: [fixed types and laws](declaration-producers.md#selected-real-order-inputs).
+
+**Separate higher comparison:** [005 T241](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 009-linear-orders version 0
 
 Receiving children (constructors; maps; release): [005 T057, T058, T059](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T016 (`cat.linear_orders@0`); leaf 009-linear-orders T001, T002, T003.
@@ -835,6 +909,9 @@ Ordinary and reversed Fin(n) for arbitrary admitted n, their actual selected rel
 **Exact source inputs:** `obj.linear_orders.fin_ordinary` → `CasCatalogue.Foundation.FiniteOrders.ordinary`, `CasCatalogue.Foundation.FiniteOrders.ordinaryCarrier` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean)); `obj.linear_orders.fin_reverse` → `CasCatalogue.Foundation.FiniteOrders.reverse`, `CasCatalogue.Foundation.FiniteOrders.reverseCarrier` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean)); `fun.linear_orders.forget` → `CasCatalogue.Foundation.PowerSets.linearOrdersForget`, `CasCatalogue.Foundation.PowerSets.linearOrdersForgetRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)); `fun.linear_orders.to_partial_orders` → `CasCatalogue.Foundation.PowerSets.linearOrdersToPartialOrdersHom`, `CasCatalogue.Foundation.PowerSets.linearOrdersToPartialOrdersRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)); `op.linear_orders.le` → `CasCatalogue.Foundation.PowerSets.le`, `CasCatalogue.Foundation.PowerSets.le_restriction` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)); `op.linear_orders.lt` → `CasCatalogue.Foundation.PowerSets.lt` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)); `cmp.linear_orders.carrier` → `CasCatalogue.Foundation.PowerSets.linearOrdersCarrierComparison` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T242](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 009-linear-orders version 1
 
@@ -856,6 +933,11 @@ Named natural, integer, rational and selected exact algebraic real order domains
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Additional exact declaration producer:** [005 T210, T211, T212](../005-catalogue-foundation-and-release/tasks.md), with T060 consuming T210, T061 consuming T211, and T062 consuming T212. Full interface: [fixed types and laws](declaration-producers.md#selected-real-order-inputs).
+
+**Separate higher comparison:** [005 T243](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 010-magmas version 0
 
 Receiving children (constructors; maps; release): [005 T063, T064, T065](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T017 (`cat.magmas@0`); leaf 010-magmas T001, T002, T003.
@@ -876,6 +958,9 @@ Finite supplied operation tables and their actual multiplication, homomorphism a
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T244](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 011-semigroups version 0
 
 Receiving children (constructors; maps; release): [005 T066, T067, T068](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T018 (`cat.semigroups@0`); leaf 011-semigroups T001, T002, T003.
@@ -895,6 +980,9 @@ Selected associative tables and their operation/fold action; admit associativity
 **Exact source inputs:** `clf.magmas.associative` → `LeanCategories.Algebra.associative`, `CasCatalogue.Algebra.CatalogueRegistration.associativeRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/CatalogueRegistration.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T245](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 012-monoids version 0
 
@@ -919,6 +1007,9 @@ Selected finite tables and exact scalar monoids, including the finite integer lo
 **Exact source inputs:** `fun.monoids.semigroup` → `CasCatalogue.Algebra.Ports.monoidsSemigroup`, `CasCatalogue.Algebra.Ports.monoidsSemigroupRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Ports.lean)); `op.monoids.mul` → `CasCatalogue.Algebra.MonoidOperations.mul`, `CasCatalogue.Algebra.MonoidOperations.mul_restriction` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/MonoidOperations.lean)); `op.monoids.one` → `CasCatalogue.Algebra.MonoidOperations.one` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/MonoidOperations.lean)); `mor.sets.monoid_power` → `CasCatalogue.Algebra.Calculus.power` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Calculus.lean)); `fun.monoids.units` → `CasCatalogue.Algebra.Units.unitsDeclaration`, `CasCatalogue.Algebra.Units.unitsRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Units.lean)); `meth.units` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T246](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 013-groups version 0
 
@@ -950,6 +1041,9 @@ The finite-table constructors admit the actual total operation map, with the app
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T247](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 013-groups version 1
 
 Receiving children (constructors; maps; release): [009 T018, T019, T020](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T106 (`cat.groups@1`); leaf 013-groups T004, T005, T006.
@@ -971,6 +1065,9 @@ Research #8 concrete group presentations and actions: subgroup generation, actua
 **Exact source inputs:** `obj.groups.cyclic` → `CasCatalogue.Algebra.FiniteGroups.cyclic`, `CasCatalogue.Algebra.FiniteGroups.cyclicIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/FiniteGroups.lean)); `obj.groups.cyclic_quotient` → `CasCatalogue.Algebra.CyclicQuotients.cyclicQuotient`, `CasCatalogue.Algebra.CyclicQuotients.carrierIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/CyclicQuotients.lean)); `obj.groups.symmetric` → `CasCatalogue.Algebra.FiniteGroups.symmetric`, `CasCatalogue.Algebra.FiniteGroups.symmetricIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/FiniteGroups.lean)); `obj.groups.units` → `CasCatalogue.Algebra.Units.groupUnits`, `CasCatalogue.Algebra.Units.monoidArgument`, `CasCatalogue.Algebra.Units.unitsIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Units.lean)); `fun.groups.monoid` → `CasCatalogue.Algebra.Ports.groupsMonoid`, `CasCatalogue.Algebra.Ports.groupsMonoidRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Ports.lean)); `op.groups.inverse` → `CasCatalogue.Algebra.Units.groupInverse` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Units.lean)); `lim.groups.kernel` → `CasCatalogue.Limits.Registration.groupsKernel` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Limits/Registration.lean)); `mor.groups.identity` → `CasCatalogue.Algebra.FiniteGroups.identity` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/FiniteGroups.lean)); `mor.groups.sign` → `CasCatalogue.Algebra.FiniteGroups.sign` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/FiniteGroups.lean)); `mor.groups.trivial` → `CasCatalogue.Algebra.FiniteGroups.trivial` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/FiniteGroups.lean)); `lim.groups.product` → `CasCatalogue.Limits.Registration.groupsProduct` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Limits/Registration.lean)); `cmp.groups.cyclic_quotient_residue` → `CasCatalogue.Algebra.CyclicQuotients.residueComparison` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/CyclicQuotients.lean)); `mor.groups.cyclic_quotient_aut_by_unit` → `CasCatalogue.Algebra.CyclicQuotients.byUnitMorphism` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/CyclicQuotients.lean)); `mor.groups.automorphism_backward` → `CasCatalogue.Algebra.AutomorphismArrows.groupsBackward` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/AutomorphismArrows.lean)); `mor.groups.automorphism_forward` → `CasCatalogue.Algebra.AutomorphismArrows.groupsForward` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/AutomorphismArrows.lean)); `meth.cardinality` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean)); `prop.is_abelian` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Properties.lean)); `prop.is_commutative` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Properties.lean)); `prop.is_finite` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Finiteness.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T248](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 014-additive-magmas version 0
 
@@ -996,6 +1093,9 @@ The finite-table constructors admit the actual total operation map, with the app
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T249](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 015-additive-semigroups version 0
 
 Receiving children (constructors; maps; release): [005 T075, T076, T077](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T022 (`cat.additive_semigroups@0`); leaf 015-additive-semigroups T001, T002, T003.
@@ -1019,6 +1119,9 @@ The finite-table constructors admit the actual total operation map, with the app
 **Exact source inputs:** The typed objects/maps and quantified constructions fixed directly in the linked A-rows, using the existing category definitions and generic constructors at the baseline pin..
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T250](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 016-additive-monoids version 0
 
@@ -1046,6 +1149,9 @@ The finite-table constructors admit the actual total operation map, with the app
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T251](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 017-additive-groups version 0
 
 Receiving children (constructors; maps; release): [005 T081, T082, T083](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T024 (`cat.additive_groups@0`); leaf 017-additive-groups T001, T002, T003.
@@ -1067,6 +1173,9 @@ The finite-table constructors admit the actual total operation map, with the app
 **Exact source inputs:** `fun.additive_groups.additive_monoid` → `CasCatalogue.Algebra.AdditiveOperations.additiveGroupsMonoid`, `CasCatalogue.Algebra.AdditiveOperations.additiveGroupsMonoidRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/AdditiveOperations.lean)); `fun.additive_groups.to_groups` → `CasCatalogue.Algebra.Ports.additiveGroupsToGroups`, `CasCatalogue.Algebra.Ports.additiveGroupsToGroupsRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Ports.lean)); `cell.additive_groups.carrier` → `CasCatalogue.Algebra.AdditiveOperations.additiveGroupCarrierComparison` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/AdditiveOperations.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T252](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 018-additive-commutative-monoids version 0
 
@@ -1092,6 +1201,9 @@ The commutative additive structures of the initial scalar/vector domains, with f
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T253](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 019-semirings version 0
 
 Receiving children (constructors; maps; release): [005 T087, T088, T089](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T026 (`cat.semirings@0`); leaf 019-semirings T001, T002, T003.
@@ -1111,6 +1223,9 @@ Natural numbers and the selected semiring views of integer, rational and finite 
 **Exact source inputs:** `num.semirings` → `CasCatalogue.Algebra.Semirings.semiringNumeral` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Semirings.lean)); `obj.semirings.naturals` → `CasCatalogue.Algebra.Semirings.semiringNaturals`, `CasCatalogue.Algebra.Semirings.semiringNaturalsIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Semirings.lean)); `op.semirings.add` → `CasCatalogue.Algebra.Semirings.add`, `CasCatalogue.Algebra.ArithmeticRefinements.semiring_add_restriction` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ArithmeticRefinements.lean)); `op.semirings.mul` → `CasCatalogue.Algebra.Semirings.mul`, `CasCatalogue.Algebra.ArithmeticRefinements.semiring_mul_restriction` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ArithmeticRefinements.lean)); `op.semirings.pow` → `CasCatalogue.Algebra.Semirings.pow`, `CasCatalogue.Algebra.ArithmeticRefinements.semiring_pow_restriction` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ArithmeticRefinements.lean)); `cell.semirings.carrier` → `CasCatalogue.Algebra.ComputationDerivations.semiringCarrierComparison` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ComputationDerivations.lean)); `fun.semirings.forget` → `CasCatalogue.Algebra.Semirings.semiringsForget`, `CasCatalogue.Algebra.Semirings.semiringsForgetRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Semirings.lean)); `fun.semirings.monoid` → `CasCatalogue.Algebra.SemiringPorts.semiringsMonoid`, `CasCatalogue.Algebra.SemiringPorts.semiringsMonoidRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/SemiringPorts.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T254](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 020-rings version 0
 
@@ -1136,6 +1251,9 @@ Integers, rationals and ZMod(n), n > 0 (the actual ZMod(0) integer case where se
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T255](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 020-rings version 1
 
 Receiving children (constructors; maps; release): [009 T024, T025, T026](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T043 (`cat.rings@1`); leaf 020-rings T004, T005, T006.
@@ -1158,6 +1276,9 @@ Integer/rational univariate polynomial rings and the required finite residue-coe
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T256](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 020-rings version 2
 
 Receiving children (constructors; maps; release): [009 T027, T028, T029](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T090 (`cat.rings@2`); leaf 020-rings T007, T008, T009.
@@ -1179,6 +1300,9 @@ Extend the ring interface to the actual real/complex objects in NumberSystems wi
 **Exact source inputs:** `num.rings` → `CasCatalogue.Algebra.NamedRings.ringNumeral` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NamedRings.lean)); `obj.rings.integers` → `CasCatalogue.Algebra.NamedRings.ringIntegers`, `CasCatalogue.Algebra.NamedRings.ringIntegersIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NamedRings.lean)); `obj.rings.integers_mod` → `CasCatalogue.Algebra.NamedRings.ringIntegersMod`, `CasCatalogue.Algebra.NamedRings.ringIntegersModIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NamedRings.lean)); `obj.rings.rationals` → `CasCatalogue.Algebra.NamedRings.ringRationals`, `CasCatalogue.Algebra.NamedRings.ringRationalsIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NamedRings.lean)); `op.rings.add` → `CasCatalogue.Algebra.NamedRings.add`, `CasCatalogue.Algebra.ArithmeticRefinements.ring_add_restriction` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ArithmeticRefinements.lean)); `op.rings.mul` → `CasCatalogue.Algebra.NamedRings.mul`, `CasCatalogue.Algebra.ArithmeticRefinements.ring_mul_restriction` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ArithmeticRefinements.lean)); `op.rings.neg` → `CasCatalogue.Algebra.NamedRings.neg`, `CasCatalogue.Algebra.ArithmeticRefinements.ring_neg_restriction` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ArithmeticRefinements.lean)); `op.rings.pow` → `CasCatalogue.Algebra.NamedRings.pow`, `CasCatalogue.Algebra.ArithmeticRefinements.ring_pow_restriction` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ArithmeticRefinements.lean)); `cmp.rings.carrier` → `LeanCategories.Algebra.ringCarrierComparison` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/PortComparison.lean)); `fun.rings.additive_commutative_monoid` → `CasCatalogue.Algebra.CommMonoids.ringsAdditiveCommutative`, `CasCatalogue.Algebra.CommMonoids.ringsAdditiveCommutativeRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/CommutativeMonoids.lean)); `fun.rings.additive_group` → `CasCatalogue.Algebra.Ports.ringsAdditive`, `CasCatalogue.Algebra.Ports.ringsAdditiveRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Ports.lean)); `fun.rings.multiplicative_monoid` → `CasCatalogue.Algebra.Ports.ringsMultiplicative`, `CasCatalogue.Algebra.Ports.ringsMultiplicativeRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Ports.lean)); `fun.rings.semiring` → `CasCatalogue.Algebra.ComputationDerivations.ringsSemiring`, `CasCatalogue.Algebra.ComputationDerivations.ringsSemiringRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ComputationDerivations.lean)); `obj.rings.matrices` → `CasCatalogue.Algebra.LinearAlgebra.matrixRing`, `CasCatalogue.Algebra.LinearAlgebra.matrixRingIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/LinearAlgebra.lean)); `obj.rings.polynomials` → `CasCatalogue.Algebra.Polynomials.ringPolynomials`, `CasCatalogue.Algebra.Polynomials.ringPolynomialsIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Polynomials.lean)); `obj.rings.complexes` → `CasCatalogue.Algebra.NumberSystems.ringComplexes`, `CasCatalogue.Algebra.NumberSystems.ringComplexesIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NumberSystems.lean)); `obj.rings.mv_polynomials` → `CasCatalogue.Algebra.MvPolynomials.ringMvPolynomials`, `CasCatalogue.Algebra.MvPolynomials.ringMvPolynomialsIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/MvPolynomials.lean)); `obj.rings.reals` → `CasCatalogue.Algebra.NumberSystems.ringReals`, `CasCatalogue.Algebra.NumberSystems.ringRealsIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NumberSystems.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T257](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 020-rings version 3
 
@@ -1204,6 +1328,9 @@ The actual registered power-series rings over the selected integer, rational and
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T258](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 021-commutative-monoids version 0
 
 Receiving children (constructors; maps; release): [005 T090, T091, T092](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T028 (`cat.commutative_monoids@0`); leaf 021-commutative-monoids T001, T002, T003.
@@ -1228,6 +1355,9 @@ The selected commutative multiplicative monoids of integers, rationals, residue 
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T259](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 022-commutative-rings version 0
 
 Receiving children (constructors; maps; release): [009 T033, T034, T035](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T029 (`cat.commutative_rings@0`); leaf 022-commutative-rings T001, T002, T003.
@@ -1250,6 +1380,9 @@ Integers, rationals and finite residue rings with actual commutative structure, 
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T260](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 022-commutative-rings version 1
 
 Receiving children (constructors; maps; release): [009 T036, T037, T038](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T044 (`cat.commutative_rings@1`); leaf 022-commutative-rings T004, T005, T006.
@@ -1269,6 +1402,9 @@ Univariate polynomial algebras over the admitted exact Z/Q and residue coefficie
 **Exact source inputs:** `fun.commutative_rings.multiplicative_commutative_monoid` → `CasCatalogue.Algebra.CommMonoids.commutativeRingsMultiplicative`, `CasCatalogue.Algebra.CommMonoids.commutativeRingsMultiplicativeRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/CommutativeMonoids.lean)); `fun.commutative_rings.ring` → `CasCatalogue.Algebra.Algebras.commutativeRingsRings`, `CasCatalogue.Algebra.Algebras.commutativeRingsRingsRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Algebras.lean)); `mor.commutative_rings.integer_coefficients` → `CasCatalogue.Algebra.NamedCommutativeRings.integerCoefficients` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NamedCommutativeRings.lean)); `obj.commutative_rings.integers` → `CasCatalogue.Algebra.NamedCommutativeRings.integers`, `CasCatalogue.Algebra.NamedCommutativeRings.integersCarrierIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NamedCommutativeRings.lean)); `obj.commutative_rings.integers_mod` → `CasCatalogue.Algebra.NamedCommutativeRings.integersMod`, `CasCatalogue.Algebra.NamedCommutativeRings.integersModCarrierIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NamedCommutativeRings.lean)); `obj.commutative_rings.rationals` → `CasCatalogue.Algebra.NamedCommutativeRings.rationals`, `CasCatalogue.Algebra.NamedCommutativeRings.rationalsCarrierIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NamedCommutativeRings.lean)); `cmp.polynomial_quotient.translation` → `CasCatalogue.Algebra.PolynomialPresentations.translation` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/PolynomialPresentations.lean)); `obj.commutative_rings.polynomial_quotient` → `CasCatalogue.Algebra.PolynomialPresentations.quotientRing`, `CasCatalogue.Algebra.PolynomialPresentations.quotientIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/PolynomialPresentations.lean)); `cmp.f9.translation` → `CasCatalogue.Algebra.PolynomialPresentations.quadraticComparison` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/PolynomialPresentations.lean)); `obj.commutative_rings.f9_x` → `CasCatalogue.Algebra.PolynomialPresentations.first`, `CasCatalogue.Algebra.PolynomialPresentations.firstIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/PolynomialPresentations.lean)); `obj.commutative_rings.f9_y` → `CasCatalogue.Algebra.PolynomialPresentations.second`, `CasCatalogue.Algebra.PolynomialPresentations.secondIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/PolynomialPresentations.lean)); `obj.commutative_rings.rational_dual_x` → `CasCatalogue.Algebra.ShiftedDualNumbers.sourceRing`, `CasCatalogue.Algebra.ShiftedDualNumbers.sourceIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ShiftedDualNumbers.lean)); `obj.commutative_rings.rational_dual_y` → `CasCatalogue.Algebra.ShiftedDualNumbers.targetRing`, `CasCatalogue.Algebra.ShiftedDualNumbers.targetIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ShiftedDualNumbers.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T261](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 022-commutative-rings version 2
 
@@ -1292,6 +1428,9 @@ The actual real and complex commutative rings at their supported exact algebraic
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T262](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 022-commutative-rings version 3
 
 Receiving children (constructors; maps; release): [009 T042, T043, T044](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T116 (`cat.commutative_rings@3`); leaf 022-commutative-rings T010, T011, T012.
@@ -1314,6 +1453,9 @@ The #7 and #9 dependencies extend the @0 universal construction to the selected 
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T263](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 023-fields version 0
 
 Receiving children (constructors; maps; release): [009 T045, T046, T047](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T030 (`cat.fields@0`); leaf 023-fields T001, T002, T003.
@@ -1331,6 +1473,9 @@ The rational field and prime-residue fields with actual primality evidence (Fiel
 **Exact source inputs:** `clf.commutative_rings.field` → `CasCatalogue.Algebra.Fields.fieldClassifier`, `CasCatalogue.Algebra.Fields.fieldRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Fields.lean)); `obj.fields.prime_residues` → `CasCatalogue.Algebra.PrimeResidueFields.primeResidues` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/PrimeResidueFields.lean)); `obj.fields.rationals` → `CasCatalogue.Algebra.Fields.rationals`, `CasCatalogue.Algebra.Fields.rationalsIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Fields.lean)); `mor.sets.divide` → `CasCatalogue.Algebra.Units.divide` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Units.lean)); `op.groups.inverse` → `CasCatalogue.Algebra.Units.groupInverse` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Units.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T264](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 023-fields version 1
 
@@ -1354,6 +1499,9 @@ The selected distinct finite-field presentations F9x and F9y, actual generator i
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T265](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 023-fields version 2
 
 Receiving children (constructors; maps; release): [009 T051, T052, T053](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T083 (`cat.fields@2`); leaf 023-fields T007, T008, T009.
@@ -1373,6 +1521,11 @@ The actual real and complex fields (obj.fields.reals/complexes), with supported 
 **Exact source inputs:** `clf.commutative_rings.field` → `CasCatalogue.Algebra.Fields.fieldClassifier`, `CasCatalogue.Algebra.Fields.fieldRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Fields.lean)); `obj.fields.prime_residues` → `CasCatalogue.Algebra.PrimeResidueFields.primeResidues` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/PrimeResidueFields.lean)); `obj.fields.rationals` → `CasCatalogue.Algebra.Fields.rationals`, `CasCatalogue.Algebra.Fields.rationalsIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Fields.lean)); `mor.sets.divide` → `CasCatalogue.Algebra.Units.divide` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Units.lean)); `op.groups.inverse` → `CasCatalogue.Algebra.Units.groupInverse` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Units.lean)); `cmp.f9.translation` → `CasCatalogue.Algebra.PolynomialPresentations.quadraticComparison` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/PolynomialPresentations.lean)); `obj.fields.complexes` → `CasCatalogue.Algebra.Fields.complexes`, `CasCatalogue.Algebra.Fields.complexesIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Fields.lean)); `obj.fields.reals` → `CasCatalogue.Algebra.Fields.reals`, `CasCatalogue.Algebra.Fields.realsIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Fields.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Additional exact declaration producer:** [005 T210, T211, T212](../005-catalogue-foundation-and-release/tasks.md), with T051 consuming T210, T052 consuming T211, and T053 consuming T212. Full interface: [fixed types and laws](declaration-producers.md#selected-real-order-inputs).
+
+**Separate higher comparison:** [005 T266](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 024-core-groups version 0
 
@@ -1394,6 +1547,9 @@ Exact other interfaces named by this version's consuming task or domain: [009 T0
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T267](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 024-core-groups version 1
 
 Receiving children (constructors; maps; release): [009 T057, T058, T059](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T107 (`cat.core_groups@1`); leaf 024-core-groups T004, T005, T006.
@@ -1413,6 +1569,9 @@ The actual automorphism and induced group maps used by #8. In particular the ort
 **Exact source inputs:** `fun.core_groups.automorphisms` → `CasCatalogue.Algebra.Automorphisms.Registration.coreGroupsAutDeclaration`, `CasCatalogue.Algebra.Automorphisms.Registration.coreGroupsAutRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean)); `fun.core_groups.endomorphisms` → `CasCatalogue.Algebra.Automorphisms.Registration.coreGroupsEndDeclaration`, `CasCatalogue.Algebra.Automorphisms.Registration.coreGroupsEndRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean)); `cell.core_groups.automorphisms_units` → `CasCatalogue.Algebra.Automorphisms.Registration.coreGroupsAutUnits` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean)); `fun.core_groups.centers` → `CasCatalogue.Algebra.Centers.centers`, `CasCatalogue.Algebra.Centers.centersRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Centers.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T268](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 025-modules-r version 0
 
@@ -1444,6 +1603,11 @@ Fixed scalar ring R, initially Q (finite-dimensional vector spaces), Z (regular 
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Additional exact declaration producer:** [009 T180, T181, T182](../009-algebraic-category-catalogue/tasks.md), with T060 consuming T180, T061 consuming T181, and T062 consuming T182. Full interface: [fixed types and laws](declaration-producers.md#selected-closed-module-inputs).
+
+**Separate higher comparison:** [005 T269](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields and its explicitly listed stable fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 025-modules-r version 1
 
 Receiving children (constructors; maps; release): [009 T063, T064, T065](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T087 (`cat.modules_r@1`); leaf 025-modules-r T004, T005, T006.
@@ -1468,6 +1632,11 @@ All finitely presented ℤ-modules, with their selected finite generators and re
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Additional exact declaration producer:** [009 T180, T181, T182](../009-algebraic-category-catalogue/tasks.md), with T063 consuming T180, T064 consuming T181, and T065 consuming T182. Full interface: [fixed types and laws](declaration-producers.md#selected-closed-module-inputs).
+
+**Separate higher comparison:** [005 T270](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields and its explicitly listed stable fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 025-modules-r version 2
 
 Receiving children (constructors; maps; release): [009 T066, T067, T068](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T117 (`cat.modules_r@2`); leaf 025-modules-r T007, T008, T009.
@@ -1489,6 +1658,11 @@ Extend the ordinary presentation operations to the selected exact polynomial coe
 **Exact source inputs:** `obj.modules.regular` → `CasCatalogue.Modules.CatalogueRegistration.regularModule` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean)); `obj.modules.vectors` → `CasCatalogue.Algebra.LinearAlgebra.vectorModule`, `CasCatalogue.Algebra.LinearAlgebra.vectorModuleIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/LinearAlgebra.lean)); `obj.modules_r.restricted_regular` → `CasCatalogue.Modules.IntegerResidueModules.restrictedRegularModule` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/IntegerResidueModules.lean)); `op.modules.scalar_action` → `CasCatalogue.Modules.Operations.scalarAction`, `CasCatalogue.Algebra.ArithmeticRefinements.module_scalarAction_restriction` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ArithmeticRefinements.lean)); `op.modules.zero` → `CasCatalogue.Modules.Operations.zero`, `CasCatalogue.Algebra.ArithmeticRefinements.module_zero_restriction` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/ArithmeticRefinements.lean)); `mor.modules.matrix_linear_map` → `CasCatalogue.Algebra.LinearAlgebra.matrixLinearMap` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/LinearAlgebra.lean)); `mor.modules.row_linear_map` → `CasCatalogue.Algebra.RectangularLinearAlgebra.rowLinearMap` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/RectangularLinearAlgebra.lean)); `fun.modules.fibre_inclusion` → `CasCatalogue.Modules.CatalogueRegistration.modulesFibreInclusionDeclaration`, `CasCatalogue.Modules.CatalogueRegistration.modulesFibreInclusionRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean)); `lim.modules.product` → `CasCatalogue.Limits.Registration.modulesProduct` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Limits/Registration.lean)); `mor.modules.linear_kernel_inclusion` → `CasCatalogue.Modules.Operations.linearKernelInclusion` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `obj.modules.linear_kernel` → `CasCatalogue.Modules.Operations.linearKernel`, `CasCatalogue.Modules.Operations.kernelPresentationArgument`, `CasCatalogue.Modules.Operations.kernelLinearComparison` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `mor.modules.kernel_inclusion` → `CasCatalogue.Modules.Operations.kernelInclusion` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `mor.modules.kernel_to_linear_kernel` → `CasCatalogue.Modules.Operations.kernelToLinearKernel` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `mor.modules.linear_kernel_to_kernel` → `CasCatalogue.Modules.Operations.linearKernelToKernel` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `obj.modules.subobject_ambient` → `CasCatalogue.Algebra.LinearAlgebra.subobjectAmbient` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/LinearAlgebra.lean)); `obj.modules.subobject_domain` → `CasCatalogue.Algebra.LinearAlgebra.subobjectModule` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/LinearAlgebra.lean)); `mor.modules.coimage_image_factorization` → `CasCatalogue.Modules.Operations.coimageImageFactorization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `mor.modules.coimage_projection` → `CasCatalogue.Modules.Operations.coimageProjection` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `mor.modules.coimage_to_image` → `CasCatalogue.Modules.Operations.coimageToImage` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `mor.modules.factor_thru_coimage` → `CasCatalogue.Modules.Operations.factorThruCoimage` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `mor.modules.factor_thru_image` → `CasCatalogue.Modules.Operations.factorThruImage` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `mor.modules.image_inclusion` → `CasCatalogue.Modules.Operations.imageInclusion` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `mor.modules.image_to_coimage` → `CasCatalogue.Modules.Operations.imageToCoimage` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `mor.modules.automorphism_backward` → `CasCatalogue.Algebra.AutomorphismArrows.modulesBackward` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/AutomorphismArrows.lean)); `mor.modules.automorphism_forward` → `CasCatalogue.Algebra.AutomorphismArrows.modulesForward` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/AutomorphismArrows.lean)); `mor.modules.formed_carrier_map` → `CasCatalogue.Modules.Bilinear.Valued.Constructions.carrierMap` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Constructions.lean)); `mor.modules.formed_value_map` → `CasCatalogue.Modules.Bilinear.Valued.Constructions.valueMap` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Constructions.lean)); `obj.modules.formed_carrier` → `CasCatalogue.Modules.Bilinear.Valued.Constructions.carrier` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Constructions.lean)); `obj.modules.formed_values` → `CasCatalogue.Modules.Bilinear.Valued.Constructions.values` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Constructions.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Additional exact declaration producer:** [009 T180, T181, T182](../009-algebraic-category-catalogue/tasks.md), with T066 consuming T180, T067 consuming T181, and T068 consuming T182. Full interface: [fixed types and laws](declaration-producers.md#selected-closed-module-inputs).
+
+**Separate higher comparison:** [005 T271](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields and its explicitly listed stable fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 026-modules-total version 0
 
@@ -1512,6 +1686,9 @@ Total family of modules over the selected scalar parents of Modules@0, with actu
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T272](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields and its explicitly listed stable fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 026-modules-total version 1
 
 Receiving children (constructors; maps; release): [009 T072, T073, T074](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T118 (`cat.modules_total@1`); leaf 026-modules-total T004, T005, T006.
@@ -1533,6 +1710,9 @@ Extend the scalar-change adjunction of @0 to all admitted finite integral presen
 **Exact source inputs:** `fun.modules.fibre_inclusion` → `CasCatalogue.Modules.CatalogueRegistration.modulesFibreInclusionDeclaration`, `CasCatalogue.Modules.CatalogueRegistration.modulesFibreInclusionRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean)); `fun.modules.projection` → `CasCatalogue.Catalogue.FibrationRegistration.modulesProjectionDeclaration`, `CasCatalogue.Catalogue.FibrationRegistration.modulesProjectionRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/FibrationRegistration.lean)); `fun.modules.additive_group` → `CasCatalogue.Modules.CatalogueRegistration.modulesAdditiveGroupDeclaration`, `CasCatalogue.Modules.CatalogueRegistration.modulesAdditiveGroupRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean)); `fun.modules.underlying` → `CasCatalogue.Modules.CatalogueRegistration.modulesUnderlyingDeclaration`, `CasCatalogue.Modules.CatalogueRegistration.modulesUnderlyingRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean)); `fun.modules.reindex` → `CasCatalogue.Modules.CatalogueRegistration.modulesReindexDeclaration`, `CasCatalogue.Modules.CatalogueRegistration.modulesReindexRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T273](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields and its explicitly listed stable fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 027-arrows-modules-r version 0
 
@@ -1564,6 +1744,9 @@ Actual linear arrows and commutative squares over the rational finite-dimensiona
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T274](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields and its explicitly listed stable fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 027-arrows-modules-r version 1
 
 Receiving children (constructors; maps; release): [009 T078, T079, T080](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T073 (`cat.arrows_modules_r@1`); leaf 027-arrows-modules-r T004, T005, T006.
@@ -1587,6 +1770,9 @@ Extend all ordinary arrow and short-complex operations to finite integral presen
 **Exact source inputs:** `fun.arrows_modules.kernel` → `CasCatalogue.Modules.Bilinear.Valued.Kernels.kernelDeclaration`, `CasCatalogue.Modules.Bilinear.Valued.Kernels.kernelRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Kernels.lean)); `meth.arrow_ker` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `meth.kernel` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Kernels.lean)); `fun.arrows_modules.image` → `CasCatalogue.Modules.Operations.imageDeclaration`, `CasCatalogue.Modules.Operations.imageRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `meth.arrow_im` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `fun.arrows_modules.cokernel` → `CasCatalogue.Modules.Operations.cokernelDeclaration`, `CasCatalogue.Modules.Operations.cokernelRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `meth.arrow_coker` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `cell.modules.coimage_image` → `CasCatalogue.Modules.Operations.coimageImageIso` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `fun.arrows_modules.coimage` → `CasCatalogue.Modules.Operations.coimageDeclaration`, `CasCatalogue.Modules.Operations.coimageRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `fun.arrows_modules.coimage_image_comparison` → `CasCatalogue.Modules.Operations.coimageImageComparisonDeclaration`, `CasCatalogue.Modules.Operations.coimageImageComparisonRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `meth.arrow_coim` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `meth.arrow_coimage_image_comparison` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T275](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields and its explicitly listed stable fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 027-arrows-modules-r version 2
 
@@ -1612,6 +1798,9 @@ Extend the same selected arrow and short-complex interfaces to the polynomial co
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T276](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields and its explicitly listed stable fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 028-subobjects-modules-r version 0
 
 Receiving children (constructors; maps; release): [009 T084, T085, T086](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T036 (`cat.subobjects_modules_r@0`); leaf 028-subobjects-modules-r T001, T002, T003.
@@ -1631,6 +1820,9 @@ Finite-dimensional rational subspaces as actual submodules with their inclusion 
 **Exact source inputs:** `obj.subobjects_modules.span` → `CasCatalogue.Algebra.LinearAlgebra.moduleSpan` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/LinearAlgebra.lean)); `fun.subobjects_modules.domain` → `CasCatalogue.Modules.Operations.subobjectsDomainDeclaration`, `CasCatalogue.Modules.Operations.subobjectsDomainRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `fun.subobjects_modules.forget` → `CasCatalogue.Modules.Operations.subobjectsForgetDeclaration`, `CasCatalogue.Modules.Operations.subobjectsForgetRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `fun.subobjects_modules.inclusion` → `CasCatalogue.Modules.Operations.subobjectsInclusionDeclaration`, `CasCatalogue.Modules.Operations.subobjectsInclusionRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `meth.submodule_domain` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `meth.submodule_inclusion` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `fun.subobjects_modules.rank` → `CasCatalogue.Modules.Operations.subobjectsRankDeclaration`, `CasCatalogue.Modules.Operations.subobjectsRankRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `meth.subobject_dim` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T277](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 028-subobjects-modules-r version 1
 
@@ -1656,6 +1848,9 @@ All selected finite integral presentations and their submodule, torsion, invaria
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T278](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 028-subobjects-modules-r version 2
 
 Receiving children (constructors; maps; release): [009 T090, T091, T092](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T120 (`cat.subobjects_modules_r@2`); leaf 028-subobjects-modules-r T007, T008, T009.
@@ -1678,6 +1873,9 @@ Extend to the actual selected polynomial-coefficient presentation submodules and
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T279](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 029-core-subobjects-modules-r version 0
 
 Receiving children (constructors; maps; release): [009 T093, T094, T095](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T037 (`cat.core_subobjects_modules_r@0`); leaf 029-core-subobjects-modules-r T001, T002, T003.
@@ -1697,6 +1895,9 @@ Actual isomorphisms of selected rational finite-dimensional subobjects, with bot
 **Exact source inputs:** `fun.subobjects_modules.rank` → `CasCatalogue.Modules.Operations.subobjectsRankDeclaration`, `CasCatalogue.Modules.Operations.subobjectsRankRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `meth.subobject_dim` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T280](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 029-core-subobjects-modules-r version 1
 
@@ -1722,6 +1923,9 @@ Extend the invariant and actual comparison actions to the selected integral and 
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T281](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 030-core-modules-r version 0
 
 Receiving children (constructors; maps; release): [009 T099, T100, T101](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T038 (`cat.core_modules_r@0`); leaf 030-core-modules-r T001, T002, T003.
@@ -1744,6 +1948,9 @@ Actual isomorphisms of the rational finite-dimensional, integer free and selecte
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T282](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 030-core-modules-r version 1
 
 Receiving children (constructors; maps; release): [009 T102, T103, T104](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T078 (`cat.core_modules_r@1`); leaf 030-core-modules-r T004, T005, T006.
@@ -1765,6 +1972,9 @@ Finite integral presentations, including mixed free and torsion modules: rank, a
 **Exact source inputs:** `fun.modules.annihilator` → `CasCatalogue.Modules.Operations.annihilatorDeclaration`, `CasCatalogue.Modules.Operations.annihilatorRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `fun.modules.rank` → `CasCatalogue.Modules.Rank.rankDeclaration`, `CasCatalogue.Modules.Rank.rankRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Rank.lean)); `meth.annihilator` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `meth.dim` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `meth.rank` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Rank.lean)); `cell.core_modules_r.automorphisms_units` → `CasCatalogue.Algebra.Automorphisms.Registration.coreModulesAutUnits` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean)); `fun.core_modules_r.automorphisms` → `CasCatalogue.Algebra.Automorphisms.Registration.coreModulesAutDeclaration`, `CasCatalogue.Algebra.Automorphisms.Registration.coreModulesAutRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean)); `fun.core_modules_r.endomorphisms` → `CasCatalogue.Algebra.Automorphisms.Registration.coreModulesEndDeclaration`, `CasCatalogue.Algebra.Automorphisms.Registration.coreModulesEndRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T283](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 030-core-modules-r version 2
 
@@ -1790,6 +2000,9 @@ Extend the invariant functors and their actual comparisons to the selected polyn
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T284](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 031-bil-wform version 0
 
 Receiving children (constructors; maps; release): [003 T060, T061, T062](../003-arithmetic-lattice-foundations/tasks.md). Consumer: cas-dsl 001 T039 (`cat.bil_wform@0`); leaf 031-bil-wform T001, T002, T003.
@@ -1811,6 +2024,11 @@ Actual variable-value bilinear forms over Q and Z on the selected finite-dimensi
 **Category-owned source corrections:** [031-bil-wform-A01](api-obligations.md#031-bil-wform-a01). The fixed corrected telescope and full old-input restriction comparison govern these existing source addresses. Their actual formal constructor/action prerequisites are in the task units and [declaration-dependencies.dot](declaration-dependencies.dot); they do not add native primitive providers.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Additional exact declaration producer:** [009 T180, T181, T182](../009-algebraic-category-catalogue/tasks.md), with T060 consuming T180, T061 consuming T181, and T062 consuming T182. Full interface: [fixed types and laws](declaration-producers.md#selected-closed-module-inputs).
+
+**Separate higher comparison:** [005 T285](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 031-bil-wform version 1
 
@@ -1842,6 +2060,11 @@ cokernel that leaves the value module ℤ is wrong.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Additional exact declaration producer:** [009 T180, T181, T182](../009-algebraic-category-catalogue/tasks.md), with T063 consuming T180, T064 consuming T181, and T065 consuming T182. Full interface: [fixed types and laws](declaration-producers.md#selected-closed-module-inputs).
+
+**Separate higher comparison:** [005 T286](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 032-bilin-module version 0
 
 Receiving children (constructors; maps; release): [003 T066, T067, T068](../003-arithmetic-lattice-foundations/tasks.md). Consumer: cas-dsl 001 T040 (`cat.bilin_module@0`); leaf 032-bilin-module T001, T002, T003.
@@ -1866,6 +2089,11 @@ Selected finite-dimensional rational modules M and W, actual bilinear map M x M 
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Additional exact declaration producer:** [009 T180, T181, T182](../009-algebraic-category-catalogue/tasks.md), with T066 consuming T180, T067 consuming T181, and T068 consuming T182. Full interface: [fixed types and laws](declaration-producers.md#selected-closed-module-inputs).
+
+**Separate higher comparison:** [005 T287](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 032-bilin-module version 1
 
 Receiving children (constructors; maps; release): [003 T069, T070, T071](../003-arithmetic-lattice-foundations/tasks.md). Consumer: cas-dsl 001 T075 (`cat.bilin_module@1`); leaf 032-bilin-module T004, T005, T006.
@@ -1889,6 +2117,11 @@ Extend to the full selected change-value/base-change and composed-lift interface
 **Category-owned source corrections:** [032-bilin-module-A02](api-obligations.md#032-bilin-module-a02), [032-bilin-module-A04](api-obligations.md#032-bilin-module-a04), [032-bilin-module-A10](api-obligations.md#032-bilin-module-a10). The fixed corrected telescope and full old-input restriction comparison govern these existing source addresses. Their actual formal constructor/action prerequisites are in the task units and [declaration-dependencies.dot](declaration-dependencies.dot); they do not add native primitive providers.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Additional exact declaration producer:** [009 T180, T181, T182](../009-algebraic-category-catalogue/tasks.md), with T069 consuming T180, T070 consuming T181, and T071 consuming T182. Full interface: [fixed types and laws](declaration-producers.md#selected-closed-module-inputs).
+
+**Separate higher comparison:** [005 T288](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 032-bilin-module version 2
 
@@ -1916,6 +2149,11 @@ The #8 formed-module operations for actual integral submodules, including degene
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Additional exact declaration producer:** [009 T180, T181, T182](../009-algebraic-category-catalogue/tasks.md), with T072 consuming T180, T073 consuming T181, and T074 consuming T182. Full interface: [fixed types and laws](declaration-producers.md#selected-closed-module-inputs).
+
+**Separate higher comparison:** [005 T289](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 033-arrows-bilin-module version 0
 
 Receiving children (constructors; maps; release): [003 T075, T076, T077](../003-arithmetic-lattice-foundations/tasks.md). Consumer: cas-dsl 001 T041 (`cat.arrows_bilin_module@0`); leaf 033-arrows-bilin-module T001, T002, T003.
@@ -1939,6 +2177,9 @@ Actual arrows between the selected rational formed modules and commutative squar
 **Category-owned source corrections:** [033-arrows-bilin-module-A02](api-obligations.md#033-arrows-bilin-module-a02), [033-arrows-bilin-module-A03](api-obligations.md#033-arrows-bilin-module-a03). The fixed corrected telescope and full old-input restriction comparison govern these existing source addresses. Their actual formal constructor/action prerequisites are in the task units and [declaration-dependencies.dot](declaration-dependencies.dot); they do not add native primitive providers.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T290](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 033-arrows-bilin-module version 1
 
@@ -1966,6 +2207,9 @@ Actual arrow actions for BilinModule@1 change-value/base-change and full compose
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T291](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 033-arrows-bilin-module version 2
 
 Receiving children (constructors; maps; release): [003 T081, T082, T083](../003-arithmetic-lattice-foundations/tasks.md). Consumer: cas-dsl 001 T123 (`cat.arrows_bilin_module@2`); leaf 033-arrows-bilin-module T007, T008, T009.
@@ -1992,6 +2236,9 @@ The #8 formed restriction, quotient/orthogonal maps and their actual comparison/
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T292](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 034-integral-lattice version 0
 
 Receiving children (constructors; maps; release): [003 T084, T085, T086](../003-arithmetic-lattice-foundations/tasks.md). Consumer: cas-dsl 001 T042 (`cat.integral_lattice@0`); leaf 034-integral-lattice T001, T002, T003.
@@ -2013,6 +2260,9 @@ The selected A_n integral lattice objects (the existing named A_n construction i
 **Category-owned source corrections:** [034-integral-lattice-A01](api-obligations.md#034-integral-lattice-a01). The fixed corrected telescope and full old-input restriction comparison govern these existing source addresses. Their actual formal constructor/action prerequisites are in the task units and [declaration-dependencies.dot](declaration-dependencies.dot); they do not add native primitive providers.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T293](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 034-integral-lattice version 1
 
@@ -2042,6 +2292,9 @@ pairing. The nonzero value -2/3 mod ℤ differs from +2/3 mod ℤ.
 **Category-owned source corrections:** [034-integral-lattice-A01](api-obligations.md#034-integral-lattice-a01). The fixed corrected telescope and full old-input restriction comparison govern these existing source addresses. Their actual formal constructor/action prerequisites are in the task units and [declaration-dependencies.dot](declaration-dependencies.dot); they do not add native primitive providers.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T294](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 034-integral-lattice version 2
 
@@ -2085,6 +2338,9 @@ the selected subgroup and actual maps, not merely the order of the quotient. Lat
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T295](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 035-algebras version 0
 
 Receiving children (constructors; maps; release): [009 T108, T109, T110](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T045 (`cat.algebras@0`); leaf 035-algebras T001, T002, T003.
@@ -2102,6 +2358,9 @@ The actual selected commutative base ring and structure map R -> A, initially th
 **Exact source inputs:** `obj.algebras.mv_polynomials` → `CasCatalogue.Algebra.Algebras.mvAlgebra`, `CasCatalogue.Algebra.Algebras.mvAlgebraIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Algebras.lean)); `obj.algebras.polynomials` → `CasCatalogue.Algebra.Algebras.polyAlgebra`, `CasCatalogue.Algebra.Algebras.polyAlgebraIdentification` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Algebras.lean)); `obj.algebras.scalar_extension` → `CasCatalogue.Algebra.Algebras.scalarAlgebra` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Algebras.lean)); `obj.algebras.complex_integer` → `CasCatalogue.Algebra.NamedCommutativeRings.complexIntegerAlgebra` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NamedCommutativeRings.lean)); `obj.algebras.complex_rational` → `CasCatalogue.Algebra.NamedCommutativeRings.complexRationalAlgebra` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NamedCommutativeRings.lean)); `obj.algebras.complex_real` → `CasCatalogue.Algebra.NamedCommutativeRings.complexRealAlgebra` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NamedCommutativeRings.lean)); `obj.algebras.real_integer` → `CasCatalogue.Algebra.NamedCommutativeRings.realIntegerAlgebra` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NamedCommutativeRings.lean)); `obj.algebras.real_rational` → `CasCatalogue.Algebra.NamedCommutativeRings.realRationalAlgebra` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/NamedCommutativeRings.lean)); `fun.algebras.forget` → `CasCatalogue.Algebra.Algebras.algebrasForget`, `CasCatalogue.Algebra.Algebras.algebrasForgetRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Algebras.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T296](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 035-algebras version 1
 
@@ -2127,6 +2386,9 @@ Finite presentations of commutative algebras over the named exact fields and ℤ
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T297](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 036-schemes version 0
 
 Receiving children (constructors; maps; release): [007 T021, T022, T023](../007-scheme-and-stack-geometry/tasks.md). Consumer: cas-dsl 001 T046 (`cat.schemes@0`); leaf 036-schemes T001, T002, T003.
@@ -2144,6 +2406,9 @@ The declared affine Spec constructions of the selected polynomial/commutative ri
 **Exact source inputs:** `obj.schemes.spec_base` → `CasCatalogue.Algebra.Schemes.specBase` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T298](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 036-schemes version 1
 
@@ -2167,6 +2432,9 @@ Finite affine presentations with specified exact coefficient rings, finitely gen
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T299](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 037-schemes-over-ring version 0
 
 Receiving children (constructors; maps; release): [007 T027, T028, T029](../007-scheme-and-stack-geometry/tasks.md). Consumer: cas-dsl 001 T047 (`cat.schemes_over_ring@0`); leaf 037-schemes-over-ring T001, T002, T003.
@@ -2184,6 +2452,9 @@ The selected scheme over Spec(R) from an actual R-algebra of the preceding versi
 **Exact source inputs:** `obj.schemes_over.spec_mv_polynomials` → `CasCatalogue.Algebra.Schemes.specMvPolynomials` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean)); `obj.schemes_over.spec_polynomials` → `CasCatalogue.Algebra.Schemes.specPolynomials` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T300](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 037-schemes-over-ring version 1
 
@@ -2209,6 +2480,9 @@ Relative affine presentations over the admitted exact rings, including base chan
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T301](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 038-hausdorff-topological-commutative-monoids version 0
 
 Receiving children (constructors; maps; release): [001 T401, T402, T403](../001-catalogue-inputs-for-the-cas/tasks.md). Consumer: cas-dsl 001 T049 (`cat.hausdorff_topological_commutative_monoids@0`); leaf 038-hausdorff-topological-commutative-monoids T001, T002, T003.
@@ -2229,6 +2503,9 @@ The actual additive Hausdorff topological monoids of the admitted real/complex s
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T302](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 039-arrows-groups version 0
 
 Receiving children (constructors; maps; release): [009 T114, T115, T116](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T067 (`cat.arrows_groups@0`); leaf 039-arrows-groups T001, T002, T003.
@@ -2246,6 +2523,9 @@ Receiving children (constructors; maps; release): [009 T114, T115, T116](../009-
 **Exact source inputs:** `fun.arrows_groups.codomain` → `CasCatalogue.Algebra.Automorphisms.Registration.arrowsGroupsCodomainDeclaration`, `CasCatalogue.Algebra.Automorphisms.Registration.arrowsGroupsCodomainRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean)); `fun.arrows_groups.kernel` → `CasCatalogue.Algebra.Subgroups.kernelDeclaration`, `CasCatalogue.Algebra.Subgroups.kernelRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Subgroups.lean)); `meth.group_arrow_kernel` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Subgroups.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T303](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 039-arrows-groups version 1
 
@@ -2266,6 +2546,9 @@ The homomorphisms induced on finite discriminant modules and supported integral 
 **Exact source inputs:** `fun.arrows_groups.codomain` → `CasCatalogue.Algebra.Automorphisms.Registration.arrowsGroupsCodomainDeclaration`, `CasCatalogue.Algebra.Automorphisms.Registration.arrowsGroupsCodomainRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean)); `fun.arrows_groups.kernel` → `CasCatalogue.Algebra.Subgroups.kernelDeclaration`, `CasCatalogue.Algebra.Subgroups.kernelRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Subgroups.lean)); `meth.group_arrow_kernel` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Subgroups.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T304](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 040-subobjects-groups version 0
 
@@ -2289,6 +2572,9 @@ Exact other interfaces named by this version's consuming task or domain: [009 T0
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T305](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 040-subobjects-groups version 1
 
 Receiving children (constructors; maps; release): [009 T123, T124, T125](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T108 (`cat.subobjects_groups@1`); leaf 040-subobjects-groups T004, T005, T006.
@@ -2310,6 +2596,9 @@ The #8 selected subgroup operations and action data for finite discriminant grou
 **Exact source inputs:** `obj.subgroups.alternating` → `CasCatalogue.Algebra.FiniteGroups.alternating` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/FiniteGroups.lean)); `obj.subgroups.center` → `CasCatalogue.Algebra.Centers.center` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Centers.lean)); `obj.subgroups.kernel` → `CasCatalogue.Algebra.FiniteGroups.kernel` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/FiniteGroups.lean)); `obj.subgroups.subgroup` → `CasCatalogue.Algebra.FiniteGroups.subgroup` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/FiniteGroups.lean)); `obj.subgroups.action_stabilizer` → `CasCatalogue.Algebra.Automorphisms.actionStabilizer` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean)); `fun.subobjects_groups.domain` → `CasCatalogue.Algebra.Subgroups.domainDeclaration`, `CasCatalogue.Algebra.Subgroups.domainRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Subgroups.lean)); `fun.subobjects_groups.inclusion` → `CasCatalogue.Algebra.Subgroups.inclusionDeclaration`, `CasCatalogue.Algebra.Subgroups.inclusionRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Subgroups.lean)); `meth.inclusion` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Subgroups.lean)); `meth.cardinality` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean)); `prop.is_abelian` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Properties.lean)); `prop.is_commutative` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Properties.lean)); `prop.is_finite` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Finiteness.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T306](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 041-arrows-sets version 0
 
@@ -2335,6 +2624,9 @@ Use the actual admitted declarations and complete selected outputs. A distinct c
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T307](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 042-core-subobjects-sets version 0
 
 Receiving children (constructors; maps; release): [005 T096, T097, T098](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T058 (`cat.core_subobjects_sets@0`); leaf 042-core-subobjects-sets T001, T002, T003.
@@ -2356,6 +2648,9 @@ Foundation/Subsets; actual Core(Subobjects(Sets)), selected ambient, inclusion a
 **Exact source inputs:** `fun.subsets.point_predicates` → `CasCatalogue.Foundation.Subsets.pointPredicatesDeclaration`, `CasCatalogue.Foundation.Subsets.pointPredicatesRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Subsets.lean)); `fun.subsets.subset_predicates` → `CasCatalogue.Foundation.Subsets.subsetPredicatesDeclaration`, `CasCatalogue.Foundation.Subsets.subsetPredicatesRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Subsets.lean)); `fun.subsets.contains` → `CasCatalogue.Foundation.Subsets.containsDeclaration`, `CasCatalogue.Foundation.Subsets.containsRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Subsets.lean)); `fun.subsets.set_eq` → `CasCatalogue.Foundation.Subsets.equalsDeclaration`, `CasCatalogue.Foundation.Subsets.equalsRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Subsets.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T308](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 042-core-subobjects-sets version 1
 
@@ -2383,6 +2678,9 @@ Use the actual admitted declarations and complete selected outputs. A distinct c
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T309](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 043-subsets-point-predicates version 0
 
 Receiving children (constructors; maps; release): [005 T102, T103, T104](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T059 (`cat.subsets.point_predicates@0`); leaf 043-subsets-point-predicates T001, T002, T003.
@@ -2402,6 +2700,9 @@ Foundation/Subsets; elements category of the point-predicate functor and fun.sub
 **Exact source inputs:** `fun.subsets.contains` → `CasCatalogue.Foundation.Subsets.containsDeclaration`, `CasCatalogue.Foundation.Subsets.containsRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Subsets.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T310](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 043-subsets-point-predicates version 1
 
@@ -2429,6 +2730,9 @@ Use the actual admitted declarations and complete selected outputs. A distinct c
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T311](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 044-subsets-subset-predicates version 0
 
 Receiving children (constructors; maps; release): [005 T108, T109, T110](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T060 (`cat.subsets.subset_predicates@0`); leaf 044-subsets-subset-predicates T001, T002, T003.
@@ -2448,6 +2752,9 @@ Foundation/Subsets; elements category of the subset-predicate functor and fun.su
 **Exact source inputs:** `fun.subsets.set_eq` → `CasCatalogue.Foundation.Subsets.equalsDeclaration`, `CasCatalogue.Foundation.Subsets.equalsRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Subsets.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T312](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 044-subsets-subset-predicates version 1
 
@@ -2475,6 +2782,9 @@ Use the actual admitted declarations and complete selected outputs. A distinct c
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T313](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 045-countable-sets version 0
 
 Receiving children (constructors; maps; release): [001 T404, T405, T406](../001-catalogue-inputs-for-the-cas/tasks.md). Consumer: cas-dsl 001 T061 (`cat.countable_sets@0`); leaf 045-countable-sets T001, T002, T003.
@@ -2496,6 +2806,9 @@ Finite labeled carriers and all their supplied finite graph maps come first; che
 **Exact source inputs:** `clf.sets.countable` → `LeanCategories.Foundation.countableSets`, `CasCatalogue.Foundation.CatalogueRegistration.countableRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/CatalogueRegistration.lean)); `fun.sets.enumerated_to_countable` → `LeanCategories.Foundation.enumeratedToCountable`, `CasCatalogue.Foundation.CatalogueRegistration.enumeratedToCountableRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/CatalogueRegistration.lean)); `fun.sets.finite_to_countable` → `LeanCategories.Foundation.finiteToCountable`, `CasCatalogue.Foundation.CatalogueRegistration.finiteToCountableRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/CatalogueRegistration.lean)); `meth.cardinality` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T314](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 045-countable-sets version 1
 
@@ -2521,6 +2834,9 @@ Execute the polynomial and actual module-carrier cases of N26 and B0. Countabili
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T315](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 046-enumerated-sets version 0
 
 Receiving children (constructors; maps; release): [001 T410, T411, T412](../001-catalogue-inputs-for-the-cas/tasks.md). Consumer: cas-dsl 001 T062 (`cat.enumerated_sets@0`); leaf 046-enumerated-sets T001, T002, T003.
@@ -2540,6 +2856,9 @@ Foundation/Rankings and CatalogueRegistration: ranked_fin, ranked_countable, nat
 **Exact source inputs:** `obj.enumerated_sets.naturals` → `CasCatalogue.Foundation.Rankings.naturalsObj` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `obj.enumerated_sets.ranked_countable` → `CasCatalogue.Foundation.Rankings.rankedCountable` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `obj.enumerated_sets.ranked_fin` → `CasCatalogue.Foundation.Rankings.rankedFin` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `obj.enumerated_sets.realized_positions` → `CasCatalogue.Foundation.Rankings.positionsObj` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `op.enumerated_sets.ranked.index_of` → `LeanCategories.Foundation.EnumeratedSetCat.indexMap` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `op.enumerated_sets.ranked.le` → `LeanCategories.Foundation.EnumeratedSetCat.leMap` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `op.enumerated_sets.ranked.nth` → `LeanCategories.Foundation.EnumeratedSetCat.nthMap` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `op.enumerated_sets.ranked.rank` → `LeanCategories.Foundation.EnumeratedSetCat.indexMap` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `clf.sets.enumerated` → `LeanCategories.Foundation.enumeratedSets`, `CasCatalogue.Foundation.CatalogueRegistration.enumeratedRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/CatalogueRegistration.lean)); `fun.sets.enumerated_to_countable` → `LeanCategories.Foundation.enumeratedToCountable`, `CasCatalogue.Foundation.CatalogueRegistration.enumeratedToCountableRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/CatalogueRegistration.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T316](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 046-enumerated-sets version 1
 
@@ -2566,6 +2885,9 @@ The structural forget edge used by the original source routes is forget[clf.sets
 **Exact source inputs:** `obj.enumerated_sets.naturals` → `CasCatalogue.Foundation.Rankings.naturalsObj` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `obj.enumerated_sets.ranked_countable` → `CasCatalogue.Foundation.Rankings.rankedCountable` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `obj.enumerated_sets.ranked_fin` → `CasCatalogue.Foundation.Rankings.rankedFin` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `obj.enumerated_sets.realized_positions` → `CasCatalogue.Foundation.Rankings.positionsObj` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `op.enumerated_sets.ranked.index_of` → `LeanCategories.Foundation.EnumeratedSetCat.indexMap` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `op.enumerated_sets.ranked.le` → `LeanCategories.Foundation.EnumeratedSetCat.leMap` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `op.enumerated_sets.ranked.nth` → `LeanCategories.Foundation.EnumeratedSetCat.nthMap` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `op.enumerated_sets.ranked.rank` → `LeanCategories.Foundation.EnumeratedSetCat.indexMap` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean)); `clf.sets.enumerated` → `LeanCategories.Foundation.enumeratedSets`, `CasCatalogue.Foundation.CatalogueRegistration.enumeratedRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/CatalogueRegistration.lean)); `fun.sets.enumerated_to_countable` → `LeanCategories.Foundation.enumeratedToCountable`, `CasCatalogue.Foundation.CatalogueRegistration.enumeratedToCountableRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/CatalogueRegistration.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T317](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 047-ideals-r version 0
 
@@ -2607,6 +2929,9 @@ section across all PIDs is implied.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T318](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 047-ideals-r version 1
 
 Receiving children (constructors; maps; release): [009 T129, T130, T131](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T109 (`cat.ideals_r@1`); leaf 047-ideals-r T004, T005, T006.
@@ -2629,6 +2954,9 @@ The exact polynomial ideals of #9 and the selected polynomial presentations: mem
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T319](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 048-quotients-modules-r version 0
 
 Receiving children (constructors; maps; release): [009 T132, T133, T134](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T064 (`cat.quotients_modules_r@0`); leaf 048-quotients-modules-r T001, T002, T003.
@@ -2646,6 +2974,9 @@ Modules/Operations: quotient category; fun.arrows_modules.cokernel, fun.arrows_m
 **Exact source inputs:** `fun.quotients_modules.codomain` → `CasCatalogue.Modules.Operations.quotientsCodomainDeclaration`, `CasCatalogue.Modules.Operations.quotientsCodomainRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `fun.quotients_modules.projection` → `CasCatalogue.Modules.Operations.quotientsProjectionDeclaration`, `CasCatalogue.Modules.Operations.quotientsProjectionRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `meth.quotient_codomain` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)); `meth.quotient_projection` →  ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T320](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 048-quotients-modules-r version 1
 
@@ -2667,6 +2998,9 @@ All selected finitely presented integral modules, including mixed free/torsion q
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T321](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 048-quotients-modules-r version 2
 
 Receiving children (constructors; maps; release): [009 T138, T139, T140](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T125 (`cat.quotients_modules_r@2`); leaf 048-quotients-modules-r T007, T008, T009.
@@ -2687,6 +3021,9 @@ Extend the ordinary quotient, relation and induced-map calculus to the admitted 
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T322](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 049-module-points version 0
 
 Receiving children (constructors; maps; release): [005 T114, T115, T116](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T065 (`cat.module_points@0`); leaf 049-module-points T001, T002, T003.
@@ -2704,6 +3041,9 @@ ConstructorRegistration: Constructed.ModulePoints, the actual elements construct
 **Exact source inputs:** `fun.module_points.projection` → `CasCatalogue.Catalogue.ConstructorRegistration.modulePointsProjectionDeclaration`, `CasCatalogue.Catalogue.ConstructorRegistration.modulePointsProjectionRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T323](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 049-module-points version 1
 
@@ -2729,6 +3069,9 @@ Use the actual admitted declarations and complete selected outputs. A distinct c
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T324](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 050-subobjects-bilin-module version 0
 
 Receiving children (constructors; maps; release): [003 T093, T094, T095](../003-arithmetic-lattice-foundations/tasks.md). Consumer: cas-dsl 001 T066 (`cat.subobjects_bilin_module@0`); leaf 050-subobjects-bilin-module T001, T002, T003.
@@ -2748,6 +3091,9 @@ Modules/Bilinear/Valued/Kernels: actual formed-module subobject with selected in
 **Category-owned source corrections:** [050-subobjects-bilin-module-A01](api-obligations.md#050-subobjects-bilin-module-a01). The fixed corrected telescope and full old-input restriction comparison govern these existing source addresses. Their actual formal constructor/action prerequisites are in the task units and [declaration-dependencies.dot](declaration-dependencies.dot); they do not add native primitive providers.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T325](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 050-subobjects-bilin-module version 1
 
@@ -2775,6 +3121,9 @@ Use the actual admitted declarations and complete selected outputs. A distinct c
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T326](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 050-subobjects-bilin-module version 2
 
 Receiving children (constructors; maps; release): [003 T099, T100, T101](../003-arithmetic-lattice-foundations/tasks.md). Consumer: cas-dsl 001 T126 (`cat.subobjects_bilin_module@2`); leaf 050-subobjects-bilin-module T007, T008, T009.
@@ -2798,6 +3147,9 @@ The #8 actual restricted forms, including degenerate isotropic lines, invariant 
 **Category-owned source corrections:** [050-subobjects-bilin-module-A01](api-obligations.md#050-subobjects-bilin-module-a01). The fixed corrected telescope and full old-input restriction comparison govern these existing source addresses. Their actual formal constructor/action prerequisites are in the task units and [declaration-dependencies.dot](declaration-dependencies.dot); they do not add native primitive providers.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T327](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 051-free-cover-indexed version 0
 
@@ -2827,6 +3179,9 @@ remain those of the formal owner's definitions.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T328](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 051-free-cover-indexed version 1
 
 Receiving children (constructors; maps; release): [005 T123, T124, T125](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T110 (`cat.free_cover_indexed@1`); leaf 051-free-cover-indexed T004, T005, T006.
@@ -2851,6 +3206,9 @@ Finite free covers over ℤ for the selected integral presentation consumers, an
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T329](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 052-free-cover version 0
 
 Receiving children (constructors; maps; release): [005 T126, T127, T128](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T098 (`cat.free_cover@0`); leaf 052-free-cover T001, T002, T003.
@@ -2873,6 +3231,9 @@ available through both admitted family presentations.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T330](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 052-free-cover version 1
 
 Receiving children (constructors; maps; release): [005 T129, T130, T131](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T111 (`cat.free_cover@1`); leaf 052-free-cover T004, T005, T006.
@@ -2893,6 +3254,9 @@ Finite-rank specialization of IndexedFreeCover@1 over its exact coefficient doma
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T331](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 053-based-module-indexed version 0
 
 Receiving children (constructors; maps; release): [005 T132, T133, T134](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T099 (`cat.based_module_indexed@0`); leaf 053-based-module-indexed T001, T002, T003.
@@ -2911,6 +3275,9 @@ Finite chosen index sets and finite free modules over ℚ, ℤ and the admitted 
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T332](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 054-based-module version 0
 
 Receiving children (constructors; maps; release): [005 T135, T136, T137](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T100 (`cat.based_module@0`); leaf 054-based-module T001, T002, T003.
@@ -2928,6 +3295,9 @@ The finite-index specialization of IndexedBasedModule@0, including zero rank. Th
 **Exact source inputs:** The typed objects/maps and quantified constructions fixed directly in the linked A-rows, using the existing category definitions and generic constructors at the baseline pin..
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T333](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 055-coord-indexed version 0
 
@@ -2949,6 +3319,9 @@ Finite chosen index sets and finite free modules at the scalar domains of Module
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T334](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 056-coord version 0
 
 Receiving children (constructors; maps; release): [005 T141, T142, T143](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T102 (`cat.coord@0`); leaf 056-coord T001, T002, T003.
@@ -2966,6 +3339,9 @@ All finite-coordinate domains of IndexedCoord@0. Matrices are representations of
 **Exact source inputs:** The typed objects/maps and quantified constructions fixed directly in the linked A-rows, using the existing category definitions and generic constructors at the baseline pin..
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T335](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 057-free-modules version 0
 
@@ -2987,6 +3363,9 @@ Selected finite-dimensional field modules and finite free integer/commutative co
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T336](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 058-finitely-generated-modules version 0
 
 Receiving children (constructors; maps; release): [005 T147, T148, T149](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T104 (`cat.finitelygeneratedmodules@0`); leaf 058-finitely-generated-modules T001, T002, T003.
@@ -3007,6 +3386,9 @@ Finite free and named finite residue modules initially; finitely presented ℤ a
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T337](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 059-finite-rank-modules version 0
 
 Receiving children (constructors; maps; release): [005 T150, T151, T152](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T105 (`cat.finiterankmodules@0`); leaf 059-finite-rank-modules T001, T002, T003.
@@ -3024,6 +3406,9 @@ Finite free modules over the admitted commutative exact coefficient rings and th
 **Exact source inputs:** The typed objects/maps and quantified constructions fixed directly in the linked A-rows, using the existing category definitions and generic constructors at the baseline pin..
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T338](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 060-slice-sets version 0
 
@@ -3058,6 +3443,9 @@ Sets@1's ordinary finite-diagram interface, not a later relative-geometry API.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T339](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 061-coslice-sets version 0
 
 Receiving children (constructors; maps; release): [005 T156, T157, T158](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T128 (`cat.coslice_sets@0`); leaf 061-coslice-sets T001, T002, T003.
@@ -3089,6 +3477,9 @@ Sets@1's ordinary finite-diagram interface, not a later relative-geometry API.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T340](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 062-pointed-sets version 0
 
 Receiving children (constructors; maps; release): [005 T159, T160, T161](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T129 (`cat.pointed_sets@0`); leaf 062-pointed-sets T001, T002, T003.
@@ -3108,6 +3499,9 @@ Finite nonempty selected labeled carriers with an actual mark 1→X; the empty c
 **Exact source inputs:** `fun.pointed_sets.projection` → `CasCatalogue.Algebra.Automorphisms.Registration.pointedSetsProjectionDeclaration`, `CasCatalogue.Algebra.Automorphisms.Registration.pointedSetsProjectionRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T341](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 063-core-pointed-sets version 0
 
@@ -3129,6 +3523,9 @@ Finite nonempty selected labeled carriers with their actual points; no pointed o
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T342](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 064-endofunctors-sets version 0
 
 Receiving children (constructors; maps; release): [005 T165, T166, T167](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T130 (`cat.endofunctors_sets@0`); leaf 064-endofunctors-sets T001, T002, T003.
@@ -3148,6 +3545,9 @@ Selected functors built from identity, constant (finite value), finite-index pow
 **Exact source inputs:** `cat.endofunctors_sets` → `CasCatalogue.Catalogue.ConstructorRegistration.endofunctorsSetsCategory`, `CasCatalogue.Catalogue.ConstructorRegistration.endofunctorsSetsRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T343](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 064-endofunctors-sets version 1
 
@@ -3171,6 +3571,9 @@ With Sets@2, the formal List(X) is a set of all finite lists (infinite for nonem
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T344](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 065-well-ordered-sets version 0
 
 Receiving children (constructors; maps; release): [001 T416, T417, T418](../001-catalogue-inputs-for-the-cas/tasks.md). Consumer: cas-dsl 001 T131 (`cat.well_ordered_sets@0`); leaf 065-well-ordered-sets T001, T002, T003.
@@ -3190,6 +3593,9 @@ Finite linearly ordered labeled extents and the actual named well-order on ℕ; 
 **Exact source inputs:** The typed objects/maps and quantified constructions fixed directly in the linked A-rows, using the existing category definitions and generic constructors at the baseline pin..
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T345](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 066-core-well-ordered-sets version 0
 
@@ -3211,6 +3617,9 @@ Finite and the named natural well-order, with actual monotone bijection and inve
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T346](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 067-enumerated-monotone-sets version 0
 
 Receiving children (constructors; maps; release): [001 T422, T423, T424](../001-catalogue-inputs-for-the-cas/tasks.md). Consumer: cas-dsl 001 T133 (`cat.enumerated_monotone_sets@0`); leaf 067-enumerated-monotone-sets T001, T002, T003.
@@ -3230,6 +3639,9 @@ The selected finite rankings and monotone maps between their selected carriers, 
 **Exact source inputs:** `fun.enumerated_monotone_sets.well_ordered_sets` → `LeanCategories.Foundation.enumeratedMonotoneToWellOrdered`, `CasCatalogue.Foundation.WellOrderedSets.enumeratedMonotoneToWellOrderedRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/WellOrderedSetsRegistration.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T347](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 068-ordinals version 0
 
@@ -3251,6 +3663,9 @@ Finite ordinals and the named ω with the finite recursive Cantor-normal-form ex
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T348](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 069-magmas-with-two-operations version 0
 
 Receiving children (constructors; maps; release): [005 T171, T172, T173](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T138 (`cat.magmaswithtwooperations@0`); leaf 069-magmas-with-two-operations T001, T002, T003.
@@ -3268,6 +3683,9 @@ Selected small finite operation tables and the two actual operations obtained th
 **Exact source inputs:** The typed objects/maps and quantified constructions fixed directly in the linked A-rows, using the existing category definitions and generic constructors at the baseline pin..
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T349](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 070-division-rings version 0
 
@@ -3287,6 +3705,9 @@ Receiving children (constructors; maps; release): [005 T174, T175, T176](../005-
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T350](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 071-modules-over-rings-ext version 0
 
 Receiving children (constructors; maps; release): [005 T177, T178, T179](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T140 (`cat.modules_over_rings_ext@0`); leaf 071-modules-over-rings-ext T001, T002, T003.
@@ -3305,6 +3726,9 @@ Commutative base rings of the initial scalar and ordinary module domains; finite
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T351](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 072-torsion-free-modules version 0
 
 Receiving children (constructors; maps; release): [005 T180, T181, T182](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T141 (`cat.torsion_free_modules@0`); leaf 072-torsion-free-modules T001, T002, T003.
@@ -3322,6 +3746,9 @@ Finite free ℤ and field modules, selected integral finite presentations with a
 **Exact source inputs:** `cat.torsion_free_modules` → `CasCatalogue.Modules.TorsionFree.torsionFreeModules`, `CasCatalogue.Modules.TorsionFree.torsionFreeModulesRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/TorsionFree.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T352](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 073-quotients-sets version 0
 
@@ -3347,6 +3774,9 @@ The independent [finite quotient control](https://github.com/dzackgarza/cas-dsl/
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T353](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 074-group-actions-sets version 0
 
 Receiving children (constructors; maps; release): [009 T141, T142, T143](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T142 (`Fun(BG,Sets)@0`); leaf 074-group-actions-sets T001, T002, T003.
@@ -3366,6 +3796,9 @@ Finite G and finite X with a selected action, actual equivariant maps, finite or
 **Exact source inputs:** The typed objects/maps and quantified constructions fixed directly in the linked A-rows, using the existing category definitions and generic constructors at the baseline pin..
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T354](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 075-associative-unital-algebras version 0
 
@@ -3392,6 +3825,9 @@ On the admitted cyclic integral domain, use the degree-two continuation in the s
 **Exact source inputs:** `cat.algebras` → `CasCatalogue.Algebra.Algebras.algebrasCategory`, `CasCatalogue.Algebra.Algebras.algebrasRealization` ([pinned source](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/Algebras.lean)).
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T355](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 076-bialgebras-and-hopf-algebras version 0
 
@@ -3428,6 +3864,9 @@ recognition or all later module presentations.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T356](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 077-bimodules version 0
 
 Receiving children (constructors; maps; release): [005 T186, T187, T188](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T145 (`Bimod(R,S)@0`); leaf 077-bimodules T001, T002, T003.
@@ -3447,6 +3886,9 @@ Finite free central bimodules over the admitted commutative rings, and finite-di
 **Exact source inputs:** The typed objects/maps and quantified constructions fixed directly in the linked A-rows, using the existing category definitions and generic constructors at the baseline pin..
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T357](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 078-graded-modules version 0
 
@@ -3487,6 +3929,9 @@ even if it is a valid linear map.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T358](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 079-filtered-modules version 0
 
 Receiving children (constructors; maps; release): [009 T153, T154, T155](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T147 (`Filtered(Mod_R)@0`); leaf 079-filtered-modules T001, T002, T003.
@@ -3516,6 +3961,9 @@ The @0 nonflat continuation tensors the flag 2ℤ⊂ℤ with ℤ/2 concentrated 
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T359](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 080-super-modules version 0
 
 Receiving children (constructors; maps; release): [009 T156, T157, T158](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T148 (`Super(Mod_R)@0`); leaf 080-super-modules T001, T002, T003.
@@ -3533,6 +3981,9 @@ Finite free modules with selected even and odd components over the admitted comm
 **Exact source inputs:** The typed objects/maps and quantified constructions fixed directly in the linked A-rows, using the existing category definitions and generic constructors at the baseline pin..
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T360](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 081-complexes-modules version 0
 
@@ -3577,6 +4028,9 @@ biproduct/complex constructions rather than separate computational ports.
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T361](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields and its explicitly listed stable fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 082-topological-spaces version 0
 
 Receiving children (constructors; maps; release): [001 T428, T429, T430](../001-catalogue-inputs-for-the-cas/tasks.md). Consumer: cas-dsl 001 T136 (`Top@0`); leaf 082-topological-spaces T001, T002, T003.
@@ -3596,6 +4050,9 @@ Finite spaces with selected finite topology and actual continuous maps; discrete
 **Exact source inputs:** The typed objects/maps and quantified constructions fixed directly in the linked A-rows, using the existing category definitions and generic constructors at the baseline pin..
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T362](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 083-metric-spaces version 0
 
@@ -3617,6 +4074,11 @@ Finite metric spaces with exact nonnegative rational/algebraic distances, includ
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Additional exact declaration producer:** [005 T210, T211, T212](../005-catalogue-foundation-and-release/tasks.md), with T431 consuming T210, T432 consuming T211, and T433 consuming T212. Full interface: [fixed types and laws](declaration-producers.md#selected-real-order-inputs).
+
+**Separate higher comparison:** [005 T363](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 084-group-modules version 0
 
 Receiving children (constructors; maps; release): [009 T162, T163, T164](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T150 (`Fun(BG,Mod_R)@0`); leaf 084-group-modules T001, T002, T003.
@@ -3636,6 +4098,9 @@ Finite groups acting on admitted finite free modules and all finitely presented 
 **Exact source inputs:** The typed objects/maps and quantified constructions fixed directly in the linked A-rows, using the existing category definitions and generic constructors at the baseline pin..
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T364](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 085-cyclic-modules version 0
 
@@ -3659,6 +4124,9 @@ For the named residue modules (n≥1), x mod n generates exactly when gcd(x,n)=1
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T365](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 086-torsors version 0
 
 Receiving children (constructors; maps; release): [009 T168, T169, T170](../009-algebraic-category-catalogue/tasks.md). Consumer: cas-dsl 001 T155 (`Torsors(G)@0`); leaf 086-torsors T001, T002, T003.
@@ -3679,6 +4147,9 @@ Finite explicitly admitted groups and nonempty finite labeled free transitive ac
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
 
+**Separate higher comparison:** [005 T366](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
+
 ### 087-mono-sets version 0
 
 Receiving children (constructors; maps; release): [005 T189, T190, T191](../005-catalogue-foundation-and-release/tasks.md). Consumer: cas-dsl 001 T156 (`MonoSets@0`); leaf 087-mono-sets T001, T002, T003.
@@ -3698,6 +4169,9 @@ Finite labeled sets, supplied finite graphs, and finite n including zero and n e
 **Exact source inputs:** The typed objects/maps and quantified constructions fixed directly in the linked A-rows, using the existing category definitions and generic constructors at the baseline pin..
 
 **Task allocation:** exact prerequisite edges are in [declaration-dependencies.dot](declaration-dependencies.dot); do not replace them with a requirement to complete all historically mentioned category versions. Every constructor/map value required by a later child must have its actual typed producer first.
+
+**Separate higher comparison:** [005 T367](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
+
 
 ### 088-abelian-groups version 0
 
@@ -3725,3 +4199,5 @@ The same admitted presentation domain includes the [mixed equalizer](https://git
 ## Higher interface and adequacy receiving tasks
 
 The retained cas-dsl001 T001/T056 and FR-012 consume [005 T204–T209](../005-catalogue-foundation-and-release/tasks.md#complete-higher-interface-and-realization-adequacy), together with the full existing 005 T008 and 009 T159–T161 obligations. Their complete dependent acceptance and pinned source reuse are [higher-obligations.md](../005-catalogue-foundation-and-release/higher-obligations.md). No full higher realization is claimed by the finite core or the checked ordinary classifier tasks. The actual DAG keeps these deliveries after T172 and distinguishes the ordinary complex constructor/action inputs from the full release containing the stable comparison. These are formal semantic/proof prerequisites; they do not invent native primitive providers.
+
+**Separate higher comparison:** [005 T368](../005-catalogue-foundation-and-release/tasks.md) proves exactly this version’s named A-row nerve comparison fields. Its fixed statement and module are in [the higher instance table](../005-catalogue-foundation-and-release/higher-obligations.md#complete-version-comparison-instances). This later comparison does not gate these ordinary API children.
