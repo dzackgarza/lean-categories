@@ -7,86 +7,78 @@ Lean definitions and the existing checked computation publication remain the
 sole mathematical and executable sources. The original complete domains and
 149-version task assignments are in [downstream-owners.md](downstream-owners.md).
 
-## Meaning of a row and of the three checks
+## Meaning of a row and its complete release
 
-A row `category/Axx` is a finite dependent record of **all** object families,
+A row `category/Axx` is a finite dependent record of all object families,
 morphism families, equations, hypotheses, universal properties and comparisons
-in its displayed statement. Its parameters are universally quantified at their
-displayed types. An output exists only under the row's stated hypotheses; a
-chosen output is a parameter or a point of the specified choice fibre, not a
-canonical function inferred from an existence proposition. An operation whose
-mathematical definition is general can have a smaller computational admission
-domain. These two quantifiers must remain distinct.
+in its displayed statement. All parameters are universally quantified at their
+displayed types. A chosen output is a parameter or a point of the stated choice
+fibre; an existence proposition does not supply a canonical computation.
+The mathematical domain and computational admission remain distinct.
 
-For example, Sets/A04 is quantified over every `X : Type u`, `A : Set X`, and
-requires the actual subtype and inclusion with the displayed universal factor
-property. Its initial computational admission is finite A, including finite
-subsets of the infinite Symbols object. Sets/A06 additionally requires the
-complete finite-domain graph premise. Enlarging the set-object domain does not
-enlarge either port's computational admission.
+For example, Sets/A04 quantifies over every `X : Type u` and `A : Set X`
+and requires the actual subtype, inclusion and universal factor property.
+Its initial computational admission is finite A, including finite subsets
+of the infinite Symbols object. Sets/A06 requires the complete finite-domain
+graph premise. A later carrier class does not enlarge either port's admission.
 
-The displayed source references are immutable at
-`a1cee9e98fb3c5a0365d1179655783e808c33f6d`. Where a required family already
-exists, its **entire** dependent type and defining term at that pin fix the
-expected value. For a candidate public family `c` and that reference `r`, the
-value obligation is the actual whole-family equality `c = r` at that full type,
-not equality at a chosen example. If the source exposes a different selected
-model, the row requires the actual named comparison and both inverse/component
-equations; it does not assert equality of different types. The exact tagged
-public reference, not merely its Lean declaration Name, remains the address.
+The source references are pinned at
+`a1cee9e98fb3c5a0365d1179655783e808c33f6d`. An unchanged source family's
+entire dependent type and defining term fix the required whole-family value,
+not only selected examples. For those families the check is `c = r` at the
+full type. A different chosen model requires the actual named comparison and
+both inverse/component equations, rather than equality of different types.
+The public address remains the exact tagged reference.
 
-A source-locked row can also require missing registrations, checked bodies,
-per-port domain extensions or additional laws. Every displayed required clause
-remains conjunctive with the source-locked equality. Source existence does not
-close these new obligations. A source declaration mentioned for reuse is not a
-claim that its future checked body or computational admission already exists.
+A row headed **Required public telescope repair** instead fixes the corrected
+category-owned telescope and its explicit comparison with the old admitted
+restriction. Its old source headers are historical comparison evidence, not
+mandatory public types. No equality at a known-defective telescope is required.
+The same existing declaration and registered address are repaired; no parallel
+operation is introduced. This preserves feature001 FR-047/048 and T079/T089.
+Missing registrations, checked bodies, per-port extensions and every displayed
+law remain mandatory in both cases.
 
-For each version V and each cumulative row Axx, the statement-stage module fixes
-these exact members under its existing `CategoryVersionChecks.<Category>.Vn`
-namespace:
+## Independently runnable statement, constructor, action and release checks
 
-1. `Axx.Inputs` and `Axx.Values` are the dependent telescope and all prescribed
-   actual object/constructor/map-result types in the row. `Axx.values` must
-   inhabit that telescope with the stated selected models/projection equations.
-   A signature alone does not satisfy it. A law required to inhabit a Functor,
-   homomorphism, cone, isomorphism or other lawful value belongs here or in its
-   inseparable action declaration, not in a later optional proof.
-2. `Axx.Actions` fixes every displayed object/map/mediator/component body and its
-   defining equations, including the whole-family source equality above and the
-   exact equations below. `Axx.actions` must inhabit it. Derived computations
-   additionally have the actual `normalized_computation_derivation` publication
-   and full-family correctness proof at the existing reference.
-3. `Axx.Laws` is the conjunction of every displayed proposition, the explicitly
-   applicable expansions below, the per-port admission condition, and every
-   displayed negative/control clause. `Axx.laws` proves that conjunction at the
-   full quantified domain. Required component families use ordinary morphism
-   references and their actual endpoint types; a CellId or constructor-path
-   spelling does not become an executable morphism.
+For each category version Vn, use the existing namespace
+`CasCatalogue.CategoryVersionChecks.<Category>.Vn` and four ordinary Lean
+modules under
+`LeanCategories/Catalogue/Semantics/CategoryVersionChecks/<Category>/Vn/`.
+The actual task dependency graph is [declaration-dependencies.dot](declaration-dependencies.dot).
+The source-import direction follows those same constructor/action/release
+dependencies; an earlier stage never imports a later check or an all-version
+aggregate.
 
-The former three group names are now **fixed finite products**: a version's
-`publicInputTelescopes` consists of all its `Axx.values`; `lawfulPublicBodies`
-consists of all its `Axx.actions`; `fullDomainPublication` consists of all its
-`Axx.laws`, the first two products, and fresh resolution/application of the
-entire specified public interface. Their members are precisely A01 through the
-last numbered row in that version, with earlier ports restricted to their own
-admitted domains. A statement author may not choose which conjuncts to include.
-The version's explicit domain paragraph is an additional conjunction: every
-expressly demanded domain expansion instantiates the same fixed row laws on
-that port's new inputs. Original broader owner tasks remain unchanged.
+| Module | Fixed contents and completion check |
+| --- | --- |
+| `Statements.lean` | Only the exact dependent type/structure definitions `Axx.Inputs`, `Axx.Values`, `Axx.Actions (v : Axx.Values)` and `Axx.Laws (v : Axx.Values) (a : Axx.Actions v)`, plus the types of their fixed finite products. No assumed, axiomatic, placeholder or proved inhabitants of the future deliverables. It may import actual completed input declarations, or quantify over the prescribed lawful input interfaces. |
+| `Constructors.lean` | Imports Statements and the completed input producers. Defines each actual `Axx.values : Axx.Values`, checks `example : Axx.Values := Axx.values` for every required row, and inhabits `publicInputTelescopes`. This includes all structure fields, maps and proofs intrinsically needed by a returned lawful Functor, homomorphism, cone, isomorphism or other value, and every prescribed value/projection equality. It does not require the separate Actions or Laws inhabitants. |
+| `Actions.lean` | Imports Constructors and completed action producers. Defines and checks every `Axx.actions : Axx.Actions Axx.values` and their product `lawfulPublicBodies`. This includes all fixed map/mediator/component bodies, whole-family semantic equations, exact-reference checked derivations and their correctness. It does not import Release or require the remaining Laws inhabitants. |
+| `Release.lean` | Imports Actions and the completed remaining proofs. Checks every `Axx.laws : Axx.Laws Axx.values Axx.actions` and the complete `fullDomainPublication`, containing both preceding products, every fixed law/negative/admission clause and fresh exact-reference resolution/application of the entire interface. |
 
-Before implementation allocation, the actual mathematical statement workflow
-materializes and independently accepts this finite record at the specified
-module and exact proposition names. Proof allocation binds that accepted
-statement revision. The decisive focused target imports those statements and
-contains, for every listed row, the typed applications
-`example : Axx.Values := Axx.values`,
-`example : Axx.Actions := Axx.actions`, and
-`example : Axx.Laws := Axx.laws`, followed by the full version product. Thus an
-empty module, a constant `True`, a declaration-existence check, a weaker domain,
-or an omitted row fails the fixed target. Compilation is the check of these
-predetermined obligations, not permission to invent an easier proposition.
-Use the existing admitted `just test-file <module>`/`lake env lean <module>`
-boundary and required independent kernel replay; no new validation runner.
+The Statements module is delivered and independently accepted through the
+existing mathematical statement workflow before the associated proof allocation.
+Compiling it establishes that the prescribed statements are well-typed, not that
+they are proved. Proof allocation binds that accepted statement revision.
+The constructor, action and release tasks each run their own module with the
+existing admitted `just test-file <module>` / `lake env lean <module>` boundary
+and required independent kernel replay. No new checker or runner is introduced.
+
+The exact members of all products are A01 through the version's last numbered
+row, with earlier ports retained only on their own admitted domains. The explicit
+version-domain paragraph adds every expressly required per-port extension.
+Statements cannot omit a row or choose easier conjuncts. An empty module,
+`True`, a declaration-existence check, an axiom/sorry, a smaller domain or a
+selected example cannot satisfy any stage. Necessary laws are proved with the
+value they type; they are never deferred to make an unlawful value compile.
+
+The same four-module rule applies to each selected declaration-producer triple,
+using `CategoryVersionChecks/<SelectedProducer>/` without a Vn segment.
+Its fixed product names in the owner tasks remain unchanged. Core T001–T013
+retain their task-specific conjunctions in [core-obligations.md](core-obligations.md).
+A complete category version or selected interface is released only after every
+one of its constructor, action and full-publication obligations is satisfied.
 
 ## Explicit expansions of standard typed obligations
 
@@ -242,11 +234,11 @@ whole-family Lean checking is complete; erasing them earlier changes the type.
 
 ### 001-sets-A03
 
-**Fixed dependent statement (first required at version 0).** For X ∈ Ob(Sets) with DecidableEq X, a finite list of points denotes its finite subset A ∈ 𝒫_fin(X). The literal denotes the composite 1 ⟶ 𝒫_fin(X) ↪ 𝒫(X), not a list or an extent object.
+**Fixed dependent statement (first required at version 0).** For X ∈ Ob(Sets), the mathematical finite-subset denotation takes A ∈ 𝒫_fin(X). On the original decidable computational domain a finite list of points supplies A. The literal denotes the composite 1 ⟶ 𝒫_fin(X) ↪ 𝒫(X), not a list or an extent object.
 
 **Required equations:** the full parameterized value/function equalities and every proposition in the fixed dependent statement; every free parameter ranges over the stated type and hypotheses.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these old headers do not prescribe the repaired public telescope.
 
 - `lit.sets.finite_subsets` (`subsetLiteral`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean).
   `type` = [`Finset`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean).
@@ -261,6 +253,29 @@ whole-family Lean checking is complete; erasing them earlier changes the type.
   ```lean
   abbrev finiteSubsets (X : Type) : SetsCat.{0}
   ```
+
+**Required public telescope repair.** The mathematical denotation is
+`literal (X : SetsCat.{0}) (s : finiteSubsets X) : fin 1 ⟶ powerSet X`,
+where `finiteSubsets X = Finset X` is the existing registered object.
+It has no `DecidableEq` instance binder. At every `p : fin 1` require
+`literal X s p = (s : Set X)` and the actual whole-point equation
+`literal X s = (TypeCat.ofHom (fun _ => s) : fin 1 ⟶ finiteSubsets X) ≫ inclusion X`.
+For every old `X : Type`, every `d : DecidableEq X` and every `s : Finset X`,
+the repaired point at the corresponding Sets object equals the pinned old
+denotation after the identity endpoint comparison; the result is independent
+of d. This equation compares the old semantics on its entire admitted restriction,
+not the obsolete instance-bearing public telescope. The existing `literal`
+declaration and `lit.sets.finite_subsets` address are updated, not duplicated.
+List normalization and executable equality retain their original decidable
+computational input domain; the new mathematical denotation does not make
+decidable equality a guaranteed operation of all Sets.
+
+**Exact receiving owner.** Feature001 T365 delivers this corrected category-owned
+family and its typed finite-subset input; T366 proves the whole-family restriction,
+inclusion and required literal-operation equations; T367 publishes the complete
+required interface. These are the literal obligations of preserved T089/FR-054;
+T079 reuses the actual repair. Neither broad old parent is falsely closed, and
+the receiving children do not wait for the parents' unrelated later clauses.
 
 **Original additional interface constraints.** lit.sets.finite_subsets; obj.sets.finite_subsets; the actual inclusion of Foundation/FiniteSubsets.
 
@@ -327,7 +342,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required equations:** the full parameterized value/function equalities and every proposition in the fixed dependent statement; every free parameter ranges over the stated type and hypotheses.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these old headers do not prescribe the repaired public telescope.
 
 - `graph.sets` (`graphLiteral`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Morphisms.lean).
   `denotation` = [`CasCatalogue.Foundation.Morphisms.ofGraph`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Foundation/Morphisms.lean).
@@ -338,6 +353,27 @@ The extent and its public inclusion are this row's required families. The `pow.s
       (X : LeanCategories.Foundation.Mathlib.Sets.{u}) ⟶
         (Y : LeanCategories.Foundation.Mathlib.Sets.{u})
   ```
+
+**Required public telescope repair.** At the same `graph.sets` address,
+the mathematical total-graph denotation has the category-owned telescope
+`{X Y : SetsCat.{u}} (l : List (X × Y))
+(total : ∀ x, x ∈ l.map Prod.fst) (nodup : (l.map Prod.fst).Nodup) : X ⟶ Y`.
+There is no public bare-carrier `DecidableEq X` binder. Require for all x,y
+`ofGraph l total nodup x = y ↔ (x,y) ∈ l`, so the graph uniquely determines
+the whole morphism at its actual endpoints. The mathematical definition may
+use the unique existence supplied by these hypotheses. On every old decidable
+input it agrees with the pinned `graphValue`/`ofGraph` body, by that same
+defining relation, independently of the decision procedure. This is a
+whole-domain restriction comparison, not equality of the defective public types.
+The actual admitted native port remains the original explicit finite total
+single-valued graph with the declared public equality/input operations.
+It does not provide arbitrary equality or a graph for all sets; a finite total
+graph is itself the stated domain premise.
+
+**Exact receiving owner.** Feature001 T365 delivers the repaired total-graph
+telescope and lawful value; T366 proves the defining relation, old-restriction
+agreement and every original graph action law; T367 publishes it. Preserve all
+T089 graph controls and T079's broader inventory without a second graph operation.
 
 **Original additional interface constraints.** graph.sets; Foundation/Morphisms.ofGraph requires totality and Nodup of the first coordinates.
 
@@ -7744,7 +7780,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required standard expansions:** FUNCTOR. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these headers do not prescribe the corrected public telescope.
 
 - `fun.bil_wform.carrier` (`functor`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/CatalogueRegistration.lean).
   `declaration` = [`CasCatalogue.Modules.Bilinear.Valued.CatalogueRegistration.bilWFormCarrierDeclaration`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/CatalogueRegistration.lean).
@@ -7768,6 +7804,39 @@ The extent and its public inclusion are this row's required families. The `pow.s
   def formed (R : CommRingCat.{u}) (M W : ModuleCat.{u} R)
       (b : bilinearMaps R M M W) : BilWFormCat R
   ```
+
+**Required public telescope repair.** Feature001 FR-047/T079 requires the following existing public families to receive their structure from their owning categories.
+
+```lean
+noncomputable def bilWFormCarrierDeclaration (R : CommRingCat.{u}) :
+    bilWFormCategory R ⟶ Modules.Mathlib.ModulesOf (RingCat.of R)
+noncomputable def bilWFormCarrierRealization (R : CommRingCat.{u}) :
+    FunctorRealization BilWFormCarrier (bilWFormCategory R)
+      (Modules.Mathlib.ModulesOf (RingCat.of R))
+      (LeanCategories.Modules.Bilinear.Valued.carrierFunctor R)
+```
+
+The existing bilWFormCategory and bilWFormRealization also take R : CommRingCat.{u}; their category is Cat.of (BilWFormCat R), at ObjCat.{u+1,u}, and their existing family parameter is that R itself. The already category-owned Constructions.formed family remains unchanged.
+
+**Restriction and complete laws.** For every old carrier R with its original
+CommRing structure, use the actual object CommRingCat.of R; an old W with
+AddCommGroup/Module structure becomes ModuleCat.of R W. An old Algebra R S
+restricts along the actual ring arrow CommRingCat.ofHom (algebraMap R S).
+An old linear map is compared with the actual bundled ModuleCat morphism
+having that underlying linear map. For all such inputs, require the repaired
+family's object and morphism actions to agree with the old body after the
+displayed parameter/endpoint identifications. Functors require both object and
+map equations; natural comparisons require actual hom/inv components, both
+inverse laws and naturality; lifts require every selected object/map, both
+comparison directions and every factor/uniqueness equation. A carrier-only
+or rank/cardinality comparison cannot satisfy this clause. Reuse definitional
+identifications only where the selected constructions actually give them;
+otherwise supply the specified genuine comparison. Preserve every original
+universe, mathematical hypothesis, admitted computational domain and additional
+row law. Old headers in this row are comparison evidence, not instance-bearing public
+targets. All existing registered IDs are retained; no parallel operation is added.
+
+**Exact repair ownership.** [003 T060, T061, T062](../003-arithmetic-lattice-foundations/tasks.md) owns `bilWFormCarrierDeclaration`, `bilWFormCarrierRealization` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication). Later uses consume that same actual family; they do not implement a second copy. The unchanged broad T079 inventory remains mandatory.
 
 **Original additional interface constraints.** obj.bil_wform.formed, fun.bil_wform.carrier; actual variable-value category. W is part of L, not fixed to R.
 
@@ -7824,7 +7893,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required standard expansions:** FUNCTOR. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these headers do not prescribe the corrected public telescope.
 
 - `fun.bil_wform.base_change` (`functor`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/CatalogueRegistration.lean).
   `declaration` = [`CasCatalogue.Modules.Bilinear.Valued.CatalogueRegistration.bilWFormBaseChangeDeclaration`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/CatalogueRegistration.lean).
@@ -7864,6 +7933,41 @@ The extent and its public inclusion are this row's required families. The `pow.s
   noncomputable def extendScalars (R S : CommRingCat.{u}) (φ : R ⟶ S)
       (L : BilWFormCat R) : BilWFormCat S
   ```
+
+**Required public telescope repair.** Feature001 FR-047/T079 requires the following existing public families to receive their structure from their owning categories.
+
+```lean
+noncomputable def bilWFormBaseChangeDeclaration
+    (R S : CommRingCat.{u}) (φ : R ⟶ S) :
+    bilWFormCategory R ⟶ bilWFormCategory S
+noncomputable def bilWFormBaseChangeRealization
+    (R S : CommRingCat.{u}) (φ : R ⟶ S) :
+    FunctorRealization BilWFormBaseChange
+      (bilWFormCategory R) (bilWFormCategory S)
+      (LeanCategories.Lattices.Valued.baseChangeAlong φ)
+```
+
+The declaration is the actual Cat-hom of the existing baseChangeAlong φ. Reuse the already category-owned Transport.extendScalars (R S) φ and the existing baseChangeAlongId/baseChangeAlongComp comparisons; do not introduce a separate algebra-object parameter. The only Algebra R S used internally is φ.hom.toAlgebra. The already correct changeValues/toChangedValues/extendScalars public telescopes remain unchanged.
+
+**Restriction and complete laws.** For every old carrier R with its original
+CommRing structure, use the actual object CommRingCat.of R; an old W with
+AddCommGroup/Module structure becomes ModuleCat.of R W. An old Algebra R S
+restricts along the actual ring arrow CommRingCat.ofHom (algebraMap R S).
+An old linear map is compared with the actual bundled ModuleCat morphism
+having that underlying linear map. For all such inputs, require the repaired
+family's object and morphism actions to agree with the old body after the
+displayed parameter/endpoint identifications. Functors require both object and
+map equations; natural comparisons require actual hom/inv components, both
+inverse laws and naturality; lifts require every selected object/map, both
+comparison directions and every factor/uniqueness equation. A carrier-only
+or rank/cardinality comparison cannot satisfy this clause. Reuse definitional
+identifications only where the selected constructions actually give them;
+otherwise supply the specified genuine comparison. Preserve every original
+universe, mathematical hypothesis, admitted computational domain and additional
+row law. Old headers in this row are comparison evidence, not instance-bearing public
+targets. All existing registered IDs are retained; no parallel operation is added.
+
+**Exact repair ownership.** [003 T063, T064, T065](../003-arithmetic-lattice-foundations/tasks.md) owns `bilWFormBaseChangeDeclaration`, `bilWFormBaseChangeRealization` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication). Later uses consume that same actual family; they do not implement a second copy. The unchanged broad T079 inventory remains mandatory.
 
 **Original additional interface constraints.** obj.bil_wform.changed_values, mor.bil_wform.to_changed_values, obj.bil_wform.extended_scalars, fun.bil_wform.base_change. Use the actual selected coefficient and tensor maps.
 
@@ -7959,7 +8063,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required standard expansions:** QUOTIENT. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these headers do not prescribe the corrected public telescope.
 
 - `colim.bil_w_form.cokernel` (`limit`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Limits/Registration.lean).
   `declaration` = [`CasCatalogue.Limits.Registration.bilWFormCokernel`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Limits/Registration.lean).
@@ -7989,6 +8093,36 @@ The extent and its public inclusion are this row's required families. The `pow.s
   ```lean
   def cokernel (R : CommRingCat.{u}) {X Y : BilWFormCat R} (f : X ⟶ Y) : BilWFormCat R
   ```
+
+**Required public telescope repair.** Feature001 FR-047/T079 requires the following existing public families to receive their structure from their owning categories.
+
+```lean
+def bilWFormCokernel {R : CommRingCat.{u}}
+    {X Y : LeanCategories.Modules.Bilinear.Valued.BilWFormCat R} (f : X ⟶ Y) :
+    ColimitCocone (parallelPair f 0)
+```
+
+Keep the same selected cokernel object, projection, desc and colimit proof. The corrected R comes from CommRingCat; no additional field, domain, nondegeneracy or finiteness premise is introduced. Constructions.cokernel/cokernelProjection/cokernelDesc already have category-owned R and remain unchanged.
+
+**Restriction and complete laws.** For every old carrier R with its original
+CommRing structure, use the actual object CommRingCat.of R; an old W with
+AddCommGroup/Module structure becomes ModuleCat.of R W. An old Algebra R S
+restricts along the actual ring arrow CommRingCat.ofHom (algebraMap R S).
+An old linear map is compared with the actual bundled ModuleCat morphism
+having that underlying linear map. For all such inputs, require the repaired
+family's object and morphism actions to agree with the old body after the
+displayed parameter/endpoint identifications. Functors require both object and
+map equations; natural comparisons require actual hom/inv components, both
+inverse laws and naturality; lifts require every selected object/map, both
+comparison directions and every factor/uniqueness equation. A carrier-only
+or rank/cardinality comparison cannot satisfy this clause. Reuse definitional
+identifications only where the selected constructions actually give them;
+otherwise supply the specified genuine comparison. Preserve every original
+universe, mathematical hypothesis, admitted computational domain and additional
+row law. Old headers in this row are comparison evidence, not instance-bearing public
+targets. All existing registered IDs are retained; no parallel operation is added.
+
+**Exact repair ownership.** [003 T063, T064, T065](../003-arithmetic-lattice-foundations/tasks.md) owns `bilWFormCokernel` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication). Later uses consume that same actual family; they do not implement a second copy. The unchanged broad T079 inventory remains mandatory.
 
 **Original additional interface constraints.** obj.bil_wform.cokernel, mor.bil_wform.cokernel_projection, mor.bil_wform.cokernel_desc, colim.bil_w_form.cokernel. Retain both carrier and value quotient maps.
 
@@ -8047,7 +8181,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required standard expansions:** FUNCTOR, NAT, ISO. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these headers do not prescribe the corrected public telescope.
 
 - `cell.bilin_module.carrier_routes` (`cell`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Transport.lean).
   `declaration` = [`CasCatalogue.Modules.Bilinear.Valued.Transport.carrierRoutes`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Transport.lean).
@@ -8088,6 +8222,48 @@ The extent and its public inclusion are this row's required families. The `pow.s
         (Modules.Mathlib.ModulesOf (RingCat.of R))
         (LeanCategories.Modules.Bilinear.Valued.forget R W)
   ```
+
+**Required public telescope repair.** Feature001 FR-047/T079 requires the following existing public families to receive their structure from their owning categories.
+
+```lean
+noncomputable def fixedValue (R : CommRingCat.{u}) (W : ModuleCat.{u} R) :
+    bilinModuleCategory R W ⥤ bilWFormCategory R
+noncomputable def fixedValueRealization (R : CommRingCat.{u}) (W : ModuleCat.{u} R) :
+    FunctorRealization FixedValueExpr (bilinModuleCategory R W)
+      (bilWFormCategory R) (fixedValue R W)
+noncomputable def carrierRoutes (R : CommRingCat.{u}) (W : ModuleCat.{u} R) :
+    fixedValue R W ⋙ carrierFunctor R ≅ forget R W
+noncomputable def bilinModuleForgetDeclaration
+    (R : CommRingCat.{u}) (W : ModuleCat.{u} R) :
+    bilinModuleCategory R W ⟶ Modules.Mathlib.ModulesOf (RingCat.of R)
+noncomputable def bilinModuleForgetRealization
+    (R : CommRingCat.{u}) (W : ModuleCat.{u} R) :
+    FunctorRealization BilinModuleForget (bilinModuleCategory R W)
+      (Modules.Mathlib.ModulesOf (RingCat.of R))
+      (LeanCategories.Modules.Bilinear.Valued.forget R W)
+```
+
+The existing bilinModuleCategory and its realization take (R : CommRingCat.{u}) (W : ModuleCat.{u} R), return Cat.of (BilinModuleCat R W) at ObjCat.{u+1,u}, and use the existing parameter pair (R,W). The comparison retains the actual carrier object and both component maps, not an equality of ranks or a selected native representation.
+
+**Restriction and complete laws.** For every old carrier R with its original
+CommRing structure, use the actual object CommRingCat.of R; an old W with
+AddCommGroup/Module structure becomes ModuleCat.of R W. An old Algebra R S
+restricts along the actual ring arrow CommRingCat.ofHom (algebraMap R S).
+An old linear map is compared with the actual bundled ModuleCat morphism
+having that underlying linear map. For all such inputs, require the repaired
+family's object and morphism actions to agree with the old body after the
+displayed parameter/endpoint identifications. Functors require both object and
+map equations; natural comparisons require actual hom/inv components, both
+inverse laws and naturality; lifts require every selected object/map, both
+comparison directions and every factor/uniqueness equation. A carrier-only
+or rank/cardinality comparison cannot satisfy this clause. Reuse definitional
+identifications only where the selected constructions actually give them;
+otherwise supply the specified genuine comparison. Preserve every original
+universe, mathematical hypothesis, admitted computational domain and additional
+row law. Old headers in this row are comparison evidence, not instance-bearing public
+targets. All existing registered IDs are retained; no parallel operation is added.
+
+**Exact repair ownership.** [003 T066, T067, T068](../003-arithmetic-lattice-foundations/tasks.md) owns `fixedValue`, `fixedValueRealization`, `carrierRoutes`, `bilinModuleForgetDeclaration`, `bilinModuleForgetRealization` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication). Later uses consume that same actual family; they do not implement a second copy. The unchanged broad T079 inventory remains mandatory.
 
 **Original additional interface constraints.** fun.bilin_module.forget, fun.bilin_module.fixed_value, cell.bilin_module.carrier_routes.
 
@@ -8134,7 +8310,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required standard expansions:** FUNCTOR, SUBOBJECT. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these headers do not prescribe the corrected public telescope.
 
 - `lift.bilin_module.restrict` (`lift`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Kernels.lean).
   `evidence` = [`CasCatalogue.Modules.Bilinear.Valued.Kernels.forgetMonoLift`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Kernels.lean).
@@ -8143,6 +8319,35 @@ The extent and its public inclusion are this row's required families. The `pow.s
   def forgetMonoLift (R : Type u) [CommRing R] (W : Type u) [AddCommGroup W] [Module R W] :
       MonoLift (forget R W)
   ```
+
+**Required public telescope repair.** Feature001 FR-047/T079 requires the following existing public families to receive their structure from their owning categories.
+
+```lean
+def forgetMonoLift (R : CommRingCat.{u}) (W : ModuleCat.{u} R) :
+    MonoLift (forget R W)
+```
+
+All source/target objects, selected mono arrows, lift objects, defining arrows, comparison directions and the cartesian factor equations remain those of the original full MonoLift family. Their actual computation/public component family uses the same category-owned R,W parameters.
+
+**Restriction and complete laws.** For every old carrier R with its original
+CommRing structure, use the actual object CommRingCat.of R; an old W with
+AddCommGroup/Module structure becomes ModuleCat.of R W. An old Algebra R S
+restricts along the actual ring arrow CommRingCat.ofHom (algebraMap R S).
+An old linear map is compared with the actual bundled ModuleCat morphism
+having that underlying linear map. For all such inputs, require the repaired
+family's object and morphism actions to agree with the old body after the
+displayed parameter/endpoint identifications. Functors require both object and
+map equations; natural comparisons require actual hom/inv components, both
+inverse laws and naturality; lifts require every selected object/map, both
+comparison directions and every factor/uniqueness equation. A carrier-only
+or rank/cardinality comparison cannot satisfy this clause. Reuse definitional
+identifications only where the selected constructions actually give them;
+otherwise supply the specified genuine comparison. Preserve every original
+universe, mathematical hypothesis, admitted computational domain and additional
+row law. Old headers in this row are comparison evidence, not instance-bearing public
+targets. All existing registered IDs are retained; no parallel operation is added.
+
+**Exact repair ownership.** [003 T066, T067, T068](../003-arithmetic-lattice-foundations/tasks.md) owns `forgetMonoLift` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication). Later uses consume that same actual family; they do not implement a second copy. The unchanged broad T079 inventory remains mandatory.
 
 **Original additional interface constraints.** See [Arrows(BilinModule)@0](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/5251a1b91baed752d894f499bcb465bb3faec6cc/specs/033-arrows-bilin-module/spec.md#mathematical-api), the source of lift.bilin_module.restrict.
 
@@ -8256,7 +8461,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required standard expansions:** FUNCTOR. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these headers do not prescribe the corrected public telescope.
 
 - `fun.bilin_module.base_change` (`functor`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/CatalogueRegistration.lean).
   `declaration` = [`CasCatalogue.Modules.Bilinear.Valued.CatalogueRegistration.bilinModuleBaseChangeDeclaration`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/CatalogueRegistration.lean).
@@ -8296,6 +8501,52 @@ The extent and its public inclusion are this row's required families. The `pow.s
         (bilinModuleCategory R W')
         (LeanCategories.Modules.Bilinear.Valued.changeValue R W f)
   ```
+
+**Required public telescope repair.** Feature001 FR-047/T079 requires the following existing public families to receive their structure from their owning categories.
+
+```lean
+noncomputable def bilinModuleBaseChangeDeclaration
+    (R S : CommRingCat.{u}) (φ : R ⟶ S) (W : ModuleCat.{u} R) :
+    letI : Algebra R S := φ.hom.toAlgebra
+    bilinModuleCategory R W ⟶
+      bilinModuleCategory S (ModuleCat.of S (TensorProduct R S W))
+noncomputable def bilinModuleBaseChangeRealization
+    (R S : CommRingCat.{u}) (φ : R ⟶ S) (W : ModuleCat.{u} R) :
+    letI : Algebra R S := φ.hom.toAlgebra
+    FunctorRealization BilinModuleBaseChange (bilinModuleCategory R W)
+      (bilinModuleCategory S (ModuleCat.of S (TensorProduct R S W)))
+      (LeanCategories.Lattices.Valued.baseChangeBilin R W S)
+noncomputable def bilinModuleChangeValueDeclaration
+    (R : CommRingCat.{u}) (W W' : ModuleCat.{u} R) (f : W ⟶ W') :
+    bilinModuleCategory R W ⟶ bilinModuleCategory R W'
+noncomputable def bilinModuleChangeValueRealization
+    (R : CommRingCat.{u}) (W W' : ModuleCat.{u} R) (f : W ⟶ W') :
+    FunctorRealization BilinModuleChangeValue (bilinModuleCategory R W)
+      (bilinModuleCategory R W')
+      (LeanCategories.Modules.Bilinear.Valued.changeValue R W f.hom)
+```
+
+The displayed letI is derived internally from the public ring hom φ; it is not an extra instance parameter. The target value object is the same selected tensor extension, bundled as the actual S-module, with its original endpoint comparison. Change of values uses f.hom, the actual underlying linear map of the supplied ModuleCat morphism. Preserve both scalar and value-change action laws and every original comparison.
+
+**Restriction and complete laws.** For every old carrier R with its original
+CommRing structure, use the actual object CommRingCat.of R; an old W with
+AddCommGroup/Module structure becomes ModuleCat.of R W. An old Algebra R S
+restricts along the actual ring arrow CommRingCat.ofHom (algebraMap R S).
+An old linear map is compared with the actual bundled ModuleCat morphism
+having that underlying linear map. For all such inputs, require the repaired
+family's object and morphism actions to agree with the old body after the
+displayed parameter/endpoint identifications. Functors require both object and
+map equations; natural comparisons require actual hom/inv components, both
+inverse laws and naturality; lifts require every selected object/map, both
+comparison directions and every factor/uniqueness equation. A carrier-only
+or rank/cardinality comparison cannot satisfy this clause. Reuse definitional
+identifications only where the selected constructions actually give them;
+otherwise supply the specified genuine comparison. Preserve every original
+universe, mathematical hypothesis, admitted computational domain and additional
+row law. Old headers in this row are comparison evidence, not instance-bearing public
+targets. All existing registered IDs are retained; no parallel operation is added.
+
+**Exact repair ownership.** [003 T069, T070, T071](../003-arithmetic-lattice-foundations/tasks.md) owns `bilinModuleBaseChangeDeclaration`, `bilinModuleBaseChangeRealization`, `bilinModuleChangeValueDeclaration`, `bilinModuleChangeValueRealization` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication). Later uses consume that same actual family; they do not implement a second copy. The unchanged broad T079 inventory remains mandatory.
 
 **Original additional interface constraints.** fun.bilin_module.change_value, fun.bilin_module.base_change. Actual parameters and tensor/coefficient maps.
 
@@ -8422,7 +8673,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required standard expansions:** FUNCTOR. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these headers do not prescribe the corrected public telescope.
 
 - `fun.bilin_module.fixed_value` (`functor`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Transport.lean).
   `declaration` = [`CasCatalogue.Modules.Bilinear.Valued.Transport.fixedValue`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Transport.lean).
@@ -8457,6 +8708,32 @@ The extent and its public inclusion are this row's required families. The `pow.s
         (LeanCategories.Modules.Bilinear.Valued.forget R W)
   ```
 
+**Required public telescope repair.** Feature001 FR-047/T079 requires the following existing public families to receive their structure from their owning categories.
+
+Exact shared telescope: [032-bilin-module-A02](api-obligations.md#032-bilin-module-a02).
+
+Use the same corrected fixedValue and forget families of 032-bilin-module-A02, at R : CommRingCat.{u}, W : ModuleCat.{u} R, through the actual generic Arrow constructor. Their arrow actions are the original commuting-square actions and retain all selected source/target components. No new copy of those declarations or addresses is introduced.
+
+**Restriction and complete laws.** For every old carrier R with its original
+CommRing structure, use the actual object CommRingCat.of R; an old W with
+AddCommGroup/Module structure becomes ModuleCat.of R W. An old Algebra R S
+restricts along the actual ring arrow CommRingCat.ofHom (algebraMap R S).
+An old linear map is compared with the actual bundled ModuleCat morphism
+having that underlying linear map. For all such inputs, require the repaired
+family's object and morphism actions to agree with the old body after the
+displayed parameter/endpoint identifications. Functors require both object and
+map equations; natural comparisons require actual hom/inv components, both
+inverse laws and naturality; lifts require every selected object/map, both
+comparison directions and every factor/uniqueness equation. A carrier-only
+or rank/cardinality comparison cannot satisfy this clause. Reuse definitional
+identifications only where the selected constructions actually give them;
+otherwise supply the specified genuine comparison. Preserve every original
+universe, mathematical hypothesis, admitted computational domain and additional
+row law. Old headers in this row are comparison evidence, not instance-bearing public
+targets. All existing registered IDs are retained; no parallel operation is added.
+
+**Exact repair ownership.** [003 T066, T067, T068](../003-arithmetic-lattice-foundations/tasks.md) owns `fixedValue`, `fixedValueRealization`, `bilinModuleForgetDeclaration`, `bilinModuleForgetRealization` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication). Later uses consume that same actual family; they do not implement a second copy. The unchanged broad T079 inventory remains mandatory.
+
 **Original additional interface constraints.** Constructor action ctor.arrow on fun.bilin_module.forget and fun.bilin_module.fixed_value, not independent recomputed maps.
 
 **Domain application.** Retain this row on its original admitted inputs. Every later version instantiates these same fields only on the per-port extensions expressly required in its complete domain paragraph; it does not form the Cartesian product of every earlier operation with every later object. The future statement allocation names the exact `.A02` values/actions/laws members and their complete parameter domain.
@@ -8467,7 +8744,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required standard expansions:** FUNCTOR, SUBOBJECT. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these headers do not prescribe the corrected public telescope.
 
 - `fun.bilin_module.forget` (`functor`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/CatalogueRegistration.lean).
   `declaration` = [`CasCatalogue.Modules.Bilinear.Valued.CatalogueRegistration.bilinModuleForgetDeclaration`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/CatalogueRegistration.lean).
@@ -8493,6 +8770,32 @@ The extent and its public inclusion are this row's required families. The `pow.s
   def forgetMonoLift (R : Type u) [CommRing R] (W : Type u) [AddCommGroup W] [Module R W] :
       MonoLift (forget R W)
   ```
+
+**Required public telescope repair.** Feature001 FR-047/T079 requires the following existing public families to receive their structure from their owning categories.
+
+Exact shared telescope: [032-bilin-module-A02](api-obligations.md#032-bilin-module-a02), [032-bilin-module-A04](api-obligations.md#032-bilin-module-a04).
+
+Use the same category-owned forget and MonoLift families at (R : CommRingCat.{u}) (W : ModuleCat.{u} R), then the actual Arrow/mono component APIs. Preserve the original monicity hypotheses and full factor/comparison equations.
+
+**Restriction and complete laws.** For every old carrier R with its original
+CommRing structure, use the actual object CommRingCat.of R; an old W with
+AddCommGroup/Module structure becomes ModuleCat.of R W. An old Algebra R S
+restricts along the actual ring arrow CommRingCat.ofHom (algebraMap R S).
+An old linear map is compared with the actual bundled ModuleCat morphism
+having that underlying linear map. For all such inputs, require the repaired
+family's object and morphism actions to agree with the old body after the
+displayed parameter/endpoint identifications. Functors require both object and
+map equations; natural comparisons require actual hom/inv components, both
+inverse laws and naturality; lifts require every selected object/map, both
+comparison directions and every factor/uniqueness equation. A carrier-only
+or rank/cardinality comparison cannot satisfy this clause. Reuse definitional
+identifications only where the selected constructions actually give them;
+otherwise supply the specified genuine comparison. Preserve every original
+universe, mathematical hypothesis, admitted computational domain and additional
+row law. Old headers in this row are comparison evidence, not instance-bearing public
+targets. All existing registered IDs are retained; no parallel operation is added.
+
+**Exact repair ownership.** [003 T066, T067, T068](../003-arithmetic-lattice-foundations/tasks.md) owns `bilinModuleForgetDeclaration`, `bilinModuleForgetRealization` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication); [003 T066, T067, T068](../003-arithmetic-lattice-foundations/tasks.md) owns `forgetMonoLift` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication). Later uses consume that same actual family; they do not implement a second copy. The unchanged broad T079 inventory remains mandatory.
 
 **Original additional interface constraints.** lift.bilin_module.restrict on ctor.arrow(fun.bilin_module.forget), with its actual MonoLiftComputation/MonoLiftFactorComputation, with all four callable components and actual factor. Keep monicity and universality as formal evidence/laws.
 
@@ -8526,7 +8829,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required standard expansions:** FUNCTOR. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these headers do not prescribe the corrected public telescope.
 
 - `fun.bilin_module.change_value` (`functor`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/CatalogueRegistration.lean).
   `declaration` = [`CasCatalogue.Modules.Bilinear.Valued.CatalogueRegistration.bilinModuleChangeValueDeclaration`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/CatalogueRegistration.lean).
@@ -8547,6 +8850,32 @@ The extent and its public inclusion are this row's required families. The `pow.s
         (bilinModuleCategory R W')
         (LeanCategories.Modules.Bilinear.Valued.changeValue R W f)
   ```
+
+**Required public telescope repair.** Feature001 FR-047/T079 requires the following existing public families to receive their structure from their owning categories.
+
+Exact shared telescope: [032-bilin-module-A10](api-obligations.md#032-bilin-module-a10).
+
+Use exactly the corrected change-value telescope (R : CommRingCat.{u}) (W W' : ModuleCat.{u} R) (f : W ⟶ W') of 032-bilin-module-A10, including its actual f.hom body, on commuting squares. This row does not acquire a scalar-extension prerequisite merely because the same source section also specifies that separate family.
+
+**Restriction and complete laws.** For every old carrier R with its original
+CommRing structure, use the actual object CommRingCat.of R; an old W with
+AddCommGroup/Module structure becomes ModuleCat.of R W. An old Algebra R S
+restricts along the actual ring arrow CommRingCat.ofHom (algebraMap R S).
+An old linear map is compared with the actual bundled ModuleCat morphism
+having that underlying linear map. For all such inputs, require the repaired
+family's object and morphism actions to agree with the old body after the
+displayed parameter/endpoint identifications. Functors require both object and
+map equations; natural comparisons require actual hom/inv components, both
+inverse laws and naturality; lifts require every selected object/map, both
+comparison directions and every factor/uniqueness equation. A carrier-only
+or rank/cardinality comparison cannot satisfy this clause. Reuse definitional
+identifications only where the selected constructions actually give them;
+otherwise supply the specified genuine comparison. Preserve every original
+universe, mathematical hypothesis, admitted computational domain and additional
+row law. Old headers in this row are comparison evidence, not instance-bearing public
+targets. All existing registered IDs are retained; no parallel operation is added.
+
+**Exact repair ownership.** [003 T069, T070, T071](../003-arithmetic-lattice-foundations/tasks.md) owns `bilinModuleChangeValueDeclaration`, `bilinModuleChangeValueRealization` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication). Later uses consume that same actual family; they do not implement a second copy. The unchanged broad T079 inventory remains mandatory.
 
 **Original additional interface constraints.** Constructor action on fun.bilin_module.change_value/base_change with their actual parameters; reuse actual lift/mediator arrows.
 
@@ -8570,7 +8899,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required standard expansions:** FUNCTOR, SUBOBJECT. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these headers do not prescribe the corrected public telescope.
 
 - `fun.bilin_module.change_value` (`functor`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/CatalogueRegistration.lean).
   `declaration` = [`CasCatalogue.Modules.Bilinear.Valued.CatalogueRegistration.bilinModuleChangeValueDeclaration`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/CatalogueRegistration.lean).
@@ -8597,6 +8926,41 @@ The extent and its public inclusion are this row's required families. The `pow.s
   ```lean
   def changeValueMonoLift : MonoLift (changeValue R W a)
   ```
+
+**Required public telescope repair.** Feature001 FR-047/T079 requires the following existing public families to receive their structure from their owning categories.
+
+```lean
+def changeValueMonoLift (R : CommRingCat.{u})
+    (W W' : ModuleCat.{u} R) (a : W ⟶ W') :
+    MonoLift (changeValue R W a.hom)
+def changeValueMonoLiftComputation (R : CommRingCat.{u})
+    (W W' : ModuleCat.{u} R) (a : W ⟶ W') :
+    MonoLiftComputation (changeValue R W a.hom)
+```
+
+Exact shared telescope: [032-bilin-module-A10](api-obligations.md#032-bilin-module-a10).
+
+Use the same category-owned change-value declaration/realization. For X : BilinModuleCat R W, K : BilinModuleCat R W', i : K ⟶ (changeValue R W a.hom).obj X, set u := BilinModuleCat.underlyingMap (W := W') i and require the pulled-back pairing B(x,y)=X.pairing(u x)(u y). Keep both identity-carrier comparison directions and, when Mono i is the stated lift input, the complete universal factor equations and uniqueness. The full source sections of ChangeValueLifts.lean supply these parameters; no injectivity or surjectivity condition on a is added.
+
+**Restriction and complete laws.** For every old carrier R with its original
+CommRing structure, use the actual object CommRingCat.of R; an old W with
+AddCommGroup/Module structure becomes ModuleCat.of R W. An old Algebra R S
+restricts along the actual ring arrow CommRingCat.ofHom (algebraMap R S).
+An old linear map is compared with the actual bundled ModuleCat morphism
+having that underlying linear map. For all such inputs, require the repaired
+family's object and morphism actions to agree with the old body after the
+displayed parameter/endpoint identifications. Functors require both object and
+map equations; natural comparisons require actual hom/inv components, both
+inverse laws and naturality; lifts require every selected object/map, both
+comparison directions and every factor/uniqueness equation. A carrier-only
+or rank/cardinality comparison cannot satisfy this clause. Reuse definitional
+identifications only where the selected constructions actually give them;
+otherwise supply the specified genuine comparison. Preserve every original
+universe, mathematical hypothesis, admitted computational domain and additional
+row law. Old headers in this row are comparison evidence, not instance-bearing public
+targets. All existing registered IDs are retained; no parallel operation is added.
+
+**Exact repair ownership.** [003 T069, T070, T071](../003-arithmetic-lattice-foundations/tasks.md) owns `bilinModuleChangeValueDeclaration`, `bilinModuleChangeValueRealization` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication); [003 T078, T079, T080](../003-arithmetic-lattice-foundations/tasks.md) owns `changeValueMonoLift`, `changeValueMonoLiftComputation` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication). Later uses consume that same actual family; they do not implement a second copy. The unchanged broad T079 inventory remains mandatory.
 
 **Original additional interface constraints.** lift.bilin_module.change_value_restriction on ctor.arrow(fun.bilin_module.change_value); F=changeValue(α), keep the actual selected input i and all four results, not only an isomorphic carrier.
 
@@ -8645,7 +9009,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required standard expansions:** FUNCTOR. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these headers do not prescribe the corrected public telescope.
 
 - `fun.integral_lattice.forget_form` (`functor`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Lattices/Valued/CatalogueRegistration.lean).
   `declaration` = [`CasCatalogue.Lattices.Valued.CatalogueRegistration.integralLatticeFormForgetDeclaration`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Lattices/Valued/CatalogueRegistration.lean).
@@ -8665,6 +9029,42 @@ The extent and its public inclusion are this row's required families. The `pow.s
   ```
 - `obj.integral_lattice.e8` (`object`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Lattices.lean).
   `declaration` = [`LeanCategories.Lattices.Valued.e8Lattice`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Lattices.lean).
+
+**Required public telescope repair.** Feature001 FR-047/T079 requires the following existing public families to receive their structure from their owning categories.
+
+```lean
+noncomputable def integralLatticeFormForgetDeclaration (R : CommRingCat.{u}) :
+    integralLatticeCategory R ⟶
+      CasCatalogue.Modules.Bilinear.Valued.CatalogueRegistration.bilinModuleCategory
+        R (ModuleCat.of R R)
+noncomputable def integralLatticeFormForgetRealization (R : CommRingCat.{u}) :
+    FunctorRealization IntegralLatticeFormForget (integralLatticeCategory R)
+      (CasCatalogue.Modules.Bilinear.Valued.CatalogueRegistration.bilinModuleCategory
+        R (ModuleCat.of R R))
+      (isLattice R R).ι
+```
+
+The existing integralLatticeCategory/realization also take R : CommRingCat.{u} and retain Cat.of (IntegralLatticeCat R) at the original universes. The value module is the actual self-module ModuleCat.of R R. This family remains defined for every original commutative ring; do not replace R by DomainCat or import the stronger metric-dual/fraction-field hypotheses into this forgetful interface.
+
+**Restriction and complete laws.** For every old carrier R with its original
+CommRing structure, use the actual object CommRingCat.of R; an old W with
+AddCommGroup/Module structure becomes ModuleCat.of R W. An old Algebra R S
+restricts along the actual ring arrow CommRingCat.ofHom (algebraMap R S).
+An old linear map is compared with the actual bundled ModuleCat morphism
+having that underlying linear map. For all such inputs, require the repaired
+family's object and morphism actions to agree with the old body after the
+displayed parameter/endpoint identifications. Functors require both object and
+map equations; natural comparisons require actual hom/inv components, both
+inverse laws and naturality; lifts require every selected object/map, both
+comparison directions and every factor/uniqueness equation. A carrier-only
+or rank/cardinality comparison cannot satisfy this clause. Reuse definitional
+identifications only where the selected constructions actually give them;
+otherwise supply the specified genuine comparison. Preserve every original
+universe, mathematical hypothesis, admitted computational domain and additional
+row law. Old headers in this row are comparison evidence, not instance-bearing public
+targets. All existing registered IDs are retained; no parallel operation is added.
+
+**Exact repair ownership.** [003 T084, T085, T086](../003-arithmetic-lattice-foundations/tasks.md) owns `integralLatticeFormForgetDeclaration`, `integralLatticeFormForgetRealization` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication). Later uses consume that same actual family; they do not implement a second copy. The unchanged broad T079 inventory remains mandatory.
 
 **Original additional interface constraints.** obj.integral_lattice.e8, fam.integral_lattice, fun.integral_lattice.forget_form; expose actual IntegralLattice constructor when required. Existing rootA constructors in BilWForm do not become IntegralLattice ports by spelling.
 
@@ -10608,7 +11008,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required standard expansions:** FUNCTOR, SUBOBJECT. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these headers do not prescribe the corrected public telescope.
 
 - `fun.subobjects_bilin_module.domain` (`functor`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Kernels.lean).
   `declaration` = [`CasCatalogue.Modules.Bilinear.Valued.Kernels.subobjectsBilinDomainDeclaration`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Kernels.lean).
@@ -10643,6 +11043,47 @@ The extent and its public inclusion are this row's required families. The `pow.s
         (arrowsBilinCategory R W) (subobjectsBilinInclusionDeclaration R W)
   ```
 - `meth.bilin_module.inclusion` (`method`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Kernels.lean).
+
+**Required public telescope repair.** Feature001 FR-047/T079 requires the following existing public families to receive their structure from their owning categories.
+
+```lean
+def subobjectsBilinDomainDeclaration
+    (R : CommRingCat.{u}) (W : ModuleCat.{u} R) :
+    subobjectsBilinCategory R W ⥤ bilinModuleCategory R W
+def subobjectsBilinDomainRealization
+    (R : CommRingCat.{u}) (W : ModuleCat.{u} R) :
+    FunctorRealization SubobjectsBilinDomainExpr (subobjectsBilinCategory R W)
+      (bilinModuleCategory R W) (subobjectsBilinDomainDeclaration R W)
+def subobjectsBilinInclusionDeclaration
+    (R : CommRingCat.{u}) (W : ModuleCat.{u} R) :
+    subobjectsBilinCategory R W ⥤ arrowsBilinCategory R W
+def subobjectsBilinInclusionRealization
+    (R : CommRingCat.{u}) (W : ModuleCat.{u} R) :
+    FunctorRealization SubobjectsBilinInclusionExpr (subobjectsBilinCategory R W)
+      (arrowsBilinCategory R W) (subobjectsBilinInclusionDeclaration R W)
+```
+
+The existing arrowsBilinCategory/subobjectsBilinCategory and their realizations use the same bundled R,W and the existing generic Arrow/subobjects constructors. Preserve the actual selected mono and square components, restricted forms and all source/target projections; no equivalence-class representative is selected from cardinality or hidden provenance.
+
+**Restriction and complete laws.** For every old carrier R with its original
+CommRing structure, use the actual object CommRingCat.of R; an old W with
+AddCommGroup/Module structure becomes ModuleCat.of R W. An old Algebra R S
+restricts along the actual ring arrow CommRingCat.ofHom (algebraMap R S).
+An old linear map is compared with the actual bundled ModuleCat morphism
+having that underlying linear map. For all such inputs, require the repaired
+family's object and morphism actions to agree with the old body after the
+displayed parameter/endpoint identifications. Functors require both object and
+map equations; natural comparisons require actual hom/inv components, both
+inverse laws and naturality; lifts require every selected object/map, both
+comparison directions and every factor/uniqueness equation. A carrier-only
+or rank/cardinality comparison cannot satisfy this clause. Reuse definitional
+identifications only where the selected constructions actually give them;
+otherwise supply the specified genuine comparison. Preserve every original
+universe, mathematical hypothesis, admitted computational domain and additional
+row law. Old headers in this row are comparison evidence, not instance-bearing public
+targets. All existing registered IDs are retained; no parallel operation is added.
+
+**Exact repair ownership.** [003 T093, T094, T095](../003-arithmetic-lattice-foundations/tasks.md) owns `subobjectsBilinDomainDeclaration`, `subobjectsBilinDomainRealization`, `subobjectsBilinInclusionDeclaration`, `subobjectsBilinInclusionRealization` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication). Later uses consume that same actual family; they do not implement a second copy. The unchanged broad T079 inventory remains mandatory.
 
 **Original additional interface constraints.** Actual formed mono-arrow category; fun.subobjects_bilin_module.domain, fun.subobjects_bilin_module.inclusion, meth.bilin_module.inclusion. Retain underlying module inclusion and actual restricted pairing.
 
@@ -10730,7 +11171,7 @@ The extent and its public inclusion are this row's required families. The `pow.s
 
 **Required equations:** the full parameterized value/function equalities and every proposition in the fixed dependent statement; every free parameter ranges over the stated type and hypotheses.
 
-**Existing typed source families.** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The source term at the pin fixes the whole-family value; these source headers are locators, not a weakened replacement type.
+**Pinned pre-repair source families (comparison evidence).** Full elaborated types include every implicit, universe and section parameter of the linked declaration. The old body fixes the restriction comparison below; these headers do not prescribe the corrected public telescope.
 
 - `fun.free_cover.forget` (`functor`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean).
   `declaration` = [`CasCatalogue.Modules.CatalogueRegistration.freeCoverForgetIndexedDeclaration`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean).
@@ -10748,6 +11189,41 @@ The extent and its public inclusion are this row's required families. The `pow.s
       (Modules.Mathlib.ModulesOf.{u, max u v} (RingCat.of R))
         (FreeCover.forget R I)
   ```
+
+**Required public telescope repair.** Feature001 FR-047/T079 requires the following existing public families to receive their structure from their owning categories.
+
+```lean
+noncomputable def freeCoverForgetIndexedDeclaration
+    (R : CommRingCat.{u}) (I : LeanCategories.Foundation.Mathlib.Sets.{v}) :
+    freeCoverIndexedCategory R I ⥤
+      Modules.Mathlib.ModulesOf.{u, max u v} (RingCat.of R)
+noncomputable def freeCoverForgetIndexedRealization
+    (R : CommRingCat.{u}) (I : LeanCategories.Foundation.Mathlib.Sets.{v}) :
+    FunctorRealization Modules.FreeCoverForgetExpr (freeCoverIndexedCategory R I)
+      (Modules.Mathlib.ModulesOf.{u, max u v} (RingCat.of R)) (FreeCover.forget R I)
+```
+
+The existing freeCoverIndexedCategory/realization take the same category-owned R and independent I : Sets.{v}, retain Cat.of (FreeCover R I) at ObjCat.{max (u+1) (v+1), max u v}, and keep their existing parameter quotation. No finiteness, chosen enumeration or universe equality u=v is introduced.
+
+**Restriction and complete laws.** For every old carrier R with its original
+CommRing structure, use the actual object CommRingCat.of R; an old W with
+AddCommGroup/Module structure becomes ModuleCat.of R W. An old Algebra R S
+restricts along the actual ring arrow CommRingCat.ofHom (algebraMap R S).
+An old linear map is compared with the actual bundled ModuleCat morphism
+having that underlying linear map. For all such inputs, require the repaired
+family's object and morphism actions to agree with the old body after the
+displayed parameter/endpoint identifications. Functors require both object and
+map equations; natural comparisons require actual hom/inv components, both
+inverse laws and naturality; lifts require every selected object/map, both
+comparison directions and every factor/uniqueness equation. A carrier-only
+or rank/cardinality comparison cannot satisfy this clause. Reuse definitional
+identifications only where the selected constructions actually give them;
+otherwise supply the specified genuine comparison. Preserve every original
+universe, mathematical hypothesis, admitted computational domain and additional
+row law. Old headers in this row are comparison evidence, not instance-bearing public
+targets. All existing registered IDs are retained; no parallel operation is added.
+
+**Exact repair ownership.** [005 T120, T121, T122](../005-catalogue-foundation-and-release/tasks.md) owns `freeCoverForgetIndexedDeclaration`, `freeCoverForgetIndexedRealization` (constructor telescope/lawful values; action and whole-family restriction equations; complete publication). Later uses consume that same actual family; they do not implement a second copy. The unchanged broad T079 inventory remains mandatory.
 
 **Original additional interface constraints.** fun.free_cover.forget, FreeCover.forget.
 

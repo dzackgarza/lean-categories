@@ -189,10 +189,15 @@ mathematical binding/telescope facts do not depend on native availability.
 3. The existing distinct references `meth.cardinality` and
    `fun.sets.cardinality` have their actual published identities even though
    both resolve to `CasCatalogue.Foundation.Cardinality.setsCardinality`.
-   A checked whole-Functor slot explicitly addressed to the functor is accepted;
-   adding the method alias does not alter it. An unaddressed shared head cannot
-   be resolved from Name/type/current uniqueness/provider order and is rejected
-   by the common consumer before native invocation. No new alias registry.
+   Require two distinct positive publications: a checked whole-lawful-Functor
+   prerequisite slot addressed exactly as `.method meth.cardinality`, and a
+   separate slot addressed exactly as `.functor fun.sets.cardinality`. Each
+   remains its declared tagged address through template application and later
+   alias additions; neither is substituted for the other. The method-addressed
+   control required by the accepted design is mandatory. An unaddressed shared
+   head cannot be resolved from Name/type/current uniqueness/provider order and
+   is rejected by the common consumer before native invocation. No new alias
+   registry is introduced.
 4. Existing whole-family admission rejects a selected object substituted for a
    general family and retains exact universe/endpoint parameters. The common
    consumer additionally rejects an unregistered computational helper/accessor,

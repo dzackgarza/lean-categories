@@ -302,22 +302,24 @@ option at the bound target. New declarations also update their existing
 foundational-definition or corpus-mapping row and All.lean import as M9/M11
 require; the task units include those actual paths.
 
-Every version unit binds a source module
-`LeanCategories/Catalogue/Semantics/CategoryVersionChecks/<Category>.lean`
-and its exact constructor, map and release assertion groups. The full pinned API
-rows A01 onward fix their actual dependent types, hypotheses and mathematical
-properties. Their definitions are not a second implementation or signature
-registry. The mathematical statement stage must materialize these exact general
-assertions and obtain independent statement acceptance before proof or executable
-implementation allocation; a group name, a declaration-existence check or a
-selected example cannot substitute for the required proposition. The selected
-prerequisite modules are `SelectedMonoArrows.lean` and
-`SelectedFiniteConstructions.lean` in the same directory. Their explicit
-propositions and separating cases are in formal005 T192–T194 and formal001
-T434–T436. These outputs remove the false requirement that Subobjects, Slice or
-Quotients wait for the whole Sets@1 release. Sets@1 retains its actual selected
-MonoOver adjunction continuation and consumes the complete Subobjects interface
-after the necessary primitive declarations are available.
+Every version unit binds its exact namespace and the four stage-local modules
+`CategoryVersionChecks/<Category>/Vn/Statements.lean`, `Constructors.lean`,
+`Actions.lean` and `Release.lean` under the existing Semantics directory.
+Statements defines only the fixed dependent types; the actual constructor,
+action and release children check their respective inhabitants. The complete
+version conjunction is mandatory only at Release, which imports the completed
+Actions module. Earlier checks cannot import a later check or a category-wide
+aggregate. All row fields, full domains and proof obligations remain fixed by
+[api-obligations.md](api-obligations.md#independently-runnable-statement-constructor-action-and-release-checks);
+proof allocation binds the independently accepted statement revision.
+
+The selected prerequisite triples use the same four stages in the
+`SelectedMonoArrows/`, `SelectedFiniteConstructions/` and six named
+[declaration-producer](declaration-producers.md) directories, without a Vn
+segment. Their existing fixed product names and actual owner task IDs are
+unchanged. The complete selected finite outputs remove the false whole-Sets@1
+prerequisite from Subobjects, Slice and Quotients; Sets@1 retains its original
+selected MonoOver adjunction continuation after its real inputs are available.
 
 Use the existing focused Lean check and the required source/reuse review for
 each changed owner. The general equations and universal properties are proved
