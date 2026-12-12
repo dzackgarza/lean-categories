@@ -1,8 +1,10 @@
 # Specification quality: public API functorial transport
 
 Created: 2026-12-12. Feature: [spec.md](../spec.md).
-These marks assess the planning document. They do not complete any implementation
-or proof task, whose checkboxes remain open.
+These marks assess the specification document. They do not certify the
+existence, review or publication of a plan or task artifact, and they complete
+no implementation or proof task. The separate planning stage must deliver the
+actual owner-local task files, their decompositions and attributable revision.
 
 ## Content and scope
 
@@ -44,16 +46,16 @@ or proof task, whose checkboxes remain open.
 
 ## Dispatch and acceptance
 
-- [x] Mathematical, contract, native and runtime acceptance have their actual
-  separate owners and implementers.
-- [x] Later version scopes remain complete; narrow receiving tasks prevent broad
-  unrelated parent obligations from blocking the exact required domain. Cumulative
+- [x] The specification identifies separate mathematical, contract, native and
+  runtime acceptance owners and requires separately assigned implementers.
+- [x] The specification requires complete later version scopes and narrow receiving
+  tasks so unrelated parent obligations do not block the required domain. Cumulative
   coverage retains each port's actual admitted domain and adds only explicitly
   required extensions; a larger carrier class does not widen every old port.
 - [x] Every success criterion has an observable mathematical or consuming outcome;
   source lookup, exported declarations or documentation alone do not prove the core.
-- [x] Existing task IDs and completion evidence are preserved; no new task is
-  represented as having been implemented or proved by this planning work.
+- [x] The specification requires preservation of existing task IDs and completion
+  evidence; it makes no claim that a new task has been implemented or proved.
 
 The source authority and actual inspected declarations are recorded in
 [research.md](../research.md). Independent native review remains required before
