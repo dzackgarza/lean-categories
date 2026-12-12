@@ -53,6 +53,14 @@ independent general acceptance is in
 are in `LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`
 under `CasCatalogue.Foundation.PublicTransportExtensionChecks`.
 
+Each check name below denotes the exact dependent fields and quantified
+equations in [core-obligations.md](core-obligations.md). These are the fixed
+mathematical statements to materialize, including the selected endpoint,
+inverse, naturality and negative-admission clauses; the table is only their
+index. The downstream 619 public rows are fixed separately in
+[api-obligations.md](api-obligations.md), with their exact existing source terms
+and complete domain-specific obligations.
+
 At the mathematical statement phase, materialize each named check's actual
 universally quantified proposition/dependent type from the fixed task and
 specification, with the declared source and universe hypotheses. Obtain the
@@ -315,7 +323,7 @@ Paths: LeanCategories/Catalogue/**, Integration/**, README.md, specs/010-public-
   normal remote dependency refresh; its baseline v4.36 pin is not sufficient.
   Private unit check: `just test-commit` on the actual staged scope.
 
-### Unit 4: T009, T010
+### Unit 4: T009
 
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/**, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
 
@@ -327,11 +335,27 @@ Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Constructors.lean,
   already released primitive API, introduces no new primitive port, and has the
   general mathematical domain stated in the specification. Publish its actual
   checked Lean body through the same normalized computation derivation interface.
-  Consumer: T012;
+  The public source addition is
+  `LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.lean`,
+  with `CasCatalogue.Foundation.PublicTransportExtensions.diagonal` and its
+  exact operation publication. The complete family is
+  `∀ X : FinPointed, X ⟶ Ppt(X,X)`, where Ppt is T006's chosen pointed product,
+  with the well-typed equations
+  `diagonal X ≫ π₁ = 𝟙 X`, `diagonal X ≫ π₂ = 𝟙 X`, and, for every
+  `f : X ⟶ Y`, `diagonal X ≫ Ppt.map(f,f) = f ≫ diagonal Y`.
+  The required whole-family body equality is
+  `diagonal = (fun X => Ppt.pair (𝟙 X) (𝟙 X))` at those selected endpoints.
+  Its first public source publication follows T168 and supplies T013's genuine
+  source-current edit/refresh observation; T010 is not required to finish this unit.
+  Consumer: T010, T012, T013;
   cas-dsl 001 T169.
   Fixed check: `CasCatalogue.Foundation.PublicTransportExtensionChecks.diagonalLaws`.
   Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`.
   Private unit check: `just test-commit` on the actual staged scope.
+
+### Unit 5: T010
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/**, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
 
 - [ ] T010 [US2] Expose Arrow(FinPointed), its commuting-square morphisms and its domain
   functor, using the existing generic arrow constructor. Inputs: T003, T007, T009.
@@ -340,8 +364,13 @@ Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Constructors.lean,
   parameterized source/target/defining-map/square-component prerequisites are
   already in T001/T011's initial closure; no new domain/component native port
   may be introduced for this trial.
-  Compose an existing pointed-set operation with domain and prove the object and
-  arrow equations; the latter uses the actual left component of the square.
+  The fixed composed functor has type
+  `D : Arrow(FinPointed) ⥤ Arrow(FinPointed)`. On
+  `a : A ⟶ B`, set `D.obj a := Arrow.mk (diagonal A : A ⟶ Ppt(A,A))`.
+  On a square `(u : A ⟶ A', v : B ⟶ B')`, set
+  `D.map(u,v) := (u, Ppt.map(u,u))`; its square equation is the exact
+  naturality equation `Ppt.map(u,u) ∘ diagonal A = diagonal A' ∘ u`.
+  Require both functor laws and the actual public projection equations.
   Publish the required FinPointed-specific comparison components as genuine
   morphism families through the existing morphism interface, with exact
   references, checked bodies and dependent endpoints. Assemble their actual
@@ -367,7 +396,7 @@ The formal author receives the baseline's public-API pin and freeze/control
 identity, plus the mathematical task. Downstream implementation code, native
 answers, or evaluation traces do not enter the mathematical source material.
 
-### Unit 5: T012
+### Unit 6: T012
 
 Paths: LeanCategories/Catalogue/**, Integration/**, README.md, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, LeanCategories/All.lean, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
 
@@ -393,7 +422,7 @@ Paths: LeanCategories/Catalogue/**, Integration/**, README.md, specs/010-public-
   normal remote dependency refresh; its baseline v4.36 pin is not sufficient.
   Private unit check: `just test-commit` on the actual staged scope.
 
-### Unit 6: T013
+### Unit 7: T013
 
 Paths: scripts/beam-loop.sh, scripts/beam_probe.py, scripts/lean-admission.sh, scripts/beam-release-workspace.sh, docs/beam-feedback.md, tests/test_lean_admission.py, justfile, :(glob)records/timing/**, specs/010-public-api-functorial-transport/**
 
@@ -404,7 +433,8 @@ Paths: scripts/beam-loop.sh, scripts/beam_probe.py, scripts/lean-admission.sh, s
   The end-to-end consumer acceptance follows cas-dsl T168's working baseline.
   Inputs are the exact finite-core declarations/consumer tuple in use, T011's
   initial public interface, [QC feature000 T009's released core-ready recording
-  tuple][core-recording], and that baseline for the final consumer observation;
+  tuple][core-recording], that baseline and T009's actual post-baseline public
+  source addition for the final consumer observation;
   neither T012, T172 nor full completion of #248/T088/T350–T364 is a prerequisite.
 
   1. Establish one admitted resident producer and ordinary attached clients for
@@ -413,8 +443,14 @@ Paths: scripts/beam-loop.sh, scripts/beam_probe.py, scripts/lean-admission.sh, s
      mechanisms. Record workspace/toolchain/producer identity and the shared
      admission identity; no producer starts outside admission or is recreated per
      ordinary operation.
-  2. Apply a genuine source/interface edit needed by an assigned finite-core
-     mathematical task. Inspect current source-located diagnostics and goals,
+  2. First run the already working T011/T168 consumer and record its source and
+     dependency tuple, including the declared absence of the new diagonal
+     operation. Preserve that exact frozen baseline for the independent T169
+     trial. In a separate current workspace, observe the T009 mathematical
+     author's genuine first public source edit introducing the diagonal after
+     the recorded T168 freeze. Isolated proof preparation does not count as this
+     public edit, and an earlier T004 edit cannot satisfy it. Inspect current
+     source-located diagnostics and goals,
      repair any actual elaboration/proof failure, and refresh the exact affected
      importer and current cas-dsl consumer. Distinguish the successful current
      result from a real semantic failure, stale-version refusal, incomplete
@@ -442,18 +478,22 @@ Paths: scripts/beam-loop.sh, scripts/beam_probe.py, scripts/lean-admission.sh, s
   Consumer: cas-dsl 001 T171, before its complete core exit T172. This is a
   complete finite-core feedback deliverable; it does not close the broader
   tooling programme or certify a native mathematical computation.
-  Fixed source/check pair: the T004 author's actual required interface edit in
-  `LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean` and its
-  `PublicTransportChecks.freePointingLaws` general importer. The separately
+  Fixed source/check pair: the T009 author's actual required post-baseline
+  public interface addition in
+  `LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.lean`
+  and its `PublicTransportExtensionChecks.diagonalLaws` general importer. The separately
   assigned mathematical author owns that edit; this tooling task observes it.
-  Exact producer selectors: `just check-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean`
-  then `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean`,
+  Exact producer selectors: `just check-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.lean`
+  then `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`,
   with the intervening supported checkpoint and dependency refresh. Reuse the
   actual source-version, stale-request, incomplete-sync, semantic-error and
   admitted-producer outcomes described in docs/beam-feedback.md. Run the existing
   focused admission checks with `python3 -m unittest discover -s tests -p test_lean_admission.py`.
   The final initialized current-CAS observation is the exact T171 consumer,
   not a new formal-side substitute or the historical registry demo.
+  Its new-diagonal result uses the actual selected product endpoints; the old
+  consumer is never silently retagged as current. This feedback task does not
+  close T010/T012 or substitute for T169's independent unchanged-baseline trial.
   Private unit check: `just test-commit` on the actual staged scope.
 
 ## Later interfaces and implementation dispatch
