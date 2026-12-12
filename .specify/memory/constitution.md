@@ -237,6 +237,11 @@ Sources: `AGENTS.md`, "The evidence model"; kernel constitution C2, C10.
 
 - Feedback loops of ten minutes or more must be minimized. The edit-to-result loop is tier 1.
 - Long runs (`just test`, CI) are for milestones: a batch of tasks, a push, a handoff.
+- The feedback-loop specification of this repository is
+  [`docs/beam-feedback.md`](../../docs/beam-feedback.md): its layer table names each tier's
+  command and default budget (edit 60 s, ordinary producers ten minutes, the delivery gate
+  `LEAN_GATE_BUDGET`, default one hour), and [`docs/build-timings.md`](../../docs/build-timings.md)
+  states where the timing records of E7 are kept.
 
 ### E5. Platform scope
 
@@ -306,4 +311,9 @@ replaced by the already-required machine-wide QC admission mechanism documented 
 The one-producer invariant is unchanged; the shared slot enforces it across repositories and
 worktrees, with the same bounded producer group for nested steps.
 
-**Version**: 5.1.1 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-05
+**Amendment (2026-12-12, E4).** Previously E4 stated the cadence without naming where the tiers
+and their budgets are specified; now it names `docs/beam-feedback.md` as the feedback-loop
+specification and `docs/build-timings.md` for the timing records. Editorial: the obligations are
+unchanged.
+
+**Version**: 5.1.2 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-12
