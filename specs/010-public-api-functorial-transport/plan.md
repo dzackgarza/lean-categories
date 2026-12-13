@@ -48,7 +48,7 @@ mathematical and runtime completion gates remain open.
 | E3 | Existing contribution lessons remain binding; no new engineering policy is created. |
 | E4, E8 | T013 requires a real current formal edit/diagnostic/refresh under its actual admitted budgets, then separately measures the original warm CAS cell response below two seconds after initialization on that tuple. Any optimization addresses an observed obstruction at its actual owner, without an invented benchmark programme. |
 | E5 | All implementation remains on the existing supported platform and exact toolchain tuple. |
-| E6, E7 | The first actual core implementation feedback checks consume the published ai-review-ci feature000 T009 recorder/publication tuple. Record actual source/input/environment identity and constituent timings through it, with durable publication at its declared cut. Native work context retains command and revision evidence; no second status or timing ledger is added. |
+| E6, E7 | Separate software T014 adopts the published ai-review-ci feature000 T009 recorder/reader/publication tuple locally before mathematical T001 or resident-producer T015 begins. Its real existing-caller check binds actual source/input/constituent evidence to immediate local and published history. T001 retains its own first formal-check evidence; no second ledger or unadopted initial entry is allowed. |
 | E10 | Implementation uses the shared admitted producer and preserves unrelated work. Delivery is by forward commits at the actual owner; the exact task assignment does not bypass resource admission or another task's prerequisites. |
 
 The formal model and interface are the existing Lean declarations and the
@@ -66,13 +66,15 @@ declarations stated in each task; it does not create another scheduler.
 
 | Milestone | Tasks | Exit |
 | --- | --- | --- |
-| Mathematical public interface | T001–T003 | Finite set/map, coproduct and pointed constructors expose their full guaranteed APIs. |
+| Local recording adoption | T014 | The existing Lean caller, reader and ordinary publication use the released QC009 tuple, with a complete focused real-caller acceptance before T001/T015. |
+| Early resident producer | T015, after T014 | One admitted resident owner and attached clients supply the complete finite-core synchronization/checkpoint/refresh/recovery interface. It can proceed alongside the witness and has no T011/T168/T009 input. |
+| Mathematical public interface | T001–T003, after T014 | Finite set/map, coproduct and pointed constructors expose their full guaranteed APIs. |
 | Constructive functorial transport | T004–T008 | $F$, $U$, products, composites and separating domains have checked definitions and laws. |
 | Initial formal publication | T011 | T001–T008, including the minimal finite core/cardinality regression, are published at an exact checked pin for cas-dsl T160 and the initial contract/leaves. |
 | Working runtime baseline | cas-dsl T160–T168 | The consumer implements the initial witness and records its baseline freeze at T168. |
 | Compositional growth against the freeze | T009–T010 | Independently supplied derived-operation and source-category bodies use the frozen primitive APIs unchanged; isolated formal preparation is allowed. |
 | Final formal publication | T012 | The extension definitions, laws and fresh import evidence are published for cas-dsl T169. This release enables its runtime acceptance. |
-| Finite-core feedback | T013 | Current-version formal edit/refresh meets its governed budgets, and the refreshed initialized CAS tuple meets its separate original warm-cell response bound; work starts early and its runtime observation follows T168. |
+| Finite-core feedback | T013, after T015/T011/CAS T168/T009 | Complete current-version formal edit/refresh meets its governed budgets, and the refreshed initialized CAS tuple meets its separate original warm-cell bound. The early producer is already delivered by T015; its behavior remains required during this whole integration. |
 | Elementary downstream prerequisites | Formal005 T192–T194, then formal001 T434–T436 | After T172, publish selected mono/Arrow/Over objects and squares, followed by selected finite cones/cocones, images, compatible mediators and containment-admitted mono factors. These complete interfaces serve cas-dsl T174/T175 without claiming a full category version. |
 | Shared declaration inputs | Formal005 T195–T203; formal009 T174–T179; formal003 T102–T104 | Publish the precise predicate/core, elementary linear, selected module-construction, bilinear, fold and divisibility interfaces in [declaration-producers.md](declaration-producers.md). Existing general mathematics is reused; only the actual missing public-body/admission release is completed here. |
 | Later mathematical interfaces | The 447 exact owner child tasks in downstream-owners.md | Each demanded domain's public API and proof obligations are completed at its owner after cas-dsl T172. |
@@ -100,8 +102,9 @@ refresh in a separate current workspace. The original T168 tuple remains frozen
 for T169's unchanged-baseline extension trial. T013 does not wait for T010/T012;
 isolated pre-freeze proof preparation is not the post-baseline public edit.
 
-T001 follows only its exact missing mathematical and focused-feedback
-prerequisites. In particular, the entire feature-001 tooling programme, feature-005
+T001 follows completed T014 and only its exact missing mathematical prerequisites.
+T015 is independently assignable after T014 and is not a new prerequisite of
+T001. In particular, the entire feature-001 tooling programme, feature-005
 catalogue-wide release, and all advanced corpus definitions are not prerequisites
 of the finite witness. When part of an existing umbrella task is used, implement
 that actual prerequisite and record it there; its full checkbox remains open
@@ -221,9 +224,12 @@ ordered task IDs and accepted planning revision. Allocate only after checking
 the actual prerequisite declarations and the core dependency graph. Mathematical
 interface work uses the mathematical statement route of `research-plan`, followed
 by its bound `research-task` proof workflow; the proposition, definitions and
-laws are reviewed at their full intended generality. Software tooling work in
-T013 uses its actual software assignment. Today's planning domain does not
-authorize classifying a future proof as software.
+laws are reviewed at their full intended generality. Software tooling T014, T015 and T013 use separate actual software assignments,
+with their own exact task IDs, units, inputs and focused acceptance. T014 owns
+local recorder adoption; T015 owns the early complete resident producer; T013
+owns the full later current-consumer integration. The mathematical tasks do not
+own those software implementations. Today's planning domain does not authorize
+classifying a future proof as software.
 
 The exact task assignment is essential for the domain children in
 [downstream-owners.md](downstream-owners.md): an earlier unchecked umbrella is
@@ -231,9 +237,12 @@ not an undeclared prerequisite of a narrow child. The feature-wide first
 unchecked Unit selection of `owner-sdd` is not the dispatcher for these bound
 research assignments. Preserve the approved task text and checkbox states;
 do not reorder a task list, sign a worker's own allocation, or bypass an
-unmet mathematical prerequisite. T013's producer work can start when its
-declared early inputs are available, and its whole checkbox closes only after
-the current-consumer acceptance following T168.
+unmet mathematical prerequisite. T014 precedes T001 and T015; T015 may start
+as soon as T014 is complete. T013 is separately allocated only with completed
+T015/T011, CAS T168's actual working baseline and T009's actual post-baseline
+source addition. Its full checkbox closes only after the whole current-consumer
+acceptance. Display T013 after T009 and before T010/T012 so a later extension
+release is not an accidental software-dispatch prerequisite.
 
 ## Existing feedback-loop owner
 
@@ -242,28 +251,42 @@ producer must publish [ai-review-ci feature000 T009][core-recording]. Its exact
 inputs are [ai feature000 T001][timing-contract] and QC feature000
 T001/T002/T003/T006/T008: the shared contract, identity/recording, Python/Sage/native
 subwork, Lean work, and hook/focused integration required by the core. The
-receiving formal implementer consumes that released interface and actual revision.
+receiving software implementer completes T014's local adoption of that released
+interface and actual revision before T001's first mathematical preparation/check
+or T015's resident work. T014's fixed local selector drives the already existing
+OneCat/Universes Lean caller through the real entry points, and checks the same
+invocation's actual constituent/native-result/source identity in the shared
+reader before and after ordinary publication. Future T001 declarations, a
+stubbed Lake, the external producer's own checks or a second timed invocation
+cannot supply that receiving acceptance. T001 also retains its eventual first
+formal-check evidence through the adopted boundary.
 Out-of-Git historical hook files without source identity do not satisfy this
 publication. Full QC T010/all-profile delivery and ai T002/T003 retain their
 later complete obligations and are not prerequisites of these core checks.
 This documentation-planning assignment does not wait for that future producer.
 
-Cas-dsl T171's exact formal-tooling counterpart is this feature's T013. It starts
-with the core tooling and completes its current-consumer observation after T168;
-it consumes the same T009 recording release and depends on neither T012 nor T172.
+Cas-dsl T171's exact formal-tooling counterpart remains the complete T013.
+Its early resident/admission producer is now the separately assignable T015,
+after T014 and before the late integration. T013 consumes that actual release,
+T011, CAS T168 and T009's real diagonal source addition; it depends on neither
+T010/T012 nor T172. T015 has only its early T014 and existing source inputs,
+not those later mathematical/runtime inputs.
 It reuses feature 001 T088's mechanisms and
 its existing T342–T364 decomposition. Current semantic diagnostics and freshness belong
 to T350; failure/status controls to T351; dependency identity, cache reuse and
 current consumer to T352; the real source/interface-change consumer to T357;
 host-wide admission and total deadlines to T360; and the resident warm owner to
 T364. T362 and T363 own the broader delivered-pin integration and reconciliation.
-T013 requires the exact finite-core tuple and current consumer, without waiting
-for these umbrella tasks or counting them complete. T342–T348
+T015 completes the required finite-core resident/admission interface at those
+existing owners. T013 then requires that actual release, exact current tuple
+and current consumer, without waiting for these umbrella tasks or counting
+them complete. T342–T348
 retain their bounded historical evidence; in particular, T364 replaces T342's
 rejected foreground lifecycle. Full T088 closure still requires all its children.
 
-These tooling obligations may proceed before or alongside the small witness and
-do not wait for broad mathematics. Follow only the prerequisites needed for the
+T014's adoption precedes the small witness. T015's complete early producer may
+proceed alongside it and does not wait for broad mathematics or a CAS baseline.
+The full T013 observation follows its real post-baseline inputs. Follow only the prerequisites needed for the
 particular formal step; the entire T088 umbrella is not a new mathematical
 bootstrap gate. The formal edit, checkpoint and required dependent refresh use
 the actual admitted budgets in [E4](../../.specify/memory/constitution.md#e4-feedback-cadence)
@@ -357,6 +380,8 @@ generic stable realization; T370–T372 prove the fixed selected homology/cone,
 scalar-change and tensor/Hom comparisons after ordinary009 T067/T073/T082/T160
 actions. T208 retains their entire original conjunction; the full complex
 release009 T161 follows it. Those ordinary producers do not wait for T208/T161.
-The declaration DOT contains every dependency. T001 owns thin local adoption
-of QC T009's recorder/reader/publication before its first preparation/build/check;
-T013 retains the later current-consumer qualification.
+The declaration DOT retains every mathematical dependency. Separate software
+T014 completes local QC009 adoption before T001 and T015; T015 delivers the
+complete early resident producer; T013 retains the full post-baseline
+current-consumer qualification. Their exact cross-owner edges are in the core
+DOT and task inputs; no mathematical statement or later version is weakened.

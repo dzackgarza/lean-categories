@@ -3,11 +3,13 @@
 Input: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md).
 All implementation boxes are open. They are not planning-completion markers.
 
-Each task is owned by a separately assigned lean-categories implementer. It uses
-the exact mathematical sources and public declarations, never backend code or
-answers. Its handoff includes the commit, declarations, checked statements,
-validation evidence and consuming task. Existing owner tasks named below retain
-their full acceptance; reuse their completed output instead of authoring it twice.
+Each task is owned by a separately assigned lean-categories implementer.
+Mathematical T001–T012 use the exact mathematical sources and public declarations;
+their handoff includes the commit, declarations, checked statements, validation
+evidence and consuming task. Software T013–T015 use the existing local tooling
+owners and their actual software workflow. Exact task IDs and prerequisites
+separate these assignments. Existing owner tasks named below retain their full
+acceptance; reuse their completed output instead of authoring it twice.
 
 Use the exact authenticated task assignments in
 [Owner task dispatch](plan.md#owner-task-dispatch). Future mathematical tasks
@@ -17,25 +19,26 @@ headings do not add feature-wide prerequisite edges to those assignments.
 Each Unit is one attributable commit. Every task's stated mathematical acceptance
 is checked at its declared types. The private unit-commit recipe is `just
 test-commit` through the actual staged-scope hook. The initial release T011,
-extension release T012 and finite-core feedback T013 are milestones whose private
-push recipe is `just test-push` through the actual outgoing-ref hook. Record
+extension release T012, finite-core feedback T013 and complete software releases
+T014/T015 are milestones whose private push recipe is `just test-push` through the actual outgoing-ref hook. Record
 commands, results and revisions privately in the owning native run. These recipes
 are additional existing delivery checks, not substitutes for the mathematical
 laws or independent source review; no new validation runner is introduced.
 
-Before T001’s first actual preparation, build or check, adopt and consume the separate
-[ai-review-ci feature000 T009][core-recording] producer's published core-ready
-recording tuple. Its inputs are ai feature000 T001 and QC feature000
-T001/T002/T003/T006/T008. Use its actual source/input identity, measured
-constituent events and durable publication at the declared cut. Full QC T010
-and ai T002/T003 remain later obligations; historical out-of-Git hook logs do
-not supply this release. T001 owns the thin local adoption below; possessing
-the external tuple alone does not make the local entry points use it. This planning assignment does not require that future
-implementation to exist.
+T014 completes local adoption before T001’s first mathematical preparation,
+build or check and before T015's resident-producer work. It consumes the separate
+[ai-review-ci feature000 T009][core-recording] published core-ready recording
+tuple, whose inputs are ai feature000 T001 and QC feature000
+T001/T002/T003/T006/T008. Possessing that external tuple does not adopt this
+repository's entry points. T014 publishes the complete local release and its
+focused real-caller acceptance; T001's actual first formal check still records
+its own source/input identity and constituent evidence through that release.
+Full QC T010 and ai T002/T003 remain later obligations. This planning assignment
+does not require the future implementation to exist.
 
 ## Fixed mathematical statement and focused check bindings
 
-Every displayed Lean selector runs through the existing admitted producer via
+Every displayed mathematical Lean selector runs through the existing admitted producer via
 `just test-file <module>` or its already admitted equivalent, never a separate
 unadmitted process. Mathematical proof delivery retains independent kernel
 replay with native Lake's `--paranoid` option at the bound target. New declarations
@@ -89,26 +92,124 @@ and the existing commit/push hooks remain additional checks.
 | T010 | `arrowPointedCompositeLaws` in the separate extension module | Actual Arrow(FinPointed) source action, lawful composed operation and identity-square comparison component from initial generic APIs. |
 | T012 | `extensionPublication` in the separate extension module | Exact extension references/bodies and all laws freshly import while the initial primitive interface remains unchanged. |
 
-### Unit 1: T001, T002, T003
+### Unit 1: T014
 
-Paths: justfile, scripts/build-timing.sh, docs/build-timings.md, .github/workflows/ci.yml, tests/focused_build/**, tests/test_lean_admission.py, LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/Computation.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
+Paths: justfile, scripts/build-timing.sh, scripts/lean-admission.sh, docs/build-timings.md, .github/workflows/ci.yml, tests/test_lean_admission.py, tests/focused_build/**, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**
 
-- [ ] T001 First adopt the released QC000 T009 core-ready tuple at this owner's
-  existing `justfile` entry points, `scripts/build-timing.sh` recording boundary,
-  `docs/build-timings.md` reader instructions and CI/publication boundary before
-  this task's first actual preparation, build or check. Assign the software
-  adoption through its actual tooling workflow; retain mathematical statement
-  and proof workflows for the declarations below. Reuse the shared lifecycle/
-  native-observation recorder and reader, without another timing parser,
-  scheduler or history store. Preserve command selection, admission, timeout,
-  native outcomes and exact source/compiler/input identity. The first selected
-  preparation and `just test-file` invocation must produce shared actual
-  constituent events, distinguish fresh work from reuse and failed/interrupted
-  work, and publish/read their durable records under `records/timing/`.
-  Verify that same invocation through the shared reader and existing publication
-  path; an old aggregate log or a second timed run is not its evidence. Preserve
-  E4's focused budget without imposing the CAS warm-cell bound on a rebuild.
-  Expose the finite set/map public interface at the existing set owners:
+- [ ] T014 Complete local adoption of the released shared core recorder, reader and
+  publication interface as a separately assigned software task. Inputs are the
+  actual [QC000 T009 release][core-recording], its AI000 T001 contract, and this
+  repository's existing pinned Lean caller/admission/publication sources. This
+  task precedes T001's mathematical preparation or check and T015's resident
+  producer work; it requires no new T001 declaration, T011 release or CAS
+  baseline. Wire the released interface at the existing `justfile` entries,
+  `scripts/build-timing.sh`, `docs/build-timings.md` and CI/publication boundary
+  before this task's first selected preparation/build/check. Reuse the shared
+  lifecycle/native-observation recorder and reader. Preserve each existing
+  caller's selection, admission, timeout, native result and output policies,
+  source/compiler/Mathlib/input identity and E4 budgets.
+  Deliver the complete locally usable interface, including immediate local
+  history and the same records after ordinary publication. Every actual selected
+  preparation, compiler/build job and instrumented public/nested computation
+  has its declared constituent evidence; cache reuse is not new work, and a
+  pending surviving operation is not falsely completed or interrupted.
+  Preserve actual relevant child-input fingerprints, unset versus empty,
+  and the shared prohibition on persisting raw environment values or leaking
+  them through error diagnostics. No additional recorder, parser, scheduler,
+  history store or consumer feature opt-out is introduced.
+
+  Fixed focused acceptance is the future
+  `LeanAdmissionTest.test_shared_recording_ingress` in the existing
+  `tests/test_lean_admission.py`, selected with
+  `python3 -m unittest discover -s tests -p test_lean_admission.py -k test_shared_recording_ingress`
+  through the existing admitted/shared-recording test boundary. It invokes the
+  real prepared public caller
+  `just test-file LeanCategories/CategoryTheory/OneCat/Universes.lean` in an
+  isolated owner fixture, using the actual pinned Lean/Lake and prepared
+  dependencies, rather than the stub Lake in the existing recipe regression.
+  The fixed cases are: a genuinely unbuilt selected target, a subsequent
+  up-to-date invocation, a real Lean elaboration failure in an isolated copy of
+  that caller, and interruption of an actual admitted Lean producer. The failure
+  copy adds `#check formalRecordingMissingDeclaration` and must return the actual
+  unknown-identifier diagnostic/nonzero outcome; the interruption control uses
+  an isolated Lean `#eval IO.sleep 5000` invocation with the existing
+  `LEAN_TEST_TIMEOUT=1s` caller bound and must retain its actual timeout outcome. These are native software controls, not new mathematical
+  declarations or alternative proof authority. Each invocation occurs once for
+  its case; its evidence is read without rerunning it.
+  Assert the exact selected source/input/compiler/dependency identity, actual
+  admission and producer relationship, native fresh/reuse/failure/interruption
+  dispositions, measured constituent intervals from their actual source, and
+  the same invocation/result IDs in the released reader. The first two ordinary
+  records must both be visible locally before publication and remain the same
+  two records in published history, with no duplicate, manual archive, forced
+  publication or substituted later timed run. Retain any still-pending operation
+  until its actual terminal event; an outer timer, log replay, stubbed
+  producer or QC's own conformance test cannot satisfy local adoption.
+  The existing admission and nested-output regressions remain mandatory.
+  Publish the actual local source/release tuple and focused-case evidence for
+  T001/T015; T001 still verifies its own first formal check through this adopted
+  boundary. Private checks: `just test-commit` on the actual staged scope and
+  `just test-push` at this complete software milestone.
+
+### Unit 2: T015
+
+Paths: scripts/beam-loop.sh, scripts/beam_probe.py, scripts/lean-admission.sh, scripts/beam-release-workspace.sh, docs/beam-feedback.md, tests/test_lean_admission.py, justfile, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**
+
+- [ ] T015 Deliver the complete early admitted resident-producer interface as a
+  separately assigned software task. Inputs are completed T014 and the actual
+  existing #248 sources at feature001 T360/T364. Begin in the initial core
+  milestone; this task does not depend on T001's new mathematics, T011, CAS
+  T168, T009, T012 or T172. It may proceed alongside the mathematical witness
+  once T014 is complete. Reuse or complete the resident/admission mechanisms
+  at their existing owners, without treating the wider #248 programme as done.
+  Deliver one admitted resident producer with ordinary attached clients,
+  supported synchronization, checkpoint/import refresh, release and recovery.
+  Record the actual workspace, revision, compiler/options/dependency identity,
+  producer PID and canonical shared lock identity, acquisition and release.
+  The owner starts once and remains warm across ordinary operations; the client
+  owns source edits. No raw or second producer bypasses admission, and ordinary
+  work does not re-prepare unchanged inputs or recreate the owner per request.
+  Preserve T360's actual ordinary maximum, total entry/wait/completion deadline,
+  delivery exception and distinct before-start refusal. Preserve T364's actual
+  supported checkpoint/setup/import-closure checks and recovery dispositions:
+  retain real error data and phase; a confirmed worker exit and an unconfirmed
+  no-reply failure are not interchangeable; stop and confirm cleanup before any
+  replacement or independent ordinary batch verification. No recovery plugin,
+  overlapping owner, cache destruction or inflated timeout is introduced.
+
+  Fixed focused acceptance is the future
+  `AdmissionOwnershipTest.test_core_resident_feedback` in the existing
+  `tests/test_lean_admission.py`, selected with
+  `python3 -m unittest discover -s tests -p test_lean_admission.py -k test_core_resident_feedback`
+  through the existing admitted/shared-recording test boundary. Use the real
+  pinned Beam/Lake with the existing
+  `LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean` and
+  `LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean`
+  caller/importer pair described in `docs/beam-feedback.md`; no future
+  PublicTransport declaration or mocked Beam result supplies this acceptance.
+  Require one actual owner/PID/lock identity across two attached operations;
+  an isolated real source edit produces current versioned diagnostics, an actual
+  checkpoint and affected-importer refresh; a stale version and incomplete
+  synchronization are rejected distinctly; a real semantic error is not a
+  transport success. Exercise the existing reported worker-loss recovery path
+  and a no-reply stop/cleanup path, preserving request failure and original
+  result evidence, and confirm settlement releases the same admission identity
+  with its actual terminal status. The existing ownership/refusal/deadline
+  controls still apply. Publish these same actual source/input/constituent
+  records through T014's adopted reader/publication boundary.
+  This is the complete usable finite-core resident interface. It does not
+  certify the later diagonal edit or a current CAS result. T013 consumes this
+  release and must still re-establish its actual current identity and complete
+  the full post-baseline mathematical-edit/consumer observation.
+  Private checks: `just test-commit` on the actual staged scope and
+  `just test-push` at this complete software milestone.
+
+### Unit 3: T001, T002, T003
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/Computation.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
+
+- [ ] T001 After completed T014's local software release, expose the finite
+  set/map public interface at the existing set owners:
   exact objects and endpoints, application, identity, composition and extensional
   equality, empty and singleton objects, and finite-domain restrictions of the
   general declarations. Reuse the relevant actual declarations of 001 T089 and
@@ -144,6 +245,11 @@ Paths: justfile, scripts/build-timing.sh, docs/build-timings.md, .github/workflo
   Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean`.
   Exact reference/proof admission controls also run `lake env lean LeanCategories/Catalogue/Registry/ComputationProbes.lean`.
   Private unit check: `just test-commit` on the actual staged scope.
+  The first actual formal preparation/check uses completed T014's adopted
+  boundary. Read that same invocation's durable constituent/source/result
+  evidence through the shared reader; T014's earlier prepared-caller test and a
+  rerun do not substitute for this first mathematical-check evidence.
+
 
 - [ ] T002 Expose the singleton-point API and the parameterized finite coproduct
   S(X,Y), its dependent injections iL(X,Y)/iR(X,Y), cotupling at those exact
@@ -173,7 +279,7 @@ Paths: justfile, scripts/build-timing.sh, docs/build-timings.md, .github/workflo
   Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean`.
   Private unit check: `just test-commit` on the actual staged scope.
 
-### Unit 2: T004, T005, T006, T007, T008
+### Unit 4: T004, T005, T006, T007, T008
 
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
 
@@ -299,7 +405,7 @@ Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundati
   Exact reference/proof admission controls also run `lake env lean LeanCategories/Catalogue/Registry/ComputationProbes.lean`.
   Private unit check: `just test-commit` on the actual staged scope.
 
-### Unit 3: T011
+### Unit 5: T011
 
 Paths: LeanCategories/Catalogue/**, Integration/**, README.md, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, LeanCategories/All.lean, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
 
@@ -339,7 +445,7 @@ Paths: LeanCategories/Catalogue/**, Integration/**, README.md, specs/010-public-
   normal remote dependency refresh; its baseline v4.36 pin is not sufficient.
   Private unit check: `just test-commit` on the actual staged scope.
 
-### Unit 4: T009
+### Unit 6: T009
 
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/**, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
 
@@ -369,96 +475,30 @@ Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Constructors.lean,
   Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`.
   Private unit check: `just test-commit` on the actual staged scope.
 
-### Unit 5: T010
-
-Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/**, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
-
-- [ ] T010 [US2] Expose Arrow(FinPointed), its commuting-square morphisms and its domain
-  functor, using the existing generic arrow constructor. Inputs: T003, T007, T009.
-  Keep this source addition unexposed to the initial runtime baseline; its
-  separate release is exercised after cas-dsl T168's recorded freeze. Its
-  parameterized source/target/defining-map/square-component prerequisites are
-  already in T001/T011's initial closure; no new domain/component native port
-  may be introduced for this trial.
-  The fixed composed functor has type
-  `D : Arrow(FinPointed) ⥤ Arrow(FinPointed)`. On
-  `a : A ⟶ B`, set `D.obj a := Arrow.mk (diagonal A : A ⟶ Ppt(A,A))`.
-  On a square `(u : A ⟶ A', v : B ⟶ B')`, set
-  `D.map(u,v) := (u, Ppt.map(u,u))`; its square equation is the exact
-  naturality equation `Ppt.map(u,u) ∘ diagonal A = diagonal A' ∘ u`.
-  Require both functor laws and the actual public projection equations.
-  Publish the required FinPointed-specific comparison components as genuine
-  morphism families through the existing morphism interface, with exact
-  references, checked bodies and dependent endpoints. Assemble their actual
-  component maps through the initial generic square interfaces; retain the
-  owning natural comparison. Neither a cell identifier nor a derived
-  constructor path grants native execution permission.
-  Include the existing `arrowIdentityComparison` instantiated at FinPointed:
-  at each arrow f its component is the identity square, with the identity maps
-  on f's public source and target. Publish this complete family under its exact
-  morphism reference and prove its equality to that declared comparison
-  component. This supplies contract feature 002 T005's constructor-component
-  execution control without adding a native operation.
-  Acceptance: the new source has the operation without edits to the earlier
-  finite-set or pointed-set definitions; squares violating commutativity are
-  excluded; existing generic arrow/comparison declarations and checked computation
-  body publication are reused. Consumer:
-  T012; cas-dsl 001 T169 and leaf witness 089.
-  Fixed check: `CasCatalogue.Foundation.PublicTransportExtensionChecks.arrowPointedCompositeLaws`.
-  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`.
-  Private unit check: `just test-commit` on the actual staged scope.
-
-The formal author receives the baseline's public-API pin and freeze/control
-identity, plus the mathematical task. Downstream implementation code, native
-answers, or evaluation traces do not enter the mathematical source material.
-
-### Unit 6: T012
-
-Paths: LeanCategories/Catalogue/**, Integration/**, README.md, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, LeanCategories/All.lean, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
-
-- [ ] T012 [US2] Complete the formal milestone: the full T001–T011 requirements,
-  independent source review and required Lean delivery checks hold at one
-  published revision. Record the actual revision, declarations, general proofs,
-  finite comparisons and consumer-import evidence at this feature. Inputs:
-  T001–T011 and T168's recorded unchanged baseline. Supply the separate extension
-  pin after that freeze; isolated earlier formal preparation does not close this
-  release or expose the additions to baseline development.
-  Acceptance includes the two extension bodies, their complete checked
-  laws, T010's exact component-family publications and fresh consumer import,
-  with the initial primitive API preserved.
-  Consumer: cas-dsl 001 T169 and the extension portions of contract feature 002
-  and leaf witness 089. This task does not depend on T169's runtime acceptance;
-  its mathematical release enables that acceptance. The end-to-end core gate
-  T172 remains open until the kernel, contract, skeleton leaves and independent
-  runtime acceptance also work.
-  Fixed check: `CasCatalogue.Foundation.PublicTransportExtensionChecks.extensionPublication`.
-  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`.
-  Fresh published-pin check: `lake env lean RegistryConsumer.lean` in
-  `Integration/RegistryConsumer`, after aligning its compiler/Mathlib tuple and
-  normal remote dependency refresh; its baseline v4.36 pin is not sufficient.
-  Private unit check: `just test-commit` on the actual staged scope.
-
 ### Unit 7: T013
 
 Paths: scripts/beam-loop.sh, scripts/beam_probe.py, scripts/lean-admission.sh, scripts/beam-release-workspace.sh, docs/beam-feedback.md, tests/test_lean_admission.py, justfile, :(glob)records/timing/**, specs/010-public-api-functorial-transport/**
 
-- [ ] T013 [US3] Complete the finite-core shared-environment feedback loop using the
-  existing #248 mechanisms. A separately assigned lean-categories implementer
-  owns the producer/diagnostic work; the cas-dsl T171 implementer owns its current
-  consumer observation. Begin the producer work during the first core milestone.
-  The end-to-end consumer acceptance follows cas-dsl T168's working baseline.
-  Inputs are the exact finite-core declarations/consumer tuple in use, T011's
-  initial public interface, [QC feature000 T009's released core-ready recording
-  tuple][core-recording], that baseline and T009's actual post-baseline public
-  source addition for the final consumer observation;
-  neither T012, T172 nor full completion of #248/T088/T350–T364 is a prerequisite.
+- [ ] T013 [US3] Complete the full finite-core shared-environment feedback loop
+  using completed T015's resident-producer release and T014's adopted recording
+  boundary. This is a separate software integration assignment; the mathematical
+  T009 author supplies the real edit, and the cas-dsl T171 implementer owns the
+  current consumer observation. Inputs are T015, the exact finite-core
+  declarations/consumer tuple, T011's initial public interface, CAS T168's actual
+  working baseline and T009's actual post-baseline public source addition.
+  T014/T015 deliver their complete early interfaces without these later inputs.
+  Neither T010/T012, T172 nor full completion of #248/T088/T350–T364 is a
+  prerequisite. T013 retains the complete producer-and-current-consumer
+  acceptance below; the earlier producer release alone cannot close it.
 
-  1. Establish one admitted resident producer and ordinary attached clients for
-     this workspace, with supported synchronization, checkpoint/import refresh,
-     release and recovery at the existing owners. Reuse the actual T364/T360
-     mechanisms. Record workspace/toolchain/producer identity and the shared
-     admission identity; no producer starts outside admission or is recreated per
-     ordinary operation.
+  1. Consume the actual completed T015 resident/admission release and confirm
+     its supported synchronization, checkpoint/import refresh, release and
+     recovery on this current workspace/consumer tuple. Record its actual
+     workspace/toolchain/producer and shared admission identities. Keep the
+     admitted owner across ordinary operations; no early implementation remains
+     hidden in this later assignment. The complete T015 behavior remains a
+     prerequisite and must hold during the integration, not merely in its
+     earlier qualification.
   2. First run the already working T011/T168 consumer and record its source and
      dependency tuple, including the declared absence of the new diagonal
      operation. Preserve that exact frozen baseline for the independent T169
@@ -512,6 +552,75 @@ Paths: scripts/beam-loop.sh, scripts/beam_probe.py, scripts/lean-admission.sh, s
   close T010/T012 or substitute for T169's independent unchanged-baseline trial.
   Private unit check: `just test-commit` on the actual staged scope.
 
+### Unit 8: T010
+
+Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/**, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
+
+- [ ] T010 [US2] Expose Arrow(FinPointed), its commuting-square morphisms and its domain
+  functor, using the existing generic arrow constructor. Inputs: T003, T007, T009.
+  Keep this source addition unexposed to the initial runtime baseline; its
+  separate release is exercised after cas-dsl T168's recorded freeze. Its
+  parameterized source/target/defining-map/square-component prerequisites are
+  already in T001/T011's initial closure; no new domain/component native port
+  may be introduced for this trial.
+  The fixed composed functor has type
+  `D : Arrow(FinPointed) ⥤ Arrow(FinPointed)`. On
+  `a : A ⟶ B`, set `D.obj a := Arrow.mk (diagonal A : A ⟶ Ppt(A,A))`.
+  On a square `(u : A ⟶ A', v : B ⟶ B')`, set
+  `D.map(u,v) := (u, Ppt.map(u,u))`; its square equation is the exact
+  naturality equation `Ppt.map(u,u) ∘ diagonal A = diagonal A' ∘ u`.
+  Require both functor laws and the actual public projection equations.
+  Publish the required FinPointed-specific comparison components as genuine
+  morphism families through the existing morphism interface, with exact
+  references, checked bodies and dependent endpoints. Assemble their actual
+  component maps through the initial generic square interfaces; retain the
+  owning natural comparison. Neither a cell identifier nor a derived
+  constructor path grants native execution permission.
+  Include the existing `arrowIdentityComparison` instantiated at FinPointed:
+  at each arrow f its component is the identity square, with the identity maps
+  on f's public source and target. Publish this complete family under its exact
+  morphism reference and prove its equality to that declared comparison
+  component. This supplies contract feature 002 T005's constructor-component
+  execution control without adding a native operation.
+  Acceptance: the new source has the operation without edits to the earlier
+  finite-set or pointed-set definitions; squares violating commutativity are
+  excluded; existing generic arrow/comparison declarations and checked computation
+  body publication are reused. Consumer:
+  T012; cas-dsl 001 T169 and leaf witness 089.
+  Fixed check: `CasCatalogue.Foundation.PublicTransportExtensionChecks.arrowPointedCompositeLaws`.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`.
+  Private unit check: `just test-commit` on the actual staged scope.
+
+The formal author receives the baseline's public-API pin and freeze/control
+identity, plus the mathematical task. Downstream implementation code, native
+answers, or evaluation traces do not enter the mathematical source material.
+
+### Unit 9: T012
+
+Paths: LeanCategories/Catalogue/**, Integration/**, README.md, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**, LeanCategories/All.lean, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md
+
+- [ ] T012 [US2] Complete the formal milestone: the full T001–T011 requirements,
+  independent source review and required Lean delivery checks hold at one
+  published revision. Record the actual revision, declarations, general proofs,
+  finite comparisons and consumer-import evidence at this feature. Inputs:
+  T001–T011 and T168's recorded unchanged baseline. Supply the separate extension
+  pin after that freeze; isolated earlier formal preparation does not close this
+  release or expose the additions to baseline development.
+  Acceptance includes the two extension bodies, their complete checked
+  laws, T010's exact component-family publications and fresh consumer import,
+  with the initial primitive API preserved.
+  Consumer: cas-dsl 001 T169 and the extension portions of contract feature 002
+  and leaf witness 089. This task does not depend on T169's runtime acceptance;
+  its mathematical release enables that acceptance. The end-to-end core gate
+  T172 remains open until the kernel, contract, skeleton leaves and independent
+  runtime acceptance also work.
+  Fixed check: `CasCatalogue.Foundation.PublicTransportExtensionChecks.extensionPublication`.
+  Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`.
+  Fresh published-pin check: `lake env lean RegistryConsumer.lean` in
+  `Integration/RegistryConsumer`, after aligning its compiler/Mathlib tuple and
+  normal remote dependency refresh; its baseline v4.36 pin is not sufficient.
+  Private unit check: `just test-commit` on the actual staged scope.
+
 ## Later interfaces and implementation dispatch
 
 [core-recording]: https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md
@@ -536,8 +645,12 @@ Use the checked
 [core dependency DOT](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/core-dependencies.dot)
 for cross-owner order. Each task's Inputs name its actual formal declaration
 closure. Unit numbering groups attributable commits and does not add unrelated
-prerequisites. T013's producer work begins early; its final consumer observation
-uses the working baseline. The initial publication never depends on or exposes
+prerequisites. The explicit software edges are QC000 T009 → T014,
+T014 → T001 and T014 → T015. T015 → T013, T011 → T013,
+CAS T168 → T013 and T009 → T013 bind the complete late observation.
+T015 has no dependency on the new mathematics or runtime baseline and is not a
+new prerequisite of T001. T013 follows T009 before T010/T012 when using the
+displayed order; those two extension tasks are not its prerequisites. The initial publication never depends on or exposes
 the later extension definitions. Independently supplied extension bodies are
 exercised against the recorded unchanged baseline; isolated preparation need
 not wait for the freeze.
