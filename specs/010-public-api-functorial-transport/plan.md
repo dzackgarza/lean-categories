@@ -253,10 +253,13 @@ T001/T002/T003/T006/T008: the shared contract, identity/recording, Python/Sage/n
 subwork, Lean work, and hook/focused integration required by the core. The
 receiving software implementer completes T014's local adoption of that released
 interface and actual revision before T001's first mathematical preparation/check
-or T015's resident work. T014's fixed local selector drives the already existing
-OneCat/Universes Lean caller through the real entry points, and checks the same
-invocation's actual constituent/native-result/source identity in the shared
-reader before and after ordinary publication. Future T001 declarations, a
+or T015's resident work. T014's fixed local selector performs one admitted
+OneCat/Universes Lean invocation and checks that request's actual local constituent,
+native-result and source identity. Its complete unit separately verifies both
+ordinary fresh/up-to-date runs and the same records after ordinary publication,
+plus every failure/interruption control. T015 likewise has one prepared attached-client
+check as its working selector; its full refresh/identity/error/recovery matrix remains
+mandatory complete-unit acceptance. Future T001 declarations, a
 stubbed Lake, the external producer's own checks or a second timed invocation
 cannot supply that receiving acceptance. T001 also retains its eventual first
 formal-check evidence through the adopted boundary.

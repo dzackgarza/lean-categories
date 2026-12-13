@@ -127,9 +127,17 @@ Paths: justfile, scripts/build-timing.sh, scripts/lean-admission.sh, docs/build-
   `just test-file LeanCategories/CategoryTheory/OneCat/Universes.lean` in an
   isolated owner fixture, using the actual pinned Lean/Lake and prepared
   dependencies, rather than the stub Lake in the existing recipe regression.
-  The fixed cases are: a genuinely unbuilt selected target, a subsequent
-  up-to-date invocation, a real Lean elaboration failure in an isolated copy of
-  that caller, and interruption of an actual admitted Lean producer. The failure
+  This working selector performs exactly one admitted invocation of that
+  genuinely unbuilt selected target and checks its native result and same-run
+  local constituent history. It does not run the remaining control matrix,
+  force publication or repeat the computation to obtain a timing record.
+  Complete-unit acceptance separately retains the fixed controls in this same
+  test owner: `test_shared_recording_reuse_publication` observes the first two
+  ordinary fresh/up-to-date runs and their unchanged IDs through ordinary
+  publication; `test_shared_recording_elaboration_failure` observes a real Lean
+  elaboration failure; `test_shared_recording_interruption` interrupts an actual
+  admitted Lean producer. These cases remain mandatory at the complete unit
+  milestone and CI; they are not extra invocations in the working selector. The failure
   copy adds `#check formalRecordingMissingDeclaration` and must return the actual
   unknown-identifier diagnostic/nonzero outcome; the interruption control uses
   an isolated Lean `#eval IO.sleep 5000` invocation with the existing
@@ -145,7 +153,10 @@ Paths: justfile, scripts/build-timing.sh, scripts/lean-admission.sh, docs/build-
   publication or substituted later timed run. Retain any still-pending operation
   until its actual terminal event; an outer timer, log replay, stubbed
   producer or QC's own conformance test cannot satisfy local adoption.
-  The existing admission and nested-output regressions remain mandatory.
+  The existing admission and nested-output regressions remain mandatory. The
+  complete matrix runs at the unit milestone/CI through the existing full-file
+  command `python3 -m unittest discover -s tests -p test_lean_admission.py`,
+  rather than being reconstructed by expanding the working selector.
   Publish the actual local source/release tuple and focused-case evidence for
   T001/T015; T001 still verifies its own first formal check through this adopted
   boundary. Private checks: `just test-commit` on the actual staged scope and
@@ -187,14 +198,23 @@ Paths: scripts/beam-loop.sh, scripts/beam_probe.py, scripts/lean-admission.sh, s
   `LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean`
   caller/importer pair described in `docs/beam-feedback.md`; no future
   PublicTransport declaration or mocked Beam result supplies this acceptance.
-  Require one actual owner/PID/lock identity across two attached operations;
-  an isolated real source edit produces current versioned diagnostics, an actual
-  checkpoint and affected-importer refresh; a stale version and incomplete
-  synchronization are rejected distinctly; a real semantic error is not a
-  transport success. Exercise the existing reported worker-loss recovery path
-  and a no-reply stop/cleanup path, preserving request failure and original
-  result evidence, and confirm settlement releases the same admission identity
-  with its actual terminal status. The existing ownership/refusal/deadline
+  The working selector performs exactly one admitted attached-client
+  check of the prepared current Cardinality source, returning its current
+  versioned diagnostics and the actual already prepared owner/PID/lock identity.
+  It does not run source-edit, stale-state or recovery experiments in that
+  invocation. Complete-unit acceptance separately retains the fixed native
+  matrix in this same owner: `test_core_resident_refresh_and_identity` observes
+  one actual owner/PID/lock across two attached operations and a real isolated
+  source edit, checkpoint and affected-importer refresh;
+  `test_core_resident_stale_or_incomplete` distinguishes stale version from
+  incomplete synchronization; `test_core_resident_semantic_error` retains a
+  real semantic failure; `test_core_resident_reported_loss` exercises the
+  existing confirmed worker-loss path; `test_core_resident_no_reply_cleanup`
+  exercises unconfirmed no-reply stop/cleanup. Preserve each request's actual
+  failure/result evidence and verify settlement releases that same admission
+  identity with its actual terminal status. This entire matrix remains
+  mandatory at the complete unit milestone and CI, separate from the one-request
+  working selector. The existing ownership/refusal/deadline
   controls still apply. Publish these same actual source/input/constituent
   records through T014's adopted reader/publication boundary.
   This is the complete usable finite-core resident interface. It does not
