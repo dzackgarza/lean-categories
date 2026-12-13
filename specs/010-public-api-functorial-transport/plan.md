@@ -74,7 +74,7 @@ declarations stated in each task; it does not create another scheduler.
 | Working runtime baseline | cas-dsl T160–T168 | The consumer implements the initial witness and records its baseline freeze at T168. |
 | Compositional growth against the freeze | T009–T010 | Independently supplied derived-operation and source-category bodies use the frozen primitive APIs unchanged; isolated formal preparation is allowed. |
 | Final formal publication | T012 | The extension definitions, laws and fresh import evidence are published for cas-dsl T169. This release enables its runtime acceptance. |
-| Finite-core feedback | T013, after T015/T011/CAS T168/T009 | Complete current-version formal edit/refresh meets its governed budgets, and the refreshed initialized CAS tuple meets its separate original warm-cell bound. The early producer is already delivered by T015; its behavior remains required during this whole integration. |
+| Finite-core feedback | T013, after T015/T011/CAS T168/T009 and completed CAS T179 | Complete current-version formal edit/refresh meets its governed budgets, and the refreshed initialized CAS tuple meets its separate original warm-cell bound. The early producer is already delivered by T015; its behavior remains required during this whole integration. |
 | Elementary downstream prerequisites | Formal005 T192–T194, then formal001 T434–T436 | After T172, publish selected mono/Arrow/Over objects and squares, followed by selected finite cones/cocones, images, compatible mediators and containment-admitted mono factors. These complete interfaces serve cas-dsl T174/T175 without claiming a full category version. |
 | Shared declaration inputs | Formal005 T195–T203; formal009 T174–T179; formal003 T102–T104 | Publish the precise predicate/core, elementary linear, selected module-construction, bilinear, fold and divisibility interfaces in [declaration-producers.md](declaration-producers.md). Existing general mathematics is reused; only the actual missing public-body/admission release is completed here. |
 | Later mathematical interfaces | The 447 exact owner child tasks in downstream-owners.md | Each demanded domain's public API and proof obligations are completed at its owner after cas-dsl T172. |
@@ -97,10 +97,12 @@ proof allocation. The three version check names are finite products of those
 exact row members, not implementer-selected assertion groups.
 
 T009's first public diagonal source addition follows the actual working T168
-baseline. T013 observes that edit, current diagnostics and current-consumer
-refresh in a separate current workspace. The original T168 tuple remains frozen
-for T169's unchanged-baseline extension trial. T013 does not wait for T010/T012;
-isolated pre-freeze proof preparation is not the post-baseline public edit.
+baseline. [CAS T179][current-cas-producer] then delivers and qualifies the complete
+initialized current-CAS operation and versioned observation using T015/T011/T009.
+T013 consumes that actual operation and performs its full edit/diagnostic/refresh
+qualification in the separate current workspace; final CAS T171 follows completed T013.
+The original T168 tuple remains frozen for T169. T179/T013 do not wait for T010/T012,
+T169/T170 or T172; isolated proof preparation is not the post-baseline public edit.
 
 T001 follows completed T014 and only its exact missing mathematical prerequisites.
 T015 is independently assignable after T014 and is not a new prerequisite of
@@ -197,7 +199,8 @@ packet format, forwarding table, or memory of how an object was constructed.
 | cas-dsl 001 T160 | T001–T008 and their initial checked publication T011. |
 | cas-dsl 001 T161, T163, T165–T168 | The corresponding public signatures, executable derivations, laws and comparisons delivered by T011. |
 | cas-dsl 001 T169 | Independently supplied T009–T010 through the separate post-freeze publication T012. |
-| cas-dsl 001 T171 | T013, the complete finite-core feedback child; unrelated #248 matrices are not prerequisites. |
+| cas-dsl 001 T179 | Completed T015/T011 and the actual post-T168 T009 publication; it delivers the complete current-CAS operation/observation before T013. |
+| cas-dsl 001 T171 | Completed T179 and T013, the complete finite-core feedback child; unrelated #248 matrices are not prerequisites. |
 | cas-dsl 001 T174 | Formal005 T192–T194's complete selected mono/Arrow/Over objects and commuting square/triangle actions. |
 | cas-dsl 001 T175 | Formal001 T434–T436's complete selected finite universal constructions, image/corestriction, admitted unique mono factors and required effective-quotient comparison, using formal005 T192–T194. |
 | lean-cas-dsl-leaf-contracts 002 | T011 for the initial contract; T012 for the later extension portion only. |
@@ -239,9 +242,10 @@ research assignments. Preserve the approved task text and checkbox states;
 do not reorder a task list, sign a worker's own allocation, or bypass an
 unmet mathematical prerequisite. T014 precedes T001 and T015; T015 may start
 as soon as T014 is complete. T013 is separately allocated only with completed
-T015/T011, CAS T168's actual working baseline and T009's actual post-baseline
-source addition. Its full checkbox closes only after the whole current-consumer
-acceptance. Display T013 after T009 and before T010/T012 so a later extension
+T015/T011, CAS T168's actual working baseline, T009's actual post-baseline
+source addition and CAS T179's complete initialized current-consumer release.
+Its full checkbox closes only after the whole current-consumer acceptance;
+T171's final integration follows that completed result. Display T013 after T009 and before T010/T012 so a later extension
 release is not an accidental software-dispatch prerequisite.
 
 ## Existing feedback-loop owner
@@ -269,11 +273,12 @@ later complete obligations and are not prerequisites of these core checks.
 This documentation-planning assignment does not wait for that future producer.
 
 Cas-dsl T171's exact formal-tooling counterpart remains the complete T013.
-Its early resident/admission producer is now the separately assignable T015,
-after T014 and before the late integration. T013 consumes that actual release,
-T011, CAS T168 and T009's real diagonal source addition; it depends on neither
-T010/T012 nor T172. T015 has only its early T014 and existing source inputs,
-not those later mathematical/runtime inputs.
+Its early resident/admission producer is the separately assignable T015 after T014.
+CAS T179 independently delivers the complete actual current-CAS operation and
+observation after T015/T011, CAS T168 and T009's real diagonal source addition.
+T013 consumes that completed operation and all those original inputs, performs
+its full qualification, and supplies final T171. Neither producer nor T013 waits
+for T010/T012, T169/T170 or T172. T015 retains only its early T014 and existing-source inputs.
 It reuses feature 001 T088's mechanisms and
 its existing T342–T364 decomposition. Current semantic diagnostics and freshness belong
 to T350; failure/status controls to T351; dependency identity, cache reuse and
@@ -289,7 +294,7 @@ rejected foreground lifecycle. Full T088 closure still requires all its children
 
 T014's adoption precedes the small witness. T015's complete early producer may
 proceed alongside it and does not wait for broad mathematics or a CAS baseline.
-The full T013 observation follows its real post-baseline inputs. Follow only the prerequisites needed for the
+The full T013 observation follows its real post-baseline inputs and completed T179. Follow only the prerequisites needed for the
 particular formal step; the entire T088 umbrella is not a new mathematical
 bootstrap gate. The formal edit, checkpoint and required dependent refresh use
 the actual admitted budgets in [E4](../../.specify/memory/constitution.md#e4-feedback-cadence)
@@ -304,6 +309,7 @@ works at the actual tooling owner and returns current revision/consumer evidence
 
 [core-recording]: https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md
 [timing-contract]: https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/tasks.md
+[current-cas-producer]: https://github.com/dzackgarza/cas-dsl/blob/c01e9a348d2450baae3240c9bc1723a85416a00c/specs/001-categorical-research-language/tasks.md
 
 ## Validation and release
 
@@ -385,6 +391,6 @@ actions. T208 retains their entire original conjunction; the full complex
 release009 T161 follows it. Those ordinary producers do not wait for T208/T161.
 The declaration DOT retains every mathematical dependency. Separate software
 T014 completes local QC009 adoption before T001 and T015; T015 delivers the
-complete early resident producer; T013 retains the full post-baseline
-current-consumer qualification. Their exact cross-owner edges are in the core
+complete early resident producer; T013 consumes completed CAS T179 and retains
+its full post-baseline current-consumer qualification. Their exact cross-owner edges are in the core
 DOT and task inputs; no mathematical statement or later version is weakened.

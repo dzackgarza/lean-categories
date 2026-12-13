@@ -490,7 +490,7 @@ Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Constructors.lean,
   Its first public source publication follows T168 and supplies T013's genuine
   source-current edit/refresh observation; T010 is not required to finish this unit.
   Consumer: T010, T012, T013;
-  cas-dsl 001 T169.
+  cas-dsl 001 T169 and the complete current-consumer producer T179.
   Fixed check: `CasCatalogue.Foundation.PublicTransportExtensionChecks.diagonalLaws`.
   Focused verification: `lake env lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`.
   Private unit check: `just test-commit` on the actual staged scope.
@@ -502,10 +502,14 @@ Paths: scripts/beam-loop.sh, scripts/beam_probe.py, scripts/lean-admission.sh, s
 - [ ] T013 [US3] Complete the full finite-core shared-environment feedback loop
   using completed T015's resident-producer release and T014's adopted recording
   boundary. This is a separate software integration assignment; the mathematical
-  T009 author supplies the real edit, and the cas-dsl T171 implementer owns the
-  current consumer observation. Inputs are T015, the exact finite-core
-  declarations/consumer tuple, T011's initial public interface, CAS T168's actual
-  working baseline and T009's actual post-baseline public source addition.
+  T009 author supplies the real edit. The separately assigned cas-dsl T179
+  implementer first delivers the complete initialized current-consumer operation
+  and versioned observation. Inputs are completed T015 and T179, the exact
+  finite-core declarations/consumer tuple, T011's initial public interface,
+  CAS T168's actual working baseline and T009's actual post-baseline source addition.
+  T179 consumes T015/T011/T168/T009 and does not wait for T013 or final T171.
+  T013 then performs every producer-and-current-consumer check below using that
+  actual delivered operation; final CAS T171 consumes the completed qualification.
   T014/T015 deliver their complete early interfaces without these later inputs.
   Neither T010/T012, T172 nor full completion of #248/T088/T350–T364 is a
   prerequisite. T013 retains the complete producer-and-current-consumer
@@ -565,8 +569,13 @@ Paths: scripts/beam-loop.sh, scripts/beam_probe.py, scripts/lean-admission.sh, s
   actual source-version, stale-request, incomplete-sync, semantic-error and
   admitted-producer outcomes described in docs/beam-feedback.md. Run the existing
   focused admission checks with `python3 -m unittest discover -s tests -p test_lean_admission.py`.
-  The final initialized current-CAS observation is the exact T171 consumer,
-  not a new formal-side substitute or the historical registry demo.
+  The initialized current-CAS observation uses the completed CAS T179 public
+  operation, whose fixed request is `just test-file tests/core-transport/C10.cas`
+  after explicit initialization on the refreshed tuple. Consume its actual
+  returned map/projections, diagnostics and failed/stale/incomplete controls;
+  final T171 integrates completed T013 afterward. The exact producer source is
+  [CAS T179 at c01e9a3](https://github.com/dzackgarza/cas-dsl/blob/c01e9a348d2450baae3240c9bc1723a85416a00c/specs/001-categorical-research-language/tasks.md).
+  A formal-side substitute or the historical registry demo cannot supply it.
   Its new-diagonal result uses the actual selected product endpoints; the old
   consumer is never silently retagged as current. This feedback task does not
   close T010/T012 or substitute for T169's independent unchanged-baseline trial.
