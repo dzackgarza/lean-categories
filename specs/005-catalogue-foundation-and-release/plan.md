@@ -153,3 +153,26 @@ No constitution violation needs justification.
 Use the existing compatible Mathlib simplicial-set/quasi-category definitions and prove the missing concrete model, classifier, nerve, stable realization and compositional comparison facts in `LeanCategories/CategoryTheory/Higher/` and `Catalogue/Higher/`. The exact dependent obligations and source/reuse decision are [higher-obligations.md](higher-obligations.md); task T204–T209 implements them with the existing mathematical workflows and Lean check boundary. The incompatible InfinityCosmos package is source evidence, not an undeclared dependency. Keep the existing syntax, interpretation and registry as the single publication mechanism.
 
 The actual declaration graph is [declaration-dependencies.dot](../010-public-api-functorial-transport/declaration-dependencies.dot). In particular, ordinary complex constructor/action children supply the inputs of the stable comparison; their complete release also includes that comparison. All retained version reductions participate in the full adequacy conjunction without delaying the finite core. No task is complete from a conditional theorem with missing instances or from an ordinary homotopy-category comparison alone. Final publication uses the existing fresh RegistryConsumer with its actual compatible compiler/dependency tuple.
+
+## Original full independent mathematical contributions
+
+Tasks T373–T391 receive the full post-core independently chosen extension work from CAS FR-012/015/023/024/031/032, original T078–T082 and final T108. Their exact original sources, author-input separation, fixed whole-family obligations and future Lean check targets are in [the task section](tasks.md#complete-original-independent-mathematical-contributions-after-the-v1-freeze). The existing finite feature010 trials and149 category-version comparisons remain complete separate obligations.
+
+CAS T178 first delivers and qualifies the entire applicable pre-extension V1 baseline B from the actual compatible tuple, T052/T053/T054 corpus/results and Notebook002 T006's installed17 assertions, at least four real-engine workflows across three mathematical areas and complete lifecycle. It owns any remaining required generic baseline reading/dispatch/retention/meaning work before freezing; no unnamed partially completed T003 or all149-release prerequisite is introduced. It does not claim the yet-unchosen independent E trials passed. Each formal definition child begins only after this completed freeze. Native090 consumes the paired fully proved/public mathematical API. Full formal T391 and complete native090 contributions then feed CAS T177's actual original trials, Notebook002 T007, and final CAS T055/T056 assessment. Producers never wait for their own assessment.
+
+| Mathematical contribution | Definitions and precise statement | Complete proof/public API |
+| --- | --- | --- |
+| New constructions with all applicable old operations | T373 | T374 |
+| A new generic operation on existing objects | T375 | T376 |
+| Complete group-valued constructions | T377 | T378 |
+| Classifiers and evidence-based refinements | T379 | T380 |
+| Competing routes and selected comparison data | T381 | T382 |
+| Reindexing with its original variance and coherence | T383 | T384 |
+| Independently supplied nonidentity presentations | T385 | T386 |
+| Dependent binders and admission | T387 | T388 |
+| Complete structured results and lift continuations | T389 | T390 |
+| Whole formal release and fresh RegistryConsumer | All nine complete paired releases | T391 |
+
+The actual fresh construction and generic-operation authors are distinct; the selected definitions and identifiers are not chosen by this plan. They fix real source-backed dependent signatures and whole-domain statements after B, before proof/native implementation. Definitions stay at the generating mathematical owners. The named FullExtensionTrials statement/proof modules import those owners and the existing exact typed registry, with ordinary checked Lean computation bodies and all object/map/continuation laws. They create no execution language, secondary operation registry or optional law field.
+
+CAS's future tests/checked/CASFullExtensionAcceptance.lean owns the complete baseline/trial execution. Existing scripts/ci_kernel_candidate.py retains its real tuple/API/profile preparation role. Only the independently authorized additive/replacement delta E changes during a frozen trial; the released baseline and old consumer remain unchanged. All original positive/negative/ambiguity and subsequent-use requirements remain. Final T108 may reuse earlier trial evidence only with every relevant source/hypothesis and independence unchanged; an affected generic repair fails the old candidate and requires the original forward repair/refreeze/fresh-choice/rerun. This preserves both original trial delivery and final assessment without an unconditional duplicate case inventory.
