@@ -79,17 +79,23 @@ they do not create duplicate implementations.
 
 ### CAS-directed precedence
 
-The owner's 2026-12-12 cas-dsl assignment adds the exact public-API transport
-prerequisite [010 T001–T013](../010-public-api-functorial-transport/tasks.md).
+The owner's 2026-12-12 cas-dsl assignment adds the complete public-API transport
+closure [010 T001–T015](../010-public-api-functorial-transport/tasks.md).
 For a cas-dsl-directed assignment, take that closure before broad category or
-corpus work, following only its actual missing prerequisites. Initial T001–T008
-and publication T011 feed cas-dsl T160. Its working baseline is frozen at T168;
-T009/T010 remain absent from that initial pin and unexposed to baseline development.
-Isolated formal preparation may precede the freeze; the separate T012 publication
-follows it and enables the unchanged-consumer trial T169. T013's producer work
-begins early and its current-consumer acceptance follows T168, before T172;
-the whole feedback task is not a bootstrap prerequisite for the first definitions.
-Use the checked [cross-owner dependency graph](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/core-dependencies.dot)
+corpus work, following only its actual missing prerequisites. Complete software
+adoption T014 precedes mathematical T001 and the separate early resident producer
+T015. T015 can complete without T011, T168 or the new extension mathematics.
+Initial T001–T008 and publication T011 feed cas-dsl T160. Its working baseline
+is frozen at T168; T009/T010 remain absent from that initial pin and unexposed
+to baseline development. Isolated formal preparation may precede the freeze;
+the separate T012 publication follows it and enables the full unchanged-consumer
+trial T169. After T168 and T009's real public addition, the independent CAS
+T180 author publishes the fixed C11 diagonal source. Completed T015/T011,
+T168/T009 and T180 feed CAS T179's complete initialized current operation;
+T179 precedes full T013, which precedes final CAS T171 and core exit T172.
+C10 remains the separate representation-substitution trial. Completed T169,
+T010/T012 and the full feedback qualification are not bootstrap prerequisites
+of the first definitions. Use the checked [cross-owner dependency graph](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/core-dependencies.dot)
 and the exact authenticated assignments in [Owner task dispatch](../010-public-api-functorial-transport/plan.md#owner-task-dispatch).
 Substantial later cas-dsl-directed mathematical tasks in
 [the complete owner map](../010-public-api-functorial-transport/downstream-owners.md)

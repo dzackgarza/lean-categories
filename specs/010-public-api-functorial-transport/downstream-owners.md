@@ -269,14 +269,22 @@ core-dependencies.dot, not by a second completion tracker.
 
 ## Shared-environment feedback owner
 
-The exact formal-tooling dependency of cas-dsl T171 is feature 010 T013: the
-complete finite-core producer, real edit/current diagnostics, and refreshed
-current-consumer observation. It begins early, completes the runtime observation
-after T168, and does not await T012, T172 or the full #248 matrix. It reuses
-feature 001 T088 and its existing T342–T364 mechanisms. Current semantic diagnostics/freshness: T350; failure
-status: T351; dependency identity/cache/current consumer: T352; actual source
-change and downstream consumer: T357; shared admission/deadline: T360; resident
-warm owner: T364; final delivered-pin integration/reconciliation: T362–T363.
+The complete first-use recording adoption is feature010 T014, before mathematical
+T001 and the separately assignable early resident/admission producer T015. T015
+has no T011, T168 or new-mathematics prerequisite. Cas-dsl T171 consumes the
+separate complete feature010 T013 feedback qualification. That later task uses
+completed T015/T011, the actual T168 freeze, T009's genuine post-freeze diagonal
+addition, CAS T180's independent fixed C11 source and the complete CAS T179
+initialized current-consumer operation. The executable order is
+`T168/T009 + T180 + T015/T011 → CAS T179 → T013 → CAS T171 → T172`;
+T180 does not require completed T169. C10 remains the separate native
+representation-substitution trial, and C11 is the one current diagonal selector.
+T013 does not await T010/T012, T169 completion, T172 or the full #248 matrix.
+T015/T013 reuse feature001 T088 and its existing T342–T364 mechanisms. Current
+semantic diagnostics/freshness: T350; failure status: T351; dependency identity/
+cache/current consumer: T352; actual source change and downstream consumer: T357;
+shared admission/deadline: T360; resident warm owner: T364; final delivered-pin
+integration/reconciliation: T362–T363.
 The old checked T342–T348 remain bounded historical evidence. T364 explicitly
 replaces T342's foreground lifecycle. Full T088 closure requires all its children.
 These tooling tasks are independent of later broad mathematics. The formal
