@@ -354,7 +354,8 @@ groups; $P \cong R^{p-1} \oplus I$ with $[I] = [P]$. The witness is $\mathbb Z[\
 ideal $(2, 1 + \sqrt{-5})$ of class of order two. Pseudo-bases and pseudo-matrix computation are
 `lean-cas-dsl` leaf work.
 
-**Source**: #105, research rounds 1–2; [@Rot15, Thm. 11.117]; kernel constitution C22.
+**Source**: #105, research rounds 1–2; [@Rot15, Thm. 11.117]; constitution M1;
+common CAS-DSL constitution II, IV.
 
 ## D31. The subgroup tower of $O(L)$
 

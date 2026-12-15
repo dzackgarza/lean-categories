@@ -8,6 +8,10 @@ ai_review_ci := env_var("HOME") / "ai-review-ci"
 default:
     @just --list
 
+[doc("Validate selector content and the category-version projection")]
+test-projection:
+    @python3 -m unittest discover -s tests -p test_selector_content.py
+
 [private]
 update:
     @LEAN_ADMISSION_BUDGET="${LEAN_UPDATE_BUDGET:-300s}" scripts/lean-admission.sh env MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
@@ -100,7 +104,6 @@ test:
     export PATH="$lean_bin:$PATH"
     export TMPDIR="${TMPDIR:-$PWD/.tmp}"
     mkdir -p .tmp "$TMPDIR"
-    # The complete gate is the delivery boundary, not an ordinary edit-loop producer.
     export LEAN_ADMISSION_BOUNDARY=delivery
     export LEAN_ADMISSION_BUDGET="${LEAN_GATE_BUDGET:-1h}"
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
@@ -187,12 +190,8 @@ lint FILE *ARGS:
 [private]
 test-commit *MODULES:
     #!/usr/bin/env bash
-    # Layer 2 (constitution E1/E4, issue #248): cheap, bounded checks of the
-    # staged index. Non-Lean syntax goes through the shared checker; Lean blobs
-    # are scanned in the index and compiled only when the working tree matches
-    # the staged content, so unstaged work cannot make this gate green for
-    # something else.
     set -euo pipefail
+    just test-projection
     source scripts/beam-env.sh
     sorry_scan="$HOME/ai-review-ci/tool-artifacts/scripts/lean_sorry_scan.py"
     files=( "$@" )
@@ -351,11 +350,8 @@ _lean-unused-variables:
 [private]
 test-push *MODULES:
     #!/usr/bin/env bash
-    # Layer 3 (issue #248): bounded checks of the outgoing committed diff. The
-    # ref lines arrive on stdin from the shared ai-review-ci pre-push hook
-    # (<local ref> <local sha> <remote ref> <remote sha>). An unusable range is
-    # an error, never a vacuous green.
     set -euo pipefail
+    just test-projection
     source scripts/beam-env.sh
     sorry_scan="$HOME/ai-review-ci/tool-artifacts/scripts/lean_sorry_scan.py"
     git rev-parse --git-dir >/dev/null 2>&1 || { echo "test-push: not a git work tree" >&2; exit 2; }
@@ -390,10 +386,6 @@ test-push *MODULES:
           exit 2
         }
         if [ -z "${remote_sha:-}" ] || [ "${remote_sha}" = "0000000000000000000000000000000000000000" ]; then
-          # A new branch has no remote base in the pre-push line. Select the
-          # outgoing commits against every remote-tracking ref, then diff from
-          # the parent of the oldest one; a single sha would diff the working
-          # tree and silently select nothing.
           first="$(git rev-list --reverse "$local_sha" --not --remotes --topo-order | head -1)"
           if [ -z "$first" ]; then
             echo "test-push: no outgoing commits for $local_sha; nothing new to check"

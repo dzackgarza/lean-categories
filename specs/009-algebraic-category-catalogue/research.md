@@ -21,7 +21,7 @@ Mathlib's derivation of unique factorization from principal ideals. No one-objec
 records the coverage of an implementation.
 
 **Source**: #55, body and its subordination note; the correction of 2026-10-28 on #55 (leaf
-coverage is not a registry row; kernel constitution C2); [FOUNDATIONS.md](../../FOUNDATIONS.md)
+coverage is not a registry row; constitution M1, M7); [FOUNDATIONS.md](../../FOUNDATIONS.md)
 Rem. 6.6, Conv. 64.14.
 
 ## D3. Free-plus-torsion modules
@@ -79,4 +79,4 @@ Addendum §10.
 **Decision**: The audits of Sage's interfaces in #102–#108 and their parity counterparts are
 `lean-cas-dsl` work; this repository registers the mathematics.
 
-**Source**: #4, comment of 2026-07-30; kernel constitution C1.
+**Source**: #4, comment of 2026-07-30; constitution M1; common CAS-DSL constitution II, IV.

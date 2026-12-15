@@ -485,12 +485,16 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
 
 ## Phase 23: #215, the square root on ℂ (US8, for kernel T331 and T202)
 
-- [ ] T067 [US8] #215 (FR-035): run and record the search (plan.md row #215); then add the `fixed`
-  morphism `mor.sets.complex_sqrt` $\mathbb{C} \to \mathbb{C}$, $z \mapsto z^{1/2}$ by
-  `Complex.cpow`, with its notation `√` (FR-008). File: `Sem/Algebra/NumberSystems.lean`.
-  Decision: research D21. Acceptance in `Sem/Algebra/NumberSystemsTests.lean`:
-  $\sqrt{-4} = 2i$ is a theorem through the row; $\sqrt{z}^2 = z$ for every $z$; the issue holds
-  the search record. Consumer: kernel T202.
+- [ ] T067 [US8] #215 (FR-035): establish the full A58 definition and proof family
+  linked by FR-035; use NumberSystems.lean and the polynomial multiset owner,
+  actual nonnegative admission, separate totalized map, principal branch and
+  complex-multiset declaration. Preserve the original explicitly selected
+  principal value -4↦2i and prove both-root and zero multiplicities, the
+  real inverse equations and rejection of negative real inputs. No implicit
+  branch selection. Decision: research D21 is the authoritative search record;
+  run and record the search at the owning issue and commit under constitution
+  M8 and LC-09. The independently fixed statement/proof and native workflow
+  acceptance, not author-run tests, establish the result. Consumer: kernel T202.
 
 ## Phase 24: #213, the factorization in a unique factorization domain (US8, for kernel T329 and T221)
 
@@ -521,13 +525,18 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
 
 ## Phase 26: #218, the roots of a polynomial with multiplicity (US8, for kernel T334 and T221)
 
-- [ ] T070 [US8] #218 (FR-038): run and record the search (plan.md row #218); then add the morphism
-  `mor.sets.polynomial_root_multiset` $R[x] \setminus \{0\} \to \operatorname{Multiset} R$ over a
-  commutative domain, declared by `Polynomial.roots`, with the count theorem and the theorem that
-  its underlying set is the value of `mor.sets.polynomial_roots`. File:
-  `Sem/Algebra/Polynomials.lean`. Acceptance in `Sem/PolynomialContractTests.lean`:
-  $(x - 1)^2 (x + 2)$ has the root multiset $\{1, 1, -2\}$ and the root set $\{1, -2\}$; the issue
-  holds the search record. Consumer: kernel T221.
+- [ ] T070 [US8] #218 (FR-038): deliver the complete A44 family referenced
+  by FR-038, at Polynomials.lean and the public occurrence-family owner.
+  Reuse Polynomial.rootMultiplicity on nonzero polynomials over commutative
+  rings; establish finite support before constructing the multiset. Prove its
+  count and support equations and integral-domain comparison to Polynomial.roots,
+  and the actual occurrence/label/cardinal/fold comparisons. Preserve the
+  original (x−1)²(x+2) example with counts 2 and 1; independently establish
+  the finite zero-divisor example X²−1 over ℤ/8, with four simple roots,
+  and the infinite-support exclusion on (ℚ×ℚ)[X]. Decision: research D21 is
+  the authoritative search record; run and record the search at the owning
+  issue and commit under constitution M8 and LC-09; the exact proof and
+  acceptance are workflow-owned. Consumer: kernel T221.
 
 ## Phase 27: #219, the truncation of a power series (US8, for kernel T335 and T221)
 

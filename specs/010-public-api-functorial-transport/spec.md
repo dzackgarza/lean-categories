@@ -51,6 +51,19 @@ exposure to those additions; isolated formal preparation may precede its freeze.
    supplied, its object, square-map and comparison-component bodies run without
    changes to the existing source definitions, evaluator or primitive interfaces.
 
+The two examples above are fixed regressions, not independently chosen
+mathematics. After the final compatible base has passed all fixed acceptance
+(C01–C14 and the mixed-engine acceptance) and its owner freezes the exact tuple,
+the separate mathematical choice authorities perform T016/T017 for the two
+independently chosen extensions. They supply one new derived operation and one
+genuinely new source category with structural functor, with complete actual laws
+and additive publication. The protected source author independently fixes
+questions and expected relations before affected native implementation; the
+independent trial task executes both unchanged-base trials. A relevant change to
+the frozen base invalidates independent-choice evidence and requires new choices
+after requalification and refreeze. The original fixed examples and full later
+T056 remain required.
+
 ### User Story 3 — obtain current feedback while developing the core (Priority: P1)
 
 The formal and language implementers work on a genuine core API edit and receive

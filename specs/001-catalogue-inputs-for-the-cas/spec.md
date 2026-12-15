@@ -426,8 +426,7 @@ the row and its stated value at the example of the issue from the registered dec
 
 1. **Given** a finite set $A$ with $|A| = 3$, **When** a reader asks for $|\mathcal{P}(A)|$,
    **Then** the registry gives $2^{|A|} = 8$ through the power of cardinals.
-2. **Given** $-4 \in \mathbb{Q}$, **When** a reader asks for $\sqrt{-4}$ in $\mathbb{C}$,
-   **Then** the registered principal square root gives $2i$.
+2. **Given** $-4 \in \mathbb{Q}$, **When** a reader explicitly selects the principal complex square root, **Then** it gives $2i$; an unqualified radical at a complex-multiset codomain gives both $2i,-2i$ with multiplicity one. A negative input to the real radical is inadmissible; an unqualified complex scalar branch is not implicit.
 3. **Given** $-12 \in \mathbb{Z}$, **When** a reader asks for its factorization, **Then** it
    finds the unit $-1$ and the factors $2, 2, 3$.
 4. **Given** $x \in \mathbb{R}$ and $\varepsilon \in \mathbb{Q}_{>0}$, **When** a reader asks
@@ -486,7 +485,7 @@ issue holds the search record.
 - Two refinements of one object along two property classifiers both exist, and their images
   agree.
 - An ellipsis `{1, 2, 4, …}` has no constant difference; it denotes no progression.
-- $\sqrt{-4}$ is $2i$, the principal value, and not $-2i$; both square to $-4$.
+- Both $2i,-2i$ square to $-4$; the complex root multiset retains both. The separately selected principal branch gives $2i$. Real radical admission rejects negative radicands.
 - In $\mathbb{Z}$, $-7$ is prime; $0$ and $1$ are not.
 - $\ker(d/dx)$ on $\mathbb{Q}[x]$ is the constants $\mathbb{Q}$; the root multiset of
   $(x - 1)^2 (x + 2)$ is $\{1, 1, -2\}$, and its root set is $\{1, -2\}$.
@@ -684,7 +683,7 @@ missing, empty or multiple-file selection, and
   `fixed` operation whose definition uses `Classical.choice` (the rank,
   `fun.modules.rank`). The fibre inclusions of `fam.based_module`, `fam.free_cover` and
   `fam.coord_indexed` MUST be structural. Sources: `FOUNDATIONS.md` Def. 46.3, Def. 73.2-73.6;
-  kernel constitution C5; Mathlib `Basis`, `Module.Finite`, `Module.rank`.
+  constitution M6; common CAS-DSL constitution II, III; Mathlib `Basis`, `Module.Finite`, `Module.rank`.
 - **FR-018 (#199)**: The progression with first term $a$ and difference $d$ in an additive monoid
   MUST be the image of $\mathbb{N}$ under $k \mapsto a + k \cdot d$, with its finite sections and
   that map as its selected enumeration. The proposition that written terms begin exactly one
@@ -781,10 +780,7 @@ missing, empty or multiple-file selection, and
   by the sum of the two actual positive bounds. This is a
   choice-bearing computation on the admitted exact complex
   presentations, not a quotient or host approximation type.
-- **FR-035 (#215)**: The square root on $\mathbb{C}$ MUST be the principal value
-  $\sqrt{z} = z^{1/2} = \exp(\tfrac{1}{2} \log z)$, with $\arg z \in (-\pi, \pi]$, as a `fixed`
-  operation, so that $\sqrt{-4} = 2i$. Decision: research D21. Sources: Mathlib `Complex.cpow`,
-  `Complex.log`, `Complex.arg`.
+- **FR-035 (#215)**: The authoritative radical interfaces and laws are [Sets/A58](../010-public-api-functorial-transport/api-obligations.md#001-sets-a58). Require the nonnegative-real radical, complex root multiset, explicit principal branch, and separately named totalized real map, with their actual embeddings and dependent admission. Research D21 records the historical choice and its authorized supersession.
 - **FR-036 (#213)**: For a commutative ring $R$ that is a unique factorization domain with a
   normalization, the factorization of $a \neq 0$ MUST be a unit $u$ and the multiset of normalized
   irreducible factors, with $a = u \cdot \prod$ factors; at $\mathbb{Z}$ the factors are positive
@@ -806,11 +802,7 @@ missing, empty or multiple-file selection, and
   only on the admitted principal locus. Register or derive the actual
   mathematical operation and comparison, not a polynomial-specific
   native result type. In particular ℤ[x] is not presumed a PID.
-- **FR-038 (#218)**: For a commutative domain $R$, the map $R[x] \setminus \{0\} \to
-  \operatorname{Multiset} R$ of the roots with multiplicity MUST be a registered row, with the
-  theorem that the count of $a$ is its root multiplicity and that its underlying set is the root
-  set of `mor.sets.polynomial_roots`. Sources: Mathlib `Polynomial.roots`,
-  `Polynomial.rootMultiplicity`, `Polynomial.count_roots`, `Polynomial.mem_roots`.
+- **FR-038 (#218)**: Deliver [Sets/A44](../010-public-api-functorial-transport/api-obligations.md#001-sets-a44) in its entirety: pointwise multiplicity and support over every commutative ring on nonzero polynomials, multiset on the finite-support domain, and comparison to Mathlib roots on the integral-domain restriction. The complete occurrence-family, cardinal and support laws remain required.
 - **FR-039 (#219)**: For a commutative ring $R$ and $n \in \mathbb{N}$, the quotient map
   $R[[t]] \to R[[t]]/(t^n)$ MUST be a registered morphism of $R$-algebras, with the identification
   of its target with the polynomials of degree $< n$ by the truncation and the written form
@@ -857,11 +849,18 @@ missing, empty or multiple-file selection, and
   kernel is the constants. Sources: Mathlib `Polynomial.derivative` (an `R[X] →ₗ[R] R[X]`),
   `LinearMap.ker`.
 - **FR-045 (#224)**: $\mathbb{N}$, $\mathbb{Z}$ and $\mathbb{Q}$ MUST be objects of
-  `cat.enumerated_sets` with the enumeration `Denumerable.ofNat` ($\mathbb{Z}$: $0, -1, 1, -2, 2,
-  \ldots$), the map $k \mapsto X[k] : \mathbb{N} \to X$ of an enumerated set and its value at a
-  numeral; the progressions of FR-018 are objects with their enumeration. Sources: Mathlib
-  `Denumerable`, `Denumerable.ofNat`, `Encodable`, the `Denumerable ℤ` and `Denumerable ℚ`
-  instances.
+  `cat.enumerated_sets` with the selected named Mathlib `Denumerable` equivalences (for
+  $\mathbb{Z}$ the observed sequence is $0, -1, 1, -2, 2, \ldots$ and for $\mathbb{Q}$ it is
+  $0, -1, -1/2, 1, 1/2, \ldots$; these are observations of the chosen encoding, not intrinsic
+  total orders on the carriers and not the superseded bespoke zigzag), the map
+  $k \mapsto X[k] : \mathbb{N} \to X$ of an enumerated set and its value at a numeral,
+  with indexing supplied by the selected enumeration (not countability alone). `RankedIntegers` and
+  `RankedRationals` use `RankingData X ℕ` from `Denumerable.eqv`; realized positions use the
+  corrected partial decoder `Encodable.decode₂` (the image of the encoding), with
+  `encodeToPos`/`decodePos` mutual inverse equations, so a sparse encoding's positions are its
+  image and not all naturals. The progressions of FR-018 are objects with their enumeration.
+  Sources: Mathlib `Denumerable`, `Denumerable.ofNat`, `Encodable`, the `Denumerable ℤ` and
+  `Denumerable ℚ` instances.
   For the later [cas-dsl #10 object-discovery consumer](https://github.com/dzackgarza/cas-dsl/issues/10), expose the actual finite based-module augmentation and its carrier comparison to the registered set vector object. For a selected augmentation e:(Fin n →₀ R) ≅ M, the two maps are the underlying inverse augmentation followed by `Finsupp.linearEquivFunOnFinite R R (Fin n)`, and its inverse followed by the underlying augmentation. The selected standard vector frame and the exact source and target projections are required, including n=0. Expose the corresponding RankingData for canonical residue representatives, mixed-radix finite powers, the total-rank-then-lexicographic ranking of positive finite powers of a selected denumerable set, the singleton empty power without ranked factors, and transport along an actual selected isomorphism. For a positive power of a finite ranked carrier of size $m>0$, the rank of digits $(a_0,\ldots,a_{n-1})$ is $\sum_{i=0}^{n-1}a_i m^{n-1-i}$ (last coordinate least significant). For a positive power of a denumerable carrier, order the tuples of factor ranks by increasing sum and then lexicographically; the rank counts the preceding tuples in this order. The zero-fold power is the singleton and a positive power of an empty finite carrier is empty. Prove both inverse laws for each ranking and comparison. No enumeration follows from freeness or countability alone, and no positive finite power of ℝ admits a natural-number ranking. These are the formal declarations required by [the recovered source contract](https://github.com/dzackgarza/cas-dsl/blob/d89b416/specs/001-categorical-research-language/contracts/dsl.md#object-directed-discovery-and-selected-carrier-comparisons); they do not gate the earlier named enumeration workload.
 - **FR-046 (#225)**: For a commutative ring R, register the
   principal ideal (a)=Ideal.span{a} and arbitrary finite-family

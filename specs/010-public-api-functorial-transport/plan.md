@@ -79,6 +79,7 @@ declarations stated in each task; it does not create another scheduler.
 | Elementary downstream prerequisites | Formal005 T192–T194, then formal001 T434–T436 | After T172, publish selected mono/Arrow/Over objects and squares, followed by selected finite cones/cocones, images, compatible mediators and containment-admitted mono factors. These complete interfaces serve cas-dsl T174/T175 without claiming a full category version. |
 | Shared declaration inputs | Formal005 T195–T203; formal009 T174–T179; formal003 T102–T104 | Publish the precise predicate/core, elementary linear, selected module-construction, bilinear, fold and divisibility interfaces in [declaration-producers.md](declaration-producers.md). Existing general mathematics is reused; only the actual missing public-body/admission release is completed here. |
 | Later mathematical interfaces | The 447 exact owner child tasks in downstream-owners.md | Each demanded domain's public API and proof obligations are completed at its owner after cas-dsl T172. |
+| Final compatible base and independent qualification | Owner-local final-base freeze; T016; T017; owner-local independent source/native/trial tasks | The immutable final base freezes only after fixed C01–C14 and mixed-engine acceptance. T016 chooses the two independent extensions after that freeze; T017 publishes their complete checked laws and additive release; the receiving owner fixes protected questions/relations and executes both unchanged-base trials; native verification of that tested published tuple precedes cas-dsl T172 and any dependent expansion. A change to the base invalidates the independent choices and requires refreeze and fresh choices. |
 
 These are implementation milestones. Writing this plan, allocating a worker, or
 checking a documentation link does not close any of them.
@@ -208,10 +209,14 @@ packet format, forwarding table, or memory of how an object was constructed.
 | cas-dsl 001 T180 | Completed T011 and the actual post-T168 T009 publication; an independent author publishes and qualifies the fixed C11 source on a separate frozen-consumer reproduction. |
 | cas-dsl 001 T179 | Completed T015/T011, the actual post-T168 T009 publication and completed T180's fixed C11 source; it delivers the complete current-CAS operation/observation before T013. |
 | cas-dsl 001 T171 | Completed T179 and T013, the complete finite-core feedback child; unrelated #248 matrices are not prerequisites. |
+| cas-dsl final compatible base freeze | The immutable final compatible base, after fixed C01–C14 and mixed-engine evidence from T011/T012, T009/T010, T169/T170/T179/T171 and T013. No independent extension choice is preselected. The CAS-DSL owner assigns its own exact task ID. |
+| cas-dsl independent protected-source task | T016's actual extension definitions and fixed mathematical statements; the independent acceptance author fixes literal questions and protected expected relations before affected native work. The CAS-DSL owner assigns its own exact task ID. |
+| cas-dsl independent trial task | T017's complete checked additive release and the protected source; it executes both unchanged-base trials. The CAS-DSL owner assigns its own exact task ID. |
+| cas-dsl 001 T172 | The native owner's verification of the tested final published tuple and the complete fixed and independently chosen acceptance, before later category versions. |
+| lean-cas-dsl-leaf-contracts 002 | T011 for the initial contract; T012 for the later fixed extension portion only; the contract owner's additive-interface task receives T017's post-final-base typed interface. |
+| lean-cas-dsl-leaves 089 | The initial contract built from T011; the fixed extension contract built from T012 after T168; the native owner's new-source-primitive task receives T017/contract-interface/protected-source inputs only where required; the native final-tuple verification task checks the tested tuple. |
 | cas-dsl 001 T174 | Formal005 T192–T194's complete selected mono/Arrow/Over objects and commuting square/triangle actions. |
 | cas-dsl 001 T175 | Formal001 T434–T436's complete selected finite universal constructions, image/corestriction, admitted unique mono factors and required effective-quotient comparison, using formal005 T192–T194. |
-| lean-cas-dsl-leaf-contracts 002 | T011 for the initial contract; T012 for the later extension portion only. |
-| lean-cas-dsl-leaves 089 | The initial contract built from T011; the extension contract built from T012 after T168. No direct reliance on draft declarations. |
 | Later category versions | The three exact owner child IDs per version in downstream-owners.md, covering constructors/APIs, maps/derived bodies and typing laws, and remaining laws/comparisons/publication. All three and every cumulative per-port obligation are required: retain the port's actual admitted domain and apply only its explicitly required domain extensions. |
 
 A separate implementer is commissioned in each owning repository. A coordinator
@@ -227,6 +232,19 @@ public-API pin and freeze/control identity cross back to the formal author;
 downstream code and answers remain outside mathematical authority. Cas-dsl T172
 remains open until the entire end-to-end mechanism works.
 
+The independent extension choices are not part of the fixed C11/C12 extension
+pin. The CAS-DSL owner freezes the immutable final relevant base only after all
+fixed C01–C14 and mixed-engine evidence; T016 then chooses the new derived
+construction and new source category separately from the base authors. T017
+publishes their complete checked laws and additive release. The receiving owner
+fixes the literal questions and protected expected relations before affected
+native work, and the independent trial task executes both trials against the
+unchanged base. The contract owner receives the additive typed interface; the
+native owner receives only the genuinely new-source primitives and verifies the
+tested final published tuple. Any change to the base invalidates
+independent-choice evidence and requires requalification, refreeze and fresh
+choices.
+
 ## Owner task dispatch
 
 Use the existing authenticated assignment to the exact repository, feature,
@@ -239,7 +257,11 @@ with their own exact task IDs, units, inputs and focused acceptance. T014 owns
 local recorder adoption; T015 owns the early complete resident producer; T013
 owns the full later current-consumer integration. The mathematical tasks do not
 own those software implementations. Today's planning domain does not authorize
-classifying a future proof as software.
+classifying a future proof as software. T016 is allocated only after the
+CAS-DSL owner freezes the qualified final compatible base; its choice
+authorities are separate from the base formal, native, contract and
+protected-source authors. T017 proves and publishes those chosen definitions
+without changing the base.
 
 The exact task assignment is essential for the domain children in
 [downstream-owners.md](downstream-owners.md): an earlier unchecked umbrella is
@@ -362,6 +384,21 @@ segment. Their existing fixed product names and actual owner task IDs are
 unchanged. The complete selected finite outputs remove the false whole-Sets@1
 prerequisite from Subobjects, Slice and Quotients; Sets@1 retains its original
 selected MonoOver adjunction continuation after its real inputs are available.
+
+The exact receiving table and each version's cumulative row selection are one
+projection of the canonical first-required-version markers in
+[api-obligations.md](api-obligations.md) and the version sections in
+[downstream-owners.md](downstream-owners.md). `python3
+scripts/category_version_projection.py` validates every category, version
+section, consumer task/domain and complete stage publication together with the
+resulting row selection, refusing missing, duplicate or mismatched data. The
+`just test-commit` and `just test-push` recipes run `just test-projection`,
+which runs `python3 -m unittest discover -s tests -p test_selector_content.py`,
+and `just test` runs that same test module; the test invokes the projection script
+and checks canonical-row mutation propagation and stale-table rejection. Thus a
+changed canonical version selection changes its consumers, and a stale or
+mismatched inventory fails at the commit/push and complete-gate boundaries
+before landing.
 
 Use the existing focused Lean check and the required source/reuse review for
 each changed owner. The general equations and universal properties are proved

@@ -54,8 +54,7 @@ defects, never worked around or silently kept.
 
 These invariants bind every repository of the programme. They are stated here in full, not only
 by link, because they have been violated repeatedly by moves that each looked locally reasonable.
-The governing statement is the lean-cas-dsl constitution, C2 and the policy "Computational
-evidence" ([`.specify/memory/constitution.md`](https://github.com/dzackgarza/lean-cas-dsl/blob/main/.specify/memory/constitution.md)).
+The governing statement is the [common CAS-DSL constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md), II, V and VIII. The independent evaluator owns protected computational evidence and the workflow owns feedback.
 
 **The firewall.** The evidence model is a one-way firewall between two sides.
 - *The formal side:* `lean-categories`' formalized mathematics, the kernel's proved contracts, and
@@ -173,7 +172,7 @@ Consequences:
 > **You have no memory.** Nothing that exists only in chat survives compaction or the session.
 > Every correction, finding and decision request is committed to its owning document first
 > (`~/ai/AGENTS.global.md`, "Handoffs"). The orchestrator's reports are claims like those of any
-> agent (lean-cas-dsl constitution C14, C19).
+> agent (common CAS-DSL constitution VII–VIII).
 
 
 Select the next unchecked Spec Kit task using the [repository-wide execution order](specs/002-foundational-corpus-sweeps/tasks.md#repository-wide-execution-order) and its actual prerequisites.
@@ -198,8 +197,10 @@ owns the separation of concerns.
 
 **Who writes here.** Only the formalization agent writes here: a subagent given the mathematical
 requirement and its sources. It never reads the kernel, the language, a test or a leaf to decide
-what to write. A consumer's workstream that needs a missing declaration does that task here as a formalization
-author ([constitution M9](.specify/memory/constitution.md#m9-authorship-permitted-inputs-and-immediate-intake); LC-17). Schemas, metadata and validators that express the mathematical or abstract computational
+what to write. A missing declaration needed by a consumer is a task of this repository, assigned to
+a separately commissioned formalization author; a consumer workstream may coordinate that task but
+does not acquire authority over formal content, implementation or acceptance
+([constitution M9](.specify/memory/constitution.md#m9-authorship-permitted-inputs-and-immediate-intake); LC-17). Schemas, metadata and validators that express the mathematical or abstract computational
 API are upstream-owned; their current form is an implementation means, not an immutable requirement. Operations
 exist only where their structure does (LC-16), and no map is partial (LC-14).
 

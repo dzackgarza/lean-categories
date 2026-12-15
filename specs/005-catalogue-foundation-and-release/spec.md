@@ -370,7 +370,8 @@ module and card.
   kinds, notation, constructor roles, reading rules); this feature extends the same schema and
   adds no second field for a meaning that 001 adds (constitution M7).
 - `lean-cas-dsl` owns the resolver, method names, realization records and their evidence
-  (kernel constitution C2, C22); this repository owns the functors that the methods name.
+  (common CAS-DSL constitution II, IV; constitution M1, M7); this repository owns the functors
+  that the methods name.
 - The Sage observation, its 179-row correspondence and the research requirement manifest are not
   inputs of this repository (research D16).
 

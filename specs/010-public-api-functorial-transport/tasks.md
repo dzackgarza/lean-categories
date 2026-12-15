@@ -4,12 +4,13 @@ Input: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md).
 All implementation boxes are open. They are not planning-completion markers.
 
 Each task is owned by a separately assigned lean-categories implementer.
-Mathematical T001–T012 use the exact mathematical sources and public declarations;
-their handoff includes the commit, declarations, checked statements, validation
-evidence and consuming task. Software T013–T015 use the existing local tooling
-owners and their actual software workflow. Exact task IDs and prerequisites
-separate these assignments. Existing owner tasks named below retain their full
-acceptance; reuse their completed output instead of authoring it twice.
+Mathematical T001–T012 and the post-final-base qualification tasks T016/T017 use
+the exact mathematical sources and public declarations; their handoff includes
+the commit, declarations, checked statements, validation evidence and consuming
+task. Software T013–T015 use the existing local tooling owners and their actual
+software workflow. Exact task IDs and prerequisites separate these assignments.
+Existing owner tasks named below retain their full acceptance; reuse their
+completed output instead of authoring it twice.
 
 Use the exact authenticated task assignments in
 [Owner task dispatch](plan.md#owner-task-dispatch). Future mathematical tasks
@@ -19,8 +20,8 @@ headings do not add feature-wide prerequisite edges to those assignments.
 Each Unit is one attributable commit. Every task's stated mathematical acceptance
 is checked at its declared types. The private unit-commit recipe is `just
 test-commit` through the actual staged-scope hook. The initial release T011,
-extension release T012, finite-core feedback T013 and complete software releases
-T014/T015 are milestones whose private push recipe is `just test-push` through the actual outgoing-ref hook. Record
+extension release T012, finite-core feedback T013, complete software releases
+T014/T015 and post-final independent qualification T016/T017 are milestones whose private push recipe is `just test-push` through the actual outgoing-ref hook. Record
 commands, results and revisions privately in the owning native run. These recipes
 are additional existing delivery checks, not substitutes for the mathematical
 laws or independent source review; no new validation runner is introduced.
@@ -662,6 +663,65 @@ Paths: LeanCategories/Catalogue/**, Integration/**, README.md, specs/010-public-
   normal remote dependency refresh; its baseline v4.36 pin is not sufficient.
   Private unit check: `just test-commit` on the actual staged scope.
 
+### Unit 10: T016 — Independently chosen mathematics after the final base
+
+Paths: LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, README.md, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**
+
+- [ ] T016 [US2] After the CAS-DSL owner has published the immutable final
+  relevant baseline B (including the actual selected native representations,
+  evaluator, contract, consumer and all fixed C01–C14 and mixed-engine
+  evidence), independently choose the mathematical construction for the new
+  derived-operation extension and the mathematical source category and
+  structural functor for the new-source extension. Use separate mathematical
+  choice authorities, not the kernel, contract, old-consumer, native or
+  protected-source authors. Neither choice may be preselected during baseline
+  work. Fix the actual objects, arrows, dependent domains, constructor inputs,
+  structural actions, comparison maps, and exact theorem statements. The
+  derived operation is genuine on the existing admitted objects and arrows,
+  expressible by grounded checked composition of existing operations, with no
+  added primitive. The new source category is genuine, with a structural
+  functor to an already admitted category; specify the inherited operation by
+  its actual object/arrow action and required public API, not a forwarding
+  alias. Publish these definitions and statement-level checks additively
+  without changing any B declaration. Consumer: the CAS-DSL owner's
+  independent protected-source task fixes the literal questions, exact
+  protected expected relations, and returned-map continuations from these
+  definitions and mathematical statements; affected native work starts only
+  after that protected source fixation. Disclose no protected relations or
+  fixtures to implementers. Receiving owners assign their own exact task IDs.
+  Private unit check: `just test-commit` on the actual staged scope.
+
+### Unit 11: T017 — Complete checked laws and additive release
+
+Paths: LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, README.md, specs/010-public-api-functorial-transport/**, :(glob)records/timing/**
+
+- [ ] T017 [US2] From T016's actual separate mathematical choices and fixed
+  definitions, prove every typing, identity, composition, naturality,
+  admission, defining-map and required realization comparison law in the
+  independently fixed mathematical statements. Publish the checked derived
+  bodies with exact reference and grounded dependencies; the derived extension
+  has no new primitive, and the new-source extension introduces native
+  primitives only for its genuinely new-source irreducible public operations.
+  Mathematical correctness is independent of any provider result. Check the
+  additive release against the exact immutable B and preserve all old
+  declarations and interfaces. Supply the contract owner's additive-interface
+  task with the actual published additive typed interface and the native
+  owner's new-source-primitive task with its admitted public native obligations
+  (not protected extension sources). Consumer: the CAS-DSL owner's independent
+  trial task uses the checked definitions, this complete formal release and
+  the independently published receiving interface/native additions. If a
+  change to B is necessary, the CAS-DSL owner must refreeze a repaired fully
+  qualified base before new independent choices, statements, sources and
+  trials. Previously disclosed choices cannot establish the new independence.
+  These tasks neither replace fixed T009/T010/T012 nor discharge H217/T217 or
+  the later full T056 trials. Only workflow-owned verification evaluates the
+  fixed statement/proof acceptance and release inputs, with protected oracle
+  and diagnostics isolation.
+  Focused verification: the protected statement/proof and fresh consumer-import
+  checks at the exact additive publication module fixed by T016/T017; no
+  author-chosen sample or changed base declaration.
+  Private unit check: `just test-commit` on the actual staged scope.
+
 ## Later interfaces and implementation dispatch
 
 [core-recording]: https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md
@@ -675,7 +735,7 @@ is complete. This feature links their actual completion state rather than
 duplicating it or treating a broad historical parent as already satisfying it.
 
 For cas-dsl-directed later mathematics, cas-dsl 001 T172 precedes the mapped work,
-except for an explicitly named prerequisite of T001–T012. A later version's
+except for an explicitly named prerequisite of T001–T012 or the actual post-final-base T016/T017 qualification. A later version's
 wider domain is a distinct required obligation even when it reuses the same
 general declaration. A completed earlier version or a source search does not
 complete that expansion.
@@ -698,5 +758,16 @@ representation replacement are not its prerequisites. The initial publication
 never depends on or exposes the later extension definitions. Independently
 supplied extension bodies are exercised against the recorded unchanged
 baseline; isolated preparation need not wait for the freeze.
+For final qualification, the CAS-DSL owner's final-base freeze precedes T016,
+which precedes T017. T016 precedes the CAS-DSL independent protected-source
+task; T017 precedes the contract owner's additive-interface task and the native
+owner's new-source-primitive task where genuinely new-source primitives are
+required. The CAS-DSL independent trial task consumes the complete published
+additions; the native owner verifies the tested final tuple afterward and CAS
+T172 requires that verification. Each receiving owner assigns its own exact
+task ID for these obligations. The fixed T009/T010 release remains a
+prerequisite of the base, not of the independent choice procedure before
+freeze.
+
 Each independent drafting assignment names these exact tasks; Lean checks obey
 the repository's shared resource-admission rules.
