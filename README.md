@@ -42,17 +42,18 @@ LeanCategories/
 
 This repository is the single mathematical authority of the programme. It owns all mathematics
 that the computer algebra language
-[`lean-cas-dsl`](https://github.com/dzackgarza/lean-cas-dsl) means: categories, functors,
+[`cas-dsl`](https://github.com/dzackgarza/cas-dsl) means: categories, functors,
 classifiers, operations (every user-facing method), coherences, and typed constructors and
 families. It also owns their registration as the language's semantics.
 
-`lean-cas-dsl` requires this package and derives the language from a pinned release. It owns
+`cas-dsl` requires this package and derives the language from a pinned release. It owns
 resolution, the registration of opaque implementations (over Sage, GAP, Julia and other engines)
 for catalogue operations, the leaf API and the notebook, and it owns no mathematics. Nothing an
 implementation supplies is consulted for meaning; its answers are judged only by the
-`lean-cas-dsl` acceptance suite. The semantic registry it reads, the catalogue, is here
+`cas-dsl` acceptance suite. The semantic registry it reads, the catalogue, is here
 (`LeanCategories/Catalogue/`, namespace `CasCatalogue`). The contract is
-[`lean-cas-dsl/specs/architecture.md`](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/architecture.md).
+the [cas-dsl constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md), II–IV, with its
+[execution contract](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/execution.md).
 
 ## Consuming the registry (#49)
 

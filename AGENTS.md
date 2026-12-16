@@ -58,7 +58,7 @@ The governing statement is the [common CAS-DSL constitution](https://github.com/
 
 **The firewall.** The evidence model is a one-way firewall between two sides.
 - *The formal side:* `lean-categories`' formalized mathematics, the kernel's proved contracts, and
-  the `lean-cas-dsl` acceptance suite. Every expected value there is grounded in a formal proof, a
+  the `cas-dsl` acceptance suite. Every expected value there is grounded in a formal proof, a
   cited source, or a mathematically trusted oracle. Rigid verification standards apply, and nothing
   is taken on anyone's word.
 - *The leaf side:* anything goes, provided it fulfils the type of its contract.
@@ -77,8 +77,8 @@ never believed. The firewall exists because leaf code will be bad; it is the shi
    choice but to run it, and it believes nothing about it.
 3. **How correct a leaf thinks it is, is the leaf's own business.** Its self-assessment carries no
    weight anywhere.
-4. **The whole body of evidence is the `lean-cas-dsl` acceptance suite.** Correctness evidence
-   exists only in the permanent acceptance assertions of `lean-cas-dsl`. Each assertion:
+4. **The whole body of evidence is the `cas-dsl` acceptance suite.** Correctness evidence
+   exists only in the permanent acceptance assertions of `cas-dsl` ([`tests/`](https://github.com/dzackgarza/cas-dsl/tree/main/tests)). Each assertion:
    - is a true proposition of the mathematical language;
    - has an expected value that is independently verifiable and cited (a formal proof, a cited
      known result, or an independent oracle);
@@ -87,7 +87,7 @@ never believed. The firewall exists because leaf code will be bad; it is the shi
      representation, and is never established from an implementation's definitions.
 
    A leaf's only evidence is that its answers meet a suite it never sees.
-5. **`lean-cas-dsl` is the sole authority on how correct an implementation is.** Nothing a leaf
+5. **`cas-dsl` is the sole authority on how correct an implementation is.** Nothing a leaf
    does can change, weaken, satisfy, bypass or influence that judgment, other than by answering
    correctly.
 6. **Available verified computations belong to the formal side.** A genuinely checked Lean
@@ -192,7 +192,7 @@ that runs tier 1); set it with `jq`.
 
 # Role in the programme: the single mathematical authority (always-on)
 
-[`lean-cas-dsl/specs/architecture.md`](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/architecture.md)
+The [cas-dsl constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md), II–IV,
 owns the separation of concerns.
 
 **Who writes here.** Only the formalization agent writes here: a subagent given the mathematical
@@ -214,7 +214,7 @@ This repository's part in the separation of concerns:
     query or composite);
   - predicates, coherences and comparison cells.
 
-  Downstream (`lean-cas-dsl`, its leaves, `research`) consumes a pinned release and may add none
+  Downstream (`cas-dsl`, its leaves, `research`) consumes a pinned release and may add none
   of these. A downstream need for missing mathematics arrives here as a formalization request.
   Until it is formalized and released, the CAS has no such notion.
 * **Own the mathematical API and abstract computational obligations.** Decide mathematical
@@ -241,7 +241,7 @@ This repository's part in the separation of concerns:
     refuses every module outside `LeanCategories`;
   - the rows (`Semantics/`).
 
-  `lean-cas-dsl` reads it at a pinned revision and adds only realizations. A new semantic row is
+  `cas-dsl` reads it at a pinned revision and adds only realizations. A new semantic row is
   written here, released, and re-pinned downstream.
 * **Mathematical authority flows down; owners complete their interfaces.** Upstream develops
   new mathematics and improves its formal and computational API, not only false theorems.
