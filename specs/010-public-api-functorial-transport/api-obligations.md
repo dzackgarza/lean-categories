@@ -8332,7 +8332,7 @@ public-telescope dependencies, not extra native primitive providers.
 - `meth.dim` (`method`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Operations.lean).
 - `meth.rank` (`method`): [actual registration](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Modules/Rank.lean).
 
-**Original additional interface constraints.** fun.modules.rank, fun.modules.annihilator; meth.rank, meth.dim, meth.annihilator on their admitted receiver routes. For restricted integer residue modules compute actual ideal, not the cardinality.
+**Original additional interface constraints.** fun.modules.rank, fun.modules.annihilator; meth.rank, meth.annihilator on their admitted receiver routes; meth.dim, the vector-space rank, only on field coefficient sources. For restricted integer residue modules compute actual ideal, not the cardinality.
 
 **Domain application.** Retain this row on its original admitted inputs. Every later version instantiates these same fields only on the per-port extensions expressly required in its complete domain paragraph; it does not form the Cartesian product of every earlier operation with every later object. The future statement allocation names the exact `.A02` values/actions/laws members and their complete parameter domain.
 

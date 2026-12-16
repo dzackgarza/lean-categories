@@ -4,7 +4,7 @@ Status: specification candidate. Implementation and proofs are future work;
 their required owner-local decomposition is delivered in [tasks.md](tasks.md)
 at the planning stage. This specification does not certify that task artifact's
 commit, review or publication.
-Authority: the owner's 2026-12-12 cas-dsl planning assignment.
+Authority: [#264](https://github.com/dzackgarza/lean-categories/issues/264), which carries the owner's 2026-12-12 cas-dsl planning assignment.
 Consumer: [cas-dsl feature 001, T160–T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md).
 Owner: lean-categories; an independently assigned formal implementer works here.
 
