@@ -192,7 +192,6 @@ test-commit *MODULES:
     #!/usr/bin/env bash
     set -euo pipefail
     just test-projection
-    source scripts/beam-env.sh
     sorry_scan="$HOME/ai-review-ci/tool-artifacts/scripts/lean_sorry_scan.py"
     files=( "$@" )
     if [ ${#files[@]} -eq 0 ]; then
@@ -207,6 +206,7 @@ test-commit *MODULES:
       echo "test-commit: no staged/selected Lean files; shared non-Lean check already ran"
       exit 0
     fi
+    source scripts/beam-env.sh
     build_files=()
     standalone_files=()
     for source_path in "${files[@]}"; do
@@ -352,7 +352,6 @@ test-push *MODULES:
     #!/usr/bin/env bash
     set -euo pipefail
     just test-projection
-    source scripts/beam-env.sh
     sorry_scan="$HOME/ai-review-ci/tool-artifacts/scripts/lean_sorry_scan.py"
     git rev-parse --git-dir >/dev/null 2>&1 || { echo "test-push: not a git work tree" >&2; exit 2; }
     files=( "$@" )
@@ -411,6 +410,7 @@ test-push *MODULES:
       just -f {{ai_review_ci}}/justfiles/lean.just -d . lean-no-sorry
       exit 0
     fi
+    source scripts/beam-env.sh
     build_files=()
     standalone_files=()
     for source_path in "${files[@]}"; do
