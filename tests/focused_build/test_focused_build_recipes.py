@@ -54,15 +54,8 @@ PIN = (ROOT / "lean-toolchain").read_text().strip()
 FOCUSED_MODULE = "LeanCategories/CategoryTheory/OneCat/Universes.lean"
 REAL_MV = shutil.which("mv") or "/usr/bin/mv"
 
-# `scripts/cache-get.sh` keys an entry by the toolchain file with every run of
-# characters outside `[A-Za-z0-9._-]` folded to one underscore.
 TOOL = re.sub(r"[^A-Za-z0-9._-]+", "_", PIN)
 
-# The two Lake calls `scripts/cache-get.sh` makes. `build --no-build` is its
-# certification of an entry against the workspace -- the answer is scripted by
-# `STUB_CERTIFY_SEQ`, one digit per call, so a regression can say "not
-# certified, then certified" and reach the later stages. `exe cache get` is the
-# cache preparation whose failure at the pin is the observed one.
 STUB_LAKE = """#!/usr/bin/env bash
 printf 'stub-lake %s\\n' "$*" >> "${STUB_LAKE_LOG:?}"
 count() {
@@ -105,11 +98,6 @@ case "${1:-}" in
 esac
 """
 
-# A `mv` that fails on the Nth call whose destination matches a pattern, and
-# otherwise does the real move. `seed` moves the old entry to `$e.old.$$`, the
-# new tree to `$e`, and the old entry back to `$e`; a filesystem on which the
-# first succeeds and a later one does not is what the restoration branch has to
-# survive, and this is how a regression reaches it.
 STUB_MV = """#!/usr/bin/env bash
 target="${*: -1}"
 if [ -n "${STUB_MV_FAIL_PATTERN:-}" ] && [[ "$target" == $STUB_MV_FAIL_PATTERN ]]; then
@@ -206,8 +194,6 @@ def make_workspace(
     git(workspace, "add", "-A")
     git(workspace, "commit", "-qm", "fixture workspace")
 
-    # The pinned toolchain, installed where Elan would have it. `$ELAN_HOME/bin`
-    # is deliberately absent: that is the host condition of the defect.
     elan_home = base / "elan"
     bin_dir = toolchain_bin(elan_home)
     bin_dir.mkdir(parents=True)
@@ -318,9 +304,6 @@ def scratch(request):
         shutil.rmtree(base, ignore_errors=True)
 
 
-# ---- Defect 1: the recipe must run the pinned compiler -----------------------
-
-
 def test_focused_recipe_reports_the_missing_pinned_toolchain(scratch):
     """The recipe must name the absent Elan installation, not run a system Lean.
 
@@ -370,9 +353,6 @@ def test_toolchain_script_resolves_the_pin(scratch):
     ).stdout
     pinned_version = PIN.split(":")[-1].lstrip("v")
     assert pinned_version in version, version
-
-
-# ---- Defect 2: an entry without a marker is verified, not thrown away -------
 
 
 def test_entry_without_a_marker_is_verified_and_adopted(scratch):
@@ -459,7 +439,6 @@ def test_failed_cache_preparation_preserves_a_marked_entry(scratch):
     assert "Requests.lean:1008" in output, f"the observed cache failure must be exercised:\n{output}"
     assert entry_files(fixture) == before, "a failed cache preparation changed the store entry"
 
-    # The entry is not merely present: it is still what the workspace uses.
     recovered = run_cache_get(fixture, certify=(0,))
     assert recovered.returncode == 0, recovered.stdout + recovered.stderr
     assert entry_files(fixture) == before
@@ -474,9 +453,6 @@ def test_failed_cache_preparation_preserves_an_unmarked_entry(scratch):
     result = run_cache_get(fixture, certify=(1,))
     assert result.returncode != 0, result.stdout + result.stderr
     assert entry_files(fixture) == before, "a failed cache preparation changed the store entry"
-
-
-# ---- Defect 4: installing a replacement never loses the entry --------------
 
 
 def seed_run(scratch, *, mv_fail=None):
@@ -557,9 +533,6 @@ def test_seed_restore_failure_keeps_the_entry_at_its_path(scratch):
     assert leftovers(fixture) == [], f"temporary names left beside the entry: {leftovers(fixture)}"
 
 
-# ---- Defect 5: an unresolvable root must fail, not pass vacuously -----------
-
-
 def test_cold_preparation_fails_without_a_resolvable_root(scratch):
     """Nothing to certify is a failure of cache preparation, not a success.
 
@@ -593,3 +566,79 @@ def test_unresolvable_root_never_adopts_or_marks(scratch):
     assert result.returncode != 0, output
     assert not (entry / ".complete").exists(), f"nothing certified, so no marker:\n{output}"
     assert entry_files(fixture) == before, "the entry must be left as it was"
+
+
+def recipe_workspace(base: Path) -> tuple[Path, dict]:
+    workspace = base / "workspace"
+    owner = Path("specs") / "010-public-api-functorial-transport"
+    for relative in (
+        Path("justfile"),
+        Path("lean-toolchain"),
+        Path("scripts") / "beam-env.sh",
+        Path("scripts") / "lean-toolchain-bin.sh",
+        Path("scripts") / "lean-source-has-content.py",
+        Path("scripts") / "category_version_projection.py",
+        Path("tests") / "test_selector_content.py",
+        owner / "api-obligations.md",
+        owner / "downstream-owners.md",
+    ):
+        (workspace / relative).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / relative, workspace / relative)
+    (workspace / ".gitignore").write_text(".tmp/\n")
+    git(workspace, "init", "-q", "-b", "main")
+    git(workspace, "add", "-A")
+    git(workspace, "commit", "--no-verify", "-qm", "fixture workspace")
+    (base / "elan").mkdir()
+    (base / "tmp").mkdir()
+    env = dict(os.environ, ELAN_HOME=str(base / "elan"), TMPDIR=str(base / "tmp"))
+    return workspace, env
+
+
+def run_gate(workspace: Path, env: dict, recipe: str, stdin: str = "") -> tuple[int, str]:
+    result = subprocess.run(
+        ["just", recipe], cwd=workspace, env=env, input=stdin, capture_output=True, text=True, timeout=60
+    )
+    return result.returncode, result.stdout + result.stderr
+
+
+def head(workspace: Path) -> str:
+    return subprocess.run(
+        ["git", "-C", str(workspace), "rev-parse", "HEAD"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+
+
+def test_commit_gate_without_lean_needs_no_toolchain(scratch):
+    workspace, env = recipe_workspace(scratch)
+    (workspace / "notes.md").write_text("# Notes\n")
+    git(workspace, "add", "notes.md")
+
+    code, output = run_gate(workspace, env, "test-commit")
+
+    assert code == 0, output
+    assert "test-commit: no staged/selected Lean files; shared non-Lean check already ran" in output, output
+
+
+def test_push_gate_without_lean_needs_no_toolchain(scratch):
+    workspace, env = recipe_workspace(scratch)
+    base = head(workspace)
+    (workspace / "notes.md").write_text("# Notes\n")
+    git(workspace, "add", "notes.md")
+    git(workspace, "commit", "--no-verify", "-qm", "notes")
+    outgoing = head(workspace)
+
+    code, output = run_gate(workspace, env, "test-push", f"refs/heads/main {outgoing} refs/heads/main {base}\n")
+
+    assert code == 0, output
+    assert "test-push: no outgoing/selected Lean files; shared non-Lean and no-sorry checks already ran" in output, output
+
+
+def test_commit_gate_with_lean_requires_the_pinned_toolchain(scratch):
+    workspace, env = recipe_workspace(scratch)
+    (workspace / "LeanCategories").mkdir()
+    (workspace / "LeanCategories" / "Fixture.lean").write_text("theorem fixture : True := trivial\n")
+    git(workspace, "add", "LeanCategories/Fixture.lean")
+
+    code, output = run_gate(workspace, env, "test-commit")
+
+    assert code != 0, output
+    assert "lean-toolchain-bin: the toolchain this repository pins is not installed." in output, output
