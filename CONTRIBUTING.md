@@ -279,7 +279,7 @@ when the element of `D` carries it and it must compute: a unit of `M` is a pair 
 not `IsUnit x`, from which the inverse is recovered only by `Classical.choose`. The inverse of a
 unit is unique, so `Invertible x` is a subsingleton and the admitted unit depends on `x` alone.
 
-No consumer supplies that proof: the language and the kernel of `lean-cas-dsl` run the registered
+No consumer supplies that proof: the language and the kernel of `cas-dsl` run the registered
 evidence and nothing else, and their build refuses any reference to mathematics or any tactic
 they could run instead (common CAS-DSL constitution II, IV). A
 statement whose evidence does not establish its hypotheses is invalid. The fix is never a proof

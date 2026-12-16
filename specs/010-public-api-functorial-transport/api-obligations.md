@@ -4725,7 +4725,7 @@ public-telescope dependencies, not extra native primitive providers.
 
 **Fixed dependent statement (first required at version 0).** For fixed G,H the mapping object Hom_Grp(G,H) has evaluation Hom(G,H)×G→H, precomposition Hom(G,H)→Hom(G′,H) along f:G′→G and postcomposition Hom(G,H)→Hom(G,H′) along g:H→H′; supplied generator-image maps retain their defining relation compatibility. For finite groups compute the actual kernel, image, coimage and canonical quotient comparison and induced squares. Evaluation uses actual G,H; identities belong to Hom(G,G), and composition is the family Hom(H,K)×Hom(G,H)→Hom(G,K), not an internal multiplication on a fixed Hom(G,H).
 
-**Explicit quantified fields.** Hom_Grp(G,H):=G→*H with evaluation/composition. A generator assignment induces a hom exactly when it kills the specified presentation relators. For finite f:G→*H use ker f, range f, quotient q:G→G/ker f and c([g])=f(g), with both iso inverses and c q=f corestricted to range.
+**Explicit quantified fields.** Hom_Grp(G,H):=G→*H with evaluation and the composition family Hom_Grp(H,K)×Hom_Grp(G,H)→Hom_Grp(G,K). A generator assignment induces a hom exactly when it kills the specified presentation relators. For finite f:G→*H use ker f, range f, quotient q:G→G/ker f and c([g])=f(g), with both iso inverses and c q=f corestricted to range.
 
 **Required standard expansions:** QUOTIENT. These are the fixed fields for the concrete family at the categories, maps, selected constructions and hypotheses displayed in this row. All displayed defining equations and exceptional/negative clauses remain additional conjuncts.
 

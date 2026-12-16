@@ -47,8 +47,12 @@ classifiers, operations (every user-facing method), coherences, and typed constr
 families. It also owns their registration as the language's semantics.
 
 `cas-dsl` requires this package and derives the language from a pinned release. It owns
-resolution, the registration of opaque implementations (over Sage, GAP, Julia and other engines)
-for catalogue operations, the leaf API and the notebook, and it owns no mathematics. Nothing an
+resolution: the selection, composition and evaluation of the registered implementations of
+catalogue operations. It owns no mathematics. The typed leaf contract belongs to
+[`lean-cas-dsl-leaf-contracts`](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts), the
+opaque implementations (over Sage, GAP, Julia and other engines) to
+[`lean-cas-dsl-leaves`](https://github.com/dzackgarza/lean-cas-dsl-leaves), and the notebook to
+[`lean-jupyter-kernel`](https://github.com/dzackgarza/lean-jupyter-kernel). Nothing an
 implementation supplies is consulted for meaning; its answers are judged only by the
 `cas-dsl` acceptance suite. The semantic registry it reads, the catalogue, is here
 (`LeanCategories/Catalogue/`, namespace `CasCatalogue`). The contract is
@@ -84,8 +88,10 @@ Rows exist only when the catalogue modules are imported, so a consumer imports
 and resolves everything else by stable ID. No generated Sage mapping, Python seed, hand-authored
 DOT file or research branch artifact is an input to that resolution.
 
-The consumers of this contract are the tasks of the lean-cas-dsl task list
-(`specs/001-categorical-research-language/tasks.md`, "Upstream inputs recorded as missing").
+The consumers of this contract are the tasks of the
+[cas-dsl task list](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md).
+[downstream-owners.md](specs/010-public-api-functorial-transport/downstream-owners.md#exact-receiving-tasks)
+names the formal version that each task consumes.
 
 The support directories describe the same mathematical library. They do not define a
 second category system. `Core` and `Model` define the common language. `Realization`
@@ -138,7 +144,7 @@ evidence only; canonical semantic routes remain in `corpus/` mapping records. A 
 `unmatched` disposition requires the finite negative-search gate recorded in `docs/agents/corpus-acceptance.md`.
 
 Method exposure, backend routing and the execution of registered implementations belong to
-[`dzackgarza/lean-cas-dsl`](https://github.com/dzackgarza/lean-cas-dsl). Sage labels, category
+[`dzackgarza/cas-dsl`](https://github.com/dzackgarza/cas-dsl). Sage labels, category
 graphs and implementation details do not define this library.
 
 ```bash
@@ -171,12 +177,12 @@ formalization. The broader programme has three coupled outputs with explicit own
 1. **A mathematical foundation in this repository, assembled in Lean from existing formalizations,** in which categories,
    higher categories, classifiers, functors, higher cells, limits, operations, and
    categories of structured objects have principled definitions.
-2. **Leaves, registered against `lean-cas-dsl`'s leaf contract,** each supplying an opaque
+2. **Leaves, registered against the typed contract of `lean-cas-dsl-leaf-contracts`,** each supplying an opaque
    computation (Sage's among them) for an operation declared here, at its declared types.
    Nothing a leaf states is believed: Sage's labels, parent graph, Python ownership and
    implementation accidents carry no authority, and a leaf's answers are judged only by the
-   `lean-cas-dsl` acceptance suite, which never sees the leaf.
-3. **A computational mathematics DSL in `lean-cas-dsl`** in which a mathematician
+   `cas-dsl` acceptance suite, which never sees the leaf.
+3. **A computational mathematics DSL in `cas-dsl`** in which a mathematician
    introduces and interrogates objects by ordinary membership and notation, while
    formalization and backend routing remain invisible.
 
