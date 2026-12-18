@@ -56,7 +56,7 @@ loop +MODULES:
             echo "loop: $module dependencies"
             lake build --no-ansi "+$module:deps"
             echo "loop: $source_path elaboration"
-            lake env lean "$source_path"
+            lake lean "$source_path"
         done
     ' _ {{MODULES}}
 
@@ -91,7 +91,7 @@ test-file *FILES:
     if [[ "$source_path" == LeanCategories/* ]]; then
       scripts/lean-admission.sh scripts/build-timing.sh "+$module"
     else
-      scripts/lean-admission.sh scripts/build-timing.sh --log lake env lean "$source_path"
+      scripts/lean-admission.sh scripts/build-timing.sh --log lake lean "$source_path"
     fi
 
 [doc("Run the complete repository quality gate")]
@@ -157,7 +157,7 @@ profile FILE:
     scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
-      lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=50 --profile "$1"
+      lake lean "$1" -- -Dtrace.profiler=true -Dtrace.profiler.threshold=50 --profile
     ' _ "$source_path"
 
 [private]
@@ -185,7 +185,7 @@ lint FILE *ARGS:
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     scripts/beam-release-workspace.sh
-    scripts/lean-admission.sh scripts/build-timing.sh --log lake env lean -Dlinter.all=true "$@" "$source_path"
+    scripts/lean-admission.sh scripts/build-timing.sh --log lake lean "$source_path" -- -Dlinter.all=true "$@"
 
 [private]
 test-commit *MODULES:
@@ -228,7 +228,7 @@ test-commit *MODULES:
         exit 2
       fi
       case "$source_path" in
-        LeanCategories/*) build_files+=("$source_path") ;;
+        LeanCategories/*|BrauerGroup/*) build_files+=("$source_path") ;;
         *) echo "test-commit: $source_path is outside the package library; it will be elaborated standalone" >&2
            standalone_files+=("$source_path") ;;
       esac
@@ -255,16 +255,23 @@ test-commit *MODULES:
     scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
+      targets=()
+      standalone=()
       for source_path in "$@"; do
         case "$source_path" in
-          LeanCategories/*)
+          LeanCategories/*|BrauerGroup/*)
             module="${source_path%.lean}"; module="${module//\//.}"
-            echo "test-commit: compile $module"
-            lake build --no-ansi "+$module" ;;
-          *)
-            echo "test-commit: elaborate standalone $source_path"
-            lake env lean "$source_path" ;;
+            targets+=("+$module") ;;
+          *) standalone+=("$source_path") ;;
         esac
+      done
+      if [ ${#targets[@]} -gt 0 ]; then
+        echo "test-commit: compile ${targets[*]}"
+        lake build --no-ansi "${targets[@]}"
+      fi
+      for source_path in "${standalone[@]}"; do
+        echo "test-commit: elaborate standalone $source_path"
+        lake lean "$source_path"
       done
     ' _ "${build_files[@]}" "${standalone_files[@]}"
 
@@ -314,7 +321,7 @@ reference-graph:
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     scripts/beam-release-workspace.sh
-    scripts/lean-admission.sh scripts/build-timing.sh --log lake env lean scripts/reference_graph.lean
+    scripts/lean-admission.sh scripts/build-timing.sh --log lake lean scripts/reference_graph.lean
 
 [private]
 publish-prove2me *ARGS:
@@ -326,7 +333,7 @@ foundational-frontier:
 
 [private]
 _lean-axiom-audit:
-    @LEAN_BATCH_BUDGET="${LEAN_AXIOM_AUDIT_BUDGET:-600s}" scripts/build-timing.sh --log lake env lean LeanCategories/Tools/AxiomAudit.lean
+    @LEAN_BATCH_BUDGET="${LEAN_AXIOM_AUDIT_BUDGET:-600s}" scripts/build-timing.sh --log lake lean LeanCategories/Tools/AxiomAudit.lean
 
 [private]
 _lean-vacuity-audit:
@@ -432,7 +439,7 @@ test-push *MODULES:
         exit 2
       fi
       case "$source_path" in
-        LeanCategories/*) build_files+=("$source_path") ;;
+        LeanCategories/*|BrauerGroup/*) build_files+=("$source_path") ;;
         *) echo "test-push: $source_path is outside the package library; it will be elaborated standalone" >&2
            standalone_files+=("$source_path") ;;
       esac
@@ -469,13 +476,13 @@ test-push *MODULES:
         echo "test-push: compile $module"
         lake build --no-ansi "+$module"
         echo "test-push: elaborate $source_path"
-        lake env lean -o "$out" "$source_path"
+        lake lean "$source_path" -- -o "$out"
       }
       for source_path in "$@"; do
         case "$source_path" in
-          LeanCategories/*) check_file "$source_path" ;;
+          LeanCategories/*|BrauerGroup/*) check_file "$source_path" ;;
           *) echo "test-push: elaborate standalone $source_path"
-             lake env lean "$source_path" ;;
+             lake lean "$source_path" ;;
         esac
       done
       if [ -n "${LEAN_CATEGORIES_PUSH_IMPORTERS:-}" ]; then

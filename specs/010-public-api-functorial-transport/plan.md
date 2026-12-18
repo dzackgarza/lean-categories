@@ -17,7 +17,7 @@ implementer to replace with an easier example.
 
 | Field | Bound context |
 | --- | --- |
-| Language and dependencies | The repository's `leanprover/lean4:v4.37.0-rc2` toolchain, pinned Mathlib and existing Catalogue registry. This planning assignment changes documentation only; it does not claim new compiled declarations. |
+| Language and dependencies | The toolchain of `lean-toolchain`, which follows the research image (feature 002 D24), pinned Mathlib and existing Catalogue registry. This planning assignment changes documentation only; it does not claim new compiled declarations. |
 | Platform | Existing Linux/research-image scope and admitted shared Lean producer; no additional platform. |
 | Public interface | The dependent mathematical constructors, maps, laws and checked Lean derivations in [spec.md](spec.md), released through the existing registry. The external primitive protocol belongs to its contract owner. |
 | State | No additional application store, semantic table or transport history. Runtime representations stay at their native owners; source meaning comes from the checked public declarations. |
@@ -349,11 +349,11 @@ the actual generating owners and the existing checked-derivation mechanism.
 Its fixed assertion groups and complete mathematical obligations are in
 [the task check table](tasks.md#fixed-mathematical-statement-and-focused-check-bindings).
 The initial focused target is
-`lake env lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean`;
+`lake lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean`;
 the independent extension uses
-`lake env lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`.
+`lake lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`.
 T001/T008/T011 also use the existing
-`lake env lean LeanCategories/Catalogue/Registry/ComputationProbes.lean`
+`lake lean LeanCategories/Catalogue/Registry/ComputationProbes.lean`
 for the exact registry extension and addressed/ambiguous controls. None of these
 new planned source targets is claimed to exist or pass at the planning baseline.
 Execute each displayed selector through the existing admitted producer, using
@@ -408,7 +408,7 @@ At each publication, T011 and T012, run the repository's required delivery check
 and current contribution policy, publish the actual revision and declaration
 manifest, and check a clean consumer import. Reuse
 `Integration/RegistryConsumer` for that actual remote-pin import and run
-`lake env lean RegistryConsumer.lean` there after the normal dependency refresh.
+`lake lean RegistryConsumer.lean` there after the normal dependency refresh.
 Its baseline v4.36 compiler/dependency pins are not assumed compatible with the
 release: align them to the actual published tuple before claiming a fresh import.
 This consumer resolves and applies the formal owner's checked declarations; it

@@ -62,7 +62,7 @@ existing mathematical statement workflow before the associated proof allocation.
 Compiling it establishes that the prescribed statements are well-typed, not that
 they are proved. Proof allocation binds that accepted statement revision.
 The constructor, action and release tasks each run their own module with the
-existing admitted `just test-file <module>` / `lake env lean <module>` boundary
+existing admitted `just test-file <module>` / `lake lean <module>` boundary
 and required independent kernel replay. No new checker or runner is introduced.
 
 For version v, the exact members of all four products are precisely the individual

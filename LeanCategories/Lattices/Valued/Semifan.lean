@@ -1104,8 +1104,8 @@ omit [Module.Finite ℚ V] in
 theorem hull_map {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
     (f : E →ₗ[ℝ] F) (s : Set E) :
     (PointedCone.hull ℝ s).map f = PointedCone.hull ℝ (f '' s) := by
-  change Submodule.map (f : E →ₗ[{c : ℝ // 0 ≤ c}] F)
-    (Submodule.span {c : ℝ // 0 ≤ c} s) = Submodule.span {c : ℝ // 0 ≤ c} (f '' s)
+  change Submodule.map (f : E →ₗ[Nonneg ℝ] F)
+    (Submodule.span (Nonneg ℝ) s) = Submodule.span (Nonneg ℝ) (f '' s)
   rw [Submodule.map_span]
   rfl
 

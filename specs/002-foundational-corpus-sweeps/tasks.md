@@ -44,7 +44,7 @@ of their definition-bearing tasks; tier-1 and independent source review still ap
 | Band | Owning feature | Task IDs in selection order |
 | --- | --- | --- |
 | Groundwork | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T001–T003, T084, T364, T342–T361, T362, T363, T088 |
-| Groundwork | [002](tasks.md) | T001–T003, T130, T129, T126–T128, T131, T366, T365 |
+| Groundwork | [002](tasks.md) | T001–T003, T130, T129, T126–T128, T131, T366, T365, T367 |
 | Definitions | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T012–T013, T089, T095 (initial finite mathematical interface plus the countable integer refinement; follow exact prerequisites) |
 | Definitions | [005](../005-catalogue-foundation-and-release/tasks.md) | T001–T018 |
 | Definitions | [001](../001-catalogue-inputs-for-the-cas/tasks.md) | T040–T041, T004–T005, T026–T027, T030–T031, T008–T009, T010–T011, T014–T015, T018–T019, T020–T021, T024–T025, T036–T037, T034–T035, T032–T033, T049–T050, T006–T007, T055–T056, T028–T029, T051–T052, T053–T054, T063–T064, T016–T017, T043–T044, T045–T046, T047–T048, T057–T058, T059–T060, T061–T062, T022–T023, T038–T039, T065–T083, T085–T087 |
@@ -126,7 +126,7 @@ continues under the bands above.
 | `abelian-projectivity` | T111: feature 004 T001–T010 (D22) |
 | Open formalization requests of COMPLAINTS.md | T112–T125 (D23) |
 | Gate, contribution-rule and tooling defects of COMPLAINTS.md | T126–T129 (D23) |
-| Gate and environment issues #144, #118, #272, #273 | T130, T131, T366, T365 (D24) |
+| Gate and environment issues #144, #118, #263, #272, #273 | T130, T131, T366, T365, T367 (D24) |
 | Consumer requests #89, #178 | T132, T133 (D24) |
 | #157 (frontier and relative Proj) | T001, T031 (D7) |
 | `computational-core` | none: feature 001 and `lean-cas-dsl` (D10) |
@@ -196,22 +196,35 @@ continues under the bands above.
   image CI run for the integrated revision. Consumer: leaf-contracts T022. The image repair
   uses the complete existing `just test` gate; T130 and T129 still widen and repair its module
   coverage independently and are not prerequisites of this environment repair.
-- [ ] T366 #273: make every `justfile` recipe that elaborates a file directly use
+- [X] T366 #273: make every `justfile` recipe that elaborates a file directly use
   `lake lean FILE -- ARGS`, so the push gate elaborates with the package's `leanOptions`
   (`lake env lean` drops them). Decision: D24. Check: `lake lean` on
   `LeanCategories/Lattices/Valued/ConicalMemberDescent.lean` at the T365 pins exits 0 where
-  `lake env lean` fails, and `justfile` has no `lake env lean`. Prerequisite of T365's push.
-- [ ] T365 #272: follow the research image again (T131): pin `lean-toolchain` to
-  `leanprover/lean4:v4.37.0` and `lake-manifest.json` to the closure of Mathlib
-  `d9b52be35d67acc443d5524b8c8766ce6c777716` that image `ghcr.io/dzackgarza/sage:develop`
-  (`sha256:a70b5e24…`) carries; absorb the import closure of the two BrauerGroup modules used
-  (`BrauerGroup.RelativeBrauer`, `BrauerGroup.Mathlib.Algebra.CrossProduct.CentralSimple`) as the
-  `BrauerGroup` lean_lib, ported to that Mathlib, with its licence and notices; repair the
-  LeanCategories modules that the new Mathlib breaks. Decision: D24. Red: CI run 50257719057
-  (`test-image-lock`, `v4.37.0-rc2 != v4.37.0`). Check: `lake build LeanCategories.All` and the
-  commit and push gates pass locally. Acceptance: the push CI run of the integrated revision on
-  `origin/main` concludes success in the published image, with `test-image-lock` passing and
-  `just cache` using the image's shared Mathlib with no cache fetch.
+  `lake env lean` fails, and `justfile` has no `lake env lean`. The commit gate compiles the staged
+  library modules in one `lake build` call, so Lake's start-up is paid once within its budget (one
+  call per module spent about 65 s of the 120 s budget on the T365 candidate). T366 and T365 land
+  as one candidate: the T365 repair is red under the unchanged push gate. LC-07: while CI on
+  `main` is red, T366 and T365 are current ahead of the other Groundwork units.
+- [X] T365 #272: follow the research image again (T131): pin `lean-toolchain` and
+  `lake-manifest.json` to the closure that the published image `ghcr.io/dzackgarza/sage:develop`
+  records at integration (at writing: `leanprover/lean4:v4.37.0` and Mathlib
+  `d9b52be35d67acc443d5524b8c8766ce6c777716`, image `sha256:a70b5e24…`); absorb the import closure
+  of the two BrauerGroup modules used (`BrauerGroup.RelativeBrauer`,
+  `BrauerGroup.Mathlib.Algebra.CrossProduct.CentralSimple`) as the `BrauerGroup` lean_lib, ported
+  to that Mathlib, with its licence and notices; repair the LeanCategories modules that the new
+  Mathlib breaks. Inputs: T366. Decision: D24. Red: CI run 50257719057 (`test-image-lock`,
+  `v4.37.0-rc2 != v4.37.0`). Check: `lake build LeanCategories.All` and the commit and push gates
+  pass locally. Acceptance: the push CI run of the integrated revision on `origin/main` concludes
+  success in the published image, with `test-image-lock` passing and `just cache` using the
+  image's shared Mathlib with no cache fetch.
+- [ ] T367 #263: make `scripts/lean-toolchain-bin.sh` find the pinned toolchain on a host that
+  follows the research container guide (no Elan home; `lean`, `lake` and `elan` are launchers into
+  the running container, whose toolchains are under `/opt/elan`), so that `just test-commit` and
+  `just test-push` run there with no `ELAN_HOME` in the environment; a host with an Elan home keeps
+  its present lookup. Decision: D24. Red: the commit gate output recorded in #263 (bahamut,
+  2026-12-16). Check: on such a host, a commit and a push with no Lean file print the two
+  no-Lean-file lines of #263's expected behaviour, and a missing toolchain still stops with the
+  script's diagnostic.
 
 ## Phase 2: Consumer intake (US5, constitution M9)
 

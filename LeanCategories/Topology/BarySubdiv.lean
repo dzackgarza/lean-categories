@@ -223,7 +223,7 @@ theorem coeff_of (a b : List (Finset (Fin N))) :
     FreeAddCommGroup.coeff a (FreeAddCommGroup.of b) = if b = a then 1 else 0 := by
   simp only [FreeAddCommGroup.coeff, AddMonoidHom.coe_comp, Function.comp_apply,
     FreeAddCommGroup.toFinsupp_of]
-  exact Finsupp.single_apply
+  simp [Finsupp.single_apply, eq_comm]
 
 /-- Prepending the top face is injective on chains, so it transports coefficients. -/
 theorem coeff_map_cons_cons (F : Finset (Fin N)) (X : FreeAddCommGroup (List (Finset (Fin N))))
@@ -592,11 +592,6 @@ denotes the affine simplex on its barycentres in the descending order, and that 
 prepend is the geometric cone, is *not* proved here; see `proofs/README.md`.
 -/
 
--- TODO(LC-12): the repository's owner of this formula,
--- `LeanCategories.Topology.faceBarycenterCoordinates`
--- (`LeanCategories/Topology/BarycentricSubdivision.lean`), is indexed by `Fin (n + 1)`;
--- generalize it to `Fin N` and delete this restatement. Recorded in the COMPLAINTS entry
--- of 2026-11-14 for #141.
 /-- The barycentre of a face of the standard simplex, as a weight vector on the vertices.  The same
 coordinate formula as `LeanCategories.Topology.faceBarycenterCoordinates`, restated at a general
 `Fin N` because the recursion below is stated at a general `N`; see the COMPLAINTS entry. -/
@@ -1721,6 +1716,5 @@ theorem hatcher_formula_arbitrary {M : ℕ} {X : Type} [TopologicalSpace X]
     rw [Nat.add_sub_cancel, Nat.mul_comm]]
   refine Finset.sum_congr rfl fun π _ => ?_
   rw [map_zsmul, FreeAddCommGroup.lift_apply_of, chainSigma_chainOf_peel]
-
 
 end LeanCategories.Topology.BarySubdiv

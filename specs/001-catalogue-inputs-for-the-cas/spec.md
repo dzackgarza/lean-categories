@@ -1438,7 +1438,7 @@ as a transport error or an old success.
     `LeanCategories/Tools/AxiomAudit.lean`; **no redundant `RunnerFull` module is introduced**, and if
     one is retained for symmetry it must carry its own `run_cmd` entrypoint rather than a bare
     re-export.
-  `lake build <RunnerModule>` and `lake env lean <RunnerPath>` outcomes are recorded **separately and
+  `lake build <RunnerModule>` and `lake lean <RunnerPath>` outcomes are recorded **separately and
   with their expected polarity**: the clean and production runners are expected to succeed; the
   negative runner is expected to **fail at elaboration** with the thrown violation report, so a
   successful `lake build` of `RunnerReject` would be a control failure, not a pass.
@@ -1455,7 +1455,7 @@ as a transport error or an old success.
   never imported by `LeanCategories/All.lean`;
   (2) each is compiled **individually** with `lake build <FixtureModule>` or `lake build <RunnerModule>`
   — not by the default glob — so the deliberately failing runner never enters a production build;
-  (3) each is executed with `lake env lean <RunnerPath>`, and all artifacts are written to
+  (3) each is executed with `lake lean <RunnerPath>`, and all artifacts are written to
   `docs/evidence/issue-248-fast-rich-feedback/axiom-controls/` (membership table, count artifact,
   failure report, successful summaries, printed `#print axioms` closures, exact commands and exit
   statuses);

@@ -1,7 +1,3 @@
-/-
-Copyright (c) 2026 Dzack Garza. All rights reserved.
-Released under Apache 2.0 License as described in the file LICENSE.
--/
 module
 
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
@@ -375,7 +371,6 @@ and the relation map, which is multiplication by `p i ^ e i` coordinatewise.  Th
 therefore the direct sum `⨁ i, ℤ` again, which is free, so the two-term resolution of the
 generalized presentation applies. -/
 
-
 /-! ## The two-term resolution of a free presentation, at any free middle term
 
 `TorFreeResolution` builds its two-term projective resolution only for presentations whose
@@ -748,8 +743,6 @@ theorem modelPresentation_surjective (hp : ∀ i, (p i).Prime) :
 
 end ModelPresentation
 
-
-
 /-! ## Hatcher §3.A Exercise 6, first statement (#154): `Tor₁(A, B)` is torsion
 
 For all abelian groups `A` and `B`, every element of `Tor₁(A, B)` is killed by some positive
@@ -800,7 +793,6 @@ noncomputable def torOneTorKernelAddEquiv {F A : Type} [AddCommGroup F] [AddComm
   classical
   haveI : Epi (ModuleCat.ofHom π) := (ModuleCat.epi_iff_surjective _).mpr hπ
   haveI : CategoryTheory.Projective (ModuleCat.of ℤ F) := inferInstance
-  -- the composite element chain: torOne -> kerIncl -> functor-mapped kernelIsoKer -> comm
   set Bm := ModuleCat.of ℤ B with hBm
   set ι := (ModuleCat.kernelIsoKer (ModuleCat.ofHom π)).hom with hi
   set w : ↥(TorBridge.torOne (ModuleCat.of ℤ A) Bm) →
@@ -808,9 +800,6 @@ noncomputable def torOneTorKernelAddEquiv {F A : Type} [AddCommGroup F] [AddComm
     fun x => (TensorProduct.comm ℤ ↥Bm ↥(LinearMap.ker (ModuleCat.ofHom π).hom))
       (((tensorLeft Bm).map ι).hom
         ((TorArbitrary.torOneIsoKerIncl (ModuleCat.ofHom π) Bm).hom.hom x).1) with hw
-  -- **the kernel condition**: functoriality of `tensorLeft` past
-  -- `kernelIsoKer_hom_ker_subtype` turns the right-tensored syzygy inclusion into the
-  -- tensored kernel inclusion, which kills the element by its `kerIncl` membership
   have hker : ∀ x : ↥(TorBridge.torOne (ModuleCat.of ℤ A) Bm),
       (((LinearMap.ker π).subtype).rTensor B) (w x) = 0 := by
     intro x
@@ -838,15 +827,12 @@ noncomputable def torOneTorKernelAddEquiv {F A : Type} [AddCommGroup F] [AddComm
       rw [h3]
       exact LinearEquiv.map_zero _
     exact hc.trans hfinal
-  -- **additivity and zero**: every layer of the chain is additive
   have hw0 : w 0 = 0 := by
     simp only [hw, map_zero, Submodule.coe_zero]
   have hwa : ∀ x y : ↥(TorBridge.torOne (ModuleCat.of ℤ A) Bm),
       w (x + y) = w x + w y := by
     intro x y
     simp only [hw, map_add, Submodule.coe_add]
-  -- **injectivity**: the functor-mapped kernel isomorphism and the bridge isomorphism
-  -- have left inverses; the tensor symmetry is injective
   have hinvL : ∀ z, ((tensorLeft Bm).map
       (ModuleCat.kernelIsoKer (ModuleCat.ofHom π)).inv).hom
       (((tensorLeft Bm).map ι).hom z) = z := by
@@ -882,8 +868,6 @@ noncomputable def torOneTorKernelAddEquiv {F A : Type} [AddCommGroup F] [AddComm
       exact h4
     exact hinvE.injective (Subtype.ext h3)
 
-
-  -- **surjectivity**: the reverse chain of isomorphisms
   have hinvL' : ∀ z, ((tensorLeft Bm).map ι).hom
       (((tensorLeft Bm).map (ModuleCat.kernelIsoKer (ModuleCat.ofHom π)).inv).hom z) = z := by
     have h : (tensorLeft Bm).map (ModuleCat.kernelIsoKer (ModuleCat.ofHom π)).inv ≫
@@ -968,16 +952,13 @@ theorem exists_fg_stage {F K B : Type} [AddCommGroup F] [AddCommGroup K] [AddCom
   classical
   obtain ⟨F', hF', ρ, hρ, t₀, hta, htb⟩ :=
     TorStages.exists_stage_of_free (K := K) b i hw
-  -- the repackage map: `comap i F' → range i ⊓ F'`, `k ↦ i k`
   set g : ↥(Submodule.comap i F') →ₗ[ℤ] ↥(LinearMap.range i ⊓ F') :=
     LinearMap.codRestrict (LinearMap.range i ⊓ F') (i.comp (Submodule.comap i F').subtype)
       (fun k => Submodule.mem_inf.mpr ⟨⟨k.1, rfl⟩, k.2⟩) with hg
-  -- it commutes with the submodules' inclusions into `F`
   have hsub : ((LinearMap.range i ⊓ F').subtype).comp g
       = i.comp (Submodule.comap i F').subtype := by
     ext k
     rfl
-  -- and the stage inclusion followed by the range splitting is the identity on `comap i F'`
   have hge : ((LinearEquiv.ofInjective i hi).symm.toLinearMap.comp
       (Submodule.inclusion inf_le_left)).comp g
       = (Submodule.comap i F').subtype := by
@@ -1020,7 +1001,6 @@ theorem exists_nsmul_eq_zero_of_stage {F B : Type} [AddCommGroup F] [AddCommGrou
     (t : ↥(LinearMap.ker (((R ⊓ F').subtype).rTensor B))) :
     ∃ N : ℕ, 0 < N ∧ (N : ℤ) • t = 0 := by
   classical
-  -- **the stage**: `F'` lies in the span of finitely many basis vectors, a direct summand
   obtain ⟨S, hSfin, hSspan⟩ := Submodule.fg_def.mp hF'fg
   set s : Finset ι := hSfin.toFinset.biUnion fun x => (b.repr x).support with hsdef
   set F₀ := TorStages.coordSpan b s with hF₀def
@@ -1034,7 +1014,6 @@ theorem exists_nsmul_eq_zero_of_stage {F B : Type} [AddCommGroup F] [AddCommGrou
     refine Submodule.sum_mem _ fun i hi => Submodule.smul_mem _ _ ?_
     exact Submodule.subset_span ⟨i, Finset.mem_coe.mpr (hsupp hi), rfl⟩
   have hP : R ⊓ F' ≤ F₀ := inf_le_right.trans hF'le
-  -- **the finite basis of `F₀`**, from the linear independence of the basis vectors in `s`
   have hli : LinearIndependent ℤ (fun i : (s : Set ι) => b i.val) :=
     b.linearIndependent.comp Subtype.val Subtype.val_injective
   have he : Submodule.span ℤ (Set.range fun i : (s : Set ι) => b i.val) = F₀ :=
@@ -1052,7 +1031,6 @@ theorem exists_nsmul_eq_zero_of_stage {F B : Type} [AddCommGroup F] [AddCommGrou
           (show x.val = y.val from congrArg (fun z : ↥F₀ => (z : F)) hxy),
         fun y => ⟨⟨y.1, by rw [he]; exact y.2⟩, Subtype.ext rfl⟩⟩
   set bF₀ := (Module.Basis.span hli).map ε₀ with hbF₀
-  -- **Smith normal form** of `R ⊓ F'` inside `F₀`
   obtain ⟨n, snf⟩ :=
     (Submodule.comap F₀.subtype (R ⊓ F')).smithNormalForm bF₀
   obtain ⟨bQ, bN₀, f, a, hdiag⟩ := snf
@@ -1064,7 +1042,6 @@ theorem exists_nsmul_eq_zero_of_stage {F B : Type} [AddCommGroup F] [AddCommGrou
     intro i
     rw [hbP, Module.Basis.map_apply, hεcoe]
     exact hdiag i
-  -- **the diagonal entries are nonzero**, so `N := ∏ |a i|` is positive and divisible
   have hane : ∀ i : Fin n, a i ≠ 0 := by
     intro i h0
     have h1 : (bN₀ i : ↥F₀) = 0 := by rw [hdiag i, h0, zero_smul]
@@ -1076,7 +1053,6 @@ theorem exists_nsmul_eq_zero_of_stage {F B : Type} [AddCommGroup F] [AddCommGrou
     have h1 : (a i).natAbs ∣ N := Finset.dvd_prod_of_mem _ (Finset.mem_univ i)
     have h2 : (a i).natAbs ∣ (N : ℤ).natAbs := by rw [Int.natAbs_natCast]; exact h1
     exact Int.natAbs_dvd_natAbs.mp h2
-  -- **the division map**: `ν₀ (e (f i)) = (N / a i) • g i`, zero on the other basis vectors
   set g : ↥(s : Set ι) → ↥(R ⊓ F') := fun j =>
     ∑ i : Fin n, if f i = j then ((N : ℤ) / a i) • bP i else 0 with hgdef
   have hgσ : ∀ i : Fin n, g (f i) = ((N : ℤ) / a i) • bP i := by
@@ -1097,7 +1073,6 @@ theorem exists_nsmul_eq_zero_of_stage {F B : Type} [AddCommGroup F] [AddCommGrou
   have hbPprop : ∀ i : Fin n, ν₀ (Submodule.inclusion hP (bP i)) = (N : ℤ) • bP i := by
     intro i
     rw [hdiag' i, map_smul, hν₀apply, hgσ, smul_smul, Int.mul_ediv_cancel' (hdvd i)]
-  -- the division map is `N ·` on all of `R ⊓ F'`, by linearity from the basis `bP`
   have hprop : ∀ p : ↥(R ⊓ F'), ν₀ (Submodule.inclusion hP p) = (N : ℤ) • p := by
     intro p
     have hr : ∑ i : Fin n, (bP.repr p) i • bP i = p := bP.sum_repr p
@@ -1118,7 +1093,6 @@ theorem exists_nsmul_eq_zero_of_stage {F B : Type} [AddCommGroup F] [AddCommGrou
     rw [e1]
     simp only [hbPprop]
     rw [← hrhs, hr]
-  -- **extend along the coordinate retraction** `F → F₀`
   set ρ := TorStages.coordRetract b s with hρdef
   have hrid : ∀ x : ↥F₀, ρ (F₀.subtype x) = x := by
     intro x
@@ -1130,7 +1104,6 @@ theorem exists_nsmul_eq_zero_of_stage {F B : Type} [AddCommGroup F] [AddCommGrou
     have h1 : (R ⊓ F').subtype p = F₀.subtype (Submodule.inclusion hP p) := rfl
     rw [hνdef, LinearMap.comp_apply, h1, hrid]
     exact hprop p
-  -- **the kill**: `N • t` is `(ν ⊗ B)` applied to the image of `t`, which is `0`
   refine ⟨N, hNpos, Subtype.ext ?_⟩
   have hcomp : ν.comp (R ⊓ F').subtype
       = ((N : ℤ) • LinearMap.id : ↥(R ⊓ F') →ₗ[ℤ] ↥(R ⊓ F')) := by
@@ -1202,7 +1175,6 @@ theorem isAddTorsion_torOne {A B : Type} [AddCommGroup A] [AddCommGroup B] :
     (LinearMap.range ((LinearMap.ker (pres A)).subtype)) hF'fg t
   refine isOfFinAddOrder_iff_zsmul_eq_zero.mpr ⟨(N : ℤ), ?_, ?_⟩
   · exact_mod_cast hNpos.ne'
-  -- Step 3's killing integer, transported through the stage map
   have h2 : (N : ℤ) • (φ x).1 = 0 := by
     have e1 : (((LinearEquiv.ofInjective ((LinearMap.ker (pres A)).subtype)
         (fun a b h => Subtype.ext h)).symm.toLinearMap.comp
@@ -1219,7 +1191,6 @@ theorem isAddTorsion_torOne {A B : Type} [AddCommGroup A] [AddCommGroup B] :
     show (N : ℤ) • (φ x).1 = _
     rw [h2]
     rfl
-  -- and reflected by the injective bridge onto x
   refine hφinj ?_
   rw [map_zsmul φ, h3, map_zero]
 
@@ -1333,7 +1304,7 @@ theorem tensorPiEquiv_rTensor_eq (bK : Module.Basis (Fin n) ℤ K) (bF : Module.
     have hval : bF.repr (i x) j = ∑ k : Fin n,
         if g k = j then (bK.repr x) k * a k else 0 := by
       rw [basis_repr_comp_eq_sum bK bF i g a hi x, Finset.sum_apply']
-      exact Finset.sum_congr rfl fun k _ => by rw [Finsupp.single_apply]
+      exact Finset.sum_congr rfl fun k _ => by simp only [Finsupp.single_apply, @eq_comm _ j]
     rw [hval, Finset.sum_smul]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [tensorPiEquiv_tmul]
@@ -1521,25 +1492,21 @@ theorem exists_torOne_of_addOrderOf {p k : ℕ} (hp : p.Prime) (_hk : 0 < k)
   classical
   have hpk : (p : ℤ) ^ k ≠ 0 := pow_ne_zero k (by exact_mod_cast hp.ne_zero)
   have hpk' : p ^ k ≠ 0 := pow_ne_zero k hp.ne_zero
-  -- the two multiples vanish
   have haz : ((p : ℤ) ^ k) • a = 0 := by
     rw [← Int.natCast_pow, ← ha]
     exact addOrderOf_dvd_iff_zsmul_eq_zero.mp dvd_rfl
   have hbz : ((p : ℤ) ^ k) • b = 0 := by
     rw [← Int.natCast_pow, ← hb]
     exact addOrderOf_dvd_iff_zsmul_eq_zero.mp dvd_rfl
-  -- the syzygy element
   set z : ↥(LinearMap.ker (pres A)) :=
     ⟨((p : ℤ) ^ k) • Finsupp.single a 1, smul_single_mem_ker haz⟩ with hzdef
   have hzval : (z : A →₀ ℤ) = Finsupp.single a ((p : ℤ) ^ k) := by
     rw [hzdef]
     exact Finsupp.smul_single' _ _ _ |>.trans (by rw [mul_one])
-  -- the cyclic subgroup, as the range of the span map
   set f₀ : ℤ →ₗ[ℤ] ↥(LinearMap.ker (pres A)) :=
     LinearMap.toSpanSingleton ℤ ↥(LinearMap.ker (pres A)) z with hf₀
   have hf₀app : ∀ c : ℤ, f₀ c = c • z := fun c =>
     LinearMap.toSpanSingleton_apply ℤ ↥(LinearMap.ker (pres A)) z c
-  -- a multiple of `z` vanishing in the free module is zero
   have hzm : ∀ m : ℤ, m • z = 0 → m = 0 := by
     intro m hm
     have h1 : m • (z : A →₀ ℤ) = 0 := congrArg Subtype.val hm
@@ -1553,7 +1520,6 @@ theorem exists_torOne_of_addOrderOf {p k : ℕ} (hp : p.Prime) (_hk : 0 < k)
     have h : f₀ (m - n) = 0 := by rw [map_sub, hmn, sub_self]
     rw [hf₀app] at h
     exact sub_eq_zero.mp (hzm (m - n) h)
-  -- purity: a multiple in the cyclic subgroup is already there
   have hpure : ∀ (m : ℤ) (y : ↥(LinearMap.ker (pres A))), m ≠ 0 →
       m • y ∈ LinearMap.range f₀ → y ∈ LinearMap.range f₀ := by
     intro m y hm hmem
@@ -1563,7 +1529,6 @@ theorem exists_torOne_of_addOrderOf {p k : ℕ} (hp : p.Prime) (_hk : 0 < k)
     have hcoe : m • (y : A →₀ ℤ) = c • (z : A →₀ ℤ) := by
       have h := congrArg Subtype.val hc
       simpa only [Submodule.coe_smul] using h.symm
-    -- every coordinate off `a` vanishes
     have hsingle : (y : A →₀ ℤ) = Finsupp.single a ((y : A →₀ ℤ) a) := by
       ext x
       by_cases hx : x = a
@@ -1573,7 +1538,6 @@ theorem exists_torOne_of_addOrderOf {p k : ℕ} (hp : p.Prime) (_hk : 0 < k)
           rw [hcoe, Finsupp.smul_apply, hzval, Finsupp.single_eq_of_ne hx, smul_zero]
         rw [Finsupp.smul_apply] at h0
         exact (mul_eq_zero.mp h0).resolve_left hm
-    -- the `a`-coordinate is a multiple of `p ^ k`
     have hdvd : ((p : ℤ) ^ k) ∣ (y : A →₀ ℤ) a := by
       have hy : (pres A) (Finsupp.single a ((y : A →₀ ℤ) a)) = 0 := by
         rw [← hsingle]; exact y.2
@@ -1585,7 +1549,6 @@ theorem exists_torOne_of_addOrderOf {p k : ℕ} (hp : p.Prime) (_hk : 0 < k)
     apply Subtype.ext
     show c' • (z : A →₀ ℤ) = (y : A →₀ ℤ)
     rw [hzval, Finsupp.smul_single', hsingle, hc', mul_comm]
-  -- the quotient is torsion-free, hence flat
   have htors : Submodule.torsion ℤ
       (↥(LinearMap.ker (pres A)) ⧸ LinearMap.range f₀) = ⊥ := by
     rw [Submodule.eq_bot_iff]
@@ -1602,14 +1565,12 @@ theorem exists_torOne_of_addOrderOf {p k : ℕ} (hp : p.Prime) (_hk : 0 < k)
     Submodule.isTorsionFree_iff_torsion_eq_bot.mpr htors
   have hinj : Function.Injective (LinearMap.rTensor B f₀) :=
     TorReductions.rTensor_injective_of_flat_cokernel (B := B) f₀ hf₀inj
-  -- the kernel element
   have hker : (z ⊗ₜ[ℤ] b) ∈
       LinearMap.ker (((LinearMap.ker (pres A)).subtype).rTensor B) := by
     rw [hzdef]
     exact kerTmul_mem_ker haz hbz
   set e : ↥(LinearMap.ker (((LinearMap.ker (pres A)).subtype).rTensor B)) := ⟨_, hker⟩
     with hedef
-  -- its order is `p ^ k`
   have heordval : addOrderOf ((z : ↥(LinearMap.ker (pres A))) ⊗ₜ[ℤ] b) = p ^ k := by
     refine addOrderOf_eq_of_nsmul hpk' _ ?_ ?_
     · have h : ((p ^ k : ℕ) : ℤ) •
@@ -1679,7 +1640,6 @@ theorem exists_addOrderOf_of_torOne {p k : ℕ} (hp : p.Prime) (hk : 0 < k)
     intro h0
     rw [h0, addOrderOf_zero] at hx
     exact hpk1.ne' hx.symm
-  -- the kernel element of the universal presentation
   set φ := torOneTorKernelAddEquiv (B := B) (pres A) (pres_surjective A) with hφ
   set e := φ x with he
   have heord : addOrderOf e = p ^ k := by rw [he, AddEquiv.addOrderOf_eq, hx]
@@ -1689,12 +1649,10 @@ theorem exists_addOrderOf_of_torOne {p k : ℕ} (hp : p.Prime) (hk : 0 < k)
     exact hpk1.ne' heord.symm
   have heord1 : addOrderOf (e : TensorProduct ℤ ↥(LinearMap.ker (pres A)) B) = p ^ k :=
     (addOrderOf_coe_submodule _ e).trans heord
-  -- the stage descent
   obtain ⟨F', hF'fg, ρ, hρ, t, ht1, ht2⟩ :=
     TorStages.exists_stage_of_free (K := ↥(LinearMap.ker (pres A))) (presBasis A)
       (LinearMap.ker (pres A)).subtype (x := (e : TensorProduct ℤ ↥(LinearMap.ker (pres A)) B))
       (LinearMap.mem_ker.mp e.2)
-  -- the order of the stage element
   have htne : t ≠ 0 := by
     intro h0
     apply hene
@@ -1707,26 +1665,22 @@ theorem exists_addOrderOf_of_torOne {p k : ℕ} (hp : p.Prime) (hk : 0 < k)
       refine addOrderOf_dvd_iff_nsmul_eq_zero.mpr ?_
       rw [← ht1, ← map_nsmul, addOrderOf_nsmul_eq_zero, map_zero]
     rwa [heord1] at h1
-  -- `F'` is finitely generated and torsion-free, hence free
   haveI hFin : Module.Finite ℤ ↥F' := Module.Finite.of_fg hF'fg
   haveI hTF : Module.IsTorsionFree ℤ ↥F' :=
     Function.Injective.moduleIsTorsionFree F'.subtype F'.subtype_injective (fun _ _ => rfl)
   obtain ⟨n₀, bM⟩ := Module.basisOfFiniteTypeTorsionFree' (R := ℤ) (M := ↥F')
-  -- Smith normal form of the stage's relation module inside `F'`
   set i := TorStages.stageRelMap (LinearMap.ker (pres A)).subtype F' with hi
   have hinj : Function.Injective i :=
     stageRelMap_injective _ (fun _ _ hab => Subtype.ext hab) F'
   set N : Submodule ℤ ↥F' := LinearMap.range i with hN
   have hNrange : LinearMap.range i = N := rfl
   obtain ⟨nn, bM', bN, g, a, hdiag⟩ := N.smithNormalForm bM
-  -- the stage's presentation is the inclusion of `N`
   set eN : ↥(Submodule.comap (LinearMap.ker (pres A)).subtype F') ≃ₗ[ℤ] ↥N :=
     LinearEquiv.ofInjective i hinj with heN
   have hcomp : N.subtype.comp
       (eN : ↥(Submodule.comap (LinearMap.ker (pres A)).subtype F') →ₗ[ℤ] ↥N) = i := by
     ext k
     rfl
-  -- transport the stage element along that identification
   set t' : TensorProduct ℤ ↥N B := (LinearMap.rTensor B (eN : _ →ₗ[ℤ] _)) t with ht'
   have htker : t' ∈ LinearMap.ker (N.subtype.rTensor B) := by
     rw [LinearMap.mem_ker, ht', ← LinearMap.comp_apply, ← LinearMap.rTensor_comp, hcomp]
@@ -1752,12 +1706,10 @@ theorem exists_addOrderOf_of_torOne {p k : ℕ} (hp : p.Prime) (hk : 0 < k)
   have ht'pos' : 0 < addOrderOf (⟨t', htker⟩ : ↥(LinearMap.ker (N.subtype.rTensor B))) := by
     rw [(addOrderOf_coe_submodule _ ⟨t', htker⟩).symm]
     exact ht'pos
-  -- the engine at the stage
   obtain ⟨kk, b, hb, hdvd⟩ :=
     exists_coord_of_prime_pow bN bM' N.subtype g a hdiag g.injective hp hk
       ⟨t', htker⟩ ht'pos' ht'div
   refine ⟨?_, ⟨b, hb⟩⟩
-  -- the elementary divisor gives an element of `A`
   set x₀ : ↥F' := bM' (g kk) with hx₀
   have hane : a kk ≠ 0 := by
     intro h0
@@ -1803,7 +1755,6 @@ theorem exists_addOrderOf_of_torOne {p k : ℕ} (hp : p.Prime) (hk : 0 < k)
           Nat.cast_smul_eq_nsmul, addOrderOf_nsmul_eq_zero]
       exact (Submodule.Quotient.mk_eq_zero N).mp h6
     exact Nat.dvd_antisymm hA hB
-  -- transport the cokernel element into `A`
   set y₁ : ↥F' ⧸ TorStages.stageRel (LinearMap.ker (pres A)).subtype F' :=
     (Submodule.quotEquivOfEq N _ hNeq.symm).toLinearMap
       (Submodule.Quotient.mk (p := N) x₀) with hy₁

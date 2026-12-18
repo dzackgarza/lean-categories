@@ -11,17 +11,17 @@ weak.linter.style.header = false
 maxSynthPendingDepth = 3
 
 [[require]]
-name = "BrauerGroup"
-git = "https://github.com/Whysoserioushah/BrauerGroup.git"
-rev = "3e643ad7ff61ce41d76d277f09af16ec7a75c7d6"
-
-[[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "master"
 
 [[lean_lib]]
 name = "LeanCategories"
+
+[[lean_lib]]
+name = "BrauerGroup"
+globs = ["BrauerGroup.+"]
+leanOptions = { autoImplicit = false }
 
 [[lean_lib]]
 name = "LeanCategoriesAEGSFixed"

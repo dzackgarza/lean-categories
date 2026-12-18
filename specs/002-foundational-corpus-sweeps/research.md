@@ -322,7 +322,9 @@ fork would add a second repository to port and gate at every move; its closure h
 keeps its Apache 2.0 licence and notices (`BrauerGroup/README.md`). Recording an image digest in CI
 would hold Mathlib off by a pin and is ruled out by this decision. A failing `test-image-lock` after
 an image move is the designed signal that the pins must follow (T131). The product design of this
-repair and its independent review are in GitHub #272.
+repair and its independent review are in GitHub #272. A gate that elaborates one file runs
+`lake lean FILE -- ARGS`, which applies the package's `leanOptions`; `lake env lean` drops them and
+fails modules that need them (#273, T366).
 
 ## D25. Research-book foundation intake (#226)
 

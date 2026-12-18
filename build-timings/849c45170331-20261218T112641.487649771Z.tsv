@@ -1,0 +1,5 @@
+verb	caption	seconds
+Built	BrauerGroup.CentralSimple	2.100
+Built	BrauerGroup.RelativeBrauer	2.500
+Built	LeanCategories.Algebra.Category.ModuleCat.Sheaf.Restriction	9.200
+Built	LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pushforward	13.000

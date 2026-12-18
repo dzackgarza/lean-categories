@@ -67,7 +67,7 @@ and applies its explicit budget to that whole interval, distinguishing lock-wait
 producer timeout (LC-248-E02). `just test-ci`/`just test` remain the independent full gate.
 
 **Language/Version**: Lean 4, toolchain of `lean-toolchain`
-**Primary Dependencies**: Mathlib (`rev = "master"` in `lakefile.toml`, locked in `lake-manifest.json`), BrauerGroup
+**Primary Dependencies**: Mathlib (`rev = "master"` in `lakefile.toml`, locked in `lake-manifest.json`), BrauerGroup (the absorbed `BrauerGroup` lean_lib)
 **Storage**: Lean source files; registry rows through `normalized_registry`
 **Testing**: Lean test modules with `example`, `#guard_msgs` and theorems (`Reg/*Tests.lean`, `Reg/*Probes.lean`, `Sem/*Tests.lean`); `just test`
 **Target Platform**: Linux, research image `ghcr.io/dzackgarza/sage:develop` (constitution E5)
@@ -100,7 +100,7 @@ readiness **only when those inputs changed**, never as an unconditional step bef
 `just test-file` keep their current import-first semantics, gaining a Beam inspection/preparation
 step only when explicitly requested. `just profile`, `just imports` and `just lint` call the
 native Lake options without editing source (`lake shake --explain`, `lake query`, structured
-`lake env lean -Dlinter...`), while `just test-commit`, `just test-push`, `just test-ci` and
+`lake lean FILE -- -Dlinter...`), while `just test-commit`, `just test-push`, `just test-ci` and
 `just test` are separate, progressively stronger gates. The edit-to-result record is written through the existing `build-timings/` writer; no second
 report system and no paired timing campaign is added.
 
@@ -442,7 +442,7 @@ the finding it answers.
   never imported by `LeanCategories/All.lean`;
   (2) each is compiled **individually** with `lake build <FixtureModule>` or `lake build <RunnerModule>`
   — not by the default glob — so the deliberately failing runner never enters a production build;
-  (3) each is executed with `lake env lean <RunnerPath>`, and all artifacts are written to
+  (3) each is executed with `lake lean <RunnerPath>`, and all artifacts are written to
   `docs/evidence/issue-248-fast-rich-feedback/axiom-controls/` (membership table, count artifact,
   failure report, successful summaries, printed `#print axioms` closures, exact commands and exit
   statuses);

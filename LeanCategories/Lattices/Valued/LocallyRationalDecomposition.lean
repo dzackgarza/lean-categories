@@ -890,13 +890,13 @@ theorem rationalCoordinate_apply {ι : Type*} (b : Module.Basis ι ℚ V) (i : �
 
 theorem rationalCoordinate_rationalPoint {ι : Type*} (b : Module.Basis ι ℚ V) (i : ι) (v : V) :
     rationalCoordinate b i (rationalPoint v) = (b.repr v i : ℝ) := by
-  simp [rationalCoordinate, rationalPoint_apply]
+  simp [rationalCoordinate, rationalPoint_apply, Finsupp.lapply_apply]
 
 /-- Every base-changed rational coordinate is a rational form. -/
 theorem isRationalForm_rationalCoordinate {ι : Type*} (b : Module.Basis ι ℚ V) (i : ι) :
     IsRationalForm (rationalCoordinate b i) := by
   refine ⟨(Finsupp.lapply i).comp b.repr.toLinearMap, fun v => ?_⟩
-  simp [rationalCoordinate_rationalPoint]
+  simp [rationalCoordinate_rationalPoint, Finsupp.lapply_apply]
 
 /-- The generators of the cone cut out of `hull (rationalPoint '' s)` by the halfspace of `l`, as
 points of `L(ℚ)`: the points of `s` on which `l` is nonnegative, and the boundary combinations
@@ -1481,7 +1481,7 @@ theorem rationalClosure_eq_hull (C : PointedCone ℝ (realified V)) :
       (t := (PointedCone.hull ℝ (rationalBoundary C) : Set (realified V)))
       (fun y hy => PointedCone.subset_hull hy)
       ((PointedCone.hull ℝ (rationalBoundary C) : ConvexCone ℝ (realified V)).convex) hx
-  · refine Submodule.span_le (R := {c : ℝ // 0 ≤ c}) (M := realified V)
+  · refine Submodule.span_le (R := Nonneg ℝ) (M := realified V)
       (s := rationalBoundary C) (p := rationalClosure C) |>.2 fun x hx => ?_
     change x ∈ convexHull ℝ (rationalBoundary C)
     exact subset_convexHull ℝ _ hx
@@ -2312,7 +2312,6 @@ theorem continuous_of_moduleTopology {E : Type*} [AddCommGroup E] [Module ℝ E]
 end QuadraticMap
 
 set_option maxHeartbeats 600000 in
--- The finite-basis expansion also elaborates the two preimage intersections.
 /-- The upper sheet of a quadratic form is open in the finite-dimensional module topology. -/
 theorem isOpen_positiveCone_upper_of_moduleTopology {E : Type*} [AddCommGroup E] [Module ℝ E]
     [TopologicalSpace E] [IsModuleTopology ℝ E] [Module.Finite ℝ E]
@@ -2630,7 +2629,7 @@ noncomputable def positiveCone.upperZero {Q : QuadraticForm ℝ (realified V)}
       exact add_pos hx.2 hy.2
   smul_mem' c x hx := by
     rcases eq_or_lt_of_le c.2 with hc | hc
-    · have hc0 : c = (0 : Nonneg ℝ) := Subtype.ext hc.symm
+    · have hc0 : c = (0 : Nonneg ℝ) := Nonneg.ext hc.symm
       simp [hc0]
     · rcases hx with rfl | hx
       · exact Or.inl rfl
@@ -3793,7 +3792,6 @@ theorem sigmaSupportSpace_eq_span_of_meets {C : Set (realified V)}
   refine le_antisymm ?_ span_le_sigmaSupportSpace
   exact (sigmaSupportSpace_le (σ := σ) (τ := σ) hσ le_rfl hC).trans_eq (supportSpace_self σ)
 
-
 /-! ## Lemma-Definition 4.5: the independence of the support space from `τ`
 
 Looijenga, Lemma-Definition 4.5, p. 19: for `τ ∈ Σ` with `τ ≥ σ` and `τ ∩ C ≠ ∅`, the common zero
@@ -3987,7 +3985,6 @@ theorem supportSpace_eq_of_meets_openSheet (hpos : sigPos Q = 1)
   rw [eq_of_isFaceOf_of_meets_open_sheet (Q := Q) hpos ht hτ hτC,
     eq_of_isFaceOf_of_meets_open_sheet (Q := Q) hpos ht hτ' hτ'C]
 
-
 end SupportSpaceIndependence
 
 /-! ## Lemma-Definition 4.5, the isotropic case: the projection by the line `I`
@@ -4148,7 +4145,6 @@ theorem image_mkQ_upper_eq (Q : QuadraticForm ℝ (realified V)) (hpos : sigPos 
       rcases lt_or_eq_of_le het with h | h
       · exact h
       · exact absurd (eq_zero_of_perp_of_quadratic_eq_zero hpos hnd ht h.symm he) he0
-    -- a shift along `e` far enough out on both sides
     obtain ⟨N₁, hN₁⟩ := exists_nat_gt (-(Q y) / (2 * (associated Q) y e))
     obtain ⟨N₂, hN₂⟩ := exists_nat_gt (-((associated Q) y t) / (associated Q) e t)
     set a : ℝ := ((max N₁ N₂ : ℕ) : ℝ) with ha
@@ -4694,7 +4690,6 @@ theorem sigmaSupportSpace_eq_supportSpace {C : Set (realified V)}
   sigmaSupportSpace_eq_of_forall_eq τ₀ h
 
 end SupportSpaceIndependenceGeneral
-
 
 /-! ## The connectivity of a locally finite decomposition through common faces
 
@@ -5401,8 +5396,6 @@ theorem sigmaSupportSpace_le_ker_associated_of_isotropic {Q : QuadraticForm ℝ 
 
 end SupportSpaceDescriptions
 
-
-
 /-! ## The decomposition attached to an arrangement of hyperplanes
 
 Looijenga, Example 4.3 (b), pp. 17-18: a collection `H` of hyperplanes through the origin
@@ -5451,7 +5444,7 @@ theorem mem_arrangementCone_signPattern (x : realified V) :
   intro i
   have hs : signPattern φ x i = SignType.sign (φ i x) := rfl
   rw [hs]
-  cases h : SignType.sign (φ i x) with
+  cases h : SignType.sign (φ i x) using SignType.rec with
   | zero => simpa using sign_eq_zero_iff.1 h
   | neg => simpa using le_of_lt (sign_eq_neg_one_iff.1 h)
   | pos => simpa using le_of_lt (sign_eq_one_iff.1 h)
@@ -5552,7 +5545,7 @@ theorem mem_signCone {ψ : (realified V) →ₗ[ℝ] ℝ} {s : SignType} {x : re
       | .zero => ψ x = 0
       | .neg => ψ x ≤ 0
       | .pos => 0 ≤ ψ x := by
-  cases s with
+  cases s using SignType.rec with
   | zero =>
     simp only [signCone, Submodule.mem_inf, mem_halfspaceCone, LinearMap.neg_apply]
     constructor
@@ -5567,7 +5560,7 @@ theorem mem_signCone {ψ : (realified V) →ₗ[ℝ] ℝ} {s : SignType} {x : re
 theorem isRationalCone_inf_signCone {P : PointedCone ℝ (realified V)} (hP : IsRationalCone P)
     {ψ : (realified V) →ₗ[ℝ] ℝ} (hψ : IsRationalForm ψ) (s : SignType) :
     IsRationalCone (P ⊓ signCone ψ s) := by
-  cases s with
+  cases s using SignType.rec with
   | zero =>
     have h2 : IsRationalCone ((P ⊓ halfspaceCone ψ) ⊓ halfspaceCone (-ψ)) :=
       isRationalCone_inf_halfspace (isRationalCone_inf_halfspace hP hψ) hψ.neg
@@ -5654,7 +5647,7 @@ theorem isFaceOf_arrangementCone_commonSignPattern (s s' : ι → SignType) :
         rw [commonSignPattern_apply, ite_eq_right h] at h'
         simpa using mem_signCone.1 h'
       rw [map_add, map_smul, smul_eq_mul] at hsum
-      cases hs : s i with
+      cases hs : s i using SignType.rec with
       | zero => simpa [hs] using mem_signCone.1 (hx i)
       | pos =>
         have h1 := mem_signCone.1 (by simpa [hs] using hx i)
@@ -5845,7 +5838,7 @@ theorem mem_arrangementCone_of_le_sign {s : ι → SignType} {x p : realified V}
     p ∈ arrangementCone φ s := by
   rw [mem_arrangementCone] at hx ⊢
   intro i
-  cases hs : s i with
+  cases hs : s i using SignType.rec with
   | zero =>
       have hi : φ i x = 0 := by have := hx i; simpa only [hs] using this
       exact le_antisymm ((h i).2 hi.le) ((h i).1 hi.ge)
@@ -5878,7 +5871,7 @@ theorem le_span_of_isFaceOf_arrangementCone [Module.Finite ℚ V]
   have hxτcell : ∀ x ∈ τ, x ∈ arrangementCone φ s := fun x hx => hτcell hx
   have hsign : ∀ i : ι, (∀ x ∈ τ, 0 ≤ φ i x) ∨ ∀ x ∈ τ, φ i x ≤ 0 := by
     intro i
-    cases hs : s i with
+    cases hs : s i using SignType.rec with
     | zero =>
         exact Or.inl fun x hx => by
           have h0 : φ i x = 0 := by
@@ -6182,7 +6175,7 @@ theorem mem_signCone_of_smul_add_mem {ψ : (realified V) →ₗ[ℝ] ℝ} {s : S
     (h : a • x + y ∈ signCone ψ s) : x ∈ signCone ψ s := by
   have hsum : ψ (a • x + y) = a * ψ x + ψ y := by
     rw [map_add, map_smul, smul_eq_mul]
-  cases s with
+  cases s using SignType.rec with
   | zero =>
     simp only [mem_signCone] at h ⊢
     rw [hsum] at h
@@ -6199,7 +6192,7 @@ theorem mem_signCone_of_smul_add_mem_of_nonpos {ψ : (realified V) →ₗ[ℝ] �
     (h : a • x + y ∈ signCone ψ s) : x ∈ signCone ψ s := by
   have hsum : ψ (a • x + y) = a * ψ x + ψ y := by
     rw [map_add, map_smul, smul_eq_mul]
-  cases s with
+  cases s using SignType.rec with
   | zero =>
     simp only [mem_signCone] at h ⊢
     rw [hsum] at h
@@ -6360,7 +6353,7 @@ theorem arrangementDecomposition_isLocallyRational {Cplus : PointedCone ℝ (rea
       exact Set.mem_iUnion.2 ⟨reducePattern φ P t s, Set.mem_iUnion.2 ⟨⟨s, rfl⟩,
         isFaceOf_inf_reducePattern (φ := φ) (t := t) (s := s) hnt⟩⟩
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
-    · -- finiteness: the faces of the cells of the finitely many reduced patterns
+    ·
       have hunion : (⋃ w ∈ Set.range (reducePattern φ P t),
           {τ : PointedCone ℝ (realified V) | τ.IsFaceOf (arrangementCone φ w ⊓ P)}).Finite := by
         refine Set.Finite.biUnion (range_reducePattern_finite (φ := φ) P t) ?_
@@ -6374,20 +6367,20 @@ theorem arrangementDecomposition_isLocallyRational {Cplus : PointedCone ℝ (rea
       obtain ⟨w, hw⟩ := Set.mem_iUnion.1 (hsub hτ)
       obtain ⟨hwS, hτw⟩ := Set.mem_iUnion.1 hw
       exact Set.mem_iUnion.2 ⟨w, Set.mem_iUnion.2 ⟨hwS, hFτ.trans hτw⟩⟩
-    · -- the faces of the traces are salient
+    ·
       rintro F ⟨τ, hτ, hFτ⟩
       obtain ⟨s, rfl⟩ := (htrace' τ).1 hτ
       exact hsal.anti fun x hx => hPle (hFτ.le hx).2
-    · -- the faces of the traces are rational
+    ·
       rintro F ⟨τ, hτ, hFτ⟩
       obtain ⟨s, rfl⟩ := (htrace' τ).1 hτ
       have hcellrat := hcell (reducePattern φ P t s) (fun i hi => by simp [reducePattern, hi])
       have hface := isFaceOf_inf_reducePattern (φ := φ) (t := t) (s := s) hnt
       exact (hcellrat.of_isFaceOf hface).of_isFaceOf hFτ
-    · -- the faces of a trace are faces of the trace
+    ·
       rintro F G ⟨τ, hτ, hFτ⟩ hGF
       exact mem_faceClosure.2 ⟨τ, hτ, hGF.trans hFτ⟩
-    · -- two traces meet along a common face of each
+    ·
       rintro F G ⟨τ, hτ, hFτ⟩ ⟨τ', hτ', hGτ'⟩
       obtain ⟨s, rfl⟩ := (htrace' _).1 hτ
       obtain ⟨s', rfl⟩ := (htrace' _).1 hτ'
@@ -6411,7 +6404,6 @@ theorem arrangementDecomposition_isLocallyRational {Cplus : PointedCone ℝ (rea
       have hXY' : (arrangementCone φ s' ⊓ P) ⊓ (arrangementCone φ s ⊓ P)
           = arrangementCone φ (commonSignPattern s s') ⊓ P := by
         rw [inf_comm (arrangementCone φ s' ⊓ P) (arrangementCone φ s ⊓ P), hXY]
-      -- `F ⊓ H` is a face of `H` and of `F`
       have hFH' : (F ⊓ (arrangementCone φ (commonSignPattern s s') ⊓ P)).IsFaceOf F :=
         inf_isFaceOf_of_isFaceOf hFτ hHX
       have hFHX : (F ⊓ (arrangementCone φ (commonSignPattern s s') ⊓ P)).IsFaceOf
@@ -6426,7 +6418,6 @@ theorem arrangementDecomposition_isLocallyRational {Cplus : PointedCone ℝ (rea
       have hGH : (G ⊓ (arrangementCone φ (commonSignPattern s s') ⊓ P)).IsFaceOf
           (arrangementCone φ (commonSignPattern s s') ⊓ P) :=
         isFaceOf_of_le_of_isFaceOf inf_le_right hGHY hHY
-      -- the intersection of the two traces is the common cell
       have hFGleH : F ⊓ G ≤ arrangementCone φ (commonSignPattern s s') ⊓ P :=
         hXY ▸ le_inf (inf_le_left.trans hFτ.le) (inf_le_right.trans hGτ'.le)
       have hFG : F ⊓ G = (F ⊓ (arrangementCone φ (commonSignPattern s s') ⊓ P)) ⊓
@@ -6528,7 +6519,6 @@ noncomputable def normalForm (Q : QuadraticForm ℝ (realified V)) (v : V) :
 
 theorem normalForm_toLinearMap (Q : QuadraticForm ℝ (realified V)) (v : V) :
     (normalForm Q v).toLinearMap = (associated Q) (rationalPoint v) := rfl
-
 
 /-- The `ℝ`-hyperplane of a `ℚ`-line of normals: the orthogonal complement in `L(ℝ)` of the real
 span of the rational points of the line. An element of `orbitFamily` carries a `ℚ`-hyperplane by
@@ -7761,7 +7751,7 @@ theorem exists_smul_of_associated_eq_zero_of_mem_closedSheet
     ∃ c : ℝ, rationalPoint b = c • rationalPoint a := by
   rcases eq_or_lt_of_le ha.1 with hQa | hQa
   · rcases eq_or_lt_of_le hb.1 with hQb | hQb
-    · -- both null: `⟨a, t⟩ • b - ⟨b, t⟩ • a` is null and orthogonal to the timelike `t`
+    ·
       have hA : (associated Q) (rationalPoint a) t ≠ 0 := by
         intro h0
         exact ha0 (eq_zero_of_perp_of_quadratic_eq_zero (Q := Q) (t := t) (x := rationalPoint a)
@@ -7787,10 +7777,10 @@ theorem exists_smul_of_associated_eq_zero_of_mem_closedSheet
       have hstep := congrArg (fun y : realified V => A⁻¹ • y) hAB
       rw [smul_smul, inv_mul_cancel₀ hA, one_smul] at hstep
       exact hstep
-    · -- `b` timelike: `a` is orthogonal to it and on the sheet, hence zero
+    ·
       exact absurd (eq_zero_of_perp_of_quadratic_eq_zero (Q := Q) (t := rationalPoint b)
         (x := rationalPoint a) hpos hnd hQb hab hQa.symm) ha0
-  · -- `a` timelike: `b` is orthogonal to it and on the sheet, hence zero
+  ·
     have hle := quadratic_nonpos_of_associated_eq_zero (Q := Q) hpos (a := rationalPoint a) hQa
       (by rw [associated_comm]; exact hab)
     have hQb : Q (rationalPoint b) = 0 := le_antisymm hle hb.1
@@ -7982,7 +7972,7 @@ theorem finite_pairSet_of_cutSigns {ι : Type*} [Fintype ι] [DecidableEq ι]
     intro c hc
     exact finite_pairSet_of_smul (Q := Q) hBQ hPsal haP hbP hc
   rcases eq_or_lt_of_le hsa.1 with hQa | hQa <;> rcases eq_or_lt_of_le hsb.1 with hQb | hQb
-  · -- both isotropic
+  ·
     rcases eq_or_lt_of_le hnn with h0 | hpos'
     · by_cases hra : rationalPoint a = 0
       · refine Set.Finite.subset Set.finite_empty ?_
@@ -7993,7 +7983,7 @@ theorem finite_pairSet_of_cutSigns {ι : Type*} [Fintype ι] [DecidableEq ι]
           ⟨hQa.le, hsa.2⟩ ⟨hQb.le, hsb.2⟩ h0.symm hra).choose_spec
     · exact finite_cutting_normals_of_both_isotropic (Q := Q) hpos hBQsym hBQnd hBQ (a := a)
         (b := b) (m := m) hm hQa.symm hQb.symm hpos' hD hD (hDs a ha) (hDs b hb) hint
-  · -- `a` isotropic, `b` timelike
+  ·
     have hnn' : 0 ≤ (associated Q) (rationalPoint b) (rationalPoint a) := by
       rw [associated_comm]; exact hnn
     rcases eq_or_lt_of_le hnn' with h0 | hpos'
@@ -8007,7 +7997,7 @@ theorem finite_pairSet_of_cutSigns {ι : Type*} [Fintype ι] [DecidableEq ι]
     · rw [finite_pairSigns_iff_neg]
       exact finite_cutting_normals_of_isotropic (Q := Q) hpos hBQsym hBQnd hBQ (a := b) (b := a)
         (m := m) hm hQb hQa.symm hpos' hD (hDs a ha) hint
-  · -- `a` timelike, `b` isotropic
+  ·
     rcases eq_or_lt_of_le hnn with h0 | hpos'
     · by_cases hra : rationalPoint a = 0
       · refine Set.Finite.subset Set.finite_empty ?_
@@ -8018,7 +8008,7 @@ theorem finite_pairSet_of_cutSigns {ι : Type*} [Fintype ι] [DecidableEq ι]
           ⟨hQa.le, hsa.2⟩ ⟨hQb.le, hsb.2⟩ h0.symm hra).choose_spec
     · exact finite_cutting_normals_of_isotropic (Q := Q) hpos hBQsym hBQnd hBQ (a := a) (b := b)
         (m := m) hm hQa hQb.symm hpos' hD (hDs b hb) hint
-  · -- both timelike
+  ·
     rcases eq_or_lt_of_le hnn with h0 | hpos'
     · by_cases hra : rationalPoint a = 0
       · refine Set.Finite.subset Set.finite_empty ?_
@@ -8027,7 +8017,7 @@ theorem finite_pairSet_of_cutSigns {ι : Type*} [Fintype ι] [DecidableEq ι]
         simp at hx
       · exact hdeg (exists_smul_of_associated_eq_zero_of_mem_closedSheet (Q := Q) hpos hnd ht
           ⟨hQa.le, hsa.2⟩ ⟨hQb.le, hsb.2⟩ h0.symm hra).choose_spec
-    · -- the Gram determinant is positive: `c ^ 2 - Q a * Q b ≥ 0` by the key inequality
+    ·
       set c : ℝ := (associated Q) (rationalPoint a) (rationalPoint b) with hcdef
       set A : ℝ := Q (rationalPoint a) with hAdef
       set B : ℝ := Q (rationalPoint b) with hBdef
@@ -8037,7 +8027,7 @@ theorem finite_pairSet_of_cutSigns {ι : Type*} [Fintype ι] [DecidableEq ι]
       rcases lt_or_eq_of_le (by nlinarith [hle] : (0:ℝ) ≤ c ^ 2 - A * B) with hK | hK
       · exact finite_cutting_normals_of_both_timelike (Q := Q) hpos hBQsym hBQnd hBQ (a := a)
           (b := b) (m := m) hQa hQb hpos' (by rw [← hcdef, ← hAdef, ← hBdef]; linarith)
-      · -- proportional: `b - (c / A) • a` is null and orthogonal to the timelike `a`
+      ·
         have hz : Q (rationalPoint b - (c / A) • rationalPoint a) = 0 := by
           rw [sub_eq_add_neg, ← neg_smul]
           have hexp := quadratic_expand (Q := Q) 1 (-(c / A)) (rationalPoint b) (rationalPoint a)
@@ -8093,7 +8083,6 @@ theorem cutsFinitelyOnRational_of_finiteNormValues {Q : QuadraticForm ℝ (reali
   classical
   intro P hP hPle
   obtain ⟨s, rfl⟩ := hP
-  -- a common denominator for the generators of the cone
   choose Dg hDg using fun a : V => exists_nat_smul_mem_span bs a
   set D : ℕ := ∏ a ∈ s, Dg a with hDdef
   have hDpos : 0 < D := Finset.prod_pos fun a _ => (hDg a).1
@@ -8106,7 +8095,6 @@ theorem cutsFinitelyOnRational_of_finiteNormValues {Q : QuadraticForm ℝ (reali
       ring
     rw [hDcast, mul_zsmul]
     exact Submodule.smul_mem _ _ (hDg a).2
-  -- per value of the norm
   have hval : ∀ m ∈ M, {v : V | v ∈ Submodule.span ℤ (Set.range bs) ∧
       Q (rationalPoint v) = (m : ℝ) ∧ ∃ a ∈ s, ∃ b ∈ s, 0 < (BQ v a : ℝ) ∧
         (BQ v b : ℝ) < 0}.Finite := by
@@ -8132,7 +8120,6 @@ theorem cutsFinitelyOnRational_of_finiteNormValues {Q : QuadraticForm ℝ (reali
       rcases one_signed_of_nonneg_quadratic (Q := Q) hpos hBQ ht hsheet hQv with hpos' | hneg'
       · exact absurd (hpos' b (hPle hbP)) (not_le.mpr hy)
       · exact absurd (hneg' a (hPle haP)) (not_le.mpr hx)
-  -- the cutters inject into the union of those sets
   have hinj : Set.InjOn g
       {ℓ : ↥S | CutsOn (normalForm Q (g ℓ)).toLinearMap
         (PointedCone.hull ℝ (rationalPoint '' (s : Set V)))} := by
@@ -11124,7 +11111,6 @@ theorem span_inf_ker_isotropicHalfspaceForm_eq_lineal
     ⟨hne.choose, hne.choose_spec.1, hne.choose_spec.2⟩ haff'
     (cone_topologicalClosure_map_le_span (e := e) τ)
 
-
 omit [Module.Finite ℚ V] in
 /-- The span of the projection of a cone is the image of its span. -/
 theorem map_span_eq_span_map {e : realified V} (τ : PointedCone ℝ (realified V)) :
@@ -11225,7 +11211,6 @@ theorem inf_ker_iInf_span_le_sigmaSupportSpace_of_affine
     IsModuleTopology.toContinuousAdd ℝ _
   have hσiso : IsIsotropicHalfLine Q
       (PointedCone.hull ℝ ({e} : Set (realified V))) := ⟨e, he0, he, rfl⟩
-  -- β ≥ 0 on the projection of any member of the index
   have hβ : ∀ x ∈ (τmin.1.map (Submodule.span ℝ ({e} : Set (realified V))).mkQ :
       PointedCone ℝ (realified V ⧸ Submodule.span ℝ ({e} : Set (realified V)))), 0 ≤
         isotropicHalfspaceForm Q he x := by
@@ -11310,18 +11295,15 @@ theorem projectedPolyhedron_apply_eq_zero_of_projectedMinimal
     ∀ u ∈ projectedPolyhedron Q he τmin, φ u = 0 := by
   intro u hu
   obtain ⟨hτS, hστ, -, hminimal⟩ := hmin
-  -- the functional pulled back to `L(ℝ)`
   set ψ : realified V →ₗ[ℝ] ℝ :=
     φ.comp (Submodule.span ℝ ({e} : Set (realified V))).mkQ with hψdef
   have hψτ : ∀ y ∈ τmin, 0 ≤ ψ y := by
     intro y hy
     exact hφ _ (PointedCone.mem_map.2 ⟨y, hy, rfl⟩)
-  -- the face it cuts out is a member
   have hface : (τmin ⊓ PointedCone.ofSubmodule (LinearMap.ker ψ)).IsFaceOf τmin :=
     PointedCone.isFaceOf_inf_ker hψτ
   have hF : (τmin ⊓ PointedCone.ofSubmodule (LinearMap.ker ψ)) ∈ S :=
     hface_mem hτS hface
-  -- it contains `σ`, whose points are killed by `π_I`
   have hσF : σ ≤ τmin ⊓ PointedCone.ofSubmodule (LinearMap.ker ψ) := by
     refine le_inf hστ ?_
     intro s hs
@@ -11334,13 +11316,11 @@ theorem projectedPolyhedron_apply_eq_zero_of_projectedMinimal
     have hzero : ψ s = 0 := by
       rw [hψdef, LinearMap.comp_apply, hq, map_zero]
     simpa using hzero
-  -- its polyhedron is a part of `P τmin`
   have hsub : projectedPolyhedron Q he (τmin ⊓ PointedCone.ofSubmodule (LinearMap.ker ψ)) ⊆
       projectedPolyhedron Q he τmin := by
     rintro x ⟨hx, hxA⟩
     obtain ⟨y, hy, rfl⟩ := PointedCone.mem_map.1 hx
     exact ⟨PointedCone.mem_map.2 ⟨y, hy.1, rfl⟩, hxA⟩
-  -- the face's polyhedron is nonempty: the common zero the hypothesis supplies
   obtain ⟨p, hpP, hpφ⟩ := hp
   have hneF : (projectedPolyhedron Q he
       (τmin ⊓ PointedCone.ofSubmodule (LinearMap.ker ψ))).Nonempty := by
@@ -11787,7 +11767,6 @@ theorem inf_ker_iInf_span_le_sigmaSupportSpace_of_separating
   classical
   letI : ContinuousAdd (realified V ⧸ Submodule.span ℝ ({e} : Set (realified V))) :=
     IsModuleTopology.toContinuousAdd ℝ _
-  -- the engine, as the `hzero` of `affine_section_of_separating`
   have hzero : ∀ φ : (realified V ⧸ Submodule.span ℝ ({e} : Set (realified V))) →ₗ[ℝ] ℝ,
       (∀ x ∈ (τmin.1.map (Submodule.span ℝ ({e} : Set (realified V))).mkQ :
         PointedCone ℝ (realified V ⧸ Submodule.span ℝ ({e} : Set (realified V)))), 0 ≤ φ x) →

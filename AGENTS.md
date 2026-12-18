@@ -266,7 +266,7 @@ write Lean. Each failure costs the turn that produced the file and a reformulati
 every time was the patch tool, which wrote the same content without complaint.
 
 So create and edit `.lean` files with the patch tool. Use the shell for what it is good at here
-— `rg` over mathlib, `lake env lean` on one file, reading a range out of a dependency — and not
+— `rg` over mathlib, `lake lean FILE` on one file, reading a range out of a dependency — and not
 for delivering source text through a command string.
 
 If a heredoc write does fail, do not retry it and do not shorten the file to make it fit: switch
@@ -331,7 +331,7 @@ becomes uncommittable for every stream until someone proves the lock stale and m
 aside. The visible symptom is a worker that cannot bank for hours; the cause is two
 processes that should never have been running at once.
 
-Before starting a `lake build`, `lake env lean`, or any gate that elaborates, check that
+Before starting a `lake build`, `lake lean`, or any gate that elaborates, check that
 no other Lean process is running and that the machine has room for one:
 
 ```bash

@@ -1,0 +1,79 @@
+module
+
+public import Mathlib.Algebra.Algebra.Subalgebra.Basic
+public import Mathlib.LinearAlgebra.Matrix.IsDiag
+
+local notation "M[" ι "," R "]" => Matrix ι ι R
+
+@[expose] public section
+
+universe u v w
+
+section RingEquiv
+
+lemma Matrix.mem_center_iff (R : Type*) [Ring R] (n : ℕ) (M) :
+    M ∈ Subring.center M[Fin n, R] ↔ ∃ α : (Subring.center R), M = α • 1 := by
+  constructor
+  · if h : n = 0 then subst h; exact fun _ ↦ ⟨0, Subsingleton.elim _ _⟩
+    else
+      intro h
+      rw [Subring.mem_center_iff] at h
+      have diag : Matrix.IsDiag M := fun i j hij => by
+        simpa only [single_mul_apply_same, one_mul,
+          mul_single_apply_of_ne (hbj := hij.symm)] using
+          Matrix.ext_iff.2 (h (single i i 1)) i j
+      have (i j : Fin n) : M i i = M j j := by
+        simpa [Eq.comm] using Matrix.ext_iff.2 (h (single i j 1)) i j
+      obtain ⟨b, hb⟩ : ∃ (b : R), M = b • 1 := by
+        refine ⟨M ⟨0, by omega⟩ ⟨0, by omega⟩, Matrix.ext fun i j => ?_⟩
+        if heq : i = j then subst heq; rw [this i ⟨0, by omega⟩]; simp
+        else simp [diag heq, Matrix.one_apply_ne heq]
+      suffices b ∈ Subring.center R by aesop
+      refine Subring.mem_center_iff.mpr fun g ↦ ?_
+      simpa [hb] using Matrix.ext_iff.2 (h (Matrix.diagonal fun _ ↦ g)) ⟨0, by omega⟩ ⟨0, by omega⟩
+  · rintro ⟨α, ha⟩; rw [Subring.mem_center_iff]; aesop
+
+set_option backward.isDefEq.respectTransparency false in
+def Matrix.centerEquivBase (n : ℕ) (hn : 0 < n) (R : Type*) [Ring R] :
+    Subring.center M[Fin n, R] ≃+* Subring.center R where
+  toFun A := ⟨(A.val ⟨0, by omega⟩ ⟨0, by omega⟩), by
+    obtain ⟨a, ha⟩ := (Matrix.mem_center_iff R n A.val).1 A.property
+    simp [ha, Subring.smul_def]⟩
+  invFun a := ⟨a • 1, Subring.mem_center_iff.2 fun A ↦ Matrix.ext <| by simp⟩
+  left_inv := by
+    obtain rfl | hn := eq_or_ne n 0
+    · exact fun _ ↦ Subsingleton.elim _ _
+    rintro ⟨A, hA⟩
+    obtain ⟨⟨α, hα⟩, rfl⟩ := Matrix.mem_center_iff _ _ _ |>.1 hA
+    ext : 1
+    change (α • (1 : R)) • (1 : Matrix (Fin n) (Fin n) R) = α • (1 : _)
+    simp
+  right_inv := by
+    intro ⟨r, hr⟩
+    ext : 1
+    change r • (1 : R) = _
+    simp
+  map_mul' := by
+    rintro ⟨A, hA⟩ ⟨B, hB⟩
+    rw [Matrix.mem_center_iff] at hA hB
+    obtain ⟨a, rfl⟩ := hA
+    obtain ⟨b, rfl⟩ := hB
+    simp
+  map_add' := by
+    rintro ⟨A, hA⟩ ⟨B, hB⟩
+    rw [Matrix.mem_center_iff] at hA hB
+    obtain ⟨a, rfl⟩ := hA
+    obtain ⟨b, rfl⟩ := hB
+    simp
+
+end RingEquiv
+
+section AlgEquiv
+
+variable (R A : Type u) [CommSemiring R] [Ring A] [Algebra R A]
+
+def Matrix.centerAlgEquiv (n : ℕ) (hn : 0 < n) :
+    Subalgebra.center R M[Fin n, A] ≃ₐ[R] Subalgebra.center R A :=
+  .ofCommutes (Matrix.centerEquivBase n hn A) fun _ ↦ rfl
+
+end AlgEquiv
