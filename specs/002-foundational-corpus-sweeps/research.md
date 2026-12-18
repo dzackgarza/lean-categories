@@ -314,6 +314,16 @@ image's Mathlib at `master`; a Mathlib change that breaks the build is repaired 
 **Source**: #144 and its comment of 2026-11-15; #118, body and the owner decisions of 2026-11-10 and
 2026-11-11 recorded there; #89; #178; constitution M3, M9, E5.
 
+**Addendum (#272, 2026-12-18)**: following the image includes its dependencies. A dependency with
+no commit that builds against the image's Mathlib is forked under `dzackgarza` or absorbed, never
+patched by an upstream pull request (owner, 2026-12-18: "never upstream PRs", "just fork or
+absorb"). BrauerGroup is absorbed: one checkout and one gate move at each image change, where a
+fork would add a second repository to port and gate at every move; its closure has no `sorry` and
+keeps its Apache 2.0 licence and notices (`BrauerGroup/README.md`). Recording an image digest in CI
+would hold Mathlib off by a pin and is ruled out by this decision. A failing `test-image-lock` after
+an image move is the designed signal that the pins must follow (T131). The product design of this
+repair and its independent review are in GitHub #272.
+
 ## D25. Research-book foundation intake (#226)
 
 **Source:** [Pinned catalogue, 2026-11-27](https://gist.githubusercontent.com/dzackgarza/7486d053f8ee3fe3165c0d64bcbf1fc8/raw/df4cdf1b6ee1b6bb0f438e7982265cf7aa2e8e1f/lean-formalization-catalogue.md),
