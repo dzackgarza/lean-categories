@@ -9,7 +9,7 @@ import LeanCategories.Tools.ReferenceGraph
 /-!
 # Emit the in-repository reference graph (#59)
 
-Run with `lake env lean scripts/reference_graph.lean`, or `just reference-graph`.
+Run with `lake lean scripts/reference_graph.lean`, or `just reference-graph`.
 
 Emission happens in a script elaborated with `lean`, not from a `run_cmd` inside the library build,
 for a measured reason: the environment Lean *builds* a module in does not carry theorem bodies, so
