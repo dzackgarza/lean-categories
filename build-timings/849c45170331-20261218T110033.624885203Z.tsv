@@ -1,0 +1,8 @@
+verb	caption	seconds
+Built	LeanCategories.Catalogue.Registry.Computation	7.000
+Built	LeanCategories.Catalogue.Semantics.Algebra.ComputationDerivations	1.900
+Built	LeanCategories.Catalogue.Semantics.FiniteSubsetLiteralTests	3.500
+Built	LeanCategories.Catalogue.Registry.OperationBindingTests	1.700
+Built	LeanCategories.Catalogue	1.600
+Built	LeanCategories	1.300
+Built	LeanCategories.All	4.500

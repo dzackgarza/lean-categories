@@ -79,9 +79,6 @@ section Affine
 
 variable {V ι : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
 
-
-
-
 /-- The locus realizing an assigned sign for each affine row. -/
 def signCell (g : ι → (V →ᴬ[ℝ] ℝ)) (σ : ι → SignType) : Set V :=
   {x | ∀ j, SignType.sign (g j x) = σ j}
@@ -139,7 +136,7 @@ theorem mem_weakSignCell_iff_rows {g : ι → (V →ᴬ[ℝ] ℝ)} {σ : ι → 
   · intro hx j
     have h₁ := hx (j, true)
     have h₂ := hx (j, false)
-    cases h : σ j with
+    cases h : σ j using SignType.rec with
     | zero =>
       simp only [weakSignCellRows, h, Bool.false_eq_true, ↓reduceIte,
         ContinuousAffineMap.neg_apply, neg_nonpos] at h₁ h₂
@@ -158,7 +155,7 @@ theorem signCell_subset_weakSignCell (g : ι → (V →ᴬ[ℝ] ℝ)) (σ : ι �
     signCell g σ ⊆ weakSignCell g σ := by
   intro x hx j
   have hj := hx j
-  cases h : σ j with
+  cases h : σ j using SignType.rec with
   | zero => exact sign_eq_zero_iff.mp (by simpa [h] using hj)
   | neg => exact (sign_eq_neg_one_iff.mp (by simpa [h] using hj)).le
   | pos => exact (sign_eq_one_iff.mp (by simpa [h] using hj)).le
@@ -183,7 +180,7 @@ theorem nonneg_or_nonpos_of_subset_weakSignCell
     {g : ι → (V →ᴬ[ℝ] ℝ)} {σ : ι → SignType} {S : Set V}
     (hS : S ⊆ weakSignCell g σ) (j : ι) :
     (∀ x ∈ S, 0 ≤ g j x) ∨ ∀ x ∈ S, g j x ≤ 0 := by
-  cases hs : σ j with
+  cases hs : σ j using SignType.rec with
   | zero => exact Or.inr fun x hx => ((mem_weakSignCell.mp (hS hx) j).1 hs).le
   | neg => exact Or.inr fun x hx => (mem_weakSignCell.mp (hS hx) j).2.1 hs
   | pos => exact Or.inl fun x hx => (mem_weakSignCell.mp (hS hx) j).2.2 hs
@@ -199,7 +196,7 @@ theorem openSegment_subset_signCell {g : ι → (V →ᴬ[ℝ] ℝ)} {σ : ι �
   have hxj := hx j
   have hpj := hp j
   rw [he]
-  cases h : σ j with
+  cases h : σ j using SignType.rec with
   | zero =>
     have hpx : g j p = 0 := sign_eq_zero_iff.mp (by simpa [h] using hpj)
     simp only [h] at hxj
@@ -253,7 +250,7 @@ theorem convex_signCell (g : ι → (V →ᴬ[ℝ] ℝ)) (σ : ι → SignType) 
   rw [he]
   apply convex_iInter
   intro j
-  cases σ j with
+  cases σ j using SignType.rec with
   | zero =>
     have he : {x : V | SignType.sign (g j x) = .zero} = (g j) ⁻¹' {0} := by
       ext x
@@ -282,7 +279,7 @@ theorem convex_weakSignCell (g : ι → (V →ᴬ[ℝ] ℝ)) (σ : ι → SignTy
   have hxj := hx j
   have hyj := hy j
   rw [he]
-  cases h : σ j with
+  cases h : σ j using SignType.rec with
   | zero =>
     simp only [h] at hxj hyj
     simp [hxj, hyj]
@@ -343,7 +340,7 @@ theorem mem_weakSignCell_iff_specializes {g : ι → (V →ᴬ[ℝ] ℝ)} {σ : 
     {x : V} : x ∈ weakSignCell g σ ↔ SignSpecializes (fun j => SignType.sign (g j x)) σ := by
   apply forall_congr'
   intro j
-  cases σ j with
+  cases σ j using SignType.rec with
   | zero => simp [sign_eq_zero_iff]
   | neg =>
     simp only [SignType.neg_eq_neg_one, sign_eq_zero_iff, sign_eq_neg_one_iff]
@@ -374,8 +371,6 @@ theorem weakSignCell_subset_of_specializes {g : ι → (V →ᴬ[ℝ] ℝ)} {σ 
   exact mem_weakSignCell_iff_specializes.mpr
     ((mem_weakSignCell_iff_specializes.mp hx).trans h)
 
-
-
 /-- The sign-cell partition has pairwise disjoint cells. -/
 theorem pairwiseDisjoint_signCell (g : ι → (V →ᴬ[ℝ] ℝ)) :
     Set.PairwiseDisjoint (Set.univ : Set (ι → SignType)) (signCell g) := by
@@ -401,7 +396,7 @@ theorem isExtreme_weakSignCell_of_specializes {g : ι → (V →ᴬ[ℝ] ℝ)}
       rwa [hcombo] at hzj
     have hxj := hx j
     have hyj := hy j
-    cases hs : σ j with
+    cases hs : σ j using SignType.rec with
     | zero => simpa only [hs] using hxj
     | neg =>
       simp only [hs] at hxj hyj
@@ -540,7 +535,6 @@ theorem sUnion_realizedSignCellClosures (g : ι → (V →ᴬ[ℝ] ℝ)) :
   have hx : x ∈ signCell g σ := mem_signCell_sign g x
   exact Set.mem_sUnion.mpr ⟨closure (signCell g σ), ⟨σ, ⟨x, hx⟩, rfl⟩, subset_closure hx⟩
 
-
 /-- Intersections of realized closed cells are extreme subsets of each cell;
 the intersection is allowed to be empty. -/
 theorem isExtreme_inter_of_mem_realizedSignCellClosures
@@ -551,8 +545,6 @@ theorem isExtreme_inter_of_mem_realizedSignCellClosures
   obtain ⟨σ, _, rfl⟩ := hP
   obtain ⟨τ, _, rfl⟩ := hQ
   exact isExtreme_closure_signCell_inter
-
-
 
 end Affine
 
@@ -630,9 +622,6 @@ section Interior
 variable {V ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {g : ι → (V →ᴬ[ℝ] ℝ)} {σ : ι → SignType}
 
-
-
-
 /-- A relative interior point of a realized weak sign cell satisfies all its
 strict sign conditions. This direction allows infinitely many rows. -/
 theorem intrinsicInterior_weakSignCell_subset_signCell
@@ -645,7 +634,7 @@ theorem intrinsicInterior_weakSignCell_subset_signCell
   intro j
   have hpj := mem_signCell.mp hp j
   rcases hxw j with ⟨hz, hn, hpos⟩
-  cases hs : σ j with
+  cases hs : σ j using SignType.rec with
   | zero => simp [hz hs]
   | neg =>
     have hle := hn hs
@@ -686,7 +675,7 @@ theorem signCell_subset_intrinsicInterior_weakSignCell
         (σ j = .pos → 0 ≤ g j y) := by
     intro j
     have hxj := mem_signCell.mp hx j
-    cases hs : σ j with
+    cases hs : σ j using SignType.rec with
     | zero =>
       have he : Set.EqOn (g j).toAffineMap (0 : V →ᵃ[ℝ] ℝ)
           (weakSignCell g σ) := fun y hy => (mem_weakSignCell.mp hy j).1 hs
@@ -753,7 +742,7 @@ theorem exists_zero_sign_of_affineSpan_ne_top
     rw [heq]
     apply isOpen_iInter_of_finite
     intro j
-    cases hs : σ j with
+    cases hs : σ j using SignType.rec with
     | zero => exact (hz j hs).elim
     | neg =>
       simpa only [SignType.neg_eq_neg_one, sign_eq_neg_one_iff] using
@@ -763,8 +752,6 @@ theorem exists_zero_sign_of_affineSpan_ne_top
         (isOpen_lt continuous_const (g j).continuous : IsOpen {x | 0 < g j x})
   exact hspan (top_unique (hopen.affineSpan_eq_top hne ▸
     affineSpan_mono ℝ subset_closure))
-
-
 
 end Interior
 

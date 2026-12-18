@@ -112,7 +112,8 @@ theorem baseChangeQuadWForm_assoc :
     Functor.associator_hom_app, NatTrans.id_app, Category.id_comp]
   apply QuadWFormCat.hom_ext
   · exact ModuleCat.hom_ext (Lattices.Valued.cancelBaseChange_assoc R S T U X.value)
-  · exact ModuleCat.hom_ext (Lattices.Valued.cancelBaseChange_assoc R S T U X.carrier)
+  · set_option maxRecDepth 1024 in
+    exact ModuleCat.hom_ext (Lattices.Valued.cancelBaseChange_assoc R S T U X.carrier)
 
 end Associativity
 

@@ -1,7 +1,3 @@
-/-
-Copyright (c) 2026 Dzack Garza. All rights reserved.
-Released under Apache 2.0 License as described in the file LICENSE.
--/
 module
 
 public import Mathlib.Geometry.Convex.Cone.DualFinite
@@ -132,8 +128,6 @@ private theorem linearCombination_mem_of_nonneg {ι : Type*} [Fintype ι]
     Fintype.linearCombination K v c ∈ D := by
   classical
   let L := Fintype.linearCombination K v
-  -- Induct on the number of nonzero coefficients. Opposite-sign generators
-  -- give a boundary pair whose subtraction removes at least one coefficient.
   have aux : ∀ n : ℕ, ∀ c : ι → K,
       (Function.support c).toFinite.toFinset.card = n → 0 ≤ c → 0 ≤ f (L c) → L c ∈ D := by
     intro n
@@ -142,8 +136,6 @@ private theorem linearCombination_mem_of_nonneg {ι : Type*} [Fintype ι]
       intro c hn hc hf
       by_cases hneg : ∃ j, c j ≠ 0 ∧ f (v j) < 0
       · obtain ⟨j, hcj, hj⟩ := hneg
-        -- Mathlib's finite-sum witnesses supply a positive term, whether the sum
-        -- is strictly positive or zero; nonnegative coefficients give its sign.
         have hsum : 0 ≤ ∑ i, c i * f (v i) := by
           simpa [L, Fintype.linearCombination_apply, map_sum, map_smul, smul_eq_mul] using hf
         have hex : ∃ i ∈ Finset.univ, 0 < c i * f (v i) := by
@@ -166,7 +158,7 @@ private theorem linearCombination_mem_of_nonneg {ι : Type*} [Fintype ι]
         rw [he]
         exact D.add_mem (ih _ hcard c' rfl hc' (hfn ▸ hf))
           (PointedCone.smul_mem D hr.le (hpair i j hi hj))
-      · -- With no negative-image generator in the support, each summand lies in D.
+      ·
         dsimp only [L]
         rw [Fintype.linearCombination_apply]
         apply D.sum_mem
@@ -206,7 +198,7 @@ theorem hull_halfspaceGenerators (s : Finset V) (f : V →ₗ[K] K) :
       simp [v]
     have hxC := hx.1
     rw [← he] at hxC
-    obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun ({c : K // 0 ≤ c})).mp hxC
+    obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun (Nonneg K)).mp hxC
     have hc' : Fintype.linearCombination K v (fun i => (c i : K)) = x := by
       simpa only [Fintype.linearCombination_apply, Nonneg.coe_smul] using hc
     have hfx : 0 ≤ f x := by simpa using hx.2
