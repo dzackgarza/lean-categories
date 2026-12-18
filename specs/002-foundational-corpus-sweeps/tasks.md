@@ -80,11 +80,12 @@ they do not create duplicate implementations.
 ### CAS-directed precedence
 
 The owner's 2026-12-12 cas-dsl assignment adds the complete public-API transport
-closure [010 T001–T015](../010-public-api-functorial-transport/tasks.md).
+closure [010 T001–T015](../010-public-api-functorial-transport/tasks.md),
+with its local routing tasks T018–T022 for the providers at other repositories.
 For a cas-dsl-directed assignment, take that closure before broad category or
-corpus work, following only its actual missing prerequisites. Complete software
-adoption T014 precedes mathematical T001 and the separate early resident producer
-T015. T015 can complete without T011, T168 or the new extension mathematics.
+corpus work, following only its actual missing prerequisites. Software adoption
+T014 follows its routing tasks T018/T019 and precedes the separate early resident
+producer T015; it precedes no mathematical task, and T001 does not wait for it. T015 can complete without T011, T168 or the new extension mathematics.
 Initial T001–T008 and publication T011 feed cas-dsl T160. Its working baseline
 is frozen at T168; T009/T010 remain absent from that initial pin and unexposed
 to baseline development. Isolated formal preparation may precede the freeze;

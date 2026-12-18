@@ -48,7 +48,7 @@ mathematical and runtime completion gates remain open.
 | E3 | Existing contribution lessons remain binding; no new engineering policy is created. |
 | E4, E8 | T013 requires a real current formal edit/diagnostic/refresh under its actual admitted budgets, then separately measures the original warm CAS cell response below two seconds after initialization on that tuple. Any optimization addresses an observed obstruction at its actual owner, without an invented benchmark programme. |
 | E5 | All implementation remains on the existing supported platform and exact toolchain tuple. |
-| E6, E7 | Separate software T014 adopts the published ai-review-ci feature000 T009 recorder/reader/publication tuple locally before resident-producer T015 begins. Its real existing-caller check binds actual source/input/constituent evidence to immediate local and published history. The mathematical tasks do not wait for it; formal checks made after it lands record through its boundary, and no second ledger is introduced. |
+| E6, E7 | Separate software T014 adopts the published ai-review-ci feature000 T009 recorder/reader/publication tuple locally before resident-producer T015 begins. Local routing tasks T019 (ai-review-ci feature000 T009) and T018 (the ai feature000 T004 native checkpoint that tuple hands to a `speckit.nativeGit` repository) are its prerequisites. In this repository T014's publication boundary is that T018 checkpoint; T014 adds no second CI publication of the records. Its real existing-caller check binds actual source/input/constituent evidence to immediate local and published history. The mathematical tasks do not wait for it; formal checks made after it lands record through its boundary, and no second ledger is introduced. |
 | E10 | Implementation uses the shared admitted producer and preserves unrelated work. Delivery is by forward commits at the actual owner; the exact task assignment does not bypass resource admission or another task's prerequisites. |
 
 The formal model and interface are the existing Lean declarations and the
@@ -66,16 +66,18 @@ declarations stated in each task; it does not create another scheduler.
 
 | Milestone | Tasks | Exit |
 | --- | --- | --- |
-| Local recording adoption | T014 | The existing Lean caller, reader and ordinary publication use the released QC009 tuple, with a complete focused real-caller acceptance before T015. It does not gate the mathematical tasks. |
+| Routed providers | T018, T019 | T018 routes [ai feature000 T004](https://github.com/dzackgarza/ai/issues/84) and T019 routes [ai-review-ci feature000 T009](https://github.com/dzackgarza/ai-review-ci/issues/573); each is accepted on its provider's delivery on that repository's main, with that revision as evidence. Routing tasks T020–T023 do the same for cas-dsl feature001 T168, T180, T179 and T182 ([cas-dsl#2](https://github.com/dzackgarza/cas-dsl/issues/2)) at their first local consumer below. |
+| Local recording adoption | T014, after T018/T019 | The existing Lean caller, reader and ordinary publication use the released QC009 tuple, with a complete focused real-caller acceptance before T015. It does not gate the mathematical tasks. |
 | Early resident producer | T015, after T014 | One admitted resident owner and attached clients supply the complete finite-core synchronization/checkpoint/refresh/recovery interface. It can proceed alongside the witness and has no T011/T168/T009 input. |
 | Mathematical public interface | T001–T003 | Finite set/map, coproduct and pointed constructors expose their full guaranteed APIs. |
 | Constructive functorial transport | T004–T008 | $F$, $U$, products, composites and separating domains have checked definitions and laws. |
 | Initial formal publication | T011 | T001–T008, including the minimal finite core/cardinality regression, are published at an exact checked pin for cas-dsl T160 and the initial contract/leaves. |
-| Working runtime baseline | cas-dsl T160–T168 | The consumer implements the initial witness and records its baseline freeze at T168. |
+| Working runtime baseline | cas-dsl T160–T168, routed by T020 after T011 | The consumer implements the initial witness and records its baseline freeze at T168. T020 is a prerequisite of T009 and T012. |
 | Compositional growth against the freeze | T009–T010 | Independently supplied derived-operation and source-category bodies use the frozen primitive APIs unchanged; isolated formal preparation is allowed. |
-| Fixed diagonal source | cas-dsl T180, after T168 and T009 | A separate acceptance author publishes and qualifies the independently fixed C11 source with exact selected map/projection expectations on a separate reproduction of the frozen consumer before T179. |
+| Fixed diagonal source | cas-dsl T180, routed by T021 after T020 and T009 | A separate acceptance author publishes and qualifies the independently fixed C11 source with exact selected map/projection expectations on a separate reproduction of the frozen consumer before T179. |
 | Final formal publication | T012 | The extension definitions, laws and fresh import evidence are published for cas-dsl T169. This release enables its runtime acceptance. |
-| Finite-core feedback | T013, after T015/T011/CAS T168/T009, completed CAS T180 and T179 | Complete current-version formal edit/refresh meets its governed budgets, and the refreshed initialized C11 observation meets the separate original warm-cell bound. T015 already supplies the complete early resident interface, which remains required throughout this integration. |
+| Current-consumer operation | cas-dsl T179, routed by T022 after T015/T011/T009 and T021 | The consumer delivers the complete initialized current-CAS operation and observation on the fixed C11 source. |
+| Finite-core feedback | T013, after T015/T011/T009, T021 (CAS T180) and T022 (CAS T179) | Complete current-version formal edit/refresh meets its governed budgets, and the refreshed initialized C11 observation meets the separate original warm-cell bound. T015 already supplies the complete early resident interface, which remains required throughout this integration. |
 | Elementary downstream prerequisites | Formal005 T192–T194, then formal001 T434–T436 | After T172, publish selected mono/Arrow/Over objects and squares, followed by selected finite cones/cocones, images, compatible mediators and containment-admitted mono factors. These complete interfaces serve cas-dsl T174/T175 without claiming a full category version. |
 | Shared declaration inputs | Formal005 T195–T203; formal009 T174–T179; formal003 T102–T104 | Publish the precise predicate/core, elementary linear, selected module-construction, bilinear, fold and divisibility interfaces in [declaration-producers.md](declaration-producers.md). Existing general mathematics is reused; only the actual missing public-body/admission release is completed here. |
 | Later mathematical interfaces | The 447 exact owner child tasks in downstream-owners.md | Each demanded domain's public API and proof obligations are completed at its owner after cas-dsl T172. |
@@ -206,10 +208,11 @@ packet format, forwarding table, or memory of how an object was constructed.
 | cas-dsl 001 T160 | T001–T008 and their initial checked publication T011. |
 | cas-dsl 001 T161, T163, T165–T168 | The corresponding public signatures, executable derivations, laws and comparisons delivered by T011. |
 | cas-dsl 001 T169 | Independently supplied T009–T010 through the separate post-freeze publication T012. |
-| cas-dsl 001 T180 | Completed T011 and the actual post-T168 T009 publication; an independent author publishes and qualifies the fixed C11 source on a separate frozen-consumer reproduction. |
-| cas-dsl 001 T179 | Completed T015/T011, the actual post-T168 T009 publication and completed T180's fixed C11 source; it delivers the complete current-CAS operation/observation before T013. |
+| cas-dsl 001 T168 (routed by T020) | Completed T011; T009 and T012 list T020. |
+| cas-dsl 001 T180 (routed by T021) | Completed T011 and the actual post-T168 T009 publication; an independent author publishes and qualifies the fixed C11 source on a separate frozen-consumer reproduction. |
+| cas-dsl 001 T179 (routed by T022) | Completed T015/T011, the actual post-T168 T009 publication and completed T180's fixed C11 source; it delivers the complete current-CAS operation/observation before T013. |
 | cas-dsl 001 T171 | Completed T179 and T013, the complete finite-core feedback child; unrelated #248 matrices are not prerequisites. |
-| cas-dsl final compatible base freeze | The immutable final compatible base, after fixed C01–C14 and mixed-engine evidence from T011/T012, T009/T010, T169/T170/T179/T171 and T013. No independent extension choice is preselected. The CAS-DSL owner assigns its own exact task ID. |
+| cas-dsl 001 T182, final compatible base freeze (routed by T023 after T012/T013) | The immutable final compatible base, after fixed C01–C14 and mixed-engine evidence from T011/T012, T009/T010, T169/T170/T179/T171 and T013. No independent extension choice is preselected. T016 lists T023. |
 | cas-dsl independent protected-source task | T016's actual extension definitions and fixed mathematical statements; the independent acceptance author fixes literal questions and protected expected relations before affected native work. The CAS-DSL owner assigns its own exact task ID. |
 | cas-dsl independent trial task | T017's complete checked additive release and the protected source; it executes both unchanged-base trials. The CAS-DSL owner assigns its own exact task ID. |
 | cas-dsl 001 T172 | The native owner's verification of the tested final published tuple and the complete fixed and independently chosen acceptance, before later category versions. |
@@ -270,20 +273,20 @@ unchecked Unit selection of `owner-sdd` is not the dispatcher for these bound
 research assignments. Preserve the approved task text and checkbox states;
 do not reorder a task list, sign a worker's own allocation, or bypass an
 unmet mathematical prerequisite. T014 precedes T015 and no mathematical task; T015 may
-start as soon as T014 is complete. T013 is separately allocated only with completed
-T015/T011, CAS T168's actual working baseline, T009's actual post-baseline
-source addition, CAS T180's independently fixed C11 source and CAS T179's complete
-initialized current-consumer release. Its full checkbox closes only after the
+start as soon as T014 is complete. T013's prerequisites are T015/T011, T009's actual post-baseline
+source addition, and routing tasks T021 (CAS T180's independently fixed C11 source) and
+T022 (CAS T179's complete initialized current-consumer release); T009 lists T020
+(CAS T168's actual working baseline). Its full checkbox closes only after the
 whole current-consumer acceptance; T171's final integration follows that result.
 Display T013 after T009 and before T010/T012 so a later extension release or
 T169 completion is not an accidental software-dispatch prerequisite.
 
 ## Existing feedback-loop owner
 
-Before T014's local adoption, the separate shared producer must publish [ai-review-ci feature000 T009][core-recording]. Its exact
+T014's local adoption uses the released [ai-review-ci feature000 T009][core-recording] tuple and, because this repository has `speckit.nativeGit`, the [ai feature000 T004](https://github.com/dzackgarza/ai/issues/84) native checkpoint that tuple hands over. Each is a local routing task of this plan, listed by bare ID in T014's prerequisites, under the [workflow runbook rule](https://github.com/dzackgarza/ai/blob/0f4fb3817961debe6a4790a4a3a6500e77665409/spec-kit/workflows/README.md#L114-L127) that work in another repository is a local task accepted on its delivered result: T018 routes ai T004 and T019 routes QC T009, in the form of [ai-review-ci feature000 T014](https://github.com/dzackgarza/ai-review-ci/blob/c1678a6/specs/000-feedback-loop/tasks.md#L129-L146). The same rule gives every other capability that another repository's task delivers to this feature a local routing task: T020–T023 route [cas-dsl feature001 T168, T180, T179 and T182](https://github.com/dzackgarza/cas-dsl/blob/0c679138e10e215d5de8bae023a854c88efca505/specs/001-categorical-research-language/tasks.md), each accepted on its delivery on cas-dsl main, with the local prerequisites that the provider itself consumes (T020: T011; T021: T009, T020; T022: T015, T011, T009, T021; T023: T012, T013). QC T009's exact
 inputs are [ai feature000 T001][timing-contract] and QC feature000
-T001/T002/T003/T006/T008: the shared contract, identity/recording, Python/Sage/native
-subwork, Lean work, and hook/focused integration required by the core. The
+T001/T002/T003/T006/T008/T014: the shared contract, identity/recording, Python/Sage/native
+subwork, Lean work, hook/focused integration required by the core, and the route of ai T004's native checkpoint. In this repository that checkpoint, routed locally by T018, is T014's publication boundary; T014 adds no second CI publication of the records. The
 receiving software implementer completes T014's local adoption of that released
 interface and actual revision before T015's resident work. Mathematical checks
 do not wait for it. T014's fixed local selector performs one admitted
