@@ -13,6 +13,14 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import foundational_frontier as frontier
 
 
+class CatalogueCoverageTest(unittest.TestCase):
+    def test_munkres_includes_both_heading_levels(self):
+        path = REPO_ROOT / "corpus/foundational-corpus-units-fc02-munkres.md"
+        units = frontier.parse_catalogue(path)
+        self.assertEqual(len({unit.unit_id for unit in units}), 844)
+        self.assertIn("FC02-C08-U001", {unit.unit_id for unit in units})
+
+
 class DefinitionReadinessTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
