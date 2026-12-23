@@ -268,8 +268,9 @@ core-dependencies.dot, not by a second completion tracker.
 
 ## Shared-environment feedback owner
 
-The complete first-use recording adoption is feature010 T014, before mathematical
-T001 and the separately assignable early resident/admission producer T015. T015
+The complete first-use recording adoption is feature010 T014, after its routing tasks
+T018/T019 and before the separately assignable early resident/admission producer T015;
+it precedes no mathematical task. T015
 has no T011, T168 or new-mathematics prerequisite. Cas-dsl T171 consumes the
 separate complete feature010 T013 feedback qualification. That later task uses
 completed T015/T011, the actual T168 freeze, T009's genuine post-freeze diagonal
