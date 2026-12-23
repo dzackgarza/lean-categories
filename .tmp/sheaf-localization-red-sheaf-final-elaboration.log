@@ -1,0 +1,17 @@
+run=cab1c59f stage=reproduce-final revision=42173299df5f0e11fb3152cc1a610c0ea7a42a57 toolchain=leanprover/lean4:v4.37.0-rc1 mathlib=e5c22707fb09aec4979c1180a35373a7ad3c365a host=Linux 6.8.0-147-generic x86_64 GNU/Linux input=LeanCategories/Homological/SheafAB4StarCounterexample.lean command=flock-w-600-lake-env-lean-with-built-deps
+started=2026-11-30T19:47:55Z
+LeanCategories/Homological/SheafAB4StarCounterexample.lean:476:42: warning: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+LeanCategories/Homological/SheafAB4StarCounterexample.lean:488:11: error: type class instance expected
+  ?m.5
+LeanCategories/Homological/SheafAB4StarCounterexample.lean:502:8: warning: The instance assumption `[AB4Star (TopCat.Sheaf AddCommGrpCat ↧ShrinkingCStar)]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : AB4Star (TopCat.Sheaf AddCommGrpCat ↧ShrinkingCStar) := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+Command exited with non-zero status 1
+elapsed=0:19.95 max_rss_kb=27520 exit=1
+finished=2026-11-30T19:48:15Z
+observed_exit=1

@@ -1,0 +1,158 @@
+test-file: LeanCategories.CategoryTheory.OneCat.ClassifierTests (LEAN_TEST_TIMEOUT=60s)
+run: 6fc0a7de1d9d-20261203T202035.198709958Z
+revision: 6fc0a7de1d9d90849a682cf7097f34cb8d9eab54
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.ClassifierTests
+build-timing: durable log -> build-logs/6fc0a7de1d9d-20261203T202035.198709958Z.log
+build-timing: timing log -> build-timings/6fc0a7de1d9d-20261203T202035.198709958Z.log
+✔ [1907/1914] Built LeanCategories.CategoryTheory.OneCat.Classifier (292ms)
+⚠ [1909/1914] Built LeanCategories.Foundation.Mathlib (302ms)
+warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+⚠ [1911/1914] Built LeanCategories.Algebra.Concrete.Magmas (414ms)
+warning: LeanCategories/Algebra/Concrete/Magmas.lean:119:1: '/-- Forgetful to the selected unital-magma host. -/
+def toUnitalMagmaFunctor : UnitalMagmaWithInv.{u} ⥤ UnitalMagma.{u}
+    where
+  obj A := A.toUnitalMagma
+  map {A B} f := f.toHom' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+✖ [1913/1914] Building LeanCategories.CategoryTheory.OneCat.ClassifierTests (384ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/build/lib/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/build/lib/lean/LeanCategories/CategoryTheory/OneCat/ClassifierTests.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/build/lib/lean/LeanCategories/CategoryTheory/OneCat/ClassifierTests.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/build/ir/LeanCategories/CategoryTheory/OneCat/ClassifierTests.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t001/.lake/build/ir/LeanCategories/CategoryTheory/OneCat/ClassifierTests.setup.json --json
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:56:2: Type mismatch
+  Classifier.ofProperty_isProperty ?m.4
+has type
+  (Classifier.ofProperty ?m.4).IsProperty
+but is expected to have type
+  commutativityClassifier.IsProperty
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:56:35: Application type mismatch: The argument
+  Algebra.IsCommutativeMagma
+has type
+  MagmaCat → Prop
+but is expected to have type
+  ObjectProperty ↑?m.2
+in the application
+  Classifier.ofProperty_isProperty Algebra.IsCommutativeMagma
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:78:26: unknown tactic
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:78:22: unsolved goals
+a : Fin 2
+⊢ 1 * a = a
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:86:26: unknown tactic
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:86:22: unsolved goals
+a : Fin 3
+⊢ 1 * a = a
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:93:26: unknown tactic
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:93:22: unsolved goals
+a : unitalA.underlyingSet
+⊢ a * a = 1
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:100:26: unknown tactic
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:100:22: unsolved goals
+a : unitalB.underlyingSet
+⊢ a * sorry = 1
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:106:28: unknown tactic
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:106:24: unsolved goals
+a b : withInvA.toUnitalMagma.underlyingSet
+⊢ sorry = sorry * sorry
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:116:47: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:116:56: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:118:24: Tactic `decide` proved that the proposition
+  ¬True
+is false
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:115:13: declaration uses `sorry`
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:115:23: declaration uses `sorry`
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:115:33: declaration uses `sorry`
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:115:42: declaration uses `sorry`
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:115:51: declaration uses `sorry`
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:115:58: This simp argument is unused:
+  nonUnitProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [withInvA, withInvB, unitalA, unitalB, homAB, Fin.isValue, Fin.zero_eta, Fin.mk_one,
+    Fin.reduceFinMk, if_true, if_false, reduceDIte, Fin.mk.injEq, Fin.val_mk] at hinv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:116:4: This simp argument is unused:
+  Fin.zero_eta
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [withInvA, withInvB, unitalA, unitalB, homAB, nonUnitProduct, Fin.isValue, Fin.mk_one,
+    Fin.reduceFinMk, if_true, if_false, reduceDIte, Fin.mk.injEq, Fin.val_mk] at hinv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:116:18: This simp argument is unused:
+  Fin.mk_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [withInvA, withInvB, unitalA, unitalB, homAB, nonUnitProduct, Fin.isValue, Fin.zero_eta,
+    Fin.reduceFinMk, if_true, if_false, reduceDIte, Fin.mk.injEq, Fin.val_mk] at hinv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:116:30: This simp argument is unused:
+  Fin.reduceFinMk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [withInvA, withInvB, unitalA, unitalB, homAB, nonUnitProduct, Fin.isValue, Fin.zero_eta, Fin.mk_one,
+    if_true, if_false, reduceDIte, Fin.mk.injEq, Fin.val_mk] at hinv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:116:47: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [withInvA, withInvB, unitalA, unitalB, homAB, nonUnitProduct, Fin.isValue, Fin.zero_eta, Fin.mk_one,
+    Fin.reduceFinMk, if_false, reduceDIte, Fin.mk.injEq, Fin.val_mk] at hinv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:116:56: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [withInvA, withInvB, unitalA, unitalB, homAB, nonUnitProduct, Fin.isValue, Fin.zero_eta, Fin.mk_one,
+    Fin.reduceFinMk, if_true, reduceDIte, Fin.mk.injEq, Fin.val_mk] at hinv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:116:66: This simp argument is unused:
+  reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [withInvA, withInvB, unitalA, unitalB, homAB, nonUnitProduct, Fin.isValue, Fin.zero_eta, Fin.mk_one,
+    Fin.reduceFinMk, if_true, if_false, Fin.mk.injEq, Fin.val_mk] at hinv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:116:78: This simp argument is unused:
+  Fin.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [withInvA, withInvB, unitalA, unitalB, homAB, nonUnitProduct, Fin.isValue, Fin.zero_eta, Fin.mk_one,
+    Fin.reduceFinMk, if_true, if_false, reduceDIte, Fin.val_mk] at hinv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:117:4: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [withInvA, withInvB, unitalA, unitalB, homAB, nonUnitProduct, Fin.isValue, Fin.zero_eta, Fin.mk_one,
+    Fin.reduceFinMk, if_true, if_false, reduceDIte, Fin.mk.injEq] at hinv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:121:47: Invalid argument name `u` for function `Algebra.inverse`
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:123:2: No goals to be solved
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:128:49: Invalid argument name `u` for function `Algebra.inverse`
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:136:21: Invalid argument name `u` for function `Algebra.inverse`
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:136:64: Invalid argument name `u` for function `Algebra.inverse`
+error: LeanCategories/CategoryTheory/OneCat/ClassifierTests.lean:135:8: (kernel) unknown constant 'LeanCategories.ClassifierTests.inverse_isStructure'
+Some required targets logged failures:
+- LeanCategories.CategoryTheory.OneCat.ClassifierTests
+error: build failed
+build-timing: 3 timed module jobs -> build-timings/6fc0a7de1d9d-20261203T202035.198709958Z.tsv
+build-timing: exit status 1
+error: Recipe `test-file` failed with exit code 1

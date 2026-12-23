@@ -1,0 +1,29 @@
+# selector rejection at 3642851631a3ee5e7d3bd4d38548be4d443d7835
+## just test-file
+error: Recipe `test-file` got 0 positional arguments but takes 1
+usage:
+    just test-file FILE
+exit=1
+## just test-file nope.lean
+test-file: no such Lean file: nope.lean
+error: Recipe `test-file` failed with exit code 2
+exit=2
+## just test-file .tmp/probe/empty.lean
+test-file: an empty source file selects no elaboration case
+error: Recipe `test-file` failed with exit code 2
+exit=2
+## just test-file justfile
+test-file: expected one .lean source path
+error: Recipe `test-file` failed with exit code 2
+exit=2
+## just test-file .tmp/probe/ok.lean .tmp/probe/ok.lean
+error: Justfile does not contain recipe `.tmp/probe/ok.lean`
+exit=1
+## just check-file
+error: Recipe `check-file` got 0 positional arguments but takes 1
+usage:
+    just check-file FILE
+exit=1
+## just check-file a.lean b.lean
+error: Justfile does not contain recipe `b.lean`
+exit=1

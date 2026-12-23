@@ -1,0 +1,38 @@
+run: 849c45170331-20261218T112510.143926193Z
+revision: 849c45170331c6b10e51c5e58a447dede08eacbb
+toolchain: leanprover/lean4:v4.37.0
+host: vm
+mathlib_revision: d9b52be35d67acc443d5524b8c8766ce6c777716
+input: BrauerGroup
+⚠ [5064/5210] Replayed BrauerGroup.Mathlib.RingTheory.Morita.End
+warning: BrauerGroup/Mathlib/RingTheory/Morita/End.lean:229:37: `Finsupp.coe_finsetSum` has been deprecated: Use `FunLike.coe_sum` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_8} {α : Type u_9} {ι : Type u_10} {β : α → Type u_11} [inst : DFunLike F α β]
+    [inst_1 : (a : α) → AddCommMonoid (β a)] [inst_2 : AddCommMonoid F] [IsZeroApply F] [IsAddApply F] (s : Finset ι)
+    (f : ι → F), ⇑(∑ i ∈ s, f i) = ∑ i ∈ s, ⇑(f i)
+instead of
+  ∀ {α : Type u_1} {ι : Type u_2} {N : Type u_10} [inst : AddCommMonoid N] (S : Finset ι) (f : ι → α →₀ N),
+    ⇑(∑ i ∈ S, f i) = ∑ i ∈ S, ⇑(f i)
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_finsetSum` to `FunLike.coe_sum x`).
+warning: BrauerGroup/Mathlib/RingTheory/Morita/End.lean:230:30: `Finsupp.coe_finsetSum` has been deprecated: Use `FunLike.coe_sum` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_8} {α : Type u_9} {ι : Type u_10} {β : α → Type u_11} [inst : DFunLike F α β]
+    [inst_1 : (a : α) → AddCommMonoid (β a)] [inst_2 : AddCommMonoid F] [IsZeroApply F] [IsAddApply F] (s : Finset ι)
+    (f : ι → F), ⇑(∑ i ∈ s, f i) = ∑ i ∈ s, ⇑(f i)
+instead of
+  ∀ {α : Type u_1} {ι : Type u_2} {N : Type u_10} [inst : AddCommMonoid N] (S : Finset ι) (f : ι → α →₀ N),
+    ⇑(∑ i ∈ S, f i) = ∑ i ∈ S, ⇑(f i)
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_finsetSum` to `FunLike.coe_sum x`).
+⚠ [5078/5210] Replayed BrauerGroup.Mathlib.RingTheory.SimpleRing.TensorProduct
+warning: BrauerGroup/Mathlib/RingTheory/SimpleRing/TensorProduct.lean:232:2: This central dot `·` is isolated; please merge it with the next line.
+
+Note: This linter can be disabled with `set_option linter.style.cdot false`
+warning: BrauerGroup/Mathlib/RingTheory/SimpleRing/TensorProduct.lean:238:2: This central dot `·` is isolated; please merge it with the next line.
+
+Note: This linter can be disabled with `set_option linter.style.cdot false`
+Build completed successfully (6253 jobs).
+build-timing: exit status 0

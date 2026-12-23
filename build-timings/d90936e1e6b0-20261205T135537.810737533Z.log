@@ -1,0 +1,43 @@
+run: d90936e1e6b0-20261205T135537.810737533Z
+revision: d90936e1e6b0c8c9d9bf2fadd7d49642e4be51dc
+toolchain: leanprover/lean4:v4.37.0-rc2
+host: ubuntu
+mathlib_revision: f32678fb6cd34a4a6cd8eb0f89cab6197b079716
+input: just cache
+cache-get: mathlib: this worktree's tree is already linked from /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/mathlib/f32678fb6cd34a4a6cd8eb0f89cab6197b079716-leanprover_lean4_v4.37.0-rc2, nothing to fetch
+cache-get: BrauerGroup: this worktree's tree is already linked from /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/BrauerGroup/3e643ad7ff61ce41d76d277f09af16ec7a75c7d6-leanprover_lean4_v4.37.0-rc2, nothing to fetch
+cache-get: plausible: this worktree's tree is already linked from /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/plausible/10a034bc597af9a00d9a375e525ec4a2cc927a07-leanprover_lean4_v4.37.0-rc2, nothing to fetch
+cache-get: LeanSearchClient: this worktree's tree is already linked from /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/LeanSearchClient/ea7f49dfb79d83c4be55752d361cac9a90586fb4-leanprover_lean4_v4.37.0-rc2, nothing to fetch
+cache-get: importGraph: this worktree's tree is already linked from /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/importGraph/8ed31b1765ebc5b43f2076e6c166c578db04cc12-leanprover_lean4_v4.37.0-rc2, nothing to fetch
+cache-get: proofwidgets: this worktree's tree is already linked from /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/proofwidgets/5ba14dbfd751c6cabd0e00ec7e483dbb058a4d1a-leanprover_lean4_v4.37.0-rc2, nothing to fetch
+cache-get: aesop: this worktree's tree is already linked from /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/aesop/b6c08e4ab3d2e53692e6ff1d59c05756b30633a7-leanprover_lean4_v4.37.0-rc2, nothing to fetch
+cache-get: Qq: this worktree's tree is already linked from /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/Qq/7a1919c71246628c549c802b971212a21af77eb3-leanprover_lean4_v4.37.0-rc2, nothing to fetch
+cache-get: batteries: this worktree's tree is already linked from /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/batteries/e8e5cbcdeaa844fd93d3b5cab6b64b05f16d633b-leanprover_lean4_v4.37.0-rc2, nothing to fetch
+cache-get: checkdecls: this worktree's tree is already linked from /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/checkdecls/3d425859e73fcfbef85b9638c2a91708ef4a22d4-leanprover_lean4_v4.37.0-rc2, nothing to fetch
+cache-get: Cli: this worktree's tree is already linked from /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.git/lake-build-store/Cli/ede83ee5d3be8ccd213d851768a67f53536c52b1-leanprover_lean4_v4.37.0-rc2, nothing to fetch
+cache-get: store: every entry is named by some worktree's manifest
+cache-get: mathlib: All targets up-to-date (18358 jobs).
+cache-get: BrauerGroup: All targets up-to-date (8130 jobs).
+cache-get: plausible: All targets up-to-date (28 jobs).
+cache-get: LeanSearchClient: All targets up-to-date (10 jobs).
+cache-get: importGraph: All targets up-to-date (106 jobs).
+cache-get: proofwidgets: All targets up-to-date (62 jobs).
+cache-get: aesop: All targets up-to-date (346 jobs).
+cache-get: Qq: All targets up-to-date (30 jobs).
+cache-get: batteries: All targets up-to-date (402 jobs).
+cache-get: checkdecls: All targets up-to-date (4 jobs).
+cache-get: Cli: All targets up-to-date (8 jobs).
+cache-get: mathlib: 8765 oleans at f32678fb6cd3, toolchain leanprover_lean4_v4.37.0-rc2
+cache-get: BrauerGroup: 84 oleans at 3e643ad7ff61, toolchain leanprover_lean4_v4.37.0-rc2
+cache-get: plausible: 13 oleans at 10a034bc597a, toolchain leanprover_lean4_v4.37.0-rc2
+cache-get: LeanSearchClient: 4 oleans at ea7f49dfb79d, toolchain leanprover_lean4_v4.37.0-rc2
+cache-get: importGraph: 52 oleans at 8ed31b1765eb, toolchain leanprover_lean4_v4.37.0-rc2
+cache-get: proofwidgets: 27 oleans at 5ba14dbfd751, toolchain leanprover_lean4_v4.37.0-rc2
+cache-get: aesop: 132 oleans at b6c08e4ab3d2, toolchain leanprover_lean4_v4.37.0-rc2
+cache-get: Qq: 14 oleans at 7a1919c71246, toolchain leanprover_lean4_v4.37.0-rc2
+cache-get: batteries: 200 oleans at e8e5cbcdeaa8, toolchain leanprover_lean4_v4.37.0-rc2
+cache-get: checkdecls: 1 oleans at 3d425859e73f, toolchain leanprover_lean4_v4.37.0-rc2
+cache-get: Cli: 3 oleans at ede83ee5d3be, toolchain leanprover_lean4_v4.37.0-rc2
+cache-get: store: every entry is named by some worktree's manifest
+elapsed_seconds: 9.201
+build-timing: exit status 0

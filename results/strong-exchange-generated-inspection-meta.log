@@ -1,0 +1,7 @@
+run: lean-categories-strong-exchange-checktype-repair
+phase: generated equation and audit exception inspection
+revision: 9aba4509ef74b10f4b6ae42ba6326e844616784f
+command: lake env lean -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true .tmp/StrongExchangeGeneratedEquationInspection.lean
+started: 2026-12-03T18:00:46Z
+terminal_status: 0
+finished: 2026-12-03T18:01:07Z

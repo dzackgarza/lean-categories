@@ -1,0 +1,1 @@
+{"ok":true,"result":{"success":true,"messages":[],"traces":[],"next_handle":{"epoch":1,"raw":{"value":"runAt:11552067187711804769:22285-860865332652:0"},"session":"21419-856103068233","workspaceId":"beam-cli-project"},"document_progress":{"done":true,"updates":86,"range_end_line":368},"workspace":{"root":"/home/runner/work/lean-categories/lean-categories"}}}

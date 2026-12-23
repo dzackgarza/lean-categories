@@ -1,0 +1,8 @@
+run: d90936e1e6b0-20261205T135558.220985017Z
+revision: d90936e1e6b0c8c9d9bf2fadd7d49642e4be51dc
+toolchain: leanprover/lean4:v4.37.0-rc2
+host: ubuntu
+mathlib_revision: f32678fb6cd34a4a6cd8eb0f89cab6197b079716
+input: lake env lean LeanCategories/Tools/AxiomAudit.lean
+elapsed_seconds: 1.650
+build-timing: exit status 0

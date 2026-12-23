@@ -1,0 +1,6 @@
+run: lean-categories-graded-sections-opposites
+phase: post-fix focused elaboration
+command: just loop LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Sections.lean
+started: 2026-12-03T16:06:55Z
+terminal_status: 0
+finished: 2026-12-03T16:07:04Z

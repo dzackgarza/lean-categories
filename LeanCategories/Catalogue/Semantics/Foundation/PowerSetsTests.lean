@@ -33,11 +33,42 @@ run_meta do
   validatePowerObject state row
   let expectRefusal (label : String) (name : Name) := do
     let rejected ← try
-        validatePowerObject state { row with directImage := some name }
+        validatePowerObject state { row with directImage := name }
         pure false
       catch _ => pure true
     unless rejected do throwError "accepted {label} as the whole direct-image action"
   expectRefusal "the global-image operation" ``image
   expectRefusal "a source specialized to the natural numbers" ``specializedDirectImage
+
+  for bad in [{ row with image := row.extent },
+      { row with inverseImage := row.image },
+      { row with imagePreimageAdjunction := ``imageFactor_comp }] do
+    let rejected ← try
+        validatePowerObject state bad
+        pure false
+      catch _ => pure true
+    unless rejected do throwError "accepted a wrong power-object signature"
+
+/-- The two even-integer images agree by negation of the witness, without enumeration. -/
+example :
+    image ℤ ℤ (TypeCat.ofHom fun n => 2 * n) =
+      image ℤ ℤ (TypeCat.ofHom fun n => -2 * n) := by
+  apply ConcreteCategory.hom_ext
+  intro t
+  apply Set.ext
+  intro z
+  change (∃ n : ℤ, 2 * n = z) ↔ ∃ n : ℤ, -2 * n = z
+  constructor <;> rintro ⟨n, hn⟩ <;> exact ⟨-n, by omega⟩
+
+/-- The even and odd images differ at zero, using the generic image declaration. -/
+example :
+    image ℤ ℤ (TypeCat.ofHom fun n => 2 * n) ≠
+      image ℤ ℤ (TypeCat.ofHom fun n => 2 * n + 1) := by
+  intro h
+  have hz : (0 : ℤ) ∈ image ℤ ℤ (TypeCat.ofHom fun n => 2 * n) point := ⟨0, rfl⟩
+  rw [h] at hz
+  obtain ⟨n, hn⟩ := hz
+  change 2 * n + 1 = 0 at hn
+  omega
 
 end CasCatalogue.Foundation.PowerSetsTests

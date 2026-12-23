@@ -47,19 +47,13 @@ abbrev LatticesOverRings : Type (u + 1) := bilIsLattice.{u}.FullSubcategory
 
 /-- The lattice property classifier on `Bil`: the full subcategory inclusion. -/
 noncomputable def latticeClassifier :
-    PropertyClassifier.{u + 1, u} (Cat.of BilinFormsOverRings.{u}) where
-  total := Cat.of LatticesOverRings.{u}
-  forget := bilIsLattice.{u}.ι.toCatHom
-  full := inferInstanceAs bilIsLattice.{u}.ι.Full
-  faithful := inferInstanceAs bilIsLattice.{u}.ι.Faithful
+    PropertyClassifier.{u + 1, u} (Cat.of BilinFormsOverRings.{u}) :=
+  PropertyClassifier.ofProperty bilIsLattice
 
 /-- A property of `Bil`, as the full-subcategory classifier. -/
 noncomputable def bilPropertyClassifier (P : ObjectProperty BilinFormsOverRings.{u}) :
-    PropertyClassifier.{u + 1, u} (Cat.of BilinFormsOverRings.{u}) where
-  total := Cat.of P.FullSubcategory
-  forget := P.ι.toCatHom
-  full := inferInstanceAs P.ι.Full
-  faithful := inferInstanceAs P.ι.Faithful
+    PropertyClassifier.{u + 1, u} (Cat.of BilinFormsOverRings.{u}) :=
+  PropertyClassifier.ofProperty P
 
 /-- A finite carrier. -/
 def bilIsFinite : ObjectProperty BilinFormsOverRings.{u} :=

@@ -1,0 +1,29 @@
+command: lake env lean -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true logs/axioms-probe.lean
+probe:    logs/axioms-probe.lean (same content as the committed probe)
+toolchain: leanprover/lean4:v4.37.0-rc1 | mathlib: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd | revision: 4250e45fe95b5afa0e1c99e642d80548aaf1b732
+
+import LeanCategories.CategoryTheory.OneCat.ClassifierTests
+
+/-! Raw `#print axioms` outputs for the T001 evidence package (feature-005-t001). -/
+
+#print axioms LeanCategories.Classifier.ofProperty_isProperty
+#print axioms LeanCategories.Classifier.IsProperty.isStructure
+#print axioms LeanCategories.Classifier.eq_of_isStructure
+#print axioms LeanCategories.ClassifierTests.commutativityClassifier_isProperty
+#print axioms LeanCategories.ClassifierTests.inverse_isStructure
+#print axioms LeanCategories.ClassifierTests.inverse_isStructure_not_isProperty
+#print axioms LeanCategories.ClassifierTests.noInverseHomLift
+
+--- elaborator output ---
+'LeanCategories.Classifier.ofProperty_isProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Classifier.IsProperty.isStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Classifier.eq_of_isStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ClassifierTests.commutativityClassifier_isProperty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.ClassifierTests.inverse_isStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.ClassifierTests.inverse_isStructure_not_isProperty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.ClassifierTests.noInverseHomLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=1.22 s wall | exit=0 (status of the command above)

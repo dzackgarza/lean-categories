@@ -1,0 +1,16 @@
+'AlgebraicGeometry.Proj.baseChangeProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicGeometry.Proj.isPullback_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicGeometry.Proj.baseChangeIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicGeometry.Proj.baseChangeIso_hom_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicGeometry.Proj.baseChangeIso_hom_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicGeometry.Proj.isPullback_map_of_isBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.GradedAlgebra.baseChangeLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.GradedAlgebra.bijective_baseChangeLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.GradedAlgebra.baseChangeLiftInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.GradedAlgebra.baseChangeLift_baseChangeLiftInv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.GradedAlgebra.baseChangeLiftInv_baseChangeLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HomogeneousIdeal.irrelevant_le_map_of_isBaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]

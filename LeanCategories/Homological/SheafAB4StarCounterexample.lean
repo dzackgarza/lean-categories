@@ -1,19 +1,10 @@
-/-
-Copyright (c) 2026 Dzack Garza. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
+
 module
 
 public import LeanCategories.Homological.SheafPresheafComparison
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
 
-/-!
-# A shrinking-fibre space for the sheaf AB4* counterexample
 
-This is the topological witness used for Weibel §3.5: one base point together with countably many
-copies of `ℂˣ`. A neighbourhood of the base point contains every fibre outside a finite set.
-The `n`th winding coordinate is the identity on the `n`th fibre and one on every other fibre.
--/
 
 
 @[expose] public section
@@ -30,11 +21,11 @@ namespace ShrinkingCStar
 
 open Set
 
-/-- An open set supported in one fibre. -/
+
 def fiberSet (n : ℕ) (U : Set ℂˣ) : Set ShrinkingCStar :=
   {x | ∃ z, z ∈ U ∧ x = .fiber n z}
 
-/-- A neighbourhood of the base point containing every fibre outside a finite set. -/
+
 def tailSet (F : Finset ℕ) : Set ShrinkingCStar :=
   {x | x = .base ∨ ∃ n z, n ∉ F ∧ x = .fiber n z}
 
@@ -66,7 +57,7 @@ theorem isOpen_tailSet (F : Finset ℕ) : IsOpen (tailSet F) :=
   · rintro ⟨rfl, hz⟩
     exact ⟨z, hz, rfl⟩
 
-/-- Every open neighbourhood of the base point contains a cofinite tail of whole fibres. -/
+
 theorem exists_tail_subset_of_isOpen {U : Set ShrinkingCStar} (hU : IsOpen U)
     (hb : ShrinkingCStar.base ∈ U) : ∃ F : Finset ℕ, tailSet F ⊆ U := by
   change TopologicalSpace.GenerateOpen generators U at hU
@@ -100,7 +91,7 @@ theorem exists_tail_subset_of_isOpen {U : Set ShrinkingCStar} (hU : IsOpen U)
       rcases ih T hTS hbT with ⟨F, hF⟩
       exact ⟨F, fun x hx => Set.mem_sUnion_of_mem (hF hx) hTS⟩
 
-/-- A whole fibre embeds continuously into the shrinking-fibre space. -/
+
 def fiberEmbedding (n : ℕ) : C(ℂˣ, ShrinkingCStar) :=
   ⟨ShrinkingCStar.fiber n, by
     rw [continuous_generateFrom_iff]
@@ -130,7 +121,7 @@ def fiberEmbedding (n : ℕ) : C(ℂˣ, ShrinkingCStar) :=
         rw [this]
         exact isOpen_univ⟩
 
-/-- The `n`th winding coordinate: identity on the `n`th copy of `ℂˣ`, one elsewhere. -/
+
 def winding (n : ℕ) : ShrinkingCStar → Additive ℂˣ
   | .base => Additive.ofMul 1
   | .fiber m z => if m = n then Additive.ofMul z else Additive.ofMul 1
@@ -171,7 +162,7 @@ end ShrinkingCStar
 
 open ShrinkingCStar
 
-/-- Coordinatewise complex exponential on countable products. -/
+
 noncomputable def piComplexExpAddHom : (ℕ → ℂ) →ₜ+ (ℕ → Additive ℂˣ) where
   toFun f n := complexExpAddHom (f n)
   map_zero' := by funext n; exact complexExpAddHom.map_zero
@@ -179,11 +170,11 @@ noncomputable def piComplexExpAddHom : (ℕ → ℂ) →ₜ+ (ℕ → Additive �
   continuous_toFun := continuous_pi fun n =>
     complexExpAddHom.continuous.comp (continuous_apply n)
 
-/-- The simultaneous winding section on the shrinking-fibre space. -/
+
 def simultaneousWinding : C(ShrinkingCStar, ℕ → Additive ℂˣ) :=
   ⟨fun x n => winding n x, continuous_pi continuous_winding⟩
 
-/-- Every neighbourhood of the base point contains one whole fibre. -/
+
 theorem exists_full_fiber_in_open (U : Opens ShrinkingCStar)
     (hb : ShrinkingCStar.base ∈ U) :
     ∃ n : ℕ, ∀ z : ℂˣ, ShrinkingCStar.fiber n z ∈ U := by
@@ -201,8 +192,7 @@ theorem exists_full_fiber_in_open (U : Opens ShrinkingCStar)
   refine ⟨n, fun z => hF ?_⟩
   exact (fiber_mem_tailSet_iff F n z).2 hnF
 
-/-- No neighbourhood of the base point admits continuous logarithms of all winding coordinates
-simultaneously. -/
+
 theorem no_simultaneous_log_on_neighborhood (U : Opens ShrinkingCStar)
     (hb : ShrinkingCStar.base ∈ U) :
     ¬ ∃ s : C(U, ℕ → ℂ),
@@ -226,8 +216,7 @@ theorem no_simultaneous_log_on_neighborhood (U : Opens ShrinkingCStar)
   change complexExpAddHom (l z) = Additive.ofMul z
   simpa [l, j] using h
 
-/-- Evaluation at one coordinate as a continuous additive homomorphism out of a countable
-product. -/
+
 def piEvalContinuousAddHom (A : Type) [AddCommGroup A] [TopologicalSpace A]
     [IsTopologicalAddGroup A] (n : ℕ) : (ℕ → A) →ₜ+ A where
   toFun f := f n
@@ -235,15 +224,14 @@ def piEvalContinuousAddHom (A : Type) [AddCommGroup A] [TopologicalSpace A]
   map_add' _ _ := rfl
   continuous_toFun := continuous_apply n
 
-/-- The continuous-function sheaf into a countable product, with its coordinate projections. -/
+
 noncomputable def continuousAddSheafPiCone (X : TopCat) (A : Type) [AddCommGroup A]
     [TopologicalSpace A] [IsTopologicalAddGroup A] :
     Fan (fun _ : ℕ => continuousAddSheaf X A) :=
   Fan.mk (continuousAddSheaf X (ℕ → A)) fun n =>
     continuousAddSheafMap X (piEvalContinuousAddHom A n)
 
-/-- The morphism into the continuous-function sheaf of a countable product induced by a family
-of morphisms into the coordinate sheaves. -/
+
 noncomputable def continuousAddSheafPiLift (X : TopCat) (A : Type) [AddCommGroup A]
     [TopologicalSpace A] [IsTopologicalAddGroup A]
     (s : Fan (fun _ : ℕ => continuousAddSheaf X A)) :
@@ -283,9 +271,7 @@ noncomputable def continuousAddSheafPiLift (X : TopCat) (A : Type) [AddCommGroup
       exact congrArg
         (fun q : C((Opens.toTopCat X).obj (unop V), TopCat.of A) => q x) h }⟩
 
-/-- Continuous maps into a product are exactly families of continuous coordinate maps, hence the
-continuous-function sheaf into `ℕ → A` is the categorical countable product of the coordinate
-continuous-function sheaves. -/
+
 noncomputable def continuousAddSheafPiConeIsLimit (X : TopCat) (A : Type) [AddCommGroup A]
     [TopologicalSpace A] [IsTopologicalAddGroup A] :
     IsLimit (continuousAddSheafPiCone X A) :=
@@ -314,28 +300,26 @@ noncomputable def continuousAddSheafPiConeIsLimit (X : TopCat) (A : Type) [AddCo
       exact congrArg
         (fun q : C((Opens.toTopCat X).obj (unop U), TopCat.of A) => q x) h)
 
-/-- The canonical categorical product is isomorphic to the concrete continuous-function
-sheaf with product target. -/
+
 noncomputable def continuousAddSheafPiIso (X : TopCat) (A : Type) [AddCommGroup A]
     [TopologicalSpace A] [IsTopologicalAddGroup A] :
     (∏ᶜ fun _ : ℕ => continuousAddSheaf X A) ≅ continuousAddSheaf X (ℕ → A) :=
   (limit.isLimit (Discrete.functor fun _ : ℕ => continuousAddSheaf X A)).conePointUniqueUpToIso
     (continuousAddSheafPiConeIsLimit X A)
 
-/-- The countable discrete family of exponential morphisms. -/
+
 noncomputable def expSheafDiagramHom (X : TopCat) :
     Discrete.functor (fun _ : ℕ => continuousAddSheaf X ℂ) ⟶
       Discrete.functor (fun _ : ℕ => continuousAddSheaf X (Additive ℂˣ)) :=
   Discrete.natTrans fun _ => expSheafHom X
 
-/-- Coordinatewise exponential as a morphism between the corresponding continuous-function
-sheaves on the shrinking-fibre space. -/
+
 noncomputable def piExpSheafHom :
     continuousAddSheaf (TopCat.of ShrinkingCStar) (ℕ → ℂ) ⟶
       continuousAddSheaf (TopCat.of ShrinkingCStar) (ℕ → Additive ℂˣ) :=
   continuousAddSheafMap (TopCat.of ShrinkingCStar) piComplexExpAddHom
 
-/-- Coordinatewise exponential commutes with every product projection. -/
+
 theorem piExpSheafHom_proj (n : ℕ) :
     piExpSheafHom ≫
         (continuousAddSheafPiCone (TopCat.of ShrinkingCStar) (Additive ℂˣ)).proj n =
@@ -351,8 +335,7 @@ theorem piExpSheafHom_proj (n : ℕ) :
   intro x
   rfl
 
-/-- The morphism induced by the concrete product universal property from the coordinate
-exponential maps. -/
+
 noncomputable def concreteProductExpSheafHom :
     continuousAddSheaf (TopCat.of ShrinkingCStar) (ℕ → ℂ) ⟶
       continuousAddSheaf (TopCat.of ShrinkingCStar) (ℕ → Additive ℂˣ) :=
@@ -371,8 +354,7 @@ theorem concreteProductExpSheafHom_proj (n : ℕ) :
   exact (continuousAddSheafPiConeIsLimit
     (TopCat.of ShrinkingCStar) (Additive ℂˣ)).fac _ ⟨n⟩
 
-/-- Coordinatewise exponential is the morphism induced by the concrete product universal
-property. -/
+
 theorem piExpSheafHom_eq_concreteProduct :
     piExpSheafHom = concreteProductExpSheafHom := by
   apply Fan.IsLimit.hom_ext
@@ -380,8 +362,7 @@ theorem piExpSheafHom_eq_concreteProduct :
   intro n
   exact (piExpSheafHom_proj n).trans (concreteProductExpSheafHom_proj n).symm
 
-/-- The concrete universal-property product map agrees with the canonical `lim.map` after the
-canonical product objects are identified with continuous-function sheaves. -/
+
 theorem concreteProductExpSheafHom_eq_categoricalProduct :
     concreteProductExpSheafHom =
       (continuousAddSheafPiIso (TopCat.of ShrinkingCStar) ℂ).inv ≫
@@ -447,8 +428,7 @@ theorem concreteProductExpSheafHom_eq_categoricalProduct :
       rw [← Category.assoc, hSproj]
       rfl
 
-/-- Under the concrete product identifications, the categorical product of the coordinate
-exponential maps is exactly coordinatewise exponential. -/
+
 theorem piExpSheafHom_eq_categoricalProduct :
     piExpSheafHom =
       (continuousAddSheafPiIso (TopCat.of ShrinkingCStar) ℂ).inv ≫
@@ -456,14 +436,13 @@ theorem piExpSheafHom_eq_categoricalProduct :
         (continuousAddSheafPiIso (TopCat.of ShrinkingCStar) (Additive ℂˣ)).hom :=
   piExpSheafHom_eq_concreteProduct.trans concreteProductExpSheafHom_eq_categoricalProduct
 
-/-- Each coordinate exponential is an epimorphism of sheaves on the shrinking-fibre space. -/
+
 theorem expSheafHom_epi_shrinking :
     Epi (expSheafHom (TopCat.of ShrinkingCStar)) :=
   (TopCat.Sheaf.isLocallySurjective_iff_epi _).1
     (expSheafHom_isLocallySurjective (TopCat.of ShrinkingCStar))
 
-/-- The coordinatewise exponential is not an epimorphism of sheaves on the shrinking-fibre
-space: its simultaneous winding section has no local lift at the base point. -/
+
 theorem piExpSheafHom_not_epi : ¬ Epi piExpSheafHom := by
   intro hEpi
   have hloc : TopCat.Presheaf.IsLocallySurjective piExpSheafHom.hom :=
@@ -482,13 +461,12 @@ theorem piExpSheafHom_not_epi : ¬ Epi piExpSheafHom := by
     (fun q : C((Opens.toTopCat X).obj V, TopCat.of (ℕ → Additive ℂˣ)) => q x) hs
   exact h
 
-/-- Sheaves of abelian groups on the shrinking-fibre space have arbitrary products. -/
+
 noncomputable instance shrinkingCStarSheafAddCommGrpHasProducts :
     HasProducts.{0} (TopCat.Sheaf AddCommGrpCat (TopCat.of ShrinkingCStar)) :=
-  fun _ => inferInstance
+  ⟨fun _ => inferInstance⟩
 
-/-- The discrete family of coordinate exponential morphisms is an epimorphism in the functor
-category, because each coordinate is an epimorphism. -/
+
 theorem expSheafDiagramHom_epi :
     Epi (expSheafDiagramHom (TopCat.of ShrinkingCStar)) := by
   apply (CategoryTheory.NatTrans.epi_iff_epi_app _).2
@@ -498,15 +476,14 @@ theorem expSheafDiagramHom_epi :
 
 attribute [local instance] expSheafDiagramHom_epi
 
-/-- AB4* would force the coordinatewise exponential product map to be an epimorphism. -/
+
 theorem piExpSheafHom_epi_of_AB4Star
     [hAB4Star : AB4Star (TopCat.Sheaf AddCommGrpCat (TopCat.of ShrinkingCStar))] :
     Epi piExpSheafHom := by
   rw [piExpSheafHom_eq_categoricalProduct]
   infer_instance
 
-/-- Sheaves of abelian groups on the shrinking-fibre space are complete but do not satisfy
-Weibel's AB4*: countable products fail to preserve the epimorphic family of exponential maps. -/
+
 theorem shrinkingCStarSheafAddCommGrp_not_AB4Star :
     ¬ AB4Star (TopCat.Sheaf AddCommGrpCat (TopCat.of ShrinkingCStar)) := by
   intro hAB4Star

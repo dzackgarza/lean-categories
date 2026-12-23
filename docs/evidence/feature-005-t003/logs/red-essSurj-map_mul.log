@@ -1,0 +1,36 @@
+LeanCategories/CategoryTheory/OneCat/OperationClassifierTests.lean:431:13: warning: This simp argument is unused:
+  Category.comp_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Category.id_comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LeanCategories/CategoryTheory/OneCat/OperationClassifierTests.lean:431:31: warning: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Category.comp_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LeanCategories/CategoryTheory/OneCat/OperationClassifierTests.lean:564:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ConcreteCategory.hom prod.fst) (prodPair ?x ?y)
+in the target expression
+  id (a * b) = id a * id b
+
+S : Semigrp
+this : Semigroup (opTwoCarrier (opTwoOfSemigroup S)) :=
+  { mul := fun a b => (ConcreteCategory.hom (opTwoMul (opTwoOfSemigroup S))) (prodPair a b), mul_assoc := ⋯ }
+a b : opTwoCarrier (opTwoOfSemigroup S)
+hmul : a * b = (ConcreteCategory.hom (opTwoMul (opTwoOfSemigroup S))) (prodPair a b)
+⊢ id (a * b) = id a * id b
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    id (a * b)
+  has type
+    opTwoCarrier (opTwoOfSemigroup S)
+  but is expected to have type
+    ↑S
+  in the application
+    Eq (id (a * b))

@@ -21,7 +21,7 @@ Next 5 open units in source traversal order:
 | `FC01-C01-U040` | Reusable comparison | `FC01-C01-U015`, `FC01-C01-U017`, `FC01-C01-U033` | ready by recorded prerequisites | legacy-direct; resolve legacy mapping |
 | `FC01-C02-U011` | Reusable example | `FC01-C01-U047`, `FC01-C02-U009`, `FC01-C02-U010` | ready by recorded prerequisites | unmatched; residue audit |
 | `FC01-C02-U012` | Reusable example | `FC01-C01-U041`, `FC01-C02-U009`, `FC01-C02-U010` | ready by recorded prerequisites | unmatched; residue audit |
-| `FC01-C02-U013` | Construction/comparison | `FC01-C02-U007`, `FC01-C02-U008`, `FC01-C02-U009` | ready by recorded prerequisites | mathlib; theorem clause pending |
+| `FC01-C02-U013` | Construction/comparison | `FC01-C02-U007`, `FC01-C02-U008`, `FC01-C02-U009` | ready by recorded prerequisites | mathlib; theorem clauses pending |
 
 ## FC02 — Theorems
 
@@ -33,11 +33,11 @@ Next 5 open units in source traversal order:
 
 | Unit | Kind | Prerequisites | Unit blockers | Mapping action |
 | --- | --- | --- | --- | --- |
-| `FC02-C01-U001` | Convention/notation | — | ready by recorded prerequisites | mathlib; theorem clause pending |
-| `FC02-C01-U004` | Convention/notation | — | ready by recorded prerequisites | mathlib; theorem clause pending |
-| `FC02-C01-U006` | Logical convention | — | ready by recorded prerequisites | mathlib; theorem clause pending |
-| `FC02-C01-U010` | Logical convention | — | ready by recorded prerequisites | mathlib; theorem clause pending |
-| `FC02-C01-U011` | Convention | — | ready by recorded prerequisites | mathlib; theorem clause pending |
+| `FC02-C01-U001` | Convention/notation | — | ready by recorded prerequisites | mathlib; theorem clauses pending |
+| `FC02-C01-U004` | Convention/notation | — | ready by recorded prerequisites | mathlib; theorem clauses pending |
+| `FC02-C01-U006` | Logical convention | — | ready by recorded prerequisites | mathlib; theorem clauses pending |
+| `FC02-C01-U010` | Logical convention | — | ready by recorded prerequisites | mathlib; theorem clauses pending |
+| `FC02-C01-U011` | Convention | — | ready by recorded prerequisites | mathlib; theorem clauses pending |
 
 ## FC03 — Theorems
 
@@ -66,7 +66,7 @@ Next 5 open units in source traversal order:
 | Unit | Kind | Prerequisites | Unit blockers | Mapping action |
 | --- | --- | --- | --- | --- |
 | `FC04-C01-U053` | Proposition 1.15: Zero-divisors via radicals of annihilators | `FC04-C01-U012`, `FC04-C01-U049`, `FC04-C01-U052` | ready by recorded prerequisites | unmatched; residue audit |
-| `FC04-C02-U020` | Definition: Faithful module | `FC04-C02-U018`, `FC04-C02-U019` | ready by recorded prerequisites | reference-port; theorem clause pending |
+| `FC04-C02-U020` | Definition: Faithful module | `FC04-C02-U018`, `FC04-C02-U019` | ready by recorded prerequisites | reference-port; theorem clauses pending |
 | `FC04-C02-U028` | Proposition 2.3: Finite generation via finite free quotient | `FC04-C02-U008`, `FC04-C02-U022`, `FC04-C02-U027` | ready by recorded prerequisites | unmatched; residue audit |
 | `FC04-C02-U037` | Proposition 2.9: Exactness detected by Hom | `FC04-C02-U004`, `FC04-C02-U005`, `FC04-C02-U035` | ready by recorded prerequisites | unmatched; residue audit |
 | `FC04-C02-U042` | Proposition 2.11: Euler relation for an exact sequence | `FC04-C02-U035`, `FC04-C02-U040` | ready by recorded prerequisites | unmatched; residue audit |
@@ -127,8 +127,8 @@ Next 5 open units in source traversal order:
 
 | Unit | Kind | Prerequisites | Unit blockers | Mapping action |
 | --- | --- | --- | --- | --- |
-| `FC07-C00-U001` | Definition — deformation retraction | — | ready by recorded prerequisites | reference-port; theorem clause pending |
-| `FC07-C00-U002` | Definition/construction — mapping cylinder | `FC07-C00-U001` | ready by recorded prerequisites | reference-port; theorem clause pending |
+| `FC07-C00-U001` | Definition — deformation retraction | — | ready by recorded prerequisites | reference-port; theorem clauses pending |
+| `FC07-C00-U002` | Definition/construction — mapping cylinder | `FC07-C00-U001` | ready by recorded prerequisites | reference-port; theorem clauses pending |
 | `FC07-C00-U009` | Example 0.1 | — | ready by recorded prerequisites | unmatched; residue audit |
 | `FC07-C00-U010` | Example 0.2 | — | ready by recorded prerequisites | unmatched; residue audit |
 | `FC07-C00-U011` | Example 0.3 | — | ready by recorded prerequisites | unmatched; residue audit |
@@ -167,7 +167,7 @@ No per-unit residue remains; the whole-source ledger is still authoritative.
 
 ## FC09 — Theorems
 
-Delivered/directly reusable by mapping: **170/516**; pending realization: **346** (mathlib=5, reference-port=41, unmatched=300).
+Delivered/directly reusable by mapping: **170/516**; pending realization: **346** (mathlib=5, reference-port=42, unmatched=299).
 Delivered/direct-reuse spans: `FC09-C01-U001`–`FC09-C01-U004`, `FC09-C01-U006`, `FC09-C01-U010`–`FC09-C01-U012`, `FC09-C01-U015`–`FC09-C01-U016`, `FC09-C01-U018`–`FC09-C01-U019`, `FC09-C01-U021`–`FC09-C01-U023`, `FC09-C01-U025`, `FC09-C01-U028`–`FC09-C01-U030`, `FC09-C01-U032`, `FC09-C01-U035`–`FC09-C01-U036`, `FC09-C01-U039`, `FC09-C01-U043`, `FC09-C01-U046`, `FC09-C01-U048`–`FC09-C01-U049`, `FC09-C01-U051`, `FC09-C01-U053`–`FC09-C01-U054`, `FC09-C01-U056`–`FC09-C01-U060`, `FC09-C01-U062`, `FC09-C01-U064`–`FC09-C01-U065`, `FC09-C01-U069`, `FC09-C01-U073`, `FC09-C01-U075`, `FC09-C01-U078`–`FC09-C01-U079`, `FC09-C01-U081`–`FC09-C01-U085`, `FC09-C01-U087`–`FC09-C01-U088`, `FC09-C01-U091`–`FC09-C01-U092`, `FC09-C01-U118`, `FC09-C01-U122`, `FC09-C01-U127`, `FC09-C02-U003`, `FC09-C02-U006`, `FC09-C02-U008`, `FC09-C02-U010`, `FC09-C02-U013`, `FC09-C02-U017`, `FC09-C02-U019`, `FC09-C02-U022`–`FC09-C02-U025`, `FC09-C02-U031`–`FC09-C02-U032`, `FC09-C02-U034`–`FC09-C02-U035`, `FC09-C02-U037`, `FC09-C02-U046`, `FC09-C02-U054`–`FC09-C02-U055`, `FC09-C02-U057`, `FC09-C02-U064`, `FC09-C02-U091`, `FC09-C03-U001`, `FC09-C03-U006`, `FC09-C03-U012`–`FC09-C03-U013`, `FC09-C03-U017`, `FC09-C03-U020`–`FC09-C03-U021`, `FC09-C03-U023`–`FC09-C03-U024`, `FC09-C03-U031`, `FC09-C03-U045`–`FC09-C03-U048`, `FC09-C03-U054`–`FC09-C03-U056`, `FC09-C03-U059`, `FC09-C03-U061`, `FC09-C03-U065`–`FC09-C03-U067`, `FC09-C03-U078`, `FC09-C03-U080`–`FC09-C03-U081`, `FC09-C03-U088`, `FC09-C03-U099`, `FC09-C03-U114`, `FC09-C03-U127`, `FC09-C04-U004`–`FC09-C04-U005`, `FC09-C04-U010`, `FC09-C04-U017`–`FC09-C04-U019`, `FC09-C04-U026`, `FC09-C04-U034`, `FC09-C04-U038`, `FC09-C04-U042`–`FC09-C04-U043`, `FC09-C04-U079`, `FC09-C05-U023`, `FC09-C05-U028`–`FC09-C05-U029`, `FC09-C05-U032`, `FC09-C05-U035`, `FC09-C06-U026`, `FC09-C06-U046`, `FC09-C06-U052`, `FC09-C06-U058`, `FC09-C06-U065`, `FC09-C06-U067`, `FC09-C06-U084`, `FC09-C06-U089`, `FC09-C07-U001`, `FC09-C07-U003`, `FC09-C07-U005`, `FC09-C07-U007`–`FC09-C07-U010`, `FC09-C07-U012`, `FC09-C07-U014`, `FC09-C07-U018`, `FC09-C07-U021`–`FC09-C07-U023`, `FC09-C07-U026`–`FC09-C07-U028`, `FC09-C07-U031`–`FC09-C07-U032`, `FC09-C07-U048`, `FC09-C07-U050`–`FC09-C07-U051`, `FC09-C07-U055`–`FC09-C07-U056`, `FC09-C07-U067`–`FC09-C07-U068`, `FC09-C07-U071`–`FC09-C07-U072`, `FC09-C07-U079`, `FC09-C07-U083`, `FC09-C07-U086`, `FC09-C07-U090`, `FC09-C07-U095`–`FC09-C07-U096`, `FC09-C07-U101`, `FC09-C07-U117`, `FC09-C07-U120`, `FC09-C07-U138`, `FC09-C07-U140`, `FC09-C07-U159`.
 Phase blocker: Sweep III is not complete corpus-wide: FC06, FC08, FC09, FC10, FC11, FC12, FC13, FC14, FC15, FC16, FC17.
 
@@ -179,7 +179,7 @@ Next 5 open units in source traversal order:
 | `FC09-C01-U024` | Example / comparison | — | ready by recorded prerequisites | unmatched; residue audit |
 | `FC09-C01-U040` | Lemma (4.3) | — | ready by recorded prerequisites | unmatched; residue audit |
 | `FC09-C01-U066` | Proposition (8.3) | — | ready by recorded prerequisites | unmatched; residue audit |
-| `FC09-C01-U070` | Definition / construction | — | ready by recorded prerequisites | mathlib; theorem clause pending |
+| `FC09-C01-U070` | Definition / construction | — | ready by recorded prerequisites | mathlib; theorem clauses pending |
 
 ## FC10 — Definitions
 
@@ -207,15 +207,14 @@ Next 5 open units in source traversal order:
 
 ## FC11 — Definitions
 
-Delivered/directly reusable by mapping: **377/388**; pending realization: **11** (reference-port=1, unmatched=10).
-Delivered/direct-reuse spans: `FC11-C01-U001`–`FC11-C01-U004`, `FC11-C01-U006`–`FC11-C01-U008`, `FC11-C01-U010`–`FC11-C01-U011`, `FC11-C01-U013`, `FC11-C01-U016`–`FC11-C01-U017`, `FC11-C01-U019`–`FC11-C01-U021`, `FC11-C01-U024`–`FC11-C01-U029`, `FC11-C01-U032`–`FC11-C01-U033`, `FC11-C01-U037`, `FC11-C01-U039`–`FC11-C01-U044`, `FC11-C01-U046`–`FC11-C01-U048`, `FC11-C01-U050`–`FC11-C01-U051`, `FC11-C01-U056`–`FC11-C01-U057`, `FC11-C01-U060`–`FC11-C01-U062`, `FC11-C01-U064`–`FC11-C01-U070`, `FC11-C01-U072`, `FC11-C01-U075`–`FC11-C01-U078`, `FC11-C01-U080`–`FC11-C01-U084`, `FC11-C01-U086`, `FC11-C01-U090`–`FC11-C01-U092`, `FC11-C01-U097`–`FC11-C01-U098`, `FC11-C01-U101`, `FC11-C01-U108`–`FC11-C01-U113`, `FC11-C01-U115`–`FC11-C01-U116`, `FC11-C01-U122`–`FC11-C01-U123`, `FC11-C01-U125`, `FC11-C01-U127`, `FC11-C01-U129`, `FC11-C01-U131`, `FC11-C01-U135`, `FC11-C01-U139`, `FC11-C01-U141`–`FC11-C01-U142`, `FC11-C01-U145`–`FC11-C01-U146`, `FC11-C02-U002`–`FC11-C02-U003`, `FC11-C02-U006`, `FC11-C02-U018`, `FC11-C02-U029`, `FC11-C02-U031`, `FC11-C03-U001`–`FC11-C03-U004`, `FC11-C03-U008`, `FC11-C04-U001`–`FC11-C04-U002`, `FC11-C04-U005`, `FC11-C04-U008`, `FC11-C04-U012`, `FC11-C04-U015`, `FC11-C04-U019`, `FC11-C04-U026`, `FC11-C04-U032`, `FC11-C04-U044`, `FC11-C04-U046`–`FC11-C04-U050`, `FC11-C04-U055`–`FC11-C04-U056`, `FC11-C04-U059`, `FC11-C04-U062`, `FC11-C04-U067`, `FC11-C04-U069`, `FC11-C05-U001`–`FC11-C05-U002`, `FC11-C05-U004`–`FC11-C05-U005`, `FC11-C05-U009`, `FC11-C05-U011`–`FC11-C05-U012`, `FC11-C05-U017`, `FC11-C05-U022`–`FC11-C05-U023`, `FC11-C05-U025`, `FC11-C05-U029`–`FC11-C05-U030`, `FC11-C05-U034`, `FC11-C05-U039`, `FC11-C05-U041`, `FC11-C05-U052`–`FC11-C05-U054`, `FC11-C05-U056`–`FC11-C05-U057`, `FC11-C05-U063`, `FC11-C05-U065`, `FC11-C06-U001`–`FC11-C06-U005`, `FC11-C06-U007`–`FC11-C06-U011`, `FC11-C06-U013`–`FC11-C06-U016`, `FC11-C06-U022`–`FC11-C06-U023`, `FC11-C06-U025`, `FC11-C06-U027`–`FC11-C06-U028`, `FC11-C06-U030`–`FC11-C06-U031`, `FC11-C06-U035`, `FC11-C06-U042`, `FC11-C06-U049`, `FC11-C06-U051`–`FC11-C06-U052`, `FC11-C06-U054`–`FC11-C06-U055`, `FC11-C06-U058`, `FC11-C07-U001`, `FC11-C07-U008`, `FC11-C07-U014`, `FC11-C07-U018`, `FC11-C07-U021`, `FC11-C07-U025`, `FC11-C08-U004`, `FC11-C08-U007`, `FC11-C09-U002`, `FC11-C09-U009`, `FC11-C09-U017`, `FC11-C09-U020`, `FC11-C09-U022`–`FC11-C09-U023`, `FC11-C10-U007`, `FC11-C10-U013`, `FC11-C11-U001`, `FC11-C11-U003`, `FC11-C11-U005`, `FC11-C11-U010`, `FC11-C11-U021`, `FC11-C12-U001`, `FC11-C12-U004`, `FC11-C12-U006`, `FC11-C12-U027`–`FC11-C12-U029`, `FC11-C12-U036`, `FC11-C12-U040`, `FC11-C13-U002`–`FC11-C13-U005`, `FC11-C13-U011`, `FC11-C13-U020`–`FC11-C13-U021`, `FC11-C13-U024`, `FC11-C13-U026`, `FC11-C13-U028`, `FC11-C13-U033`, `FC11-C14-U001`–`FC11-C14-U002`, `FC11-C14-U005`–`FC11-C14-U007`, `FC11-C14-U014`, `FC11-C14-U016`, `FC11-C14-U028`, `FC11-C14-U035`, `FC11-C14-U037`–`FC11-C14-U038`, `FC11-C16-U001`–`FC11-C16-U002`, `FC11-C16-U004`, `FC11-C16-U006`–`FC11-C16-U007`, `FC11-C16-U010`, `FC11-C16-U012`–`FC11-C16-U013`, `FC11-C16-U017`–`FC11-C16-U018`, `FC11-C16-U022`–`FC11-C16-U027`, `FC11-C16-U029`–`FC11-C16-U031`, `FC11-C16-U036`, `FC11-C16-U038`–`FC11-C16-U039`, `FC11-C17-U001`, `FC11-C17-U003`–`FC11-C17-U004`, `FC11-C17-U006`–`FC11-C17-U008`, `FC11-C17-U010`, `FC11-C17-U014`, `FC11-C17-U018`, `FC11-C17-U021`, `FC11-C17-U030`, `FC11-C17-U036`, `FC11-C17-U046`, `FC11-C18-U001`–`FC11-C18-U005`, `FC11-C18-U007`, `FC11-C18-U009`, `FC11-C18-U011`–`FC11-C18-U012`, `FC11-C18-U014`–`FC11-C18-U016`, `FC11-C18-U024`–`FC11-C18-U026`, `FC11-C18-U029`–`FC11-C18-U030`, `FC11-C18-U035`, `FC11-C18-U037`, `FC11-C19-U001`, `FC11-C19-U004`, `FC11-C19-U006`–`FC11-C19-U010`, `FC11-C19-U019`, `FC11-C19-U021`–`FC11-C19-U022`, `FC11-C19-U024`–`FC11-C19-U025`, `FC11-C19-U031`–`FC11-C19-U033`, `FC11-C19-U035`, `FC11-C19-U038`–`FC11-C19-U041`, `FC11-C19-U043`–`FC11-C19-U044`, `FC11-C20-U001`–`FC11-C20-U003`, `FC11-C20-U010`–`FC11-C20-U011`, `FC11-C20-U015`, `FC11-C20-U019`, `FC11-C20-U021`, `FC11-C20-U023`–`FC11-C20-U024`, `FC11-C20-U026`, `FC11-C20-U032`, `FC11-C20-U046`–`FC11-C20-U047`, `FC11-C20-U051`, `FC11-C20-U053`, `FC11-C20-U057`, `FC11-C20-U060`, `FC11-C20-U065`, `FC11-C20-U081`–`FC11-C20-U082`, `FC11-C21-U001`–`FC11-C21-U004`, `FC11-C21-U006`, `FC11-C21-U013`, `FC11-C21-U015`, `FC11-C21-U019`, `FC11-C21-U021`, `FC11-C21-U024`, `FC11-C21-U028`–`FC11-C21-U030`, `FC11-A-U001`–`FC11-A-U002`, `FC11-A-U005`–`FC11-A-U010`, `FC11-A-U014`, `FC11-A-U016`–`FC11-A-U017`, `FC11-A-U019`, `FC11-A-U021`, `FC11-A-U029`, `FC11-A-U033`, `FC11-A-U035`–`FC11-A-U036`, `FC11-A-U040`, `FC11-A-U044`, `FC11-A-U049`–`FC11-A-U050`, `FC11-A-U052`, `FC11-B-U001`–`FC11-B-U002`, `FC11-B-U005`, `FC11-B-U011`, `FC11-B-U018`, `FC11-B-U020`, `FC11-B-U022`, `FC11-B-U024`, `FC11-B-U027`–`FC11-B-U028`, `FC11-B-U031`–`FC11-B-U032`, `FC11-B-U034`–`FC11-B-U035`, `FC11-B-U038`–`FC11-B-U040`, `FC11-B-U043`–`FC11-B-U046`, `FC11-C-U001`, `FC11-C-U003`, `FC11-C-U008`, `FC11-C-U010`, `FC11-C-U015`.
+Delivered/directly reusable by mapping: **378/388**; pending realization: **10** (reference-port=1, unmatched=9).
+Delivered/direct-reuse spans: `FC11-C01-U001`–`FC11-C01-U004`, `FC11-C01-U006`–`FC11-C01-U008`, `FC11-C01-U010`–`FC11-C01-U011`, `FC11-C01-U013`, `FC11-C01-U016`–`FC11-C01-U017`, `FC11-C01-U019`–`FC11-C01-U021`, `FC11-C01-U024`–`FC11-C01-U029`, `FC11-C01-U032`–`FC11-C01-U033`, `FC11-C01-U037`, `FC11-C01-U039`–`FC11-C01-U044`, `FC11-C01-U046`–`FC11-C01-U048`, `FC11-C01-U050`–`FC11-C01-U051`, `FC11-C01-U056`–`FC11-C01-U057`, `FC11-C01-U060`–`FC11-C01-U062`, `FC11-C01-U064`–`FC11-C01-U070`, `FC11-C01-U072`, `FC11-C01-U075`–`FC11-C01-U078`, `FC11-C01-U080`–`FC11-C01-U084`, `FC11-C01-U086`, `FC11-C01-U090`–`FC11-C01-U092`, `FC11-C01-U097`–`FC11-C01-U098`, `FC11-C01-U101`, `FC11-C01-U108`–`FC11-C01-U113`, `FC11-C01-U115`–`FC11-C01-U116`, `FC11-C01-U122`–`FC11-C01-U123`, `FC11-C01-U125`, `FC11-C01-U127`, `FC11-C01-U129`, `FC11-C01-U131`, `FC11-C01-U135`, `FC11-C01-U139`, `FC11-C01-U141`–`FC11-C01-U142`, `FC11-C01-U145`–`FC11-C01-U146`, `FC11-C02-U002`–`FC11-C02-U003`, `FC11-C02-U006`, `FC11-C02-U018`, `FC11-C02-U029`, `FC11-C02-U031`, `FC11-C03-U001`–`FC11-C03-U004`, `FC11-C03-U008`, `FC11-C04-U001`–`FC11-C04-U002`, `FC11-C04-U005`, `FC11-C04-U008`, `FC11-C04-U012`, `FC11-C04-U015`, `FC11-C04-U019`, `FC11-C04-U026`, `FC11-C04-U032`, `FC11-C04-U044`, `FC11-C04-U046`–`FC11-C04-U050`, `FC11-C04-U055`–`FC11-C04-U056`, `FC11-C04-U059`, `FC11-C04-U062`, `FC11-C04-U067`, `FC11-C04-U069`, `FC11-C05-U001`–`FC11-C05-U002`, `FC11-C05-U004`–`FC11-C05-U005`, `FC11-C05-U009`, `FC11-C05-U011`–`FC11-C05-U012`, `FC11-C05-U017`, `FC11-C05-U022`–`FC11-C05-U023`, `FC11-C05-U025`, `FC11-C05-U029`–`FC11-C05-U030`, `FC11-C05-U034`, `FC11-C05-U039`, `FC11-C05-U041`, `FC11-C05-U052`–`FC11-C05-U054`, `FC11-C05-U056`–`FC11-C05-U057`, `FC11-C05-U063`, `FC11-C05-U065`, `FC11-C06-U001`–`FC11-C06-U005`, `FC11-C06-U007`–`FC11-C06-U011`, `FC11-C06-U013`–`FC11-C06-U016`, `FC11-C06-U022`–`FC11-C06-U023`, `FC11-C06-U025`, `FC11-C06-U027`–`FC11-C06-U028`, `FC11-C06-U030`–`FC11-C06-U031`, `FC11-C06-U035`, `FC11-C06-U042`, `FC11-C06-U049`, `FC11-C06-U051`–`FC11-C06-U052`, `FC11-C06-U054`–`FC11-C06-U055`, `FC11-C06-U058`, `FC11-C07-U001`, `FC11-C07-U008`, `FC11-C07-U014`, `FC11-C07-U018`, `FC11-C07-U021`, `FC11-C07-U025`, `FC11-C08-U004`, `FC11-C08-U007`, `FC11-C09-U002`, `FC11-C09-U009`, `FC11-C09-U017`, `FC11-C09-U020`, `FC11-C09-U022`–`FC11-C09-U023`, `FC11-C10-U007`, `FC11-C10-U013`, `FC11-C11-U001`, `FC11-C11-U003`, `FC11-C11-U005`, `FC11-C11-U010`, `FC11-C11-U021`, `FC11-C12-U001`, `FC11-C12-U004`, `FC11-C12-U006`, `FC11-C12-U027`–`FC11-C12-U029`, `FC11-C12-U036`, `FC11-C12-U040`, `FC11-C13-U002`–`FC11-C13-U005`, `FC11-C13-U011`, `FC11-C13-U020`–`FC11-C13-U021`, `FC11-C13-U024`, `FC11-C13-U026`, `FC11-C13-U028`, `FC11-C13-U033`, `FC11-C14-U001`–`FC11-C14-U002`, `FC11-C14-U005`–`FC11-C14-U007`, `FC11-C14-U014`, `FC11-C14-U016`, `FC11-C14-U028`, `FC11-C14-U035`, `FC11-C14-U037`–`FC11-C14-U038`, `FC11-C16-U001`–`FC11-C16-U002`, `FC11-C16-U004`, `FC11-C16-U006`–`FC11-C16-U007`, `FC11-C16-U010`, `FC11-C16-U012`–`FC11-C16-U013`, `FC11-C16-U017`–`FC11-C16-U018`, `FC11-C16-U022`–`FC11-C16-U027`, `FC11-C16-U029`–`FC11-C16-U031`, `FC11-C16-U036`, `FC11-C16-U038`–`FC11-C16-U039`, `FC11-C17-U001`, `FC11-C17-U003`–`FC11-C17-U004`, `FC11-C17-U006`–`FC11-C17-U008`, `FC11-C17-U010`, `FC11-C17-U014`, `FC11-C17-U018`, `FC11-C17-U021`, `FC11-C17-U030`, `FC11-C17-U036`, `FC11-C17-U046`, `FC11-C18-U001`–`FC11-C18-U005`, `FC11-C18-U007`, `FC11-C18-U009`, `FC11-C18-U011`–`FC11-C18-U012`, `FC11-C18-U014`–`FC11-C18-U016`, `FC11-C18-U024`–`FC11-C18-U026`, `FC11-C18-U029`–`FC11-C18-U030`, `FC11-C18-U035`, `FC11-C18-U037`, `FC11-C19-U001`, `FC11-C19-U004`, `FC11-C19-U006`–`FC11-C19-U010`, `FC11-C19-U019`, `FC11-C19-U021`–`FC11-C19-U022`, `FC11-C19-U024`–`FC11-C19-U025`, `FC11-C19-U031`–`FC11-C19-U033`, `FC11-C19-U035`, `FC11-C19-U038`–`FC11-C19-U041`, `FC11-C19-U043`–`FC11-C19-U044`, `FC11-C20-U001`–`FC11-C20-U003`, `FC11-C20-U010`–`FC11-C20-U011`, `FC11-C20-U015`, `FC11-C20-U019`, `FC11-C20-U021`, `FC11-C20-U023`–`FC11-C20-U024`, `FC11-C20-U026`, `FC11-C20-U032`, `FC11-C20-U046`–`FC11-C20-U047`, `FC11-C20-U051`, `FC11-C20-U053`, `FC11-C20-U057`, `FC11-C20-U060`, `FC11-C20-U065`, `FC11-C20-U081`–`FC11-C20-U082`, `FC11-C21-U001`–`FC11-C21-U004`, `FC11-C21-U006`, `FC11-C21-U013`, `FC11-C21-U015`, `FC11-C21-U019`, `FC11-C21-U021`, `FC11-C21-U024`, `FC11-C21-U028`–`FC11-C21-U030`, `FC11-A-U001`–`FC11-A-U002`, `FC11-A-U005`–`FC11-A-U010`, `FC11-A-U014`, `FC11-A-U016`–`FC11-A-U017`, `FC11-A-U019`, `FC11-A-U021`, `FC11-A-U029`, `FC11-A-U033`, `FC11-A-U035`–`FC11-A-U036`, `FC11-A-U040`, `FC11-A-U044`, `FC11-A-U049`–`FC11-A-U050`, `FC11-A-U052`, `FC11-B-U001`–`FC11-B-U003`, `FC11-B-U005`, `FC11-B-U011`, `FC11-B-U018`, `FC11-B-U020`, `FC11-B-U022`, `FC11-B-U024`, `FC11-B-U027`–`FC11-B-U028`, `FC11-B-U031`–`FC11-B-U032`, `FC11-B-U034`–`FC11-B-U035`, `FC11-B-U038`–`FC11-B-U040`, `FC11-B-U043`–`FC11-B-U046`, `FC11-C-U001`, `FC11-C-U003`, `FC11-C-U008`, `FC11-C-U010`, `FC11-C-U015`.
 Phase blocker: none
 
-Next 3 open units in source traversal order:
+Next 2 open units in source traversal order:
 
 | Unit | Kind | Prerequisites | Unit blockers | Mapping action |
 | --- | --- | --- | --- | --- |
-| `FC11-B-U003` | Definition / construction / notation | — | ready by recorded prerequisites | unmatched; author |
 | `FC11-B-U016` | Definition / construction / notation | — | ready by recorded prerequisites | unmatched; author |
 | `FC11-B-U042` | Definition / construction / notation | — | ready by recorded prerequisites | unmatched; author |
 
@@ -262,8 +261,8 @@ Next 5 open units in source traversal order:
 | Unit | Kind | Prerequisites | Unit blockers | Mapping action |
 | --- | --- | --- | --- | --- |
 | `FC12-C01-U001` | Fact I.1 | — | ready by recorded prerequisites | unmatched; residue audit |
-| `FC12-C01-U002` | Definition I.2 | — | ready by recorded prerequisites | unmatched; theorem clause pending |
-| `FC12-C01-U003` | Definition I.3 | `FC12-C01-U002` | ready by recorded prerequisites | unmatched; theorem clause pending |
+| `FC12-C01-U002` | Definition I.2 | — | ready by recorded prerequisites | unmatched; theorem clauses pending |
+| `FC12-C01-U003` | Definition I.3 | `FC12-C01-U002` | ready by recorded prerequisites | unmatched; theorem clauses pending |
 | `FC12-C01-U005` | Lemma I.5 | — | ready by recorded prerequisites | unmatched; residue audit |
 | `FC12-C01-U007` | Fact I.7 | — | ready by recorded prerequisites | unmatched; residue audit |
 
@@ -286,7 +285,7 @@ Next 5 open units in source traversal order:
 | Unit | Kind | Prerequisites | Unit blockers | Mapping action |
 | --- | --- | --- | --- | --- |
 | `FC13-C01-U022` | Example: formal power-series units and local rings | `FC13-C01-U002`, `FC13-C01-U015`, `FC13-C01-U017` | ready by recorded prerequisites | unmatched; residue audit |
-| `FC13-C01-U024` | Definition: irreducible and prime elements | `FC13-C01-U005`, `FC13-C01-U008` | ready by recorded prerequisites | mathlib; theorem clause pending |
+| `FC13-C01-U024` | Definition: irreducible and prime elements | `FC13-C01-U005`, `FC13-C01-U008` | ready by recorded prerequisites | mathlib; theorem clauses pending |
 | `FC13-C01-U028` | Example: polynomial UFDs | `FC13-C01-U024`, `FC13-C01-U026` | ready by recorded prerequisites | unmatched; residue audit |
 | `FC13-C01-U029` | Example: Z[√−5] is not a UFD | `FC13-C01-U024`, `FC13-C01-U026` | ready by recorded prerequisites | unmatched; residue audit |
 | `FC13-C01-U039` | Theorem: Theorem 2.3 (minimal bases over a local ring) | `FC13-C01-U017`, `FC13-C01-U037`, `FC13-C01-U038` | ready by recorded prerequisites | unmatched; residue audit |
@@ -301,7 +300,7 @@ No per-unit residue remains; the whole-source ledger is still authoritative.
 
 ## FC14 — Theorems
 
-Delivered/directly reusable by mapping: **44/311**; pending realization: **267** (mathlib=40, package-import=2, project-existing=1, reference-port=77, unmatched=147).
+Delivered/directly reusable by mapping: **44/311**; pending realization: **267** (mathlib=40, package-import=2, project-existing=1, reference-port=78, unmatched=146).
 Delivered/direct-reuse spans: `FC14-C01-U033`, `FC14-C01-U045`, `FC14-C01-U047`–`FC14-C01-U049`, `FC14-C02-U002`, `FC14-C02-U012`, `FC14-C02-U014`, `FC14-C02-U016`, `FC14-C02-U019`–`FC14-C02-U020`, `FC14-C02-U022`, `FC14-C02-U024`, `FC14-C02-U055`–`FC14-C02-U057`, `FC14-C02-U059`–`FC14-C02-U061`, `FC14-C02-U064`, `FC14-C03-U003`, `FC14-C03-U006`, `FC14-C03-U011`–`FC14-C03-U013`, `FC14-C03-U015`–`FC14-C03-U016`, `FC14-C03-U018`, `FC14-C03-U022`, `FC14-C03-U032`–`FC14-C03-U033`, `FC14-C03-U037`, `FC14-C04-U001`, `FC14-C04-U011`, `FC14-C04-U013`–`FC14-C04-U014`, `FC14-C04-U016`, `FC14-C05-U023`, `FC14-C05-U030`–`FC14-C05-U032`, `FC14-C06-U003`, `FC14-C07-U002`–`FC14-C07-U003`.
 Phase blocker: Sweep III is not complete corpus-wide: FC06, FC08, FC09, FC10, FC11, FC12, FC13, FC14, FC15, FC16, FC17.
 
@@ -309,11 +308,11 @@ Next 5 open units in source traversal order:
 
 | Unit | Kind | Prerequisites | Unit blockers | Mapping action |
 | --- | --- | --- | --- | --- |
-| `FC14-C01-U007` | Construction: special linear algebra A_l | `FC14-C01-U005`, `FC14-C01-U006` | ready by recorded prerequisites | mathlib; theorem clause pending |
-| `FC14-C01-U008` | Construction: symplectic algebra C_l | `FC14-C01-U006` | ready by recorded prerequisites | mathlib; theorem clause pending |
-| `FC14-C01-U009` | Construction: odd orthogonal algebra B_l | `FC14-C01-U006` | ready by recorded prerequisites | mathlib; theorem clause pending |
-| `FC14-C01-U010` | Construction: even orthogonal algebra D_l | `FC14-C01-U006` | ready by recorded prerequisites | mathlib; theorem clause pending |
-| `FC14-C01-U011` | Construction: triangular, strictly triangular, and diagonal Lie algebras | `FC14-C01-U005` | ready by recorded prerequisites | reference-port; theorem clause pending |
+| `FC14-C01-U007` | Construction: special linear algebra A_l | `FC14-C01-U005`, `FC14-C01-U006` | ready by recorded prerequisites | mathlib; theorem clauses pending |
+| `FC14-C01-U008` | Construction: symplectic algebra C_l | `FC14-C01-U006` | ready by recorded prerequisites | mathlib; theorem clauses pending |
+| `FC14-C01-U009` | Construction: odd orthogonal algebra B_l | `FC14-C01-U006` | ready by recorded prerequisites | mathlib; theorem clauses pending |
+| `FC14-C01-U010` | Construction: even orthogonal algebra D_l | `FC14-C01-U006` | ready by recorded prerequisites | mathlib; theorem clauses pending |
+| `FC14-C01-U011` | Construction: triangular, strictly triangular, and diagonal Lie algebras | `FC14-C01-U005` | ready by recorded prerequisites | reference-port; theorem clauses pending |
 
 ## FC15 — Definitions
 
@@ -335,9 +334,9 @@ Next 5 open units in source traversal order:
 | --- | --- | --- | --- | --- |
 | `FC15-C01-U003` | Example: dihedral reflection group I_2(m) | `FC15-C01-U002` | ready by recorded prerequisites | unmatched; residue audit |
 | `FC15-C01-U004` | Example: symmetric group as type A_{n-1} | `FC15-C01-U002` | ready by recorded prerequisites | unmatched; residue audit |
-| `FC15-C01-U005` | Definition: essential reflection-group action | `FC15-C01-U002` | ready by recorded prerequisites | mathlib; theorem clause pending |
+| `FC15-C01-U005` | Definition: essential reflection-group action | `FC15-C01-U002` | ready by recorded prerequisites | mathlib; theorem clauses pending |
 | `FC15-C01-U006` | Example: type B_n signed permutation group | `FC15-C01-U002` | ready by recorded prerequisites | unmatched; residue audit |
-| `FC15-C01-U009` | Definition: root system for a finite reflection group | `FC15-C01-U001` | ready by recorded prerequisites | mathlib; theorem clause pending |
+| `FC15-C01-U009` | Definition: root system for a finite reflection group | `FC15-C01-U001` | ready by recorded prerequisites | mathlib; theorem clauses pending |
 
 ## FC16 — Mapping
 
@@ -370,7 +369,7 @@ Next 5 open units in source traversal order:
 | Unit | Kind | Prerequisites | Unit blockers | Mapping action |
 | --- | --- | --- | --- | --- |
 | `FC16-C01-U012` | Theorem/recorded result | `FC16-C01-U008` | ready by recorded prerequisites | unmatched; residue audit |
-| `FC16-C01-U036` | Proposition/construction | `FC16-C01-U034` | ready by recorded prerequisites | mathlib; theorem clause pending |
+| `FC16-C01-U036` | Proposition/construction | `FC16-C01-U034` | ready by recorded prerequisites | mathlib; theorem clauses pending |
 | `FC16-C01-U055` | Proposition | `FC16-C01-U054`, `FC16-C01-U050` | ready by recorded prerequisites | unmatched; residue audit |
 | `FC16-C01-U057` | Proposition | `FC16-C01-U054`, `FC16-C01-U028` | ready by recorded prerequisites | unmatched; residue audit |
 | `FC16-C01-U062` | Corollary | `FC16-C01-U061`, `FC16-C01-U056` | ready by recorded prerequisites | unmatched; residue audit |

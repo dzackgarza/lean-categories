@@ -1,0 +1,184 @@
+diff --git a/LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean b/LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean
+index e2625c00..d8a4c096 100644
+--- a/LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean
++++ b/LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean
+@@ -2,7 +2,7 @@ module
+ 
+ public import LeanCategories.Lattices.Valued.FoldingAEGSExample
+ public import LeanCategories.Lattices.Valued.IsotropicReductionBaseChange
+-public import LeanCategories.Lattices.Valued.FoldingNegativeTwoRoots
++public import LeanCategories.Lattices.Valued.FoldingNegativeFourRoots
+ public import LeanCategories.Algebra.CoxeterGraphData
+ 
+ 
+@@ -947,4 +947,170 @@ theorem aegsFoldedRootFixed_square_central (u : Fin 1) :
+   rw [aegsFoldedRoot_pairing_central_central]
+ 
+ 
++def aegsRelationCoordinates : TdbarIndex → ℤ :=
++  Sum.elim (fun a => ![1, 0] a) (fun _ => 0)
++
++noncomputable def aegsRelationVector : tdpBarFiniteLattice.obj.obj.carrier :=
++  tdpBarClass aegsRelationCoordinates
++
++set_option maxHeartbeats 4000000 in
++theorem aegsRelationCoordinates_eq_left :
++    aegsRelationCoordinates =
++      3 • aegsLeftRoot 0 + 2 • aegsLeftRoot 1 + 4 • aegsLeftRoot 2 +
++        6 • aegsLeftRoot 3 + 5 • aegsLeftRoot 4 + 4 • aegsLeftRoot 5 +
++        3 • aegsLeftRoot 6 + 2 • aegsLeftRoot 7 + aegsLeftRoot 8 := by
++  decide
++
++set_option maxHeartbeats 4000000 in
++theorem aegsRelationCoordinates_eq_right :
++    aegsRelationCoordinates =
++      aegsRightRoot 0 + 2 • aegsRightRoot 1 + 3 • aegsRightRoot 2 +
++        4 • aegsRightRoot 3 + 5 • aegsRightRoot 4 + 6 • aegsRightRoot 5 +
++        4 • aegsRightRoot 6 + 2 • aegsRightRoot 7 + 3 • aegsRightRoot 8 := by
++  decide
++
++theorem aegsRelationVector_isotropic :
++    tdpBarFiniteLattice.obj.obj.pairing aegsRelationVector aegsRelationVector = 0 := by
++  rw [aegsRelationVector, tdpBarClass_pairing]
++  show Matrix.toBilin' tdpBarGram aegsRelationCoordinates aegsRelationCoordinates = 0
++  rw [aegsRelationCoordinates, tdpBarGram, toBilin'_fromBlocks_elim]
++  norm_num [hyperbolicPlaneGramMatrix, Matrix.toBilin'_apply, Fin.sum_univ_two]
++
++theorem aegsRelationVector_fixed :
++    tdpBarInvolutionF.1 aegsRelationVector = aegsRelationVector := by
++  change (show tdpBarFiniteLattice.obj.obj.carrier from
++    tdpBarInvolutionF.1 (tdpBarClass aegsRelationCoordinates)) =
++      tdpBarClass aegsRelationCoordinates
++  refine (tdpBarInvolution_classF aegsRelationCoordinates).trans ?_
++  congr 1
++  funext c
++  rcases c with a | (j | j)
++  · fin_cases a <;> rfl
++  · rfl
++  · rfl
++
++theorem tdpBarSwap_eq_of_mem_fixed {x : TdbarIndex → ℤ}
++    (hx : tdpBarInvolutionF.1 (tdpBarClass x) = tdpBarClass x) : tdpBarSwap x = x := by
++  apply tdpCuspClass_injective
++  rw [← tdpBarInvolution_cuspClass]
++  exact hx
++
++theorem tdpBarFixed_coordinate_swap (x : TdpBarFixed) :
++    tdpBarSwap (tdpCuspClassEquiv.symm x.1) = tdpCuspClassEquiv.symm x.1 := by
++  apply tdpBarSwap_eq_of_mem_fixed
++  rw [← tdpCuspClassEquiv_apply, tdpCuspClassEquiv.apply_symm_apply]
++  exact (mem_involutionFixedSubmodule_iff tdpBarInvolutionF).mp x.2
++
++theorem aegsFixed_second_eq_neg_first {x : TdbarIndex → ℤ}
++    (hx : tdpBarSwap x = x) (j : Fin 8) :
++    x (Sum.inr (Sum.inr j)) = -x (Sum.inr (Sum.inl j)) := by
++  have hj := congrFun hx (Sum.inr (Sum.inr j))
++  change -x (Sum.inr (Sum.inl j)) = x (Sum.inr (Sum.inr j)) at hj
++  exact hj.symm
++
++theorem aegsLeftHalf_pairing_any (x : Fin 2 ⊕ Fin 8 → ℤ) (y : TdbarIndex → ℤ) :
++    Matrix.toBilin' tdpBarGram (aegsLeftHalf x) y =
++      Matrix.toBilin' hyperbolicPlaneGramMatrix
++          (fun a => x (Sum.inl a)) (fun a => y (Sum.inl a)) +
++        Matrix.toBilin' e8GramMatrix
++          (fun j => x (Sum.inr j)) (fun j => y (Sum.inr (Sum.inl j))) := by
++  rw [sum_elim_eta x, sum_elim_eta y]
++  show Matrix.toBilin' tdpBarGram
++      (Sum.elim (fun a => x (Sum.inl a))
++        (Sum.elim (fun b => x (Sum.inr b)) (fun _ => 0)))
++      (Sum.elim (fun a => y (Sum.inl a)) (fun j => y (Sum.inr j))) = _
++  rw [tdpBarGram, toBilin'_fromBlocks_elim, tdpE8Gram]
++  simp [Matrix.toBilin'_apply, Fintype.sum_sum_type]
++
++theorem aegsOppositeRoot_pairing_any (x : Fin 2 ⊕ Fin 8 → ℤ) (y : TdbarIndex → ℤ) :
++    Matrix.toBilin' tdpBarGram (aegsOppositeRoot x) y =
++      Matrix.toBilin' hyperbolicPlaneGramMatrix
++          (fun a => x (Sum.inl a)) (fun a => y (Sum.inl a)) +
++        Matrix.toBilin' e8GramMatrix
++          (fun j => -x (Sum.inr j)) (fun j => y (Sum.inr (Sum.inr j))) := by
++  rw [sum_elim_eta x, sum_elim_eta y]
++  show Matrix.toBilin' tdpBarGram
++      (Sum.elim (fun a => x (Sum.inl a))
++        (Sum.elim (fun _ => 0) (fun b => -x (Sum.inr b))))
++      (Sum.elim (fun a => y (Sum.inl a)) (fun j => y (Sum.inr j))) = _
++  rw [tdpBarGram, toBilin'_fromBlocks_elim, tdpE8Gram]
++  simp [Matrix.toBilin'_apply, Fintype.sum_sum_type]
++
++theorem aegsFoldedCoordinates_pairing_fixed_left (i : Fin 9) {x : TdbarIndex → ℤ}
++    (hx : tdpBarSwap x = x) :
++    Matrix.toBilin' tdpBarGram (aegsFoldedCoordinates (Sum.inl i)) x =
++      2 * (Matrix.toBilin' hyperbolicPlaneGramMatrix
++          (fun a => e10Root (aegsTenOfNine i) (Sum.inl a)) (fun a => x (Sum.inl a)) +
++        Matrix.toBilin' e8GramMatrix
++          (fun j => e10Root (aegsTenOfNine i) (Sum.inr j))
++          (fun j => x (Sum.inr (Sum.inl j)))) := by
++  show Matrix.toBilin' tdpBarGram (aegsLeftRoot i + aegsRightRoot i.rev) x = _
++  rw [toBilin'_add_fun_left, aegsLeftRoot, aegsRightRoot, Fin.rev_rev,
++    aegsLeftHalf_pairing_any, aegsOppositeRoot_pairing_any]
++  have hright : (fun j => x (Sum.inr (Sum.inr j))) =
++      -(fun j => x (Sum.inr (Sum.inl j))) := by
++    funext j
++    exact aegsFixed_second_eq_neg_first hx j
++  have hneg : (-(fun j => x (Sum.inr (Sum.inl j)))) =
++      (fun j => -x (Sum.inr (Sum.inl j))) := rfl
++  rw [hright, hneg, toBilin'_neg_fun_neg_fun]
++  ring
++
++theorem aegsFoldedRootFixed_black_even_pairing (i : Fin 9) (x : TdpBarFixed) :
++    (2 : ℤ) ∣ tdpBarFixedLattice.obj.obj.pairing (aegsFoldedRootFixed (Sum.inl i)) x := by
++  change (2 : ℤ) ∣ tdpBarFiniteLattice.obj.obj.pairing
++    (aegsFoldedRoot (Sum.inl i)) (x : tdpBarFiniteLattice.obj.obj.carrier)
++  have hxrep : (x : tdpBarFiniteLattice.obj.obj.carrier) =
++      tdpBarClass (tdpCuspClassEquiv.symm (show TdpBarCarrier from x.1)) :=
++    (tdpCuspClassEquiv.apply_symm_apply (show TdpBarCarrier from x.1)).symm
++  rw [show aegsFoldedRoot (Sum.inl i) = tdpBarClass (aegsFoldedCoordinates (Sum.inl i)) from rfl,
++    hxrep, tdpBarClass_pairing]
++  refine ⟨Matrix.toBilin' hyperbolicPlaneGramMatrix
++      (fun a => e10Root (aegsTenOfNine i) (Sum.inl a))
++      (fun a => tdpCuspClassEquiv.symm x.1 (Sum.inl a)) +
++    Matrix.toBilin' e8GramMatrix
++      (fun j => e10Root (aegsTenOfNine i) (Sum.inr j))
++      (fun j => tdpCuspClassEquiv.symm x.1 (Sum.inr (Sum.inl j))), ?_⟩
++  exact aegsFoldedCoordinates_pairing_fixed_left i (tdpBarFixed_coordinate_swap x)
++
++theorem aegsFoldedRootFixed_black_reflective (i : Fin 9) :
++    IsReflectiveRoot tdpBarFixedLattice.obj (aegsFoldedRootFixed (Sum.inl i)) := by
++  refine (isReflectiveRoot_iff_two_dvd_pairing (L := tdpBarFixedLattice)
++    (aegsFoldedRootFixed_square_black i)).mpr ?_
++  intro x
++  exact aegsFoldedRootFixed_black_even_pairing i x
++
++theorem aegsFoldedRootFixed_central_reflective (u : Fin 1) :
++    IsReflectiveRoot tdpBarFixedLattice.obj (aegsFoldedRootFixed (Sum.inr u)) :=
++  isReflectiveRoot_of_pairing_self_eq_neg_two (aegsFoldedRootFixed_square_central u)
++
++theorem aegsFoldedRootSet_eq_range :
++    foldedRootSet tdpBarInvolutionF (Set.range aegsAmbientRoot) =
++      Set.range aegsFoldedRootFixed := by
++  ext v
++  constructor
++  · intro hv
++    have himg := ((mem_foldedRootSet_iff tdpBarInvolutionF (Set.range aegsAmbientRoot) v).mp hv).1
++    rw [foldedRootImage_range] at himg
++    obtain ⟨i, hi⟩ := himg
++    rcases i with j | (u | j)
++    · exact ⟨Sum.inl j, Subtype.ext ((foldedVector_aegsBarInvolution_left j).symm.trans hi)⟩
++    · exact ⟨Sum.inr 0, Subtype.ext (foldedVector_aegsBarInvolution_central.symm.trans hi)⟩
++    · exact ⟨Sum.inl j.rev,
++        Subtype.ext ((foldedVector_aegsBarInvolution_right j).symm.trans hi)⟩
++  · rintro ⟨i, rfl⟩
++    refine (mem_foldedRootSet_iff tdpBarInvolutionF (Set.range aegsAmbientRoot) _).mpr ⟨?_,
++      aegsFoldedRoot_negSquare i, ?_⟩
++    · rw [foldedRootImage_range]
++      rcases i with j | u
++      · exact ⟨Sum.inl j, foldedVector_aegsBarInvolution_left j⟩
++      · exact ⟨Sum.inr (Sum.inl 0), foldedVector_aegsBarInvolution_central⟩
++    · intro x
++      change tdpBarFiniteLattice.obj.obj.pairing (aegsFoldedRoot i) (aegsFoldedRoot i) ∣
++        2 * tdpBarFiniteLattice.obj.obj.pairing (aegsFoldedRoot i)
++          (x : tdpBarFiniteLattice.obj.obj.carrier)
++      rcases i with j | u
++      · exact (aegsFoldedRootFixed_black_reflective j).dvd_two_mul x
++      · exact (aegsFoldedRootFixed_central_reflective u).dvd_two_mul x
++
+ end LeanCategories.Lattices.Valued

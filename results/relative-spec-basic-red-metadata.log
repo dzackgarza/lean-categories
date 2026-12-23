@@ -1,0 +1,6 @@
+run: lean-categories-relative-spec-basic-repair
+phase: focused red reproduction
+revision: 575956399df18d5913ff69d5d27b1a066e34efcb
+started: 2026-12-03T16:18:04Z
+terminal_status: 1
+finished: 2026-12-03T16:18:50Z

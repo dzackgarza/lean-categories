@@ -1,0 +1,90 @@
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:40:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:47:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:111:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:119:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:123:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:888:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:889:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:891:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:903:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:1001:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  tdpCuspClass ?x
+in the target expression
+  ↑tdpBarInvolutionF (tdpBarClass (tdpCuspClassEquiv.symm ↑x)) = tdpBarClass (tdpCuspClassEquiv.symm ↑x)
+
+x : TdpBarFixed
+⊢ ↑tdpBarInvolutionF (tdpBarClass (tdpCuspClassEquiv.symm ↑x)) = tdpBarClass (tdpCuspClassEquiv.symm ↑x)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ↑x
+  has type
+    ↑tdpBarFiniteLattice.obj.obj.carrier
+  but is expected to have type
+    TdpBarCarrier
+  in the application
+    tdpCuspClassEquiv.symm ↑x

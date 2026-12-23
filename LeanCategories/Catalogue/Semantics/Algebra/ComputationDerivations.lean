@@ -5,10 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LeanCategories.Catalogue.Semantics.Algebra.MonoidOperationAgreement
-public import LeanCategories.Catalogue.Semantics.Algebra.Semirings
+public import LeanCategories.Catalogue.Semantics.Algebra.ArithmeticRefinements
 public meta import LeanCategories.Catalogue.Registry.Computation
 public meta import LeanCategories.Catalogue.Semantics.Algebra.CatalogueRegistration
 public meta import LeanCategories.Catalogue.Semantics.Algebra.Semirings
+public meta import LeanCategories.Catalogue.Semantics.Algebra.SemiringPorts
 
 @[expose] public section
 
@@ -39,7 +40,6 @@ namespace CasCatalogue
 namespace FunctorId
 
 def ringsSemiring : FunctorId := ⟨"fun.rings.semiring"⟩
-def semiringsMonoid : FunctorId := ⟨"fun.semirings.monoid"⟩
 
 end FunctorId
 
@@ -52,12 +52,13 @@ def ringsSemiring : LeanCategories.Algebra.Rings.{u} ⟶ Semirings.Semirings.{u}
   (forget₂ RingCat SemiRingCat).toCatHom
 
 /-- The second factor already used by `Ports.ringsMultiplicative`. -/
-def semiringsMonoid : Semirings.Semirings.{u} ⟶ LeanCategories.Algebra.Monoids.{u} :=
-  (forget₂ SemiRingCat MonCat).toCatHom
-
 def RingsSemiringExpr :
     FunctorExpr Catalogue.Rings.Rings Semirings.SemiringsExpr :=
   .atomic FunctorId.ringsSemiring
+
+/-- The semiring-to-monoid projection registered in `SemiringPorts`. -/
+def semiringsMonoid : Semirings.Semirings.{u} ⟶ LeanCategories.Algebra.Monoids.{u} :=
+  SemiringPorts.semiringsMonoid
 
 def SemiringsMonoidExpr :
     FunctorExpr Semirings.SemiringsExpr Catalogue.Magmas.Monoids :=
@@ -98,6 +99,14 @@ commutative monoid route as the unique source of the complete ring diagram. -/
 def semiringCarrierComparison :
     semiringsMonoid.{u}.toFunctor ⋙ forget MonCat ≅
       Semirings.semiringsForget.toFunctor := Iso.refl _
+
+/-- The direct additive-monoid route of a ring agrees with the route through its semiring. -/
+def ringAdditiveMonoidComparison :
+    (Ports.ringsAdditive.toFunctor ⋙ AdditiveOperations.additiveGroupsMonoid) ≅
+      (ringsSemiring.toFunctor ⋙
+        (SemiringPorts.semiringsAdditiveCommutativeMonoid.toFunctor ⋙
+          CommMonoids.additiveCommutativeMonoidsAdditiveMonoid.toFunctor)) :=
+  NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
 
 /-- A monoid multiplication family applied to the object map of the ring port.
 The intermediate carrier depends on the supplied functor; it is not erased. -/
@@ -144,15 +153,6 @@ normalized_registry .functor
     expression := RingsSemiringExpr
     structural := true }
 
-normalized_registry .functor
-  { id := FunctorId.semiringsMonoid
-    source := Algebra.Semirings.SemiringsExpr
-    target := Algebra.Catalogue.Magmas.Monoids
-    declaration := `CasCatalogue.Algebra.ComputationDerivations.semiringsMonoid
-    realization := `CasCatalogue.Algebra.ComputationDerivations.semiringsMonoidRealization
-    expression := SemiringsMonoidExpr
-    structural := true }
-
 normalized_registry .cell
   { id := ⟨"cell.rings.multiplicative_monoid.semiring"⟩
     source := Algebra.Catalogue.Rings.Rings
@@ -171,6 +171,16 @@ normalized_registry .cell
       .classifierForget ClassifierId.setsBinaryOperation]
     right := #[.functor FunctorId.semiringsForget]
     declaration := `CasCatalogue.Algebra.ComputationDerivations.semiringCarrierComparison
+    invertible := true }
+
+normalized_registry .cell
+  { id := ⟨"cell.rings.additive_monoid.routes"⟩
+    source := Algebra.Catalogue.Rings.Rings, target := Algebra.Catalogue.Magmas.AdditiveMonoids
+    left := #[.functor FunctorId.ringsAdditive, .functor FunctorId.additiveGroupsMonoid]
+    right := #[.functor FunctorId.ringsSemiring,
+      .functor FunctorId.semiringsAdditiveCommutativeMonoid,
+      .functor FunctorId.additiveCommutativeMonoidsAdditiveMonoid]
+    declaration := `CasCatalogue.Algebra.ComputationDerivations.ringAdditiveMonoidComparison
     invertible := true }
 
 normalized_computation_derivation

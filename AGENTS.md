@@ -1,11 +1,38 @@
+## Mandatory shared Spec Kit workflow
+
+Every authorized repository assignment follows the current [shared Spec Kit workflow runbook](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md) and canonical `~/ai/AGENTS.global.md`. Read both before starting or continuing work. Provision or refresh the existing shared installation as they direct, and execute the native workflow through the globally installed `speckit-flow` in the assignment's actual workspace. The shared runbook governs workflow selection, stage order, required skills, hooks, reviews and succession of existing runs.
+
+Preserve the original acceptance, exact assigned tasks, approved planning authority and allocation, task order and prerequisites, owner pauses, existing work, and saved run evidence. Use itree for issue-owned work under the repository's existing selection authority. The issue retains original requirements and evidence; its linked approved Spec Kit feature owns executable tasks and completion. Separately assigned findings-only work does not authorize repairs to the reviewed artifact.
+
+Use the domain lean-formalization for declarations and proofs; research-infrastructure for the feedback environment. Use itree to locate the issue owning the task selected by the repository-wide Spec Kit order under M11.
+
 > **Planning migration — Spec Kit and itree**
 >
-> Select the work-unit issue with itree. Use Spec Kit to plan and execute the work.
-> The issue body and comments hold the current plan, tasks, progress and evidence.
+> Select the next task under M11 and locate its owning issue with itree. The separately authorized planner maintains the governing Spec Kit plan and tasks. The execution worker implements the assigned task from those approved artifacts without changing their order, method, or acceptance.
+> The issue body and comments hold the intake, source and acceptance evidence; the owning Spec Kit artifacts hold the plan, tasks and completion state.
 > Earlier instructions that assign this work to vault cards or a separate task list
 > identify records to migrate. Match each obligation to its owning issue. Preserve
 > task IDs, order, prerequisites, acceptance criteria and evidence. Verify the transfer
 > on the issue before retiring the old tracker. An open obligation stays open.
+
+## CAS core prerequisite: public API transport
+
+For cas-dsl-directed work, first complete the mathematical prerequisite
+[feature 010](specs/010-public-api-functorial-transport/spec.md) and its
+[concrete tasks](specs/010-public-api-functorial-transport/tasks.md). A separate
+implementer in this repository owns these declarations and proofs; the cas-dsl
+worker consumes the published pin. Constructors take outputs of public APIs;
+functor actions use only the operations guaranteed on their declared source
+and compose them into target constructors. No class inheritance, ancestral
+payload, packet, or remembered construction history supplies missing structure.
+
+The finite set/pointed-set witness, its map actions, products and compositional
+extension are prerequisites of cas-dsl's core gate T172. For cas-dsl assignments,
+substantial later category mathematics follows that gate. Follow exact missing
+prerequisites immediately; do not require a whole unrelated category, corpus
+sweep, tooling programme or release. Other authorized mathematical work retains
+its existing repository-wide order. The complete later requests and their owner
+tasks are linked by [downstream-owners.md](specs/010-public-api-functorial-transport/downstream-owners.md).
 
 # Ground everything in INTENT.md (read before anything else)
 
@@ -27,12 +54,11 @@ defects, never worked around or silently kept.
 
 These invariants bind every repository of the programme. They are stated here in full, not only
 by link, because they have been violated repeatedly by moves that each looked locally reasonable.
-The governing statement is the lean-cas-dsl constitution, C2 and the policy "Computational
-evidence" ([`.specify/memory/constitution.md`](https://github.com/dzackgarza/lean-cas-dsl/blob/main/.specify/memory/constitution.md)).
+The governing statement is the [common CAS-DSL constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md), II, V and VIII. The independent evaluator owns protected computational evidence and the workflow owns feedback.
 
 **The firewall.** The evidence model is a one-way firewall between two sides.
 - *The formal side:* `lean-categories`' formalized mathematics, the kernel's proved contracts, and
-  the `lean-cas-dsl` acceptance suite. Every expected value there is grounded in a formal proof, a
+  the `cas-dsl` acceptance suite. Every expected value there is grounded in a formal proof, a
   cited source, or a mathematically trusted oracle. Rigid verification standards apply, and nothing
   is taken on anyone's word.
 - *The leaf side:* anything goes, provided it fulfils the type of its contract.
@@ -51,8 +77,8 @@ never believed. The firewall exists because leaf code will be bad; it is the shi
    choice but to run it, and it believes nothing about it.
 3. **How correct a leaf thinks it is, is the leaf's own business.** Its self-assessment carries no
    weight anywhere.
-4. **The whole body of evidence is the `lean-cas-dsl` acceptance suite.** Correctness evidence
-   exists only in the permanent acceptance assertions of `lean-cas-dsl`. Each assertion:
+4. **The whole body of evidence is the `cas-dsl` acceptance suite.** Correctness evidence
+   exists only in the permanent acceptance assertions of `cas-dsl` ([`tests/`](https://github.com/dzackgarza/cas-dsl/tree/main/tests)). Each assertion:
    - is a true proposition of the mathematical language;
    - has an expected value that is independently verifiable and cited (a formal proof, a cited
      known result, or an independent oracle);
@@ -61,7 +87,7 @@ never believed. The firewall exists because leaf code will be bad; it is the shi
      representation, and is never established from an implementation's definitions.
 
    A leaf's only evidence is that its answers meet a suite it never sees.
-5. **`lean-cas-dsl` is the sole authority on how correct an implementation is.** Nothing a leaf
+5. **`cas-dsl` is the sole authority on how correct an implementation is.** Nothing a leaf
    does can change, weaken, satisfy, bypass or influence that judgment, other than by answering
    correctly.
 6. **Available verified computations belong to the formal side.** A genuinely checked Lean
@@ -146,7 +172,7 @@ Consequences:
 > **You have no memory.** Nothing that exists only in chat survives compaction or the session.
 > Every correction, finding and decision request is committed to its owning document first
 > (`~/ai/AGENTS.global.md`, "Handoffs"). The orchestrator's reports are claims like those of any
-> agent (lean-cas-dsl constitution C14, C19).
+> agent (common CAS-DSL constitution VII–VIII).
 
 
 Select the next unchecked Spec Kit task using the [repository-wide execution order](specs/002-foundational-corpus-sweeps/tasks.md#repository-wide-execution-order) and its actual prerequisites.
@@ -166,13 +192,15 @@ that runs tier 1); set it with `jq`.
 
 # Role in the programme: the single mathematical authority (always-on)
 
-[`lean-cas-dsl/specs/architecture.md`](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/architecture.md)
+The [cas-dsl constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md), II–IV,
 owns the separation of concerns.
 
 **Who writes here.** Only the formalization agent writes here: a subagent given the mathematical
 requirement and its sources. It never reads the kernel, the language, a test or a leaf to decide
-what to write. A consumer's workstream that needs a missing declaration does that task here as a formalization
-author ([constitution M9](.specify/memory/constitution.md#m9-authorship-permitted-inputs-and-immediate-intake); LC-17). Schemas, metadata and validators that express the mathematical or abstract computational
+what to write. A missing declaration needed by a consumer is a task of this repository, assigned to
+a separately commissioned formalization author; a consumer workstream may coordinate that task but
+does not acquire authority over formal content, implementation or acceptance
+([constitution M9](.specify/memory/constitution.md#m9-authorship-permitted-inputs-and-immediate-intake); LC-17). Schemas, metadata and validators that express the mathematical or abstract computational
 API are upstream-owned; their current form is an implementation means, not an immutable requirement. Operations
 exist only where their structure does (LC-16), and no map is partial (LC-14).
 
@@ -186,7 +214,7 @@ This repository's part in the separation of concerns:
     query or composite);
   - predicates, coherences and comparison cells.
 
-  Downstream (`lean-cas-dsl`, its leaves, `research`) consumes a pinned release and may add none
+  Downstream (`cas-dsl`, its leaves, `research`) consumes a pinned release and may add none
   of these. A downstream need for missing mathematics arrives here as a formalization request.
   Until it is formalized and released, the CAS has no such notion.
 * **Own the mathematical API and abstract computational obligations.** Decide mathematical
@@ -213,7 +241,7 @@ This repository's part in the separation of concerns:
     refuses every module outside `LeanCategories`;
   - the rows (`Semantics/`).
 
-  `lean-cas-dsl` reads it at a pinned revision and adds only realizations. A new semantic row is
+  `cas-dsl` reads it at a pinned revision and adds only realizations. A new semantic row is
   written here, released, and re-pinned downstream.
 * **Mathematical authority flows down; owners complete their interfaces.** Upstream develops
   new mathematics and improves its formal and computational API, not only false theorems.
@@ -238,7 +266,7 @@ write Lean. Each failure costs the turn that produced the file and a reformulati
 every time was the patch tool, which wrote the same content without complaint.
 
 So create and edit `.lean` files with the patch tool. Use the shell for what it is good at here
-— `rg` over mathlib, `lake env lean` on one file, reading a range out of a dependency — and not
+— `rg` over mathlib, `lake lean FILE` on one file, reading a range out of a dependency — and not
 for delivering source text through a command string.
 
 If a heredoc write does fail, do not retry it and do not shorten the file to make it fit: switch
@@ -264,11 +292,32 @@ Commit in coherent groups as you go, not in one batch at the end. One definition
 
 Before you select a unit from a scheduling document, read [corpus-execution.md](docs/agents/corpus-execution.md).
 
+## Edit through the focused loop, not through CI
+
+The working loop for a Lean edit is the pinned Beam/Lake loop of issue #248, recorded in
+[docs/beam-feedback.md](docs/beam-feedback.md). Its public interface is deliberately two selectors:
+`just check-file FILE` (pinned Beam update+sync diagnostics on one file; goals, speculation,
+checkpoints and dependent refresh are exposed through the private `just beam` surface and
+`scripts/beam_probe.py`)
+and `just test-file FILE` (one real admitted compiler check with a 60-second default). Both reject a
+missing, empty, non-`.lean` or multiple selector. `just test-commit` runs the cheap staged-index
+checks and `just test-push` the outgoing-ref checks; the full `just test` gate is the delivery
+boundary, not an edit step. Private recipes stay private, and Beam diagnostics, checkpoints and
+probes are development feedback, never mathematical or acceptance evidence. Ordinary producers are
+capped at 600,000 ms entry-to-completion; only the delivery gate may request more.
+
 ## Reasoning traps to catch while executing
 
 Before you select, map, or accept a corpus unit, read the reasoning traps in [corpus-execution.md](docs/agents/corpus-execution.md).
 
 ### One Lean process at a time — a second one gets both killed
+
+`AGENTS.md` also owns admission, not merely the lock's path. `scripts/lean-admission.sh` reuses the
+machine-wide QC slot across interactive, focused, batch, gate and cache producers, includes lock
+wait in the total budget, and classifies tool/setup failures separately from proof failures. Nested
+producer steps reuse the same bounded logical group. Full entry/acquisition/completion metadata is
+in `build-timings/*.admission.log`. The focused default is 60 seconds; T001's complete dependent
+check has a separate 300-second budget. Never kill an active producer to obtain a green run.
 
 A single `lean` elaborating a non-trivial file holds one to two gigabytes here, and this
 host has under eight in total with a browser and three other repositories' workers on it.
@@ -282,7 +331,7 @@ becomes uncommittable for every stream until someone proves the lock stale and m
 aside. The visible symptom is a worker that cannot bank for hours; the cause is two
 processes that should never have been running at once.
 
-Before starting a `lake build`, `lake env lean`, or any gate that elaborates, check that
+Before starting a `lake build`, `lake lean`, or any gate that elaborates, check that
 no other Lean process is running and that the machine has room for one:
 
 ```bash
@@ -413,7 +462,7 @@ agent-memory add --scope project --type context --title <title> --content <conte
 agent-memory add --scope project --type reference --title <title> --content <content>
 ```
 
-Use Spec Kit to plan each itree work unit. Its GitHub issue owns the current plan, tasks and progress.
+The separately authorized planner prepares the Spec Kit artifacts for work selected under M11. The owning GitHub issue holds intake, source and acceptance evidence; its owning feature holds the approved plan and tasks. An execution assignment binds the selected task in that feature, not the whole issue.
 
 Use `agent-memory retrieve <key>`, `agent-memory update <key>`, and `agent-memory delete <key>` for memory CRUD.
 
@@ -545,10 +594,10 @@ This is not an implementation checklist. It is the set of questions that recover
 - Are multiple mechanisms being introduced where one classifier, pullback, or diagram-of-fillers already covers them?
 - Does the design reduce the number of independent choices future agents must preserve?
 
-### 10.5 Computational inheritance
+### 10.5 Public API composition
 
 - Is the method attached to its mathematical domain?
-- Does an object acquire the method by functorial composition and known structure?
+- Does the computation compose only public operations guaranteed on its whole declared source domain?
 - Is chosen data represented as an honest section or structured object rather than a backend flag?
 - Is the user being exposed to engineering categories or route choices that the mathematics was meant to hide?
 
@@ -580,7 +629,7 @@ Before you apply the alignment lens to a concrete case, read sections 11–12 in
 
 An agent entering this programme can use the following orientation verbatim:
 
-> This project builds one higher-categorical mathematical language, a Lean formalization of that language, leaves that register backend computations (Sage’s among them) for its operations, and a computational DSL whose users see only ordinary mathematics. The purpose of the higher-categorical layer is simplification: classifiers, lifts, pullbacks, higher cells, diagram fillers, truncations, and generic functors replace duplicated nodes, local rules, route metadata, and backend-shaped ontology. Work is aligned when it is stated at the lowest level where it is generated, in standard mathematics auditable by a working mathematician, and when later domains become instances rather than refactors. Values of generic constructions are not primitives; implications are theorems, not definitions; chosen structures are named sections; comparisons are higher cells; invariants retain their correct truncation; homological properties are presented through their governing exact sequences and obstruction objects. Lean proofs and green builds establish internal correctness only after the definitions have been shown to model the intended mathematics. Sage is an implementation and empirical inventory, not the mathematical authority. The DSL user receives a ring, module, lattice, scheme, stack, spectrum, or infinity-category—not an engineering wrapper—and computational methods are inherited invisibly along the same mathematical functors. Before producing code or a plan, recover this long horizon and ask whether the proposed local construction deletes degrees of freedom or merely adds machinery around a symptom. Before authoring any construct, search Mathlib first (the pinned source in `.lake/packages/mathlib` is ground truth), then prior Lean formalizations on the web and specifically `google-deepmind/formal-conjectures`; import, reuse, or extend what already exists, and relate every new definition to the standard construction it sits beside—reinvention is the default failure mode, never the default action.
+> This project builds one higher-categorical mathematical language, a Lean formalization of that language, leaves that register backend computations (Sage’s among them) for its operations, and a computational DSL whose users see only ordinary mathematics. The purpose of the higher-categorical layer is simplification: classifiers, lifts, pullbacks, higher cells, diagram fillers, truncations, and generic functors replace duplicated nodes, local rules, route metadata, and backend-shaped ontology. Work is aligned when it is stated at the lowest level where it is generated, in standard mathematics auditable by a working mathematician, and when later domains become instances rather than refactors. Values of generic constructions are not primitives; implications are theorems, not definitions; chosen structures are named sections; comparisons are higher cells; invariants retain their correct truncation; homological properties are presented through their governing exact sequences and obstruction objects. Lean proofs and green builds establish internal correctness only after the definitions have been shown to model the intended mathematics. Sage is an implementation and empirical inventory, not the mathematical authority. The DSL user receives a ring, module, lattice, scheme, stack, spectrum, or infinity-category—not an engineering wrapper—and computational operations are evaluated by composition through the public APIs of those mathematical functors. Before producing code or a plan, recover this long horizon and ask whether the proposed local construction deletes degrees of freedom or merely adds machinery around a symptom. Before authoring any construct, search Mathlib first (the pinned source in `.lake/packages/mathlib` is ground truth), then prior Lean formalizations on the web and specifically `google-deepmind/formal-conjectures`; import, reuse, or extend what already exists, and relate every new definition to the standard construction it sits beside—reinvention is the default failure mode, never the default action.
 
 ---
 

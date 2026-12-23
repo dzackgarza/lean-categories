@@ -1,0 +1,88 @@
+{
+  "classification": "diagnostic_completion",
+  "command": "scripts/beam-loop.sh refresh LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean",
+  "diagnostics": {
+    "counts": {
+      "error": 1,
+      "hint": 0,
+      "information": 0,
+      "total": 1,
+      "unknown": 0,
+      "warning": 0
+    }
+  },
+  "document_progress": {
+    "done": true,
+    "range_end_line": 246,
+    "updates": 218
+  },
+  "error": null,
+  "exit_status": 0,
+  "host": "runnervm5g69j",
+  "operation": "refresh",
+  "readiness": {
+    "blocking_diagnostics": [
+      {
+        "completion_blocking": false,
+        "message": "Type mismatch Cardinal.mk_coe_finset has type Cardinal.mk \u21a5?m.15 = \u2191(Finset.card ?m.15) but is expected to have type (setsCardinality.obj { of := extent X (literal X s) }).as = (CardinalLiteral.finite s.card).denote.as",
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 161
+          },
+          "start": {
+            "character": 2,
+            "line": 161
+          }
+        },
+        "save_blocking": true,
+        "severity": "error"
+      }
+    ],
+    "blocking_error_count": 1,
+    "blocking_messages": [],
+    "reason": "documentErrors",
+    "save_ready": false
+  },
+  "revision": "2aca63321ea33bebabad8d8a1e3bd1a86a21b518",
+  "run": "20261204T205627.828306Z",
+  "stderr": [
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [1906/2424] Replayed LeanCategories.Foundation.Mathlib",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [1908/2424] Replayed LeanCategories.Algebra.Concrete.Magmas",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [4604/4996] Replayed LeanCategories.Algebra.Concrete.Rings",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [4726/4996] Replayed LeanCategories.Catalogue.Semantics.Algebra.Catalogue.Magmas",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [4728/4996] Replayed LeanCategories.Catalogue.Semantics.Algebra.Catalogue.Rings",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [4730/4996] Replayed LeanCategories.Catalogue.Registry.Entry",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [5750/6246] Replayed LeanCategories.Catalogue.Registry.Semantic",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [5756/6246] Replayed LeanCategories.Foundation.Sets",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [5758/6246] Replayed LeanCategories.Catalogue.Semantics.Foundation.CatalogueRegistration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [5760/6246] Replayed LeanCategories.Catalogue.Semantics.Algebra.CatalogueRegistration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [5762/6246] Replayed LeanCategories.Exceptional.Mathlib",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [5778/6246] Replayed LeanCategories.Catalogue.Semantics.Algebra.PortComparison",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [5784/6246] Replayed LeanCategories.Catalogue.Semantics.Algebra.NamedRings",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6339/6649] Replayed LeanCategories.Catalogue.Semantics.Algebra.NumberSystems",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6373/6649] Replayed LeanCategories.Catalogue.Semantics.Modules.Expressions",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6417/6649] Replayed LeanCategories.Modules.TruncatedResolutions",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6421/6649] Replayed LeanCategories.Catalogue.Semantics.Modules.CatalogueRegistration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6423/6649] Replayed LeanCategories.Catalogue.Semantics.ConstructorRegistration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6429/6649] Replayed LeanCategories.Algebra.GroupKernel",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6527/6649] Replayed LeanCategories.Modules.Bilinear.Valued.Fixed",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6531/6649] Replayed LeanCategories.ForMathlib.GrothendieckCocartesian",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6533/6649] Replayed LeanCategories.Modules.Bilinear.Valued.Total",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6615/6649] Replayed LeanCategories.Lattices.Valued.Arithmetic",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6621/6649] Replayed LeanCategories.Modules.Bilinear.Valued.Isometry",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6625/6649] Replayed LeanCategories.Modules.Bilinear.Valued.OrthogonalGroup",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6627/6649] Replayed LeanCategories.Lattices.Valued.BaseChange",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6629/6649] Replayed LeanCategories.Lattices.Valued.BaseChangeCoherence",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6633/6649] Replayed LeanCategories.ForMathlib.GrothendieckMapCocartesian",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6637/6649] Replayed LeanCategories.ForMathlib.GrothendieckFibers",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6639/6649] Replayed LeanCategories.Lattices.Valued.ValueFibration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6645/6649] Replayed LeanCategories.Catalogue.Semantics.Modules.Bilinear.Valued.CatalogueRegistration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:1:1: \u26a0 [6647/6649] Replayed LeanCategories.Catalogue.Semantics.Limits.Registration",
+    "beam: diagnostic error LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean:162:3: Type mismatch / Cardinal.mk_coe_finset / has type / Cardinal.mk \u21a5?m.15 = \u2191(Finset.card ?m.15) / but is expected to have type / (setsCardinality.obj { of := extent X (literal X s) }).as = (CardinalLiteral.finite s.card).denote.as"
+  ],
+  "success": null,
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "version": 1,
+  "wall_ms": 4189.612
+}

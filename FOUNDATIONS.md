@@ -7433,7 +7433,7 @@ mathematically distinct categories.
 
 # Addenda to the Foundations Report
 
-The following two addenda extend the main report above with standard categorical vocabulary it did not treat — adjunctions, free objects, essential images, restrictions/corestrictions, reflective localizations, sheafification/stackification, the standard free-algebra functors, and monoid/group algebras. They were authored separately (2026-07-23/24) and are folded in here so the repository's published theory is self-contained. Each addendum keeps its own local numbering. (An earlier v1 of Addendum A is superseded by the version below.)
+The following three addenda extend the main report above. The first two supply standard categorical vocabulary it did not treat — adjunctions, free objects, essential images, restrictions/corestrictions, reflective localizations, sheafification/stackification, the standard free-algebra functors, and monoid/group algebras. They were authored separately (2026-07-23/24) and are folded in here so the repository's published theory is self-contained. The third (2026-12-17) states decisions of the requirements inventory and formal inputs of written forms of the computational language that no maintained source stated. Each addendum keeps its own local numbering. (An earlier v1 of Addendum A is superseded by the version below.)
 
 ---
 
@@ -9669,3 +9669,374 @@ X\in\operatorname{EssIm}(U)
 \]
 
 Sheafification and stackification instantiate the second recognition pattern. The monoid-algebra adjunction over a connected base instantiates the first. Free operadic algebras fit the same adjunction object, essential-image factorization, and presentation-fiber calculus.
+
+
+---
+
+---
+title: "Addendum: Catalogue Decisions and Written Forms of the Computational Language"
+subtitle: "Subobject lattices, coefficient functors, characteristic polynomials, de Rham algebras, star rings, schemes over a base, cardinals, quadratic refinements, and selected inclusions"
+date: 2026-12-17
+status: "Normative mathematical addendum; states decisions of the requirements inventory and formal inputs of the computational language that the report and the catalogue specifications did not state"
+---
+
+# Addendum: Catalogue Decisions and Written Forms of the Computational Language
+
+## Status and scope
+
+Parts I to V state thirteen decisions of the requirements inventory [#56](https://github.com/dzackgarza/lean-categories/issues/56) (version 2.16, §3, §4, §6, §9, §10, §12 and §13, and the comments [5219205124](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-5219205124), [6474179905](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-6474179905) and [6474823452](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-6474823452)) that the report and the catalogue specifications did not state. Proposition 10.1 and Part VI state six formal inputs of written forms of the computational language. Their source is the first language design of the archived kernel at revision `32e6872` ([DESIGN.md, lines 758–782](https://github.com/dzackgarza/lean-cas-dsl/blob/32e68723b7ee5938624f0108ebd249f279795cb0/DESIGN.md#L758-L782), [1054–1058](https://github.com/dzackgarza/lean-cas-dsl/blob/32e68723b7ee5938624f0108ebd249f279795cb0/DESIGN.md#L1054-L1058) and [1758–1759](https://github.com/dzackgarza/lean-cas-dsl/blob/32e68723b7ee5938624f0108ebd249f279795cb0/DESIGN.md#L1758-L1759); [SPEC.md, lines 263–271](https://github.com/dzackgarza/lean-cas-dsl/blob/32e68723b7ee5938624f0108ebd249f279795cb0/SPEC.md#L263-L271); the [checked progression statements](https://github.com/dzackgarza/lean-cas-dsl/blob/32e68723b7ee5938624f0108ebd249f279795cb0/CasDslTests/Eval.lean#L97-L109); the [source tests of the number-system chain](https://github.com/dzackgarza/lean-cas-dsl/blob/32e68723b7ee5938624f0108ebd249f279795cb0/tests/test_e2e.py#L1264-L1277)) and the reference examples of [lean-cas-dsl#31](https://github.com/dzackgarza/lean-cas-dsl/issues/31#issuecomment-5139139804). Lemma 12.4 is the consequence of Definition 12.1 that the equality of two sets in the language uses. Issue [#262](https://github.com/dzackgarza/lean-categories/issues/262) records the comparison that found the nineteen items and owns their formal declarations.
+
+The comparison read this repository at revision `7c03f29a` (FOUNDATIONS.md, `specs/` and `LeanCategories/Catalogue/`) and lean-cas-dsl-leaves at revision `3000c9d` (`specs/`). Each absence holds in that slice. The Mathlib declaration names were read at Mathlib revision `db584cd6d4`.
+
+Coefficient rings are commutative and unital, and ring homomorphisms preserve the unit. \(\mathbf{CommRing}\) is the category of commutative rings, \(R\text{-}\mathbf{Mod}\) the category of \(R\)-modules, \(\mathbf{Field}\) the category of fields and their homomorphisms, and \(\mathbf{Euc}\) the category of Euclidean domains of the algebraic catalogue. For an object \(X\) of a category, \(\operatorname{Sub}(X)\) is the partially ordered class of the subobjects of \(X\): the isomorphism classes \([m]\) of the monomorphisms \(m\) into \(X\), with \([m]\le[m']\) when \(m\) factors through \(m'\). For a set \(X\), \(\mathcal P(X)\) is the set of the subsets of \(X\), ordered by inclusion. For a ring homomorphism \(f:R\to S\), \(f_*\) applies \(f\) to each coefficient of a polynomial or of a power series and to each entry of a matrix or of a vector.
+
+Three clauses of the inventory are not established and remain open there: that an even form is integral over a general value module (comment 5219205124 does not define "integral" for a general value module); the topological module structure on matrices (§4); and whether the genus is restricted to rings of integers of number fields (comment 5219205124).
+
+***
+
+# Part I. Subobjects, Euclidean structure, matrices, and star rings
+
+## 1. Subobject lattices
+
+### Proposition 1.1 (Subobjects of sets and of modules) {#prop-subobjects-sets-modules}
+
+The categories \(\mathbf{Set}\) and \(R\text{-}\mathbf{Mod}\) are well-powered. For a set \(X\), the map that sends a subset \(A\subseteq X\) to the class of its inclusion is an isomorphism of partially ordered sets
+\[
+\mathcal P(X)\cong\operatorname{Sub}(X).
+\]
+For an \(R\)-module \(M\), the same map is an isomorphism from the lattice of submodules of \(M\) to \(\operatorname{Sub}(M)\).
+
+**Proof.** A monomorphism \(m:S\to X\) of sets is injective. It is the composite of the bijection \(S\to m(S)\) and the inclusion \(m(S)\subseteq X\), so its class is the class of that inclusion. The inclusions of \(A\) and of \(B\) satisfy \(A\le B\) in \(\operatorname{Sub}(X)\) exactly when \(A\subseteq B\). A monomorphism of \(R\)-modules is an injective \(R\)-linear map and its image is a submodule, so the same argument applies. Mathlib states the well-poweredness of \(R\text{-}\mathbf{Mod}\) as `wellPowered_moduleCat`. \(\square\)
+
+### Proposition 1.2 (Boolean and modular laws) {#prop-boolean-modular-subobjects}
+
+For a set \(X\), \(\mathcal P(X)\) is a Boolean algebra under union, intersection and complement. For submodules \(A\), \(B\), \(C\) of an \(R\)-module \(M\) with \(A\le C\),
+\[
+A+(B\cap C)=(A+B)\cap C.
+\]
+
+**Proof.** The first statement is the algebra of subsets. For the second, \(A+(B\cap C)\le(A+B)\cap C\) because \(A\le C\). Let \(x=a+b\in C\) with \(a\in A\) and \(b\in B\). Then \(b=x-a\in C\), so \(x\in A+(B\cap C)\). Mathlib states the law as the instance `IsModularLattice (Submodule R M)`. \(\square\)
+
+### Example 1.3 (The lattice of submodules is not distributive) {#ex-submodule-lattice-not-distributive}
+
+Let \(A\), \(B\), \(C\) be the three lines of \(\mathbb F_2^2\), spanned by \((1,0)\), \((0,1)\) and \((1,1)\). Then \(A+B=\mathbb F_2^2\), so \((A+B)\cap C=C\). Also \(A\cap C=B\cap C=0\), so \((A\cap C)+(B\cap C)=0\).
+
+## 2. Fields as Euclidean domains
+
+### Proposition 2.1 (Euclidean structure of a field) {#prop-field-euclidean-structure}
+
+A field \(K\) is a Euclidean domain with the quotient \(a/b\) and the remainder \(0\) for \(b\ne 0\) (Mathlib `Field.toEuclideanDomain`). The Euclidean structure of an object of \(\mathbf{Euc}\) is data, and the functor
+\[
+\mathbf{Field}\longrightarrow\mathbf{Euc}
+\]
+gives each field this structure and sends each homomorphism of fields to itself. Its composite with \(\mathbf{Euc}\to\mathbf{CommRing}\) is the inclusion \(\mathbf{Field}\to\mathbf{CommRing}\).
+
+**Proof.** For \(b\ne 0\), \(a=(a/b)\,b+0\). A homomorphism \(f:K\to L\) of fields is injective and satisfies \(f(a/b)=f(a)/f(b)\) for \(b\ne 0\), so it commutes with the quotient and with the remainder. \(\square\)
+
+## 3. Matrices over a commutative ring
+
+### Proposition 3.1 (Module and algebra structure on matrices) {#prop-matrix-module-algebra}
+
+For a commutative ring \(R\), \(\operatorname{Mat}_{m\times n}(R)\) is an \(R\)-module under the entrywise operations. \(\operatorname{Mat}_n(R)\) is an \(R\)-algebra with structure map \(r\mapsto rI\), and the image of this map is central.
+
+**Proof.** For \(r\in R\) and \(A\in\operatorname{Mat}_n(R)\), \((rI)A=rA=A(rI)\), because \(R\) is commutative. \(\square\)
+
+## 4. Star rings
+
+### Definition 4.1 (Category of star rings) {#def-category-star-rings}
+
+A **star ring** is a ring \(A\) with a map \(a\mapsto a^*\) such that \((a+b)^*=a^*+b^*\), \((ab)^*=b^*a^*\) and \(a^{**}=a\) (Mathlib `StarRing`). A **homomorphism of star rings** is a ring homomorphism \(f\) with \(f(a^*)=f(a)^*\). Star rings and their homomorphisms form the category of star rings.
+
+### Proposition 4.2 (The real and the complex numbers as star rings) {#prop-real-complex-star-rings}
+
+Complex conjugation \(z\mapsto\bar z\) is the star operation of the star ring \(\mathbb C\). It is a ring automorphism of order two, and its fixed ring is \(\mathbb R\). The ring \(\mathbb R\) with the identity star is a star ring, and the inclusion \(\mathbb R\to\mathbb C\) is a homomorphism of star rings. For \(z\in\mathbb C\),
+\[
+\operatorname{re}z=\frac{z+\bar z}{2},
+\qquad
+\operatorname{im}z=\frac{z-\bar z}{2i},
+\qquad
+\lvert z\rvert^2=z\bar z.
+\]
+
+**Proof.** For \(z=x+iy\) with \(x,y\in\mathbb R\), \(\bar z=x-iy\). Conjugation preserves sums and products, it is not the identity, and \(\bar{\bar z}=z\). The equation \(\bar z=z\) holds exactly when \(y=0\). The three formulas follow from \(z+\bar z=2x\), \(z-\bar z=2iy\) and \(z\bar z=x^2+y^2\). \(\square\)
+
+***
+
+# Part II. Coefficient functors and natural operations
+
+## 5. Coefficient functors
+
+### Proposition 5.1 (Polynomials, power series, matrices and vectors as functors) {#prop-coefficient-functors}
+
+Let \(\Phi\) be one of the assignments
+\[
+R\mapsto R[x],\qquad
+R\mapsto R[x_0,\dots,x_n],\qquad
+R\mapsto R[[t]],\qquad
+R\mapsto\operatorname{Mat}_{m\times n}(R),\qquad
+R\mapsto R^N.
+\]
+With \(\Phi(f)=f_*\), \(\Phi\) is a functor \(\mathbf{CommRing}\to\mathbf{Set}\): \((g\circ f)_*=g_*\circ f_*\) and \((\operatorname{id}_R)_*=\operatorname{id}\). The projection from its category of elements
+\[
+\textstyle\int\Phi\longrightarrow\mathbf{CommRing}
+\]
+is a discrete opfibration, that is, a cocartesian fibration with discrete fibers. For \(f:R\to S\) and \(p\in\Phi(R)\), the cocartesian lift of \(f\) with source \((R,p)\) is \(f:(R,p)\to(S,f_*p)\).
+
+**Proof.** The map \(f_*\) applies \(f\) to each coefficient or entry, which gives the two equations. An arrow \((R,p)\to(S,q)\) of \(\int\Phi\) over \(f\) exists exactly when \(q=f_*p\), and there is at most one. \(\square\)
+
+### Definition 5.2 (Coercion of coefficients) {#def-coefficient-coercion}
+
+For \(f:R\to S\) and \(p\in\Phi(R)\), the **coercion of \(p\) along \(f\)** is the target \(f_*p\) of the cocartesian lift of Proposition 5.1.
+
+## 6. Determinant, trace and derivative
+
+### Proposition 6.1 (Naturality of the determinant and of the trace) {#prop-det-trace-natural}
+
+For each ring homomorphism \(f:R\to S\) and each \(A\in\operatorname{Mat}_n(R)\),
+\[
+\det(f_*A)=f(\det A),
+\qquad
+\operatorname{tr}(f_*A)=f(\operatorname{tr}A).
+\]
+Mathlib states the two equations as `RingHom.map_det` and `AddMonoidHom.map_trace`.
+
+**Proof.** The determinant is the Leibniz sum \(\sum_\sigma\operatorname{sgn}(\sigma)\prod_i a_{i\sigma(i)}\) and the trace is \(\sum_i a_{ii}\). A ring homomorphism preserves sums, products and signs. \(\square\)
+
+### Proposition 6.2 (Naturality and linearity of the derivative) {#prop-derivative-natural}
+
+For each ring homomorphism \(f:R\to S\) and each \(p\in R[x]\),
+\[
+(f_*p)'=f_*(p').
+\]
+The derivative \(R[x]\to R[x]\) is \(R\)-linear. Mathlib states the equation as `Polynomial.derivative_map`.
+
+**Proof.** For \(p=\sum_k a_kx^k\), both sides are \(\sum_k k\,f(a_k)\,x^{k-1}\), because \(f(ka_k)=kf(a_k)\). The derivative is additive and commutes with multiplication by an element of \(R\) in each coefficient. \(\square\)
+
+## 7. The characteristic polynomial
+
+### Definition 7.1 (Polynomials with leading term \(t^n\)) {#def-leading-term-functor}
+
+For \(n\ge 0\) and a commutative ring \(R\),
+\[
+M_n(R)=\{\,p\in R[t]:\operatorname{coeff}_n p=1,\ \operatorname{coeff}_k p=0\ \text{for}\ k>n\,\}.
+\]
+For \(f:R\to S\), \(f_*\) maps \(M_n(R)\) into \(M_n(S)\), and \(M_n\) is this subfunctor of \(R\mapsto R[t]\).
+
+### Proposition 7.2 (The characteristic polynomial) {#prop-charpoly-natural-representable}
+
+Let \(R\) be a commutative ring and \(n\ge 0\).
+
+1. The characteristic polynomial \(\operatorname{charpoly}A=\det(tI-A)\) of \(A\in\operatorname{Mat}_n(R)\) is an element of \(M_n(R)\).
+2. For each ring homomorphism \(f:R\to S\), \(f_*(\operatorname{charpoly}A)=\operatorname{charpoly}(f_*A)\) (Mathlib `Matrix.charpoly_map`).
+3. The functor \(M_n\) is represented by \(\mathbb Z[a_0,\dots,a_{n-1}]\) with the universal element \(t^n+\sum_{k<n}a_kt^k\).
+
+**Proof.** In the Leibniz sum for \(\det(tI-A)\), the identity permutation gives \(\prod_i(t-a_{ii})\), with leading term \(t^n\), and each other permutation gives a polynomial of degree at most \(n-2\). This proves (1). Statement (2) is Proposition 6.1 for the ring homomorphism \(f_*:R[t]\to S[t]\). For (3), the map \(p\mapsto(\operatorname{coeff}_kp)_{k<n}\) is a bijection \(M_n(R)\to R^n\) that is natural in \(R\), and a ring homomorphism \(\mathbb Z[a_0,\dots,a_{n-1}]\to R\) is one choice of the values of \(a_0,\dots,a_{n-1}\). \(\square\)
+
+### Remark 7.3 (Monic polynomials of natural degree \(n\) are not the functor \(M_n\)) {#rem-leading-term-zero-ring}
+
+Over the zero ring, \(M_n\) has one point. For \(n\ge 1\), the zero ring has no polynomial of natural degree \(n\), so the monic polynomials of natural degree \(n\) have no transport along \(R\to 0\). Mathlib proves `Matrix.charpoly_monic` with no hypothesis on the ring and `Matrix.charpoly_natDegree_eq_dim` for a nontrivial ring.
+
+## 8. The de Rham algebra
+
+### Proposition 8.1 (De Rham algebra of a commutative algebra) {#prop-de-rham-dga}
+
+Let \(S\) be a commutative \(R\)-algebra with module of Kähler differentials \(\Omega^1_{S/R}\) and universal derivation \(S\to\Omega^1_{S/R}\), and let
+\[
+\Omega^\bullet_{S/R}=\Lambda^\bullet_S\,\Omega^1_{S/R}.
+\]
+There is exactly one \(R\)-linear map \(d:\Omega^\bullet_{S/R}\to\Omega^\bullet_{S/R}\) of degree one that restricts to the universal derivation \(S\to\Omega^1_{S/R}\) and satisfies
+\[
+d\circ d=0,
+\qquad
+d(\omega\wedge\eta)=d\omega\wedge\eta+(-1)^p\,\omega\wedge d\eta
+\quad\text{for }\omega\in\Omega^p_{S/R}.
+\]
+With \(d\), \(\Omega^\bullet_{S/R}\) is a differential graded \(R\)-algebra whose part of degree one is \(\Omega^1_{S/R}\).
+
+**Proof.** The elements \(s_0\,ds_1\wedge\dots\wedge ds_p\) generate \(\Omega^p_{S/R}\) as an abelian group, and the three conditions give
+\[
+d(s_0\,ds_1\wedge\dots\wedge ds_p)=ds_0\wedge ds_1\wedge\dots\wedge ds_p,
+\]
+so at most one such \(d\) exists. The Stacks Project constructs the \(R\)-linear map with this value on generators and proves \(d\circ d=0\) [@The25, tag 0FKF]. For \(\omega=s_0\,ds_1\wedge\dots\wedge ds_p\) and \(\eta=t_0\,dt_1\wedge\dots\wedge dt_q\), this map sends \(\omega\wedge\eta\) to \((t_0\,ds_0+s_0\,dt_0)\wedge ds_1\wedge\dots\wedge ds_p\wedge dt_1\wedge\dots\wedge dt_q\), which is \(d\omega\wedge\eta+(-1)^p\,\omega\wedge d\eta\). \(\square\)
+
+***
+
+# Part III. Schemes over a base
+
+## 9. The base \(\operatorname{Spec}\mathbb Z\) and projective space
+
+### Proposition 9.1 (\(\operatorname{Spec}\mathbb Z\) is terminal) {#prop-spec-z-terminal}
+
+For a scheme \(X\), the morphisms \(X\to\operatorname{Spec}\mathbb Z\) correspond to the ring homomorphisms \(\mathbb Z\to\mathcal O_X(X)\), and exactly one exists (Mathlib `AlgebraicGeometry.specZIsTerminal`). Hence the forgetful functor
+\[
+\mathbf{Sch}_{/\operatorname{Spec}\mathbb Z}\longrightarrow\mathbf{Sch}
+\]
+is an isomorphism of categories.
+
+**Proof.** Morphisms \(X\to\operatorname{Spec}A\) correspond to ring homomorphisms \(A\to\mathcal O_X(X)\), and \(\mathbb Z\) is initial among rings. For a terminal object \(1\) of a category \(\mathcal C\), the forgetful functor \(\mathcal C/1\to\mathcal C\) is a bijection on objects and on arrows. \(\square\)
+
+### Definition 9.2 (Projective space over a base) {#def-projective-space-over-base}
+
+Let \(\mathbb P^n_{\mathbb Z}=\operatorname{Proj}\mathbb Z[x_0,\dots,x_n]\). For a scheme \(S\),
+\[
+\mathbb P^n_S:=\mathbb P^n_{\mathbb Z}\times_{\operatorname{Spec}\mathbb Z}S,
+\]
+with its projection to \(S\).
+
+### Proposition 9.3 (Projective space over an affine base) {#prop-projective-space-affine-base}
+
+For a commutative ring \(R\), \(\mathbb P^n_{\operatorname{Spec}R}\) is isomorphic over \(\operatorname{Spec}R\) to \(\operatorname{Proj}R[x_0,\dots,x_n]\).
+
+**Proof.** The open subscheme \(D_+(x_i)\) of \(\operatorname{Proj}\mathbb Z[x_0,\dots,x_n]\) is \(\operatorname{Spec}\mathbb Z[x_0/x_i,\dots,x_n/x_i]\). Its base change to \(\operatorname{Spec}R\) is \(\operatorname{Spec}R[x_0/x_i,\dots,x_n/x_i]\), which is \(D_+(x_i)\) in \(\operatorname{Proj}R[x_0,\dots,x_n]\). These isomorphisms agree on the overlaps \(D_+(x_ix_j)\). \(\square\)
+
+***
+
+# Part IV. Cardinals
+
+## 10. Polynomial rings and power-series rings
+
+### Proposition 10.1 (Cardinal of a power-series ring) {#prop-cardinal-power-series}
+
+For a ring \(R\), \(\lvert R[[t]]\rvert=\lvert R\rvert^{\aleph_0}\). If \(2\le\lvert R\rvert\le 2^{\aleph_0}\), then \(\lvert R[[t]]\rvert=2^{\aleph_0}\). In particular \(\lvert\mathbb Z[[t]]\rvert=2^{\aleph_0}\).
+
+**Proof.** The coefficients give a bijection \(R[[t]]\to R^{\mathbb N}\). Under the second hypothesis, \(2^{\aleph_0}\le\lvert R\rvert^{\aleph_0}\le(2^{\aleph_0})^{\aleph_0}=2^{\aleph_0}\). \(\square\)
+
+### Corollary 10.2 (Uncountable rings) {#cor-uncountable-rings}
+
+The ring \(\mathbb C[x]\) is uncountable. For a ring \(R\) with \(0\ne 1\), \(R[[t]]\) is uncountable. Neither set is the underlying set of a countable set with an enumeration.
+
+**Proof.** The constant polynomials give an injection \(\mathbb C\to\mathbb C[x]\). For \(0\ne 1\) in \(R\), \(\varepsilon\mapsto\sum_k\varepsilon_kt^k\) is an injection \(\{0,1\}^{\mathbb N}\to R[[t]]\). \(\square\)
+
+***
+
+# Part V. Quadratic refinements
+
+## 11. Polarization when two is injective on the value module
+
+### Proposition 11.1 (Polarization when two is injective) {#prop-polarization-two-injective}
+
+Let \(M\) and \(W\) be \(R\)-modules such that multiplication by \(2\) is injective on \(W\). For a quadratic map \(Q:M\to W\) ([Definition 15.3](#def-quadratic-map) of the report), \(\beta_Q(x,y)=Q(x+y)-Q(x)-Q(y)\) is its raw polarization, and \(\operatorname{polar}(Q)=\beta_Q\) ([Definition 17.1](#def-diag-polar)).
+
+1. The polarization \(Q\mapsto\beta_Q\) is injective.
+2. Its image is the set of symmetric bilinear forms \(b:M\times M\to W\) with \(b(x,x)\in 2W\) for each \(x\in M\).
+3. Each such \(b\) has exactly one quadratic refinement \(Q\), and \(2Q(x)=b(x,x)\).
+
+**Proof.** For a quadratic map \(Q\), \(\beta_Q(x,x)=Q(2x)-2Q(x)=2Q(x)\). Hence \(\beta_Q(x,x)\in 2W\), and \(\beta_Q=\beta_{Q'}\) gives \(2Q=2Q'\) and so \(Q=Q'\). Let \(b\) be a symmetric bilinear form with \(b(x,x)\in 2W\) for each \(x\), and let \(q(x)\) be the element with \(2q(x)=b(x,x)\). Then
+\[
+2q(rx)=r^2b(x,x)=2r^2q(x),
+\qquad
+2\bigl(q(x+y)-q(x)-q(y)\bigr)=b(x+y,x+y)-b(x,x)-b(y,y)=2b(x,y).
+\]
+Because multiplication by \(2\) is injective on \(W\), \(q(rx)=r^2q(x)\) and \(\beta_q=b\). \(\square\)
+
+### Remark 11.2 (Relation to the report) {#rem-polarization-two-injective-report}
+
+[Proposition 17.3](#prop-quad-sym-equivalence) of the report treats the case in which multiplication by \(2\) is invertible on \(W\), and [Definition 17.5](#def-even-form) treats \(W=\mathbb Z\). [Definition 17.4](#def-quadratic-refinement) states that the existence of a quadratic refinement is property-like under hypotheses that give uniqueness. Proposition 11.1 gives such a hypothesis.
+
+### Example 11.3 (Two refinements when two is not injective) {#ex-two-refinements-f2}
+
+For \(R=M=W=\mathbb F_2\), the form \(b=0\) has the two quadratic refinements \(0\) and \(x\mapsto x^2\).
+
+***
+
+# Part VI. Written forms of the computational language
+
+## 12. Selected inclusions
+
+### Definition 12.1 (Selected inclusions) {#def-selected-inclusions}
+
+A **family of selected inclusions** is a subcategory \(\mathcal I\) of the category of sets and monomorphisms that contains every identity and has at most one arrow between two objects. For sets \(X\) and \(Y\), \(X\subseteq Y\) is the proposition that \(\mathcal I(X,Y)\) is inhabited. In this section \(\subseteq\) has this meaning, and the order of \(\mathcal P(Z)\) is written \(\le\).
+
+### Convention 12.2 (The selected inclusions of the catalogue) {#conv-catalogue-selected-inclusions}
+
+For a subset \(A\) of a set \(Z\), the **extent** of \(A\) is the set of the members of \(A\). The family \(\mathcal I\) of the catalogue is generated by the following monomorphisms and their composites:
+
+1. the inclusion of the extent of \(A\) in \(Z\), for each subset \(A\) of a set \(Z\);
+2. the casts \(\mathbb N\to\mathbb Z\to\mathbb Q\to\mathbb R\to\mathbb C\);
+3. the maps \(f_*:R[x]\to S[x]\), \(f_*:R[x_0,\dots,x_n]\to S[x_0,\dots,x_n]\) and \(f_*:R[[t]]\to S[[t]]\) for a selected injective ring homomorphism \(f:R\to S\);
+4. the map \(\varnothing\to Y\) for each set \(Y\).
+
+The formal declaration of \(\mathcal I\) has two proof obligations, which issue [#262](https://github.com/dzackgarza/lean-categories/issues/262) owns:
+
+- (i) two composites of generators with the same source and the same target are equal, so that the generated subcategory is a family of selected inclusions;
+- (ii) for subsets \(A\) and \(B\) of one set \(Z\), \(\mathcal I\) has an arrow from the extent of \(A\) to the extent of \(B\) exactly when \(A\le B\) in \(\mathcal P(Z)\).
+
+A later version of the catalogue adds no arrow between two objects of an earlier version.
+
+### Remark 12.3 (The negation of an inclusion) {#rem-selected-inclusion-negation}
+
+The negation of \(X\subseteq Y\) states that \(\mathcal I(X,Y)\) is empty. It does not state that no injection \(X\to Y\) exists, and it does not depend on an implementation. An arrow added between two objects of an earlier version would make a true negation false, which the last sentence of Convention 12.2 excludes.
+
+### Lemma 12.4 (Mutual inclusion) {#lem-mutual-selected-inclusion}
+
+Let \(\mathcal I\) be a family of selected inclusions, and let \(i\in\mathcal I(X,Y)\) and \(j\in\mathcal I(Y,X)\). Then \(j\circ i=\operatorname{id}_X\) and \(i\circ j=\operatorname{id}_Y\). If \(\mathcal I\) satisfies (ii) of Convention 12.2, then for subsets \(A\) and \(B\) of one set \(Z\), the propositions \(A\subseteq B\) and \(B\subseteq A\) for their extents both hold exactly when \(A=B\).
+
+**Proof.** The arrows \(j\circ i\) and \(\operatorname{id}_X\) are two arrows \(X\to X\) of \(\mathcal I\), so they are equal, and the same holds for \(i\circ j\) and \(\operatorname{id}_Y\). By (ii), the two propositions hold exactly when \(A\le B\) and \(B\le A\) in \(\mathcal P(Z)\), and \(\le\) is antisymmetric. \(\square\)
+
+### Example 12.5 (Controls for the catalogue) {#ex-selected-inclusion-controls}
+
+For the family of Convention 12.2, \(\mathbb Z\subseteq\mathbb Q\) and \(\mathbb Q\subseteq\mathbb C\) are true, by composites of casts. \(\mathbb R\subseteq\mathbb Q\) is false, because no injection \(\mathbb R\to\mathbb Q\) exists. \(\mathbb Q\subseteq\mathbb Z\) is false although injections \(\mathbb Q\to\mathbb Z\) exist, because no composite of the generators has source \(\mathbb Q\) and target \(\mathbb Z\): a generator whose target is \(\mathbb Z\), \(\mathbb N\) or the extent of a subset of \(\mathbb Z\) has as its source \(\mathbb N\), \(\varnothing\) or the extent of a subset of \(\mathbb Z\). \(\mathbb Z\subseteq\mathbb Z/5\) is false: the selected map \(\mathbb Z\to\mathbb Z/5\) of the catalogue is the quotient map, and no injection exists, because the integers \(0,\dots,5\) have at most five images. \(\varnothing\subseteq Y\) is true for each set \(Y\).
+
+## 13. Progressions written with one leading term
+
+### Definition 13.1 (Progressions with one written leading term) {#def-progression-one-leading-term}
+
+Let \(R\) be a semiring and \(a\in R\). The written form \(\{a,\dots\}\) denotes the progression with first term \(a\) and difference \(1\):
+\[
+\{a,\dots\}=\{\,a+k:k\in\mathbb N\,\}.
+\]
+For a term \(z=a+m\) of this progression, the written form \(\{a,\dots,z\}\) denotes its finite section \(\{\,a+k:0\le k\le m\,\}\).
+
+### Remark 13.2 (One written term begins a progression for each difference) {#rem-progression-one-leading-term}
+
+For each \(d\in R\), the progression with first term \(a\) and difference \(d\) begins with the term \(a\). The written terms of \(\{a,\dots\}\) therefore do not determine a difference, and Definition 13.1 fixes the difference \(1\).
+
+### Example 13.3 (Controls) {#ex-progression-controls}
+
+\(\{1,\dots,4\}=\{1,2,3,4\}\). In \(\mathbb N\), \(6\in\{5,\dots\}\) and \(4\notin\{5,\dots\}\). The written form \(\{0,2,5,\dots\}\) denotes no progression, because \(2-0\ne 5-2\).
+
+## 14. A scalar before a set
+
+### Definition 14.1 (Scalar multiple of a subset) {#def-scalar-multiple-subset}
+
+For a commutative semiring \(R\), \(k\in R\) and a subset \(S\) of \(R\), the written form \(kS\) denotes the direct image of \(S\) under \(x\mapsto kx\).
+
+### Proposition 14.2 (Scalar multiple of a progression) {#prop-scalar-multiple-progression}
+
+For a commutative semiring \(R\) and \(k,a,d\in R\),
+\[
+k\,\{\,a+nd:n\in\mathbb N\,\}=\{\,ka+n(kd):n\in\mathbb N\,\}.
+\]
+The direct image of the progression with first term \(a\) and difference \(d\) is the progression with first term \(ka\) and difference \(kd\), with the enumeration \(n\mapsto ka+n(kd)\).
+
+**Proof.** \(k(a+nd)=ka+n(kd)\). \(\square\)
+
+### Example 14.3 (Controls) {#ex-scalar-multiple-controls}
+
+\(2\mathbb N=\{\,2n:n\in\mathbb N\,\}\ne\mathbb N\), because \(1\notin 2\mathbb N\). \(3\{1,2\}=\{3,6\}\). \(2\mathbb R=\mathbb R\), because \(x\mapsto x/2\) is inverse to \(x\mapsto 2x\).
+
+## 15. Subobject ascription
+
+### Definition 15.1 (The written form `S ≤ X in C`) {#def-subobject-ascription}
+
+Let \(X\) be an object of a category \(\mathcal C\). The written form `S ≤ X in C` declares \(S\) as an object of \(\operatorname{Sub}_{\mathcal C}(X)\) with its selected monomorphism \(S\to X\). Its relation is \(S\le\top\) in the preorder \(\operatorname{Sub}_{\mathcal C}(X)\), where \(\top\) is the class of \(\operatorname{id}_X\).
+
+### Example 15.2 (Control) {#ex-subobject-ascription-control}
+
+For \(u_1=(1,0,1)\) and \(u_2=(0,1,1)\) in \(\mathbb Q^3\), the span of \(u_1\) and \(u_2\) has dimension \(2\). It contains \((1,1,2)=u_1+u_2\) and does not contain \((1,1,0)\), because \(au_1+bu_2=(a,b,a+b)\).
+
+## 16. Polynomial maps of affine space
+
+### Proposition 16.1 (Polynomial maps and their values on points) {#prop-polynomial-map-affine-space}
+
+Let \(K\) be a commutative ring, \(\mathbb A^n_K=\operatorname{Spec}K[x_1,\dots,x_n]\), and \(f_1,\dots,f_m\in K[x_1,\dots,x_n]\).
+
+1. There is exactly one homomorphism of \(K\)-algebras \(\varphi_f:K[y_1,\dots,y_m]\to K[x_1,\dots,x_n]\) with \(\varphi_f(y_j)=f_j\) (Mathlib `MvPolynomial.aeval`). It induces the arrow \(F=\operatorname{Spec}\varphi_f:\mathbb A^n_K\to\mathbb A^m_K\) over \(\operatorname{Spec}K\).
+2. The map \(a\mapsto s_a=\operatorname{Spec}(\operatorname{ev}_a)\) is a bijection from \(K^n\) to the sections of \(\mathbb A^n_K\to\operatorname{Spec}K\), where \(\operatorname{ev}_a:K[x_1,\dots,x_n]\to K\) is the evaluation at \(a\).
+3. For \(a\in K^n\), \(F\circ s_a=s_{f(a)}\) with \(f(a)=(f_1(a),\dots,f_m(a))\).
+
+**Proof.** Statement (1) is the universal property of the polynomial algebra. A section of \(\mathbb A^n_K\to\operatorname{Spec}K\) is a homomorphism of \(K\)-algebras \(K[x_1,\dots,x_n]\to K\), which is the evaluation at the point \(a\) of its values on \(x_1,\dots,x_n\); this proves (2). The composite \(\operatorname{ev}_a\circ\varphi_f\) sends \(y_j\) to \(f_j(a)\), so it is \(\operatorname{ev}_{f(a)}\), which proves (3). \(\square\)
+
+### Example 16.2 (Control) {#ex-polynomial-map-control}
+
+For \(K=\mathbb Q\) and \(f=(3x^2,\ y^3-z^2,\ x^2+3y^2+z^2)\), \(f(1,1,1)=(3,0,5)\) and \(f(1,2,0)=(3,8,13)\).

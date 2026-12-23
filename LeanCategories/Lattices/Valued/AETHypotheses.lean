@@ -1,7 +1,3 @@
-/-
-Copyright (c) 2026 Dzack Garza. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
 
 public import LeanCategories.Lattices.Valued.FanCoarsening
@@ -12,129 +8,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedDecidableInType false
 set_option linter.unusedFintypeInType false
 
-/-!
-# Hypothesis interface for AET Proposition 4.17(1) with infinite standard parabolic
 
-Alexeev–Engel–Thompson, arXiv:1903.09742v3, Proposition 4.17(1) states that the Wythoff
-chamber `L = ⋃_{h ∈ W_J} h(K)` of Definition 4.16 is the intersection of the active
-transformed half-spaces.  The repository theorem
-`generalizedChamber_eq_activeHalfspaceIntersection` proves this for a *finite* standard
-parabolic `W_J`, because its reflection-descent argument minimizes the height functional
-`x ↦ B.form ρ x` over the whole parabolic orbit `W_J • x`, which a finite orbit permits.
-
-This file carries out the hypothesis bookkeeping for the infinite case.  The single
-ingredient the finite proof takes from `[Finite (irrelevantReflectionSubgroup P J)]` is that
-the part of the parabolic orbit whose height does not exceed the height of the point under
-consideration is finite:
-
-`NorthcottHeightFinitenessAt P B J ρ x : {h : W_J | B.form ρ (h • x) ≤ B.form ρ x}.Finite`.
-
-The hypothesis must be *pointwise in `x`*: quantified over all `x` it would be equivalent to
-finiteness of `W_J`, since at `x = 0` the set is all of `W_J`.  Pointwise it is exactly the
-orbit-level form of the Northcott finiteness argument that the source uses in place of
-finiteness of `W_J`: on an integral lattice with hyperbolic invariant form, `ρ` in the open
-negative cone of the irrelevant simple coroots and `W` discrete, only finitely many lattice
-points have bounded height (AET, proof of Proposition 4.17(1)).  It is *not* the conclusion:
-it mentions no cone, no chamber and no half-space, and it is consistent with an infinite
-parabolic whose orbit has infinitely many points of unbounded height.
-
-What is proved here:
-
-* `northcottHeightFinitenessAt_of_finite_parabolic`: the finite-parabolic hypothesis of the
-  existing theorem implies the pointwise interface hypothesis, so the interface is strictly
-  weaker than `[Finite (irrelevantReflectionSubgroup P J)]` and no existing consumer is
-  narrowed.
-* `exists_minimal_height`: the height-minimizer that the descent argument needs, with no
-  finiteness of `W_J` and no finiteness of the orbit.
-* `exists_mem_fundamentalChamber_of_mem_activeHalfspaceIntersection`: every point of the
-  active half-space intersection outside the chamber lies in some `W_J`-translate of the
-  chamber (AET Proposition 4.17(1), reverse inclusion), from the pointwise hypothesis only.
-* `generalizedChamber_eq_activeHalfspaceIntersection_of_northcott`: the full statement of
-  Proposition 4.17(1) for an arbitrary `Finset` of irrelevant roots `J`, with no finiteness
-  of `W_J`; an infinite `W_J` is allowed.
-* `convex_generalizedChamber_of_northcott`: convexity of the generalized chamber, the
-  Proposition 4.17(1) conclusion.
-* `generalizedChamber_smul_mem`, `generalizedChamber_mono`,
-  `irrelevantReflectionSubgroup_mono` and `generalizedChamber_eq_iff_covers`: unconditional
-  `W_J`-stability and monotonicity of `L`, and the equivalence between the chamber-covering
-  property and the half-space description.
-* `activeHalfspaceIntersection_eq_iInter`: the half-space description as an intersection
-  indexed by the pairs (active simple root, element of `W_J`); a finite intersection exactly
-  in the finite-parabolic case, which is the facet presentation needed by a polyhedrality
-  argument.
-* `generalizedChamber_eq_activeHalfspaceIntersection_of_finite_parabolic`: the existing
-  finite-parabolic theorem recovered as a corollary.
-
-## Mirror-arrangement local finiteness
-
-* `mirrorsMeeting`, `MirrorMeetFinite`, `MirrorsLocallyFinite`, `MirrorsLocallyFiniteOn`: the
-  standard local-finiteness predicate for a hyperplane arrangement (finitely many distinct
-  mirrors meet every test set), bornology and ambient sheet as parameters.
-* `mirrorsLocallyFinite_bounded_iff_compact`: the bounded-set equivalence — in a pseudo-metric
-  space in which every bounded set sits inside a compact set, local finiteness for bounded sets
-  is equivalent to local finiteness for compact sets; `MirrorsLocallyFinite.closedBall` is the
-  pointwise consequence, `mirrorsLocallyFinite_of_finite` the trivial end, `mono_born` the
-  bornology comparison.
-* `aetRootMirrorSet`, `aetRootMirrorSet_locallyFinite`: the root mirrors of a `RootPairing` with
-  finite root index set, locally finite in every bornology.
-* `weylchamberMirrorSet`, `weylchamberMirrors_locallyFiniteOn_sheet`: the integral-lattice
-  discharge, recorded from `WeylChambers.rootMirror_meet_finite` (Bourbaki V §3 no. 1, Lemma 1,
-  p. 77) as an instance of `MirrorsLocallyFiniteOn` on the sheet of the positive cone, with
-  provenance in the section docstring.
-
-## Positive cone, salience and the semifan consumer
-
-* `AETChamberHypotheses.positiveCone`, `chamber_subset_positiveCone`, `positiveCone_smul_mem`,
-  `positiveCone_salient`: AET's positive cone `C`, in which the fundamental chamber is cut out,
-  stable under `W_J` and salient.
-* `AETChamberHypotheses.generalizedChamber_inter_positiveCone`: Definition 4.16 read with the
-  positive cone, `L ∩ C = ⋃_{h ∈ W_J} h(K ∩ C)`;
-  `AETChamberHypotheses.generalizedChamber_inter_positiveCone_eq_activeHalfspaces`: Proposition
-  4.17(1) relativized to `C`; `AETChamberHypotheses.eq_zero_of_mem_inter_neg`: pointedness from
-  salience.
-* `aetFundamentalChamberConvexCone`, `aetActiveHalfspaceConvexCone`,
-  `AETChamberHypotheses.chamberConvexCone` (`coe_chamberConvexCone`: its carrier is `L`): the
-  maximal cone as a `ConvexCone ℝ M`, the shape a `Semifan`/`Fan` consumer takes.
-* `image_smul_generalizedChamber_weylGroup`: the maximal cones of the semifan are the
-  `W`-translates of `L`, as the identity a cone-family consumer indexes them by.
-* `generalizedChamber_eq_activeHalfspaceIntersection_of_subset` and
-  `AETChamberHypotheses.of_subset`: with a trivial covering the half-space description holds with
-  **no** hypothesis on `W_J` at all, so no finiteness is implied by the conical part of the
-  statement; only the Northcott field can carry information about `W_J`.
-
-Nothing here asserts finiteness of `W_J`, finiteness of the cone family, rational finite
-generation, or the semifan axioms; those are separate obligations of #24.
-
-## Scope warning
-
-`P.IsRootSystem` is not an instance of `[P.IsCrystallographic] [P.IsReduced]`; but when it is
-assumed together with `[Finite ι]`, the Weyl group embeds in `Equiv.Perm ι` and the standard
-parabolic is automatically finite (this is proved in the swarm's
-`m4/FiniteIndexParabolic.lean`, `finite_irrelevantReflectionSubgroup`).  Consequently the
-`Finite W_J`-free statements below exhibit a genuinely new case only in the
-`IsRootSystem`-free regime; under `IsRootSystem` the finiteness hypothesis of the pre-existing
-theorem `generalizedChamber_eq_activeHalfspaceIntersection` was redundant anyway.  A literal
-infinite-parabolic instance must be built outside the finite-index `RootPairing` formalism (for
-example from a generalized Cartan matrix), and this file makes no such instance claim.
-
-## Reference
-
-V. Alexeev, P. Engel, A. Thompson, *Stable pair compactification of moduli of K3 surfaces
-of degree 2*, arXiv:1903.09742v3, Definition 4.16, Proposition 4.17(1) and (2).
-
-## LC-09 search record
-
-Searches were run with `scripts/formalization_corpus.py search` and `rg` over the repository
-and the pinned Mathlib; the queries and hits are recorded in the accompanying `report.md`.
-No existing declaration of the pointwise Northcott height finiteness hypothesis or of the
-infinite-parabolic case of Proposition 4.17(1) was found.  The reused declarations are those
-of `LeanCategories.Lattices.Valued.FanCoarsening` itself
-(`generalizedChamber_subset_activeHalfspaceIntersection`, `fundamentalChamber`,
-`activeHalfspaceIntersection`, `irrelevantReflectionSubgroup`) together with Mathlib's
-`Set.Finite.exists_minimalFor`, `RootPairing.InvariantForm.isOrthogonal_reflection`,
-`RootPairing.reflection_apply`, `RootPairing.reflection_same` and
-`RootPairing.weylGroup.ofIdx`.
--/
 
 @[expose] public section
 
@@ -428,7 +302,7 @@ structure AETChamberHypotheses where
 /-- The source hypotheses from finiteness of the standard parabolic (the form in which the
 pre-existing repository theorem `generalizedChamber_eq_activeHalfspaceIntersection` supplies
 the height input), together with the positive-cone data. -/
-noncomputable def AETChamberHypotheses.of_finiteParabolic
+noncomputable def AETChamberHypotheses.ofFiniteParabolic
     [Finite (irrelevantReflectionSubgroup P J)] (ρ : M)
     (hρ : ∀ j ∈ J, P.toLinearMap.flip (P.coroot j) ρ < 0) (hJ : J ⊆ b.support)
     (C : ConvexCone ℝ M) (hKC : fundamentalChamber P b B ⊆ (C : Set M))
@@ -449,7 +323,7 @@ half-space intersection already lies in the fundamental chamber, the covering is
 height descent is never invoked, and no finiteness of `W_J` enters anywhere.  This separates the
 finiteness assumption from the conical part of Proposition 4.17(1); the only field of the bundle
 that can force information about `W_J` is `northcott`. -/
-noncomputable def AETChamberHypotheses.of_subset (ρ : M)
+noncomputable def AETChamberHypotheses.ofSubset (ρ : M)
     (hρ : ∀ j ∈ J, P.toLinearMap.flip (P.coroot j) ρ < 0) (hJ : J ⊆ b.support)
     (hsub : activeHalfspaceIntersection P b B J ⊆ fundamentalChamber P b B)
     (C : ConvexCone ℝ M) (hKC : fundamentalChamber P b B ⊆ (C : Set M))
@@ -483,13 +357,7 @@ theorem convex_generalizedChamber_of_hypotheses (H : AETChamberHypotheses P b B 
   rw [generalizedChamber_eq_activeHalfspaceIntersection_of_hypotheses P b B J H]
   exact convex_activeHalfspaceIntersection P b B J
 
-/-! ## Local finiteness of a mirror arrangement
 
-AET Proposition 4.17(1) asserts that the generalized chamber is convex *and locally finite*.  The
-predicate formalized here is the standard one for a hyperplane arrangement in a bornological
-ambient space: only finitely many distinct mirrors meet each test set.  Nothing about a cone, a
-chamber or a semifan enters, so the predicate cannot be mistaken for (or assumed to be) the
-conclusion of Proposition 4.17(1). -/
 
 section MirrorArrangement
 
@@ -571,12 +439,7 @@ theorem MirrorsLocallyFinite.closedBall [PseudoMetricSpace E] {𝓗 : Set (Set E
 
 end MirrorArrangement
 
-/-! ## The root mirrors of a root pairing
 
-For a `RootPairing` with finite root index set the arrangement has finitely many mirrors, so it is
-locally finite for every bornology; this is the degenerate end of the scale, and it is recorded so
-that the predicate is visibly non-vacuous.  The mathematically substantive discharge is the
-integral-lattice one in the next section. -/
 
 section RootPairingMirrors
 
@@ -604,21 +467,7 @@ theorem aetRootMirrorSet_locallyFinite (Born : Set M → Prop) :
 
 end RootPairingMirrors
 
-/-! ## Integral-lattice discharge of the local-finiteness predicate
 
-`LeanCategories/Lattices/Valued/WeylChambers.lean` proves Bourbaki's lemma (Ch. V §3 no. 1,
-Lemma 1, p. 77) as `rootMirror_meet_finite`: only finitely many root mirrors meet a compact
-subset of the chosen sheet of the positive cone of a Lorentzian lattice.  That theorem is stated
-for the `IntegralLatticeCat`/`realForm` carriers, not for `RootPairing`; the port below states it
-as an instance of `MirrorsLocallyFiniteOn` for the mirror arrangement of the negative reflective
-roots, which is the hypothesis a local-finiteness argument for the AET semifan consumes.
-
-Provenance: `LeanCategories/Lattices/Valued/WeylChambers.lean`, theorem
-`rootMirror_meet_finite` (repository #129), together with `negativeReflectiveRoots`,
-`rootMirror`, `realForm`, `realFormQuadratic`, `sigPos` and `positiveCone.upper` from the same
-file; the file's own provenance records Bourbaki, *Groupes et algèbres de Lie*, Ch. V §3 no. 1,
-Lemma 1, p. 77, and the repository's `realFormOrthogonal_finite_of_compact` (#128).  Both files
-are Apache 2.0, © Dzack Garza. -/
 
 section IntegralLatticeMirrors
 
@@ -651,7 +500,7 @@ theorem weylchamberMirrors_locallyFiniteOn_sheet
 
 end IntegralLatticeMirrors
 
-/-! ## The positive cone, salience, and the semifan consumer -/
+
 
 section PositiveCone
 

@@ -1,8 +1,3 @@
-/-
-Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: The Tau Ceti contributors
--/
 module
 
 public import LeanCategories.Algebra.Category.ModuleCat.Sheaf.Defs
@@ -13,13 +8,15 @@ public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 /-!
 # Restriction and sheafification for sheaves of modules
 
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+
 ## Provenance (lean-categories#22)
 
 Ported from `TauCeti/Algebra/Category/ModuleCat/Sheaf/Restriction.lean` (The Tau Ceti contributors, Apache 2.0), commit
 `ca32605ff53921fa0689dd312618b7cfaafa7e43`, namespaces renamed `TauCeti` →
 `LeanCategories`. The unit's provenance and search record is in
 `LeanCategories/AlgebraicGeometry/RelativeSpec/Basic.lean`.
-
 
 For a continuous and cocontinuous functor between sites, this file identifies pushforward of the
 sheafification of a presheaf of modules with sheafification after pushforward. Restriction to a
@@ -60,6 +57,8 @@ adapted from
 
 These restriction compatibilities are what is needed to compare local trivializations of sheaves
 of modules on refinements of a cover.
+
+Authors: The Tau Ceti contributors
 -/
 
 public section
@@ -85,7 +84,7 @@ noncomputable def _root_.Sheaf.iteratedSliceEquivalence {Z : C} (Y : Over Z) :
     SheafOfModules.{v} (R.over Y.left) ≌ SheafOfModules.{v} ((R.over Z).over Y) :=
   pushforwardPushforwardEquivalence (Over.iteratedSliceEquiv Y)
     (S := (R.over Z).over Y) (R := R.over Y.left) (𝟙 _) (𝟙 _)
-    (by ext : 2; exact R.1.map_id _) (by ext : 2; exact R.1.map_id _)
+    (by ext : 3; exact R.obj.map_id _) (by ext : 3; exact R.obj.map_id _)
 
 /-- The forward direction of `iteratedSliceEquivalence` is restriction along
 `(Over.iteratedSliceEquiv Y).functor`. -/
@@ -145,8 +144,6 @@ noncomputable def _root_.Sheaf.iteratedSliceEquivalenceInverseObjIso
     (R : Sheaf J RingCat.{u}) {Z : C}
     (Y : Over Z) (M : SheafOfModules.{v} R) :
     (Sheaf.iteratedSliceEquivalence R Y).inverse.obj ((M.over Z).over Y) ≅ M.over Y.left :=
-  -- Both objects restrict `M` along `Over.forget` twice; the equality is made explicit here
-  -- because the equivalence is opaque outside its characteristic equations.
   (Sheaf.iteratedSliceEquivalence R Y).inverse.mapIso
       (eqToIso (show (M.over Z).over Y =
         (Sheaf.iteratedSliceEquivalence R Y).functor.obj (M.over Y.left) by
@@ -234,10 +231,6 @@ theorem pushforwardToSheafify_naturality {P Q : PresheafOfModules.{v} R.obj} (f 
       pushforwardToSheafify (J := J) (K := K) F R P ≫
         ((SheafOfModules.pushforward (J := J) (K := K) (F := F) (𝟙 _)).map
           ((PresheafOfModules.sheafification (R := R) (𝟙 R.obj)).map f)).val := by
-  -- The stated equality is between bundled module morphisms, while adjunction naturality is an
-  -- equality of the maps used to build them. Unfolding these wrapper fields by `change` is needed
-  -- here: the public underlying-presheaf characterization below is only available after applying
-  -- `toPresheaf`, so it cannot rewrite this bundled goal directly.
   change (presheafPushforward F R).map f ≫
       (presheafPushforward F R).map
         ((PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app Q) =
@@ -291,7 +284,6 @@ private instance isIso_sheafification_map_pushforwardToSheafify
       (R := pushedRing (J := J) (K := K) F R)
       (𝟙 (pushedRing (J := J) (K := K) F R).obj)).map
         (pushforwardToSheafify (J := J) (K := K) F R P)) := by
-  -- `IsIso` is the inverse image of the isomorphism morphism property under sheafification.
   change ((MorphismProperty.isomorphisms _).inverseImage
     (PresheafOfModules.sheafification
       (R := pushedRing (J := J) (K := K) F R)
@@ -392,8 +384,6 @@ theorem pushforwardSheafificationIso_inv_comp_map_counit (M : SheafOfModules.{v}
       (PresheafOfModules.sheafificationAdjunction
         (𝟙 ((F.sheafPushforwardContinuous RingCat.{u} J K).obj R).obj)).counit.app
         ((SheafOfModules.pushforward (J := J) (K := K) (F := F) (𝟙 _)).obj M) := by
-  -- The counits are the forward maps of `sheafificationIso`, in terms of which naturality of the
-  -- counit is stated on underlying presheaves.
   have key : (pushforwardSheafificationIso F R M.val).inv ≫
         (SheafOfModules.pushforward (J := J) (K := K) (F := F) (𝟙 _)).map
           (sheafificationIso R M).hom =
@@ -401,8 +391,6 @@ theorem pushforwardSheafificationIso_inv_comp_map_counit (M : SheafOfModules.{v}
         ((SheafOfModules.pushforward (J := J) (K := K) (F := F) (𝟙 _)).obj M)).hom := by
     rw [pushforwardSheafificationIso_inv, Category.assoc, ← sheafificationIso_hom_naturality,
       ← Category.assoc, ← Functor.map_comp]
-    -- By the triangle identity, the pushforward of the sheafification unit at `M.val` followed
-    -- by the underlying map of the counit at `M` is the identity.
     have h : pushforwardToSheafify (J := J) (K := K) F R M.val ≫
         ((SheafOfModules.pushforward (J := J) (K := K) (F := F) (𝟙 _)).map
           (sheafificationIso R M).hom).val =

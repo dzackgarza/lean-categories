@@ -1,0 +1,574 @@
+files=127 matches=6596 returned=2
+
+[1] TauCetiProject__TauCeti	TauCeti/LinearAlgebra/Ray.lean	Lean 4	?
+module
+
+public import Mathlib.LinearAlgebra.Ray
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.Order.Preorder.Finite
+import Mathlib.RingTheory.SimpleRing.DivisionRing
+import TauCeti.Algebra.GroupWithZero.Action.Basic
+
+/-!
+
+Negating a ray twice gives it back (`Module.Ray.neg_neg`), in a form that `rw` and `simp` find on
+orientations. Scaling a ray by a unit commutes with negating it (`Module.Ray.units_smul_neg`),
+complementing Mathlib's `Module.Ray.neg_units_smul`, and with transporting it along a linear
+equivalence (`Module.Ray.map_units_smul`). The sign comparing two signed copies `(-1) ^ m • x` and
+`(-1) ^ n • x` of a ray is `(-1) ^ m * (-1) ^ n` (`Module.Ray.ite_neg_one_pow_smul_eq`,
+`Module.Ray.ite_neg_one_pow_smul_eq_self`). Over a linearly ordered ring, any map of rays
+commuting with negation also commutes with scaling by units (`Module.Ray.units_smul_of_map_neg`).
+Over a linearly ordered field, the chosen vector of a ray is a positive multiple of any nonzero
+vector representing it (`Module.Ray.exists_pos_someVector_eq_smul`), and that of `-x` a positive
+  hxy.trans hyz fun h ↦ absurd h hy
+
+/-- Transporting a ray along a linear equivalence commutes with scaling it by a unit. -/
+@[simp]
+theorem Module.Ray.map_units_smul {N : Type*} [AddCommMonoid N] [Module R N] (f : M ≃ₗ[R] N)
+section Semilinear
+
+/-- A semilinear map over ordered commutative semirings whose scalar homomorphism preserves strict
+positivity preserves the same-ray relation. -/
+theorem SameRay.mapSemilinear_of_pos {R R' M N : Type*} [CommSemiring R] [PartialOrder R]
+
+/-- A semilinear map from a partially ordered field to a strictly ordered semiring along a monotone
+ring homomorphism preserves the same-ray relation. -/
+theorem SameRay.mapSemilinear {R R' M N : Type*} [Field R] [PartialOrder R] [IsStrictOrderedRing R]
+    [AddCommMonoid M] [Module R M] [CommSemiring R'] [PartialOrder R'] [IsStrictOrderedRing R']
+  _root_.neg_neg v
+
+/-- Scaling a ray by a unit commutes with negating it. -/
+theorem Module.Ray.units_smul_neg (u : Rˣ) (v : Module.Ray R M) : u • -v = -(u • v) := by
+  induction v using Module.Ray.ind with | h v hv =>
+  [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+
+/-- A map of rays commuting with negation commutes with scaling by units, since a unit acts on rays
+as the identity or as negation according to its sign. -/
+theorem Module.Ray.units_smul_of_map_neg {F : Module.Ray R M → Module.Ray R N}
+  obtain ⟨g', rfl⟩ := hz
+  dsimp only at h ⊢
+  -- The point `0` is fixed, since the action commutes with multiplication by `0 : R`.
+  have hzero (k : G) : k • (0 : M) = 0 := by simpa using smul_comm k (0 : R) (0 : M)
+  have hx (k : G) (hk : k • x = 0) : x = 0 := by
+theorem Prod.sameRay_iff_inv_fst_smul_snd_eq {y z : R × M} (hy : 0 < y.1) (hz : 0 < z.1) :
+    SameRay R y z ↔ y.1⁻¹ • y.2 = z.1⁻¹ • z.2 := by
+  constructor
+  · intro h
+    obtain ⟨r₁, r₂, hr₁, hr₂, h⟩ := h.exists_pos (fun h0 ↦ hy.ne' (by simp [h0]))
+
+[2] facebookresearch__atlas-lean	MathlibExt/Algebra/Lie/Ado.lean	Lean 4	?
+module
+
+public import Mathlib.Algebra.Lie.Semisimple.Defs
+
+import Mathlib.LinearAlgebra.Dimension.Free
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Charpoly.Basic
+import Mathlib.Algebra.Lie.Abelian
+import Mathlib.Algebra.Lie.AdjointAction.Derivation
+import Mathlib.Algebra.Lie.CartanCriterion
+import Mathlib.Algebra.Lie.Engel
+import Mathlib.Algebra.Lie.LieTheorem
+import Mathlib.Algebra.Lie.Nilpotent
+import Mathlib.Algebra.Lie.Prod
+import Mathlib.Algebra.Lie.SemiDirect
+import Mathlib.Algebra.Lie.UniversalEnveloping
+import Mathlib.Algebra.Algebra.Bilinear
+import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Mathlib.Combinatorics.Pigeonhole
+import Mathlib.Data.Fintype.Fin
+import Mathlib.Data.List.Sort
+import Mathlib.Data.Set.Finite.List
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.LinearAlgebra.Prod
+import Mathlib.LinearAlgebra.Projection
+import Mathlib.RingTheory.Finiteness.Basic
+import Mathlib.RingTheory.TwoSidedIdeal.Operations
+import Mathlib.Tactic.NoncommRing
+
+import MathlibExt.Algebra.Lie.LeviDecomposition
+
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+This file proves Ado's theorem over fields of characteristic zero. It builds finite-dimensional
+representations from quotients of universal enveloping algebras, then uses the Levi decomposition.
+-/
+
+namespace MathlibExt.Algebra.Lie.LandmarkWanted
+
+private theorem ado_transport_fin
+    {K L V : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    [AddCommGroup V] [Module K V] [Module.Finite K V]
+    (ρ : L →ₗ⁅K⁆ Module.End K V) (hρ : Function.Injective ρ) :
+
+private def adoDirectSum
+    {K L V W : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+    (ρ : L →ₗ⁅K⁆ Module.End K V) (σ : L →ₗ⁅K⁆ Module.End K W) :
+
+private theorem adoDirectSum_eq_zero_iff
+    {K L V W : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+    (ρ : L →ₗ⁅K⁆ Module.End K V) (σ : L →ₗ⁅K⁆ Module.End K W) (x : L) :
+    adoDirectSum ρ σ x = 0 ↔ ρ x = 0 ∧ σ x = 0 := by
+  constructor
+  · intro h
+    constructor
+    · ext v
+      exact congrArg Prod.fst (LinearMap.congr_fun h (v, 0))
+
+private def adoAbelianShearLinear
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] :
+    L →ₗ[K] Module.End K (L × K) where
+  toFun x :=
+
+private def adoAbelianShear
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [IsLieAbelian L] :
+    L →ₗ⁅K⁆ Module.End K (L × K) where
+  toLinearMap := adoAbelianShearLinear
+
+private theorem adoAbelianShear_injective
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [IsLieAbelian L] :
+    Function.Injective (adoAbelianShear (K := K) (L := L)) := by
+  intro x y h
+
+private theorem adoAbelianShear_mul_eq_zero
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [IsLieAbelian L]
+    (x y : L) :
+    adoAbelianShear (K := K) x * adoAbelianShear (K := K) y = 0 := by
+
+private theorem ado_faithful_of_faithful_on_center
+    {K L V : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    [AddCommGroup V] [Module K V]
+    (ρ : L →ₗ⁅K⁆ Module.End K V)
+    (hρ : ∀ x : L, x ∈ LieAlgebra.center K L → ρ x = 0 → x = 0) :
+    Function.Injective (adoDirectSum ρ (LieModule.toEnd K L L)) := by
+  intro x y hxy
+  obtain ⟨hρzero, hadzero⟩ :=
+    (adoDirectSum_eq_zero_iff ρ (LieModule.toEnd K L L) (x - y)).mp hzero
+  have hcenter : x - y ∈ LieAlgebra.center K L := by
+    rw [← LieAlgebra.self_module_ker_eq_center K L]
+    rw [LieModule.mem_ker]
+    intro z
+
+private def adoLieDerivationToSquareZero
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    (D : LieDerivation K L L) :
+    L →ₗ⁅K⁆ TrivSqZeroExt (UniversalEnvelopingAlgebra K L)
+      (UniversalEnvelopingAlgebra K L) where
+  toLinearMap := (UniversalEnvelopingAlgebra.ι K).toLinearMap.prod
+    ((UniversalEnvelopingAlgebra.ι K).toLinearMap.comp D.toLinearMap)
+  map_lie' := by
+    intro x y
+    apply TrivSqZeroExt.ext
+    · exact LieHom.map_lie (UniversalEnvelopingAlgebra.ι K) x y
+    · change UniversalEnvelopingAlgebra.ι K (D ⁅x, y⁆) =
+        (UniversalEnvelopingAlgebra.ι K x * UniversalEnvelopingAlgebra.ι K (D y) +
+          UniversalEnvelopingAlgebra.ι K (D x) * UniversalEnvelopingAlgebra.ι K y) -
+        (UniversalEnvelopingAlgebra.ι K y * UniversalEnvelopingAlgebra.ι K (D x) +
+          UniversalEnvelopingAlgebra.ι K (D y) * UniversalEnvelopingAlgebra.ι K x)
+      rw [D.apply_lie_eq_add, map_add, LieHom.map_lie, LieHom.map_lie]
+      simp only [Ring.lie_def]
+
+private def adoUniversalLift
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    (D : LieDerivation K L L) :
+    UniversalEnvelopingAlgebra K L →ₐ[K]
+      TrivSqZeroExt (UniversalEnvelopingAlgebra K L)
+        (UniversalEnvelopingAlgebra K L) :=
+  UniversalEnvelopingAlgebra.lift K (adoLieDerivationToSquareZero D)
+
+private theorem adoUniversalLift_fst
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    (D : LieDerivation K L L) (u : UniversalEnvelopingAlgebra K L) :
+    (adoUniversalLift D u).fst = u := by
+  let f := (TrivSqZeroExt.fstHom K (UniversalEnvelopingAlgebra K L)
+    (UniversalEnvelopingAlgebra K L)).comp (adoUniversalLift D)
+  have hf : f = AlgHom.id K (UniversalEnvelopingAlgebra K L) := by
+    apply UniversalEnvelopingAlgebra.hom_ext K
+    ext x
+    change (adoUniversalLift D (UniversalEnvelopingAlgebra.ι K x)).fst =
+      UniversalEnvelopingAlgebra.ι K x
+    rw [adoUniversalLift, UniversalEnvelopingAlgebra.lift_ι_apply]
+    rfl
+  exact DFunLike.congr_fun hf u
+
+private def adoExtendDerivation
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    (D : LieDerivation K L L) :
+    UniversalEnvelopingAlgebra K L →ₗ[K] UniversalEnvelopingAlgebra K L :=
+  (LinearMap.snd K (UniversalEnvelopingAlgebra K L)
+    (UniversalEnvelopingAlgebra K L)).comp (adoUniversalLift D).toLinearMap
+
+private theorem adoExtendDerivation_ι
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    (D : LieDerivation K L L) (x : L) :
+    adoExtendDerivation D (UniversalEnvelopingAlgebra.ι K x) =
+      UniversalEnvelopingAlgebra.ι K (D x) := by
+  change (adoUniversalLift D (UniversalEnvelopingAlgebra.ι K x)).snd = _
+  rw [adoUniversalLift, UniversalEnvelopingAlgebra.lift_ι_apply]
+  rfl
+
+private theorem adoExtendDerivation_mul
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    (D : LieDerivation K L L) (u v : UniversalEnvelopingAlgebra K L) :
+    adoExtendDerivation D (u * v) =
+      u * adoExtendDerivation D v + adoExtendDerivation D u * v := by
+
+private def adoDerivationToSquareZero
+    {K A : Type*} [Field K] [Ring A] [Algebra K A]
+    (d : A →ₗ[K] A) (hd : ∀ u v, d (u * v) = u * d v + d u * v) :
+    A →ₐ[K] TrivSqZeroExt A A := by
+        · rfl
+        · exact d.map_add u v
+      commutes' := by
+        intro c
+        rw [TrivSqZeroExt.algebraMap_eq_inl']
+        apply TrivSqZeroExt.ext
+        · rfl
+        · simpa [Algebra.smul_def, hd1] using d.map_smul c 1 }
+
+private theorem ado_derivation_ext
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    (d e : UniversalEnvelopingAlgebra K L →ₗ[K] UniversalEnvelopingAlgebra K L)
+    (hd : ∀ u v, d (u * v) = u * d v + d u * v)
+    (he : ∀ u v, e (u * v) = u * e v + e u * v)
+    (hι : ∀ x, d (UniversalEnvelopingAlgebra.ι K x) =
+      e (UniversalEnvelopingAlgebra.ι K x)) : d = e := by
+  let fd := adoDerivationToSquareZero d hd
+  let fe := adoDerivationToSquareZero e he
+  have hfe : fd = fe := by
+    apply UniversalEnvelopingAlgebra.hom_ext K
+    ext x
+    · rfl
+
+private theorem adoExtendDerivation_add
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    (D E : LieDerivation K L L) :
+    adoExtendDerivation (D + E) = adoExtendDerivation D + adoExtendDerivation E := by
+    noncomm_ring
+  · intro x
+    change adoExtendDerivation (D + E) (UniversalEnvelopingAlgebra.ι K x) =
+      adoExtendDerivation D (UniversalEnvelopingAlgebra.ι K x) +
+        adoExtendDerivation E (UniversalEnvelopingAlgebra.ι K x)
+    rw [adoExtendDerivation_ι, adoExtendDerivation_ι, adoExtendDerivation_ι]
+    simp
+
+private theorem adoExtendDerivation_smul
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    (c : K) (D : LieDerivation K L L) :
+    adoExtendDerivation (c • D) = c • adoExtendDerivation D := by
+      mul_smul_comm, smul_mul_assoc]
+  · intro x
+    change adoExtendDerivation (c • D) (UniversalEnvelopingAlgebra.ι K x) =
+      c • adoExtendDerivation D (UniversalEnvelopingAlgebra.ι K x)
+    rw [adoExtendDerivation_ι, adoExtendDerivation_ι]
+    simp
+
+private theorem adoExtendDerivation_lie
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    (D E : LieDerivation K L L) :
+    adoExtendDerivation ⁅D, E⁆ = ⁅adoExtendDerivation D, adoExtendDerivation E⁆ := by
+    noncomm_ring
+  · intro x
+    change adoExtendDerivation ⁅D, E⁆ (UniversalEnvelopingAlgebra.ι K x) =
+      adoExtendDerivation D
+          (adoExtendDerivation E (UniversalEnvelopingAlgebra.ι K x)) -
+        adoExtendDerivation E
+          (adoExtendDerivation D (UniversalEnvelopingAlgebra.ι K x))
+    rw [adoExtendDerivation_ι, adoExtendDerivation_ι, adoExtendDerivation_ι,
+      adoExtendDerivation_ι, adoExtendDerivation_ι, LieDerivation.lie_apply, map_sub]
+
+private def adoExtendDerivationHom
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] :
+    LieDerivation K L L →ₗ⁅K⁆
+      Module.End K (UniversalEnvelopingAlgebra K L) where
+  toLinearMap :=
+    { toFun := adoExtendDerivation
+
+private def adoIdealAd
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    (I : LieIdeal K L) : L →ₗ⁅K⁆ LieDerivation K I I where
+  toLinearMap :=
+
+private def adoLeftRegularLie
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] :
+    L →ₗ⁅K⁆ Module.End K (UniversalEnvelopingAlgebra K L) :=
+  (Algebra.lmul K (UniversalEnvelopingAlgebra K L)).toLieHom.comp
+    (UniversalEnvelopingAlgebra.ι K)
+
+private def adoSemidirectRepresentation
+    {K I H : Type*} [Field K] [LieRing I] [LieAlgebra K I]
+    [LieRing H] [LieAlgebra K H] (ψ : H →ₗ⁅K⁆ LieDerivation K I I) :
+    (I ⋊⁅ψ⁆ H) →ₗ⁅K⁆ Module.End K (UniversalEnvelopingAlgebra K I) where
+  toLinearMap :=
+    (adoLeftRegularLie (K := K) (L := I)).toLinearMap.comp
+        (LieAlgebra.SemiDirectSum.projl ψ) +
+      ((adoExtendDerivationHom (K := K) (L := I)).comp ψ).toLinearMap.comp
+        (LieAlgebra.SemiDirectSum.projr ψ).toLinearMap
+  map_lie' := by
+    intro x y
+    ext u
+    change
+      UniversalEnvelopingAlgebra.ι K
+            (⁅x.left, y.left⁆ + ψ x.right y.left - ψ y.right x.left) * u +
+          adoExtendDerivation (ψ ⁅x.right, y.right⁆) u =
+        (UniversalEnvelopingAlgebra.ι K x.left *
+              (UniversalEnvelopingAlgebra.ι K y.left * u +
+                adoExtendDerivation (ψ y.right) u) +
+            adoExtendDerivation (ψ x.right)
+              (UniversalEnvelopingAlgebra.ι K y.left * u +
+                adoExtendDerivation (ψ y.right) u)) -
+          (UniversalEnvelopingAlgebra.ι K y.left *
+              (UniversalEnvelopingAlgebra.ι K x.left * u +
+                adoExtendDerivation (ψ x.right) u) +
+            adoExtendDerivation (ψ y.right)
+              (UniversalEnvelopingAlgebra.ι K x.left * u +
+                adoExtendDerivation (ψ x.right) u))
+    rw [LieHom.map_lie ψ]
+
+private abbrev adoUEA
+    (K L : Type*) [CommRing K] [LieRing L] [LieAlgebra K L] :=
+  UniversalEnvelopingAlgebra K L
+
+private noncomputable def adoWord
+    {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) (w : List (Fin d)) : adoUEA K L :=
+  (w.map fun i => UniversalEnvelopingAlgebra.ι K (b i)).prod
+
+@[simp] private theorem adoWord_nil
+    {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) : adoWord b [] = 1 := rfl
+
+@[simp] private theorem adoWord_cons
+    {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) (i : Fin d) (w : List (Fin d)) :
+    adoWord b (i :: w) = UniversalEnvelopingAlgebra.ι K (b i) * adoWord b w := rfl
+
+private theorem adoWord_append
+    {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) (u v : List (Fin d)) :
+    adoWord b (u ++ v) = adoWord b u * adoWord b v := by
+
+private def adoWordsLt
+    {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) (n : ℕ) : Set (adoUEA K L) :=
+  {u | ∃ w : List (Fin d), w.length < n ∧ adoWord b w = u}
+
+private theorem adoWord_mem_wordsLt
+    {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) {w : List (Fin d)} {n : ℕ}
+    (hw : w.length < n) : adoWord b w ∈ adoWordsLt b n :=
+
+private theorem adoMul_word_mem_span_wordsLt
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) {u : adoUEA K L} {n : ℕ}
+    (hu : u ∈ Submodule.span K (adoWordsLt b n)) (v : List (Fin d)) :
+    simpa [add_mul] using Submodule.add_mem _ hx hy
+  · intro c x _ hx
+    simpa [Algebra.smul_mul_assoc] using Submodule.smul_mem
+      (Submodule.span K (adoWordsLt b (n + v.length))) c hx
+
+private theorem adoWord_mul_mem_span_wordsLt
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) (v : List (Fin d))
+    {u : adoUEA K L} {n : ℕ} (hu : u ∈ Submodule.span K (adoWordsLt b n)) :
+    simpa [mul_add] using Submodule.add_mem _ hx hy
+  · intro c x _ hx
+    rw [Algebra.mul_smul_comm]
+    exact Submodule.smul_mem _ c hx
+
+private theorem adoIota_mem_span_wordsLt
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) (x : L) :
+    UniversalEnvelopingAlgebra.ι K x ∈ Submodule.span K (adoWordsLt b 2) := by
+  rw [← b.sum_repr x]
+  simp only [map_sum, map_smul]
+
+private theorem adoWord_sub_word_mem_span_wordsLt_of_perm
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) {u v : List (Fin d)} (h : u.Perm v) :
+    adoWord b u - adoWord b v ∈ Submodule.span K (adoWordsLt b u.length) := by
+      rw [← mul_assoc, ← mul_assoc, ← sub_mul]
+      have hrel :
+          UniversalEnvelopingAlgebra.ι K (b j) * UniversalEnvelopingAlgebra.ι K (b i) -
+              UniversalEnvelopingAlgebra.ι K (b i) * UniversalEnvelopingAlgebra.ι K (b j) =
+            UniversalEnvelopingAlgebra.ι K ⁅b j, b i⁆ := by
+        simpa only [Ring.lie_def] using
+          (LieHom.map_lie (UniversalEnvelopingAlgebra.ι K) (b j) (b i)).symm
+      rw [hrel]
+      have hi := adoIota_mem_span_wordsLt b ⁅b j, b i⁆
+
+private def adoModWords
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (Q : Ideal (adoUEA K L)) (b : Module.Basis (Fin d) K L) (n : ℕ) :
+    Submodule K (adoUEA K L) :=
+
+private theorem adoModWords_mul_word
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (Q : Ideal (adoUEA K L)) [Q.IsTwoSided]
+    (b : Module.Basis (Fin d) K L) {u : adoUEA K L} {n : ℕ}
+
+private theorem adoLong_word_mem_modWords
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d B : ℕ} [NeZero d] (Q : Ideal (adoUEA K L)) [Q.IsTwoSided]
+    (b : Module.Basis (Fin d) K L)
+    (hpow : ∀ i : Fin d,
+      (UniversalEnvelopingAlgebra.ι K (b i)) ^ B ∈ adoModWords Q b B)
+    (w : List (Fin d)) (hw : d * B ≤ w.length) :
+    adoWord b w ∈ adoModWords Q b w.length := by
+    have hm := adoModWords_mul_word Q b (hpow i) rest
+    have hword : adoWord b block =
+        (UniversalEnvelopingAlgebra.ι K (b i)) ^ B * adoWord b rest := by
+      simp [block, adoWord]
+    rw [hword]
+
+private theorem adoWord_mem_bounded_modWords
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d B : ℕ} [NeZero d] (Q : Ideal (adoUEA K L)) [Q.IsTwoSided]
+    (b : Module.Basis (Fin d) K L)
+    (hpow : ∀ i : Fin d,
+      (UniversalEnvelopingAlgebra.ι K (b i)) ^ B ∈ adoModWords Q b B)
+    (w : List (Fin d)) : adoWord b w ∈ adoModWords Q b (d * B) := by
+  induction hlen : w.length using Nat.strong_induction_on generalizing w with
+
+private noncomputable def adoAllWords
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) : Set (adoUEA K L) :=
+  Set.range (adoWord b)
+
+private theorem adoWord_mem_span_allWords
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) (w : List (Fin d)) :
+    adoWord b w ∈ Submodule.span K (adoAllWords b) :=
+
+private theorem adoSpan_allWords_mul
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) {u v : adoUEA K L}
+    (hu : u ∈ Submodule.span K (adoAllWords b))
+      simpa [mul_add] using Submodule.add_mem _ hx hy
+    · intro c x _ hx
+      rw [Algebra.mul_smul_comm]
+      exact Submodule.smul_mem _ c hx
+  · simp
+    simpa [add_mul] using Submodule.add_mem _ hx hy
+  · intro c x _ hx
+    simpa [Algebra.smul_mul_assoc] using Submodule.smul_mem
+      (Submodule.span K (adoAllWords b)) c hx
+
+private theorem adoIota_mem_span_allWords
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) (x : L) :
+    UniversalEnvelopingAlgebra.ι K x ∈ Submodule.span K (adoAllWords b) := by
+  rw [← b.sum_repr x]
+  simp only [map_sum, map_smul]
+
+private theorem adoUEA_mem_span_allWords
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) (u : adoUEA K L) :
+    u ∈ Submodule.span K (adoAllWords b) := by
+  obtain ⟨t, ht⟩ := RingCon.mkₐ_surjective (α := K)
+    (UniversalEnvelopingAlgebra.ringCon K L) u
+  subst u
+  change UniversalEnvelopingAlgebra.mkAlgHom K L t ∈ Submodule.span K (adoAllWords b)
+  induction t using TensorAlgebra.induction with
+  | algebraMap r =>
+      change algebraMap K (adoUEA K L) r ∈ Submodule.span K (adoAllWords b)
+      rw [Algebra.algebraMap_eq_smul_one]
+      exact Submodule.smul_mem _ r (by simpa using adoWord_mem_span_allWords b [])
+  | ι x => exact adoIota_mem_span_allWords b x
+
+private theorem adoUEA_mem_bounded_modWords
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d B : ℕ} [NeZero d] (Q : Ideal (adoUEA K L)) [Q.IsTwoSided]
+    (b : Module.Basis (Fin d) K L)
+    (hpow : ∀ i : Fin d,
+      (UniversalEnvelopingAlgebra.ι K (b i)) ^ B ∈ adoModWords Q b B)
+    (u : adoUEA K L) : u ∈ adoModWords Q b (d * B) := by
+  refine Submodule.span_induction (p := fun u _ => u ∈ adoModWords Q b (d * B))
+
+private theorem adoWordsLt_finite
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d : ℕ} (b : Module.Basis (Fin d) K L) (n : ℕ) :
+    (adoWordsLt b n).Finite := by
+
+private theorem adoQuotient_finite_of_power_relations
+    {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    {d B : ℕ} (Q : Ideal (adoUEA K L)) [Q.IsTwoSided]
+    (b : Module.Basis (Fin d) K L)
+    (hpow : ∀ i : Fin d,
+      (UniversalEnvelopingAlgebra.ι K (b i)) ^ B ∈ adoModWords Q b B) :
+    Module.Finite K (adoUEA K L ⧸
+      (Q : Submodule (adoUEA K L) (adoUEA K L)).restrictScalars K) := by
+    have hall : adoAllWords b = {1} := by
+      ext u
+      constructor
+      · rintro ⟨w, rfl⟩
+        have hw : w = [] := Subsingleton.elim w []
+
+private theorem adoUEA_lift_preserves
+    {K L V : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    [AddCommGroup V] [Module K V] [LieRingModule L V] [LieModule K L V]
+    (W : LieSubmodule K L V) (u : adoUEA K L) {v : V} (hv : v ∈ W) :
+    UniversalEnvelopingAlgebra.lift K (LieModule.toEnd K L V) u v ∈ W := by
+  let φ := UniversalEnvelopingAlgebra.lift K (LieModule.toEnd K L V)
+  obtain ⟨t, ht⟩ := RingCon.mkₐ_surjective (α := K)
+    (UniversalEnvelopingAlgebra.ringCon K L) u
+  subst u
+  change φ (UniversalEnvelopingAlgebra.mkAlgHom K L t) v ∈ W
+  revert v
+  induction t using TensorAlgebra.induction with
+  | algebraMap r =>
+      intro v hv
+      simpa using W.smul_mem r hv
+      intro v hv
+      rw [map_mul, map_mul, Module.End.mul_apply]
+      change φ (UniversalEnvelopingAlgebra.mkAlgHom K L x)
+          (φ (UniversalEnvelopingAlgebra.mkAlgHom K L y) v) ∈ W
+      exact hx (hy hv)
+  | add x y hx hy =>
+
+private theorem adoTwoSidedSpan_lowers_lcs
+    {K L V : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    [AddCommGroup V] [Module K V] [LieRingModule L V] [LieModule K L V]
+    (I : LieIdeal K L) (S : Set (adoUEA K L))
+    (hS : ∀ s ∈ S, ∀ j v, v ∈ I.lcs V j →
+      UniversalEnvelopingAlgebra.lift K (LieModule.toEnd K L V) s v ∈
+        I.lcs V (j + 1))
+    {t : adoUEA K L} (ht : t ∈ TwoSidedIdeal.span S) (j : ℕ) {v : V}
+    (hv : v ∈ I.lcs V j) :
+    UniversalEnvelopingAlgebra.lift K (LieModule.toEnd K L V) t v ∈
+      I.lcs V (j + 1) := by
+  let φ := UniversalEnvelopingAlgebra.lift K (LieModule.toEnd K L V)
+  refine TwoSidedIdeal.span_induction (p := fun t _ =>
+      ∀ j v, v ∈ I.lcs V j → φ t v ∈ I.lcs V (j + 1))
+
+private theorem adoIdealPower_lowers_lcs
+    {K L V : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    [AddCommGroup V] [Module K V] [LieRingModule L V] [LieModule K L V]
+    (I : LieIdeal K L) (S : Set (adoUEA K L))
+    (hS : ∀ s ∈ S, ∀ j v, v ∈ I.lcs V j →
+      UniversalEnvelopingAlgebra.lift K (LieModule.toEnd K L V) s v ∈
+        I.lcs V (j + 1))
+    (k j : ℕ) {t : adoUEA K L}
+    (ht : t ∈ (TwoSidedIdeal.span S).asIdeal ^ k) {v : V}
+    (hv : v ∈ I.lcs V j) :
+    UniversalEnvelopingAlgebra.lift K (LieModule.toEnd K L V) t v ∈
+      I.lcs V (j + k) := by
+  let φ := UniversalEnvelopingAlgebra.lift K (LieModule.toEnd K L V)
+  induction k generalizing t j v with
+  | zero =>
+
+private theorem adoIdealPower_le_ker_lift
+    {K L V : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+    [AddCommGroup V] [Module K V] [LieRingModule L V] [LieModule K L V]
+    (I : LieIdeal K L) (S : Set (adoUEA K L))
+    (hS : ∀ s ∈ S, ∀ j v, v ∈ I.lcs V j →
+      UniversalEnvelopingAlgebra.lift K (LieModule.toEnd K L V) s v ∈
+        I.lcs V (j + 1))
+    (k : ℕ) (hk : I.lcs V k = ⊥) :
+    (((TwoSidedIdeal.span S).asIdeal ^ k : Ideal (adoUEA K L)) :
+      Submodule (adoUEA K L) (adoUEA K L)).restrictScalars K ≤
+        LinearMap.ker (UniversalEnvelopingAlgebra.lift K
+          (LieModule.toEnd K L V)).toLinearMap := by
+  intro t ht

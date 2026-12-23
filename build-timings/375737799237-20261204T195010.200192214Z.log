@@ -1,0 +1,8 @@
+run: 375737799237-20261204T195010.200192214Z
+revision: 375737799237ab81e5d3738130b0e579cd4af090
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: runnervm5g69j
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.ForMathlib.TrivialMittagLeffler
+Build completed successfully (2258 jobs).
+build-timing: exit status 0

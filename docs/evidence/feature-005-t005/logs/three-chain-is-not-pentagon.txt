@@ -1,0 +1,6 @@
+Sage PentagonPoset covers: [(0, 1), (0, 2), (1, 4), (2, 3), (3, 4)]
+Three-chain doubled at [0,1] covers: [((0, 0), (0, 1)), ((0, 0), (1, 0)), ((0, 1), (1, 1)), ((1, 0), (1, 1)), ((1, 1), (2, 1))]
+Hasse isomorphisms: []
+Order isomorphisms: []
+Conclusion: five points and a genuine non-chain do not make the doubling N5.
+The actual N5 is obtained by doubling the diamond at atom (0,1), as tested in Lean.

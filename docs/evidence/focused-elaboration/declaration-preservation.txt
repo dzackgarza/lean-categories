@@ -1,0 +1,30 @@
+FoldingEnriques.lean: declarations=39 missing=[]
+VinbergE10Roots.lean: declarations=52 missing=[]
+VinbergE10Chamber.lean: declarations=54 missing=[]
+WeylChambers.lean: declarations=134 missing=[]
+Folding.lean: declarations=47 missing=[]
+FoldingInvariantChamber.lean: declarations=10 missing=[]
+FoldingNegativeTwoRoots.lean: declarations=3 missing=[]
+FoldingNegativeFourRoots.lean: declarations=2 missing=[]
+FoldingAEGSCuspQuotient.lean: declarations=164 missing=[]
+All original declaration names remain represented after the moves.
+FoldingAEGSCentralPairingRegression.lean: assertion bytes unchanged; only import narrowed
+FoldingAEGSGramRegression.lean: assertion bytes unchanged; only import narrowed
+FixedTests byte-identical: True
+native_decide occurrences in new mathematical modules: []
+
+Exact declaration spans:
+E10 diagram: exact moved span preserved in E10RootData.lean (28 lines)
+E10 roots: exact moved span preserved in E10RootData.lean (51 lines)
+E10 coordinates: exact moved span preserved in E10RootData.lean (18 lines)
+TdP block lattice: exact moved span preserved in FoldingEnriquesLattice.lean (220 lines)
+Root diagrams: exact moved span preserved in RootCoxeterDiagram.lean (33 lines)
+Fixed vectors: exact moved span preserved in FoldingRoots.lean (69 lines)
+Folded roots: exact moved span preserved in FoldingRoots.lean (106 lines)
+Invariant lattice: exact moved span preserved in FoldingFixedLattice.lean (16 lines)
+Negative-two reflectivity: exact moved span preserved in FoldingReflectiveRoots.lean (12 lines)
+Negative-four reflectivity: exact moved span preserved in FoldingReflectiveRoots.lean (23 lines)
+Quotient base: exact moved span preserved in FoldingAEGSCuspQuotientBase.lean (425 lines)
+AEGS walls: exact moved span preserved in FoldingAEGSWalls.lean (676 lines)
+Fixed coordinates and Gram: exact moved span preserved in FoldingAEGSFixedLattice.lean (419 lines)
+Carrier instances: exact moved span preserved in Arithmetic.lean

@@ -1,0 +1,7 @@
+run: feature-001-t005-issue-193
+phase: revised acceptance gate after route and test-import corrections
+revision: cf3256c82f0c4a9bca655fae606abb72810cca6b
+command: flock --nonblock .tmp/lean.lock /usr/bin/time -v -o .tmp/t005-final-just-test.time scripts/build-timing.sh --log just test
+started: 2026-12-03T19:17:18Z
+terminal_status: 0
+finished: 2026-12-03T19:18:01Z

@@ -16,6 +16,30 @@ no mathematics; permanent, leaf-agnostic acceptance tests as the only evidence a
 one-way workflow in which each stage is blind to the later ones. A violation found is recorded where
 the owning document records defects, even outside the task at hand.
 
+## Public API composition — owner direction, 2026-12-12
+
+This paragraph governs the constructor and transport mechanism described in the
+historical discussion below. Every constructor input is a typed mathematical
+value available as an output of another public API. An executable functor from
+C to D calls only operations guaranteed on every admitted object and morphism
+of C, composes their results, and supplies them to D's public object and
+morphism constructors. Its identity, composition and comparison laws are proved
+at this mathematical owner.
+
+There is no inherited object layout, method forwarding, ancestor-state packet,
+constructor replay, or remembered creation history in this mechanism. Selected
+points, maps, bases and other mathematical structures are available only when
+the declared public interface supplies them. A private native representation
+belongs to its implementation and is not part of the functor's input contract.
+The public APIs, rather than the constructor that happened to create an object,
+determine what can be used next.
+
+[Feature 010](specs/010-public-api-functorial-transport/spec.md) fixes the first
+finite set/pointed-set witness and its formal decomposition. It must work with
+the kernel and skeleton leaves before cas-dsl prioritizes substantial downstream
+mathematics. That later work remains due at its original owners. Historical uses
+of “inheritance” below do not authorize a second transport mechanism.
+
 ## Current API ownership
 
 `lean-categories` verifies and designs the mathematical API, including the abstract specification

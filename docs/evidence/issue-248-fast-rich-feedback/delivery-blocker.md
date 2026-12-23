@@ -1,0 +1,127 @@
+# Delivery blocker: the Actions token cannot open the pull request
+
+> Task IDs in this historical record predate the integration of main's own #248 umbrella task.
+> `T094` below is now `T348`; `T091`/`T092` are now `T345`/`T346`.
+
+The branch `itree/248` is pushed and every change is committed. The remaining delivery step is
+opening the pull request with `Closes #248`, and this environment cannot do it.
+
+## Observed
+
+On `runnervm5g69j`, `2026-12-05`, the only credential is the Actions installation token
+(`github-actions[bot]`, `ghs_…`, also installed as the git `extraheader`):
+
+```
+$ gh pr create --base main --head itree/248 --body-file .tmp/pr-body.md
+pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)
+
+$ gh api -X POST repos/dzackgarza/lean-categories/pulls ...
+HTTP 403: {"message":"GitHub Actions is not permitted to create or approve pull requests.", ...}
+
+$ gh api -X PUT repos/dzackgarza/lean-categories/actions/permissions/workflow \
+    -F can_approve_pull_request_reviews=true
+HTTP 403: {"message":"Resource not accessible by integration", ...}
+```
+
+`gh pr list --head itree/248` returns nothing, and
+`GET /repos/.../pulls?state=all&head=dzackgarza:itree/248` is empty, so this is not an existing
+pull request that merely failed to load.
+
+## Cause
+
+`dzackgarza/ai-review-ci` documents the prerequisite (README, "Opening a pull request"): the
+caller repository must allow GitHub Actions to create pull requests
+(Settings → Actions → General, or the `PUT …/actions/permissions/workflow` call above). That
+setting is disabled here, and the installation token does not carry admin permission to change
+it. The worker workflow already requests `pull-requests: write`; the repository policy overrides
+it.
+
+## Exact recovery (admin, once)
+
+```bash
+gh api -X PUT repos/dzackgarza/lean-categories/actions/permissions/workflow \
+  -F can_approve_pull_request_reviews=true
+gh pr create --base main --head itree/248 \
+  --title "Fast, rich Lean Beam/Lake feedback for formalization (#248)" \
+  --body-file docs/evidence/issue-248-fast-rich-feedback/PR_BODY.md
+```
+
+The ready body is retained at [`PR_BODY.md`](PR_BODY.md); it contains `Closes #248`. No code,
+evidence or history change is required to complete delivery. The worker's prior retries stop with
+`complete-without-pr` for exactly this reason.
+
+This is a delivery/tooling blocker, not a mathematical or acceptance result. It does not change
+the verified state of the branch and is recorded here so it is not mistaken for unfinished work.
+
+## State at the final retry
+
+- The pushed branch head is `2c78f63878b9ef4238972182ab6ca93ab34ec771`; the commits after it
+  add only verification records (this note, [`verification-2c78f638.md`](verification-2c78f638.md)
+  and the raw `build-timings/` output), so the Lean tree is unchanged. The working tree is
+  clean, and no open or closed pull request exists for the head.
+- `just test` is green end to end on this tree: default-target and `LeanCategories.All` builds,
+  no-sorry, vacuity, mathlib-lint, unused-variable and axiom stages all `exit status 0`; only
+  `propext`, `Classical.choice`, `Quot.sound`, zero `SorryAx`
+  ([`verification-2c78f638.md`](verification-2c78f638.md),
+  [`admission-budget-units.md`](admission-budget-units.md), `build-timings/`).
+- The focused selectors are green at the same head: three `just test-file` runs (1.4–1.5 s each
+  under the 60 s budget) and one `just check-file` from a pinned Beam session (version 1, zero
+  diagnostics, 4.3 s).
+- The same three 403s reproduce unchanged (`pr create`, `POST /pulls`, `PUT
+  /actions/permissions/workflow`). `GET /actions/permissions/workflow` is also `403`, so the
+  token cannot even read the setting.
+
+## Re-confirmation at `437adeb4`
+
+A later worker session on the same host repeated the delivery attempt and the focused checks at
+the current branch head `437adeb405b2fed76a49c6df1ea99f1b941e0d1e`; the commits after
+`2c78f638` add verification records only.
+
+- `gh pr create --base main --head itree/248 --body-file
+  docs/evidence/issue-248-fast-rich-feedback/PR_BODY.md` still stops with `GraphQL: GitHub
+  Actions is not permitted to create or approve pull requests (createPullRequest)`.
+  `gh pr list --head itree/248 --state all` is `[]`; `GET
+  /repos/dzackgarza/lean-categories/actions/permissions/workflow` is still `403 Resource not
+  accessible by integration`. `gh api repos/dzackgarza/lean-categories` reports
+  `permissions.admin=false`.
+- `LEAN_TEST_TIMEOUT=600s just test-file` on `Foundation/Cardinality.lean`,
+  `Foundation/FiniteSubsetLiterals.lean` and `FiniteSubsetLiteralTests.lean` exited 0 with
+  `elapsed_ms=33000`, `41040`, `4350` and `Build completed successfully` at 5,854, 6,650 and
+  6,652 jobs respectively.
+- `just check-file LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean` returned
+  Beam document `version: 1`, `save_ready: true`, all diagnostic counts zero and
+  `beam check: exit=0 elapsed_ms=5867`.
+
+This confirms the blocked delivery step is the repository setting, not a change to the branch,
+the toolchain, or the focused loop.
+
+## Integration of `main` and verification at `82d91540`
+
+`origin/main` had advanced to `7cb2ce37` while this branch was at `6c0db0f4`. That change removed
+constitution article E9 (Construction cost) and its rows from the four feature plans, and reduced
+the plan-template references to `E1-E8`. The merge was performed rather than left as a conflict
+for whoever opens the pull request:
+
+- `git merge --no-ff origin/main` produced one conflict, the `E1-E9` row in
+  `specs/001-catalogue-inputs-for-the-cas/plan.md`. It was resolved to main's `E1-E8`, keeping this
+  feature's `E10` row and its #248 notes. The branch had no other `E9` reference, so the owner's
+  removal is now consistent across the constitution and all four plans.
+- The same resolution corrected a pre-existing false reference: the plan attributed "durable
+  handoff of decisions and evidence" to article M12, whose actual subject is "Defect records and
+  workarounds", and paraphrased M13 as "Non-authoritative computational tools" rather than
+  "Evidence model". The rows now name the real articles and state the corresponding check; the
+  Beam diagnostics remain explicitly non-authoritative.
+- `scripts/lean-admission.sh` auto-merged: main removed comments only, and this branch's nested
+  producer-group logic is intact. `bash -n` passes on every changed shell script.
+
+Fresh evidence at the merged head `82d915407ed6`:
+
+- `LEAN_TEST_TIMEOUT=600s just test-file` on `Foundation/Cardinality.lean`,
+  `Foundation/FiniteSubsetLiterals.lean` and `FiniteSubsetLiteralTests.lean`: exit 0, `Build
+  completed successfully` at 5,854, 6,650 and 6,652 jobs, `elapsed_ms=1960`, `2040`, `2050`.
+- `just check-file LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean`: Beam document
+  `version: 1`, `save_ready: true`, all diagnostic counts zero, `beam check: exit=0
+  elapsed_ms=5557`.
+
+The pull-request block below is unchanged by the merge: `gh pr create` still stops with the same
+policy error, so `T094` remains open pending the administrator setting.

@@ -240,7 +240,8 @@ lemma sectionsPresheafMap_comp {A B C : CommMon X.Modules}
 lemma toSectionsPresheaf_comp_sectionsPresheafMap
     {A B : CommMon X.Modules} (f : A ⟶ B) :
     A.toSectionsPresheaf ≫ CommMon.sectionsPresheafMap f = B.toSectionsPresheaf := by
-  ext U : 1
+  apply NatTrans.ext
+  funext U
   rw [NatTrans.comp_app, CommMon.toSectionsPresheaf_app,
     CommMon.sectionsPresheafMap_app, CommMon.toSectionsPresheaf_app]
   -- The presheaf components and the explicitly bundled section rings agree
@@ -248,7 +249,7 @@ lemma toSectionsPresheaf_comp_sectionsPresheafMap
   erw [← CommRingCat.ofHom_comp]
   congr 1
   ext r
-  exact (CommMon.sectionsAlgHom f U).commutes r
+  exact (CommMon.sectionsAlgHom f U.unop).commutes r
 
 /-- The algebra morphism built from a morphism of section rings induces that morphism. -/
 @[simp]

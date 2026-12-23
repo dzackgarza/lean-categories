@@ -1,55 +1,8 @@
-/-
-Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Codex
--/
 module
 
 public import LeanCategories.AlgebraicGeometry.ProjectiveSpectrum.Basic
 public import LeanCategories.RingTheory.GradedAlgebra.HomogeneousLocalization.BaseChange
 public import Mathlib.AlgebraicGeometry.Pullbacks
-
-/-!
-# Base change of projective spectra
-
-## Provenance (lean-categories#22)
-
-Ported from Tau Ceti's `TauCeti/AlgebraicGeometry/ProjectiveSpectrum/BaseChange.lean` (Apache
-2.0, The Tau Ceti contributors), commit `ca32605ff53921fa0689dd312618b7cfaafa7e43`, namespaces
-renamed `TauCeti` → `LeanCategories`. The unit's provenance and LC-09 search record is in
-`LeanCategories/AlgebraicGeometry/RelativeProj/Basic.lean`.
-
-The projective spectrum of a graded algebra commutes with arbitrary extension of its coefficient
-ring. The comparison identifies the scheme fiber product, including its structure sheaf,
-rather than only its points. This permits projective constructions to be transported through
-nonflat closed fibres as well as flat families.
-
-The construction combines `Proj.map` for coefficient inclusion, the homogeneous chart
-comparison `HomogeneousLocalization.Away.baseChangeEquiv`, and Mathlib's
-`pullbackSpecIso` and local criterion `Scheme.isPullback_of_openCover`.
-
-The base change need not be presented as the tensor product itself: a graded ring homomorphism
-`f : 𝒜 →+*ᵍ ℬ` over `R → S` exhibiting `B` as the base change of `A` (`IsBaseChange S f`) also
-gives a cartesian square of projective spectra (`Proj.isPullback_map_of_isBaseChange`). This is the
-form in which affine-local `Proj` constructions, such as the charts of a relative `Proj`, are
-compared over a localization of the base.
-
-## Main results
-
-* `AlgebraicGeometry.Proj.val_toSpecCoeff_appTop_apply`: the functions pulled back from the
-  coefficient ring `R` along `Proj A ⟶ Spec R` are the constants `r / 1`.
-* `AlgebraicGeometry.Proj.val_appLE_apply`: the same for functions on an affine open `U` of a
-  scheme, pulled back along `Proj ⟶ Spec Γ(X, U) ⟶ X`.
-* `AlgebraicGeometry.Proj.isPullback_baseChange`: `Proj` of `S ⊗[R] A` is the base change of
-  `Proj A` along `Spec S ⟶ Spec R`.
-* `AlgebraicGeometry.Proj.isPullback_map_of_isBaseChange`: the same for a graded ring homomorphism
-  exhibiting `B` as the base change of `A`.
-
-## References
-
-* [Stacks Project, Lemma 27.11.6](https://stacks.math.columbia.edu/tag/01N2),
-  base change of projective spectra via standard affine charts.
--/
 
 public section
 
@@ -64,18 +17,14 @@ universe u
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
   (𝒜 : ℕ → Submodule R A) [GradedAlgebra 𝒜]
 
-/-- The structural morphism to the spectrum of the coefficient ring of a graded algebra. -/
 @[expose]
 noncomputable def toSpecCoeff : Proj 𝒜 ⟶ Spec (.of R) :=
   toSpecZero 𝒜 ≫ Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 0)))
 
-/-- The coefficient structure map factors through the degree-zero spectrum. -/
 theorem toSpecCoeff_def :
     toSpecCoeff 𝒜 = toSpecZero 𝒜 ≫
       Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 0))) := (rfl)
 
-/-- **Coefficients are the fractions `r / 1`.** The global function on `Proj A` pulled back from
-`r ∈ R` along `Proj A ⟶ Spec R` takes the value `r / 1` in the localization at every point. -/
 theorem val_toSpecCoeff_appTop_apply (r : R) (x : (⊤ : (Proj 𝒜).Opens)) :
     (((toSpecCoeff 𝒜).appTop ((Scheme.ΓSpecIso (.of R)).inv r)).1 x).val =
       Localization.mk (algebraMap R A r) 1 := by
@@ -84,9 +33,6 @@ theorem val_toSpecCoeff_appTop_apply (r : R) (x : (⊤ : (Proj 𝒜).Opens)) :
   exact (val_toSpecZero_appTop_apply (algebraMap R (𝒜 0) r) x).trans
     (congrArg (Localization.mk · 1) (SetLike.GradeZero.coe_algebraMap 𝒜 r))
 
-/-- A function `r` on an affine open `U` of a scheme `X`, pulled back along a morphism
-`g = Proj ℬ ⟶ Spec Γ(X, U) ⟶ X` to an open `V ≤ g⁻¹ U`, takes the value `r / 1` at every
-point. -/
 theorem val_appLE_apply {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) {B : Type u}
     [CommRing B] [Algebra Γ(X, U) B] (ℬ : ℕ → Submodule Γ(X, U) B) [GradedAlgebra ℬ]
     (g : Proj ℬ ⟶ X) (hg : g = toSpecCoeff ℬ ≫ hU.fromSpec) {V : (Proj ℬ).Opens}
@@ -94,14 +40,10 @@ theorem val_appLE_apply {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) {B 
     ((g.appLE U V e r).1 x).val = Localization.mk (algebraMap Γ(X, U) B r) 1 := by
   subst hg
   rw [Scheme.Hom.comp_appLE, hU.fromSpec_app_self, Category.assoc]
-  -- `toSpecCoeff ℬ` lands in `Spec (.of Γ(X, U))`, which is `Spec Γ(X, U)` only up to
-  -- unfolding `CommRingCat.of`, so the rewrite must see through it
   erw [Scheme.Hom.map_appLE]
   rw [Scheme.Hom.appLE, ← Category.assoc, ConcreteCategory.comp_apply]
-  -- restriction of functions on `Proj ℬ` keeps their values
   exact val_toSpecCoeff_appTop_apply ℬ r ⟨x.1, trivial⟩
 
-/-- The coefficient morphism on a standard affine chart is the chart's coefficient map. -/
 @[reassoc (attr := simp)]
 theorem awayι_toSpecCoeff {f : A} {n : ℕ} (hf : f ∈ 𝒜 n) (hn : 0 < n) :
     awayι 𝒜 f hf hn ≫ toSpecCoeff 𝒜 =
@@ -109,7 +51,6 @@ theorem awayι_toSpecCoeff {f : A} {n : ℕ} (hf : f ∈ 𝒜 n) (hn : 0 < n) :
   rw [toSpecCoeff, awayι_toSpecZero_assoc, ← Spec.map_comp,
     ← CommRingCat.ofHom_comp, ← algebraMap_eq_comp]
 
-/-- `Proj.map f` lies over the coefficient ring when `f` preserves the scalars in degree zero. -/
 @[reassoc]
 theorem map_toSpecCoeff {B : Type u} [CommRing B] [Algebra R B] {ℬ : ℕ → Submodule R B}
     [GradedAlgebra ℬ] (f : 𝒜 →+*ᵍ ℬ)
@@ -122,40 +63,31 @@ theorem map_toSpecCoeff {B : Type u} [CommRing B] [Algebra R B] {ℬ : ℕ → S
 
 variable (S : Type u) [CommRing S] [Algebra R S]
 
-/-- The projective projection induced by coefficient extension. Flatness is not needed to
-construct this map. -/
 @[expose]
 noncomputable def baseChangeProjection :
     Proj (fun n ↦ (𝒜 n).baseChange S) ⟶ Proj 𝒜 :=
   map (baseChangeMap S 𝒜) (HomogeneousIdeal.irrelevant_le_map_baseChangeMap S 𝒜)
 
-/-- The coefficient projection is the projective map of graded coefficient inclusion. -/
 theorem baseChangeProjection_def :
     baseChangeProjection 𝒜 S = map (baseChangeMap S 𝒜)
       (HomogeneousIdeal.irrelevant_le_map_baseChangeMap S 𝒜) := (rfl)
 
-/-- The preimage of a standard open is the standard open of the extended element. -/
 @[simp]
 theorem baseChangeProjection_preimage_basicOpen (f : A) :
     baseChangeProjection 𝒜 S ⁻¹ᵁ basicOpen 𝒜 f =
       basicOpen (fun n ↦ (𝒜 n).baseChange S) (1 ⊗ₜ[R] f) := by
   simp [baseChangeProjection]
 
-/-- On standard affine charts, the projective projection is coefficient extension of
-homogeneous fractions. -/
 @[reassoc (attr := simp)]
 theorem awayι_baseChangeProjection {f : A} {n : ℕ} (hf : f ∈ 𝒜 n) (hn : 0 < n) :
     awayι (fun n ↦ (𝒜 n).baseChange S) (1 ⊗ₜ[R] f)
         (Submodule.tmul_mem_baseChange_of_mem 1 hf) hn ≫ baseChangeProjection 𝒜 S =
       Spec.map (CommRingCat.ofHom (Away.baseChangeMap 𝒜 S f)) ≫ awayι 𝒜 f hf hn := by
   rw [baseChangeProjection, Away.baseChangeMap_eq_map]
-  -- The localization target depends on the value of the coefficient inclusion;
-  -- `convert` reduces that explicit inclusion to its pure-tensor value.
   convert awayι_comp_map (baseChangeMap S 𝒜)
     (HomogeneousIdeal.irrelevant_le_map_baseChangeMap S 𝒜) hn f hf using 1
   all_goals rfl
 
-/-- Coefficient extension gives a commutative square over the base spectra. -/
 @[reassoc (attr := simp)]
 theorem baseChangeProjection_toSpecCoeff :
     baseChangeProjection 𝒜 S ≫ toSpecCoeff 𝒜 =
@@ -171,7 +103,6 @@ theorem baseChangeProjection_toSpecCoeff :
   apply Subtype.ext
   simp [baseChangeMap, GradedRingHom.gradedZeroRingHom]
 
-/-- The affine standard-chart square of coefficient extension is cartesian. -/
 theorem isPullback_away_baseChange {f : A} {n : ℕ}
     (hf : f ∈ 𝒜 n) :
     IsPullback (Spec.map (CommRingCat.ofHom (Away.baseChangeMap 𝒜 S f)))
@@ -193,7 +124,6 @@ theorem isPullback_away_baseChange {f : A} {n : ℕ}
   · simp only [iso, Iso.trans_hom, Iso.symm_hom, Category.assoc,
       pullbackSymmetry_hom_comp_fst, pullbackSpecIso_inv_snd]
     simp only [Functor.mapIso_hom, Iso.op_hom]
-    -- `Spec.map` is Mathlib's abbreviation for the contravariant functor on a ring map.
     change Spec.map (CommRingCat.ofHom e.toRingHom) ≫ _ = _
     rw [← Spec.map_comp]
     apply congrArg Spec.map
@@ -204,7 +134,6 @@ theorem isPullback_away_baseChange {f : A} {n : ℕ}
   · simp only [iso, Iso.trans_hom, Iso.symm_hom, Category.assoc,
       pullbackSymmetry_hom_comp_snd, pullbackSpecIso_inv_fst']
     simp only [Functor.mapIso_hom, Iso.op_hom]
-    -- Identify the ring-equivalence morphism with its underlying ring homomorphism.
     change Spec.map (CommRingCat.ofHom e.toRingHom) ≫ _ = _
     rw [← Spec.map_comp]
     apply congrArg Spec.map
@@ -213,8 +142,6 @@ theorem isPullback_away_baseChange {f : A} {n : ℕ}
     intro r
     exact e.commutes r
 
-/-- Extension of coefficients makes the projective structural square cartesian. No
-finite-generation hypothesis on the graded algebra is needed. -/
 theorem isPullback_baseChange :
     IsPullback (baseChangeProjection 𝒜 S)
       (toSpecCoeff (fun n ↦ (𝒜 n).baseChange S))
@@ -245,8 +172,6 @@ theorem isPullback_baseChange :
         (fun n ↦ (𝒜 n).baseChange S)
           (Submodule.tmul_mem_baseChange_of_mem 1 hf) n.pos).symm)
     (by simp) (by simp)
-  -- The cover stores its pullback projections and chart morphisms through several
-  -- structure fields. Normalize those fields before using the affine cartesian square.
   dsimp only [Scheme.Cover.pullbackHom, Precoverage.ZeroHypercover.pullback₁,
     PreZeroHypercover.pullback₁, Scheme.AffineOpenCover.openCover,
     Scheme.AffineCover.cover]
@@ -254,20 +179,16 @@ theorem isPullback_baseChange :
   all_goals first | rfl |
     (convert heq_of_eq (awayι_toSpecCoeff 𝒜 hf n.pos) using 1 <;> rfl)
 
-/-- The canonical identification of the projective spectrum after arbitrary coefficient extension
-with the fiber product over the original coefficient spectrum. -/
 noncomputable def baseChangeIso :
     Proj (fun n ↦ (𝒜 n).baseChange S) ≅
       pullback (toSpecCoeff 𝒜) (Spec.map (CommRingCat.ofHom (algebraMap R S))) :=
   (isPullback_baseChange 𝒜 S).isoPullback
 
-/-- The first projection of the comparison is the projective coefficient projection. -/
 @[reassoc (attr := simp)]
 theorem baseChangeIso_hom_fst :
     (baseChangeIso 𝒜 S).hom ≫ pullback.fst _ _ = baseChangeProjection 𝒜 S :=
   (isPullback_baseChange 𝒜 S).isoPullback_hom_fst
 
-/-- The second projection of the comparison is the extended coefficient structure map. -/
 @[reassoc (attr := simp)]
 theorem baseChangeIso_hom_snd :
     (baseChangeIso 𝒜 S).hom ≫ pullback.snd _ _ =
@@ -279,15 +200,8 @@ section IsBaseChange
 variable {S} {B : Type u} [CommRing B] [Algebra R B] [Algebra S B] [IsScalarTower R S B]
   {ℬ : ℕ → Submodule S B} [GradedAlgebra ℬ] (f : 𝒜 →+*ᵍ ℬ)
   (hfR : ∀ r : R, f (algebraMap R A r) = algebraMap R B r)
-  (hf : IsBaseChange S (AlgHom.mk f.toRingHom hfR).toLinearMap)
+  (hf : IsBaseChange S ({ f.toRingHom with commutes' := hfR } : A →ₐ[R] B).toLinearMap)
 
-/-- **`Proj` commutes with base change.** If a graded ring homomorphism `f : 𝒜 →+*ᵍ ℬ` over the
-coefficient extension `R → S` exhibits `B` as the base change `S ⊗[R] A`, then the square
-
-`Proj ℬ ⟶ Proj 𝒜`, `Spec S ⟶ Spec R`
-
-formed by `Proj.map f` and the coefficient projections is cartesian. This is
-`Proj.isPullback_baseChange` for an arbitrary presentation of the base change. -/
 theorem isPullback_map_of_isBaseChange :
     IsPullback (map f (HomogeneousIdeal.irrelevant_le_map_of_isBaseChange 𝒜 f hfR hf))
       (toSpecCoeff ℬ) (toSpecCoeff 𝒜) (Spec.map (CommRingCat.ofHom (algebraMap R S))) := by

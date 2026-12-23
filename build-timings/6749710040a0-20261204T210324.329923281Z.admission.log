@@ -1,0 +1,3 @@
+lean-admission: entry_utc=2026-12-04T21:03:24Z entry_ms=1649100 budget_ms=900000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=lake build --no-build +Batteries 
+lean-admission: acquired_ms=1649130 wait_ms=30 remaining_ms=899970
+lean-admission: finished_ms=1649820 elapsed_ms=720 status=0

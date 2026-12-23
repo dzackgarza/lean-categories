@@ -1,5 +1,16 @@
 # lean-categories
 
+## CAS core and functorial transport
+
+The first cas-dsl prerequisite is the [public API transport specification](specs/010-public-api-functorial-transport/spec.md),
+with [ordered formal tasks](specs/010-public-api-functorial-transport/tasks.md).
+The required witness tests composition from guaranteed source APIs into target constructors using finite
+sets, free pointing, forgetting, products, actual arrow actions, and compositional
+extensions. The [later owner map](specs/010-public-api-functorial-transport/downstream-owners.md)
+retains every category-version request and its separate formal implementation
+tasks. Substantial cas-dsl-directed mathematics follows the kernel's core gate.
+
+
 The centralized Lean baseline of categorical constructions. Downstream projects require
 this package and import the trees they need; no construction is duplicated downstream.
 
@@ -31,17 +42,22 @@ LeanCategories/
 
 This repository is the single mathematical authority of the programme. It owns all mathematics
 that the computer algebra language
-[`lean-cas-dsl`](https://github.com/dzackgarza/lean-cas-dsl) means: categories, functors,
+[`cas-dsl`](https://github.com/dzackgarza/cas-dsl) means: categories, functors,
 classifiers, operations (every user-facing method), coherences, and typed constructors and
 families. It also owns their registration as the language's semantics.
 
-`lean-cas-dsl` requires this package and derives the language from a pinned release. It owns
-resolution, the registration of opaque implementations (over Sage, GAP, Julia and other engines)
-for catalogue operations, the leaf API and the notebook, and it owns no mathematics. Nothing an
+`cas-dsl` requires this package and derives the language from a pinned release. It owns
+resolution: the selection, composition and evaluation of the registered implementations of
+catalogue operations. It owns no mathematics. The typed leaf contract belongs to
+[`lean-cas-dsl-leaf-contracts`](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts), the
+opaque implementations (over Sage, GAP, Julia and other engines) to
+[`lean-cas-dsl-leaves`](https://github.com/dzackgarza/lean-cas-dsl-leaves), and the notebook to
+[`lean-jupyter-kernel`](https://github.com/dzackgarza/lean-jupyter-kernel). Nothing an
 implementation supplies is consulted for meaning; its answers are judged only by the
-`lean-cas-dsl` acceptance suite. The semantic registry it reads, the catalogue, is here
+`cas-dsl` acceptance suite. The semantic registry it reads, the catalogue, is here
 (`LeanCategories/Catalogue/`, namespace `CasCatalogue`). The contract is
-[`lean-cas-dsl/specs/architecture.md`](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/architecture.md).
+the [cas-dsl constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md), II–IV, with its
+[execution contract](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/execution.md).
 
 ## Consuming the registry (#49)
 
@@ -57,7 +73,7 @@ Consumption is staged, and each release names the stages it supports:
 | --- | --- | --- |
 | 1 | registry rows resolved by stable ID (`cat.`, `fun.`, `cell.`, `obj.`, `op.`, `mor.`, …) | this repository |
 | 2 | typed category and functor expressions | #31, #54 |
-| 3 | operation declarations and inherited-method resolution inputs | #28, #53 |
+| 3 | operation declarations and public-functor composition inputs | #28, #53 |
 
 `CasCatalogue.RegistrySnapshot.snapshot` returns the rows of the current environment;
 `findEntry?`, `hasEntry` and `declarationNames?` resolve one row and the Lean declarations it
@@ -72,8 +88,10 @@ Rows exist only when the catalogue modules are imported, so a consumer imports
 and resolves everything else by stable ID. No generated Sage mapping, Python seed, hand-authored
 DOT file or research branch artifact is an input to that resolution.
 
-The consumers of this contract are the tasks of the lean-cas-dsl task list
-(`specs/001-categorical-research-language/tasks.md`, "Upstream inputs recorded as missing").
+The consumers of this contract are the tasks of the
+[cas-dsl task list](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md).
+[downstream-owners.md](specs/010-public-api-functorial-transport/downstream-owners.md#exact-receiving-tasks)
+names the formal version that each task consumes.
 
 The support directories describe the same mathematical library. They do not define a
 second category system. `Core` and `Model` define the common language. `Realization`
@@ -126,7 +144,7 @@ evidence only; canonical semantic routes remain in `corpus/` mapping records. A 
 `unmatched` disposition requires the finite negative-search gate recorded in `docs/agents/corpus-acceptance.md`.
 
 Method exposure, backend routing and the execution of registered implementations belong to
-[`dzackgarza/lean-cas-dsl`](https://github.com/dzackgarza/lean-cas-dsl). Sage labels, category
+[`dzackgarza/cas-dsl`](https://github.com/dzackgarza/cas-dsl). Sage labels, category
 graphs and implementation details do not define this library.
 
 ```bash
@@ -134,11 +152,11 @@ just cache
 just build
 ```
 
-Both entry points keep Lake's own per-module elaboration times in `build-timings/` (a `.log`
-and a `.tsv` per build step, named by commit and start time, outside the build tree; the
-`just test` step that builds `LeanCategories.All` records the whole library) -- see
-[`docs/build-timings.md`](docs/build-timings.md), which also carries the CI artifact step
-(retention 90 days) that still has to be added to `.github/workflows/ci.yml`.
+The `just build`, `just loop`, `just test` and the public `just test-file`/`just check-file` selectors keep each run's
+revision, environment, input and Lake per-module elaboration times in tracked `build-timings/`
+records (a `.log` and a `.tsv` per run, named by commit and start time, outside the build tree;
+the `just test` step that builds `LeanCategories.All` records the whole library) -- see
+[`docs/build-timings.md`](docs/build-timings.md), and the CI artifact step in `.github/workflows/ci.yml` (retention 90 days).
 
 ## The foundational corpus
 
@@ -159,12 +177,12 @@ formalization. The broader programme has three coupled outputs with explicit own
 1. **A mathematical foundation in this repository, assembled in Lean from existing formalizations,** in which categories,
    higher categories, classifiers, functors, higher cells, limits, operations, and
    categories of structured objects have principled definitions.
-2. **Leaves, registered against `lean-cas-dsl`'s leaf contract,** each supplying an opaque
+2. **Leaves, registered against the typed contract of `lean-cas-dsl-leaf-contracts`,** each supplying an opaque
    computation (Sage's among them) for an operation declared here, at its declared types.
    Nothing a leaf states is believed: Sage's labels, parent graph, Python ownership and
    implementation accidents carry no authority, and a leaf's answers are judged only by the
-   `lean-cas-dsl` acceptance suite, which never sees the leaf.
-3. **A computational mathematics DSL in `lean-cas-dsl`** in which a mathematician
+   `cas-dsl` acceptance suite, which never sees the leaf.
+3. **A computational mathematics DSL in `cas-dsl`** in which a mathematician
    introduces and interrogates objects by ordinary membership and notation, while
    formalization and backend routing remain invisible.
 
@@ -173,7 +191,7 @@ assertion of structure is a **lift**; transport is **(homotopy) pullback**; comp
 structures are imposed by a **limit**; comparisons are **higher cells**; equations and
 coherence come from **operation-built diagrams and fillers**; a named special object is
 usually a **value of a generic functor**; a theorem is a **factorization, lift, or
-comparison** — never data baked into a definition; computation is inherited along the
+comparison** — never data baked into a definition; computation is composed through the public APIs of the
 same functorial structure. The current code is a 1-/2-truncated *realization* of that
 foundation, never the foundation itself.
 
@@ -196,3 +214,27 @@ exact packages, and convex/reflection/period/degeneration geometry). AGENTS.md g
 execution state is the issue ledger
 ([#1](https://github.com/dzackgarza/lean-categories/issues/1): north star, decision
 records) and the consolidated work units (#30–#40, #21–#29, #49, #53–#54).
+
+
+## Development feedback and ownership
+
+`just test-file FILE` is the public focused interface: one real `.lean` file, with missing, empty,
+multiple or combined selectors rejected and a **60-second total admission budget** by default.
+It does not prepare a new dependency set or broaden a selector into a test suite. `just --list`
+keeps setup, builds, profiling, import analysis, broad lint, server control and full CI private.
+`test-prepare TARGET` is the private route for explicit changed Lean inputs; Lake materializes
+its manifest revisions first, preserves compatible shared artifacts, and then performs the
+supported dependency build. Its complete dependent check is separately bounded at 300 seconds.
+
+`AGENTS.md` documents `scripts/lean-admission.sh`, the common admission owner for interactive,
+focused, batch, gate and cache producers. It acquires one shared heavy-QC slot across worktrees,
+includes admission wait in the total budget, and records command, entry, wait, completion and
+status in `build-timings/*.admission.log`. Nested producer steps inherit the outer group's lock
+and deadline. A stuck producer or dead worker is a tooling problem, never evidence of a proof
+failure; shutdown and independent Lake batch verification remain distinct concerns.
+
+Git hooks are also bounded at the real caller: `test-commit` checks the staged index through the
+existing shared Lean profile, and `test-push` uses its outgoing-ref contract. These checks are not
+an empty recipe, a whole-suite gate or mathematical acceptance. The repository's formal proofs,
+axiom reports and CI reviews retain their original authority. Feature 001 T088 tracks the full
+#248 extension and finishes only with independent non-author M10 review.

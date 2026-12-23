@@ -142,20 +142,5 @@ normalized_registry .object
       { base := ⟨"obj.sets.rationals"⟩, route := ringsToSets
         identification := `CasCatalogue.Algebra.NamedRings.ringRationalsIdentification } }
 
-normalized_registry .operation
-  { id := ⟨"op.rings.add"⟩, category := CategoryId.rings, name := "+", arity := 2
-    declaration := `CasCatalogue.Algebra.NamedRings.add }
-
-normalized_registry .operation
-  { id := ⟨"op.rings.mul"⟩, category := CategoryId.rings, name := "·", arity := 2
-    declaration := `CasCatalogue.Algebra.NamedRings.mul }
-
-normalized_registry .operation
-  { id := ⟨"op.rings.pow"⟩, category := CategoryId.rings, name := "^", arity := 1, numerals := 1
-    declaration := `CasCatalogue.Algebra.NamedRings.pow }
-
-normalized_registry .operation
-  { id := ⟨"op.rings.neg"⟩, category := CategoryId.rings, name := "-", arity := 1
-    declaration := `CasCatalogue.Algebra.NamedRings.neg }
 
 end CasCatalogue

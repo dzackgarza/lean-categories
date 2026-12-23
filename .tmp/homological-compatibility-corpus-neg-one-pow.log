@@ -1,0 +1,185 @@
+files=73 matches=105 returned=20
+
+[1] TauCetiProject__TauCeti	TauCeti/Algebra/Ring/NegOnePow.lean	Lean 4	?
+theorem _root_.Int.negOnePow_sub_sub_one (a b : ℤ) :
+    (a - b - 1).negOnePow = -(b - a).negOnePow := by
+  rw [← Int.negOnePow_succ, Int.negOnePow_eq_iff]
+  exact ⟨a - b - 1, by omega⟩
+theorem _root_.Int.negOnePow_eq_neg_of_odd_sub {a b : ℤ} (h : Odd (a - b)) :
+    a.negOnePow = -b.negOnePow := by
+  rw [← Int.negOnePow_succ, Int.negOnePow_eq_iff]
+  obtain ⟨k, hk⟩ := h
+  exact ⟨k, by omega⟩
+      -(m.negOnePow • (MulOpposite.op (b * a) • α)) := by
+  have hsign : (q + n).negOnePow * q.negOnePow = -m.negOnePow := by
+    rw [← Int.negOnePow_succ]
+    obtain ⟨k, hk⟩ := hnm
+    exact negOnePow_mul_negOnePow_of_even ⟨q + k - m, by omega⟩
+
+[2] qinz1yang__differential-geometry	DifferentialGeometry/Geometry/Thurston/Descent.lean	Lean 4	?
+  | succ i hi =>
+    rw [zpow_add_one, LinearIsometryEquiv.coe_mul, Function.comp_apply, kleinFlip_kleinFibre,
+      map_neg, hi, Int.negOnePow_succ, Units.val_neg, Int.cast_neg, neg_smul]
+  | pred i hi =>
+    rw [zpow_sub_one, LinearIsometryEquiv.coe_mul, Function.comp_apply, kleinFlip_inv,
+
+[3] TauCetiProject__TauCeti	TauCeti/Data/ZMod/NegOnePow.lean	Lean 4	?
+  induction k using Int.induction_on with
+  | zero => simpa using h₀
+  | succ k ih => rw [Int.cast_add, Int.cast_one, h, ih, Int.negOnePow_succ]
+  | pred k ih =>
+    have hk := h ((-k - 1 : ℤ) : ZMod n)
+
+[4] TauCetiProject__TauCeti	TauCeti/Algebra/Vertex/NthProduct.lean	Lean 4	?
+    · refine sum_congr rfl fun i _ ↦ ?_
+      have hsign : (-(k : ℤ) - 1).negOnePow = -((k : ℤ).negOnePow) := by
+        rw [show -(k : ℤ) - 1 = -((k : ℤ) + 1) by omega, Int.negOnePow_neg, Int.negOnePow_succ]
+      have hchoose := TauCeti.Ring.neg_one_pow_mul_choose_neg_natCast_sub_one (R := ℤ) k i
+      have hidx₁ : m - ((k + i : ℕ) : ℤ) - 1 = -(k : ℤ) - 1 + m - i := by push_cast; omega
+
+[5] TauCetiProject__TauCeti	TauCeti/Algebra/BigOperators/Finprod.lean	Lean 4	?
+    ← finprod_comp_equiv (Equiv.addRight (1 : ℤ)) (f := fun j ↦ (f j ^ (j.negOnePow : ℤ))⁻¹)]
+  refine finprod_congr fun j ↦ ?_
+  simp [Int.negOnePow_succ, zpow_neg]
+
+/-- Multiplying each factor `f j` of an alternating product over `ℤ` by `δ (j + 1) * δ j`, for a
+
+[6] TauCetiProject__TauCeti	TauCeti/Geometry/Hodge/Conjugation.lean	Lean 4	?
+    {p : ℤ} {x : W} (hx : x ∈ ω.twist p) : f x ∈ ω'.twist (p + 1) := by
+  rw [mem_twist] at hx ⊢
+  rw [hf, hx, Int.negOnePow_succ, Units.smul_def, map_zsmul, Units.smul_def, Units.val_neg,
+    neg_smul]
+    f (ω.twistProj p x) = ω'.twistProj (p + 1) (f x) := by
+  simp only [twistProj_apply, ← Nat.cast_ofNat (R := ℝ) (n := 2), map_inv_natCast_smul f ℝ ℝ,
+    map_add, Units.smul_def, map_zsmul, hf, Int.negOnePow_succ, Units.val_neg, smul_neg, neg_smul,
+    neg_neg]
+
+[7] mattrobball__BridgelandStability	BridgelandStability/EulerForm/Basic.lean	Lean 4	?
+  rw [h_shift]
+  -- (-1)^(m+1) = -(-1)^m
+  simp_rw [Int.negOnePow_succ, Units.val_neg, neg_mul]
+  -- Now: Σ -(-1)^m r(m) + Σ (-1)^n r(n) = 0
+  rw [finsum_neg_distrib]
+
+[8] TauCetiProject__TauCeti	TauCeti/Algebra/Vertex/Borcherds/Field.lean	Lean 4	?
+private theorem negOnePow_smul_add_one {M : Type*} [AddCommGroup M] (n : ℤ) (x : M) :
+    (n.negOnePow : ℤ) • x = -(((n + 1).negOnePow : ℤ) • x) := by
+  rw [Int.negOnePow_succ, Units.val_neg, neg_smul, neg_neg]
+
+private theorem borcherdsLHS_add_one {A B : VertexOperator R V} {N : ℕ}
+
+[9] TauCetiProject__TauCeti	TauCeti/Algebra/Lie/NormTwoShell/Basic.lean	Lean 4	?
+    have hp := (hB.add_mem_normTwoShell_iff a.property b.property).1 hm
+    have hsign : (B.orderedSignForm b a).negOnePow = -(B.orderedSignForm a b).negOnePow := by
+      rw [← Int.negOnePow_succ, Int.negOnePow_eq_iff, Int.even_iff]
+      omega
+    -- The two brackets land on the same root `b + a = a + b`, packaged with different proofs.
+        (TauCeti.negOnePow_mul_negOnePow_of_even (a := sca) (b := sbc + sba)
+          (c := sbc + (sab + sac) + 1)
+          (Int.even_iff.2 (by omega))).trans (by rw [Int.negOnePow_succ, Int.negOnePow_add])]
+      simp
+    · rw [ite_eq_right (by rw [hmbc]; omega), ite_eq_left (hmca.2 h3), ite_eq_left (hmab.2 h1),
+        (TauCeti.negOnePow_mul_negOnePow_of_even (a := sab) (b := sca + scb)
+          (c := sca + (sbc + sba) + 1)
+          (Int.even_iff.2 (by omega))).trans (by rw [Int.negOnePow_succ, Int.negOnePow_add])]
+      simp
+    · rw [ite_eq_left (hmbc.2 h2), ite_eq_right (by rw [hmca]; omega), ite_eq_left (hmab.2 h1),
+        (TauCeti.negOnePow_mul_negOnePow_of_even (a := sab) (b := sca + scb)
+          (c := sbc + (sab + sac) + 1)
+          (Int.even_iff.2 (by omega))).trans (by rw [Int.negOnePow_succ, Int.negOnePow_add])]
+      simp
+  · simp [rootOf_of_notMem hdm]
+  · have hsign : (B.orderedSignForm c a).negOnePow * (B.orderedSignForm b (c + a)).negOnePow =
+        -(B.orderedSignForm a b).negOnePow := by
+      rw [← Int.negOnePow_add, ← Int.negOnePow_succ, Int.negOnePow_eq_iff, Int.even_iff]
+      simp only [hbv, map_add, map_neg, LinearMap.neg_apply]
+      omega
+
+[10] TauCetiProject__TauCeti	TauCeti/AlgebraicTopology/DGNerve/Basic.lean	Lean 4	?
+        x.mapCoh_erase_eq_mapCoh_erase α hα (hSv := (erase_subset _ _).trans hT)
+          (hdv := add_one_add_card_erase_eq_zero hvT hd)]
+      simp [Int.negOnePow_succ]
+    · rintro ⟨t, ht⟩ - hne
+      have htu : t ≠ u := fun h ↦ hne.1 (Subtype.ext h)
+
+[11] qinz1yang__differential-geometry	DifferentialGeometry/Geometry/Thurston/FlatTwistedBundle.lean	Lean 4	?
+    obtain ⟨f0, f1, f2⟩ := kleinFlip_coords x
+    rw [zpow_add_one, LinearIsometryEquiv.coe_mul, Function.comp_apply, h0, h1, h2, f0, f1, f2,
+      Int.negOnePow_succ]
+    push_cast
+    exact ⟨rfl, by ring, by ring⟩
+
+[12] leanprover-community__mathlib4	Mathlib/RingTheory/Binomial.lean	Lean 4	?
+    have h : (X + (k : ℕ[X])).smeval (-r) = -(X + (-k : ℤ[X])).smeval r := by
+      simp [smeval_natCast, add_comm]
+    rw [h, ← neg_mul_comm, Int.natCast_add, Int.natCast_one, Int.negOnePow_succ, Units.neg_smul,
+      Units.smul_def, Units.smul_def, ← smul_mul_assoc, neg_mul]
+
+[13] facebookresearch__atlas-lean	MathlibExt/NumberTheory/ExtendedContinuant.lean	Lean 4	?
+  let P (k : ℤ) := D k = ((k + 1).negOnePow : ℤ) * K b 2
+  have step (k : ℤ) : P (k + 1) ↔ P k := by
+    simp only [P, flip, Int.negOnePow_succ (k + 1), Units.val_neg, neg_mul, neg_inj]
+  have base : P 2 := by
+    change D 2 = -1 * K b 2
+  change D n = _
+  refine Int.inductionOn' n (-1) base (fun k _ ih => ?_) (fun k _ ih => ?_)
+  · rw [flip, add_sub_cancel_right, ih, Int.negOnePow_succ (k + 1), Units.val_neg]
+  · rw [flip k, Int.negOnePow_succ, Units.val_neg, neg_inj] at ih
+    rwa [sub_add_cancel]
+  have h₂ := reflect 2
+  simp only [sub_zero, add_zero] at h₀
+  rw [show 1 - a + 2 = (1 - a + 1) + 1 by ring, Int.negOnePow_succ, Int.negOnePow_succ,
+    neg_neg] at h₂
+  rw [Int.negOnePow_succ, Units.val_neg] at h₁
+  rw [h₀, h₁, h₂]
+  ring_nf at r ⊢
+
+[14] TauCetiProject__TauCeti	TauCeti/CategoryTheory/DG/Twisted/Basic.lean	Lean 4	?
+    ← dgComp_assoc R X.twist X.twist f rfl (add_comm 1 n) (by omega),
+    ← dgComp_assoc R X.twist f Y.twist (add_comm 1 n) rfl (by omega)]
+  simp only [Int.negOnePow_succ, Int.negOnePow_one, Units.neg_smul, smul_add, smul_neg, smul_smul,
+    Int.units_mul_self, one_smul]
+  abel
+
+[15] TauCetiProject__TauCeti	TauCeti/CategoryTheory/DG/Representable.lean	Lean 4	?
+  simp only [ModuleCat.hom_add, ModuleCat.hom_comp, Units.smul_def, ModuleCat.hom_zsmul,
+    LinearMap.add_apply, LinearMap.comp_apply, LinearMap.smul_apply, dgPrecomp_v]
+  rw [dgHomComplex_d_dgComp R rfl rfl (by omega), Int.negOnePow_succ, Units.val_neg, neg_smul,
+    Units.smul_def, add_neg_cancel_right]
+
+[16] TauCetiProject__TauCeti	TauCeti/Algebra/Homology/AInfinity/Algebra.lean	Lean 4	?
+      ← neg_smul]
+    congr 1
+    simp [Int.negOnePow_succ]
+  simpa using LinearMap.congr_fun h x
+
+[17] TauCetiProject__TauCeti	TauCeti/Geometry/Manifold/Morse/Bott/Complex.lean	Lean 4	?
+      -((bottCorrespondenceExponent rank dim C E).negOnePow *
+        (bottCorrespondenceExponent rank dim E D).negOnePow) := by
+  rw [← Int.negOnePow_add, ← Int.negOnePow_add, ← Int.negOnePow_add, ← Int.negOnePow_succ,
+    Int.negOnePow_eq_iff]
+  -- the exponents differ from the two sides of the parity identity by an even number
+
+[18] TauCetiProject__TauCeti	TauCeti/Algebra/Homology/ComplexShape/Signs.lean	Lean 4	?
+  ε'_succ := by
+    rintro _ q rfl
+    -- Unfold `Multiplicative.toAdd` from the `toFun` of `ε'` so that `Int.negOnePow_succ` can
+    -- rewrite the goal.
+    change q.negOnePow = -(q + 1).negOnePow
+    rw [Int.negOnePow_succ, neg_neg]
+
+@[simp]
+
+[19] TauCetiProject__TauCeti	TauCeti/Algebra/BigOperators/AlternatingSum.lean	Lean 4	?
+      simp only [Finset.mem_Icc, Finset.mem_insert]
+      omega
+    rw [hins, Finset.sum_insert (by simp), ih, Int.negOnePow_succ]
+    simp only [Units.val_neg, neg_smul]
+    abel
+
+[20] TauCetiProject__TauCeti	TauCeti/Algebra/Homology/DG/Twisted/Complex.lean	Lean 4	?
+  -- The two terms in `dM α` cancel by the Leibniz rule.
+  rw [LinearMap.map_smul_of_tower, hM.leibniz hα (m x z), smul_add, smul_smul,
+    Int.units_mul_self, one_smul, Int.negOnePow_succ, Units.neg_smul,
+    add_assoc (q.negOnePow • (op (m x z) • dM α)), neg_add_cancel_left]
+  -- What remains is the twisting equation for `m x z`, acting on `α`.

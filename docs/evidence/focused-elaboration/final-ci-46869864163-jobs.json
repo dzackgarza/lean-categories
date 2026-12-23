@@ -1,0 +1,129 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 143420871045,
+      "run_id": 46869864163,
+      "workflow_name": "CI",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/dzackgarza/lean-categories/actions/runs/46869864163",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOTfotNs8AAAAhZIzRhQ",
+      "head_sha": "2cb978b1cd4722dba0efb77ee4a5217bf529acff",
+      "url": "https://api.github.com/repos/dzackgarza/lean-categories/actions/jobs/143420871045",
+      "html_url": "https://github.com/dzackgarza/lean-categories/actions/runs/46869864163/job/143420871045",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-02T11:18:18Z",
+      "started_at": "2026-12-02T11:18:19Z",
+      "completed_at": "2026-12-02T11:41:49Z",
+      "name": "Run repository QC",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T11:18:20Z",
+          "completed_at": "2026-12-02T11:18:22Z"
+        },
+        {
+          "name": "Check out repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T11:18:22Z",
+          "completed_at": "2026-12-02T11:18:25Z"
+        },
+        {
+          "name": "Clone QC infrastructure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T11:18:25Z",
+          "completed_at": "2026-12-02T11:18:26Z"
+        },
+        {
+          "name": "Install ripgrep",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T11:18:26Z",
+          "completed_at": "2026-12-02T11:18:33Z"
+        },
+        {
+          "name": "Install uv",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T11:18:33Z",
+          "completed_at": "2026-12-02T11:18:35Z"
+        },
+        {
+          "name": "Install Lean and restore cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T11:18:35Z",
+          "completed_at": "2026-12-02T11:20:26Z"
+        },
+        {
+          "name": "Install just",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T11:20:26Z",
+          "completed_at": "2026-12-02T11:20:27Z"
+        },
+        {
+          "name": "Run repository QC",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 8,
+          "started_at": "2026-12-02T11:20:27Z",
+          "completed_at": "2026-12-02T11:41:47Z"
+        },
+        {
+          "name": "Upload the per-module elaboration times of this run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T11:41:47Z",
+          "completed_at": "2026-12-02T11:41:48Z"
+        },
+        {
+          "name": "Post Install uv",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17,
+          "started_at": "2026-12-02T11:41:48Z",
+          "completed_at": "2026-12-02T11:41:48Z"
+        },
+        {
+          "name": "Post Check out repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T11:41:48Z",
+          "completed_at": "2026-12-02T11:41:48Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T11:41:48Z",
+          "completed_at": "2026-12-02T11:41:48Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dzackgarza/lean-categories/check-runs/143420871045",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000060661,
+      "runner_name": "GitHub Actions 1000060661",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

@@ -1,7 +1,3 @@
-/-
-Copyright (c) 2026 Dzack Garza. All rights reserved.
-Released under Apache 2.0 License as described in the file LICENSE.
--/
 module
 
 public import Mathlib.LinearAlgebra.FreeModule.PID
@@ -37,7 +33,6 @@ API, so the certificate is ported whole.
 Provenance: ported from new-qual-site at commit `16c09abaa4`,
 `proofs/cards/TorStages.lean`.
 -/
-
 
 open scoped BigOperators
 
@@ -294,7 +289,6 @@ theorem exists_stage_witness_of_retraction {B : Type*} [AddCommGroup B]
       ← LinearMap.rTensor_comp, hcomp, hu]
   exact (rTensor_subtype_injective_of_retraction F' ρ hρ) (by rw [h0, map_zero])
 
-
 /-! ### Choosing the stages: finitely generated direct summands of a free `F`
 
 For the cards `F` is free, and there the missing choice of `F'` is available: the span of
@@ -315,7 +309,7 @@ noncomputable def coordProj (b : Module.Basis ι ℤ F) (t : Finset ι) : F →�
 
 theorem coordProj_apply (b : Module.Basis ι ℤ F) (t : Finset ι) (x : F) :
     coordProj b t x = ∑ i ∈ t, (b.repr x) i • b i := by
-  simp [coordProj]
+  simp [coordProj, Finsupp.lapply_apply]
 
 /-- The span of the basis vectors indexed by the finite set `t`. -/
 noncomputable abbrev coordSpan (b : Module.Basis ι ℤ F) (t : Finset ι) : Submodule ℤ F :=

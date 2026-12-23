@@ -1,0 +1,38 @@
+# direct exercise of the hook recipes at 9bf064270a9037ca910acf185913e9d429f53df9
+## test-commit (staged: scripts/beam-loop.sh)
+Not checked (unsupported syntax): scripts/beam-loop.sh
+Staged syntax: 0 file(s) checked; 0 syntax error(s); 1 file(s) not checked.
+Parsers: Python, Sage, JSON, TOML. Behavioral tests were not run; full language checks and suites run in CI.
+test-commit: no staged/selected Lean files; shared non-Lean check already ran
+exit=0
+
+## test-push (outgoing c87b8134..HEAD)
+Not checked (unsupported syntax): specs/003-arithmetic-lattice-foundations/plan.md
+Not checked (unsupported syntax): specs/004-abelian-projectivity/plan.md
+Not checked (unsupported syntax): specs/005-catalogue-foundation-and-release/plan.md
+Not checked (unsupported syntax): specs/005-catalogue-foundation-and-release/tasks.md
+Not checked (unsupported syntax): specs/006-reflection-and-toric-geometry/plan.md
+Not checked (unsupported syntax): specs/007-scheme-and-stack-geometry/plan.md
+Not checked (unsupported syntax): specs/007-scheme-and-stack-geometry/tasks.md
+Not checked (unsupported syntax): specs/008-manifolds-hodge-and-periods/plan.md
+Not checked (unsupported syntax): specs/009-algebraic-category-catalogue/plan.md
+Not checked (unsupported syntax): specs/009-algebraic-category-catalogue/tasks.md
+Push syntax: 7 file(s) checked; 0 syntax error(s); 44 file(s) not checked.
+Parsers: Python, Sage, JSON, TOML. Behavioral tests were not run; full language checks and suites run in CI.
+test-push: no outgoing/selected Lean files; shared non-Lean and no-sorry checks already ran
+=== Running: Lean no-sorry scan ===
+No sorry declarations in tracked Lean sources.
+exit=0
+
+# test-push range repair at 3a3fbb0865e5e0e0a9aebb38de90238d83b045a0
+## new-branch ref line
+Not checked (unsupported syntax): specs/009-algebraic-category-catalogue/tasks.md
+Push syntax: 7 file(s) checked; 0 syntax error(s); 47 file(s) not checked.
+Parsers: Python, Sage, JSON, TOML. Behavioral tests were not run; full language checks and suites run in CI.
+test-push: no outgoing/selected Lean files; shared non-Lean and no-sorry checks already ran
+=== Running: Lean no-sorry scan ===
+No sorry declarations in tracked Lean sources.
+## wrong candidate refusal
+Parsers: Python, Sage, JSON, TOML. Behavioral tests were not run; full language checks and suites run in CI.
+test-push: pushed candidate 1aca416731a049d5e664d701f300b612b917deb2 is not the checked-out HEAD 3a3fbb0865e5e0e0a9aebb38de90238d83b045a0; check it out before pushing
+error: Recipe `test-push` failed with exit code 2

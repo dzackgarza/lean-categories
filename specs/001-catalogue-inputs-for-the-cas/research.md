@@ -48,10 +48,17 @@ alternative that the reason excludes. Evidence of the present state is in the is
 
 ## D5 (#191): power-object maps
 
-- **Decision**: morphism rows for membership, extent, image and inverse image; the transpose at
-  every stage $Y$; the fields of `PowerObjectEntry` point to the rows.
-- **Reason**: Mac Lane and Moerdijk IV.1 define the power object by the natural bijection at every
-  stage; the global form is its case $Y = 1$. `main` already has `fun.sets.power_set`.
+- **Decision**: five morphism rows for membership, extent inclusion, image, inverse image and
+  arbitrary-stage transpose. The existing `pow.sets` references these rows and the checked
+  direct/preimage adjunction; the extent carrier remains the existing subtype. No second registry.
+- **Reason**: Mac Lane–Moerdijk IV.1 defines the power object by the natural bijection at every
+  stage; the global form is its case $S=1$. Direct-image membership reflection fails for a
+  noninjective constant map; use inverse image for the membership law. Preserve the existing
+  covariant `fun.sets.power_set`. Reuse the pinned Mathlib `Set.preimage`, `Set.image_subset_iff`,
+  `Set.image_univ`, `Set.rangeFactorization` and `Set.rangeFactorization_eq` and the existing
+  selected-subobjects section. Source search and comparative UniMath power-object precedent:
+  [T012 evidence](https://github.com/dzackgarza/lean-categories/issues/191#issuecomment-7452166072).
+  Exact types and acceptance: FR-005, T013.
 
 ## D6 (#186, #194): the generating levels of numerals
 
@@ -179,16 +186,40 @@ alternative that the reason excludes. Evidence of the present state is in the is
   missing.
 - **Excluded**: new declarations for these functors.
 
-## D21 (#215): the square root on ℂ is the principal value
+## D21 (#215): radical, multiset and explicitly selected branch
 
-- **Decision**: $\sqrt{z} = z^{1/2} = \exp(\tfrac{1}{2} \log z)$ with $\arg z \in (-\pi, \pi]$, a
-  `fixed` operation declared by `Complex.cpow`.
-- **Reason**: the computation that consumes the row states $\sqrt{-4} = 2i$; $\log(-4) = \log 4 +
-  i\pi$ gives $(-4)^{1/2} = 2 e^{i\pi/2} = 2i$, so the principal value is the stated convention.
-  Mathlib defines the principal logarithm and `Complex.cpow` with this branch; a written $\sqrt{z}$
-  with a fixed value is a function, not a choice.
-- **Excluded**: a `choice` operation over the two roots (FR-017), which gives the written $\sqrt{-4}$
-  no value.
+The historical exact computation selected the principal complex power
+$z^{1/2}$ with $\arg z\in(-\pi,\pi]$ (and zero separately); hence for
+$-4$ it returned $2i$. That example is preserved as an explicitly
+selected principal-branch computation, not as the default interpretation.
+The owner requirement in [cas-dsl#28](https://github.com/dzackgarza/cas-dsl/issues/28#issuecomment-7709955782)
+and the recovered evidence there require the distinct interfaces fixed by
+[A58](../010-public-api-functorial-transport/api-obligations.md#001-sets-a58); the
+earlier notebook recorded a selected branch, not a multiset default.
+
+Mathlib's `NNReal.sqrt` is the inverse order isomorphism to squaring,
+with `NNReal.sq_sqrt` and `NNReal.sqrt_sq`. Its coercion to `Real.sqrt`
+is `Real.coe_sqrt`, which justifies the nonnegative restriction, not the
+totalized function's admission on all reals. The latter remains a separate
+continuous map. `Complex.cpow_ofNat_inv_pow` proves the square equation for
+the explicit principal power, and the branch predicate is checked using
+`Complex.cpow_def_of_ne_zero`, `Complex.log_re`, `Complex.log_im`,
+`Complex.exp_re`, `Complex.exp_im`, the `arg` range `(-π, π]` and the
+real trigonometric sign lemmas. The complex multiset comes
+from `Polynomial.roots` of `X²−C z`; factoring by any actual square root
+`w` gives `(X−C w)(X−C(-w))`, so `Polynomial.roots_mul` and
+`roots_X_sub_C` give the two roots including multiplicity two at zero.
+
+The recovered root multiplicity domain is independent of the domain
+hypothesis of Polynomial.roots: Polynomial.le_rootMultiplicity_iff
+and Polynomial.rootMultiplicity_pos apply to a nonzero polynomial
+over a commutative ring. The finite-support multiset is the sum over
+the finite root support of the replicated points. Equality of counts
+with Polynomial.count_roots proves the comparison on an integral
+domain. See [A44](../010-public-api-functorial-transport/api-obligations.md#001-sets-a44).
+For finite non-domain rings, e.g. ℤ/8, the same multiplicity statement
+is not bounded by the number of distinct roots of a polynomial over a field.
+No claim of an enumeration on arbitrary infinite coefficient rings is made.
 
 ## D22 (#213): the factorization uses the normalized factors
 

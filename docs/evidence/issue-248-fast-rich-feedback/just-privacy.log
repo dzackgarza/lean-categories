@@ -1,0 +1,18 @@
+# existing just-privacy.py guard (dzackgarza/ai commit 26275f9afe8e544a39a04a20739e6f16bab4172b)
+# run with rust-just 1.58.0, the version the guard's --json listing requires
+## just test
+{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Private Just recipe 'test' in /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/justfile. The commit, push and CI checks own it. Do not run it by another path and do not make it public."}}
+exit=0
+## just build
+{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Private Just recipe 'build' in /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/justfile. The commit, push and CI checks own it. Do not run it by another path and do not make it public."}}
+exit=0
+## just test-file LeanCategories/Foundation/Cardinality.lean
+exit=0
+## just check-file LeanCategories/Foundation/Cardinality.lean
+exit=0
+## bash -c "just test"
+{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Private Just recipe 'test' in /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/justfile. The commit, push and CI checks own it. Do not run it by another path and do not make it public."}}
+exit=0
+## just _lean-axiom-audit
+{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Private Just recipe '_lean-axiom-audit' in /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/justfile. The commit, push and CI checks own it. Do not run it by another path and do not make it public."}}
+exit=0

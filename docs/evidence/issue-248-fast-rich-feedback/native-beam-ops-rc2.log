@@ -1,0 +1,36 @@
+# Beam operations at v4.37.0-rc2 (leanprover/lean4:v4.37.0-rc2), file LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean
+revision: 445c250be0a8bf59862905e387bb19c1ae23a3a7
+
+## update -> version
+{"ok":true,"result":{"version":1,"changed":true,"workspace":{"root":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
+
+## goals before 160:3
+{"ok":true,"result":{"document_progress":{"done":false,"updates":153,"range_start_line":102,"range_end_line":247},"goals":[{"goal_prefix":"⊢ ","hyps":[{"names":["X"],"type":"Type"},{"names":["inst✝"],"type":"DecidableEq X"},{"names":["s"],"type":"Finset X"}],"target":"setsCardinality.obj { of := extent X (literal X s) } = (CardinalLiteral.finite s.card).denote"}],"workspace":{"root":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
+
+## run-at success
+{"ok":true,"result":{"success":true,"messages":[],"traces":[],"proof_state":{"goals":[]},"document_progress":{"done":false,"updates":153,"range_start_line":102,"range_end_line":247},"workspace":{"root":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
+
+## run-at failure
+{"ok":true,"result":{"success":false,"messages":[{"severity":"error","text":"Type mismatch\n  Nat.zero_ne_one\nhas type\n  0 ≠ 1\nbut is expected to have type\n  (CasCatalogue.Foundation.Cardinality.setsCardinality.obj\n        {\n          of :=\n            CasCatalogue.Foundation.PowerSets.extent X\n              (CasCatalogue.Foundation.FiniteSubsetLiterals.literal X s) }).as =\n    (CasCatalogue.Foundation.Cardinality.CardinalLiteral.finite s.card).denote.as"}],"traces":[],"proof_state":{"goals":[{"goal_prefix":"⊢ ","hyps":[{"names":["X"],"type":"Type"},{"names":["inst✝"],"type":"DecidableEq X"},{"names":["s"],"type":"Finset X"}],"target":"(setsCardinality.obj { of := extent X (literal X s) }).as = (CardinalLiteral.finite s.card).denote.as"}]},"document_progress":{"done":false,"updates":153,"range_start_line":102,"range_end_line":247},"workspace":{"root":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
+
+## run-at-handle
+{"ok":true,"result":{"success":true,"messages":[],"traces":[],"proof_state":{"goals":[{"goal_prefix":"⊢ ","hyps":[{"names":["X"],"type":"Type"},{"names":["inst✝"],"type":"DecidableEq X"},{"names":["s"],"type":"Finset X"}],"target":"(setsCardinality.obj { of := extent X (literal X s) }).as = { as := ↑s.card }.as"}]},"next_handle":{"epoch":1,"raw":{"value":"runAt:3072739467571970713:319369-158493184913393:0"},"session":"317925-158487242180872","workspaceId":"beam-cli-project"},"document_progress":{"done":false,"updates":153,"range_start_line":102,"range_end_line":247},"workspace":{"root":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
+
+## run-with handle
+{"ok":true,"result":{"success":true,"messages":[],"traces":[],"proof_state":{"goals":[]},"next_handle":{"epoch":1,"raw":{"value":"runAt:3072739467571970713:319369-158493184913393:1"},"session":"317925-158487242180872","workspaceId":"beam-cli-project"},"document_progress":{"done":false,"updates":153,"range_start_line":102,"range_end_line":247},"workspace":{"root":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
+
+## save checkpoint (the envelope below was truncated in this text log; the complete JSON is runs/rc2-save-checkpoint.json, 2.4K, version 1, save_ready true, olean/ilean/ir/c/olean_server/trace)
+{"ok":true,"result":{"path":"LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean","version":1,"document_progress":{"done":true,"updates":153,"range_start_line":102,"range_end_line":247},"c":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/build/ir/LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.c","ilean":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/build/lib/lean/LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.ilean","ir":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/build/lib/lean/LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.ir","ir_sig":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/build/lib/lean/LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.ir.sig","module":"LeanCategories.Catalogue.Semantics.Foundation.FiniteSubsetLiterals","olean":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/build/lib/lean/LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.olean","olean_private":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.lake/build/lib/lean/LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.olean.private","olean_server":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3b
+## refresh dependent FiniteSubsetLiteralTests
+{"ok":true,"result":{"path":"LeanCategories/Catalogue/Semantics/FiniteSubsetLiteralTests.lean","version":1,"diagnostics":{"counts":{"error":0,"warning":0,"information":0,"hint":0,"unknown":0,"total":0},"items":[]},"readiness":{"save_ready":true,"reason":"ok","blocking_error_count":0,"blocking_messages":[]},"document_progress":{"done":true,"updates":301,"range_end_line":278},"workspace":{"root":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
+
+## stale control
+{"ok":true,"result":{"version":2,"changed":true,"workspace":{"root":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
+
+{"ok":false,"error":{"message":"document version mismatch for file:///workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean: requested version 1, accepted version 2","code":"contentModified","data":{"expected_version":1,"accepted_version":2,"reason":"documentVersionMismatch","current_version":2,"uri":"file:///workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean"}}}
+
+{"ok":true,"result":{"version":3,"changed":true,"workspace":{"root":"/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery"}}}
+
+## stop
+{"ok":true,"result":{"changed":true,"state":"stopping"}}
+

@@ -7,7 +7,7 @@ module
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.Algebra.Category.ModuleCat.Kernels
-public import Mathlib.Algebra.Exact
+public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Algebra.Homology.SingleHomology
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition

@@ -1,0 +1,22 @@
+run=cab1c59f stage=reproduce-final revision=42173299df5f0e11fb3152cc1a610c0ea7a42a57 toolchain=leanprover/lean4:v4.37.0-rc1 mathlib=e5c22707fb09aec4979c1180a35373a7ad3c365a host=Linux 6.8.0-147-generic x86_64 GNU/Linux input=LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Localization.lean command=flock-w-600-lake-env-lean-with-built-deps
+started=2026-11-30T19:48:15Z
+LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Localization.lean:142:59: error(lean.invalidField): Invalid field `toLinearMap`: The environment does not contain `Function.toLinearMap`, so it is not possible to project the field `toLinearMap` from an expression
+  AlgHom.mk ↑(A.restrictGradedSectionsGradedHom (homOfLE ⋯)) ⋯
+of type
+  (∀ (r : ↑Γ(X, U)) (a : ⨁ (n : ℕ), ↑Γ(A.X n, U)),
+      (↑↑↑(A.restrictGradedSectionsGradedHom (homOfLE ⋯))).toFun (r • a) =
+        r • (↑↑↑(A.restrictGradedSectionsGradedHom (homOfLE ⋯))).toFun a) →
+    (⨁ (n : ℕ), ↑Γ(A.X n, U)) →ₐ[↑Γ(X, U)] ⨁ (n : ℕ), ↑Γ(A.X n, X.basicOpen f)
+LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Localization.lean:159:30: error: Type mismatch
+  CommMon.restrictGradedSectionsGradedHom_apply A ?m.412 x
+has type
+  (A.restrictGradedSectionsGradedHom ?m.412) x = (A.restrictGradedSections ?m.412) x
+but is expected to have type
+  ?m.406 x = ?m.407 x
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  CommMon.restrictGradedSectionsGradedHom ↦ 13
+Command exited with non-zero status 1
+elapsed=0:21.71 max_rss_kb=27136 exit=1
+finished=2026-11-30T19:48:36Z
+observed_exit=1

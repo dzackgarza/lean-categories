@@ -4,7 +4,7 @@ This file is the repository constitution: authority, authorship, intake of work,
 engineering. [FOUNDATIONS.md](../../FOUNDATIONS.md) keeps its authority over *what* the
 mathematics is. [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps the contribution lessons `LC-01`
 to `LC-21`; an article below cites the policy that it makes binding. Where this file and the
-[kernel constitution v5.0.0](https://github.com/dzackgarza/lean-cas-dsl/blob/main/.specify/memory/constitution.md)
+[common CAS-DSL constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md)
 govern the same question, they agree; a governing document of this repository that disagrees
 with either is corrected.
 
@@ -26,15 +26,18 @@ predicates, coherences and comparison cells are declared here and nowhere else.
   Formal laws must stay separate from what a computational implementation provides.
 - No kernel, contract, leaf or test may define, extend or certify mathematics. A downstream need
   for missing mathematics is a task of this repository (M9).
+- Diverse mathematical constructions and laws use their genuine categories, hypotheses, selected maps and universal properties. Model comparisons are actual morphisms/equivalences and their laws, not identifications made by convention. Intrinsic invariants, chosen presentations, and executable observations are distinct. Existing correct mathematical decisions survive migration; an authorized correction explicitly supersedes a defective statement at its owner and all consumers. An ordinary or classical model is a declared realization of the higher/derived mathematics, not a replacement definition of it. Mathematical applicability is determined by the independent categorical interface; a provider declares its actual computational domain and realization into that interface, and missing implementation does not restrict the mathematics.
+- Definitions precede comparison theorems. An equivalence, isomorphism, representability result or anti-equivalence between already defined objects is stated with its actual functors, natural transformations, unit/counit or other comparison maps and coherence equations; it never licenses identifying the objects, categories or presentations. A presentation, trace, determinant or characteristic polynomial has its own mathematical target before any coordinate or representability comparison.
 - Backend independence forbids selecting installed backends, certifying their behaviour or
   narrowing mathematics to their capabilities. It does not forbid computational API design.
 
 Sources: `AGENTS.md`, "Role in the programme: the single mathematical authority";
 `README.md`, purpose; `CONTRIBUTING.md` LC-17 second paragraph; `INTENT.md`, opening section;
-kernel constitution C1, C22.
+common constitution II, IV.
 
 ### M2. Faithfulness to stated sources
 
+- Establish the intended mathematics using expert mathematical sources, including contemporary higher-categorical, homotopical and derived treatments where relevant. Mathlib and other realizations supply checked mathematics, not authority to silently redefine it.
 - Every definition must check, clause by clause, against its cited source, Mathlib and the
   formalization corpus (LC-01, LC-03, LC-20).
 - Compilation, familiar names, downstream theorems and the absence of `sorry` must not be taken
@@ -59,7 +62,7 @@ interactive work"; `docs/agents/citation-sources.md`.
 Sources: `AGENTS.md`, "Auditable as mathematics alone"; `justfile`, recipe `test`;
 `CONTRIBUTING.md` LC-07.
 
-### M4. Declaration at the generating category; inheritance by functorial composition
+### M4. Declaration at the generating category; public API composition
 
 - An operation, property or structural fact must be declared once, at the lowest category at
   which it is generated, at its true generality (least-host ownership).
@@ -78,6 +81,7 @@ Def. 45.2, Prop. 47.1; `CONTRIBUTING.md` LC-10, LC-13, LC-16;
 
 - Every operation must be total on its declared domain; no `Option`-valued operation, default or
   totalizing convention (LC-14).
+- A separately named, explicitly requested totalized function may be a legitimate mathematical construction. It does not establish admission to a partial mathematical operation or supply an implicit value for that operation.
 - Membership in a domain must be established by the domain's own registered evidence procedure;
   no consumer supplies that proof (LC-18).
 - A numeral or literal must be the image of an element under a universal map (LC-15).
@@ -92,7 +96,7 @@ Sources: `CONTRIBUTING.md` LC-14, LC-15, LC-18.
 - A chosen structure (a basis, a generating family, an enumeration, an orientation) is data. It
   must never be obtained from an existence proof.
 
-Sources: `AGENTS.md`, "Typed identity"; `FOUNDATIONS.md` Def. 46.3; kernel constitution C5, C6.
+Sources: `AGENTS.md`, "Typed identity"; `FOUNDATIONS.md` Def. 46.3; common constitution II, III.
 
 ### M7. The registry is the one source that consumers project
 
@@ -107,7 +111,7 @@ Sources: `AGENTS.md`, "Typed identity"; `FOUNDATIONS.md` Def. 46.3; kernel const
   extend or migrate the existing field, never copy it.
 
 Sources: `AGENTS.md`, "The semantic registry lives here"; `README.md`, consumption stages;
-`CONTRIBUTING.md` LC-16; kernel constitution C1, C4.
+`CONTRIBUTING.md` LC-16; common constitution II, IV.
 
 ### M8. Search before authoring
 
@@ -119,7 +123,7 @@ Sources: `AGENTS.md`, "The semantic registry lives here"; `README.md`, consumpti
 - The search record must be reproducible. Its place is the mapping row for a corpus unit, and the
   owning issue for any other work. The commit cites the record.
 
-Sources: `CONTRIBUTING.md` LC-09, LC-19; `docs/agents/reuse-gate.md`; kernel constitution C17.
+Sources: `CONTRIBUTING.md` LC-09, LC-19; `docs/agents/reuse-gate.md`; common constitution VI, VIII.
 
 ### M9. Authorship, permitted inputs and immediate intake
 
@@ -127,21 +131,24 @@ Sources: `CONTRIBUTING.md` LC-09, LC-19; `docs/agents/reuse-gate.md`; kernel con
   its sources. The author's inputs are the owning issue, the mathematics, its sources and this
   repository. Kernel source, contract source, leaf code, acceptance files, expected answers and
   generated goals are not inputs and must not shape a definition.
-- A missing declaration that a consumer needs is a task of this repository. The workstream of
-  that consumer does the task here, as a formalization author, under this constitution and the
-  review of this repository. While it does that task it states the mathematics at its own
-  generality and never shapes it to a kernel or a leaf. It does not supply the mathematics
-  downstream instead.
+- A missing declaration that a consumer needs is a task of this repository. It is assigned to a
+  separately commissioned formalization author of this repository, under this constitution and
+  the independent review of this repository. A cross-repository consumer workstream may
+  coordinate the task, but its consuming worker does not acquire authority over formal content,
+  implementation or acceptance. While doing the task the formalization author states the
+  mathematics at its own generality and never shapes it to a kernel or a leaf. The consumer
+  workstream does not supply the mathematics downstream instead.
 - Such an issue is taken in at once into its owning Spec Kit feature under M11. An actual
   prerequisite is executed before its consumer; no unrelated corpus milestone or residue audit
   delays it. Independent proof work does not jump ahead of definitions merely because a consumer
   asks for it. It keeps the search of M8 and the source comparison of M2.
-- A consumer workstream enters the single work stream of this repository as follows: one Lean
-  process under the lock (E10); commits by explicit pathspec of its own files (LC-06); the
-  import lines in `LeanCategories/All.lean` for the modules that it adds are part of its task.
+- The separately assigned formalization author for such a task follows the single work stream of
+  this repository: one Lean process under the lock (E10); commits by explicit pathspec of its own
+  files (LC-06); the import lines in `LeanCategories/All.lean` for the modules that it adds are
+  part of its task. Protected acceptance remains owned by the independent author and review
+  process, not by the consumer or the implementing author.
 
-Sources: `CONTRIBUTING.md` LC-17; `AGENTS.md`, "Who writes here"; kernel constitution,
-"Independent authorship and permitted inputs", C21.
+Sources: `CONTRIBUTING.md` LC-17; `AGENTS.md`, "Who writes here"; common constitution II, V and VIII.
 
 ### M10. Review
 
@@ -153,7 +160,7 @@ Sources: `CONTRIBUTING.md` LC-17; `AGENTS.md`, "Who writes here"; kernel constit
   review clears it.
 
 Sources: `TODO.md`, "Acceptance stays with the prime"; `AGENTS.md`, "Balance autonomous and
-interactive work"; `CONTRIBUTING.md` LC-17; kernel constitution C20.
+interactive work"; `CONTRIBUTING.md` LC-17; common constitution V, VIII.
 
 ### M11. Definition-first Spec Kit execution
 
@@ -186,10 +193,10 @@ interactive work"; `CONTRIBUTING.md` LC-17; kernel constitution C20.
   `FOUNDATIONAL_DEFINITIONS.tsv` or the corpus mapping when one exists.
 - No task waits. A task that uses the result of another task follows that task: the workstream
   does it first, in the feature or the repository that owns it and in the role that it names, and
-  then returns (kernel constitution C16, C21). When no task produces the result, the change that
+  then returns (common constitution II, VI, VIII). When no task produces the result, the change that
   finds the need adds the task, with its issue in the owning repository.
 
-Sources: owner directives (2026-11-27); feature 002, research D1; kernel constitution C21;
+Sources: owner directives (2026-11-27); feature 002, research D1; common constitution II, VI;
 kernel task list, "Execution order".
 
 ### M12. Defect records and workarounds
@@ -205,7 +212,7 @@ Sources: `CONTRIBUTING.md` LC-05, LC-11, LC-12.
 - Nothing that a leaf, a kernel or a test supplies is consulted for meaning or correctness.
 - Evidence classes stay distinct and no artifact certifies itself.
 
-Sources: `AGENTS.md`, "The evidence model"; kernel constitution C2, C10.
+Sources: `AGENTS.md`, "The evidence model"; common constitution II, V.
 
 ## Engineering Defaults
 
@@ -237,6 +244,11 @@ Sources: `AGENTS.md`, "The evidence model"; kernel constitution C2, C10.
 
 - Feedback loops of ten minutes or more must be minimized. The edit-to-result loop is tier 1.
 - Long runs (`just test`, CI) are for milestones: a batch of tasks, a push, a handoff.
+- The feedback-loop specification of this repository is
+  [`docs/beam-feedback.md`](../../docs/beam-feedback.md): its layer table names each tier's
+  command and default budget (edit 60 s, ordinary producers ten minutes, the delivery gate
+  `LEAN_GATE_BUDGET`, default one hour), and [`docs/build-timings.md`](../../docs/build-timings.md)
+  states where the timing records of E7 are kept.
 
 ### E5. Platform scope
 
@@ -262,16 +274,11 @@ Sources: `AGENTS.md`, "The evidence model"; kernel constitution C2, C10.
   multiplicative factors, aggregate cost, priority, remedy, remaining measured cost.
 - No optimization is started from a hunch.
 
-### E9. Construction cost
-
-- Constructing a mathematical object must be close to instant. Expensive computation is deferred
-  until it is queried, unless an explicit flag asks for it eagerly.
-- Elaboration of a registry row must not dominate the cost of the mathematics it registers.
-
 ### E10. Process invariants
 
-- One Lean process at a time on the host, through `flock .tmp/lean.lock` (`AGENTS.md`, "One Lean
-  process at a time").
+- One admitted Lean producer at a time on the host, through the machine-wide shared QC
+  slot used by `scripts/lean-admission.sh` (`AGENTS.md`, "One Lean process at a time").
+  Nested steps reuse that admitted group; the total budget includes admission wait.
 - Bank work in commits before a wait; verify that a process is alive before waiting on it again
   (LC-08).
 - Build and probe state stays inside the repository (LC-21). `just update`, never a bare
@@ -280,7 +287,7 @@ Sources: `AGENTS.md`, "The evidence model"; kernel constitution C2, C10.
 
 ## Governance
 
-This constitution and the kernel constitution v5.0.0 bind every contributor of this repository.
+This constitution and the common CAS-DSL constitution bind every contributor of this repository.
 A governing document of this repository (`AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `TODO.md`,
 `docs/agents/*.md`) that conflicts with an article is corrected to agree with it and to point to
 it. `FOUNDATIONS.md` owns the content of the mathematics; this file does not amend it.
@@ -306,4 +313,29 @@ the owner’s definition-first directive without weakening mathematical acceptan
 The definition-first requirement remains; the feature task lists now own cross-feature execution
 and completion. The issue tree is a navigation and intake record, not a competing work queue.
 
-**Version**: 4.0.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-11-27
+**Amendment (2026-12-05, E10).** The former repository-local `.tmp/lean.lock` path is
+replaced by the already-required machine-wide QC admission mechanism documented in AGENTS.md.
+The one-producer invariant is unchanged; the shared slot enforces it across repositories and
+worktrees, with the same bounded producer group for nested steps.
+
+**Amendment (2026-12-12, E4).** Previously E4 stated the cadence without naming where the tiers
+and their budgets are specified; now it names `docs/beam-feedback.md` as the feedback-loop
+specification and `docs/build-timings.md` for the timing records. Editorial: the obligations are
+unchanged.
+
+**Amendment (2026-12-12, M4).** The heading formerly named inheritance by functorial
+composition; it now names public API composition. This editorial correction
+states the existing requirement directly: richer categories use the declared
+structural functor and its public operations. The complete M4 obligations are
+unchanged; the heading does not authorize class inheritance or retained
+constructor state.
+
+**Amendment (2026-12-15, M1–M2, M5–M13, Governance).** The formal owner's
+mathematical authority and independently checked realization obligations remain
+binding. The archived kernel constitution no longer governs the current
+programme; the common CAS-DSL constitution does. Preserve valid historical
+requirements at their actual owners, with explicit mathematical corrections,
+actual maps and comparison laws, and workflow-owned feedback and independent
+acceptance. See cas-dsl#28/#29 and ai#102/#119/#120/#134.
+
+**Version**: 5.2.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-15

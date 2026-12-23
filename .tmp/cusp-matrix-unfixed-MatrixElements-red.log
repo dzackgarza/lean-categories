@@ -1,0 +1,2 @@
+LeanCategories/Algebra/Concrete/MatrixElements.lean:134:21: error: Tactic `unfold` failed to unfold `Module.finrank` in
+  Cardinal.toNat (M.map ⇑e).cRank = Cardinal.toNat M.cRank

@@ -29,9 +29,9 @@ argument is the point `a`. A map is admitted there only with the evidence that i
 `ℝ̄ ∖ ℝ = {−∞, +∞}` (`infinities`), with `∞ = +∞` and `-∞` named. The limit has two rows, by
 where `a` lies in `ℝ̄ = ℝ ⊔ {±∞}`:
 
-* `a ∈ ℝ`. The bound variable ranges over `ℝ ∖ {a}` (`puncturedLine a`), the largest set of reals
-  on which a map can have a limit at `a` without being evaluated at `a`; it tends to `a` along
-  `𝓝[≠] a`, traced on `ℝ ∖ {a}` (`approach a`).
+* `a ∈ ℝ`. A selected subobject `D ↪ ℝ` whose image belongs to `𝓝[≠] a` is the domain.
+  The filter is the comap along the inclusion. The punctured line and the units are instances
+  of this one family; agreement on the intersection gives equality of the admitted limits.
 * `a = ±∞`. The punctured neighbourhoods of `±∞` in `ℝ̄` traced on `ℝ` are the half-lines
   `(M, ∞)`, `(−∞, M)` (Mathlib `EReal.nhdsWithin_top`, `EReal.nhdsWithin_bot`: the filters
   `atTop`, `atBot`), so the limit depends only on the map on a half-line, and any domain
@@ -101,6 +101,122 @@ theorem infinities_not_real (a : infinities) (x : ℝ) : a.1 ≠ (x : EReal) := 
 
 /-! ### Limits at a real point -/
 
+/-- The punctured neighborhood filter at a point, pulled back to a selected domain. -/
+def approachOn (D : SetsCat.{0}) (ι : D ⟶ reals) (a : fin 1 ⟶ reals) : Filter D :=
+  comap (ConcreteCategory.hom (C := Type) ι) (𝓝[≠] ConcreteCategory.hom (C := Type) a 0)
+
+/-- A domain containing a punctured neighborhood has a nonbottom approach filter. -/
+theorem approachOn_neBot (D : SetsCat.{0}) (ι : D ⟶ reals) (a : fin 1 ⟶ reals)
+    (h : Set.range (ConcreteCategory.hom (C := Type) ι) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0) : (approachOn D ι a).NeBot :=
+  NeBot.comap_of_range_mem inferInstance h
+
+/-- Convergent maps on a selected subobject containing a punctured neighborhood. -/
+structure ConvergentAtOn (D : SetsCat.{0}) (ι : D ⟶ reals) (a : fin 1 ⟶ reals)
+    (_mono : Mono ι) (_near : Set.range (ConcreteCategory.hom (C := Type) ι) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0) : Type where
+  /-- The map. -/
+  toFun : D → ℝ
+  /-- Convergence on the selected domain. -/
+  converges : ∃ L, Tendsto toFun (approachOn D ι a) (𝓝 L)
+
+/-- The object of maps convergent at a point on the selected subobject. -/
+abbrev convergentMapsOn (D : SetsCat.{0}) (ι : D ⟶ reals) (a : fin 1 ⟶ reals)
+    (mono : Mono ι) (near : Set.range (ConcreteCategory.hom (C := Type) ι) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0) : SetsCat.{0} :=
+  ConvergentAtOn D ι a mono near
+
+/-- Admit a map on the selected domain with its convergence proof. -/
+def admitConvergentOn (D : SetsCat.{0}) (ι : D ⟶ reals) (a : fin 1 ⟶ reals)
+    (mono : Mono ι) (near : Set.range (ConcreteCategory.hom (C := Type) ι) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0)
+    (f : D → ℝ) (h : ∃ L, Tendsto f (approachOn D ι a) (𝓝 L)) :
+    fin 1 ⟶ convergentMapsOn D ι a mono near :=
+  TypeCat.ofHom fun _ => ⟨f, h⟩
+
+/-- The single real-point limit operation on the selected subobject. -/
+noncomputable def limitOn (D : SetsCat.{0}) (ι : D ⟶ reals) (a : fin 1 ⟶ reals)
+    (mono : Mono ι) (near : Set.range (ConcreteCategory.hom (C := Type) ι) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0) :
+    convergentMapsOn D ι a mono near ⟶ reals :=
+  TypeCat.ofHom fun f => Classical.choose f.converges
+
+/-- The bound variable ranges over the selected subobject. -/
+abbrev limitOnDomain (D : SetsCat.{0}) (ι : D ⟶ reals) (a : fin 1 ⟶ reals)
+    (_mono : Mono ι) (_near : Set.range (ConcreteCategory.hom (C := Type) ι) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0) : SetsCat.{0} := D
+
+/-- The map tends to its admitted limit. -/
+theorem tendsto_limitOn (D : SetsCat.{0}) (ι : D ⟶ reals) (a : fin 1 ⟶ reals)
+    (mono : Mono ι) (near : Set.range (ConcreteCategory.hom (C := Type) ι) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0)
+    (f : convergentMapsOn D ι a mono near) :
+    Tendsto f.toFun (approachOn D ι a)
+      (𝓝 (ConcreteCategory.hom (C := Type) (limitOn D ι a mono near) f)) :=
+  Classical.choose_spec f.converges
+
+/-- The admitted limit is unique, by Hausdorff separation and the nonbottom approach filter. -/
+theorem limitOn_eq (D : SetsCat.{0}) (ι : D ⟶ reals) (a : fin 1 ⟶ reals)
+    (mono : Mono ι) (near : Set.range (ConcreteCategory.hom (C := Type) ι) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0)
+    (f : convergentMapsOn D ι a mono near) (L : ℝ)
+    (h : Tendsto f.toFun (approachOn D ι a) (𝓝 L)) :
+    ConcreteCategory.hom (C := Type) (limitOn D ι a mono near) f = L := by
+  have := approachOn_neBot D ι a near
+  exact tendsto_nhds_unique (tendsto_limitOn D ι a mono near f) h
+
+/-- Maps on any two selected domains with the same values on the intersection have the
+same convergence statements. Extend the first map along its injection and use
+`Filter.map_comap_of_mem` on both domains; the extension's values away from the image
+do not contribute to the limit. -/
+theorem tendsto_approachOn_iff (D E : SetsCat.{0}) (ι : D ⟶ reals) (κ : E ⟶ reals)
+    (a : fin 1 ⟶ reals) (mono : Mono ι)
+    (nearD : Set.range (ConcreteCategory.hom (C := Type) ι) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0)
+    (nearE : Set.range (ConcreteCategory.hom (C := Type) κ) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0)
+    (f : D → ℝ) (g : E → ℝ)
+    (agree : ∀ x y, ConcreteCategory.hom (C := Type) ι x =
+      ConcreteCategory.hom (C := Type) κ y → f x = g y) (L : ℝ) :
+    Tendsto f (approachOn D ι a) (𝓝 L) ↔ Tendsto g (approachOn E κ a) (𝓝 L) := by
+  let i := ConcreteCategory.hom (C := Type) ι
+  let j := ConcreteCategory.hom (C := Type) κ
+  have hi : Function.Injective i := (CategoryTheory.mono_iff_injective ι).mp mono
+  let F := Function.extend i f (fun _ => 0)
+  have hf : f = F ∘ i := funext fun x => (hi.extend_apply f (fun _ => 0) x).symm
+  have hg : g =ᶠ[approachOn E κ a] F ∘ j := by
+    filter_upwards [preimage_mem_comap nearD] with y hy
+    obtain ⟨x, hx⟩ := hy
+    change g y = F (j y)
+    calc
+      g y = f x := (agree x y hx).symm
+      _ = F (i x) := (hi.extend_apply f (fun _ => 0) x).symm
+      _ = F (j y) := congrArg F hx
+  rw [tendsto_congr' hg, hf]
+  change Tendsto (F ∘ i) (comap i _) (𝓝 L) ↔ Tendsto (F ∘ j) (comap j _) (𝓝 L)
+  have hd : map i (comap i (𝓝[≠] ConcreteCategory.hom (C := Type) a 0)) =
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0 := map_comap_of_mem nearD
+  have he : map j (comap j (𝓝[≠] ConcreteCategory.hom (C := Type) a 0)) =
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0 := map_comap_of_mem nearE
+  simp only [← tendsto_map'_iff, hd, he]
+
+/-- The actual values of the single limit operation agree for maps that agree on the
+intersection of their selected subobjects. -/
+theorem limitOn_compare (D E : SetsCat.{0}) (ι : D ⟶ reals) (κ : E ⟶ reals)
+    (a : fin 1 ⟶ reals) (monoD : Mono ι) (monoE : Mono κ)
+    (nearD : Set.range (ConcreteCategory.hom (C := Type) ι) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0)
+    (nearE : Set.range (ConcreteCategory.hom (C := Type) κ) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0)
+    (f : convergentMapsOn D ι a monoD nearD) (g : convergentMapsOn E κ a monoE nearE)
+    (agree : ∀ x y, ConcreteCategory.hom (C := Type) ι x =
+      ConcreteCategory.hom (C := Type) κ y → f.toFun x = g.toFun y) :
+    ConcreteCategory.hom (C := Type) (limitOn D ι a monoD nearD) f =
+      ConcreteCategory.hom (C := Type) (limitOn E κ a monoE nearE) g :=
+  limitOn_eq D ι a monoD nearD f _
+    ((tendsto_approachOn_iff D E ι κ a monoD nearD nearE f.toFun g.toFun agree _).mpr
+      (tendsto_limitOn E κ a monoE nearE g))
+
 /-- `ℝ ∖ {a}`. -/
 abbrev puncturedLine (a : fin 1 ⟶ reals) : SetsCat.{0} :=
   {t : ℝ // t ≠ ConcreteCategory.hom (C := Type) a 0}
@@ -109,6 +225,18 @@ abbrev puncturedLine (a : fin 1 ⟶ reals) : SetsCat.{0} :=
 def puncturedInclusion (a : fin 1 ⟶ reals) : puncturedLine a ⟶ reals :=
   TypeCat.ofHom Subtype.val
 
+/-- The punctured line is a selected subobject of the reals. -/
+theorem puncturedInclusion_mono (a : fin 1 ⟶ reals) : Mono (puncturedInclusion a) :=
+  mono_of_injective _ Subtype.val_injective
+
+/-- The punctured line belongs to its punctured neighborhood filter. -/
+theorem punctured_mem_nhdsNE (a : fin 1 ⟶ reals) :
+    Set.range (ConcreteCategory.hom (C := Type) (puncturedInclusion a)) ∈
+      𝓝[≠] ConcreteCategory.hom (C := Type) a 0 := by
+  change Set.range (Subtype.val : puncturedLine a → ℝ) ∈ _
+  rw [Subtype.range_coe_subtype]
+  exact self_mem_nhdsWithin
+
 /-- `t → a` in `ℝ ∖ {a}`: the punctured neighbourhoods `𝓝[≠] a` of `a`, traced on `ℝ ∖ {a}`. -/
 def approach (a : fin 1 ⟶ reals) : Filter (puncturedLine a) :=
   comap Subtype.val (𝓝[≠] ConcreteCategory.hom (C := Type) a 0)
@@ -116,15 +244,12 @@ def approach (a : fin 1 ⟶ reals) : Filter (puncturedLine a) :=
 /-- Every punctured neighbourhood of `a` meets `ℝ ∖ {a}`: `ℝ` has no isolated point
 (`NormedField.nhdsNE_neBot`), and `ℝ ∖ {a}` is itself one. -/
 instance approach_neBot (a : fin 1 ⟶ reals) : (approach a).NeBot :=
-  NeBot.comap_of_range_mem inferInstance
-    (by rw [Subtype.range_coe_subtype]; exact self_mem_nhdsWithin)
+  approachOn_neBot _ _ _ (punctured_mem_nhdsNE a)
 
 /-- The maps `ℝ ∖ {a} → ℝ` that converge at `a`. -/
-structure ConvergentAt (a : fin 1 ⟶ reals) : Type where
-  /-- The map. -/
-  toFun : puncturedLine a → ℝ
-  /-- It converges at `a`. -/
-  converges : ∃ L, Tendsto toFun (approach a) (𝓝 L)
+abbrev ConvergentAt (a : fin 1 ⟶ reals) : Type :=
+  ConvergentAtOn (puncturedLine a) (puncturedInclusion a) a
+    (puncturedInclusion_mono a) (punctured_mem_nhdsNE a)
 
 /-- The maps convergent at `a ∈ ℝ`. -/
 abbrev convergentMaps (a : fin 1 ⟶ reals) : SetsCat.{0} := ConvergentAt a
@@ -132,12 +257,14 @@ abbrev convergentMaps (a : fin 1 ⟶ reals) : SetsCat.{0} := ConvergentAt a
 /-- The map `f`, with the evidence that it converges at `a`. -/
 def admitConvergent (a : fin 1 ⟶ reals) (f : puncturedLine a → ℝ)
     (h : ∃ L, Tendsto f (approach a) (𝓝 L)) : fin 1 ⟶ convergentMaps a :=
-  TypeCat.ofHom fun _ => ⟨f, h⟩
+  admitConvergentOn (puncturedLine a) (puncturedInclusion a) a
+    (puncturedInclusion_mono a) (punctured_mem_nhdsNE a) f h
 
 /-- `f ↦ lim_{t → a} f(t)`, the limit at `a ∈ ℝ` of a map convergent there: the value its
 convergence carries, which is the unique limit (`limit_eq`). The binder `lim_{t → a} e`. -/
 noncomputable def limit (a : fin 1 ⟶ reals) : convergentMaps a ⟶ reals :=
-  TypeCat.ofHom fun f => Classical.choose f.converges
+  limitOn (puncturedLine a) (puncturedInclusion a) a
+    (puncturedInclusion_mono a) (punctured_mem_nhdsNE a)
 
 /-- The bound variable of `lim_{t → a}` ranges over `ℝ ∖ {a}`. -/
 abbrev limitDomain (a : fin 1 ⟶ reals) : SetsCat.{0} := puncturedLine a
@@ -203,6 +330,93 @@ theorem puncturedUnits_mono (a : fin 1 ⟶ reals) (h : a = zeroPoint) :
 theorem puncturedUnits_inclusion (a : fin 1 ⟶ reals) (h : a = zeroPoint) :
     puncturedUnits a h ≫ CasCatalogue.Algebra.Units.inclusion (MonCat.of ℝ) = puncturedInclusion a :=
   rfl
+
+/-! ### The units as an instance of the selected-domain family
+
+The units' image is a punctured neighborhood of every real point. All the
+following operations are evaluations of the real-point family, not additional
+binder rows. -/
+
+/-- `ℝˣ`, as a subset of `ℝ`, is a punctured neighbourhood of every `a ∈ ℝ`. -/
+theorem units_mem_nhdsNE (a : ℝ) :
+    Set.range (Units.val : CasCatalogue.Algebra.Units.units (MonCat.of ℝ) → ℝ) ∈ 𝓝[≠] a := by
+  have hrange : Set.range (Units.val : ℝˣ → ℝ) = {0}ᶜ := by
+    ext x
+    simp only [Set.mem_range, Set.mem_compl_iff, Set.mem_singleton_iff]
+    exact ⟨fun ⟨u, hu⟩ => hu ▸ u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
+  change Set.range (Units.val : ℝˣ → ℝ) ∈ 𝓝[≠] a
+  rw [hrange]
+  by_cases h : a = 0
+  · subst h
+    exact self_mem_nhdsWithin
+  · exact mem_nhdsWithin_of_mem_nhds (isOpen_compl_singleton.mem_nhds h)
+
+/-- `t → a` in `ℝˣ`, `a ∈ ℝ`: the punctured neighbourhoods `𝓝[≠] a`, traced on `ℝˣ`. -/
+def approachUnits (a : fin 1 ⟶ reals) :
+    Filter (CasCatalogue.Algebra.Units.units (MonCat.of ℝ)) :=
+  comap Units.val (𝓝[≠] ConcreteCategory.hom (C := Type) a 0)
+
+/-- The units' value map is an inclusion. -/
+theorem unitsInclusion_mono : Mono (CasCatalogue.Algebra.Units.inclusion (MonCat.of ℝ)) :=
+  mono_of_injective _ Units.val_injective
+
+/-- Every punctured neighbourhood of `a` meets `ℝˣ`. -/
+instance approachUnits_neBot (a : fin 1 ⟶ reals) : (approachUnits a).NeBot :=
+  NeBot.comap_of_range_mem inferInstance (units_mem_nhdsNE _)
+
+/-- The maps `ℝˣ → ℝ` that converge at `a ∈ ℝ`. -/
+abbrev ConvergentAtOnUnits (a : fin 1 ⟶ reals) : Type :=
+  ConvergentAtOn _ (CasCatalogue.Algebra.Units.inclusion (MonCat.of ℝ)) a
+    unitsInclusion_mono (units_mem_nhdsNE _)
+
+/-- The maps on `ℝˣ` convergent at `a ∈ ℝ`. -/
+abbrev convergentMapsOnUnits (a : fin 1 ⟶ reals) : SetsCat.{0} := ConvergentAtOnUnits a
+
+/-- The map `f` on `ℝˣ`, with the evidence that it converges at `a ∈ ℝ`. -/
+def admitConvergentOnUnits (a : fin 1 ⟶ reals)
+    (f : CasCatalogue.Algebra.Units.units (MonCat.of ℝ) → ℝ)
+    (h : ∃ L, Tendsto f (approachUnits a) (𝓝 L)) : fin 1 ⟶ convergentMapsOnUnits a :=
+  admitConvergentOn _ (CasCatalogue.Algebra.Units.inclusion (MonCat.of ℝ)) a
+    unitsInclusion_mono (units_mem_nhdsNE _) f h
+
+/-- `f ↦ lim_{t → a} f(t)` at `a ∈ ℝ`, for a map on `ℝˣ`: the unique limit
+(`limitOnUnits_eq`). The binder `lim_{t → a} e` with `t ∈ ℝˣ`. -/
+noncomputable def limitOnUnits (a : fin 1 ⟶ reals) : convergentMapsOnUnits a ⟶ reals :=
+  limitOn _ (CasCatalogue.Algebra.Units.inclusion (MonCat.of ℝ)) a
+    unitsInclusion_mono (units_mem_nhdsNE _)
+
+/-- The bound variable of `lim_{t → a}`, read on `ℝˣ`, ranges over `ℝˣ`. -/
+abbrev limitOnUnitsDomain (_ : fin 1 ⟶ reals) : SetsCat.{0} :=
+  CasCatalogue.Algebra.Units.units (MonCat.of ℝ)
+
+/-- The map tends to its limit. -/
+theorem tendsto_limitOnUnits (a : fin 1 ⟶ reals) (f : convergentMapsOnUnits a) :
+    Tendsto f.toFun (approachUnits a) (𝓝 (ConcreteCategory.hom (C := Type) (limitOnUnits a) f)) :=
+  Classical.choose_spec f.converges
+
+/-- The limit is unique. -/
+theorem limitOnUnits_eq (a : fin 1 ⟶ reals) (f : convergentMapsOnUnits a) (L : ℝ)
+    (h : Tendsto f.toFun (approachUnits a) (𝓝 L)) :
+    ConcreteCategory.hom (C := Type) (limitOnUnits a) f = L :=
+  tendsto_nhds_unique (tendsto_limitOnUnits a f) h
+
+/-- The two readings of `lim_{t → a}` agree: a map `f` on `ℝ ∖ {a}` and a map `g` on `ℝˣ` that
+coincide on `ℝ ∖ {a, 0}` tend to the same values at `a`. Both tend to `L` exactly when the map of
+`ℝ ∖ {a}` they determine does along `𝓝[≠] a` (`Filter.map_comap_of_mem`: each domain is a
+punctured neighbourhood of `a`). -/
+theorem tendsto_approach_iff_approachUnits (a : fin 1 ⟶ reals) (f : puncturedLine a → ℝ)
+    (g : CasCatalogue.Algebra.Units.units (MonCat.of ℝ) → ℝ)
+    (hfg : ∀ (t : CasCatalogue.Algebra.Units.units (MonCat.of ℝ))
+      (h : (t : ℝ) ≠ ConcreteCategory.hom (C := Type) a 0), f ⟨t, h⟩ = g t) (L : ℝ) :
+    Tendsto f (approach a) (𝓝 L) ↔ Tendsto g (approachUnits a) (𝓝 L) := by
+  refine tendsto_approachOn_iff _ _ (puncturedInclusion a)
+    (CasCatalogue.Algebra.Units.inclusion (MonCat.of ℝ)) a (puncturedInclusion_mono a)
+    (punctured_mem_nhdsNE a) (units_mem_nhdsNE _) f g ?_ L
+  intro s t h
+  change s.val = (t : ℝ) at h
+  have ht : (t : ℝ) ≠ ConcreteCategory.hom (C := Type) a 0 := h ▸ s.2
+  rw [show s = ⟨(t : ℝ), ht⟩ from Subtype.ext h]
+  exact hfg t ht
 
 /-! ### Limits at `±∞` -/
 
@@ -337,17 +551,14 @@ lambda of real expressions in the value of its variable, the point a real number
 filter `atTop`/`atBot`. -/
 meta def unfoldLimit : TacticM Unit := do
   evalTactic (← `(tactic| try simp only [id_eq, CasCatalogue.Algebra.RealLimits.approachInfinity,
-    CasCatalogue.Algebra.RealLimits.approach]))
+    CasCatalogue.Algebra.RealLimits.approach, CasCatalogue.Algebra.RealLimits.approachUnits,
+    CasCatalogue.Algebra.RealLimits.approachOn]))
   let goal ← getMainGoal
   let target ← instantiateMVars (← goal.getType)
   let expanded ← deltaExpand target fun n => n.getRoot == `CasCatalogue
   replaceMainGoal [← goal.replaceTargetDefEq expanded]
-  -- A numeral `k` of a registered ring is the image of `k` under the initial ring map `ℤ → R`
-  -- (`NamedRings.ringNumeral`), however that map is presented (`⇑f`, `f.toFun`, through its
-  -- monoid and unit homomorphisms): it is the cast `(k : R)` (`eq_intCast`). A composite of
-  -- registered maps is applied map by map (`ConcreteCategory.comp_apply`), so that a value carried
-  -- into `ℝˣ` and back is the value (`Units.val_mk0`).
-  evalTactic (← `(tactic| try simp only [id_eq, TypeCat.ofHom_apply, ConcreteCategory.comp_apply,
+  evalTactic (← `(tactic| try simp only [id_eq, TypeCat.ofHom_apply, TypeCat.hom_ofHom,
+    TypeCat.Fun.coe_mk, ConcreteCategory.comp_apply,
     RingHom.toFun_eq_coe,
     OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_ofClass, eq_intCast,
     Int.cast_natCast, Nat.cast_ofNat, Nat.cast_zero, Nat.cast_one, Int.cast_ofNat, Int.cast_zero,
@@ -370,7 +581,13 @@ meta def restrictToLine : TacticM Unit := do
   let f ← if f.isLambda then pure f else etaExpand f
   let g ← lambdaTelescope f fun xs body => do
     let some t := xs[0]? | throwError "not a map"
-    let body ← kabstract body.headBeta (mkApp ι t)
+    let original := body.headBeta
+    let image := mkApp ι t
+    let body ← kabstract original image
+    let body ← if body.containsFVar t.fvarId! then do
+      let reduced ← withTransparency .all <| whnf image
+      kabstract original reduced
+    else pure body
     if body.containsFVar t.fvarId! then
       throwError "the map uses its variable other than as a real number"
     let s := mkBVar 0
@@ -393,8 +610,6 @@ meta def restrictToLine : TacticM Unit := do
 meta def limitCases : Nat → TacticM Unit
   | 0 => throwError "the map is not established to converge"
   | fuel + 1 =>
-    -- After a rule for `+`, `-`, `·`, `-·`: establish the convergence of each operand; the limits
-    -- of the operands are assigned as they are established.
     let operands : TacticM Unit := do
       let goals ← getGoals
       for g in goals do
@@ -439,7 +654,6 @@ by `limitCases`, which assigns `L`. It fails on a map it does not establish to c
 meta def convergenceEvidence : TacticM Unit :=
   CasCatalogue.Evidence.establish "convergent maps" do
     unfoldLimit
-    -- The limit `L` is left to unification (a natural metavariable), assigned by `limitCases`.
     evalTactic (← `(tactic| apply Exists.intro))
     let goals ← getGoals
     let some convergence ← goals.findM? fun g => do
@@ -482,8 +696,6 @@ normalized_registry .object
     declaration := `CasCatalogue.Algebra.RealLimits.puncturedLine
     inclusion := some `CasCatalogue.Algebra.RealLimits.puncturedInclusion }
 
--- The punctured domain maps into multiplicative units only under its displayed
--- base-point equation. The declaration retains that obligation in its signature.
 normalized_registry .morphism
   { id := ⟨"mor.sets.punctured_units"⟩, category := CategoryId.sets, name := "puncturedUnits"
     declaration := `CasCatalogue.Algebra.RealLimits.puncturedUnits }
@@ -497,8 +709,8 @@ normalized_registry .inclusion
 
 normalized_registry .object
   { id := ⟨"obj.sets.convergent_maps"⟩, category := CategoryId.sets, name := "Convergent"
-    declaration := `CasCatalogue.Algebra.RealLimits.convergentMaps
-    admission := some `CasCatalogue.Algebra.RealLimits.admitConvergent
+    declaration := `CasCatalogue.Algebra.RealLimits.convergentMapsOn
+    admission := some `CasCatalogue.Algebra.RealLimits.admitConvergentOn
     evidence := some `CasCatalogue.Algebra.RealLimits.convergenceEvidence }
 
 normalized_registry .object
@@ -510,8 +722,8 @@ normalized_registry .object
 
 normalized_registry .binder
   { id := ⟨"bind.sets.limit"⟩, category := CategoryId.sets, token := "lim"
-    operation := `CasCatalogue.Algebra.RealLimits.limit
-    domain := `CasCatalogue.Algebra.RealLimits.limitDomain }
+    operation := `CasCatalogue.Algebra.RealLimits.limitOn
+    domain := `CasCatalogue.Algebra.RealLimits.limitOnDomain }
 
 normalized_registry .binder
   { id := ⟨"bind.sets.limit_at_infinity"⟩, category := CategoryId.sets, token := "lim"

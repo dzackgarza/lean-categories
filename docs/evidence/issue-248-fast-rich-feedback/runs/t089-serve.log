@@ -1,0 +1,4 @@
+beam: loading Lake workspace configuration...
+{"ok":true,"result":{"generation":"145090258926-855021537583-7229907314041748945","session_dir":"/home/runner/work/lean-categories/lean-categories/.beam","state":"running","workspace":{"root":"/home/runner/work/lean-categories/lean-categories"}}}
+beam: serving Beam session; interrupt this process or run when finished:
+lean-beam --root '/home/runner/work/lean-categories/lean-categories' --session-dir '/home/runner/work/lean-categories/lean-categories/.beam' stop

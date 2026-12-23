@@ -1,0 +1,7 @@
+run: feature-001-t005-issue-193
+phase: exact registered-cell verification after review corrections
+revision: 05c3ea7357c2f0149ce0374e748ec7cf7352a30f
+command: just loop LeanCategories/Catalogue/Registry/OperationBindingTests.lean
+started: 2026-12-03T19:22:10Z
+terminal_status: 0
+finished: 2026-12-03T19:22:12Z

@@ -1,0 +1,106 @@
+files=2 matches=27 returned=2
+
+[1] leanprover-community__mathlib4	Mathlib/CategoryTheory/Limits/Shapes/Products.lean	Lean 4	?
+/-- An abbreviation for `HasLimitsOfShape (Discrete f)`. -/
+@[to_dual /-- An abbreviation for `HasColimitsOfShape (Discrete f)`. -/]
+abbrev HasProductsOfShape (β : Type v) :=
+  HasLimitsOfShape.{v} (Discrete β)
+from a family of isomorphisms between the factors.
+-/]
+def Pi.mapIso {f g : β → C} [HasProductsOfShape β C] (p : ∀ b, f b ≅ g b) : ∏ᶜ f ≅ ∏ᶜ g :=
+  lim.mapIso (Discrete.natIso fun X => p X.as)
+
+@[to_dual (attr := reassoc (attr := simp)) ι_mapIso_inv]
+lemma Pi.mapIso_hom_π {f g : β → C} [HasProductsOfShape β C] (p : ∀ b, f b ≅ g b) (b : β) :
+    (Pi.mapIso p).hom ≫ π _ _ = π _ _ ≫ (p b).hom :=
+  limMap_π _ _
+
+@[to_dual (attr := reassoc (attr := simp)) ι_mapIso_hom]
+lemma Pi.mapIso_inv_π {f g : β → C} [HasProductsOfShape β C] (p : ∀ b, f b ≅ g b) (b : β) :
+    (Pi.mapIso p).inv ≫ π _ _ = π _ _ ≫ (p b).inv :=
+  limMap_π _ _
+
+@[to_dual]
+instance Pi.map_isIso {f g : β → C} [HasProductsOfShape β C] (p : ∀ b, f b ⟶ g b)
+    [∀ b, IsIso <| p b] : IsIso <| Pi.map p :=
+  inferInstanceAs (IsIso (Pi.mapIso (fun b ↦ asIso (p b))).hom)
+-- See Note [universe output parameters and typeclass caching].
+@[univ_out_params, pp_with_univ]
+class HasProducts where
+  hasLimitsOfShape_discrete (J : Type w) : HasLimitsOfShape (Discrete J) C := by
+    infer_instance
+    infer_instance
+
+attribute [instance] HasProducts.hasLimitsOfShape_discrete HasCoproducts.hasColimitsOfShape_discrete
+
+@[to_dual] instance [HasLimitsOfSize.{w, w} C] : HasProducts.{w} C where
+
+@[to_dual]
+lemma hasProducts_shrink [HasProducts.{max w w'} C] : HasProducts.{w} C := .mk fun J =>
+  hasLimitsOfShape_of_equivalence (Discrete.equivalence Equiv.ulift : Discrete (ULift.{w'} J) ≌ _)
+
+@[to_dual]
+theorem has_smallest_products_of_hasProducts [HasProducts.{w} C] : HasProducts.{0} C :=
+  hasProducts_shrink
+@[to_dual hasCoproducts_of_colimit_cofans]
+theorem hasProducts_of_limit_fans (lf : ∀ {J : Type w} (f : J → C), Fan f)
+    (lf_isLimit : ∀ {J : Type w} (f : J → C), IsLimit (lf f)) : HasProducts.{w} C :=
+  .mk fun _ : Type w =>
+  { has_limit := fun F =>
+
+@[to_dual]
+instance (priority := 100) hasProductsOfShape_of_hasProducts [HasProducts.{w} C] (J : Type w) :
+    HasProductsOfShape J C := inferInstance
+
+open Opposite in
+/-- The functor sending `(X, n)` to the product of copies of `X` indexed by `n`. -/
+@[implicit_reducible, simps]
+def piConst [Limits.HasProducts.{w} C] : C ⥤ Type wᵒᵖ ⥤ C where
+  obj X := { obj n := ∏ᶜ fun _ : (unop n :) ↦ X, map f := Limits.Pi.map' f.unop fun _ ↦ 𝟙 _ }
+  map f := { app n := Limits.Pi.map fun _ ↦ f }
+
+/-- `n ↦ ∏ₙ X` is left adjoint to `Hom(-, X)`. -/
+def piConstAdj [Limits.HasProducts.{v} C] (X : C) :
+    (piConst.obj X).rightOp ⊣ yoneda.obj X where
+  unit := { app n := ↾fun i ↦ Limits.Pi.π (fun _ : n ↦ X) i }
+/-- The functor `(f : α → C) ↦ ∏ᶜ f`. -/
+@[to_dual (attr := simps) /-- The functor `(f : α → C) ↦ ∐ f`. -/]
+noncomputable def Pi.functor [HasProductsOfShape α C] : (α → C) ⥤ C where
+  obj f := ∏ᶜ f
+  map {f g} t := Pi.map t
+/-- The natural transformation induced by `Pi.π`. -/
+@[to_dual (attr := simps) /-- The natural transformation induced by `Sigma.ι`. -/]
+def Pi.functorπ [HasProductsOfShape α C] (a : α) :
+    Pi.functor α ⟶ Pi.eval (fun _ ↦ C) a where
+  app f := Pi.π f a
+/-- Up to pre-composing with an equivalence of categories, `Sigma.functor` is isomorphic
+to `colim`. -/]
+def piEquivalenceFunctorDiscreteCompLim [HasProductsOfShape α C] :
+    (piEquivalenceFunctorDiscrete α C).functor ⋙ lim ≅ Pi.functor _ :=
+  NatIso.ofComponents fun _ ↦ Iso.refl _
+set_option backward.defeqAttrib.useBackward true in
+@[to_dual (attr := reassoc)]
+lemma piEquivalenceFunctorDiscreteCompLim_comp_functorπ [HasProductsOfShape α C] (a : α) :
+    (piEquivalenceFunctorDiscreteCompLim (C := C) α).hom ≫ Pi.functorπ a =
+      Functor.whiskerLeft _ (lim.π <| Discrete.mk a) ≫
+
+@[to_dual]
+lemma piEquivalenceFunctorDiscrete_functor_comp_lim [HasProductsOfShape α C] :
+    (piEquivalenceFunctorDiscrete α C).functor ⋙ lim = Pi.functor _ :=
+  rfl
+/-- The `∐` functor composed with the pointwise constant functor `Π i, I i ⥤ (α → C)` is isomorphic
+to the constant functor with value `∐ X`. -/]
+noncomputable def Pi.constCompPiIsoConst [HasProductsOfShape α C] {I : α → Type*}
+    [∀ i, Category* (I i)] (X : α → C) :
+    Functor.pi (fun i ↦ (Functor.const (I i)).obj (X i)) ⋙ Pi.functor α ≅
+
+[2] leanprover-community__mathlib4	Mathlib/CategoryTheory/Limits/Shapes/FiniteProducts.lean	Lean 4	?
+
+@[to_dual]
+instance hasLimitsOfShape_discrete [HasFiniteProducts C] (ι : Type w) [Finite ι] :
+    HasLimitsOfShape (Discrete ι) C := by
+  rcases Finite.exists_equiv_fin ι with ⟨n, ⟨e⟩⟩
+/-- If a category has all coproducts then in particular it has finite coproducts.
+-/]
+theorem hasFiniteProducts_of_hasProducts [HasProducts.{w} C] : HasFiniteProducts C :=
+  ⟨fun _ => hasLimitsOfShape_of_equivalence (Discrete.equivalence Equiv.ulift.{w})⟩

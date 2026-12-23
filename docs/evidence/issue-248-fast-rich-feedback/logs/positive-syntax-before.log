@@ -1,0 +1,21 @@
+test-file: LeanCategories.Catalogue.Syntax (LEAN_TEST_TIMEOUT=60s)
+run: 641313010140-20261204T184911.037092579Z
+revision: 6413130101409859a9ddaf3f778b06d4f92ad631
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.Catalogue.Syntax
+build-timing: durable log -> build-logs/641313010140-20261204T184911.037092579Z.log
+build-timing: timing log -> build-timings/641313010140-20261204T184911.037092579Z.log
+✔ [2291/2294] Built LeanCategories.Catalogue.Id (394ms)
+⚠ [2293/2294] Built LeanCategories.Catalogue.Syntax (788ms)
+warning: LeanCategories/Catalogue/Syntax.lean:88:0: `Parameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: LeanCategories/Catalogue/Syntax.lean:97:0: `indexTypeParameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+Build completed successfully (2294 jobs).
+build-timing: 2 timed module jobs -> build-timings/641313010140-20261204T184911.037092579Z.tsv
+build-timing: exit status 0
+exit: 0 ended_ms: 1796410152529 elapsed_ms: 1379

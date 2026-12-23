@@ -1,0 +1,4 @@
+lean-admission: entry_ms=1796413880775 budget_ms=60000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=bash -c test\ -z\ \"\$\{LEAN_PATH+x\}\"\ \&\&\ test\ -z\ \"\$\{LEAN_SRC_PATH+x\}\"\ \&\&\ printf\ \"host_path_unset=true\\n\" 
+lean-admission: acquired_ms=1796413880788 wait_ms=13 remaining_ms=59987
+host_path_unset=true
+lean-admission: finished_ms=1796413880794 elapsed_ms=19 status=0

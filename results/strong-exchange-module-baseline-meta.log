@@ -1,0 +1,7 @@
+run: lean-categories-strong-exchange-checktype-repair
+phase: unfixed ordinary module elaboration baseline
+revision: 9aba4509ef74b10f4b6ae42ba6326e844616784f
+command: just loop LeanCategories/ForMathlib/Coxeter/StrongExchange.lean
+started: 2026-12-03T17:48:43Z
+terminal_status: 0
+finished: 2026-12-03T17:48:44Z

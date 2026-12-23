@@ -1,0 +1,213 @@
+{
+  "baseline-initial-timeout.log.gz": {
+    "bytes": 111590,
+    "sha256_uncompressed": "9853d4ac89518f4f0d8da1d8c87d9add064a3acf5a0881e1a9579ccb486a2106",
+    "source_log": "baseline-58a-target.log"
+  },
+  "central-pairing-regression.log.gz": {
+    "bytes": 245921,
+    "sha256_uncompressed": "9a950759d6b86ea4ae6b4dd4bc7a058de61e759a67b206fb171aff913df80fcc",
+    "source_log": "focused-central-pairing.log"
+  },
+  "ci-46854654983-artifact-access.txt": {
+    "bytes_decompressed": 262,
+    "sha256_uncompressed": "2e33c36745330882a0825dd3265431d88ca3fde404a46516e771f815ab5dea6f"
+  },
+  "ci-46854654983-artifacts.json": {
+    "bytes_decompressed": 901,
+    "sha256_uncompressed": "493feea9fd4146fcc5dfd47110aacc4bb2515a7d17415eb656663e25677b5986"
+  },
+  "ci-46854654983-jobs.json": {
+    "bytes_decompressed": 4184,
+    "sha256_uncompressed": "4b99476c160de371e6f54d987b9f272e64da86c1decc905c6eecd5b5ad6d5eef"
+  },
+  "ci-46854654983-run.json": {
+    "bytes_decompressed": 15228,
+    "sha256_uncompressed": "62b1139c4d4448301963aa76cefbad29dd6347ebead2046febcee5014b2a0e00"
+  },
+  "declaration-preservation.txt": {
+    "bytes": 1958,
+    "sha256_uncompressed": "601b4c552701087de663c346d9acaba73a3298a7a158b12d61201e7d4a677bf3",
+    "source_log": "declaration-preservation.txt"
+  },
+  "dependency-worktrees.log.gz": {
+    "bytes": 1517,
+    "sha256_uncompressed": "e02c0c094adeeea3a2b425858ae3969eb7a465e8eefc5352d54d81edb6064332",
+    "source_log": "dependency-worktrees.log"
+  },
+  "fe01-aegs-base-success.log.gz": {
+    "bytes_decompressed": 218013,
+    "sha256_uncompressed": "8f1dd747000919c69e9e51a49cc5539bf431c17ddd0856e6e88ec9adcec5b06a"
+  },
+  "fe01-aegs-walls-success.log.gz": {
+    "bytes_decompressed": 245786,
+    "sha256_uncompressed": "342a29cc5ccba602228f025a4b414ec8209b666a66af71b26b3c33ed74afc99e"
+  },
+  "fe01-central-pairing-success.log.gz": {
+    "bytes_decompressed": 245921,
+    "sha256_uncompressed": "ff3ee50254975f414c88978756735e721577917d30f01ee7a8d054a5a1795639"
+  },
+  "fe01-enriques-success.log.gz": {
+    "bytes_decompressed": 467565,
+    "sha256_uncompressed": "097b4d49b9347af08fdf4a2bce1f01e23ab56885fb9b6137ba6c4c3a8592af8f"
+  },
+  "fe01-gram-regression-success.log.gz": {
+    "bytes_decompressed": 245886,
+    "sha256_uncompressed": "dab9c44ae1e83a17c44e17a5d0d4c725d5af79b95f5c6dcfadb955b48b2833e2"
+  },
+  "fe01-preservation.txt": {
+    "bytes_decompressed": 614,
+    "sha256_uncompressed": "050d76c585975da1a40199f6fc47c35e9ea13b402d2ada7701ea24ba0cc36834"
+  },
+  "fe01-walls-standard-axioms.log.gz": {
+    "bytes_decompressed": 248926,
+    "sha256_uncompressed": "c2e8adabe94abf997984b9cca1b4fc1b641e0d13126b11e2cece4b056677e06d"
+  },
+  "final-axioms-prerequisite-red.log.gz": {
+    "bytes": 260847,
+    "sha256_uncompressed": "a1b268b19a836736bb01ad455e32d79bf0cef9bc55ae36b2781f3a805446fc7a",
+    "source_log": "focused-axioms.log"
+  },
+  "final-ci-46869864163-issue-reference.md": {
+    "bytes_decompressed": 782,
+    "sha256_uncompressed": "db96c901f3d0bc9f1e371b76aba2ddc200e50c4e5acfe7a1723a567b3d68122f"
+  },
+  "final-ci-46869864163-jobs.json": {
+    "bytes_decompressed": 4184,
+    "sha256_uncompressed": "f2abab619fe9b6097da74b1db31c41ba5350ed4d1fe51c0106e711c34e798e98"
+  },
+  "final-ci-46869864163-run.json": {
+    "bytes_decompressed": 15396,
+    "sha256_uncompressed": "6df4e01cfabbf3289ff044f4faae7ae2654b53b93154d1352e12aa3cb531091d"
+  },
+  "final-evidence-review-d950.md": {
+    "bytes_decompressed": 3814,
+    "sha256_uncompressed": "f88e3651925d95af07507ade2f028aee891008cf5e7684a938420faa6ddeef85"
+  },
+  "fixed-docedit-red.log.gz": {
+    "bytes": 260838,
+    "sha256_uncompressed": "957452cbc649b100ac486a1e4ed1a62170dda717ff36cea239fb6ec2492f29e8",
+    "source_log": "focused-fixed-docedit.log"
+  },
+  "fixed-initial-red.log.gz": {
+    "bytes": 260865,
+    "sha256_uncompressed": "eb21766fb5053dd8390c0849bcbf9b2c5d78c4ea0c663f0b6f997ccd0c799b84",
+    "source_log": "focused-fixed-initial.log"
+  },
+  "fixed-math-elaboration-success.log.gz": {
+    "bytes_decompressed": 256356,
+    "sha256_uncompressed": "e87bb6b6210dd071d252abc63aecf691bb9804865d4eaa5217c40566c33b1e67"
+  },
+  "fixed-math-final-axioms-success.log.gz": {
+    "bytes_decompressed": 259409,
+    "sha256_uncompressed": "f78e8a9fcc806e1e44f670b061cf6177bc839824096e899cabe44952bda3a122"
+  },
+  "fixed-math-noop-success.log.gz": {
+    "bytes_decompressed": 256320,
+    "sha256_uncompressed": "5faed28692ed73015ab6029118cf36e080dba0f1b397db77991e2275052c0118"
+  },
+  "fixed-math-preservation.txt": {
+    "bytes_decompressed": 721,
+    "sha256_uncompressed": "17d1ea2421dda74b9bd6d481b8be2f13f0da913e228f334ccc3c51b010cfd57b"
+  },
+  "fixed-math-regression-success.log.gz": {
+    "bytes_decompressed": 256897,
+    "sha256_uncompressed": "9b9cccce8f75e4db66663f30b44ccc70ed17c72ade4b8fb137c08244e792b9e7"
+  },
+  "fixed-noop-red.log.gz": {
+    "bytes": 260836,
+    "sha256_uncompressed": "8ea6eaa5d04efd3347a50741ca20bdbedd7ae019a35354d4208e5ef086bd6cac",
+    "source_log": "focused-fixed-noop.log"
+  },
+  "fixed-regression-red.log.gz": {
+    "bytes": 260857,
+    "sha256_uncompressed": "2c4f02d390b35339744df607c323cc4b953974b11c542d3ba0081190b16a1177",
+    "source_log": "focused-fixed-regression.log"
+  },
+  "folded-walls.log.gz": {
+    "bytes": 245712,
+    "sha256_uncompressed": "20efb8f27fa7497dfc92edcd76477d59c79f08d90f57e8bbea49b5465f4d2397",
+    "source_log": "build-aegs-walls.log"
+  },
+  "gram-regression.log.gz": {
+    "bytes": 245887,
+    "sha256_uncompressed": "beefd91910cc390ae549be3264c0c9ce5f6580673b5f8a128338ef5e5cae1b21",
+    "source_log": "focused-gram-regression.log"
+  },
+  "import-graph-after.json": {
+    "bytes": 7848,
+    "sha256_uncompressed": "28973723dbc8fabe47cd627bb5cc19dd480a82f3f55d3f7f8a3c697fef88f44a",
+    "source_log": "import-graph-after.json"
+  },
+  "import-graph-before.json": {
+    "bytes": 28786,
+    "sha256_uncompressed": "ca79dad5562f83e3c1244167c69ce1d782eb0bf11fde9933796ffb6e0e15e460",
+    "source_log": "import-graph-before.json"
+  },
+  "import-graph-math-final.json": {
+    "bytes_decompressed": 7848,
+    "sha256_uncompressed": "28973723dbc8fabe47cd627bb5cc19dd480a82f3f55d3f7f8a3c697fef88f44a"
+  },
+  "independent-mathematical-review-2cb978b1.md": {
+    "bytes_decompressed": 6521,
+    "sha256_uncompressed": "cdce1a8932e5929dee4332555fc1cff396294271de3ec9af91fcd59de2efcb84"
+  },
+  "independent-repair-d950-pinned.log.gz": {
+    "bytes_decompressed": 466688,
+    "sha256_uncompressed": "fe6c2162e1cc41b98c94d1f55d5eef9faa450ced06d2f2ad693d0bffaf66e5d9"
+  },
+  "independent-repair-d950.md": {
+    "bytes_decompressed": 6087,
+    "sha256_uncompressed": "69e36532fa59d2eea179011719eaa3e7d62025b1d06ec5c74435dd883420f66e"
+  },
+  "independent-review-c901ef2c.md": {
+    "bytes_decompressed": 7060,
+    "sha256_uncompressed": "169c23acc64c40bce448f5d6f70b764aa18fc40911816373294055b847e2e101"
+  },
+  "independent-review-ee7ddf45.md": {
+    "bytes_decompressed": 4861,
+    "sha256_uncompressed": "f1c19b0936e6766a1f7f846beae059226e2e77834650c36c5ef4266fa25e2699"
+  },
+  "prepare-mathlib-tactic.log.gz": {
+    "bytes": 7355,
+    "sha256_uncompressed": "87883add8511c4f2719d5cb23a7267ded48c9f653f948c1e03efa3e095ab8f9f",
+    "source_log": "prepare-mathlib-tactic.log"
+  },
+  "quotient-base.log.gz": {
+    "bytes": 217712,
+    "sha256_uncompressed": "81fb5e2f199a6c90c2af570b70674c532b4415fc4a2536600725cbab6e79dff7",
+    "source_log": "build-aegs-base-2.log"
+  },
+  "rootbase-reexport-success.log.gz": {
+    "bytes_decompressed": 97024,
+    "sha256_uncompressed": "38cc8433b3547f33c028409c00849bc92fa6838ecb38a5b64a3ead7946ff03ed"
+  },
+  "stable-deps-after-docedit.tsv": {
+    "bytes": 1103,
+    "sha256_uncompressed": "0a8a8fc2ea665fd13d738949b601de0113684ac3df928bb2238232d45d4b2c06",
+    "source_log": "stable-deps-after-docedit.tsv"
+  },
+  "stable-deps-after-noop.tsv": {
+    "bytes": 1103,
+    "sha256_uncompressed": "0a8a8fc2ea665fd13d738949b601de0113684ac3df928bb2238232d45d4b2c06",
+    "source_log": "stable-deps-after-noop.tsv"
+  },
+  "stable-deps-before-noop.tsv": {
+    "bytes": 1103,
+    "sha256_uncompressed": "0a8a8fc2ea665fd13d738949b601de0113684ac3df928bb2238232d45d4b2c06",
+    "source_log": "stable-deps-before-noop.tsv"
+  },
+  "walls-standard-axioms.log.gz": {
+    "bytes": 248923,
+    "sha256_uncompressed": "ffcf1cb86b2ad3e6b35eadab5a3798e7925ff3e89179bae955abbfb6c0ec8571",
+    "source_log": "focused-walls-axioms-2.log"
+  },
+  "weyl-dependency-preparation.log.gz": {
+    "bytes_decompressed": 170044,
+    "sha256_uncompressed": "d960340b8fed69fb2ad41f1b48f9c415c6cbe73fbab47b31464cc7bfa8a6f296"
+  },
+  "weyl-post-review-success.log.gz": {
+    "bytes_decompressed": 269078,
+    "sha256_uncompressed": "0369674ca34dec31e8913cf6bce8d16852ccb4ea906cc0dc93df354d24aedad1"
+  }
+}

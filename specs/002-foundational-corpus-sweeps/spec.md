@@ -95,7 +95,10 @@ declaration equals the declaration of the unit's mapping row.
 A reviewer who did not write the definition opens the source clause, the mapping row and the
 declaration. The reviewer compares the definitional data, the hypotheses, the quantified
 parameters, the variance, the generality and the quotient or representative data, clause by
-clause. The reviewer also checks one positive and one separating example from the source. A
+clause. The reviewer also checks one positive and one separating example, using the
+source's examples where present and otherwise explicit examples from its
+definition with the source clauses they exercise. These are semantic reading
+checks, not additional theorem/example proof obligations in Sweep III. A
 mismatch reopens the owning definition and every realization that depends on it.
 
 **Why this priority**: Compilation, familiar names and downstream theorems are not evidence of
@@ -162,7 +165,10 @@ definition is duplicated.
 ### Edge Cases
 
 - A source unit mixes a definition and a result. Its definitional clause belongs to Sweep III and
-  its result clauses to Sweep IV; the unit keeps one ID.
+  its result clauses to Sweep IV; the unit keeps one ID and its causal
+  `[definition-only]` marker. After all result clauses are independently accepted,
+  append `[theorems-realized]` with their proof and comparison records. The
+  definition and theorem populations both retain the unit.
 - A mapping route records a dependency on a result (`Sweep-IV result layer` in the frontier). The
   definition is re-encoded so that no result is its prerequisite.
 - A definition is out of reach. What is missing is more definitions, or a source that states the
@@ -188,7 +194,8 @@ definition is duplicated.
 
 **Scope and sources**
 
-- **FR-001**: The corpus MUST be exactly the sources, editions and scopes of the source manifest.
+- **FR-001**: The corpus MUST be exactly the sources, editions and scopes of the
+  [source manifest](../../corpus/foundational-source-corpus.md).
   A change of membership, order, edition or scope MUST be a new corpus-version amendment.
 - **FR-002**: Every acceptance decision that compares a declaration with its source MUST rest on
   the source statement read from the admitted source, located by its library item key and page
@@ -202,11 +209,14 @@ definition is duplicated.
 - **FR-004**: Every catalogue unit MUST have exactly one mapping row with one route class and its
   provenance (repository, revision, path, declaration, licence, toolchain) or a dated, scoped
   negative search.
-- **FR-005**: No definition MUST be authored and no theorem MUST be proved locally before its row
-  holds the reproducible two-stage search record and `[residue-search-audited]` (constitution M8,
-  LC-09, LC-19).
+- **FR-005**: Every definition and proof obligation MUST undergo the reproducible M8/LC-09
+  search before authorship. For ordinary unmatched corpus residue the row MUST additionally
+  hold the two-stage search record and `[residue-search-audited]` before local authorship
+  (LC-19). A consumer's actual prerequisite under M9 follows the same required source and
+  reuse search but MUST NOT wait for an unrelated corpus-wide residue audit. Positive routes
+  retain their own provenance, not an invented negative-search marker.
 - **FR-006**: A route MUST stay the causal provenance of the work. Realization MUST append
-  `[realized]` to the verdict and MUST keep `[residue-search-audited]` and the route.
+  `[realized]` to the verdict and MUST keep the route and any existing `[residue-search-audited]` marker.
 
 **Definitions (Sweep III)**
 
@@ -222,7 +232,7 @@ definition is duplicated.
   marked blocked MUST NOT count as a realization.
 - **FR-010**: Every `[realized]` row that the stub audit selects MUST name its constructing
   declaration with `[construction-confirmed: Name]`, or MUST be rebuilt as a construction.
-- **FR-011**: A substantial support layer (a new reusable structure, predicate, quotient framework
+- **FR-011**: A support layer (a new reusable structure, predicate, quotient framework
   or replacement theory) MUST be searched on its own, and MUST be reused, imported or ported
   before it is authored.
 - **FR-012**: A realization MUST state the source's definition. Where a source convention differs
@@ -234,13 +244,15 @@ definition is duplicated.
 - **FR-014**: After every Definitions cell closes, an ownership audit MUST replace every project
   owner that duplicates a checked external owner, unless the source interface requires it.
 - **FR-015**: A final source-conformance pass MUST compare every definitional unit with its
-  source and its realization. Milestone 2 MUST hold only when no row is plausible, partial,
-  weakened or over-specialized.
+  source and its realization. Milestone 2 MUST hold only when every row has a recorded clause-by-clause comparison
+  and no row is merely plausible, partial, weakened or over-specialized under that comparison.
 
 **Theorems (Sweep IV)**
 
 - **FR-016**: Every non-definitional unit MUST be reused, ported or proved with its exact
-  hypotheses and conclusion, after Milestone 2. No axiom, theorem-shaped field, stronger
+  hypotheses and conclusion. Ordinary Sweep IV follows Milestone 2; an actual M9 consumer
+  prerequisite follows its own definition and proof dependencies without waiting for unrelated
+  milestones. Independent proofs retain the definition-first M11 order. No axiom, theorem-shaped field, stronger
   definition or weaker statement MUST stand in for an open theorem.
 - **FR-017**: Before proof work, the statement of a theorem unit MUST be compared with the source
   and reviewed. No statement MUST land with `sorry`.
@@ -259,7 +271,7 @@ definition is duplicated.
 
 - **FR-021**: Each change MUST pass tier 1 (constitution E1); each milestone MUST pass `just test`;
   the library MUST hold no `sorry` and no project axiom (constitution M3).
-- **FR-022**: Only one Lean process MUST run on the host, under `flock .tmp/lean.lock`
+- **FR-022**: Only one Lean process MUST run on the host, through the machine-wide shared QC admission slot
   (constitution E10).
 
 **Consumers and work order**
@@ -273,13 +285,16 @@ definition is duplicated.
   prerequisites (constitution M11). Only the owning task checkbox records completion. `TODO.md`
   and the GitHub issue tree MUST NOT independently order work.
 - **FR-026**: Every open formalization request, gate defect, contribution-rule defect and tooling
-  defect that
-  [COMPLAINTS.md](../../COMPLAINTS.md) records for this repository MUST have a task: a consumer
+  defect recorded for this repository in
+  [COMPLAINTS.md](../../COMPLAINTS.md) or in the additional gate and environment issues
+  #144 and #118 identified in D24 MUST have a task: a consumer
   request in Phase 2 of this feature, a gate, rule or tooling defect in Phase 1, a foundation item
   of the arithmetic lattice theory in feature 003, a registry or catalogue item in feature 001,
   and an item of a body of work that features 005–009 hold in that feature (research D23, D24).
 
-- **FR-027** (#226): The foundations required by the research book's 2026-11-27 catalogue MUST
+- **FR-027** (#226): The foundations required by the research book's
+  [2026-11-27 catalogue](https://gist.githubusercontent.com/dzackgarza/7486d053f8ee3fe3165c0d64bcbf1fc8/raw/df4cdf1b6ee1b6bb0f438e7982265cf7aa2e8e1f/lean-formalization-catalogue.md)
+  (SHA-256 `861b3de5a849c8726f706edda2c4a0985e720e33b128b163462a5a4a9a6353e9`) MUST
   be traced label-by-label to source-faithful Lean declarations or exact owning feature tasks.
   Definitions and constructions precede independent proofs, with shared requirements reused
   once at their mathematical owners. Preserve the source's conjectures, conditional statements
@@ -327,8 +342,8 @@ The start values are the selector at `fc549baa` ([units.md](units.md)).
 - **SC-003**: Every realization accepted in Sweep III has an independent source comparison
   (constitution M10) in its mapping row.
 - **SC-004**: Milestone 2 and the repository-wide definition band hold before independent
-  Sweep-IV proof work. Only a proof actually required to construct a definition is performed
-  earlier (constitution M9, M11).
+  Sweep-IV proof work. Only a proof actually required to construct a definition or an actual
+  M9 consumer prerequisite is performed earlier (constitution M9, M11).
 - **SC-005**: Every ledger cell reaches its tick by the whole-source closure check, and no cell is
   ticked while a known invalid realization or mapping remains in that source.
 

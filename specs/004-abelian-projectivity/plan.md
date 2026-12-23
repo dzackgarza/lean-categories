@@ -24,7 +24,7 @@ a projective variety.
 **Target Platform**: Linux, research image `ghcr.io/dzackgarza/sage:develop`
 **Project Type**: Lean library (formal mathematics)
 **Performance Goals**: tier-1 loop of each change under 300 s
-**Constraints**: one Lean process under `flock .tmp/lean.lock`; no `sorry`, no project axiom
+**Constraints**: one Lean process through the machine-wide admission mechanism (see E10); no `sorry`, no project axiom
 **Scale/Scope**: 4 success criteria; 10 tasks
 
 ## Constitution Check
@@ -46,7 +46,6 @@ a projective variety.
 | E5 | One platform: Linux and the research image | Technical Context |
 | E6, E7 | Durable logs and timing records | feature 001 T002, T003 |
 | E8 | No optimization without a triage table | none |
-| E9 | Construction of a torus, a bundle or an embedding close to instant | Contract O |
 
 Gate result: pass.
 

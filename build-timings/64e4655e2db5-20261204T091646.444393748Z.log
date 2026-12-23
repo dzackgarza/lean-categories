@@ -1,0 +1,13 @@
+run: 64e4655e2db5-20261204T091646.444393748Z
+revision: 64e4655e2db50371261a8f5edc9df07faeee2470
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.Pseudomonoid
+⚠ [1803/1812] Replayed LeanCategories.Foundation.Mathlib
+warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+✔ [1811/1812] Built LeanCategories.CategoryTheory.OneCat.Pseudomonoid (581ms)
+Build completed successfully (1812 jobs).
+build-timing: exit status 0

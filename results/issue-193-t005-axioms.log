@@ -1,0 +1,140 @@
+.tmp/t005-axioms.lean:5:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `@[expose] public section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+'CasCatalogue.Algebra.MagmaOperations.mul' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.Algebra.MagmaOperations.mul_natural' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.Algebra.MagmaOperations.add' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.Algebra.MagmaOperations.add_natural' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.Algebra.MonoidOperations.pow' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.Algebra.MonoidOperations.pow_natural' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.Algebra.MonoidOperations.mul_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.Algebra.AdditiveOperations.zero' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.Algebra.AdditiveOperations.zero_natural' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.Algebra.AdditiveOperations.neg' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.Algebra.AdditiveOperations.neg_natural' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.Algebra.AdditiveOperations.add_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.Algebra.AdditiveOperations.groupAdd' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.Algebra.AdditiveOperations.groupZero' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.Algebra.AdditiveOperations.additiveMonoidCarrierComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.FunctorId.additiveMonoidsSemigroup' does not depend on any axioms
+'CasCatalogue.FunctorId.additiveSemigroupsMagma' does not depend on any axioms
+'CasCatalogue.FunctorId.additiveMagmasForget' does not depend on any axioms
+'CasCatalogue.Algebra.Ports.AdditiveMonoidsSemigroupExpr' does not depend on any axioms
+'CasCatalogue.Algebra.Ports.AdditiveSemigroupsMagmaExpr' does not depend on any axioms
+'CasCatalogue.Algebra.Ports.additiveMonoidsSemigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.Algebra.Ports.additiveSemigroupsMagma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.Algebra.Ports.additiveMonoidsSemigroupRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.Ports.additiveSemigroupsMagmaRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.Ports.AdditiveGroupsToGroupsExpr' does not depend on any axioms
+'CasCatalogue.Algebra.Ports.additiveGroupsToGroupsRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.CatalogueRegistration.AdditiveMagmasForgetExpr' does not depend on any axioms
+'CasCatalogue.Algebra.CatalogueRegistration.additiveMagmasForget' depends on axioms: [propext, Quot.sound]
+'CasCatalogue.Algebra.CatalogueRegistration.additiveMagmasForgetRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.FunctorId.semiringsMonoid' does not depend on any axioms
+'CasCatalogue.FunctorId.semiringsAdditiveCommutativeMonoid' does not depend on any axioms
+'CasCatalogue.Algebra.SemiringPorts.semiringsMonoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.Algebra.SemiringPorts.semiringsAdditiveCommutativeMonoid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.SemiringPorts.SemiringsMonoidExpr' does not depend on any axioms
+'CasCatalogue.Algebra.SemiringPorts.SemiringsAdditiveCommutativeMonoidExpr' does not depend on any axioms
+'CasCatalogue.Algebra.SemiringPorts.semiringsMonoidRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.SemiringPorts.semiringsAdditiveCommutativeMonoidRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.SemiringPorts.semiringsAdditiveCarrierComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ComputationDerivations.semiringsMonoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.Algebra.ComputationDerivations.semiringMulMonoidPlan_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ArithmeticRefinements.semiring_mul_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ArithmeticRefinements.semiring_add_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ArithmeticRefinements.semiring_pow_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ArithmeticRefinements.ring_mul_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ArithmeticRefinements.ring_add_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ArithmeticRefinements.ring_pow_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ArithmeticRefinements.ring_neg_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ArithmeticRefinements.additiveGroup_add_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ArithmeticRefinements.additiveGroup_zero_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ArithmeticRefinements.module_zero_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ArithmeticRefinements.totalScalarAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ArithmeticRefinements.module_scalarAction_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.ArithmeticRefinements.ringAdditiveMonoidComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.validateOperation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Exceptional.Mathlib.additiveMagmaForget' depends on axioms: [propext, Quot.sound]
+'LeanCategories.Exceptional.Mathlib.MagmasWithTwoOperations' depends on axioms: [propext, Quot.sound]
+'LeanCategories.Exceptional.Mathlib.multiplicativePort' depends on axioms: [propext, Quot.sound]
+'LeanCategories.Exceptional.Mathlib.additivePort' depends on axioms: [propext, Quot.sound]
+'LeanCategories.Exceptional.Mathlib.projectionCarrierComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.Exceptional.Mathlib.addOnFst' depends on axioms: [propext, Quot.sound]
+'LeanCategories.Exceptional.Mathlib.IsDistributive' depends on axioms: [propext, Quot.sound]
+'LeanCategories.Exceptional.Mathlib.DistributiveTwoOpCat' depends on axioms: [propext, Quot.sound]
+'LeanCategories.Exceptional.Mathlib.distributive' depends on axioms: [propext, Quot.sound]
+'LeanCategories.Exceptional.Mathlib.IsDivisionRingUnderlyingSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.Exceptional.Mathlib.DivisionTwoOpCat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Exceptional.Mathlib.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CasCatalogue.Algebra.Catalogue.Rings.MagmasWithTwoOperations' does not depend on any axioms
+'CasCatalogue.FunctorId.magmasWithTwoOperationsMultiplicative' does not depend on any axioms
+'CasCatalogue.FunctorId.magmasWithTwoOperationsAdditive' does not depend on any axioms
+'CasCatalogue.Exceptional.CatalogueRegistration.multiplicativePortExpr' does not depend on any axioms
+'CasCatalogue.Exceptional.CatalogueRegistration.multiplicativePortRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Exceptional.CatalogueRegistration.additivePortExpr' does not depend on any axioms
+'CasCatalogue.Exceptional.CatalogueRegistration.additivePortRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Exceptional.CatalogueRegistration.m2oRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CasCatalogue.Algebra.LinearAlgebra.vectorModuleIdentification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

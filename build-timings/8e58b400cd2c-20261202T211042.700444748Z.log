@@ -1,0 +1,376 @@
+run: 8e58b400cd2c-20261202T211042.700444748Z
+revision: 8e58b400cd2c465192a199b2deefda0202c0f1c6
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: LeanCategories/Catalogue/Registry/OperationBindingTests.lean
+loop: LeanCategories.Catalogue.Registry.OperationBindingTests dependencies
+⚠ [1906/2222] Replayed LeanCategories.Foundation.Mathlib
+warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+⚠ [1908/2222] Replayed LeanCategories.Algebra.Concrete.Magmas
+warning: LeanCategories/Algebra/Concrete/Magmas.lean:119:1: '/-- Forgetful to the selected unital-magma host. -/
+def toUnitalMagmaFunctor : UnitalMagmaWithInv.{u} ⥤ UnitalMagma.{u}
+    where
+  obj A := A.toUnitalMagma
+  map {A B} f := f.toHom' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [4605/4909] Replayed LeanCategories.Algebra.Concrete.Rings
+warning: LeanCategories/Algebra/Concrete/Rings.lean:64:35: Numeric projections are disallowed.
+
+  [apply] Instead, use `.obj`.
+
+To allow numeric projections for all terms of type `ObjectProperty.FullSubcategory`, add `@[allow_numeric_proj]` at the declaration site of `ObjectProperty.FullSubcategory`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/Concrete/Rings.lean:81:35: Numeric projections are disallowed.
+
+  [apply] Instead, use `.obj`.
+
+To allow numeric projections for all terms of type `ObjectProperty.FullSubcategory`, add `@[allow_numeric_proj]` at the declaration site of `ObjectProperty.FullSubcategory`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/Concrete/Rings.lean:115:31: Numeric projections are disallowed.
+
+  [apply] Instead, use `.obj`.
+
+To allow numeric projections for all terms of type `ObjectProperty.FullSubcategory`, add `@[allow_numeric_proj]` at the declaration site of `ObjectProperty.FullSubcategory`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/Concrete/Rings.lean:119:41: Numeric projections are disallowed.
+
+  [apply] Instead, use `.obj`.
+
+To allow numeric projections for all terms of type `ObjectProperty.FullSubcategory`, add `@[allow_numeric_proj]` at the declaration site of `ObjectProperty.FullSubcategory`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [4721/4909] Replayed LeanCategories.Catalogue.Syntax
+warning: LeanCategories/Catalogue/Syntax.lean:88:0: `Parameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: LeanCategories/Catalogue/Syntax.lean:97:0: `indexTypeParameters`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [4727/4909] Replayed LeanCategories.Catalogue.Semantics.Algebra.Catalogue.Magmas
+warning: LeanCategories/Catalogue/Semantics/Algebra/Catalogue/Magmas.lean:25:4: The namespace `Magmas` is duplicated in the declaration `CasCatalogue.Algebra.Catalogue.Magmas.Magmas`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [4729/4909] Replayed LeanCategories.Catalogue.Semantics.Algebra.Catalogue.Rings
+warning: LeanCategories/Catalogue/Semantics/Algebra/Catalogue/Rings.lean:30:4: The namespace `Rings` is duplicated in the declaration `CasCatalogue.Algebra.Catalogue.Rings.Rings`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [4731/4909] Replayed LeanCategories.Catalogue.Registry.Entry
+warning: LeanCategories/Catalogue/Registry/Entry.lean:232:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Entry.lean:239:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Entry.lean:411:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [4865/4909] Replayed LeanCategories.Catalogue.Registry.Semantic
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:136:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:208:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:269:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:272:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:314:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:327:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:331:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:334:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:337:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:341:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:370:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:497:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:501:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:519:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:534:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:573:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:587:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:597:4: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:688:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:706:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:705:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:714:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:721:9: Private declaration `semanticExt` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:808:16: Private declaration `apply` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:841:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:900:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1070:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1079:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1134:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1136:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1234:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1238:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1244:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1393:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1401:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1483:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1506:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:1567:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2064:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2075:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2148:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2224:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2225:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2229:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2242:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2512:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2891:17: Private declaration `constructorFunctorType` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2892:17: Private declaration `constructorFunctorType` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2896:23: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2897:23: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2898:23: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2899:23: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2900:23: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2902:21: Private declaration `constructorFunctorType` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2905:29: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2906:16: Private declaration `checkConstructorIso` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2907:33: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2909:63: Private declaration `constructorIdentity` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2909:19: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2910:19: Private declaration `constructorIdentity` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2908:14: Private declaration `checkConstructorIso` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2911:36: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2913:19: Private declaration `constructorApplication` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2912:14: Private declaration `checkConstructorIso` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2918:15: Private declaration `semanticExt` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2930:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:2999:13: Private declaration `semanticExt` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3014:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Registry/Semantic.lean:3090:2: Private declaration `persistSemanticEntry` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+⚠ [4877/4909] Replayed LeanCategories.Foundation.Sets
+warning: LeanCategories/Foundation/Sets.lean:11:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+warning: LeanCategories/Foundation/Sets.lean:73:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Foundation/Sets.lean:190:0: Definition `LeanCategories.Foundation.RankingData.toEncodable` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: LeanCategories/Foundation/Sets.lean:240:0: Definition `LeanCategories.Foundation.RankingData.toEncodableFin` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: LeanCategories/Foundation/Sets.lean:283:0: Definition `LeanCategories.Foundation.RankingData.toEncodableNat` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: LeanCategories/Foundation/Sets.lean:350:0: Definition `LeanCategories.Foundation.RankingData.fintypeCarrier` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: LeanCategories/Foundation/Sets.lean:399:0: Definition `LeanCategories.Foundation.RankingData.toDenumerable` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: LeanCategories/Foundation/Sets.lean:461:72: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Foundation/Sets.lean:461:81: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Foundation/Sets.lean:465:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Foundation/Sets.lean:465:56: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [4879/4909] Replayed LeanCategories.Catalogue.Semantics.Foundation.CatalogueRegistration
+warning: LeanCategories/Catalogue/Semantics/Foundation/CatalogueRegistration.lean:156:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Semantics/Foundation/CatalogueRegistration.lean:162:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [4881/4909] Replayed LeanCategories.Catalogue.Semantics.Algebra.CatalogueRegistration
+warning: LeanCategories/Catalogue/Semantics/Algebra/CatalogueRegistration.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [4899/4909] Replayed LeanCategories.Catalogue.Semantics.Algebra.Ports
+warning: LeanCategories/Catalogue/Semantics/Algebra/Ports.lean:29:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [4903/4909] Replayed LeanCategories.Catalogue.Semantics.Algebra.PortComparison
+warning: LeanCategories/Catalogue/Semantics/Algebra/PortComparison.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Semantics/Algebra/PortComparison.lean:30:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Semantics/Algebra/PortComparison.lean:33:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [4907/4909] Replayed LeanCategories.Catalogue.Semantics.Algebra.NamedRings
+warning: LeanCategories/Catalogue/Semantics/Algebra/NamedRings.lean:54:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Catalogue/Semantics/Algebra/NamedRings.lean:63:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+Build completed successfully (4909 jobs).
+loop: LeanCategories/Catalogue/Registry/OperationBindingTests.lean elaboration
+build-timing: exit status 0

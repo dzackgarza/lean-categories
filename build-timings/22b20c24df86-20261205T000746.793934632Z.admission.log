@@ -1,0 +1,3 @@
+lean-admission: entry_utc=2026-12-05T00:07:46Z entry_ms=1644050 budget_ms=300000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=lake exe cache get BrauerGroup 
+lean-admission: acquired_ms=1644070 wait_ms=20 remaining_ms=299980
+lean-admission: finished_ms=1647250 elapsed_ms=3200 status=0

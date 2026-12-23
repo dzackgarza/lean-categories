@@ -1,0 +1,14 @@
+LeanCategories/Lattices/Valued/CuspPlaneLineCorrespondence.lean:717:20: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  ZSMul.toSMul
+inferred
+  LinearMap.instSMul
+LeanCategories/Lattices/Valued/CuspPlaneLineCorrespondence.lean:719:0: error: Not a definitional equality: the left-hand side
+  ↑((planeMatrixEquiv b) δ)
+is not definitionally equal to the right-hand side
+  (LinearMap.toMatrix b b) ↑δ
+LeanCategories/Lattices/Valued/CuspPlaneLineCorrespondence.lean:722:46: error: Type mismatch
+  rfl
+has type
+  ?m.75 = ?m.75
+but is expected to have type
+  ↑((planeMatrixEquiv b) δ) = (LinearMap.toMatrix b b) ↑δ

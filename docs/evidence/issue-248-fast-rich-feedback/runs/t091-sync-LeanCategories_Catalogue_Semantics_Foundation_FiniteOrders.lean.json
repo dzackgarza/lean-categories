@@ -1,0 +1,65 @@
+{
+  "classification": "transport_failure",
+  "command": "scripts/beam-loop.sh sync LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean",
+  "diagnostics": null,
+  "document_progress": null,
+  "error": {
+    "code": "syncBarrierIncomplete",
+    "data": {
+      "completion_blocking_diagnostics": [],
+      "recovery_plan": [
+        "lean-beam save \"LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean\"",
+        "lean-beam refresh \"LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean\""
+      ],
+      "save_deps": [
+        "LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean"
+      ],
+      "stale_direct_deps": [
+        {
+          "module": "LeanCategories.Catalogue.Semantics.Foundation.Cardinality",
+          "needs_save": true,
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean"
+        }
+      ],
+      "target_path": "LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean"
+    },
+    "document_progress": {
+      "done": false,
+      "range_end_line": 95,
+      "updates": 92
+    },
+    "message": "Lean diagnostics barrier did not complete for file:///home/runner/work/lean-categories/lean-categories/LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean at version 1. Follow recovery_plan in order; stop if a step fails. After refresh succeeds, inspect its diagnostics and save readiness before continuing. If a save is unsupported or the barrier remains incomplete, stop retrying and inspect upstream diagnostics and configuration. If you run lake build instead, first stop the CLI owner or drop the MCP workspace and confirm cleanup; rebuild only after cleanup completes, then start a fresh session or workspace."
+  },
+  "exit_status": 1,
+  "host": "runnervm5g69j",
+  "operation": "sync",
+  "readiness": null,
+  "revision": "2aca63321ea33bebabad8d8a1e3bd1a86a21b518",
+  "run": "20261204T205509.030205Z",
+  "stderr": [
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [1906/2100] Replayed LeanCategories.Foundation.Mathlib",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [1908/2100] Replayed LeanCategories.Algebra.Concrete.Magmas",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [4604/4730] Replayed LeanCategories.Algebra.Concrete.Rings",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [4726/5282] Replayed LeanCategories.Catalogue.Semantics.Algebra.Catalogue.Magmas",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [4728/5282] Replayed LeanCategories.Catalogue.Semantics.Algebra.Catalogue.Rings",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [4730/5282] Replayed LeanCategories.Catalogue.Registry.Entry",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [5750/5916] Replayed LeanCategories.Catalogue.Registry.Semantic",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [5756/5916] Replayed LeanCategories.Foundation.Sets",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [5758/5916] Replayed LeanCategories.Catalogue.Semantics.Foundation.CatalogueRegistration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [5760/5916] Replayed LeanCategories.Catalogue.Semantics.Algebra.CatalogueRegistration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [5762/5916] Replayed LeanCategories.Exceptional.Mathlib",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [5778/5916] Replayed LeanCategories.Catalogue.Semantics.Algebra.PortComparison",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [5784/5916] Replayed LeanCategories.Catalogue.Semantics.Algebra.NamedRings",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [6339/6405] Replayed LeanCategories.Catalogue.Semantics.Algebra.NumberSystems",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [6349/6405] Replayed LeanCategories.Catalogue.Semantics.Modules.Expressions",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [6393/6405] Replayed LeanCategories.Modules.TruncatedResolutions",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [6397/6405] Replayed LeanCategories.Catalogue.Semantics.Modules.CatalogueRegistration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [6399/6405] Replayed LeanCategories.Catalogue.Semantics.ConstructorRegistration",
+    "beam: diagnostic info LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean:1:1: \u26a0 [6403/6405] Built LeanCategories.Catalogue.Semantics.Foundation.Cardinality (1.3s)",
+    "beam: sync request returned an error (syncBarrierIncomplete): Lean diagnostics barrier did not complete for file:///home/runner/work/lean-categories/lean-categories/LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean at version 1. Follow recovery_plan in order; stop if a step fails. After refresh succeeds, inspect its diagnostics and save readiness before continuing. If a save is unsupported or the barrier remains incomplete, stop retrying and inspect upstream diagnostics and configuration. If you run lake build instead, first stop the CLI owner or drop the MCP workspace and confirm cleanup; rebuild only after cleanup completes, then start a fresh session or workspace.; beam: recovery: run `lean-beam save \"LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean\"`; then `lean-beam refresh \"LeanCategories/Catalogue/Semantics/Foundation/FiniteOrders.lean\"`; stop if a step fails; after refresh succeeds, inspect its diagnostics and save readiness"
+  ],
+  "success": null,
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "version": null,
+  "wall_ms": 4628.762
+}

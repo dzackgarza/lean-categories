@@ -1,0 +1,39 @@
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/acceptance-22b20c24-check-cardinality.json
+Checked: docs/evidence/issue-248-fast-rich-feedback/runs/acceptance-22b20c24-lake-check-from-export.json
+Not checked (unsupported syntax): docs/beam-feedback.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/acceptance-22b20c24.md
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/consumer/Consumer.lean.txt
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-axiom-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-axiom-audit.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-batch-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-batch-forced-three.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-build-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-check-cardinality.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-consumer-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-consumer-check.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-export-identity.txt
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-lake-check-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-lake-check-default-target.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-lake-check-default-target.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-lake-check-from-export.err
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-lake-check-from-export.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-ordinary-build.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-prepare-all-admission.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-prepare-all.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-prepare-all.timing.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-query-module.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-rss.time
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-selection-budget-controls.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-test-file-Cardinality.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-test-file-FiniteSubsetLiteralTests.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/logs/acceptance-22b20c24-test-file-FiniteSubsetLiterals.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/paired-22b20c24/samples.tsv
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/paired-22b20c24/targeted-rebuild-run1.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/paired-22b20c24/targeted-rebuild-run2.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/runs/paired-22b20c24/targeted-rebuild-run3.log
+Not checked (unsupported syntax): docs/evidence/issue-248-fast-rich-feedback/source-derived-repair.md
+Not checked (unsupported syntax): specs/001-catalogue-inputs-for-the-cas/quickstart.md
+Not checked (unsupported syntax): specs/001-catalogue-inputs-for-the-cas/tasks.md
+Staged syntax: 2 file(s) checked; 0 syntax error(s); 34 file(s) not checked; 0 environment failure(s).
+Parsers: Python, Sage, JSON, TOML. Behavioral tests were not run; full language checks and suites run in CI.
+test-commit: no staged/selected Lean files; shared non-Lean check already ran

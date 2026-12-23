@@ -1,0 +1,18 @@
+{
+  "classification": "operation_result",
+  "command": "scripts/beam-loop.sh update LeanCategories/Catalogue/Syntax.lean",
+  "diagnostics": null,
+  "document_progress": null,
+  "error": null,
+  "exit_status": 0,
+  "host": "runnervm5g69j",
+  "operation": "update",
+  "readiness": null,
+  "revision": "6749710040a0650565e0bbda910835f8836e43a5",
+  "run": "20261204T205801.525592Z",
+  "stderr": [],
+  "success": null,
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "version": 2,
+  "wall_ms": 115.187
+}

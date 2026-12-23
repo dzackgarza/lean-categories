@@ -1,0 +1,227 @@
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:40:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:47:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:111:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:119:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:123:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:888:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:889:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:891:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:903:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'LeanCategories.Lattices.Valued.aegsRelationCoordinates_eq_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.Lattices.Valued.aegsRelationCoordinates_eq_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCategories.Lattices.Valued.aegsRelationVector_isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCategories.Lattices.Valued.aegsRelationVector_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:1000:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  tdpCuspClassEquiv ?x
+in the target expression
+  ↑tdpBarInvolution (tdpCuspClass (tdpCuspClassEquiv.symm ↑x)) = tdpCuspClass (tdpCuspClassEquiv.symm ↑x)
+
+x : TdpBarFixed
+⊢ ↑tdpBarInvolution (tdpCuspClass (tdpCuspClassEquiv.symm ↑x)) = tdpCuspClass (tdpCuspClassEquiv.symm ↑x)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ↑x
+  has type
+    ↑tdpBarFiniteLattice.obj.obj.carrier
+  but is expected to have type
+    TdpBarCarrier
+  in the application
+    tdpCuspClassEquiv.symm ↑x
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:1022:55: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((Matrix.toBilin' (Matrix.fromBlocks ?A 0 0 ?B)) (Sum.elim ?x ?w)) (Sum.elim ?z ?y)
+in the target expression
+  ((((Matrix.toBilin' hyperbolicPlaneGramMatrix) fun a => x (Sum.inl a)) fun a => y (Sum.inl a)) +
+      ((Matrix.toBilin' (Matrix.fromBlocks e8GramMatrix 0 0 e8GramMatrix))
+          (Sum.elim (fun b => x (Sum.inr b)) fun x => 0))
+        fun j => y (Sum.inr j)) =
+    (((Matrix.toBilin' hyperbolicPlaneGramMatrix) fun a =>
+          Sum.elim (fun a => x (Sum.inl a)) (fun b => x (Sum.inr b)) (Sum.inl a))
+        fun a => Sum.elim (fun a => y (Sum.inl a)) (fun b => y (Sum.inr b)) (Sum.inl a)) +
+      ((Matrix.toBilin' e8GramMatrix) fun j => Sum.elim (fun a => x (Sum.inl a)) (fun b => x (Sum.inr b)) (Sum.inr j))
+        fun j => Sum.elim (fun a => y (Sum.inl a)) (fun b => y (Sum.inr b)) (Sum.inr (Sum.inl j))
+
+x : Fin 2 ⊕ Fin 8 → ℤ
+y : TdbarIndex → ℤ
+⊢ ((((Matrix.toBilin' hyperbolicPlaneGramMatrix) fun a => x (Sum.inl a)) fun a => y (Sum.inl a)) +
+      ((Matrix.toBilin' (Matrix.fromBlocks e8GramMatrix 0 0 e8GramMatrix))
+          (Sum.elim (fun b => x (Sum.inr b)) fun x => 0))
+        fun j => y (Sum.inr j)) =
+    (((Matrix.toBilin' hyperbolicPlaneGramMatrix) fun a =>
+          Sum.elim (fun a => x (Sum.inl a)) (fun b => x (Sum.inr b)) (Sum.inl a))
+        fun a => Sum.elim (fun a => y (Sum.inl a)) (fun b => y (Sum.inr b)) (Sum.inl a)) +
+      ((Matrix.toBilin' e8GramMatrix) fun j => Sum.elim (fun a => x (Sum.inl a)) (fun b => x (Sum.inr b)) (Sum.inr j))
+        fun j => Sum.elim (fun a => y (Sum.inl a)) (fun b => y (Sum.inr b)) (Sum.inr (Sum.inl j))
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:1036:55: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((Matrix.toBilin' (Matrix.fromBlocks ?A 0 0 ?B)) (Sum.elim ?x ?w)) (Sum.elim ?z ?y)
+in the target expression
+  ((((Matrix.toBilin' hyperbolicPlaneGramMatrix) fun a => x (Sum.inl a)) fun a => y (Sum.inl a)) +
+      ((Matrix.toBilin' (Matrix.fromBlocks e8GramMatrix 0 0 e8GramMatrix))
+          (Sum.elim (fun x => 0) fun b => -x (Sum.inr b)))
+        fun j => y (Sum.inr j)) =
+    (((Matrix.toBilin' hyperbolicPlaneGramMatrix) fun a =>
+          Sum.elim (fun a => x (Sum.inl a)) (fun b => x (Sum.inr b)) (Sum.inl a))
+        fun a => Sum.elim (fun a => y (Sum.inl a)) (fun b => y (Sum.inr b)) (Sum.inl a)) +
+      ((Matrix.toBilin' e8GramMatrix) fun j => -Sum.elim (fun a => x (Sum.inl a)) (fun b => x (Sum.inr b)) (Sum.inr j))
+        fun j => Sum.elim (fun a => y (Sum.inl a)) (fun b => y (Sum.inr b)) (Sum.inr (Sum.inr j))
+
+x : Fin 2 ⊕ Fin 8 → ℤ
+y : TdbarIndex → ℤ
+⊢ ((((Matrix.toBilin' hyperbolicPlaneGramMatrix) fun a => x (Sum.inl a)) fun a => y (Sum.inl a)) +
+      ((Matrix.toBilin' (Matrix.fromBlocks e8GramMatrix 0 0 e8GramMatrix))
+          (Sum.elim (fun x => 0) fun b => -x (Sum.inr b)))
+        fun j => y (Sum.inr j)) =
+    (((Matrix.toBilin' hyperbolicPlaneGramMatrix) fun a =>
+          Sum.elim (fun a => x (Sum.inl a)) (fun b => x (Sum.inr b)) (Sum.inl a))
+        fun a => Sum.elim (fun a => y (Sum.inl a)) (fun b => y (Sum.inr b)) (Sum.inl a)) +
+      ((Matrix.toBilin' e8GramMatrix) fun j => -Sum.elim (fun a => x (Sum.inl a)) (fun b => x (Sum.inr b)) (Sum.inr j))
+        fun j => Sum.elim (fun a => y (Sum.inl a)) (fun b => y (Sum.inr b)) (Sum.inr (Sum.inr j))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:1046:49: error: unsolved goals
+i : Fin 9
+x : TdbarIndex → ℤ
+hx : tdpBarSwap x = x
+hright : (fun j => x (Sum.inr (Sum.inr j))) = -fun j => x (Sum.inr (Sum.inl j))
+⊢ (((((Matrix.toBilin' hyperbolicPlaneGramMatrix) fun a => e10Root (aegsTenOfNine i) (Sum.inl a)) fun a =>
+            x (Sum.inl a)) *
+          2 +
+        ((Matrix.toBilin' e8GramMatrix) fun j => e10Root (aegsTenOfNine i) (Sum.inr j)) fun j =>
+          x (Sum.inr (Sum.inl j))) -
+      ((Matrix.toBilin' e8GramMatrix) fun j => -e10Root (aegsTenOfNine i) (Sum.inr j)) fun j =>
+        x (Sum.inr (Sum.inl j))) =
+    (((Matrix.toBilin' hyperbolicPlaneGramMatrix) fun a => e10Root (aegsTenOfNine i) (Sum.inl a)) fun a =>
+          x (Sum.inl a)) *
+        2 +
+      (((Matrix.toBilin' e8GramMatrix) fun j => e10Root (aegsTenOfNine i) (Sum.inr j)) fun j =>
+          x (Sum.inr (Sum.inl j))) *
+        2
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:1055:22: warning: This simp argument is unused:
+  LinearMap.neg_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_neg, neg_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:1055:43: warning: This simp argument is unused:
+  neg_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_neg, LinearMap.neg_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:1060:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (invariantFixedLattice ?g).obj.obj.pairing ?v ?w
+in the target expression
+  2 ∣ tdpBarFixedLattice.obj.obj.pairing (aegsFoldedRootFixed (Sum.inl i)) x
+
+i : Fin 9
+x : TdpBarFixed
+⊢ 2 ∣ tdpBarFixedLattice.obj.obj.pairing (aegsFoldedRootFixed (Sum.inl i)) x
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    aegsFoldedRootFixed (Sum.inl i)
+  has type
+    TdpBarFixed
+  but is expected to have type
+    ↑tdpBarFixedLattice.obj.obj.carrier
+  in the application
+    tdpBarFixedLattice.obj.obj.pairing (aegsFoldedRootFixed (Sum.inl i))
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:1094:46: error: Application type mismatch: The argument
+  Eq.symm (foldedVector_aegsBarInvolution_left j)
+has type
+  aegsFoldedRoot (Sum.inl j) = foldedVector tdpBarInvolutionF (aegsAmbientRoot (Sum.inl j))
+but is expected to have type
+  ↑v = ?m.88
+in the application
+  Eq.trans hi (Eq.symm (foldedVector_aegsBarInvolution_left j))
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:1095:46: error: Application type mismatch: The argument
+  Eq.symm foldedVector_aegsBarInvolution_central
+has type
+  aegsFoldedRoot (Sum.inr 0) = foldedVector tdpBarInvolutionF aegsAlphaTen
+but is expected to have type
+  ↑v = ?m.104
+in the application
+  Eq.trans hi (Eq.symm foldedVector_aegsBarInvolution_central)
+LeanCategories/Lattices/Valued/FoldingAEGSCuspQuotient.lean:1096:50: error: Application type mismatch: The argument
+  Eq.symm (foldedVector_aegsBarInvolution_right j)
+has type
+  aegsFoldedRoot (Sum.inl j.rev) = foldedVector tdpBarInvolutionF (aegsAmbientRoot (Sum.inr (Sum.inr j)))
+but is expected to have type
+  ↑v = ?m.120
+in the application
+  Eq.trans hi (Eq.symm (foldedVector_aegsBarInvolution_right j))

@@ -1,0 +1,16 @@
+run: 27f98511f1a2-20261203T184803.209037213Z
+revision: 27f98511f1a25160db853c7ba0dbb0ebc332ac17
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: bash -c 
+    set -euo pipefail
+    scripts/cache-get.sh
+    scripts/build-timing.sh
+    just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry
+    just _lean-vacuity-audit
+    just _lean-mathlib-lint-audit
+    just _lean-unused-variables
+    just _lean-axiom-audit
+
+build-timing: exit status 0

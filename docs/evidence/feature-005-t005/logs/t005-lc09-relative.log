@@ -1,0 +1,163 @@
+files=109 matches=846 returned=2
+
+[1] facebookresearch__atlas-lean	MathlibExt/Topology/KrullDimension.lean	Lean 4	?
+Portions of this file are adapted from:
+
+`Theorems/Thm_IsIrreducible_topologicalKrullDim_add_one_le_of_isClosed_of_ne.lean` and
+`P2M/Sol/S_IsIrreducible_topologicalKrullDim_add_one_le_of_isClosed_of_ne.lean`
+in https://github.com/anthropics/fermats-last-theorem
+at commit 6e837e75355538c7f80bab5b956861e86c4eacc2:
+
+private theorem main (hZ : IsIrreducible Z) (hY : IsClosed Y) (hYZ : Y ⊆ Z) (hne : Y ≠ Z) :
+    topologicalKrullDim Y + 1 ≤ topologicalKrullDim Z := by
+  unfold topologicalKrullDim
+  cases isEmpty_or_nonempty (IrreducibleCloseds Y) with
+  | inl h =>
+/-- A proper closed subset of an irreducible set has Krull dimension at
+least one less than the ambient set. -/
+theorem IsIrreducible.topologicalKrullDim_add_one_le_of_isClosed_of_ne
+    {X : Type u} [TopologicalSpace X] {Y Z : Set X}
+    (hZ : IsIrreducible Z) (hY : IsClosed Y) (hYZ : Y ⊆ Z) (hne : Y ≠ Z) :
+    topologicalKrullDim Y + 1 ≤ topologicalKrullDim Z :=
+  KrullDimAux.main hZ hY hYZ hne
+
+[2] TauCetiProject__TauCeti	TauCeti/Topology/PureDimension.lean	Lean 4	?
+  `TauCeti.isPureDimensional_iff_forall_of_isOpenEmbedding`: locality of pure dimension on spaces
+  whose irreducible components have all nonempty open parts of full dimension.
+* `TauCeti.IsPureDimensional.topologicalKrullDim_eq_of_isOpenEmbedding`: on such a space, an
+  irreducible component meeting an open subspace of pure dimension `d` has Krull dimension `d`.
+* `TauCeti.isPureDimensional_iff_topologicalKrullDim_eq`: an irreducible space is pure of
+  dimension `d` exactly when its Krull dimension is `d`.
+* `TauCeti.IsPureDimensional.of_isOpenEmbedding_of_irreducibleSpace`: on such a space, if it is
+topological Krull dimension `d`. -/
+def IsPureDimensional (d : ℕ) (X : Type*) [TopologicalSpace X] : Prop :=
+  ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = d
+
+/-- A space is pure-dimensional of dimension `d` exactly when each of its irreducible components
+has Krull dimension `d`. -/
+theorem isPureDimensional_iff {d : ℕ} {X : Type*} [TopologicalSpace X] :
+    IsPureDimensional d X ↔ ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = d :=
+  Iff.rfl
+  have he : (e ⁻¹' Z) ≃ₜ Z :=
+    e.isEmbedding.homeomorphOfSubsetRange (by simp)
+  exact he.isHomeomorph.topologicalKrullDim_eq.symm.trans hdim
+
+end TauCeti
+  have hnonempty : Nonempty (IrreducibleCloseds Z) :=
+    ⟨⟨Set.univ, @IrreducibleSpace.isIrreducible_univ Z _ hZirr, isClosed_univ⟩⟩
+  exact le_antisymm (topologicalKrullDim_zero_of_discreteTopology Z)
+    (@krullDim_nonneg (IrreducibleCloseds Z) _ hnonempty)
+theorem IsPureDimensional.of_isOpenEmbedding (hX : IsPureDimensional d X)
+    (hdim : ∀ Z ∈ irreducibleComponents X, ∀ U : Set X, IsOpen U → (Z ∩ U).Nonempty →
+      topologicalKrullDim ↥(Z ∩ U) = topologicalKrullDim Z)
+    {e : Y → X} (he : IsOpenEmbedding e) : IsPureDimensional d Y := by
+  intro C hC
+    exact ⟨e y, hCZ ⟨y, hy, rfl⟩, y, rfl⟩
+  rw [hC.eq_of_le (preimage_mem_irreducibleComponents hZ he hne).1 (Set.image_subset_iff.mp hCZ),
+    he.isEmbedding.topologicalKrullDim_preimage, hdim Z hZ _ he.isOpen_range hne, hX Z hZ]
+
+/-- Let `X` be a space in which every nonempty open part of an irreducible component has the
+Krull dimension of the component. If an open subspace of `X` is pure-dimensional of dimension `d`,
+then every irreducible component of `X` meeting it has Krull dimension `d`. -/
+theorem IsPureDimensional.topologicalKrullDim_eq_of_isOpenEmbedding (hY : IsPureDimensional d Y)
+    (hdim : ∀ Z ∈ irreducibleComponents X, ∀ U : Set X, IsOpen U → (Z ∩ U).Nonempty →
+      topologicalKrullDim ↥(Z ∩ U) = topologicalKrullDim Z)
+    {e : Y → X} (he : IsOpenEmbedding e) {Z : Set X} (hZ : Z ∈ irreducibleComponents X)
+    (hne : (Z ∩ Set.range e).Nonempty) : topologicalKrullDim Z = d := by
+  rw [← hdim Z hZ _ he.isOpen_range hne, ← he.isEmbedding.topologicalKrullDim_preimage,
+files=137 matches=515 returned=5
+
+[1] TauCetiProject__TauCeti	TauCeti/RingTheory/Node/Basic.lean	Lean 4	?
+
+/-- Each coordinate chart of `xy = a` is standard smooth of relative dimension one. -/
+theorem isStandardSmoothOfRelativeDimension_localizationAway_coord (i : Fin 2) :
+    IsStandardSmoothOfRelativeDimension 1 R (Localization.Away (coord a i)) := by
+  have : IsLocalization.Away (prePresentation a i).jacobian
+      (Localization.Away (coord a i)) := by
+    infer_instance
+  simpa [Presentation.dimension] using
+    (prePresentation a i).isStandardSmoothOfRelativeDimension_localizationAway
+      (Localization.Away (coord a i))
+    (PrimeSpectrum.basicOpen (coord a i) : Set (PrimeSpectrum (NodeAlgebra R a))) ⊆
+      Algebra.smoothLocus R (NodeAlgebra R a) := by
+  have := (isStandardSmoothOfRelativeDimension_localizationAway_coord a i).isStandardSmooth
+  exact Algebra.basicOpen_subset_smoothLocus_iff_smooth.mpr inferInstance
+/-- If the smoothing parameter is invertible, the whole nodal algebra is standard smooth
+of relative dimension one. This includes `xy = 1` and `xy = a` over a field with `a ≠ 0`. -/
+theorem isStandardSmoothOfRelativeDimension_of_isUnit (ha : IsUnit a) :
+    IsStandardSmoothOfRelativeDimension 1 R (NodeAlgebra R a) := by
+  have hx : IsUnit (coord a 0) := by
+    have h := ha.map (algebraMap R (NodeAlgebra R a))
+    { prePresentation a 0 with
+      jacobian_isUnit := by rwa [prePresentation_jacobian] }
+  exact P.isStandardSmoothOfRelativeDimension (by simp [Presentation.dimension])
+
+end NodeAlgebra
+
+[2] TauCetiProject__TauCetiRoadmap	TauCetiRoadmap/K3Surfaces/Suggested.lean	Lean 4	?
+cohomology. Smooth proper surfaces over a field are projective. -/
+def IsAlgebraicK3 (k : Type*) [Field k] [IsAlgClosed k] (X : Scheme) [X.Over (Spec (.of k))] : Prop :=
+  SmoothOfRelativeDimension 2 (X ↘ Spec (.of k)) ∧
+  IsProper (X ↘ Spec (.of k)) ∧ GeometricallyIntegral (X ↘ Spec (.of k)) ∧
+  Nonempty ((SheafOfModules.exteriorPower X.sheaf 2).obj (X.relativeDifferentials k) ≅
+
+[3] TauCetiProject__TauCeti	TauCeti/RingTheory/Node/Reduced.lean	Lean 4	?
+    exact isReduced_of_injective (branchMap K) (branchMap_injective K)
+  · have : Algebra.IsStandardSmooth K (NodeAlgebra K a) :=
+      (isStandardSmoothOfRelativeDimension_of_isUnit a (isUnit_iff_ne_zero.mpr ha)).isStandardSmooth
+    exact TauCeti.isReduced_of_smooth K (NodeAlgebra K a)
+
+[4] facebookresearch__atlas-lean	MathlibExt/Algebra/StandardSmooth/DVR.lean	Lean 4	?
+Portions of this file are adapted from:
+
+`Theorems/Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_
+localization_atPrime.lean`
+and
+`P2M/Sol/S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_
+localization_atPrime.lean`
+(https://github.com/anthropics/fermats-last-theorem):
+namespace Algebra
+
+namespace IsStandardSmoothOfRelativeDimension
+
+/-- The localization at a maximal ideal of a standard smooth algebra of
+theorem isDiscreteValuationRing_localization_atPrime
+    {k : Type*} [Field k] {A : Type*} [CommRing A] [Algebra k A]
+    [Algebra.IsStandardSmoothOfRelativeDimension 1 k A]
+    (p : Ideal A) [p.IsMaximal] :
+    ∃ _ : IsDomain (Localization.AtPrime p), IsDiscreteValuationRing (Localization.AtPrime p) := by
+  classical
+  obtain ⟨g, hg⟩ :=
+    Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial 1 (R := k) (S := A)
+  let P := MvPolynomial (Fin 1) k
+  have hFieldAp : Field (A ⧸ p) := Ideal.Quotient.field p
+  exact ⟨hdom, ((IsDiscreteValuationRing.TFAE L hnf).out 5 1).mp hprinc⟩
+
+end IsStandardSmoothOfRelativeDimension
+
+end Algebra
+
+[5] TauCetiProject__TauCeti	TauCeti/RingTheory/Smooth/Section.lean	Lean 4	?
+The proof uses an étale coordinate: a standard smooth algebra of relative dimension one is étale
+over a polynomial ring `P = A[X₀]` in one variable
+(`Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial`). The retraction `σ`
+restricts to the evaluation of `P` at `a = σ X₀`, whose kernel is generated by the nonzerodivisor
+`u = X₀ - a`, and its image `t` in `B` is a nonzerodivisor of `B` by flatness. Since `B` is
+## Main results
+
+* `Algebra.IsStandardSmoothOfRelativeDimension.exists_isSMulRegular_smul_ker_le_span_singleton`:
+  for a standard smooth algebra of relative dimension one, a nonzerodivisor `t ∈ ker σ` and an
+  `r` with `σ r = 1` and `r • ker σ ≤ (t)`.
+open scoped Pointwise
+
+namespace Algebra.IsStandardSmoothOfRelativeDimension
+
+/-- **The local equation of a section of a smooth relative curve.** Let `B` be a standard smooth
+inverting `r`, an element which is a unit along the section, `ker σ` is generated by `t`. -/
+theorem exists_isSMulRegular_smul_ker_le_span_singleton {A B : Type*} [CommRing A] [CommRing B]
+    [Algebra A B] [IsStandardSmoothOfRelativeDimension 1 A B] (σ : B →ₐ[A] A) :
+    ∃ t ∈ RingHom.ker σ, IsSMulRegular B t ∧
+      ∃ r : B, σ r = 1 ∧ r • RingHom.ker σ ≤ Ideal.span {t} := by
+  have := IsStandardSmoothOfRelativeDimension.isStandardSmooth 1 (R := A) (S := B)
+  -- An étale coordinate `x : B`, the image of the variable of `A[X₀]`.
+  obtain ⟨g, hg⟩ := exists_etale_mvPolynomial 1 A B

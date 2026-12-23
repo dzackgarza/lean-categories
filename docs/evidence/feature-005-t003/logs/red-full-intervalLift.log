@@ -1,0 +1,54 @@
+LeanCategories/CategoryTheory/OneCat/OperationClassifierTests.lean:669:53: error: Application type mismatch: The argument
+  𝟙
+has type
+  (X : ?m.109) → X ⟶ X
+but is expected to have type
+  false ⟶ false
+in the application
+  Subsingleton.elim f 𝟙
+LeanCategories/CategoryTheory/OneCat/OperationClassifierTests.lean:669:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Subsingleton (false ⟶ false)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+LeanCategories/CategoryTheory/OneCat/OperationClassifierTests.lean:673:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Subsingleton
+    (associativityDatum.inclusion.toFunctor.obj WalkingParallelPair.zero ⟶
+      associativityDatum.inclusion.toFunctor.obj WalkingParallelPair.one)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+LeanCategories/CategoryTheory/OneCat/OperationClassifierTests.lean:674:8: error: Type mismatch: After simplification, term
+  hleft
+ has type
+  @Eq
+    ((((Functor.whiskeringLeft (↑associativityDatum.boundary) (↑associativityDatum.shape) (Type u)).obj
+                    associativityDatum.inclusion.toFunctor).toCatHom.toFunctor.obj
+            S).obj
+        WalkingParallelPair.zero ⟶
+      (((Functor.whiskeringLeft (↑associativityDatum.boundary) (↑associativityDatum.shape) (Type u)).obj
+                    associativityDatum.inclusion.toFunctor).toCatHom.toFunctor.obj
+            T).obj
+        WalkingParallelPair.one)
+    ((((Functor.whiskeringLeft (↑associativityDatum.boundary) (↑associativityDatum.shape) (Type u)).obj
+                    associativityDatum.inclusion.toFunctor).toCatHom.toFunctor.obj
+            S).map
+        WalkingParallelPairHom.left ≫
+      ρ.app WalkingParallelPair.one)
+    (ρ.app WalkingParallelPair.zero ≫
+      (((Functor.whiskeringLeft (↑associativityDatum.boundary) (↑associativityDatum.shape) (Type u)).obj
+                    associativityDatum.inclusion.toFunctor).toCatHom.toFunctor.obj
+            T).map
+        WalkingParallelPairHom.left)
+but is expected to have type
+  @Eq (S.obj false ⟶ T.obj true) (S.map f ≫ ρ.app WalkingParallelPair.one) (ρ.app WalkingParallelPair.zero ≫ T.map f)
+LeanCategories/CategoryTheory/OneCat/OperationClassifierTests.lean:681:52: error: Application type mismatch: The argument
+  𝟙
+has type
+  (X : ?m.226) → X ⟶ X
+but is expected to have type
+  true ⟶ true
+in the application
+  Subsingleton.elim f 𝟙
+LeanCategories/CategoryTheory/OneCat/OperationClassifierTests.lean:681:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Subsingleton (true ⟶ true)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

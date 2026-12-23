@@ -1,0 +1,36 @@
+{
+  "classification": "diagnostic_completion",
+  "command": "scripts/beam-loop.sh sync LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean",
+  "diagnostics": {
+    "counts": {
+      "error": 0,
+      "hint": 0,
+      "information": 0,
+      "total": 1,
+      "unknown": 0,
+      "warning": 1
+    }
+  },
+  "document_progress": {
+    "done": true,
+    "updates": 2
+  },
+  "error": null,
+  "exit_status": 0,
+  "host": "runnervm5g69j",
+  "operation": "sync",
+  "readiness": {
+    "blocking_diagnostics": [],
+    "blocking_error_count": 0,
+    "blocking_messages": [],
+    "reason": "ok",
+    "save_ready": true
+  },
+  "revision": "3122a91d12093bed114faafe4be43811ac604118",
+  "run": "20261204T221134.356198Z",
+  "stderr": [],
+  "success": null,
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "version": 2,
+  "wall_ms": 181.59
+}

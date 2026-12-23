@@ -1,0 +1,26 @@
+lean-admission: entry_utc=2026-12-05T00:23:14Z entry_ms=2571900 budget_ms=60000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=scripts/build-timing.sh +LeanCategories.Catalogue.Semantics.FiniteSubsetLiteralTests 
+lean-admission: acquired_ms=2571930 wait_ms=30 remaining_ms=59970
+lean-admission: finished_ms=2573280 elapsed_ms=1380 status=0
+	Command being timed: "just test-file LeanCategories/Catalogue/Semantics/FiniteSubsetLiteralTests.lean"
+	User time (seconds): 1.50
+	System time (seconds): 1.08
+	Percent of CPU this job got: 173%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.49
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 760120
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 62009
+	Voluntary context switches: 31150
+	Involuntary context switches: 1004
+	Swaps: 0
+	File system inputs: 312
+	File system outputs: 576
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

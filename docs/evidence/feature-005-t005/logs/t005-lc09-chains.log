@@ -1,0 +1,51 @@
+files=1 matches=1 returned=1
+
+[1] leanprover-community__mathlib4	Mathlib/LinearAlgebra/Basis/Flag.lean	Lean 4	?
+
+theorem isMaxChain_range_flag (b : Basis (Fin n) K V) : IsMaxChain (· ≤ ·) (range b.flag) :=
+  b.toFlag.maxChain
+
+end DivisionRing
+files=72 matches=4617 returned=1
+
+[1] TauCetiProject__TauCeti	TauCeti/RingTheory/Length.lean	Lean 4	?
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.RingTheory.KrullDimension.Field
+public import Mathlib.RingTheory.Length
+public import Mathlib.RingTheory.LocalRing.Length
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.RingTheory.OrderOfVanishing.Basic
+public import TauCeti.LinearAlgebra.Pi.Detection
+-- Proof-only: `QuotSMulTop` supplies the transport used to prove `length_quotient_lsmul_congr`;
+-- no statement in this file mentions it.
+import Mathlib.Algebra.Module.LocalizedModule.Submodule
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+import Mathlib.RingTheory.LocalRing.Length
+import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
+import Mathlib.RingTheory.Localization.Ideal
+
+/-!
+# General facts about the length of a module
+
+Mathlib defines `Module.length R M` as the Krull dimension of the lattice of submodules and
+proves that it is additive in short exact sequences. This file adds the facts about it that a
+length-counting argument needs but Mathlib does not yet have: monotonicity in the submodule
+quotiented by, additivity along a filtration, the length of an image, the fact that finitely
+generated submodules already see the whole length, the ascent of finite length along a scalar
+tower, the length of `R ⧸ 𝔪` for a maximal ideal `𝔪`, the finite length of a quotient of a
+noetherian ring by an ideal whose radical is maximal, and the infinite length of a ring of positive
+Krull dimension over itself.
+
+The finite-generation reduction is the load-bearing one. `Module.length` is a supremum over
+strictly increasing chains, and any *finite* chain — in particular any one witnessing a finite
+lower bound on the length — is realised inside a finitely generated submodule, spanned by one
+element taken from each of its steps. So a uniform bound on finitely generated submodules is a
+bound on the module.
+
+Multiplication by a ring element `a` on a module `M` is written throughout as
+`LinearMap.range (LinearMap.lsmul A M a)`, which is the submodule `aM`. Mathlib spells the same
+submodule pointwise, as `a • ⊤`, and quotients by it in `QuotSMulTop`. `TauCeti.map_lsmul_eq_smul`
+is the single bridge between the two readings: `TauCeti.range_lsmul_eq_smul_top` and hence
+`TauCeti.length_quotient_lsmul_congr` are derived from it, so that Mathlib's `QuotSMulTop` API
+applies to the quotients appearing here without any further appeal to defeq.

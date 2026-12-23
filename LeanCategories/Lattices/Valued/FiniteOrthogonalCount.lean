@@ -1,7 +1,3 @@
-/-
-Copyright (c) 2026 Dzack Garza. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
 
 public import LeanCategories.Lattices.Valued.Discriminant
@@ -10,17 +6,6 @@ public import Mathlib.Algebra.Module.Injective
 public import Mathlib.GroupTheory.Divisible
 public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Mathlib.RingTheory.Ideal.Int
-
-/-!
-# The finite character count and the orthogonal-complement order formula
-
-See the accompanying `README.md` for the statement of the results proved here:
-
-* `integerPairingRestrict_surjective`, `integerPairingRestrict_ker`,
-  `natCard_mul_natCard_orthogonal`, `natCard_quotient_orthogonal_mul_sq`;
-* the character count `natCard_charGroup_of_finite`, whose non-formal input is the count of the
-  `m`-torsion of `ℚ/ℤ` (`natCard_fractionValueQuotient_torsion`).
--/
 
 @[expose] public section
 
@@ -34,9 +19,6 @@ local instance (priority := 10000) moduleIntFractionValueQuotientLocal :
     Module ℤ (FractionValueQuotient ℤ) :=
   Submodule.Quotient.module (LinearMap.range (Algebra.linearMap ℤ (FractionRing ℤ)))
 
-/-! ## Baer's criterion for `ℤ` from divisibility -/
-
-/-- Baer's criterion over `ℤ`: a divisible abelian group is injective as a `ℤ`-module. -/
 theorem module_baer_of_divisible (D : Type) [AddCommGroup D] [DivisibleBy D ℤ] :
     Module.Baer ℤ D := fun I g => by
   rcases IsPrincipalIdealRing.principal I with ⟨m, rfl⟩
@@ -51,9 +33,6 @@ theorem module_baer_of_divisible (D : Type) [AddCommGroup D] [DivisibleBy D ℤ]
     rw [map_zsmul, LinearMap.toSpanSingleton_apply, DivisibleBy.div_cancel gm h0,
       ← map_zsmul g, SetLike.mk_smul_mk]
 
-/-! ## `ℚ/ℤ` in the model `FractionRing ℤ / ℤ` -/
-
-/-- The defining relation of `ℚ/ℤ = FractionRing ℤ / ℤ`. -/
 theorem fractionValueQuotient_mk_eq_zero_iff (z : FractionRing ℤ) :
     ((Submodule.Quotient.mk z : FractionValueQuotient ℤ) = 0) ↔
       ∃ w : ℤ, algebraMap ℤ (FractionRing ℤ) w = z := by
@@ -65,19 +44,16 @@ theorem fractionValueQuotient_mk_eq_zero_iff (z : FractionRing ℤ) :
   · rintro ⟨w, hw⟩
     exact LinearMap.mem_range.mpr ⟨w, by rw [Algebra.linearMap_apply, hw]⟩
 
-/-- Every class of `ℚ/ℤ` has a representative. -/
 theorem fractionValueQuotient_exists_rep (x : FractionValueQuotient ℤ) :
     ∃ q : FractionRing ℤ, (Submodule.Quotient.mk q : FractionValueQuotient ℤ) = x :=
   Submodule.Quotient.mk_surjective
     (p := LinearMap.range (Algebra.linearMap ℤ (FractionRing ℤ))) x
 
-/-- Integer scalars pass through the quotient map of `ℚ/ℤ`. -/
 theorem fractionValueQuotient_mk_zsmul (k : ℤ) (q : FractionRing ℤ) :
     (Submodule.Quotient.mk (k • q) : FractionValueQuotient ℤ) =
       k • (Submodule.Quotient.mk q : FractionValueQuotient ℤ) :=
   Submodule.Quotient.mk_smul (LinearMap.range (Algebra.linearMap ℤ (FractionRing ℤ))) k q
 
-/-- `ℚ/ℤ` is divisible. -/
 noncomputable instance divisibleByFractionValueQuotientInt :
     DivisibleBy (FractionValueQuotient ℤ) ℤ :=
   divisibleByOfSMulRightSurj (FractionValueQuotient ℤ) ℤ fun {n} hn => by
@@ -92,19 +68,16 @@ noncomputable instance divisibleByFractionValueQuotientInt :
       show (n • ((n : FractionRing ℤ)⁻¹ * q)) = q from by
         rw [zsmul_eq_mul, ← mul_assoc, mul_inv_cancel₀ hn', one_mul]]
 
-/-- Integer casts in a `ℤ`-algebra agree with `algebraMap`. -/
 theorem int_cast_algebraMap_eq (j : ℤ) :
     ((j : FractionRing ℤ)) = algebraMap ℤ (FractionRing ℤ) j :=
   (map_intCast (algebraMap ℤ (FractionRing ℤ)) j).symm
 
-/-- `ℤ ⧸ mℤ` has `m` elements. -/
 theorem natCard_intQuotient_span (m : ℕ) (hm : 0 < m) :
     Nat.card (ℤ ⧸ Submodule.span ℤ {(m : ℤ)}) = m := by
   have : NeZero m := ⟨hm.ne'⟩
   rw [Nat.card_congr (Int.quotientSpanNatEquivZMod m).toEquiv, Nat.card_eq_fintype_card,
     ZMod.card]
 
-/-- The `m`-torsion of the rational circle has exactly `m` elements. -/
 theorem natCard_addCircle_torsion (m : ℕ) (hm : 0 < m) :
     Nat.card {u : AddCircle (1 : ℚ) // m • u = 0} = m := by
   classical
@@ -139,23 +112,18 @@ theorem natCard_addCircle_torsion (m : ℕ) (hm : 0 < m) :
   rw [← Nat.card_congr (Equiv.ofBijective _ ⟨hinj, hsurj⟩), Nat.card_eq_fintype_card,
     Fintype.card_fin]
 
-/-! ## Characters of a finite abelian group -/
-
 section CharGroup
 
 variable {D : Type} [AddCommGroup D]
 
-/-- The character group `A →+ D`. -/
 abbrev CharGroup (A : Type*) [AddCommGroup A] := A →+ D
 
-/-- Restriction of characters along a subgroup. -/
 def charRes {A : Type} [AddCommGroup A] (C : Submodule ℤ A) :
     CharGroup (D := D) A →+ CharGroup (D := D) ↥C where
   toFun f := f.comp (Submodule.subtype C).toAddMonoidHom
   map_zero' := by ext x; simp
   map_add' f g := by ext x; simp
 
-/-- Inflation of characters along the quotient map. -/
 def charInfl {A : Type} [AddCommGroup A] (C : Submodule ℤ A) :
     CharGroup (D := D) (A ⧸ C) →+ CharGroup (D := D) A where
   toFun f := f.comp (Submodule.mkQ C).toAddMonoidHom
@@ -198,7 +166,6 @@ theorem ker_le_charInfl_range {A : Type} [AddCommGroup A] (C : Submodule ℤ A) 
   rw [Submodule.liftQ_apply]
   rfl
 
-/-- Restriction of characters to a subgroup is surjective: Baer's criterion. -/
 theorem charRes_surjective [DivisibleBy D ℤ] {A : Type} [AddCommGroup A]
     (C : Submodule ℤ A) : Function.Surjective (charRes (D := D) C) := by
   intro c
@@ -206,13 +173,11 @@ theorem charRes_surjective [DivisibleBy D ℤ] {A : Type} [AddCommGroup A]
     (Submodule.subtype C).toAddMonoidHom (Submodule.injective_subtype C) c
   exact ⟨d, hd⟩
 
-/-- Characters of `ℤ ⧸ mℤ` are exactly the `m`-torsion elements of `D`. -/
 theorem natCard_charGroup_intQuotient [DivisibleBy D ℤ]
     (htors : ∀ m : ℕ, 0 < m → Nat.card {x : D // m • x = 0} = m)
     (m : ℕ) (hm : 0 < m) :
     Nat.card (CharGroup (D := D) (ℤ ⧸ Submodule.span ℤ {(m : ℤ)})) = m := by
   classical
-  -- the character attached to an `m`-torsion element
   have lh : ∀ (x : D) (h : (LinearMap.toSpanSingleton ℤ D x) (m : ℤ) = 0) (k : ℤ),
       (Submodule.liftQSpanSingleton (R := ℤ) (m : ℤ) (LinearMap.toSpanSingleton ℤ D x) h)
         (Submodule.Quotient.mk k) = k • x := by
@@ -275,7 +240,6 @@ theorem natCard_charGroup_intQuotient [DivisibleBy D ℤ]
   rw [hbij, htors m hm]
 
 
-/-- Characters transport along an isomorphism of groups. -/
 def charGroupCongr {A B : Type*} [AddCommGroup A] [AddCommGroup B] (e : A ≃+ B) :
     CharGroup (D := D) A ≃ CharGroup (D := D) B where
   toFun f := f.comp e.symm.toAddMonoidHom
@@ -283,7 +247,6 @@ def charGroupCongr {A B : Type*} [AddCommGroup A] [AddCommGroup B] (e : A ≃+ B
   left_inv f := by ext x; simp
   right_inv g := by ext x; simp
 
-/-- A cyclic subgroup generated by `a` is `ℤ ⧸ mℤ` with `m` the order of `a`. -/
 noncomputable def spanEquivIntQuotient (A : Type) [AddCommGroup A] (a : A) :
     ↥(Submodule.span ℤ {a}) ≃ₗ[ℤ] (ℤ ⧸ Submodule.span ℤ {((addOrderOf a : ℕ) : ℤ)}) := by
   have hker : (LinearMap.toSpanSingleton ℤ A a).ker =
@@ -299,7 +262,6 @@ noncomputable def spanEquivIntQuotient (A : Type) [AddCommGroup A] (a : A) :
     ((LinearMap.quotKerEquivRange (LinearMap.toSpanSingleton ℤ A a)).symm.trans
       (Submodule.quotEquivOfEq _ _ hker))
 
-/-- The character group of a cyclic subgroup has the cardinality of the subgroup. -/
 theorem natCard_charGroup_span [DivisibleBy D ℤ]
     (htors : ∀ m : ℕ, 0 < m → Nat.card {x : D // m • x = 0} = m)
     {A : Type} [AddCommGroup A] {a : A} (hm : 0 < addOrderOf a) :
@@ -317,9 +279,6 @@ theorem natCard_charGroup_span [DivisibleBy D ℤ]
 
 end CharGroup
 
-/-! ## The character count -/
-
-/-- The exact sequence `0 → (A⧸C)⋆ → A⋆ → C⋆ → 0` on characters of a finite group. -/
 theorem natCard_charGroup_mul (D : Type) [AddCommGroup D] [DivisibleBy D ℤ] {A : Type}
     [AddCommGroup A] [Finite A] (C : Submodule ℤ A) :
     Nat.card (CharGroup (D := D) A) =
@@ -349,8 +308,6 @@ theorem natCard_charGroup_mul (D : Type) [AddCommGroup D] [DivisibleBy D ℤ] {A
     exact Nat.card_congr (Equiv.ofInjective _ (charInfl_injective C)).symm
   rw [hcard, hquot, hker, mul_comm]
 
-/-- **Character count.** The character group of a finite abelian group has the cardinality of the
-group, provided the target is divisible and its `m`-torsion has `m` elements. -/
 theorem natCard_charGroup_of_finite (D : Type) [AddCommGroup D] [DivisibleBy D ℤ]
     (htors : ∀ m : ℕ, 0 < m → Nat.card {x : D // m • x = 0} = m)
     (A : Type) [AddCommGroup A] [Finite A] :
@@ -402,13 +359,10 @@ theorem natCard_charGroup_of_finite (D : Type) [AddCommGroup D] [DivisibleBy D �
       have hih := ih (Nat.card (B ⧸ C)) hlt (B ⧸ C) rfl
       rw [natCard_charGroup_mul D C, hih, hCchar, ← hB, hlag, mul_comm]
 
-/-! ## The restriction of a discriminant pairing to a submodule -/
-
 section Pairing
 
 variable (A : BilinModuleCat ℤ (FractionValueQuotient ℤ))
 
-/-- Restriction of the pairing to a submodule, as a character of the whole carrier. -/
 noncomputable def integerPairingRestrict [Finite A.carrier] (H : Submodule ℤ A.carrier) :
     A.carrier →+ (↥H →+ FractionValueQuotient ℤ) where
   toFun x :=
@@ -418,7 +372,6 @@ noncomputable def integerPairingRestrict [Finite A.carrier] (H : Submodule ℤ A
   map_zero' := by ext z; simp
   map_add' x y := by ext z; simp
 
-/-- **The kernel of the restriction is the orthogonal complement.** -/
 theorem integerPairingRestrict_ker [Finite A.carrier] (hA : A.IsSymmetric)
     (H : Submodule ℤ A.carrier) (x : A.carrier) :
     integerPairingRestrict A H x = 0 ↔ ∀ y ∈ H, A.pairing y x = 0 := by
@@ -436,11 +389,11 @@ theorem integerPairingRestrict_ker [Finite A.carrier] (hA : A.IsSymmetric)
 
 end Pairing
 
-/-- The integral image in the canonical fraction field is the integers under the rational
-equivalence. -/
 theorem range_algebraMap_eq_zmultiples :
     ((LinearMap.range (Algebra.linearMap ℤ (FractionRing ℤ))).toAddSubgroup).map
-        (FractionRing.algEquiv ℤ ℚ).toAddEquiv = AddSubgroup.zmultiples (1 : ℚ) := by
+        (@AlgEquiv.toAddEquiv ℤ (FractionRing ℤ) ℚ _ _ _ _
+          OreLocalization.instSMulOfIsScalarTower ZSMul.toSMul
+          (FractionRing.algEquiv ℤ ℚ)) = AddSubgroup.zmultiples (1 : ℚ) := by
   ext y
   constructor
   · rintro ⟨x, hx, rfl⟩
@@ -449,7 +402,9 @@ theorem range_algebraMap_eq_zmultiples :
     calc z • (1 : ℚ) = (z : ℚ) := by simp
       _ = (FractionRing.algEquiv ℤ ℚ) (algebraMap ℤ (FractionRing ℤ) z) :=
         ((FractionRing.algEquiv ℤ ℚ).commutes z).symm
-      _ = ((FractionRing.algEquiv ℤ ℚ).toAddEquiv) ((Algebra.linearMap ℤ (FractionRing ℤ)) z) := by
+      _ = ((@AlgEquiv.toAddEquiv ℤ (FractionRing ℤ) ℚ _ _ _ _
+            OreLocalization.instSMulOfIsScalarTower ZSMul.toSMul
+            (FractionRing.algEquiv ℤ ℚ))) ((Algebra.linearMap ℤ (FractionRing ℤ)) z) := by
         rw [Algebra.linearMap_apply]
         symm
         rfl
@@ -457,20 +412,22 @@ theorem range_algebraMap_eq_zmultiples :
     obtain ⟨z, hz⟩ := AddSubgroup.mem_zmultiples_iff.mp hy
     refine ⟨algebraMap ℤ (FractionRing ℤ) z, ⟨z, by rw [Algebra.linearMap_apply]⟩, ?_⟩
     rw [← hz]
-    calc ((FractionRing.algEquiv ℤ ℚ).toAddEquiv) (algebraMap ℤ (FractionRing ℤ) z)
+    calc ((@AlgEquiv.toAddEquiv ℤ (FractionRing ℤ) ℚ _ _ _ _
+          OreLocalization.instSMulOfIsScalarTower ZSMul.toSMul
+          (FractionRing.algEquiv ℤ ℚ))) (algebraMap ℤ (FractionRing ℤ) z)
         = (FractionRing.algEquiv ℤ ℚ) (algebraMap ℤ (FractionRing ℤ) z) := rfl
       _ = (z : ℚ) := (FractionRing.algEquiv ℤ ℚ).commutes z
       _ = z • (1 : ℚ) := by simp
 
-/-- The repository's `FractionRing ℤ / ℤ` is the additive circle. -/
 noncomputable def fractionValueQuotientEquivAddCircle :
     FractionValueQuotient ℤ ≃+ AddCircle (1 : ℚ) :=
   QuotientAddGroup.congr
     ((LinearMap.range (Algebra.linearMap ℤ (FractionRing ℤ))).toAddSubgroup)
     (AddSubgroup.zmultiples (1 : ℚ))
-    (FractionRing.algEquiv ℤ ℚ).toAddEquiv range_algebraMap_eq_zmultiples
+    (@AlgEquiv.toAddEquiv ℤ (FractionRing ℤ) ℚ _ _ _ _
+      OreLocalization.instSMulOfIsScalarTower ZSMul.toSMul
+      (FractionRing.algEquiv ℤ ℚ)) range_algebraMap_eq_zmultiples
 
-/-- The `m`-torsion of the repository's model of `ℚ/ℤ` has exactly `m` elements. -/
 theorem natCard_fractionValueQuotient_torsion (m : ℕ) (hm : 0 < m) :
     Nat.card {x : FractionValueQuotient ℤ // m • x = 0} = m := by
   calc Nat.card {x : FractionValueQuotient ℤ // m • x = 0}
@@ -492,7 +449,6 @@ theorem natCard_fractionValueQuotient_torsion (m : ℕ) (hm : 0 < m) :
         _ = fractionValueQuotientEquivAddCircle 0 := (map_zero _).symm))
     _ = m := natCard_addCircle_torsion m hm
 
-/-- Every character on a submodule extends to a discriminant representative. -/
 theorem integerPairingRestrict_surjective (A : BilinModuleCat ℤ (FractionValueQuotient ℤ))
     [Finite A.carrier] (hA : A.IsPerfect) (H : Submodule ℤ A.carrier) :
     Function.Surjective (integerPairingRestrict A H) := by
@@ -515,7 +471,6 @@ theorem integerPairingRestrict_surjective (A : BilinModuleCat ℤ (FractionValue
     _ = d (H.subtype y) := rfl
     _ = c y := DFunLike.congr_fun hd y
 
-/-- The restriction kernel is the categorical orthogonal submodule. -/
 theorem integerPairingRestrict_ker_eq (A : BilinModuleCat ℤ (FractionValueQuotient ℤ))
     [Finite A.carrier] (hA : A.IsSymmetric) (H : Submodule ℤ A.carrier) :
     AddMonoidHom.ker (integerPairingRestrict A H) =
@@ -524,7 +479,6 @@ theorem integerPairingRestrict_ker_eq (A : BilinModuleCat ℤ (FractionValueQuot
   change (integerPairingRestrict A H) x = 0 ↔ ∀ y ∈ H, A.pairing y x = 0
   exact integerPairingRestrict_ker A hA H x
 
-/-- The orthogonal-complement cardinality identity, from character restriction. -/
 theorem natCard_mul_natCard_orthogonal (A : BilinModuleCat ℤ (FractionValueQuotient ℤ))
     [Finite A.carrier] (hA : A.IsPerfect) (hS : A.IsSymmetric)
     (H : Submodule ℤ A.carrier) :
@@ -548,7 +502,6 @@ theorem natCard_mul_natCard_orthogonal (A : BilinModuleCat ℤ (FractionValueQuo
 attribute [local instance 10000] Submodule.Quotient.module
 attribute [local instance 10000] Submodule.module
 
-/-- An isotropic subgroup has the complementary orthogonal-subquotient order. -/
 theorem natCard_quotient_orthogonal_mul_sq (A : BilinModuleCat ℤ (FractionValueQuotient ℤ))
     [Finite A.carrier] (hA : A.IsPerfect) (hS : A.IsSymmetric)
     (H : Submodule ℤ A.carrier)

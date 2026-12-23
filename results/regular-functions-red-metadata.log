@@ -1,0 +1,7 @@
+run: lean-categories-regular-functions-repair
+phase: focused red reproduction
+revision: c8ea11f05b9ebcc773d2199fa2bfbc03989d1db9
+command: just loop LeanCategories/AlgebraicGeometry/Modules/Algebra/RegularFunctions.lean
+started: 2026-12-03T16:54:31Z
+terminal_status: 1
+finished: 2026-12-03T16:55:26Z

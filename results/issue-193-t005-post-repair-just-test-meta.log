@@ -1,0 +1,7 @@
+run: feature-001-t005-issue-193
+phase: one required post-repair phase gate
+revision: 386d181135dec93bdd78ff5bd1ae80b1bccc6879
+command: flock --nonblock .tmp/lean.lock /usr/bin/time -v -o .tmp/t005-post-repair-just-test.time scripts/build-timing.sh --log just test
+started: 2026-12-03T17:34:54Z
+terminal_status: 1
+finished: 2026-12-03T17:35:56Z

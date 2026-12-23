@@ -16,7 +16,19 @@ public import LeanCategories.CategoryTheory.OneCat.Classifier
 public import LeanCategories.Catalogue.Realization
 public import LeanCategories.Catalogue.FamilyFibration
 public import LeanCategories.ForMathlib.Cofibered
+public import LeanCategories.Algebra.Concrete.Rings
 public import Lean
+public import Mathlib.Algebra.Free
+public import Mathlib.AlgebraicGeometry.Fiber
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Order.Category.FinBddDistLat
+public import Mathlib.Order.Irreducible
+public import Mathlib.Order.KrullDimension
+public import Mathlib.Order.Preorder.Chain
+public import Mathlib.Order.Prod.Lex.Basic
+public import Mathlib.Order.UpperLower.Closure
+public import Mathlib.Topology.KrullDimension
 public meta import LeanCategories.Catalogue.Syntax
 
 @[expose] public section
@@ -133,8 +145,7 @@ def SemanticEntry.declarations : SemanticEntry → Array Name
   | .operation e => #[e.declaration] ++ e.refines.toArray.map (·.identification)
   | .inclusion e => #[e.declaration, e.mono]
   | .powerObject e =>
-      #[e.truth, e.point, e.member, e.transpose, e.extent, e.empty, e.singleton, e.terminal, e.image] ++
-        e.directImage.toArray
+      #[e.truth, e.point, e.transpose, e.empty, e.singleton, e.terminal, e.directImage, e.imagePreimageAdjunction]
   | .subsetLiteral e => #[e.type, e.denotation] ++ e.evaluation.toArray
   | .binder e => #[e.operation, e.domain]
 
@@ -275,6 +286,31 @@ example : duplicateCategoryExpressionProbeState.category? (.atom ⟨"probe.expre
 def denotesCategory (expression : CategoryExpr) (endpoint : CategoryExpr) : Bool :=
   expression.syntacticEq endpoint
 
+/-- Structural classifier/host identity, independently of the surface spelling of a registry ID.
+
+Two rows share one semantic identity if they name the same actual classifier declaration over the
+same host expression. The classifier ID is not used here: superseded spellings never create a
+second classifier row. -/
+def sameClassifierAndHost (left right : ClassifierEntry) : Bool :=
+  left.declaration == right.declaration && sameEndpoint left.host right.host
+
+/-- The first classifier/host collision in a sequence, naming the second spelling. -/
+def duplicateClassifierAndHostEntries : List ClassifierEntry → Option String
+  | [] => none
+  | row :: rows =>
+      match rows.find? (sameClassifierAndHost row) with
+      | some duplicate => some duplicate.id.raw
+      | none => duplicateClassifierAndHostEntries rows
+
+/-- A second classifier spelling over one host, for registered rows. -/
+def SemanticState.duplicateClassifierAndHost (state : SemanticState) : Option String :=
+  duplicateClassifierAndHostEntries state.classifiers.toList
+
+/-- Whether a row conflicts with the semantic classifier/host identity of an existing row. -/
+def SemanticState.hasClassifierAndHost (state : SemanticState)
+    (entry : ClassifierEntry) : Bool :=
+  state.classifiers.any (sameClassifierAndHost entry)
+
 def refinementDepth : CategoryExpr → Nat
   | .refine parent _ => refinementDepth parent + 1
   | _ => 0
@@ -286,7 +322,6 @@ def refinementHostInChainFuel (_state : SemanticState) (target : CategoryExpr) :
       if sameEndpoint target expression then true
       else if _state.functors.any (fun functor =>
           functor.source.syntacticEq expression && functor.target.syntacticEq target) then
-        -- A registered functor from the base to the host is a structural route.
         true
       else match expression with
         | .refine parent classifier =>
@@ -362,11 +397,9 @@ partial def CategoryExpr.isRegistered (state : SemanticState) : CategoryExpr →
             | .functor, .functor id => (state.functor? id).isSome
             | _, _ => false
 
-/- The schema rejects a module whose base is not the selected ring. -/
 example : !CategoryFamilySchema.parameterArgsValid #[.variable ParameterId.r]
     .commRingModule := by decide
 
-/- A ring family cannot accept a dependent module parameter. -/
 example : !CategoryFamilySchema.parameterArgsValid #[.variable ParameterId.r, .variable ParameterId.w]
     .ring := by decide
 
@@ -604,6 +637,8 @@ def validatePersistedSemanticState (state : SemanticState) : Except String Unit 
     throw "duplicate normalized-category registry expression"
   if let some id := duplicateOpaquePortId state.opaquePortIds then
     throw s!"duplicate opaque port ID {id.raw}"
+  if let some id := state.duplicateClassifierAndHost then
+    throw s!"duplicate normalized registry classifier/host identity {id}"
   for category in state.categories do
     let isSelf := match category.expression with
       | .atom id | .opaque id => id == category.id
@@ -764,6 +799,11 @@ def SemanticState.unresolvedReference (state : SemanticState) : Option String :=
   for power in state.powerObjects do
     unless objectOk power.object do return fail power.id.raw "object"
     unless objectOk power.omega do return fail power.id.raw "truth object"
+    let some obj := state.objects.find? (·.id == power.object)
+      | return fail power.id.raw "object"
+    for id in #[power.member, power.extent, power.image, power.inverseImage, power.transposeAt] do
+      unless state.morphisms.any (fun m => m.id == id && m.category == obj.category) do
+        return fail power.id.raw s!"morphism {id.raw}"
   for literal in state.subsetLiterals do
     unless state.powerObjects.any (·.id == literal.powerObject) do
       return fail literal.id.raw "power object"
@@ -774,8 +814,6 @@ def SemanticState.unresolvedReference (state : SemanticState) : Option String :=
     if let some refines := object.refines then
       unless objectOk refines.base do return fail object.id.raw "refined object"
       unless edgesOk refines.route do return fail object.id.raw "refinement route"
-    -- A functorially presented object names a functor *and* a route of edges from it to the
-    -- object's own category; both are references.
     if let some presentation := object.functorPresentation then
       unless state.functors.any (·.id == presentation.functor) do
         return fail object.id.raw "presenting functor"
@@ -1088,7 +1126,6 @@ def validateRefinementDeclarationRealization (state : SemanticState)
       hostRealization
     let totalRealization ← withTransparency .all do
       mkAppM ``CasCatalogue.ClassifierRealization.totalRealization #[classifierRealization]
-    -- The total endpoint is the classifier's total category, not the classifier datum.
     let classifierTotal ← withTransparency .all do
       mkAppM ``LeanCategories.Classifier.total #[classifierArgs[3]!]
     validateClassifierTotalEndpointRealization state expectedClassifier classifierTotal
@@ -1101,8 +1138,6 @@ def validateRefinementDeclarationRealization (state : SemanticState)
       mkAppM ``LeanCategories.Classifier.reindex #[baseToHost, classifier]
     unless ← withTransparency .all <| isDefEq reindexed expectedReindexed do
       throwError "refinement realization {refinement} does not use Classifier.reindex"
-    -- Audit finding 5: the pullback must be taken along the structural route from the base to
-    -- the classifier's host. When the base is the host, that route is the identity.
     if expectedBase.syntacticEq classifierEntry.host then
       let identity ← withTransparency .all do
         mkAppM ``CategoryTheory.CategoryStruct.id #[baseCategory]
@@ -1110,8 +1145,6 @@ def validateRefinementDeclarationRealization (state : SemanticState)
         throwError
           "refinement realization {refinement} reindexes along a non-identity functor from its host"
     else
-      -- Otherwise the route must be a registered functor from the base to the host: the
-      -- pullback is along declared structure, never an arbitrary functor.
       let mut matched := false
       for functorEntry in state.functors do
         if !matched && functorEntry.source.syntacticEq expectedBase &&
@@ -1569,7 +1602,7 @@ def ensureClassifierRealization (realization : Name) : MetaM Unit := do
 /-- Require a declaration to return a classifier after its parameters are supplied. -/
 def ensureClassifierDeclaration (declaration : Name) : MetaM Unit := do
   let result ← declarationResultType declaration
-  unless result.isAppOfArity ``LeanCategories.Classifier 1 do
+  unless result.isAppOfArity ``LeanCategories.Classifier 3 do
     throwError "registry declaration {declaration} must return Classifier _, but returns {result}"
 
 def validateClassifierDeclarationRealization (_state : SemanticState) (entry : ClassifierEntry) :
@@ -1776,16 +1809,23 @@ def SemanticState.isFirstOperationBindingRoute (state : SemanticState)
       !(state.operationBindings route.target surfaceName).isEmpty &&
         steps.all fun edge => (state.operationBindings edge.source surfaceName).isEmpty
 
+/-- A classifier-shaped value as a `Classifier`. A property or structure classifier is an
+abbreviation for a subtype of `Classifier` (#30), so its value normalizes through the subtype's own
+projection; any other value is already a classifier. -/
+def classifierOfValue (value : Expr) : MetaM Expr := do
+  let type ← whnf (← inferType value)
+  let isClassifierSubtype : Bool :=
+    match type with
+    | .app (.app (.const ``Subtype _) carrier) _ =>
+        carrier.isAppOf ``LeanCategories.Classifier
+    | _ => false
+  if isClassifierSubtype then mkAppM ``Subtype.val #[value] else pure value
+
 /-- The Mathlib functor of a classifier's forgetful functor `total → host`. -/
 def classifierForgetInstance (entry : ClassifierEntry) : MetaM Expr := do
   let classifier ← mkConstWithFreshMVarLevels entry.declaration
   let (args, _, _) ← forallMetaTelescopeReducing (← inferType classifier)
-  let mut value := mkAppN classifier args
-  let type ← whnf (← inferType value)
-  if type.isAppOf ``LeanCategories.PropertyClassifier then
-    value ← mkAppM ``LeanCategories.PropertyClassifier.toClassifier #[value]
-  else if type.isAppOf ``LeanCategories.StructureClassifier then
-    value ← mkAppM ``LeanCategories.StructureClassifier.toClassifier #[value]
+  let value ← classifierOfValue (mkAppN classifier args)
   mkAppM ``CategoryTheory.Cat.Hom.toFunctor #[← mkAppM ``LeanCategories.Classifier.forget #[value]]
 
 /-- `F ⋙ G` for functor terms with metavariables: unify `F`'s target with `G`'s source at the
@@ -1847,10 +1887,6 @@ def applyConstructorInterface (name : Name) (categories inputs : Array Expr) : M
         (← whnfR type).isAppOf ``CategoryTheory.Cat then
       let some category := categories[categoryIndex]?
         | throwError "constructor interface {name} has too many category parameters"
-      -- `ObjCat.{u,v}` is `Cat.{v,max u v}`. Merely comparing those complete
-      -- types can leave `u` hidden beneath `max`; use the actual bundle's
-      -- carrier level as its presentation level before checking both types.
-      -- This changes no carrier or selected category structure.
       if let .const ``LeanCategories.ObjCat [objectLevel, homLevel] := type then
         let categoryType ← whnfR (← inferType category)
         if let .const ``CategoryTheory.Cat [actualHomLevel, actualObjectLevel] :=
@@ -1952,13 +1988,7 @@ def validateMethodLevel (state : SemanticState) (e : MethodEntry) (functor : Fun
 def classifierInstance (entry : ClassifierEntry) : MetaM Expr := do
   let classifier ← mkConstWithFreshMVarLevels entry.declaration
   let (args, _, _) ← forallMetaTelescopeReducing (← inferType classifier)
-  let value := mkAppN classifier args
-  let type ← whnf (← inferType value)
-  if type.isAppOf ``LeanCategories.PropertyClassifier then
-    mkAppM ``LeanCategories.PropertyClassifier.toClassifier #[value]
-  else if type.isAppOf ``LeanCategories.StructureClassifier then
-    mkAppM ``LeanCategories.StructureClassifier.toClassifier #[value]
-  else pure value
+  classifierOfValue (mkAppN classifier args)
 
 /-- A property row names a registered classifier; an alias's receiver must reach the classifier's
 host by a structural route. -/
@@ -2032,6 +2062,189 @@ def limitShapeIndex (e : LimitEntry) : MetaM Expr := do
     throwError "limit {e.id.raw}: {e.declaration} is not a family of {expected}s"
   return (← whnf (← inferType type.appArg!)).getAppArgs[0]!
 
+/-- Put a declared object label into the index category of a registered limit. Pair diagrams use
+`Discrete.mk`, matching `Cone.π.app` and its dual; `WalkingCospan` and `WalkingParallelPair`
+labels need no wrapper. -/
+def limitObjectExpression (e : LimitEntry) (index object : Expr) : MetaM Expr := do
+  if ← withTransparency .all <| isDefEq (← inferType object) index then
+    return object
+  let wrapped ← mkAppM ``CategoryTheory.Discrete.mk #[object]
+  unless ← withTransparency .all <| isDefEq (← inferType wrapped) index do
+    throwError "limit {e.id.raw}: {object} is not an object of the registered index shape"
+  return wrapped
+
+/-- Structured failures in a written finite-shape naming contract. These are returned at the
+public checked-registration boundary; diagnostic text is only a rendering of the error value. -/
+inductive LimitObjectNameError where
+  | nonStaticIndex (id : LimitId)
+  | unknownLabel (id : LimitId) (written : String)
+  | wrongObjectCount (id : LimitId) (actual expected : Nat)
+  | missingLabel (id : LimitId) (label : String)
+  | wrongDeclaration (id : LimitId) (label : String) (actual expected : Name)
+  | wrongFiniteObject (id : LimitId) (label : String)
+  | wrappedFiniteObject (id : LimitId) (label : String)
+  | finiteShapeWithoutNamingScheme (id : LimitId)
+  | unsupportedNamingScheme (id : LimitId)
+
+/-- Render a structured naming failure for the exception-based elaboration interface. -/
+def LimitObjectNameError.toMessageData : LimitObjectNameError → MessageData
+  | .nonStaticIndex id =>
+    m!"limit {id.raw}: object names require a statically known finite index shape"
+  | .unknownLabel id written =>
+    m!"limit {id.raw}: object name {written} is not declared for this shape"
+  | .wrongObjectCount id actual expected =>
+    m!"limit {id.raw}: objectNames has {actual} entries, expected {expected} for this shape"
+  | .missingLabel id label =>
+    m!"limit {id.raw}: objectNames is missing {label}"
+  | .wrongDeclaration id label actual expected =>
+    m!"limit {id.raw}: objectNames maps {label} to {actual}, expected {expected}"
+  | .wrongFiniteObject id label =>
+    m!"limit {id.raw}: objectNames maps finite index {label} to another object"
+  | .wrappedFiniteObject id label =>
+    m!"limit {id.raw}: objectNames finite index {label} is not the unwrapped Fin object"
+  | .finiteShapeWithoutNamingScheme id =>
+    m!"limit {id.raw}: no finite object naming scheme is registered and the index is not \
+      known to be Infinite"
+  | .unsupportedNamingScheme id =>
+    m!"limit {id.raw}: no finite object naming scheme is registered for this index type"
+
+/-- Lift the structured naming result to the exception-based elaboration interface. -/
+def liftLimitObjectNameResult {α : Type} : Except LimitObjectNameError α → MetaM α
+  | .ok value => pure value
+  | .error error => throwError error.toMessageData
+
+/-- Resolve a written label through `LimitEntry.objectNames`, then place it in the actual index
+category. A label outside the declared shape is a structured failure, not constructor-order
+inference. Other elaboration failures remain exceptions. -/
+def resolveLimitObjectNameResult (e : LimitEntry) (index : Expr) (written : String) :
+    ExceptT LimitObjectNameError MetaM Expr := do
+  if index.hasExprMVar then
+    throwThe LimitObjectNameError (.nonStaticIndex e.id)
+  let some declaration := e.objectName? written
+    | throwThe LimitObjectNameError (.unknownLabel e.id written)
+  let object ← mkConstWithFreshMVarLevels declaration
+  limitObjectExpression e index object
+
+/-- Exception-based resolver retained for ordinary cone/cocone elaboration. -/
+def resolveLimitObjectName (e : LimitEntry) (index : Expr) (written : String) : MetaM Expr := do
+  liftLimitObjectNameResult (← (resolveLimitObjectNameResult e index written).run)
+
+/-- Expected walking-shape names, with a typed result for checked negative tests. -/
+def validateExpectedLimitObjectNamesResult (e : LimitEntry) (index : Expr)
+    (expected : Array (String × Name)) : ExceptT LimitObjectNameError MetaM Unit := do
+  unless e.objectNames.size == expected.size do
+    throwThe LimitObjectNameError (.wrongObjectCount e.id e.objectNames.size expected.size)
+  for (label, declaration) in expected do
+    let some actual := e.objectName? label
+      | throwThe LimitObjectNameError (.missingLabel e.id label)
+    unless actual == declaration do
+      throwThe LimitObjectNameError (.wrongDeclaration e.id label actual declaration)
+    discard <| resolveLimitObjectNameResult e index label
+
+/-- Exception-based walking-shape validation retained for `validateLimit`. -/
+def validateExpectedLimitObjectNames (e : LimitEntry) (index : Expr)
+    (expected : Array (String × Name)) : MetaM Unit := do
+  liftLimitObjectNameResult (← (validateExpectedLimitObjectNamesResult e index expected).run)
+
+def finObjectLiteral (n value : Nat) : MetaM Expr := do
+  let bound ← mkAppM ``LT.lt #[mkNatLit value, mkNatLit n]
+  let proof ← mkDecideProof bound
+  mkAppM ``Fin.mk #[mkNatLit value, proof]
+
+/-- Numeric finite-shape names, with separate wrong-value and pre-wrapped-declaration errors. -/
+def validateFinObjectNamesResult (e : LimitEntry) (index : Expr) (n : Nat) :
+    ExceptT LimitObjectNameError MetaM Unit := do
+  unless e.objectNames.size == n do
+    throwThe LimitObjectNameError (.wrongObjectCount e.id e.objectNames.size n)
+  for i in List.range n do
+    let label := toString i
+    let some declaration := e.objectName? label
+      | throwThe LimitObjectNameError (.missingLabel e.id label)
+    let actualBase ← mkConstWithFreshMVarLevels declaration
+    let expectedBase ← finObjectLiteral n i
+    unless ← withTransparency .all <| isDefEq (← inferType actualBase) (← inferType expectedBase) do
+      throwThe LimitObjectNameError (.wrappedFiniteObject e.id label)
+    unless ← withTransparency .all <| isDefEq actualBase expectedBase do
+      throwThe LimitObjectNameError (.wrongFiniteObject e.id label)
+    let actual ← resolveLimitObjectNameResult e index label
+    let expected ← limitObjectExpression e index expectedBase
+    unless ← withTransparency .all <| isDefEq actual expected do
+      throwThe LimitObjectNameError (.wrongFiniteObject e.id label)
+
+/-- Exception-based numeric-name validation retained for `validateLimit`. -/
+def validateFinObjectNames (e : LimitEntry) (index : Expr) (n : Nat) : MetaM Unit := do
+  liftLimitObjectNameResult (← (validateFinObjectNamesResult e index n).run)
+
+/-- Validate the complete finite-shape naming field at its only schema owner. Aliases are
+normalized before dispatch. Recognized finite shapes must declare every object; zero-object shapes
+declare none; another concretely `Finite` index without a naming scheme is refused even when its
+name field is empty. Every other static index must have an `Infinite` witness to use the empty
+field: absence of finite-instance evidence is not evidence of infinite extent. A generic diagram
+cannot acquire names by specializing its shape metavariable. -/
+def validateLimitObjectNamesResult (e : LimitEntry) : ExceptT LimitObjectNameError MetaM Unit := do
+  let index ← withTransparency .all <| whnf (← limitShapeIndex e)
+  if index.hasExprMVar then
+    unless e.objectNames.isEmpty do
+      throwThe LimitObjectNameError (.nonStaticIndex e.id)
+    return
+  if index.isAppOfArity ``CategoryTheory.Discrete 1 then
+    let base ← withTransparency .all <| whnf index.appArg!
+    if base.isConstOf ``PEmpty then
+      validateExpectedLimitObjectNamesResult e index #[]
+      return
+  let pairType ← mkAppM ``CategoryTheory.Discrete #[mkConst ``CategoryTheory.Limits.WalkingPair]
+  if ← withTransparency .all <| isDefEq index pairType then
+    validateExpectedLimitObjectNamesResult e index #[
+      ("left", ``CategoryTheory.Limits.WalkingPair.left),
+      ("right", ``CategoryTheory.Limits.WalkingPair.right)]
+    return
+  let cospanType := mkConst ``CategoryTheory.Limits.WalkingCospan
+  if ← withTransparency .all <| isDefEq index cospanType then
+    validateExpectedLimitObjectNamesResult e index #[
+      ("left", ``CategoryTheory.Limits.WalkingCospan.left),
+      ("right", ``CategoryTheory.Limits.WalkingCospan.right),
+      ("one", ``CategoryTheory.Limits.WalkingCospan.one)]
+    return
+  let spanType := mkConst ``CategoryTheory.Limits.WalkingSpan
+  if ← withTransparency .all <| isDefEq index spanType then
+    validateExpectedLimitObjectNamesResult e index #[
+      ("zero", ``CategoryTheory.Limits.WalkingSpan.zero),
+      ("left", ``CategoryTheory.Limits.WalkingSpan.left),
+      ("right", ``CategoryTheory.Limits.WalkingSpan.right)]
+    return
+  let parallelType := mkConst ``CategoryTheory.Limits.WalkingParallelPair
+  if ← withTransparency .all <| isDefEq index parallelType then
+    validateExpectedLimitObjectNamesResult e index #[
+      ("zero", ``CategoryTheory.Limits.WalkingParallelPair.zero),
+      ("one", ``CategoryTheory.Limits.WalkingParallelPair.one)]
+    return
+  if index.isAppOfArity ``CategoryTheory.Discrete 1 then
+    let base ← withTransparency .all <| whnf index.appArg!
+    if base.isAppOfArity ``Fin 1 && !base.appArg!.hasExprMVar then
+      let n ← unsafe evalExpr Nat (mkConst ``Nat) base.appArg!
+      validateFinObjectNamesResult e index n
+      return
+  let carrier ←
+    if index.isAppOfArity ``CategoryTheory.Discrete 1 then
+      withTransparency .all <| whnf index.appArg!
+    else
+      pure index
+  if (← synthInstance? (← mkAppM ``IsEmpty #[carrier])).isSome then
+    validateExpectedLimitObjectNamesResult e index #[]
+    return
+  let finiteType ← mkAppM ``Finite #[index]
+  if (← synthInstance? finiteType).isSome then
+    throwThe LimitObjectNameError (.finiteShapeWithoutNamingScheme e.id)
+  if (← synthInstance? (← mkAppM ``Infinite #[carrier])).isSome then
+    unless e.objectNames.isEmpty do
+      throwThe LimitObjectNameError (.unsupportedNamingScheme e.id)
+    return
+  throwThe LimitObjectNameError (.finiteShapeWithoutNamingScheme e.id)
+
+/-- Exception-based finite-name validation retained for `validateLimit`. -/
+def validateLimitObjectNames (e : LimitEntry) : MetaM Unit := do
+  liftLimitObjectNameResult (← (validateLimitObjectNamesResult e).run)
+
 /-- The structural edge of a route step: its source and target categories. -/
 def SemanticState.structuralEdge? (state : SemanticState) (ref : EdgeRef) :
     Option StructuralEdge :=
@@ -2063,8 +2276,6 @@ def validateLift (state : SemanticState) (e : LiftEntry) : MetaM Unit := do
         throwError "lift {e.id.raw}: {name} is not a MonoLiftComputation"
       unless ← withTransparency .all <| isDefEq computationType.getAppArgs[4]! type.getAppArgs[4]! do
         throwError "lift {e.id.raw}: callable computation uses a different selected functor"
-      -- Compare entire dependent families under rigid locals, so the check cannot
-      -- specialize the evidence's parameters to a smaller computation domain.
       let selected ← forallTelescopeReducing (← inferType evidence) fun args _ => do
         let data ← mkAppM ``CasCatalogue.MonoLift.computation #[mkAppN evidence args]
         mkLambdaFVars args data
@@ -2121,16 +2332,14 @@ def validateLimit (state : SemanticState) (e : LimitEntry) : MetaM Unit := do
   let some category := state.categories.find? (·.id == e.category)
     | throwError "limit {e.id.raw} names an unregistered category {e.category.raw}"
   discard <| limitShapeIndex e
+  validateLimitObjectNames e
   let declaration ← mkConstWithFreshMVarLevels e.declaration
   let (_, _, type) ← forallMetaTelescopeReducing (← inferType declaration)
   let type ← whnfR type
-  -- `LimitCone (F : J ⥤ C)`, `ColimitCocone (F : J ⥤ C)`: the diagram lands in the category.
   let diagramType ← whnf (← inferType type.appArg!)
   unless ← withTransparency .all <| isDefEq diagramType.getAppArgs[2]!
       (← categoryCarrierInstance category) do
     throwError "limit {e.id.raw}: its diagrams are not in {e.category.raw}"
-  -- Check schemas with every presentation parameter rigid. A comparison may
-  -- not validate by specializing a parameter of the declared family.
   forallTelescopeReducing (← inferType declaration) fun _ result => do
     let result ← whnfR result
     let diagram := result.appArg!
@@ -2228,7 +2437,6 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
         let result ← whnfR result
         unless ← withTransparency .all <| isDefEq result.appFn!.appArg! (mkAppN declaration parameters) do
           throwError "object {e.id.raw}: its projections do not leave that exact object family"
-  -- A generator lands in the object; an application is a family of morphisms out of a product.
   for name in e.generator.toArray ++ e.application.toArray ++ e.constants.toArray ++
       e.inclusion.toArray ++ e.admission.toArray do
     let constant ← mkConstWithFreshMVarLevels name
@@ -2245,8 +2453,6 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
     let constant ← mkConstWithFreshMVarLevels constants
     let (_, _, result) ← forallMetaTelescopeReducing (← inferType constant)
     let (objArgs, _, _) ← forallMetaTelescopeReducing (← inferType declaration)
-    -- A coefficient object retains its chosen structure, e.g. `R : CommRingCat`.
-    -- Its constants start at its underlying set, rather than at a separate type parameter.
     let mut first? : Option Expr := none
     for a in objArgs do
       if (← whnf (← inferType a)).isSort then
@@ -2262,7 +2468,6 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
         isDefEq result.appArg! (mkAppN declaration objArgs)) do
       throwError "object {e.id.raw}: the constants {constants} are not a map from its first \
         parameter's underlying set to it"
-  -- An inclusion leaves the object; an admission lands in it.
   if let some inclusion := e.inclusion then
     let constant ← mkConstWithFreshMVarLevels inclusion
     let (_, _, result) ← forallMetaTelescopeReducing (← inferType constant)
@@ -2275,14 +2480,9 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
     let (_, _, result) ← forallMetaTelescopeReducing (← inferType constant)
     let (objArgs, _, _) ← forallMetaTelescopeReducing (← inferType declaration)
     let target := (← whnfR result).appArg!.headBeta
-    -- Admission belongs to the named object, not to any object with the same carrier.
-    -- In particular, `Maps` and `Vec` remain different even though both may be function types.
     unless target.isAppOf e.declaration &&
         (← withTransparency .reducible <| isDefEq target (mkAppN declaration objArgs)) do
       throwError "object {e.id.raw}: the admission {admission} does not land in it"
-    -- The hypotheses follow the element, the first explicit binder that is not a parameter of
-    -- the object. Each is a proposition, or data with at most one value (the inverse of a unit,
-    -- `Invertible x`): the admitted element is determined by the element alone.
     forallTelescopeReducing (← inferType constant) fun binders result => do
       let target ← instantiateMVars result
       let mut element? : Option Nat := none
@@ -2301,13 +2501,10 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
             throwError "object {e.id.raw}: the hypothesis{indentExpr type}\nof the admission \
               {admission} is neither a proposition nor a subsingleton, so the admitted element \
               would depend on more than the element"
-  -- The evidence of an admission is a proof procedure of `lean-categories`, run on the
-  -- admission's hypotheses: nothing else establishes membership in the domain.
   if let some evidence := e.evidence then
     if e.admission.isNone then
       throwError "object {e.id.raw}: evidence {evidence} is registered without an admission"
     validateProofProcedure s!"object {e.id.raw}" "evidence" evidence
-  -- Comparisons are checked uniformly, with the object's parameters as rigid locals.
   forallTelescopeReducing (← inferType declaration) fun parameters _ => do
     if let some presentation := e.functorPresentation then
       let some entry := state.functor? presentation.functor
@@ -2357,8 +2554,6 @@ def validateObject (state : SemanticState) (e : ObjectEntry) : MetaM Unit := do
   unless !refinement.route.isEmpty && at_.syntacticEq baseCategory.expression do
     throwError "object {e.id.raw}: the route does not go from {e.category.raw} to \
       {base.category.raw}"
-  -- Spelling does not prove a presentation. Check the actual comparison with
-  -- all object parameters rigid, so it cannot specialize a family at one size.
   forallTelescopeReducing (← inferType declaration) fun parameters _ => do
     let functor ← state.routeFunctor refinement.route
     let identification ← applyObjectParameters s!"object {e.id.raw}"
@@ -2535,8 +2730,10 @@ def validateOperation (state : SemanticState) (e : OperationEntry) : MetaM Unit 
   let image ← mkAppM ``Prefunctor.obj
     #[← mkAppM ``CategoryTheory.Functor.toPrefunctor #[route], object]
   let restricted := mkAppN declaration comparisonArgs
-  let general := mkAppN (← mkConstWithFreshMVarLevels base.declaration)
-    (comparisonArgs.set! objectIndex image)
+  let general ← mkAppHere base.declaration
+    ((comparisonArgs.extract objectIndex args.size).set! 0 image)
+  unless ← withTransparency .all <| isDefEq (← inferType restricted) (← inferType general) do
+    throwError "operation {e.id.raw}: the restricted operations have different morphism families"
   let expected ← mkAppM ``Eq #[restricted, general]
   unless ← withTransparency .all <| isDefEq comparisonType expected do
     throwError "operation {e.id.raw}: {refinement.identification} does not identify the \
@@ -2553,7 +2750,6 @@ def validatePowerObject (state : SemanticState) (e : PowerObjectEntry) : MetaM U
     | throwError "power object {e.id.raw} names an unregistered object {e.omega.raw}"
   let some sets := state.categories.find? (·.id == power.category)
     | throwError "power object {e.id.raw}: {power.id.raw} has an unregistered category"
-  -- The result type of a declaration after all its arguments.
   let result (declaration : Name) : MetaM Expr := do
     let constant ← mkConstWithFreshMVarLevels declaration
     let (_, _, type) ← forallMetaTelescopeReducing (← inferType constant)
@@ -2576,27 +2772,60 @@ def validatePowerObject (state : SemanticState) (e : PowerObjectEntry) : MetaM U
   let point ← mkConstWithFreshMVarLevels e.point
   unless ← withTransparency .all <| isDefEq (← inferType point) source do
     throwError "power object {e.id.raw}: {e.point} is not a point of the source of {e.truth}"
-  lands e.member omega
-  for declaration in #[e.empty, e.singleton, e.transpose, e.image] do lands declaration power
+  for declaration in #[e.empty, e.singleton, e.transpose] do lands declaration power
   unless ← withTransparency .all <| isDefEq (← target e.terminal) source do
     throwError "power object {e.id.raw}: {e.terminal} does not land in the source of {e.truth}"
-  unless ← withTransparency .all <| isDefEq (← result e.extent) (← categoryCarrierInstance sets) do
-    throwError "power object {e.id.raw}: {e.extent} does not return an object of {sets.id.raw}"
-  if let some directImage := e.directImage then
-    -- Rigid X, Y and f prevent validation from specializing a family or
-    -- replacing its full power-object source by a global point.
-    let carrier ← categoryCarrierInstance sets
-    withLocalDeclD `X carrier fun X =>
-      withLocalDeclD `Y carrier fun Y => do
-        let maps ← mkAppM ``Quiver.Hom #[X, Y]
-        withLocalDeclD `f maps fun f => do
-          let actual ← applyObjectParameters e.id.raw directImage #[X, Y, f]
-          let source ← applyObjectParameters e.id.raw power.declaration #[X]
-          let target ← applyObjectParameters e.id.raw power.declaration #[Y]
-          let expected ← mkAppM ``Quiver.Hom #[source, target]
-          unless ← withTransparency .all <| isDefEq (← inferType actual) expected do
-            throwError "power object {e.id.raw}: {directImage} is not the full \
-              direct-image map from its power object at X to its power object at Y"
+  let resolve (id : MorphismId) : MetaM Name := do
+    let some m := state.morphisms.find? (·.id == id)
+      | throwError "power object {e.id.raw}: missing morphism {id.raw}"
+    unless m.category == power.category do
+      throwError "power object {e.id.raw}: {id.raw} has the wrong category"
+    return m.declaration
+  let member ← resolve e.member
+  let extent ← resolve e.extent
+  let image ← resolve e.image
+  let inverseImage ← resolve e.inverseImage
+  let transposeAt ← resolve e.transposeAt
+  let carrier ← categoryCarrierInstance sets
+  let omegaObj ← applyObjectParameters e.id.raw omega.declaration #[]
+  let hom (X Y : Expr) := mkAppM ``Quiver.Hom #[X, Y]
+  let pset (X : Expr) := applyObjectParameters e.id.raw power.declaration #[X]
+  let check (name : Name) (params : Array Expr) (expected : Expr) : MetaM Unit := do
+    let constant ← mkConstWithFreshMVarLevels name
+    let expectedType ← mkForallFVars params expected
+    unless ← withTransparency .all <| isDefEq (← inferType constant) expectedType do
+      throwError "power object {e.id.raw}: {name} has the wrong dependent signature, expected {expectedType}"
+  let evaluate (X Y f x : Expr) : MetaM Expr := do
+    let fn ← mkAppOptM ``CategoryTheory.ConcreteCategory.hom
+      #[some carrier, none, none, none, none, none, some X, some Y, some f]
+    return mkApp (← mkAppM ``TypeCat.Fun.toFun #[fn]) x
+  withLocalDeclD `X carrier fun X => do
+    let PX ← pset X
+    let product ← mkAppM ``Prod #[X, PX]
+    check member #[X] (← hom product omegaObj)
+    withLocalDeclD `A (← hom source PX) fun A => do
+      let subset ← evaluate source PX A point
+      let extentType ← withLocalDeclD `x X fun x => do
+        let predicate ← mkLambdaFVars #[x] (← mkAppM ``Membership.mem #[subset, x])
+        mkAppM ``Subtype #[predicate]
+      check extent #[X, A] (← hom extentType X)
+    withLocalDeclD `Y carrier fun Y => do
+      let PY ← pset Y
+      withLocalDeclD `f (← hom X Y) fun f => do
+        check image #[X, Y, f] (← hom source PY)
+        check inverseImage #[X, Y, f] (← hom PY PX)
+        check e.directImage #[X, Y, f] (← hom PX PY)
+        withLocalDeclD `A PX fun A =>
+          withLocalDeclD `B PY fun B => do
+            let direct ← applyObjectParameters e.id.raw e.directImage #[X, Y, f]
+            let inverse ← applyObjectParameters e.id.raw inverseImage #[X, Y, f]
+            let left ← mkAppM ``Set.Subset #[← evaluate PX PY direct A, B]
+            let right ← mkAppM ``Set.Subset #[A, ← evaluate PY PX inverse B]
+            check e.imagePreimageAdjunction #[X, Y, f, A, B] (← mkAppM ``Iff #[left, right])
+    withLocalDeclD `S carrier fun S => do
+      let product ← mkAppM ``Prod #[S, X]
+      withLocalDeclD `p (← hom product omegaObj) fun p => do
+        check transposeAt #[S, X, p] (← hom S PX)
 
 /-- A subset-literal row names a registered power object, at most one literal form for it, and a
 `denotation : ∀ X [DecidableEq X], T X → (1 ⟶ 𝒫 X)` whose literal argument is of its `type`
@@ -2641,12 +2870,10 @@ def validateBinder (state : SemanticState) (e : BinderEntry) : MetaM Unit := do
     let type ← instantiateMVars (← whnfR type)
     let source := type.appFn!.appArg!
     let target := type.appArg!
-    -- The domain takes exactly the operation's parameters.
     let D ← forallBoundedTelescope (← inferType domain) params.size fun ds result => do
       unless ds.size == params.size && result.getForallBinderNames.isEmpty do
         throwError "binder {e.id.raw}: {e.domain} does not take exactly the parameters of \
           {e.operation}"
-      -- A parameter's type mentions the earlier parameters: compare in one telescope.
       for i in [0:ds.size] do
         let d := (← inferType ds[i]!).replaceFVars ds[:i] params[:i]
         unless ← withTransparency .all <| isDefEq d (← inferType params[i]!) do
@@ -2655,9 +2882,6 @@ def validateBinder (state : SemanticState) (e : BinderEntry) : MetaM Unit := do
       unless ← withTransparency .all <| isDefEq result (← categoryCarrierInstance category) do
         throwError "binder {e.id.raw}: {e.domain} does not return an object of {e.category.raw}"
       return mkAppN domain params
-    -- Identify the actual named source before comparing its parameters: unfolding carriers
-    -- would let a vector object borrow the admission of `Maps` (Foundation/Maps.lean).
-    -- The source's own admission and evidence must admit maps `D → Y`.
     let candidates := state.objects.filter fun o =>
       o.category == e.category && o.admission.isSome && o.evidence.isSome
     let mut found := false
@@ -2668,8 +2892,6 @@ def validateBinder (state : SemanticState) (e : BinderEntry) : MetaM Unit := do
       let (args, infos, result) ← forallMetaTelescopeReducing (← inferType constant)
       let result ← whnfR result
       unless result.isAppOf ``Quiver.Hom do continue
-      -- The element is the first explicit binder the admission's target does not mention, read
-      -- before unification assigns the object's parameters.
       let target' := result.appArg!
       let element? := (List.range args.size).find? fun i =>
         infos[i]!.isExplicit && (target'.findMVar? (· == args[i]!.mvarId!)).isNone
@@ -2883,8 +3105,6 @@ def validateConstructor (e : ConstructorEntry) : MetaM Unit := do
     let (_, binders, _) ← forallMetaTelescopeReducing (← inferType declaration)
     unless (binders.filter (·.isExplicit)).size == arity do
       throwError "constructor {e.id.raw}: {name} has the wrong explicit interface arity"
-  -- These locals are independent of each declaration's own telescope. A declaration
-  -- restricted to automorphisms or endofunctors cannot validate by specializing them.
   withLocalDeclD `C (← mkConstWithFreshMVarLevels ``LeanCategories.ObjCat) fun C => do
     withLocalDeclD `D (← mkConstWithFreshMVarLevels ``LeanCategories.ObjCat) fun D => do
       withLocalDeclD `E (← mkConstWithFreshMVarLevels ``LeanCategories.ObjCat) fun E => do
@@ -3011,8 +3231,7 @@ def SemanticEntry.totalityDeclarations : SemanticEntry → Array Name
   | .graphLiteral e => #[e.denotation]
   | .literal e => #[e.denotation]
   | .powerObject e =>
-      #[e.truth, e.point, e.member, e.transpose, e.extent, e.empty, e.singleton, e.terminal, e.image] ++
-        e.directImage.toArray
+      #[e.truth, e.point, e.transpose, e.empty, e.singleton, e.terminal, e.directImage]
   | .subsetLiteral e => #[e.denotation]
   | .binder e => #[e.operation, e.domain]
   | .constructor e => #[e.semantics] ++ e.functorialAction.toArray ++
@@ -3020,7 +3239,6 @@ def SemanticEntry.totalityDeclarations : SemanticEntry → Array Name
       e.compositionComparison.toArray
   | _ => #[]
 
-/- Validate the elaborated declaration and persist exactly one registry entry. -/
 private def persistSemanticEntry (entry : SemanticEntry) : MetaM Unit := do
   validateSemanticEntryDeclaration entry
   ensureTotal entry.stableId entry.totalityDeclarations
@@ -3048,7 +3266,9 @@ private def persistSemanticEntry (entry : SemanticEntry) : MetaM Unit := do
           !e.source.referencesValid state || !e.target.referencesValid state ||
           !e.expression.referencesValid state then
         throwError "functor entry {e.id.raw} has an unresolved or unregistered endpoint"
-  | .classifier e =>
+  | .classifier e => do
+      if state.hasClassifierAndHost e then
+        throwError "duplicate normalized registry classifier/host identity: {e.id.raw}"
       unless e.host.isRegistered state && e.host.referencesValid state do
         throwError "classifier entry {e.id.raw} has an unresolved or unregistered host"
   | .opaque e =>
@@ -3079,15 +3299,23 @@ private def persistSemanticEntry (entry : SemanticEntry) : MetaM Unit := do
       throwError "registry entry {entry.stableId} refers to unknown declaration {declaration}"
   modifyEnv (semanticExt.addEntry · entry)
 
-/-- Register one semantic row. Only `lean-categories` may: semantics are mathematics, and every
-other repository reads them from a pinned release. -/
-def addSemanticEntryChecked (entry : SemanticEntry) : MetaM Unit := do
+/-- Register one semantic row, returning finite-shape naming failures as structured values. Only
+`lean-categories` may register semantics. Other schema and elaboration failures remain exceptions. -/
+def addSemanticEntryCheckedResult (entry : SemanticEntry) :
+    ExceptT LimitObjectNameError MetaM Unit := do
   let module := (← getEnv).mainModule
   unless semanticAuthorRoots.contains module.getRoot do
     throwError "semantic row {entry.stableId}: {module} is not a `lean-categories` module; the \
       semantics of the CAS are registered only in `lean-categories` (normalized_registry); a leaf \
       registers an opaque implementation for a catalogue operation and contributes no semantics"
+  match entry with
+  | .limit e => validateLimitObjectNamesResult e
+  | _ => pure ()
   persistSemanticEntry entry
+
+/-- Register one semantic row through the exception-based elaboration interface. -/
+def addSemanticEntryChecked (entry : SemanticEntry) : MetaM Unit := do
+  liftLimitObjectNameResult (← (addSemanticEntryCheckedResult entry).run)
 
 /--
 Atomically elaborate and register one authored registry declaration.
@@ -3105,5 +3333,510 @@ elab_rules : command
           addSemanticEntryChecked $entry)
       elabCommand command
 
+
+/-!
+## Classifier identities and operation-defined collision owners (feature 005 T005)
+
+The declarations below supply the missing mathematical owners used by the #30 collision
+regressions. They are definitions, not extra registry taxonomy: each total category is a full
+subcategory of its actual host unless noted otherwise. Sources are recorded with each operation.
+-/
+
+namespace ClassifierIdentity
+
+open CategoryTheory AlgebraicGeometry
+
+universe u v
+
+/-- Infinite types, as a full subcategory of `Type u`. -/
+abbrev InfiniteSetCat : Type (u + 1) :=
+  ObjectProperty.FullSubcategory (C := Type u) (fun X : Type u => Infinite X)
+
+/-- The infinite-set classifier on sets. -/
+noncomputable def infinite : Classifier LeanCategories.Foundation.Mathlib.Sets where
+  total := Cat.of InfiniteSetCat.{u}
+  forget := (ObjectProperty.ι (C := Type u) (fun X : Type u => Infinite X)).toCatHom
+
+/-- Whether a magma has a finite set whose elements generate it under its own multiplication.
+This is the operation in Sage `Magmas.SubcategoryMethods.FinitelyGeneratedAsMagma`, expressed by
+surjectivity from Mathlib's free magma instead of by a finite-object hypothesis. Morphisms are not
+required to preserve a selected generating family. -/
+def IsFinitelyGeneratedMagma (M : MagmaCat.{u}) : Prop :=
+  ∃ generators : Finset M, Function.Surjective
+    (FreeMagma.lift (fun x : generators => (x : M)) : FreeMagma generators →ₙ* M)
+
+/-- Finitely generated magmas as a full subcategory of `MagmaCat`. -/
+abbrev FinitelyGeneratedMagmaCat : Type (u + 1) :=
+  ObjectProperty.FullSubcategory (C := MagmaCat.{u}) IsFinitelyGeneratedMagma
+
+/-- The finite-generation classifier on magmas. -/
+noncomputable def finitelyGeneratedMagma : Classifier LeanCategories.Algebra.Magmas where
+  total := Cat.of FinitelyGeneratedMagmaCat.{u}
+  forget := (ObjectProperty.ι (C := MagmaCat.{u}) IsFinitelyGeneratedMagma).toCatHom
+
+/-- The domain classifier on its lowest current host, commutative rings. -/
+noncomputable def domainOnCommutativeRings :
+    Classifier LeanCategories.Algebra.CommutativeRings where
+  total := Cat.of LeanCategories.Algebra.DomainCat.{u}
+  forget := (ObjectProperty.ι (C := CommRingCat.{u}) (fun R => IsDomain R)).toCatHom
+
+/-- A scheme morphism of relative dimension `n` in the sense of Stacks 29.30.1 (tag 02NJ):
+it is locally of finite type and every nonempty scheme-theoretic fibre is equidimensional of
+dimension `n`. The formula is the `IsPureDimensional` operation found by the LC-09
+`topologicalKrullDim` search in TauCeti `Topology/PureDimension.lean`, transported to the fibres.
+Empty fibres are allowed. Smoothness is neither added nor replaced by
+`SmoothOfRelativeDimension`. -/
+def HasRelativeDimension (n : ℕ) {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
+  LocallyOfFiniteType f ∧
+    ∀ y : Y, Nonempty (f.fiber y) →
+      ∀ Z ∈ irreducibleComponents (f.fiber y), topologicalKrullDim Z = n
+
+/-- The relative-dimension-one classifier on `Schemes/S`. -/
+noncomputable def relativeDimensionOne (S : Scheme.{u}) : Classifier (Cat.of (Over S)) where
+  total := Cat.of (ObjectProperty.FullSubcategory
+    (C := Over S) (fun X => HasRelativeDimension 1 X.hom))
+  forget := (ObjectProperty.ι (C := Over S) (fun X => HasRelativeDimension 1 X.hom)).toCatHom
+
+/-- The relative-dimension-one classifier on the schemes-over-a-ring host expression. -/
+noncomputable def relativeDimensionOneOverRing (S : CommRingCat.{u}) :
+    Classifier (Cat.of (Over (Spec S))) :=
+  relativeDimensionOne (Spec S)
+
+/-- The category of finite bounded lattices and bounded-lattice homomorphisms. Mathlib supplies
+`BddLat` and the distributive finite variant separately; this is their non-distributive composition,
+needed because trim and extremal lattices need not be distributive. -/
+structure FinBddLat extends BddLat where
+  [isFintype : Fintype carrier]
+
+namespace FinBddLat
+
+instance : CoeSort FinBddLat Type* := ⟨fun X => X.carrier⟩
+
+instance (X : FinBddLat) : Lattice X := X.str
+instance (X : FinBddLat) : BoundedOrder X := X.isBoundedOrder
+
+attribute [instance] FinBddLat.isFintype
+
+/-- Bundle a finite bounded lattice without imposing distributivity. -/
+abbrev of (α : Type*) [Lattice α] [BoundedOrder α] [Fintype α] : FinBddLat where
+  carrier := α
+
+/-- The type of bounded-lattice homomorphisms of finite bounded lattices. -/
+@[ext]
+structure Hom (X Y : FinBddLat.{u}) where
+  _mkInternal ::
+  hom' : BoundedLatticeHom X Y
+
+instance : Category FinBddLat.{u} where
+  Hom X Y := Hom X Y
+  id X := ⟨BoundedLatticeHom.id X⟩
+  comp f g := ⟨g.hom'.comp f.hom'⟩
+
+instance : ConcreteCategory FinBddLat (BoundedLatticeHom · ·) where
+  hom := Hom.hom'
+  ofHom := Hom._mkInternal
+
+/-- Expose a morphism as its underlying bounded-lattice homomorphism. -/
+abbrev Hom.hom {X Y : FinBddLat.{u}} (f : X ⟶ Y) :=
+  ConcreteCategory.hom (C := FinBddLat) f
+
+end FinBddLat
+
+/-- The generating host of the non-distributive finite-lattice classifiers. -/
+noncomputable def FiniteBoundedLattices : ObjCat.{u + 1, u} := Cat.of FinBddLat.{u}
+
+/-- The generating host of the Stone classifier. -/
+noncomputable def FiniteBoundedDistributiveLattices : ObjCat.{u + 1, u} :=
+  Cat.of FinBddDistLat.{u}
+
+/-- Left modularity of one lattice element (Sage `is_left_modular_element`). -/
+def IsLeftModular {α : Type u} [Lattice α] (x : α) : Prop :=
+  ∀ ⦃y z : α⦄, y ≤ z → (y ⊔ x) ⊓ z = y ⊔ (x ⊓ z)
+
+/-- An extremal finite lattice: a longest strict chain has `n` cover relations, and there are `n`
+join-irreducibles and `n` meet-irreducibles. `Order.krullDim` counts exactly those relations;
+Mathlib's `SupIrred` and `InfIrred` exclude the bottom and top respectively, as Sage does. -/
+def IsExtremal (α : Type u) [Lattice α] [BoundedOrder α] [Fintype α] : Prop :=
+  ∃ n : ℕ, Order.krullDim α = n ∧
+    Nat.card {x : α // SupIrred x} = n ∧ Nat.card {x : α // InfIrred x} = n
+
+/-- A trim finite lattice is extremal and has a longest chain of left-modular elements.
+`Order.krullDim` counts cover relations, whereas `Nat.card` counts the selected chain's elements.
+This is Sage's `height(certificate=True)` computation followed by `is_left_modular_element` along
+its selected chain, not the strictly stronger condition that every lattice element is left modular.
+-/
+def IsTrim (α : Type u) [Lattice α] [BoundedOrder α] [Fintype α] : Prop :=
+  IsExtremal α ∧ ∃ chain : Flag α,
+    Nat.card chain = Order.krullDim α + 1 ∧ ∀ x ∈ chain, IsLeftModular x
+
+/-- Join semidistributivity, using the lattice operations directly. -/
+def IsJoinSemidistributive (α : Type u) [Lattice α] : Prop :=
+  ∀ e x y : α, e ⊔ x = e ⊔ y → e ⊔ x = e ⊔ (x ⊓ y)
+
+/-- Meet semidistributivity, the dual operation identity. -/
+def IsMeetSemidistributive (α : Type u) [Lattice α] : Prop :=
+  ∀ e x y : α, e ⊓ x = e ⊓ y → e ⊓ x = e ⊓ (x ⊔ y)
+
+/-- Semidistributivity is the conjunction of its join and meet forms. -/
+def IsSemidistributive (α : Type u) [Lattice α] : Prop :=
+  IsJoinSemidistributive α ∧ IsMeetSemidistributive α
+
+/-- `aStar` is the meet-pseudocomplement: the greatest element whose meet with `a` is bottom. -/
+def IsPseudocomplement {α : Type u} [Lattice α] [OrderBot α] (aStar : α → α) : Prop :=
+  ∀ a b : α, b ≤ aStar a ↔ a ⊓ b = ⊥
+
+/-- A finite Stone lattice is a pseudocomplemented distributive lattice satisfying
+`a* ⊔ a** = ⊤`. The pseudocomplement is data in the defining proposition, not Boolean negation or a
+new parallel class of lattices. -/
+def IsStone (α : Type u) [DistribLattice α] [BoundedOrder α] [Fintype α] : Prop :=
+  ∃ aStar : α → α, IsPseudocomplement aStar ∧
+    ∀ a : α, aStar a ⊔ aStar (aStar a) = ⊤
+
+/-- Every maximal chain has the same number of elements, equivalently the same length. `Flag` is
+Mathlib's maximal-chain type, not an arbitrary finite chain. -/
+def IsChainGraded (α : Type u) [PartialOrder α] [Fintype α] : Prop :=
+  ∀ left right : Flag α, Nat.card left = Nat.card right
+
+/-- The trim classifier on finite bounded lattices. -/
+noncomputable def trim : Classifier FiniteBoundedLattices where
+  total := Cat.of (ObjectProperty.FullSubcategory (C := FinBddLat.{u}) (fun L => IsTrim L))
+  forget := (ObjectProperty.ι (C := FinBddLat.{u}) (fun L => IsTrim L)).toCatHom
+
+/-- The Stone classifier on finite bounded distributive lattices. -/
+noncomputable def stone : Classifier FiniteBoundedDistributiveLattices where
+  total := Cat.of (ObjectProperty.FullSubcategory (C := FinBddDistLat.{u}) (fun L => IsStone L))
+  forget := (ObjectProperty.ι (C := FinBddDistLat.{u}) (fun L => IsStone L)).toCatHom
+
+/-- The extremal classifier on finite bounded lattices. -/
+noncomputable def extremal : Classifier FiniteBoundedLattices where
+  total := Cat.of (ObjectProperty.FullSubcategory (C := FinBddLat.{u}) (fun L => IsExtremal L))
+  forget := (ObjectProperty.ι (C := FinBddLat.{u}) (fun L => IsExtremal L)).toCatHom
+
+/-- The semidistributive classifier on finite bounded lattices. -/
+noncomputable def semidistributive : Classifier FiniteBoundedLattices where
+  total := Cat.of (ObjectProperty.FullSubcategory
+    (C := FinBddLat.{u}) (fun L => IsSemidistributive L))
+  forget := (ObjectProperty.ι (C := FinBddLat.{u}) (fun L => IsSemidistributive L)).toCatHom
+
+/-- The chain-graded classifier on finite bounded lattices. -/
+noncomputable def chainGraded : Classifier FiniteBoundedLattices where
+  total := Cat.of (ObjectProperty.FullSubcategory (C := FinBddLat.{u}) (fun L => IsChainGraded L))
+  forget := (ObjectProperty.ι (C := FinBddLat.{u}) (fun L => IsChainGraded L)).toCatHom
+
+/-- Day's doubling of `S`, with `lowerClosure S` playing the role of `P^{≤ S}`. This is the
+subposet of the direct product `α × Bool` whose first copy lies below `S` and whose second copy is
+`(α \ lowerClosure S) ∪ S`. It is not the lexicographic product order.
+
+Source: Mühle, *The core label order of a congruence-uniform lattice*, arXiv:1708.02104v5, §2.2.
+-/
+abbrev DayDoubling {α : Type u} [PartialOrder α] (S : Set α) : Type u :=
+  {x : α × Bool // cond x.2
+    (x.1 ∉ (lowerClosure S : Set α) ∨ x.1 ∈ S)
+    (x.1 ∈ (lowerClosure S : Set α))}
+
+namespace DayDoubling
+
+variable {α : Type u} [Lattice α] [BoundedOrder α]
+
+/-- The least copy in the Day carrier. An empty interval uses the second copy of bottom. -/
+noncomputable def bot (S : Set α) : DayDoubling S := by
+  classical
+  by_cases h : (⊥ : α) ∈ (lowerClosure S : Set α)
+  · exact ⟨(⊥, false), h⟩
+  · exact ⟨(⊥, true), Or.inl h⟩
+
+/-- The second copy of top is always in the Day carrier. -/
+noncomputable def top (S : Set α) : DayDoubling S := by
+  refine ⟨(⊤, true), ?_⟩
+  by_cases h : (⊤ : α) ∈ (lowerClosure S : Set α)
+  · right
+    obtain ⟨a, ha, htop⟩ := h
+    rw [← top_unique htop]
+    exact ha
+  · exact Or.inl h
+
+/-- Bounds for interval doubling, under the inherited direct-product order. -/
+noncomputable instance (lower upper : α) : BoundedOrder (DayDoubling (Set.Icc lower upper)) where
+  bot := DayDoubling.bot (Set.Icc lower upper)
+  bot_le x := by
+    classical
+    unfold DayDoubling.bot
+    split_ifs with h
+    · exact ⟨bot_le, by simp⟩
+    · cases hx : x.val.2 with
+      | false =>
+        exfalso
+        apply h
+        have hxBelow : x.val.1 ∈
+            (lowerClosure (Set.Icc lower upper) : Set α) := by
+          simpa [hx] using x.property
+        obtain ⟨a, ha, hxa⟩ := hxBelow
+        exact ⟨a, ha, bot_le.trans hxa⟩
+      | true => exact ⟨bot_le, by simp [hx]⟩
+  top := DayDoubling.top (Set.Icc lower upper)
+  le_top x := by
+    change x.val.1 ≤ (⊤ : α) ∧ x.val.2 ≤ true
+    exact ⟨le_top, by cases x.val.2 <;> decide⟩
+
+omit [BoundedOrder α] in
+/-- If two elements lie below an interval, their join also lies below it. -/
+lemma below_sup_Icc {lower upper a b : α}
+    (ha : a ∈ (lowerClosure (Set.Icc lower upper) : Set α))
+    (hb : b ∈ (lowerClosure (Set.Icc lower upper) : Set α)) :
+    a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α) := by
+  obtain ⟨x, hx, hax⟩ := ha
+  obtain ⟨y, hy, hby⟩ := hb
+  exact ⟨upper, ⟨hx.1.trans hx.2, le_rfl⟩,
+    sup_le (hax.trans hx.2) (hby.trans hy.2)⟩
+
+omit [BoundedOrder α] in
+/-- Restricting down preserves membership in a lower closure. -/
+lemma below_of_le {S : Set α} {a b : α} (hb : b ∈ (lowerClosure S : Set α))
+    (hab : a ≤ b) : a ∈ (lowerClosure S : Set α) := by
+  obtain ⟨x, hx, hbx⟩ := hb
+  exact ⟨x, hx, hab.trans hbx⟩
+
+omit [BoundedOrder α] in
+/-- A join above an interval member and below the interval is itself in the interval. -/
+lemma sup_mem_Icc_of_left {lower upper a b : α} (ha : a ∈ Set.Icc lower upper)
+    (hsup : a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α)) :
+    a ⊔ b ∈ Set.Icc lower upper := by
+  obtain ⟨x, hx, hsupx⟩ := hsup
+  exact ⟨ha.1.trans le_sup_left, hsupx.trans hx.2⟩
+
+omit [BoundedOrder α] in
+/-- The corresponding interval-membership proof using the right join argument. -/
+lemma sup_mem_Icc_of_right {lower upper a b : α} (hb : b ∈ Set.Icc lower upper)
+    (hsup : a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α)) :
+    a ⊔ b ∈ Set.Icc lower upper := by
+  obtain ⟨x, hx, hsupx⟩ := hsup
+  exact ⟨hb.1.trans le_sup_right, hsupx.trans hx.2⟩
+
+/-- Join in Day's interval doubling. The product join remains in the carrier, but its analogue for
+meets is false in general, so meet is defined from the Day order below. -/
+noncomputable def sup (lower upper : α) (x y : DayDoubling (Set.Icc lower upper)) :
+    DayDoubling (Set.Icc lower upper) := by
+  rcases x with ⟨⟨a, s⟩, ha⟩
+  rcases y with ⟨⟨b, t⟩, hb⟩
+  refine ⟨(a ⊔ b, s || t), ?_⟩
+  cases s <;> cases t
+  · exact below_sup_Icc ha hb
+  · by_cases h : a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α)
+    · right
+      apply sup_mem_Icc_of_right (hb.resolve_left fun hnb => hnb ?_) h
+      exact below_of_le h le_sup_right
+    · exact Or.inl h
+  · by_cases h : a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α)
+    · right
+      apply sup_mem_Icc_of_left (ha.resolve_left fun hna => hna ?_) h
+      exact below_of_le h le_sup_left
+    · exact Or.inl h
+  · by_cases h : a ⊔ b ∈ (lowerClosure (Set.Icc lower upper) : Set α)
+    · right
+      apply sup_mem_Icc_of_left (ha.resolve_left fun hna => hna ?_) h
+      exact below_of_le h le_sup_left
+    · exact Or.inl h
+
+/-- The direct-product join is a semilattice join for Day's interval carrier. -/
+noncomputable instance (lower upper : α) : SemilatticeSup (DayDoubling (Set.Icc lower upper)) where
+  sup := DayDoubling.sup lower upper
+  le_sup_left x y := by
+    change x.val ≤ x.val ⊔ y.val
+    exact le_sup_left
+  le_sup_right x y := by
+    change y.val ≤ x.val ⊔ y.val
+    exact le_sup_right
+  sup_le x y z hx hz := by
+    change x.val ⊔ y.val ≤ z.val
+    exact sup_le hx hz
+
+/-- The restricted carrier is finite whenever the original lattice is finite. -/
+noncomputable instance (S : Set α) [Fintype α] : Fintype (DayDoubling S) := by
+  classical infer_instance
+
+/-- A meet calculated in the Day poset: the join of all its lower bounds. This deliberately does
+not use the ambient product meet, which need not belong to the Day carrier. -/
+noncomputable def inf (lower upper : α) [Fintype α]
+    (x y : DayDoubling (Set.Icc lower upper)) : DayDoubling (Set.Icc lower upper) := by
+  classical
+  exact (Finset.univ.filter fun z : DayDoubling (Set.Icc lower upper) => z ≤ x ∧ z ≤ y).sup id
+
+/-- Every finite interval doubling is a lattice with its own greatest lower bounds. -/
+noncomputable instance (lower upper : α) [Fintype α] :
+    Lattice (DayDoubling (Set.Icc lower upper)) where
+  sup := DayDoubling.sup lower upper
+  inf := DayDoubling.inf lower upper
+  le_sup_left x y := by
+    change x.val ≤ x.val ⊔ y.val
+    exact le_sup_left
+  le_sup_right x y := by
+    change y.val ≤ x.val ⊔ y.val
+    exact le_sup_right
+  sup_le x y z hx hz := by
+    change x.val ⊔ y.val ≤ z.val
+    exact sup_le hx hz
+  le_inf x y z hxy hxz := by
+    classical
+    unfold DayDoubling.inf
+    apply Finset.le_sup (f := id)
+    exact Finset.mem_filter.2 ⟨Finset.mem_univ _, hxy, hxz⟩
+  inf_le_left x y := by
+    classical
+    unfold DayDoubling.inf
+    apply Finset.sup_le
+    intro z hz
+    exact (Finset.mem_filter.1 hz).2.1
+  inf_le_right x y := by
+    classical
+    unfold DayDoubling.inf
+    apply Finset.sup_le
+    intro z hz
+    exact (Finset.mem_filter.1 hz).2.2
+
+/-- The doubling of a finite bounded lattice at an interval, bundled without assuming
+distributivity. -/
+noncomputable def bundle (lower upper : α) [Fintype α] : FinBddLat :=
+  FinBddLat.of (DayDoubling (Set.Icc lower upper))
+
+end DayDoubling
+
+/-- Finite lattices obtainable from a singleton by interval doubling, closed under lattice order
+isomorphism. This is the exact generative meaning of congruence uniformity; it is not a synonym for
+semidistributivity or for constructibility by arbitrary convex subsets. -/
+inductive ConstructibleByIntervalDoubling :
+    ∀ (α : Type u) [Lattice α] [BoundedOrder α] [Fintype α], Prop
+  | singleton {α : Type u} [Lattice α] [BoundedOrder α] [Fintype α] [Subsingleton α] :
+      ConstructibleByIntervalDoubling α
+  | interval_double {α : Type u} [Lattice α] [BoundedOrder α] [Fintype α] (lower upper : α) :
+      ConstructibleByIntervalDoubling α →
+      ConstructibleByIntervalDoubling (DayDoubling (Set.Icc lower upper))
+  | order_iso {α β : Type u} [Lattice α] [Lattice β] [BoundedOrder α] [BoundedOrder β]
+      [Fintype α] [Fintype β] (iso : α ≃o β) :
+      ConstructibleByIntervalDoubling α → ConstructibleByIntervalDoubling β
+
+/-- The congruence-uniform classifier on finite bounded lattices. -/
+noncomputable def congruenceUniform : Classifier FiniteBoundedLattices where
+  total := Cat.of (ObjectProperty.FullSubcategory
+    (C := FinBddLat.{u}) (fun L => ConstructibleByIntervalDoubling L))
+  forget := (ObjectProperty.ι
+    (C := FinBddLat.{u}) (fun L => ConstructibleByIntervalDoubling L)).toCatHom
+
+/-- A λ-bracket algebra over a commutative ring: an `R`-module with a translation and a finitely
+supported family of bilinear `n`-products. The four coefficient equations are exactly
+`[Ta_λ b] = -λ[a_λ b]` and `[a_λ Tb] = (T + λ)[a_λ b]`. No skew-symmetry or Jacobi condition is
+included: those belong to the stronger Lie-conformal-algebra refinement. -/
+structure LambdaBracketAlgebra (R : CommRingCat.{u}) where
+  carrier : Type v
+  [addCommGroup : AddCommGroup carrier]
+  [module : Module R carrier]
+  translation : carrier →ₗ[R] carrier
+  nproduct : ℕ → carrier →ₗ[R] carrier →ₗ[R] carrier
+  finiteSupport : ∀ a b, {n | nproduct n a b ≠ 0}.Finite
+  sesqui_left_zero : ∀ a b, nproduct 0 (translation a) b = 0
+  sesqui_left_succ : ∀ n a b, nproduct (n + 1) (translation a) b = -nproduct n a b
+  sesqui_right_zero : ∀ a b, nproduct 0 a (translation b) = translation (nproduct 0 a b)
+  sesqui_right_succ : ∀ n a b,
+    nproduct (n + 1) a (translation b) = translation (nproduct (n + 1) a b) + nproduct n a b
+
+attribute [instance] LambdaBracketAlgebra.addCommGroup LambdaBracketAlgebra.module
+
+namespace LambdaBracketAlgebra
+
+variable {R : CommRingCat.{u}}
+
+/-- The finitely supported λ-bracket associated with the `n`-products. -/
+noncomputable def bracket (A : LambdaBracketAlgebra R) (a b : A.carrier) : ℕ →₀ A.carrier :=
+  Finsupp.ofSupportFinite (fun n => A.nproduct n a b) (A.finiteSupport a b)
+
+@[simp]
+theorem bracket_apply (A : LambdaBracketAlgebra R) (a b : A.carrier) (n : ℕ) :
+    A.bracket a b n = A.nproduct n a b := by
+  rfl
+
+/-- Morphisms are linear maps preserving translation and every `n`-product. -/
+@[ext]
+structure Hom (A B : LambdaBracketAlgebra R) extends A.carrier →ₗ[R] B.carrier where
+  map_translation : ∀ a, toLinearMap (A.translation a) = B.translation (toLinearMap a)
+  map_nproduct : ∀ n a b,
+    toLinearMap (A.nproduct n a b) = B.nproduct n (toLinearMap a) (toLinearMap b)
+
+/-- The host category of λ-bracket algebras over `R`. -/
+instance : Category (LambdaBracketAlgebra R) where
+  Hom := Hom
+  id A :=
+    { toLinearMap := .id
+      map_translation := by intro a; rfl
+      map_nproduct := by intro n a b; rfl }
+  comp f g :=
+    { toLinearMap := g.toLinearMap.comp f.toLinearMap
+      map_translation := by
+        intro a
+        change g.toLinearMap (f.toLinearMap _) = _
+        rw [f.map_translation, g.map_translation]
+        simp only [LinearMap.comp_apply]
+      map_nproduct := by
+        rename_i X Y Z
+        intro n a b
+        change g.toLinearMap (f.toLinearMap (X.nproduct n a b)) =
+          Z.nproduct n (g.toLinearMap (f.toLinearMap a)) (g.toLinearMap (f.toLinearMap b))
+        rw [f.map_nproduct, g.map_nproduct] }
+  id_comp := by intros; apply Hom.ext; ext; rfl
+  comp_id := by intros; apply Hom.ext; ext; rfl
+  assoc := by
+    intro W X Y Z f g h
+    apply Hom.ext
+    funext x
+    rfl
+
+/-- The underlying-module functor, retaining the actual object and morphism operations. -/
+def toModuleCat : LambdaBracketAlgebra R ⥤ ModuleCat.{v} R where
+  obj A := ModuleCat.of R A.carrier
+  map f := ModuleCat.ofHom f.toLinearMap
+
+end LambdaBracketAlgebra
+
+/-- The generating host of λ-bracket algebras over `R`. -/
+noncomputable def LambdaBracketAlgebras (R : CommRingCat.{u}) : ObjCat.{max u (v + 1), v} :=
+  Cat.of (LambdaBracketAlgebra.{u, v} R)
+
+namespace LambdaBracketAlgebra
+
+variable (A : LambdaBracketAlgebra R)
+
+/-- The carrier generated by a set under all λ-bracket-algebra operations. -/
+inductive Generated (generators : Set A.carrier) : A.carrier → Prop
+  | generator {x : A.carrier} : x ∈ generators → Generated generators x
+  | zero : Generated generators 0
+  | add {x y : A.carrier} : Generated generators x → Generated generators y →
+      Generated generators (x + y)
+  | neg {x : A.carrier} : Generated generators x → Generated generators (-x)
+  | smul (r : R) {x : A.carrier} : Generated generators x → Generated generators (r • x)
+  | translation {x : A.carrier} : Generated generators x →
+      Generated generators (A.translation x)
+  | nproduct (n : ℕ) {x y : A.carrier} : Generated generators x → Generated generators y →
+      Generated generators (A.nproduct n x y)
+
+/-- Finite generation by all operations, not merely finite presentation records and not the
+stronger Lie-conformal category's `R[T]`-module-only specialization. -/
+def IsFinitelyGenerated : Prop :=
+  ∃ generators : Finset A.carrier,
+    ∀ x : A.carrier, Generated A (generators : Set A.carrier) x
+
+end LambdaBracketAlgebra
+
+/-- Finitely generated λ-bracket algebras as a full subcategory of their generating host. -/
+abbrev FinitelyGeneratedLambdaBracketAlgebraCat (R : CommRingCat.{u}) :
+    Type (max u (v + 1)) :=
+  ObjectProperty.FullSubcategory
+    (C := LambdaBracketAlgebra.{u, v} R) LambdaBracketAlgebra.IsFinitelyGenerated
+
+/-- The finite-generation classifier on `LambdaBracketAlgebras(R)`. -/
+noncomputable def finitelyGeneratedLambdaBracket (R : CommRingCat.{u}) :
+    Classifier (LambdaBracketAlgebras.{u, v} R) where
+  total := Cat.of (FinitelyGeneratedLambdaBracketAlgebraCat.{u, v} R)
+  forget := (ObjectProperty.ι
+    (C := LambdaBracketAlgebra.{u, v} R) LambdaBracketAlgebra.IsFinitelyGenerated).toCatHom
+
+end ClassifierIdentity
 
 end CasCatalogue

@@ -3865,6 +3865,17 @@ downstream assertions, computational observations, or downstream diagnostics.
 - **Repair link:** add both imports to `Catalogue.lean` in one commit that also repairs whatever the
   two modules then report. Filed here because this unit added their sibling and found the gap; it is
   not this issue's obligation.
+- **Resolution:** `33992ee4f2b27b286cd00e2683ba24614beeaa1a` imports
+  `LeanCategories.Catalogue.Semantics.Foundation.PowerSetsTests` and
+  `LeanCategories.Catalogue.Semantics.Foundation.FiniteOrdersTests` directly from `Catalogue.lean`.
+  At that revision the exact selector `just loop Catalogue/Semantics/Foundation/PowerSetsTests.lean
+  Catalogue/Semantics/Foundation/FiniteOrdersTests.lean Catalogue.lean` exits 0 in 5.454210
+  seconds. Both test sources elaborate afresh before `Catalogue.lean`, with no declaration error;
+  its dependency phase completes 7,861 jobs and contains both new imports. The first
+  changed-closure run built `PowerSetsTests` in 598 ms and `FiniteOrdersTests` in 597 ms before
+  catalog elaboration, so the evidence is not limited to invoking the test files separately.
+  The committed timing record `build-timings/33992ee4f2b2-20261202T215915.252665448Z.log`
+  identifies this exact input list and status 0; the full-library `just test` was not run.
 
 ### #95 — a completed unit's commits were force-rewritten off `main`
 
@@ -4121,3 +4132,26 @@ downstream assertions, computational observations, or downstream diagnostics.
   followed by the unsolved prefix-nesting goal at line 616;
   no full suite or CI was run.  This is a reproducible blocked declaration, not a completed fan
   theorem or a source-fidelity claim about `wall_preserving`.
+
+### #248 — a cardinal literal carried its own cardinality value instead of reaching the registered functor (RESOLVED)
+
+- **Need:** the module `Catalogue/Semantics/Foundation/Cardinality.lean` registers exactly one
+  cardinality method, `card : Core(Sets) ⥤ Disc(Card)` as `fun.sets.cardinality`, and says nothing
+  else declares a cardinality. A finite literal `n` must therefore denote the cardinality that the
+  registered functor `setsCardinality` gives the standard `n`-element set `Fin n`.
+- **Evidence:** at `0bd43a2d` (and at `main`), `CardinalLiteral.denote` was
+  `| .finite n => ⟨n⟩`, a private value with no route through `setsCardinality`. The consumer
+  `FiniteSubsetLiterals.cardinality_literal` relates `setsCardinality.obj (extent …)` to
+  `CardinalLiteral.denote (.finite s.card)` and was true by that definition rather than by the
+  functor's action. `Cardinal.mk_fin` (`Mathlib/SetTheory/Cardinal/Order.lean:601`) is the Mathlib
+  identity `#(Fin n) = n`; the corpus API has no `CardinalLiteral` (0 matches), so the local
+  registration is the owner.
+- **Gap and impact:** a definition-level duplicate of the semantic source, invisible because the
+  consumer's equation held definitionally. It would let later literal arithmetic and the
+  cardinality method diverge while both remained green, so every consumer of `cardinality_literal`
+  and of the literal form was affected.
+- **Repair:** commit `67497100` sends finite literals through `setsCardinality.obj ⟨Fin n⟩`, adds
+  `denote_finite`, and repairs the two proofs written against the shortcut (`denote_inj`,
+  `cardinality_literal`). Statements are unchanged; the Beam red→green, dependent importer and
+  batch evidence is `docs/evidence/issue-248-fast-rich-feedback/source-derived-repair.md`
+  (feature 001 T091).

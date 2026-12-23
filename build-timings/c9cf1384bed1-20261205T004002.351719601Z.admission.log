@@ -1,0 +1,2 @@
+lean-admission: entry_utc=2026-12-05T00:40:02Z entry_ms=3579610 budget_ms=120000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=scripts/build-timing.sh --log bash -c $'\n  set -euo pipefail\n  for source_path in "$@"; do\n    module="${source_path%.lean}"; module="${module//\\//.}"\n    echo "test-commit: compile $module"\n    lake build --no-ansi "+$module"\n  done\n' _ docs/evidence/issue-248-fast-rich-feedback/consumer/Consumer.lean 
+lean-admission: acquired_ms=3579630 wait_ms=20 remaining_ms=119980

@@ -11,6 +11,7 @@ public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.Types.Basic
+public import LeanCategories.Algebra.Concrete.Magmas
 public import LeanCategories.Foundation.Mathlib
 
 @[expose] public section
@@ -18,8 +19,8 @@ public import LeanCategories.Foundation.Mathlib
 /-!
 # Exceptional hosts
 
-* `MagmasWithTwoOperations` — categorical pullback
-  `MagmaCat ×_{Type} MagmaCat` (two magma structures on one underlying set up to
+* `MagmasWithTwoOperations` — categorical pullback of the underlying types
+  `MagmaCat ×_{Type} AddMagmaCat` (two operations on one underlying set up to
   the structural isomorphism). Not the cartesian product of two magma categories.
 * `distributive` — full subcategory of that pullback where the transported
   operations satisfy left and right distributivity.
@@ -29,7 +30,7 @@ public import LeanCategories.Foundation.Mathlib
 namespace LeanCategories.Exceptional.Mathlib
 
 open CategoryTheory CategoryTheory.Limits
-open LeanCategories
+open LeanCategories LeanCategories.Algebra
 open LeanCategories.Foundation.Mathlib
 
 universe u
@@ -39,25 +40,34 @@ set_option linter.checkUnivs false
 /-- Forgetful functors used for the two-operation pullback. -/
 noncomputable abbrev magmaForget : MagmaCat.{u} ⥤ Type u := forget MagmaCat.{u}
 
-/-- Two-operation host: Magmas ×_Sets Magmas (categorical pullback). -/
+/-- The underlying type of the additive factor of a two-operation host. -/
+noncomputable abbrev additiveMagmaForget : AddMagmaCat.{u} ⥤ Type u := forget AddMagmaCat.{u}
+
+/-- A multiplicative magma and an additive magma over one identified carrier. -/
 noncomputable def MagmasWithTwoOperations : ObjCat.{u + 1, u} :=
-  Cat.of (CategoricalPullback magmaForget magmaForget)
+  Cat.of (CategoricalPullback magmaForget additiveMagmaForget)
 
-/-- Multiplicative port (first projection). -/
-noncomputable def multiplicativePort : MagmasWithTwoOperations ⟶ Magmas :=
-  (CategoricalPullback.π₁ magmaForget magmaForget).toCatHom
+/-- The first, multiplicative magma projection. -/
+noncomputable def multiplicativePort : MagmasWithTwoOperations ⟶ Algebra.Magmas :=
+  (CategoricalPullback.π₁ magmaForget additiveMagmaForget).toCatHom
 
-/-- Additive port (second projection). -/
-noncomputable def additivePort : MagmasWithTwoOperations ⟶ Magmas :=
-  (CategoricalPullback.π₂ magmaForget magmaForget).toCatHom
+/-- The second, additive magma projection. -/
+noncomputable def additivePort : MagmasWithTwoOperations ⟶ AdditiveMagmas :=
+  (CategoricalPullback.π₂ magmaForget additiveMagmaForget).toCatHom
 
-/-- Transport the second magma operation onto the first factor's underlying set. -/
-noncomputable def addOnFst (x : CategoricalPullback magmaForget magmaForget) :
+/-- The pullback's structural isomorphism between its two carrier projections. -/
+noncomputable def projectionCarrierComparison :
+    (multiplicativePort.toFunctor ⋙ magmaForget) ≅
+      (additivePort.toFunctor ⋙ additiveMagmaForget) :=
+  NatIso.ofComponents (fun x => x.iso) (fun f => f.w)
+
+/-- Transport the additive operation onto the first factor's underlying set. -/
+noncomputable def addOnFst (x : CategoricalPullback magmaForget additiveMagmaForget) :
     x.fst → x.fst → x.fst := fun a b =>
-  x.iso.inv (x.iso.hom a * x.iso.hom b)
+  x.iso.inv (x.iso.hom a + x.iso.hom b)
 
 /-- Left and right distributivity of `*` over the transported `+`. -/
-def IsDistributive (x : CategoricalPullback magmaForget magmaForget) : Prop :=
+def IsDistributive (x : CategoricalPullback magmaForget additiveMagmaForget) : Prop :=
   (∀ a b c : x.fst,
       a * addOnFst x b c = addOnFst x (a * b) (a * c)) ∧
     (∀ a b c : x.fst,
@@ -66,18 +76,19 @@ def IsDistributive (x : CategoricalPullback magmaForget magmaForget) : Prop :=
 /-- Distributive two-operation objects as a full subcategory of the pullback. -/
 abbrev DistributiveTwoOpCat : Type (u + 1) :=
   ObjectProperty.FullSubcategory
-    (C := CategoricalPullback magmaForget magmaForget) IsDistributive
+    (C := CategoricalPullback magmaForget additiveMagmaForget) IsDistributive
 
 /-- Distributivity classifier on `MagmasWithTwoOperations`. -/
 noncomputable def distributive : Classifier MagmasWithTwoOperations where
   total := Cat.of DistributiveTwoOpCat.{u}
   forget :=
     (ObjectProperty.ι
-        (C := CategoricalPullback magmaForget magmaForget) IsDistributive).toCatHom
+        (C := CategoricalPullback magmaForget additiveMagmaForget) IsDistributive).toCatHom
 
 /-- The two operations carried by this object form a division ring.
 This is a property classifier on the two-operation host. It is **not** Magmas.Inverse. -/
-def IsDivisionRingUnderlyingSet (x : CategoricalPullback magmaForget magmaForget) : Prop :=
+def IsDivisionRingUnderlyingSet
+    (x : CategoricalPullback magmaForget additiveMagmaForget) : Prop :=
   let mulOnFst : x.fst → x.fst → x.fst := (· * ·)
   ∃ D : DivisionRing x.fst,
     let _ : DivisionRing x.fst := D
@@ -86,14 +97,14 @@ def IsDivisionRingUnderlyingSet (x : CategoricalPullback magmaForget magmaForget
 
 abbrev DivisionTwoOpCat : Type (u + 1) :=
   ObjectProperty.FullSubcategory
-    (C := CategoricalPullback magmaForget magmaForget) IsDivisionRingUnderlyingSet
+    (C := CategoricalPullback magmaForget additiveMagmaForget) IsDivisionRingUnderlyingSet
 
 /-- Division classifier on `MagmasWithTwoOperations` (host for Rings.Division). -/
 noncomputable def division : Classifier MagmasWithTwoOperations where
   total := Cat.of DivisionTwoOpCat.{u}
   forget :=
     (ObjectProperty.ι
-        (C := CategoricalPullback magmaForget magmaForget) IsDivisionRingUnderlyingSet).toCatHom
+        (C := CategoricalPullback magmaForget additiveMagmaForget) IsDivisionRingUnderlyingSet).toCatHom
 
 /-- Combinatorial crystal: underlying set with Kashiwara operators. -/
 structure Crystal where

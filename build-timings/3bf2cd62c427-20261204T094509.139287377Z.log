@@ -1,0 +1,21 @@
+run: 3bf2cd62c427-20261204T094509.139287377Z
+revision: 3bf2cd62c42781c3e2fb3ab44c81e0e3b8a7a4ba
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.Algebra.Concrete.GroundingTests
+⚠ [1802/2104] Replayed LeanCategories.Foundation.Mathlib
+warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+⚠ [2046/2104] Replayed LeanCategories.Algebra.Concrete.Magmas
+warning: LeanCategories/Algebra/Concrete/Magmas.lean:119:1: '/-- Forgetful to the selected unital-magma host. -/
+def toUnitalMagmaFunctor : UnitalMagmaWithInv.{u} ⥤ UnitalMagma.{u}
+    where
+  obj A := A.toUnitalMagma
+  map {A B} f := f.toHom' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+✔ [6723/6724] Built LeanCategories.Algebra.Concrete.GroundingTests (650ms)
+Build completed successfully (6724 jobs).
+build-timing: exit status 0

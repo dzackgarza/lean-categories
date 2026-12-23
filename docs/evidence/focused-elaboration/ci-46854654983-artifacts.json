@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 15593115690,
+      "node_id": "MDg6QXJ0aWZhY3QxNTU5MzExNTY5MA==",
+      "name": "build-timings",
+      "size_in_bytes": 161195,
+      "url": "https://api.github.com/repos/dzackgarza/lean-categories/actions/artifacts/15593115690",
+      "archive_download_url": "https://api.github.com/repos/dzackgarza/lean-categories/actions/artifacts/15593115690/zip",
+      "expired": false,
+      "digest": "sha256:ab8e6f87e7b2e4f789fb17bc4eb8900082908c91c6b81c969034de3cdb2008dd",
+      "created_at": "2026-12-02T10:08:34Z",
+      "updated_at": "2026-12-02T10:08:34Z",
+      "expires_at": "2027-03-02T09:48:07Z",
+      "workflow_run": {
+        "id": 46854654983,
+        "repository_id": 1308241206,
+        "head_repository_id": 1308241206,
+        "head_branch": "main",
+        "head_sha": "d950545c1ae8c45a4bbbf88d23e84874d559485a"
+      }
+    }
+  ]
+}

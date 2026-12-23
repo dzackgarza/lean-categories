@@ -1,0 +1,2 @@
+lean-admission: entry_utc=2026-12-05T00:12:09Z entry_ms=1907060 budget_ms=600000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=scripts/build-timing.sh --log lake check --json 
+lean-admission: acquired_ms=1907090 wait_ms=30 remaining_ms=599970

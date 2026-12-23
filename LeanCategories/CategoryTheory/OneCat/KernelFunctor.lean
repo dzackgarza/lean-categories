@@ -6,6 +6,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
 @[expose] public section
 
+
+
 open CategoryTheory CategoryTheory.Limits
 
 namespace LeanCategories
@@ -14,10 +16,12 @@ universe v u
 
 variable (C : Type u) [Category.{v} C]
 
+/-- Monomorphisms, as a property of arrows: the subobjects of `C` are its full subcategory. -/
 def isMonoArrow : ObjectProperty (Arrow C) := fun f ↦ Mono f.hom
 
 variable [HasZeroMorphisms C] [HasKernels C]
 
+/-- The kernel of an arrow, with its inclusion, as a monomorphism. -/
 @[simps]
 noncomputable def kernelFunctor : Arrow C ⥤ (isMonoArrow C).FullSubcategory where
   obj f := ⟨Arrow.mk (kernel.ι f.hom), inferInstanceAs (Mono (kernel.ι f.hom))⟩
@@ -40,10 +44,13 @@ universe v u
 
 variable (C : Type u) [Category.{v} C]
 
+/-- Epimorphisms as chosen quotient arrows, retaining their projections. -/
 def isEpiArrow : ObjectProperty (Arrow C) := fun f ↦ Epi f.hom
 
 variable [HasZeroMorphisms C] [HasCokernels C]
 
+/-- A cokernel together with its actual projection. Commutative squares act by
+`cokernel.map`; the universal laws remain formal specifications of this construction. -/
 @[simps]
 noncomputable def cokernelFunctor : Arrow C ⥤ (isEpiArrow C).FullSubcategory where
   obj f := ⟨Arrow.mk (cokernel.π f.hom), inferInstanceAs (Epi (cokernel.π f.hom))⟩

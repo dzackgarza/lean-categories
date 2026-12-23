@@ -1,0 +1,1362 @@
+run=cab1c59f stage=reproduce-localization-target revision=42173299df5f0e11fb3152cc1a610c0ea7a42a57 toolchain=leanprover/lean4:v4.37.0-rc1 mathlib=e5c22707fb09aec4979c1180a35373a7ad3c365a host=Linux 6.8.0-147-generic x86_64 GNU/Linux input=LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Localization.lean command=flock-w-600-lake-build-fail-fast
+started=2026-11-30T19:38:24Z
+⚠ [5480/5526] Replayed LeanCategories.CategoryTheory.EqToHom
+warning: LeanCategories/CategoryTheory/EqToHom.lean:27:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/EqToHom.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/EqToHom.lean:35:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/EqToHom.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5800/5838] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Biproducts
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Biproducts.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5802/5838] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Defs
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Defs.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5818/5838] Replayed LeanCategories.CategoryTheory.Monoidal.Braided.Adjunction
+warning: LeanCategories/CategoryTheory/Monoidal/Braided/Adjunction.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5822/5874] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.FinitePresentation
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/FinitePresentation.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5834/5874] Replayed LeanCategories.CategoryTheory.Monoidal.Braided.Basic
+warning: LeanCategories/CategoryTheory/Monoidal/Braided/Basic.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5844/5874] Replayed LeanCategories.CategoryTheory.MorphismProperty.Colimits
+warning: LeanCategories/CategoryTheory/MorphismProperty/Colimits.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5846/5874] Replayed LeanCategories.LinearAlgebra.DirectSum.Finsupp
+warning: LeanCategories/LinearAlgebra/DirectSum/Finsupp.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5848/5874] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Restriction
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Restriction.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Restriction.lean:88:25: Numeric projections are disallowed.
+
+  [apply] Instead, use `.obj`.
+
+To allow numeric projections for all terms of type `ObjectProperty.FullSubcategory`, add `@[allow_numeric_proj]` at the declaration site of `ObjectProperty.FullSubcategory`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Restriction.lean:88:58: Numeric projections are disallowed.
+
+  [apply] Instead, use `.obj`.
+
+To allow numeric projections for all terms of type `ObjectProperty.FullSubcategory`, add `@[allow_numeric_proj]` at the declaration site of `ObjectProperty.FullSubcategory`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [5864/5932] Replayed LeanCategories.Algebra.Category.ModuleCat.Presheaf.IsMonoidalW
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/IsMonoidalW.lean:23:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5866/5932] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Basic
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Basic.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5868/5932] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Monoidal
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Monoidal.lean:20:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Monoidal.lean:151:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                              ↓
+  ⏎`sheafificationUnitIso`. -/⏎⏎theorem sheafification_ε :⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Monoidal.lean:167:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                              ↓
+  ⏎`sheafificationUnitIso`. -/⏎⏎theorem sheafification_η :⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+⚠ [5870/5932] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Free.Basic
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Free/Basic.lean:21:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Free/Basic.lean:41:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Free/Basic.lean:44:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Free/Basic.lean:46:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Free/Basic.lean:50:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5920/5986] Replayed LeanCategories.CategoryTheory.Sites.Limits
+warning: LeanCategories/CategoryTheory/Sites/Limits.lean:20:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5924/5986] Replayed LeanCategories.CategoryTheory.Sites.Whiskering
+warning: LeanCategories/CategoryTheory/Sites/Whiskering.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5926/5986] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Exactness
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Exactness.lean:27:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Exactness.lean:49:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Exactness.lean:51:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5928/5986] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.GeneratingSections
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/GeneratingSections.lean:23:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5930/5986] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Refinement
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Refinement.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5940/5986] Replayed LeanCategories.Algebra.Category.ModuleCat.Presheaf.MonoidalClosed
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/MonoidalClosed.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/MonoidalClosed.lean:31:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5946/5986] Replayed LeanCategories.CategoryTheory.Monoidal.Closed.Preadditive
+warning: LeanCategories/CategoryTheory/Monoidal/Closed/Preadditive.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5948/5986] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Closed
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Closed.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Closed.lean:72:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5952/5986] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Basic
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Restriction/Basic.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5964/5986] Replayed LeanCategories.CategoryTheory.Sites.CoversTop
+warning: LeanCategories/CategoryTheory/Sites/CoversTop.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Sites/CoversTop.lean:72:19: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/CategoryTheory/Sites/CoversTop.lean:73:14: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/CategoryTheory/Sites/CoversTop.lean:74:20: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/CategoryTheory/Sites/CoversTop.lean:75:15: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [5966/5986] Replayed LeanCategories.Algebra.Category.ModuleCat.Presheaf.Evaluation
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/Evaluation.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5986/6024] Replayed LeanCategories.Algebra.DirectSum.Internal
+warning: LeanCategories/Algebra/DirectSum/Internal.lean:177:69: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/DirectSum/Internal.lean:266:34: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/DirectSum/Internal.lean:389:20: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/DirectSum/Internal.lean:458:51: `LinearEquiv.coe_coe` has been deprecated: Use `LinearEquiv.coe_toLinearMap` instead
+
+Hint: Replace the deprecated name:
+  L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵c̵o̵e̵L̲i̲n̲e̲a̲r̲E̲q̲u̲i̲v̲.̲c̲o̲e̲_̲t̲o̲L̲i̲n̲e̲a̲r̲M̲a̲p̲
+warning: LeanCategories/Algebra/DirectSum/Internal.lean:540:57: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/DirectSum/Internal.lean:561:73: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/DirectSum/Internal.lean:564:66: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/DirectSum/Internal.lean:566:32: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/DirectSum/Internal.lean:652:66: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/DirectSum/Internal.lean:662:26: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/DirectSum/Internal.lean:662:50: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [6106/6132] Replayed LeanCategories.Algebra.Category.ModuleCat.Presheaf.ExtensionByZero
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/ExtensionByZero.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6108/6132] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.ExtensionByZero
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/ExtensionByZero.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6110/6178] Replayed LeanCategories.AlgebraicGeometry.Modules.Restriction.Basic
+warning: LeanCategories/AlgebraicGeometry/Modules/Restriction/Basic.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6112/6178] Replayed LeanCategories.AlgebraicGeometry.Modules.Quasicoherent.Restriction
+warning: LeanCategories/AlgebraicGeometry/Modules/Quasicoherent/Restriction.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Quasicoherent/Restriction.lean:112:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Quasicoherent/Restriction.lean:122:59: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Quasicoherent/Restriction.lean:123:66: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [6114/6178] Replayed LeanCategories.CategoryTheory.Limits.Lattice
+warning: LeanCategories/CategoryTheory/Limits/Lattice.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6116/6178] Replayed LeanCategories.AlgebraicGeometry.Scheme.Opens
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:129:55: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:129:67: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:129:73: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:129:75: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:134:66: Numeric projections are disallowed.
+
+  [apply] Instead, use `.is_open'`.
+
+To allow numeric projections for all terms of type `Opens`, add `@[allow_numeric_proj]` at the declaration site of `Opens`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:168:40: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:169:34: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:178:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:179:41: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:179:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:182:62: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:182:72: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:182:74: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:186:65: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:189:68: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:189:74: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:189:81: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:189:88: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:189:90: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:190:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:192:38: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:192:79: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:192:84: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:193:10: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:195:17: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:195:22: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:197:32: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:197:74: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:197:79: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:198:12: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:200:18: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:200:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:215:66: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:216:42: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:218:82: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:229:59: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:230:22: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:232:90: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:275:82: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:277:65: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:278:28: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:281:52: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Scheme/Opens.lean:283:88: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [6118/6178] Replayed LeanCategories.Algebra.Group.Action.Pow
+warning: LeanCategories/Algebra/Group/Action/Pow.lean:38:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Group/Action/Pow.lean:40:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Group/Action/Pow.lean:42:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6120/6178] Replayed LeanCategories.AlgebraicGeometry.Modules.Localization
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:301:70: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:301:84: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:302:46: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:302:50: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:337:52: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:337:54: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:350:77: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:471:24: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:471:57: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:472:24: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:474:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:474:49: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:480:26: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:487:77: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:488:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:488:39: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:488:50: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:488:52: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:488:74: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:488:76: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:489:8: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:489:10: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:490:17: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:490:34: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:490:57: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:492:17: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:492:34: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:492:57: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Localization.lean:502:20: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [6126/6178] Replayed LeanCategories.CategoryTheory.Limits.Shapes.Biproduct
+warning: LeanCategories/CategoryTheory/Limits/Shapes/Biproduct.lean:22:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Limits/Shapes/Biproduct.lean:44:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Limits/Shapes/Biproduct.lean:46:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6128/6178] Replayed LeanCategories.CategoryTheory.ObjectProperty
+warning: LeanCategories/CategoryTheory/ObjectProperty.lean:21:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6130/6178] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Biprod
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Biprod.lean:22:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Biprod.lean:51:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6134/6178] Replayed LeanCategories.CategoryTheory.Monoidal.Rigid.Basic
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Basic.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Basic.lean:31:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Basic.lean:42:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Basic.lean:45:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Basic.lean:49:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Basic.lean:51:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Basic.lean:53:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Basic.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6136/6178] Replayed LeanCategories.CategoryTheory.Monoidal.TensorPow.Basic
+warning: LeanCategories/CategoryTheory/Monoidal/TensorPow/Basic.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/TensorPow/Basic.lean:22:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/TensorPow/Basic.lean:26:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/TensorPow/Basic.lean:29:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/TensorPow/Basic.lean:40:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6138/6178] Replayed LeanCategories.CategoryTheory.Monoidal.Rigid.Preadditive
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Preadditive.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Preadditive.lean:35:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Preadditive.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6140/6178] Replayed LeanCategories.CategoryTheory.Monoidal.Rigid.Biproduct
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Biproduct.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Biproduct.lean:43:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Biproduct.lean:49:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6142/6178] Replayed LeanCategories.CategoryTheory.Monoidal.Rigid.Closed
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Closed.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Closed.lean:47:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Closed.lean:51:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Closed.lean:54:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Closed.lean:165:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6144/6178] Replayed LeanCategories.CategoryTheory.Monoidal.Closed.Basic
+warning: LeanCategories/CategoryTheory/Monoidal/Closed/Basic.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6146/6178] Replayed LeanCategories.CategoryTheory.Monoidal.Rigid.OfClosed
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/OfClosed.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/OfClosed.lean:38:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/OfClosed.lean:40:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/OfClosed.lean:54:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/OfClosed.lean:249:0: Definition `LeanCategories.hasLeftDualOfIsIsoDualTensorIhomApp` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+⚠ [6150/6178] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.LocalIsomorphism
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/LocalIsomorphism.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6152/6178] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.FinitePresentationDescent
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/FinitePresentationDescent.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6154/6206] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Dual
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Dual.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Dual.lean:31:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Dual.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Dual.lean:47:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Dual.lean:48:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Dual.lean:160:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6156/6206] Replayed LeanCategories.Algebra.Category.ModuleCat.Monoidal.Free
+warning: LeanCategories/Algebra/Category/ModuleCat/Monoidal/Free.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6158/6206] Replayed LeanCategories.Algebra.Category.ModuleCat.Presheaf.FreeYoneda
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/FreeYoneda.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/FreeYoneda.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/FreeYoneda.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/FreeYoneda.lean:44:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6160/6206] Replayed LeanCategories.CategoryTheory.Adjunction.Mates
+warning: LeanCategories/CategoryTheory/Adjunction/Mates.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6162/6206] Replayed LeanCategories.CategoryTheory.Functor.TwoSquare
+warning: LeanCategories/CategoryTheory/Functor/TwoSquare.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6164/6206] Replayed LeanCategories.CategoryTheory.Monoidal.Functor
+warning: LeanCategories/CategoryTheory/Monoidal/Functor.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6166/6206] Replayed LeanCategories.CategoryTheory.Monoidal.Closed.Functor
+warning: LeanCategories/CategoryTheory/Monoidal/Closed/Functor.lean:22:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6170/6206] Replayed LeanCategories.CategoryTheory.Monoidal.Opposite
+warning: LeanCategories/CategoryTheory/Monoidal/Opposite.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6172/6206] Replayed LeanCategories.CategoryTheory.Monoidal.Rigid.Mate
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Mate.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6174/6238] Replayed LeanCategories.CategoryTheory.Monoidal.Rigid.DualFunctor
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/DualFunctor.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/DualFunctor.lean:53:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/DualFunctor.lean:58:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/DualFunctor.lean:60:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/DualFunctor.lean:63:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/DualFunctor.lean:65:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/DualFunctor.lean:67:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/DualFunctor.lean:71:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/DualFunctor.lean:78:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/DualFunctor.lean:84:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/DualFunctor.lean:191:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/DualFunctor.lean:204:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6176/6238] Replayed LeanCategories.CategoryTheory.Monoidal.Rigid.Functor
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Functor.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6180/6238] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Hom
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Hom.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6182/6238] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Over
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Over.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6191/6260] Replayed LeanCategories.Algebra.Category.ModuleCat.Monoidal.ChangeOfRings
+warning: LeanCategories/Algebra/Category/ModuleCat/Monoidal/ChangeOfRings.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6193/6260] Replayed LeanCategories.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/ChangeOfRings.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6195/6260] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Pushforward.Basic
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Pushforward/Basic.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6203/6260] Replayed LeanCategories.CategoryTheory.Monoidal.Rigid.Subcategory
+warning: LeanCategories/CategoryTheory/Monoidal/Rigid/Subcategory.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6207/6260] Replayed LeanCategories.AlgebraicGeometry.AffineScheme
+warning: LeanCategories/AlgebraicGeometry/AffineScheme.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/AffineScheme.lean:79:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/AffineScheme.lean:85:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/AffineScheme.lean:181:11: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/AffineScheme.lean:349:14: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/AffineScheme.lean:350:27: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [6213/6260] Built LeanCategories.Algebra.Category.ModuleCat.Presheaf.Pushforward (9.9s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/Pushforward.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/Pushforward.lean:22:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6215/6260] Built LeanCategories.AlgebraicGeometry.Modules.GlobalSections (25s)
+warning: LeanCategories/AlgebraicGeometry/Modules/GlobalSections.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6217/6260] Built LeanCategories.Algebra.Category.ModuleCat.Presheaf.TensorFreeYoneda (16s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/TensorFreeYoneda.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/TensorFreeYoneda.lean:27:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6219/6260] Built LeanCategories.Algebra.Category.ModuleCat.Presheaf.InternalHom (38s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/InternalHom.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/InternalHom.lean:33:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/InternalHom.lean:35:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/InternalHom.lean:53:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/InternalHom.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/InternalHom.lean:61:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/InternalHom.lean:125:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6221/6260] Built LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Presentation (78s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Presentation.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6223/6260] Built LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pushforward (116s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Pushforward.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Pushforward.lean:129:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                                                ↓
+  ⏎/-- On sections over `U`, the unit map of the pushforward of presheaves of modules is `φ`. -/⏎⏎lemma presheafPushforward_ε_app_apply (U : Cᵒᵖ) (r : S.obj.obj U) :⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Pushforward.lean:136:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                                                    ↓
+  ⏎pure tensor `m ⊗ₜ n` over `S.obj.obj U` to the same pure tensor over `R.obj.obj (F.op.obj U)`. -/⏎⏎lemma presheafPushforward_μ_app_tmul (M N : PresheafOfModulesOfCommRing.{u} R.obj)⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+⚠ [6225/6260] Built LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Monoidal (121s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Restriction/Monoidal.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6227/6260] Built LeanCategories.Algebra.Category.ModuleCat.Sheaf.InternalHom.Basic (59s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/InternalHom/Basic.lean:20:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/InternalHom/Basic.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6229/6260] Built LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Closed (61s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Restriction/Closed.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6231/6260] Built LeanCategories.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Monoidal (119s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Monoidal.lean:21:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Monoidal.lean:113:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option synthInstance.maxHeartbeats 800000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Monoidal.lean:132:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option synthInstance.maxHeartbeats 800000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Monoidal.lean:148:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option synthInstance.maxHeartbeats 800000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Monoidal.lean:167:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option synthInstance.maxHeartbeats 800000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Monoidal.lean:179:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option synthInstance.maxHeartbeats 800000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+⚠ [6233/6260] Built LeanCategories.Algebra.Category.ModuleCat.Sheaf.LocallyFree (15s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/LocallyFree.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/LocallyFree.lean:31:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/LocallyFree.lean:60:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/LocallyFree.lean:274:65: Numeric projections are disallowed.
+
+  [apply] Instead, use `.invFun`.
+
+To allow numeric projections for all terms of type `Equiv`, add `@[allow_numeric_proj]` at the declaration site of `Equiv`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [6235/6260] Built LeanCategories.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree (5.5s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/FiniteLocallyFree.lean:22:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/FiniteLocallyFree.lean:47:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/FiniteLocallyFree.lean:52:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/FiniteLocallyFree.lean:54:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/FiniteLocallyFree.lean:130:64: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [6237/6260] Built LeanCategories.Algebra.Category.ModuleCat.Sheaf.LocalDuality (8.1s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/LocalDuality.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6239/6260] Built LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.FiniteLocallyFree (8.1s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/FiniteLocallyFree.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6241/6260] Built LeanCategories.Algebra.Category.ModuleCat.Sheaf.Dualizable (7.5s)
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Dualizable.lean:20:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Dualizable.lean:29:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6243/6260] Built LeanCategories.AlgebraicGeometry.Modules.Tensor.Product (36s)
+warning: LeanCategories/AlgebraicGeometry/Modules/Tensor/Product.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Tensor/Product.lean:25:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Tensor/Product.lean:34:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Tensor/Product.lean:42:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6245/6260] Built LeanCategories.AlgebraicGeometry.Modules.InternalHom.GlobalSections (25s)
+warning: LeanCategories/AlgebraicGeometry/Modules/InternalHom/GlobalSections.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6247/6260] Built LeanCategories.AlgebraicGeometry.Modules.Dual (11s)
+warning: LeanCategories/AlgebraicGeometry/Modules/Dual.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6249/6260] Built LeanCategories.AlgebraicGeometry.Modules.Pullback.Basic (84s)
+warning: LeanCategories/AlgebraicGeometry/Modules/Pullback/Basic.lean:24:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Pullback/Basic.lean:311:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Pullback/Basic.lean:380:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6251/6260] Built LeanCategories.AlgebraicGeometry.Modules.Quasicoherent.Basic (12s)
+warning: LeanCategories/AlgebraicGeometry/Modules/Quasicoherent/Basic.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6253/6260] Built LeanCategories.AlgebraicGeometry.Modules.Quasicoherent.Colimits (26s)
+warning: LeanCategories/AlgebraicGeometry/Modules/Quasicoherent/Colimits.lean:46:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Quasicoherent/Colimits.lean:54:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Quasicoherent/Colimits.lean:114:72: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Quasicoherent/Colimits.lean:116:45: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [6255/6260] Built LeanCategories.AlgebraicGeometry.Modules.AffineGlobalSections (23s)
+warning: LeanCategories/AlgebraicGeometry/Modules/AffineGlobalSections.lean:194:69: Numeric projections are disallowed.
+
+  [apply] Instead, use `.is_open'`.
+
+To allow numeric projections for all terms of type `Opens`, add `@[allow_numeric_proj]` at the declaration site of `Opens`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+✔ [6257/6260] Built LeanCategories.AlgebraicGeometry.Modules.GradedAlgebra.Sections (66s)
+✖ [6259/6260] Building LeanCategories.AlgebraicGeometry.Modules.GradedAlgebra.Localization (15s)
+trace: .> LEAN_PATH=/repos/lean-categories/.scratch/wt244-red/.lake/packages/Cli/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/checkdecls/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/batteries/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/Qq/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/aesop/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/proofwidgets/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/importGraph/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/plausible/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/BrauerGroup/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/mathlib/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean /repos/lean-categories/.scratch/wt244-red/LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Localization.lean -o /repos/lean-categories/.scratch/wt244-red/.lake/build/lib/lean/LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Localization.olean -i /repos/lean-categories/.scratch/wt244-red/.lake/build/lib/lean/LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Localization.ilean -c /repos/lean-categories/.scratch/wt244-red/.lake/build/ir/LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Localization.c --setup /repos/lean-categories/.scratch/wt244-red/.lake/build/ir/LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Localization.setup.json --json
+error: LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Localization.lean:142:59: Invalid field `toLinearMap`: The environment does not contain `Function.toLinearMap`, so it is not possible to project the field `toLinearMap` from an expression
+  AlgHom.mk ↑(A.restrictGradedSectionsGradedHom (homOfLE ⋯)) ⋯
+of type
+  (∀ (r : ↑Γ(X, U)) (a : ⨁ (n : ℕ), ↑Γ(A.X n, U)),
+      (↑↑↑(A.restrictGradedSectionsGradedHom (homOfLE ⋯))).toFun (r • a) =
+        r • (↑↑↑(A.restrictGradedSectionsGradedHom (homOfLE ⋯))).toFun a) →
+    (⨁ (n : ℕ), ↑Γ(A.X n, U)) →ₐ[↑Γ(X, U)] ⨁ (n : ℕ), ↑Γ(A.X n, X.basicOpen f)
+error: LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Localization.lean:159:30: Type mismatch
+  CommMon.restrictGradedSectionsGradedHom_apply A ?m.412 x
+has type
+  (A.restrictGradedSectionsGradedHom ?m.412) x = (A.restrictGradedSections ?m.412) x
+but is expected to have type
+  ?m.406 x = ?m.407 x
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  CommMon.restrictGradedSectionsGradedHom ↦ 13
+warning: LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Localization.lean:173:52: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+Some required targets logged failures:
+- LeanCategories.AlgebraicGeometry.Modules.GradedAlgebra.Localization
+error: build failed
+Command exited with non-zero status 1
+elapsed=8:44.22 max_rss_kb=27648 exit=1
+finished=2026-11-30T19:47:08Z
+observed_exit=1

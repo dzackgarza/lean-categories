@@ -1,8 +1,3 @@
-/-
-Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: The Tau Ceti contributors
--/
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
@@ -14,13 +9,15 @@ public import LeanCategories.CategoryTheory.Monoidal.Functor
 /-!
 # Pushforward of sheaves of modules is lax symmetric monoidal
 
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+
 ## Provenance (lean-categories#22)
 
 Ported from `TauCeti/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Pushforward.lean` (The Tau Ceti contributors, Apache 2.0), commit
 `ca32605ff53921fa0689dd312618b7cfaafa7e43`, namespaces renamed `TauCeti` →
 `LeanCategories`. The unit's provenance and search record is in
 `LeanCategories/AlgebraicGeometry/RelativeSpec/Basic.lean`.
-
 
 Let `F : C ⥤ D` be a continuous functor between small sites, `R` and `S` sheaves of commutative
 rings on `D` and `C`, and `φ : S ⟶ F_* R` a morphism of the underlying sheaves of rings. This file
@@ -82,6 +79,8 @@ maps of the pullback along a composite are the composites of the comparison maps
 
 * The Stacks Project, *Sheaves of Modules*, Lemma 03EL (pullback of a tensor product), which
   shows that the comparison map of pullback constructed here is an isomorphism.
+
+Authors: The Tau Ceti contributors
 -/
 
 public section
@@ -107,8 +106,6 @@ variable {D : Type u} [SmallCategory D] {K : GrothendieckTopology D}
 /-- The pushforward of presheaves of modules is lax monoidal, sectionwise
 (`LeanCategories.PresheafOfModules.pushforwardLaxMonoidal`). It is characterized by
 `presheafPushforward_ε_app_apply` and `presheafPushforward_μ_app_tmul`. -/
--- A definition rather than an `instance`, whose body would be exported, so that its body, which
--- uses `commRingCatHom`, stays unexported.
 @[instance_reducible]
 def presheafPushforwardLaxMonoidal : (presheafPushforward φ).LaxMonoidal :=
   PresheafOfModules.pushforwardLaxMonoidal F (commRingCatHom φ)
@@ -116,7 +113,6 @@ def presheafPushforwardLaxMonoidal : (presheafPushforward φ).LaxMonoidal :=
 attribute [instance] presheafPushforwardLaxMonoidal
 
 /-- The sectionwise tensor map of pushforward of presheaves of modules respects symmetry. -/
--- As for `presheafPushforwardLaxMonoidal`, keep the body using `commRingCatHom` unexported.
 @[instance_reducible]
 def presheafPushforwardLaxBraided : (presheafPushforward φ).LaxBraided where
   toLaxMonoidal := presheafPushforwardLaxMonoidal φ
@@ -242,8 +238,6 @@ lemma pushforward_ε : Functor.LaxMonoidal.ε (_root_.SheafOfModules.pushforward
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     exact presheafPushforward_ε_app_apply φ U
-  -- The unit of `forget` is the identity, which `h₂` removes without rewriting inside the
-  -- composite, whose source is `𝟙_` only up to unfolding `SheafOfModules.unit`.
   have h₂ : (PresheafOfModules.sheafification.{u} (𝟙 (ringCatSheaf S).obj)).map
       (Functor.LaxMonoidal.ε (presheafPushforward φ) ≫ (presheafPushforward φ).map
         (Functor.LaxMonoidal.ε (_root_.SheafOfModules.forget (ringCatSheaf R)))) =
@@ -273,9 +267,6 @@ lemma pushforward_μ (M N : SheafOfModules.{u} (ringCatSheaf R)) :
   rw [pushforwardLaxMonoidal, Functor.LaxMonoidal.transport_μ, Functor.LaxMonoidal.comp_μ,
     Functor.LaxMonoidal.comp_μ, Functor.comp_map, assoc, assoc, ← Functor.map_comp_assoc,
     SheafOfModules.tensorUnderlyingIso_hom, assoc]
-  -- The two sides differ by `presheafPushforwardSheafificationIso_hom_app` and
-  -- `presheafPushforwardSheafificationIso_inv_app`, which `rw` cannot apply here: the objects
-  -- `(forget _).obj M` and `M.val` of the composite agree only after unfolding `forget`.
   rfl
 
 /-- The tensor map of the pushforward of sheaves of modules, read on underlying presheaves along
@@ -309,8 +300,6 @@ lemma pushforward_μ_app_tmul (M N : SheafOfModules.{u} (ringCatSheaf R)) (U : C
       (F.op.obj U) (m ⊗ₜ[R.obj.obj (F.op.obj U)] n) := by
   have h := congrArg (fun p ↦ (p.app U).hom (m ⊗ₜ[S.obj.obj U] n))
     (forget_μ_comp_map_pushforward_μ φ M N)
-  -- Evaluate the presheaf composites as functions; their restriction-of-scalars wrappers
-  -- prevent rewriting the bundled module compositions directly.
   change (Functor.LaxMonoidal.μ (_root_.SheafOfModules.pushforward φ) M N).val.app U
       ((Functor.LaxMonoidal.μ (_root_.SheafOfModules.forget (ringCatSheaf S))
         ((_root_.SheafOfModules.pushforward φ).obj M)
@@ -331,8 +320,6 @@ instance pushforwardLaxBraided : (_root_.SheafOfModules.pushforward φ).LaxBraid
     apply tensor_hom_ext
     simp only [Functor.map_comp]
     rw [forget_μ_comp_map_pushforward_μ_assoc]
-    -- The sectionwise characterization writes the objects as `M.val` rather than
-    -- `(forget _).obj M`; `erw` unfolds this wrapper when applying the braiding laws.
     erw [Functor.LaxBraided.braided_assoc]
     rw [forget_μ_comp_map_pushforward_μ, forget_map_pushforward_map]
     erw [Category.assoc, ← Functor.map_comp]
@@ -369,8 +356,6 @@ instance isMonoidal_pushforwardComp_hom :
     NatTrans.IsMonoidal (_root_.SheafOfModules.pushforwardComp φ ψ).hom where
   unit := by
     rw [Functor.LaxMonoidal.comp_ε, pushforward_ε, pushforward_ε, pushforward_ε]
-    -- On each object, `pushforwardComp` is the identity and the unit map along the composite is
-    -- the composite of the unit maps.
     ext U : 3
     rfl
   tensor M N := by
@@ -388,18 +373,13 @@ instance isMonoidal_pushforwardComp_hom :
           (presheafPushforward φ).map ((presheafPushforward ψ).map
             (Functor.LaxMonoidal.μ (_root_.SheafOfModules.forget (ringCatSheaf T)) M N)) := by
       rw [← Functor.map_comp, ← Functor.map_comp, forget_μ_comp_map_pushforward_μ]
-      -- The two sides differ only in how the objects `(forget _).obj M` and `M.val` are written.
       rfl
     refine (Category.assoc _ _ _).trans ?_
     refine (congrArg (_ ≫ ·) (Category.assoc _ _ _).symm).trans ?_
     refine (congrArg (fun x ↦ _ ≫ x ≫ _) e).trans ?_
     simp only [forget_map_pushforwardComp_hom_app]
-    -- The identities `forget_map_pushforwardComp_hom_app` are between objects that agree only up
-    -- to unfolding the pushforward along the composite, so the unit laws are applied with `erw`.
     erw [comp_id, tensorHom_id, id_whiskerRight, id_comp, presheafPushforward_μ_comp_assoc,
       presheafPushforward_map_map]
-    -- The two sides now differ only in whether the objects are written through the composite of
-    -- the pushforwards or through the pushforward along the composite.
     rfl
 
 end Comp
@@ -465,7 +445,7 @@ variable {E : Type u} [SmallCategory E] {L : GrothendieckTopology E}
 pullbacks, through the composition isomorphism `SheafOfModules.pullbackComp`. -/
 lemma pullback_comp_η :
     Functor.OplaxMonoidal.η (_root_.SheafOfModules.pullback.{u} (F := F ⋙ G)
-        (R := ringCatSheaf T) (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ)) =
+        (R := ringCatSheaf T) (_root_.SheafOfModules.pushforwardCompHom φ ψ)) =
       (_root_.SheafOfModules.pullbackComp φ ψ).inv.app (𝟙_ _) ≫
         (_root_.SheafOfModules.pullback ψ).map
           (Functor.OplaxMonoidal.η (_root_.SheafOfModules.pullback φ)) ≫
@@ -484,7 +464,7 @@ two pullbacks, through the composition isomorphism `SheafOfModules.pullbackComp`
 isomorphism of oplax monoidal functors. -/
 lemma pullback_comp_δ (M N : SheafOfModules.{u} (ringCatSheaf S)) :
     Functor.OplaxMonoidal.δ (_root_.SheafOfModules.pullback.{u} (F := F ⋙ G) (R := ringCatSheaf T)
-        (φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ)) M N =
+        (_root_.SheafOfModules.pushforwardCompHom φ ψ)) M N =
       (_root_.SheafOfModules.pullbackComp φ ψ).inv.app (M ⊗ N) ≫
         (_root_.SheafOfModules.pullback ψ).map
           (Functor.OplaxMonoidal.δ (_root_.SheafOfModules.pullback φ) M N) ≫

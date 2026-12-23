@@ -1,0 +1,136 @@
+run: 8c29c7268fbe-20261204T075722.871683057Z
+revision: 8c29c7268fbef8e71d4fed7426a23fb8eaff7a0b
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.Grounding
+⚠ [1797/1926] Replayed LeanCategories.Foundation.Mathlib
+warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+✔ [1917/1926] Built LeanCategories.CategoryTheory.OneCat.CategoricalPullback (639ms)
+✔ [1919/1926] Built LeanCategories.CategoryTheory.OneCat.OperationClassifier (400ms)
+✔ [1921/1926] Built LeanCategories.CategoryTheory.OneCat.DiagramExtension (342ms)
+✔ [1923/1926] Built LeanCategories.CategoryTheory.OneCat.OperadicMatching (709ms)
+✖ [1925/1926] Building LeanCategories.CategoryTheory.OneCat.Grounding (601ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/build/lib/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/LeanCategories/CategoryTheory/OneCat/Grounding.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/build/lib/lean/LeanCategories/CategoryTheory/OneCat/Grounding.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/build/lib/lean/LeanCategories/CategoryTheory/OneCat/Grounding.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/build/ir/LeanCategories/CategoryTheory/OneCat/Grounding.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/build/ir/LeanCategories/CategoryTheory/OneCat/Grounding.setup.json --json
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:49:47: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:54:40: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:60:62: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:66:58: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:67:38: Unknown identifier `Sets`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:67:71: Unknown identifier `Sets`
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:72:18: declaration uses `sorry`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:85:22: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:100:21: too many explicit universe levels for `LeanCategories.E1Alg`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:100:21: too many explicit universe levels for `LeanCategories.E1Alg`
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:99:2: declaration uses `sorry`
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:99:2: declaration uses `sorry`
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:99:2: declaration uses `sorry`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:106:20: too many explicit universe levels for `LeanCategories.E1Alg`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:106:0: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'operationObj', which is 'noncomputable'
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:115:30: too many explicit universe levels for `LeanCategories.E1Alg`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:123:28: too many explicit universe levels for `LeanCategories.E1Alg`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:127:29: too many explicit universe levels for `LeanCategories.E1Alg`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:151:47: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:151:47: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:160:43: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:160:43: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:188:50: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:188:50: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:201:59: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:201:59: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:241:54: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:241:54: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:267:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:273:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:267:4: Unused tactic linter: `have hbase : ∀ a, baseApply f.hom a = baseApply g.hom a :=
+  by
+  intro a
+  have hm : (⇑(E1Alg.toMonCat.map f)) a = (⇑(E1Alg.toMonCat.map g)) a :=
+    congrFun (congrArg (fun t : (E1Alg.toMonCat.obj A ⟶ E1Alg.toMonCat.obj B) => ⇑t) h) a
+  simpa using hm` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:273:4: Unused tactic linter: `exact E1Alg.Hom.ext (opTwoHom_ext hbase)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:284:7: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:285:7: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:284:7: Unused tactic linter: `refine MonCat.hom_ext ?_` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:285:7: Unused tactic linter: `exact MonoidHom.ext fun a => rfl` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:289:14: Function expected at
+  prod.fst
+but this term has type
+  ?m.11 ⨯ ?m.12 ⟶ ?m.11
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:289:36: Function expected at
+  prod.snd
+but this term has type
+  ?m.18 ⨯ ?m.19 ⟶ ?m.19
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:292:67: Unknown identifier `Sets`
+
+Note: It is not possible to treat `Sets` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:300:8: Failed to rewrite using equation theorems for `opTwoMulIso`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:303:8: Failed to rewrite using equation theorems for `opTwoTargetIso`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:319:51: too many explicit universe levels for `LeanCategories.E1Alg`
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:339:0: declaration uses `sorry`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:339:0: (kernel) unknown constant 'LeanCategories.e1ToMonCat_faithful'
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:341:0: declaration uses `sorry`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:341:0: (kernel) unknown constant 'LeanCategories.e1ToMonCat_full'
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:343:0: declaration uses `sorry`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:343:0: (kernel) unknown constant 'LeanCategories.e1ToMonCat_essSurj'
+warning: LeanCategories/CategoryTheory/OneCat/Grounding.lean:345:0: declaration uses `sorry`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:349:37: too many explicit universe levels for `LeanCategories.E1Alg`
+error: LeanCategories/CategoryTheory/OneCat/Grounding.lean:356:34: too many explicit universe levels for `LeanCategories.E1Alg`
+Some required targets logged failures:
+- LeanCategories.CategoryTheory.OneCat.Grounding
+error: build failed
+build-timing: exit status 1

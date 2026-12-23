@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import LeanCategories.Lattices.Valued.FoldingFixedLattice
+
 public import LeanCategories.Lattices.Valued.FoldingDiagram
 
 /-!
@@ -112,22 +114,6 @@ namespace LeanCategories.Lattices.Valued
 
 variable {L : FiniteProjectiveLatticeCat ℤ ℤ}
 
-/-! ## The invariant lattice -/
-
-/-- **The invariant lattice** `M^σ`: the fixed submodule of an involution, with the restricted
-form. The `Module.Projective` argument is the Smith-normal-form input that
-`formedSublattice`/`orthogonalSubmodule` also take (`Submodule.basisOfPid`). -/
-noncomputable def invariantFixedLattice (g : OrthogonalGroup L.obj)
-    [Module.Projective ℤ (involutionFixedSubmodule g)] : FiniteProjectiveLatticeCat ℤ ℤ where
-  obj := formedSublattice L.obj (involutionFixedSubmodule g)
-  property := Module.Finite.of_injective (Submodule.subtype _) fun _ _ h => Subtype.ext h
-
-@[simp] theorem invariantFixedLattice_pairing (g : OrthogonalGroup L.obj)
-    [Module.Projective ℤ (involutionFixedSubmodule g)]
-    (v w : involutionFixedSubmodule g) :
-    (invariantFixedLattice (L := L) g).obj.obj.pairing v w
-      = L.obj.obj.pairing (v : L.obj.obj.carrier) (w : L.obj.obj.carrier) := rfl
-
 /-- The pairing of the invariant lattice in the real form is the ambient pairing on the same
 lattice vectors. -/
 theorem invariantFixedLattice_realForm_pairing (g : OrthogonalGroup L.obj)
@@ -226,6 +212,26 @@ theorem foldedRootSet_subset_negativeReflectiveRoots (g : OrthogonalGroup L.obj)
     rw [hsq, invariantFixedLattice_pairing g v y]
     exact hdvd y
   · exact hneg
+
+/-- Membership in Definition 3.7's folded root set is precisely being a fold of an ambient root
+and being a negative reflective root of the invariant lattice. The reflectivity field is not an
+extra hypothesis: its regularity follows from negative square. -/
+theorem mem_foldedRootSet_iff_fold_mem_and_root (g : OrthogonalGroup L.obj)
+    [Module.Projective ℤ (involutionFixedSubmodule g)] (R : Set L.obj.obj.carrier)
+    (v : involutionFixedSubmodule g) :
+    v ∈ foldedRootSet (L := L) g R ↔
+      (v : L.obj.obj.carrier) ∈ foldedRootImage g R ∧
+        v ∈ negativeReflectiveRoots (invariantFixedLattice (L := L) g) := by
+  constructor
+  · intro hv
+    exact ⟨((mem_foldedRootSet_iff g R v).mp hv).1,
+      foldedRootSet_subset_negativeReflectiveRoots g R hv⟩
+  · rintro ⟨himg, hrefl, hneg⟩
+    refine (mem_foldedRootSet_iff g R v).mpr ⟨himg, hneg, ?_⟩
+    intro x
+    have hdvd := hrefl.dvd_two_mul x
+    rw [← invariantFixedLattice_pairing g v v, ← invariantFixedLattice_pairing g v x]
+    exact hdvd
 
 /-- **`M^σ` is a chamber with the folded walls**, the wall set being Definition 3.7's folded root
 set: the folds that are roots of `M^σ`.

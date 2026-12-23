@@ -1,0 +1,10 @@
+run: 3122a91d1209-20261204T223327.695929182Z
+revision: 3122a91d12093bed114faafe4be43811ac604118
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: runnervm5g69j
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: profile LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean
+<input>:1:0: error: invalid -D parameter, unknown configuration option 'pp.profiler'
+
+If the option is defined in a library, use '-Dweak.pp.profiler' to set it conditionally
+build-timing: exit status 1

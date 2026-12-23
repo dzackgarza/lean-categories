@@ -214,8 +214,8 @@ lemma pushforwardStructureAlgebra_toSectionsPresheaf_comp :
   ext U r
   rw [NatTrans.comp_app, CommMon.toSectionsPresheaf_app,
     Scheme.Hom.pushforwardStructureAlgebraPresheafIso_hom_app]
-  exact (f.pushforwardStructureAlgebraSectionsRingEquiv_apply U _).trans
-    (f.pushforwardStructureAlgebra_algebraMap U r)
+  exact (f.pushforwardStructureAlgebraSectionsRingEquiv_apply U.unop _).trans
+    (f.pushforwardStructureAlgebra_algebraMap U.unop r)
 
 end
 

@@ -1,0 +1,23 @@
+# admission serialization witness at 3642851631a3ee5e7d3bd4d38548be4d443d7835
+lean-admission: entry_utc=2026-12-05T13:35:37Z entry_ms=154595610 budget_ms=60000 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slot.lock command=sleep 2 
+lean-admission: acquired_ms=154595620 wait_ms=10 remaining_ms=59990
+lean-admission: entry_utc=2026-12-05T13:35:37Z entry_ms=154595810 budget_ms=60000 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slot.lock command=date +%s%3N 
+lean-admission: finished_ms=154597620 elapsed_ms=2010 status=0
+lean-admission: acquired_ms=154597630 wait_ms=1820 remaining_ms=58180
+lean-admission: finished_ms=154597630 elapsed_ms=1820 status=0
+second_elapsed_ms=2480
+second_stdout=1796477739589
+-- a.log
+lean-admission: entry_utc=2026-12-05T13:35:37Z entry_ms=154595610 budget_ms=60000 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slot.lock command=sleep 2 
+lean-admission: acquired_ms=154595620 wait_ms=10 remaining_ms=59990
+lean-admission: finished_ms=154597620 elapsed_ms=2010 status=0
+-- b.log
+lean-admission: entry_utc=2026-12-05T13:35:37Z entry_ms=154595810 budget_ms=60000 lock=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt248-native-recovery/.tmp/probe/slot.lock command=date +%s%3N 
+lean-admission: acquired_ms=154597630 wait_ms=1820 remaining_ms=58180
+lean-admission: finished_ms=154597630 elapsed_ms=1820 status=0
+-- default lock path
+53:LOCK_FILE="${LEAN_ADMISSION_LOCK_FILE:-/tmp/ai-review-ci-heavy-gate/slot-1.lock}"
+
+# flock --close versus inherited descriptor at 282428436ed12cf1578b987eae0027a56d9f055f
+inherited: HELD (server lifetime)
+close: FREE while child alive (the defect)

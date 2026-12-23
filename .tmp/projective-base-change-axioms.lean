@@ -1,0 +1,14 @@
+import LeanCategories.AlgebraicGeometry.ProjectiveSpectrum.BaseChange
+
+#print axioms AlgebraicGeometry.Proj.baseChangeProjection
+#print axioms AlgebraicGeometry.Proj.isPullback_baseChange
+#print axioms AlgebraicGeometry.Proj.baseChangeIso
+#print axioms AlgebraicGeometry.Proj.baseChangeIso_hom_fst
+#print axioms AlgebraicGeometry.Proj.baseChangeIso_hom_snd
+#print axioms AlgebraicGeometry.Proj.isPullback_map_of_isBaseChange
+#print axioms LeanCategories.GradedAlgebra.baseChangeLift
+#print axioms LeanCategories.GradedAlgebra.bijective_baseChangeLift
+#print axioms LeanCategories.GradedAlgebra.baseChangeLiftInv
+#print axioms LeanCategories.GradedAlgebra.baseChangeLift_baseChangeLiftInv
+#print axioms LeanCategories.GradedAlgebra.baseChangeLiftInv_baseChangeLift
+#print axioms HomogeneousIdeal.irrelevant_le_map_of_isBaseChange

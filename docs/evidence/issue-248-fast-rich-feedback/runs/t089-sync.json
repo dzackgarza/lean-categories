@@ -1,0 +1,37 @@
+{
+  "classification": "diagnostic_completion",
+  "command": "scripts/beam-loop.sh sync LeanCategories/Catalogue/Syntax.lean",
+  "diagnostics": {
+    "counts": {
+      "error": 0,
+      "hint": 0,
+      "information": 0,
+      "total": 2,
+      "unknown": 0,
+      "warning": 2
+    }
+  },
+  "document_progress": {
+    "done": true,
+    "range_end_line": 368,
+    "updates": 86
+  },
+  "error": null,
+  "exit_status": 0,
+  "host": "runnervm5g69j",
+  "operation": "sync",
+  "readiness": {
+    "blocking_diagnostics": [],
+    "blocking_error_count": 0,
+    "blocking_messages": [],
+    "reason": "ok",
+    "save_ready": true
+  },
+  "revision": "2aca63321ea33bebabad8d8a1e3bd1a86a21b518",
+  "run": "20261204T205019.910343Z",
+  "stderr": [],
+  "success": null,
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "version": 1,
+  "wall_ms": 644.38
+}

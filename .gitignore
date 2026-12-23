@@ -1,6 +1,7 @@
 .lake/
+/.tmp/
 .tmp-*
-/build-timings/
+/build-logs/
 __pycache__/
 /.agents
 /.hermes
@@ -9,3 +10,6 @@ __pycache__/
 /.u045-*.lean
 *.lean.tmp
 _site/
+
+.beam/
+/build-timings/*.admission.log

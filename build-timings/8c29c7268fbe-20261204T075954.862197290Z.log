@@ -1,0 +1,55 @@
+run: 8c29c7268fbe-20261204T075954.862197290Z
+revision: 8c29c7268fbef8e71d4fed7426a23fb8eaff7a0b
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.Algebra.Concrete.GroundingTests
+⚠ [1802/2274] Replayed LeanCategories.Foundation.Mathlib
+warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+✖ [6463/6722] Building LeanCategories.Algebra.Concrete.Magmas (562ms)
+trace: .> LEAN_PATH=/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/Cli/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/checkdecls/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/batteries/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/Qq/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/aesop/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/plausible/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/BrauerGroup/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/build/lib/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/LeanCategories/Algebra/Concrete/Magmas.lean -o /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/build/lib/lean/LeanCategories/Algebra/Concrete/Magmas.olean -i /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/build/lib/lean/LeanCategories/Algebra/Concrete/Magmas.ilean -c /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/build/ir/LeanCategories/Algebra/Concrete/Magmas.c --setup /workspace/nucleus/work/projects/p-b8a63f25e3c743acb3bfd41079547810/repo/.scratch/wt005-t004/.lake/build/ir/LeanCategories/Algebra/Concrete/Magmas.setup.json --json
+warning: LeanCategories/Algebra/Concrete/Magmas.lean:119:1: '/-- Forgetful to the selected unital-magma host. -/
+def toUnitalMagmaFunctor : UnitalMagmaWithInv.{u} ⥤ UnitalMagma.{u}
+    where
+  obj A := A.toUnitalMagma
+  map {A B} f := f.toHom' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+error: LeanCategories/Algebra/Concrete/Magmas.lean:307:2: Type mismatch
+  fun f g h ↦ ?m.25
+has type
+  (f : (forget₂ GrpCat MonCat).map a₁✝ = (forget₂ GrpCat MonCat).map a₂✝) →
+    (g : ?m.26 f) → (h : ?m.27 f g) → ?m.28 f g h
+but is expected to have type
+  (forget₂ GrpCat MonCat).map a₁✝ = (forget₂ GrpCat MonCat).map a₂✝ → a₁✝ = a₂✝
+the following variables have been introduced by the implicit lambda feature
+  X✝ : GrpCat
+  Y✝ : GrpCat
+  a₁✝ : X✝ ⟶ Y✝
+  a₂✝ : X✝ ⟶ Y✝
+you can disable implicit lambdas using `@` or writing a lambda expression with `{}` or `[]` binder annotations.
+error: LeanCategories/Algebra/Concrete/Magmas.lean:307:25: unsolved goals
+X✝ Y✝ : GrpCat
+a₁✝ a₂✝ : X✝ ⟶ Y✝
+f : (forget₂ GrpCat MonCat).map a₁✝ = (forget₂ GrpCat MonCat).map a₂✝
+g : ?m.26 f
+h : ?m.27 f g
+⊢ ?m.38 f g h = ?m.39 f g h
+warning: LeanCategories/Algebra/Concrete/Magmas.lean:318:18: Variable name `G` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _G
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: LeanCategories/Algebra/Concrete/Magmas.lean:318:20: Variable name `H` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _H
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Some required targets logged failures:
+- LeanCategories.Algebra.Concrete.Magmas
+error: build failed
+build-timing: exit status 1

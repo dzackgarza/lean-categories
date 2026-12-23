@@ -6,6 +6,7 @@ module
 
 public import LeanCategories.Catalogue.Semantics.ConstructorRegistration
 public import LeanCategories.Foundation.Subsets
+public import LeanCategories.Catalogue.Semantics.Foundation.PowerSets
 public meta import LeanCategories.Catalogue.Registry.Semantic
 public meta import LeanCategories.Catalogue.Semantics.ConstructorCatalogue
 
@@ -143,6 +144,19 @@ def equalsRealization :
     targetRealization := subsetPredicatesCategoryRealization }
 
 end
+
+/-- Membership in the selected extent agrees with its registered contains section. -/
+theorem member_extent_contains (X : Type) (A : Foundation.Objects.fin 1 ⟶ PowerSets.powerSet X)
+    (x : X) :
+    let M : LeanCategories.Foundation.Subsets :=
+      ⟨Arrow.mk (PowerSets.extentInclusion X A), PowerSets.extentInclusion_mono X A⟩
+    (subsetContains.obj (Core.mk M)).2 x ↔ PowerSets.member X (x, A PowerSets.point) := by
+  change x ∈ Set.range (Subtype.val : PowerSets.extent X A → X) ↔ x ∈ A PowerSets.point
+  constructor
+  · rintro ⟨a, rfl⟩
+    exact a.property
+  · intro h
+    exact ⟨⟨x, h⟩, rfl⟩
 
 end Foundation.Subsets
 

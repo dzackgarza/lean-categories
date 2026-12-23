@@ -89,8 +89,8 @@ cell that the selected route names. A cell is a declaration of this repository o
 kernel derives generically; a leaf supplies none. Only schema-level rules are precomputed; an
 application is resolved when it is elaborated.
 
-**Source**: #53, §8 and its corrections of 2026-10-28; kernel constitution C2, C6;
-[FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 45.1, Conv. 64.2.
+**Source**: #53, §8 and its corrections of 2026-10-28; constitution M4, M6, M7;
+common CAS-DSL constitution II, III; [FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 45.1, Conv. 64.2.
 
 ## D9. The remaining design questions of #53
 
@@ -109,8 +109,8 @@ application is resolved when it is elaborated.
 | 9. Finite cardinality output | `card` is cardinal-valued; the natural-number value is the restriction along the finite cardinals with the comparison to `Nat.card` |
 | 10. Scope of a bound generator | `lean-cas-dsl` |
 
-**Source**: #53, §16; [FOUNDATIONS.md](../../FOUNDATIONS.md) Conv. 64.2; kernel constitution C1,
-C22; README, "Consuming the registry".
+**Source**: #53, §16; [FOUNDATIONS.md](../../FOUNDATIONS.md) Conv. 64.2; constitution M1, M7;
+common CAS-DSL constitution II, IV; README, "Consuming the registry".
 
 ## D10. Stable identifiers
 
@@ -137,7 +137,8 @@ colour carry no meaning. The hand-authored DOT of the earlier programme is not a
 revision, and the JSON export of D11. No serialized constructibility certificate is a release
 artifact.
 
-**Source**: README, "Consuming the registry (#49)"; #4, questions 21–22; kernel constitution C1.
+**Source**: README, "Consuming the registry (#49)"; #4, questions 21–22; constitution M7;
+common CAS-DSL constitution II, IV.
 
 ## D13. The release contents
 
@@ -180,7 +181,8 @@ is the owner's `PROVE2ME_API_KEY`.
 and Sage parity are not requirements of this repository. Sage functionality is evidence for a
 demanded declaration only.
 
-**Source**: #4, comment of 2026-07-30; #1, comment of 2026-07-30; kernel constitution C1.
+**Source**: #4, comment of 2026-07-30; #1, comment of 2026-07-30; constitution M1;
+common CAS-DSL constitution II, IV.
 
 ## D17. The public theory
 

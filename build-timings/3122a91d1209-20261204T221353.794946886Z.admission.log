@@ -1,0 +1,3 @@
+lean-admission: entry_utc=2026-12-04T22:13:53Z entry_ms=553910 budget_ms=60000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=scripts/build-timing.sh +LeanCategories.Catalogue.Semantics.FiniteSubsetLiteralTests 
+lean-admission: acquired_ms=553930 wait_ms=20 remaining_ms=59980
+lean-admission: finished_ms=555410 elapsed_ms=1500 status=0

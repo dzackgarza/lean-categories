@@ -5,6 +5,7 @@
 **Created**: 2026-11-25
 
 **Status**: Planned
+Authority: [#30](https://github.com/dzackgarza/lean-categories/issues/30)
 
 **Input**: The roadmap of the normalized catalogue and its release (#4) and its open work units:
 the higher classifier foundation (#30), proof-carrying expressions and the registry (#31), typed
@@ -129,9 +130,9 @@ multiplicative operation on cores; a method row whose functor does not typecheck
 2. **Given** isomorphisms $\sigma, \tau : X \cong Y$, **When** a reader asks for the domain
    transporter, **Then** it is $\sigma^{-1} \circ \tau \in \operatorname{Aut}(X)$ with
    $\sigma \circ (\sigma^{-1} \circ \tau) = \tau$.
-3. **Given** the free functor $\mathbf{Set} \to \mathbf{CRing}$, **When** a reader asks whether a
-   set inherits `factor`, **Then** it does not: inheritance runs only along registered structural
-   functors.
+3. **Given** the free functor $\mathbf{Set} \to \mathbf{CRing}$, **When** a reader asks whether
+   `factor` is available on a set by structural composition, **Then** it is not: the free functor
+   is not an implicit registered structural route.
 
 ---
 
@@ -161,7 +162,7 @@ its unit.
 A consumer reads the coordinatized finite symmetric bilinear space $M = \mathbb F_2^2$ with Gram
 matrix $G$, and the root lattice $A_2$ over $\mathbb Z$, through registered rows only.
 
-**Why this priority**: these slices exercise inherited computation through the registry (#29).
+**Why this priority**: these slices exercise computation by public functor composition through the registry (#29).
 
 **Independent Test**: the slice test module obtains $|M| = 4$, the numbering of $M$, $\det G$, the
 radical and the isotropic vectors, and for $A_2$ the determinant $3$ and $|A_{A_2}| = 3$.
@@ -288,7 +289,7 @@ module and card.
 
 - **FR-014**: The registry MUST hold one cardinality,
   $\operatorname{card} : \operatorname{Core}(\mathbf{Set}) \to \operatorname{Disc}(\mathbf{Card})$,
-  inherited along underlying-set functors; finite cardinality MUST be its restriction. Index MUST
+  composed along public underlying-set functors; finite cardinality MUST be its restriction. Index MUST
   be an operation on the arrow-category objects that carry the needed cokernel, cardinal-valued.
   $\operatorname{Isom}_{\mathcal C}(X, Y)$ MUST carry its $\operatorname{Aut}(Y)$–$\operatorname{Aut}(X)$
   bitorsor structure with the domain transporter $\sigma^{-1} \circ \tau$ and the codomain
@@ -369,6 +370,12 @@ module and card.
   kinds, notation, constructor roles, reading rules); this feature extends the same schema and
   adds no second field for a meaning that 001 adds (constitution M7).
 - `lean-cas-dsl` owns the resolver, method names, realization records and their evidence
-  (kernel constitution C2, C22); this repository owns the functors that the methods name.
+  (common CAS-DSL constitution II, IV; constitution M1, M7); this repository owns the functors
+  that the methods name.
 - The Sage observation, its 179-row correspondence and the research requirement manifest are not
   inputs of this repository (research D16).
+
+
+## Retained higher universe and realization requirement
+
+The existing classifier/realization scope includes the full retained CAS FR-012, with its universe-stratified higher mapping data, selected homotopy-fibre points, complete extension/operadic boundaries and coherences, exact ordinary reduction adequacy and actual stable/derived semantic object. Its concrete receiving decomposition is [T204–T209](tasks.md#complete-higher-interface-and-realization-adequacy), fixed by [higher-obligations.md](higher-obligations.md). Preserve the original ordinary and bounded-complex scopes and all existing statuses. These mathematical deliveries follow the CAS core T172 gate; they neither require general higher-cell execution in the core nor let an ordinary bicategory stand for the full higher realization.

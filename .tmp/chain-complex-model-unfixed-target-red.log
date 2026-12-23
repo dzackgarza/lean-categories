@@ -1,0 +1,99 @@
+⚠ [4215/4220] Built LeanCategories.Modules.AugmentedObjects (19s)
+warning: LeanCategories/Modules/AugmentedObjects.lean:393:20: This simp argument is unused:
+  eqToHom_comp_eqToHom_cancel_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2, h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/Modules/AugmentedObjects.lean:398:24: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2, h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/Modules/AugmentedObjects.lean:399:24: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2, h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/Modules/AugmentedObjects.lean:406:20: This simp argument is unused:
+  eqToHom_comp_eqToHom_cancel_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, h0, S.comp_augment]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/Modules/AugmentedObjects.lean:393:6: `simp [h2, h1, eqToHom_comp_eqToHom_cancel_assoc]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: LeanCategories/Modules/AugmentedObjects.lean:394:6: `rw [← Category.assoc, S.comp_diff n, zero_comp]`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 393!
+✔ [4217/4220] Built LeanCategories.Modules.StableEnhancement (4.2s)
+✖ [4219/4220] Building LeanCategories.Modules.ChainComplexModel (4.7s)
+trace: .> LEAN_PATH=/repos/lean-categories/.scratch/wt244-red/.lake/packages/Cli/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/checkdecls/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/batteries/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/Qq/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/aesop/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/proofwidgets/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/importGraph/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/plausible/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/BrauerGroup/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/packages/mathlib/.lake/build/lib/lean:/repos/lean-categories/.scratch/wt244-red/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean /repos/lean-categories/.scratch/wt244-red/LeanCategories/Modules/ChainComplexModel.lean -o /repos/lean-categories/.scratch/wt244-red/.lake/build/lib/lean/LeanCategories/Modules/ChainComplexModel.olean -i /repos/lean-categories/.scratch/wt244-red/.lake/build/lib/lean/LeanCategories/Modules/ChainComplexModel.ilean -c /repos/lean-categories/.scratch/wt244-red/.lake/build/ir/LeanCategories/Modules/ChainComplexModel.c --setup /repos/lean-categories/.scratch/wt244-red/.lake/build/ir/LeanCategories/Modules/ChainComplexModel.setup.json --json
+error: LeanCategories/Modules/ChainComplexModel.lean:143:32: Application type mismatch: The argument
+  Eq.symm zero_comp
+has type
+  0 = 0 ≫ ?m.195
+but is expected to have type
+  0 =
+    (match Int.ofNat 0 with
+      | Int.ofNat 0 => S.augment
+      | Int.ofNat n.succ => 0
+      | Int.negSucc a => 0) ≫
+      0
+in the application
+  Eq.trans comp_zero (Eq.symm zero_comp)
+error: LeanCategories/Modules/ChainComplexModel.lean:149:8: Type mismatch
+  Eq.trans zero_comp (Eq.symm S.comp_augment)
+has type
+  0 ≫ ?m.235 = S.diff 0 ≫ S.augment
+but is expected to have type
+  (cochainDiff S (Int.negSucc 0) ≫
+      match Int.negSucc 0 + 1 with
+      | Int.ofNat 0 => S.augment
+      | Int.ofNat n.succ => 0
+      | Int.negSucc a => 0) =
+    (match Int.negSucc 0 with
+      | Int.ofNat 0 => S.augment
+      | Int.ofNat n.succ => 0
+      | Int.negSucc a => 0) ≫
+      0
+error: LeanCategories/Modules/ChainComplexModel.lean:152:8: Type mismatch
+  Eq.trans zero_comp (Eq.symm comp_zero)
+has type
+  0 ≫ ?m.256 = ?m.267 ≫ 0
+but is expected to have type
+  (cochainDiff S (Int.negSucc (n✝ + 1)) ≫
+      match Int.negSucc (n✝ + 1) + 1 with
+      | Int.ofNat 0 => S.augment
+      | Int.ofNat n.succ => 0
+      | Int.negSucc a => 0) =
+    (match Int.negSucc (n✝ + 1) with
+      | Int.ofNat 0 => S.augment
+      | Int.ofNat n.succ => 0
+      | Int.negSucc a => 0) ≫
+      0
+warning: LeanCategories/Modules/ChainComplexModel.lean:135:50: This simp argument is unused:
+  zero_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [singleCochain, CochainComplex.of_d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/Modules/ChainComplexModel.lean:170:0: unclosed sections or namespaces; expected: '
+
+end Modules
+
+end LeanCategories'
+
+Note: This linter can be disabled with `set_option linter.style.missingEnd false`
+Some required targets logged failures:
+- LeanCategories.Modules.ChainComplexModel
+error: build failed
+Command exited with non-zero status 1
+elapsed=0:38.25 exit=1

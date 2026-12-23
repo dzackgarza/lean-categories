@@ -21,6 +21,7 @@ public import LeanCategories.Catalogue.Registry.EnumerationCompleteness
 public import LeanCategories.Catalogue.Registry.AcceptanceProbes
 public import LeanCategories.Catalogue.Registry.RouteSearchCompleteness
 public import LeanCategories.Catalogue.Registry.IsoCommaExample
+public import LeanCategories.Catalogue.Registry.LimitShapeNameTests
 public import LeanCategories.Catalogue.Registry.Snapshot
 public import LeanCategories.Catalogue.Registry.Computation
 public import LeanCategories.Catalogue.Registry.Typed
@@ -65,6 +66,8 @@ public import LeanCategories.Catalogue.Semantics.Foundation.FiniteObjects
 public import LeanCategories.Catalogue.Semantics.Algebra.NamedRings
 public import LeanCategories.Catalogue.Semantics.Algebra.NumberSystems
 public import LeanCategories.Catalogue.Semantics.Foundation.PowerSets
+public import LeanCategories.Catalogue.Semantics.Foundation.PowerSetsTests
+public import LeanCategories.Catalogue.Semantics.Foundation.FiniteOrdersTests
 public import LeanCategories.Catalogue.Semantics.Algebra.Semirings
 public import LeanCategories.Catalogue.Semantics.Algebra.Polynomials
 public import LeanCategories.Catalogue.Semantics.Algebra.Differentials
@@ -114,6 +117,7 @@ public import LeanCategories.Catalogue.Semantics.Modules.Rank
 public import LeanCategories.Catalogue.Semantics.Modules.TorsionFree
 public import LeanCategories.Catalogue.Semantics.QuadFibrationRegistration
 public import LeanCategories.Catalogue.Syntax
+public import LeanCategories.Catalogue.Registry.OperationBindingTests
 
 /-!
 # The CAS catalogue: the semantic registry of `lean-cas-dsl`

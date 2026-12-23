@@ -1,7 +1,3 @@
-/-
-Copyright (c) 2026 Dzack Garza. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
 
 public import LeanCategories
@@ -69,6 +65,7 @@ public import LeanCategories.CategoryTheory.StandardConstructions
 public import LeanCategories.Combinatorics.Configuration
 public import LeanCategories.Combinatorics.CoxeterPoincare
 public import LeanCategories.Algebra.Concrete.Magmas
+public import LeanCategories.Algebra.Concrete.GroundingTests
 public import LeanCategories.Algebra.Concrete.Rings
 public import LeanCategories.Algebra.Concrete.RingCarrierComparison
 public import LeanCategories.Algebra.GroupProduct
@@ -111,6 +108,7 @@ public import LeanCategories.Algebra.BrauerGroupData
 public import LeanCategories.Algebra.CanonicalForms
 public import LeanCategories.Algebra.GroupTheory
 public import LeanCategories.Algebra.SubgroupFiniteness
+public import LeanCategories.Algebra.PrimeCycleSwap
 public import LeanCategories.Analysis.Convex.SignCell
 public import LeanCategories.Analysis.NormExtension
 public import LeanCategories.Analysis.SecondNormEquivalence
@@ -345,12 +343,27 @@ public import LeanCategories.Foundation.SetOperations
 public import LeanCategories.Analytic.Points
 public import LeanCategories.CategoryTheory.OneCat.ImageFunctor
 public import LeanCategories.CategoryTheory.OneCat.SubobjectMap
+public import LeanCategories.CategoryTheory.OneCat.Universes
+public import LeanCategories.CategoryTheory.OneCat.Classifier
+public import LeanCategories.CategoryTheory.OneCat.ClassifierTests
+public import LeanCategories.CategoryTheory.OneCat.ReindexTests
+public import LeanCategories.CategoryTheory.OneCat.OperationClassifier
+public import LeanCategories.CategoryTheory.OneCat.DiagramExtension
+public import LeanCategories.CategoryTheory.OneCat.OperadicMatching
+public import LeanCategories.CategoryTheory.OneCat.OperationClassifierTests
+public import LeanCategories.CategoryTheory.OneCat.Grounding
+public import LeanCategories.CategoryTheory.OneCat.Pseudomonoid
 public import LeanCategories.Modules.Annihilator
 public import LeanCategories.Schemes.OverRationals
 public import LeanCategories.Modules.Mathlib
 public import LeanCategories.Modules.Graded
 public import LeanCategories.Exceptional.Mathlib
 public import LeanCategories.Catalogue
+public import LeanCategories.Catalogue.Semantics.Algebra.MagmaOperations
+public import LeanCategories.Catalogue.Semantics.Algebra.SemiringPorts
+public import LeanCategories.Catalogue.Semantics.Algebra.ArithmeticRefinements
+public import LeanCategories.Catalogue.Registry.LimitShapeNameTests
+public import LeanCategories.Catalogue.Registry.ClassifierIdentityTests
 public import LeanCategories.Catalogue.Semantics.Foundation.Rankings
 public import LeanCategories.Catalogue.Semantics.Algebra.PrimeResidueFields
 public import LeanCategories.Catalogue.Semantics.Algebra.AutomorphismArrows
@@ -515,6 +528,10 @@ public import LeanCategories.Lattices.Valued.FoldingTdpHsubFailsTests
 public import LeanCategories.Lattices.Valued.FoldingChamberTraceAtDefinition37
 public import LeanCategories.Lattices.Valued.FoldingChamberTraceAtDefinition37Tests
 public import LeanCategories.Lattices.Valued.FoldingTdpE8DiagramAtDefinition37
+public import LeanCategories.Lattices.Valued.FoldingAEGSCuspQuotient
+public import LeanCategories.Lattices.Valued.FoldingAEGSCuspQuotientFixedTests
+public import LeanCategories.Lattices.Valued.FoldingAEGSExample
+public import LeanCategories.Lattices.Valued.FoldingTheoremTests
 public import LeanCategories.Lattices.Valued.FoldingTdpE8DiagramAtDefinition37Tests
 public import LeanCategories.Lattices.Valued.FoldingTdpE8NoFoldDropped
 public import LeanCategories.Lattices.Valued.FoldingTdpE8NoFoldDroppedTests
@@ -540,10 +557,6 @@ public import LeanCategories.Lattices.Valued.FoldingInvariantChamberOfTwoSmulSig
 public import LeanCategories.Lattices.Valued.FoldingInvariantChamberOfTwoSmulSignsTests
 public import LeanCategories.Lattices.Valued.FoldingEnriques
 public import LeanCategories.Lattices.Valued.CobleCuspLattice
--- lean-categories#22: the quasi-coherent O_X-algebra layer, the symmetric monoidal
--- structure on `Scheme.Modules` it is an algebra for, and relative Spec with its
--- anti-equivalence onto affine schemes over the base. Ported from Tau Ceti; each
--- module's docstring carries its provenance.
 public import LeanCategories.Algebra.Category.ModuleCat.Monoidal.ChangeOfRings
 public import LeanCategories.Algebra.Category.ModuleCat.Monoidal.Free
 public import LeanCategories.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
@@ -640,8 +653,6 @@ public import LeanCategories.CategoryTheory.Sites.Limits
 public import LeanCategories.CategoryTheory.Sites.Whiskering
 public import LeanCategories.LinearAlgebra.DirectSum.Finsupp
 
--- The ported tree of relative `Proj` (lean-categories#22); see
--- `LeanCategories/AlgebraicGeometry/RelativeProj/Basic.lean` for provenance.
 public import LeanCategories.Algebra.Category.ModuleCat.Monoidal.GradedRing
 public import LeanCategories.Algebra.DirectSum.Internal
 public import LeanCategories.Algebra.Module.LocalizedModule.DirectSum

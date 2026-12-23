@@ -5,7 +5,7 @@
 # (lean-categories#148), not one per worktree.
 #
 # Why per worktree was wrong. Lake materializes a package in the workspace's own
-# `.lake/packages` (lean-categories#143), so `lake exe cache get` decompresses
+# `.lake/packages` (lean-categories#143), so `run_lake exe cache get` decompresses
 # Mathlib's cached build into the tree of whichever worktree runs it: 6.8 GB of
 # `.olean` files (130951 files, 8725 `.olean`) per worktree, and four chats on the
 # team VM hold four copies of the same bytes on one 248 GB disk with 16 GB free.
@@ -28,7 +28,7 @@
 # Most entries cost nothing to fill. Mathlib's cache tool already carries oleans
 # for Batteries, Aesop, Qq, Cli, ImportGraph, LeanSearchClient, Plausible and
 # ProofWidgets (Mathlib's `Cache/IO.lean:24-46`, `isPartOfMathlibCache`), and
-# `lake exe cache get <Module>` decompresses one package's share of it in about a
+# `run_lake exe cache get <Module>` decompresses one package's share of it in about a
 # second. Only the packages that cache does not cover -- BrauerGroup and
 # checkdecls here -- are compiled, once, and then shared like the rest.
 #
@@ -76,12 +76,31 @@ cd "$(dirname "$0")/.."
 PKGDIR=".lake/packages"
 TOOL="$(tr -d '\n' < lean-toolchain | tr -cs 'A-Za-z0-9._-' '_')"
 
+# The Lean this workspace's oleans and traces are built against, resolved from
+# `lean-toolchain` (lean-categories#245): a missing Elan installation is an error
+# here, not a reason to run whatever `lake` the host has. `just cache` and
+# `just build` call this script directly, so it resolves the pin itself rather
+# than trusting the caller's PATH.
+PATH="$(scripts/lean-toolchain-bin.sh):$PATH"
+export PATH
+
 STORE="${MATHLIB_BUILD_STORE:-}"
 if [ -z "$STORE" ]; then
   STORE="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null \
     || echo .lake)/lake-build-store"
 fi
 MIN_FREE_GB="${MATHLIB_BUILD_STORE_MIN_FREE_GB:-7}"
+
+# Every actual Lake producer crosses the shared admission boundary. Tasks inside an already
+# admitted group reuse that group's lock and deadline; a fresh preparation gets its own budget.
+run_lake() {
+  if scripts/lean-admission.sh --verify-group >/dev/null 2>&1; then
+    command lake "$@"
+  else
+    LEAN_ADMISSION_BUDGET="${LEAN_CACHE_BUDGET:-300s}" \
+      scripts/lean-admission.sh lake "$@"
+  fi
+}
 
 say() { echo "cache-get: $*"; }
 warn() { echo "cache-get: $*" >&2; }
@@ -103,12 +122,18 @@ pkg_ir() { printf '%s/%s/.lake/build/ir' "$PKGDIR" "$1"; }
 pkg_rev() { git -C "$(pkg_dir "$1")" rev-parse HEAD 2>/dev/null; }
 entry() { printf '%s/%s/%s-%s' "$STORE" "$1" "$2" "$TOOL"; }
 
-# The module a package's library is rooted at: its namesake `.lean` file at the
-# package root (Batteries.lean, Qq.lean, ...). `lake exe cache get` takes that
-# module name, and so does the module-spec check that certifies the package. $2
-# is the `packages` directory holding the checkout, this worktree's by default.
+# The module a package's library is rooted at. `lake build --no-build +<module>`
+# is the check that certifies an entry, so a package without one has nothing to
+# certify and must say so rather than pass (lean-categories#245).
+#
+# The namesake `.lean` file at the package root is the usual answer (Mathlib.lean,
+# Batteries.lean, ...), but it is not the only one: `checkdecls` declares
+# `lean_exe «checkdecls»` rooted at `Main`, and `Main.lean`. A package whose root
+# name differs from its package name is still checkable, so the declared root is
+# read out of the package's lakefile before giving up. $2 is the `packages`
+# directory holding the checkout, this worktree's by default.
 pkg_root_module() {
-  local d f b lc
+  local d f b lc root
   d="$(pkg_dir "$1" "${2:-$PKGDIR}")"
   lc="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
   for f in "$d"/*.lean; do
@@ -119,6 +144,20 @@ pkg_root_module() {
       return 0
     fi
   done
+  for f in "$d"/lakefile.lean "$d"/lakefile.toml; do
+    [ -e "$f" ] || continue
+    root="$(sed -n \
+      -e 's/.*root[[:space:]]*:=[[:space:]]*`\([A-Za-z0-9_.]*\).*/\1/p' \
+      -e 's/.*root[[:space:]]*=[[:space:]]*"\([A-Za-z0-9_.]*\)".*/\1/p' \
+      -e 's/.*globs[[:space:]]*=[[:space:]]*\[[[:space:]]*"\([A-Za-z0-9_.]*\)".*/\1/p' \
+      -e 's/.*roots[[:space:]]*=[[:space:]]*\[[[:space:]]*"\([A-Za-z0-9_.]*\)".*/\1/p' \
+      "$f" | head -n 1)"
+    if [ -n "$root" ] && [ -f "$d/${root//./\/}.lean" ]; then
+      printf '%s' "$root"
+      return 0
+    fi
+  done
+  [ -f "$d/Main.lean" ] && { printf '%s' Main; return 0; }
   return 1
 }
 
@@ -170,11 +209,16 @@ relink() {
 unlink_tree() { rm -rf "$(pkg_tree "$1")" "$(pkg_ir "$1")"; }
 
 # Lake's own check: $1's modules are up to date against their sources and the
-# packages they import.
+# packages they import. A package with no root module to check is *not*
+# certified -- returning success for having checked nothing is how a marker came
+# to claim Lake's word about a package Lake never saw (lean-categories#245).
 certify() {
   local p="$1" m out
-  m="$(pkg_root_module "$p")" || return 0
-  if out="$(lake build --no-build "+$m" 2>&1)"; then
+  if ! m="$(pkg_root_module "$p")"; then
+    warn "$p has no root module to check; it is not certified"
+    return 1
+  fi
+  if out="$(run_lake build --no-build "+$m" 2>&1)"; then
     say "$p: $out"
     return 0
   fi
@@ -191,7 +235,9 @@ certify_all() {
   local p bad=""
   for p in $PACKAGES; do
     [ -d "$(pkg_dir "$p")" ] || continue
-    pkg_root_module "$p" >/dev/null || continue
+    # Every resolved package is checked, and one that cannot be checked is a
+    # failed package. Skipping it here is what let cache preparation succeed
+    # while certifying nothing (lean-categories#245).
     certify "$p" || bad="$bad $p"
   done
   [ -z "$bad" ]
@@ -199,12 +245,41 @@ certify_all() {
 
 free_gb() { df -BG --output=avail "$STORE" 2>/dev/null | tail -n 1 | tr -dc '0-9'; }
 
+# Whether store entry $1 holds any oleans, i.e. whether Lake has something to
+# certify.
+entry_oleans() {
+  local n=0
+  [ -d "$1/lib/lean" ] && n="$(find "$1/lib/lean" -name '*.olean' -type f 2>/dev/null | wc -l)"
+  printf '%s' "$n"
+}
+
+# Try to hand this worktree entry $2 for package $1 without treating it as new:
+# link it, then let Lake certify it. Returns non-zero when Lake does not certify
+# the entry. The entry itself is never touched -- not when it certifies, and not
+# when it does not -- so a candidate that fails this check is still there for
+# whatever can use it (lean-categories#245).
+adopt() {
+  local p="$1" e="$2"
+  linked "$p" "$e" || relink "$p" "$e"
+  if certify "$p"; then
+    return 0
+  fi
+  warn "$p: entry $e does not certify; keeping it and filling a replacement"
+  return 1
+}
+
 # Fill this worktree's own tree for one package: what Mathlib's cache carries for
 # it, then a build only for what the cache does not cover.
 fill() {
   local p="$1" m avail
   unlink_tree "$p"
-  m="$(pkg_root_module "$p")" || { say "$p: no root module; leaving its tree empty"; return 0; }
+  # A package with no root module cannot be completed or checked: say so and
+  # fail, rather than leave an empty tree that the later certification skips
+  # (lean-categories#245).
+  if ! m="$(pkg_root_module "$p")"; then
+    warn "$p: no root module to build, so its tree cannot be completed"
+    return 1
+  fi
   if [ "$p" = mathlib ]; then
     avail="$(free_gb)"
     if [ "${avail:-0}" -lt "$MIN_FREE_GB" ]; then
@@ -213,15 +288,15 @@ fill() {
       return 1
     fi
     say "$p: no entry for this revision; decompressing Mathlib's cache here"
-    lake exe cache get
+    run_lake exe cache get
   else
     say "$p: taking what Mathlib's cache carries for it"
-    lake exe cache get "$m" || true
+    run_lake exe cache get "$m" || true
   fi
   if [ "$(pkg_oleans "$p")" -eq 0 ]; then
     say "$p: Mathlib's cache does not cover it; building it once"
   fi
-  lake build "+$m"
+  run_lake build "+$m"
 }
 
 # Seed an entry from this worktree's certified tree: hardlinks beside the final
@@ -231,17 +306,59 @@ seed() {
   local p="$1" k="$2" e tmp
   e="$(entry "$p" "$k")"
   if [ "$(pkg_oleans "$p")" -eq 0 ]; then
-    say "$p: nothing built, so nothing to seed"
-    return 0
+    # Nothing was built, so there is nothing to certify and nothing to hand to
+    # another worktree. Saying so is a failure of cache preparation, not a
+    # successful no-op (lean-categories#245).
+    warn "$p: nothing built, so there is nothing to seed"
+    return 1
+  fi
+  # The marker is Lake's word about the tree it stands on: write it only over a
+  # tree Lake certifies now, not over whatever `fill` happened to leave.
+  if ! certify "$p"; then
+    warn "$p: the tree that would be seeded does not certify; leaving $e alone"
+    return 1
   fi
   tmp="$e.tmp.$$"
-  rm -rf "$tmp"
+  old="$e.old.$$"
+  rm -rf "$tmp" "$old"
   mkdir -p "$tmp/lib"
   cp -al "$(pkg_tree "$p")" "$tmp/lib/lean"
   [ -d "$(pkg_ir "$p")" ] && cp -al "$(pkg_ir "$p")" "$tmp/ir"
   private_traces "$tmp/lib/lean"
-  rm -rf "$e"
-  mv "$tmp" "$e"
+  # A replacement is installed over an entry, never instead of it: the old entry
+  # keeps its name until the new one is complete, and comes back if it cannot be
+  # installed (lean-categories#245). A failed run therefore leaves every entry
+  # that was here when it started exactly where it was.
+  if [ -e "$e" ] && ! mv "$e" "$old"; then
+    warn "$p: cannot move $e aside; leaving the store as it is"
+    rm -rf "$tmp"
+    return 1
+  fi
+  if ! mv "$tmp" "$e"; then
+    rm -rf "$tmp"
+    # Put the previous entry back under its own name. The rename is the cheap
+    # path; where it cannot complete, a hardlink copy restores the same inodes
+    # under the entry's name and only then is the temporary name dropped. If
+    # neither works the run says where the entry is instead of losing it or
+    # reporting success (lean-categories#245).
+    if [ -e "$old" ]; then
+      if mv "$old" "$e" 2>/dev/null; then
+        warn "$p: could not install the new entry; the previous entry is back at $e"
+      else
+        rm -rf "$e"
+        if mkdir -p "$e" && cp -al "$old"/. "$e"/; then
+          rm -rf "$old"
+          warn "$p: the previous entry could not be renamed back; it is hardlinked at $e again"
+        else
+          rm -rf "$e"
+          warn "$p: could not restore $e; the previous entry is at $old and must be moved back by hand"
+          return 1
+        fi
+      fi
+    fi
+    return 1
+  fi
+  rm -rf "$old"
   touch "$e/.complete"
   say "seeded $e ($(du -sh "$e" | cut -f1), $(pkg_oleans "$p") oleans)"
 }
@@ -474,7 +591,7 @@ plain() {
     rev="$(pkg_rev "$p")" || continue
     e="$(entry "$p" "$rev")"
     if [ -f "$e/.complete" ] && linked "$p" "$e"; then unlink_tree "$p"; fi
-    if [ "$p" = mathlib ]; then lake exe cache get; else lake exe cache get "$m" || true; fi
+    if [ "$p" = mathlib ]; then run_lake exe cache get; else run_lake exe cache get "$m" || true; fi
   done
   exit 0
 }
@@ -504,6 +621,13 @@ for p in $PACKAGES; do
       relink "$p" "$e"
     fi
     touch "$e"
+  elif [ "$(entry_oleans "$e")" -gt 0 ] && adopt "$p" "$e"; then
+    # No marker, and the entry certifies: a store seeded before the marker
+    # existed looks exactly like this (lean-categories#245). The absence of the
+    # marker is not evidence that the entry is invalid; Lake certifying it is
+    # evidence that it is good, and it gets the marker it was missing.
+    touch "$e/.complete"
+    say "$p: adopted $e (no .complete marker; Lake certifies it)"
   else
     unlink_tree "$p"
     COLD="$COLD $p"
@@ -542,7 +666,11 @@ if ! certify_all; then
   for p in $PACKAGES; do
     [ -d "$(pkg_dir "$p")" ] || continue
     pkg_clean "$p" || continue
-    rm -rf "$(entry "$p" "$(pkg_rev "$p")")"
+    # No entry is removed here. The refill builds this worktree's tree and then
+    # `seed`s it over the entry, so an entry that cannot be replaced -- because
+    # Mathlib's cache executable fails at the pin, say -- is still the entry a
+    # worktree links from (lean-categories#245). Deleting first is what emptied
+    # the store.
     fill "$p" || true
     REFILLED="$REFILLED $p"
   done

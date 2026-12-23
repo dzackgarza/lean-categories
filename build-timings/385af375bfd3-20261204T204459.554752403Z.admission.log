@@ -1,0 +1,2 @@
+lean-admission: entry_ms=1796417099543 budget_ms=7200000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=scripts/build-timing.sh 
+lean-admission: acquired_ms=1796417099577 wait_ms=34 remaining_ms=7199966

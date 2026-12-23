@@ -6,7 +6,7 @@ module
 
 public import Mathlib.RingTheory.Flat.Equalizer
 public import Mathlib.RingTheory.Flat.TorsionFree
-public import Mathlib.Algebra.Exact
+public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.CategoryTheory.Monoidal.Tor
 public import Mathlib.LinearAlgebra.FreeModule.PID

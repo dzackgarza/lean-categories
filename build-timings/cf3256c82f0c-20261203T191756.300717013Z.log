@@ -1,0 +1,7 @@
+run: cf3256c82f0c-20261203T191756.300717013Z
+revision: cf3256c82f0c4a9bca655fae606abb72810cca6b
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: lake exe lean-categories-axiom-audit
+build-timing: exit status 0

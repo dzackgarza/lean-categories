@@ -1,0 +1,7 @@
+run: lean-categories-graded-sections-opposites
+phase: exact focused red reproduction
+revision: 9a33b074874324db6609fcea09e27158f07dfd3a
+command: just loop LeanCategories/AlgebraicGeometry/Modules/GradedAlgebra/Sections.lean
+started: 2026-12-03T16:04:08Z
+terminal_status: 1
+finished: 2026-12-03T16:05:53Z

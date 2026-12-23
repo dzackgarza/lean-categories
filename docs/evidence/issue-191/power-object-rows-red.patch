@@ -1,0 +1,34 @@
+diff --git a/LeanCategories/Catalogue/Semantics/FiniteSubsetLiteralTests.lean b/LeanCategories/Catalogue/Semantics/FiniteSubsetLiteralTests.lean
+index 4fa5841..663556b 100644
+--- a/LeanCategories/Catalogue/Semantics/FiniteSubsetLiteralTests.lean
++++ b/LeanCategories/Catalogue/Semantics/FiniteSubsetLiteralTests.lean
+@@ -7,6 +7,7 @@ module
+ public import LeanCategories.Catalogue.Semantics.Foundation.FiniteSubsetLiterals
+ public import LeanCategories.Catalogue.Semantics.Algebra.NamedRings
+ public meta import LeanCategories.Catalogue.Registry.Semantic
++public meta import LeanCategories.Catalogue.Registry.Computation
+ public meta import LeanCategories.Catalogue.Semantics.Foundation.FiniteSubsetLiterals
+ public meta import Lean.Elab.Tactic.BuiltinTactic
+ public meta import Lean.Meta.Closure
+@@ -275,4 +276,21 @@ run_meta do
+             throwError "evaluation refused for another reason than '{fragment}': {message}"
+       | none => throwError "evaluation {procedure} accepted ('{fragment}')"
+ 
++/-! The power-object families must be addressable by the same checked computation references
++as other morphisms, not merely stored as private names in the power-object row. -/
++
++open Lean Meta in
++run_meta do
++  let state ← semanticState
++  let families : List (String × Name) :=
++    [("mor.sets.member", `CasCatalogue.Foundation.PowerSets.member),
++     ("mor.sets.extent", `CasCatalogue.Foundation.PowerSets.extentInclusion),
++     ("mor.sets.image", `CasCatalogue.Foundation.PowerSets.image),
++     ("mor.sets.inverse_image", `CasCatalogue.Foundation.PowerSets.inverseImage),
++     ("mor.sets.transpose_at", `CasCatalogue.Foundation.PowerSets.transposeAtMap)]
++  for (id, expected) in families do
++    let actual ← (ComputationRef.morphism ⟨id⟩).declaration state
++    unless actual == expected do
++      throwError "{id} resolves to {actual}, not its mathematical owner {expected}"
++
+ end CasCatalogue.FiniteSubsetLiteralTests

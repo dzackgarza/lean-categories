@@ -1,0 +1,312 @@
+run: e6a76818d0ab-20261203T165608.321317486Z
+revision: e6a76818d0ab95519a7a91002612ebc644edc363
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: LeanCategories/AlgebraicGeometry/Modules/Algebra/RegularFunctions.lean
+build-timing: durable log -> build-logs/e6a76818d0ab-20261203T165608.321317486Z.log
+build-timing: timing log -> build-timings/e6a76818d0ab-20261203T165608.321317486Z.log
+loop: LeanCategories.AlgebraicGeometry.Modules.Algebra.RegularFunctions dependencies
+⚠ [5280/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.FinitePresentation
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/FinitePresentation.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5286/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Biproducts
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Biproducts.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5288/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Defs
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Defs.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5314/5526] Replayed LeanCategories.CategoryTheory.Monoidal.Braided.Adjunction
+warning: LeanCategories/CategoryTheory/Monoidal/Braided/Adjunction.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5316/5526] Replayed LeanCategories.CategoryTheory.Monoidal.Braided.Basic
+warning: LeanCategories/CategoryTheory/Monoidal/Braided/Basic.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5330/5526] Replayed LeanCategories.CategoryTheory.MorphismProperty.Colimits
+warning: LeanCategories/CategoryTheory/MorphismProperty/Colimits.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5332/5526] Replayed LeanCategories.LinearAlgebra.DirectSum.Finsupp
+warning: LeanCategories/LinearAlgebra/DirectSum/Finsupp.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5334/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Presheaf.IsMonoidalW
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/IsMonoidalW.lean:23:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5336/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Basic
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Basic.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5338/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Monoidal
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Monoidal.lean:20:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Monoidal.lean:151:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                              ↓
+  ⏎`sheafificationUnitIso`. -/⏎⏎theorem sheafification_ε :⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Monoidal.lean:167:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                              ↓
+  ⏎`sheafificationUnitIso`. -/⏎⏎theorem sheafification_η :⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+⚠ [5340/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Free.Basic
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Free/Basic.lean:21:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Free/Basic.lean:41:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Free/Basic.lean:44:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Free/Basic.lean:46:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Free/Basic.lean:50:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5342/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Restriction
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Restriction.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Restriction.lean:88:25: Numeric projections are disallowed.
+
+  [apply] Instead, use `.obj`.
+
+To allow numeric projections for all terms of type `ObjectProperty.FullSubcategory`, add `@[allow_numeric_proj]` at the declaration site of `ObjectProperty.FullSubcategory`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Restriction.lean:88:58: Numeric projections are disallowed.
+
+  [apply] Instead, use `.obj`.
+
+To allow numeric projections for all terms of type `ObjectProperty.FullSubcategory`, add `@[allow_numeric_proj]` at the declaration site of `ObjectProperty.FullSubcategory`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [5436/5526] Replayed LeanCategories.CategoryTheory.Sites.Limits
+warning: LeanCategories/CategoryTheory/Sites/Limits.lean:20:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5440/5526] Replayed LeanCategories.CategoryTheory.Sites.Whiskering
+warning: LeanCategories/CategoryTheory/Sites/Whiskering.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5442/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Exactness
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Exactness.lean:27:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Exactness.lean:49:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Exactness.lean:51:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5444/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.GeneratingSections
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/GeneratingSections.lean:23:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5446/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Refinement
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Refinement.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5456/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Presheaf.MonoidalClosed
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/MonoidalClosed.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/MonoidalClosed.lean:31:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5462/5526] Replayed LeanCategories.CategoryTheory.Monoidal.Closed.Preadditive
+warning: LeanCategories/CategoryTheory/Monoidal/Closed/Preadditive.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5464/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Closed
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Closed.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Closed.lean:72:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5466/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Presentation
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Presentation.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5470/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Basic
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Restriction/Basic.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5482/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Monoidal
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Restriction/Monoidal.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5484/5526] Replayed LeanCategories.CategoryTheory.Sites.CoversTop
+warning: LeanCategories/CategoryTheory/Sites/CoversTop.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/CategoryTheory/Sites/CoversTop.lean:72:19: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/CategoryTheory/Sites/CoversTop.lean:73:14: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/CategoryTheory/Sites/CoversTop.lean:74:20: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: LeanCategories/CategoryTheory/Sites/CoversTop.lean:75:15: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [5486/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Monoidal
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Monoidal.lean:21:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Monoidal.lean:113:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option synthInstance.maxHeartbeats 800000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Monoidal.lean:132:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option synthInstance.maxHeartbeats 800000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Monoidal.lean:148:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option synthInstance.maxHeartbeats 800000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Monoidal.lean:167:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option synthInstance.maxHeartbeats 800000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Monoidal.lean:179:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option synthInstance.maxHeartbeats 800000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+⚠ [5488/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Presheaf.Evaluation
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/Evaluation.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5490/5526] Replayed LeanCategories.AlgebraicGeometry.Modules.Tensor.Product
+warning: LeanCategories/AlgebraicGeometry/Modules/Tensor/Product.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Tensor/Product.lean:25:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Tensor/Product.lean:34:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Tensor/Product.lean:42:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5504/5526] Replayed LeanCategories.AlgebraicGeometry.Modules.Algebra.Sections
+warning: LeanCategories/AlgebraicGeometry/Modules/Algebra/Sections.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5512/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.LocalIsomorphism
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/LocalIsomorphism.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5516/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Monoidal.ChangeOfRings
+warning: LeanCategories/Algebra/Category/ModuleCat/Monoidal/ChangeOfRings.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5518/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/ChangeOfRings.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5520/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.Pushforward.Basic
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/Pushforward/Basic.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5522/5526] Replayed LeanCategories.CategoryTheory.Monoidal.Functor
+warning: LeanCategories/CategoryTheory/Monoidal/Functor.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5524/5526] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pushforward
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Pushforward.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Pushforward.lean:129:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                                                ↓
+  ⏎/-- On sections over `U`, the unit map of the pushforward of presheaves of modules is `φ`. -/⏎⏎lemma presheafPushforward_ε_app_apply (U : Cᵒᵖ) (r : S.obj.obj U) :⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Pushforward.lean:136:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                                                    ↓
+  ⏎pure tensor `m ⊗ₜ n` over `S.obj.obj U` to the same pure tensor over `R.obj.obj (F.op.obj U)`. -/⏎⏎lemma presheafPushforward_μ_app_tmul (M N : PresheafOfModulesOfCommRing.{u} R.obj)⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+⚠ [5761/5781] Replayed LeanCategories.AlgebraicGeometry.Modules.GlobalSections
+warning: LeanCategories/AlgebraicGeometry/Modules/GlobalSections.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5765/5781] Replayed LeanCategories.Algebra.Category.ModuleCat.Presheaf.ExtensionByZero
+warning: LeanCategories/Algebra/Category/ModuleCat/Presheaf/ExtensionByZero.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5767/5781] Replayed LeanCategories.Algebra.Category.ModuleCat.Sheaf.ExtensionByZero
+warning: LeanCategories/Algebra/Category/ModuleCat/Sheaf/ExtensionByZero.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5769/5781] Replayed LeanCategories.AlgebraicGeometry.Modules.Restriction.Basic
+warning: LeanCategories/AlgebraicGeometry/Modules/Restriction/Basic.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5771/5781] Replayed LeanCategories.CategoryTheory.Adjunction.Mates
+warning: LeanCategories/CategoryTheory/Adjunction/Mates.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5777/5781] Replayed LeanCategories.AlgebraicGeometry.Modules.Pullback.Basic
+warning: LeanCategories/AlgebraicGeometry/Modules/Pullback/Basic.lean:24:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Pullback/Basic.lean:311:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: LeanCategories/AlgebraicGeometry/Modules/Pullback/Basic.lean:380:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5779/5781] Replayed LeanCategories.AlgebraicGeometry.Modules.Algebra.Pushforward
+warning: LeanCategories/AlgebraicGeometry/Modules/Algebra/Pushforward.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+Build completed successfully (5781 jobs).
+loop: LeanCategories/AlgebraicGeometry/Modules/Algebra/RegularFunctions.lean elaboration
+build-timing: 0 timed module jobs -> build-timings/e6a76818d0ab-20261203T165608.321317486Z.tsv
+build-timing: exit status 0

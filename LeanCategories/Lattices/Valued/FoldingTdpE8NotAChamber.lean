@@ -74,24 +74,31 @@ theorem tdpURoot_pairing_fold (i : Fin 8) :
   simp [tdpU2Gram, tdpE8Gram, tdpURoot, tdpUBlock, tdpFirstE8Block, tdpSecondE8Block,
     Matrix.toBilin'_apply]
 
+/-- A nonzero-pairing vector cannot be a combination of vectors all orthogonal to it. This is the
+separation used to check the one-sign expansion hypothesis on an actual wall family. -/
+theorem not_exists_combination_of_pairing_eq_zero {L : FiniteProjectiveLatticeCat ℤ ℤ}
+    {ι : Type*} [Fintype ι] (x : L.obj.obj.carrier) (r : ι → L.obj.obj.carrier)
+    (hx : L.obj.obj.pairing x x ≠ 0) (hr : ∀ i, L.obj.obj.pairing x (r i) = 0) :
+    ¬ ∃ c : ι → ℤ, x = ∑ i, c i • r i := by
+  rintro ⟨c, hc⟩
+  have hzero : L.obj.obj.pairing x (∑ i, c i • r i) = 0 := by
+    rw [show L.obj.obj.pairing x (∑ i, c i • r i)
+        = (L.obj.obj.bilinMap x) (∑ i, c i • r i) from rfl,
+      map_sum]
+    refine Finset.sum_eq_zero (fun i _ => ?_)
+    show L.obj.obj.pairing x (c i • r i) = 0
+    rw [BilinModuleCat.pairing_zsmul_right, hr i, smul_zero]
+  rw [← hc] at hzero
+  exact hx hzero
+
 /-- **The `U`-root is not a `ℤ`-combination of the eight folded `E₈` walls** — so the eight-wall
 family is not a chamber of `T_dP`, and the chamber hypothesis of `chamberOf_folded_trace_tdpE8` is
 vacuous. -/
 theorem tdpURoot_not_combination :
     ¬ ∃ c : Fin 8 → ℤ,
-        tdpURoot = ∑ i, c i • foldedVector tdpIsometry (tdpE8Root i) := by
-  rintro ⟨c, hc⟩
-  have hzero : tdpFiniteLattice.obj.obj.adjoint tdpURoot
-      (∑ i, c i • foldedVector tdpIsometry (tdpE8Root i)) = 0 := by
-    rw [map_sum]
-    refine Finset.sum_eq_zero (fun i _ => ?_)
-    rw [map_smul]
-    have h : tdpFiniteLattice.obj.obj.adjoint tdpURoot
-        (foldedVector tdpIsometry (tdpE8Root i)) = 0 := tdpURoot_pairing_fold i
-    rw [h, smul_zero]
-  rw [← hc] at hzero
-  have hsq : tdpFiniteLattice.obj.obj.adjoint tdpURoot tdpURoot = -2 := tdpURoot_square
-  rw [hsq] at hzero
-  exact absurd hzero (by norm_num)
+        tdpURoot = ∑ i, c i • foldedVector tdpIsometry (tdpE8Root i) :=
+  not_exists_combination_of_pairing_eq_zero (L := tdpFiniteLattice) tdpURoot
+    (fun i => foldedVector tdpIsometry (tdpE8Root i))
+    (by rw [tdpURoot_square]; norm_num) tdpURoot_pairing_fold
 
 end LeanCategories.Lattices.Valued

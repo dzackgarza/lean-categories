@@ -1,0 +1,27 @@
+run: 0de16fecc09c-20261204T012502.117341822Z
+revision: 0de16fecc09cab5fec67b0e22a20c41093961355
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: ubuntu
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: +LeanCategories.CategoryTheory.OneCat.OperationClassifierTests
+⚠ [1802/2264] Replayed LeanCategories.Foundation.Mathlib
+warning: LeanCategories/Foundation/Mathlib.lean:14:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+⚠ [6675/6676] Built LeanCategories.CategoryTheory.OneCat.OperationClassifierTests (913ms)
+warning: LeanCategories/CategoryTheory/OneCat/OperationClassifierTests.lean:431:13: This simp argument is unused:
+  Category.comp_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Category.id_comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanCategories/CategoryTheory/OneCat/OperationClassifierTests.lean:431:31: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Category.comp_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (6676 jobs).
+build-timing: exit status 0

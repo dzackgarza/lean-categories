@@ -18,7 +18,7 @@ public meta import LeanCategories.Catalogue.Semantics.Algebra.Catalogue.Rings
 /-!
 # The two operation ports of a ring (#53 §9)
 
-A ring has two structural routes to monoids, and they are different structure:
+A ring has two ways to view an underlying monoid, and they are different structure:
 
 * the multiplicative port `Ring → Mon` (Mathlib `forget₂ RingCat SemiRingCat ⋙ forget₂ SemiRingCat
   MonCat`), and
@@ -26,8 +26,10 @@ A ring has two structural routes to monoids, and they are different structure:
   multiplicatively (Mathlib's `Multiplicative`, `Grp/EquivalenceGroupAddGroup.lean`).
 
 Below monoids both continue `Mon → Semigrp` by Mathlib's `forget₂`, and `Semigrp → Magma` is the
-forgetful functor of the associativity classifier (semigroups are its total), not a row here. All rows are
-structural: each forgets structure or re-reads it through a Mathlib equivalence of categories.
+forgetful functor of the associativity classifier (semigroups are its total), not a row here.
+Only the structural forgetful functors supply inherited operations. The additive-group equivalence
+to groups is not structural, because it renames addition as multiplication. The ordinary
+additive-monoid, additive-semigroup and additive-magma forgetful functors are structural.
 The routes are *not* identified here: identification needs a registered comparison (CC-COHERE),
 and without one a method reached along both is ambiguous (CC-RESOLVE).
 -/
@@ -45,6 +47,8 @@ def ringsAdditive : FunctorId := ⟨"fun.rings.additive_group"⟩
 def additiveGroupsToGroups : FunctorId := ⟨"fun.additive_groups.to_groups"⟩
 def groupsMonoid : FunctorId := ⟨"fun.groups.monoid"⟩
 def monoidsSemigroup : FunctorId := ⟨"fun.monoids.semigroup"⟩
+def additiveMonoidsSemigroup : FunctorId := ⟨"fun.additive_monoids.semigroup"⟩
+def additiveSemigroupsMagma : FunctorId := ⟨"fun.additive_semigroups.magma"⟩
 end FunctorId
 
 namespace Algebra.Ports
@@ -57,6 +61,10 @@ def AdditiveGroupsToGroupsExpr : FunctorExpr AdditiveGroups Groups :=
   .atomic FunctorId.additiveGroupsToGroups
 def GroupsMonoidExpr : FunctorExpr Groups Monoids := .atomic FunctorId.groupsMonoid
 def MonoidsSemigroupExpr : FunctorExpr Monoids Semigroups := .atomic FunctorId.monoidsSemigroup
+def AdditiveMonoidsSemigroupExpr : FunctorExpr AdditiveMonoids AdditiveSemigroups :=
+  .atomic FunctorId.additiveMonoidsSemigroup
+def AdditiveSemigroupsMagmaExpr : FunctorExpr AdditiveSemigroups AdditiveMagmas :=
+  .atomic FunctorId.additiveSemigroupsMagma
 
 /-- The multiplicative monoid of a ring. -/
 def ringsMultiplicative : Algebra.Rings.{u} ⟶ Algebra.Monoids.{u} :=
@@ -70,6 +78,27 @@ def additiveGroupsToGroups : Algebra.AdditiveGroups.{u} ⟶ Algebra.Groups.{u} :
 def groupsMonoid : Algebra.Groups.{u} ⟶ Algebra.Monoids.{u} := (forget₂ GrpCat MonCat).toCatHom
 def monoidsSemigroup : Algebra.Monoids.{u} ⟶ Algebra.Semigroups.{u} :=
   (forget₂ MonCat Semigrp).toCatHom
+
+/-- The additive semigroup of an additive monoid. -/
+def additiveMonoidsSemigroup : Algebra.AdditiveMonoids.{u} ⟶ Algebra.AdditiveSemigroups.{u} :=
+  (forget₂ AddMonCat AddSemigrp).toCatHom
+
+/-- The additive magma of an additive semigroup. -/
+def additiveSemigroupsMagma : Algebra.AdditiveSemigroups.{u} ⟶ Algebra.AdditiveMagmas.{u} :=
+  (forget₂ AddSemigrp AddMagmaCat).toCatHom
+
+
+
+noncomputable def additiveMonoidsSemigroupRealization :
+    FunctorRealization AdditiveMonoidsSemigroupExpr Algebra.AdditiveMonoids.{u}
+      Algebra.AdditiveSemigroups.{u} additiveMonoidsSemigroup.toFunctor :=
+  { sourceRealization := additiveMonoidsRealization
+    targetRealization := additiveSemigroupsRealization }
+noncomputable def additiveSemigroupsMagmaRealization :
+    FunctorRealization AdditiveSemigroupsMagmaExpr Algebra.AdditiveSemigroups.{u}
+      Algebra.AdditiveMagmas.{u} additiveSemigroupsMagma.toFunctor :=
+  { sourceRealization := additiveSemigroupsRealization
+    targetRealization := additiveMagmasRealization }
 
 noncomputable def ringsMultiplicativeRealization :
     FunctorRealization RingsMultiplicativeExpr Algebra.Rings.{u} Algebra.Monoids.{u}
@@ -111,7 +140,7 @@ normalized_registry .functor
     declaration := `CasCatalogue.Algebra.Ports.additiveGroupsToGroups
     realization := `CasCatalogue.Algebra.Ports.additiveGroupsToGroupsRealization
     expression := Algebra.Ports.AdditiveGroupsToGroupsExpr
-    structural := true }
+    structural := false }
 normalized_registry .functor
   { id := FunctorId.groupsMonoid, source := Groups, target := Monoids
     declaration := `CasCatalogue.Algebra.Ports.groupsMonoid
@@ -124,5 +153,20 @@ normalized_registry .functor
     realization := `CasCatalogue.Algebra.Ports.monoidsSemigroupRealization
     expression := Algebra.Ports.MonoidsSemigroupExpr
     structural := true }
+
+normalized_registry .functor
+  { id := FunctorId.additiveMonoidsSemigroup
+    source := AdditiveMonoids, target := AdditiveSemigroups
+    declaration := `CasCatalogue.Algebra.Ports.additiveMonoidsSemigroup
+    realization := `CasCatalogue.Algebra.Ports.additiveMonoidsSemigroupRealization
+    expression := Algebra.Ports.AdditiveMonoidsSemigroupExpr
+    structural := true }
+normalized_registry .functor
+  { id := FunctorId.additiveSemigroupsMagma, source := AdditiveSemigroups, target := AdditiveMagmas
+    declaration := `CasCatalogue.Algebra.Ports.additiveSemigroupsMagma
+    realization := `CasCatalogue.Algebra.Ports.additiveSemigroupsMagmaRealization
+    expression := Algebra.Ports.AdditiveSemigroupsMagmaExpr
+    structural := true }
+
 
 end CasCatalogue

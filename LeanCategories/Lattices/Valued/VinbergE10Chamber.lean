@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import LeanCategories.Lattices.Valued.E10RootData
+
 public import LeanCategories.Lattices.Valued.VinbergE10Roots
 public import LeanCategories.Lattices.Valued.WeylChambers
 public import LeanCategories.Lattices.Valued.Standard
@@ -255,57 +257,6 @@ theorem e10Lattice_integralSignature : integralSignature e10FiniteLattice = (1, 
 theorem e10Lattice_integralSignature_pos : (integralSignature e10FiniteLattice).1 = 1 := by
   rw [e10Lattice_integralSignature]
 
-/-! ## The ten simple roots of `E₁₀` inside `E₁₀(2)` -/
-
-/-- The `U`-coordinate of each simple root in the block basis `(e, f)`. -/
-def e10RootE : Fin 10 → ℤ := ![1, 0, 0, 0, 0, 0, 0, 0, 0, -1]
-
-/-- The `f`-coordinate of each simple root in the block basis `(e, f)`. -/
-def e10RootF : Fin 10 → ℤ := ![0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
-
-/-- The `E₈`-coordinates of each simple root: `α₀ = e - θ` with `θ` the highest root of `E₈`,
-the eight simple roots, and `α₋₁ = f - e`. -/
-def e10RootW : Fin 10 → Fin 8 → ℤ := ![
-  ![-2, -3, -4, -6, -5, -4, -3, -2],
-  ![ 1,  0,  0,  0,  0,  0,  0,  0],
-  ![ 0,  1,  0,  0,  0,  0,  0,  0],
-  ![ 0,  0,  1,  0,  0,  0,  0,  0],
-  ![ 0,  0,  0,  1,  0,  0,  0,  0],
-  ![ 0,  0,  0,  0,  1,  0,  0,  0],
-  ![ 0,  0,  0,  0,  0,  1,  0,  0],
-  ![ 0,  0,  0,  0,  0,  0,  1,  0],
-  ![ 0,  0,  0,  0,  0,  0,  0,  1],
-  ![ 0,  0,  0,  0,  0,  0,  0,  0]]
-
-/-- The ten simple roots of the `E₁₀` diagram as block vectors of `E₁₀(2)`. -/
-def e10Root (i : Fin 10) : Fin 2 ⊕ Fin 8 → ℤ :=
-  Sum.elim (fun c => if c = 0 then e10RootE i else e10RootF i) (fun j => e10RootW i j)
-
-/-- The coordinate matrix of the ten simple roots: column `i` is the root `i`. -/
-def e10RootMatrix : Matrix (Fin 2 ⊕ Fin 8) (Fin 10) ℤ :=
-  fun c i => e10Root i c
-
-/-- The inverse of the coordinate matrix of the simple roots: column `c` gives the coordinates
-of the block basis vector `c` in the simple-root basis (`e = α₀ + θ`, `f = e + α₋₁`, and the
-`E₈` basis vector `uⱼ` is `α_{j+1}`). -/
-def e10RootMatrixInverse : Matrix (Fin 10) (Fin 2 ⊕ Fin 8) ℤ :=
-  fun i c => Sum.elim (fun u =>
-    ![![1, 1], ![2, 2], ![3, 3], ![4, 4], ![6, 6], ![5, 5], ![4, 4], ![3, 3], ![2, 2],
-      ![0, 1]] i u) (fun j => if i = Fin.succ (Fin.castSucc j) then (1 : ℤ) else 0) c
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 4000000 in
--- the hundred entries of the product are decided one by one
-/-- The coordinate matrix of the simple roots is inverted by `e10RootMatrixInverse`. -/
-theorem e10RootMatrix_mul_inverse : e10RootMatrix * e10RootMatrixInverse = 1 := by
-  ext i j
-  rcases i with i | i <;> rcases j with j | j <;>
-    fin_cases i <;> fin_cases j <;>
-    simp only [e10RootMatrix, e10RootMatrixInverse, e10Root, e10RootE, e10RootF, e10RootW,
-      Fin.sum_univ_succ, Matrix.mul_apply, Sum.elim_inl, Sum.elim_inr, Matrix.one_apply,
-      Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero] <;>
-    decide
-
 /-! ## The simple roots span the lattice and pair by `-2 · C` -/
 
 set_option maxHeartbeats 2000000 in
@@ -331,24 +282,6 @@ theorem e10SimpleRoot_pairing (i j : Fin 10) :
       -2 * e10Cartan i j :=
   e10Root_pairing_bilin i j
 
-
-/-! ## Simple-root coordinates -/
-
-/-- The coordinates of a block vector in the simple-root basis: the integral matrix
-`e10RootMatrixInverse` applied to `v`. -/
-def e10RootCoord (v : Fin 2 ⊕ Fin 8 → ℤ) : Fin 10 → ℤ := e10RootMatrixInverse *ᵥ v
-
-/-- Every block vector is the sum of its simple-root coordinates times the simple roots. -/
-theorem e10Root_sum_coord (v : Fin 2 ⊕ Fin 8 → ℤ) :
-    ∑ i, e10RootCoord v i • e10Root i = v := by
-  have hmat : (∑ i, e10RootCoord v i • e10Root i) = e10RootMatrix *ᵥ e10RootCoord v := by
-    funext c
-    rw [Finset.sum_apply]
-    simp only [Matrix.mulVec, dotProduct]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [Pi.smul_apply, smul_eq_mul, e10RootMatrix]
-    ring
-  rw [hmat, e10RootCoord, Matrix.mulVec_mulVec, e10RootMatrix_mul_inverse, Matrix.one_mulVec]
 
 /-- Every vector of the lattice is the sum of its simple-root coordinates times the simple
 roots. -/

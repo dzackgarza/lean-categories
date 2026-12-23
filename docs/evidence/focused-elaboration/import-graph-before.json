@@ -1,0 +1,656 @@
+{
+  "start": "LeanCategories.Lattices.Valued.FoldingAEGSCuspQuotient",
+  "project_module_count": 92,
+  "direct_project_imports": {
+    "LeanCategories.Lattices.Valued.FoldingAEGSCuspQuotient": [
+      "LeanCategories.Lattices.Valued.FoldingAEGSExample",
+      "LeanCategories.Lattices.Valued.IsotropicReductionBaseChange",
+      "LeanCategories.Lattices.Valued.FoldingNegativeFourRoots",
+      "LeanCategories.Algebra.CoxeterGraphData"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingAEGSExample": [
+      "LeanCategories.Lattices.Valued.FoldingTdpE8DiagramAtDefinition37",
+      "LeanCategories.Lattices.Valued.FoldingTdpE8NoFoldDropped"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingTdpE8DiagramAtDefinition37": [
+      "LeanCategories.Lattices.Valued.FoldingChamberTraceAtDefinition37",
+      "LeanCategories.Lattices.Valued.FoldingDiagram"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingChamberTraceAtDefinition37": [
+      "LeanCategories.Lattices.Valued.Folding",
+      "LeanCategories.Lattices.Valued.FoldingRootHypothesis"
+    ],
+    "LeanCategories.Lattices.Valued.Folding": [
+      "LeanCategories.Lattices.Valued.VinbergE10Chamber",
+      "LeanCategories.Lattices.Valued.OrthogonalGroup",
+      "LeanCategories.Lattices.Valued.Sublattice"
+    ],
+    "LeanCategories.Lattices.Valued.VinbergE10Chamber": [
+      "LeanCategories.Lattices.Valued.VinbergE10Roots",
+      "LeanCategories.Lattices.Valued.WeylChambers",
+      "LeanCategories.Lattices.Valued.Standard"
+    ],
+    "LeanCategories.Lattices.Valued.VinbergE10Roots": [],
+    "LeanCategories.Lattices.Valued.WeylChambers": [
+      "LeanCategories.Lattices.Valued.WeylCone",
+      "LeanCategories.Lattices.Valued.TopologicalOrthogonalGroup",
+      "LeanCategories.Lattices.Valued.GenusInvariants",
+      "LeanCategories.Lattices.Valued.Reduction",
+      "LeanCategories.Algebra.CoxeterGraphData"
+    ],
+    "LeanCategories.Lattices.Valued.WeylCone": [
+      "LeanCategories.Lattices.Valued.LatticeCone"
+    ],
+    "LeanCategories.Lattices.Valued.LatticeCone": [
+      "LeanCategories.Lattices.Valued.PositiveConeReflections",
+      "LeanCategories.Lattices.Valued.RootSystem",
+      "LeanCategories.Lattices.Valued.Signature"
+    ],
+    "LeanCategories.Lattices.Valued.PositiveConeReflections": [
+      "LeanCategories.Lattices.Valued.PositiveCone"
+    ],
+    "LeanCategories.Lattices.Valued.PositiveCone": [
+      "LeanCategories.Topology.LorentzCone"
+    ],
+    "LeanCategories.Topology.LorentzCone": [],
+    "LeanCategories.Lattices.Valued.RootSystem": [
+      "LeanCategories.Lattices.Valued.Arithmetic",
+      "LeanCategories.Lattices.Valued.OrthogonalGroup"
+    ],
+    "LeanCategories.Lattices.Valued.Arithmetic": [
+      "LeanCategories.Lattices.Valued.Basic"
+    ],
+    "LeanCategories.Lattices.Valued.Basic": [
+      "LeanCategories.Modules.Bilinear.Valued.Fixed"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.Fixed": [],
+    "LeanCategories.Lattices.Valued.OrthogonalGroup": [
+      "LeanCategories.Lattices.Valued.Sublattice",
+      "LeanCategories.Modules.Bilinear.Valued.OrthogonalGroup"
+    ],
+    "LeanCategories.Lattices.Valued.Sublattice": [
+      "LeanCategories.Lattices.Valued.Constructions"
+    ],
+    "LeanCategories.Lattices.Valued.Constructions": [
+      "LeanCategories.Lattices.Valued.Arithmetic",
+      "LeanCategories.Modules.Bilinear.Valued.OrthogonalSum"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.OrthogonalSum": [
+      "LeanCategories.Modules.Bilinear.Valued.Fixed",
+      "LeanCategories.Modules.Bilinear.Valued.OrthogonalGroup"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.OrthogonalGroup": [
+      "LeanCategories.Modules.Bilinear.Valued.Isometry"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.Isometry": [
+      "LeanCategories.Modules.Bilinear.Valued.Fixed"
+    ],
+    "LeanCategories.Lattices.Valued.Signature": [
+      "LeanCategories.Lattices.Valued.Arithmetic",
+      "LeanCategories.Lattices.Valued.BaseChange",
+      "LeanCategories.Lattices.Valued.Constructions",
+      "LeanCategories.Lattices.Valued.ScaleAndEvenness"
+    ],
+    "LeanCategories.Lattices.Valued.BaseChange": [
+      "LeanCategories.Lattices.Valued.Arithmetic",
+      "LeanCategories.Lattices.Valued.ChangeValue",
+      "LeanCategories.Modules.Bilinear.Valued.OrthogonalGroup",
+      "LeanCategories.Modules.Bilinear.Valued.Properties"
+    ],
+    "LeanCategories.Lattices.Valued.ChangeValue": [
+      "LeanCategories.Lattices.Valued.Basic",
+      "LeanCategories.Modules.Bilinear.Valued.ChangeValue"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.ChangeValue": [
+      "LeanCategories.Modules.Bilinear.Valued.Fixed"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.Properties": [
+      "LeanCategories.Modules.Bilinear.Valued.Total"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.Total": [
+      "LeanCategories.Modules.Bilinear.Valued.ChangeValue",
+      "LeanCategories.ForMathlib.GrothendieckCocartesian"
+    ],
+    "LeanCategories.ForMathlib.GrothendieckCocartesian": [
+      "LeanCategories.ForMathlib.Cofibered"
+    ],
+    "LeanCategories.ForMathlib.Cofibered": [],
+    "LeanCategories.Lattices.Valued.ScaleAndEvenness": [
+      "LeanCategories.Lattices.Valued.BaseChange",
+      "LeanCategories.Lattices.Valued.Constructions"
+    ],
+    "LeanCategories.Lattices.Valued.TopologicalOrthogonalGroup": [
+      "LeanCategories.Lattices.Valued.Constructions",
+      "LeanCategories.Modules.Bilinear.Valued.OrthogonalGroup",
+      "LeanCategories.Modules.Bilinear.Valued.TopologicalOrthogonalGroup"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.TopologicalOrthogonalGroup": [],
+    "LeanCategories.Lattices.Valued.GenusInvariants": [
+      "LeanCategories.Lattices.Valued.LocalGlobal",
+      "LeanCategories.Lattices.Valued.Signature"
+    ],
+    "LeanCategories.Lattices.Valued.LocalGlobal": [
+      "LeanCategories.Lattices.Valued.Adele",
+      "LeanCategories.Lattices.Valued.RingEquiv"
+    ],
+    "LeanCategories.Lattices.Valued.Adele": [
+      "LeanCategories.Algebra.IntegralAdeleRing",
+      "LeanCategories.Lattices.Valued.BaseChange",
+      "LeanCategories.Lattices.Valued.Completion",
+      "LeanCategories.Lattices.Valued.OrthogonalGroup",
+      "LeanCategories.Modules.Pi",
+      "LeanCategories.Modules.ProdRing"
+    ],
+    "LeanCategories.Algebra.IntegralAdeleRing": [
+      "LeanCategories.Modules.TensorProduct.Pi",
+      "LeanCategories.ForMathlib.AdicCompletionLocallyCompact"
+    ],
+    "LeanCategories.Modules.TensorProduct.Pi": [],
+    "LeanCategories.ForMathlib.AdicCompletionLocallyCompact": [
+      "LeanCategories.ForMathlib.DenseIntegralCompletion"
+    ],
+    "LeanCategories.ForMathlib.DenseIntegralCompletion": [
+      "LeanCategories.ForMathlib.AdicCompletionIntegers",
+      "LeanCategories.ForMathlib.AdicCompletionTopology"
+    ],
+    "LeanCategories.ForMathlib.AdicCompletionIntegers": [],
+    "LeanCategories.ForMathlib.AdicCompletionTopology": [
+      "LeanCategories.ForMathlib.AdicModuleTopology"
+    ],
+    "LeanCategories.ForMathlib.AdicModuleTopology": [],
+    "LeanCategories.Lattices.Valued.Completion": [
+      "LeanCategories.Lattices.Valued.BaseChange"
+    ],
+    "LeanCategories.Modules.Pi": [],
+    "LeanCategories.Modules.ProdRing": [],
+    "LeanCategories.Lattices.Valued.RingEquiv": [
+      "LeanCategories.Lattices.Valued.Arithmetic",
+      "LeanCategories.Lattices.Valued.BaseChange"
+    ],
+    "LeanCategories.Lattices.Valued.Reduction": [
+      "LeanCategories.Lattices.Valued.ClassFiniteness"
+    ],
+    "LeanCategories.Lattices.Valued.ClassFiniteness": [
+      "LeanCategories.Lattices.Valued.Theta"
+    ],
+    "LeanCategories.Lattices.Valued.Theta": [
+      "LeanCategories.Lattices.Valued.Signature"
+    ],
+    "LeanCategories.Algebra.CoxeterGraphData": [],
+    "LeanCategories.Lattices.Valued.Standard": [
+      "LeanCategories.Lattices.Valued.Arithmetic",
+      "LeanCategories.Lattices.Valued.Constructions",
+      "LeanCategories.Lattices.Valued.DiscriminantQuadratic",
+      "LeanCategories.Lattices.Valued.MetricDual",
+      "LeanCategories.Lattices.Valued.ScaleAndEvenness",
+      "LeanCategories.Lattices.Valued.Signature",
+      "LeanCategories.Lattices.Valued.SmithNormalForm"
+    ],
+    "LeanCategories.Lattices.Valued.DiscriminantQuadratic": [
+      "LeanCategories.Lattices.Valued.Discriminant",
+      "LeanCategories.Lattices.Valued.ScaleAndEvenness",
+      "LeanCategories.Modules.Quadratic.Valued.Torsion"
+    ],
+    "LeanCategories.Lattices.Valued.Discriminant": [
+      "LeanCategories.Lattices.Valued.MetricDual",
+      "LeanCategories.Modules.Bilinear.Valued.Torsion",
+      "LeanCategories.Modules.Bilinear.Valued.Cokernel",
+      "LeanCategories.Modules.FractionRingQuotient"
+    ],
+    "LeanCategories.Lattices.Valued.MetricDual": [
+      "LeanCategories.Lattices.Valued.IdealDual"
+    ],
+    "LeanCategories.Lattices.Valued.IdealDual": [
+      "LeanCategories.Lattices.Valued.Rationalization",
+      "LeanCategories.Algebra.FractionalIdeals"
+    ],
+    "LeanCategories.Lattices.Valued.Rationalization": [
+      "LeanCategories.Lattices.Valued.ScaleAndEvenness"
+    ],
+    "LeanCategories.Algebra.FractionalIdeals": [],
+    "LeanCategories.Modules.Bilinear.Valued.Torsion": [
+      "LeanCategories.Modules.Bilinear.Valued.Fixed"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.Cokernel": [
+      "LeanCategories.Modules.Bilinear.Valued.Properties"
+    ],
+    "LeanCategories.Modules.FractionRingQuotient": [],
+    "LeanCategories.Modules.Quadratic.Valued.Torsion": [
+      "LeanCategories.Modules.Quadratic.Valued.Fixed",
+      "LeanCategories.Modules.Quadratic.Valued.OrthogonalGroup"
+    ],
+    "LeanCategories.Modules.Quadratic.Valued.Fixed": [],
+    "LeanCategories.Modules.Quadratic.Valued.OrthogonalGroup": [
+      "LeanCategories.Modules.Quadratic.Valued.Fixed"
+    ],
+    "LeanCategories.Lattices.Valued.SmithNormalForm": [
+      "LeanCategories.Lattices.Valued.Discriminant"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingRootHypothesis": [
+      "LeanCategories.Lattices.Valued.FoldingFoldNonRoot",
+      "LeanCategories.Lattices.Valued.FoldingChamberOfSquareCriterion"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingFoldNonRoot": [
+      "LeanCategories.Lattices.Valued.FoldingFoldOfRoot"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingFoldOfRoot": [
+      "LeanCategories.Lattices.Valued.FoldingInvariantChamber"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingInvariantChamber": [
+      "LeanCategories.Lattices.Valued.FoldingDiagram"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingDiagram": [
+      "LeanCategories.Lattices.Valued.FoldingEnriques"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingEnriques": [
+      "LeanCategories.Lattices.Valued.Folding",
+      "LeanCategories.Lattices.Valued.Standard"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingChamberOfSquareCriterion": [
+      "LeanCategories.Lattices.Valued.FoldingInvariantChamberOfAmbientSigns",
+      "LeanCategories.Lattices.Valued.FoldingNegativeFourRoots"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingInvariantChamberOfAmbientSigns": [
+      "LeanCategories.Lattices.Valued.FoldingInvariantChamberOfTwoSmulSigns",
+      "LeanCategories.Lattices.Valued.FoldingSignTransferLattice",
+      "LeanCategories.Lattices.Valued.FoldingCarrierBridge"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingInvariantChamberOfTwoSmulSigns": [
+      "LeanCategories.Lattices.Valued.FoldingInvariantChamberOfSigns",
+      "LeanCategories.Lattices.Valued.NegativeSquareTwoZsmul"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingInvariantChamberOfSigns": [
+      "LeanCategories.Lattices.Valued.FoldingInvariantChamber",
+      "LeanCategories.Lattices.Valued.VinbergE10Chamber"
+    ],
+    "LeanCategories.Lattices.Valued.NegativeSquareTwoZsmul": [
+      "LeanCategories.Lattices.Valued.WeylCone"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingSignTransferLattice": [
+      "LeanCategories.Lattices.Valued.FoldingInvariantChamberOfSigns",
+      "LeanCategories.Lattices.Valued.FoldingSignTransfer"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingSignTransfer": [
+      "LeanCategories.Lattices.Valued.Folding"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingCarrierBridge": [
+      "LeanCategories.Lattices.Valued.FoldingInvariantChamberOfSigns"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingNegativeFourRoots": [
+      "LeanCategories.Lattices.Valued.FoldingNegativeTwoRoots"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingNegativeTwoRoots": [
+      "LeanCategories.Lattices.Valued.FoldingCarrierBridge"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingTdpE8NoFoldDropped": [
+      "LeanCategories.Lattices.Valued.FoldingTdpE8DiagramAtDefinition37",
+      "LeanCategories.Lattices.Valued.FoldingTdpHsubFails"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingTdpHsubFails": [
+      "LeanCategories.Lattices.Valued.FoldingTdpFoldEvenOnFixed",
+      "LeanCategories.Lattices.Valued.FoldingRootHypothesis"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingTdpFoldEvenOnFixed": [
+      "LeanCategories.Lattices.Valued.FoldingTdpE8FoldNotRoot"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingTdpE8FoldNotRoot": [
+      "LeanCategories.Lattices.Valued.FoldingDiagram",
+      "LeanCategories.Lattices.Valued.FoldingNegativeFourRoots"
+    ],
+    "LeanCategories.Lattices.Valued.IsotropicReductionBaseChange": [
+      "LeanCategories.Lattices.Valued.IsotropicReduction",
+      "LeanCategories.Lattices.Valued.BaseChange"
+    ],
+    "LeanCategories.Lattices.Valued.IsotropicReduction": [
+      "LeanCategories.Modules.Bilinear.Valued.Witt",
+      "LeanCategories.Modules.Bilinear.Valued.OrthogonalGroup",
+      "LeanCategories.Lattices.Valued.PrimitiveReduction",
+      "LeanCategories.Modules.Flags"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.Witt": [
+      "LeanCategories.Modules.Bilinear.Valued.Fixed"
+    ],
+    "LeanCategories.Lattices.Valued.PrimitiveReduction": [
+      "LeanCategories.Modules.Bilinear.Valued.Witt",
+      "LeanCategories.Lattices.Valued.Rationalization",
+      "LeanCategories.Lattices.Valued.Sublattice",
+      "LeanCategories.Lattices.Valued.MetricDual",
+      "LeanCategories.Lattices.Valued.Discriminant"
+    ],
+    "LeanCategories.Modules.Flags": [
+      "LeanCategories.Lattices.Valued.Sublattice",
+      "LeanCategories.Modules.FlagMatrices"
+    ],
+    "LeanCategories.Modules.FlagMatrices": []
+  },
+  "external_import_roots": {
+    "LeanCategories.Lattices.Valued.FoldingAEGSCuspQuotient": [],
+    "LeanCategories.Lattices.Valued.FoldingAEGSExample": [],
+    "LeanCategories.Lattices.Valued.FoldingTdpE8DiagramAtDefinition37": [],
+    "LeanCategories.Lattices.Valued.FoldingChamberTraceAtDefinition37": [],
+    "LeanCategories.Lattices.Valued.Folding": [],
+    "LeanCategories.Lattices.Valued.VinbergE10Chamber": [
+      "Mathlib.Data.Matrix.Basis",
+      "Mathlib.Data.Fin.VecNotation",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic"
+    ],
+    "LeanCategories.Lattices.Valued.VinbergE10Roots": [
+      "Mathlib"
+    ],
+    "LeanCategories.Lattices.Valued.WeylChambers": [
+      "Mathlib.Analysis.Convex.PathConnected",
+      "Mathlib.Topology.Algebra.Module.ModuleTopology",
+      "Mathlib.Topology.Order.IntermediateValue",
+      "Mathlib.Geometry.Convex.Cone.Pointed",
+      "Mathlib.Geometry.Convex.Cone.Face.Basic",
+      "Mathlib.GroupTheory.CosetCover",
+      "Mathlib.Algebra.Group.Subgroup.Lattice"
+    ],
+    "LeanCategories.Lattices.Valued.WeylCone": [],
+    "LeanCategories.Lattices.Valued.LatticeCone": [],
+    "LeanCategories.Lattices.Valued.PositiveConeReflections": [
+      "Mathlib.LinearAlgebra.Reflection"
+    ],
+    "LeanCategories.Lattices.Valued.PositiveCone": [
+      "Mathlib.Analysis.Convex.Basic",
+      "Mathlib.GroupTheory.CosetCover",
+      "Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv",
+      "Mathlib.LinearAlgebra.QuadraticForm.Signature"
+    ],
+    "LeanCategories.Topology.LorentzCone": [
+      "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+      "Mathlib.Analysis.Convex.PathConnected",
+      "Mathlib.Analysis.Convex.Topology",
+      "Mathlib.Topology.Algebra.Module.Basic"
+    ],
+    "LeanCategories.Lattices.Valued.RootSystem": [
+      "Mathlib.LinearAlgebra.Dual.Lemmas",
+      "Mathlib.LinearAlgebra.RootSystem.OfBilinear",
+      "Mathlib.LinearAlgebra.RootSystem.RootPositive",
+      "Mathlib.LinearAlgebra.RootSystem.WeylGroup"
+    ],
+    "LeanCategories.Lattices.Valued.Arithmetic": [
+      "Mathlib.LinearAlgebra.FreeModule.PID",
+      "Mathlib.RingTheory.Flat.TorsionFree",
+      "Mathlib.RingTheory.Spectrum.Prime.FreeLocus"
+    ],
+    "LeanCategories.Lattices.Valued.Basic": [
+      "Mathlib.CategoryTheory.ObjectProperty.FullSubcategory",
+      "Mathlib.LinearAlgebra.BilinearForm.DualLattice",
+      "Mathlib.LinearAlgebra.BilinearForm.TensorProduct",
+      "Mathlib.LinearAlgebra.Dual.BaseChange",
+      "Mathlib.LinearAlgebra.Dual.Lemmas",
+      "Mathlib.LinearAlgebra.QuadraticForm.Basic",
+      "Mathlib.LinearAlgebra.Quotient.Basic",
+      "Mathlib.LinearAlgebra.Quotient.Bilinear",
+      "Mathlib.LinearAlgebra.TensorProduct.Tower",
+      "Mathlib.RingTheory.Finiteness.Basic",
+      "Mathlib.RingTheory.Flat.Basic",
+      "Mathlib.RingTheory.Localization.FractionRing",
+      "Mathlib.RingTheory.TensorProduct.Finite"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.Fixed": [
+      "Mathlib.Algebra.Category.ModuleCat.Basic",
+      "Mathlib.Algebra.Exact.Basic",
+      "Mathlib.Algebra.Module.Projective",
+      "Mathlib.CategoryTheory.Elements",
+      "Mathlib.CategoryTheory.Grothendieck",
+      "Mathlib.CategoryTheory.Limits.Shapes.Kernels",
+      "Mathlib.CategoryTheory.ObjectProperty.FullSubcategory",
+      "Mathlib.LinearAlgebra.Quotient.Basic",
+      "Mathlib.LinearAlgebra.Quotient.Bilinear",
+      "Mathlib.LinearAlgebra.TensorProduct.Map",
+      "Mathlib.Data.Real.Basic"
+    ],
+    "LeanCategories.Lattices.Valued.OrthogonalGroup": [],
+    "LeanCategories.Lattices.Valued.Sublattice": [
+      "Mathlib.Algebra.Module.Torsion.Basic",
+      "Mathlib.LinearAlgebra.BilinearForm.Orthogonal"
+    ],
+    "LeanCategories.Lattices.Valued.Constructions": [
+      "Mathlib.LinearAlgebra.Basis.Basic",
+      "Mathlib.LinearAlgebra.Basis.Prod",
+      "Mathlib.LinearAlgebra.DFinsupp",
+      "Mathlib.LinearAlgebra.Determinant",
+      "Mathlib.LinearAlgebra.Dual.Lemmas",
+      "Mathlib.LinearAlgebra.Dual.Basis",
+      "Mathlib.LinearAlgebra.Matrix.BilinearForm",
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+      "Mathlib.RingTheory.Finiteness.Prod"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.OrthogonalSum": [],
+    "LeanCategories.Modules.Bilinear.Valued.OrthogonalGroup": [
+      "Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.Isometry": [
+      "Mathlib.LinearAlgebra.BilinearForm.Isometry"
+    ],
+    "LeanCategories.Lattices.Valued.Signature": [
+      "Mathlib.CategoryTheory.Core",
+      "Mathlib.Data.Matrix.Block",
+      "Mathlib.LinearAlgebra.FreeModule.Finite.Basic",
+      "Mathlib.LinearAlgebra.Matrix.BilinearForm",
+      "Mathlib.LinearAlgebra.Matrix.DotProduct",
+      "Mathlib.LinearAlgebra.QuadraticForm.Real",
+      "Mathlib.LinearAlgebra.QuadraticForm.Signature",
+      "Mathlib.LinearAlgebra.QuadraticForm.Prod"
+    ],
+    "LeanCategories.Lattices.Valued.BaseChange": [
+      "Mathlib.RingTheory.Flat.Basic"
+    ],
+    "LeanCategories.Lattices.Valued.ChangeValue": [],
+    "LeanCategories.Modules.Bilinear.Valued.ChangeValue": [],
+    "LeanCategories.Modules.Bilinear.Valued.Properties": [
+      "Mathlib.CategoryTheory.ObjectProperty.FullSubcategory"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.Total": [],
+    "LeanCategories.ForMathlib.GrothendieckCocartesian": [
+      "Mathlib.CategoryTheory.FiberedCategory.Grothendieck",
+      "Mathlib.CategoryTheory.FiberedCategory.Cocartesian",
+      "Mathlib.CategoryTheory.Grothendieck"
+    ],
+    "LeanCategories.ForMathlib.Cofibered": [
+      "Mathlib.CategoryTheory.FiberedCategory.Cocartesian"
+    ],
+    "LeanCategories.Lattices.Valued.ScaleAndEvenness": [],
+    "LeanCategories.Lattices.Valued.TopologicalOrthogonalGroup": [
+      "Mathlib.Algebra.Group.Subgroup.Map",
+      "Mathlib.LinearAlgebra.Matrix.BilinearForm",
+      "Mathlib.LinearAlgebra.Matrix.ToLin",
+      "Mathlib.MeasureTheory.Measure.Haar.Basic"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.TopologicalOrthogonalGroup": [
+      "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs",
+      "Mathlib.MeasureTheory.Measure.Haar.Basic",
+      "Mathlib.Topology.Algebra.Group.Basic",
+      "Mathlib.Topology.Algebra.Group.ClosedSubgroup",
+      "Mathlib.Topology.Algebra.Group.Compact",
+      "Mathlib.Topology.Algebra.Group.Matrix",
+      "Mathlib.Topology.Algebra.Group.Subgroup",
+      "Mathlib.Topology.Algebra.Group.Units",
+      "Mathlib.Topology.Algebra.Ring.Basic",
+      "Mathlib.Topology.Compactness.Compact",
+      "Mathlib.Topology.Compactness.LocallyCompact",
+      "Mathlib.Topology.Instances.Matrix"
+    ],
+    "LeanCategories.Lattices.Valued.GenusInvariants": [
+      "Mathlib.Data.Nat.Factorization.Basic"
+    ],
+    "LeanCategories.Lattices.Valued.LocalGlobal": [
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.NumberTheory.Padics.PadicIntegers"
+    ],
+    "LeanCategories.Lattices.Valued.Adele": [
+      "Mathlib.RingTheory.Flat.Equalizer",
+      "Mathlib.LinearAlgebra.TensorProduct.Prod"
+    ],
+    "LeanCategories.Algebra.IntegralAdeleRing": [
+      "Mathlib.NumberTheory.NumberField.AdeleRing",
+      "Mathlib.NumberTheory.NumberField.Basic",
+      "Mathlib.NumberTheory.Padics.HeightOneSpectrum",
+      "Mathlib.RingTheory.LocalRing.Pullback",
+      "Mathlib.Topology.Homeomorph.Lemmas"
+    ],
+    "LeanCategories.Modules.TensorProduct.Pi": [
+      "Mathlib.LinearAlgebra.TensorProduct.Pi",
+      "Mathlib.RingTheory.Finiteness.Projective"
+    ],
+    "LeanCategories.ForMathlib.AdicCompletionLocallyCompact": [
+      "Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients",
+      "Mathlib.Topology.Algebra.Valued.LocallyCompact"
+    ],
+    "LeanCategories.ForMathlib.DenseIntegralCompletion": [
+      "Mathlib.RingTheory.AdicCompletion.RingHom"
+    ],
+    "LeanCategories.ForMathlib.AdicCompletionIntegers": [
+      "Mathlib.GroupTheory.ArchimedeanDensely",
+      "Mathlib.NumberTheory.NumberField.Completion.FinitePlace",
+      "Mathlib.RingTheory.AdicCompletion.Noetherian",
+      "Mathlib.RingTheory.AdicCompletion.Topology",
+      "Mathlib.RingTheory.DiscreteValuationRing.Basic",
+      "Mathlib.Topology.Algebra.Valued.WithZeroMulInt"
+    ],
+    "LeanCategories.ForMathlib.AdicCompletionTopology": [
+      "Mathlib.RingTheory.AdicCompletion.Functoriality",
+      "Mathlib.Topology.Algebra.Ring.Basic"
+    ],
+    "LeanCategories.ForMathlib.AdicModuleTopology": [
+      "Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology",
+      "Mathlib.LinearAlgebra.Quotient.Basic"
+    ],
+    "LeanCategories.Lattices.Valued.Completion": [
+      "Mathlib.NumberTheory.NumberField.AdeleRing",
+      "Mathlib.NumberTheory.Padics.HeightOneSpectrum",
+      "Mathlib.NumberTheory.Padics.PadicIntegers",
+      "Mathlib.RingTheory.Flat.TorsionFree"
+    ],
+    "LeanCategories.Modules.Pi": [
+      "Mathlib.LinearAlgebra.Pi"
+    ],
+    "LeanCategories.Modules.ProdRing": [
+      "Mathlib.LinearAlgebra.Prod"
+    ],
+    "LeanCategories.Lattices.Valued.RingEquiv": [],
+    "LeanCategories.Lattices.Valued.Reduction": [],
+    "LeanCategories.Lattices.Valued.ClassFiniteness": [
+      "Mathlib.MeasureTheory.Group.GeometryOfNumbers",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar"
+    ],
+    "LeanCategories.Lattices.Valued.Theta": [
+      "Mathlib.Algebra.Module.ZLattice.Basic",
+      "Mathlib.Analysis.Matrix.Order",
+      "Mathlib.Analysis.Matrix.PosDef",
+      "Mathlib.RingTheory.PowerSeries.Basic"
+    ],
+    "LeanCategories.Algebra.CoxeterGraphData": [
+      "Mathlib.LinearAlgebra.Matrix.Cartan"
+    ],
+    "LeanCategories.Lattices.Valued.Standard": [
+      "Mathlib.GroupTheory.SpecificGroups.Cyclic",
+      "Mathlib.LinearAlgebra.Basis.Prod",
+      "Mathlib.LinearAlgebra.Matrix.Notation"
+    ],
+    "LeanCategories.Lattices.Valued.DiscriminantQuadratic": [
+      "Mathlib.LinearAlgebra.QuadraticForm.Radical"
+    ],
+    "LeanCategories.Lattices.Valued.Discriminant": [
+      "Mathlib.GroupTheory.Exponent",
+      "Mathlib.LinearAlgebra.FreeModule.Finite.Quotient"
+    ],
+    "LeanCategories.Lattices.Valued.MetricDual": [],
+    "LeanCategories.Lattices.Valued.IdealDual": [],
+    "LeanCategories.Lattices.Valued.Rationalization": [],
+    "LeanCategories.Algebra.FractionalIdeals": [
+      "Mathlib.RingTheory.ClassGroup.Basic",
+      "Mathlib.RingTheory.FractionalIdeal.Operations"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.Torsion": [
+      "Mathlib.Algebra.Module.Torsion.Basic",
+      "Mathlib.CategoryTheory.ObjectProperty.FullSubcategory"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.Cokernel": [
+      "Mathlib.Algebra.Exact.Basic",
+      "Mathlib.CategoryTheory.Limits.Shapes.Kernels",
+      "Mathlib.LinearAlgebra.Quotient.Bilinear"
+    ],
+    "LeanCategories.Modules.FractionRingQuotient": [
+      "Mathlib.Algebra.Category.ModuleCat.Basic",
+      "Mathlib.LinearAlgebra.Quotient.Basic",
+      "Mathlib.RingTheory.Localization.FractionRing"
+    ],
+    "LeanCategories.Modules.Quadratic.Valued.Torsion": [
+      "Mathlib.Algebra.Module.Torsion.Basic",
+      "Mathlib.CategoryTheory.ObjectProperty.FullSubcategory"
+    ],
+    "LeanCategories.Modules.Quadratic.Valued.Fixed": [
+      "Mathlib.Algebra.Category.ModuleCat.Basic",
+      "Mathlib.CategoryTheory.Elements",
+      "Mathlib.LinearAlgebra.QuadraticForm.Radical"
+    ],
+    "LeanCategories.Modules.Quadratic.Valued.OrthogonalGroup": [
+      "Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv"
+    ],
+    "LeanCategories.Lattices.Valued.SmithNormalForm": [
+      "Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient",
+      "Mathlib.LinearAlgebra.FreeModule.Finite.Quotient"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingRootHypothesis": [],
+    "LeanCategories.Lattices.Valued.FoldingFoldNonRoot": [],
+    "LeanCategories.Lattices.Valued.FoldingFoldOfRoot": [],
+    "LeanCategories.Lattices.Valued.FoldingInvariantChamber": [],
+    "LeanCategories.Lattices.Valued.FoldingDiagram": [],
+    "LeanCategories.Lattices.Valued.FoldingEnriques": [
+      "Mathlib.Data.Matrix.Basis"
+    ],
+    "LeanCategories.Lattices.Valued.FoldingChamberOfSquareCriterion": [],
+    "LeanCategories.Lattices.Valued.FoldingInvariantChamberOfAmbientSigns": [],
+    "LeanCategories.Lattices.Valued.FoldingInvariantChamberOfTwoSmulSigns": [],
+    "LeanCategories.Lattices.Valued.FoldingInvariantChamberOfSigns": [],
+    "LeanCategories.Lattices.Valued.NegativeSquareTwoZsmul": [],
+    "LeanCategories.Lattices.Valued.FoldingSignTransferLattice": [],
+    "LeanCategories.Lattices.Valued.FoldingSignTransfer": [],
+    "LeanCategories.Lattices.Valued.FoldingCarrierBridge": [],
+    "LeanCategories.Lattices.Valued.FoldingNegativeFourRoots": [],
+    "LeanCategories.Lattices.Valued.FoldingNegativeTwoRoots": [],
+    "LeanCategories.Lattices.Valued.FoldingTdpE8NoFoldDropped": [],
+    "LeanCategories.Lattices.Valued.FoldingTdpHsubFails": [],
+    "LeanCategories.Lattices.Valued.FoldingTdpFoldEvenOnFixed": [],
+    "LeanCategories.Lattices.Valued.FoldingTdpE8FoldNotRoot": [],
+    "LeanCategories.Lattices.Valued.IsotropicReductionBaseChange": [
+      "Mathlib.LinearAlgebra.FreeModule.PID",
+      "Mathlib.LinearAlgebra.TensorProduct.Quotient",
+      "Mathlib.RingTheory.Flat.Basic"
+    ],
+    "LeanCategories.Lattices.Valued.IsotropicReduction": [
+      "Mathlib.LinearAlgebra.BilinearForm.Orthogonal",
+      "Mathlib.LinearAlgebra.Quotient.Basic"
+    ],
+    "LeanCategories.Modules.Bilinear.Valued.Witt": [
+      "Mathlib.LinearAlgebra.BilinearForm.Orthogonal",
+      "Mathlib.LinearAlgebra.Dual.Lemmas",
+      "Mathlib.LinearAlgebra.QuadraticForm.Dual"
+    ],
+    "LeanCategories.Lattices.Valued.PrimitiveReduction": [
+      "Mathlib.LinearAlgebra.BilinearForm.Orthogonal",
+      "Mathlib.RingTheory.Localization.Basic"
+    ],
+    "LeanCategories.Modules.Flags": [
+      "Mathlib.Algebra.Group.Subgroup.Map",
+      "Mathlib.LinearAlgebra.FreeModule.PID",
+      "Mathlib.LinearAlgebra.Matrix.ToLin",
+      "Mathlib.LinearAlgebra.Basis.Prod",
+      "Mathlib.LinearAlgebra.Projection",
+      "Mathlib.Algebra.Module.Projective"
+    ],
+    "LeanCategories.Modules.FlagMatrices": [
+      "Mathlib.Algebra.Group.Pi.Units",
+      "Mathlib.Data.Matrix.Block",
+      "Mathlib.GroupTheory.GroupExtension.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Block",
+      "Mathlib.Order.Extension.Linear",
+      "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Reindex"
+    ]
+  }
+}

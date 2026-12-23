@@ -4,6 +4,8 @@ Released under Apache 2.0 license or a later version; see the LICENSE file.
 -/
 module
 
+public import LeanCategories.Lattices.Valued.FoldingReflectiveRoots
+
 public import LeanCategories.Lattices.Valued.FoldingNegativeTwoRoots
 
 /-!
@@ -44,29 +46,6 @@ open LeanCategories.Modules.Bilinear.Valued
 namespace LeanCategories.Lattices.Valued
 
 variable {L : FiniteProjectiveLatticeCat ℤ ℤ}
-
-/-- **On square `−4`, reflectivity is evenness of all pairings.** `−4 ∣ 2⟨x,y⟩` holds exactly when
-`⟨x, y⟩` is even, so the `(−4)`-roots of `L` are its `(−4)`-vectors in `2L^∨`. -/
-theorem isReflectiveRoot_iff_two_dvd_pairing {x : L.obj.obj.carrier}
-    (h : L.obj.obj.pairing x x = -4) :
-    IsReflectiveRoot L.obj x ↔ ∀ y, (2 : ℤ) ∣ L.obj.obj.pairing x y := by
-  constructor
-  · intro hx y
-    have hd := hx.dvd_two_mul y
-    change L.obj.obj.pairing x x ∣ 2 * L.obj.obj.pairing x y at hd
-    rw [h] at hd
-    obtain ⟨k, hk⟩ := hd
-    exact ⟨-k, by linarith⟩
-  · intro h2
-    refine ⟨?_, ?_⟩
-    · change IsRegular (L.obj.obj.pairing x x)
-      rw [h]
-      exact IsRegular.of_ne_zero (by norm_num)
-    · intro y
-      change L.obj.obj.pairing x x ∣ 2 * L.obj.obj.pairing x y
-      rw [h]
-      obtain ⟨k, hk⟩ := h2 y
-      exact ⟨-k, by rw [hk]; ring⟩
 
 /-- **The residual, exactly**: a `(−4)`-root of `M^σ` is a root of `L` iff all its ambient pairings
 are even. The roots where this fails are AEGS Lemma 3.4's type (3). -/

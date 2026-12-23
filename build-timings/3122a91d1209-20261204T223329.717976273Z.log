@@ -1,0 +1,781 @@
+run: 3122a91d1209-20261204T223329.717976273Z
+revision: 3122a91d12093bed114faafe4be43811ac604118
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: runnervm5g69j
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: lint LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean 
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:15:0: warning: Imports increased by 593 to
+[Lean.Parser.Command]
+
+New imports: [Lean.Parser.Command]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:15:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `@[expose] public section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:17:0: warning: Imports increased by 593 to
+[Lean.Parser.Command]
+
+New imports: [Lean.Parser.Command]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:18:0: warning: source context
+'/-! # Car'
+'/-!  # Ca'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:29:0: warning: Imports increased by 593 to
+[Lean.Parser.Command]
+
+New imports: [Lean.Parser.Command]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:30:0: warning: Imports increased by 593 to
+[Lean.Parser.Command]
+
+New imports: [Lean.Parser.Command]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:36:4: warning: missing doc string for public def cardinals
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:36:0: warning: Imports increased by 1 to
+[Lean.Parser.Command, LeanCategories.Catalogue.Id]
+
+New imports: [LeanCategories.Catalogue.Id]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'cardinals' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:36:4: warning: missing doc string for public def cardinals
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'cardinals' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:36:0: warning: Imports increased by 1 to
+[Lean.Parser.Command, LeanCategories.Catalogue.Id]
+
+New imports: [LeanCategories.Catalogue.Id]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'cardinals' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:37:4: warning: missing doc string for public def cardinalities
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:37:0: warning: Imports increased by 1 to
+[Lean.Parser.Command, LeanCategories.Catalogue.Id]
+
+New imports: [LeanCategories.Catalogue.Id]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'cardinalities' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:37:4: warning: missing doc string for public def cardinalities
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'cardinalities' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:37:0: warning: Imports increased by 1 to
+[Lean.Parser.Command, LeanCategories.Catalogue.Id]
+
+New imports: [LeanCategories.Catalogue.Id]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'cardinalities' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:41:4: warning: missing doc string for public def setsCardinality
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:41:0: warning: Imports increased by 1 to
+[Lean.Parser.Command, LeanCategories.Catalogue.Id]
+
+New imports: [LeanCategories.Catalogue.Id]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'setsCardinality' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:41:4: warning: missing doc string for public def setsCardinality
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'setsCardinality' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:41:0: warning: Imports increased by 1 to
+[Lean.Parser.Command, LeanCategories.Catalogue.Id]
+
+New imports: [LeanCategories.Catalogue.Id]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'setsCardinality' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:42:4: warning: missing doc string for public def cardinalsToCardinalities
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:42:0: warning: Imports increased by 1 to
+[Lean.Parser.Command, LeanCategories.Catalogue.Id]
+
+New imports: [LeanCategories.Catalogue.Id]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'cardinalsToCardinalities' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:42:4: warning: missing doc string for public def cardinalsToCardinalities
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'cardinalsToCardinalities' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:42:0: warning: Imports increased by 1 to
+[Lean.Parser.Command, LeanCategories.Catalogue.Id]
+
+New imports: [LeanCategories.Catalogue.Id]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'cardinalsToCardinalities' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:49:4: warning: missing doc string for public def Cardinals
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:49:0: warning: Imports increased by 2934 to
+[LeanCategories.Catalogue.Syntax]
+
+New imports: [LeanCategories.Catalogue.Syntax]
+
+Now redundant: [LeanCategories.Catalogue.Id, Lean.Parser.Command]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'Cardinals' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:49:4: warning: missing doc string for public def Cardinals
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'Cardinals' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:49:0: warning: Imports increased by 2934 to
+[LeanCategories.Catalogue.Syntax]
+
+New imports: [LeanCategories.Catalogue.Syntax]
+
+Now redundant: [LeanCategories.Catalogue.Id, Lean.Parser.Command]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'Cardinals' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:50:4: warning: missing doc string for public def Cardinalities
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:50:0: warning: Imports increased by 2934 to
+[LeanCategories.Catalogue.Syntax]
+
+New imports: [LeanCategories.Catalogue.Syntax]
+
+Now redundant: [LeanCategories.Catalogue.Id, Lean.Parser.Command]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'Cardinalities' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:50:4: warning: missing doc string for public def Cardinalities
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'Cardinalities' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:50:0: warning: Imports increased by 2934 to
+[LeanCategories.Catalogue.Syntax]
+
+New imports: [LeanCategories.Catalogue.Syntax]
+
+Now redundant: [LeanCategories.Catalogue.Id, Lean.Parser.Command]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'Cardinalities' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:51:4: warning: missing doc string for public def SetsCardinalityExpr
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:51:0: warning: Imports increased by 2941 to
+[LeanCategories.Catalogue.Semantics.ConstructorCatalogue]
+
+New imports: [LeanCategories.Catalogue.Semantics.ConstructorCatalogue]
+
+Now redundant: [LeanCategories.Catalogue.Id, Lean.Parser.Command]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'SetsCardinalityExpr' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:51:4: warning: missing doc string for public def SetsCardinalityExpr
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'SetsCardinalityExpr' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:51:0: warning: Imports increased by 2941 to
+[LeanCategories.Catalogue.Semantics.ConstructorCatalogue]
+
+New imports: [LeanCategories.Catalogue.Semantics.ConstructorCatalogue]
+
+Now redundant: [LeanCategories.Catalogue.Id, Lean.Parser.Command]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'SetsCardinalityExpr' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:53:4: warning: missing doc string for public def CardinalsToCardinalitiesExpr
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:53:0: warning: Imports increased by 2934 to
+[LeanCategories.Catalogue.Syntax]
+
+New imports: [LeanCategories.Catalogue.Syntax]
+
+Now redundant: [LeanCategories.Catalogue.Id, Lean.Parser.Command]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'CardinalsToCardinalitiesExpr' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:53:4: warning: missing doc string for public def CardinalsToCardinalitiesExpr
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'CardinalsToCardinalitiesExpr' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:53:0: warning: Imports increased by 2934 to
+[LeanCategories.Catalogue.Syntax]
+
+New imports: [LeanCategories.Catalogue.Syntax]
+
+Now redundant: [LeanCategories.Catalogue.Id, Lean.Parser.Command]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'CardinalsToCardinalitiesExpr' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:56:0: warning: Imports increased by 2 to
+[LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ LeanCategories.CategoryTheory.OneCat.Universes,
+ Mathlib.SetTheory.Cardinal.Defs]
+
+New imports: [LeanCategories.CategoryTheory.OneCat.Universes, Mathlib.SetTheory.Cardinal.Defs]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:56:45: warning: source context
+'gory. -/ a'
+'gory.-/ ab'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'cardinalsCategory' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:56:0: warning: Imports increased by 2 to
+[LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ LeanCategories.CategoryTheory.OneCat.Universes,
+ Mathlib.SetTheory.Cardinal.Defs]
+
+New imports: [LeanCategories.CategoryTheory.OneCat.Universes, Mathlib.SetTheory.Cardinal.Defs]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'cardinalsCategory' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:56:45: warning: source context
+'gory. -/ a'
+'gory.-/ ab'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'cardinalsCategory' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:58:18: warning: missing doc string for public def cardinalsRealization
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:58:0: warning: Imports increased by 386 to
+[LeanCategories.Catalogue.Realization,
+ LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ Mathlib.SetTheory.Cardinal.Defs]
+
+New imports: [LeanCategories.Catalogue.Realization, Mathlib.SetTheory.Cardinal.Defs]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'cardinalsRealization' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:58:18: warning: missing doc string for public def cardinalsRealization
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'cardinalsRealization' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:58:0: warning: Imports increased by 386 to
+[LeanCategories.Catalogue.Realization,
+ LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ Mathlib.SetTheory.Cardinal.Defs]
+
+New imports: [LeanCategories.Catalogue.Realization, Mathlib.SetTheory.Cardinal.Defs]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'cardinalsRealization' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:61:0: warning: Imports increased by 57 to
+[LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ LeanCategories.CategoryTheory.OneCat.Universes,
+ Mathlib.SetTheory.Cardinal.Order]
+
+New imports: [LeanCategories.CategoryTheory.OneCat.Universes, Mathlib.SetTheory.Cardinal.Order]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:62:87: warning: source context
+'ard`. -/ a'
+'ard`.-/ ab'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'cardinalitiesCategory' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:61:0: warning: Imports increased by 57 to
+[LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ LeanCategories.CategoryTheory.OneCat.Universes,
+ Mathlib.SetTheory.Cardinal.Order]
+
+New imports: [LeanCategories.CategoryTheory.OneCat.Universes, Mathlib.SetTheory.Cardinal.Order]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'cardinalitiesCategory' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:62:87: warning: source context
+'ard`. -/ a'
+'ard`.-/ ab'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'cardinalitiesCategory' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:64:18: warning: missing doc string for public def cardinalitiesRealization
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:64:0: warning: Imports increased by 394 to
+[LeanCategories.Catalogue.Realization,
+ LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ Mathlib.SetTheory.Cardinal.Order]
+
+New imports: [LeanCategories.Catalogue.Realization, Mathlib.SetTheory.Cardinal.Order]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'cardinalitiesRealization' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:64:18: warning: missing doc string for public def cardinalitiesRealization
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'cardinalitiesRealization' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:64:0: warning: Imports increased by 394 to
+[LeanCategories.Catalogue.Realization,
+ LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ Mathlib.SetTheory.Cardinal.Order]
+
+New imports: [LeanCategories.Catalogue.Realization, Mathlib.SetTheory.Cardinal.Order]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'cardinalitiesRealization' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:68:65: warning: source context
+'lity. -/ t'
+'lity.-/ th'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'cardinalities_hom_iff' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:68:65: warning: source context
+'lity. -/ t'
+'lity.-/ th'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'cardinalities_hom_iff' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:73:0: warning: Imports increased by 8 to
+[LeanCategories.Catalogue.Realization,
+ LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ Mathlib.SetTheory.Cardinal.Order]
+
+New imports: [Mathlib.SetTheory.Cardinal.Order]
+
+Now redundant: [Mathlib.SetTheory.Cardinal.Defs]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:73:83: warning: source context
+'rrow. -/ d'
+'rrow.-/ de'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'cardinalsToCardinalities' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:73:0: warning: Imports increased by 8 to
+[LeanCategories.Catalogue.Realization,
+ LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ Mathlib.SetTheory.Cardinal.Order]
+
+New imports: [Mathlib.SetTheory.Cardinal.Order]
+
+Now redundant: [Mathlib.SetTheory.Cardinal.Defs]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'cardinalsToCardinalities' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:73:83: warning: source context
+'rrow. -/ d'
+'rrow.-/ de'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'cardinalsToCardinalities' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:76:18: warning: missing doc string for public def cardinalsToCardinalitiesRealization
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'cardinalsToCardinalitiesRealization' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:76:18: warning: missing doc string for public def cardinalsToCardinalitiesRealization
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'cardinalsToCardinalitiesRealization' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:81:0: warning: Imports increased by 1378 to
+[LeanCategories.Foundation.Cardinality, LeanCategories.Catalogue.Semantics.ConstructorRegistration]
+
+New imports: [LeanCategories.Foundation.Cardinality, LeanCategories.Catalogue.Semantics.ConstructorRegistration]
+
+Now redundant: [LeanCategories.Catalogue.Realization,
+ LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ Mathlib.SetTheory.Cardinal.Order]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:81:37: warning: source context
+'rd)`. -/ d'
+'rd)`.-/ de'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'setsCardinality' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:81:0: warning: Imports increased by 1378 to
+[LeanCategories.Foundation.Cardinality, LeanCategories.Catalogue.Semantics.ConstructorRegistration]
+
+New imports: [LeanCategories.Foundation.Cardinality, LeanCategories.Catalogue.Semantics.ConstructorRegistration]
+
+Now redundant: [LeanCategories.Catalogue.Realization,
+ LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ Mathlib.SetTheory.Cardinal.Order]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'setsCardinality' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:81:37: warning: source context
+'rd)`. -/ d'
+'rd)`.-/ de'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'setsCardinality' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:84:18: warning: missing doc string for public def setsCardinalityRealization
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:84:0: warning: Imports increased by 1378 to
+[LeanCategories.Foundation.Cardinality, LeanCategories.Catalogue.Semantics.ConstructorRegistration]
+
+New imports: [LeanCategories.Foundation.Cardinality, LeanCategories.Catalogue.Semantics.ConstructorRegistration]
+
+Now redundant: [LeanCategories.Catalogue.Realization,
+ LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ Mathlib.SetTheory.Cardinal.Order]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'setsCardinalityRealization' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:84:18: warning: missing doc string for public def setsCardinalityRealization
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'setsCardinalityRealization' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:84:0: warning: Imports increased by 1378 to
+[LeanCategories.Foundation.Cardinality, LeanCategories.Catalogue.Semantics.ConstructorRegistration]
+
+New imports: [LeanCategories.Foundation.Cardinality, LeanCategories.Catalogue.Semantics.ConstructorRegistration]
+
+Now redundant: [LeanCategories.Catalogue.Realization,
+ LeanCategories.Catalogue.Semantics.ConstructorCatalogue,
+ Mathlib.SetTheory.Cardinal.Order]
+
+
+Note: This linter can be disabled with `set_option linter.minImports false`
+'setsCardinalityRealization' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:91:4: warning: missing doc string for public constructor CardinalLiteral.finite
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:92:4: warning: missing doc string for public constructor CardinalLiteral.aleph0
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:89:60: warning: source context
+'₀`. -/ i'
+'₀`.-/ in'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:90:10: warning: Consider moving this declaration to the module Mathlib.Data.Nat.Notation (1:0).
+
+Note: This linter can be disabled with `set_option linter.upstreamableDecl false`
+'CardinalLiteral' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:91:4: warning: missing doc string for public constructor CardinalLiteral.finite
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'CardinalLiteral' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:92:4: warning: missing doc string for public constructor CardinalLiteral.aleph0
+
+Note: This linter can be disabled with `set_option linter.missingDocs false`
+'CardinalLiteral' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:89:60: warning: source context
+'₀`. -/ i'
+'₀`.-/ in'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'CardinalLiteral' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:90:10: warning: Consider moving this declaration to the module Mathlib.Data.Nat.Notation (1:0).
+
+Note: This linter can be disabled with `set_option linter.upstreamableDecl false`
+'CardinalLiteral' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:95:34: warning: source context
+'nals. -/ i'
+'nals.-/ in'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:96:0: warning: Consider moving this declaration to the module Mathlib.Data.Nat.Notation (1:0).
+
+Note: This linter can be disabled with `set_option linter.upstreamableDecl false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:95:34: warning: source context
+'nals. -/ i'
+'nals.-/ in'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:96:0: warning: Consider moving this declaration to the module Mathlib.Data.Nat.Notation (1:0).
+
+Note: This linter can be disabled with `set_option linter.upstreamableDecl false`
+Used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:99:24: warning: This should not have happened: please report this issue!
+
+Note: This linter can be disabled with `set_option linter.style.whitespace.verbose false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:99:24: warning: Formatted string:
+/-- `ℵ₀`, as the language spells it. -/
+abbrev CardinalLiteral.ℵ₀ : CardinalLiteral :=
+  .aleph0
+Original string:
+/-- `ℵ₀`, as the language spells it. -/
+abbrev CardinalLiteral.«ℵ₀» : CardinalLiteral := .aleph0
+
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace.verbose false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:98:36: warning: source context
+'s it. -/ a'
+'s it.-/ ab'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'CardinalLiteral.ℵ₀' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:99:24: warning: This should not have happened: please report this issue!
+
+Note: This linter can be disabled with `set_option linter.style.whitespace.verbose false`
+'CardinalLiteral.ℵ₀' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:99:24: warning: Formatted string:
+/-- `ℵ₀`, as the language spells it. -/
+abbrev CardinalLiteral.ℵ₀ : CardinalLiteral :=
+  .aleph0
+Original string:
+/-- `ℵ₀`, as the language spells it. -/
+abbrev CardinalLiteral.«ℵ₀» : CardinalLiteral := .aleph0
+
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace.verbose false`
+'CardinalLiteral.ℵ₀' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:98:36: warning: source context
+'s it. -/ a'
+'s it.-/ ab'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'CardinalLiteral.ℵ₀' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:104:9: warning: source context
+'inal. -/ n'
+'inal.-/ no'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'CardinalLiteral.denote' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:104:9: warning: source context
+'inal. -/ n'
+'inal.-/ no'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'CardinalLiteral.denote' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:114:49: warning: This simp argument is unused:
+  Cardinal.mk_fin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CardinalLiteral.denote, setsCardinality]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+`apply Discrete.ext` (+1 later steps) can be replaced with `grind +suggestions✝` (8070ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`simp [CardinalLiteral.denote, setsCardinality, Cardinal.mk_fin]` can be replaced with `grind +suggestions✝` (70ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`apply Discrete.ext` (+1 later steps) can be replaced with `simp_all? +suggestions✝` (241ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAllSuggestions false`
+`simp [CardinalLiteral.denote, setsCardinality, Cardinal.mk_fin]` can be replaced with `simp_all? +suggestions✝` (552ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAllSuggestions false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:110:79: warning: source context
+'fin`. -/ @'
+'fin`.-/ @['
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'CardinalLiteral.denote_finite' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:114:49: warning: This simp argument is unused:
+  Cardinal.mk_fin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CardinalLiteral.denote, setsCardinality]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CardinalLiteral.denote_finite' `apply Discrete.ext` (+1 later steps) can be replaced with `grind +suggestions✝` (8070ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_finite' `simp [CardinalLiteral.denote, setsCardinality, Cardinal.mk_fin]` can be replaced with `grind +suggestions✝` (70ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_finite' `apply Discrete.ext` (+1 later steps) can be replaced with `simp_all? +suggestions✝` (241ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAllSuggestions false`
+'CardinalLiteral.denote_finite' `simp [CardinalLiteral.denote, setsCardinality, Cardinal.mk_fin]` can be replaced with `simp_all? +suggestions✝` (552ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAllSuggestions false`
+'CardinalLiteral.denote_finite' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:110:79: warning: source context
+'fin`. -/ @'
+'fin`.-/ @['
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'CardinalLiteral.denote_finite' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+`refine ⟨fun h => ?_, congrArg _⟩` (+2 later steps) can be replaced with `grind +suggestions✝` (8047ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`have h := congrArg Discrete.as h` (+1 later steps) can be replaced with `grind +suggestions✝` (53ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`cases a with` can be replaced with `grind +suggestions✝` (55ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`cases b with` can be replaced with `grind +suggestions✝` (54ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`simp only [CardinalLiteral.denote_finite] at h` (+1 later steps) can be replaced with `simp_all` (3ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAll false`
+`exact congrArg _ (Nat.cast_injective h)` can be replaced with `simp_all` (3ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAll false`
+`simp only [CardinalLiteral.denote_finite] at h` (+1 later steps) can be replaced with `aesop` (7ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepAesop false`
+`exact congrArg _ (Nat.cast_injective h)` can be replaced with `aesop` (6ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepAesop false`
+`simp only [CardinalLiteral.denote_finite] at h` (+1 later steps) can be replaced with `grind +suggestions✝` (60ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`exact congrArg _ (Nat.cast_injective h)` can be replaced with `grind +suggestions✝` (89ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`simp only [CardinalLiteral.denote_finite] at h` (+1 later steps) can be replaced with `simp_all? +suggestions✝` (595ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAllSuggestions false`
+`exact congrArg _ (Nat.cast_injective h)` can be replaced with `simp_all? +suggestions✝` (24ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAllSuggestions false`
+`simp only [CardinalLiteral.denote_finite] at h` (+1 later steps) can be replaced with `grind +suggestions✝` (55ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`exact absurd h (Cardinal.natCast_lt_aleph0 (n := n)).ne` can be replaced with `grind +suggestions✝` (84ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`cases b with` can be replaced with `grind +suggestions✝` (53ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`simp only [CardinalLiteral.denote_finite] at h` (+1 later steps) can be replaced with `grind +suggestions✝` (58ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`exact absurd h.symm (Cardinal.natCast_lt_aleph0 (n := m)).ne` can be replaced with `grind +suggestions✝` (82ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`rfl` can be replaced with `grind` (1ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrind false`
+`rfl` can be replaced with `simp_all` (1ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAll false`
+`rfl` can be replaced with `aesop` (5ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepAesop false`
+`rfl` can be replaced with `grind +suggestions✝` (45ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+`rfl` can be replaced with `simp_all? +suggestions✝` (1704ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAllSuggestions false`
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:118:48: warning: source context
+'rals. -/ t'
+'rals.-/ th'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'CardinalLiteral.denote_inj' `refine ⟨fun h => ?_, congrArg _⟩` (+2 later steps) can be replaced with `grind +suggestions✝` (8047ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_inj' `have h := congrArg Discrete.as h` (+1 later steps) can be replaced with `grind +suggestions✝` (53ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_inj' `cases a with` can be replaced with `grind +suggestions✝` (55ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_inj' `cases b with` can be replaced with `grind +suggestions✝` (54ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_inj' `simp only [CardinalLiteral.denote_finite] at h` (+1 later steps) can be replaced with `simp_all` (3ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAll false`
+'CardinalLiteral.denote_inj' `exact congrArg _ (Nat.cast_injective h)` can be replaced with `simp_all` (3ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAll false`
+'CardinalLiteral.denote_inj' `simp only [CardinalLiteral.denote_finite] at h` (+1 later steps) can be replaced with `aesop` (7ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepAesop false`
+'CardinalLiteral.denote_inj' `exact congrArg _ (Nat.cast_injective h)` can be replaced with `aesop` (6ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepAesop false`
+'CardinalLiteral.denote_inj' `simp only [CardinalLiteral.denote_finite] at h` (+1 later steps) can be replaced with `grind +suggestions✝` (60ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_inj' `exact congrArg _ (Nat.cast_injective h)` can be replaced with `grind +suggestions✝` (89ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_inj' `simp only [CardinalLiteral.denote_finite] at h` (+1 later steps) can be replaced with `simp_all? +suggestions✝` (595ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAllSuggestions false`
+'CardinalLiteral.denote_inj' `exact congrArg _ (Nat.cast_injective h)` can be replaced with `simp_all? +suggestions✝` (24ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAllSuggestions false`
+'CardinalLiteral.denote_inj' `simp only [CardinalLiteral.denote_finite] at h` (+1 later steps) can be replaced with `grind +suggestions✝` (55ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_inj' `exact absurd h (Cardinal.natCast_lt_aleph0 (n := n)).ne` can be replaced with `grind +suggestions✝` (84ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_inj' `cases b with` can be replaced with `grind +suggestions✝` (53ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_inj' `simp only [CardinalLiteral.denote_finite] at h` (+1 later steps) can be replaced with `grind +suggestions✝` (58ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_inj' `exact absurd h.symm (Cardinal.natCast_lt_aleph0 (n := m)).ne` can be replaced with `grind +suggestions✝` (82ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_inj' `rfl` can be replaced with `grind` (1ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrind false`
+'CardinalLiteral.denote_inj' `rfl` can be replaced with `simp_all` (1ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAll false`
+'CardinalLiteral.denote_inj' `rfl` can be replaced with `aesop` (5ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepAesop false`
+'CardinalLiteral.denote_inj' `rfl` can be replaced with `grind +suggestions✝` (45ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepGrindSuggestions false`
+'CardinalLiteral.denote_inj' `rfl` can be replaced with `simp_all? +suggestions✝` (1704ms)
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.tryAtEachStepSimpAllSuggestions false`
+'CardinalLiteral.denote_inj' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:118:48: warning: source context
+'rals. -/ t'
+'rals.-/ th'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'CardinalLiteral.denote_inj' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:138:77: warning: source context
+'rals. -/ i'
+'rals.-/ in'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'CardinalLiteral.decidableEqDenote' leanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:138:77: warning: source context
+'rals. -/ i'
+'rals.-/ in'
+pretty-printed context
+
+Note: This linter can be disabled with `set_option linter.ppRoundtrip false`
+'CardinalLiteral.decidableEqDenote' used approximately 0 heartbeats, which is less than the current maximum of 200000.
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:10:14: warning: unneeded import 'Mathlib.SetTheory.Cardinal.Arithmetic'
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:9:14: warning: unneeded import 'Mathlib.CategoryTheory.Category.Preorder'
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:13:19: warning: unneeded import 'LeanCategories.Catalogue.Semantics.ConstructorCatalogue'
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:12:19: warning: unneeded import 'LeanCategories.Catalogue.Registry.Semantic'
+LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:11:14: warning: unneeded import 'Mathlib.Data.ZMod.Basic'
+build-timing: exit status 0

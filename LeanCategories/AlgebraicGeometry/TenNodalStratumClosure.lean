@@ -1138,7 +1138,8 @@ theorem coeff_wingerFamily (d : Fin 3 →₀ ℕ) (t : ℂ) :
       + (if wMon3 = d then 1 else 0) + (if wMon4 = d then wC t else 0)
       + (if wMon5 = d then wD t else 0) + (if wMon6 = d then wF t else 0) := by
   rw [wingerFamily_eq_monomials]
-  simp [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, MvPolynomial.coeff_monomial]
+  simp [AddMonoidAlgebra.coeff_add, MvPolynomial.coeff_monomial]
+  simp only [@eq_comm _ d]
 
 theorem continuous_wA : Continuous wA := by
   unfold wA

@@ -185,15 +185,6 @@ normalized_registry .object
       { base := ⟨"obj.sets.naturals"⟩, route := #[.functor FunctorId.semiringsForget]
         identification := `CasCatalogue.Algebra.Semirings.semiringNaturalsIdentification } }
 
-normalized_registry .operation
-  { id := ⟨"op.semirings.add"⟩, category := CategoryId.semirings, name := "+", arity := 2
-    declaration := `CasCatalogue.Algebra.Semirings.add }
-normalized_registry .operation
-  { id := ⟨"op.semirings.mul"⟩, category := CategoryId.semirings, name := "·", arity := 2
-    declaration := `CasCatalogue.Algebra.Semirings.mul }
-normalized_registry .operation
-  { id := ⟨"op.semirings.pow"⟩, category := CategoryId.semirings, name := "^", arity := 1
-    numerals := 1, declaration := `CasCatalogue.Algebra.Semirings.pow }
 
 normalized_registry .morphism
   { id := ⟨"mor.sets.nat_is_prime"⟩, category := CategoryId.sets, name := "is_prime"

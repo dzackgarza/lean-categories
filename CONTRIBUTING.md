@@ -54,8 +54,10 @@ Give the mathematical need, observed evidence, affected owner and consumer, and
 the precise uncertainty. Extend an existing entry for the same underlying issue.
 Link the existing source unit or TODO owner. Recording a prerequisite defect does
 not authorize using it or complete its repair: its repair is a task before its
-consumers, and the workstream that needs the repair does that task first
-(constitution M11). Defective: an entry for a missing lemma, then work on other
+consumers, assigned to a separately commissioned formalization author of the
+owning repository; the workstream that needs the repair may coordinate it but
+does not acquire authority over formal content, implementation or acceptance
+(constitution M9 and M11). Defective: an entry for a missing lemma, then work on other
 units while the consumer stays open. Replacement: the entry, the task that proves
 the lemma in its owning feature, and that task done before its consumer.
 
@@ -104,7 +106,7 @@ whole index (Mathlib, other Lean 4 libraries, UniMath, 1Lab, agda-categories, th
 Lean hit is imported or ported with provenance; a non-Lean hit is the reference
 implementation. Only the glue between hits and the residue no source supplies is written
 by hand, and the search record ships with the commit
-(constitution M8; lean-cas-dsl constitution C17).
+(constitution M8; common CAS-DSL constitution VI, VIII).
 
 ## LC-10 — Work out the general mathematics before any special-case construction
 
@@ -243,8 +245,8 @@ A row that violates this is ill-defined mathematics: the registry refuses it at 
 Mathematics here is written by the formalization author only, from the mathematical requirement
 and its sources. That author never reads the kernel, the language, an acceptance test or a leaf
 to decide what to write. A missing declaration that a consumer needs is a task of this
-repository; the consumer's workstream does it here at once as a formalization author, under
-[constitution M9](.specify/memory/constitution.md#m9-authorship-permitted-inputs-and-immediate-intake). A downstream difficulty arrives as a written request for
+repository, assigned at once to a separately commissioned formalization author
+under [constitution M9](.specify/memory/constitution.md#m9-authorship-permitted-inputs-and-immediate-intake); a consumer workstream may coordinate that task but does not acquire authority over formal content, implementation or acceptance. A downstream difficulty arrives as a written request for
 mathematics, and it never shapes the answer. Formalizing an API to fit what a kernel can
 elaborate or a leaf can compute lets an implementation shape the mathematics, which the evidence
 model forbids ([AGENTS.md](AGENTS.md), "The evidence model"). Defective: an API formalized to fit
@@ -277,9 +279,9 @@ when the element of `D` carries it and it must compute: a unit of `M` is a pair 
 not `IsUnit x`, from which the inverse is recovered only by `Classical.choose`. The inverse of a
 unit is unique, so `Invertible x` is a subsingleton and the admitted unit depends on `x` alone.
 
-No consumer supplies that proof: the language and the kernel of `lean-cas-dsl` run the registered
+No consumer supplies that proof: the language and the kernel of `cas-dsl` run the registered
 evidence and nothing else, and their build refuses any reference to mathematics or any tactic
-they could run instead (lean-cas-dsl constitution C22). A
+they could run instead (common CAS-DSL constitution II, IV). A
 statement whose evidence does not establish its hypotheses is invalid. The fix is never a proof
 written downstream.
 

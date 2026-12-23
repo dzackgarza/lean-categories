@@ -1,0 +1,7 @@
+run: lean-categories-strong-exchange-checktype-repair
+phase: focused imported-context checkType red reproduction
+revision: 9aba4509ef74b10f4b6ae42ba6326e844616784f
+command: lake env lean -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true .tmp/StrongExchangeImportedCheckTypeProbe.lean
+started: 2026-12-03T17:49:51Z
+terminal_status: 0
+finished: 2026-12-03T17:49:51Z

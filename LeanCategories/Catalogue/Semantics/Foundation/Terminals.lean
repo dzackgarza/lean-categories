@@ -59,6 +59,7 @@ normalized_registry .morphism
 normalized_registry .limit
   { id := ⟨"lim.sets.terminal"⟩, category := CategoryId.sets, shape := "terminal"
     declaration := `CasCatalogue.Foundation.Terminals.terminalLimit
+    objectNames := #[]
     dataConstructor := some `CategoryTheory.Limits.asEmptyCone }
 normalized_registry .presentation
   { id := ⟨"cmp.sets.singleton_terminal"⟩, name := "singletonTerminal"

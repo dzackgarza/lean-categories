@@ -1,0 +1,7 @@
+run: lean-categories-relative-spec-basic-repair
+phase: post-fix focused elaboration
+revision: 3b878fe1d1aeda723c78dc7f75a044ba2487c534
+command: just loop LeanCategories/AlgebraicGeometry/RelativeSpec/Basic.lean
+started: 2026-12-03T16:22:16Z
+terminal_status: 1
+finished: 2026-12-03T16:22:19Z

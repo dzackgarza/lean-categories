@@ -1,0 +1,13 @@
+lean-admission: entry_utc=2026-12-05T00:41:33Z entry_ms=3670600 budget_ms=600000 lock=/tmp/ai-review-ci-heavy-gate/slot-1.lock command=scripts/build-timing.sh --log lake env lean LeanCategories/Tools/AxiomAudit.lean 
+lean-admission: acquired_ms=3670620 wait_ms=20 remaining_ms=599980
+run: 1b26d60c2b51-20261205T004133.375081688Z
+revision: 1b26d60c2b5153e76a7cb0abe25709a4c62fbb6f
+toolchain: leanprover/lean4:v4.37.0-rc1
+host: runnervm5g69j
+mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
+input: lake env lean LeanCategories/Tools/AxiomAudit.lean
+build-timing: durable log -> build-logs/1b26d60c2b51-20261205T004133.375081688Z.log
+build-timing: timing log -> build-timings/1b26d60c2b51-20261205T004133.375081688Z.log
+build-timing: 0 timed module jobs -> build-timings/1b26d60c2b51-20261205T004133.375081688Z.tsv
+build-timing: exit status 0
+lean-admission: finished_ms=3676640 elapsed_ms=6040 status=0

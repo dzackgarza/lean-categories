@@ -1,0 +1,2 @@
+Run repository QC	Run repository QC	2026-11-30T22:43:18.7322529Z error: LeanCategories/Tools/VacuityAudit.lean:32:39: Invalid field notation: Function `Linter.test` does not have a usable parameter of type `Batteries.Tactic.Lint.Linter` for which to substitute `noBareNonempty`
+Run repository QC	Run repository QC	2026-11-30T22:43:18.7324126Z error: LeanCategories/Tools/VacuityAudit.lean:37:0: Aborting evaluation since the expression depends on the 'sorry' axiom, which can lead to runtime instability and crashes.
