@@ -106,6 +106,10 @@ meta def expectRefused (statements : List Term) : TermElabM Unit := do
 
 /-! ## Denotation and evaluation -/
 
+/-- A supplied finite subset denotes a point without requiring equality on its ambient set. -/
+example (X : SetsCat.{0}) (s : Finset X) :
+    ConcreteCategory.hom (C := Type) (literal X s) 0 = (s : Set X) := rfl
+
 /-- The literal `[1, 2, 3]` denotes the subset `{1, 2, 3} ⊆ ℤ`. -/
 example : ConcreteCategory.hom (C := Type) (literal ℤ [1, 2, 3].toFinset) 0 =
     ({1, 2, 3} : Set ℤ) := by

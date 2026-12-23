@@ -59,21 +59,42 @@ of Sets. Use the existing Fin, terminal, truth/power-object, finite-subset,
 graph-map, core and cardinality declarations; add only the missing actual
 formal interfaces.
 
-- Symbols is the object of strings in Sets with the injective literal map
-  sending the decoded string to its actual point. It is infinite. The
-  finite literal is a point of Finset Symbols, not a finite Symbols object.
-  Its subtype extent is the actual finite set, with its mono into Symbols.
-  Use the finite-subset literal and extent construction, and prove/retain
-  the comparison with the chosen finite representation. Include the empty
-  literal, repeated entries and arbitrary finite lengths. Cardinality acts
-  on the extent as an object of Core(Sets), with target the discrete
-  cardinal category. The finite-cardinal/ordinary natural observation is
-  the actual restricted comparison.
+- Symbols is the single infinite object of decoded strings in Sets. A
+  quoted string determines the point of Symbols indexed by that string;
+  evaluation at the terminal point distinguishes distinct strings.
+  Register two new rows using the existing entry kinds: `obj.sets.symbols`
+  (`ObjectEntry`) and `mor.sets.symbol_point` (`MorphismEntry`) for that
+  parameterized point, not a new registry kind or an additional operation.
+  The formal denotation takes the actual ambient object explicitly. The
+  consumer infers Symbols from the points of a nonempty symbolic literal
+  and selects it by 𝒫(Symbols) for an empty symbolic literal. Preserve the
+  existing `literal.finite_subset.domain` selector on `obj.sets.integers`
+  for the default when no ambient is inferable or selected; the formal
+  owner supplies the typed inputs and selector, not a surface elaborator.
+  A supplied Finset of an arbitrary ambient object X denotes a point of
+  𝒫(X); the denotation requires no decidable equality on X. Its subtype
+  extent is the actual finite set, with its mono into X, a finite witness,
+  and the comparison with the selected finite presentation of the same
+  members and inclusion. Include the empty literal, repeated entries and
+  arbitrary finite lengths; order and repetitions do not change the extent.
+  Repair the LC-13 binder of the existing `lit.sets.finite_subsets` row:
+  its denotation has type `∀ (X : SetsCat.{0}), Finset X → (fin 1 ⟶ powerSet X)`.
+  The separate registry validation checks `DecidableEq (T X)` for the
+  supplied literal family `T` under a local `DecidableEq X` hypothesis at
+  arbitrary X, not merely for a concrete X. Cardinality acts on the extent as an object of Core(Sets),
+  with target the discrete cardinal category. The finite-cardinal/ordinary
+  natural observation is the actual restricted comparison.
 - A finite graph consists of actual endpoints A,B and a finite relation in
-  A×B that is total and single-valued on A. Its selected map has those
-  exact endpoints; application, identity, composition, extensional
+  A×B that is total and single-valued on A. Its existing `ofGraph` list
+  presentation requires every domain argument exactly once: a missing
+  argument or any repeated key (even identical pairs) is rejected by the
+  registered totality and distinctness hypotheses. Its selected map has
+  those exact endpoints and evaluation agrees exactly with pair membership
+  in the admitted graph. Application, identity, composition, extensional
   equality, and a supplied inverse use that map. Retain the defining
-  relation and inverse equations. Membership and subset equality use
+  relation and both inverse equations; false inverse equations reject the
+  proposed core arrow. Distinct bijections are distinct selected maps even
+  when their cardinal images agree. Membership and subset equality use
   the actual subobject/predicate and truth-value routes. For a finite
   ambient set, prove agreement with the graph of the characteristic map
   to the truth-value object. For a finite extent in Symbols, prove
@@ -89,6 +110,24 @@ formal interfaces.
   Core(Sets); no second cardinality operation is introduced at the
   surface method's receiver. The version annotation belongs to the
   computational contract's resolved ports, not the mathematical registry.
+
+Non-authoritative CAS context, not a source of mathematical definitions:
+Sage's [Set](https://doc.sagemath.org/html/en/reference/sets/sage/sets/set.html)
+identifies repetitions and ignores enumeration order, whereas
+[FiniteEnumeratedSet](https://doc.sagemath.org/html/en/reference/sets/sage/sets/finite_enumerated_set.html)
+retains enumeration order and permits repetitions. Sage's
+[FiniteSetMaps](https://doc.sagemath.org/html/en/reference/sets/sage/sets/finite_set_maps.html)
+retains explicit domain and codomain. The formal mathematical sources are
+Mathlib at `9f5e3ee2890d150b4b0cd169c90365256c03287b`:
+[Finset coercion and equality](https://github.com/leanprover-community/mathlib4/blob/9f5e3ee2890d150b4b0cd169c90365256c03287b/Mathlib/Data/Finset/Defs.lean#L149),
+[finite member subtype](https://github.com/leanprover-community/mathlib4/blob/9f5e3ee2890d150b4b0cd169c90365256c03287b/Mathlib/Data/Fintype/Sets.lean#L222),
+[graph](https://github.com/leanprover-community/mathlib4/blob/9f5e3ee2890d150b4b0cd169c90365256c03287b/Mathlib/Data/Set/Operations.lean#L313),
+and [cardinality](https://github.com/leanprover-community/mathlib4/blob/9f5e3ee2890d150b4b0cd169c90365256c03287b/Mathlib/SetTheory/Cardinal/Order.lean#L696).
+The finite witness and comparison are unregistered Lean declarations of the
+existing literal and extent, not separate registered primitives. Formal acceptance is the full T089,
+including both FiniteSubsetsTests and GraphMapsTests and the real literal
+validator's rejection of a family with equality only at a special ambient.
+This is a formal interface, not a new syntax, UI, storage or provider API.
 
 The independent consumer cases are
 [sets-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/83ee3146e7c9c57c93f03ca2ab6ab40665245528/tests/category-versions/sets-v0.cas),

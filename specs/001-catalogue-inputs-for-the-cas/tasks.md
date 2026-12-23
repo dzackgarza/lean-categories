@@ -51,17 +51,30 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   existing mathematical owners, before the first contract release. Search every
   definition and proof under M8, with the record in #191 for predicate/extent
   interfaces and #4 for the remaining catalogue interfaces, and source comparison
-  under M2. Consumer: leaf-contracts T021 (initial forms) and T019, cas-dsl T002–T004. Reuse T012–T013 for the exact needed predicate/extent
+  under M2. Consumers: lean-cas-dsl-leaf-contracts T021 (initial forms) and
+  T019; cas-dsl T001–T004. Reuse T012–T013 for the exact needed predicate/extent
   routes; do not duplicate their registry rows. In
   `Sem/Foundation/Objects.lean` and `Morphisms.lean`, expose Symbols
-  (strings), its literal point family and injectivity and infinitude, and the
-  exact total single-valued graph map and its defining relation, extensional
+  (strings), its literal point family, injectivity and infinitude; register
+  `obj.sets.symbols` and `mor.sets.symbol_point` as `ObjectEntry` and
+  `MorphismEntry` rows. Retain the `literal.finite_subset.domain` selector on
+  `obj.sets.integers`. Check the nonempty and empty literal at explicit
+  Symbols, the latter as a point of 𝒫(Symbols), and the retained integer
+  selector and its typed literal. The actual consumer elaboration of the
+  FR-054 ambient rule is checked by cas-dsl T001–T004, not a second reader
+  here. Expose the exact total single-valued graph map and its defining relation, extensional
   equality, composition, identity and supplied inverse equations. In
-  `Sem/Foundation/FiniteSubsetLiterals.lean` and `FiniteObjects.lean`,
-  expose the existing Finset literal's actual extent, finite witness, inclusion
-  and comparison with its finite presentation. Repair the exact LC-13 binder
-  defect of `FiniteSubsetLiterals.literal` here in its actual registered
-  category; T079 reuses that repair and checks the remaining inventory. Use
+  `Sem/Foundation/FiniteSubsetLiterals.lean`, expose the existing Finset
+  literal's actual extent, inclusion, `literalExtentFintype` and
+  `literalExtentIdentification` with its selected finite presentation, as
+  unregistered Lean declarations. Use the existing finiteness classifier's
+  forgetful functor and `FintypeCat.of` as in `finiteFinIdentification`. Repair the exact LC-13 binder defect of
+  `FiniteSubsetLiterals.literal` here in its actual registered category;
+  T079 reuses that repair and checks the remaining inventory. Exercise the
+  real `validateSubsetLiteral` in `Catalogue/Semantics/FiniteSubsetLiteralTests.lean`:
+  admit the repaired FR-054 denotation telescope and reject a family with
+  decidable equality only at a concrete ambient, using the specified separate
+  conditional equality check at arbitrary X. Use
   `Sem/Foundation/Cardinality.lean` and the existing cardinality functor
   for the comparison to ordinary natural cardinality. Register the actual
   typed interfaces without a parallel operation. Check the declarations in
@@ -77,8 +90,9 @@ at the named existing owner tasks, including those in features 005, 007 and 009.
   with unequal endpoint sizes where appropriate, and composition. Check a
   genuine inverse pair with both inverse equations, and prove that the
   selected map has precisely the supplied total single-valued graph;
-  reject missing arguments, conflicting values and false inverse equations
-  through their actual hypotheses. Source review and tier 1; full
+  reject missing arguments, repeated keys (including identical pairs and
+  conflicting values), and false inverse equations through their actual
+  hypotheses; distinguish actual bijections with the same cardinal image. Source review and tier 1; full
   registration acceptance and independent review before delivery.
 
 ## Phase 1: Setup (fast feedback, logs and timing)

@@ -817,7 +817,11 @@ T089 owns FR-054, after the exact predicate/extent prerequisites and groundwork
 identified in tasks.md under the repository-wide M11 order.
 It extends the existing Foundation Objects, Morphisms, FiniteObjects,
 FiniteSubsetLiterals and Cardinality modules with the missing mathematical
-interfaces and the focused tests named by T089. The ordinary finite
+interfaces and the focused tests named by T089. The literal-dependent finite
+witness and selected presentation comparison belong in `FiniteSubsetLiterals.lean`,
+not a new primitive. Implement the LC-13 denotation telescope and its separate
+conditional equality check specified in FR-054 in the actual
+`validateSubsetLiteral`; retain generic ambient validation. The ordinary finite
 representation is a comparison with the actual subtype extent, not a
 replacement for it. T088 owns FR-053/US10 and preserves T001–T003, with
 acceptance SC-012; neither task is marked complete by successful setup.
