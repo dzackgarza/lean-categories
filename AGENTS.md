@@ -15,6 +15,10 @@ Use the domain lean-formalization for declarations and proofs; research-infrastr
 > task IDs, order, prerequisites, acceptance criteria and evidence. Verify the transfer
 > on the issue before retiring the old tracker. An open obligation stays open.
 
+## Owner requirements
+
+The [register of owner requirements](https://github.com/dzackgarza/cas-dsl/blob/main/docs/owner-requirements.md) in cas-dsl states what the project owner requires of this repository and of the other three cas-dsl repositories. Read it before you plan, specify or review work here. An owner requirement ranks above a specification clause, and a clause that contradicts one is corrected.
+
 ## CAS core prerequisite: public API transport
 
 For cas-dsl-directed work, first complete the mathematical prerequisite
