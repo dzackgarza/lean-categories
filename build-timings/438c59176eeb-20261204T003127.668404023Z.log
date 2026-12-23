@@ -1,9 +1,0 @@
-run: 438c59176eeb-20261204T003127.668404023Z
-revision: 438c59176eebd8d02824070c5c77edeb2ceee1f5
-toolchain: leanprover/lean4:v4.37.0-rc1
-host: ubuntu
-mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
-input: +LeanCategories.CategoryTheory.OneCat.DiagramExtension
-✔ [1713/1714] Built LeanCategories.CategoryTheory.OneCat.DiagramExtension (311ms)
-Build completed successfully (1714 jobs).
-build-timing: exit status 0
