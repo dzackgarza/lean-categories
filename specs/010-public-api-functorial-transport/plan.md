@@ -23,7 +23,7 @@ implementer to replace with an easier example.
 | State | No additional application store, semantic table or transport history. Runtime representations stay at their native owners; source meaning comes from the checked public declarations. |
 | Validation | Source/reuse review, focused owner Lean checks, the existing commit/push hooks, clean public consumer imports, and the independent runtime acceptance at cas-dsl T172. |
 | Performance | Formal edit, checkpoint and dependent refresh retain their actual E4/#248 admitted budgets, including the 60-second default edit tier. Separately preserve the original warm CAS cell response below two seconds after initialization on the refreshed current tuple; no combined two-second formal edit-to-consumer bound is introduced. |
-| Scope | One finite core witness and its complete controls, then all 88 category specifications and 149 version domains through 447 exact owner child tasks. Six additional narrow children deliver the complete elementary interfaces needed to order the original set-category obligations without a whole-version cycle. |
+| Scope | One finite core witness and its complete controls, then all 88 category specifications and 149 version domains through 447 exact owner child tasks. The six selected mono/construction children and eighteen declaration-producer children deliver the complete intermediate interfaces needed to order the original obligations without whole-version cycles. |
 
 ## Constitution check
 
@@ -74,10 +74,31 @@ declarations stated in each task; it does not create another scheduler.
 | Final formal publication | T012 | The extension definitions, laws and fresh import evidence are published for cas-dsl T169. This release enables its runtime acceptance. |
 | Finite-core feedback | T013 | Current-version formal edit/refresh meets its governed budgets, and the refreshed initialized CAS tuple meets its separate original warm-cell response bound; work starts early and its runtime observation follows T168. |
 | Elementary downstream prerequisites | Formal005 T192–T194, then formal001 T434–T436 | After T172, publish selected mono/Arrow/Over objects and squares, followed by selected finite cones/cocones, images, compatible mediators and containment-admitted mono factors. These complete interfaces serve cas-dsl T174/T175 without claiming a full category version. |
+| Shared declaration inputs | Formal005 T195–T203; formal009 T174–T179; formal003 T102–T104 | Publish the precise predicate/core, elementary linear, selected module-construction, bilinear, fold and divisibility interfaces in [declaration-producers.md](declaration-producers.md). Existing general mathematics is reused; only the actual missing public-body/admission release is completed here. |
 | Later mathematical interfaces | The 447 exact owner child tasks in downstream-owners.md | Each demanded domain's public API and proof obligations are completed at its owner after cas-dsl T172. |
 
 These are implementation milestones. Writing this plan, allocating a worker, or
 checking a documentation link does not close any of them.
+
+Within this mathematical owner, [declaration-dependencies.dot](declaration-dependencies.dot)
+is the checked task-edge authority. Constructor, action and release children
+are separate commit units whenever their prerequisites differ. The existing
+source declarations at the pinned baseline are already available mathematical
+inputs; a whole unfinished category release is not required merely to reuse
+one of those definitions. Exact additional public-body and admission releases
+have the concrete producers above. All original later algorithms and version
+domains remain mandatory. The fixed statements are the complete conjunctions
+in [core-obligations.md](core-obligations.md) and all 619 rows of
+[api-obligations.md](api-obligations.md); their immutable source-family types,
+terms and explicitly quantified laws determine the future Lean targets before
+proof allocation. The three version check names are finite products of those
+exact row members, not implementer-selected assertion groups.
+
+T009's first public diagonal source addition follows the actual working T168
+baseline. T013 observes that edit, current diagnostics and current-consumer
+refresh in a separate current workspace. The original T168 tuple remains frozen
+for T169's unchanged-baseline extension trial. T013 does not wait for T010/T012;
+isolated pre-freeze proof preparation is not the post-baseline public edit.
 
 T001 follows only its exact missing mathematical and focused-feedback
 prerequisites. In particular, the entire feature-001 tooling programme, feature-005
