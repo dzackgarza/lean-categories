@@ -1,9 +1,0 @@
-run: 573b42351a65-20261202T215328.440044837Z
-revision: 573b42351a65eab1f7fe256faacf32dc39293cfd
-toolchain: leanprover/lean4:v4.37.0-rc1
-host: ubuntu
-mathlib_revision: 7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd
-input: Catalogue/Semantics/Foundation/PowerSetsTests.lean Catalogue/Semantics/Foundation/FiniteOrdersTests.lean Catalogue.lean
-loop: Catalogue.Semantics.Foundation.PowerSetsTests dependencies
-error: unknown module `Catalogue.Semantics.Foundation.PowerSetsTests`
-build-timing: exit status 1
