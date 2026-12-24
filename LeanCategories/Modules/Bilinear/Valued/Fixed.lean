@@ -312,6 +312,18 @@ theorem bilinMap_apply (L : BilinModuleCat R W) (x y : L.carrier) :
     L.bilinMap x y = L.pairing x y :=
   rfl
 
+/-- The value of the left adjoint. It is not a `simp` lemma, because `bilinMap_apply` already
+proves it by `simp`. -/
+theorem adjoint_apply (L : BilinModuleCat R W) (x y : L.carrier) :
+    L.adjoint x y = L.pairing x y := by
+  rfl
+
+/-- The value of the right adjoint. -/
+@[simp]
+theorem rightAdjoint_apply (L : BilinModuleCat R W) (x y : L.carrier) :
+    L.rightAdjoint y x = L.pairing x y := by
+  rfl
+
 /-- Restrict a formed module to a submodule. -/
 def restrict (L : BilinModuleCat R W) (P : Submodule R L.carrier) :
     BilinModuleCat R W :=
@@ -419,6 +431,25 @@ theorem isNondegenerate_iff_radicals_eq_bot (L : BilinModuleCat R W) :
     L.IsNondegenerate ↔ L.leftRadical = ⊥ ∧ L.rightRadical = ⊥ := by
   exact and_congr L.isLeftNondegenerate_iff_leftRadical_eq_bot
     L.isRightNondegenerate_iff_rightRadical_eq_bot
+
+/-- The two adjoints of a symmetric form are equal. -/
+theorem rightAdjoint_eq_adjoint_of_isSymmetric (L : BilinModuleCat R W) (hL : L.IsSymmetric) :
+    L.rightAdjoint = L.adjoint := by
+  ext x y
+  rw [rightAdjoint_apply, adjoint_apply]
+  exact hL y x
+
+/-- The two radicals of a symmetric form are equal. -/
+theorem leftRadical_eq_rightRadical_of_isSymmetric (L : BilinModuleCat R W)
+    (hL : L.IsSymmetric) : L.leftRadical = L.rightRadical := by
+  exact (congrArg LinearMap.ker (rightAdjoint_eq_adjoint_of_isSymmetric L hL)).symm
+
+/-- For a symmetric form left and right separation are the same condition. -/
+theorem isLeftNondegenerate_iff_isRightNondegenerate_of_isSymmetric (L : BilinModuleCat R W)
+    (hL : L.IsSymmetric) : L.IsLeftNondegenerate ↔ L.IsRightNondegenerate := by
+  rw [isLeftNondegenerate_iff_leftRadical_eq_bot,
+    isRightNondegenerate_iff_rightRadical_eq_bot,
+    leftRadical_eq_rightRadical_of_isSymmetric L hL]
 
 /-- For a symmetric form, left separation is equivalent to nondegeneracy. -/
 theorem isNondegenerate_iff_adjoint_injective_of_isSymmetric
