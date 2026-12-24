@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import LeanCategories.Topology.StdSimplexHomeomorph
 public import LeanCategories.Topology.CohomologyRingData
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
@@ -102,7 +103,8 @@ def IsFourManifoldCohomologyEvaluationData
       ω.eval (fun σ =>
         singularCochainEvalData ℤ (TopCat.of Y)
           ((TopCat.toSSetObjEquiv (TopCat.of Y)
-            (Opposite.op (SimplexCategory.mk 4))).symm σ)
+            (Opposite.op (SimplexCategory.mk 4))).symm
+              (σ.comp (stdSimplexHomeomorph (Fin 5)).symm.toContinuousMap))
           ((K.iCycles 4).hom z))
 
 /-- Source-faithful degree-four cohomology evaluation data: a candidate
