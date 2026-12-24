@@ -37,7 +37,7 @@ A unit of Kerodon marked `(retired)` is an old tag. When its statement is that o
 
 ### Inputs from other features
 
-- `v4.12–v4.19`: 003 T508, the discriminant form of an even overlattice, is used by the milestone on overlattices; 003 T049 closes the arithmetic lattice feature and is read by T107.
+- `v4.11–v4.18`: 003 T508, the discriminant form of an even overlattice, is used by the milestone on overlattices; 003 T049 closes the arithmetic lattice feature and is read by T107.
 - `v3.95–v3.106`: feature 007 defines varieties, curves and surfaces over a field; the milestones on Hartshorne and Beauville use these definitions.
 - `v5.458–v5.471`: [feature 004](../004-abelian-projectivity/tasks.md) follows this list. T111 states the inputs that it takes from the corpus.
 
@@ -48,9 +48,9 @@ This is the order of all features of the repository. Each entry points to the ta
 | Version | Task lists and their scopes |
 | --- | --- |
 | 1 | [010](../010-public-api-functorial-transport/spec.md) and [011](../011-rankings-and-frames/spec.md): transport of the public interface, rankings and frames |
-| 2 | [001](../001-catalogue-inputs-for-the-cas/tasks.md) and [005](../005-catalogue-foundation-and-release/tasks.md): `v2.1–v2.17`, `v2.22–v2.27`, `v2.28–v2.32`, `v2.33–v2.38`, `v2.49–v2.56`, `v2.71–v2.76`; [009](../009-algebraic-category-catalogue/tasks.md): `v2.106`; this list: `v2.19–v2.21`, the repair of the gate; [015](../015-version-2/tasks.md) |
-| 3 | [001](../001-catalogue-inputs-for-the-cas/tasks.md): `v3.1–v3.2`, `v3.86–v3.94`; [005](../005-catalogue-foundation-and-release/tasks.md): `v3.108–v3.110`; [007](../007-scheme-and-stack-geometry/tasks.md): `v3.95–v3.106`; [009](../009-algebraic-category-catalogue/tasks.md): `v3.107`; [016](../016-version-3/tasks.md) |
-| 4 | [003](../003-arithmetic-lattice-foundations/tasks.md): `v4.12–v4.19`, `v4.20–v4.30`; [001](../001-catalogue-inputs-for-the-cas/tasks.md): `v4.1–v4.11`; [017](../017-version-4/tasks.md) |
+| 2 | [001](../001-catalogue-inputs-for-the-cas/tasks.md) and [005](../005-catalogue-foundation-and-release/tasks.md): `v2.1–v2.17`, `v2.22–v2.27`, `v2.28–v2.32`, `v2.33–v2.38`, `v2.49–v2.56`, `v2.71–v2.76`; [009](../009-algebraic-category-catalogue/tasks.md): `v2.106–v2.107`; this list: `v2.19–v2.21`, the repair of the gate; [015](../015-version-2/tasks.md) |
+| 3 | [001](../001-catalogue-inputs-for-the-cas/tasks.md): `v3.1–v3.2`, `v3.86–v3.94`; [005](../005-catalogue-foundation-and-release/tasks.md): `v3.109–v3.111`; [007](../007-scheme-and-stack-geometry/tasks.md): `v3.95–v3.106`; [009](../009-algebraic-category-catalogue/tasks.md): `v3.107–v3.108`; [016](../016-version-3/tasks.md) |
+| 4 | [003](../003-arithmetic-lattice-foundations/tasks.md): `v4.11–v4.18`, `v4.19–v4.29`; [001](../001-catalogue-inputs-for-the-cas/tasks.md): `v4.1–v4.10`; [017](../017-version-4/tasks.md) |
 | 5 | [018](../018-version-5/tasks.md) and [001](../001-catalogue-inputs-for-the-cas/tasks.md): the category families; this list: `v5.100–v5.457`; [004](../004-abelian-projectivity/tasks.md), [006](../006-reflection-and-toric-geometry/tasks.md) and [008](../008-manifolds-hodge-and-periods/tasks.md): `v5.458–v5.471`; [005](../005-catalogue-foundation-and-release/tasks.md): `v5.498–v5.514` |
 
 Order inside this list: the gate, in version 2, because every later task is checked by it; tools; consumer requests of `COMPLAINTS.md`; constructions; open definition units with the theorems that they need; the audit and the comparison of all definitions (T086 closes the definitions); the book intake and its definitions; the mapping rows of Kerodon; the theorems of FC01, FC02, FC03, FC04, FC05, FC13, FC06, FC07, FC08, FC09, FC10, FC11, FC12, FC14, FC15, FC16 and FC17; the theorems of the book; refactoring and lint. Run `python3 scripts/output_check.py` before a new corpus task is started.

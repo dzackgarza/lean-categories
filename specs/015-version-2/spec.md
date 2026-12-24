@@ -32,7 +32,7 @@ Further milestones hold tasks with full records:
 | --- | --- |
 | v2.19–v2.21 | The gate compiles every module of the library (feature 002). Published declarations on ordinals, annihilators, flat and finite free modules and integral lattices hold in their natural generality. |
 | v2.22–v2.27 | Numerals, written forms, binders and chosen data have one registered meaning. |
-| v2.106 | Modules over an integral domain with a chosen decomposition into a free and a torsion part, and the operations that keep one. |
+| v2.106–v2.107 | Modules over an integral domain with a chosen decomposition into a free and a torsion part, and the operations that keep one. |
 
 ## Requirements
 

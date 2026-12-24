@@ -1,6 +1,6 @@
 # Interface: finite sets, sums, products, pointed sets and the fixed coslice
 
-This file lists the declarations and registry rows that tasks T001 to T011, T024 and T025 publish. The mathematical statements are in [core-obligations.md](core-obligations.md) and the purpose is in [spec.md](spec.md); this file gives each statement one Lean signature, one registry identifier and, where the language spells it, one surface name.
+This file lists the declarations and registry rows that tasks T001 to T008, T011, T024 and T025 publish. The signatures and bodies of the extensions, tasks T009 and T010, are in [records/v1.17.md](records/v1.17.md). The mathematical statements are in [core-obligations.md](core-obligations.md) and the purpose is in [spec.md](spec.md); this file gives each statement one Lean signature, one registry identifier and, where the language spells it, one surface name.
 
 What is binding for a consumer: the registry identifier, the surface name, the mathematical type and the equations. A consumer resolves a row by its identifier and reads the declaration from the row. The Lean names printed here are the names the tasks use; if a proof engineer has to rename a helper, the identifier, the type and the equations stay.
 
@@ -390,6 +390,8 @@ A body is a transparent Lean term together with a proof, for all parameters at o
 - as a *slot*: a first argument of the body, listed in `prerequisites` and addressed by its registry identifier. A slot is an arbitrary value of the family's complete type inside the body. It can be used where the body needs no law of the family.
 - as a *head*: the declaration of a registered row, applied inside the term. It is used where a law of the family enters a proof in the body, which is the case for every functor (`map_id`, `map_comp`) and for every preservation proof, and where the type of a slot already names it (the type of `mor.sets.copair` names `sumObj`).
 
+A body takes the carrier of a pointed set by the functor `fun.pointed_sets.projection`. The field `P.obj` occurs in the types of slots and in proofs, and in no computational part of a body: a provider of pointed sets supplies the functor, and it has no obligation to store a carrier as a field.
+
 A head stands for its row only when the row is the unique owner of that declaration. `CasCatalogue.Foundation.Cardinality.setsCardinality` is the declaration of both `fun.sets.cardinality` and `meth.cardinality`; a body that uses it therefore takes it as the slot `.method ⟨"meth.cardinality"⟩`.
 
 | Derivation | Target | Slots, in order | Heads | Written by |
@@ -449,9 +451,12 @@ def prodMapPlan (fst : ∀ X Y : Sets.{u}, prodObj X Y ⟶ X) (snd : ∀ X Y : S
   pr (comp (fst X Y) f) (comp (snd X Y) g)
 noncomputable def freePointingCarrierPlan (F : Sets.{0} ⥤ pointedSetsCategory.{0})
     (U : pointedSetsCategory.{0} ⥤ Sets.{0}) : Sets.{0} ⥤ Sets.{0} := F ⋙ U
-def pointedProductPlan (pr : ∀ {X Y Z : Sets.{0}}, (Z ⟶ X) → (Z ⟶ Y) → (Z ⟶ prodObj X Y))
+noncomputable def pointedProductPlan
+    (pr : ∀ {X Y Z : Sets.{0}}, (Z ⟶ X) → (Z ⟶ Y) → (Z ⟶ prodObj X Y))
     (point : ∀ P : pointedSetsCategory.{0}, fin 1 ⟶ P.obj) (P Q : pointedSetsCategory.{0}) :
-    pointedSetsCategory.{0} := pointed (prodObj P.obj Q.obj) (pr (point P) (point Q))
+    pointedSetsCategory.{0} :=
+  pointed (prodObj (pointedSetsProjectionDeclaration.obj P) (pointedSetsProjectionDeclaration.obj Q))
+    (pr (point P) (point Q))
 def finiteCardinalityPlan (card : coreSetsCategory.{u} ⥤ cardinalsCategory.{u}) :
     coreFiniteSetsCategory.{u} ⥤ cardinalsCategory.{u} :=
   Constructors.coreMap FintypeCat.incl ⋙ card

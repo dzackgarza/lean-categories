@@ -28,8 +28,10 @@ not a report of completed new proofs or executed builds.
    Arrow(FinPointed) and domain provide the new-source check through an existing
    generic categorical constructor. T011 publishes only the initial witness;
    the extension remains unexposed to that working baseline. T168 records its
-   freeze; T012 then supplies the separate extension pin for the unchanged
-   consumer trial T169. Isolated formal preparation may precede the freeze.
+   freeze. T021 then publishes the diagonal for the trial cas-dsl T169 on the
+   unchanged consumer, T022 the category of arrows for
+   lean-cas-dsl-leaf-contracts 002 T031, and T012 fixes one revision with both,
+   which cas-dsl T182 takes into its final baseline.
 5. Definition authors receive mathematical requirements and formal sources.
    Native software and acceptance outputs do not define the objects or laws.
 6. There is no theorem here that every abstract functor is computational.
@@ -265,8 +267,8 @@ address or unsupported lawful body leaves the core gate open.
 T001 owns the exact object-reference completion and preservation of tagged
 addresses. T008 owns the actual cardinality-alias positive/negative probes;
 T002 and T004–T008 publish the required initial derived bodies; T011 exports and
-freshly imports their checked closure. T009/T010 and T012 supply the separate
-extension publication. Every later receiving task applies the same publication
+freshly imports their checked closure. T009 and T010 define the
+extensions; T021, T022 and T012 publish them. Every later receiving task applies the same publication
 requirement wherever its public interface is derived. Computational expression
 admission and grounded execution remain cas-dsl T161/T163 obligations; the
 contract generates primitive bindings from the same public owners, and native
@@ -439,7 +441,8 @@ downstream implementation code and answers do not become mathematical sources.
 
 A separately assigned formal-tooling worker owns the narrow finite-core warm
 producer, genuine edit/current diagnostics and refreshed current-consumer loop.
-It starts early and observes the consumer after the working baseline. It reuses
+Its tasks T013 to T015 are in version 2 and observe the consumer after the
+working baseline. It reuses
 the actual #248 mechanisms without waiting for the entire tooling programme or
 claiming that programme complete. The existing two-second warm feedback demand
 remains a consuming acceptance criterion.
@@ -447,18 +450,15 @@ remains a consuming acceptance criterion.
 ## Later mathematical owners
 
 The category-version census comprises 88 category specifications and 149 domains.
-Every domain has three exact receiving child tasks at its actual mathematical
-feature: public constructors/results, map and derived-body actions with their
-typing laws, and remaining laws/comparisons/checked publication. These 447 child
-tasks form 149 tightly coupled commit units; all three children are required
-for completion of a version and its full cumulative interface.
-Existing broad tasks remain the owners of their full acceptance. Their narrow
-children may complete an entire demanded version without requiring unrelated
-advanced domains: topology does not wait for scheme forgetfulness, finite group
-actions do not wait for arbitrary presented groups, and selected module powers
-do not wait for the whole non-PID splitting or Clifford programme. Existing
-checked tasks remain checked only for their actual earlier evidence; the new
-interface obligations have new unchecked child tasks.
+The former plan had 447 tasks for them, three for each domain. The items of the
+[category catalogue](../012-category-interfaces/) now hold their constructors, maps,
+laws and comparisons, and the files `replaced-tasks.md` of features 001, 005 and 009
+state for each former task the items and their milestones. A version can be completed
+without unrelated advanced domains: topology does not wait for schemes, finite group
+actions do not wait for arbitrary presented groups, and selected module powers do not
+wait for the splitting of modules over rings that are not principal ideal domains or
+for Clifford algebras. A checked task counts only for the content that it had when it
+was checked.
 
 These later domains follow complete core runtime acceptance. They are not
 dropped, inferred from smaller examples, or implemented in the kernel. A separate

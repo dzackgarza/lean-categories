@@ -1,9 +1,12 @@
 # Feature Specification: public API composition and functorial transport
 
-Status: approved for implementation in the order of the section [Order](#order).
+Status: the tasks are done in the order of the section [Order](#order). A task
+starts when an independent planning review has accepted the revision of this
+directory; the newest review comment on the issue below names that revision.
 The signatures, registry identifiers, surface names and published bodies are in
 [interface.md](interface.md); the complete task texts are the files
-`records/v1.N.md`; the fixed statements are in
+`records/v1.N.md` for version 1 and `records/later.md` for the later versions;
+the fixed statements are in
 [core-obligations.md](core-obligations.md). This file does not state that a
 task is done; the check marks of [tasks.md](tasks.md) do.
 Authority: [#264](https://github.com/dzackgarza/lean-categories/issues/264).
@@ -56,8 +59,8 @@ exposure to those additions; isolated formal preparation may precede its freeze.
 The two examples above are fixed regressions, not independently chosen
 mathematics. After the final compatible base has passed all fixed acceptance
 (C01–C14 and the mixed-engine acceptance) and its owner freezes the exact tuple,
-the separate mathematical choice authorities perform T016/T017 for the two
-independently chosen extensions. They supply one new derived operation and one
+the separate mathematical choice authorities perform T016 and T606, which choose
+the two extensions, and T017, which proves and publishes them. They supply one new derived operation and one
 genuinely new source category with structural functor, with complete actual laws
 and additive publication. The protected source author independently fixes
 questions and expected relations before affected native implementation; the
@@ -104,24 +107,29 @@ initialization.
 
 ### User Story 4 — dispatch later mathematics to its real owner (Priority: P2)
 
-After core acceptance, a coordinator can assign any existing category version to
-an exact formal owner task with its complete domain, constructors, maps and laws.
-The separate native implementer consumes its actual checked release. An earlier
-version or a broad parent task's historical status cannot discharge a new domain.
+After core acceptance, a coordinator can find for every existing category version
+the tasks that hold its constructors, maps and laws. The files `replaced-tasks.md`
+of features [001](../001-catalogue-inputs-for-the-cas/replaced-tasks.md),
+[005](../005-catalogue-foundation-and-release/replaced-tasks.md) and
+[009](../009-algebraic-category-catalogue/replaced-tasks.md) state for each former
+task the items of the [category catalogue](../012-category-interfaces/) that hold
+its content and the milestones in which they are done. The separate native
+implementer consumes the checked release. An earlier version cannot discharge a
+new domain.
 
-**Independent test:** each version's task is present at its owning feature, has
-the binding complete scope and real dependencies, and its consumer remains open
-until that mathematical delivery and native integration are complete.
+**Independent test:** for each category version, every clause of its domain is an
+item of the catalogue, and every item is listed by a task of the milestone that its
+version label names. `check_catalogue.py` of feature 012 and `scripts/check_plan.py`
+of cas-dsl check the second statement.
 
 **Acceptance scenarios:**
 
 1. Given any inventoried category version after the core exit, when its work is
-   assigned, all three exact formal child tasks carry that version's complete
-   per-port domain and cumulative API obligations, with a separately assigned
-   formal implementer.
-2. Given a completed earlier version or broad historical parent, when a later
-   version expands the domain, its new child tasks remain open until their own
-   constructor, map, law and publication acceptance is met.
+   assigned, the tasks that list its catalogue items carry the complete domain of
+   each item, and a separate formal implementer does them.
+2. Given a completed earlier version, when a later version expands the domain, the
+   items of the new domain remain open until the constructors, maps, laws and
+   publication of their own tasks are accepted.
 
 ### Edge cases
 
@@ -154,13 +162,13 @@ history, and stale/failing feedback. All remain required.
 - **FR-007:** Mathematical definitions and proofs remain in this repository;
   contract, native computation and core integration each have their own owner and
   separate implementer. No native output supplies mathematical authority.
-- **FR-008:** Every existing later category version must have three actual,
-  assignable owner child IDs covering constructor/API completion, map and derived
-  body actions with their typing laws, and remaining laws/comparisons/publication.
-  All three must cover every domain clause and cumulative public API row on that
-  port's actual admitted domain, with only its explicitly required extensions.
-  A larger category carrier class does not widen every earlier port. Preserve
-  every original requirement and prior completion state.
+- **FR-008:** Every existing later category version must be covered by items of the
+  category catalogue and by milestones, as the files `replaced-tasks.md` state them.
+  Every clause of its domain, its constructors, its actions on maps with their typing
+  laws, and its remaining laws and comparisons belong to a task, and each operation
+  keeps the domain on which its item states it. A larger class of carriers in a later
+  version does not widen the domain of an earlier operation. Preserve every original
+  requirement and prior completion state.
 - **FR-009** (version 2)**:** The narrow finite-core feedback task must deliver a real source edit,
   current versioned diagnostics and refreshed dependent consumer under the
   formal owner's applicable E4/#248 admitted budgets. On that current tuple,
@@ -188,7 +196,10 @@ history, and stale/failing feedback. All remain required.
   every outgoing module and every module that imports one of them, directly or through
   other modules, and gives a result within 600 seconds.
 - **FR-012:** Every published row that the language spells has its surface name in
-  the row itself, and the name belongs to one row only. The command
+  the row itself, and the name determines the row: within one category a name of
+  an object or of a morphism belongs to one row of that kind, and the name of a
+  functor or of a category belongs to one row of the whole registry. An object of a
+  subcategory may refine the object of the same name in the larger category. The command
   `lake exe cas-catalogue-snapshot` prints every registry row with its identifier,
   name, declarations and types.
 
@@ -308,7 +319,7 @@ The required finite comparison components are actual morphism families in their
 target categories. T007 publishes those families through the existing morphism
 reference and checked-body interface, retaining the owning cell and its full
 dependent endpoints. C14 uses identity components. The FinPointed-specific
-Arrow component publication remains in T010/T012; it assembles the supplied
+Arrow component publication remains in T010 and T022; it assembles the supplied
 component maps using the initial generic public square interfaces. Its concrete
 constructor-component control is the existing `arrowIdentityComparison` at
 FinPointed: the component at f is the identity square on f. T010 publishes that
@@ -526,7 +537,7 @@ leaves to produce proofs of their answers.
 | SC-003: selected structure and routes behave correctly | The public selected-point/projection equations hold, all three set routes have their actual natural comparisons, and the Pointed ambiguity has the stated finite obstruction and is refused. |
 | SC-004: growth works against the frozen baseline | Independently supplied diagonal and arrow-source bodies use the original primitive APIs; a separate extension pin is exercised against the recorded unchanged kernel/leaf baseline, which was developed without exposure to those additions. |
 | SC-005: both releases are usable | A clean consumer imports each exact public release with its finite restrictions and derivations intact, in the initial/freeze/extension order; no broad unrelated mathematics is required to bootstrap it. |
-| SC-006: later versions have complete owner tasks | Each inventoried category version has three real unchecked receiving child IDs at its formal owner for constructors/APIs, maps/derived bodies with their typing laws, and remaining laws/comparisons/publication. All three cover every cumulative port on its actual admitted domain and only the explicitly required per-port extensions, with a separate implementing worker and consumer; all three must complete for a version release. |
+| SC-006: later versions have complete owner tasks | For each inventoried category version, the files `replaced-tasks.md` name the catalogue items and milestones that hold its constructors, maps, derived bodies, laws and comparisons. Every clause of its domain belongs to an item, every item to a task, and each operation keeps its own domain. A version is complete when all these tasks are. |
 | SC-007 (version 2): feedback is current | A genuine finite-core edit produces current diagnostics and a refreshed dependent consumer within the formal owner's applicable governed budgets. The original warm CAS cell response is separately below two seconds after initialization on that refreshed tuple, with exact revision/dependency identity and stale/failure controls. |
 | SC-008: the formal body is the executable program | A clean consumer reads the checked Lean templates and complete types, admits their public-call closure, and executes initial and extension bodies generically. A private/unregistered computational leaf is rejected before a native call; no derived target gains a bespoke primitive port. |
 | SC-009: a separate package reads the interface | `just test-registry-consumer` builds `Integration/RegistryConsumer` with the common toolchain against a pushed revision; the package resolves every row and reads every body of [interface.md](interface.md) without a copy of a signature. |
@@ -569,15 +580,17 @@ after the number marks the parts that this repository pushes separately.
 | v1.17a | T009, T021 | The diagonal of a pointed set, for the frozen consumer. |
 | v1.17b | T010, T022 | The category of arrows of pointed sets and its composed operation. |
 | v1.18a | T012 | The publication of both extensions. |
-| v1.18b | T023, T016 | The final baseline and the choice of two further pieces of mathematics after it is fixed. |
+| v1.18b | T605, T023, T016, T606 | The import of that publication by a separate package, the final baseline, and the choice of two further pieces of mathematics after it is fixed. |
 | v1.18c | T017 | Their proofs and additive publication. |
+| v1.18d | T607 | The import of the last publication by a separate package. |
 
 The tasks T013, T014, T015, T018 and T019, which record timings and keep a resident
 Lean process, are in version 2. No task that writes mathematics has one of them as a
-prerequisite. The tasks T026 and T028 to T033 test pairs of categories that differ by
-chosen data, such as finite sets with and without an order of the elements, and are in
-version 2 as well. T034 is the same test for bilinear modules with and without a basis.
-It is in version 4, with the forms that it uses. The functors of these tests pass the
+prerequisite. The tasks T026, T028, T029 and T031 to T033 test pairs of categories that
+differ by chosen data, such as finite sets with and without an order of the elements, and
+are in version 2 as well, after the mathematics that they use. T030 is the same test in
+version 3 and T034 for bilinear modules with and without a basis in version 4, each with
+the constructions that it uses. The functors of these tests pass the
 report of parallel routes of [feature 013](../013-obligations-and-routes/).
 
 Each published part has a file in `LeanCategories/Demo/` whose output shows the values
@@ -585,4 +598,4 @@ of its constructions in mathematical notation: `PointedSets.lean` (v1.3a),
 `Diagonal.lean` (v1.17a), `Arrows.lean` (v1.17b) and `Independent.lean` (v1.18c). It is
 run with `lake env lean`.
 
-T001 to T023 keep their meaning. Each task is one unit and one commit. The number T027 is not used again: the shared commit check, to which `just test-commit` delegates, already refuses an introduced linter warning, and ai-review-ci 005 T009 adds the declaration linters to it.
+T001 to T023 keep their meaning. Each task is one unit and one commit. A package can import only a pushed revision; T605, T604 and T607 therefore stand in the milestone after the publication that they import (T012, T013 and T017). The number T027 is not used again: the shared commit check, to which `just test-commit` delegates, already refuses an introduced linter warning, and ai-review-ci 005 T009 adds the declaration linters to it.

@@ -1301,7 +1301,7 @@ Budget: 3h
 
 - [ ] T623 id = "T623"
     order = 86
-    prerequisites = ["T434"]
+    prerequisites = ["T434", "dzackgarza/lean-categories#30:T192"]
     requirements = ["FR-005"]
     evidence = {"pending": "the commit that implements T623 and the passing recipes of its acceptance"}
     goals = []

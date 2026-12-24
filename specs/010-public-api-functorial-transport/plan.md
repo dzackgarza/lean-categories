@@ -18,7 +18,7 @@ implementer to replace with an easier example.
 [interface.md](interface.md) has the Lean signature, the registry identifier, the
 surface name and the published body of every declaration of the initial interface.
 The complete task texts, with budgets and acceptance commands, are the files
-`records/v1.N.md`.
+`records/v1.N.md` for version 1 and `records/later.md` for the later versions.
 
 ## Technical context
 
@@ -30,15 +30,13 @@ The complete task texts, with budgets and acceptance commands, are the files
 | State | No additional application store, semantic table or transport history. Runtime representations stay at their native owners; source meaning comes from the checked public declarations. |
 | Validation | Source/reuse review, focused owner Lean checks, the existing commit/push hooks, clean public consumer imports, and the independent runtime acceptance at cas-dsl T172. |
 | Performance | `just test-file FILE` ends within 60 seconds and `just test-commit` within its budget, or they print `No result`, which is not evidence. A resident Lean process and the timing of a warm cell of the language are version 2 (T013, T014, T015). |
-| Scope | One finite core witness and its complete controls, then all 88 category specifications and 149 version domains through 447 exact owner child tasks. The six selected mono/construction children and eighteen declaration-producer children deliver the complete intermediate interfaces needed to order the original obligations without whole-version cycles. |
+| Scope | The initial interface, the two fixed extensions, the two independent choices, the tooling and the tests of chosen data: the tasks of [tasks.md](tasks.md) and no others. The 88 category specifications with their 149 version domains are covered by the catalogue items and milestones that the files `replaced-tasks.md` of the features 001, 005 and 009 name. |
 
 ## Constitution check
 
-The check is against [constitution 5.1.3](../../.specify/memory/constitution.md).
-M4's heading receives an editorial terminology correction; its operative
-mathematical obligations and every other article are preserved. No article is
-waived. This is a decomposition of future work; the
-mathematical and runtime completion gates remain open.
+The check is against [constitution 5.2.0](../../.specify/memory/constitution.md).
+No article is waived. This is a decomposition of future work; the mathematical
+and runtime completion gates remain open.
 
 | Articles | Planning check and implementation obligation |
 | --- | --- |
@@ -49,7 +47,7 @@ mathematical and runtime completion gates remain open.
 | M5 | Every operation is total on its exact declared domain; unavailable point/structure and invalid maps are excluded through the actual domain. Option in the standard free-pointing model is a mathematical coproduct carrier, not a failure-valued operation. |
 | M6 | Parameterized chosen sums/products have exact endpoints. Chosen maps and points remain data; registered comparison cells, not route order or existence proofs, identify permitted interpretations. |
 | M10 | Independent native design/specification/plan reviews govern this contribution. Future mathematical authors have their own source-faithfulness and statement/proof review; an author report is not acceptance. |
-| M11 | Existing feature task IDs and states remain. Definition-bearing core tasks and their necessary laws precede later CAS-directed mathematics; every requested later version has actual owner children and a full release condition. Feature002 records the scoped ordering change. |
+| M11 | Existing feature task IDs and states remain. Definition-bearing core tasks and their necessary laws precede later CAS-directed mathematics; the content of every requested later version is assigned to catalogue items, and each item to a task. Feature 002 records the scoped ordering change. |
 | M12 | Concrete missing interfaces are recorded in these owner tasks with their sources and dependents. The plan introduces no workaround or substitute mathematical claim; any new implementation defect uses the existing owner record process. |
 | E1, E2 | Each unit names focused public-interface acceptance at its true types. Fresh registry reads, actual maps and separating cases are required; no mock or declaration-only success replaces them. |
 | E3 | Existing contribution lessons remain binding; no new engineering policy is created. |
@@ -66,10 +64,14 @@ the specified declarations and gates.
 
 ## Milestones and exact order
 
-The cross-repository dependency authority is the checked
-[core dependency DOT](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/core-dependencies.dot).
-This feature supplies its formal nodes and uses the actual prerequisite
-declarations stated in each task; it does not create another scheduler.
+The member `prerequisites` of a task in a `tasks.md` file is the only statement
+of the order, inside this feature and between repositories. A task is ready when
+every task that it names is done. The tables below explain why the edges are as
+they are; where a table and a task differ, the task holds. A milestone says which
+tasks are inspected and pushed together, and gives no edge of its own. The files
+[declaration-dependencies.dot](declaration-dependencies.dot) and
+`declaration-dependencies.svg` show the former plan, whose tasks have been replaced. They
+are kept beside the statements to which they belong and order nothing.
 
 The number of a milestone in the first column is the same in all repositories.
 
@@ -79,38 +81,34 @@ The number of a milestone in the first column is the same in all repositories.
 | v1.3a, push check | T042 | The push check compiles all outgoing modules and all files of the package that import them in one run, and names each importing file that it leaves out. The records of finished investigations are in `archives/`. |
 | v1.3a, public interface | T001–T003 | Finite set/map, coproduct and pointed constructors expose their full guaranteed APIs. |
 | v1.3a, functorial transport | T004–T008 | $F$, $U$, products, composites and separating domains have checked definitions and laws. |
-| v1.3a, names and isomorphisms | T024, T025 | Every row that the language spells has its unique name, the snapshot command prints all rows, and an isomorphism of sets is given by two maps with both inverse laws. |
+| v1.3a, names and isomorphisms | T024, T025 | Every row that the language spells has a name that is unique as FR-012 states, the snapshot command prints all rows, and an isomorphism of sets is given by two maps with both inverse laws. |
 | v1.3b, toolchain | T040 | `docs/toolchain.md` states where the toolchain and the Mathlib revision of all repositories are fixed and in which order they change. |
 | v1.3b, initial publication | T011 | The package `Integration/RegistryConsumer` resolves and applies the pushed interface of T001–T008, T024 and T025. The contract and cas-dsl 001 T160 use this publication. |
-| Working runtime baseline | cas-dsl 001, until T168 | The consumer implements the initial witness and records its baseline. |
-| v1.15, formal baseline | T020, after T011 | The snapshot of the published rows and the script that shows that a later revision only adds rows. |
-| v1.17a, diagonal | T009, T021 | The diagonal is published after the baseline; its body uses the initial interface unchanged. The fixed source text of the question is written in cas-dsl by its test role. |
+| v1.15, runtime baseline | cas-dsl 001 T168, after T020 | The consumer implements the initial witness and records its baseline. |
+| v1.15, formal baseline | T020, after T011 and 013 T016 | The snapshot of the published rows and the script that shows that a later revision only adds rows. |
+| v1.17a, diagonal | T009, T021 | The diagonal is published after the baseline of cas-dsl 001 T168, and T021 shows with the snapshot of T020 that the registry only grew. The later tasks of cas-dsl and of the contract use this publication. Its body uses the initial interface unchanged. The fixed source text of the question is written in cas-dsl by its test role. |
 | v1.17b, arrows of pointed sets | T010, T022 | The new source category and its composed operation are published in the same way. |
-| v1.18a, publication of the extensions | T012 | The extension definitions, laws and a fresh import from the separate package are published for cas-dsl 001 T169. |
-| Elementary downstream prerequisites | Formal005 T192–T194, then formal001 T434–T436 | After T172, publish selected mono/Arrow/Over objects and squares, followed by selected finite cones/cocones, images, compatible mediators and containment-admitted mono factors. These complete interfaces serve cas-dsl T174/T175 without claiming a full category version. |
-| Shared declaration inputs | Formal005 T195–T203; formal009 T174–T179; formal003 T102–T104 | Publish the precise predicate/core, elementary linear, selected module-construction, bilinear, fold and divisibility interfaces in [declaration-producers.md](declaration-producers.md). Existing general mathematics is reused; only the actual missing public-body/admission release is completed here. |
-| Later mathematical interfaces | The tasks of the catalogue items, in the records of version 2 to version 5 of all features | Each catalogue item is formalized in the milestones of its scope. The table of [downstream-owners.md](downstream-owners.md) names one group of three tasks for each category version. These tasks are replaced; the files `replaced-tasks.md` of the features 001, 005 and 009 give the items and milestones for each of them. |
-| v1.18b and v1.18c, independent mathematics | T023, T016; T017 | After cas-dsl 001 T182 has fixed the final base, T016 chooses a new derived construction and a new source category, and T017 publishes their complete laws as an addition. The test role of cas-dsl fixes the questions and expected relations before the leaves implement them, and an independent task runs both trials on the unchanged base. A change of the base invalidates the two choices; the base is then fixed again and new choices are made. |
-| Version 2, tooling | T013, T014, T015, T018, T019 | The recorder of timings, the resident Lean process and the measured feedback on an edit of the finite core. |
-| Version 2, tests of chosen data | T026, T028–T033 | Pairs of categories that differ by chosen data, such as finite sets with and without an order of the elements, with their functors in the report of parallel routes of feature 013. |
+| v1.18a, statement of both extensions | T012 | The definitions and laws of both extensions, and the examples that separate them from other constructions, are one checked statement. cas-dsl 001 T182 fixes the final base with it. |
+| v1.18b, independent choices | T605, T023, T016, T606 | T605 reads the statement of T012 from the separate package. After cas-dsl 001 T182 has fixed the final base, T023 records its formal part, T016 chooses a new derived construction and T606 a new source category. |
+| v1.18c, independent mathematics | T017 | The proofs of both choices are published as an addition. The test role of cas-dsl fixes the questions and expected relations before the leaves implement them, and an independent task runs both trials on the unchanged base. A change of the base invalidates the two choices; the base is then fixed again and new choices are made. |
+| v1.18d, use of the choices | T607 | The separate package resolves and applies both. |
+| Later mathematical interfaces | The tasks of the catalogue items, in version 2 to version 5 of all features | Each catalogue item is formalized in the milestones of its scope. Two groups of older tasks supply inputs to them in version 2 and keep their numbers: feature 005 T192–T203 (monomorphisms, slices, predicates, folds and divisibility) and feature 001 T434–T436 with T623 and T624 (limits, colimits and images of finite sets). The table of [downstream-owners.md](downstream-owners.md) names one group of three tasks for each category version. These tasks are replaced; the files `replaced-tasks.md` of the features 001, 005 and 009 give the items and milestones for each of them. |
+| Version 2, tooling | T018, T019, T014, T600, T601; T015, T602, T603; T013; T604 | The recorder of timings, the resident Lean process and the measured feedback on an edit of the finite core. |
+| Version 2, tests of chosen data | T026, T028, T029, T031–T033 | Pairs of categories that differ by chosen data, such as finite sets with and without an order of the elements, with their functors in the report of parallel routes of feature 013. Each test waits for the tasks that formalize the catalogue items it uses. |
+| Version 3, tests of chosen data | T030 | Well-orders and ordinals, after the well-ordering theorem of version 3. |
 | Version 4, tests of chosen data | T034 | The same test for bilinear modules with and without a basis. |
 
 These are implementation milestones. Writing this plan, allocating a worker, or
 checking a documentation link does not close any of them.
 
-Within this mathematical owner, [declaration-dependencies.dot](declaration-dependencies.dot)
-is the checked task-edge authority. Constructor, action and release children
-are separate commit units whenever their prerequisites differ. The existing
-source declarations at the pinned baseline are already available mathematical
-inputs; a whole unfinished category release is not required merely to reuse
-one of those definitions. Exact additional public-body and admission releases
-have the concrete producers above. All original later algorithms and version
-domains remain mandatory. The fixed statements are the complete conjunctions
-in [core-obligations.md](core-obligations.md) and all 619 rows of
-[api-obligations.md](api-obligations.md); their immutable source-family types,
-terms and explicitly quantified laws determine the future Lean targets before
-proof allocation. The three version check names are finite products of those
-exact row members, not implementer-selected assertion groups.
+Constructor, action and release are separate commits whenever their prerequisites
+differ. The existing source declarations are already available as mathematical
+inputs; a task does not wait for a whole category version merely to reuse one of
+its definitions. The fixed statements of this feature are the conjunctions in
+[core-obligations.md](core-obligations.md). The 619 rows of
+[api-obligations.md](api-obligations.md) are the source of the statements of the
+catalogue items; the immutable types, terms and explicitly quantified laws of the
+source declarations determine the Lean targets before a proof is assigned.
 
 T009 publishes the diagonal after the baseline of cas-dsl 001 T168. The source text
 that uses it, with its expected relations, is written by the test role of cas-dsl
@@ -118,12 +116,14 @@ from the mathematics alone. The recorded baseline stays as it is; a proof may be
 prepared earlier in a separate workspace, but it is not published before the
 baseline exists.
 
-T001 follows only its exact missing mathematical prerequisites; no recorder of
-timings and no resident process is one of them. In particular, the entire feature-001 tooling programme, feature-005
-catalogue-wide release, and all advanced corpus definitions are not prerequisites
-of the finite witness. When part of an existing umbrella task is used, implement
-that actual prerequisite and record it there; its full checkbox remains open
-until all original acceptance holds.
+T001 waits for T042, because the commit check of T001 elaborates every file that
+imports the changed registry module, and T042 lets it do this in one build. It
+waits for no recorder of timings and no resident process. The entire tooling
+programme of feature 001, the catalogue-wide release of feature 005 and all
+advanced corpus definitions are not prerequisites of the finite witness. When
+part of an existing umbrella task is used, implement that actual prerequisite and
+record it there; its full checkbox remains open until all original acceptance
+holds.
 
 ## Placement and reuse
 
@@ -209,40 +209,37 @@ packet format, forwarding table, or memory of how an object was constructed.
 
 | Consuming task | Formal prerequisite |
 | --- | --- |
-| cas-dsl 001 T160 | T001–T008 and their initial checked publication T011. |
+| cas-dsl 001 T160 | T001–T008, T024 and T025 with their initial checked publication T011. |
 | cas-dsl 001 T161, T163, T165–T168 | The corresponding public signatures, executable derivations, laws and comparisons delivered by T011. |
-| cas-dsl 001 T169 | Independently supplied T009–T010 through the separate post-freeze publication T012. |
-| cas-dsl 001 T168 | Completed T011. T009 and T010 are published after it. |
+| cas-dsl 001 T168 | T011 and the snapshot of T020. T009 waits for T168, so both extensions are published after the baseline exists. |
 | cas-dsl 001 T180 | Completed T011 and T021, which publishes the diagonal of T009. |
 | cas-dsl 001 T179 | Completed T011, T021 and T022, which publishes the arrow category of T010. |
-| cas-dsl 001 T171 | Completed T022. The complete publication T012 follows later and is no prerequisite, and the measured feedback of T013 is version 2. |
-| cas-dsl 001 T182, final base | T012 with T009 and T010, and the acceptance of the fixed examples in cas-dsl. No further mathematics is chosen before it. T023 records the formal part of the base, and T016 follows T023. |
-| cas-dsl independent protected-source task | T016's actual extension definitions and fixed mathematical statements; the independent acceptance author fixes literal questions and protected expected relations before affected native work. The CAS-DSL owner assigns its own exact task ID. |
-| cas-dsl independent trial task | T017's complete checked additive release and the protected source; it executes both unchanged-base trials. The CAS-DSL owner assigns its own exact task ID. |
+| cas-dsl 001 T171, T169 | T021 and T022, which T179 has already read. The statement of T012 follows later and is no prerequisite, and the measured feedback of T013 is version 2. |
+| cas-dsl 001 T182, final base | T012, and the acceptance of the fixed examples in cas-dsl 001 T169. No further mathematics is chosen before it. T023 records the formal part of the base, and the choices T016 and T606 follow T023. |
+| cas-dsl 001 T357, T183 | The definitions and laws of the two choices from T017. T183 states from them the questions and expected relations before affected native work. |
+| cas-dsl 001 T184 | The published choices of T017 through the contract and the leaves, and the source text of T183; it runs both trials on the unchanged base. |
 | cas-dsl 001 T172 | The native owner's verification of the tested final published tuple and the complete fixed and independently chosen acceptance, before later category versions. |
-| lean-cas-dsl-leaf-contracts 002 | T011 for the initial contract; T012 for the later fixed extension portion only; the contract owner's additive-interface task receives T017's post-final-base typed interface. |
-| lean-cas-dsl-leaves 089 | The initial contract built from T011; the fixed extension contract built from T012 after T168; the native owner's new-source-primitive task receives T017/contract-interface/protected-source inputs only where required; the native final-tuple verification task checks the tested tuple. |
-| cas-dsl 001 T174 | Formal005 T192–T194's complete selected mono/Arrow/Over objects and commuting square/triangle actions. |
-| cas-dsl 001 T175 | Formal001 T434–T436's complete selected finite universal constructions, image/corestriction, admitted unique mono factors and required effective-quotient comparison, using formal005 T192–T194. |
-| Later category versions | The items and milestones that replace the three owner child IDs per version in downstream-owners.md (files `replaced-tasks.md` of the features 001, 005 and 009), covering constructors/APIs, maps/derived bodies and typing laws, and remaining laws/comparisons/publication. All three and every cumulative per-port obligation are required: retain the port's actual admitted domain and apply only its explicitly required domain extensions. |
+| lean-cas-dsl-leaf-contracts 002 | T021 waits for T011. T031, the pin of the fixed extensions, waits for lean-categories 011 T019, which is published after T022. T032 waits for T012, and T033 for T017. |
+| lean-cas-dsl-leaves 089 | No task of this feature directly. The leaves read the contract, which carries the interface of each publication above. |
+| Later category versions | The items and milestones that the files `replaced-tasks.md` of the features 001, 005 and 009 give for the versions listed in downstream-owners.md. They cover constructors, maps, derived bodies, laws and comparisons of each version on its actual admitted domain; a domain grows only where a statement requires it. |
 
 A separate implementer is commissioned in each owning repository. A coordinator
 cannot satisfy a missing formal prerequisite by writing a kernel or leaf
 substitute. Keep the parent task open while its owner task or publication is
 incomplete. The formal owner finishes T011 before the initial native witness.
-T009/T010 remain absent from the initial release and unexposed to baseline
-development. After cas-dsl T168 records that baseline, T012 supplies their
-separate extension pin for the unchanged runtime trial. Isolated formal work
-may precede the freeze. The publication and consumer ordering prevents a
-baseline/extension cycle without imposing a date on mathematical preparation. Only the
-public-API pin and freeze/control identity cross back to the formal author;
-downstream code and answers remain outside mathematical authority. Cas-dsl T172
-remains open until the entire end-to-end mechanism works.
+T009 and T010 remain absent from the initial release and unexposed to baseline
+development. After cas-dsl 001 T168 has recorded that baseline, T021 and T022
+publish them for the unchanged runtime. Isolated formal work may precede the
+baseline. This order prevents a cycle between the baseline and its extensions
+without imposing a date on mathematical preparation. Only the public-API pin and
+the identity of the baseline cross back to the formal author; downstream code and
+answers remain outside mathematical authority. Cas-dsl 001 T172 remains open until
+the entire end-to-end mechanism works.
 
 The independent extension choices are not part of the fixed C11/C12 extension
 pin. The CAS-DSL owner freezes the immutable final relevant base only after all
-fixed C01–C14 and mixed-engine evidence; T016 then chooses the new derived
-construction and new source category separately from the base authors. T017
+fixed C01–C14 and mixed-engine evidence. T016 then chooses the new derived
+construction and T606 the new source category, separately from the base authors. T017
 publishes their complete checked laws and additive release. The receiving owner
 fixes the literal questions and protected expected relations before affected
 native work, and the independent trial task executes both trials against the
@@ -254,24 +251,16 @@ choices.
 
 ## Owner task dispatch
 
-Use the existing authenticated assignment to the exact repository, feature,
-ordered task IDs and accepted planning revision. Allocate only after checking
-the actual prerequisite declarations and the core dependency graph. Mathematical
-interface work uses the mathematical statement route of `research-plan`, followed
-by its bound `research-task` proof workflow; the proposition, definitions and
-laws are reviewed at their full intended generality. T040 and T042 change tooling and documents, not mathematics; T041 adapts two tests to a changed Mathlib structure. T016 is allocated only after the
-CAS-DSL owner freezes the qualified final compatible base; its choice
-authorities are separate from the base formal, native, contract and
-protected-source authors. T017 proves and publishes those chosen definitions
-without changing the base.
-
-The exact task assignment is essential for the tasks that replace the domain children of
-[downstream-owners.md](downstream-owners.md): an earlier unchecked umbrella is
-not an undeclared prerequisite of a narrow child. The feature-wide first
-unchecked Unit selection of `owner-sdd` is not the dispatcher for these bound
-research assignments. Preserve the approved task text and checkbox states;
-do not reorder a task list, sign a worker's own allocation, or bypass an
-unmet mathematical prerequisite.
+A task is assigned by repository, feature, task ID and accepted planning revision,
+as soon as its prerequisites are done. Mathematical interface work uses the
+mathematical statement route of `research-plan`, followed by its bound
+`research-task` proof workflow; the proposition, definitions and laws are reviewed
+at their full intended generality. T040 and T042 change tooling and documents, not
+mathematics; T041 adapts two tests to a changed Mathlib structure. The authors of
+the choices T016 and T606 are separate from the authors of the base, the leaves,
+the contract and the protected source text, because a choice made by one of them
+could be fitted to what the base already does. T017 proves and publishes the chosen
+definitions without changing the base.
 
 ## Feedback on an edit
 
@@ -318,24 +307,13 @@ option at the bound target. New declarations also update their existing
 foundational-definition or corpus-mapping row and All.lean import as M9/M11
 require; the task units include those actual paths.
 
-Every version unit binds its exact namespace and the four stage-local modules
-`CategoryVersionChecks/<Category>/Vn/Statements.lean`, `Constructors.lean`,
-`Actions.lean` and `Release.lean` under the existing Semantics directory.
-Statements defines only the fixed dependent types; the actual constructor,
-action and release children check their respective inhabitants. The complete
-version conjunction is mandatory only at Release, which imports the completed
-Actions module. Earlier checks cannot import a later check or a category-wide
-aggregate. All row fields, full domains and proof obligations remain fixed by
-[api-obligations.md](api-obligations.md#independently-runnable-statement-constructor-action-and-release-checks);
-proof allocation binds the independently accepted statement revision.
-
-The selected prerequisite triples use the same four stages in the
-`SelectedMonoArrows/`, `SelectedFiniteConstructions/` and eight named
-[declaration-producer](declaration-producers.md) directories, without a Vn
-segment. Their existing fixed product names and actual owner task IDs are
-unchanged. The complete selected finite outputs remove the false whole-Sets@1
-prerequisite from Subobjects, Slice and Quotients; Sets@1 retains its original
-selected MonoOver adjunction continuation after its real inputs are available.
+The modules under `Semantics/CategoryVersionChecks/` belong to the interfaces of
+category versions. Each tested version has the four modules `Statements.lean`, `Constructors.lean`,
+`Actions.lean` and `Release.lean`, and no check imports a later one. The tasks that
+still have this form are those of feature 005 T192–T203 and feature 001 T434–T436;
+each names its modules in its own paths. The contents of the four modules are
+described in
+[api-obligations.md](api-obligations.md#independently-runnable-statement-constructor-action-and-release-checks).
 
 The exact receiving table and each version's cumulative row selection are one
 projection of the canonical first-required-version markers in
@@ -358,14 +336,16 @@ for arbitrary admitted objects and maps. Positive and separating declarations
 are assertions through the same public API. Preserve the current evidence
 firewall: these proofs are not certificates of a native leaf.
 
-At each publication, T011 and T012, run the repository's required delivery checks for the touched closure
-and current contribution policy, publish the actual revision and declaration
-manifest, and check a clean consumer import. Reuse
-`Integration/RegistryConsumer` for that actual remote-pin import and run
-`lake lean RegistryConsumer.lean` there after the normal dependency refresh.
-T011 moves it to the toolchain of this repository and adds the recipe
-`just test-registry-consumer`. A package can only pin a pushed revision, so T011 pins
-the revision pushed at the end of v1.3a.
+At each publication (T011, T021, T022, T012 and T017) run the required delivery
+checks of the repository for the touched closure, and publish the actual revision
+and the list of its declarations. A clean import from a separate package is checked
+for T011, T012, T013 and T017. It uses `Integration/RegistryConsumer`, which reads
+the pushed repository, with `lake lean RegistryConsumer.lean` after the normal
+dependency refresh. T011 moves this package to the toolchain of this repository and adds the
+recipe `just test-registry-consumer`. A package can only pin a pushed revision.
+Therefore T011 pins the revision pushed at the end of v1.3a, and the imports for
+T012, T013 and T017 are the separate tasks T605, T604 and T607 of the following
+milestone.
 This consumer resolves and applies the formal owner's checked declarations; it
 does not become an alternative mathematical model. Do not invent a passing gate or
 waive a failed source comparison. Do not force an unrelated whole-corpus feature
@@ -374,16 +354,18 @@ milestone as the release identity of this finite interface.
 Every statement is reviewed for its mathematical meaning by a reviewer who did not
 write it, before its proof is accepted.
 
-## Complete retained higher handoff
+## Higher comparisons
 
-The full higher requirement has actual receiving children [005 T204–T209 and T213–T368](../005-catalogue-foundation-and-release/tasks.md), with the fixed [higher mathematical obligations](../005-catalogue-foundation-and-release/higher-obligations.md). They preserve the existing full 005 T008 cell/diagram interface and ordinary 009 T159–T161 complex scope. The declaration graph supplies their precise input and release order. These are downstream mathematical owner deliveries after CAS T172; the initial finite transport publication is unchanged. CAS T001/T056 consumes their complete published tuple, with a separate formal implementer responsible for the actual proofs and source publication.
+The comparisons with higher categories are version 5. Their tasks are
+[feature 005 T204–T209, T213–T372](../005-catalogue-foundation-and-release/tasks.md),
+with the fixed [statements](../005-catalogue-foundation-and-release/higher-obligations.md).
+The generic comparison precedes the concrete instances, the comparison of an
+ordinary nerve does not wait for the theorem on cellular operads, and no ordinary
+interface waits for its higher comparison. The initial finite transport publication
+does not depend on any of them.
 
-
-The selected real-order/nonnegative input publication 005 T210–T212 and closed-module publication 009 T180–T182 provide their exact downstream per-port prerequisites. They use actual existing scalar/module objects and public admission, with no new wire proof packet or core dependency. [Fixed statements](declaration-producers.md) give every constructor/action/law and source pin. Each original version retains all its domain requirements. The higher proof tasks are separately assignable: generic comparison precedes concrete instances, ordinary nerve comparison does not wait for the cellular-operad theorem, and none of the 149 ordinary API releases waits for its later higher comparison. The mandatory final higher conjunction includes every instance and the exact stable observations, with the existing full FR012 scope unchanged.
-
-The higher proof boundary is staged at actual declarations:005 T369 proves the
-generic stable realization; T370–T372 prove the fixed selected homology/cone,
-scalar-change and tensor/Hom comparisons after ordinary009 T067/T073/T082/T160
-actions. T208 retains their entire original conjunction; the full complex
-release009 T161 follows it. Those ordinary producers do not wait for T208/T161.
-The declaration DOT retains every mathematical dependency; no mathematical statement or later version is weakened.
+The inputs for real order and nonnegative reals are feature 005 T210–T212, in version 2.
+The inputs for the closed structure of modules are catalogue items; the file
+[replaced-tasks.md](../009-algebraic-category-catalogue/replaced-tasks.md) of
+feature 009 names them at T180–T182. The [statements](declaration-producers.md) of
+both give every constructor, action, law and source.

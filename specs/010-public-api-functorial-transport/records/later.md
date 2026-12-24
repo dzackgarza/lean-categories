@@ -40,7 +40,7 @@ Catalogue items: none, infrastructure
 Proves: this repository reads its history with the shared reader
 
 ### Write
-1. Add the private recipe `timing-history *WORDS` to `justfile`. It runs `uv run "$HOME/ai-review-ci/tool-artifacts/scripts/pytest_history.py" records/timing/ {{WORDS}}` and returns its exit status. It has a `[doc("…")]` line with its caller.
+1. Make the present recipe `test-projection` private, because only `test-file` and `check-file` are for direct use. Add the private recipe `timing-history *WORDS` to `justfile`. It runs `uv run "$HOME/ai-review-ci/tool-artifacts/scripts/pytest_history.py" records/timing/ {{WORDS}}` and returns its exit status. It has a `[doc("…")]` line with its caller.
 2. Name in the section `## Published records` of `docs/build-timings.md` the revision of ai-review-ci that contains the release of its feature 000 T009, the two programs of the release and this recipe.
 
 ### Accept
@@ -174,8 +174,8 @@ In both tests the record of the old owner has its final status and the time of t
 - `python3 -m unittest discover -s tests -p test_lean_admission.py -k test_core_resident` ends with `OK`.
 - `just test-push` exits 0.
 
-# Milestone v2.12: Measured feedback on an edit of the finite core
-Deliverable: A table with the measured times of one real edit of a published module, its check, the refresh of its importer and the use of the result in a separate project.
+# Milestone v2.12a: Measured feedback on an edit of the finite core
+Deliverable: A table with the measured times of one real edit of a published module, its check and the refresh of its importer.
 Inspect: open the section "Measured edit of the finite core" of `docs/beam-feedback.md`.
 Acceptance: just test-push
 
@@ -184,7 +184,7 @@ Role: formalization
 Agent: weaker
 Budget: 4h
 Prerequisites: T009, T011, T015, T021, T022, T602, T603
-Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean, docs/beam-feedback.md, records/timing/**
+Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean, docs/beam-feedback.md, COMPLAINTS.md, records/timing/**
 Requirements: FR-009
 Catalogue items: 001.diagonal, 062.limits
 Proves: an edit of a definition file is checked within the time limit of an edit
@@ -203,12 +203,19 @@ The edit is a new law of the diagonal of T009. With the owner of T015 running:
 5. Run `just test-file` on both files after the owner has been released.
 6. Write the section "Measured edit of the finite core" of `docs/beam-feedback.md`: one row for each of the steps 2 to 5 with the revision, the toolchain, `cold` or `warm`, the duration from the shared record and the run identity. The time for step 5 includes the admission wait.
 
-No limit is changed. A step that needs more than 60 seconds is reported in the table with this time and is entered in `COMPLAINTS.md` with the module that takes it; the table then has the result `over the limit` for this row.
+No limit is changed. The result of this task is the measurement, whether the time is below the limit or not. A step that needs more than 60 seconds is reported in the table with this time and the result `over the limit`, and is entered in `COMPLAINTS.md` with the module that takes it.
 
 ### Accept
-- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean` exits 0 within 60 seconds.
+- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean` exits 0. If it ends with `No result` at its limit instead, then `lake lean` of this file exits 0, the row of step 5 has the result `over the limit`, and `COMPLAINTS.md` has the entry.
 - The section has the five recorded run identities, and `just timing-history test-file` lists the runs of step 5.
 - `just test-commit` exits 0.
+
+# Milestone v2.12b: The changed library used in the separate project
+Deliverable: The table of the measured edit with two more rows, the use of the changed library in the separate package before and after the update of its revision.
+Inspect: open the section "Measured edit of the finite core" of `docs/beam-feedback.md`; the two rows name the revision of the library that each run used.
+Acceptance: just test-registry-consumer
+
+This is a milestone of its own, because the package can only pin a pushed revision and the commit of T013 is pushed at the end of v2.12a.
 
 ## T604: Use the edited module in the separate project
 Role: integration
@@ -222,7 +229,7 @@ Proves: a changed library is used at its new revision and never at an old one
 
 ### Write
 1. Before the update run `lake lean RegistryConsumer.lean` in `Integration/RegistryConsumer` at the revision before T013 with an added `example` that uses `diagonal_swap`. Record that it fails with an unknown identifier: the old build does not contain the law.
-2. Update the revision of lean-categories in `lake-manifest.json` to the commit of T013, build and run the file again; it passes.
+2. Update the revision of lean-categories in `lake-manifest.json` with `lake update lean_categories` to the pushed revision of v2.12a, which contains the commit of T013, build and run the file again; it passes.
 3. Add both runs to the table of T013, with the revision of the library that each of them used.
 
 The time of an answer of the language on the changed library is measured by cas-dsl 002 T288 with a limit of 2 seconds after the start of the session. It is a separate time and is not added to the times of this table.
@@ -231,8 +238,8 @@ The time of an answer of the language on the changed library is measured by cas-
 - In `Integration/RegistryConsumer`, `lake lean RegistryConsumer.lean` exits 0 at the new revision.
 - `just test-push` exits 0.
 
-# Milestone v2.27: Categories with chosen data and the functors that forget the choice
-Deliverable: For seven pairs of an existence category and a category with chosen data, checked statements that the functor forgets the choice, that it is or is not an equivalence, and that no functor in the other direction exists where this is claimed.
+# Milestone v2.107: Categories with chosen data and the functors that forget the choice
+Deliverable: For six pairs of an existence category and a category with chosen data, checked statements that the functor forgets the choice, that it is or is not an equivalence, and that no functor in the other direction exists where this is claimed.
 Inspect: open the files `LeanCategories/Catalogue/Semantics/ChosenData/*Tests.lean`; each has one section "functor", one "other direction" and one "example".
 Acceptance: just test-push
 
@@ -242,11 +249,13 @@ Three rules hold for every pair. An operation that reads the chosen data is a ro
 
 Each test module is imported in `LeanCategories/All.lean`.
 
+The entry `catalogue items` in the prerequisites stands for the tasks that formalize the items of the field `Catalogue items`. The milestone follows the last of them. The pair of sets and well-ordered sets needs items of version 3 and is tested in v3.108; the pair of bilinear modules is tested in v4.48.
+
 ## T026: Test finite sets with and without a chosen order of the elements
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: v2.38, v2.45, lean-categories 013 T007
+Prerequisites: catalogue items, lean-categories 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/FiniteSetsTests.lean, LeanCategories/All.lean
 Requirements: FR-004
 Catalogue items: 046.enumeration, 046.forget-to-countable, 046.forget-to-sets, 005.countable-triangle, 045.no-canonical-enumeration
@@ -267,7 +276,7 @@ The existence category is finite sets with all maps. The chosen data are enumera
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: v2.45, lean-categories 013 T007
+Prerequisites: catalogue items, lean-categories 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/CountableSetsTests.lean, LeanCategories/All.lean
 Requirements: FR-004
 Catalogue items: 045.countable, 045.forget-to-sets, 045.choose-enumeration, 045.no-canonical-enumeration, 046.forget-to-countable, 046.forget-triangle, 046.nth, 046.rank
@@ -288,10 +297,10 @@ Proves: the n-th element belongs to the enumeration and not to the set
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: v2.41, lean-categories 013 T007
+Prerequisites: catalogue items, lean-categories 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/PointedSetsTests.lean, LeanCategories/All.lean
 Requirements: FR-002, FR-004
-Catalogue items: 062.pointed-set, 062.point, 062.forget, 062.add-point, 062.coslice-forget, 062.forget-limits, 062.smash
+Catalogue items: 062.pointed-set, 062.point, 062.forget, 062.add-point, 062.coslice-forget, 062.smash
 Proves: to add a point is not to choose a point
 
 ### Write
@@ -306,32 +315,11 @@ Proves: to add a point is not to choose a point
 - `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.
 - `just test-commit` exits 0.
 
-## T030: Test sets, well-ordered sets and ordinals
-Role: test
-Agent: weaker
-Budget: 2h
-Prerequisites: v2.56, lean-categories 013 T007
-Paths: LeanCategories/Catalogue/Semantics/ChosenData/WellOrderedSetsTests.lean, LeanCategories/All.lean
-Requirements: FR-004
-Catalogue items: 065.is-well-ordered, 065.forget-to-linear-orders, 065.least-element, 065.well-ordering-theorem, 068.to-well-ordered-sets, 068.cardinality, 009.forget-to-sets
-Proves: the least element belongs to the order and not to the set
-
-### Write
-1. Functors: well-ordered sets → linear orders is a full inclusion; linear orders → partial orders → sets forgets the order. Ordinals with ≤ → well-ordered sets sends α to {β : β < α} and α ≤ β to the inclusion as initial segment. The set of an ordinal is the composite.
-2. Every set has a well-order, by the axiom of choice. No functor from sets and bijections to well-ordered sets with order isomorphisms that keeps the set and the map exists: the exchange of 0 and 1 on Fin 2 would be an order isomorphism of a well-order, and the only one is the identity.
-3. Example: on the set {0, 1, 2} the orders 0 < 1 < 2 and 2 < 1 < 0 have the same set and the least elements 0 and 2; both have the order type 3. On ℕ the usual order has the type ω, and the order in which 0 is placed after all other numbers has the type ω + 1; both sets have the cardinality ℵ₀, and ω < ω + 1.
-4. The rows of the least element, the order type and the successor have well-ordered sets or ordinals as source category; no such row exists for sets.
-
-### Accept
-- `just test-file LeanCategories/Catalogue/Semantics/ChosenData/WellOrderedSetsTests.lean` exits 0 without a warning.
-- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.
-- `just test-commit` exits 0.
-
 ## T031: Test free modules and modules with a chosen basis
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: v2.92, lean-categories 013 T007
+Prerequisites: catalogue items, lean-categories 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/BasesTests.lean, LeanCategories/All.lean
 Requirements: FR-004
 Catalogue items: 053.to-free, 053.standard, 053.forget-square, 054.to-finite-free, 055.from-based, 055.forget-to-free, 056.from-based, 056.forget-to-finite-free, 056.matrix-of-map, 057.choose-basis, 059.choose-basis
@@ -354,7 +342,7 @@ R is a ring; the existence categories are free modules and, for finite bases, fi
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: v2.85, v2.92, lean-categories 013 T007
+Prerequisites: catalogue items, lean-categories 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/GeneratorsTests.lean, LeanCategories/All.lean
 Requirements: FR-004
 Catalogue items: 051.forget-to-modules, 051.canonical-cover, 052.forget-to-finitely-generated, 052.forget-square, 054.to-free-cover, 058.choose-cover, 058.forget-to-modules, 059.forget-to-finitely-generated
@@ -375,7 +363,7 @@ Proves: relations belong to the generators and not to the module
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: v2.77, lean-categories 013 T007
+Prerequisites: catalogue items, lean-categories 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/IdealGeneratorsTests.lean, LeanCategories/All.lean
 Requirements: FR-004
 Catalogue items: generated-ideals.from-family, generated-ideals.forget-generators, generated-ideals.lift, generated-ideals.syzygies, generated-ideals.cover-ideal-comparison
@@ -393,18 +381,46 @@ R is a commutative ring. An object of the category with chosen data is a family 
 - `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.
 - `just test-push` exits 0.
 
-# Milestone v4.2: Bilinear modules and their Gram matrices
+# Milestone v3.108: Sets, well-ordered sets and ordinals
+Deliverable: Checked statements that the least element of a well-ordered set belongs to the order, and that no functor chooses a well-order for every set.
+Inspect: open `LeanCategories/Catalogue/Semantics/ChosenData/WellOrderedSetsTests.lean`; it has one section "functor", one "other direction" and one "example".
+Acceptance: just test-push
+
+The rules of v2.107 hold for this milestone. The test stands in version 3, because the well-ordering theorem and the functor from ordinals to well-ordered sets are formalized there.
+
+## T030: Test sets, well-ordered sets and ordinals
+Role: test
+Agent: weaker
+Budget: 2h
+Prerequisites: catalogue items, lean-categories 013 T007
+Paths: LeanCategories/Catalogue/Semantics/ChosenData/WellOrderedSetsTests.lean, LeanCategories/All.lean
+Requirements: FR-004
+Catalogue items: 065.is-well-ordered, 065.forget-to-linear-orders, 065.least-element, 065.well-ordering-theorem, 068.to-well-ordered-sets, 068.cardinality, 009.forget-to-sets
+Proves: the least element belongs to the order and not to the set
+
+### Write
+1. Functors: well-ordered sets → linear orders is a full inclusion; linear orders → partial orders → sets forgets the order. Ordinals with ≤ → well-ordered sets sends α to {β : β < α} and α ≤ β to the inclusion as initial segment. The set of an ordinal is the composite.
+2. Every set has a well-order, by the axiom of choice. No functor from sets and bijections to well-ordered sets with order isomorphisms that keeps the set and the map exists: the exchange of 0 and 1 on Fin 2 would be an order isomorphism of a well-order, and the only one is the identity.
+3. Example: on the set {0, 1, 2} the orders 0 < 1 < 2 and 2 < 1 < 0 have the same set and the least elements 0 and 2; both have the order type 3. On ℕ the usual order has the type ω, and the order in which 0 is placed after all other numbers has the type ω + 1; both sets have the cardinality ℵ₀, and ω < ω + 1.
+4. The rows of the least element, the order type and the successor have well-ordered sets or ordinals as source category; no such row exists for sets.
+
+### Accept
+- `just test-file LeanCategories/Catalogue/Semantics/ChosenData/WellOrderedSetsTests.lean` exits 0 without a warning.
+- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.
+- `just test-push` exits 0.
+
+# Milestone v4.48: Bilinear modules and their Gram matrices
 Deliverable: Checked statements that a Gram matrix belongs to a bilinear module with a basis and that its congruence class belongs to the bilinear module.
 Inspect: open `LeanCategories/Catalogue/Semantics/ChosenData/GramMatrixTests.lean`.
 Acceptance: just test-push
 
-The rules of v2.27 hold for this milestone.
+The rules of v2.107 hold for this milestone.
 
 ## T034: Test bilinear modules with and without a basis
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: v4.11, v4.46, T031
+Prerequisites: catalogue items, T031, lean-categories 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/GramMatrixTests.lean, LeanCategories/All.lean
 Requirements: FR-004
 Catalogue items: 032.forget, 032.gram-point, based-lattices.gram, based-lattices.to-gram-matrix, based-lattices.forget-basis, matrices-r.congruence-gram

@@ -3,14 +3,17 @@
 These are complete public mathematical interfaces needed by specific existing
 API rows. They reuse the exact declarations at the planning source pin; they do
 not repeat their formal mathematics, close a full category version, or depend
-on that consumer's protected runtime acceptance. Each requires an independently
-assigned implementer at this owner. All six releases follow cas-dsl T172.
+on that consumer's protected runtime acceptance. A formal implementer who does not
+write the consumer does each. All eight follow cas-dsl T172.
 
-The exact dependency edges are in [declaration-dependencies.dot](declaration-dependencies.dot).
-Each row in [api-obligations.md](api-obligations.md) fixes the typed statements
-at its full parameter domain. The task files below are the executable child
-owners. A new computational/public-body obligation is never credited to an old
-checked task. Existing broader parents and all 149 versions remain mandatory.
+The tasks T195 to T203 and T210 to T212 of feature 005 and T102 to T104 of feature 003
+are tasks of the present plan; their prerequisites and milestones are in the `tasks.md`
+of these features. The tasks T174 to T176 and T180 to T182 of feature 009 are former
+tasks: [replaced-tasks.md](../009-algebraic-category-catalogue/replaced-tasks.md) of
+that feature states which catalogue items hold their content and in which scope they
+are done. Each row in [api-obligations.md](api-obligations.md) gives the typed
+statements at its full parameter domain. A new public body is never credited to an
+old checked task.
 
 ## selected-predicate-inputs
 
@@ -46,7 +49,7 @@ checked task. Existing broader parents and all 149 versions remain mandatory.
 
 ## selected-linear-inputs
 
-**Owner:** [009-algebraic-category-catalogue T174, T175, T176](../009-algebraic-category-catalogue/tasks.md).
+**Owner:** former tasks [009 T174, T175, T176](../009-algebraic-category-catalogue/replaced-tasks.md).
 
 **Exact domain.** Arbitrary existing RingCat/CommRingCat and ModuleCat objects with their exact universes and lawful structures; actual GrpCat Hom objects. Computational admission is the exact scalar, finite coordinate and supplied linear/group-map domain required by Sets3 and the initial module rows, including zero-dimensional modules. This supplies no tensor/power, free-algebra or complete module-version algorithm.
 
@@ -208,7 +211,7 @@ Every real algebraic point has an admitted isolated-root presentation, and every
 
 ## selected-closed-module-inputs
 
-**Owner:** [009 T180, T181, T182](../009-algebraic-category-catalogue/tasks.md). All work follows cas-dsl001 T172. This is the complete Hom/tensor/evaluation/curry interface needed by the actual full formed-module API outputs; it does not close the broad powers/duality version or require its later torsion algorithms.
+**Owner:** former tasks [009 T180, T181, T182](../009-algebraic-category-catalogue/replaced-tasks.md). All work follows cas-dsl001 T172. This is the complete Hom/tensor/evaluation/curry interface needed by the actual full formed-module API outputs; it does not close the broad powers/duality version or require its later torsion algorithms.
 
 **Exact inputs and source reuse.** Fix R:CommRingCat.{u} and actual M,N,W:ModuleCat.{u} R, retaining the actual universe constraints of the pinned monoidal source. Reuse 009 T174's elementary lawful module/linear-map inputs and 003 T102's bilinear-map point interface. A bilinear point b:M→ₗ[R]N→ₗ[R]W is already a public Sets input; a native implementation's internal tensor call alone creates no new category-provider prerequisite. The new producer is required where the public output itself is Hom_R(M,W), a tensor object, its evaluation or its induced maps.
 

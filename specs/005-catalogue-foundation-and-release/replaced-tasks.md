@@ -68,7 +68,7 @@ Each of these tasks proved the interface of one category version, in three steps
 
 | Old task | Successor |
 | --- | --- |
-| T026 | the acceptance of the milestones v3.108 and v3.110: `just test-ci` runs the whole suite and the test of the separate package |
+| T026 | the acceptance of the milestones v3.109 and v3.111: `just test-ci` runs the whole suite and the test of the separate package |
 
 ## Records
 

@@ -1,10 +1,10 @@
 # Fixed statements for the initial and extension publications
 
-This is the finite list of mathematical fields required by feature010 T001–T012.
-The names in tasks.md denote the conjunctions below, not implementer-selected
-assertion groups. At the mathematical statement stage, each conjunction is
-materialized at the stated dependent types and independently accepted before
-proof allocation. An empty compiling file, a theorem of `True`, or checking only
+This is the finite list of mathematical fields required by the tasks T001–T013,
+T024 and T025 of feature 010. The names in tasks.md denote the conjunctions
+below, not implementer-selected assertion groups. At the mathematical statement
+stage of a task, its conjunction is written at the stated dependent types, and a
+review by a separate agent accepts the statement before its proof starts. An empty compiling file, a theorem of `True`, or checking only
 that a declaration exists cannot inhabit these statements.
 
 Use the actual Mathlib/Catalogue categories at the source pin in research.md.
@@ -34,8 +34,8 @@ fields.
 - For `e : X ≅ Y`, public `forward e : X ⟶ Y` and
   `inverse e : Y ⟶ X` are `e.hom` and `e.inv`, with
   `inverse e ∘ forward e = 𝟙 X` and `forward e ∘ inverse e = 𝟙 Y`.
-  Conversely supplied `f,d` with these two equations construct that actual
-  isomorphism. `Core(FinSet)` identities and composition use these actual maps.
+  T025 has the converse, the isomorphism made from two given maps.
+  `Core(FinSet)` identities and composition use these actual maps.
 - `card : Core(FinSet) ⥤ Discrete Cardinal` has
   `card.obj X = ⟨Cardinal.mk (Ufin.obj X)⟩`; its map on a selected isomorphism
   is the equality arrow induced by that isomorphism. Require its identity and
@@ -221,10 +221,20 @@ Ppt.map(f,f)\delta_X=\delta_Y f.
 
 These equations quantify over every finite pointed X and every pointed map f.
 The body uses only initial public identity and pairing. `diagonalLaws` is this
-fixed conjunction. T013 observes the baseline consumer with this source absent,
-then this actual source addition, diagnostics/proof edit and refreshed current
-consumer. The original frozen baseline remains intact for T169. The formal
-edit/refresh budget and the later initialized warm-cell budget are separate.
+fixed conjunction.
+
+T013 adds one law to the published source, for every finite pointed X, by a
+proof from the public laws of projections and pairing only:
+
+\[
+\langle p_2,p_1\rangle\circ\delta_X=\delta_X:X\longrightarrow Ppt(X,X).
+\]
+
+In Lean it is
+`diagonal_swap : diagonal P ≫ pointedPair (pointedSnd P P) (pointedFst P P) = diagonal P`.
+T013 measures how long this edit takes until the importing file is checked
+again. The baseline that cas-dsl T169 freezes does not contain this law. The
+time of a formal edit and the time of a warm notebook cell are two measurements.
 
 For T010 publish the new `Arrow(FinPointed)` source and the functor
 `D : Arrow(FinPointed) ⥤ Arrow(FinPointed)` with
@@ -239,11 +249,50 @@ initial generic Arrow accessors supply all four object/component parameters. Als
 `arrowPointedCompositeLaws` requires these actions, equations and full-family
 checked bodies. It introduces no new primitive or special native Arrow solver.
 
-## T011 and T012 — concrete publication checks
+## T024 — names of functors
+
+- Every nonempty name of a functor row differs from the name of every other
+  functor row and from every nonempty name of a category row. A row that breaks
+  this is refused with `functor name {name} is used by {id₁} and {id₂}` or
+  `functor name {name} is the name of the category {id}`.
+- Names of objects and morphisms are unique within a category. Under one
+  category, a name denotes at most one row of each of these two kinds; the same
+  name may denote rows of two categories, for example a refinement in a
+  subcategory.
+- The names of section 9 of interface.md belong to the rows listed there.
+- The snapshot has exactly one row for each registry row, with its kind, stable
+  identifier, name, declarations and their types.
+
+## T025 — isomorphisms of sets given by two maps
+
+For sets `A B C`, maps `f:A→B`, `g:B→A` with `g∘f=1` and `f∘g=1`, and maps
+`f′:B→C`, `g′:C→B` with the same two equations, `coreMk A B f g` is a morphism
+`A ⟶ B` of `Core(Set)`. `coreMaps` is the conjunction of
+
+- the forward and backward map of `coreMk A B f g` are `f` and `g`; every
+  morphism of the core is `coreMk` of its two maps; two morphisms with the same
+  forward map are equal;
+- the composite of `coreMk f g` and `coreMk f′ g′` has the maps `f′∘f` and
+  `g∘g′`, and the inverse of `coreMk f g` is `coreMk g f`;
+- isomorphic sets have the same cardinal, and `setsCardinality` maps a morphism
+  of the core to the identity along this equality;
+- the exchange of 0 and 1 on `Fin 2` is a morphism of the core different from
+  the identity, and its image under `finiteCardinality` is an identity;
+- the constant map `Fin 2 → Fin 2` with value 0 is not the forward map of any
+  morphism of the core, and the map `Fin 0 → Fin 1` is a map between sets of
+  different cardinals, so cardinality is a functor on the core only.
+
+The general statements are on `Set`; those on finite sets are their restrictions
+to the full subcategory.
+
+## T011, T021, T022 and T012 — concrete publication checks
 
 T011 publishes exactly the typed initial interfaces above through existing
-registry entries and `normalized_computation_derivation`; T012 adds only the
-separate T009/T010 publication and checks. At each release, the fresh
+registry entries and `normalized_computation_derivation`. T021 publishes the
+extension of T009, which cas-dsl T169 reads, and T022 the extension of T010,
+which lean-cas-dsl-leaf-contracts 002 T031 reads. T012 fixes one revision that
+contains both; cas-dsl T182 and lean-cas-dsl-leaf-contracts 002 T032 read it. At
+each release, the fresh
 `Integration/RegistryConsumer` import at the actual compiler/source tuple must:
 resolve every enumerated exact reference; instantiate every declared parameter
 at its true type; consume all fixed statement fields; read the actual checked
@@ -254,7 +303,7 @@ derivations have finite grounded prerequisite trees; no new execution language
 or hand-maintained signature/body registry is allowed.
 
 The release checks require all preceding fixed members, not a declaration-name
-census. T011 excludes the extension declarations from baseline exposure. T012
-preserves the initial primitive interface and releases the independently supplied
-extensions for the unchanged-baseline trial. No theorem here asserts that a
+census. The revision of T011 does not contain the extensions. T021, T022 and T012
+leave every row of the initial interface unchanged, so that the extensions are
+tried against an unchanged baseline. No theorem here asserts that a
 future mathematical implementation has already been delivered.

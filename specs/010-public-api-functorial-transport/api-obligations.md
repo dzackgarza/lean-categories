@@ -2,12 +2,11 @@
 
 > **This document assigns no work.** The task numbers of the features 001, 005 and 009 in it are former tasks; the files `replaced-tasks.md` of [001](../001-catalogue-inputs-for-the-cas/replaced-tasks.md), [005](../005-catalogue-foundation-and-release/replaced-tasks.md) and [009](../009-algebraic-category-catalogue/replaced-tasks.md) state which items of the [category catalogue](../012-category-interfaces/) hold the content of each row and in which scope they are done. The rows are kept as the source of the statements of these items.
 
-This document fixes the statements that the 447 ordinary receiving children must deliver, and the exact primitive comparison fields of the 149 separately assigned higher-instance proofs.
+This document gives the statements that the 447 tasks of the former plan had to deliver, and the primitive comparison fields of the 149 proofs of higher instances.
 It is a mathematical specification of the requested interfaces, not a second
 runtime signature registry, expression language, or execution mechanism. Existing
 Lean definitions and the existing checked computation publication remain the
-sole mathematical and executable sources. The original complete domains and
-149-version task assignments are in [downstream-owners.md](downstream-owners.md).
+sole mathematical and executable sources. The complete domains of the 149 versions are in [downstream-owners.md](downstream-owners.md).
 
 ## Meaning of a row and its complete release
 
@@ -47,7 +46,8 @@ For each category version Vn, use the existing namespace
 `CasCatalogue.CategoryVersionChecks.<Category>.Vn` and four ordinary Lean
 modules under
 `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/<Category>/Vn/`.
-The actual task dependency graph is [declaration-dependencies.dot](declaration-dependencies.dot).
+The order of the present tasks is in the `tasks.md` files; the drawing
+[declaration-dependencies.dot](declaration-dependencies.dot) shows the former one.
 The source-import direction follows those same constructor/action/release
 dependencies; an earlier stage never imports a later check or an all-version
 aggregate.

@@ -28,8 +28,8 @@ Further milestones hold tasks with full records:
 | --- | --- |
 | v3.1–v3.2 | Approximation, radicals, factorization, series, linear maps given by formulas and cyclic modules have registered meanings. |
 | v3.95–v3.106 | Reflexive sheaves and divisor classes, blowups and cyclic covers, algebraic spaces and stacks, deformations, log pairs, moduli of stable pairs and curves. |
-| v3.107 | Every category of algebra has its registry row and a path of functors to the category of sets. |
-| v3.108–v3.110 | The registry is exported reproducibly, and nine independent additions work without a change of an old declaration. |
+| v3.107–v3.108 | Every category of algebra has its registry row and a path of functors to the category of sets. |
+| v3.109–v3.111 | The registry is exported reproducibly, and nine independent additions work without a change of an old declaration. |
 
 ## Requirements
 

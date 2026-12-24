@@ -367,7 +367,7 @@ Budget: 4h
     requirements = ["FR-008", "FR-014"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "New file `Lattices/Valued/EvenUnimodularRankEight.lean`. Prove that each even unimodular positive definite ℤ-lattice of rank 8 is isometric to the root lattice E₈. Neither Mathlib nor this repository has this statement, and the uniqueness of `034.even-unimodular` covers only indefinite lattices. Proof by 2-neighbours with `lattice-genera.neighbour-graph` of `v4.31–v4.46`: the graph of the genus is connected, so it is enough that each even 2-neighbour of E₈ is isometric to E₈. The even 2-neighbours correspond to the 135 nonzero vectors of E₈/2E₈ with N(x)/2 ≡ 0 mod 2; the 2160 vectors of norm 4 of E₈ map onto them with fibres of 16 elements, and the Weyl group acts transitively on the vectors of norm 4, so all neighbours are isometric, and one of them is computed to be E₈."
+    description = "New file `Lattices/Valued/EvenUnimodularRankEight.lean`. Prove that each even unimodular positive definite ℤ-lattice of rank 8 is isometric to the root lattice E₈. Neither Mathlib nor this repository has this statement, and the uniqueness of `034.even-unimodular` covers only indefinite lattices. Proof by 2-neighbours with `lattice-genera.neighbour-graph` of `v4.30–v4.45`: the graph of the genus is connected, so it is enough that each even 2-neighbour of E₈ is isometric to E₈. The even 2-neighbours correspond to the 135 nonzero vectors of E₈/2E₈ with N(x)/2 ≡ 0 mod 2; the 2160 vectors of norm 4 of E₈ map onto them with fibres of 16 elements, and the Weyl group acts transitively on the vectors of norm 4, so all neighbours are isometric, and one of them is computed to be E₈."
     acceptance = "`just test-file LeanCategories/Lattices/Valued/EvenUnimodularRankEight.lean` passes with `evenUnimodular_rank_eight_equiv_E8` and the count 2160 = 135 · 16."
 
 ### Unit 518: T518
@@ -379,7 +379,7 @@ Budget: 4h
     requirements = ["FR-008"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "Compute the cusps of Γ = O⁺(U ⊥ U ⊥ E₈). T is even unimodular of signature (2,10). A primitive isotropic line I splits off a hyperbolic plane and I^⊥/I is even unimodular of signature (1,9), hence isometric to U ⊥ E₈; there is one orbit. For a plane J the lattice J^⊥/J is even unimodular and negative definite of rank 8, hence isometric to E₈; there is one orbit. The first classification is `034.even-unimodular` of `v4.31–v4.46`, the second is T537. The incidence graph is a single edge."
+    description = "Compute the cusps of Γ = O⁺(U ⊥ U ⊥ E₈). T is even unimodular of signature (2,10). A primitive isotropic line I splits off a hyperbolic plane and I^⊥/I is even unimodular of signature (1,9), hence isometric to U ⊥ E₈; there is one orbit. For a plane J the lattice J^⊥/J is even unimodular and negative definite of rank 8, hence isometric to E₈; there is one orbit. The first classification is `034.even-unimodular` of `v4.30–v4.45`, the second is T537. The incidence graph is a single edge."
     acceptance = "`just test-file LeanCategories/Analytic/BailyBorelTests.lean` passes: one 0-dimensional cusp, one 1-dimensional cusp, and the first lies below the second."
 
 ### Unit 519: T519

@@ -146,7 +146,7 @@ Budget: 2h
     acceptance = "- `just test-file LeanCategories/Catalogue/Registry/TransportNameProbes.lean` exits 0.\n- `lake exe cas-catalogue-snapshot | python3 -c \"import json,sys;r=json.load(sys.stdin);print(sorted(x['name'] for x in r if x['kind']=='functor' and x['name']))\"` prints `['CosliceForget', 'FreePointing', 'PointedProjection', 'SelectPoint(0)', 'SelectPoint(1)']`.\n- `lake exe cas-catalogue-snapshot | grep -c 'fun.pointed'` prints a positive number.\n- The commit check refuses the two faults that a build alone lets pass. In a scratch clone with the build cache, stage each of the following texts as `LeanCategories/Tools/LintFixture.lean`; nothing of it is committed.\n\n  ```lean\n  module\n  public import Mathlib.Tactic\n  example (a b : ℕ) (h : a = b) : a + 0 = b := by\n    simp\n    exact h\n  ```\n\n  ```lean\n  module\n  public import Mathlib.Tactic\n  @[simp] public theorem lintFixture_zero_add_add (a b : ℕ) : 0 + a + b = a + b := by simp\n  ```\n\n  For the first, `just test-commit` prints a line with `linter.flexible` and exits 1; for the second, a line with `linter.declaration.simpNF` and exits 1. With `simpa using h`, and without `@[simp]`, it exits 0.\n- `just test-commit` exits 0."
 
 ### Unit 12: T025
-Paths: LeanCategories/Demo/PointedSets.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean, LeanCategories/Catalogue/Registry/TransportNameProbes.lean, specs/010-public-api-functorial-transport/**
+Paths: LeanCategories/Demo/PointedSets.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean, LeanCategories/Catalogue/Registry/TransportNameProbes.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md, specs/010-public-api-functorial-transport/**
 Budget: 3h
 - [ ] T025 id = "T025"
     order = 11
@@ -196,9 +196,9 @@ Paths: specs/010-public-api-functorial-transport/base-A.toml, specs/010-public-a
 Budget: 1h
 - [ ] T020 id = "T020"
     order = 14
-    prerequisites = ["T011", "dzackgarza/lean-categories#275:T022"]
+    prerequisites = ["T011", "dzackgarza/lean-categories#276:T016"]
     requirements = ["FR-006"]
-    evidence = {"pending": "Published cas-dsl feature001 T168 revision."}
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Record the formal baseline and write the additivity check. Role: formalization. Agent: weaker. Proves: later mathematics is compared with a fixed baseline by a script. Full text: [records/v1.15.md](records/v1.15.md), section T020."
     acceptance = "- `python3 tests/Registry/check_additive.py --self-test` prints `additive self-test: 3 cases ok`.\n- The command of the field Inspect prints a line that starts with `additive:` and ends with `, 0 rows added`.\n- `grep -cE '\"(mor\\.pointed_sets\\.diagonal|cat\\.arrows_pointed_sets|obj\\.enumerated_sets\\.ranked_rationals)\"' specs/010-public-api-functorial-transport/base-A.snapshot.json` prints `0`.\n- `just test-push` exits 0."
@@ -209,11 +209,11 @@ Inspect: `lake env lean LeanCategories/Demo/Diagonal.lean` prints the diagonal o
 Acceptance: just test-push
 
 ### Unit 16: T009
-Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean, LeanCategories/All.lean
+Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean, LeanCategories/All.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 3h
 - [ ] T009 id = "T009"
     order = 15
-    prerequisites = ["T006", "T011", "T020"]
+    prerequisites = ["T006", "T011", "T020", "dzackgarza/cas-dsl#2:T168"]
     requirements = ["FR-001", "FR-002", "FR-007", "FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
@@ -227,7 +227,7 @@ Budget: 1h
     order = 16
     prerequisites = ["T009"]
     requirements = ["FR-006", "FR-010"]
-    evidence = {"pending": "Published cas-dsl feature001 T180 revision."}
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Publish the diagonal and show that the publication is additive. Role: formalization. Items: `001.diagonal`. Agent: weaker. Proves: the published baseline is unchanged by a new operation. Full text: [records/v1.17.md](records/v1.17.md), section T021."
     acceptance = "- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`; the number of rows added is the number of lines in the section `## Added`.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `just test-push` exits 0."
@@ -238,7 +238,7 @@ Inspect: `lake env lean LeanCategories/Demo/Arrows.lean` prints two pointed maps
 Acceptance: just test-push
 
 ### Unit 18: T010
-Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean
+Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 4h
 - [ ] T010 id = "T010"
     order = 17
@@ -256,7 +256,7 @@ Budget: 1h
     order = 18
     prerequisites = ["T010"]
     requirements = ["FR-006", "FR-010"]
-    evidence = {"pending": "Published cas-dsl feature001 T179 revision."}
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Publish the arrow category and show that the publication is additive. Role: formalization. Items: `041.arrow`, `041.square`, `041.domain`, `041.codomain`. Agent: weaker. Proves: the published baseline is unchanged by a new source category. Full text: [records/v1.17.md](records/v1.17.md), section T022."
     acceptance = "- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`; the number of rows added is the number of lines in the section `## Added`.\n- `just test-push` exits 0."
@@ -267,97 +267,138 @@ Inspect: `specs/010-public-api-functorial-transport/release.md` lists every publ
 Acceptance: just test-push
 
 ### Unit 20: T012
-Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean, LeanCategories/All.lean, Integration/RegistryConsumer/**, specs/010-public-api-functorial-transport/release.md
-Budget: 2h
+Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean, LeanCategories/All.lean, specs/010-public-api-functorial-transport/release.md
+Budget: 1.5h
 - [ ] T012 id = "T012"
     order = 19
-    prerequisites = ["T010", "T011", "dzackgarza/lean-categories#275:T019"]
+    prerequisites = ["T010", "T011"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004", "FR-005", "FR-006", "FR-007", "FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Check and publish the complete transport mathematics. Role: formalization. Items: `001.finite-set`, `001.map`, `001.compose`, `001.product`, `001.coproduct`, `001.diagonal`, `002.cardinality`, `062.point`. Agent: frontier. Proves: the formal part of functorial transport is complete at one importable revision. Full text: [records/v1.18.md](records/v1.18.md), section T012."
-    acceptance = "- `lake lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean` exits 0 with no output.\n- In `Integration/RegistryConsumer`: `lake update lean_categories && lake lean RegistryConsumer.lean` exits 0 against the pushed revision.\n- `just test-commit` exits 0 on the staged files; `just test-push` exits 0.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`."
+    acceptance = "- `lake lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean` exits 0 with no output.\n- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`.\n- `just test-commit` exits 0 on the staged files; `just test-push` exits 0.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`."
 
 ## Milestone v1.18b: Mathematics chosen after the freeze
 Deliverable: The definitions and theorem statements of one new derived construction (named C16) and one new source category (named C17), chosen after the baseline was frozen by a rule that nobody could apply earlier.
 Inspect: open `specs/010-public-api-functorial-transport/independent-choices.md`; it shows the baseline commit, the two candidate lists, the arithmetic that selected one entry of each and the statements.
 Acceptance: just test-push
 
-### Unit 21: T023
+### Unit 21: T605
+Paths: Integration/RegistryConsumer/**
+Budget: 0.5h
+- [ ] T605 id = "T605"
+    order = 20
+    prerequisites = ["T012"]
+    requirements = ["FR-010", "SC-009"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Check the publication of the extensions from the separate package. Role: integration. Items: `001.diagonal`, `041.arrow`. Agent: weaker. Proves: the extensions are usable from their published rows and bodies alone. Full text: [records/v1.18.md](records/v1.18.md), section T605."
+    acceptance = "- `just test-registry-consumer` exits 0; in `Integration/RegistryConsumer`, `lake lean RegistryConsumer.lean` exits 0.\n- `git merge-base --is-ancestor \"$(jq -r '.packages[] | select(.name == \"lean_categories\").rev' Integration/RegistryConsumer/lake-manifest.json)\" origin/main` exits 0: the revision is pushed.\n- `just test-commit` exits 0 on the staged files."
+
+### Unit 22: T023
 Paths: specs/010-public-api-functorial-transport/base-B.toml, specs/010-public-api-functorial-transport/base-B.snapshot.json
 Budget: 0.5h
 - [ ] T023 id = "T023"
-    order = 20
-    prerequisites = ["T012", "dzackgarza/cas-dsl#2:T182"]
+    order = 21
+    prerequisites = ["T605", "dzackgarza/cas-dsl#2:T182"]
     requirements = ["FR-006"]
-    evidence = {"pending": "Published cas-dsl feature001 T182 revision."}
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Record the frozen baseline. Role: formalization. Agent: weaker. Proves: later publications are compared with a fixed baseline by a script. Full text: [records/v1.18.md](records/v1.18.md), section T023."
     acceptance = "- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-B.snapshot.json /tmp/new.json` prints a line that starts with `additive:` and ends with `0 rows added`."
 
-### Unit 22: T016
-Paths: LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean, LeanCategories/Catalogue/Semantics/Foundation/IndependentSource.lean, specs/010-public-api-functorial-transport/independent-choices.md
-Budget: 4h
+### Unit 23: T016
+Paths: LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md, tests/Registry/selected_choice.py, specs/010-public-api-functorial-transport/independent-choices.md
+Budget: 2h
 - [ ] T016 id = "T016"
-    order = 21
+    order = 22
     prerequisites = ["T023"]
     requirements = ["FR-001", "FR-002", "FR-004", "FR-007"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "Choose C16 and C17 after the freeze and fix their statements. Role: formalization. Agent: weaker. Proves: the mathematics of the trial was not known when the baseline was frozen. Full text: [records/v1.18.md](records/v1.18.md), section T016."
-    acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean` and the same command for `IndependentSource.lean` exit 0.\n- `python3 -c \"import tomllib;print(int(tomllib.load(open('specs/010-public-api-functorial-transport/base-B.toml','rb'))['cas_dsl_commit'],16))\"` prints the integer `c` written in `independent-choices.md`.\n- `git diff --name-only HEAD~1` lists only the three paths of this task."
+    description = "Choose C16 after the freeze and fix its statements. Role: formalization. Agent: weaker. Proves: the derived construction of the trial was not known when the baseline was frozen. Full text: [records/v1.18.md](records/v1.18.md), section T016."
+    acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean` exits 0.\n- `python3 tests/Registry/selected_choice.py C16` prints the number and the title that `independent-choices.md` names as selected.\n- `git diff --name-only HEAD~1 -- LeanCategories` prints `LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean` and nothing else.\n- `just test-commit` exits 0 on the staged files."
+
+### Unit 24: T606
+Paths: LeanCategories/Catalogue/Semantics/Foundation/IndependentSource.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md, specs/010-public-api-functorial-transport/independent-choices.md
+Budget: 2h
+- [ ] T606 id = "T606"
+    order = 23
+    prerequisites = ["T016"]
+    requirements = ["FR-001", "FR-002", "FR-004", "FR-007"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Choose C17 after the freeze and fix its statements. Role: formalization. Agent: weaker. Proves: the source category of the trial was not known when the baseline was frozen. Full text: [records/v1.18.md](records/v1.18.md), section T606."
+    acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/IndependentSource.lean` exits 0.\n- `python3 tests/Registry/selected_choice.py C17` prints the number and the title that `independent-choices.md` names as selected, and `python3 tests/Registry/selected_choice.py C16` prints what it printed after T016.\n- `git diff --name-only HEAD~1 -- LeanCategories` prints `LeanCategories/Catalogue/Semantics/Foundation/IndependentSource.lean` and nothing else.\n- `just test-commit` exits 0 on the staged files."
 
 ## Milestone v1.18c: Proofs and publication of the independent mathematics
 Deliverable: A published revision in which every statement fixed for C16 and C17 is a theorem and both constructions are registered, with every baseline row unchanged.
 Inspect: `lake env lean LeanCategories/Demo/Independent.lean` prints both new constructions on their finite examples; `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-B.snapshot.json /tmp/new.json` prints `additive: <n> base rows unchanged, <m> rows added` with m at least 1.
 Acceptance: just test-push
 
-### Unit 23: T017
-Paths: LeanCategories/Demo/Independent.lean, LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean, LeanCategories/Catalogue/Semantics/Foundation/IndependentSource.lean, LeanCategories/All.lean, Integration/RegistryConsumer/**, tests/Registry/IndependentPublication.lean, specs/010-public-api-functorial-transport/release.md
-Budget: 4h
+### Unit 25: T017
+Paths: LeanCategories/Demo/Independent.lean, LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean, LeanCategories/Catalogue/Semantics/Foundation/IndependentSource.lean, LeanCategories/All.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md, tests/Registry/IndependentPublication.lean, specs/010-public-api-functorial-transport/release.md, specs/010-public-api-functorial-transport/independent-choices.md
+Budget: 3.5h
 - [ ] T017 id = "T017"
-    order = 22
-    prerequisites = ["T016"]
+    order = 24
+    prerequisites = ["T016", "T606"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004", "FR-005", "FR-007", "FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Prove, register and publish C16 and C17. Role: formalization. Agent: weaker. Proves: mathematics published after the freeze is complete and additive. Full text: [records/v1.18.md](records/v1.18.md), section T017."
-    acceptance = "- `just test-file tests/Registry/IndependentPublication.lean` exits 0, and `lake env lean LeanCategories/Demo/Independent.lean` prints the values that `independent-choices.md` states for the finite examples.\n- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-B.snapshot.json /tmp/new.json` prints a line starting with `additive:` and exits 0.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `grep -c 'Statement : Prop' LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean` equals the number of theorems of the form `: <name>.Statement` in that file, and likewise for `IndependentSource.lean`.\n- `just test-push` exits 0; in `Integration/RegistryConsumer`, `lake update lean_categories && lake lean RegistryConsumer.lean` exits 0 against the pushed revision."
+    acceptance = "- `just test-file tests/Registry/IndependentPublication.lean` exits 0, and `lake env lean LeanCategories/Demo/Independent.lean` prints the values that `independent-choices.md` states for the finite examples.\n- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-B.snapshot.json /tmp/new.json` prints a line starting with `additive:` and exits 0.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `grep -c 'Statement : Prop' LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean` equals the number of theorems of the form `: <name>.Statement` in that file, and likewise for `IndependentSource.lean`.\n- `just test-push` exits 0."
+
+## Milestone v1.18d: The independent mathematics used from the separate package
+Deliverable: The separate package pins the revision of v1.18c, resolves the rows of C16 and C17 and applies both constructions.
+Inspect: `just test-registry-consumer` ends with `Build completed successfully`; `Integration/RegistryConsumer/lake-manifest.json` names the pushed revision of v1.18c.
+Acceptance: just test-registry-consumer
+
+### Unit 26: T607
+Paths: Integration/RegistryConsumer/**
+Budget: 0.5h
+- [ ] T607 id = "T607"
+    order = 25
+    prerequisites = ["T017"]
+    requirements = ["FR-010", "SC-009"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Check the independent mathematics from the separate package. Role: integration. Agent: weaker. Proves: mathematics published after the freeze is usable from its published rows and bodies alone. Full text: [records/v1.18.md](records/v1.18.md), section T607."
+    acceptance = "- `just test-registry-consumer` exits 0; in `Integration/RegistryConsumer`, `lake lean RegistryConsumer.lean` exits 0.\n- `git merge-base --is-ancestor \"$(jq -r '.packages[] | select(.name == \"lean_categories\").rev' Integration/RegistryConsumer/lake-manifest.json)\" origin/main` exits 0: the revision is pushed.\n- `just test-commit` exits 0 on the staged files."
 
 ## Milestone v2.10: Timing records of every run of this repository
 Deliverable: Every setup, build and check of this repository leaves one record in the shared format, which is published with the next commit of the workflow and which the shared reader compares with earlier runs.
 Inspect: `just timing-history test-file` prints one line for each recorded run of `just test-file` with its revision, result and duration.
 Acceptance: just test-push
 
-### Unit 24: T018
+### Unit 27: T018
 Paths: records/timing/**, docs/build-timings.md
 Budget: 1h
 - [ ] T018 id = "T018"
-    order = 23
+    order = 26
     prerequisites = ["dzackgarza/ai#84:T004"]
     requirements = ["FR-009"]
-    evidence = {"pending": "Published ai feature000 T004 revision."}
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Publish timing records through the native Git stage. Role: integration. Agent: weaker. Proves: records of a run reach the published history without a further CI step. Full text: [records/later.md](records/later.md), section T018."
     acceptance = "- `git ls-tree -r --name-only HEAD records/timing/ | wc -l` prints a positive number.\n- `git check-ignore records/timing/x.jsonl` prints nothing.\n- `just test-commit` exits 0."
 
-### Unit 25: T019
+### Unit 28: T019
 Paths: justfile, docs/build-timings.md
 Budget: 1h
 - [ ] T019 id = "T019"
-    order = 24
+    order = 27
     prerequisites = ["dzackgarza/ai-review-ci#573:T009", "T018"]
     requirements = ["FR-009"]
-    evidence = {"pending": "Published ai-review-ci feature000 T009 revision."}
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Use the released recorder and reader of ai-review-ci. Role: integration. Agent: weaker. Proves: this repository reads its history with the shared reader. Full text: [records/later.md](records/later.md), section T019."
     acceptance = "- `just timing-history test-commit` exits 0 and lists the run that T018 published, with its revision, result and duration.\n- `just --list` prints `test-file` and `check-file` and no other recipe.\n- `just test-commit` exits 0."
 
-### Unit 26: T014
+### Unit 29: T014
 Paths: justfile, scripts/build-timing.sh, scripts/lean-admission.sh, docs/build-timings.md, .github/workflows/ci.yml, tests/test_lean_admission.py, tests/focused_build/**, records/timing/**
 Budget: 4h
 - [ ] T014 id = "T014"
-    order = 25
+    order = 28
     prerequisites = ["T018", "T019"]
     requirements = ["FR-009"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -365,11 +406,11 @@ Budget: 4h
     description = "Record every entry point of this repository. Role: integration. Agent: frontier. Proves: one invocation leaves one complete record. Full text: [records/later.md](records/later.md), section T014."
     acceptance = "- `python3 -m unittest discover -s tests -p test_lean_admission.py -k test_shared_recording_ingress` prints `Ran 1 test` and `OK`.\n- `python3 -m unittest discover -s tests -p test_lean_admission.py` ends with `OK`; the tests that existed before are unchanged.\n- `just test-commit` exits 0."
 
-### Unit 27: T600
+### Unit 30: T600
 Paths: tests/test_lean_admission.py, tests/focused_build/**
 Budget: 3h
 - [ ] T600 id = "T600"
-    order = 26
+    order = 29
     prerequisites = ["T014"]
     requirements = ["FR-009"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -377,11 +418,11 @@ Budget: 3h
     description = "Test repeated runs and the published history. Role: test. Agent: weaker. Proves: a repeated run is recorded as reuse and is published once. Full text: [records/later.md](records/later.md), section T600."
     acceptance = "- `python3 -m unittest discover -s tests -p test_lean_admission.py -k test_shared_recording_reuse_publication` prints `Ran 1 test` and `OK`.\n- `just test-commit` exits 0."
 
-### Unit 28: T601
+### Unit 31: T601
 Paths: tests/test_lean_admission.py, tests/focused_build/**
 Budget: 3h
 - [ ] T601 id = "T601"
-    order = 27
+    order = 30
     prerequisites = ["T600"]
     requirements = ["FR-009"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -394,11 +435,11 @@ Deliverable: One resident Lean process serves checks, edits and refreshes of a f
 Inspect: `scripts/beam-loop.sh status` prints the process id and the lock of the owner after `scripts/beam-loop.sh serve`; the tests of `AdmissionOwnershipTest` whose names begin with `test_core_resident` pass.
 Acceptance: just test-push
 
-### Unit 29: T015
+### Unit 32: T015
 Paths: scripts/beam-loop.sh, scripts/beam_probe.py, scripts/lean-admission.sh, scripts/beam-release-workspace.sh, docs/beam-feedback.md, tests/test_lean_admission.py
 Budget: 4h
 - [ ] T015 id = "T015"
-    order = 28
+    order = 31
     prerequisites = ["T014", "dzackgarza/lean-categories#248:T350", "dzackgarza/lean-categories#248:T360", "dzackgarza/lean-categories#248:T600"]
     requirements = ["FR-009"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -406,11 +447,11 @@ Budget: 4h
     description = "Qualify the resident process on the finite core. Role: integration. Agent: frontier. Proves: one owner stays loaded over many requests. Full text: [records/later.md](records/later.md), section T015."
     acceptance = "- `python3 -m unittest discover -s tests -p test_lean_admission.py -k test_core_resident` ends with `Ran 2 tests` and `OK`.\n- `just test-commit` exits 0."
 
-### Unit 30: T602
+### Unit 33: T602
 Paths: tests/test_lean_admission.py, tests/focused_build/**
 Budget: 3h
 - [ ] T602 id = "T602"
-    order = 29
+    order = 32
     prerequisites = ["T015"]
     requirements = ["FR-009"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -418,11 +459,11 @@ Budget: 3h
     description = "Test stale, incomplete and failing requests. Role: test. Agent: weaker. Proves: an old or partial answer is never reported as a success. Full text: [records/later.md](records/later.md), section T602."
     acceptance = "- `python3 -m unittest discover -s tests -p test_lean_admission.py -k test_core_resident` ends with `Ran 4 tests` and `OK`.\n- `just test-commit` exits 0."
 
-### Unit 31: T603
+### Unit 34: T603
 Paths: tests/test_lean_admission.py, tests/focused_build/**
 Budget: 3h
 - [ ] T603 id = "T603"
-    order = 30
+    order = 33
     prerequisites = ["T015"]
     requirements = ["FR-009"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -430,28 +471,33 @@ Budget: 3h
     description = "Test the loss of the resident process. Role: test. Agent: weaker. Proves: after a loss no second process runs beside the first one. Full text: [records/later.md](records/later.md), section T603."
     acceptance = "- `python3 -m unittest discover -s tests -p test_lean_admission.py -k test_core_resident` ends with `OK`.\n- `just test-push` exits 0."
 
-## Milestone v2.12: Measured feedback on an edit of the finite core
-Deliverable: A table with the measured times of one real edit of a published module, its check, the refresh of its importer and the use of the result in a separate project.
+## Milestone v2.12a: Measured feedback on an edit of the finite core
+Deliverable: A table with the measured times of one real edit of a published module, its check and the refresh of its importer.
 Inspect: open the section "Measured edit of the finite core" of `docs/beam-feedback.md`.
 Acceptance: just test-push
 
-### Unit 32: T013
-Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean, docs/beam-feedback.md, records/timing/**
+### Unit 35: T013
+Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean, docs/beam-feedback.md, COMPLAINTS.md, records/timing/**
 Budget: 4h
 - [ ] T013 id = "T013"
-    order = 31
+    order = 34
     prerequisites = ["T009", "T011", "T015", "T021", "T022", "T602", "T603"]
     requirements = ["FR-009"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Measure one edit of a published module and its importers. Role: formalization. Items: `001.diagonal`, `062.limits`. Agent: weaker. Proves: an edit of a definition file is checked within the time limit of an edit. Full text: [records/later.md](records/later.md), section T013."
-    acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean` exits 0 within 60 seconds.\n- The section has the five recorded run identities, and `just timing-history test-file` lists the runs of step 5.\n- `just test-commit` exits 0."
+    acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean` exits 0. If it ends with `No result` at its limit instead, then `lake lean` of this file exits 0, the row of step 5 has the result `over the limit`, and `COMPLAINTS.md` has the entry.\n- The section has the five recorded run identities, and `just timing-history test-file` lists the runs of step 5.\n- `just test-commit` exits 0."
 
-### Unit 33: T604
+## Milestone v2.12b: The changed library used in the separate project
+Deliverable: The table of the measured edit with two more rows, the use of the changed library in the separate package before and after the update of its revision.
+Inspect: open the section "Measured edit of the finite core" of `docs/beam-feedback.md`; the two rows name the revision of the library that each run used.
+Acceptance: just test-registry-consumer
+
+### Unit 36: T604
 Paths: Integration/RegistryConsumer/**, docs/beam-feedback.md, records/timing/**
 Budget: 2h
 - [ ] T604 id = "T604"
-    order = 32
+    order = 35
     prerequisites = ["T013"]
     requirements = ["FR-009"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -459,106 +505,111 @@ Budget: 2h
     description = "Use the edited module in the separate project. Role: integration. Items: `001.diagonal`. Agent: weaker. Proves: a changed library is used at its new revision and never at an old one. Full text: [records/later.md](records/later.md), section T604."
     acceptance = "- In `Integration/RegistryConsumer`, `lake lean RegistryConsumer.lean` exits 0 at the new revision.\n- `just test-push` exits 0."
 
-## Milestone v2.27: Categories with chosen data and the functors that forget the choice
-Deliverable: For seven pairs of an existence category and a category with chosen data, checked statements that the functor forgets the choice, that it is or is not an equivalence, and that no functor in the other direction exists where this is claimed.
+## Milestone v2.107: Categories with chosen data and the functors that forget the choice
+Deliverable: For six pairs of an existence category and a category with chosen data, checked statements that the functor forgets the choice, that it is or is not an equivalence, and that no functor in the other direction exists where this is claimed.
 Inspect: open the files `LeanCategories/Catalogue/Semantics/ChosenData/*Tests.lean`; each has one section "functor", one "other direction" and one "example".
 Acceptance: just test-push
 
-### Unit 34: T026
+### Unit 37: T026
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/FiniteSetsTests.lean, LeanCategories/All.lean
 Budget: 2h
 - [ ] T026 id = "T026"
-    order = 33
-    prerequisites = ["dzackgarza/lean-categories#278:T20045", "dzackgarza/lean-categories#278:T20085", "dzackgarza/lean-categories#276:T007"]
+    order = 36
+    prerequisites = ["dzackgarza/lean-categories#275:T002", "dzackgarza/lean-categories#275:T007", "dzackgarza/lean-categories#278:T20085", "dzackgarza/lean-categories#278:T20078", "dzackgarza/lean-categories#276:T007"]
     requirements = ["FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Test finite sets with and without a chosen order of the elements. Role: test. Items: `046.enumeration`, `046.forget-to-countable`, `046.forget-to-sets`, `005.countable-triangle`, `045.no-canonical-enumeration`. Agent: weaker. Proves: a finite set is not a finite set with a list of its elements. Full text: [records/later.md](records/later.md), section T026."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/ChosenData/FiniteSetsTests.lean` exits 0 without a warning.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `just test-commit` exits 0."
 
-### Unit 35: T028
+### Unit 38: T028
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/CountableSetsTests.lean, LeanCategories/All.lean
 Budget: 2h
 - [ ] T028 id = "T028"
-    order = 34
-    prerequisites = ["dzackgarza/lean-categories#278:T20085", "dzackgarza/lean-categories#276:T007"]
+    order = 37
+    prerequisites = ["dzackgarza/lean-categories#275:T007", "dzackgarza/lean-categories#278:T20073", "dzackgarza/lean-categories#278:T20078", "dzackgarza/lean-categories#275:T001", "dzackgarza/lean-categories#276:T007"]
     requirements = ["FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Test countable sets with and without a chosen enumeration. Role: test. Items: `045.countable`, `045.forget-to-sets`, `045.choose-enumeration`, `045.no-canonical-enumeration`, `046.forget-to-countable`, `046.forget-triangle`, `046.nth`, `046.rank`. Agent: weaker. Proves: the n-th element belongs to the enumeration and not to the set. Full text: [records/later.md](records/later.md), section T028."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/ChosenData/CountableSetsTests.lean` exits 0 without a warning.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `just test-commit` exits 0."
 
-### Unit 36: T029
+### Unit 39: T029
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/PointedSetsTests.lean, LeanCategories/All.lean
 Budget: 2h
 - [ ] T029 id = "T029"
-    order = 35
-    prerequisites = ["dzackgarza/lean-categories#278:T20062", "dzackgarza/lean-categories#276:T007"]
+    order = 38
+    prerequisites = ["dzackgarza/lean-categories#278:T20054", "T003", "dzackgarza/lean-categories#278:T20055", "dzackgarza/lean-categories#278:T20056", "dzackgarza/lean-categories#276:T007"]
     requirements = ["FR-002", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Test nonempty sets and pointed sets. Role: test. Items: `062.pointed-set`, `062.point`, `062.forget`, `062.add-point`, `062.coslice-forget`, `062.forget-limits`, `062.smash`. Agent: weaker. Proves: to add a point is not to choose a point. Full text: [records/later.md](records/later.md), section T029."
+    description = "Test nonempty sets and pointed sets. Role: test. Items: `062.pointed-set`, `062.point`, `062.forget`, `062.add-point`, `062.coslice-forget`, `062.smash`. Agent: weaker. Proves: to add a point is not to choose a point. Full text: [records/later.md](records/later.md), section T029."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/ChosenData/PointedSetsTests.lean` exits 0 without a warning.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `just test-commit` exits 0."
 
-### Unit 37: T030
-Paths: LeanCategories/Catalogue/Semantics/ChosenData/WellOrderedSetsTests.lean, LeanCategories/All.lean
-Budget: 2h
-- [ ] T030 id = "T030"
-    order = 36
-    prerequisites = ["dzackgarza/lean-categories#278:T20146", "dzackgarza/lean-categories#276:T007"]
-    requirements = ["FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Test sets, well-ordered sets and ordinals. Role: test. Items: `065.is-well-ordered`, `065.forget-to-linear-orders`, `065.least-element`, `065.well-ordering-theorem`, `068.to-well-ordered-sets`, `068.cardinality`, `009.forget-to-sets`. Agent: weaker. Proves: the least element belongs to the order and not to the set. Full text: [records/later.md](records/later.md), section T030."
-    acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/ChosenData/WellOrderedSetsTests.lean` exits 0 without a warning.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `just test-commit` exits 0."
-
-### Unit 38: T031
+### Unit 40: T031
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/BasesTests.lean, LeanCategories/All.lean
 Budget: 3h
 - [ ] T031 id = "T031"
-    order = 37
-    prerequisites = ["dzackgarza/lean-categories#278:T20353", "dzackgarza/lean-categories#276:T007"]
+    order = 39
+    prerequisites = ["dzackgarza/lean-categories#278:T20322", "dzackgarza/lean-categories#278:T20303", "dzackgarza/lean-categories#278:T20335", "dzackgarza/lean-categories#278:T20310", "dzackgarza/lean-categories#278:T20323", "dzackgarza/lean-categories#278:T20336", "dzackgarza/lean-categories#278:T20337", "dzackgarza/lean-categories#278:T20324", "dzackgarza/lean-categories#278:T20340", "dzackgarza/lean-categories#276:T007"]
     requirements = ["FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Test free modules and modules with a chosen basis. Role: test. Items: `053.to-free`, `053.standard`, `053.forget-square`, `054.to-finite-free`, `055.from-based`, `055.forget-to-free`, `056.from-based`, `056.forget-to-finite-free`, `056.matrix-of-map`, `057.choose-basis`, `059.choose-basis`. Agent: weaker. Proves: coordinates belong to the basis and not to the module. Full text: [records/later.md](records/later.md), section T031."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/ChosenData/BasesTests.lean` exits 0 without a warning.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `just test-commit` exits 0."
 
-### Unit 39: T032
+### Unit 41: T032
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/GeneratorsTests.lean, LeanCategories/All.lean
 Budget: 3h
 - [ ] T032 id = "T032"
-    order = 38
-    prerequisites = ["dzackgarza/lean-categories#278:T20302", "dzackgarza/lean-categories#278:T20353", "dzackgarza/lean-categories#276:T007"]
+    order = 40
+    prerequisites = ["dzackgarza/lean-categories#278:T20292", "dzackgarza/lean-categories#278:T20293", "dzackgarza/lean-categories#278:T20329", "dzackgarza/lean-categories#278:T20307", "dzackgarza/lean-categories#278:T20325", "dzackgarza/lean-categories#278:T20333", "dzackgarza/lean-categories#276:T007"]
     requirements = ["FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Test finitely generated modules and modules with chosen generators. Role: test. Items: `051.forget-to-modules`, `051.canonical-cover`, `052.forget-to-finitely-generated`, `052.forget-square`, `054.to-free-cover`, `058.choose-cover`, `058.forget-to-modules`, `059.forget-to-finitely-generated`. Agent: weaker. Proves: relations belong to the generators and not to the module. Full text: [records/later.md](records/later.md), section T032."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/ChosenData/GeneratorsTests.lean` exits 0 without a warning.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `just test-commit` exits 0."
 
-### Unit 40: T033
+### Unit 42: T033
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/IdealGeneratorsTests.lean, LeanCategories/All.lean
 Budget: 2h
 - [ ] T033 id = "T033"
-    order = 39
-    prerequisites = ["dzackgarza/lean-categories#278:T20253", "dzackgarza/lean-categories#276:T007"]
+    order = 41
+    prerequisites = ["dzackgarza/lean-categories#278:T20300", "dzackgarza/lean-categories#278:T20403", "dzackgarza/lean-categories#276:T007"]
     requirements = ["FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Test ideals and ideals with chosen generators. Role: test. Items: `generated-ideals.from-family`, `generated-ideals.forget-generators`, `generated-ideals.lift`, `generated-ideals.syzygies`, `generated-ideals.cover-ideal-comparison`. Agent: weaker. Proves: an ideal is not a list of generators. Full text: [records/later.md](records/later.md), section T033."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/ChosenData/IdealGeneratorsTests.lean` exits 0 without a warning.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `just test-push` exits 0."
 
-## Milestone v4.2: Bilinear modules and their Gram matrices
+## Milestone v3.108: Sets, well-ordered sets and ordinals
+Deliverable: Checked statements that the least element of a well-ordered set belongs to the order, and that no functor chooses a well-order for every set.
+Inspect: open `LeanCategories/Catalogue/Semantics/ChosenData/WellOrderedSetsTests.lean`; it has one section "functor", one "other direction" and one "example".
+Acceptance: just test-push
+
+### Unit 43: T030
+Paths: LeanCategories/Catalogue/Semantics/ChosenData/WellOrderedSetsTests.lean, LeanCategories/All.lean
+Budget: 2h
+- [ ] T030 id = "T030"
+    order = 42
+    prerequisites = ["dzackgarza/lean-categories#278:T20116", "dzackgarza/lean-categories#279:T30044", "dzackgarza/lean-categories#279:T30047", "dzackgarza/lean-categories#278:T20125", "dzackgarza/lean-categories#278:T20113", "dzackgarza/lean-categories#276:T007"]
+    requirements = ["FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Test sets, well-ordered sets and ordinals. Role: test. Items: `065.is-well-ordered`, `065.forget-to-linear-orders`, `065.least-element`, `065.well-ordering-theorem`, `068.to-well-ordered-sets`, `068.cardinality`, `009.forget-to-sets`. Agent: weaker. Proves: the least element belongs to the order and not to the set. Full text: [records/later.md](records/later.md), section T030."
+    acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/ChosenData/WellOrderedSetsTests.lean` exits 0 without a warning.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `just test-push` exits 0."
+
+## Milestone v4.48: Bilinear modules and their Gram matrices
 Deliverable: Checked statements that a Gram matrix belongs to a bilinear module with a basis and that its congruence class belongs to the bilinear module.
 Inspect: open `LeanCategories/Catalogue/Semantics/ChosenData/GramMatrixTests.lean`.
 Acceptance: just test-push
 
-### Unit 41: T034
+### Unit 44: T034
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/GramMatrixTests.lean, LeanCategories/All.lean
 Budget: 3h
 - [ ] T034 id = "T034"
-    order = 40
-    prerequisites = ["dzackgarza/lean-categories#280:T40047", "dzackgarza/lean-categories#280:T40127", "T031"]
+    order = 43
+    prerequisites = ["dzackgarza/lean-categories#280:T40010", "dzackgarza/lean-categories#280:T40019", "dzackgarza/lean-categories#280:T40089", "dzackgarza/lean-categories#280:T40090", "dzackgarza/lean-categories#280:T40045", "T031", "dzackgarza/lean-categories#276:T007"]
     requirements = ["FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
