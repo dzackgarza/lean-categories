@@ -1223,7 +1223,7 @@ Budget: 1.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Definitions.lean`
 Budget: 0.5h
 
-- [ ] T699 id = "T699"
+- [x] T699 id = "T699"
     order = 80
     prerequisites = []
     requirements = ["FR-019"]
