@@ -666,7 +666,10 @@ lemma groupCochainPairing_d
             groupCochainPairingAt G H P Q p (q + 1) (p + q + 1) (by omega)) := by
   ext z
   induction z using TensorProduct.induction_on with
-  | zero => simp [smul_zero]
+  | zero =>
+      have hzero : ∀ {X Y : ModuleCat ℤ} (u : X ⟶ Y), u (0 : X) = 0 :=
+        fun u => map_zero u.hom
+      rw [hzero, hzero]
   | tmul f g =>
       convert groupCochainPurePairingHom_d G H P Q p q f g using 1 <;> try rfl
       dsimp [Linear.leftComp]
@@ -930,6 +933,7 @@ lemma groupCochainTensorCycleClass_left_boundary
         HomologicalComplex.iCycles_d, MonoidalPreadditive.tensor_zero,
         zero_comp, comp_zero]
       rw [smul_zero, add_zero]
+      erw [Category.comp_id]
     unfold groupCochainTensorCycleClass groupCochainTensorCycles
     rw [← Category.assoc, HomologicalComplex.comp_liftCycles]
     apply HomologicalComplex.liftCycles_homologyπ_eq_zero_of_boundary
@@ -1004,6 +1008,7 @@ lemma groupCochainTensorCycleClass_right_boundary
         HomologicalComplex.iCycles_d, MonoidalPreadditive.zero_tensor,
         zero_comp, comp_zero]
       rw [zero_add, smul_smul, Int.units_mul_self, one_smul]
+      erw [Category.comp_id]
     unfold groupCochainTensorCycleClass groupCochainTensorCycles
     rw [← Category.assoc, HomologicalComplex.comp_liftCycles]
     apply HomologicalComplex.liftCycles_homologyπ_eq_zero_of_boundary
