@@ -2065,7 +2065,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Foundation/MultisetOccurrences.lean`
 Budget: 1h
 
-- [ ] T653 id = "T653"
+- [x] T653 id = "T653"
     order = 139
     prerequisites = []
     requirements = ["FR-038"]
