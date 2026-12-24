@@ -2051,7 +2051,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/PolynomialRootMultisets.lean`
 Budget: 1h
 
-- [ ] T652 id = "T652"
+- [x] T652 id = "T652"
     order = 138
     prerequisites = ["T650"]
     requirements = ["FR-038"]
