@@ -971,7 +971,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/TrivialQuandle.lean`
 Budget: 0.5h
 
-- [ ] T902 id = "T902"
+- [x] T902 id = "T902"
     order = 62
     prerequisites = []
     requirements = ["FR-019"]
