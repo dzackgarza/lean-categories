@@ -365,12 +365,37 @@ Requirement FR-003 of [feature 003](../../003-arithmetic-lattice-foundations/spe
 
 The correction has two parts. First the present category gets the name `ProjectiveSymmetricFormCat`, and all theorems, which are true for it, keep their proofs. Then the name `IntegralLatticeCat` is given to the category of FR-003, with a full and faithful functor to `ProjectiveSymmetricFormCat`, along which every existing construction applies to it.
 
+## T19013: Generate the reference graph instead of storing it
+Role: integration
+Agent: weaker
+Budget: 1h
+Prerequisites: lean-categories 010 T042
+Paths: LeanCategories/Tools/reference-graph.json, LeanCategories/Tools/ReferenceGraph.lean, scripts/reference_graph.lean, scripts/extract_cards.py, tests/test_extract_cards.py, justfile
+Requirements: none
+Proves: the script that selects cards never reads a graph of other sources
+
+### Write
+`LeanCategories/Tools/reference-graph.json` lists every declaration of the library with the declarations that it uses. `just reference-graph` computes it from the library in less than a minute. The file has 20 MB, it is out of date after each commit that adds a declaration, and only `scripts/extract_cards.py` reads it. A stored copy would have to be renewed in each such commit, and nothing refuses an old one. So the file leaves Git, and its name says from which sources it was made.
+
+1. `git rm LeanCategories/Tools/reference-graph.json`. Delete `outputPath` in `LeanCategories/Tools/ReferenceGraph.lean`.
+2. In `scripts/reference_graph.lean` the value of the variable `REFERENCE_GRAPH_WRITE` is the path of the file to write. Without the variable the script writes nothing, as T042 of feature 010 has it.
+3. The graph of a commit has the path `.tmp/reference-graph-TREE.json`, where `TREE` is the output of `git rev-parse HEAD:LeanCategories`. `.gitignore` already excludes `/.tmp/`. The recipe `reference-graph` first checks that `git status --porcelain -- LeanCategories` prints nothing, and otherwise prints `reference-graph: commit the changes in LeanCategories first` and exits with status 2, because the name would then describe other sources. It creates `.tmp` when it is missing and sets the variable to this path.
+4. In `scripts/extract_cards.py` replace the constant `GRAPH` by a function `graph_path(root: Path) -> Path` with the same rule: it returns the path for the present commit, raises `SystemExit("extract_cards: commit the changes in LeanCategories first")` when `LeanCategories` differs from the commit, and raises `SystemExit("extract_cards: run `just reference-graph` first")` when the file does not exist. `load` takes the path as its argument.
+5. Append three tests to `tests/test_extract_cards.py`, each in a new Git repository in `tmp_path` with one file `LeanCategories/A.lean`: the path is returned when the file for the present tree exists; a second commit that changes `A.lean` gives the message with `just reference-graph`, although the file of the first commit is still there; a change of `A.lean` without a commit gives the first message.
+
+### Accept
+- `git ls-files 'LeanCategories/Tools/*.json'` prints nothing.
+- `git grep -n "Tools/reference-graph.json" -- ':!docs' ':!specs' ':!build-timings'` prints nothing.
+- `just test-file tests/test_extract_cards.py` exits with status 0, and the last line of pytest counts three more passed tests than at the parent commit.
+- After the commit, `just reference-graph` prints a line that starts with `reference graph:`, the file `.tmp/reference-graph-$(git rev-parse HEAD:LeanCategories).json` exists, and `git status --short` prints nothing.
+- `just test-commit` exits with status 0.
+
 ## T19009: Name the category of projective modules with a symmetric form
 Role: formalization
 Agent: weaker
 Budget: 4h
 Prerequisites: none
-Paths: LeanCategories/Lattices/Valued/**, LeanCategories/Catalogue/Semantics/Lattices/Valued/CatalogueRegistration.lean, LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Constructions.lean, LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/ConstructionTests.lean, LeanCategoriesSpherePacking/E8/**, LeanCategories/Tools/reference-graph.json
+Paths: LeanCategories/Lattices/Valued/**, LeanCategories/Catalogue/Semantics/Lattices/Valued/CatalogueRegistration.lean, LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/Constructions.lean, LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/ConstructionTests.lean, LeanCategoriesSpherePacking/E8/**
 Requirements: none
 Catalogue items: 032.symmetric
 Proves: the general form-module theorems do not depend on the lattice hypotheses
@@ -387,7 +412,6 @@ abbrev ProjectiveSymmetricFormCat := LatticeCat R R
 
 2. Replace the whole word `IntegralLatticeCat` by `ProjectiveSymmetricFormCat` in every Lean file: `git grep -lw IntegralLatticeCat -- '*.lean' | xargs sed -i 's/\bIntegralLatticeCat\b/ProjectiveSymmetricFormCat/g'`. The files are 93 modules in `LeanCategories/Lattices/Valued/`, three in `LeanCategories/Catalogue/Semantics/` and one in `LeanCategoriesSpherePacking/E8/`. The new name is longer; break every line that exceeds 100 characters.
 3. No definition, statement or proof changes in any other way, and no alias is added. Documentation comments that say "integral lattice" stay until T19010.
-4. Regenerate `LeanCategories/Tools/reference-graph.json` with `just reference-graph`, so that it lists the new name.
 
 ### Accept
 - `git grep -nw "IntegralLatticeCat" -- '*.lean'` prints nothing.
