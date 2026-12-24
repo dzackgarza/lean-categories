@@ -1125,7 +1125,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/SquareNaturality.lean`
 Budget: 0.5h
 
-- [ ] T908 id = "T908"
+- [x] T908 id = "T908"
     order = 73
     prerequisites = ["T697", "T698"]
     requirements = ["FR-019"]
