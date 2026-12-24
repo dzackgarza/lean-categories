@@ -444,7 +444,7 @@ Budget: 0.5h
 ### Unit 0030: T127
 Paths: scripts/output_check.py, tests/test_output_check.py, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 1h
-- [ ] T127 id = "T127"
+- [x] T127 id = "T127"
     order = 29
     prerequisites = []
     requirements = ["FR-019"]
