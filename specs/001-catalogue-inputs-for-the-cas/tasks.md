@@ -1841,7 +1841,7 @@ Budget: 3h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/ComplexApproximation.lean`
 Budget: 1h
 
-- [ ] T644 id = "T644"
+- [x] T644 id = "T644"
     order = 123
     prerequisites = []
     requirements = ["FR-034", "FR-017"]
