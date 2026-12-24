@@ -1475,7 +1475,7 @@ Budget: 1.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/RouteComparisons/Component.lean`
 Budget: 0.5h
 
-- [ ] T706 id = "T706"
+- [x] T706 id = "T706"
     order = 98
     prerequisites = []
     requirements = ["FR-019"]
