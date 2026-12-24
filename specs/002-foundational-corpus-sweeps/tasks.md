@@ -223,7 +223,7 @@ Budget: 0.5h
 ### Unit 0012: T4421
 Paths: LeanCategories/Homological/GroupCohomologyCrossProductCore.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 2h
-- [ ] T4421 id = "T4421"
+- [x] T4421 id = "T4421"
     order = 11
     prerequisites = ["T4420"]
     requirements = ["FR-021"]
