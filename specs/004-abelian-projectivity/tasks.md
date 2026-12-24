@@ -54,7 +54,7 @@ Budget: 0.5h
 ### Unit 1: T506
 Paths: LeanCategories/Geometry/PullbackSections.lean
 Budget: 1h
-- [ ] T506 id = "T506"
+- [x] T506 id = "T506"
     order = 1
     prerequisites = []
     requirements = ["FR-001"]
