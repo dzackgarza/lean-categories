@@ -15,10 +15,6 @@ run-name: Units ${{ inputs.action }} ${{ inputs.request }}
         description: Units such as 005/T693, separated by spaces
         type: string
         required: true
-      reviews:
-        description: For land, JSON with the writers, the reviewers and the reviewed commit of each unit
-        type: string
-        default: '{}'
       request:
         description: A name for this run, by which the caller finds it
         type: string
@@ -37,7 +33,6 @@ jobs:
     env:
       ACTION: ${{ inputs.action }}
       TASKS: ${{ inputs.tasks }}
-      REVIEWS: ${{ inputs.reviews }}
     steps:
       - name: Check out main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -50,7 +45,8 @@ jobs:
           git clone --quiet --depth 1 https://github.com/dzackgarza/ai-review-ci.git "$HOME/ai-review-ci"
           git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/dzackgarza/ai.git "$HOME/ai"
           git -C "$HOME/ai" sparse-checkout set scripts
-          git fetch --quiet --depth 2 origin '+refs/heads/unit/*:refs/remotes/origin/unit/*' || echo "no unit branch"
+          git fetch --quiet --depth 2 origin '+refs/heads/unit/*:refs/remotes/origin/unit/*' \
+            '+refs/heads/unit-record*:refs/remotes/origin/unit-record*' || echo "no unit branch"
       - name: Pull the image of the Mathlib that main pins
         id: image
         env:
@@ -87,17 +83,17 @@ jobs:
           PUSH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$RUNNER_TEMP/units"
-          printf '%s' "$REVIEWS" > "$RUNNER_TEMP/units/reviews.json"
           read -r -a tasks <<< "${TASKS//$'\n'/ }"
           arguments=("$ACTION")
-          if [ "$ACTION" = land ]; then arguments+=(--reviews /units/reviews.json --gate 'just test'); fi
+          if [ "$ACTION" = land ]; then arguments+=(--gate 'just test'); fi
           for attempt in 1 2 3 4 5; do
             git fetch --quiet --depth 1 origin main
             git reset --quiet --hard FETCH_HEAD
             base="$(git rev-parse HEAD)"
-            # The image has no Node, and the commit check runs ast-grep through npx.
+            # The image has no Node, and the commit check runs ast-grep through npx. The newest Node of the runner needs
+            # libatomic, which the image has not; the oldest does without.
             docker run --rm \
-              --mount "type=bind,source=$(ls -d "$RUNNER_TOOL_CACHE"/node/*/x64 | tail -n 1),target=/opt/node,readonly" \
+              --mount "type=bind,source=$(ls -d "$RUNNER_TOOL_CACHE"/node/*/x64 | head -n 1),target=/opt/node,readonly" \
               --mount "type=bind,source=$GITHUB_WORKSPACE,target=/workspace" \
               --mount "type=bind,source=$HOME/ai-review-ci,target=/root/ai-review-ci,readonly" \
               --mount "type=bind,source=$HOME/ai,target=/root/ai,readonly" \
@@ -105,14 +101,16 @@ jobs:
               --workdir /workspace "$IMAGE" /bin/bash -euc '
                 export PATH="/opt/node/bin:$PATH"
                 git config --global --add safe.directory /workspace
+                node --version >&2
+                # Before anything calls Lake, which clones Mathlib where it finds no packages.
+                just cache >&2
                 python3 /root/ai/scripts/open_units_check.py "$@" > /units/results.json
               ' units "${arguments[@]}" "${tasks[@]}"
             sudo chown -R "$(id -u):$(id -g)" .
             if [ "$ACTION" = check ] || [ "$(git rev-parse HEAD)" = "$base" ]; then exit 0; fi
             # What agents wrote ran in the container. Its commits go to main only when each is a reviewed change.
             rm -rf "$RUNNER_TEMP/clone"
-            printf '%s' "$REVIEWS" > "$RUNNER_TEMP/reviews.json"
-            "$HOME/ai/scripts/units-confirm.sh" "$GITHUB_WORKSPACE" "$base" "$RUNNER_TEMP/reviews.json" "$RUNNER_TEMP/clone"
+            "$HOME/ai/scripts/units-confirm.sh" "$GITHUB_WORKSPACE" "$base" "$RUNNER_TEMP/clone"
             cd "$RUNNER_TEMP/clone"
             # Keeps the image of this Mathlib reachable after the moving tag goes on to the next one.
             if [ "$(jq -r .image .github/units-image.json)" != "$DIGEST" ]; then
