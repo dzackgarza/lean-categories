@@ -1405,7 +1405,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/Fibre.lean`
 Budget: 1h
 
-- [ ] T917 id = "T917"
+- [x] T917 id = "T917"
     order = 93
     prerequisites = ["T916", "T703"]
     requirements = ["FR-019"]
