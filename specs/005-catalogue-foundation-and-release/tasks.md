@@ -743,7 +743,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Algebra/IsolatedRealRootsExamples.lean`
 Budget: 1h
 
-- [ ] T901 id = "T901"
+- [x] T901 id = "T901"
     order = 47
     prerequisites = ["T900"]
     requirements = ["FR-014"]
