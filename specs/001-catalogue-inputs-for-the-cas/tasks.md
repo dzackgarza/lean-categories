@@ -1763,7 +1763,7 @@ Role: formalization. Agent: weaker. The units T638 and T639, each with a record 
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/RingOperations.lean`
 Budget: 0.5h
 
-- [ ] T638 id = "T638"
+- [x] T638 id = "T638"
     order = 118
     prerequisites = []
     requirements = ["FR-032"]
