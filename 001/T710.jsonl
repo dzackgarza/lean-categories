@@ -1,2 +1,4 @@
 {"unit": "001/T710", "at": "2026-12-24T18:53:49Z", "what": "candidate", "sha": "4fd11c15aea7b72883911b88643949e19505295d", "writer": "the author of the saved files d2bbe145", "writers": ["the author of the saved files d2bbe145"]}
 {"unit": "001/T710", "at": "2026-12-24T18:53:49Z", "what": "checking", "sha": "4fd11c15aea7b72883911b88643949e19505295d", "run": "check-1798138732610"}
+{"unit": "001/T710", "at": "2026-12-24T19:04:29Z", "what": "passed", "sha": "4fd11c15aea7b72883911b88643949e19505295d"}
+{"unit": "001/T710", "at": "2026-12-24T19:04:29Z", "what": "reviewing", "sha": "4fd11c15aea7b72883911b88643949e19505295d", "review": {"model": "z-ai/glm-5.4", "chat": "chat-5d1ec7edfc", "commits": {"001/T710": "4fd11c15aea7b72883911b88643949e19505295d", "001/T711": "587f5fffe8030c4259d34c43316c244791cf3729", "001/T727": "961c91120e7173d47633cd526f2a303147782c11", "001/T728": "d8089d4417a7f0df7b8e25a4599402f45e094a2e"}}}

@@ -1,2 +1,3 @@
 {"unit": "003/T556", "at": "2026-12-24T18:53:49Z", "what": "candidate", "sha": "e5fe2e836cf660cd117cfb2dfa9d849a589be881", "writer": "the author of the saved files d2bbe145", "writers": ["the author of the saved files d2bbe145"]}
 {"unit": "003/T556", "at": "2026-12-24T18:53:49Z", "what": "checking", "sha": "e5fe2e836cf660cd117cfb2dfa9d849a589be881", "run": "check-1798138741949"}
+{"unit": "003/T556", "at": "2026-12-24T19:04:29Z", "what": "passed", "sha": "e5fe2e836cf660cd117cfb2dfa9d849a589be881"}

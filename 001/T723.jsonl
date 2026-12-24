@@ -1,2 +1,4 @@
 {"unit": "001/T723", "at": "2026-12-24T18:53:49Z", "what": "candidate", "sha": "9e5ea25e304f52ad777235d1ea160121e6bdfe81", "writer": "the author of the saved files d2bbe145", "writers": ["the author of the saved files d2bbe145"]}
 {"unit": "001/T723", "at": "2026-12-24T18:53:49Z", "what": "checking", "sha": "9e5ea25e304f52ad777235d1ea160121e6bdfe81", "run": "check-1798138733968"}
+{"unit": "001/T723", "at": "2026-12-24T19:04:29Z", "what": "passed", "sha": "9e5ea25e304f52ad777235d1ea160121e6bdfe81"}
+{"unit": "001/T723", "at": "2026-12-24T19:04:29Z", "what": "reviewing", "sha": "9e5ea25e304f52ad777235d1ea160121e6bdfe81", "review": {"model": "deepseek/deepseek-v4.1-flash", "chat": "chat-be5c1d00b0", "commits": {"001/T713": "a10a035faf9f04d9ec7695e4715819eb829bdeaa", "001/T718": "7888dc41c63c0b4ef3c60466d99d4d8a37616644", "001/T723": "9e5ea25e304f52ad777235d1ea160121e6bdfe81", "001/T640": "5351fdb4d0663f0f02ac649367fb1ba2f842e4fa"}}}
