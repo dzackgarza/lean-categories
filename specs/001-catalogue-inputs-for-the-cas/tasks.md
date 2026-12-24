@@ -1537,7 +1537,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/ProductsOfSets.lean`
 Budget: 1h
 
-- [ ] T719 id = "T719"
+- [x] T719 id = "T719"
     order = 103
     prerequisites = ["T718"]
     requirements = ["FR-005", "FR-014"]
