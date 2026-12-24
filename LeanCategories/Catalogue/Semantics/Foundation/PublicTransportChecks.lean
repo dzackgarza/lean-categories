@@ -251,4 +251,41 @@ theorem freePointingLaws : FreePointingLaws where
   collapse_point := Sum.inl_ne_inr
   plan := freePointingPlan_correct
 
+/-! ## T005 -/
+
+/-- The carrier functor and its composite with free pointing (T005). -/
+structure ForgettingCompositeLaws : Prop where
+  carrier_obj : ∀ P : pointedSetsCategory.{0}, pointedSetsProjectionDeclaration.obj P = P.obj
+  carrier_map : ∀ {P Q : pointedSetsCategory.{0}} (f : P ⟶ Q),
+    pointedSetsProjectionDeclaration.map f = f.hom
+  carrier_id : ∀ P : pointedSetsCategory.{0},
+    pointedSetsProjectionDeclaration.map (𝟙 P) = 𝟙 (pointedSetsProjectionDeclaration.obj P)
+  carrier_comp : ∀ {P Q R : pointedSetsCategory.{0}} (f : P ⟶ Q) (g : Q ⟶ R),
+    pointedSetsProjectionDeclaration.map (f ≫ g) =
+      pointedSetsProjectionDeclaration.map f ≫ pointedSetsProjectionDeclaration.map g
+  carrier_instance : pointedSetsProjectionDeclaration.obj (pointed (fin 3) (constantPoint 1)) =
+    fin 3
+  composite_obj : ∀ X : Sets.{0}, freePointingCarrier.obj X = sumObj X (fin 1)
+  composite_map : ∀ {X Y : Sets.{0}} (f : X ⟶ Y),
+    freePointingCarrier.map f = sumMap f (𝟙 (fin 1))
+  composite_id : ∀ X : Sets.{0}, freePointingCarrier.map (𝟙 X) = 𝟙 (freePointingCarrier.obj X)
+  composite_comp : ∀ {X Y Z : Sets.{0}} (f : X ⟶ Y) (g : Y ⟶ Z),
+    freePointingCarrier.map (f ≫ g) = freePointingCarrier.map f ≫ freePointingCarrier.map g
+  composite_empty : Nat.card (freePointingCarrier.obj (fin 0)) = 1
+  plan : freePointingCarrierPlan freePointing pointedSetsProjectionDeclaration =
+    freePointingCarrier
+
+theorem forgettingCompositeLaws : ForgettingCompositeLaws where
+  carrier_obj _ := rfl
+  carrier_map _ := rfl
+  carrier_id := pointedSetsProjectionDeclaration.map_id
+  carrier_comp := pointedSetsProjectionDeclaration.map_comp
+  carrier_instance := rfl
+  composite_obj := freePointingCarrier_obj
+  composite_map := freePointingCarrier_map
+  composite_id := freePointingCarrier.map_id
+  composite_comp := freePointingCarrier.map_comp
+  composite_empty := freePointingLaws.empty
+  plan := freePointingCarrierPlan_correct
+
 end CasCatalogue.Foundation.PublicTransportChecks

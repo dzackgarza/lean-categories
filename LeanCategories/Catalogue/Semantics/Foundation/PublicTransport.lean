@@ -51,6 +51,8 @@ namespace FunctorId
 def coreFiniteSetsCardinality : FunctorId := ⟨"fun.core_finite_sets.cardinality"⟩
 /-- Free pointing `X ↦ (S(X,1), i_R)`. -/
 def setsFreePointing : FunctorId := ⟨"fun.sets.free_pointing"⟩
+/-- The carrier of free pointing, `X ↦ S(X,1)`. -/
+def setsFreePointingCarrier : FunctorId := ⟨"fun.sets.free_pointing_carrier"⟩
 end FunctorId
 
 end CasCatalogue
@@ -393,6 +395,36 @@ noncomputable def freePointingRealization :
   { sourceRealization := CasCatalogue.Foundation.CatalogueRegistration.setsRealization
     targetRealization := CasCatalogue.Algebra.Automorphisms.Registration.pointedSetsRealization }
 
+/-! ## 6. Forgetting the point of a free pointing (T005) -/
+
+/-- The composite `U ∘ F`: free pointing followed by the carrier functor. -/
+noncomputable def freePointingCarrier : Sets.{0} ⥤ Sets.{0} :=
+  freePointing ⋙ pointedSetsProjectionDeclaration
+
+theorem freePointingCarrier_obj (X : Sets.{0}) : freePointingCarrier.obj X = sumObj X (fin 1) :=
+  rfl
+
+theorem freePointingCarrier_map {X Y : Sets.{0}} (f : X ⟶ Y) :
+    freePointingCarrier.map f = sumMap f (𝟙 (fin 1)) := rfl
+
+/-- The body of `fun.sets.free_pointing_carrier`: the composite of its two slots. -/
+noncomputable def freePointingCarrierPlan (F : Sets.{0} ⥤ pointedSetsCategory.{0})
+    (U : pointedSetsCategory.{0} ⥤ Sets.{0}) : Sets.{0} ⥤ Sets.{0} := F ⋙ U
+
+theorem freePointingCarrierPlan_correct :
+    freePointingCarrierPlan freePointing pointedSetsProjectionDeclaration = freePointingCarrier :=
+  rfl
+
+/-- The atomic expression of `fun.sets.free_pointing_carrier`. -/
+def FreePointingCarrierExpr : FunctorExpr Foundation.Sets Foundation.Sets :=
+  .atomic FunctorId.setsFreePointingCarrier
+
+/-- Its realization. -/
+noncomputable def freePointingCarrierRealization :
+    FunctorRealization FreePointingCarrierExpr Sets.{0} Sets.{0} freePointingCarrier :=
+  { sourceRealization := CasCatalogue.Foundation.CatalogueRegistration.setsRealization
+    targetRealization := CasCatalogue.Foundation.CatalogueRegistration.setsRealization }
+
 end CasCatalogue.Foundation.PublicTransport
 
 namespace CasCatalogue
@@ -524,5 +556,21 @@ normalized_computation_derivation
     prerequisites := #[]
     plan := `CasCatalogue.Foundation.PublicTransport.freePointingPlan
     correctness := `CasCatalogue.Foundation.PublicTransport.freePointingPlan_correct }
+
+/-! ## Registry rows and body (T005) -/
+
+normalized_registry .functor
+  { id := FunctorId.setsFreePointingCarrier, source := Foundation.Sets, target := Foundation.Sets
+    declaration := `CasCatalogue.Foundation.PublicTransport.freePointingCarrier
+    realization := `CasCatalogue.Foundation.PublicTransport.freePointingCarrierRealization
+    expression := Foundation.PublicTransport.FreePointingCarrierExpr }
+
+normalized_computation_derivation
+  { id := ⟨"derive.sets.free_pointing_carrier"⟩
+    target := .functor FunctorId.setsFreePointingCarrier
+    prerequisites := #[.functor FunctorId.setsFreePointing,
+      .functor FunctorId.pointedSetsProjection]
+    plan := `CasCatalogue.Foundation.PublicTransport.freePointingCarrierPlan
+    correctness := `CasCatalogue.Foundation.PublicTransport.freePointingCarrierPlan_correct }
 
 end CasCatalogue
