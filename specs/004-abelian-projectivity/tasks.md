@@ -66,7 +66,7 @@ Budget: 1h
 ### Unit 2: T507
 Paths: LeanCategories/Geometry/HolomorphicFunctionsCompact.lean
 Budget: 0.5h
-- [ ] T507 id = "T507"
+- [x] T507 id = "T507"
     order = 2
     prerequisites = []
     requirements = ["FR-001"]
