@@ -1877,7 +1877,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/FiniteDecision.lean`
 Budget: 1h
 
-- [ ] T932 id = "T932"
+- [x] T932 id = "T932"
     order = 126
     prerequisites = []
     requirements = ["FR-019"]
