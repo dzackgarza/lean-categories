@@ -25,7 +25,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/HomInjective.lean`
 Budget: 1h
 
-- [ ] T008 id = "T008"
+- [x] T008 id = "T008"
     order = 1
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
