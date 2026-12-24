@@ -819,7 +819,7 @@ Budget: 2h
 ### Unit 0060: T4410
 Paths: LeanCategories/Homological/TorTorsionFree.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 1h
-- [ ] T4410 id = "T4410"
+- [x] T4410 id = "T4410"
     order = 59
     prerequisites = []
     requirements = ["FR-016", "FR-023"]
