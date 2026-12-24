@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib CompleteLat (its forgetful functor to BddLat)
+formal: mathlib CompleteLat.hasForgetToBddLat
 needs: complete-lattices.is-complete bounded-lattices.bounded-lattice
 test: finite complete lattices: every bounded lattice map preserves all suprema. not: this holds for 2^ℕ (an ultrafilter gives a counterexample).
 from: ; Mathlib Order/Category/CompleteLat.lean
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: finite: evaluate the adjoint.
 engines: none
-formal: mathlib sSupHom
+formal: mathlib sSupHom, sSupHom.adjEquiv, sSupHom.adjOrderIsoDual (f↦f_* on hom sets), sSupHom.dual ; new for the category Sup, for the functor and for the equivalences
 needs: complete-lattices.supremum preorders.galois-connection
 test: the preimage map of a function has both adjoints. not: every sup-preserving map preserves ⋀.
 from: ; Mathlib Order/Hom/CompleteLattice.lean
@@ -80,7 +80,7 @@ why: none
 origin: derived 008.limit complete-lattices.forget-to-bounded-lattices
 compute: as 008.limit.
 engines: none
-formal: new limits in CompleteLat
+formal: new from Pi.instCompleteLattice (products of underlying lattices)
 needs: 008.limit complete-lattices.supremum
 test: 2^X = ∏_X {0<1}. not: products are coproducts in CompleteLat.
 from: ; survey 2.3
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: least fixed point by iteration from 0, finite when the ascending chain stops; transfinite in general.
 engines: none
-formal: mathlib OrderHom.lfp, OrderHom.gfp
+formal: mathlib fixedPoints.completeLattice, OrderHom.isLeast_lfp, OrderHom.isGreatest_gfp
 needs: complete-lattices.supremum 008.monotone-map
 test: f(S) = {0} ∪ (S+2) on 2^ℤ has least fixed point {0,2,4,…}. not: its greatest fixed point is {0,2,4,…} (it is ℤ).
 from: ; Mathlib Order/FixedPoints.lean
@@ -119,7 +119,7 @@ why: none
 origin: derived preorders.closure-operator complete-lattices.forget-to-sup
 compute: finite L.
 engines: none
-formal: mathlib ClosureOperator
+formal: mathlib ClosureOperator.ofCompletePred, ClosureOperator.gi, GaloisInsertion.liftCompleteLattice ; new for the bijection between closure operators and closed subsets
 needs: preorders.closure-operator complete-lattices.supremum
 test: subgroups of G inside 2^G. not: unions of subgroups are closed for this operator.
 from: ; Mathlib Order/Closure.lean
@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: finite X, Y: NextClosure enumeration.
 engines: none
-formal: mathlib Concept
+formal: mathlib Concept, Concept.instCompleteLattice, DedekindCut.principalIso (a complete lattice is the concept lattice of its ≤)
 needs: 008.upper-bounds complete-lattices.is-complete
 test: R = "≠" on an n-set gives the Boolean lattice 2^n. not: R = "=" on a 3-set gives a chain.
 from: ; Mathlib Order/Concept.lean

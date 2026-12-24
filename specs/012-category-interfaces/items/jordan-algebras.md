@@ -15,7 +15,7 @@ why: finite basis for the finite test; 6 invertible for equivalence of the linea
 origin: native
 compute: finite rank
 engines: Sage: sage.algebras.jordan_algebra JordanAlgebra (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/jordan_algebra.html)
-formal: mathlib IsCommJordan | mathlib IsJordan
+formal: mathlib IsCommJordan, two_nsmul_lie_lmul_lmul_add_add_eq_zero (the linearized identity)
 needs: 025.forget-to-sets
 test: symmetric matrices satisfy it; not: every commutative algebra is Jordan.
 from: cap:algebras.jordan cap:algebras.jordan-algebra
@@ -28,7 +28,7 @@ why: 2 invertible
 origin: native
 compute: direct
 engines: Sage: sage.algebras.jordan_algebra SpecialJordanAlgebra (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/jordan_algebra.html)
-formal: mathlib SymAlg
+formal: mathlib SymAlg, SymAlg.instIsCommJordan; new the special envelope and the property of being special
 needs: 075.forget-to-modules
 test: M_n(R)^+ has unit 1; not: the exceptional 27-dimensional algebra is special.
 from: cap:algebras.jordan cap:algebras.jordan-algebra; Sage names of the same operation: algebras.jordan_algebra SpecialJordanAlgebra*
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.algebras.jordan_algebra ExceptionalJordanAlgebra (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/jordan_algebra.html); GAP: OctaveAlgebra (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/algebra.gd)
-formal: new from jordan-algebras.is-jordan
+formal: new from jordan-algebras.is-jordan (lean-categories LeanCategories/Algebra/SplitOctonionData.lean has the split octonion algebra)
 needs: jordan-algebras.is-jordan
 test: the cubic x³-T(x)x²+S(x)x-N(x) = 0 holds; not: it is associative.
 from: cap:algebras.jordan cap:algebras.jordan-algebra

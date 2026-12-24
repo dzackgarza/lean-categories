@@ -15,7 +15,7 @@ why: finitely many matrices is one input format; the definition has no finitenes
 origin: native
 compute: d²=0 checked per degree; an infinite complex needs d as a function of i
 engines: Sage: ChainComplex, differential, free_module (https://github.com/sagemath/sage/blob/develop/src/sage/homology/chain_complex.py) ; Macaulay2: complex (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes/ChainComplex.m2) ; QPA: FiniteComplex, ZeroComplex (https://github.com/gap-packages/qpa/blob/master/lib/complex.gd)
-formal: mathlib HomologicalComplex, ChainComplex
+formal: mathlib HomologicalComplex, ChainComplex, HomologicalComplex.single (M in one degree)
 needs: 025.linear-map
 test: ℤ→²ℤ in degrees 1,0 ; not: R→¹R→¹R is a complex
 from: api:081-A01 leaf:081-r01 cat:chain_complexes:ChainComplexes op:chain_complexes:ChainComplexes.ParentMethods.differential cap:complexes.finite-free-construction cap:homology.chain-complexes; Mathlib/Algebra/Homology/HomologicalComplex.lean
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: projection
 engines: none
-formal: mathlib HomologicalComplex.eval
+formal: mathlib HomologicalComplex.eval, HomologicalComplex.exact_iff_degreewise_exact ; new for the two adjoints
 needs: 081.object
 test: ev_0(M[0])=M ; not: the left adjoint of ev_i is M concentrated in degree i
 from: api:081-A01 leaf:081-r01
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: identity on data
 engines: none
-formal: mathlib HomologicalComplex.forget
+formal: mathlib HomologicalComplex.forget ; new for the two adjoints and for R[d]/(d²)-modules
 needs: 081.object 078.object
 test: ℤ→²ℤ and ℤ→³ℤ have the same graded module ; not: this functor is full
 from: api:081-A01
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: kernel and image of a matrix over an effective ring
 engines: Macaulay2: cycles (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/DGAlgebras.m2) ; Macaulay2: boundaries (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/SpectralSequences.m2) ; Sage: cocycles, coboundaries (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/commutative_dga.py) ; QPA: CyclesOfComplex, BoundariesOfComplex (https://github.com/gap-packages/qpa/blob/master/lib/complex.gd)
-formal: mathlib HomologicalComplex.cycles, HomologicalComplex.opcycles
+formal: mathlib HomologicalComplex.cycles, HomologicalComplex.opcycles (C_i/B_i), HomologicalComplex.cyclesFunctor, HomologicalComplex.opcyclesFunctor ; new for B_i as a functor and the exact sequence 0→Z_i→C_i→B_{i−1}→0
 needs: 081.object 025.kernel 025.image 025.quotient
 test: ℤ→²ℤ: Z_0=ℤ, B_0=2ℤ ; not: Z_i preserves epimorphisms
 from: api:081-A02 leaf:081-r02
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: Smith form over a principal ideal domain; Gröbner syzygies over polynomial rings; ranks over fields; per degree, each needs only d_i, d_{i+1}
 engines: Sage: homology, betti, torsion_list (https://github.com/sagemath/sage/blob/develop/src/sage/homology/chain_complex.py) ; Oscar: homology (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/homological-algebra.jl) ; Macaulay2: HH (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Macaulay2Doc/functions/HH-doc.m2) ; QPA: HomologyOfComplex (https://github.com/gap-packages/qpa/blob/master/lib/complex.gd)
-formal: mathlib HomologicalComplex.homologyFunctor, HomologicalComplex.homologyMap
+formal: mathlib HomologicalComplex.homologyFunctor, HomologicalComplex.homologyMap ; new for commutation with products, direct sums and filtered colimits of modules
 needs: 081.cycles-boundaries 025.homology
 test: H_0(ℤ→²ℤ)=ℤ/2, H_1=0 ; not: H_i(C⊗M)=H_i(C)⊗M (M=ℤ/2 gives H_1≠0)
 from: api:081-A02 leaf:081-r02 cat:chain_complexes:HomologyFunctor op:chain_complexes:ChainComplexes.ParentMethods.homology cap:homology.chain-complexes
@@ -106,7 +106,7 @@ why: H_i projective for a linear section: H_0(ℤ→²ℤ)=ℤ/2→ℤ has none
 origin: native
 compute: transformation matrices of the Smith form give representatives
 engines: Sage: lift_from_homology, reduce_to_homology (https://github.com/sagemath/sage/blob/develop/src/sage/categories/chain_complexes.py) ; Sage: homology (https://github.com/sagemath/sage/blob/develop/src/sage/homology/chain_complex.py)
-formal: mathlib HomologicalComplex.homologyπ
+formal: mathlib HomologicalComplex.homologyπ (reduce) ; new for the section s
 needs: 081.homology matrices-r.smith-form
 test: [2n+1] reduces to 1∈ℤ/2 ; not: lift is additive for every complex
 from: op:chain_complexes:ChainComplexes.ParentMethods.lift_from_homology op:chain_complexes:ChainComplexes.ParentMethods.reduce_to_homology cap:complexes.homology-with-representatives
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: reindex and sign
 engines: Sage: shift (https://github.com/sagemath/sage/blob/develop/src/sage/homology/chain_complex.py) ; QPA: Shift (https://github.com/gap-packages/qpa/blob/master/lib/complex.gd) ; Oscar: shift (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/DoubleAndHyperComplexes/src/Morphisms/shifted_complexes.jl)
-formal: mathlib CochainComplex.shiftFunctor, CochainComplex.shiftEval
+formal: mathlib CochainComplex.shiftFunctor (upper index, d with the sign (−1)^n), CochainComplex.shiftEval, CochainComplex.shiftFunctorAdd', CategoryTheory.HasShift ; new for C[n]≅R[n]⊗C
 needs: 081.object 078.shift
 test: ℤ[1] is ℤ in chain degree 1 ; not: C[1] has differential d without the sign in this convention
 from: api:081-A03 cap:complexes.shift
@@ -132,7 +132,7 @@ why: none
 origin: derived 081.hom 025.direct-sum
 compute: block diagonal
 engines: Sage: cartesian_product (https://github.com/sagemath/sage/blob/develop/src/sage/homology/chain_complex.py) ; Macaulay2: directSum (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Macaulay2Doc/functions/directSum-doc.m2)
-formal: mathlib HomologicalComplex.eval (jointly reflects limits)
+formal: mathlib HomologicalComplex.preservesLimitsOfShape_of_eval, HomologicalComplex.preservesColimitsOfShape_of_eval, HomologicalComplex.isLimitOfEval, HomologicalComplex.isColimitOfEval ; new for commutation with H_i
 needs: 081.hom 025.direct-sum 025.product
 test: H_1 of ⊕_{n∈ℕ}(circle complexes) is ℤ^{(ℕ)} ; not: the sum must be finite
 from: cap:complexes.finite-direct-sum
@@ -145,7 +145,7 @@ why: 2-cells modulo boundaries: interchange holds only up to d of h∘h'
 origin: native
 compute: linear system for h; h stored and checked
 engines: Sage: ChainHomotopy, is_algebraic_gradient_vector_field (https://github.com/sagemath/sage/blob/develop/src/sage/homology/chain_homotopy.py) ; Macaulay2: isNullHomotopic, nullHomotopy (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes/ChainComplexMap.m2)
-formal: mathlib Homotopy
+formal: mathlib Homotopy, Homotopy.trans, Homotopy.homologyMap_eq, CochainComplex.HomComplex.Cochain.equivHomotopy (elements of Hom(C,D) of degree −1 with boundary f−g) ; new for the 2-category
 needs: 081.hom 081.homology
 test: on R→¹R, id≃0 with h=1 ; not: H_*(f)=H_*(g) implies f≃g (ℤ→²ℤ mapping to ℤ[1] by 1 is 0 on H and not null)
 from: cap:complexes.chain-homotopy; Mathlib/Algebra/Homology/Homotopy.lean
@@ -158,7 +158,7 @@ why: none
 origin: native
 compute: H_0 of the Hom complex
 engines: none
-formal: mathlib HomotopyCategory, HomotopyEquiv
+formal: mathlib HomotopyCategory, HomotopyCategory.quotient, HomotopyCategory.homologyFunctor, HomotopyEquiv, CategoryTheory.Quotient.lift (the universal property)
 needs: 081.homotopy
 test: R→¹R is 0 in K(R) ; not: K(R) is abelian (R=ℤ)
 from: survey; Mathlib/Algebra/Homology/HomotopyCategory.lean
@@ -171,7 +171,7 @@ why: none
 origin: native
 compute: over a field, a contraction onto H_*(C) with d=0 exists and is computed from echelon forms
 engines: Sage: ChainContraction, algebraic_topological_model (https://github.com/sagemath/sage/blob/develop/src/sage/homology/algebraic_topological_model.py) ; Sage: dual (https://github.com/sagemath/sage/blob/develop/src/sage/homology/chain_homotopy.py)
-formal: mathlib HomotopyEquiv
+formal: mathlib HomotopyEquiv (without pi=1 and the side conditions) ; new for strong deformation retracts, composition and tensor products
 needs: 081.homotopy
 test: over ℚ, ℚ→²ℚ contracts to 0 with h=1/2 ; not: every complex over ℤ contracts to its homology (ℤ→²ℤ)
 from: cap:complexes.chain-contraction
@@ -197,7 +197,7 @@ why: none
 origin: native
 compute: test homology of the cone
 engines: Macaulay2: isQuasiIsomorphism (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes/ChainComplexMap.m2)
-formal: mathlib QuasiIso, quasiIsoAt_iff_isIso_homologyMap
+formal: mathlib QuasiIso, quasiIsoAt_iff_isIso_homologyMap, HomologicalComplex.quasiIso, homotopyEquivalences_le_quasiIso ; new for the criterion that cone(f) is acyclic
 needs: 081.homology 081.cone
 test: (ℤ→²ℤ)→ℤ/2 ; not: quasi-isomorphisms have homotopy inverses (this one has none)
 from: api:081-A02 leaf:081-r02
@@ -210,7 +210,7 @@ why: none
 origin: native
 compute: block matrices
 engines: QPA: MappingCone (https://github.com/gap-packages/qpa/blob/master/lib/complex.gd) ; Macaulay2: cone (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes/ChainComplex.m2)
-formal: mathlib CochainComplex.mappingCone, CochainComplex.mappingCone.desc
+formal: mathlib CochainComplex.mappingCone (upper index), HomologicalComplex.homotopyCofiber (any shape), CochainComplex.mappingCone.desc, CochainComplex.mappingCone.map, CochainComplex.mappingCone.triangle
 needs: 081.shift 081.homotopy
 test: cone(id) is contractible ; not: cone is a functor on Arr(K(R)) (it is only unique up to non-unique isomorphism)
 from: api:081-A03 leaf:081-r03; Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.lean
@@ -223,7 +223,7 @@ why: none
 origin: native
 compute: block matrices
 engines: Macaulay2: cylinder (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes/ChainComplexMap.m2)
-formal: mathlib HomologicalComplex.cylinder, CochainComplex.mappingCocone
+formal: mathlib HomologicalComplex.cylinder (f an identity), HomologicalComplex.cylinder.homotopyEquiv, CochainComplex.mappingCocone, CochainComplex.mappingCocone.lift ; new for cyl(f) of a map and the factorization
 needs: 081.cone
 test: cyl(id_C) classifies homotopies: maps from it are triples (f,g,h) with h a homotopy between f and g ; not: C→cyl(f) is surjective
 from: survey; Mathlib/Algebra/Homology/HomotopyCofiber.lean
@@ -236,7 +236,7 @@ why: none
 origin: native
 compute: two lifts and one application of d
 engines: Macaulay2: connectingMap, longExactSequence (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes/ChainComplexMap.m2)
-formal: mathlib HomologicalComplex.HomologySequence.snakeInput, CategoryTheory.ShortComplex.ShortExact.δ
+formal: mathlib CategoryTheory.ShortComplex.ShortExact.δ, CategoryTheory.ShortComplex.ShortExact.homology_exact₁, CategoryTheory.ShortComplex.ShortExact.homology_exact₂, CategoryTheory.ShortComplex.ShortExact.homology_exact₃, HomologicalComplex.HomologySequence.δ_naturality
 needs: 081.homology 025.snake-lemma 025.long-exact-homology
 test: 0→ℤ→²ℤ→ℤ/2→0 tensored with a degreewise free C gives the Bockstein H_i(C⊗ℤ/2)→H_{i−1}(C) ; not: ∂=0 implies that the sequence splits
 from: api:081-A02 leaf:081-r02
@@ -249,7 +249,7 @@ why: none
 origin: native
 compute: kernel or cokernel in one degree
 engines: Macaulay2: canonicalTruncation, naiveTruncation (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes/ChainComplex.m2) ; QPA: GoodTruncation, BrutalTruncation (https://github.com/gap-packages/qpa/blob/master/lib/complex.gd)
-formal: mathlib HomologicalComplex.truncGE, HomologicalComplex.truncLE
+formal: mathlib HomologicalComplex.truncGE (for cochain complexes a quotient of C), HomologicalComplex.truncLE (a subcomplex), HomologicalComplex.stupidTrunc, HomologicalComplex.quasiIsoAt_ιTruncLE, HomologicalComplex.quasiIsoAt_πTruncGE (all for an embedding of complex shapes)
 needs: 081.cycles-boundaries
 test: H_0(τ_{≤0}C)=H_0(C) ; not: H_n(σ_{≤n}C)=H_n(C)
 from: survey; Mathlib/Algebra/Homology/Embedding
@@ -301,7 +301,7 @@ why: finitely generated projective for reflexivity: ℤ^{(ℕ)}; bounded for the
 origin: derived 081.hom-complex 025.dual
 compute: transposes with sign
 engines: Sage: dual (https://github.com/sagemath/sage/blob/develop/src/sage/homology/chain_complex.py) ; Macaulay2: dual (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes/ChainComplex.m2)
-formal: mathlib CochainComplex.HomComplex
+formal: mathlib CochainComplex.linearHomComplex (Hom(C,D) in R-modules), CochainComplex.HomComplex (in abelian groups) ; new for C^∨, biduality and C^∨⊗D→Hom(C,D)
 needs: 081.hom-complex 025.dual
 test: (ℤ→²ℤ)^∨=(ℤ→^{±2}ℤ) in degrees 0,−1 ; not: H_n(C^∨)=H_{−n}(C)^∨ (ℤ→²ℤ over ℤ)
 from: cap:complexes.finite-free-dual
@@ -340,7 +340,7 @@ why: projective P: the comparison lift P_0→N along Q_0→N
 origin: native
 compute: finitely presented M over a coherent effective ring: iterated syzygies; minimal ones over local or graded rings
 engines: Oscar: free_resolution (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/FreeResolutions.jl) ; Sage: FreeResolution (https://github.com/sagemath/sage/blob/develop/src/sage/homology/free_resolution.py) ; Macaulay2: freeResolution, resolutionMap (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes/ChainComplex.m2) ; QPA: ProjectiveResolution (https://github.com/gap-packages/qpa/blob/master/lib/complex.gd) ; Singular: mres, sres (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib) ; Singular: res (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/central.lib)
-formal: mathlib CategoryTheory.ProjectiveResolution, CategoryTheory.InjectiveResolution
+formal: mathlib CategoryTheory.ProjectiveResolution, CategoryTheory.projectiveResolutions (the functor Mod_R→K(R)), CategoryTheory.ProjectiveResolution.lift, CategoryTheory.ProjectiveResolution.homotopyEquiv, CategoryTheory.InjectiveResolution ; new for the bar resolution of a module
 needs: 081.quasi-isomorphism 025.free 052.free-cover 025.free-resolution
 test: ℤ/2: ℤ→²ℤ ; not: resolutions of a finitely generated module are finite (k over k[x]/(x²))
 from: api:081-A02 cap:resolutions.free-and-graded
@@ -366,7 +366,7 @@ why: none
 origin: native
 compute: resolution then homology of finite matrices
 engines: Oscar: ext, tor (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/HomologicalAlgebra.jl) ; Macaulay2: Ext, Tor, yonedaProduct, yonedaExtension (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes.m2) ; QPA: ExtOverAlgebra (https://github.com/gap-packages/qpa/blob/master/lib/modulehomalg.gd) ; Singular: Ext_R, Tor (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib)
-formal: mathlib CategoryTheory.Abelian.Ext, CategoryTheory.Tor
+formal: mathlib CategoryTheory.Abelian.Ext, CategoryTheory.Abelian.Ext.comp (Yoneda product), CategoryTheory.ShortComplex.ShortExact.extClass, CategoryTheory.Abelian.Ext.covariant_sequence_exact₂, CategoryTheory.Tor (derived in the second variable), CategoryTheory.Tor' (in the first) ; new for the balance of Tor and its long exact sequences
 needs: 081.free-resolution 081.tensor-complex 081.hom-complex 025.ext 025.tor
 test: Tor_1(ℤ/m,ℤ/n)=ℤ/gcd ; not: Ext^i(M,N)=0 for i>0 whenever N is projective
 from: api:081-A02; Mathlib/CategoryTheory/Abelian/Ext.lean
@@ -379,7 +379,7 @@ why: Noetherian for l.gl.dim=r.gl.dim
 origin: native
 compute: minimal resolution over graded or local rings; over a finite dimensional algebra pd of simples
 engines: QPA: GlobalDimension, ProjDimension (https://github.com/gap-packages/qpa/blob/master/lib/modulehomalg.gi) ; Oscar: depth (https://github.com/oscar-system/Oscar.jl/blob/master/src/Groups/pcgroup.jl)
-formal: mathlib CategoryTheory.projectiveDimension
+formal: mathlib CategoryTheory.projectiveDimension, CategoryTheory.injectiveDimension ; lean-categories LeanCategories.Homological.globalDimension ; new for Hilbert's theorem and flat dimension over a commutative ring
 needs: 081.ext-tor
 test: gl.dim ℤ=1 ; not: gl.dim k[x]/(x²) is finite
 from: survey
@@ -392,7 +392,7 @@ why: bounded below for complexes of projectives: over ℤ/4 the unbounded …→
 origin: native
 compute: Hom_{D}(M,N[i])=Ext^i by resolutions
 engines: QPA: ProjectiveResolutionOfComplex (https://github.com/gap-packages/qpa/blob/master/lib/derivedcat.gd)
-formal: mathlib DerivedCategory, DerivedCategory.Q, CochainComplex.IsKProjective, CochainComplex.IsKInjective
+formal: mathlib DerivedCategory, DerivedCategory.Q, CochainComplex.IsKProjective, CochainComplex.isKProjective_of_projective, CochainComplex.IsKInjective ; new for K-projective replacements, D(R)≃K(K-projectives) and ⊗^L ; lean-categories LeanCategories/Homological/DerivedTensorProduct.lean and LeanCategories/Homological/DerivedHom.lean (bounded cases)
 needs: 081.quasi-isomorphism 081.free-resolution 081.homotopy-category
 test: Hom_{D(ℤ)}(ℤ/2,ℤ[1])=ℤ/2 ; not: Hom_{D}(C,D)=homotopy classes for all C
 from: survey; Spaltenstein
@@ -418,7 +418,7 @@ why: none
 origin: native
 compute: generators with filtration degree, d not raising it
 engines: Macaulay2: filteredComplex (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/SpectralSequences.m2)
-formal: new HomologicalComplex in FilMod
+formal: lean-categories LeanCategories/Homological/FilteredComplexExplicitPage.lean (increasing filtrations of a chain complex and gr) ; new for the category Ch(FilMod_R) and the filtration on homology
 needs: 081.object 079.object 079.associated-graded
 test: column filtration of a double complex ; not: gr H(C)=H(gr C)
 from: api:081-A03 leaf:081-r04
@@ -431,7 +431,7 @@ why: none
 origin: native
 compute: finitely many matrices for each page when C is finite rank per degree with finite filtration
 engines: Macaulay2: spectralSequence, spectralSequencePage, page (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/SpectralSequences.m2) ; Oscar: spectral_sequence (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/DoubleAndHyperComplexes/src/SpectralSequences.jl)
-formal: mathlib CategoryTheory.SpectralSequence, CategoryTheory.Abelian.SpectralObject
+formal: lean-categories LeanCategories/Homological/FilteredComplexExplicitPage.lean (Z^r_p, B^r_p and the page E^r_{p,q} of a filtered complex) ; mathlib CategoryTheory.SpectralSequence (the structure), CategoryTheory.Abelian.SpectralObject.spectralSequence (from a spectral object) ; new for the functor from filtered complexes
 needs: 081.filtered-complex 081.homology
 test: two step filtration gives the long exact sequence with d^1=∂ ; not: E^2 determines H(C)
 from: api:081-A03 leaf:081-r04; Mathlib/Algebra/Homology/SpectralSequence/Basic.lean
@@ -457,7 +457,7 @@ why: F(projective) G-acyclic: otherwise L(GF)≠LG∘LF
 origin: native
 compute: as in 081.spectral-sequence
 engines: none
-formal: mathlib CategoryTheory.Abelian.SpectralObject
+formal: new for each of the named spectral sequences ; mathlib CategoryTheory.Abelian.SpectralObject.E₂SpectralSequence (the general construction), HomologicalComplex₂.total (the total complex) ; lean-categories LeanCategories/Homological/DoubleComplexFiltrations.lean (the two filtrations of a double complex)
 needs: 081.spectral-convergence 081.double-complex 081.ext-tor
 test: base change Tor for R→R/x ; not: composition formula for arbitrary F,G
 from: survey
@@ -496,7 +496,7 @@ why: flat: ℤ→ℤ/2 and ℤ→²ℤ
 origin: native
 compute: degreewise
 engines: none
-formal: mathlib CategoryTheory.Functor.mapHomologicalComplex
+formal: mathlib CategoryTheory.Functor.mapHomologicalComplex, CategoryTheory.Functor.mapHomotopy, ModuleCat.extendRestrictScalarsAdj (the adjunction in one degree) ; new for the adjunction on complexes and for S⊗H_i(C)≅H_i(S⊗C), S flat
 needs: 081.object 081.homology 025.extension-of-scalars
 test: ℚ⊗(ℤ→²ℤ) acyclic ; not: H(ℤ/2⊗C)=ℤ/2⊗H(C)
 from: api:081-A03
@@ -509,7 +509,7 @@ why: none
 origin: native
 compute: faces and degeneracies of finite simplicial data
 engines: none
-formal: mathlib CategoryTheory.Abelian.DoldKan.equivalence
+formal: mathlib CategoryTheory.Abelian.DoldKan.equivalence (abelian categories), CategoryTheory.Idempotents.DoldKan.equivalence (idempotent complete) ; new for the shuffle and Alexander–Whitney maps ; lean-categories LeanCategories/Homological/AlexanderWhitney.lean (the components)
 needs: 081.object 081.homology
 test: N of the constant simplicial module M is M[0] ; not: N(X⊗Y)=NX⊗NY
 from: survey; Mathlib/AlgebraicTopology/DoldKan
@@ -522,7 +522,7 @@ why: finite free over a PID: Smith form exists for finite matrices; local: over 
 origin: native
 compute: Smith form degree by degree, cancelling unit entries
 engines: Macaulay2: minimize (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes/ChainComplex.m2) ; Oscar: simplify (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/DoubleAndHyperComplexes/src/DerivedPushforward.jl)
-formal: new from matrices-r.smith-form
+formal: lean-categories LeanCategories/Homological/VectorSpaceSplitting.lean (over a field: C is homotopy equivalent to its homology with zero differential) ; new for principal ideal domains, from matrices-r.smith-form, and for minimal complexes over local rings
 needs: 081.contraction matrices-r.smith-form 081.homology
 test: ℤ²→ℤ, (2,3) splits as (ℤ→¹ℤ)⊕ℤ[1] ; not: the splitting is compatible with chain maps
 from: cap:complexes.homology-with-representatives

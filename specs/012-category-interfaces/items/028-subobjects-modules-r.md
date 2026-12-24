@@ -353,7 +353,7 @@ why: I finitely generated (truth of idempotence): for infinitely generated I the
 origin: derived 025.localization-subobjects 025.primary-component
 compute: iterate colon until stationary, for noetherian M.
 engines: Oscar: saturation (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/SubquoModule.jl) ; Macaulay2: saturate
-formal: mathlib Submodule.localized'
+formal: mathlib Submodule.localized₀ (T^{-1}S; its Submodule.comap along the localization map is the first saturation) ; new for the elementwise form and for (S:I^infinity)
 needs: 025.localization-subobjects 025.primary-component 028.colon
 test: (12Z:2^infinity)=3Z. not: it terminates for all R and M.
 from: ; Mathlib, the declaration under formal
@@ -392,7 +392,7 @@ why: Finite generation (truth): Q over Z has none. The existence uses Zorn's lem
 origin: native
 compute: finite or finite-dimensional M: MeatAxe; the list may be infinite over infinite fields.
 engines: GAP: MTX.BasesMaximalSubmodules (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; Hecke: maximal_submodules (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/MeatAxe.jl) ; Magma: MaximalSubmodules (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations)
-formal: mathlib isSimpleModule_iff_isCoatom
+formal: mathlib isSimpleModule_iff_isCoatom, Module.Finite.instIsCoatomicSubmodule (finitely generated: every proper submodule lies in a maximal one)
 needs: 025.simple 028.order 025.quotient
 test: Maximal submodules of Z are pZ. not: Z[1/p]/Z has a maximal submodule.
 from: ; Mathlib, the declaration under formal
@@ -405,7 +405,7 @@ why: Artinian (truth, sufficient): Z has none.
 origin: native
 compute: as 028.maximal-submodule.
 engines: GAP: MTX.BasesMinimalSubmodules (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; Hecke: minimal_submodules (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/MeatAxe.jl) ; Magma: MinimalSubmodules (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations)
-formal: mathlib IsAtom
+formal: mathlib isSimpleModule_iff_isAtom, WellFoundedLT.isStronglyAtomic, IsStronglyAtomic.isAtomic (IsArtinian is WellFoundedLT of the submodules: every nonzero submodule contains a minimal one)
 needs: 025.simple 028.order
 test: The minimal submodules of Z/12 are 6Z/12 and 4Z/12. not: finitely many exist in every finite length module (K^2, K infinite).
 from: ; Mathlib, the declaration under formal
@@ -418,7 +418,7 @@ why: Finite M (truth): Sub(M) is uncountable already for M=Q over Z. Listed M (c
 origin: native
 compute: finite listed M with the action of R given by the maps of finitely many ring generators of R, or by a list of R: the cyclic submodules by closure, then all sums of cyclic submodules.
 engines: Magma: Submodules (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations) ; Hecke: submodules (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/MeatAxe.jl) ; GAP: MTX.BasesSubmodules (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; QPA: AllSubmodulesOfModule (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd)
-formal: mathlib Submodule
+formal: mathlib Submodule, Submodule.completeLattice ; new for the listed finite set of submodules
 needs: 028.lattice 046.enumeration
 test: |Sub(F_2^2)|=5. not: Sub(M) is finite when M is finitely generated (Z).
 from: m:based:subspaces ; Mathlib, the declaration under formal
@@ -457,7 +457,7 @@ why: Noetherian and finitely generated (truth): the ideal 0 in the ring of conti
 origin: native
 compute: modules over polynomial rings over fields with factorization, and over Z.
 engines: Singular: modDec, GTZmod (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/mprimdec.lib) ; Macaulay2: primaryDecomposition
-formal: mathlib Submodule.IsPrimary
+formal: mathlib Submodule.isLasker (Lasker–Noether), Submodule.IsLasker.exists_isMinimalPrimaryDecomposition, Submodule.IsMinimalPrimaryDecomposition.image_radical_eq_associated_primes (first uniqueness), Submodule.IsMinimalPrimaryDecomposition.comap_localized₀_eq_iInf (second uniqueness) ; Submodule.IsPrimary is defined by √Ann(M/Q), new for the comparison with Ass(M/Q)={p}
 needs: 025.associated-primes 028.intersection
 test: 12Z=4Z∩3Z. not: embedded components are unique ((x^2,xy)=(x)∩(x^2,y)=(x)∩(x^2,xy,y^2)).
 from: ; Mathlib, the declaration under formal
@@ -470,7 +470,7 @@ why: none
 origin: derived 028.intersection 028.map 025.quotient
 compute: finitely generated over an ELA ring.
 engines: none
-formal: mathlib Submodule.goursat
+formal: mathlib Submodule.goursat (every W has such data), Submodule.goursatFst, Submodule.goursatSnd (S', T') ; new for the bijection
 needs: 028.intersection 028.map 025.quotient
 test: The diagonal of Z^2 gives S=T=Z, S'=T'=0, identity. not: W=(W∩M)+(W∩N).
 from: ; Mathlib, the declaration under formal

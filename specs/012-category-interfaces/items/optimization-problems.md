@@ -41,7 +41,7 @@ why: convergence to a critical point needs Lipschitz gradient and step rules; to
 origin: native
 compute: line search or trust region
 engines: Sage: sage.numerical.optimize minimize (https://github.com/sagemath/sage/tree/10.9/src/sage/numerical)
-formal: mathlib IsLocalMin.fderiv_eq_zero
+formal: mathlib IsLocalMin.fderiv_eq_zero, isLocalMin_of_deriv_deriv_pos (one variable) ; new for the methods and for the test by the Hessian
 needs: optimization-problems.minimum smooth-maps.derivative
 test: for x²+10y² Newton's method converges in one step; not: a point with vanishing gradient is a local minimum.
 from: cap:numerical.analysis
@@ -67,7 +67,7 @@ why: convexity; closedness for the biconjugate theorem
 origin: native
 compute: proximal and interior point methods
 engines: none
-formal: mathlib ConvexOn | mathlib IsMinOn.of_isLocalMin_of_convex_univ
+formal: mathlib ConvexOn, IsMinOn.of_isLocalMinOn_of_convexOn, IsMinOn.of_isLocalMin_of_convex_univ, StrictConvexOn.eq_of_isMinOn, ConvexOn.convex_le ; new for the Fenchel conjugate
 needs: optimization-problems.minimum
 test: the conjugate of x²/2 is y²/2; not: a convex function on R has a minimizer.
 from: none

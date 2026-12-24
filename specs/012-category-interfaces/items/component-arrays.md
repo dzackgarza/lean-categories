@@ -15,7 +15,7 @@ why: finite basis for the dual basis.
 origin: derived 054.dual-basis 054.tensor 056.coordinates tensors-r.multilinear-forms
 compute: storage of n^{p+q} entries or of the nonzero ones.
 engines: SymPy: MutableDenseNDimArray (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/tensor/array/dense_ndim_array.py#L183)
-formal: mathlib PiTensorProduct.tprod [Mathlib/LinearAlgebra/PiTensorProduct/Basic.lean:282]
+formal: mathlib Basis.piTensorProduct, Module.Basis.dualBasis (the basis of the tensor power; the coordinates are its repr)
 needs: 054.dual-basis 054.tensor 056.coordinates tensors-r.multilinear-forms
 test: for t = b_1⊗b_2^*: t^1_2 = 1, all others 0. not: the array of t is the same in all bases for type (1,1) and t = b_1⊗b_2^*.
 from: m:based:components m:based:tensor_from_comp cap:tensor-free-modules.tensors-and-components m:based:items
@@ -28,7 +28,7 @@ why: none
 origin: derived component-arrays.components
 compute: sums of n^{p+q} terms.
 engines: none
-formal: mathlib Module.Basis.tensorProduct [Mathlib/LinearAlgebra/TensorProduct/Basis.lean:39]
+formal: mathlib Basis.piTensorProduct (for any finite number of slots; the inverse of its repr)
 needs: component-arrays.components
 test: the array δ^i_j gives id_M ∈ T^{1,1}(M) in every basis. not: the array δ_{ij} gives the same element of T^{0,2}(M) in every basis.
 from: m:based:tensor_from_comp m:based:set_comp m:based:add_comp m:based:del_other_comp m:based:copy_from
@@ -67,7 +67,7 @@ why: P invertible.
 origin: derived 056.change-of-basis tensors-r.transport component-arrays.components
 compute: p+q matrix multiplications along slots.
 engines: SymPy: replace_with_arrays (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/tensor/tensor.py#L2304)
-formal: mathlib Module.Basis.toMatrix_mulVec_repr [Mathlib/LinearAlgebra/Matrix/Basis.lean:236]
+formal: mathlib Module.Basis.toMatrix_mulVec_repr, Module.Basis.toMatrix_mul_toMatrix_flip (one slot); new the law for several slots and the descent statement
 needs: 056.change-of-basis tensors-r.transport component-arrays.components
 test: for type (1,1) it is PAP⁻¹, for (0,2) it is P⁻ᵀGP⁻¹. not: for type (0,2) it is PGP⁻¹.
 from: m:based:common_basis m:based:change_of_basis m:based:FreeModuleBasis m:based:set_change_of_basis
@@ -80,7 +80,7 @@ why: one upper and one lower index: Σ_i v^i w^i depends on the basis.
 origin: derived tensors-r.contraction tensors-r.tensor-product tensors-r.permute-slots component-arrays.components
 compute: loops over n^{number of distinct indices} terms; the order of contractions changes the cost, not the result.
 engines: SymPy: tensorcontraction (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/tensor/array/arrayop.py#L138) ; SymPy: tensorproduct (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/tensor/array/arrayop.py#L26) ; Sage: trace (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L3638)
-formal: mathlib Matrix.mul_apply [Mathlib/Data/Matrix/Mul.lean:324]
+formal: mathlib Matrix.mul_apply, Matrix.mulVec (the case of matrices); new contraction and product of general component arrays
 needs: tensors-r.contraction tensors-r.tensor-product tensors-r.permute-slots component-arrays.components
 test: Σ_k δ^k_k = n·1_R. not: Σ_i v^iw^i is independent of the basis.
 from: m:based:contract m:based:trace m:based:tensor_product
@@ -93,7 +93,7 @@ why: 0 at repeated indices: truth, for R=𝔽_2 antisymmetric arrays are the sym
 origin: derived component-arrays.components tensors-r.symmetric-tensors tensors-r.alternating-tensors
 compute: index sorting with sign.
 engines: none
-formal: mathlib Matrix.IsSymm [Mathlib/LinearAlgebra/Matrix/Symmetric.lean:35]
+formal: mathlib Module.Basis.exteriorPower (alternating case), Matrix.IsSymm (two symmetric indices); new the symmetric case for k indices
 needs: component-arrays.components tensors-r.symmetric-tensors tensors-r.alternating-tensors
 test: ω = 3b_1^*∧b_2^* has ω_12 = 3, ω_21 = −3. not: ω_12 = 3/2 for this ω in the determinant convention.
 from: m:based:symmetries m:based:symmetrize m:based:antisymmetrize m:based:TensorFreeSubmoduleBasis_sym m:based:irange

@@ -81,7 +81,7 @@ why: 2 a unit: truth, over ℤ_2 U and ⟨1,−1⟩ have equal rank and d
 origin: native
 compute: Hensel lifting.
 engines: Hecke: jordan_decomposition (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/lattices.md)
-formal: new (Hensel's lemma for O(n))
+formal: lean-categories LeanCategories/Lattices/Valued/PadicHilbert.lean:87 (over the p-adic integers for odd p a unit is a square iff its residue is one) ; new (the diagonal form of a unimodular lattice and the classification by rank and discriminant)
 needs: local-lattices.completion quadratic-spaces.local-classification
 test: ⟨2,2⟩ ≅ ⟨1,1⟩ over ℤ_3. not: ⟨1,2⟩ ≅ ⟨1,1⟩ over ℤ_3.
 from:  ; O'Meara §92
@@ -159,7 +159,7 @@ why: m ≠ 0 or n ≥ 3 (for m = 0 the vectors in pL contribute a factor p^{2−
 origin: native
 compute: Recursion by types: α = good + zero + bad reductions.
 engines: Sage: QuadraticForm.local_density, QuadraticForm.local_primitive_density, QuadraticForm.local_density_congruence, QuadraticForm.local_good_density_congruence, QuadraticForm.local_zero_density_congruence, QuadraticForm.local_bad_density_congruence (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: new (limit of .congruence-count)
+formal: lean-categories LeanCategories/Lattices/Valued/LocalDensity.lean, LeanCategories/Lattices/Valued/DensityProduct.lean (the self-density as a Haar volume of the integral orthogonal group, and the product over the places) ; new (the densities as limits of congruence counts and their stationarity)
 needs: local-lattices.congruence-count
 test: For x²+y², m = 1, p = 3: α_3 = 4/3. not: α_p(q,m) = 1 for all p ∤ 2m det q.
 from: m:forms:local_density m:forms:local_density_congruence m:forms:local_primitive_density m:forms:local_primitive_density_congruence m:forms:local_good_density_congruence m:forms:local_good_density_congruence_even m:forms:local_good_density_congruence_odd m:forms:local_zero_density_congruence m:forms:local_bad_density_congruence m:forms:local_badI_density_congruence m:forms:local_badII_density_congruence ; spec 003 FR-036 local densities

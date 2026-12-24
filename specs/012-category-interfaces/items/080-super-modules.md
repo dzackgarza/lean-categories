@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: identity on data
 engines: none
-formal: mathlib CategoryTheory.GradedObject.total
+formal: mathlib CategoryTheory.GradedObject.total, CategoryTheory.GradedObject.instFaithfulTotal (faithful) ; new for exactness and the monoidal structure
 needs: 080.object 078.forget-to-modules
 test: R^{p|q}↦R^{p+q} ; not: it carries the super swap to the plain swap
 from: api:080-A01
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: identity
 engines: none
-formal: mathlib CategoryTheory.GradedObject
+formal: mathlib CategoryTheory.GradedObject (the category for I=ℤ/2), CategoryTheory.GradedObject.symmetricCategory (the symmetry without sign) ; new for the super symmetry, hence for the functor
 needs: 080.object 078.object
 test: M_1 is evaluation at 1 ; not: it is braided for the plain swap
 from: api:080-A01
@@ -54,7 +54,7 @@ why: none
 origin: derived 080.object 078.change-of-grading
 compute: regrouping
 engines: none
-formal: mathlib CategoryTheory.GradedObject.mapObj
+formal: mathlib CategoryTheory.GradedObject.map, CategoryTheory.GradedObject.mapObj (the regrading along p) ; new for the symmetric monoidal structure with the Koszul symmetry
 needs: 080.object 078.change-of-grading 078.koszul-symmetry
 test: chain complex ↦ even and odd chains ; not: every ℤ-graded object is given the sign rule by reduction mod 2 (𝔽₂[x], or the plain swap on ℤ-graded modules)
 from: api:080-A01 leaf:080-r01

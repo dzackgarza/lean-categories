@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: from ≤.
 engines: none
-formal: mathlib LinOrd.hasForgetToLat
+formal: mathlib LinOrd.hasForgetToLat (the functor to Lat), instDistribLatticeOfLinearOrder ; new for the target DistLat and full faithfulness
 needs: 009.linear-order distributive-lattices.is-distributive
 test: max(2,5) = 5. not: every monotone map of posets preserves existing maxima of pairs.
 from: ; Mathlib Order/Category/LinOrd.lean
@@ -223,7 +223,7 @@ why: countability: truth of the isomorphism theorem (ℝ and ℝ∖{0}).
 origin: native
 compute: by proof for infinite L; the back-and-forth isomorphism is computable from enumerations.
 engines: none
-formal: mathlib Order.iso_of_countable_dense, Order.embedding_from_countable_to_dense
+formal: mathlib DenselyOrdered (the predicate), Order.iso_of_countable_dense, Order.embedding_from_countable_to_dense
 needs: 009.linear-order 045.countable 046.enumeration
 test: ℚ ≅ ℚ∖{0}. not: ℤ is dense.
 from: ; Mathlib Order/CountableDenseLinearOrder.lean
@@ -236,7 +236,7 @@ why: none
 origin: derived 008.dedekind-macneille 009.forget-to-partial-orders
 compute: cuts given by decision procedures.
 engines: none
-formal: mathlib DedekindCut, ConditionallyCompleteLinearOrder
+formal: mathlib DedekindCut.instCompleteLinearOrder, EReal.dedekindCutOrderIso (ℚ), ConditionallyCompleteLinearOrder
 needs: 008.dedekind-macneille
 test: {x ∈ ℚ : x² < 2} has supremum √2 in the completion. not: ℚ is conditionally complete.
 from: ; Mathlib Order/Completion.lean

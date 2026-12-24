@@ -15,7 +15,7 @@ why: finiteness for the check r∘l=id by running; otherwise it is proved (compu
 origin: native
 compute: total by application of the given maps.
 engines: Sage: lift retract (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/sets_cat.py)
-formal: mathlib CategoryTheory.Retract, CategoryTheory.SplitMono, CategoryTheory.SplitEpi
+formal: mathlib CategoryTheory.Retract, CategoryTheory.Retract.trans, CategoryTheory.SplitMono, CategoryTheory.SplitEpi
 needs: 001.map 001.compose
 test: X=ℤ, Q=[5], r the remainder and l the inclusion. not: l∘r=id_X.
 from: op:sets_cat:Sets.Subquotients.ElementMethods.lift op:sets_cat:Sets.Subquotients.ParentMethods.retract ; survey 1.9
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: im e={x : e(x)=x}, membership by one equality test.
 engines: none
-formal: mathlib CategoryTheory.Idempotents.Karoubi, CategoryTheory.IsIdempotentComplete, IsIdempotentElem
+formal: mathlib CategoryTheory.Idempotents.Karoubi, CategoryTheory.IsIdempotentComplete, IsIdempotentElem (the notions) ; new for the equivalence of retracts and idempotents
 needs: retracts-sets.retract categories.idempotent-completion
 test: the number of idempotent maps on [3] is 10. not: every map e:X→X splits.
 from: none ; survey 1.9, Mathlib.CategoryTheory.Idempotents.Basic
@@ -54,7 +54,7 @@ why: A≠∅: ∅⊂1 has no map 1→∅.
 origin: native
 compute: from a point a_0∈A and decidable membership: r=id on A and a_0 outside.
 engines: none
-formal: mathlib CategoryTheory.IsSplitMono
+formal: mathlib CategoryTheory.IsSplitMono (the notion) ; new for the criterion A≠∅ or X=∅
 needs: retracts-sets.retract 006.from-mono
 test: {0,1}⊆[3] underlies exactly 2 retracts. not: ∅⊆[1] underlies one.
 from: none ; survey 1.9

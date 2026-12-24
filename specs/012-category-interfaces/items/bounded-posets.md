@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: evaluate f at two points.
 engines: none
-formal: mathlib BoundedOrderHom
+formal: mathlib BoundedOrderHom.toOrderHom (the arrows of BddOrd inside monotone maps); new the full subcategory as a category
 needs: bounded-posets.bounded-poset
 test: every surjective monotone map of bounded posets preserves bounds. not: the inclusion {0<1} → {0<1<2} preserves 1̂.
 from: ; mathematics
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: immediate, any P.
 engines: Sage: FinitePoset.with_bounds (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Macaulay2: Posets::adjoinMin, adjoinMax, augmentPoset (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: new the functor WithTop ∘ WithBot from PartOrd to BddOrd; Mathlib has latToBddLat for lattices
+formal: new (the functor WithTop ∘ WithBot from PartOrd to BddOrd with its adjunction; on maps mathlib OrderHom.withBotMap and OrderHom.withTopMap, for lattices latToBddLat)
 needs: 008.ordinal-sum bounded-posets.forget-to-partial-orders
 test: ∅̂ is the 2-chain. not: P̂ = P when P is already bounded.
 from: m:orders:with_bounds
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: finite P. Infinite P: covers are not decidable.
 engines: Sage: FiniteLatticePoset.atoms, coatoms (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html) ; Macaulay2: Posets::atoms (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html) ; Oscar: atoms, coatoms (https://docs.oscar-system.org/stable/Combinatorics/posets/)
-formal: mathlib IsAtom
+formal: mathlib IsAtom, IsCoatom
 needs: 008.covers bounded-posets.bounded-poset
 test: atoms of divisors of 12 are 2, 3. not: 4 is an atom of divisors of 12.
 from: m:orders:atoms m:orders:coatoms
@@ -93,7 +93,7 @@ why: none
 origin: derived 008.product bounded-posets.forget-to-partial-orders
 compute: as 008.product.
 engines: none
-formal: new product in BddOrd
+formal: mathlib Prod.instBoundedOrder, Pi.instBoundedOrder (objects); new the product in BddOrd
 needs: 008.product bounded-posets.forget-to-partial-orders
 test: Hom({0<1}, P) has exactly one element. not: the one-point poset is initial.
 from: ; survey 2.3

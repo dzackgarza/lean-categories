@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: Integral closure in two charts.
 engines: Sage: AffineCurve_field.resolution_of_singularities (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/curves/affine_curve.html); Singular: normal (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/normal.lib)
-formal: new (normalization)
+formal: mathlib AlgebraicGeometry.Scheme.Hom.normalization, AlgebraicGeometry.Scheme.Hom.normalizationDesc (normalization in a morphism) ; new for the regular projective model of k(C) and the comparison
 needs: algebraic-curves.function-field 036.normal
 test: Nodal cubic: C̃ = ℙ¹, two points over the node. not: C̃ embeds in ℙ² always (genus 2).
 from: cap:curves.plane-and-projective-curves
@@ -68,7 +68,7 @@ why: projective: truth, div(x) on 𝔸¹ has degree 1
 origin: native
 compute: Places by factorization.
 engines: Sage: Divisor_curve, DivisorGroup_curve (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/curves/curve.html)
-formal: lean-categories LeanCategories.Schemes.WeilDivisor
+formal: lean-categories LeanCategories.Schemes.WeilDivisor, LeanCategories.Schemes.WeilDivisor.IsEffective, LeanCategories.Schemes.WeilDivisorClassCarrierData, LeanCategories/Algebra/OneDimensionalPrincipalDivisorData.lean (`principalDivisorData`; the file does not compile with the pinned Mathlib) ; mathlib AlgebraicGeometry.AlgebraicCycle.weilDivisors ; new for the degree weighted by [κ(P):k] (LeanCategories.Schemes.WeilDivisor.degree is the sum of the coefficients, the case of an algebraically closed field) and for deg div(f)=0
 needs: algebraic-curves.function-field divisors-line-bundles.weil
 test: div(x) = (0)−(∞) on ℙ¹. not: degree-0 divisors are principal on elliptic curves.
 from: cap:curves.plane-and-projective-curves
@@ -81,7 +81,7 @@ why: geometrically integral: H⁰(O) = k
 origin: native
 compute: Hess or Brill–Noether.
 engines: Sage: AffinePlaneCurve_finite_field.riemann_roch_basis (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/curves/affine_curve.html); Singular: BrillNoether (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/brnoeth.lib)
-formal: new (algebraic form)
+formal: lean-categories LeanCategories/Algebra/RiemannSurfaceLinearSystemData.lean (`curveLinearSystemCarrierData`; the file does not compile with the pinned Mathlib) (the set L(D) on a Riemann surface) ; new for the finite dimension and the formula
 needs: algebraic-curves.divisor-group quasicoherent-sheaves.serre-duality
 test: g = 0: ℓ(D) = deg D+1 for deg D ≥ −1. not: ℓ(D) = deg D+1−g for all D.
 from: cap:curves.plane-and-projective-curves
@@ -120,7 +120,7 @@ why: no common component: truth of finiteness; char ∤ 2(d−1) (Hessian): trut
 origin: native
 compute: Local standard bases; resultants.
 engines: Sage: AffinePlaneCurvePoint_field.is_ordinary_singularity, AffinePlaneCurvePoint_field.tangents (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/curves/point.html); Sage: SchemeMorphism_point_affine_field.intersection_multiplicity (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/affine/affine_point.html); Oscar: intersection_multiplicity (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Curves/AffinePlaneCurves.md); Singular: deltaLoc (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/normal.lib)
-formal: new (local length)
+formal: lean-categories LeanCategories.Schemes.localIntersectionMultiplicityData, LeanCategories.Schemes.curveIntersectionNumberData (definitions, curves on a surface over ℂ) ; new for Bézout, multiplicities, tangents, delta invariant, inflection points and the dual curve
 needs: algebraic-curves.curve embedded-affine-schemes.tangent-cone
 test: Line and conic tangent: I_P = 2. not: I_P = m_P(F)m_P(G) always.
 from: cap:curves.plane-and-projective-curves
@@ -211,7 +211,7 @@ why: smooth projective: truth, singular curves give extensions by linear groups;
 origin: native
 compute: Points as classes of divisors.
 engines: Sage: Jacobian_generic, Jacobian_generic.curve, Jacobian_generic.base_extend (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/jacobians/abstract_jacobian.html); Oscar: jacobian (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/AlgebraicStatistics/docs/src/multigraded_implicitization.md)
-formal: new (representability is a theorem input)
+formal: lean-categories LeanCategories/Schemes/RelativePicardData.lean (`RelativePicardZeroQuotientData`; the file does not compile with the pinned Mathlib) (the functor Pic⁰(X/T) on objects), LeanCategories.AlgebraicGeometry.AbelianVariety ; new for the representability, the Albanese property, Θ and Torelli
 needs: algebraic-curves.divisor-group abelian-varieties.polarization
 test: g = 1 with point: J = C. not: C → J surjective for g = 2.
 from: cap:curves.jacobians cat:schemes:Jacobians op:schemes:Jacobians.ParentMethods.base_curve
@@ -237,7 +237,7 @@ why: compact: truth, the disk is not algebraic
 origin: native
 compute: Certified path tracking and integration.
 engines: Sage: RiemannSurface.period_matrix, RiemannSurface.monodromy_group, RiemannSurface.abel_jacobi, RiemannSurface.endomorphism_basis, RiemannSurface.riemann_matrix (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/riemann_surfaces/riemann_surface.html)
-formal: new (analytification)
+formal: lean-categories LeanCategories.Algebra.IsCurveHomologyPeriodFunctionalData, LeanCategories.Algebra.CurveJacobianQuotientData, LeanCategories/Algebra/RiemannSurfaceAbelJacobiData.lean (`IsCurveAbelJacobiMapData`; the file does not compile with the pinned Mathlib) (definitions on compact Riemann surfaces) ; new for the analytification functor, the equivalence, period matrices and monodromy
 needs: algebraic-varieties.analytification algebraic-curves.jacobian symplectic-modules.symplectic-basis
 test: y² = x³+1: τ equivalent to e^{2πi/3}. not: every τ ∈ ℌ_4 is a period matrix.
 from: cap:curves.riemann-surfaces

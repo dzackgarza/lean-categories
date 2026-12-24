@@ -223,7 +223,7 @@ why: finite: f(n)=1/(n+1) on ℕ has no minimum; nonempty: ∅ (truth). Linear o
 origin: native
 compute: |X|−1 comparisons in L; one element of argmin is chosen only with an enumeration of X.
 engines: GAP: MinimumList MaximumList PositionMaximum (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/list.gd)
-formal: mathlib Set.exists_min_image
+formal: mathlib Finset.exists_min_image, Finset.exists_max_image (the extremum is attained), Finset.inf', Finset.sup' (the values), Function.argmin, Function.argmax (one chosen point) ; new for the subsets argmin and argmax
 needs: 005.is-finite 009.linear-order
 test: f(n)=(n−3)² on [7] has argmin {3}. not: argmax has exactly one element for every f.
 from: api:001-A64 leaf:001-r64 ; Mathlib.Data.Finset.Max

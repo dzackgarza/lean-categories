@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Projection.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.IsLorentzianSignature
+formal: lean-categories LeanCategories.Lattices.Valued.IsLorentzianLattice (signature (1,n) or (n,1)), LeanCategories/Lattices/Valued/PositiveCone.lean:182 (upper sheet of the cone), LeanCategories/Lattices/Valued/LatticeCone.lean:105 (latticePositiveConeStabilizer, the group O⁺(L)) ; new for the category of pairs (L,C⁺)
 needs: lorentzian-lattices.light-cone
 test: Aut(L,C⁺) = O⁺(L). not: it is full.
 from:  ; spec 003 FR-029
@@ -55,7 +55,7 @@ why: n ≥ 2: truth, for L = U the group O⁺(L) is finite and ℍ¹ has infinit
 origin: native
 compute: Exact points in quadratic extensions.
 engines: none
-formal: mathlib UpperHalfPlane (n = 2)
+formal: mathlib UpperHalfPlane (n = 2) ; lean-categories LeanCategories/Lattices/Valued/PositiveCone.lean:182, :488 (the sheet C⁺ and its convexity), LeanCategories/Topology/LorentzCone.lean:40 (the standard Lorentzian form) ; new for the metric on ℍ^n and the finite covolume
 needs: lorentzian-lattices.light-cone hyperbolic-spaces.hyperboloid
 test: For U⊥A1(−1), O⁺(L) ≅ PGL_2(ℤ) acts on ℍ². not: ℍ^n/O⁺(L) is compact when L is isotropic.
 from:  ; spec 006, spec 008 cusps
@@ -107,7 +107,7 @@ why: N(h) > 0: truth, for isotropic h one height can contain infinitely many roo
 origin: native
 compute: Finite enumeration in h^⊥ for each height; lorentzian-lattices.finite-volume test after each.
 engines: Oscar: vinberg_algorithm (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/NumberTheory/vinberg.md)
-formal: lean-categories LeanCategories.Lattices.Valued.e10CoxeterDiagram
+formal: lean-categories LeanCategories/Lattices/Valued/WeylChambers.lean:464 (IsChamberWithWalls), LeanCategories/Lattices/Valued/VinbergE10Chamber.lean:622, :657 (criterion for a finite root family, and the chamber of E₁₀(2)) ; new for the algorithm
 needs: lorentzian-lattices.chamber lorentzian-lattices.finite-volume definite-lattices.close-vectors
 test: U⊥E8(−1), S = {−2}: 10 roots, diagram E10 = T_{2,3,7}. not: with every bound B the output is a finished chamber.
 from:  ; spec 006 Vinberg with bound, E10
@@ -133,7 +133,7 @@ why: none
 origin: native
 compute: g ∈ ℚ, so m ∈ {2,3,4,6,∞} or dotted.
 engines: Oscar: vinberg_algorithm (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/NumberTheory/vinberg.md)
-formal: lean-categories LeanCategories.Lattices.Valued.e10CoxeterDiagram
+formal: lean-categories LeanCategories/Lattices/Valued/RootCoxeterDiagram.lean:32 (coxeterDiagramOfRoots, edge weights g as rational numbers for any family of negative roots) ; new for vertex labels, recovery of the Gram matrix and functoriality
 needs: lorentzian-lattices.chamber
 test: g = ¼ gives m = 3. not: m = 5 occurs for lattices over ℤ.
 from:  ; spec 006 Coxeter diagram
@@ -159,7 +159,7 @@ why: n ≥ 2: truth, for L = U every W_S(L) has finite index and the chamber has
 origin: native
 compute: Vinberg terminates iff true; non-reflectivity by an infinite-order symmetry of the found polyhedron.
 engines: Oscar: vinberg_algorithm (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/NumberTheory/vinberg.md)
-formal: new (.weyl-group index)
+formal: lean-categories LeanCategories/Lattices/Valued/WeylCone.lean:257 (weylSubgroup), LeanCategories/Lattices/Valued/LatticeCone.lean:105 (latticePositiveConeStabilizer), LeanCategories/Lattices/Valued/WeylChambers.lean:4713 (simply transitive on chambers) ; new for finite index, finite volume and Esselmann's bound
 needs: lorentzian-lattices.vinberg lorentzian-lattices.weyl-group
 test: I_{1,n} (n ≥ 2) is reflective iff n ≤ 19. not: II_{1,25} is reflective.
 from:  ; spec 006
@@ -172,7 +172,7 @@ why: finite index: truth, the trivial group has infinitely many orbits
 origin: native
 compute: Genus representatives of e^⊥/e, or cusps of the chamber.
 engines: Hecke: genus_representatives (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: new (034.isotropic-reduction)
+formal: lean-categories LeanCategories/Lattices/Valued/Cusps.lean:201 (CuspOrbits for primitive isotropic sublattices), LeanCategories/Lattices/Valued/CuspVector.lean:84, :240 (primitive isotropic vectors, divisibility), LeanCategories/Lattices/Valued/IsotropicReduction.lean:143 (reduction e^⊥/e) ; new for finiteness and the bijection with a genus
 needs: 034.isotropic-reduction lorentzian-lattices.hyperbolic-space lattice-genera.representatives
 test: II_{1,25}: 24 orbits. not: II_{1,17} has one orbit (it has 2).
 from:  ; spec 008 0-dimensional cusps
@@ -185,7 +185,7 @@ why: existence is a condition: truth, for non-parabolic, infinite systems no sol
 origin: native
 compute: Linear system.
 engines: Oscar: borcherds_method (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Surfaces/EnriquesSurfaces.md)
-formal: new (linear system on simple roots)
+formal: lean-categories LeanCategories/Lattices/Valued/LeechRootData.lean:62 (leechRootData, the roots of II_{1,25}, as data without proofs) ; new for the Weyl vector
 needs: lorentzian-lattices.chamber 034.even-unimodular
 test: For U⊥E8(−1), N(ρ) = 1240. not: ρ exists for every L.
 from:  ; Conway, Borcherds; spec 006
@@ -198,7 +198,7 @@ why: finite G: truth, the orbit sum must exist; negative definite orbits: truth,
 origin: native
 compute: Orbits, sums, primitive generators, redundancy elimination.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.foldedCoxeterDiagram
+formal: lean-categories LeanCategories/Lattices/Valued/FoldingRoots.lean:172 (foldedDiagramOfRoots, one vertex for each fold of negative square), :162 (foldedCoxeterDiagram, all folds negative) ; new for the functor on finite groups G other than an involution
 needs: lorentzian-lattices.chamber lorentzian-lattices.coxeter-diagram equivariant-lattices.invariant
 test: Folding A3 by its flip gives a diagram with one edge of weight 4 (B2). not: M^σ of a unimodular M is unimodular.
 from:  ; spec 006 folding M^σ, folded root set, folded chamber data, arXiv:2312.03638
@@ -211,7 +211,7 @@ why: none
 origin: native
 compute: Exact evaluation.
 engines: Oscar: vinberg_algorithm (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/NumberTheory/vinberg.md)
-formal: lean-categories LeanCategories.Lattices.Valued.IsLorentzianSignature
+formal: lean-categories LeanCategories.Lattices.Valued.IsLorentzianSignature (the predicate), LeanCategories/Lattices/Valued/RootCoxeterDiagram.lean:32 (the diagram of a root family) ; new for this lattice
 needs: lorentzian-lattices.coxeter-diagram 034.hyperbolic-plane
 test: det G = 2. not: G is unimodular, or G has signature (2,1).
 from:  ; spec 006 edge-case Gram matrix
@@ -224,7 +224,7 @@ why: finite volume (support claim): truth, otherwise faces with infinitely gener
 origin: derived lorentzian-lattices.chamber polyhedral-fans.semifan
 compute: Finitely many orbits: faces of D up to Aut(D).
 engines: none
-formal: new (translates of the faces of D)
+formal: lean-categories LeanCategories/Lattices/Valued/WeylChambers.lean:1514, :3984, :4713 (local finiteness of the mirrors and simple transitivity on chambers), LeanCategories/Lattices/Valued/WythoffSemifan.lean:226 (aetWythoffSemifan, J empty) ; new for the support statement
 needs: lorentzian-lattices.chamber lorentzian-lattices.finite-volume polyhedral-fans.semifan
 test: For U⊥E8(−1) one orbit of maximal cones. not: F_W is a finite fan.
 from:  ; spec 006 Coxeter fan
@@ -237,7 +237,7 @@ why: W_J finite: truth, for W_J infinite D_J is a union of infinitely many chamb
 origin: native
 compute: Orbits of faces under W_J.
 engines: none
-formal: new (unions of chambers)
+formal: lean-categories LeanCategories/Lattices/Valued/WythoffSemifan.lean:226, :632 (the generalized Coxeter semifan and its axioms under listed hypotheses), LeanCategories/Lattices/Valued/FanCoarsening.lean:396 (description by half-spaces for finite root systems) ; new for functoriality in J and maximal cones as W/W_J
 needs: lorentzian-lattices.coxeter-fan polyhedral-fans.refines
 test: J = ∅ gives F_W itself; for W of type A2 and J one root, F_J has 3 maximal cones. not: F_J has 6 maximal cones there.
 from:  ; spec 006 Wythoff coarsening, invariance, local finiteness

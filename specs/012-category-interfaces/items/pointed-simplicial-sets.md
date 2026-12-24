@@ -42,7 +42,7 @@ why: finite: a finite wedge or product of finite sets is finite
 origin: native
 compute: Merge base vertices.
 engines: Sage: SimplicialSet_arbitrary.wedge (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set.html); Sage: WedgeOfSimplicialSets, ProductOfSimplicialSets_finite.wedge_as_subset (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set_constructions.html)
-formal: new (limits in a coslice category)
+formal: mathlib CategoryTheory.Under.hasLimit_of_hasLimit_comp_forget, CategoryTheory.Under.createsLimitsOfSize, CategoryTheory.Under.instHasColimitsOfSizeOfHasWidePushouts, CategoryTheory.Under.createsColimitsOfShapeForgetOfIsConnected, CategoryTheory.Under.mkIdInitial (existence, for the coslice under Δ⁰) ; new for the description as wedge
 needs: pointed-simplicial-sets.set-base-point simplicial-sets.limits-colimits
 test: S¹∨S¹: one vertex, 2 edges. not: X∨Y → X×Y is an isomorphism for X = Y = S¹.
 from: cat:simplicial_sets:SimplicialSets.Pointed.Finite
@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: Collapse pairs with a base coordinate.
 engines: Sage: SimplicialSets.Pointed.Finite.ParentMethods.smash_product (https://doc.sagemath.org/html/en/reference/categories/sage/categories/simplicial_sets.html); Sage: SmashProductOfSimplicialSets_finite (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set_constructions.html)
-formal: new (Day-type monoidal structure on pointed objects)
+formal: lean-categories LeanCategories.Topology.smashObj, LeanCategories.Topology.smashMap (the smash product of based topological spaces) ; new for pointed simplicial sets, the adjunction and the comparison under realization
 needs: pointed-simplicial-sets.limits-colimits simplicial-sets.mapping-space
 test: H̃_2(S¹∧S¹) = ℤ. not: S¹∧S¹ is isomorphic to the minimal S² as a simplicial set.
 from: op:simplicial_sets:SimplicialSets.Pointed.Finite.ParentMethods.smash_product
@@ -68,7 +68,7 @@ why: none
 origin: native
 compute: Union of n coordinate subcomplexes.
 engines: Sage: SimplicialSets.Pointed.Finite.ParentMethods.fat_wedge (https://doc.sagemath.org/html/en/reference/categories/sage/categories/simplicial_sets.html); Sage: ProductOfSimplicialSets_finite.fat_wedge_as_subset (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set_constructions.html)
-formal: new (subcomplex of a power)
+formal: new from SSet.Subcomplex (subcomplex of a power)
 needs: pointed-simplicial-sets.smash pointed-simplicial-sets.limits-colimits
 test: T³(S¹) is the 2-skeleton of the 3-torus: H_2 = ℤ³, H_3 = 0. not: T³(X) = X∨X∨X.
 from: op:simplicial_sets:SimplicialSets.Pointed.Finite.ParentMethods.fat_wedge
@@ -94,7 +94,7 @@ why: X Kan: truth of the direct formula, the minimal S¹ has no simplex represen
 origin: native
 compute: For X finite with X simply connected: Postnikov tower with effective homology; no algorithm exists for all finite X since π_1 = 1 is undecidable.
 engines: Sage: KenzoSimplicialSet.homotopy_group (https://doc.sagemath.org/html/en/reference/interfaces/sage/interfaces/kenzo.html); GAP HAP: HomotopyGroup (https://github.com/gap-packages/hap/blob/master/lib/hap.gd)
-formal: mathlib SSet.PtSimplex
+formal: mathlib SSet.PtSimplex, SSet.PtSimplex.RelStruct, SSet.PtSimplex.MulStruct (representatives, homotopy and product relations), HomotopyGroup.group, HomotopyGroup.commGroup (topological spaces) ; new for the groups of a Kan complex, Ex^∞ and the long exact sequence
 needs: pointed-simplicial-sets.set-base-point simplicial-sets.kan presented-groups.decision-limits
 test: π_3(S²) = ℤ, π_4(S³) = ℤ/2. not: π_n of a finite complex is always finitely generated (π_2(S¹∨S²)).
 from: cap:topology.remaining-constructive
@@ -107,7 +107,7 @@ why: finite 2-skeleton: finite presentation
 origin: derived simplicial-sets.realization topological-manifolds.fundamental-group
 compute: Spanning tree, then relators; Tietze simplification.
 engines: Sage: SimplicialSets.Pointed.ParentMethods.fundamental_group (https://doc.sagemath.org/html/en/reference/categories/sage/categories/simplicial_sets.html); GAP HAP: FundamentalGroup (https://github.com/gap-packages/hap/blob/master/lib/hap.gd)
-formal: mathlib SSet.FundamentalGroupoid
+formal: mathlib SSet.FundamentalGroupoid, SSet.FundamentalGroupoid.homMk, SSet.FundamentalGroupoid.desc (the groupoid presented by edges and 2-simplices) ; new for the presentation by a maximal tree and the comparison with π_1(|X|,x)
 needs: pointed-simplicial-sets.homotopy-groups presented-groups.presentation
 test: Torus: ⟨a,b,c | ab = c, ba = c⟩ = ℤ². not: depends on X_3.
 from: op:simplicial_sets:SimplicialSets.Pointed.ParentMethods.fundamental_group
@@ -120,7 +120,7 @@ why: finite: input; undecidable since every finitely presented group occurs
 origin: native
 compute: Tietze moves, coset enumeration, H_1; answer true, false or not settled by the search bound.
 engines: Sage: SimplicialSets.Pointed.ParentMethods.is_simply_connected (https://doc.sagemath.org/html/en/reference/categories/sage/categories/simplicial_sets.html)
-formal: mathlib SimplyConnectedSpace
+formal: mathlib SimplyConnectedSpace (of the realization SSet.toTop)
 needs: pointed-simplicial-sets.fundamental-group presented-groups.decision-limits
 test: S² true, ℝP² false. not: H_1 = 0 implies simply connected (Poincaré sphere).
 from: op:simplicial_sets:SimplicialSets.Pointed.ParentMethods.is_simply_connected
@@ -133,7 +133,7 @@ why: simply connected: truth of the homology formula (Hurewicz)
 origin: native
 compute: After π_1 = 1: first nonzero integral homology group.
 engines: Sage: SimplicialSets.Pointed.ParentMethods.connectivity (https://doc.sagemath.org/html/en/reference/categories/sage/categories/simplicial_sets.html)
-formal: new (vanishing range of homotopy groups)
+formal: lean-categories LeanCategories.Topology.IsNConnected (based topological spaces, definition) ; new for conn X and its computation by homology
 needs: pointed-simplicial-sets.is-simply-connected pointed-simplicial-sets.hurewicz
 test: conn S^n = n−1; Sage returns the degree n of the first nonzero homotopy group instead. not: ℝP² has connectivity 1.
 from: op:simplicial_sets:SimplicialSets.Pointed.ParentMethods.connectivity
@@ -159,7 +159,7 @@ why: Q finite: X_S finite if X is
 origin: native
 compute: Twisted product with the listed action.
 engines: Sage: SimplicialSets.Pointed.ParentMethods.cover, SimplicialSets.Pointed.ParentMethods.covering_map (https://doc.sagemath.org/html/en/reference/categories/sage/categories/simplicial_sets.html)
-formal: mathlib IsCoveringMap
+formal: mathlib IsCoveringMap, IsCoveringMap.monodromyFunctor (topological covering maps and the action of π_1 on the fibres) ; new for the cover X_S of a G-set S
 needs: pointed-simplicial-sets.fundamental-group 074.g-set
 test: ℝP² with ℤ/2 → ℤ/2: cover S², χ = 2. not: a nonconnected S gives a connected cover.
 from: op:simplicial_sets:SimplicialSets.Pointed.ParentMethods.cover op:simplicial_sets:SimplicialSets.Pointed.ParentMethods.covering_map
@@ -172,7 +172,7 @@ why: G finite: X̃ is finite if X is; for infinite G it exists and is infinite
 origin: derived pointed-simplicial-sets.covers 074.regular-action
 compute: Coset table of the trivial subgroup.
 engines: Sage: SimplicialSets.Pointed.ParentMethods.universal_cover, SimplicialSets.Pointed.ParentMethods.universal_cover_map (https://doc.sagemath.org/html/en/reference/categories/sage/categories/simplicial_sets.html); GAP HAP: UniversalCover (https://github.com/gap-packages/hap/blob/master/lib/hap.gd)
-formal: mathlib IsCoveringMap
+formal: mathlib IsCoveringMap ; lean-categories LeanCategories.Topology.IsUniversalCover, LeanCategories.Topology.deckGroup (definitions) ; new for the construction and H_2(X̃) = π_2(X)
 needs: pointed-simplicial-sets.covers presented-groups.coset-enumeration
 test: Universal cover of ℝP³ has the homology of S³. not: is a finite simplicial set for the torus.
 from: op:simplicial_sets:SimplicialSets.Pointed.ParentMethods.universal_cover op:simplicial_sets:SimplicialSets.Pointed.ParentMethods.universal_cover_map
@@ -185,7 +185,7 @@ why: R[G^{ab}] Noetherian: finite presentation of H_n for finite X
 origin: native
 compute: Matrices over the group ring; Gröbner bases over Laurent polynomials.
 engines: Sage: SimplicialSets.Pointed.ParentMethods.twisted_chain_complex, SimplicialSets.Pointed.ParentMethods.twisted_homology (https://doc.sagemath.org/html/en/reference/categories/sage/categories/simplicial_sets.html); GAP HAP: ChainComplexOfUniversalCover (https://github.com/gap-packages/hap/blob/master/lib/hap.gd)
-formal: new (local coefficients)
+formal: new from SSet.homotopyEquivNormalizedChainComplex (untwisted normalized chains; local coefficients missing)
 needs: pointed-simplicial-sets.covers 084.object 081.object
 test: S¹ with M = ℤ[t^{±1}]: ∂ = t−1, H_0 = ℤ, H_1 = 0. not: H_n(X;M) = H_n(X;ℤ)⊗M.
 from: op:simplicial_sets:SimplicialSets.Pointed.ParentMethods.twisted_chain_complex op:simplicial_sets:SimplicialSets.Pointed.ParentMethods.twisted_homology

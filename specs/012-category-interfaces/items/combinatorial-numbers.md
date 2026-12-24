@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: exact
 engines: Sage: sage.functions.other Function_factorial (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.arith.misc {factorial, rising_factorial, falling_factorial, subfactorial} (https://github.com/sagemath/sage/tree/10.9/src/sage/arith); GAP: Factorial (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd), NrDerangements
-formal: mathlib Nat.factorial | mathlib Nat.descFactorial | mathlib numDerangements
+formal: mathlib Nat.factorial, Nat.descFactorial, Nat.ascFactorial, ascPochhammer, descPochhammer (commutative rings), numDerangements, numDerangements_sum, Nat.doubleFactorial ; new for the multifactorial with step k≥3
 needs: 022.polynomial-ring
 test: 0! = 1, D_4 = 9; not: n!!·(n-1)!! = (2n)!.
 from: cap:combinatorics.factorial cap:functions.symbolic-and-special
@@ -28,7 +28,7 @@ why: binomial ring: division by m! must be possible and unique
 origin: native
 compute: exact
 engines: Sage: sage.arith.misc {binomial, multinomial} (https://github.com/sagemath/sage/tree/10.9/src/sage/arith), sage.functions.other Function_binomial (https://github.com/sagemath/sage/tree/10.9/src/sage/functions); GAP: Binomial (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd)
-formal: mathlib Nat.choose | mathlib Ring.choose | mathlib Nat.multinomial
+formal: mathlib Nat.choose, BinomialRing, Ring.choose, Ring.choose_succ_succ, Nat.multinomial, multiplicity_choose, sub_one_mul_multiplicity_choose_eq_sub_sum_digits (Kummer)
 needs: combinatorial-numbers.factorial
 test: binom(-1,3) = -1; not: binom(x,2) makes sense in every commutative ring.
 from: cap:combinatorics.binomial cap:functions.symbolic-and-special
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: exact recursions
 engines: Sage: sage.combinat.combinat {stirling_number1, stirling_number2, lah_number, catalan_number, narayana_number, eulerian_number, eulerian_polynomial, euler_number, bernoulli_polynomial, polygonal_number, fibonacci, lucas_number1, lucas_number2} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/combinat.html); GAP: Stirling1 (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd), Stirling2, Fibonacci, Lucas, Bernoulli, Bell
-formal: mathlib Nat.fib | mathlib catalan | mathlib bernoulli | mathlib Nat.stirlingFirst
+formal: mathlib Nat.stirlingFirst, Nat.stirlingSecond, Nat.bell, catalan, bernoulli, Polynomial.bernoulli, Nat.fib ; new for Lah, Narayana, Eulerian, Euler and polygonal numbers and the Lucas sequences U_n, V_n
 needs: combinatorial-numbers.binomial
 test: Σ_kc(n,k) = n!; not: signed and unsigned first kind agree.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.combinat * combinat.combinat_cython *
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: matrix powers
 engines: Sage: sage.combinat.binary_recurrence_sequences BinaryRecurrenceSequence (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/binary_recurrence_sequences.html), sage.combinat.binary_recurrence_sequences BinaryRecurrenceSequence.{period, is_degenerate, is_geometric, is_arithmetic, is_quasigeometric, pthpowers}, sage.rings.cfinite_sequence {CFiniteSequence, CFiniteSequences} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings)
-formal: mathlib LinearRecurrence
+formal: mathlib LinearRecurrence, LinearRecurrence.solSpace, LinearRecurrence.basis, LinearRecurrence.geom_sol_iff_root_charPoly (one fixed recurrence) ; new for the union over all recurrences, its two ring structures, rational generating functions and periodicity
 needs: 022.polynomial-ring matrices-r.matrix linear-recurring-sequences.sequence
 test: Fibonacci mod 10 has period 60; not: every sequence is C-finite.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.binary_recurrence_sequences * rings.cfinite_sequence *
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: direct; finite sequences lose k terms
 engines: Sage: sage.arith.misc differences (https://github.com/sagemath/sage/tree/10.9/src/sage/arith)
-formal: mathlib fwdDiff
+formal: mathlib fwdDiff, fwdDiff_iter_eq_sum_shift, shift_eq_sum_fwdDiff_iter (Newton expansion), fwdDiff_choose ; new for the binomial transform as an involution
 needs: combinatorial-numbers.binomial 025.forget-to-abelian-groups
 test: Δ² of n² is constant 2; not: Δ is injective.
 from: cap:sequences.finite-differences
@@ -106,7 +106,7 @@ why: Q ⊆ R for the exponential one to be a ring isomorphism onto R[[x]]
 origin: native
 compute: truncated
 engines: Sage: sage.rings.power_series_ring PowerSeriesRing (https://github.com/sagemath/sage/tree/10.9/src/sage/rings)
-formal: mathlib PowerSeries.mk
+formal: mathlib PowerSeries.mk (ordinary), ArithmeticFunction, LSeries_convolution' (Dirichlet) ; new for the exponential generating function as an isomorphism and for the Hadamard product
 needs: 025.product
 test: ogf of Catalan satisfies C = 1+xC²; not: the exponential series of a product of sequences is the product.
 from: cap:power-series.formal-and-lazy

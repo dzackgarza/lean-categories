@@ -68,7 +68,7 @@ why: none
 origin: native
 compute: Projection.
 engines: none
-formal: new (projection)
+formal: lean-categories LeanCategories/Modules/Quadratic/Valued/Subcategories.lean:109 (finiteTorsionQuadModuleForget; the perfect ones are LeanCategories.Modules.Quadratic.Valued.NonsingularFiniteTorsionQuadModuleCat)
 needs: finite-quadratic-modules.bilinear
 test: disc(A2) ↦ ℤ/3. not: full.
 from:  ; category structure
@@ -107,7 +107,7 @@ why: torsion: truth, A is a module over a finite product of local principal ring
 origin: native
 compute: Smith form.
 engines: Hecke: elementary_divisors (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/finiterings/basics.md)
-formal: mathlib Submodule.spanFinrank
+formal: mathlib Submodule.spanFinrank (the definition) ; new for the local formula and the bound by rk L
 needs: finite-quadratic-modules.primary
 test: ℓ(ℤ/6) = 1, ℓ(disc(D4)) = 2. not: ℓ(ℤ/2⊕ℤ/3) = 2.
 from:  ; spec 003 FR-033 ℓ(A) = max ℓ(A_p)
@@ -133,7 +133,7 @@ why: perfect: truth, B^⊥⊥ = B uses Pontryagin duality
 origin: native
 compute: Linear congruences.
 engines: Sage: TorsionQuadraticModule.orthogonal_submodule_to (https://doc.sagemath.org/html/en/reference/modules/sage/modules/torsion_quadratic_module.html); Hecke: orthogonal_submodule (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md)
-formal: new (duality for torsion modules)
+formal: lean-categories LeanCategories/Modules/Bilinear/Valued/Witt.lean:24 (orthogonalSubmodule, the definition) ; new for |B||B^⊥|=|A|, B^⊥⊥=B and the splitting
 needs: finite-quadratic-modules.bilinear
 test: In ℤ/4 with x²/4: ⟨2⟩^⊥ = ⟨2⟩. not: B⊥B^⊥ = A for that B.
 from:  ; spec 003 FR-023
@@ -159,7 +159,7 @@ why: finite A: as stated; the decomposition holds always
 origin: native
 compute: Lifting generators from p-adic normal forms, or orbit methods.
 engines: Sage: TorsionQuadraticModule.orthogonal_group (https://doc.sagemath.org/html/en/reference/modules/sage/modules/torsion_quadratic_module.html)
-formal: new (automorphisms)
+formal: lean-categories LeanCategories/Modules/Quadratic/Valued/OrthogonalGroup.lean:33 (OrthogonalGroup, for q), LeanCategories/Modules/Bilinear/Valued/OrthogonalGroup.lean:35 (OrthogonalGroup, for b) ; new for finiteness and the product over primes
 needs: finite-quadratic-modules.quadratic finite-quadratic-modules.primary
 test: O(disc A2) = {±1}; O(u(2)) has order 2, O(v(2)) ≅ S_3. not: O(A,q) = O(A,b) for A = u(2).
 from:  ; spec 003 FR-014
@@ -185,7 +185,7 @@ why: none
 origin: native
 compute: Block tables.
 engines: Sage: TorsionQuadraticModule.twist (https://doc.sagemath.org/html/en/reference/modules/sage/modules/torsion_quadratic_module.html); Hecke: direct_sum, rescale (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md)
-formal: new (direct sum)
+formal: lean-categories LeanCategories/Modules/Quadratic/Valued/IsometryClasses.lean:86 (orthogonalSum, with the commutative monoid of isometry classes) ; new for scaling, subquotients of any finite form and the monoidal structure on Core
 needs: finite-quadratic-modules.quadratic
 test: u(2)⊥u(2) ≅ v(2)⊥v(2). not: q_1(2)⊥q_1(2) ≅ u(2).
 from:  ; spec 003 FR-005
@@ -198,7 +198,7 @@ why: finite, perfect: truth, the absolute value 1 needs nondegeneracy; for (ℤ/
 origin: native
 compute: Normal form and local values, exact in ℤ/8.
 engines: Sage: TorsionQuadraticModule.brown_invariant (https://doc.sagemath.org/html/en/reference/modules/sage/modules/torsion_quadratic_module.html); Hecke: brown_invariant (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md)
-formal: new (finite Fourier transform)
+formal: lean-categories LeanCategories/Algebra/QuadraticGaussSum.lean:59 (quadraticGaussSum, with quadraticGaussSum_mul_conj for the modulus) ; new for the eighth root of unity and additivity
 needs: finite-quadratic-modules.quadratic finite-quadratic-modules.primary
 test: disc(A1): (1+i)/√2, σ = 1; disc(A2): σ = 2. not: σ(v(2)) = 0 (it is 4).
 from:  ; spec 003 FR-024 Milgram
@@ -211,7 +211,7 @@ why: even over ℤ: truth, for odd L the exponential is not well defined on A
 origin: native
 compute: Evaluate both sides.
 engines: Sage: TorsionQuadraticModule.brown_invariant (https://doc.sagemath.org/html/en/reference/modules/sage/modules/torsion_quadratic_module.html)
-formal: new (Poisson summation or reduction to primes)
+formal: lean-categories LeanCategories/Algebra/QuadraticGaussSum.lean:172 (MilgramStatement, the statement as a proposition only) ; new for the proof and the link with disc_q L
 needs: finite-quadratic-modules.gauss-sum 034.signature 034.discriminant-quadratic-form
 test: E8: 1 = e^{2πi}. not: with exponent s+t in place of s−t it holds for U⊥A1(−1).
 from:  ; spec 003 FR-024 Milgram formula
@@ -224,7 +224,7 @@ why: Dedekind: truth for exactness on the left
 origin: native
 compute: Anisotropic reduction prime by prime.
 engines: none
-formal: new (sublagrangian reduction)
+formal: lean-categories LeanCategories/Modules/Bilinear/Valued/Witt.lean:64 (IsMetabolic), LeanCategories/Modules/Quadratic/Valued/RationalWittResidueData.lean:105 (IsRationalWittBoundaryData, the boundary over ℚ as a relation) ; new for the Witt group of torsion forms and the exact sequence
 needs: finite-quadratic-modules.isotropic-submodules quadratic-spaces.witt-ring
 test: W(ℤ) = ℤ by the signature. not: W(ℚ) = ℤ.
 from:  ; Witt groups

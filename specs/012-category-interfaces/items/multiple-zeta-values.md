@@ -15,7 +15,7 @@ why: convergence requires n_1 ≥ 2
 origin: native
 compute: acceleration of the series
 engines: Sage: sage.modular.multiple_zeta {Multizeta, Multizetas, MultizetaValues, composition_to_iterated, iterated_to_composition, dual_composition} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular), sage.modular.multiple_zeta Multizetas.Element.iterated
-formal: mathlib riemannZeta | new multiple zeta values
+formal: mathlib riemannZeta (depth 1) ; new for the values of depth ≥ 2, iterated integral words and duality
 needs: compositions.composition
 test: ζ(2,1) = ζ(3); not: ζ(1,2) converges.
 from: cap:modfrm.multiple-zeta-values; Sage names of the same operation: modular.multiple_zeta *

@@ -106,7 +106,7 @@ why: finite: ℕ is not isomorphic to any object of Δ_+ (truth).
 origin: native
 compute: total: sort the image and the fibres.
 engines: none
-formal: mathlib SimplexCategory, AugmentedSimplexCategory
+formal: mathlib SimplexCategory.skeletalEquivalence (Δ and the finite nonempty linear orders), AugmentedSimplexCategory, SimplexCategory.image_ι_eq (the factorization) ; new for the equivalence with the finite objects of 067
 needs: 067.monotone-map 067.rigid
 test: the map [3]→[3] with values 0,2,2 is a degeneracy followed by the face omitting 1. not: the factorization exists with an injection followed by a surjection uniquely.
 from: api:067-A01 leaf:067-r01 ; Mathlib.AlgebraicTopology.SimplexCategory.Basic

@@ -15,7 +15,7 @@ why: tensor: ℂ⊗_ℝℂ≅ℂ×ℂ
 origin: native
 compute: primality of ideals in polynomial rings; finite rings: search
 engines: Sage: is_integral_domain (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial_ring_base.pyx) ; AbstractAlgebra: is_domain_type (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Rings.jl) ; GAP: IsIntegralRing (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib IsDomain ; Ideal.isPrime_bot ; IsDomain.of_bot_isPrime
+formal: mathlib IsDomain, Ideal.isPrime_bot, IsDomain.of_bot_isPrime, Ideal.Quotient.isDomain_iff_prime (for A/I)
 needs: 020.is-domain 022.to-rings 047.is-prime
 test: ℤ[x]/(x²+1) is a domain; not: ℤ[x]/(x²−1) is.
 from: cat:integral_domains:IntegralDomains m:rings:IntegralDomain m:rings:is_integral_domain op:rings:Rings.ParentMethods.is_integral_domain op:integral_domains:IntegralDomains.ParentMethods.is_integral_domain m:rings:PolynomialRing_integral_domain m:rings:PolynomialQuotientRing_domain
@@ -28,7 +28,7 @@ why: char: a ring map from a domain-valued reflection forces 2=0 or 3=0
 origin: native
 compute: nothing to compute
 engines: none
-formal: new
+formal: lean-categories LeanCategories.Algebra.DomainCat (full subcategory of commutative rings, with its inclusion) ; new for the proof that it is not reflective
 needs: integral-domains.is-integral-domain
 test: ℤ→ℤ/2 is a morphism between domains and not injective; not: ℤ×ℤ is the product in domains.
 from: op:integral_domains:IntegralDomains.ParentMethods.is_integral_domain ; survey 4.2
@@ -54,7 +54,7 @@ why: domain: in general commutative rings (a)=(b) does not imply a=ub, e.g. in k
 origin: native
 compute: exact division both ways
 engines: AbstractAlgebra: is_associated (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Rings.jl) ; GAP: IsAssociated, StandardAssociate (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib Associates ; Associated ; Ideal.span_singleton_eq_span_singleton
+formal: mathlib Associates, Associated, Ideal.span_singleton_eq_span_singleton, Ideal.associatesMulEquivIsPrincipal (the isomorphism of monoids with the principal ideals)
 needs: integral-domains.nonzero-monoid 022.divides 008.poset
 test: In ℤ[i], 1+i~1−i; not: 2~3 in ℤ.
 from: Mathlib Algebra/GroupWithZero/Associated ; GAP StandardAssociate
@@ -67,7 +67,7 @@ why: ℤ[√−5]: 3 is irreducible, 3|(2+√−5)(2−√−5)=9, and 3 is not 
 origin: native
 compute: ℤ, k[S] by factorisation; orders by norm equations
 engines: Sage: is_irreducible (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx), irreducible_element (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_ring.py) ; AbstractAlgebra: is_irreducible (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/algorithms/GenericFunctions.jl) ; GAP: IsIrreducibleRingElement (https://docs.gap-system.org/doc/ref/chap0.html) ; PARI: polisirreducible (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: is_irreducible (https://github.com/sympy/sympy/blob/master/sympy/polys/polyclasses.py)
-formal: mathlib Irreducible ; Prime.irreducible
+formal: mathlib Irreducible, Prime.irreducible, Irreducible.prime (converse, for decomposition monoids, so for GCD domains)
 needs: integral-domains.nonzero-monoid 022.prime-element
 test: x²+1 is irreducible in ℝ[x]; not: 2 is irreducible in ℤ[i].
 from: api:001-A55 leaf:001-r55 Mathlib Algebra/Group/Irreducible/Defs
@@ -80,7 +80,7 @@ why: injective morphisms: for R→R/p the integral closure of R has in general s
 origin: derived 022.integral-closure-in 023.fraction-field
 compute: compare R with its integral closure, by Grauert–Remmert or Round 2/4
 engines: Sage: is_integrally_closed (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/order.py) ; Oscar: is_normal, normalization (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/AffineSchemes/Objects/Methods.jl) ; Macaulay2: isNormal, integralClosure (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: normal (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib IsIntegrallyClosed ; integralClosure
+formal: mathlib IsIntegrallyClosed, isIntegrallyClosed_iff, IsIntegrallyClosed.of_localization_maximal, isIntegrallyClosed_of_isLocalization (the converse), IsIntegrallyClosed.iInf (intersections), instIsIntegrallyClosedPolynomialOfIsDomain (one variable) ; new for several variables
 needs: 023.fraction-field 022.integral-closure-in
 test: ℤ[√−5] is integrally closed; ℤ[√5] is not, (1+√5)/2 is a root of x²−x−1; not: k[t²,t³] is integrally closed.
 from: op:rings:Rings.ParentMethods.is_integrally_closed ; Mathlib RingTheory/IntegralClosure/IntegrallyClosed
@@ -106,7 +106,7 @@ why: domain: (1+2x)²=1 in (ℤ/4)[x]
 origin: native
 compute: nothing to compute
 engines: none
-formal: mathlib Polynomial.natDegree_mul ; Polynomial.isUnit_iff
+formal: mathlib Polynomial.natDegree_mul, Polynomial.isUnit_iff (one variable), MvPolynomial.totalDegree_mul_of_isDomain, MvPolynomial.instIsDomainOfIsCancelAdd, MvPolynomial.isUnit_iff_eq_C_of_isReduced (any set S)
 needs: integral-domains.is-integral-domain 022.polynomial-ring 020.units
 test: Units of ℤ[x] are ±1; not: 1+2x is a unit in ℤ[x].
 from: m:rings:PolynomialRing_integral_domain
@@ -119,7 +119,7 @@ why: common denominator d: K itself is a submodule and K·K=K has no inverse unl
 origin: native
 compute: finitely generated J over a domain with computable ideals: d·J is an ideal, and all operations reduce to 047.product, 047.intersection and 047.colon.
 engines: Sage: fractional_ideal (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/ring.pyx) ; Oscar: fractional_ideal (https://github.com/oscar-system/Oscar.jl)
-formal: mathlib FractionalIdeal
+formal: mathlib FractionalIdeal, FractionalIdeal.fg_of_isUnit (the invertible ones are the units of this monoid)
 needs: 023.fraction-field 047.product 047.colon 028.submodule
 test: ½ℤ·2ℤ=ℤ. not: (2,1+√−3) in ℤ[√−3] is invertible.
 from: ; Mathlib RingTheory/FractionalIdeal

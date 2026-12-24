@@ -146,7 +146,7 @@ why: d ≠ 0: truth, degenerate forms cx² in two variables; integers of a globa
 origin: native
 compute: lattice-genera.representatives.
 engines: Hecke: genus_representatives (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: lean-categories LeanCategories.Lattices.Valued.classNumber
+formal: lean-categories LeanCategories.Lattices.Valued.genus_finite (positive definite over ℤ), LeanCategories.Lattices.Valued.classNumber (its number of classes) ; new for indefinite lattices and for finiteness at given n and d
 needs: lattice-genera.adelic-description based-lattices.minkowski
 test: h = 2 for even unimodular rank 16, 24 for rank 24. not: h(gen(L⊥M)) = h(gen L)h(gen M).
 from:  ; spec 003 FR-022 finite class set, class number
@@ -185,7 +185,7 @@ why: definite: truth, O(M) is infinite otherwise and the sum is replaced by covo
 origin: native
 compute: Standard mass with ζ-values, corrected at p | 2d.
 engines: Hecke: mass (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md); Sage: QuadraticForm.conway_mass, QuadraticForm.conway_standard_mass, QuadraticForm.GHY_mass__maximal, QuadraticForm.shimura_mass__maximal, QuadraticForm.mass__by_Siegel_densities, QuadraticForm.siegel_product (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: lean-categories LeanCategories.Lattices.Valued.genusMass
+formal: lean-categories LeanCategories.Lattices.Valued.genusMass, LeanCategories.Lattices.Valued.genusMass_pos (positive definite over ℤ) ; new for the Smith–Minkowski–Siegel formula
 needs: local-lattices.mass-factor local-lattices.density lattice-genera.adelic-description
 test: mass(II_{8,0}) = 1/696729600. not: mass(II_{16,0}) = 1/|O(E8²)|.
 from: m:forms:conway_mass m:forms:conway_standard_mass m:forms:GHY_mass__maximal m:forms:shimura_mass__maximal m:forms:mass__by_Siegel_densities m:forms:siegel_product ; spec 003 FR-022, FR-036 Smith–Minkowski–Siegel

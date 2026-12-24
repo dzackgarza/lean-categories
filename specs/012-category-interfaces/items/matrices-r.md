@@ -15,7 +15,7 @@ why: finite index sets so that the product is a finite sum; column-finite arrays
 origin: native
 compute: every ring with stored elements.
 engines: Sage: matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_space.py#L2198) ; AbstractAlgebra: matrix (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L8031) ; Hecke: matrix (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/GrpAb/Dual.jl#L320) ; GAP: Matrix (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matobj2.gd#L1412) ; Macaulay2: matrix (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/matrix-doc.m2#L8)
-formal: mathlib Matrix.of [Mathlib/LinearAlgebra/Matrix/Defs.lean:96]
+formal: mathlib Matrix.of (functions as matrices), CategoryTheory.Mat (the category of matrices with finite types as objects; a map X → Y is a matrix X×Y and f ≫ g is f*g, so transposed to the convention here)
 needs: 001.map 001.product
 test: the function (i,j) ↦ i+j on Fin 2 × Fin 2 is [[0,1],[1,2]]. not: the 0×2 and 0×3 matrices over ℤ are equal.
 from: api:001-A46 api:001-A54 leaf:001-r46 leaf:001-r54 m:based:matrix m:based:Matrix m:based:MatrixSpace m:based:matrix_space m:based:Matrix_integer_dense cap:matrices.arithmetic cap:matrices.core-and-backends m:based:dimensions m:based:dims m:based:ncols m:based:nrows m:based:matrix_from_rows m:based:column_matrix m:based:vector m:based:FreeModuleElement m:based:FreeModuleElement_generic_dense cap:modules.vector-backends m:based:FreeModuleElement_generic_sparse
@@ -28,7 +28,7 @@ why: R commutative for the vec identity only; finiteness for |R|^{mn} as a finit
 origin: derived 001.product 005.cardinality 046.product-traversal
 compute: index arithmetic mn ↔ (i,j).
 engines: Sage: list (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix0.pyx#L121) ; Macaulay2: reshape (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/m2/Hom.m2#L106)
-formal: mathlib Matrix.vec [Mathlib/LinearAlgebra/Matrix/Vec.lean:44]
+formal: mathlib Matrix.of, Matrix.vec (stacks columns), Matrix.kronecker_mulVec_vec (the identity vec(AXB)), Matrix.card_matrix (cardinality)
 needs: matrices-r.matrix 001.product 005.cardinality 046.product-traversal
 test: vec [[1,2],[3,4]] = (1,3,2,4). not: |Mat_{2×2}(𝔽_2)| = 8.
 from: m:based:list m:based:values m:based:cardinality m:based:is_finite m:based:get m:based:set m:based:copy m:based:coordinates m:based:dense_coefficient_list m:based:dict_to_list
@@ -41,7 +41,7 @@ why: none
 origin: derived 001.compose
 compute: index lookup.
 engines: Sage: matrix_from_rows_and_columns (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix1.pyx#L2179) ; AbstractAlgebra: sub (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L785) ; Macaulay2: submatrix (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/submatrix-doc.m2#L148) ; GAP: ExtractSubMatrix (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matobj2.gd#L1039) ; PARI/GP 2.15.4: matrix slices A[a..b,c..d], vecextract (operators)
-formal: mathlib Matrix.submatrix [Mathlib/LinearAlgebra/Matrix/Defs.lean:465]
+formal: mathlib Matrix.submatrix, Matrix.submatrix_submatrix, Matrix.one_submatrix_mul, Matrix.mul_submatrix_one (multiplication by 0/1 matrices)
 needs: matrices-r.matrix 001.compose
 test: rows (2,1) and column 1 of [[1,2],[3,4]] give (3,1)ᵀ. not: det A[p,p] = det A for every map p : Fin n → Fin n.
 from: m:based:submatrix m:based:matrix_from_rows m:based:matrix_from_columns m:based:matrix_from_rows_and_columns m:based:matrix_window m:based:delete_rows m:based:delete_columns m:based:row m:based:column m:based:rows m:based:columns m:based:dense_columns m:based:dense_rows m:based:sparse_columns m:based:sparse_rows m:based:reverse_rows_and_columns m:based:list_from_positions m:based:insert_row m:based:set_block m:based:set_row m:based:set_column m:based:diagonal
@@ -54,7 +54,7 @@ why: finite middle index set, so the sum exists.
 origin: native
 compute: O(n³) ring operations or a fast multiplication for large sizes.
 engines: AbstractAlgebra: mul! (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L1200) ; all six engines: * (operator)
-formal: mathlib Matrix.mul_assoc [Mathlib/Data/Matrix/Mul.lean:509]
+formal: mathlib Matrix.mul_apply, Matrix.mul_assoc, Matrix.one_mul, Matrix.mul_one
 needs: matrices-r.matrix
 test: [[1,1],[0,1]]² = [[1,2],[0,1]]. not: AB = BA for all 2×2 matrices.
 from: m:based:identity_matrix m:based:set_to_product m:based:scale m:based:linear_combination_of_rows m:based:linear_combination_of_columns m:based:identity m:based:one m:based:is_one m:based:commutator m:based:anticommutator
@@ -67,7 +67,7 @@ why: none
 origin: derived 025.product matrices-r.matrix
 compute: entrywise.
 engines: Sage: basis (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_space.py#L1814) ; AbstractAlgebra: matrix_space (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L8598) ; Macaulay2: elementary (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Bruns.m2#L91)
-formal: mathlib Matrix.stdBasis [Mathlib/LinearAlgebra/Matrix/StdBasis.lean:51]
+formal: mathlib Matrix.stdBasis, Matrix.single_mul_single_same, Matrix.single_mul_single_of_ne (products of matrix units)
 needs: matrices-r.composition 025.product
 test: E_12E_21 = E_11. not: E_12E_12 = E_12.
 from: m:based:zero_matrix m:based:elementary_matrix m:based:zero m:based:zero_vector m:based:sum m:based:linear_combination m:based:add_to_entry m:based:rescale_row m:based:rescale_col m:based:identity_matrix m:based:basis m:based:is_zero
@@ -80,7 +80,7 @@ why: for left modules over noncommutative R the map x ↦ Ax is not left linear:
 origin: native
 compute: matrix–vector product.
 engines: Sage: linear_transformation (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/vector_space_morphism.py#L338) ; Oscar: hom (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/ModulesGraded.jl#L2427) ; AbstractAlgebra: module_homomorphism (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/ModuleHomomorphism.jl#L257) ; GAP: LeftModuleHomomorphismByMatrix (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/vspchom.gd#L167)
-formal: mathlib Matrix.mulVecLin [Mathlib/LinearAlgebra/Matrix/ToLin.lean:298]
+formal: mathlib Matrix.mulVecLin, Matrix.mulVecLin_mul, Matrix.toLin' (bijection for commutative R), Matrix.toLinearMapRight' (row vectors, any R) ; new for the functor on the category of matrices
 needs: matrices-r.composition 025.free 025.product 025.hom-module
 test: [[1,2],[3,4]]·(1,1)ᵀ = (3,7)ᵀ. not: (BA)x = A(Bx) for all square A, B.
 from: m:based:hom api:052-A03 cap:matrices.arithmetic m:based:linear_combination_of_columns cap:tensor-free-modules.free-rank-and-maps api:025-A03 leaf:025-r03 ; Sage acts on rows from the right: x ↦ xA is the transpose convention, also Mathlib CategoryTheory.Mat
@@ -132,7 +132,7 @@ why: finite: no infinite biproducts exist.
 origin: native
 compute: copying.
 engines: Sage: block_matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/special.py#L1785) ; Sage: augment (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix1.pyx#L1779) ; Sage: stack (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix1.pyx#L1486) ; AbstractAlgebra: hcat (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L7675) ; AbstractAlgebra: vcat (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L7616)
-formal: mathlib Matrix.fromBlocks [Mathlib/Data/Matrix/Block.lean:48]
+formal: mathlib Matrix.fromBlocks, Matrix.fromBlocks_multiply (2×2 blocks), Matrix.fromRows, Matrix.fromCols (concatenations), CategoryTheory.Mat_.hasFiniteBiproducts (biproducts in the matrix category of a preadditive category) ; new for CategoryTheory.Mat itself
 needs: matrices-r.composition
 test: (A|B)·(x,y)ᵀ = Ax+By. not: [[A,B],[C,D]] with square blocks has determinant det A det D − det B det C (A = D = 0, B = C = 1_2: the determinant is 1).
 from: m:based:block_matrix m:based:block_sum m:based:augment m:based:stack m:based:concatenate m:based:direct_sum m:based:subdivide m:based:subdivision m:based:subdivisions m:based:subdivision_entry
@@ -171,7 +171,7 @@ why: Euclidean or field for generation: for some PIDs and Dedekind domains SL_n(
 origin: derived matrices-r.composition matrices-r.additive-structure
 compute: O(n) operations each.
 engines: Sage: elementary_matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/special.py#L1129) ; AbstractAlgebra: add_row (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L7479) ; AbstractAlgebra: multiply_row (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L7575) ; AbstractAlgebra: swap_rows (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L7234) ; Macaulay2: rowAdd (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/m2/mutablemat.m2#L157) ; Macaulay2: columnAdd (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/m2/mutablemat.m2#L164) ; Macaulay2: rowSwap (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/m2/mutablemat.m2#L127)
-formal: mathlib Matrix.TransvectionStruct [Mathlib/LinearAlgebra/Matrix/Transvection.lean:142]
+formal: mathlib Matrix.transvection, Matrix.transvection_mul_transvection_same, Matrix.swap, Matrix.rowScale, Matrix.RowEquivalent, Matrix.Pivot.exists_list_transvec_mul_diagonal_mul_list_transvec (generation over a field) ; new for the commutator relation and Euclidean domains
 needs: matrices-r.composition matrices-r.additive-structure
 test: T_12(3)·[[1,0],[0,1]] = [[1,3],[0,1]]. not: scaling a row by 2 is an elementary operation over ℤ.
 from: m:based:elementary_matrix m:based:add_multiple_of_row m:based:add_multiple_of_column m:based:rescale_row m:based:rescale_col m:based:scale m:based:swap_rows m:based:swap_columns m:based:with_added_multiple_of_row m:based:with_added_multiple_of_column m:based:with_rescaled_row m:based:with_rescaled_col m:based:with_swapped_rows m:based:with_swapped_columns m:based:set_row_to_multiple_of_row m:based:set_col_to_multiple_of_col m:based:with_row_set_to_multiple_of_row m:based:with_col_set_to_multiple_of_col ; the set-to-multiple variants with source ≠ target row are singular matrices, not in GL_n
@@ -197,7 +197,7 @@ why: commutative: over ℍ, (BA)ᵀ ≠ AᵀBᵀ for 1×1 matrices i, j.
 origin: native
 compute: index swap.
 engines: Sage: transpose (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_integer_dense.pyx#L5745) ; AbstractAlgebra: transpose (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L1789) ; GAP: TransposedMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L1118) ; Macaulay2: transpose (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/TensorComplexes.m2#L2012) ; Sage: antitranspose (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_integer_dense.pyx#L5796)
-formal: mathlib Matrix.transpose_mul [Mathlib/Data/Matrix/Mul.lean:1236]
+formal: mathlib Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.transposeRingEquiv (square, commutative R), RingEquiv.mopMatrix (square, any R) ; new for the anti-transpose
 needs: matrices-r.composition 025.dual
 test: [[1,2],[3,4]]ᵀ = [[1,3],[2,4]]. not: (AB)ᵀ = AᵀBᵀ.
 from: m:based:transpose m:based:transposed m:based:antitranspose m:based:T
@@ -210,7 +210,7 @@ why: the involution is data; without it the notion does not exist.
 origin: derived matrices-r.transpose matrices-r.entry-map
 compute: conjugation in R.
 engines: Sage: conjugate_transpose (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L16163) ; Macaulay2: conjugate (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/doc_arithmetic.m2#L106)
-formal: mathlib Matrix.conjTranspose [Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean:44]
+formal: mathlib Matrix.conjTranspose, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose
 needs: matrices-r.transpose matrices-r.entry-map
 test: over ℂ, [[i,1]]* = (−i,1)ᵀ. not: (iA)* = iA* for all complex A.
 from: m:based:conjugate m:based:conjugate_transpose m:based:H m:based:is_hermitian m:based:C
@@ -249,7 +249,7 @@ why: R commutative for commutativity.
 origin: derived matrices-r.entries 020.limit
 compute: entrywise.
 engines: Sage: elementwise_product (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L1318) ; SymPy: hadamard_product (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/expressions/hadamard.py#L22)
-formal: mathlib Matrix.hadamard [Mathlib/LinearAlgebra/Matrix/Hadamard.lean:45]
+formal: mathlib Matrix.hadamard, Matrix.hadamard_comm, Matrix.PosSemidef.hadamard (positive semidefinite matrices over ℝ or ℂ)
 needs: matrices-r.entries
 test: [[1,2]]∘[[3,4]] = [[3,8]]. not: A∘1_n = A.
 from: m:based:elementwise_product
@@ -262,7 +262,7 @@ why: commutative for the interchange law.
 origin: derived 025.tensor matrices-r.to-modules
 compute: mnpq products.
 engines: AbstractAlgebra: kronecker_product (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L1832) ; Sage: tensor_product (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L9923) ; GAP: KroneckerProduct (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L1239) ; Macaulay2: tensor (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/ov_modules.m2#L512)
-formal: mathlib Matrix.kronecker [Mathlib/LinearAlgebra/Matrix/Kronecker.lean:279]
+formal: mathlib Matrix.kronecker, Matrix.mul_kronecker_mul, Matrix.trace_kronecker, Matrix.det_kronecker ; new for the rank and A⊗B ≅ B⊗A
 needs: matrices-r.to-modules matrices-r.composition 025.tensor
 test: [2]⊗[[1,1]] = [[2,2]]. not: det(A⊗B) = det A det B for all 2×2 A, B.
 from: m:based:tensor_product
@@ -275,7 +275,7 @@ why: the integers occurring as denominators must be units: 1,…,2n−1 for the 
 origin: derived matrices-r.matrix
 compute: evaluation of the formula.
 engines: Sage: toeplitz (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/special.py#L3897) ; Sage: hankel (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/special.py#L3943) ; Sage: circulant (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/special.py#L1522) ; Sage: hilbert (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/special.py#L3829) ; Sage: lehmer (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/special.py#L954) ; Sage: ones_matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/special.py#L1036)
-formal: mathlib Matrix.circulant [Mathlib/LinearAlgebra/Matrix/Circulant.lean:53]
+formal: mathlib Matrix.circulant, Matrix.circulant_mul_comm (circulants) ; new for the Toeplitz, Hankel, Hilbert and Lehmer matrices and for the isomorphism with R[x]/(x^n−1)
 needs: matrices-r.matrix
 test: the circulant of (1,2,3) has second row (3,1,2). not: every Toeplitz matrix is circulant.
 from: m:based:toeplitz m:based:hankel m:based:circulant m:based:hilbert m:based:lehmer m:based:ones_matrix m:based:zero_pattern_matrix
@@ -353,7 +353,7 @@ why: field and nonzero leading coefficient of f or g for the gcd statement; f = 
 origin: derived 056.matrix-of-map matrices-r.determinant
 compute: copying coefficients.
 engines: Macaulay2: sylvesterMatrix (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Elimination.m2#L240) ; AbstractAlgebra: sylvester_matrix (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Poly.jl#L2897)
-formal: mathlib Polynomial.sylvester [Mathlib/RingTheory/Polynomial/Resultant/Basic.lean:55]
+formal: mathlib Polynomial.sylvester, Polynomial.sylvesterMap, Polynomial.toMatrix_sylvesterMap', Polynomial.resultant, Polynomial.resultant_eq_zero_iff ; new for the dimension of the kernel
 needs: 056.matrix-of-map matrices-r.determinant 022.polynomial-ring
 test: Res(x²−1,x−2) = 3 up to the sign convention. not: Res(f,g) = 0 for coprime f, g of exact degrees over a field.
 from: none ; survey 5.1
@@ -392,7 +392,7 @@ why: commuting partial derivatives give the last two identities.
 origin: derived matrices-r.entry-map matrices-r.trace
 compute: formal differentiation; for symbolic functions decided only up to the engine's simplification.
 engines: SymPy: jacobian (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L3866) ; Macaulay2: jacobian (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/jacobian-doc.m2#L6) ; Sage: curl (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module_element.pyx#L3086) ; Sage: div (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module_element.pyx#L3046)
-formal: new: from MvPolynomial.pderiv
+formal: mathlib fderiv, fderiv_comp (smooth functions, as linear maps), Algebra.PreSubmersivePresentation.jacobiMatrix (relations of a presentation), MvPolynomial.pderiv_comm ; lean-categories LeanCategories/AlgebraicGeometry/HessianSingular.lean (the Hessian matrix of a polynomial at a point) ; new for the matrix of polynomials, its chain rule, divergence and curl
 needs: matrices-r.entry-map matrices-r.composition matrices-r.trace
 test: J(xy,x) = [[y,x],[1,0]]. not: J(g∘f) = J(f)·J(g).
 from: m:based:derivative m:based:curl m:based:div
@@ -405,7 +405,7 @@ why: commutative R for bilinearity over R.
 origin: derived matrices-r.composition matrices-r.additive-structure
 compute: two products.
 engines: Sage: commutator (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix0.pyx#L2519) ; AbstractAlgebra: comm (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Groups.jl#L201)
-formal: mathlib LieRing.of_associative_ring_bracket [Mathlib/Algebra/Lie/OfAssociative.lean:56]
+formal: mathlib LieRing.of_associative_ring_bracket, LinearMap.trace_lie (for endomorphisms) ; new for the anticommutator and for matrices of trace 0 as commutators
 needs: matrices-r.composition matrices-r.additive-structure matrices-r.trace
 test: [E_12,E_21] = E_11−E_22. not: [A,B] = 0 implies A or B is scalar.
 from: m:based:commutator m:based:anticommutator m:based:is_normal
@@ -418,7 +418,7 @@ why: field for a basis: over commutative R, Cayley–Hamilton still gives R[A]x 
 origin: derived endomorphism-modules.cyclic-submodule matrices-r.to-modules
 compute: iterated products with elimination.
 engines: Sage: krylov_matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L19004) ; Sage: krylov_basis (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L19504) ; Sage: krylov_kernel_basis (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L19818) ; Sage: cyclic_subspace (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L13176) ; Sage: maxspin (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L6241) ; Sage: wiedemann (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L6294)
-formal: mathlib Module.AEval [Mathlib/Algebra/Polynomial/Module/AEval.lean:43]
+formal: mathlib Module.AEval (R^n as module over R[t], whose cyclic submodules are the spans here) ; new for the bases of Krylov vectors
 needs: endomorphism-modules.cyclic-submodule matrices-r.to-modules matrices-r.row-echelon
 test: for A = J_2(0), x = e_2 the span is k². not: for x = e_1 the span is k².
 from: m:based:krylov_basis m:based:krylov_matrix m:based:krylov_kernel_basis m:based:cyclic_subspace m:based:maxspin m:based:iterates m:based:wiedemann m:based:decomp_seq
@@ -431,7 +431,7 @@ why: commutative for cyclicity: 1×1 matrices a, b over ℍ.
 origin: derived matrices-r.additive-structure
 compute: n additions; tr(AB) in mn products.
 engines: Sage: trace (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L3638) ; Sage: trace_of_product (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L3674) ; AbstractAlgebra: tr (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L1927) ; GAP: TraceMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L2180) ; Macaulay2: trace (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/doc7.m2#L270)
-formal: mathlib Matrix.trace_mul_comm [Mathlib/LinearAlgebra/Matrix/Trace.lean:171]
+formal: mathlib Matrix.trace, Matrix.trace_add, Matrix.trace_smul, Matrix.trace_mul_comm, Matrix.trace_mul_cycle (for conjugation)
 needs: matrices-r.additive-structure matrices-r.composition
 test: tr [[1,2],[3,4]] = 5. not: tr(AB) = tr A tr B.
 from: m:based:trace m:based:trace_of_product
@@ -470,7 +470,7 @@ why: commutative.
 origin: derived matrices-r.minors
 compute: minors.
 engines: AbstractAlgebra: exterior_power (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L3076) ; Macaulay2: exteriorPower (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/doc7.m2#L224) ; Oscar: exterior_power (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/ExteriorPowers/FreeModules.jl#L11) ; Singular 4.3.2: exteriorPower (matrix.lib)
-formal: mathlib exteriorPower.map [Mathlib/LinearAlgebra/ExteriorPower/Basic.lean:260]
+formal: mathlib exteriorPower.map, exteriorPower.map_comp (on linear maps) ; new for the matrix of minors and its determinant
 needs: matrices-r.minors
 test: C_2(1_3) = 1_3. not: C_2(A+B) = C_2(A)+C_2(B).
 from: m:based:exterior_power
@@ -561,7 +561,7 @@ why: multiplicativity needs the q-commutation relations between entries.
 origin: derived matrices-r.submatrix
 compute: sum over permutations or q-Laplace expansion along rows.
 engines: Sage: quantum_determinant (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L2459)
-formal: new: from Equiv.Perm and Matrix entries
+formal: new from Equiv.Perm ; mathlib Matrix.det_apply (q = 1), Matrix.permanent (q = −1)
 needs: matrices-r.determinant matrices-r.permanent
 test: det_q [[a,b],[c,d]] = ad−qbc. not: det_q(AB) = det_q(A)det_q(B) for matrices over a commutative ring and all q.
 from: m:based:quantum_determinant
@@ -600,7 +600,7 @@ why: [2] over ℤ is injective without left inverse, so the two conditions on D_
 origin: derived matrices-r.determinantal-ideals matrices-r.to-modules
 compute: ideal membership of 1; field: full rank.
 engines: AbstractAlgebra: solve (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Solve.jl#L586) ; Macaulay2: quotient (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/quotient-remainder-doc.m2#L3) ; Sage: is_surjective (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module_morphism.py#L658)
-formal: mathlib Matrix.mulVec_injective_iff [Mathlib/LinearAlgebra/Matrix/ToLin.lean:369]
+formal: mathlib Matrix.mulVec_surjective_iff_exists_right_inverse, Matrix.vecMul_surjective_iff_exists_left_inverse, Matrix.mulVec_injective_iff (injective iff the columns are independent) ; new for the criteria by ideals of minors
 needs: matrices-r.determinantal-ideals matrices-r.to-modules
 test: (2,3) has the right inverse (−1,1)ᵀ over ℤ. not: a surjective map ℤ² → ℤ² can fail to be injective.
 from: m:based:is_injective m:based:is_surjective m:based:is_bijective m:based:is_vector
@@ -613,7 +613,7 @@ why: PID for free kernels: over k[x,y,z] the kernel of (x,y,z) needs 3 generator
 origin: derived 025.kernel matrices-r.to-modules
 compute: field: echelon form; ℤ, k[x]: zero rows of a Hermite form with transformation; ℤ/n: Howell form; k[x_1..x_n]: syzygies; LLL-reduced basis over ℤ as an option.
 engines: Sage: right_kernel_matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L4245) ; AbstractAlgebra: kernel (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Solve.jl#L716) ; Hecke: kernel (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/GrpAb/Dual.jl#L199) ; PARI/GP 2.15.4: matker (built-in help ?matker) ; PARI/GP 2.15.4: matkerint (built-in help ?matkerint) ; GAP: NullspaceIntMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matint.gd#L437) ; GAP: TriangulizedNullspaceMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L672) ; Macaulay2: syz (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/syz-doc.m2#L7) ; SymPy: nullspace (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L3696)
-formal: mathlib Matrix.ker_mulVecLin_eq_bot_iff [Mathlib/LinearAlgebra/Matrix/ToLin.lean:361]
+formal: mathlib Matrix.mulVecLin with LinearMap.ker, LinearMap.finrank_range_add_finrank_ker (dimension over a field), Submodule.basisOfPid (a basis over a PID) ; new for saturatedness and for the common kernel
 needs: 025.kernel matrices-r.to-modules matrices-r.hermite-form
 test: ker (2,3) over ℤ is ℤ(3,−2). not: (6,−4) is a basis of ker (2,3) over ℤ.
 from: api:001-A48 leaf:001-r48 cap:matrices.kernel m:based:kernel m:based:right_kernel m:based:left_kernel m:based:right_kernel_matrix m:based:left_kernel_matrix m:based:kernel_on m:based:integer_kernel m:based:nullity m:based:basis_matrix op:finite_dimensional_modules_with_basis:FiniteDimensionalModulesWithBasis.MorphismMethods.kernel op:finite_dimensional_modules_with_basis:FiniteDimensionalModulesWithBasis.ParentMethods.annihilator op:finite_dimensional_modules_with_basis:FiniteDimensionalModulesWithBasis.ParentMethods.annihilator_basis
@@ -639,7 +639,7 @@ why: the determinantal criterion uses the PID; over k[x,y], solvability is ideal
 origin: derived 001.pullback matrices-r.kernel matrices-r.image
 compute: field: echelon form; ℤ, k[x]: Smith or Hermite form with transformations, or Dixon lifting; ℤ/n: Howell form; k[x_1..x_n]: Gröbner bases with change matrix.
 engines: Sage: solve_right (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L427) ; Sage: solve_left (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L197) ; AbstractAlgebra: solve (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Solve.jl#L586) ; AbstractAlgebra: can_solve_with_solution_and_kernel (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Solve.jl#L678) ; PARI/GP 2.15.4: matsolve (built-in help ?matsolve) ; PARI/GP 2.15.4: matinverseimage (built-in help ?matinverseimage) ; GAP: SolutionIntMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matint.gd#L465) ; GAP: SolutionNullspaceIntMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matint.gd#L494) ; Macaulay2: quotient (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/quotient-remainder-doc.m2#L3) ; SymPy: gauss_jordan_solve (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L5543)
-formal: new: from Matrix.mulVecLin and AddSubgroup cosets
+formal: new for the coset of solutions and the rank criterion ; mathlib Matrix.range_mulVecLin (the image is the span of the columns)
 needs: matrices-r.kernel matrices-r.image matrices-r.determinantal-ideals
 test: 2x+3y = 1 over ℤ: (−1,1)+ℤ(3,−2). not: 2x+4y = 1 is solvable over ℤ.
 from: m:based:solve_right m:based:solve_left m:based:linear_dependence m:based:preimage m:based:inverse_image
@@ -665,7 +665,7 @@ why: field: [2] over ℤ has no row multiple with pivot 1. The order of the colu
 origin: native
 compute: exact computable fields: elimination on (A|1) returns (E|P). Floating point: only with pivoting and a rank tolerance.
 engines: Sage: echelon_form (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L8490) ; Sage: extended_echelon_form (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L8848) ; AbstractAlgebra: rref (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L2582) ; Hecke: rref (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/Sparse/Rref.jl#L9) ; GAP: TriangulizeMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L1385) ; GAP: SemiEchelonMatTransformation (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L992) ; SymPy: rref (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L3483) ; Macaulay2: reducedRowEchelonForm (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/m2/mutablemat.m2#L357)
-formal: mathlib Matrix.IsReducedRowEchelon [Mathlib/LinearAlgebra/Matrix/Echelon/Basic.lean:88]
+formal: mathlib Matrix.IsRowEchelon, Matrix.IsReducedRowEchelon, Echelon.Decomposition (a certificate L·σA in echelon form), Echelon.Decomposition.rank_eq ; new for existence and uniqueness of the reduced form
 needs: matrices-r.elementary-operations matrices-r.image
 test: [[1,2],[3,4]] over ℚ has E = 1_2, P = A⁻¹. not: A and Aᵀ have the same reduced row echelon form.
 from: m:based:echelon_form m:based:rref m:based:echelonize m:based:extended_echelon_form m:based:pivots m:based:nonpivots m:based:pivot_rows op:finite_dimensional_modules_with_basis:FiniteDimensionalModulesWithBasis.ParentMethods.echelon_form op:modules_with_basis:ModulesWithBasis.ParentMethods.echelon_form m:based:echelonized_basis_matrix m:based:EchelonMatrixKey m:based:is_equal_subspace
@@ -691,7 +691,7 @@ why: field; [[0,1],[1,0]] needs P. Over a domain see .fraction-free-lu.
 origin: native
 compute: exact fields; over floating point numbers with partial pivoting an approximation PA ≈ LU with backward error control.
 engines: Sage: LU (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L14101) ; AbstractAlgebra: lu (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L2184) ; SymPy: LUdecomposition (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L5492) ; Macaulay2: LUdecomposition (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/LU-doc.m2#L2) ; Singular 4.3.2: ludecomp (kernel command)
-formal: new: LU factorisation
+formal: mathlib Echelon.Decomposition (certificate: L·PA is in echelon form for a lower triangular L with nonzero diagonal) ; new for existence, the form PA = LU and uniqueness
 needs: matrices-r.elementary-operations matrices-r.permutation-matrix matrices-r.determinant
 test: [[2,1],[4,5]] = [[1,0],[2,1]]·[[2,1],[0,3]]. not: [[0,1],[1,0]] has an LU decomposition with P = 1.
 from: m:based:LU
@@ -704,7 +704,7 @@ why: domain: exact division d_{i−1} | (minor combinations) is Sylvester's iden
 origin: derived matrices-r.minors
 compute: every domain with exact division; entries bounded by Hadamard.
 engines: AbstractAlgebra: fflu (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L2356) ; SymPy: LUdecompositionFF (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L5506) ; Sage: echelon_form (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L8490)
-formal: new: Bareiss / Desnanot–Jacobi identity
+formal: mathlib Echelon.Decomposition (certificate over a commutative ring, produced by a Bareiss elimination in the tactic library) ; new for the statement on minors and the exact divisions
 needs: matrices-r.minors matrices-r.lu-decomposition
 test: [[2,1],[4,5]]: d = (2,6), L = [[2,0],[4,6]], U = [[2,1],[0,6]]. not: the intermediate entries are fractions.
 from: m:based:det
@@ -782,7 +782,7 @@ why: PID, more generally elementary divisor rings: over k[x,y], diag(x,y) is not
 origin: native
 compute: ℤ, k[x] with k computable, ℤ_(p), valuation rings; not every engine offers other PIDs.
 engines: Sage: smith_form (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L16609) ; AbstractAlgebra: snf_with_transform (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L6372) ; PARI/GP 2.15.4: matsnf (built-in help ?matsnf) ; GAP: SmithNormalFormIntegerMatTransforms (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matint.gd#L190) ; Macaulay2: smithNormalForm (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/smithNormalForm-doc.m2#L2) ; SymPy: smith_normal_decomp (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/normalforms.py#L57) ; Singular 4.3.2: smith (jacobson.lib)
-formal: mathlib Submodule.exists_smith_normal_form_of_le [Mathlib/LinearAlgebra/FreeModule/PID.lean:470]
+formal: mathlib Submodule.smithNormalForm (bases of a finite free module over a PID and of a submodule in which the inclusion is diagonal; without divisibility of the entries) ; new for matrices with U and V, for d_1 | d_2 | … and uniqueness
 needs: matrices-r.hermite-form matrices-r.elementary-operations
 test: diag(2,3) has D = diag(1,6) with U = [[−1,1],[−3,2]], V = [[1,−3],[1,−2]]. not: D = diag(2,3) is a Smith form.
 from: m:based:smith_form cap:matrices.smith-normal-form m:based:elementary_divisors leaf:052-r05 api:052-A05 ; M2 returns the diagonal without the ascending divisibility order, survey 5.2
@@ -821,7 +821,7 @@ why: PID for the summand statement: over k[x,y] the saturated submodule generate
 origin: derived matrices-r.smith-form matrices-r.kernel
 compute: kernel of a kernel; or p-saturation for the primes dividing D_r.
 engines: Sage: saturation (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_integer_dense.pyx#L2163) ; Sage: index_in_saturation (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_integer_dense.pyx#L2243) ; Hecke: saturate (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/GrpAb/GrpAbFinGen.jl#L2250) ; PARI/GP 2.15.4: matrixqz (built-in help ?matrixqz) ; GAP: ComplementIntMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matint.gd#L409)
-formal: new: from Submodule.torsion of the quotient
+formal: lean-categories LeanCategories/Lattices/Valued/Sublattice.lean (saturation of a submodule over a domain, primitive = torsion-free quotient = equal to its saturation) ; new for the order ideal of Sat(L)/L and the criterion by minors
 needs: matrices-r.smith-form matrices-r.kernel matrices-r.determinantal-ideals
 test: Sat(ℤ(2,4)) = ℤ(1,2), index 2. not: (3,5) generates a non-saturated subgroup of ℤ².
 from: m:based:saturation m:based:index_in_saturation cap:matrices.kernel
@@ -886,7 +886,7 @@ why: field: pivots are inverted.
 origin: native
 compute: exact fields; floating point: Householder reductions, approximate.
 engines: Sage: hessenberg_form (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L3732) ; AbstractAlgebra: hessenberg (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L4807) ; PARI/GP 2.15.4: mathess (built-in help ?mathess) ; Singular 4.3.2: hessenberg (linalg.lib) ; SymPy: upper_hessenberg_decomposition (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L5516)
-formal: mathlib Matrix.IsUpperHessenberg [Mathlib/LinearAlgebra/Matrix/Hessenberg/Defs.lean:39]
+formal: mathlib Matrix.IsUpperHessenberg, Matrix.Hessenberg.Similarity (certificate of a similarity), Matrix.Hessenberg.Similarity.charpoly_eq ; new for existence and for the criterion of cyclicity
 needs: matrices-r.elementary-operations matrices-r.characteristic-polynomial
 test: every 2×2 matrix is Hessenberg with P = 1. not: H is uniquely determined by A.
 from: m:based:hessenberg_form m:based:hessenbergize
@@ -951,7 +951,7 @@ why: field: [[1,1],[0,2]] is diagonalizable over ℤ, [[1,1],[0,3]] over ℚ and
 origin: derived endomorphism-modules.diagonalizable matrices-r.minimal-polynomial
 compute: exact fields with root finding.
 engines: Sage: is_diagonalizable (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L12440) ; Sage: diagonalization (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L12320) ; SymPy: diagonalize (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L3731) ; Sage: eigenmatrix_right (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L7893)
-formal: mathlib Module.End.HasEigenvector [Mathlib/LinearAlgebra/Eigenspace/Basic.lean:435]
+formal: mathlib Module.End.HasEigenvector, Module.End.isSemisimple_of_squarefree_aeval_eq_zero, Module.End.IsFinitelySemisimple.iSup_maxGenEigenspace_eq_top_iff (parts of the criterion) ; new for the criterion by the minimal polynomial and the pair (D,P)
 needs: endomorphism-modules.diagonalizable matrices-r.minimal-polynomial matrices-r.diagonal
 test: [[0,1],[1,0]] over ℚ is similar to diag(1,−1). not: it is diagonalizable over 𝔽_2.
 from: m:based:is_diagonalizable m:based:diagonalization m:based:eigenmatrix_left m:based:eigenmatrix_right
@@ -977,7 +977,7 @@ why: over ℚ or ℤ the order may be infinite: [[1,1],[0,1]].
 origin: derived matrices-r.unit-group
 compute: 𝔽_q with factorization of q^i−1; ℤ, ℚ: check μ_A is a product of distinct cyclotomic polynomials.
 engines: Sage: multiplicative_order (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix0.pyx#L5089) ; GAP: ProjectiveOrder (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L823) ; GAP: Order (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/arith.gd#L2015)
-formal: mathlib orderOf [Mathlib/GroupTheory/OrderOfElement.lean:184]
+formal: mathlib orderOf (order in any monoid) ; new for the projective order, the formula over 𝔽_q and the bound over ℤ
 needs: matrices-r.unit-group matrices-r.minimal-polynomial
 test: [[0,−1],[1,1]] has order 6. not: J_2(1) has finite order over ℚ.
 from: m:based:multiplicative_order
@@ -1003,7 +1003,7 @@ why: finite graph.
 origin: derived matrices-r.permutation-matrix matrices-r.block-diagonal
 compute: Tarjan's algorithm.
 engines: SymPy: strongly_connected_components_decomposition (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L5606)
-formal: mathlib Matrix.BlockTriangular [Mathlib/LinearAlgebra/Matrix/Block.lean:68]
+formal: mathlib Matrix.BlockTriangular, Matrix.BlockTriangular.charpoly_eq (product over the blocks) ; new for the permutation given by the strongly connected components
 needs: matrices-r.permutation-matrix matrices-r.block-diagonal
 test: [[1,0],[1,1]] becomes upper triangular after swapping. not: a dense matrix becomes block triangular by permutations.
 from: m:based:is_triangular m:based:zero_pattern_matrix
@@ -1042,7 +1042,7 @@ why: characteristic 2 separates alternating from skew-symmetric: 1_2 over 𝔽_2
 origin: derived matrices-r.transpose matrices-r.conjugate-transpose
 compute: decidable equality of entries; for floating point entries only up to a tolerance, which is not an equivalence relation.
 engines: Sage: is_symmetric (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix0.pyx#L4130) ; Sage: is_skew_symmetric (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix0.pyx#L4439) ; Sage: is_alternating (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix0.pyx#L4487) ; Sage: is_hermitian (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix0.pyx#L4307) ; Sage: is_unitary (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L10267) ; Sage: is_normal (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L10378) ; Sage: is_triangular (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L10227) ; AbstractAlgebra: is_symmetric (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L1757) ; GAP: IsDiagonalMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L92) ; GAP: IsUpperTriangularMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L122) ; GAP: IsMonomialMatrix (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L1191)
-formal: mathlib Matrix.IsSymm [Mathlib/LinearAlgebra/Matrix/Symmetric.lean:35]
+formal: mathlib Matrix.IsSymm, Matrix.IsHermitian, Matrix.IsDiag, Matrix.IsUpperTriangular, Matrix.IsLowerTriangular, Matrix.orthogonalGroup, Matrix.unitaryGroup, IsStarNormal, LinearMap.BilinForm.IsAlt (of the form) ; new for skew-symmetric and alternating matrices as predicates
 needs: matrices-r.transpose matrices-r.conjugate-transpose
 test: [[0,1],[−1,0]] is alternating, orthogonal and normal. not: every normal real matrix is symmetric.
 from: m:based:is_symmetric m:based:is_skew_symmetric m:based:is_alternating m:based:is_hermitian m:based:is_skew_hermitian m:based:is_unitary m:based:is_normal m:based:is_diagonal m:based:is_triangular m:based:is_scalar m:based:is_square m:based:is_identity m:based:is_one m:based:is_zero
@@ -1068,7 +1068,7 @@ why: characteristic ≠ 2: [[0,1],[1,0]] over 𝔽_2 is alternating and not cong
 origin: native
 compute: exact fields; Bunch–Kaufman pivoting for floating point as an approximation.
 engines: Sage: indefinite_factorization (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L14847) ; Sage: block_ldlt (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L15293) ; PARI/GP 2.15.4: qfgaussred (built-in help ?qfgaussred) ; SymPy: LDLdecomposition (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L5489) ; Hecke: diagonal_with_transform (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/QuadForm/Herm/Spaces.jl#L146) ; Hecke: diagonal (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/QuadForm/Herm/Spaces.jl#L144)
-formal: mathlib LinearMap.BilinForm.exists_orthogonal_basis [Mathlib/LinearAlgebra/QuadraticForm/Basic.lean:1325]
+formal: mathlib LinearMap.BilinForm.exists_orthogonal_basis, LDL.lower_conj_diag (positive definite matrices over ℝ or ℂ only) ; new for LDLᵀ over a field and the block version
 needs: matrices-r.congruence-gram matrices-r.elementary-operations
 test: [[1,2],[2,1]] = LDLᵀ with L = [[1,0],[2,1]], D = diag(1,−3). not: [[0,1],[1,0]] over ℚ has an LDLᵀ form with diagonal D and P = 1.
 from: m:based:indefinite_factorization m:based:block_ldlt
@@ -1094,7 +1094,7 @@ why: leading minors do not suffice for semidefinite: diag(0,−1).
 origin: derived matrices-r.symmetric-diagonalization matrices-r.determinant
 compute: exact ordered fields; over computable reals positivity is semidecidable; floating point through a Cholesky attempt.
 engines: Sage: is_positive_definite (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L15783) ; Sage: is_positive_semidefinite (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L15657) ; Hecke: is_positive_definite (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/Misc/Matrix.jl#L400) ; PARI/GP 2.15.4: qfsign (built-in help ?qfsign) ; Sage: inverse_positive_definite (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L13980) ; SymPy: is_positive_definite (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L3746)
-formal: mathlib Matrix.PosDef [Mathlib/LinearAlgebra/Matrix/PosDef.lean:180]
+formal: mathlib Matrix.PosDef, Matrix.posDef_iff_dotProduct_mulVec, Matrix.IsHermitian.posDef_iff_eigenvalues_pos (over ℝ or ℂ), Matrix.PosDef.inv ; new for the criteria by minors and by LDLᵀ
 needs: matrices-r.symmetric-diagonalization matrices-r.determinant
 test: [[2,1],[1,2]] is positive definite. not: [[1,2],[2,1]] is positive definite.
 from: m:based:is_positive_definite m:based:is_positive_semidefinite m:based:inverse_positive_definite
@@ -1107,7 +1107,7 @@ why: square roots of positive elements: over ℚ, [2] = LL* has no rational solu
 origin: derived matrices-r.symmetric-diagonalization matrices-r.positive-definite
 compute: exact over real algebraic numbers; over floating point an approximation of L.
 engines: Sage: cholesky (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L13594) ; SymPy: cholesky (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L5485)
-formal: mathlib LDL.lower_conj_diag [Mathlib/Analysis/Matrix/LDL.lean:119]
+formal: mathlib LDL.lower_conj_diag (S = LDL* over ℝ or ℂ) ; new for S = LL*, uniqueness and real closed fields
 needs: matrices-r.symmetric-diagonalization matrices-r.positive-definite
 test: [[4,2],[2,2]] = LLᵀ with L = [[2,0],[1,1]]. not: [[1,2],[2,1]] has a Cholesky factor.
 from: m:based:cholesky ; matrix form of based-lattices.cholesky, whose object is a lattice with form and basis
@@ -1146,7 +1146,7 @@ why: square roots: over ℚ the column (1,1) has no unit multiple. Full column r
 origin: derived matrices-r.gram-schmidt
 compute: exact over real algebraic numbers; a floating point result is an approximation with QR = A+E, ‖E‖ small.
 engines: Sage: QR (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L10961) ; PARI/GP 2.15.4: matqr (built-in help ?matqr) ; Macaulay2: QRDecomposition (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/m2/mutablemat.m2#L301) ; SymPy: QRdecomposition (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L5513)
-formal: new: from InnerProductSpace.gramSchmidtOrthonormalBasis
+formal: mathlib InnerProductSpace.gramSchmidtOrthonormalBasis, InnerProductSpace.gramSchmidtOrthonormalBasis_inv_isUpperTriangular (the coordinate matrix is upper triangular) ; new for the matrix statement, the thin form and uniqueness
 needs: matrices-r.gram-schmidt
 test: [[3],[4]] = (3/5,4/5)ᵀ·[5]. not: Q and R are unique for A = 0.
 from: m:based:QR
@@ -1211,7 +1211,7 @@ why: algebraically closed for triangular form; unitary needs the hermitian form.
 origin: derived endomorphism-modules.triangularizable matrices-r.gram-schmidt
 compute: QR iteration, floating point: ŨT̃Ũ* = A+E with small E; the eigenvalues of non-normal A can move by ε^{1/n}.
 engines: Sage 10.9: schur() for matrices over RDF, CDF (sage/matrix/matrix_double_dense.pyx) ; Macaulay2: eigenvalues (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/eigenvalues-doc.m2#L6)
-formal: new: Schur triangularisation from Module.End.exists_eigenvalue
+formal: new from Module.End.exists_eigenvalue ; mathlib Matrix.IsHermitian.spectral_theorem (hermitian matrices only)
 needs: endomorphism-modules.triangularizable matrices-r.gram-schmidt
 test: J_2(1) is its own Schur form. not: T is unique.
 from: m:based:eigenvalues
@@ -1224,7 +1224,7 @@ why: conjugation and square roots.
 origin: derived matrices-r.svd matrices-r.principal-square-root
 compute: Newton iteration U_{k+1} = (U_k+U_k^{-*})/2, approximation; exact over algebraic numbers.
 engines: none
-formal: new: polar decomposition of matrices
+formal: new for U and uniqueness ; mathlib CFC.abs (the factor P = (A*A)^{1/2})
 needs: matrices-r.svd matrices-r.principal-square-root
 test: [−2] = (−1)·2. not: U is unique for A = 0.
 from: none ; survey 5.2 table of inexact decompositions
@@ -1263,7 +1263,7 @@ why: convergence: complete normed algebra, or nilpotent with denominators k!.
 origin: derived endomorphism-modules.polynomial-action
 compute: nilpotent: exact; symbolic through Jordan form; floating point by scaling and squaring, an approximation.
 engines: Sage: exp (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L16517) ; SymPy: exp (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L4981) ; Hecke: exp (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/LocalField/Elem.jl#L751) ; AbstractAlgebra: exp (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/AbsSeries.jl#L982)
-formal: mathlib NormedSpace.exp [Mathlib/Analysis/Normed/Algebra/Exponential.lean:132]
+formal: mathlib NormedSpace.exp, Matrix.exp_add_of_commute, Matrix.exp_conj, IsNilpotent.exp (nilpotent elements of a ℚ-algebra) ; new for det exp A = e^{tr A} and the logarithm on unipotent matrices
 needs: endomorphism-modules.polynomial-action matrices-r.unit-group
 test: exp [[0,1],[0,0]] = [[1,1],[0,1]]. not: exp(A+B) = exp A exp B for E_12 and E_21.
 from: m:based:exp
@@ -1276,7 +1276,7 @@ why: an absolute value on R.
 origin: derived 056.standard-pairing
 compute: exact algebraic values for number field entries; floating point otherwise, ‖·‖_2 by singular values.
 engines: Sage: norm (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L16260) ; SymPy: norm (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L5249) ; SymPy: condition_number (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L4441)
-formal: mathlib Matrix.linfty_opNorm_def [Mathlib/Analysis/Matrix/Normed.lean:326]
+formal: mathlib Matrix.linfty_opNorm_def, Matrix.linfty_opNorm_mul, Matrix.frobenius_norm_def, Matrix.frobenius_norm_mul, Matrix.l2_opNorm_mul ; new for the 1-norm (the ∞-norm of the transpose), ‖A‖_2 = σ_1 and the condition number
 needs: 056.standard-pairing matrices-r.singular-values
 test: [[1,2],[3,4]]: ‖·‖_1 = 6, ‖·‖_∞ = 7, ‖·‖_F = √30. not: ‖A‖_F = ‖A‖_2 for all A.
 from: m:based:norm m:based:normalized
@@ -1289,7 +1289,7 @@ why: real or complex absolute value; over ℤ_p the bound is |det A| ≤ ∏max|
 origin: derived matrices-r.determinant matrices-r.gram-schmidt
 compute: upper bound in floating point rounded up, used as a certificate for modular algorithms.
 engines: Sage: hadamard_bound (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L15972)
-formal: new: Hadamard's inequality (Matrix.det_le is the weaker n!-bound)
+formal: mathlib Orientation.abs_volumeForm_apply_le (the inequality for n vectors in a real inner product space of dimension n), Orientation.abs_volumeForm_apply_of_pairwise_orthogonal (equality for orthogonal vectors) ; new for matrices, for ℂ and the converse of the equality case (Matrix.det_le is the weaker n!-bound)
 needs: matrices-r.determinant matrices-r.gram-schmidt
 test: |det [[1,2],[3,4]]| = 2 ≤ √5·5. not: |det A| ≤ ∏|a_ii|.
 from: m:based:hadamard_bound
@@ -1302,7 +1302,7 @@ why: PID (gcd domain) so that the ideals are principal and d exists.
 origin: derived matrices-r.determinantal-ideals 023.fraction-field
 compute: gcd and lcm of finitely many entries.
 engines: Sage: height (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_integer_dense.pyx#L1515) ; Sage: denominator (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L3506) ; AbstractAlgebra: content (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L1996) ; SymPy: content (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/polys/matrices/domainmatrix.py#L2176) ; Sage: gcd (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_integer_dense.pyx#L5672)
-formal: mathlib Finset.gcd [Mathlib/Algebra/GCDMonoid/Finset.lean:125]
+formal: mathlib Finset.gcd, Finset.extract_gcd (family divided by its gcd), IsLocalization.exist_integer_multiples_of_finite (a common denominator) ; new for the height and the least denominator
 needs: matrices-r.determinantal-ideals 023.fraction-field
 test: [[1/2,1/3]] has denominator 6. not: the denominator of A+B is the lcm of the denominators.
 from: m:based:height m:based:gcd m:based:denominator
@@ -1315,7 +1315,7 @@ why: 2PQ < N for uniqueness.
 origin: derived matrices-r.base-change
 compute: half-extended Euclid per entry.
 engines: Sage: rational_reconstruction (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_integer_dense.pyx#L3513) ; Sage: lift_centered (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix1.pyx#L833) ; Hecke: rational_reconstruction (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/LinearAlgebra/Solve.jl#L118) ; AbstractAlgebra: lift (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/AbsSeries.jl#L95)
-formal: new: uniqueness lemma for fractions modulo N
+formal: new for the fractions ; mathlib ZMod.valMinAbs, ZMod.valMinAbs_mem_Ioc (the centred lift)
 needs: matrices-r.base-change
 test: 34 mod 101 with P = Q = 7 is 1/3. not: the centred lift of 3 mod 5 is 3 (it is −2).
 from: m:based:rational_reconstruction m:based:lift m:based:lift_centered m:based:Mod m:based:mod
@@ -1354,7 +1354,7 @@ why: for polyhedral K it suffices to test the finitely many pairs of generators 
 origin: derived 056.standard-pairing matrices-r.exponential
 compute: polyhedral cones with exact ordered field entries.
 engines: Sage: is_positive_operator_on (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L18239) ; Sage: is_cross_positive_on (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L18407) ; Sage: is_Z_operator_on (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L18543) ; Sage: is_lyapunov_like_on (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L18661)
-formal: mathlib PointedCone.map (invariance as map ≤) [Mathlib/Geometry/Convex/Cone/Pointed.lean:255]
+formal: mathlib PointedCone.map (invariance is map ≤), PointedCone.dual ; new for the predicates and the exponential criterion
 needs: 056.standard-pairing matrices-r.exponential
 test: on K = ℝ²_{≥0}, [[−1,1],[0,2]] is cross-positive. not: it is a positive operator on K.
 from: m:based:is_positive_operator_on m:based:is_cross_positive_on m:based:is_Z_operator_on m:based:is_lyapunov_like_on
@@ -1367,7 +1367,7 @@ why: decidable equality with 0 (computability).
 origin: derived 053.support matrices-r.entries
 compute: count.
 engines: Sage: hamming_weight (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module_element.pyx#L3813) ; Sage: nonzero_positions (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix0.pyx#L4913) ; Sage: density (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L10706) ; Hecke: nnz (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/Sparse/Matrix.jl#L137) ; AbstractAlgebra: is_zero_entry (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L475)
-formal: mathlib hammingNorm [Mathlib/InformationTheory/Hamming.lean:141]
+formal: mathlib hammingNorm, hammingDist, Hamming.dist_eq_hammingDist (metric on the type synonym Hamming) ; new for density and bandwidth
 needs: 053.support matrices-r.entries
 test: wt(1,0,2) = 2. not: wt(x+y) = wt(x)+wt(y).
 from: m:based:hamming_weight m:based:density m:based:get_bandwidth m:based:nonzero_positions m:based:nonzero_positions_in_row m:based:nonzero_positions_in_column m:based:support m:based:find

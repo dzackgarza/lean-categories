@@ -15,7 +15,7 @@ why: only finite intersections are required: definition; unions are arbitrary, n
 origin: native
 compute: finite X: check the family, where binary unions suffice. Infinite X: τ is given by a basis or a construction.
 engines: none
-formal: mathlib TopCat, TopologicalSpace
+formal: mathlib TopCat, TopologicalSpace, TopologicalSpace.ofClosed, TopologicalSpace.mkOfNhds ; new for the construction from a closure operator
 needs: 001.powerset
 test: {∅,{1},{1,2}} on {1,2}. not: {∅,{1},{2}} on {1,2}.
 from: op:sets_cat:Sets.SubcategoryMethods.Topological con:Topological api:082-A01 leaf:082-r01 cat:topological_spaces:TopologicalSpaces
@@ -28,7 +28,7 @@ why: finite intersections: definition.
 origin: native
 compute: finite X; otherwise a rule for basic opens.
 engines: none
-formal: mathlib TopologicalSpace.generateFrom, TopologicalSpace.IsTopologicalBasis
+formal: mathlib TopologicalSpace.generateFrom, TopologicalSpace.isTopologicalBasis_of_subbasis, continuous_generateFrom_iff ; new for the category of sets with a family of subsets and the adjunction
 needs: 082.topological-space
 test: open rays generate the usual topology of ℝ. not: {{1},{2}} is a basis of a topology on {1,2,3}.
 from: ; Mathlib Topology/Bases.lean
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: finite spaces: decidable. Otherwise a proof, or a modulus on basic opens.
 engines: none
-formal: mathlib ContinuousMap
+formal: mathlib ContinuousMap, continuous_generateFrom_iff (test on a subbasis)
 needs: 082.generated-topology 001.map
 test: x ↦ x² on ℝ. not: the floor function ℝ → ℝ.
 from: ; Mathlib Topology/Category/TopCat/Basic.lean
@@ -80,7 +80,7 @@ why: none
 origin: derived frames.opens 082.topological-space
 compute: finite X.
 engines: none
-formal: mathlib topCatOpToFrm
+formal: mathlib topCatOpToFrm, Locale.adjunctionTopToLocalePT ; new for the reconstruction of a sober space
 needs: frames.opens
 test: O(point) = {0<1}. not: O distinguishes Ind({a,b}) from a point.
 from: ; survey 2.8
@@ -119,7 +119,7 @@ why: none for the functor; finite spaces are a special case of its image.
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib Topology.WithUpperSet, AlexandrovDiscrete
+formal: mathlib Topology.WithUpperSet, Topology.IsUpperSet.monotone_iff_continuous, orderIsoSpecializationWithUpperSetTopology, homeoWithUpperSetTopologyorderIso (spaces with AlexandrovDiscrete), Finite.toAlexandrovDiscrete ; new for the functor Preord→Top and the adjunction
 needs: 082.specialization 008.upper-sets
 test: Alex({0<1}) is the Sierpiński space. not: ℝ is in the essential image.
 from: ; Mathlib Topology/Order/UpperLowerSetTopology.lean
@@ -158,7 +158,7 @@ why: none
 origin: native
 compute: as the ambient space.
 engines: none
-formal: mathlib Topology.IsEmbedding, Topology.IsInducing
+formal: mathlib Topology.IsEmbedding, Topology.IsInducing.continuous_iff ; new for the embeddings as the regular monomorphisms
 needs: 082.topological-space 001.map
 test: [0,1/2) is open in the subspace [0,1] of ℝ. not: an open set of a subspace is open in the ambient space.
 from: api:082-A02 leaf:082-r02
@@ -171,7 +171,7 @@ why: none
 origin: derived 082.colimit 082.forget-to-sets
 compute: finite X.
 engines: none
-formal: mathlib Topology.IsQuotientMap
+formal: mathlib Topology.IsQuotientMap, Topology.IsQuotientMap.lift, TopCat.effectiveEpi_iff_isQuotientMap
 needs: 082.colimit 001.quotient 082.forget-to-sets
 test: [0,1]/(0~1) ≅ circle. not: every surjective continuous map is a quotient map ([0,1) → circle).
 from: ; survey 2.8
@@ -210,7 +210,7 @@ why: every space Z in the definition of proper: ℝ → point is closed but not 
 origin: native
 compute: finite spaces: all opens, all fibres. Otherwise by proof.
 engines: none
-formal: mathlib IsOpenMap, IsClosedMap, IsProperMap, IsLocalHomeomorph, IsCoveringMap
+formal: mathlib IsOpenMap, IsClosedMap, IsProperMap, isProperMap_iff_universally_closed, isProperMap_iff_isClosedMap_and_compact_fibers, IsLocalHomeomorph, IsCoveringMap, IsCoveringMap.isLocalHomeomorph, IsLocalHomeomorph.isOpenMap
 needs: 082.continuous-map 082.limit 082.is-compact 082.homeomorphism
 test: t ↦ e^{2πit}, ℝ → circle, is a covering and is not proper. not: every local homeomorphism is a covering ((0,2) → circle, t ↦ e^{2πit}).
 from: ; Mathlib Topology/Maps/Basic.lean, Topology/Maps/Proper/Basic.lean, Topology/IsLocalHomeomorph.lean, Topology/Covering/Basic.lean
@@ -223,7 +223,7 @@ why: none
 origin: native
 compute: finite X: T₁ iff discrete. In general by proof.
 engines: none
-formal: mathlib T0Space, T1Space, RegularSpace, NormalSpace
+formal: mathlib T0Space, T1Space, R1Space, T2Space, RegularSpace, T3Space, CompletelyRegularSpace, T35Space, NormalSpace, T4Space
 needs: 082.topological-space
 test: ℝ is normal. not: the cofinite topology on ℤ is T₂.
 from: ; survey 2.8
@@ -236,7 +236,7 @@ why: none
 origin: native
 compute: finite X.
 engines: none
-formal: mathlib SeparationQuotient
+formal: mathlib SeparationQuotient, SeparationQuotient.instT0Space, SeparationQuotient.isOpenMap_mk, SeparationQuotient.isClosedMap_mk, SeparationQuotient.lift, SeparationQuotient.continuous_lift_iff ; new for the functor and the adjunction
 needs: 082.quotient-space 082.separation-axioms
 test: Ind(X) ↦ point for X ≠ ∅. not: it is always Hausdorff.
 from: ; Mathlib Topology/Separation/Basic.lean
@@ -249,7 +249,7 @@ why: none
 origin: native
 compute: finite T₀ spaces are sober.
 engines: none
-formal: mathlib QuasiSober with T0Space
+formal: mathlib QuasiSober with T0Space, irreducibleSetEquivPoints, R1Space.quasiSober ; new for the sobrification as a reflection
 needs: 082.opens-functor 082.kolmogorov-quotient
 test: spectra of commutative rings. not: the cofinite topology on ℤ.
 from: ; Mathlib Topology/Sober.lean
@@ -262,7 +262,7 @@ why: finite subcover is the definition; products over any index set.
 origin: native
 compute: finite spaces: true. Otherwise by proof; decidable for finite simplicial complexes and polyhedra.
 engines: none
-formal: mathlib IsCompact, CompactSpace, Pi.compactSpace
+formal: mathlib CompactSpace, isCompact_iff_finite_subcover, isCompact_iff_ultrafilter_le_nhds, IsCompact.image, IsClosed.isCompact, Pi.compactSpace
 needs: 082.limit
 test: {0,1}^ℕ. not: ℝ.
 from: cat:topological_spaces:TopologicalSpaces.Compact cat:topological_spaces:TopologicalSpaces.Compact.CartesianProducts op:topological_spaces:TopologicalSpaces.Compact.CartesianProducts.extra_super_categories op:topological_spaces:TopologicalSpaces.SubcategoryMethods.Compact
@@ -275,7 +275,7 @@ why: none
 origin: native
 compute: finite X: graph connectivity of the specialization preorder. Otherwise by proof; finite complexes: decidable.
 engines: none
-formal: mathlib ConnectedSpace
+formal: mathlib ConnectedSpace, isPreconnected_iff_subset_of_disjoint, preconnectedSpace_of_forall_constant, IsConnected.image, instConnectedSpaceForall
 needs: 082.discrete-and-indiscrete 082.limit
 test: ℝ^ℕ. not: ℚ.
 from: cat:topological_spaces:TopologicalSpaces.Connected cat:topological_spaces:TopologicalSpaces.Connected.CartesianProducts op:topological_spaces:TopologicalSpaces.Connected.CartesianProducts.extra_super_categories op:topological_spaces:TopologicalSpaces.SubcategoryMethods.Connected
@@ -301,7 +301,7 @@ why: local compactness: compactness is the definition; Noetherian is a chain con
 origin: native
 compute: finite spaces are locally compact, locally path connected and Noetherian; irreducibility is decided from the specialization preorder.
 engines: none
-formal: mathlib LocallyCompactSpace, LocallyConnectedSpace, IrreducibleSpace, TopologicalSpace.NoetherianSpace
+formal: mathlib LocallyCompactSpace, LocallyConnectedSpace, LocallyPathConnectedSpace, IrreducibleSpace, TopologicalSpace.NoetherianSpace
 needs: 082.is-compact 082.is-connected
 test: ℝ^n is locally compact. not: ℚ is locally compact.
 from: ; survey 2.8
@@ -314,7 +314,7 @@ why: countability is the content.
 origin: native
 compute: with a chosen basis, opens are enumerated unions.
 engines: none
-formal: mathlib SecondCountableTopology, FirstCountableTopology, TopologicalSpace.SeparableSpace
+formal: mathlib FirstCountableTopology, SecondCountableTopology, TopologicalSpace.SecondCountableTopology.to_firstCountableTopology, TopologicalSpace.SecondCountableTopology.to_separableSpace
 needs: 082.generated-topology 045.countable
 test: ℝ. not: an uncountable discrete space is second countable.
 from: ; survey 2.8
@@ -327,7 +327,7 @@ why: locally compact: ℚ has no exponential; truth. −×X has a right adjoint 
 origin: native
 compute: pointwise evaluation only.
 engines: none
-formal: mathlib ContinuousMap.curry
+formal: mathlib ContinuousMap.curry, ContinuousMap.uncurry (X locally compact) ; new for the adjunction of functors on Top and the converse for spaces that are not core-compact
 needs: 082.limit 082.local-properties
 test: C(point, Y) ≅ Y. not: −×ℚ preserves all quotient maps.
 from: ; Mathlib Topology/CompactOpen.lean
@@ -353,7 +353,7 @@ why: none
 origin: native
 compute: undecidable for finite complexes, since triviality of the fundamental group reduces to it.
 engines: none
-formal: mathlib ContinuousMap.Homotopy
+formal: mathlib ContinuousMap.Homotopy, ContinuousMap.Homotopic.equivalence, ContinuousMap.Homotopic.comp ; new for the homotopy category and its universal property
 needs: 082.limit 082.continuous-map
 test: ℝ^n is homotopy equivalent to a point. not: the circle is homotopy equivalent to a point.
 from: ; survey 2.8
@@ -366,7 +366,7 @@ why: none
 origin: native
 compute: none.
 engines: none
-formal: mathlib Opens.grothendieckTopology, TopCat.Sheaf
+formal: mathlib Opens.grothendieckTopology, TopologicalSpace.Opens.map, coverPreserving_opens_map ; new for the functor into a category of sites
 needs: 082.opens-functor
 test: a cover of ∅ may be empty. not: a finite cover condition is imposed.
 from: ; survey 2.8
@@ -379,7 +379,7 @@ why: none
 origin: native
 compute: X given as the realization of a finite simplicial or cubical complex: normalized chains and Smith form. For a general X no algorithm.
 engines: Sage: homology, cohomology of cell complexes (https://github.com/sagemath/sage/blob/10.9/src/sage/topology/cell_complex.py)
-formal: mathlib AlgebraicTopology.singularHomologyFunctor
+formal: mathlib AlgebraicTopology.singularHomologyFunctor (coefficients in any A), TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor, TopCat.singularHomology₀Iso ; lean-categories LeanCategories/Topology/CohomologyRingData.lean:52 (cohomology groups on objects) ; new for the cohomology functor
 needs: 082.homotopy 081.homology 081.tensor-complex 081.hom-complex 025.free
 test: H₁ of the circle is ℤ and z↦z² induces multiplication by 2. not: H₁ of a wedge of two circles is its fundamental group.
 from: ; Mathlib AlgebraicTopology/SingularHomology
@@ -392,7 +392,7 @@ why: locally contractible: for the Hawaiian earring the two differ in degree 1 (
 origin: native
 compute: a finite open cover whose finite intersections have no higher cohomology, with finitely generated groups of sections: the Čech complex and Smith form.
 engines: none
-formal: mathlib CategoryTheory.Sheaf.H
+formal: mathlib CategoryTheory.Sheaf.H, CategoryTheory.Sheaf.H.longSequence_exact ; new for the maps along f:Y→X and the comparison with singular cohomology
 needs: 082.sheaves-site 081.homology 081.k-projective-and-derived 081.long-exact-sequence 082.singular-homology
 test: H¹ of the circle with constant coefficients ℤ is ℤ. not: H¹([0,1],F)=0 for every F (the extension by zero of ℤ from (0,1) gives ℤ).
 from: ; Mathlib CategoryTheory/Sites/SheafCohomology

@@ -15,7 +15,7 @@ why: residue field finite makes the tree locally finite
 origin: native
 compute: Hermite normal form over Z_p
 engines: Sage: sage.modular.btquotients.btquotient BruhatTitsTree (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/btquotients), sage.modular.btquotients.btquotient BruhatTitsTree.{edge, vertex, find_geodesic, find_path, edges_leaving_origin, find_containing_affinoid}
-formal: new
+formal: mathlib Submodule.IsLattice, Submodule.IsLattice.smul (lattices with the action of units) ; new for homothety classes, the graph, its being a tree, normal forms and ends
 needs: graphs.trees
 test: each vertex has p+1 neighbours; not: GL_2(Q_p) preserves the bipartition of vertices.
 from: cap:modsym.bruhat-tits-quotients; Sage names of the same operation: modular.btquotients.btquotient *

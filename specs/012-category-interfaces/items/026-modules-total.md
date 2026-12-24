@@ -262,7 +262,7 @@ why: none
 origin: derived 026.forget-ring-to-sets 026.forget-to-sets 001.product
 compute: total.
 engines: none
-formal: lean-categories CasCatalogue.Modules.Operations.scalarAction
+formal: lean-categories CasCatalogue.Modules.Operations.scalarAction, CasCatalogue.Modules.Operations.scalarAction_natural, CasCatalogue.Modules.Operations.scalarAction_reindex (naturality over one ring and along a ring map) ; new for the assembled natural transformation on TotalModules
 needs: 026.forget-ring-to-sets 026.forget-to-sets 025.scalar-action 001.product
 test: f(rx)=q(r)f(x) is the naturality square. not: (q,f) is determined by f alone (N=0).
 from: ; standard theory
@@ -275,7 +275,7 @@ why: Commutativity is needed for the fibrewise tensor (025.tensor), not for the 
 origin: derived 025.tensor-monoidal 022.coproduct
 compute: as 025.tensor-presentation.
 engines: none
-formal: mathlib CommRingCat.moduleCatExtendScalarsPseudofunctor
+formal: mathlib CommRingCat.moduleCatExtendScalarsPseudofunctor, ModuleCat.monoidalCategory, ModuleCat.instMonoidalExtendScalars (the fibres and their tensor products) ; lean-categories LeanCategories.Lattices.Valued.ModulesOverRingsExt (the total category) ; new for the external product
 needs: 025.tensor-monoidal 025.extension-monoidal 022.coproduct
 test: (Z/2,Z/2) external (Z/3,Z/3)=(0,0). not: fibrewise tensor equals tensor over Z (C over C).
 from: ; Mathlib, the declaration under formal

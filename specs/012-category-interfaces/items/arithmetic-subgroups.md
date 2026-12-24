@@ -15,7 +15,7 @@ why: finite index is part of the definition and makes the coset action a finite 
 origin: native
 compute: congruences on entries; permutation action for general Γ
 engines: Sage: sage.modular.arithgroup.congroup_gamma0 Gamma0_constructor (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/arithgroup), sage.modular.arithgroup.congroup_gamma1 Gamma1_constructor, sage.modular.arithgroup.congroup_gamma Gamma_constructor, sage.modular.arithgroup.congroup_gammaH GammaH_constructor, sage.modular.arithgroup.congroup_generic CongruenceSubgroup_constructor, sage.modular.arithgroup.arithgroup_perm ArithmeticSubgroup_Permutation, sage.modular.arithgroup.congroup_sl2z SL2Z_class, sage.modular.arithgroup.arithgroup_generic ArithmeticSubgroup.{is_subgroup, is_even}
-formal: mathlib CongruenceSubgroup.Gamma0 | mathlib CongruenceSubgroup.Gamma1 | mathlib CongruenceSubgroup.Gamma
+formal: mathlib CongruenceSubgroup.Gamma0, CongruenceSubgroup.Gamma1, CongruenceSubgroup.Gamma, CongruenceSubgroup.IsCongruenceSubgroup, Subgroup.IsArithmetic (subgroups of GL_2(ℝ)) ; new for Γ_H(N) and subgroups given by permutations
 needs: matrix-groups.matrix-group
 test: Γ(N) ⊂ Γ_1(N) ⊂ Γ_0(N); not: every subgroup of finite index of SL_2(Z) is a congruence subgroup.
 from: cap:recon-arithgroup.documented-source-families; Sage names of the same operation: modular.arithgroup.congroup_* * modular.arithgroup.arithgroup_element * modular.arithgroup.arithgroup_generic *
@@ -28,7 +28,7 @@ why: finite index
 origin: native
 compute: P^1(Z/N) for Γ_0(N); Todd–Coxeter in general
 engines: Sage: sage.modular.arithgroup.arithgroup_generic ArithmeticSubgroup.{index, projective_index, coset_reps, todd_coxeter, is_normal, as_permutation_group} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/arithgroup), sage.modular.arithgroup.arithgroup_perm ArithmeticSubgroup_Permutation_class.{coset_graph, permutation_action, surgroups}
-formal: mathlib Subgroup.index
+formal: mathlib Subgroup.index, CongruenceSubgroup.instFiniteIndexGamma0 ; lean-categories LeanCategories/ForMathlib/CosetTable.lean:45 (CosetTable, index_le, finiteIndex) ; new for the index formula of Γ_0(N) and PSL_2
 needs: arithmetic-subgroups.subgroup
 test: [SL_2(Z):Γ_0(6)] = 12; not: conjugate subgroups in GL_2(Q) are equal when their indices agree.
 from: cap:recon-arithgroup.documented-source-families; Sage names of the same operation: modular.arithgroup.arithgroup_perm * modular.arithgroup.congroup *
@@ -54,7 +54,7 @@ why: finite index in SL_2(Z) gives finitely many cusps; over number fields finit
 origin: native
 compute: extended gcd; double cosets
 engines: Sage: sage.modular.cusps {Cusp, Cusps_class} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular), sage.modular.cusps Cusp.{is_gamma0_equiv, is_gamma1_equiv, is_gamma_h_equiv, galois_action, apply}, sage.modular.arithgroup.arithgroup_generic ArithmeticSubgroup.{cusps, cusp_width, is_regular_cusp, ncusps, nirregcusps, are_equivalent, reduce_cusp, cusp_data} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/arithgroup), sage.modular.cusps_nf {NFCusp, NFCusps, number_of_Gamma0_NFCusps}
-formal: mathlib IsCusp | mathlib CongruenceSubgroup.Gamma0
+formal: mathlib IsCusp, CuspOrbits, instFiniteCuspOrbitsOfIsArithmetic, isCusp_SL2Z_iff', Subgroup.strictWidthInfty (width at ∞), Subgroup.IsRegularAtInfty ; lean-categories LeanCategories/ForMathlib/ModularCuspsFiniteIndex.lean:64 (natCard_cuspOrbits_le_index) ; new for representatives, number fields and Galois action
 needs: arithmetic-subgroups.index-and-cosets
 test: Γ_0(p) has two cusps of widths 1 and p for p prime; not: widths of inequivalent cusps are distinct.
 from: cap:modfrm.modular-forms cap:recon-arithgroup.documented-source-families; Sage names of the same operation: modular.cusps * modular.cusps_nf *
@@ -80,7 +80,7 @@ why: finite index gives a finite sided polygon
 origin: native
 compute: Kulkarni's algorithm
 engines: Sage: sage.modular.arithgroup.farey_symbol Farey (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/arithgroup), sage.modular.arithgroup.farey_symbol Farey.{fractions, pairings, pairing_matrices, word_problem, fundamental_domain, reduce_to_cusp, coset_reps}, sage.modular.arithgroup.arithgroup_generic ArithmeticSubgroup.{generators, gens, farey_symbol}
-formal: mathlib ModularGroup.fd
+formal: mathlib ModularGroup.fd, ModularGroup.exists_smul_mem_fd (fundamental domain of SL_2(ℤ) only) ; new for Farey symbols
 needs: arithmetic-subgroups.index-and-cosets
 test: PSL_2(Z) is the free product of Z/2 and Z/3; not: every Γ is free.
 from: cap:recon-arithgroup.documented-source-families; Sage names of the same operation: modular.arithgroup.farey_symbol *
@@ -93,7 +93,7 @@ why: termination by the Euclidean algorithm on Z
 origin: native
 compute: continued fraction reduction
 engines: Sage: sage.modular.arithgroup.arithgroup_perm {sl2z_word_problem, eval_sl2z_word, word_of_perms} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/arithgroup), sage.modular.arithgroup.arithgroup_element ArithmeticSubgroupElement.acton
-formal: mathlib ModularGroup.S | mathlib ModularGroup.T
+formal: mathlib ModularGroup.exists_smul_mem_fd ; lean-categories ModularGroup.exists_word_mul_colHeight_le_one, ModularGroup.sl2zGenerators ; new for the stabilizers and the words in L and R
 needs: arithmetic-subgroups.subgroup
 test: S² = (ST)³ in SL_2(Z) for S = [0,−1;1,0], T = [1,1;0,1]; not: the word in S and T is unique without a normal form.
 from: cap:recon-arithgroup.documented-source-families
@@ -106,7 +106,7 @@ why: none
 origin: derived arithmetic-subgroups.generators-word-problem presented-groups.presentation 013.amalgam
 compute: the word of a matrix by the Euclidean algorithm on its first column
 engines: none
-formal: lean-categories ModularGroup.sl2zPresentation
+formal: lean-categories ModularGroup.sl2zPresentation, ModularGroup.sl2zAmalgamEquiv, LeanCategories.ForMathlib.gl2z_isComplement, LeanCategories/ForMathlib/ModularGroupGLCompleteness.lean:330 (gl2zToGroup_injective_of_sl2z) ; new for PSL_2(ℤ) and the abelianizations
 needs: arithmetic-subgroups.generators-word-problem presented-groups.presentation 013.amalgam 013.abelianization
 test: S²=(TS)³=−1, eSe=S^{−1}, eTe=T^{−1}. not: SL_2(ℤ) is generated by S and T with the single relation S⁴=1.
 from: ; lean-categories #89

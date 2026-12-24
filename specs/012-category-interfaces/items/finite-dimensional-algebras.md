@@ -15,7 +15,7 @@ why: finite products: k^ℕ is infinite dimensional
 origin: native
 compute: choose a basis: algebras-with-basis.from-structure-constants
 engines: Sage: FiniteDimensionalAlgebrasWithBasis (https://github.com/sagemath/sage/blob/develop/src/sage/categories/finite_dimensional_algebras_with_basis.py) ; Hecke: structure_constant_algebra (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AlgCyc.jl) ; GAP: AlgebraByStructureConstants (https://github.com/gap-system/gap/blob/master/lib/algebra.gd)
-formal: mathlib FiniteDimensional
+formal: mathlib FiniteDimensional (the property that defines the full subcategory) ; new for the subcategory of algebras
 needs: 075.hom 059.finite-free
 test: M_n(k), k[G] for finite G ; not: k[x] is an object
 from: cat:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis cap:algebras.finite-dimensional
@@ -54,7 +54,7 @@ why: surjective: inclusions k[ε]→M_2(k) do not map J into J=0; characteristic
 origin: derived finite-dimensional-algebras.forget-to-algebras 020.jacobson-radical
 compute: kernel of the trace form in characteristic 0; Rónyai's iterated forms over finite fields
 engines: Sage: radical, radical_basis (https://github.com/sagemath/sage/blob/develop/src/sage/categories/finite_dimensional_algebras_with_basis.py) ; GAP: RadicalOfAlgebra (https://github.com/gap-system/gap/blob/master/lib/algebra.gd) ; Hecke: radical (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/radical.jl) ; QPA: RadicalSeriesOfAlgebra (https://github.com/gap-packages/qpa/blob/master/lib/algebra.gd)
-formal: mathlib Ring.jacobson, IsSemiprimaryRing
+formal: mathlib Ring.jacobson, Ring.jacobson_quotient_jacobson, IsSemiprimaryRing.isNilpotent (with IsArtinianRing.instIsSemiprimaryRing) ; new for the trace criterion, products and separable base change
 needs: finite-dimensional-algebras.forget-to-algebras 020.jacobson-radical
 test: upper triangular matrices: strictly upper ; not: J contains every nilpotent element (E_{12}∈M_2)
 from: op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.ParentMethods.radical op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.ParentMethods.radical_basis cap:algebras.finite-dimensional
@@ -67,7 +67,7 @@ why: surjective, as in finite-dimensional-algebras.radical
 origin: native
 compute: quotient structure constants; a based retraction (lift) is a choice of linear section
 engines: Sage: semisimple_quotient (https://github.com/sagemath/sage/blob/develop/src/sage/categories/finite_dimensional_algebras_with_basis.py) ; Hecke: radical, quo (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/Ideal.jl)
-formal: mathlib IsSemiprimaryRing
+formal: mathlib IsSemiprimaryRing.isSemisimpleRing (A/J is semisimple), IsArtinianRing.isSemisimpleRing_iff_jacobson ; new for the universal property and the lift of simple modules
 needs: finite-dimensional-algebras.radical 075.quotient semisimple-algebras.object
 test: T_n(k)/J=k^n ; not: A→A/J splits as algebras for all k (see finite-dimensional-algebras.wedderburn-malcev)
 from: op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.ParentMethods.semisimple_quotient
@@ -93,7 +93,7 @@ why: nil: ℤ→ℤ/6 does not lift 3
 origin: native
 compute: finitely many iterations, bounded by log of the nilpotency index
 engines: Sage: idempotent_lift, is_identity_decomposition_into_orthogonal_idempotents (https://github.com/sagemath/sage/blob/develop/src/sage/categories/finite_dimensional_algebras_with_basis.py) ; QPA: LiftIdempotents (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd)
-formal: mathlib exists_isIdempotentElem_eq_of_ker_isNilpotent, CompleteOrthogonalIdempotents
+formal: mathlib exists_isIdempotentElem_eq_of_ker_isNilpotent, OrthogonalIdempotents.lift_of_isNilpotent_ker, CompleteOrthogonalIdempotents.lift_of_isNilpotent_ker (finite families) ; new for countable families and conjugacy of two lifts
 needs: 020.idempotents finite-dimensional-algebras.radical
 test: A=ℤ/12, I=(6): 4 lifts the idempotent 4 of ℤ/6 ; not: a lift is unique for noncommutative A (E_{11}+cE_{12} in T_2(k))
 from: op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.ParentMethods.idempotent_lift op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.ParentMethods.is_identity_decomposition_into_orthogonal_idempotents; Mathlib/RingTheory/Idempotents.lean
@@ -119,7 +119,7 @@ why: finite I for a unit
 origin: native
 compute: span of e_ib_se_j over a basis b_s
 engines: Sage: peirce_decomposition, peirce_summand (https://github.com/sagemath/sage/blob/develop/src/sage/categories/finite_dimensional_algebras_with_basis.py)
-formal: mathlib CompleteOrthogonalIdempotents
+formal: mathlib CompleteOrthogonalIdempotents, IsIdempotentElem.Corner (the corner of one idempotent), CompleteOrthogonalIdempotents.ringEquivOfIsMulCentral (central case) ; new for the decomposition into the spaces e_i A e_j and the category algebra
 needs: finite-dimensional-algebras.orthogonal-idempotents 075.corner-algebra
 test: M_2(k) with E_{11},E_{22}: four lines ; not: e_iAe_j is a subalgebra for i≠j with unit of A
 from: op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.ParentMethods.peirce_decomposition op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.ParentMethods.peirce_summand
@@ -145,7 +145,7 @@ why: none
 origin: native
 compute: dimensions of Peirce pieces
 engines: Sage: cartan_invariants_matrix (https://github.com/sagemath/sage/blob/develop/src/sage/categories/finite_dimensional_algebras_with_basis.py) ; QPA: CartanMatrix (https://github.com/gap-packages/qpa/blob/master/lib/pathalg.gi) ; GAP: DecompositionMatrix (https://github.com/gap-system/gap/blob/master/lib/ctbl.gd)
-formal: new from Module.length of e_iAe_j
+formal: new from Module.length of the spaces e_i A e_j
 needs: finite-dimensional-algebras.projective-indecomposables finite-dimensional-algebras.peirce
 test: T_2(k): one off-diagonal 1, ones on the diagonal ; not: C is symmetric for every A
 from: op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.ParentMethods.cartan_invariants_matrix
@@ -171,7 +171,7 @@ why: dim A<∞: k[x] has modules without simple submodules
 origin: native
 compute: linear algebra
 engines: QPA: DualOfModule (https://github.com/gap-packages/qpa/blob/master/lib/functors.gd) ; Hecke: composition_factors, meataxe (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/MeatAxe.jl)
-formal: mathlib IsArtinianRing
+formal: mathlib isFiniteLength_iff_isNoetherian_isArtinian, IsArtinianRing (finitely generated modules are artinian), Submodule.FG.jacobson_smul_lt (Nakayama, finitely generated) ; new for Krull–Schmidt, the duality D and projective covers
 needs: finite-dimensional-algebras.radical 025.krull-schmidt 025.length
 test: A as module has length ≤dim A ; not: every A-module is finitely generated
 from: survey
@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: a generic linear form has nonzero Gram determinant
 engines: QPA: IsSymmetricAlgebra, NakayamaAutomorphism, FrobeniusForm (https://github.com/gap-packages/qpa/blob/master/lib/pathalg.gd)
-formal: new from LinearMap.BilinForm.Nondegenerate
+formal: new from LinearMap.BilinForm.Nondegenerate ; mathlib Coalgebra.IsFrobenius (the Frobenius equation for a coalgebra with an algebra structure)
 needs: finite-dimensional-algebras.forget-to-algebras 076.integrals
 test: M_n(k) with trace, k[G] with coefficient of 1 ; not: T_2(k) is Frobenius
 from: cap:algebras.finite-dimensional
@@ -197,7 +197,7 @@ why: characteristic 0: in characteristic p the group scheme Aut(A) may be nonred
 origin: native
 compute: spinning; Aut by Gröbner bases in small dimension
 engines: GAP: Subalgebra, Centralizer (https://github.com/gap-system/gap/blob/master/lib/algebra.gi) ; Hecke: subalgebra, center (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl)
-formal: mathlib Algebra.adjoin
+formal: mathlib Algebra.adjoin, Subalgebra.centralizer, TwoSidedIdeal.span ; new for the commutator space, the group schemes, Der(A) and the isomorphism test
 needs: finite-dimensional-algebras.forget-to-algebras 075.subalgebra 075.center
 test: Aut(M_n(k))=PGL_n(k) ; not: isomorphism over the algebraic closure implies isomorphism over k (ℍ, M_2(ℝ))
 from: cap:algebras.finite-dimensional
@@ -210,7 +210,7 @@ why: dim A<∞: k[x]
 origin: derived finite-dimensional-algebras.forget-to-algebras 035.idempotents-decomposition
 compute: primary decomposition by factoring minimal polynomials
 engines: Sage: maximal_ideals, primary_decomposition (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/finite_dimensional_algebras/finite_dimensional_algebra.py) ; Hecke: decompose, is_etale (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl)
-formal: mathlib IsArtinianRing.equivPi
+formal: mathlib MaximalSpectrum.toPiLocalizationEquiv (product of the localizations), IsArtinianRing.equivPi (reduced: product of fields), Algebra.Etale.iff_exists_algEquiv_prod (étale: product of separable extensions) ; new for the trace form criterion
 needs: finite-dimensional-algebras.blocks 035.idempotents-decomposition 035.trace-form-discriminant
 test: k[x]/(x²(x−1))=k[ε]×k ; not: reduced implies étale (𝔽_p(t^{1/p}))
 from: cap:algebras.finite-dimensional

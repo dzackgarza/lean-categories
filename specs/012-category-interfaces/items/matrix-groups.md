@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: all
 engines: GAP: NaturalActedSpace (https://github.com/gap-system/gap/blob/v4.14.0/lib/grpmat.gd) ; GAP: GModuleByMats (https://github.com/gap-system/gap/blob/v4.14.0/lib/meataxe.gd)
-formal: mathlib Matrix.mulVec
+formal: mathlib Matrix.mulVec, Matrix.GeneralLinearGroup.toLin (GL_n(R) ≃ Aut(R^n)), Subgroup.subtype ; new for the packaged functor
 needs: matrix-groups.matrix-group 025.from-action matrices-r.to-modules
 test: orbits on vectors. not: row vectors give a left action by v↦vg.
 from: m:groups:invariants ; module of invariants V^G
@@ -106,7 +106,7 @@ why: finitely generated over ℤ, number fields, function fields or finite rings
 origin: derived matrix-groups.forget-to-groups 013.order
 compute: a presentation of the reduced group is checked in G; Schreier–Sims on vectors
 engines: GAP: IsFinite (https://github.com/gap-system/gap/blob/v4.14.0/lib/coll.gd) ; GAP: Size (https://github.com/gap-system/gap/blob/v4.14.0/lib/coll.gd) ; GAP: InvariantLattice (https://github.com/gap-system/gap/blob/v4.14.0/lib/grpramat.gd) ; Sage: is_finite (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/libgap_mixin.py) ; Sage: order (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/libgap_mixin.py) ; Sage: cardinality (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/libgap_mixin.py) ; Oscar: is_finite (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/matrices/MatGrp.jl) ; Oscar: order (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl)
-formal: new
+formal: mathlib Matrix.card_GL_field (order of GL_n over a finite field) ; new for the criterion by reduction and the test
 needs: matrix-groups.base-change matrix-groups.projective-action 013.order
 test: ⟨−1⟩ has order 2. not: finitely generated groups of finite-order generators are finite.
 from: cap:groups.matrix-generated
@@ -145,7 +145,7 @@ why: finite G with |G| invertible for the formula and the averaging (truth).
 origin: native
 compute: classes and characteristic polynomials
 engines: GAP: MolienSeries (https://github.com/gap-system/gap/blob/v4.14.0/lib/ctblmoli.gd) ; Sage: molien_series (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/matrix_gps/finitely_generated_gap.py) ; Sage: invariant_generators (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/matrix_gps/finitely_generated_gap.py)
-formal: new
+formal: mathlib FixedPoints.subalgebra (the invariant subalgebra of an action), Representation.averageMap (Reynolds operator) ; new for the Hilbert series
 needs: matrix-groups.natural-module 022.polynomial-ring 013.conjugacy-classes
 test: ⟨−1⟩ on ℂ: 1/(1−t²). not: invariant rings are polynomial for each finite G.
 from: m:groups:molien_series ; permutation matrices case
@@ -158,7 +158,7 @@ why: b(v,v) invertible for the reflection along v (truth).
 origin: native
 compute: all
 engines: Sage: AffineGroup, linear, translation, reflection (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/affine_gps/affine_group.py) ; Sage: EuclideanGroup (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/affine_gps/euclidean_group.py) ; GAP cryst: AffineCrystGroupOnRight (https://github.com/gap-packages/cryst/blob/55f9634858a0/gap/cryst.gd)
-formal: mathlib AffineEquiv
+formal: mathlib AffineEquiv, AffineEquiv.linearHom (linear part), AffineEquiv.constVAdd (translations), AffineIsometryEquiv (Euclidean group) ; new for the semidirect product and (n+1)×(n+1) matrices
 needs: matrix-groups.general-linear operator-groups.semidirect 086.torsor
 test: Aff_1(𝔽₃)≅S₃. not: translations commute with linear parts.
 from: cap:groups.affine-and-euclidean m:groups:reflection
@@ -197,7 +197,7 @@ why: none
 origin: native
 compute: over ℚ(ζ_{4n})
 engines: Sage: BinaryDihedralGroup (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/matrix_gps/binary_dihedral.py)
-formal: mathlib QuaternionGroup
+formal: mathlib QuaternionGroup (the abstract group of order 4n) ; new for the embedding in SL₂(ℂ) and the classification of finite subgroups
 needs: matrix-groups.matrix-group presented-groups.named-presentations
 test: BD_2≅Q₈. not: BD_n→PSL₂(ℂ) is injective.
 from: cap:groups.special-matrix-constructors
@@ -223,7 +223,7 @@ why: field, or ℤ with its class group algorithms (computability).
 origin: derived matrix-groups.forget-to-groups 013.is-conjugate
 compute: these cases
 engines: GAP: RepresentativeAction (https://github.com/gap-system/gap/blob/v4.14.0/lib/oprt.gd) ; GAP: Centralizer (https://github.com/gap-system/gap/blob/v4.14.0/lib/magma.gd) ; Hecke: is_GLZ_conjugate (https://github.com/thofma/Hecke.jl/blob/5b51e916e012/src/AlgAssAbsOrd/Conjugacy/Conjugacy.jl)
-formal: new
+formal: lean-categories LeanCategories/Algebra/CanonicalForms.lean:75, :88, :127 (rational canonical matrix, the similarity statement as a predicate, invariant factors by determinantal divisors) ; new for the theorem and for GL_n(ℤ)
 needs: matrix-groups.general-linear 013.is-conjugate
 test: [[1,1],[0,1]] is conjugate to [[1,2],[0,1]] over ℚ. not: over ℤ.
 from: cap:groups.matrix-generated
@@ -236,7 +236,7 @@ why: finite field (computability); discrete logarithms for determinants.
 origin: derived matrix-groups.forget-to-groups 040.composition-series
 compute: permutation action for small degree; constructive recognition for larger
 engines: GAP: Size (https://github.com/gap-system/gap/blob/v4.14.0/lib/coll.gd) ; GAP: CompositionSeries (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; GAP: NiceMonomorphism (https://github.com/gap-system/gap/blob/v4.14.0/lib/grpnice.gd) ; Oscar: composition_series (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/sub.jl)
-formal: new
+formal: mathlib Matrix.card_GL_field ; new for subgroups
 needs: matrix-groups.projective-action 040.composition-series 040.membership
 test: |SL₂(𝔽₅)|=120. not: |G| is polynomial in n.
 from: cap:groups.matrix-generated cap:groups.libgap-adapters

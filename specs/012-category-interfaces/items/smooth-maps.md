@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: closed expressions with interval evaluation at approximated points.
 engines: SymPy: Function Lambda (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/core/function.py) ; Sage: symbolic ring functions (https://github.com/sagemath/sage/blob/10.9/src/sage/calculus/calculus.py)
-formal: mathlib ContDiff, ContDiffOn, ContDiff.comp
+formal: mathlib ContDiff, ContDiffOn, ContDiff.comp, ContDiff.prodMk, ContDiff.add, ContDiff.mul, ContDiff.div
 needs: 001.map 001.compose
 test: x↦x/(1+x²) is a map ℝ→ℝ. not: x↦|x| is a map ℝ→ℝ here.
 from: none ; survey 1.8, Mathlib.Analysis.Calculus.ContDiff.Defs
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: identity.
 engines: none
-formal: mathlib ContDiff
+formal: mathlib ContDiff.continuous, ContinuousMap.dense_setOfPred_contDiff
 needs: smooth-maps.map
 test: exp goes to a continuous map. not: a homeomorphism ℝ→ℝ that is smooth has a smooth inverse (x³).
 from: api:001-A69 leaf:001-r69 ; survey 1.8
@@ -67,7 +67,7 @@ why: general pullbacks: the pullback of |x|²:ℝ²∖0→ℝ along 1:ℝ⁰→�
 origin: native
 compute: tuples.
 engines: none
-formal: mathlib ContDiff.prodMk
+formal: mathlib contDiff_prod_iff, ContDiff.prodMk, ContDiff.fst, ContDiff.snd ; new for the pullbacks along open inclusions and projections
 needs: smooth-maps.map
 test: ℝ×ℝ=ℝ². not: smooth-maps.to-sets reflects isomorphisms.
 from: none ; survey 1.8
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: symbolic rules on closed expressions, or forward evaluation of T(f) at a point.
 engines: SymPy: diff Derivative (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/core/function.py)
-formal: mathlib fderiv, deriv, HasDerivAt
+formal: mathlib fderiv, deriv, HasDerivAt, HasFDerivAt.unique, HasFDerivAt.comp, tangentMap, tangentMap_comp
 needs: smooth-maps.map 025.hom-module
 test: (sin(x²))'=2x cos(x²). not: (fg)'=f'g'.
 from: none ; survey 1.8, Mathlib.Analysis.Calculus.FDeriv.Basic
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: power series with error bounds; values as real numbers by approximations.
 engines: SymPy: sin cos (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/functions/elementary/trigonometric.py) ; SymPy: exp log (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/functions/elementary/exponential.py)
-formal: mathlib Real.exp, Real.sin, Real.cos, Real.pi, Real.log
+formal: mathlib Real.exp, Real.sin, Real.cos, Real.pi, Real.log, Real.hasDerivAt_exp, Real.hasDerivAt_sin, Real.expOrderIso, Real.sin_periodic, Real.sin_sq_add_cos_sq, Real.sin_add
 needs: smooth-maps.derivative 001.approximate-real
 test: sin(π/2)=1, cos π=−1. not: exp is surjective onto ℝ.
 from: none ; survey 1.8, Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -132,7 +132,7 @@ why: x≥0: no real square of −1.
 origin: native
 compute: Newton iteration to any precision; exact for squares of algebraic numbers.
 engines: SymPy: sqrt (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/functions/elementary/miscellaneous.py) ; SymPy: Abs (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/functions/elementary/complexes.py)
-formal: mathlib Real.sqrt
+formal: mathlib Real.sqrt (extended by 0 to negative numbers), Real.contDiffAt_sqrt, Real.sqrt_sq_eq_abs, Real.rpow_def_of_pos
 needs: smooth-maps.map 001.inverse
 test: √(x²)=|x|. not: √ is smooth at 0.
 from: none ; survey 1.8, Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -145,7 +145,7 @@ why: none
 origin: native
 compute: componentwise.
 engines: SymPy: re im conjugate Abs (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/functions/elementary/complexes.py)
-formal: mathlib Complex, Complex.I, Complex.conjAe
+formal: mathlib Complex, Complex.I, Complex.conjAe, Complex.mul_conj, Complex.norm_mul, ContDiffAt.norm (smoothness of the norm away from 0)
 needs: smooth-maps.products smooth-maps.roots-and-absolute-value 001.number-sets
 test: |3+4i|=5. not: conjugation is ℂ-linear.
 from: api:001-A58 leaf:001-r58 ; Mathlib.Analysis.Complex.Basic
@@ -158,7 +158,7 @@ why: limit point: otherwise every L qualifies. Existence is a hypothesis: sin(1/
 origin: native
 compute: not computable for general f; for expressions in exp, log and field operations by comparing growth rates.
 engines: SymPy: limit Limit (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/series/limits.py) ; Sage: limit (https://github.com/sagemath/sage/blob/10.9/src/sage/calculus/calculus.py)
-formal: mathlib Filter.Tendsto
+formal: mathlib Filter.Tendsto, tendsto_nhds_unique (with nhdsWithin at the punctured set, Filter.atTop and Filter.atBot for the source)
 needs: smooth-maps.map 001.extended-reals
 test: lim_{x→0}sin(x)/x=1; lim_{x→∞}arctan x=π/2. not: lim_{x→0}|x|/x exists.
 from: api:001-A72 leaf:001-r72 ; survey 1.8, Mathlib.Topology.Order.LiminfLimsup
@@ -171,7 +171,7 @@ why: continuity or integrability: 1/x on [0,1] (with any value at 0) has infinit
 origin: native
 compute: approximation by quadrature with a modulus of continuity; closed form when an elementary antiderivative is found.
 engines: SymPy: integrate Integral (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/integrals/integrals.py)
-formal: mathlib intervalIntegral
+formal: mathlib intervalIntegral, intervalIntegral.integral_symm, intervalIntegral.integral_add_adjacent_intervals, intervalIntegral.integral_mono_on, intervalIntegral.integral_comp_mul_deriv, MeasureTheory.ContinuousOn.hasBoxIntegral (Riemann sums)
 needs: smooth-maps.to-continuous smooth-maps.limit
 test: ∫_0^πsin=2. not: ∫_a^bfg=∫_a^bf·∫_a^bg.
 from: api:001-A70 leaf:001-r70 ; Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -223,7 +223,7 @@ why: compact nonempty: x on (0,1) and any f on ∅ have no minimum.
 origin: native
 compute: critical points by solving Df=0 (finite algebraic problem for polynomials with isolated solutions).
 engines: SymPy: minimum maximum stationary_points (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/calculus/util.py)
-formal: mathlib IsLocalMin.fderiv_eq_zero, IsCompact.exists_isMinOn
+formal: mathlib IsLocalMin.fderiv_eq_zero, IsCompact.exists_isMinOn, isLocalMin_of_deriv_deriv_pos (one variable, not strict) ; new for the positive definite second derivative in several variables
 needs: smooth-maps.higher-derivatives
 test: x²−2x has minimum −1 at 1. not: Df(a)=0 implies a local extremum (x³).
 from: none ; survey 1.8

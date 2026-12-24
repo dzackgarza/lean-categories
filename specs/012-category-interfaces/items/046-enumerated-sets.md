@@ -119,7 +119,7 @@ why: n+1<|X|: the last element of a finite X has no successor (truth).
 origin: derived 046.rank 046.nth
 compute: nth(rank(x)+1); often cheaper by a local step (odometer for tuples).
 engines: Sage: next (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/integer_range.py) ; GAP: PositionProperty (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/list.gd)
-formal: mathlib Order.succ (for the induced order), Denumerable.ofNat
+formal: mathlib Order.succ, Order.pred (for the induced order; total, constant at a maximal or minimal element) ; new for the partial bijections
 needs: 046.rank 046.nth partial-maps-sets.map
 test: in ℤ as above next(1)=−2. not: next(1)=2 there.
 from: m:sets:next ; Sage EnumeratedSets.ParentMethods.next
@@ -431,7 +431,7 @@ why: I finite: for I=ℕ, Y=[2] the inclusion of finitely supported functions is
 origin: derived 046.finite-support-traversal 046.function-traversal 046.change-of-enumeration
 compute: total, by composing ranks.
 engines: none
-formal: mathlib Finsupp.equivFunOnFinite
+formal: mathlib Finsupp.equivFunOnFinite ; new for the comparison of the two orders
 needs: 046.finite-support-traversal 046.function-traversal
 test: in ℤ^[2] the element of rank 1 is (−1,0) in finite-support order and (0,−1) in total-rank order. not: the two orders agree on ℤ^[2].
 from: api:046-A08 leaf:046-r08 ; Mathlib.Data.Finsupp.Defs
@@ -483,7 +483,7 @@ why: colexicographic: lexicographic order on 2-subsets of ℕ puts all {0,m} bef
 origin: native
 compute: total: greedy choice of the largest c with C(c,k)≤ rank.
 engines: Sage: Combinations rank from_rank (https://github.com/sagemath/sage/blob/10.9/src/sage/combinat/combination.py) ; GAP: Combinations EnumeratorOfCombinations (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd) ; SymPy: subsets (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/utilities/iterables.py)
-formal: mathlib Finset.powersetCard, Set.powersetCard, Finset.Colex.toColex_mono
+formal: mathlib Set.powersetCard, Set.powersetCard.card (the set and its count), Finset.Colex.instLinearOrder (the order) ; new for the rank formula and the enumeration
 needs: 046.enumeration 087.k-subsets
 test: 2-subsets of ℕ: 01,02,12,03,13,23; rank{1,3}=4. not: rank{1,3}=C(1,2)+C(3,1).
 from: api:046-A08 leaf:046-r08 ; Mathlib.Combinatorics.Colex
@@ -496,7 +496,7 @@ why: X finite: Perm(ℕ) is uncountable (truth).
 origin: native
 compute: total, factorial base digits.
 engines: Sage: Permutations rank from_rank to_lehmer_code from_lehmer_code (https://github.com/sagemath/sage/blob/10.9/src/sage/combinat/permutation.py) ; GAP: PermutationsList Arrangements (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd) ; SymPy: rank unrank_lex (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/combinatorics/permutations.py)
-formal: mathlib Fintype.card_perm, Equiv.Perm.decomposeFin
+formal: mathlib Fintype.card_perm, Equiv.Perm.decomposeFin (one step of a recursive code) ; new for the lexicographic order and the rank by the Lehmer code
 needs: 046.enumeration 002.automorphism-group
 test: Perm([3]): nth(3)=120 as word (1,2,0). not: the rank of the inverse equals the rank.
 from: api:002-A07 leaf:002-r07 ; survey 1.1
@@ -509,7 +509,7 @@ why: X finite: ℕ has 2^ℵ₀ partitions (truth).
 origin: native
 compute: total; rank by counting growth words with a given prefix.
 engines: Sage: SetPartitions (https://github.com/sagemath/sage/blob/10.9/src/sage/combinat/set_partition.py) ; GAP: PartitionsSet Bell Stirling2 (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd) ; SymPy: multiset_partitions (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/utilities/iterables.py)
-formal: mathlib Finpartition, Nat.bell, Nat.stirlingSecond
+formal: mathlib Setoid.Partition.orderIso (partitions and equivalence relations), Nat.bell, Nat.stirlingSecond (the numbers, by recursion) ; new for restricted growth words, the order and the two counts
 needs: 046.enumeration 001.quotient
 test: for [3] the words are 000,001,010,011,012, five partitions. not: 021 is a restricted growth word.
 from: m:sets:number_of_subsets ; survey 1.13
@@ -548,7 +548,7 @@ why: X finite for one value: Σ of 1 over ℕ in (ℕ,+) has none (truth). Order
 origin: derived 046.to-list 012.free-monoid
 compute: total by N steps.
 engines: GAP: Iterated (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/list.gd)
-formal: mathlib List.foldl, Fin.foldl
+formal: mathlib List.foldl, Fin.foldl (finite X) ; new for the sequence of partial folds of an infinite X
 needs: 046.to-list 001.iterate
 test: S=ℕ*, a(x)=append x, s=() gives list(X). not: with a(x)(s)=x−s and s=0 the orders (1,2) and (2,1) give equal results (they give 1 and −1).
 from: api:001-A60 leaf:001-r60 ; Mathlib.Data.List.Basic

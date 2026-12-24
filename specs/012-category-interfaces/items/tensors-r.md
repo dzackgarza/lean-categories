@@ -15,7 +15,7 @@ why: isomorphisms: for f : M → N not invertible there is no map M⊗M^* → N�
 origin: derived 025.tensor 025.dual 059.tensor-closure
 compute: none; components need a basis.
 engines: none
-formal: mathlib TensorPower [Mathlib/LinearAlgebra/TensorPower/Basic.lean:40]
+formal: mathlib TensorPower, Module.Dual, PiTensorProduct.dualDistribEquiv (tensor powers and T^{0,q}(M) = (M^{⊗q})^*) ; new for the mixed space T^{p,q} as a functor
 needs: 025.tensor 025.dual 059.tensor-closure
 test: rank T^{1,1}(ℤ²) = 4. not: T^{1,1} is a functor on all linear maps by g⊗g^*.
 from: m:based:tensor_module m:based:tensor_power m:based:tensor_type m:based:TensorFreeModule m:based:FreeModuleTensor m:based:ReflexiveModule_tensor cap:tensor-free-modules.tensors-and-components m:based:base_module
@@ -28,7 +28,7 @@ why: none
 origin: derived tensors-r.tensor-space
 compute: projection.
 engines: none
-formal: mathlib CategoryTheory.Functor.Elements [Mathlib/CategoryTheory/Elements.lean:49]
+formal: mathlib CategoryTheory.Functor.Elements, CategoryTheory.Functor.Elements.π
 needs: tensors-r.tensor-space 059.finite-free
 test: Aut(M,t) is the stabiliser of t in GL(M); for M = ℤ², t = e_1⊗e_1 it contains [[1,1],[0,1]]. not: Aut(M,t) = GL(M) for every t.
 from: m:based:base_module
@@ -54,7 +54,7 @@ why: none
 origin: derived 025.tensor
 compute: n^{p+q+r+u} products.
 engines: Sage: tensor_product (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L9923)
-formal: mathlib TensorPower.mulEquiv [Mathlib/LinearAlgebra/TensorPower/Basic.lean:78]
+formal: mathlib TensorPower.mulEquiv, PiTensorProduct.tmulEquiv (tensor powers of one module) ; new for the mixed types and the bigraded algebra
 needs: tensors-r.tensor-space 025.tensor
 test: e_1⊗e_1^* for e_1 ∈ T^{1,0}, e_1^* ∈ T^{0,1}. not: v⊗w = w⊗v in T^{2,0}(M).
 from: m:based:tensor_product
@@ -67,7 +67,7 @@ why: none
 origin: derived 025.tensor
 compute: permute indices.
 engines: SymPy: permutedims (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/tensor/array/arrayop.py#L360)
-formal: mathlib PiTensorProduct.reindex [Mathlib/LinearAlgebra/PiTensorProduct/Basic.lean:682]
+formal: mathlib PiTensorProduct.reindex
 needs: tensors-r.tensor-space
 test: the transposition sends e_1⊗e_2 to e_2⊗e_1. not: σ·(v_1⊗v_2⊗v_3) = v_{σ(1)}⊗v_{σ(2)}⊗v_{σ(3)} is a left action.
 from: m:based:symmetries
@@ -93,7 +93,7 @@ why: one slot of each variance: contraction of two vector slots needs a bilinear
 origin: derived 025.dual tensors-r.tensor-product
 compute: Σ over one index in dual bases.
 engines: Sage: trace (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L3638) ; SymPy: tensorcontraction (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/tensor/array/arrayop.py#L138)
-formal: mathlib contractLeft [Mathlib/LinearAlgebra/Contraction.lean:55]
+formal: mathlib contractLeft, LinearMap.trace_eq_contract (the case T^{1,1} and the trace) ; new for C_{i,j} on T^{p,q}
 needs: tensors-r.tensor-space tensors-r.tensor-product 025.dual
 test: C(e_1⊗e_1^*+2e_2⊗e_2^*) = 3. not: C(v⊗w) is defined for v,w ∈ M without a form.
 from: m:based:contract m:based:trace
@@ -106,7 +106,7 @@ why: finite free: on k^(ℕ) the image consists of finite rank maps.
 origin: derived 059.tensor-closure
 compute: none.
 engines: Oscar: hom (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/ModulesGraded.jl#L2427)
-formal: mathlib dualTensorHomEquiv [Mathlib/LinearAlgebra/Contraction.lean:287]
+formal: mathlib dualTensorHomEquiv, LinearMap.trace_eq_contract (for M^*⊗N ≅ Hom(M,N)) ; new for composition as a contraction and T^{1,2}
 needs: tensors-r.tensor-space 059.tensor-closure
 test: e_1⊗e_2^* is E_12. not: v⊗φ is invertible for rank M ≥ 2.
 from: m:based:endomorphism m:based:automorphism m:based:FiniteRankFreeModuleEndomorphism m:based:FreeModuleAutomorphism
@@ -119,7 +119,7 @@ why: finite free.
 origin: derived 025.tensor 025.dual
 compute: evaluate through components.
 engines: none
-formal: mathlib PiTensorProduct.dualDistribEquiv [Mathlib/LinearAlgebra/PiTensorProduct/Dual.lean:120]
+formal: mathlib PiTensorProduct.dualDistribEquiv, PiTensorProduct.lift (the case T^{0,q}) ; new for general (p,q)
 needs: tensors-r.tensor-space
 test: e_1^*⊗e_2^* on ((1,2),(3,4)) is 1·4 = 4. not: its value on ((3,4),(1,2)) is the same.
 from: m:based:linear_form m:based:tensor
@@ -132,7 +132,7 @@ why: k!: over ℤ, k = 2, M = ℤe: e⊗e ↦ e², but for M = ℤ²: e_1⊗e_2+
 origin: derived tensors-r.permute-slots 059.exterior-symmetric-powers
 compute: bases by multisets of indices.
 engines: Sage: symmetric_power (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/filtered_vector_space.py#L1119) ; Macaulay2: symmetricPower (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/ToricVectorBundles.m2#L3638) ; Oscar: symmetric_power (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Groups/group_characters.jl#L3727)
-formal: mathlib SymmetricPower [Mathlib/LinearAlgebra/TensorPower/Symmetric.lean:56]
+formal: mathlib SymmetricPower, SymmetricAlgebra.equivMvPolynomial (the quotient; the whole symmetric algebra of a free module as polynomials) ; lean-categories LeanCategories.Algebra.homogeneousSymmetricTensors (the submodule Γ^k, definition) ; new for the comparison and the duality
 needs: tensors-r.permute-slots 059.exterior-symmetric-powers
 test: rank S²ℤ³ = rank Γ²ℤ³ = 6. not: Γ²(ℤ²) → S²(ℤ²) is an isomorphism.
 from: m:based:symmetric_power m:based:dual_symmetric_power m:based:TensorFreeSubmodule_sym m:based:TensorFreeSubmoduleBasis_sym m:based:is_submodule
@@ -145,7 +145,7 @@ why: free: for general M the map to M^{⊗k} may have a kernel. Alternating, not
 origin: derived tensors-r.permute-slots 059.exterior-symmetric-powers
 compute: k×k determinants.
 engines: Sage: exterior_power (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/filtered_vector_space.py#L1087) ; Oscar: exterior_power (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/ExteriorPowers/FreeModules.jl#L11) ; Macaulay2: exteriorPower (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/doc7.m2#L224)
-formal: mathlib exteriorPower.toTensorPower [Mathlib/LinearAlgebra/ExteriorPower/Pairing.lean:31]
+formal: mathlib exteriorPower.toTensorPower, exteriorPower.pairingDual, exteriorPower.alternatingMapLinearEquiv ; new for the image in the tensor power
 needs: tensors-r.permute-slots 059.exterior-symmetric-powers
 test: e_1∧e_2 ↦ e_1⊗e_2−e_2⊗e_1. not: with this convention A(e_1⊗e_2) is the image of e_1∧e_2 (it is half of it).
 from: m:based:exterior_power m:based:dual_exterior_power m:based:ExtPowerFreeModule m:based:ExtPowerDualFreeModule m:based:alternating_form m:based:alternating_contravariant_tensor m:based:FreeModuleAltForm cap:tensor-free-modules.alternating-forms
@@ -171,7 +171,7 @@ why: none
 origin: derived tensors-r.contraction tensors-r.wedge-product
 compute: components with increasing indices.
 engines: none
-formal: mathlib AlternatingMap.curryLeft [Mathlib/LinearAlgebra/Alternating/Curry.lean:37]
+formal: mathlib AlternatingMap.curryLeft, AlternatingMap.curryLeft_same, CliffordAlgebra.contractLeft, CliffordAlgebra.contractLeft_contractLeft, CliffordAlgebra.contractLeft_ι_mul, CliffordAlgebra.contractLeft_comm (contraction by a linear form on the exterior algebra, the case Q = 0) ; new for ι_a with a ∈ Λ^pM
 needs: tensors-r.contraction tensors-r.wedge-product
 test: ι_{e_1}(e_1^*∧e_2^*) = e_2^*. not: ι_{e_2}(e_1^*∧e_2^*) = e_1^* (it is −e_1^*).
 from: m:based:interior_product
@@ -210,7 +210,7 @@ why: field; finite rank exists as M is finite free.
 origin: derived tensors-r.tensor-product
 compute: k = 2: elimination; k = 3: NP-hard over finite fields and undetermined in simple cases, so only bounds by flattenings are methods.
 engines: none
-formal: new: rank of a tensor
+formal: mathlib Holor.cprank, Holor.cprankMax_upper_bound (rank of a tensor given by its coordinate array) ; new for tensors in M_1⊗…⊗M_k and the comparison with the matrix rank
 needs: tensors-r.tensor-product matrices-r.rank
 test: e_1⊗e_1+e_2⊗e_2 has rank 2. not: e_1⊗e_1⊗e_2+e_1⊗e_2⊗e_1+e_2⊗e_1⊗e_1 has rank 2 (it is 3).
 from: m:based:tensor_rank ; Sage's tensor_rank returns p+q

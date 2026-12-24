@@ -15,7 +15,7 @@ why: the common denominator distinguishes it from Hahn series, where supports ar
 origin: native
 compute: Laurent arithmetic after passing to the lcm of ramification indices
 engines: Sage: sage.rings.puiseux_series_ring PuiseuxSeriesRing (https://github.com/sagemath/sage/tree/10.9/src/sage/rings), sage.rings.puiseux_series_ring_element PuiseuxSeries, sage.rings.puiseux_series_ring PuiseuxSeriesRing.{laurent_series_ring, fraction_field, base_extend, residue_field}, sage.rings.puiseux_series_ring_element PuiseuxSeries.{laurent_part, laurent_series, power_series}
-formal: mathlib HahnSeries | new union over e of Laurent series in x^{1/e}
+formal: mathlib HahnSeries (series with exponents in ℚ, a larger ring), HahnSeries.embDomain (change of exponents) ; new union over e of Laurent series in x^{1/e}
 needs: power-series-rings.laurent-and-puiseux
 test: x^{1/2}·x^{1/3} = x^{5/6}; not: Σ_{n≥1} x^{1−1/n} is a Puiseux series.
 from: cap:power-series.formal-and-lazy; Sage names of the same operation: rings.puiseux_series_ring * rings.puiseux_series_ring_element *
@@ -28,7 +28,7 @@ why: valuation as a homomorphism needs R a domain
 origin: native
 compute: read from the Laurent part
 engines: Sage: sage.rings.puiseux_series_ring_element PuiseuxSeries.{valuation, ramification_index, exponents, coefficients, truncate, add_bigoh, degree, list, precision_relative, common_prec} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings)
-formal: mathlib HahnSeries.order
+formal: mathlib HahnSeries.coeff, HahnSeries.order, HahnSeries.leadingCoeff, HahnSeries.truncLT, HahnSeries.addVal (all for Hahn series) ; new the ramification index
 needs: puiseux-series.ring
 test: v(x^{1/2}+x) = 1/2; not: the field with this valuation is complete.
 from: cap:power-series.formal-and-lazy
@@ -67,7 +67,7 @@ why: characteristic 0: y^p − y = x^{−1}; for f squarefree finitely many step
 origin: native
 compute: Newton polygon with field extension
 engines: Oscar: puiseux_expansion (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Rings/puiseux_wrapper.jl)
-formal: new
+formal: lean-categories LeanCategories/Algebra/NewtonPolygonData.lean (Newton polygon of a polynomial as a lower convex envelope) ; new the slopes and the expansion of the roots
 needs: puiseux-series.algebraic-closure
 test: y² − x²(1+x) has two unramified branches at 0; not: each edge of length ℓ gives ramification index ℓ.
 from: none

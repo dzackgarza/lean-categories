@@ -93,7 +93,7 @@ why: characteristic 0 field for rigidity
 origin: native
 compute: polynomial systems
 engines: Sage: sage.algebras.fusion_rings.f_matrix FMatrix (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/fusion_rings/f_matrix.html), sage.algebras.fusion_rings.f_matrix FMatrix.{fmatrix, fmat, get_defining_equations, certify_pentagons, find_orthogonal_solution, find_cyclotomic_solution, field}
-formal: new from fusion-rings.from-fusion-coefficients
+formal: mathlib CategoryTheory.MonoidalCategory (pentagon as an axiom on associators) ; new for matrix solutions, gauges, solving and certification, from fusion-rings.from-fusion-coefficients
 needs: fusion-rings.from-fusion-coefficients
 test: the Ising fusion rules have two solutions up to gauge over C; not: every fusion ring has a solution.
 from: cap:algebras.fusion-rings-and-modular-data; Sage names of the same operation: algebras.fusion_rings.f_matrix * algebras.fusion_rings.fast_parallel_* * algebras.fusion_rings.poly_tup_engine * algebras.fusion_rings.shm_managers *
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: finite matrices
 engines: Sage: sage.algebras.fusion_rings.fusion_ring FusionRing.{r_matrix, get_braid_generators, gens_satisfy_braid_gp_rels, get_computational_basis, get_fmatrix} (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/fusion_rings/fusion_ring.html)
-formal: new from fusion-rings.f-symbols and coxeter-systems.braid-group
+formal: mathlib CategoryTheory.BraidedCategory (hexagons as axioms on braidings) ; new for matrix solutions and for braid group representations, from fusion-rings.f-symbols and coxeter-systems.braid-group
 needs: fusion-rings.f-symbols coxeter-systems.braid-group
 test: R^{ab}_cR^{ba}_c = θ_c/(θ_aθ_b); not: R² = 1 for Fibonacci.
 from: cap:algebras.fusion-rings-and-modular-data

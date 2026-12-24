@@ -28,7 +28,7 @@ why: none
 origin: derived additive-abelian-groups.multiplicative 088.forget-to-groups
 compute: all
 engines: none
-formal: mathlib CommGrpCat.fullyFaithfulForget₂ToGrp (additive form by to_additive)
+formal: mathlib AddCommGrpCat.fullyFaithfulForget₂ToAddGrp ; new for the additive reflection (GrpCat.abelianize is the multiplicative one)
 needs: additive-abelian-groups.additive-abelian-group additive-abelian-groups.multiplicative 088.forget-to-groups 017.additive-group
 test: maps are the same. not: coproducts agree.
 from: ; Mathlib/Algebra/Category/Grp/Basic.lean
@@ -41,7 +41,7 @@ why: none
 origin: derived additive-abelian-groups.multiplicative 088.forget-to-commutative-monoids
 compute: all
 engines: none
-formal: new (generated additive form)
+formal: mathlib Algebra.GrothendieckAddGroup, Algebra.GrothendieckAddGroup.lift (the group completion and its universal property) ; new for the functor and the right adjoint in additive form (CommGrpCat.forget₂CommMonAdj is the multiplicative one)
 needs: additive-abelian-groups.additive-abelian-group additive-abelian-groups.multiplicative 088.forget-to-commutative-monoids 018.additive-commutative-monoid
 test: ℕ completes to ℤ. not: each additive commutative monoid is cancellative.
 from: ; route used by rings
@@ -80,7 +80,7 @@ why: none
 origin: derived additive-abelian-groups.multiplicative 088.to-modules
 compute: all
 engines: none
-formal: mathlib AddCommGroup.uniqueIntModule
+formal: mathlib AddCommGroup.uniqueIntModule, ModuleCat.forget₂_addCommGrp_essSurj, ModuleCat.forget₂_addCommGroup_full
 needs: additive-abelian-groups.additive-abelian-group 017.integer-multiple 025.forget-to-abelian-groups
 test: a ring map ℤ→End(A) is unique. not: A has a unique ℤ[i]-module structure.
 from: api:017-A05 leaf:017-r05
@@ -93,7 +93,7 @@ why: none
 origin: derived additive-abelian-groups.multiplicative 088.biproduct
 compute: as 088
 engines: Sage: additive_order (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/additive_abelian/qmodnz_element.py)
-formal: mathlib AddCommGrpCat.biprodIsoProd
+formal: mathlib AddCommGrpCat.biprodIsoProd, AddCommGrpCat.instAbelian, AddCommGrpCat.kernelIsoKer, AddCommGrpCat.cokernelIsoQuotient, AddCommGrpCat.adj ; new for the agreement of the two transports
 needs: additive-abelian-groups.multiplicative 088.biproduct 088.equalizer 088.coequalizer 088.free-abelian
 test: order of (1,1) in ℤ/2⊕ℤ/3 is 6. not: additive maps ℚ→ℤ can be nonzero.
 from: cap:groups.additive-abelian op:commutative_additive_groups:CommutativeAdditiveGroups.CartesianProducts.ElementMethods.additive_order

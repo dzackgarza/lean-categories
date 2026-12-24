@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Forget structure.
 engines: Sage: NilpotentLieGroup (https://doc.sagemath.org/html/en/reference/groups/sage/groups/lie_gps/nilpotent_lie_group.html)
-formal: mathlib LieGroup
+formal: mathlib LieGroup, topologicalGroup_of_lieGroup (underlying topological group) ; new for the categories and functors
 needs: lie-groups.lie-group 013.forget-to-sets smooth-manifolds.forget
 test: ℝ and ℝ² are isomorphic as abstract groups, not as Lie groups. not: Lie groups with diffeomorphic manifolds are isomorphic (ℝ³ and the Heisenberg group).
 from:  ; category structure
@@ -42,7 +42,7 @@ why: simply connected: truth of the equivalence, S¹ and ℝ have the same algeb
 origin: native
 compute: Linearize equations at e.
 engines: Sage: NilpotentLieGroup.lie_algebra (https://doc.sagemath.org/html/en/reference/groups/sage/groups/lie_gps/nilpotent_lie_group.html)
-formal: mathlib GroupLieAlgebra
+formal: mathlib GroupLieAlgebra, instLieAlgebraGroupLieAlgebra ; new for functoriality, kernels and Lie(GL_n)
 needs: lie-groups.lie-group smooth-manifolds.vector-fields lie-algebras.bracket
 test: Lie(O(p,q)) = {A : A^TG+GA = 0}. not: Lie(G) = Lie(H) implies G ≅ H.
 from: cat:lie_groups:LieGroups
@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: Differentiate the multiplication map.
 engines: Sage: NilpotentLieGroup.left_translation, NilpotentLieGroup.right_translation, NilpotentLieGroup.left_invariant_frame, NilpotentLieGroup.right_invariant_frame, NilpotentLieGroup.left_invariant_extension (https://doc.sagemath.org/html/en/reference/groups/sage/groups/lie_gps/nilpotent_lie_group.html)
-formal: mathlib mulInvariantVectorField
+formal: mathlib mulInvariantVectorField, mulInvariantVectorField_mlieBracket (left invariant fields) ; new for right invariant fields and the Maurer–Cartan form
 needs: lie-groups.lie-algebra smooth-manifolds.frames
 test: Heisenberg: X = ∂_x−(y/2)∂_z, Y = ∂_y+(x/2)∂_z, [X,Y] = ∂_z. not: S² admits a Lie group structure.
 from: cat:lie_groups:LieGroups
@@ -68,7 +68,7 @@ why: nilpotent simply connected or compact connected: truth of the two global st
 origin: native
 compute: Matrix exponential; for nilpotent G finite sum.
 engines: Sage: NilpotentLieGroup.exp, NilpotentLieGroup.log (https://doc.sagemath.org/html/en/reference/groups/sage/groups/lie_gps/nilpotent_lie_group.html)
-formal: mathlib NormedSpace.exp
+formal: lean-categories LeanCategories/Topology/LieExponentialData.lean (the definition) ; mathlib NormedSpace.exp (Banach algebras) ; new for naturality, local diffeomorphism and the product formula
 needs: lie-groups.lie-algebra lie-algebras.baker-campbell-hausdorff
 test: SO(2): x ↦ rotation by x. not: exp is onto for SL_2(ℝ) (diag(−2,−½)).
 from: cat:lie_groups:LieGroups
@@ -81,7 +81,7 @@ why: connected: kernel statement
 origin: native
 compute: Conjugation of matrices; exp(ad x) for g = exp x.
 engines: Sage: NilpotentLieGroup.adjoint, NilpotentLieGroup.conjugation (https://doc.sagemath.org/html/en/reference/groups/sage/groups/lie_gps/nilpotent_lie_group.html)
-formal: new (adjoint representation)
+formal: lean-categories LeanCategories/Topology/LieAdjointData.lean (definition of Ad_g) ; new for the representation law, d(Ad)=ad, the kernel and the coadjoint action
 needs: lie-groups.exponential lie-algebras.adjoint-action
 test: Heisenberg: Ad has unipotent matrices. not: the affine group x ↦ ax+b is unimodular.
 from: cat:lie_groups:LieGroups
@@ -107,7 +107,7 @@ why: proper: slice theorem; compact G always acts properly
 origin: native
 compute: Infinitesimal generators by differentiation at e.
 engines: none
-formal: mathlib ContMDiffSMul
+formal: mathlib ContMDiffSMul ; lean-categories LeanCategories/Topology/LieActionFlowData.lean (flow of x∈Lie(G)) ; new for orbits, slices and induction
 needs: lie-groups.lie-group 074.g-set smooth-manifolds.smooth-map
 test: SO(3) on S²: one orbit, stabilizer SO(2). not: all orbits of ℝ on T² are embedded.
 from: cat:lie_groups:LieGroups
@@ -120,7 +120,7 @@ why: compact: normalization; positive scalar needed otherwise
 origin: native
 compute: Determinant of the left invariant coframe.
 engines: none
-formal: mathlib MeasureTheory.Measure.haar
+formal: mathlib MeasureTheory.Measure.haar, MeasureTheory.Measure.haarMeasure_unique, MeasureTheory.Measure.modularCharacter ; new for the density of a coframe and Δ(g)=|det Ad_{g⁻¹}|
 needs: lie-groups.invariant-fields lie-groups.adjoint smooth-manifolds.integration
 test: GL_n(ℝ): |det x|^{−n}∏dx_{ij}. not: left and right Haar measures agree for the affine group.
 from: cat:lie_groups:LieGroups
@@ -159,7 +159,7 @@ why: p+q ≥ 3: truth of finite covolume, the hyperbolic plane over ℚ has O(U)
 origin: native
 compute: Signs by orientation of projected bases.
 engines: none
-formal: new (real orthogonal groups)
+formal: new ; mathlib LieAlgebra.Orthogonal.so' (the Lie algebra of O(p,q))
 needs: lie-groups.closed-subgroup quadratic-spaces.signature 034.orthogonal-group 034.o-plus
 test: O(1,1): 4 components, each a line. not: SO(p,q) is connected for p,q ≥ 1.
 from: cat:lie_groups:LieGroups ; spec 006 and 008 real groups of lattices

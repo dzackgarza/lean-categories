@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: word length
 engines: Sage: degree_on_basis (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/clifford_algebra.py)
-formal: mathlib TensorAlgebra.gradedAlgebra, ExteriorAlgebra.gradedAlgebra
+formal: mathlib TensorAlgebra.gradedAlgebra, ExteriorAlgebra.gradedAlgebra, MvPolynomial.gradedAlgebra (Sym of a free module) ; new for Sym(M), Γ(M), functoriality and the ℕ×I-grading
 needs: graded-algebras.object 075.tensor-algebra 075.exterior-algebra 035.symmetric-algebra 035.divided-power-algebra
 test: degree 2 part of Λ(R³) has rank 3 ; not: the Clifford algebra is ℤ-graded by word length (only filtered and ℤ/2-graded)
 from: api:078-A03 api:075-A02 api:075-A03
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: on homogeneous generators
 engines: Sage: GCAlgebra (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/commutative_dga.py)
-formal: new from GradedAlgebra and signs
+formal: lean-categories LeanCategories/Algebra/GradedRingData.lean (sign rule for ℕ-graded rings) ; new for the strict form and free objects
 needs: graded-algebras.object 078.koszul-symmetry
 test: 𝔽₂[x], |x|=1 is graded commutative and not strictly ; not: graded commutative implies a²=0 for odd a over 𝔽₂
 from: cap:algebras.graded-commutative-algebra
@@ -132,7 +132,7 @@ why: ℕ-graded: for ℤ-gradings (k[x,x⁻¹]) A₊ is not an ideal
 origin: native
 compute: degreewise cokernels
 engines: none
-formal: new from GradedAlgebra and powers of the irrelevant ideal
+formal: new ; mathlib HomogeneousIdeal.irrelevant (the ideal A₊)
 needs: graded-algebras.object 025.quotient
 test: Q(k[x,y]/(y−x²)), |x|=1,|y|=2, has rank 1 ; not: k×k in degree 0 is connected
 from: survey
@@ -197,7 +197,7 @@ why: strongly graded: over the ℤ-graded k[x] the module k in degree 1 is nonze
 origin: native
 compute: finite check of 1∈A_gA_{g⁻¹} for g in a finite set generating G as a monoid (generators and their inverses)
 engines: none
-formal: mathlib DirectSum.GSemiring, SkewMonoidAlgebra
+formal: new strongly graded algebras and Dade's equivalence ; mathlib SkewMonoidAlgebra, AddMonoidAlgebra.gradeBy.gradedAlgebra (examples)
 needs: graded-algebras.object 078.modules-over-graded-ring 077.tensor
 test: k[x,x⁻¹]: graded modules ≅ k-vector spaces ; not: GrMod_{k[x]}≅Mod_k
 from: survey; Dade

@@ -68,7 +68,7 @@ why: char ≠ 2: truth, the alternating plane over 𝔽_2 has no orthogonal basi
 origin: native
 compute: Symmetric Gaussian elimination with a step x+y when all diagonal entries vanish.
 engines: Sage: QuadraticForm.rational_diagonal_form (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html); Hecke: orthogonal_basis (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/basics.md); PARI: qfgaussred (https://pari.math.u-bordeaux.fr/dochtml/html/Arithmetic_functions.html)
-formal: mathlib LinearMap.BilinForm.exists_orthogonal_basis
+formal: mathlib LinearMap.BilinForm.exists_orthogonal_basis, QuadraticForm.equivalent_weightedSumSquares_units_of_nondegenerate' (V ≅ ⟨a_1,…,a_n⟩ with a_i units, nondegenerate) ; new for Witt chain equivalence
 needs: quadratic-spaces.space 032.perfect-splitting
 test: [[0,1],[1,0]] over ℚ ≅ ⟨2,−½⟩. not: the entries a_i are invariants of V.
 from: m:forms:rational_diagonal_form
@@ -94,7 +94,7 @@ why: char ≠ 2: truth, in characteristic 2 squares form a subfield and the coun
 origin: native
 compute: Valuation and residue symbol; factorization for global fields.
 engines: Hecke: is_local_square, quadratic_defect (https://github.com/thofma/Hecke.jl/blob/master/src/QuadForm/Misc.jl)
-formal: mathlib ZMod.χ₈ (residue conditions at 2)
+formal: lean-categories LeanCategories/Lattices/Valued/LocalInvariants.lean:22 (FieldSquareClass, K^×/K^{×2}), LeanCategories/Lattices/Valued/PadicHilbert.lean:92 (squares of p-adic units, p odd), LeanCategories/Lattices/Valued/DyadicSquares.lean:96 (p = 2: 1 mod 8) ; new for the orders of the groups, ℚ and the quadratic defect
 needs: 023.fraction-field
 test: 17 is a square in ℚ_2, −1 is not in ℚ_3. not: 5 is a square in ℚ_2.
 from: cap:quadratic.padic-squares
@@ -120,7 +120,7 @@ why: product 1: truth, reciprocity; almost all 1: truth
 origin: native
 compute: Chinese remaindering plus one auxiliary prime.
 engines: Sage: hilbert_conductor_inverse (https://doc.sagemath.org/html/en/reference/rings_standard/sage/arith/all.html)
-formal: new (reciprocity and Dirichlet's theorem)
+formal: new (reciprocity ; Dirichlet's theorem is in Mathlib: Nat.forall_exists_prime_gt_and_eq_mod)
 needs: quadratic-spaces.hilbert-symbol
 test: Signs −1 exactly at 2 and ∞ are realized by (−1,−1). not: signs −1 exactly at 2 are realized.
 from: cap:quadratic.hilbert-symbol-realization
@@ -133,7 +133,7 @@ why: local: truth, values use quadratic-spaces.hilbert-symbol
 origin: native
 compute: Diagonalize, evaluate symbols at p | 2∏a_i.
 engines: Hecke: hasse_invariant (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/Zgenera.md); Sage: QuadraticForm.hasse_invariant, QuadraticForm.hasse_invariant__OMeara, QuadraticForm.hasse_conductor (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: lean-categories LeanCategories.Lattices.Valued.hasseMinkowskiInvariant
+formal: lean-categories LeanCategories/Lattices/Valued/HasseInvariance.lean:323 (hasseMinkowskiInvariant), :328 (independence of the diagonalization), LeanCategories/Lattices/Valued/Hasse.lean:28 (hilbertSymbol; bilinear over ℝ and all ℚ_p) ; new for other local fields, s(V⊥W) and the Hasse conductor
 needs: quadratic-spaces.hilbert-symbol quadratic-spaces.diagonalize
 test: s_2(⟨−1,−1⟩) = −1. not: s is multiplicative for ⊥.
 from: m:forms:hasse_invariant m:forms:hasse_invariant__OMeara m:forms:hasse_conductor ; spec 003 FR-026 Hasse invariant
@@ -185,7 +185,7 @@ why: K field and b nondegenerate: truth, over ℤ ⟨1,−1⟩ has no hyperbolic
 origin: native
 compute: Repeated isotropic vectors.
 engines: Hecke: _maximal_isotropic_subspace (https://github.com/thofma/Hecke.jl/blob/master/src/QuadForm/Quad/Spaces.jl)
-formal: new (032.perfect-splitting and .witt-cancellation)
+formal: lean-categories LeanCategories/ForMathlib/QuadraticMapHyperbolicPlane.lean:64 (IsHyperbolic, planes), LeanCategories/Modules/Bilinear/Valued/Witt.lean:59 (IsLagrangian), :68 (IsAnisotropic) ; new for the decomposition and the Witt index
 needs: quadratic-spaces.isotropic quadratic-spaces.witt-cancellation 032.hyperbolic
 test: ⟨1,−1,2⟩ ≅ H ⊥ ⟨2⟩. not: the Witt index is additive for ⊥.
 from:  ; spec 003 FR-034 Witt index
@@ -198,7 +198,7 @@ why: field, nondegenerate: truth, over ℤ cancellation fails (034.orthogonal-su
 origin: native
 compute: Constructive by reflections.
 engines: Hecke: _witts_theorem (https://github.com/thofma/Hecke.jl/blob/master/src/QuadForm/Quad/Spaces.jl)
-formal: new (induction by reflections)
+formal: lean-categories LeanCategories/ForMathlib/WittCancellation.lean:114 (isometryEquivOfProdLineForm, cancels a line ⟨a⟩ with a ≠ 0; char ≠ 2), LeanCategories/ForMathlib/QuadraticReflection.lean:118 (exists_isometryEquiv_apply_eq, extension for one vector with q(u) ≠ 0) ; new for general W (induction over a diagonalization) and for the extension of isometries of subspaces
 needs: quadratic-spaces.reflections
 test: ⟨1,1⟩⊥⟨3⟩ ≅ ⟨2,2⟩⊥⟨3⟩ over ℚ. not: cancellation holds for symmetric bilinear spaces over 𝔽_2.
 from:  ; Witt's theorem
@@ -211,7 +211,7 @@ why: field: for rings use 032.metabolic classes
 origin: native
 compute: Compare anisotropic parts.
 engines: Macaulay2: makeGWClass, getAnisotropicPart (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/A1BrouwerDegrees/html/index.html)
-formal: new (Grothendieck group quotient)
+formal: lean-categories LeanCategories/Modules/Quadratic/Valued/WittRingData.lean:135 (QuadraticWittClass; sum, negative, product on representatives) ; new for the ring structure, I(K), the discriminant and GW(K)
 needs: quadratic-spaces.witt-decomposition 032.tensor-product
 test: W(ℝ) = ℤ, W(𝔽_3) = ℤ/4, W(ℂ) = ℤ/2. not: W(𝔽_5) ≅ ℤ/4 (it is 𝔽_2[ε]).
 from:  ; Witt ring
@@ -289,7 +289,7 @@ why: nonarchimedean: truth, ⟨1,1,1,1⟩ over ℝ misses −1; n ≥ 4: truth, 
 origin: derived quadratic-spaces.isotropic 032.orthogonal-sum
 compute: quadratic-spaces.isotropic on V⊥⟨−c⟩.
 engines: Hecke: is_represented_by (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/basics.md); PARI: qfsolve (https://pari.math.u-bordeaux.fr/dochtml/html/Arithmetic_functions.html)
-formal: new (first representation theorem)
+formal: lean-categories LeanCategories/Lattices/Valued/HasseInvariance.lean:56 (exists_cons_of_represents: a represented a ≠ 0 splits off ⟨a⟩) ; new for the isotropy criterion, subspaces and local fields
 needs: quadratic-spaces.isotropic
 test: ⟨1,1⟩ over ℚ represents 5. not: ⟨1,1⟩ over ℚ represents 3.
 from:  ; spec 003 FR-026
@@ -315,7 +315,7 @@ why: char ≠ 2: truth for the values in square classes
 origin: native
 compute: Factor g into reflections; or Zassenhaus' determinant formula on ker of g+1.
 engines: Hecke: spinor_norm (https://github.com/thofma/Hecke.jl/blob/master/src/QuadForm/Quad/GenusRep.jl)
-formal: lean-categories LeanCategories.Lattices.Valued.spinorNormOfNondegenerate
+formal: lean-categories LeanCategories/Lattices/Valued/SpinorNormDescent.lean:107 (spinorNormOfNondegenerate), LeanCategories/Lattices/Valued/Spinor.lean:79 (IsSpinorNorm, value on reflections), LeanCategories/Lattices/Valued/ReflectionGeneration.lean:334 (reflections generate), :339 (uniqueness) ; new for the kernel as image of Spin(V)
 needs: quadratic-spaces.reflections quadratic-spaces.squareclass quadratic-modules.clifford-algebra
 test: θ(τ_{e_1}τ_{e_2}) on ⟨a,b⟩ is ab. not: θ(−1) = 1 always: on ⟨1,2⟩ it is 2.
 from:  ; spec 003 FR-025 spinor norm, spinor kernel
@@ -328,7 +328,7 @@ why: char 2 regular: truth, it replaces the discriminant there
 origin: native
 compute: Symplectic basis reduction.
 engines: Hecke: arf_normal_form (https://github.com/thofma/Hecke.jl/blob/master/src/RieSrf/Reconstruction/ThetaCharacteristics.jl)
-formal: new (symplectic basis)
+formal: lean-categories LeanCategories/ForMathlib/CharacteristicTwoArfInvariant.lean:72 (arfClass, for a given symplectic basis), LeanCategories/ForMathlib/DemocraticArfInvariant.lean:44 (majority value over 𝔽_2) ; new for the independence of the basis, the comparison and the classification
 needs: quadratic-modules.regular symplectic-modules.symplectic-basis
 test: Arf(xy) = 0, Arf(x²+xy+y²) = 1 over 𝔽_2. not: Arf(x²+xy+y²) = 1 over 𝔽_4.
 from:  ; Arf 1941
@@ -354,7 +354,7 @@ why: char ≠ 2: truth, (a,b)_K has another presentation in characteristic 2
 origin: native
 compute: quadratic-spaces.isotropic.
 engines: Sage: QuaternionAlgebra (https://doc.sagemath.org/html/en/reference/quat_algebras/sage/algebras/quatalg/all.html)
-formal: mathlib QuaternionAlgebra
+formal: mathlib QuaternionAlgebra (the algebra), Quaternion.normSq (norm only for (−1,−1)) ; new for the norm form of (a,b)_K, splitting and the correspondence
 needs: quadratic-spaces.isotropic quadratic-modules.pfister
 test: (−1,−1)_ℚ is ramified exactly at 2 and ∞. not: (−1,−1)_{ℚ_3} is a division algebra.
 from:  ; quaternion algebras

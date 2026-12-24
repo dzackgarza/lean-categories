@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Multiplication table.
 engines: Sage: KahlerAlgebras.ParentMethods.poincare_pairing (https://doc.sagemath.org/html/en/reference/categories/sage/categories/kahler_algebras.html)
-formal: new (bilinear map)
+formal: new from LinearMap.IsPerfPair and LinearMap.BilinForm.dualBasis
 needs: kahler-package-algebras.kahler-algebra 031.formed
 test: ℙ²: h·h = 1. not: A^k×A^k → A^{2k} is perfect for every k.
 from: op:kahler_algebras:KahlerAlgebras.ParentMethods.poincare_pairing
@@ -68,7 +68,7 @@ why: none
 origin: native
 compute: Gram matrix.
 engines: Sage: KahlerAlgebras.ParentMethods.hodge_riemann_relations (https://doc.sagemath.org/html/en/reference/categories/sage/categories/kahler_algebras.html)
-formal: new (.poincare-pairing)
+formal: new from sigPos and sigNeg (signature of a real quadratic form)
 needs: kahler-package-algebras.lefschetz-element quadratic-spaces.signature
 test: ℙ¹×ℙ¹, k = 1: (1,1). not: Q_ω positive definite on A^k.
 from: op:kahler_algebras:KahlerAlgebras.ParentMethods.hodge_riemann_relations

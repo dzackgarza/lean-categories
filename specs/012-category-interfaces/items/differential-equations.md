@@ -15,7 +15,7 @@ why: local Lipschitz condition for uniqueness; completeness of R^n for the fixed
 origin: native
 compute: Picard iteration on a compact interval
 engines: none
-formal: mathlib IsPicardLindelof | mathlib gronwallBound | mathlib ODE_solution_unique
+formal: mathlib IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt, ODE_solution_unique_of_mem_Ioo, dist_le_of_trajectories_ODE ; new for the maximal solution and Peano's theorem
 needs: smooth-maps.derivative complete-metric-spaces.contraction-fixed-point
 test: y' = y², y(0) = 1 blows up at t = 1; not: y' = |y|^{1/2}, y(0) = 0 has a unique solution.
 from: none
@@ -28,7 +28,7 @@ why: completeness holds for compactly supported or globally Lipschitz fields
 origin: native
 compute: numerical integration with error bound
 engines: none
-formal: mathlib Flow | new flow of a vector field
+formal: mathlib Flow, Flow.IsSemiconjugacy, ContDiffAt.exists_eventually_eq_hasDerivAt (local flow of a C¹ field) ; new for the maximal flow domain and naturality in the field
 needs: differential-equations.initial-value-problem
 test: Φ_t(x) = e^t x for f(x) = x; not: f(x) = x² on R is complete.
 from: none

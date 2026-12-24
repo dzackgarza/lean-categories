@@ -288,7 +288,7 @@ why: none
 origin: native
 compute: the inverse evaluates a natural endomorphism at 1 in the regular module.
 engines: none
-formal: new from 025.homothety and 025.represented-by-regular
+formal: mathlib CategoryTheory.CatCenter (End of the identity functor of any category, a commutative monoid; a ring for a preadditive category) ; new for the ring isomorphism from Z(R) for Mod_R
 needs: 025.homothety 025.represented-by-regular
 test: Natural endomorphisms of the identity of Mod_{M_2(Q)} are the rational scalars. not: they are all of M_2(Q).
 from: ; Mathlib Algebra/Category/ModuleCat/Basic.lean (smulNatTrans is the additive part)
@@ -522,7 +522,7 @@ why: Small does not imply finitely generated for every R, and it does for noethe
 origin: native
 compute: finite presentation is a datum here; the predicate is not decidable from an infinite presentation.
 engines: none
-formal: mathlib Submodule.fg_iff_compact
+formal: mathlib Submodule.fg_iff_compact (finitely generated iff compact in the lattice of submodules), CategoryTheory.IsFinitelyPresentable (the categorical notion) ; new for small modules, for finitely generated iff Hom commutes with directed unions, and for Module.FinitePresentation iff finitely presentable
 needs: 025.hom-group 025.filtered-colimit 058.finitely-generated
 test: Hom_Z(Z/2,-) commutes with filtered colimits. not: Hom_Z(Q,-) commutes with the directed union Q=U (1/n!)Z.
 from: ; Mathlib RingTheory/Finiteness/Basic.lean
@@ -548,7 +548,7 @@ why: Generator (truth): for R=Z, M=Z/2 the map Z->Z/2 is not injective.
 origin: native
 compute: M finite dimensional over a computable field: a linear system.
 engines: Magma: CentreOfEndomorphismRing (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations)
-formal: mathlib Module.End
+formal: mathlib Module.toModuleEnd (with R:=Module.End R M, S:=R: the map R→End_E(M)), Module.Finite.toModuleEnd_moduleEnd_surjective (M semisimple and finite over E) ; new for generators
 needs: 025.endomorphism-ring 025.generator
 test: For semisimple M finitely generated over E the map is onto (025.density). not: R->End_E(M) is onto for every M: Z->End_{End(M)}(M) for M=Q is Z->Q.
 from: ; Mathlib RingTheory/SimpleModule/Basic.lean (Module.Finite.toModuleEnd_moduleEnd_surjective)
@@ -795,7 +795,7 @@ why: Filteredness (truth): the coequalizer of the maps 0,2:Z->Z is not filtered,
 origin: native
 compute: an element is a pair (j,x). x=0 is semidecidable by searching k; decidable when the transition maps are injective and equality in each D(j) is.
 engines: none
-formal: mathlib ModuleCat.FilteredColimits.colimitCoconeIsColimit
+formal: mathlib ModuleCat.FilteredColimits.colimitCoconeIsColimit, ModuleCat.FilteredColimits.forget_preservesFilteredColimits, CategoryTheory.AB5 (exactness, an instance on module categories)
 needs: 025.colimit 001.colimit 025.exact-sequence
 test: Q=colim over n under divisibility of (1/n)Z, and colim(Z/2-0->Z/2-0->...)=0. not: a filtered colimit of nonzero modules is nonzero.
 from: ; Mathlib Algebra/Category/ModuleCat/FilteredColimits.lean, Algebra/Colimit/Module.lean
@@ -808,7 +808,7 @@ why: No condition on M. The finiteness is that of the building blocks: each elem
 origin: native
 compute: an enumeration of generators and relations of M gives an explicit sequence of finite presentations with colimit M.
 engines: none
-formal: mathlib Module.Flat.iff_forall_exists_factorization
+formal: mathlib Module.fgSystem.equiv (the directed union of the finitely generated submodules), Module.Flat.iff_forall_exists_factorization (commutative R; the factorization criterion of Lazard's theorem) ; new for the colimit of finitely presented modules and for the colimit form of Lazard's theorem
 needs: 025.filtered-colimit 025.canonical-presentation 025.is-flat
 test: Q/Z is the union of the groups (1/n!)Z/Z. not: every module is a directed union of finitely presented submodules (R/(x_1,x_2,...) for R=K[x_1,x_2,...] is cyclic and not finitely presented).
 from: ; Mathlib Algebra/Category/ModuleCat/FilteredColimits.lean
@@ -847,7 +847,7 @@ why: Small P in the converse (truth): Hom(R^(N),-) does not commute with direct 
 origin: native
 compute: not a computation.
 engines: none
-formal: mathlib ModuleCat.isSeparator
+formal: mathlib CategoryTheory.IsGrothendieckAbelian, CategoryTheory.AB5, CategoryTheory.AB4Star (instances on module categories in Mathlib/Algebra/Category/ModuleCat/AB.lean), ModuleCat.isSeparator ; new for the converse (Gabriel–Mitchell)
 needs: 025.is-abelian-category 025.filtered-colimit 025.regular 025.generator
 test: Products of exact sequences of modules are exact. not: cofiltered limits in Mod_R are exact (AB5* fails, see 025.inverse-limit-derived).
 from: ; Mathlib Algebra/Category/ModuleCat/AB.lean
@@ -860,7 +860,7 @@ why: No finiteness is needed. Choice is used for the injectivity of Q/Z and Hom_
 origin: native
 compute: for P finitely presented over a commutative ELA ring: test 1 in the trace ideal.
 engines: QPA: TraceOfModule (https://github.com/gap-packages/qpa/blob/master/lib/module.gd)
-formal: mathlib CategoryTheory.IsSeparator
+formal: mathlib CategoryTheory.IsSeparator, CategoryTheory.isSeparator_iff_faithful_coyoneda_obj, CategoryTheory.isSeparator_iff_epi, CategoryTheory.IsCoseparator, ModuleCat.enoughInjectives ; new for the summand and trace criteria and for the cogenerator Hom_ℤ(R,ℚ/ℤ)
 needs: 025.hom-group 025.trace-reject 025.character-module
 test: R is a generator, and R^n for n>=1. not: Q is a generator of Mod_Z.
 from: ; Mathlib Algebra/Category/ModuleCat/AB.lean
@@ -912,7 +912,7 @@ why: none
 origin: native
 compute: the inverse of f3 is found by lifting, not from the lemma.
 engines: none
-formal: mathlib LinearMap.bijective_of_surjective_of_bijective_of_bijective_of_injective
+formal: mathlib LinearMap.bijective_of_surjective_of_bijective_of_bijective_of_injective, LinearMap.injective_of_surjective_of_injective_of_injective, LinearMap.surjective_of_surjective_of_surjective_of_injective (commutative R), CategoryTheory.Abelian.isIso_of_epi_of_isIso_of_isIso_of_mono (any abelian category, so any R)
 needs: 025.exact-sequence 025.is-isomorphism
 test: For a map of short exact sequences, f',f'' iso implies f iso. not: f',f'' iso without a middle map implies the middle modules are isomorphic (Z/4 and Z/2+Z/2).
 from: ; Mathlib Algebra/FiveLemma.lean
@@ -951,7 +951,7 @@ why: none
 origin: derived 025.snake-lemma 025.homology
 compute: each term and d over an ELA ring for complexes of finitely presented modules, in any finite range of degrees.
 engines: Macaulay2: longExactSequence, connectingMap (https://github.com/Macaulay2/M2/tree/master/M2/Macaulay2/packages/Complexes)
-formal: mathlib CategoryTheory.ShortComplex.ShortExact.homology_exact₁
+formal: mathlib CategoryTheory.ShortComplex.ShortExact.homology_exact₁, CategoryTheory.ShortComplex.ShortExact.homology_exact₂, CategoryTheory.ShortComplex.ShortExact.homology_exact₃, HomologicalComplex.HomologySequence.δ_naturality
 needs: 025.snake-lemma 025.homology
 test: If two of C',C,C'' are exact, so is the third. not: H_n(C) is isomorphic to H_n(C')+H_n(C'').
 from: ; Mathlib Algebra/Homology/HomologySequence.lean
@@ -1224,7 +1224,7 @@ why: Both conditions on M (truth): for M=N=R^(N), id is not in the image; for M=
 origin: native
 compute: total.
 engines: QPA: HomFactoringThroughProjOverAlgebra computes the image (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd)
-formal: mathlib dualTensorHom
+formal: mathlib dualTensorHom, dualTensorHom_bijective, dualTensorHom_bijective_of_finite_left_projective_right (commutative R) ; new for noncommutative R, for the converse, for N flat with M finitely presented, and for the image
 needs: 025.dual 025.tensor 025.hom-group
 test: For M=R^n, theta sends sum e_i^* tensor e_i to id. not: theta is surjective for M=N=Z/2.
 from: ; Mathlib LinearAlgebra/Contraction.lean
@@ -1237,7 +1237,7 @@ why: Hypotheses are of truth: for M=Z/2, N=Z, P=Z/2 the first map is 0->Z/2.
 origin: native
 compute: total.
 engines: none
-formal: mathlib TensorProduct.homTensorHomMap
+formal: mathlib TensorProduct.rTensorHomToHomRTensor, rTensorHomEquivHomRTensor, TensorProduct.homTensorHomMap, homTensorHomEquiv ; new for the first isomorphism with P finitely generated projective, or with M finitely presented and P flat
 needs: 025.hom-tensor-comparison 025.tensor-monoidal 025.is-flat
 test: Q tensor Hom_Z(Z/2+Z,Z)=Hom_Z(Z/2+Z,Q). not: Q tensor Hom_Z(Q,Q/Z)=Hom_Z(Q,Q tensor Q/Z), the right side is 0 and the left is not.
 from: ; Mathlib, the declaration under formal
@@ -1315,7 +1315,7 @@ why: No finiteness is needed. Exactness and faithfulness use that Q/Z is an inje
 origin: native
 compute: for finite M it is computable, of the same order; in general elements are functions, not finite data.
 engines: none
-formal: mathlib CharacterModule
+formal: mathlib CharacterModule, CharacterModule.dual_injective_of_surjective, CharacterModule.dual_surjective_of_injective, CharacterModule.eq_zero_of_character_apply, CharacterModule.homEquiv, Module.Flat.iff_characterModule_injective (commutative R) ; new for noncommutative R and for reflection of exact sequences
 needs: 025.tensor-hom-adjunction 025.exact-sequence 025.is-injective-module
 test: (Z/n)^+=Z/n and Z^+=Q/Z. not: M^++=M for all M (M=Z: profinite completion).
 from: ; Mathlib Algebra/Module/CharacterModule.lean
@@ -1328,7 +1328,7 @@ why: I finite: an infinite product of scalars r_i has no meaning in R (truth). A
 origin: native
 compute: total evaluation; axioms are checked on generators.
 engines: none
-formal: mathlib AlternatingMap
+formal: mathlib MultilinearMap, AlternatingMap, AlternatingMap.map_perm, SymmetricPower.tprod_equiv ; new for the type of symmetric multilinear maps
 needs: 025.balanced-map
 test: det is alternating on (K^n)^n. not: every bilinear b with b(x,y)=-b(y,x) is alternating (K=F_2).
 from: ; Mathlib, the declaration under formal
@@ -1341,7 +1341,7 @@ why: Commutativity as in 025.tensor; d finite as in 025.multilinear-map.
 origin: derived 025.tensor-monoidal
 compute: from 025.tensor-presentation; size grows as |X|^d.
 engines: Oscar: tensor_power (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/Tensor.jl) ; Magma: TensorPower (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations)
-formal: mathlib TensorPower
+formal: mathlib TensorPower, PiTensorProduct.lift, PiTensorProduct.reindex
 needs: 025.tensor-monoidal 025.multilinear-map
 test: T^2(Z^2)=Z^4. not: T^2(f+g)=T^2(f)+T^2(g).
 from: api:025-A27 leaf:025-r27 ; Mathlib, the declaration under formal
@@ -1367,7 +1367,7 @@ why: Commutativity as in 025.tensor. "Two equal factors" cannot be replaced by a
 origin: derived 025.tensor-power 025.quotient
 compute: M=<X|S>: Lambda^d(R^X)/<s wedge Lambda^{d-1}(R^X)>.
 engines: Oscar: exterior_power (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/ExteriorPowers/SubQuo.jl) ; Macaulay2: exteriorPower ; Magma: ExteriorSquare (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations) ; GAP: ExteriorPowerOfAlgebraModule (https://github.com/gap-system/gap/blob/master/lib/algrep.gd)
-formal: mathlib ModuleCat.exteriorPower.functor
+formal: mathlib exteriorPower.alternatingMapLinearEquiv, ModuleCat.exteriorPower.functor, Module.Basis.exteriorPower ; new for vanishing above the number of generators of a module that is not free
 needs: 025.tensor-power 025.quotient
 test: Lambda^2(Z/2+Z/4)=Z/2. not: Lambda^2(I)=0 for every ideal I of a domain (I=(x,y) in K[x,y]: Lambda^2(I)=K).
 from: api:025-A17 leaf:025-r17 api:025-A27 leaf:025-r27 ; Mathlib, the declaration under formal
@@ -1380,7 +1380,7 @@ why: Commutativity (truth) for the relations to make sense.
 origin: native
 compute: finite presentations give finite presentations: relations s^[i]·Gamma^{d-i}, 1<=i<=d.
 engines: none
-formal: mathlib DividedPowerAlgebra
+formal: mathlib DividedPowerAlgebra, DividedPowerAlgebra.lift ; lean-categories LeanCategories.Modules.DividedPowers.dividedPowerAlgebraFunctor ; new for the grading, for the representation of homogeneous polynomial laws and for the basis
 needs: 025.quotient 025.multilinear-map
 test: Gamma^2(Z/2)=Z/4 over Z. not: Gamma^2(Z/2)=Sym^2(Z/2).
 from: api:025-A27 leaf:025-r27 ; lean-categories dividedPowerAlgebraFunctor
@@ -1393,7 +1393,7 @@ why: Flatness (truth): for R=Z, M=Z/2, d=2, Gamma^2=Z/4 and T^2=Z/2. d! invertib
 origin: native
 compute: total on generators.
 engines: none
-formal: new from 025.divided-power, 025.symmetric-power, 025.exterior-power, 025.tensor-power
+formal: mathlib exteriorPower.toTensorPower (Λ^d→T^d), exteriorPower.ιMulti, SymmetricPower.tprod ; new for Sym^d and Γ^d, for the composites with d! and for the isomorphism on flat modules
 needs: 025.divided-power 025.symmetric-power 025.exterior-power 025.tensor-power
 test: (xy)|->x^[1]y^[1] and x^2|->2x^[2]. not: Sym^d and Gamma^d agree over Z for free modules as functors.
 from: api:025-A27 leaf:025-r27 ; standard theory
@@ -1497,7 +1497,7 @@ why: Hypotheses on Hom are of truth: R=Z, S=Z/2, M=Z/2, N=Z give 0->Z/2; S=Q, M=
 origin: native
 compute: total.
 engines: none
-formal: mathlib TensorProduct.AlgebraTensorModule.distribBaseChange
+formal: mathlib TensorProduct.AlgebraTensorModule.distribBaseChange, Module.FinitePresentation.isBaseChange_map (S flat, M finitely presented) ; new for the four powers and for Hom with M finitely generated projective
 needs: 025.extension-of-scalars 025.tensor-monoidal 025.symmetric-power 025.exterior-power 025.divided-power
 test: Lambda^2(Z^3) tensor Q=Lambda^2(Q^3). not: q^* is strong monoidal (C tensor_R C has real dimension 4, C tensor_C C has 2).
 from: ; Mathlib, the declaration under formal
@@ -1562,7 +1562,7 @@ why: n finite (truth): for R=K^N the module K^N/K^(N) is nonzero and is killed b
 origin: native
 compute: total.
 engines: none
-formal: new from 025.homothety and 025.biproduct
+formal: lean-categories LeanCategories.Algebra.blockSubmodule_isInternal (M is the direct sum of the e_iM), LeanCategories.Algebra.blockSubmodule ; new for the equivalence Mod_R≃∏Mod_{R_i}
 needs: 025.homothety 025.biproduct
 test: A Z/6-module is a Z/2-module plus a Z/3-module. not: every direct sum decomposition of R as left module gives a product decomposition of R (M_2(K)).
 from: ; Mathlib, the declaration under formal
@@ -1575,7 +1575,7 @@ why: Commutativity (truth of existence of fractions): for noncommutative R an Or
 origin: native
 compute: zero test: is there v in T with vx=0, i.e. T meets Ann(x); decidable for T the complement of a prime, or powers of an element, over an ELA ring.
 engines: Oscar: localized rings and SubquoModule over them (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/SubquoModule.jl)
-formal: mathlib LocalizedModule
+formal: mathlib LocalizedModule, LocalizedModule.lift, IsLocalizedModule.isBaseChange
 needs: 025.extension-of-scalars 025.filtered-colimit
 test: (Z/6) localized at (2) is Z/2. not: M->T^{-1}M is injective (its kernel is the T-torsion).
 from: ; Mathlib, the declaration under formal
@@ -1601,7 +1601,7 @@ why: Finite intersections (truth): localizing the intersection of all p^nZ at T=
 origin: derived 025.localization
 compute: generators of N localize to generators; contraction is a saturation (028.saturation-by-set).
 engines: none
-formal: mathlib Submodule.localized
+formal: mathlib Submodule.localized₀FrameHom (finite intersections and all sums), LinearMap.ker_localizedMap_eq_localized'_ker, LinearMap.localized'_range_eq_range_localizedMap, IsLocalizedModule.toLocalizedQuotient', Submodule.localized'gi (the Galois insertion with contraction) ; new for the bijection with the saturated submodules
 needs: 025.localization 028.lattice
 test: (4Z)_(2) contracts to 4Z and (3Z)_(2) to Z. not: localization is injective on Sub(M).
 from: ; Mathlib, the declaration under formal
@@ -1614,7 +1614,7 @@ why: Finite generation is not local at maximal ideals (truth): for M the sum ove
 origin: derived 025.localization 025.is-injective 025.is-surjective
 compute: for finitely presented M over an ELA ring only the finitely many primes of the support need testing when length is finite; f=0 is tested directly instead.
 engines: none
-formal: mathlib Module.support_eq_empty_iff
+formal: mathlib Module.support_eq_empty_iff, injective_of_localized_maximal, surjective_of_localized_maximal, bijective_of_localized_maximal, Module.flat_of_isLocalized_maximal, Module.Finite.of_localizationSpan_finite, Module.FinitePresentation.of_localizationSpan
 needs: 025.localization 025.is-injective 025.is-surjective 025.is-flat
 test: Q/Z=0 locally at no prime p. not: M_m=N_m for all m implies M=N (invertible non-free ideals).
 from: ; Mathlib, the declaration under formal
@@ -1627,7 +1627,7 @@ why: Faithful flatness (truth, sufficient): for R=Z, S=Q the functor kills Z/2. 
 origin: native
 compute: for S free of finite rank over R: a finite linear system.
 engines: none
-formal: mathlib comonadicExtendScalars
+formal: mathlib comonadicExtendScalars (extension of scalars is comonadic) ; new for the description by descent data and the inverse, and for descent of the four finiteness properties
 needs: 025.extension-restriction-adjunction 025.is-flat 025.localization
 test: A real vector space is a complex one with a conjugate-linear involution. not: freeness descends (an invertible ideal of a Dedekind domain is free on a Zariski cover).
 from: ; Mathlib, the declaration under formal
@@ -1640,7 +1640,7 @@ why: Noetherian and finitely generated (truth): completion of sum_N Z at p is no
 origin: derived 025.limit 025.quotient
 compute: the n-th truncation is a quotient; elements are compatible sequences.
 engines: none
-formal: mathlib AdicCompletion
+formal: mathlib AdicCompletion, AdicCompletion.of, AdicCompletion.of_bijective_iff, IsHausdorff.iInf_pow_smul
 needs: 025.limit 025.quotient 025.tensor
 test: Z at (p) gives Z_p, and Q at (p) gives 0. not: M->M^ is always injective.
 from: ; Mathlib, the declaration under formal
@@ -1692,7 +1692,7 @@ why: Finite generation in the last statement (truth): for M=sum_p Z/p over Z, Su
 origin: native
 compute: finitely presented M over a commutative ELA ring: Fitt_0 or Ann defines the closed set.
 engines: none
-formal: mathlib Module.support
+formal: mathlib Module.support, Module.mem_support_iff_exists_annihilator, Module.support_of_exact, Module.support_eq_zeroLocus
 needs: 025.localization 025.annihilator
 test: Supp(Z/12)={(2),(3)}. not: Supp(M tensor N)=Supp M intersect Supp N for all M,N (M=N=Q/Z: the tensor product is 0).
 from: ; Mathlib, the declaration under formal
@@ -1705,7 +1705,7 @@ why: Noetherian (truth): for R=k[x_1,x_2,..]/(x_i^2) the module R has no associa
 origin: native
 compute: M finitely generated over a polynomial ring over a computable field with factorization: module primary decomposition or Ext^i supports.
 engines: Singular: modDec, zeroMod (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/mprimdec.lib) ; Macaulay2: associatedPrimes, primaryDecomposition
-formal: mathlib associatedPrimes
+formal: mathlib associatedPrimes, isAssociatedPrime_iff_exists_injective_linearMap, associatedPrimes.subset_of_injective, associatedPrimes.subset_union_of_exact, associatedPrimes.nonempty, biUnion_associatedPrimes_eq_zero_divisors, Module.associatedPrimes.minimalPrimes_annihilator_subset_associatedPrimes, associatedPrimes.finite ; new for the minimal primes of the support of a module that is not finitely generated
 needs: 025.point-annihilator 047.ideal
 test: Ass(Z+Z/6)={(0),(2),(3)}. not: Ass(M'')is contained in Ass(M) (Z->Z/2).
 from: ; Mathlib, the declaration under formal
@@ -1731,7 +1731,7 @@ why: Domain (truth): for R=Z/6=M, T1=0 and T2={0,2,3,4}, not closed under 2+3=5.
 origin: native
 compute: T2 for x: is Ann(x)≠0. T1: does Ann(x) contain a regular element.
 engines: none
-formal: mathlib Submodule.isTorsionFree_iff_torsion_eq_bot
+formal: mathlib Submodule.torsion (T1), Submodule.isTorsionFree_iff_torsion_eq_bot (domains) ; new for T2, T3 and the comparisons
 needs: 025.torsion 025.point-annihilator 025.localization
 test: Over Z/4, T1(Z/4)=0 and T2(Z/4)={0,2}. not: torsion-free in the sense T2=0 holds for R=Z/4 as a module over itself.
 from: ; Mathlib, the declaration under formal
@@ -1783,7 +1783,7 @@ why: Dedekind (truth): over K[x,y], M=K[x,y]/(x^2,xy) is torsion with Gamma_(x)(
 origin: derived 025.torsion-by-set 025.filtered-colimit
 compute: the increasing chain M[I^n] is stationary for noetherian M; saturation computes the limit.
 engines: Oscar: saturation (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/SubquoModule.jl) ; Macaulay2: saturate
-formal: mathlib Submodule.torsionBySet
+formal: mathlib Submodule.torsionBySet (M[I] for one ideal), Submodule.torsionBySet_isInternal, Submodule.isInternal_prime_power_torsion (M finitely generated torsion over a Dedekind domain) ; new for Γ_I and for the decomposition without finite generation
 needs: 025.torsion-by-set 025.filtered-colimit
 test: Gamma_2(Q/Z)=Z[1/2]/Z. not: Gamma_p(M) is a direct summand of every abelian group M.
 from: ; Mathlib, the declaration under formal
@@ -1809,7 +1809,7 @@ why: No finiteness is needed. Zorn's lemma is used for "sum of simples implies d
 origin: native
 compute: finite length modules over finite-dimensional algebras over computable fields: radical is 0.
 engines: QPA: IsSemisimpleModule (https://github.com/gap-packages/qpa/blob/master/lib/module.gd) ; Magma: IsSemisimple (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations)
-formal: mathlib IsSemisimpleModule
+formal: mathlib IsSemisimpleModule (every submodule has a complement), sSup_simples_eq_top_iff_isSemisimpleModule, IsSemisimpleModule.exists_linearEquiv_dfinsupp
 needs: 025.simple 028.complement 025.direct-sum
 test: Z/6 is semisimple over Z and Z/4 is not. not: every product of simple modules is semisimple over Z (prod_p Z/p).
 from: ; Mathlib, the declaration under formal
@@ -1835,7 +1835,7 @@ why: Algebraically closed (truth): for K the reals, K[x]/(x^2+1) over K[x] has e
 origin: native
 compute: total.
 engines: none
-formal: mathlib LinearMap.bijective_or_eq_zero
+formal: mathlib LinearMap.bijective_or_eq_zero, Module.End.instDivisionRing, IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed
 needs: 025.simple 025.kernel 025.image
 test: Hom_Z(Z/2,Z/3)=0. not: End_R(M) is a field for every simple M (the quaternions as a module over themselves).
 from: ; Mathlib, the declaration under formal
@@ -1848,7 +1848,7 @@ why: none
 origin: native
 compute: finite dimensional over an algebra over a computable field: elements killed by the radical.
 engines: QPA: SocleOfModule, SocleOfModuleInclusion (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd) ; GAP: MTX.BasisSocle (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; Magma: Socle (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations)
-formal: new sum of the simple submodules, from 025.simple and 028.sum
+formal: mathlib sSup_simples_eq_top_iff_isSemisimpleModule, IsSemisimpleModule.sSup_simples_le (the supremum of the simple submodules, without a name) ; lean-categories LeanCategories.Algebra.IsEssentialExtension (commutative R) ; new for the socle and its two descriptions
 needs: 025.semisimple 028.sum
 test: soc(Z/12)=2Z/12 and soc(Z)=0. not: soc(M/soc M)=0 for all M (Z/4).
 from: ; standard theory
@@ -1861,7 +1861,7 @@ why: No finiteness is needed. Zorn's lemma is used for the description by superf
 origin: native
 compute: finite dimensional over an algebra over a computable field: J(R)M.
 engines: QPA: RadicalOfModule, RadicalOfModuleInclusion (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd) ; GAP: MTX.BasisRadical (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; Magma: JacobsonRadical (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations)
-formal: mathlib Module.jacobson
+formal: mathlib Module.jacobson, Ring.jacobson, Ring.jacobson_smul_top_le ; new for the sum of the superfluous submodules and for the two cases of equality
 needs: 028.maximal-submodule 028.intersection
 test: rad(Z/12)=6Z/12 and rad(Z)=0. not: rad(M)≠M for M≠0 (Q over Z has no maximal submodule).
 from: ; Mathlib, the declaration under formal
@@ -1926,7 +1926,7 @@ why: Finite generation of all submodules is the definition; the passage from R t
 origin: native
 compute: decided from theorems on R (Hilbert basis, finiteness) and finite generation of M, not by enumeration of submodules.
 engines: none
-formal: mathlib isNoetherian_iff
+formal: mathlib IsNoetherian, isNoetherian_iff, set_has_maximal_iff_noetherian, isNoetherian_iff_submodule_quotient
 needs: 028.lattice 028.span
 test: Z^n is noetherian. not: a submodule of a finitely generated module is finitely generated (R=K[x_1,x_2,..]).
 from: ; Mathlib, the declaration under formal
@@ -1952,7 +1952,7 @@ why: None in the definition; finiteness of length follows only for rings or modu
 origin: native
 compute: as 025.noetherian, from theorems.
 engines: none
-formal: mathlib IsArtinian
+formal: mathlib IsArtinian, set_has_minimal_iff_artinian, isArtinian_iff_submodule_quotient, IsSemiprimaryRing.isNoetherian_iff_isArtinian (Hopkins–Levitzki)
 needs: 028.lattice
 test: Z[1/p]/Z is artinian and not noetherian. not: every noetherian module is artinian (Z).
 from: ; Mathlib, the declaration under formal
@@ -2095,7 +2095,7 @@ why: none
 origin: derived 025.image 025.kernel 028.sum 028.intersection
 compute: finitely generated Hom(P,M): finite sums and intersections.
 engines: QPA: TraceOfModule, RejectOfModule (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd)
-formal: mathlib CategoryTheory.Abelian.Preradical
+formal: mathlib CategoryTheory.Abelian.Preradical (the general notion of a subfunctor of the identity) ; new for tr_X, rej_X and the statements
 needs: 025.image 025.kernel 028.sum 028.intersection
 test: tr_{Z/2}(Z/12)=6Z/12 and rej_{Z/2}(Z/12)=2Z/12. not: tr_X(M/tr_X(M))=0 always (Z/4, X=Z/2).
 from: ; Mathlib, the declaration under formal
@@ -2121,7 +2121,7 @@ why: Baer's criterion uses all left ideals; over a PID it says E is divisible (t
 origin: native
 compute: finite-dimensional modules over finite-dimensional algebras: finitely many conditions.
 engines: QPA: IsInjectiveModule (https://github.com/gap-packages/qpa/blob/master/lib/module.gd) ; Magma: IsInjective (https://docs.magma-maths.org/Algebras/BasicAlgebras/modules.html)
-formal: mathlib Module.Baer.iff_injective
+formal: mathlib Module.Baer.iff_injective, Module.Injective ; new for exactness of Hom(−,E) as an equivalent form (CategoryTheory.Injective.injective_iff_preservesEpimorphisms_preadditiveYoneda_obj in an abelian category) and for split monomorphisms
 needs: 025.hom-left-exact 025.split-sequence
 test: Q and Q/Z are injective over Z. not: Z is injective over Z.
 from: ; Mathlib, the declaration under formal
@@ -2134,7 +2134,7 @@ why: Testing finitely generated ideals and finitely presented modules suffices b
 origin: native
 compute: M finitely presented: flat iff projective (025.is-projective); over commutative noetherian R test by Fitting ideals.
 engines: Singular: isFlat (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib) ; Oscar: is_flat (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/homological-algebra.jl)
-formal: mathlib Module.Flat
+formal: mathlib Module.Flat, Module.Flat.iff_rTensor_injective, Module.Flat.tfae_equational_criterion, Module.Flat.iff_preservesFiniteLimits_tensorLeft (commutative R) ; lean-categories LeanCategories.Homological.IsFlatLeftModule (any ring, by exactness) ; new for the criteria over a noncommutative ring and for the colimit form
 needs: 025.tensor-right-exact 025.filtered-colimit
 test: Q is flat and not projective over Z. not: K[x,y]-module (x,y) is flat (x tensor y-y tensor x≠0).
 from: ; Mathlib, the declaration under formal
@@ -2147,7 +2147,7 @@ why: No finiteness is needed. The free resolution by canonical presentations nee
 origin: native
 compute: finitely presented over an ELA ring: finitely generated free modules in every degree, computed degree by degree.
 engines: Oscar: free_resolution (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/FreeResolutions.jl) ; Macaulay2: freeResolution (https://github.com/Macaulay2/M2/tree/master/M2/Macaulay2/packages/Complexes) ; Singular: res ; Sage: resolution (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fp_graded/module.py) ; QPA: ProjectiveResolution
-formal: mathlib CategoryTheory.ProjectiveResolution
+formal: mathlib CategoryTheory.ProjectiveResolution, CategoryTheory.ProjectiveResolution.lift, CategoryTheory.ProjectiveResolution.liftHomotopy, ModuleCat.projectiveResolution, CategoryTheory.InjectiveResolution, ModuleCat.enoughInjectives
 needs: 025.canonical-presentation 025.is-projective 025.injective-hull
 test: 0->Z-n->Z->Z/n->0. not: every module has a finite free resolution (K over K[x]/(x^2)).
 from: ; Mathlib, the declaration under formal
@@ -2173,7 +2173,7 @@ why: none
 origin: native
 compute: M finitely presented over a commutative ELA ring, N finitely generated: each degree.
 engines: Oscar: ext (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/HomologicalAlgebra.jl) ; Singular: Ext (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib) ; Macaulay2: Ext (https://github.com/Macaulay2/M2/blob/master/M2/Macaulay2/packages/Macaulay2Doc/functions/Ext-doc.m2) ; QPA: ExtOverAlgebra (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd) ; Magma: Ext (https://docs.magma-maths.org/Algebras/BasicAlgebras/modules.html)
-formal: mathlib CategoryTheory.Abelian.Ext
+formal: mathlib CategoryTheory.Abelian.Ext, CategoryTheory.ProjectiveResolution.extEquivCohomologyClass, CategoryTheory.InjectiveResolution.extEquivCohomologyClass, CategoryTheory.Abelian.Ext.homEquiv₀ ; lean-categories LeanCategories/Homological/Extensions.lean (the extensions of B by A, their equivalence and the Baer sum) ; new for the comparison of Ext^1 with classes of extensions
 needs: 025.free-resolution 025.homology 025.hom-group
 test: Ext^1_Z(Z/m,Z/n)=Z/gcd(m,n), Ext^1_Z(Z/m,Z)=Z/m. not: Ext^1_Z(Q,Z)=0.
 from: api:025-A28 leaf:025-r28 ; Mathlib, the declaration under formal
@@ -2186,7 +2186,7 @@ why: none
 origin: derived 025.long-exact-homology 025.ext
 compute: as 025.ext.
 engines: Macaulay2: connectingExtMap, yonedaProduct, yonedaExtension (https://github.com/Macaulay2/M2/tree/master/M2/Macaulay2/packages/Complexes) ; Singular: cup, cupproduct (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib)
-formal: mathlib CategoryTheory.Abelian.Ext.covariantSequence_exact
+formal: mathlib CategoryTheory.Abelian.Ext.covariantSequence_exact, CategoryTheory.Abelian.Ext.contravariantSequence_exact, CategoryTheory.ShortComplex.ShortExact.extClass, CategoryTheory.Abelian.Ext.comp ; new for the graded ring Ext^*(M,M)
 needs: 025.long-exact-homology 025.ext
 test: P is projective iff Ext^1(P,-)=0. not: Ext^1(M,R)=0 implies M projective, for all M over all R (R=K[x]/(x^2), M=K).
 from: ; Mathlib, the declaration under formal
@@ -2199,7 +2199,7 @@ why: none
 origin: native
 compute: finitely presented over an ELA ring, each degree.
 engines: Oscar: tor (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/HomologicalAlgebra.jl) ; Singular: Tor (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib) ; Macaulay2: Tor (https://github.com/Macaulay2/M2/blob/master/M2/Macaulay2/packages/Macaulay2Doc/functions/Tor-doc.m2)
-formal: mathlib CategoryTheory.Tor
+formal: mathlib CategoryTheory.Tor (monoidal abelian categories, so commutative R) ; lean-categories LeanCategories.Homological.tor (any ring, by a projective resolution of the right module) ; new for the balance of the two variables, for flat resolutions and for Tor_0
 needs: 025.free-resolution 025.homology 025.tensor-right-exact
 test: Tor_1^Z(Z/m,Z/n)=Z/gcd(m,n); Tor_1^Z(Q/Z,M)=tors(M). not: Tor_n^R=0 for n>=2 for every commutative R (K over K[x]/(x^2)).
 from: api:025-A28 leaf:025-r28 ; Mathlib, the declaration under formal
@@ -2212,7 +2212,7 @@ why: Flat base change (truth): R=Z, S=Z/2, M=N=Z/2: Tor_2^S=0 and Tor_1^S=0, whi
 origin: derived 025.long-exact-homology 025.tor
 compute: as 025.tor.
 engines: Macaulay2: connectingTorMap, torSymmetry (https://github.com/Macaulay2/M2/tree/master/M2/Macaulay2/packages/Complexes)
-formal: new from 025.long-exact-homology (Mathlib has CategoryTheory.isZero_Tor_succ_of_projective)
+formal: new from 025.long-exact-homology ; mathlib CategoryTheory.isZero_Tor_succ_of_projective (vanishing only)
 needs: 025.long-exact-homology 025.tor 025.is-flat
 test: From 0->Z->Q->Q/Z->0: tors(M)=ker(M->Q tensor M). not: Tor_1(M,N)=0 implies M or N flat (Z/2, Z/3).
 from: ; Mathlib, the declaration under formal
@@ -2225,7 +2225,7 @@ why: none
 origin: native
 compute: finitely presented over a commutative noetherian ELA ring: pd<=n is decided by projectivity of the n-th syzygy; pd=infinity is not found by search alone.
 engines: Macaulay2: pdim (https://github.com/Macaulay2/M2/blob/master/M2/Macaulay2/packages/Macaulay2Doc/functions/pdim-doc.m2) ; QPA: ProjDimension, InjDimension (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd)
-formal: mathlib CategoryTheory.projectiveDimension
+formal: mathlib CategoryTheory.projectiveDimension, CategoryTheory.hasProjectiveDimensionLT_iff, CategoryTheory.injectiveDimension ; lean-categories LeanCategories.Homological.flatDimension, LeanCategories.Homological.leftGlobalDimension, LeanCategories.Homological.injectiveGlobalDimension ; new for the Tor criterion, fd≤pd and the equality of the global dimensions with the supremum over cyclic modules
 needs: 025.ext-long-exact 025.tor-long-exact 025.syzygy
 test: gl.dim(Z)=1, gl.dim K[x_1..x_n]=n. not: pd(M)=fd(M) (Q over Z: 1 and 0).
 from: ; Mathlib, the declaration under formal
@@ -2238,7 +2238,7 @@ why: Noetherian (truth) for the comparison with the Cech complex: it needs gener
 origin: derived 025.ext 025.filtered-colimit
 compute: each Ext^n(R/I^k,M) is computable; the colimit is seldom finitely generated.
 engines: none
-formal: mathlib localCohomology
+formal: mathlib localCohomology (the colimit of Ext over the powers of I), localCohomology.isoOfSameRadical ; new for the right derived functors of Γ_I and for the Čech complex
 needs: 025.ext 025.filtered-colimit 025.primary-component
 test: H^1_(p)(Z)=Z[1/p]/Z. not: H^n_I(M) is finitely generated for finitely generated M.
 from: ; Mathlib, the declaration under formal
@@ -2251,7 +2251,7 @@ why: Noetherian and finite generation (truth): in R=K[x_1,x_2,..]/(x_i^2) every 
 origin: native
 compute: R and M over a computable polynomial ring quotient.
 engines: Oscar: depth, is_regular_sequence, koszul_homology (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/homological-algebra.jl) ; Singular: depth, isReg, KoszulHomology (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib)
-formal: mathlib RingTheory.Sequence.IsWeaklyRegular
+formal: mathlib RingTheory.Sequence.IsRegular, RingTheory.Sequence.IsWeaklyRegular, Ideal.depth, Ideal.depth_eq_sSup_length_isRegular ; lean-categories LeanCategories/Homological/KoszulComplex.lean (the Koszul complex) ; new for the equality of the lengths of all maximal sequences and for the Koszul criterion
 needs: 025.ext 025.torsion-by-set
 test: x,y is K[x,y]-regular, depth 2. not: permuting a regular sequence keeps it regular (x, y(1-x), z(1-x) in K[x,y,z]).
 from: ; Mathlib, the declaration under formal
@@ -2277,7 +2277,7 @@ why: small image: the free module on a v-small set that is not u-small is not a 
 origin: native
 compute: identity on data.
 engines: none
-formal: mathlib ModuleCat.uliftFunctor, ModuleCat.fullyFaithfulUliftFunctor
+formal: mathlib ModuleCat.uliftFunctor, ModuleCat.fullyFaithfulUliftFunctor, ModuleCat.uliftFunctor_map_exact ; new for the image, colimits, tensor products and Hom
 needs: 025.linear-map 025.hom-group 025.tensor
 test: the lift of ℤ/4⊗ℤ/6 is isomorphic to ℤ/2. not: every module in the larger universe is isomorphic to a lift.
 from: ; Mathlib Algebra/Category/ModuleCat/Ulift

@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: action on generators of A and N
 engines: GAP: GroupHomomorphismByImages (https://github.com/gap-system/gap/blob/v4.14.0/lib/ghom.gd)
-formal: mathlib MulDistribMulAction.toMulAut
+formal: mathlib MulDistribMulAction (the structure; A a monoid), MulDistribMulAction.toMulAut (A a group) ; new for the category
 needs: 013.group 074.g-set 024.automorphism-group
 test: N⊲G with conjugation. not: G acting on itself by left translation.
 from: api:040-A10 leaf:040-r10 api:024-A04 leaf:024-r04
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: mathlib CategoryTheory.evaluation
+formal: mathlib CategoryTheory.evaluation (at the point of BA, for functors BA → Grp) ; new for the comparison with MulDistribMulAction and the adjoints
 needs: operator-groups.a-group 013.group
 test: N^{A}→N. not: A-subgroups are all subgroups.
 from: ; functor category
@@ -54,7 +54,7 @@ why: none
 origin: derived operator-groups.forget-to-a-sets 074.fixed-points
 compute: as 074.fixed-points
 engines: none
-formal: mathlib FixedPoints.subgroup
+formal: mathlib FixedPoints.subgroup ; new for the coinvariants N_A of a nonabelian N and the adjunctions
 needs: operator-groups.a-group 074.fixed-points 013.quotient
 test: conjugation: N^A=Z(N), N_A=N^{ab} for A=N. not: N^A is normal.
 from: ; invariants
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: all
 engines: GAP: SemidirectProduct (https://github.com/gap-system/gap/blob/v4.14.0/lib/gprd.gd) ; Sage: semidirect_product (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; Sage: GroupSemidirectProduct, to_opposite (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/group_semidirect_product.py) ; Oscar: semidirect_product (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/directproducts.jl)
-formal: mathlib SemidirectProduct.lift
+formal: mathlib SemidirectProduct, SemidirectProduct.rightHom, SemidirectProduct.range_inl_eq_ker_rightHom, SemidirectProduct.inr_splitting ; new for the equivalence with split extensions with chosen section as categories
 needs: operator-groups.a-group 011.semidirect-product
 test: ℤ/3⋊ℤ/2 by inversion is S₃. not: N⋊A≅N×A only for trivial action.
 from: cap:groups.semidirect-products-and-kernels cap:groups.core-operations op:groups:Groups.ParentMethods.semidirect_product m:groups:GroupSemidirectProduct m:groups:GroupSemidirectProductElement m:groups:semidirect_product m:groups:opposite_semidirect_product m:groups:to_opposite m:groups:act_to_right m:groups:construction
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: mathlib SemidirectProduct.mulEquivSubgroup
+formal: mathlib SemidirectProduct.lift, SemidirectProduct.hom_ext (the bijection of the statement), SemidirectProduct.mulEquivSubgroup (internal characterization)
 needs: operator-groups.semidirect 040.complement
 test: O(2)=SO(2)⋊ℤ/2. not: (f,g) arbitrary extends.
 from: api:013-A13 leaf:013-r13
@@ -119,7 +119,7 @@ why: chain conditions for series (truth).
 origin: native
 compute: finite N
 engines: GAP: InvariantSubgroupsElementaryAbelianGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grppclat.gd) ; GAP: NormalSubgroups (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd)
-formal: new
+formal: mathlib Subgroup.Characteristic (A = Aut(N)), CompositionSeries.jordan_holder (for any JordanHolderLattice) ; new for A-stable subgroups and the instance for A-groups
 needs: operator-groups.a-group 040.lattice 040.composition-series
 test: chief series are composition series for A=Inn. not: stable subgroups are normal.
 from: ; Noether

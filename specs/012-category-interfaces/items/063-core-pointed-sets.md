@@ -54,7 +54,7 @@ why: none
 origin: derived 063.inclusion 062.forget 063.forget 002.inclusion
 compute: identity.
 engines: none
-formal: new (definitional)
+formal: mathlib CategoryTheory.Functor.coreCompInclusionIso
 needs: 063.inclusion 063.forget 062.forget 002.inclusion
 test: both send (ℤ,0) to ℤ. not: they differ by the choice of the point.
 from: api:063-A01 leaf:063-r01 ; LeanCategories
@@ -80,7 +80,7 @@ why: none
 origin: derived 063.stabilizer 040.ambient 002.automorphism-group 063.forget
 compute: identity.
 engines: none
-formal: lean-categories CasCatalogue.Algebra.Automorphisms.Registration.corePointedSetsRealization
+formal: lean-categories CasCatalogue.Algebra.Automorphisms.stabilizersCodomainIso (for any set-valued functor)
 needs: 063.stabilizer 002.automorphism-group 063.forget 040.ambient
 test: at ([4],0) the component is id of S_4. not: Stab(x)=Aut(X) for |X|>1.
 from: api:063-A02 leaf:063-r02 ; LeanCategories

@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Verify relations and AᵀGA = G.
 engines: Oscar: integer_lattice_with_isometry (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/NumberTheory/QuadFormAndIsom/latwithisom.md); Magma: IsGLattice (https://magma.maths.usyd.edu.au/magma/handbook/lattices_with_group_action)
-formal: new (Representation with isometries)
+formal: lean-categories LeanCategories/Lattices/Valued/Equivariant.lean (EquivariantLatticeCat, orthogonalRepresentation: finite projective lattices) ; mathlib PresentedGroup.toGroup (action from generators and relations)
 needs: 034.orthogonal-group
 test: (U, swap) with G = C_2. not: every linear representation on a lattice preserves its form.
 from:  ; spec 003 FR-014 G-lattices BG → Lat
@@ -29,7 +29,7 @@ why: finite index: for infinite G/H the sum ⊕gL is not finitely generated
 origin: native
 compute: Projection.
 engines: none
-formal: new (evaluation of a functor on BG)
+formal: mathlib Action.forget, Action.res (for LeanCategories/Lattices/Valued/Equivariant.lean, EquivariantLatticeCat) ; new for the induced lattice
 needs: equivariant-lattices.action
 test: (A2,−1) ↦ A2. not: it is injective on isomorphism classes.
 from:  ; spec 003 FR-014
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Projection.
 engines: none
-formal: mathlib Representation
+formal: lean-categories LeanCategories/Lattices/Valued/Equivariant.lean (carrierRepresentation, groupAlgebraModule) ; mathlib Representation.asModule ; new for the functor on morphisms
 needs: equivariant-lattices.action
 test: (U,swap) ↦ ℤ[C_2]. not: isomorphic R[G]-modules give isomorphic G-lattices.
 from:  ; spec 003 FR-014
@@ -94,7 +94,7 @@ why: none
 origin: native
 compute: Definite: finite groups. Otherwise by hermitian structure (equivariant-lattices.hermitian-transfer) and gluing.
 engines: Oscar: image_centralizer_in_Oq (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/NumberTheory/QuadFormAndIsom/latwithisom.md)
-formal: new (Subgroup.centralizer in 034.orthogonal-group)
+formal: lean-categories LeanCategories/Lattices/Valued/Equivariant.lean (orthogonalCentralizer, orthogonalNormalizer, invariants, coinvariantLattice) ; new for the stabilizers and the image of N on the invariant and coinvariant lattices
 needs: equivariant-lattices.action 034.extend-isometry
 test: For −1 the centralizer is O(L). not: it is always of finite index in O(L).
 from:  ; spec 003 FR-014 centralizer, normalizer, stabilizer
@@ -107,7 +107,7 @@ why: unimodular: truth, for L = A2 the swap has S = ⟨2⟩ and S^⊥ = ⟨6⟩,
 origin: native
 compute: Enumerate admissible (r,a,δ); construct by gluing.
 engines: Oscar: enumerate_classes_of_lattices_with_isometry (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/NumberTheory/QuadFormAndIsom/enumeration.md)
-formal: new (Nikulin 1979, 3.6.2)
+formal: lean-categories LeanCategories/Lattices/Valued/Involution.lean (invariantLattice, coinvariantLattice, invariantCoinvariantGlue_isTorsionBy_two) ; new for A_S ≅ (ℤ/2)^a and conjugacy by (r,a,δ)
 needs: equivariant-lattices.invariant 034.elementary finite-quadratic-modules.parity-delta 034.extend-isometry
 test: Enriques involution on Λ_K3: S = U(2)⊥E8(−2), (10,10,0). not: (10,10,1) and (10,10,0) give the same class.
 from:  ; spec 003 FR-023 involutions C_2, (r,a,δ)
@@ -120,7 +120,7 @@ why: G finite, char 0: truth, Maschke; integrally closed: |G|e_λ has coefficien
 origin: native
 compute: Kernels of cyclotomic factors for cyclic G, central idempotents in general.
 engines: Magma: Constituents (https://magma.maths.usyd.edu.au/magma/handbook/lattices_with_group_action)
-formal: mathlib MonoidAlgebra (Maschke; IsSemisimpleModule)
+formal: lean-categories LeanCategories/Lattices/Valued/Equivariant.lean (isotypicSubmodule, card_smul_mem_sup for the invariant and coinvariant parts) ; mathlib isotypicComponent ; new for L∩V_λ, orthogonality for μ ≇ λ* and the defect of the whole decomposition
 needs: equivariant-lattices.invariant equivariant-lattices.forget-form
 test: (U,swap): quotient ℤ/2. not: ⊕L_λ = L.
 from:  ; spec 003 FR-014 isotypic constituents L∩V_λ

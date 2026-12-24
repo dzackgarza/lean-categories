@@ -42,7 +42,7 @@ why: finitely generated: part of the definition of based-lattices, not used by t
 origin: native
 compute: Projection.
 engines: none
-formal: new (forgetting the form)
+formal: lean-categories LeanCategories.Lattices.Valued.coordLatticeToCoord
 needs: based-lattices.gram 054.basis
 test: The image of the A2 Gram matrix is ℤ² with its standard basis. not: this functor is full.
 from: m:forms:FreeQuadraticModule_submodule_with_basis_field
@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: Identity.
 engines: none
-formal: new (definitional)
+formal: lean-categories LeanCategories.Lattices.Valued.CoordLatticeCat (the iso field of the categorical pullback on objects) ; new for the natural isomorphism as a named cell
 needs: based-lattices.forget-basis based-lattices.to-based-module
 test: At A2 it is id of ℤ². not: the comparison is the Gram matrix.
 from:  ; category structure
@@ -146,7 +146,7 @@ why: positive definite: truth, for signature (1,1) no real C exists; the square 
 origin: derived based-lattices.gram-schmidt
 compute: Exact rational form; interval arithmetic for C.
 engines: Sage: QuadraticForm.cholesky_decomposition (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: new (.gram-schmidt in the same order: q_ii = N(e*_i), q_ij = μ_ji)
+formal: mathlib LDL.lower_conj_diag (S = L D Lᴴ over ℝ and ℂ, L unitriangular) ; new for ordered fields, uniqueness and G = CᵀC
 needs: based-lattices.gram-schmidt
 test: 2x²+2xy+2y² = 2(x+½y)² + (3/2)y². not: G = CᵀC with C rational for every rational positive definite G.
 from: m:forms:cholesky_decomposition
@@ -237,7 +237,7 @@ why: positive definite: truth, a finite set of candidates is needed
 origin: native
 compute: For increasing B in the finite list of norms: enumerate the short vectors and search the subsets of size n with determinant ±1 in a basis of L.
 engines: Sage: QuadraticForm.basis_of_short_vectors (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: new (finite search)
+formal: lean-categories LeanCategories/Lattices/Valued/ReducedBasis.lean:260 (exists_reduced_basis, all |b(e_i,e_j)| at most a bound in rank and determinant) ; new for the least B
 needs: definite-lattices.short-vectors based-lattices.change-basis
 test: For E8 a basis of norm-2 vectors exists. not: every positive definite lattice has a basis attaining its successive minima.
 from: m:forms:basis_of_short_vectors

@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Immediate.
 engines: Sage: EllipticCurve_generic, EllipticCurve_from_j (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/homset.html); PARI: ellinit, ellfromj (https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html); Hecke: elliptic_curve (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/elliptic_curves/basics.md)
-formal: mathlib WeierstrassCurve
+formal: mathlib WeierstrassCurve, WeierstrassCurve.exists_variableChange_isShortNF (short form), WeierstrassCurve.ofJ, WeierstrassCurve.ofJ_j (given j) ; new for the constructor from a plane cubic
 needs: 022.polynomial-ring
 test: (0,−1,1,−10,−20): 11a1. not: j determines the equation.
 from: cap:arithmetic-curves.elliptic-curve-arithmetic
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Polynomial formulas.
 engines: Sage: EllipticCurve_generic.b_invariants, EllipticCurve_generic.c_invariants, EllipticCurve_generic.discriminant, EllipticCurve_generic.j_invariant (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_generic.html); PARI: ellj (https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html)
-formal: mathlib WeierstrassCurve.j
+formal: mathlib WeierstrassCurve.b₂, WeierstrassCurve.c₄, WeierstrassCurve.Δ, WeierstrassCurve.j (Δ a unit), WeierstrassCurve.b_relation, WeierstrassCurve.c_relation
 needs: weierstrass-curves.curve
 test: y² = x³−x: Δ = 64, j = 1728. not: Δ is an isomorphism invariant.
 from: cap:arithmetic-curves.elliptic-curve-arithmetic
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: char ≠ 2,3: solve for u from c_4, c_6, then r,s,t; char 2,3: solve the polynomial system for (u,r,s,t) directly.
 engines: Sage: EllipticCurve_generic.isomorphism_to, EllipticCurve_generic.automorphisms, EllipticCurve_field.quadratic_twist (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_generic.html); PARI: ellchangecurve, ellisisom, elltwist (https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html)
-formal: mathlib WeierstrassCurve.VariableChange
+formal: mathlib WeierstrassCurve.VariableChange (group with action), WeierstrassCurve.variableChange_j, WeierstrassCurve.exists_variableChange_of_j_eq (separably closed field) ; new for Aut(E), twists and the comparison with isomorphisms of curves
 needs: weierstrass-curves.coefficients
 test: y² = x³+x and y² = x³+4x are isomorphic over ℚ(√2). not: same j implies isomorphic over ℚ.
 from: cap:arithmetic-curves.elliptic-curve-arithmetic
@@ -55,7 +55,7 @@ why: Pic R = 0: truth, ω_{E/R} may be a nontrivial line bundle
 origin: native
 compute: Homogenize.
 engines: none
-formal: mathlib WeierstrassCurve.Projective
+formal: mathlib WeierstrassCurve.Projective (only the equation in projective coordinates) ; new for the closed subscheme of ℙ²_R with its section and the functor
 needs: weierstrass-curves.change elliptic-curves.elliptic-curve
 test: Over ℚ every pointed genus 1 curve arises. not: singular equations map to elliptic curves.
 from:  ; category structure
@@ -68,7 +68,7 @@ why: none
 origin: native
 compute: Apply φ.
 engines: Sage: EllipticCurve_generic.base_extend (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_generic.html)
-formal: mathlib WeierstrassCurve.map
+formal: mathlib WeierstrassCurve.map, WeierstrassCurve.map_variableChange, WeierstrassCurve.Affine.Point.map ; new for the comparison with the fibre product of schemes
 needs: weierstrass-curves.to-elliptic-curves 037.base-change
 test: Reduction mod 7 of y² = x³−x. not: Δ(E) unit iff Δ(E') unit.
 from:  ; category structure
@@ -81,7 +81,7 @@ why: none
 origin: native
 compute: Rational formulas.
 engines: Sage: EllipticCurve_generic.formal_group (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_generic.html); PARI: elladd, ellmul, ellneg, ellorder, ellformalw, ellformallog (https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html)
-formal: mathlib WeierstrassCurve.Affine.Point
+formal: mathlib WeierstrassCurve.Affine.Point, WeierstrassCurve.Affine.Point.instAddCommGroup (nonsingular points over a field) ; new for the formal group law and the singular cases 𝔾_a, 𝔾_m
 needs: weierstrass-curves.curve
 test: On y² = x³+1: (2,3) has order 6. not: (x,y) ↦ (x,−y) is negation for a_1 ≠ 0.
 from: cap:elliptic.point-group-law cap:arithmetic-curves.elliptic-curve-arithmetic
@@ -94,7 +94,7 @@ why: char ∤ n: truth, supersingular E[p](K̄) = 0
 origin: native
 compute: Recurrences; factorization.
 engines: Sage: EllipticCurve_generic.division_polynomial, EllipticCurve_field.division_field (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_generic.html); PARI: elldivpol, ellisdivisible (https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html)
-formal: mathlib WeierstrassCurve.ψ, WeierstrassCurve.Φ (the formula for [n]P is new)
+formal: mathlib WeierstrassCurve.ψ, WeierstrassCurve.φ, WeierstrassCurve.Φ, WeierstrassCurve.natDegree_ΨSq, WeierstrassCurve.leadingCoeff_ΨSq (degree n²−1, coefficient n²) ; new for ω_n, the formula for [n]P, the torsion points and E[n] ≅ (ℤ/n)²
 needs: weierstrass-curves.points
 test: ψ_2² = 4x³+b_2x²+2b_4x+b_6. not: deg ψ_3 = 3.
 from: cap:arithmetic-curves.elliptic-curve-arithmetic
@@ -120,7 +120,7 @@ why: perfect residue field: truth, additional types occur otherwise
 origin: native
 compute: Tate's algorithm.
 engines: Sage: EllipticCurveLocalData (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_local_data.html); PARI: elllocalred, ellglobalred (https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html); Hecke: kodaira_symbol (https://github.com/thofma/Hecke.jl/blob/master/src/EllCrv/LocalData.jl)
-formal: mathlib WeierstrassCurve.HasGoodReduction
+formal: mathlib WeierstrassCurve.IsMinimal, WeierstrassCurve.exists_isMinimal, WeierstrassCurve.HasGoodReduction, WeierstrassCurve.HasMultiplicativeReduction, WeierstrassCurve.HasSplitMultiplicativeReduction, WeierstrassCurve.HasAdditiveReduction ; new for Tate's algorithm, Kodaira type, Tamagawa number, conductor exponent and the map on points
 needs: weierstrass-curves.integral-model
 test: 11a1 at 11: I_5, c = 5, f = 1. not: potentially good implies good.
 from: cap:elliptic.local-reduction cap:arithmetic-curves.elliptic-curve-local-arithmetic
@@ -159,7 +159,7 @@ why: number field, bound: truth of finiteness
 origin: native
 compute: Quadratic sieving; elliptic logarithms with lattice reduction for integral points.
 engines: Sage: EllipticCurve_rational_field.point_search, EllipticCurve_rational_field.integral_points, EllipticCurve_rational_field.S_integral_points, EllipticCurve_rational_field.saturation (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_rational_field.html); PARI: ellratpoints (https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html)
-formal: new (.points and heights)
+formal: mathlib WeierstrassCurve.Affine.finite_naiveHeight_le (finiteness for bounded naive height), NumberField.finite_setOfPred_logHeight₁_le ; new for the search, integral points, saturation and the difference with the canonical height
 needs: weierstrass-curves.points embedded-projective-schemes.height
 test: y² = x³−2: integral points (3,±5). not: E(ℚ) is finite for every E.
 from: cap:elliptic.bounded-rational-points cap:elliptic.mordell-weil-point-search

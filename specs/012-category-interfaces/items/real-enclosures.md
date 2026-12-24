@@ -15,7 +15,7 @@ why: the shape family keeps the data finite: endpoints or midpoint and radius ar
 origin: native
 compute: outward rounding
 engines: Sage: sage.rings.real_mpfi {RealIntervalField, RealInterval} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings), sage.rings.real_arb {RealBall, RealBallField}, sage.rings.complex_arb {ComplexBall, ComplexBallField}, sage.rings.complex_interval_field ComplexIntervalField, sage.rings.real_interval_absolute Factory
-formal: mathlib NonemptyInterval | mathlib Metric.closedBall
+formal: mathlib NonemptyInterval, Metric.closedBall, Inclusion.Interval, Inclusion.IntervalDyadicReal.ratBall_mem, Inclusion.IntervalDyadicReal.roundOut (intervals, balls, dyadic interval around a rational, outward rounding) ; new for complex rectangles
 needs: ordered-fields.archimedean-and-complete 083.metric-space
 test: the 53-bit ball around 1/3 has positive radius; not: every ball of the complex plane is a rectangle.
 from: cap:interval.real-enclosure-arithmetic cap:rings-numerical.real-balls-and-intervals cap:rings-numerical.complex-balls-and-intervals cap:rings-numerical.real-numbers; Sage names of the same operation: rings.real_mpfi * rings.real_arb * rings.complex_arb * rings.complex_interval * rings.complex_interval_field * rings.real_interval_absolute *
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: endpoint formulas; for balls midpoint operation plus radius bound
 engines: Sage: sage.rings.real_mpfi RealIntervalFieldElement.{sqrt, square, square_root} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings), sage.rings.real_arb RealBall.{sqrt, rsqrt, sqrtpos, add_error}, sage.rings.complex_arb ComplexBall.{cube, pow, rsqrt, add_error}
-formal: mathlib NonemptyInterval.map₂ | new outward rounding
+formal: mathlib NonemptyInterval.map₂, Inclusion.Interval.add_mem, Inclusion.Interval.sub_mem, Inclusion.Interval.neg_mem, Inclusion.Interval.mul_mem, Inclusion.Interval.pow_mem, Inclusion.IntervalDyadicReal.div_mem, Inclusion.IntervalDyadicReal.inv_mem, Inclusion.IntervalDyadicReal.sqrt_mem (real intervals, the dyadic ones with outward rounding) ; new for complex enclosures and for the inclusion K(L+M) ⊆ KL+KM
 needs: real-enclosures.extension
 test: [1,2]·[−1,1] = [−2,2]; not: K−K = {0} for every enclosure K.
 from: cap:interval.real-enclosure-arithmetic cap:rings-numerical.complex-balls-and-intervals cap:rings-numerical.real-balls-and-intervals
@@ -54,7 +54,7 @@ why: intersection may be empty, so the join is partial; complex balls: among the
 origin: native
 compute: compare endpoints
 engines: Sage: sage.rings.real_mpfi RealIntervalFieldElement.{union, intersection, overlaps, contains_zero, bisection} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings), sage.rings.real_arb RealBall.{union, overlaps, contains_exact, contains_integer, identical}, sage.rings.complex_interval ComplexIntervalFieldElement.{union, intersection, overlaps, bisection}
-formal: mathlib NonemptyInterval | mathlib Interval | new joins and meets of rectangles as products
+formal: mathlib NonemptyInterval, Interval, Inclusion.Interval.hull, Inclusion.Interval.inter, Inclusion.Interval.inter_mem, Inclusion.IntervalDyadicReal.binarySplit (hull, intersection and bisection of intervals) ; new for balls and complex rectangles
 needs: real-enclosures.enclosure
 test: [0,2] and [1,3] meet in [1,2]; not: overlapping is transitive.
 from: cap:interval.real-enclosure-arithmetic cap:rings-numerical.complex-balls-and-intervals cap:rings-numerical.real-balls-and-intervals
@@ -80,7 +80,7 @@ why: a discontinuous function has no total continuous extension; the test for co
 origin: native
 compute: evaluate at both ends
 engines: Sage: sage.rings.real_mpfi RealIntervalFieldElement.{unique_sign, unique_floor, unique_ceil, unique_round, unique_trunc, unique_integer, is_int} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings)
-formal: new from real-enclosures.enclosure
+formal: mathlib Inclusion.IntervalBool, Inclusion.Interval.lt_mem, Inclusion.Interval.le_mem (comparison of enclosed numbers with a possibly undetermined answer) ; new for floor, ceiling, rounding, truncation and the unique integer
 needs: real-enclosures.enclosure
 test: floor is determined on [1.2,1.9]; not: floor is determined on every interval of length below 10^{−100}.
 from: cap:rings-numerical.real-balls-and-intervals
@@ -93,7 +93,7 @@ why: the bound comes from a Taylor remainder on the given compact set
 origin: native
 compute: argument reduction and Taylor or bit-burst evaluation
 engines: Sage: sage.rings.real_mpfi RealIntervalFieldElement.{exp, log, sin, cos, tan, arctan} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings), sage.rings.real_arb RealBall.{exp, log, sin, cos, expm1, log1p}, sage.rings.complex_interval ComplexIntervalFieldElement.{exp, log, arg, crosses_log_branch_cut}, sage.rings.complex_arb ComplexBall.{exp, log, exppii, sqrt}
-formal: mathlib Real.exp | mathlib Real.log | new enclosure theorems
+formal: mathlib Inclusion.IntervalDyadicReal.exp_mem, Inclusion.IntervalDyadicReal.log_mem, Inclusion.IntervalDyadicReal.sin_mem, Inclusion.IntervalDyadicReal.cos_mem, Inclusion.IntervalDyadicReal.pi_mem (real arguments) ; new for tan, the hyperbolic and inverse functions and for complex arguments
 needs: real-enclosures.extension smooth-maps.exponential-and-trigonometric
 test: exp([0,1]) ⊆ [1,2.7183]; not: sin of an interval has the values at the end points as its range.
 from: cap:interval.real-enclosure-arithmetic cap:rings-numerical.complex-balls-and-intervals cap:rings-numerical.real-balls-and-intervals
@@ -119,7 +119,7 @@ why: multiple roots defeat the test; for polynomials square-free reduction resto
 origin: native
 compute: Newton with bisection fallback
 engines: Sage: sage.rings.polynomial.complex_roots {complex_roots, interval_roots} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings/polynomial), sage.rings.polynomial.real_roots real_roots (https://github.com/sagemath/sage/tree/10.9/src/sage/rings/polynomial) ; Sage, numerical and not certified: sage.numerical.optimize find_root (https://github.com/sagemath/sage/tree/10.9/src/sage/numerical)
-formal: mathlib exists_deriv_eq_slope | new interval Newton theorem
+formal: mathlib exists_deriv_eq_slope (mean value theorem) ; new for the interval Newton theorem
 needs: real-enclosures.extension smooth-maps.derivative ordered-fields.real-root-isolation
 test: x²−2 on [1,2] has one certified root; not: a sign change shows that a continuous function has exactly one root in the interval.
 from: cap:numerical.real-root-localization cap:calculus.documented-operations cap:numerical.analysis
@@ -132,7 +132,7 @@ why: holomorphy on a compact ellipse gives the explicit error bound
 origin: native
 compute: adaptive Gauss–Legendre with bounds on complex ellipses
 engines: Sage: sage.rings.complex_arb ComplexBallField.integral (https://github.com/sagemath/sage/tree/10.9/src/sage/rings)
-formal: mathlib intervalIntegral | mathlib circleIntegral
+formal: mathlib intervalIntegral, circleIntegral (the integrals) ; new for the enclosure from an enclosure function and the Gauss–Legendre bounds
 needs: real-enclosures.extension smooth-maps.integral
 test: the enclosure of ∫_0^1 exp contains e−1; not: a point-sampling rule without derivative bounds gives an enclosure.
 from: cap:rings-numerical.complex-balls-and-intervals; Sage names of the same operation: rings.complex_arb IntegrationContext

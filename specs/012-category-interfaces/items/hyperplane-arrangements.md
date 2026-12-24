@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Linear algebra closure.
 engines: Sage: HyperplaneArrangementElement.intersection_poset, HyperplaneArrangementElement.matroid (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/hyperplane_arrangement/arrangement.html); Macaulay2: flats (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/HyperplaneArrangements/html/index.html)
-formal: new (finite poset of flats)
+formal: new (finite poset of flats) ; mathlib Matroid.IsFlat (flats of a matroid, for the comparison)
 needs: hyperplane-arrangements.from-normals 008.poset
 test: A_2: Möbius of top = 2. not: L(𝒜) determines π_1 of the complement (Rybnikov).
 from: cap:discrete-geometry.hyperplane-arrangements
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Deletion–restriction, finite field counts.
 engines: Sage: HyperplaneArrangementElement.characteristic_polynomial, HyperplaneArrangementElement.poincare_polynomial, HyperplaneArrangementElement.whitney_number (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/hyperplane_arrangement/arrangement.html); Macaulay2: characteristicPolynomial (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/HyperplaneArrangements/html/index.html); Oscar: characteristic_polynomial (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/Combinatorics/matroids.md)
-formal: new (Möbius function)
+formal: new for χ and deletion–restriction ; mathlib IncidenceAlgebra.mu (Möbius function of a locally finite poset)
 needs: hyperplane-arrangements.to-lattice
 test: Braid A_{n−1}: t(t−1)⋯(t−n+1). not: χ factors over ℤ for every arrangement.
 from: cap:discrete-geometry.hyperplane-arrangements
@@ -55,7 +55,7 @@ why: ordered field: truth, ℂ complement is connected; finite: counts
 origin: native
 compute: Incremental sign vector enumeration by LP.
 engines: Sage: HyperplaneArrangementElement.regions, HyperplaneArrangementElement.bounded_regions, HyperplaneArrangementElement.poset_of_regions, HyperplaneArrangementElement.face_product, HyperplaneArrangementElement.varchenko_matrix (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/hyperplane_arrangement/arrangement.html)
-formal: new (Zaslavsky's theorem)
+formal: lean-categories LeanCategories/Analysis/Convex/SignCell.lean (cells of sign vectors of finitely many real affine forms: partition, convexity, closures as unions of cells) ; new for the count by χ (theorem of Zaslavsky), the face monoid, the poset of regions and the Varchenko matrix
 needs: hyperplane-arrangements.characteristic-polynomial convex-polyhedra.from-inequalities
 test: 3 generic lines: 7 regions, 1 bounded. not: number of regions depends on more than L(𝒜).
 from: cap:discrete-geometry.hyperplane-arrangements

@@ -16,7 +16,7 @@ why: finitely many equations: computability; an arbitrary ideal gives a closed s
 origin: native
 compute: Immediate.
 engines: Sage: AffineSpace_generic.subscheme (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/affine/affine_space.html); Oscar: subscheme (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/AffineSchemes.md); Macaulay2: ideal (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html)
-formal: mathlib AlgebraicGeometry.Scheme.IdealSheafData
+formal: mathlib AlgebraicGeometry.IsClosedImmersion.spec_of_quotient_mk, AlgebraicGeometry.AffineSpace.SpecIso (𝔸^n over Spec R is the spectrum of the polynomial ring)
 needs: 036.closed-subscheme 037.affine-space
 test: V(x²+y²−1) ⊂ 𝔸²_ℚ. not: ideals with the same rational zeros are equal ((x²+1) and (1)).
 from: api:036-A03 leaf:036-r03 cap:schemes.affine-schemes
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Identity on data.
 engines: none
-formal: lean-categories CategoryTheory.CommMon.relativeSpec
+formal: lean-categories LeanCategories.AlgebraicGeometry.relativeSpec (algebras ↦ schemes affine over the base) ; new for presented algebras and for the image
 needs: embedded-affine-schemes.subscheme 037.relative-spec
 test: V(y) ⊂ 𝔸² and 𝔸¹ have isomorphic images. not: they are equal presentations.
 from:  ; category structure
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Normal forms.
 engines: Sage: ToricVariety_field.coordinate_ring (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/toric/variety.html); Oscar: coordinate_ring (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/FTheoryTools/docs/src/family_of_spaces.md)
-formal: mathlib Ideal.Quotient.mk
+formal: mathlib Ideal.Quotient.mk (the ring and its generators) ; new for the contravariant functor
 needs: embedded-affine-schemes.subscheme 022.quotient
 test: For V(xy−1): R[x,x⁻¹]. not: it is a domain for V(xy).
 from: api:036-A03 leaf:036-r03
@@ -68,7 +68,7 @@ why: none
 origin: native
 compute: Gröbner membership.
 engines: Sage: SchemeMorphism_polynomial_affine_space (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/affine/affine_space.html); Oscar: morphism (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/MorphismsOfAffineSchemes.md)
-formal: mathlib MvPolynomial.aeval
+formal: mathlib MvPolynomial.aeval, Ideal.quotientMapₐ, AlgebraicGeometry.AffineSpace.homOverEquiv (maps to 𝔸^n are tuples of functions) ; new for the hom sets of embedded schemes
 needs: embedded-affine-schemes.coordinate-ring
 test: t ↦ (t²,t³) into V(y²−x³). not: t ↦ (t,t) maps there.
 from: api:036-A02 leaf:036-r02 cap:schemes.affine-schemes
@@ -81,7 +81,7 @@ why: A finite, height bound, or dim 0: termination
 origin: native
 compute: Search; Gröbner basis to lex order.
 engines: Sage: AffineSpace_generic.rational_points, AffineSpace_field.points_of_bounded_height (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/affine/affine_space.html); Oscar: rational_points (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/AffineVariety/Objects/Methods.jl); Macaulay2: decompose (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html)
-formal: mathlib MvPolynomial.zeroLocus
+formal: mathlib MvPolynomial.zeroLocus (points in a field extension of the base field) ; new for an algebra A over a ring and for the enumerations
 needs: embedded-affine-schemes.subscheme 037.section
 test: x²+y² = 1 has 8 points over 𝔽_7 and 4 over 𝔽_5. not: V(x²+1)(ℚ) is nonempty.
 from: cap:schemes.affine-schemes
@@ -94,7 +94,7 @@ why: J finitely generated: truth, V(J) must have quasi-compact complement for th
 origin: derived 036.closed-subscheme 047.ideal
 compute: Gröbner bases, elimination.
 engines: Sage: AlgebraicScheme_subscheme.intersection, AlgebraicScheme_subscheme.union, AlgebraicScheme_subscheme.complement (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/generic/algebraic_scheme.html); Macaulay2: saturate (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Saturation/html/index.html)
-formal: mathlib Submodule.colon
+formal: mathlib PrimeSpectrum.zeroLocus_sup, PrimeSpectrum.zeroLocus_inf, PrimeSpectrum.zeroLocus_mul, Submodule.colon ; new for the closure of the complement and for the inverse image
 needs: embedded-affine-schemes.subscheme 047.ideal
 test: V(xy) minus V(x) has closure V(y). not: V(I)∩V(J) = V(I∩J).
 from: cap:schemes.generic-schemes
@@ -107,7 +107,7 @@ why: finite presentation (constructible image): truth, Chevalley's theorem
 origin: derived 036.scheme-image
 compute: Elimination orders; constructible sets by recursion.
 engines: Macaulay2: ker, image (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html); Sage: AffineCurve_field.projection (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/curves/affine_curve.html)
-formal: mathlib RingHom.ker
+formal: mathlib RingHom.ker, PrimeSpectrum.closure_range_comap, PrimeSpectrum.isConstructible_range_comap (Chevalley, finite presentation)
 needs: embedded-affine-schemes.morphism 036.scheme-image
 test: (s,t) ↦ (s,st): image {x≠0}∪{(0,0)}. not: the image is always closed.
 from: cap:schemes.affine-schemes
@@ -133,7 +133,7 @@ why: isolated (μ, τ finite): truth, V(x²) ⊂ 𝔸² has infinite τ
 origin: native
 compute: Standard bases for local orders (Mora).
 engines: Sage: AffinePlaneCurvePoint_field.multiplicity (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/curves/point.html); Oscar: tangent_space (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/RationalPointsAffine.md); Singular: tangentcone, milnor (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/sing.lib); Macaulay2: tangentCone (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/TangentCone/html/index.html)
-formal: new (graded ring of the maximal ideal filtration)
+formal: mathlib IsLocalRing.CotangentSpace ; lean-categories Ideal.IAdicAssociatedGraded (⊕𝔪^n/𝔪^{n+1}) ; new for the Jacobian, the initial forms, the multiplicity and the Milnor and Tjurina numbers
 needs: embedded-affine-schemes.jacobian
 test: y² = x³ at 0 (char 0): cone y² = 0, multiplicity 2, μ = 2. not: tangent cone = tangent space at 0.
 from: cap:schemes.affine-schemes
@@ -146,7 +146,7 @@ why: Noetherian: truth, existence of primary decomposition
 origin: native
 compute: Gianni–Trager–Zacharias; factorization.
 engines: Sage: AlgebraicScheme_subscheme.irreducible_components (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/generic/algebraic_scheme.html); Macaulay2: primaryDecomposition (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/PrimaryDecomposition/html/index.html); Singular: primdecGTZ (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/primdec.lib)
-formal: mathlib Ideal.IsPrimary
+formal: mathlib Submodule.isLasker, Submodule.IsMinimalPrimaryDecomposition, Ideal.minimalPrimes, AlgebraicGeometry.GeometricallyIrreducible ; new for lengths, degree and the geometric decomposition
 needs: 036.components
 test: (x²,xy) = (x)∩(x²,y). not: that is the only irredundant one.
 from: cap:schemes.affine-schemes

@@ -210,7 +210,7 @@ why: none
 origin: derived 028.map-comap-adjunction
 compute: membership in q^{-1}(T).
 engines: none
-formal: mathlib Submodule.comapMkQRelIso
+formal: mathlib Submodule.comapMkQRelIso, Submodule.comap_map_eq (q^{-1}(q(S))=S+ker q)
 needs: 028.map-comap-adjunction 048.quotient
 test: Subgroups of Z/12 are nZ/12 with n | 12. not: q(S)=q(T) implies S=T.
 from: ; Mathlib, the declaration under formal
@@ -275,7 +275,7 @@ why: none
 origin: derived 048.induced-map 028.inclusion-map
 compute: on generators.
 engines: none
-formal: mathlib Submodule.mapQ
+formal: mathlib Submodule.mapQ, Submodule.submoduleOf (T/S as the quotient of T by the preimage of S) ; new for the Zassenhaus lemma
 needs: 048.induced-map 028.inclusion-map 028.modular-isomorphism
 test: 2:Z->Z maps 2Z/6Z to 4Z/12Z isomorphically. not: b injective implies the induced map injective.
 from: api:048-A05 leaf:048-r05 ; Mathlib, the declaration under formal

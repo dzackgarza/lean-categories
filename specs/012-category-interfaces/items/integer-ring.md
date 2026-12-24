@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: arbitrary precision arithmetic
 engines: Sage: IntegerRing_class (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/integer_ring.pyx) ; SymPy: sign (https://github.com/sympy/sympy/blob/master/sympy/functions/elementary/complexes.py) ; PARI: sign (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: SignInt (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib Int.instCommRing ; Int.isUnit_iff
+formal: mathlib Int.instCommRing, Int.castRingHom, RingHom.Int.subsingleton_ringHom, Int.sign_mul_abs, Int.isUnit_iff, Int.span_natAbs
 needs: 020.integers 022.to-rings
 test: −7=(−1)·7; not: ℤ has a ring endomorphism other than the identity.
 from: api:020-A13 leaf:020-r13 cap:rings.canonical-map-z-to-q ; Mathlib Data/Int/Basic
@@ -41,7 +41,7 @@ why: n=1 is excluded: ℤ/1=0 is no field
 origin: native
 compute: AKS in polynomial time; ECPP, APRCL in practice
 engines: Sage: is_prime (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py), is_irreducible (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; Nemo: is_prime (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/fmpz.jl) ; PARI: isprime (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: IsPrimeInt (https://docs.gap-system.org/doc/ref/chap0.html) ; SymPy: isprime (https://github.com/sympy/sympy/blob/master/sympy/ntheory/primetest.py) ; Macaulay2: isPrime (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/)
-formal: mathlib Nat.Prime ; lucas_primality ; Nat.Prime.eq_one_or_self_of_dvd
+formal: mathlib Nat.Prime, Nat.prime_def, lucas_primality_iff ; new for elliptic curve certificates
 needs: integer-ring.integers 022.prime-element 023.is-field
 test: 2^{61}−1 is prime, 561=3·11·17 is not; not: 2^{560}≡1 mod 561 proves 561 prime.
 from: cap:integers.probable-primality api:023-A01 leaf:023-r01
@@ -54,7 +54,7 @@ why: n odd >2, 1<a<n−1
 origin: native
 compute: O(log³n) per base
 engines: Sage: is_pseudoprime (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py) ; Nemo: is_probable_prime (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/fmpz.jl) ; PARI: ispseudoprime (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: IsProbablyPrimeInt (https://docs.gap-system.org/doc/ref/chap0.html) ; SymPy: is_strong_prp (https://github.com/sympy/sympy/blob/master/sympy/external/gmpy.py)
-formal: new from Nat.ProbablePrime (the weaker Fermat test) and ZMod
+formal: new from Nat.ProbablePrime, Nat.FermatPsp (the weaker Fermat test) and ZMod
 needs: integer-ring.is-prime euclidean-domains-with-function.modular-power
 test: 2047=23·89 is a strong pseudoprime to base 2; not: the answer "true" is a proof for n≥2^{64}.
 from: cap:integers.probable-primality
@@ -93,7 +93,7 @@ why: k≥1 excludes 1
 origin: native
 compute: maximal perfect power root, then a primality test
 engines: Sage: is_prime_power (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py) ; Nemo: is_prime_power (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/fmpz.jl) ; PARI: isprimepower (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: IsPrimePowerInt (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib IsPrimePow ; isPrimePow_iff_card_primeFactors_eq_one
+formal: mathlib IsPrimePow, isPrimePow_iff_card_primeFactors_eq_one, IsPrimePow.minFac_pow_factorization_eq, Nat.Prime.pow_inj (uniqueness of p and k)
 needs: integer-ring.is-prime integer-ring.integer-roots
 test: 81=3⁴; not: 1 or 36 is a prime power.
 from: cap:integers.prime-power-test
@@ -106,7 +106,7 @@ why: |n|≥2: 0,1 are k-th powers for all k; even k needs n≥0
 origin: native
 compute: Newton iteration on integers
 engines: Sage: isqrt, is_perfect_power, perfect_power, is_power_of (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/integer.pyx), nth_root, is_square (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial.pyx) ; AbstractAlgebra: iroot (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/julia/Integer.jl) ; Nemo: is_perfect_power, isqrt (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/fmpz.jl) ; PARI: sqrtnint, ispower, sqrtint (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: RootInt, SmallestRootInt (https://docs.gap-system.org/doc/ref/chap0.html) ; SymPy: integer_nthroot (https://github.com/sympy/sympy/blob/master/sympy/core/intfunc.py), perfect_power (https://github.com/sympy/sympy/blob/master/sympy/ntheory/factor_.py)
-formal: mathlib Nat.nthRoot
+formal: mathlib Nat.nthRoot, Nat.pow_nthRoot_le, Nat.lt_pow_nthRoot_add_one, Nat.exists_pow_eq_iff ; new for negative n, the maximal exponent k and rationals
 needs: integer-ring.to-euclidean 023.square-classes
 test: ⌊√10⌋=3 remainder 1; 64=2^6 maximal; −8=(−2)³; not: −4 is a square.
 from: cap:integers.roots-and-perfect-powers
@@ -132,7 +132,7 @@ why: b≥2: for b=1 the only digit is 0; b≥3 for balanced digits, since for b=
 origin: native
 compute: divide and conquer division by powers of b
 engines: Sage: digits, balanced_digits, ndigits, trailing_zero_bits, popcount (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/integer.pyx), nbits (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/integer.pyx), to_bytes (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/finite_rings/element_base.pyx), from_bytes (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/integer_ring.pyx) ; Nemo: digits (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/fmpz.jl), nbits (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/fmpz.jl) ; PARI: digits, fromdigits, binary, hammingweight (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: CoefficientsQadic, HexStringInt (https://docs.gap-system.org/doc/ref/chap0.html) ; SymPy: digits (https://github.com/sympy/sympy/blob/master/sympy/ntheory/digits.py)
-formal: mathlib Nat.digits ; Nat.ofDigits
+formal: mathlib Nat.digits, Nat.ofDigits, Nat.ofDigits_digits, Nat.digits_ofDigits ; new for balanced digits and strings
 needs: integer-ring.to-euclidean 046.finite-support-traversal
 test: 10=(1010)_2, two ones, length 4; not: the digit sum is additive.
 from: cap:integers.radix-representation m:rings:from_bytes
@@ -145,7 +145,7 @@ why: n≠0
 origin: native
 compute: trial division, Pollard ρ and p−1, ECM, quadratic and number field sieve; no polynomial classical algorithm known
 engines: Sage: factor, trial_division, smooth_part (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py), factor_trial_division (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/factorint.pyx) ; AbstractAlgebra: factor (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/algorithms/GenericFunctions.jl) ; Nemo: factor_trial_range, ecm (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/fmpz_factor.jl) ; PARI: factor, factorint (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: FactorsInt, PrimeDivisors (https://docs.gap-system.org/doc/ref/chap0.html) ; SymPy: factorint, pollard_rho (https://github.com/sympy/sympy/blob/master/sympy/ntheory/factor_.py), ecm (https://github.com/sympy/sympy/blob/master/sympy/ntheory/ecm.py), qs (https://github.com/sympy/sympy/blob/master/sympy/ntheory/qs.py) ; Macaulay2: factor (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/)
-formal: mathlib Nat.primeFactorsList ; Nat.factorization ; Nat.minFac
+formal: mathlib Nat.primeFactorsList, Nat.factorization, Nat.factorization_prod_pow_eq_self, Nat.minFac, Nat.smoothNumbers ; new for the partial result with a bound B
 needs: unique-factorization-domains.factorisation integer-ring.is-prime
 test: −360=−2³3²5; B=3 on 91·12: 12 and cofactor 91; not: a cofactor without primes ≤B is prime.
 from: cap:integers.factorization cap:integers.trial-division m:rings:factor
@@ -171,7 +171,7 @@ why: n≥1; coprime: σ(4)=7≠9
 origin: native
 compute: factorisation; intervals by a sieve
 engines: Sage: sigma (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py), euler_phi (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py), moebius (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py), carmichael_lambda, dedekind_psi (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py), radical (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py) ; Nemo: divisor_sigma, euler_phi, moebius_mu (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/fmpz.jl) ; Hecke: carmichael_lambda (https://github.com/thofma/Hecke.jl/blob/master/src/Misc/Integer.jl) ; PARI: sigma, eulerphi, moebius, znstar (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: Sigma, Phi, MoebiusMu, Lambda (https://docs.gap-system.org/doc/ref/chap0.html) ; SymPy: divisor_sigma, totient, mobius, reduced_totient (https://github.com/sympy/sympy/blob/master/sympy/functions/combinatorial/numbers.py)
-formal: mathlib ArithmeticFunction.sigma ; ArithmeticFunction.moebius ; Nat.totient ; ArithmeticFunction.IsMultiplicative
+formal: mathlib ArithmeticFunction.IsMultiplicative, ArithmeticFunction.IsMultiplicative.multiplicative_factorization, ArithmeticFunction.sigma, ArithmeticFunction.moebius, Nat.totient, ArithmeticFunction.carmichael, UniqueFactorizationMonoid.radical ; new for ψ
 needs: unique-factorization-domains.factorisation power-series-rings.dirichlet-and-exponential-generating
 test: σ(12)=28, φ(12)=4, λ(8)=2, ψ(12)=24; not: φ(4)=φ(2)².
 from: cap:integers.multiplicative-functions
@@ -223,7 +223,7 @@ why: p odd: (ℤ/2^e)^× is not cyclic for e≥3; unit a: x²=0 mod 9 has 3 solu
 origin: native
 compute: factor n, take roots mod p (Tonelli–Shanks, Adleman–Manders–Miller), lift by Hensel or by search on p^e when p|ka, recombine by the Chinese remainder theorem; for n odd with two prime factors an oracle for square roots factors n
 engines: Sage: sqrt, nth_root (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/finite_rings/integer_mod.pyx) ; SymPy: sqrt_mod, nthroot_mod (https://github.com/sympy/sympy/blob/master/sympy/ntheory/residue_ntheory.py) ; PARI: sqrtn, issquare (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: RootMod, RootsMod (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: new from ZMod.chineseRemainder and IsCyclic.card_powMonoidHom_range
+formal: new from ZMod.chineseRemainder, ZMod.isCyclic_units_of_prime_pow and IsCyclic.card_powMonoidHom_range
 needs: 022.square-root integer-ring.unit-group-mod-n 047.coprime-and-crt
 test: x²=1 has the 4 solutions 1,3,5,7 mod 8, and x²=2 has the solutions 3,4 mod 7; not: x²=1 has at most 2 solutions mod n for every n.
 from: SymPy sqrt_mod, nthroot_mod ; Sage IntegerMod nth_root ; GAP RootsMod
@@ -236,7 +236,7 @@ why: p odd
 origin: native
 compute: through the Jacobi symbol; root by Tonelli–Shanks
 engines: Sage: legendre_symbol (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py) ; Nemo: jacobi_symbol (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/fmpz.jl) ; GAP: Legendre, Jacobi (https://docs.gap-system.org/doc/ref/chap0.html) ; PARI: kronecker (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: legendre_symbol (https://github.com/sympy/sympy/blob/master/sympy/functions/combinatorial/numbers.py), sqrt_mod (https://github.com/sympy/sympy/blob/master/sympy/ntheory/residue_ntheory.py)
-formal: mathlib legendreSym ; legendreSym.quadratic_reciprocity ; ZMod.exists_sq_eq_two_iff
+formal: mathlib legendreSym, legendreSym.eq_pow, legendreSym.quadratic_reciprocity, legendreSym.at_neg_one, legendreSym.at_two, legendreSym.eq_one_iff ; new for √a mod p as an algorithm
 needs: finite-fields.squares-and-powers integer-ring.is-prime
 test: (2/7)=1 (3²=2), (3/7)=−1; not: (a+b/p)=(a/p)+(b/p).
 from: cap:number-theory.kronecker-symbol
@@ -249,7 +249,7 @@ why: (a/n)=1 does not imply a is a square mod n for composite n
 origin: native
 compute: binary algorithm with reciprocity, no factorisation
 engines: Sage: kronecker_symbol (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py), kronecker (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/integer.pyx) ; Nemo: kronecker_symbol (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/fmpz.jl) ; PARI: kronecker (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: Jacobi (https://docs.gap-system.org/doc/ref/chap0.html) ; SymPy: kronecker_symbol, jacobi_symbol (https://github.com/sympy/sympy/blob/master/sympy/functions/combinatorial/numbers.py)
-formal: mathlib jacobiSym ; jacobiSym.quadratic_reciprocity
+formal: mathlib jacobiSym, jacobiSym.mul_left, jacobiSym.mul_right, jacobiSym.quadratic_reciprocity (odd n>0 only) ; new for the values at 2, −1 and 0 and the characters of fundamental discriminants
 needs: integer-ring.legendre-symbol
 test: (2/15)=1 with 2 no square mod 15; (−4/p)=1 iff p≡1 mod 4; not: (a/n) is periodic in n with period |a| for all a.
 from: cap:number-theory.kronecker-symbol
@@ -262,7 +262,7 @@ why: 2·bound<M for correctness: the bound is an input to be proved
 origin: derived principal-ideal-domains.chinese-remainder euclidean-domains-with-function.modular-inverse
 compute: O(k²) word operations; product trees
 engines: Sage: MultiModularBasis_base (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/multi_modular.pyx), CRT_basis, CRT_vectors (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py) ; AbstractAlgebra: crt (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/algorithms/GenericFunctions.jl) ; PARI: chinese (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib Nat.chineseRemainderOfList
+formal: mathlib Nat.chineseRemainderOfList (the solution below the product) ; new for the mixed radix digits, their stability and signed values
 needs: principal-ideal-domains.chinese-remainder euclidean-domains-with-function.modular-inverse integer-ring.primes
 test: residues 2 mod 3, 3 mod 5: 8; signed −7; not: the result is right when |x|≥M/2.
 from: cap:modular.multimodular-basis cap:modular.crt
@@ -288,7 +288,7 @@ why: k≤p−3: p divides the denominator of B_{p−1}
 origin: native
 compute: series inversion mod p, O(p log p) for all k; single k by a sum over a primitive root
 engines: Sage: bernoulli_mod_p, bernoulli_mod_p_single (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/bernoulli_mod_p.pyx)
-formal: new from bernoulli and ZMod
+formal: new from bernoulli, Bernoulli.vonStaudt_clausen (denominators) and ZMod
 needs: integer-ring.bernoulli-numbers local-rings.residue-field integer-ring.primitive-root
 test: p=5: B_0=1,B_2=1/6≡1; 37 divides B_32; not: every prime is regular.
 from: cap:number-theory.bernoulli-mod-p
@@ -340,7 +340,7 @@ why: root in ℕ: in ℤ a square k>0 has two roots (truth).
 origin: native
 compute: integer square root by Newton iteration; primality of the root by integer-ring.is-prime.
 engines: Sage: isqrt, is_square (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/integer.pyx) ; PARI: sqrtint, issquare (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib Nat.sqrt, Int.sqrt
+formal: mathlib Nat.sqrt, Int.sqrt, Nat.exists_mul_self, Int.exists_mul_self ; new for the interval {z : z²≤B} with its cardinality and squares of primes
 needs: integer-ring.integer-roots integer-ring.is-prime 001.image
 test: {z: z²≤10}={−3,…,3} has 7 elements, and 49 is the square of the prime 7. not: {z: z²≥10} is finite.
 from: api:001-A66 leaf:001-r66

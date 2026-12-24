@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: any L whose module operations are computable and whose bracket is given on generators; bilinear expansion
 engines: Sage: sage.categories.lie_algebras LieAlgebras.ParentMethods.bracket (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras.html), sage.categories.lie_algebras LieAlgebras.ElementMethods.bracket, sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.product_space (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html), sage.algebras.lie_algebras.lie_algebra_element StructureCoefficientsElement.bracket (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/lie_algebra_element.html); Oscar: bracket (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/AbstractLieAlgebra.jl); GAP: ProductSpace (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/algebra.gd)
-formal: mathlib Bracket
+formal: mathlib LieModule.toModuleHom, LieSubmodule.lieIdeal_oper_eq_span (the bracket as a linear map on the tensor product, and the span form of the product of an ideal with a Lie submodule) ; new (the factorisation through the exterior square and the product of two arbitrary submodules)
 needs: 025.tensor lie-algebras.forget-to-modules
 test: in sl_2(Q), [e,f] = h and [f,e] = -h; not: [e,f] = [f,e].
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.product_space op:lie_algebras:LieAlgebras.ElementMethods.bracket op:lie_algebras:LieAlgebras.ParentMethods.bracket cap:algebras.lie-core-and-structure-coefficients cap:algebras.lie-standard-families; Sage names of the same operation: algebras.lie_algebras.lie_algebra_element * algebras.lie_algebras.heisenberg HeisenbergAlgebra_abstract.bracket_on_basis
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: computable when L is a free module with a known ordered basis and structure constants (then ordered monomials are normal forms); otherwise a presentation only
 engines: Sage: sage.categories.lie_algebras LieAlgebras.ParentMethods.{universal_enveloping_algebra, lift} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras.html), sage.categories.lie_algebras LieAlgebras.ElementMethods.lift, sage.categories.lie_algebras LiftMorphism, sage.algebras.lie_algebras.lie_algebra LiftMorphismToAssociative.{preimage, section} (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/lie_algebra.html); GAP: UniversalEnvelopingAlgebra (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gi); Oscar: universal_enveloping_algebra (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebra.jl)
-formal: mathlib UniversalEnvelopingAlgebra.lift
+formal: mathlib UniversalEnvelopingAlgebra, UniversalEnvelopingAlgebra.lift, UniversalEnvelopingAlgebra.lift_unique, UniversalEnvelopingAlgebra.hom_ext
 needs: lie-algebras.from-associative-algebra 075.free-algebra
 test: U of the abelian Lie algebra Q^2 is the polynomial ring Q[x,y]; not: U(sl_2(Q)) is commutative.
 from: cat:lie_algebras:LiftMorphism op:lie_algebras:LieAlgebras.ElementMethods.lift op:lie_algebras:LieAlgebras.ParentMethods.lift op:lie_algebras:LieAlgebras.ParentMethods.universal_enveloping_algebra cap:algebras.lie-core-and-structure-coefficients; Sage names of the same operation: algebras.lie_algebras.lie_algebra LieAlgebraFromAssociative.Element.lift_associative
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: X any set with decidable equality; Lyndon or Hall words give a basis, brackets rewritten to it
 engines: Sage: sage.algebras.lie_algebras.free_lie_algebra FreeLieAlgebra (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/free_lie_algebra.html), sage.algebras.lie_algebras.free_lie_algebra FreeLieAlgebra.{Hall, Lyndon, lie_algebra_generators}; GAP: FreeLieAlgebra (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib FreeLieAlgebra
+formal: mathlib FreeLieAlgebra, FreeLieAlgebra.lift, FreeLieAlgebra.lift_unique, FreeLieAlgebra.universalEnvelopingEquivFreeAlgebra (the universal property, and the enveloping algebra is the free associative algebra) ; new (freeness as a module and the embedding into the free associative algebra)
 needs: lie-algebras.forget-to-modules 075.free-algebra
 test: F({x}) is the abelian Lie algebra R of rank 1; not: F({x,y}) over Q has finite rank.
 from: cap:algebras.lie-core-and-structure-coefficients cap:algebras.lie-standard-families; Sage names of the same operation: algebras.lie_algebras.lie_algebra {FinitelyGeneratedLieAlgebra, InfinitelyGeneratedLieAlgebra, LieAlgebraWithGenerators} algebras.lie_algebras.lie_algebra_element {FreeLieAlgebraElement, LieBracket, LieGenerator, GradedLieBracket, LyndonBracket}
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: evaluation is computable whenever the bracket of L is; induction on the bracket word
 engines: Sage: sage.algebras.lie_algebras.morphism LieAlgebraMorphism_from_generators (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/morphism.html)
-formal: mathlib FreeLieAlgebra.lift
+formal: mathlib FreeLieAlgebra.lift, FreeLieAlgebra.hom_ext (the bijection for each set and Lie algebra)
 needs: lie-algebras.free
 test: the map F({x,y}) → sl_2(Q) with x ↦ e, y ↦ f is surjective; not: it is injective.
 from: cap:algebras.lie-core-and-structure-coefficients; Sage names of the same operation: algebras.lie_algebras.morphism {LieAlgebraHomset, LieAlgebraHomomorphism_im_gens} algebras.lie_algebras.morphism LieAlgebraHomomorphism_im_gens.{base_map, im_gens}
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: L finitely generated as a module over a computable field or PID: iterate brackets of generators until the span is stable
 engines: Sage: sage.categories.lie_algebras LieAlgebras.ParentMethods.subalgebra (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras.html), sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.subalgebra (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html), sage.algebras.lie_algebras.subalgebra LieSubalgebra_finite_dimensional_with_basis (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/subalgebra.html); Oscar: sub (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/DoubleAndHyperComplexes/src/Morphisms/simplified_complexes.jl); GAP: Subalgebra (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/algebra.gd)
-formal: mathlib LieSubalgebra.lieSpan
+formal: mathlib LieSubalgebra.lieSpan, LieSubalgebra.lieSpan_le
 needs: 028.submodule
 test: in sl_2(Q), <{e,f}> is all of sl_2; not: <{e,h}> is all of sl_2 (it has dimension 2).
 from: cat:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.Subobjects op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.subalgebra op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.Subobjects.ParentMethods.ambient op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.Subobjects.ParentMethods.basis_matrix op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.Subobjects.ParentMethods.reduce op:lie_algebras:LieAlgebras.ParentMethods.subalgebra cap:algebras.lie-core-and-structure-coefficients; Sage names of the same operation: algebras.lie_algebras.subalgebra LieSubalgebra_finite_dimensional_with_basis.{basis_matrix, from_vector, leading_monomials, lie_algebra_generators, module} categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.Subobjects.ParentMethods.{ambient, basis_matrix, reduce} algebras.lie_algebras.lie_algebra_element LieSubalgebraElementWrapper
@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: L finitely generated as a module over a computable field or PID; saturate under ad of generators
 engines: Sage: sage.categories.lie_algebras LieAlgebras.ParentMethods.ideal (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras.html), sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.ideal (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html); Oscar: ideal (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/DoubleAndHyperComplexes/src/DerivedPushforward.jl); GAP: Ideal (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/ideal.gd)
-formal: mathlib LieSubmodule.lieSpan
+formal: mathlib LieSubmodule.lieSpan, LieSubmodule.lieSpan_le, LieSubmodule.instIsModularLattice (Lie submodules of a Lie module; ideals are the Lie submodules of the algebra itself)
 needs: lie-algebras.subalgebra
 test: in the Heisenberg algebra over Q the ideal ([p,q]) has dimension 1; not: the ideal (p) there has dimension 1 (it is spanned by p and z).
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.ideal op:lie_algebras:LieAlgebras.ParentMethods.ideal
@@ -145,7 +145,7 @@ why: finitely generated: computability only
 origin: native
 compute: submodule membership decidable and L, I finitely generated modules; test brackets of generators
 engines: Sage: sage.categories.lie_algebras LieAlgebras.ParentMethods.is_ideal (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras.html), sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.is_ideal (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html), sage.algebras.lie_algebras.subalgebra LieSubalgebra_finite_dimensional_with_basis.is_ideal (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/subalgebra.html); GAP: IsIdeal (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/ideal.gd)
-formal: mathlib LieIdeal
+formal: mathlib LieIdeal, LieIdeal.toLieSubalgebra
 needs: lie-algebras.bracket
 test: the diagonal scalar matrices form an ideal of gl_2(Q); not: the upper triangular matrices form an ideal of gl_2(Q).
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.is_ideal op:lie_algebras:LieAlgebras.ParentMethods.is_ideal cap:algebras.lie-core-and-structure-coefficients
@@ -158,7 +158,7 @@ why: none
 origin: derived lie-algebras.forget-to-modules 025.kernel
 compute: as 025.kernel
 engines: Sage: sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.ideal (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html); Oscar: kernel (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/DoubleAndHyperComplexes/src/Morphisms/simplified_complexes.jl)
-formal: mathlib LieHom.ker
+formal: mathlib LieHom.ker (the kernel as an ideal) ; new (the universal property as a pullback along zero)
 needs: 025.kernel
 test: the kernel of the trace gl_2(Q) → Q is sl_2(Q); not: the kernel of ad: gl_2(Q) → gl(gl_2(Q)) is 0.
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.ideal
@@ -171,7 +171,7 @@ why: none
 origin: derived lie-algebras.forget-to-modules 025.image
 compute: as 025.image
 engines: Oscar: image (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/FiniteRingUnits/src/Map.jl); GAP: Image (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/mapping.gd)
-formal: mathlib LieHom.range
+formal: mathlib LieHom.range, LieHom.quotKerEquivRange, LieHom.isIdealMorphism_of_surjective
 needs: 025.image lie-algebras.quotient
 test: the image of ad on the Heisenberg algebra over Q is abelian of dimension 2; not: the image of the inclusion of upper triangular matrices in gl_2(Q) is an ideal.
 from: none
@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: as 025.quotient; reduce representatives modulo I
 engines: Sage: sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.quotient (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html), sage.algebras.lie_algebras.quotient LieQuotient_finite_dimensional_with_basis (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/quotient.html), sage.algebras.lie_algebras.quotient LieQuotient_finite_dimensional_with_basis.{defining_ideal, from_vector}
-formal: mathlib LieHom.quotKerEquivRange
+formal: mathlib LieSubmodule.Quotient.mk_bracket, LieHom.quotKerEquivRange (the bracket on the quotient by an ideal and the first isomorphism theorem) ; lean-categories LeanCategories/Homological/FreeLieCentralExtension.lean:49 (descent of a homomorphism to the quotient)
 needs: 025.quotient lie-algebras.is-ideal
 test: gl_2(Q)/Q·1 is isomorphic to sl_2(Q); not: gl_2(F_2)/F_2·1 is isomorphic to sl_2(F_2).
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.quotient cap:algebras.lie-core-and-structure-coefficients
@@ -197,7 +197,7 @@ why: none beyond a base ring R; finite support distinguishes the direct sum from
 origin: derived lie-algebras.forget-to-modules 025.product
 compute: componentwise, for a family indexed by a computable set
 engines: GAP: DirectSumOfAlgebras (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/algebra.gd); Oscar: direct_sum (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/DoubleAndHyperComplexes/src/Objects/DirectSum.jl)
-formal: mathlib DirectSum.lieAlgebra
+formal: mathlib LieHom.prod, DirectSum.lieAlgebra, DirectSum.lieAlgebraComponent (binary products and direct sums of families) ; new (products of infinite families)
 needs: 025.product 025.direct-sum
 test: in sl_2(Q) × sl_2(Q), [(e,0),(0,f)] = 0; not: the inclusions make L × L the coproduct of L with itself.
 from: none
@@ -223,7 +223,7 @@ why: none
 origin: native
 compute: whenever brackets and θ are computable; the displayed formula
 engines: GAP: SemidirectProduct (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/gprd.gd)
-formal: mathlib LieAlgebra.SemiDirectSum
+formal: mathlib LieAlgebra.SemiDirectSum, LieAlgebra.SemiDirectSum.inr, LieAlgebra.SemiDirectSum.projr (the algebra with its maps) ; new (every split extension is isomorphic to one of these)
 needs: lie-algebras.derivations
 test: the 2-dimensional nonabelian Lie algebra over Q is Q ⋊ Q with θ(1) = 1; not: a semidirect product with θ ≠ 0 and M ≠ 0 can be abelian.
 from: cap:algebras.lie-standard-families
@@ -236,7 +236,7 @@ why: split as R-modules: over R = Z the extension 0 → Z → Z → Z/2 → 0 of
 origin: native
 compute: L of finite rank over a computable field or PID; cocycle c(x,y) = [s x, s y] - s[x,y] for a linear section s
 engines: GAP: LieCoboundaryOperator (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/lierep.gd)
-formal: mathlib LieAlgebra.Extension
+formal: mathlib LieAlgebra.Extension, LieAlgebra.Extension.ofTwoCocycle, LieAlgebra.Extension.twoCocycleOf, LieModule.Cohomology.twoCocycle (extensions and the 2-cocycle constructions in both directions) ; lean-categories LeanCategories/Homological/LieExtensionClasses.lean:36, LeanCategories/Homological/LieExtensionClasses.lean:102 (equivalence classes of extensions) ; new (the bijection with second cohomology)
 needs: lie-modules.cohomology lie-algebras.quotient
 test: the Heisenberg algebra is the central extension of Q^2 by Q with cocycle c(p,q) = 1; not: H²(Q^2,Q) for the trivial action is 0.
 from: none
@@ -249,7 +249,7 @@ why: none
 origin: native
 compute: whenever 025.extension-of-scalars is computable
 engines: Oscar: change_base_ring (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/DoubleAndHyperComplexes/src/DerivedPushforward.jl); Sage: sage.algebras.lie_algebras.lie_algebra LieAlgebra (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/lie_algebra.html)
-formal: mathlib LieAlgebra.ExtendScalars.instLieAlgebra
+formal: mathlib LieAlgebra.ExtendScalars.instLieAlgebra, LieAlgebra.ExtendScalars.bracket_tmul, LieAlgebra.RestrictScalars.lieAlgebra (the two constructions) ; new (the adjunction)
 needs: 025.extension-of-scalars 025.restriction-of-scalars
 test: C ⊗_R su(2) is isomorphic to sl_2(C); not: su(2) is isomorphic to sl_2(R).
 from: cap:algebras.lie-core-and-structure-coefficients
@@ -262,7 +262,7 @@ why: none
 origin: native
 compute: any L with computable bracket
 engines: Sage: sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ElementMethods.adjoint_matrix (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html), sage.algebras.lie_algebras.subalgebra LieSubalgebra_finite_dimensional_with_basis.Element.adjoint_matrix (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/subalgebra.html); Oscar: adjoint_matrix (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebra.jl); GAP: AdjointMatrix (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib LieAlgebra.ad
+formal: mathlib LieAlgebra.ad, LieAlgebra.ad_ker_eq_self_module_ker, LieDerivation.ad
 needs: lie-algebras.from-associative-algebra lie-algebras.bracket
 test: ad(h) on sl_2(Q) has eigenvalues 2, 0, -2; not: ad is injective on the Heisenberg algebra.
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ElementMethods.adjoint_matrix cap:algebras.lie-core-and-structure-coefficients
@@ -314,7 +314,7 @@ why: none
 origin: native
 compute: S and L finitely generated over a computable field or PID; linear system modulo S
 engines: Sage: sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.{normalizer, normalizer_basis} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html); Oscar: normalizer (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebraIdeal.jl); GAP: LieNormalizer (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib LieSubalgebra.normalizer
+formal: mathlib LieSubalgebra.normalizer, LieSubalgebra.ideal_in_normalizer, LieSubalgebra.exists_nested_lieIdeal_ofLe_normalizer (for a subalgebra) ; new (the normalizer of an arbitrary submodule)
 needs: lie-algebras.is-ideal
 test: the normalizer in sl_2(Q) of Q·e is the span of e and h; not: the normalizer of Q·h in sl_2(Q) is all of sl_2.
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.normalizer op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.normalizer_basis
@@ -327,7 +327,7 @@ why: none
 origin: native
 compute: L finitely generated as a module over a computable field or PID; product spaces until stable
 engines: Sage: sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.{derived_series, derived_subalgebra} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html), sage.algebras.lie_algebras.affine_lie_algebra AffineLieAlgebra.derived_series (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/affine_lie_algebra.html); Oscar: derived_algebra (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebra.jl), derived_series; GAP: LieDerivedSubalgebra (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd), LieDerivedSeries
-formal: mathlib LieAlgebra.derivedSeries
+formal: mathlib LieAlgebra.derivedSeries, LieAlgebra.abelian_iff_derived_one_eq_bot ; new (abelianization as a left adjoint)
 needs: lie-algebras.bracket lie-algebras.quotient
 test: for upper triangular 2×2 matrices over Q the dimensions are 3, 1, 0; not: D¹(gl_2(Q)) = gl_2(Q).
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.derived_series op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.derived_subalgebra cap:algebras.lie-standard-families
@@ -353,7 +353,7 @@ why: Noetherian: computability only; without it the series may need transfinite 
 origin: native
 compute: L finitely generated as a module over a computable field or PID; the series stabilizes by the ascending chain condition
 engines: Sage: sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.{upper_central_series, hypercenter} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html); GAP: LieUpperCentralSeries (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib LieSubmodule.ucs
+formal: mathlib LieSubmodule.ucs, LieSubmodule.gc_lcs_ucs (finite steps) ; new (the hypercentre and the limit steps)
 needs: lie-algebras.center lie-algebras.quotient
 test: the Heisenberg algebra has Z_1 of dimension 1 and Z_2 of dimension 3; not: the hypercentre of sl_2(Q) is nonzero.
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.hypercenter op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.upper_central_series
@@ -366,7 +366,7 @@ why: finitely many generators: computability only
 origin: native
 compute: L given by finitely many Lie generators and decidable equality; test brackets of generators
 engines: Sage: sage.categories.lie_algebras LieAlgebras.ParentMethods.{is_abelian, is_commutative} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras.html), sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.is_abelian (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html); GAP: IsLieAbelian (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd); Oscar: is_abelian (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/GModule/src/GModule.jl)
-formal: mathlib IsLieAbelian
+formal: mathlib IsLieAbelian, LieAlgebra.abelian_iff_derived_one_eq_bot ; new (the isomorphism of the abelian Lie algebras with the modules)
 needs: lie-algebras.derived-series
 test: every Lie algebra of rank 1 is abelian; not: every Lie algebra of rank 2 is abelian.
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.is_abelian op:lie_algebras:LieAlgebras.ParentMethods.is_abelian op:lie_algebras:LieAlgebras.ParentMethods.is_commutative cap:algebras.lie-core-and-structure-coefficients cap:algebras.lie-standard-families; Sage names of the same operation: algebras.lie_algebras.abelian * algebras.lie_algebras.lie_algebra LieAlgebraFromAssociative.is_abelian algebras.lie_algebras.abelian {AbelianLieAlgebra, InfiniteDimensionalAbelianLieAlgebra} algebras.lie_algebras.free_lie_algebra FreeLieBasis_abstract.is_abelian algebras.lie_algebras.examples abelian
@@ -379,7 +379,7 @@ why: finite products: an infinite product of nilpotent algebras of unbounded ste
 origin: native
 compute: L finitely generated as a module over a computable field or PID
 engines: Sage: sage.categories.lie_algebras LieAlgebras.ParentMethods.is_nilpotent (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras.html), sage.categories.lie_algebras LieAlgebras.Nilpotent.ParentMethods.{is_nilpotent, step}, sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.is_nilpotent (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html); GAP: IsLieNilpotent (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib LieRing.IsNilpotent
+formal: mathlib LieRing.IsNilpotent, LieModule.nilpotencyLength, Function.Injective.lieAlgebra_isNilpotent, Function.Surjective.lieAlgebra_isNilpotent
 needs: lie-algebras.lower-central-series
 test: the Heisenberg algebra has step 2; not: the 2-dimensional nonabelian Lie algebra is nilpotent.
 from: cat:lie_algebras:LieAlgebras.Nilpotent op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.is_nilpotent op:finite_dimensional_nilpotent_lie_algebras_with_basis:FiniteDimensionalNilpotentLieAlgebrasWithBasis.ParentMethods.is_nilpotent op:finite_dimensional_nilpotent_lie_algebras_with_basis:FiniteDimensionalNilpotentLieAlgebrasWithBasis.ParentMethods.step op:lie_algebras:LieAlgebras.Nilpotent.ParentMethods.is_nilpotent op:lie_algebras:LieAlgebras.Nilpotent.ParentMethods.step op:lie_algebras:LieAlgebras.ParentMethods.is_nilpotent op:lie_algebras:LieAlgebras.SubcategoryMethods.Nilpotent cap:algebras.lie-standard-families; Sage names of the same operation: algebras.lie_algebras.affine_lie_algebra AffineLieAlgebra.is_nilpotent categories.finite_dimensional_nilpotent_lie_algebras_with_basis FiniteDimensionalNilpotentLieAlgebrasWithBasis.ParentMethods.{is_nilpotent, step} categories.lie_algebras LieAlgebras.{Nilpotent, SubcategoryMethods.Nilpotent}
@@ -392,7 +392,7 @@ why: none
 origin: native
 compute: L finitely generated as a module over a computable field or PID; derived series
 engines: Sage: sage.categories.lie_algebras LieAlgebras.ParentMethods.is_solvable (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras.html), sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.is_solvable (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html); GAP: IsLieSolvable (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd); Oscar: is_solvable (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebra.jl)
-formal: mathlib LieAlgebra.IsSolvable
+formal: mathlib LieAlgebra.IsSolvable, Function.Injective.lieAlgebra_isSolvable, Function.Surjective.lieAlgebra_isSolvable, LieAlgebra.isSolvable_of_isSolvable_ideal_quotient
 needs: lie-algebras.derived-series
 test: upper triangular n×n matrices over Q are solvable; not: sl_2(Q) is solvable (over F_2 it is, being nilpotent).
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.is_solvable op:lie_algebras:LieAlgebras.ParentMethods.is_solvable
@@ -405,7 +405,7 @@ why: Noetherian: an infinite direct sum of solvable ideals of unbounded derived 
 origin: native
 compute: finite-dimensional over a computable field; in characteristic 0 it is the orthogonal of [L,L] for the Killing form, in characteristic p iterated radicals
 engines: Sage: sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.{solvable_radical, solvable_radical_basis} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html); GAP: LieSolvableRadical (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib LieAlgebra.radical
+formal: mathlib LieAlgebra.radical, LieAlgebra.radicalIsSolvable, LieAlgebra.LieIdeal.solvable_iff_le_radical ; new (the quotient by the radical has zero radical)
 needs: lie-algebras.is-solvable lie-algebras.killing-form
 test: rad(gl_2(Q)) is the scalar matrices; not: rad(gl_2(Q)) = 0.
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.solvable_radical op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.solvable_radical_basis
@@ -431,7 +431,7 @@ why: finitely generated projective: without it the trace of an endomorphism is n
 origin: native
 compute: computable over any computable ring in a finite projective presentation; trace of a product of matrices
 engines: Sage: sage.categories.lie_algebras LieAlgebras.ParentMethods.killing_form (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras.html), sage.categories.lie_algebras LieAlgebras.ElementMethods.killing_form, sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.{killing_form, killing_form_matrix, killing_matrix} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html), sage.algebras.lie_algebras.classical_lie_algebra LieAlgebraChevalleyBasis.{killing_form, killing_form_matrix} (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/classical_lie_algebra.html); GAP: KillingMatrix (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib killingForm
+formal: mathlib killingForm, LieModule.traceForm_comm, LieModule.traceForm_apply_lie_apply
 needs: lie-algebras.adjoint-action
 test: in sl_2(Q), κ(h,h) = 8, κ(e,f) = 4; not: κ is nonzero on the Heisenberg algebra.
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.killing_form op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.killing_form_matrix op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.killing_matrix op:lie_algebras:LieAlgebras.ElementMethods.killing_form op:lie_algebras:LieAlgebras.ParentMethods.killing_form cap:algebras.lie-standard-families
@@ -483,7 +483,7 @@ why: infinite field: regular elements may fail to exist over small finite fields
 origin: native
 compute: over a computable infinite field; search for x with minimal Fitting-null dimension
 engines: Oscar: cartan_subalgebra (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebra.jl), engel_subalgebra, any_non_ad_nilpotent_element; GAP: CartanSubalgebra (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib LieAlgebra.exists_isCartanSubalgebra_engel
+formal: mathlib LieSubalgebra.IsCartanSubalgebra, LieAlgebra.exists_isCartanSubalgebra_engel
 needs: lie-algebras.normalizer lie-algebras.is-nilpotent
 test: the diagonal trace zero matrices form a Cartan subalgebra of sl_n(Q); not: Q·e is a Cartan subalgebra of sl_2(Q).
 from: none
@@ -496,7 +496,7 @@ why: splitting: over R, so(3) has no real roots for any Cartan subalgebra; chara
 origin: native
 compute: over a computable field where the eigenvalues lie; simultaneous eigenspaces of ad(H)
 engines: GAP: RootSystem (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd) ; Oscar: root_system (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/BasisLieHighestWeight/src/BirationalSequence.jl), chevalley_basis (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/AbstractLieAlgebra.jl)
-formal: mathlib LieAlgebra.IsKilling.rootSystem
+formal: mathlib LieAlgebra.IsKilling.rootSystem, LieAlgebra.IsKilling.finrank_rootSpace_eq_one
 needs: lie-algebras.cartan-subalgebra lie-algebras.killing-form
 test: sl_3(Q) has 6 roots, each root space of dimension 1; not: gl_2(Q) has H of dimension equal to the rank of its root system.
 from: cap:algebras.lie-standard-families
@@ -561,7 +561,7 @@ why: none
 origin: native
 compute: every computable (V,ω), I any set with decidable equality
 engines: Sage: sage.algebras.lie_algebras.heisenberg {HeisenbergAlgebra, HeisenbergAlgebra_fd, InfiniteHeisenbergAlgebra, HeisenbergAlgebra_matrix} (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/heisenberg.html), sage.algebras.lie_algebras.heisenberg HeisenbergAlgebra_abstract.{p, q, z, step}, sage.algebras.lie_algebras.examples Heisenberg (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/examples.html)
-formal: new built on LieAlgebra.Extension from an alternating form
+formal: new (instance of LieAlgebra.Extension.ofTwoCocycle for an alternating form and trivial coefficients)
 needs: lie-algebras.extension-class
 test: the rank 1 Heisenberg algebra over Q is the algebra of strictly upper triangular 3×3 matrices; not: its centre has dimension 2.
 from: cap:algebras.lie-standard-families; Sage names of the same operation: algebras.lie_algebras.heisenberg * algebras.lie_algebras.heisenberg {HeisenbergAlgebra_fd.lie_algebra_generators, HeisenbergAlgebra_matrix.Element.monomial_coefficients}
@@ -600,7 +600,7 @@ why: characteristic p for the finite version: m-n must be well defined in R for 
 origin: native
 compute: all computable R
 engines: Sage: sage.algebras.lie_algebras.virasoro {LieAlgebraRegularVectorFields, WittLieAlgebra_charp} (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/virasoro.html), sage.algebras.lie_algebras.examples {regular_vector_fields, pwitt} (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/examples.html)
-formal: mathlib LieDerivation
+formal: new (the Witt algebra; Mathlib has only LieDerivation, the Lie algebra of derivations of a Lie algebra, and Derivation with its bracket)
 needs: lie-algebras.derivations
 test: d_{-1}, d_0, d_1 span a copy of sl_2(Q); not: this algebra over Q is finitely generated as a module.
 from: cap:algebras.lie-modules-and-representations cap:algebras.lie-standard-families; Sage names of the same operation: algebras.lie_algebras.virasoro LieAlgebraRegularVectorFields.{bracket_on_basis, lie_algebra_generators}
@@ -626,7 +626,7 @@ why: perfect: for abelian L ≠ 0 no universal central extension exists (split e
 origin: native
 compute: L of finite rank over a computable field; H_2 by lie-modules.homology
 engines: none
-formal: mathlib LieAlgebra.Extension
+formal: lean-categories LeanCategories/Homological/FreeLieCentralExtension.lean:89, LeanCategories/Homological/FreeLieCentralExtension.lean:109 (the central cover and the perfect cover from a free presentation) ; new (the universal property and the kernel as second homology)
 needs: lie-modules.homology lie-algebras.extension-class
 test: sl_2(Q) is its own universal central extension; not: the same holds for sl_2(Q)⊗Q[t,t^-1] (its kernel has dimension 1).
 from: none
@@ -691,7 +691,7 @@ why: Q-algebra: the denominators k! must be invertible; ad-nilpotent: otherwise 
 origin: native
 compute: x with ad(x) nilpotent of known index; finite sum
 engines: Sage: sage.categories.lie_algebras LieAlgebras.ElementMethods.exp (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras.html); Oscar: is_ad_nilpotent (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebra.jl)
-formal: mathlib LieDerivation.exp
+formal: mathlib LieDerivation.exp (the automorphism of a nilpotent derivation over a rational algebra; apply it to the inner derivation of the element) ; new (the exponential map of a nilpotent Lie algebra to its group)
 needs: lie-algebras.adjoint-action
 test: exp(ad e) h = h - 2e in sl_2(Q); not: exp(ad e) h = h.
 from: op:lie_algebras:LieAlgebras.ElementMethods.exp
@@ -717,7 +717,7 @@ why: finitely many: computability only
 origin: native
 compute: finitely many Lie generators of L and decidable equality in M
 engines: Sage: sage.algebras.lie_algebras.morphism LieAlgebraHomomorphism_im_gens.im_gens (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/morphism.html)
-formal: mathlib LieHom.ext
+formal: mathlib LieHom.ext, LieSubalgebra.lieSpan_induction (equality on all elements, and the induction over the generated subalgebra) ; new (equality from generators, the equalizer as a subalgebra)
 needs: lie-algebras.subalgebra
 test: two maps from sl_2(Q) agreeing on e and f are equal; not: two maps from sl_2(Q) agreeing on e are equal.
 from: cap:algebras.lie-core-and-structure-coefficients
@@ -730,7 +730,7 @@ why: finite dimension: the system must have finitely many unknowns
 origin: native
 compute: over finite fields, algebraically closed computable fields and real closed fields (Gröbner bases or quantifier elimination); for split semisimple algebras by comparing Cartan types; over Q no general algorithm is claimed
 engines: Oscar: root_system_type (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/test/WeylGroup-test.jl); GAP: SemiSimpleType (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib LieEquiv
+formal: mathlib LieEquiv (the notion of isomorphism) ; new (the decision by a polynomial system)
 needs: lie-algebras.root-space-decomposition lie-algebras-with-basis.from-structure-constants
 test: sl_2(C) and so_3(C) are isomorphic; not: sl_2(R) and so_3(R) are isomorphic.
 from: none

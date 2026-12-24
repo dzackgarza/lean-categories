@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: finite X
 engines: Sage: sage.combinat.set_partition {SetPartition, SetPartitions} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/set_partition.html), sage.combinat.set_partition SetPartition.{shape, restriction, apply_permutation, standardization}; GAP: PartitionsSet (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd)
-formal: mathlib Setoid.IsPartition | mathlib Finpartition
+formal: mathlib Setoid.IsPartition, Setoid.Partition.orderIso (equivalence relations = partitions), Setoid.ker (fibres of a map), Setoid.comap (restriction and relabelling) | mathlib Finpartition, Finpartition.ofSetoid, Finpartition.restrict
 needs: 001.quotient
 test: B(3) = 5; not: the empty set has no partition.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.set_partition *
@@ -41,7 +41,7 @@ why: the lattice is complete for every X; the rank and the Möbius function need
 origin: native
 compute: finite X
 engines: Sage: sage.combinat.set_partition AbstractSetPartition.{sup, coarsenings} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/set_partition.html), sage.combinat.set_partition SetPartition.{refinements, strict_coarsenings}, sage.combinat.set_partition SetPartitions.is_less_than, sage.combinat.posets.poset_examples Posets.SetPartitions (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/poset_examples.html)
-formal: mathlib Setoid.completeLattice
+formal: mathlib Setoid.completeLattice, Setoid.Partition.orderIso, Setoid.inf_iff_and (meet), Setoid.sup_eq_eqvGen (join) ; new for geometric, the rank and the value of IncidenceAlgebra.mu
 needs: set-partitions.set-partition 008.poset
 test: {1|23} ∨ {12|3} = {123}; not: Part(X) is distributive for |X| = 3.
 from: cap:combinatorics.enumeration-and-structures
@@ -54,7 +54,7 @@ why: finite X only for the two numbers; the isomorphisms hold for every set X.
 origin: derived set-partitions.refinement-order set-partitions.as-equivalence
 compute: enumerate the partitions of the set of blocks and take unions; enumerate the partitions of each block and take the disjoint union
 engines: Sage: coarsenings refinements (https://github.com/sagemath/sage/blob/10.9/src/sage/combinat/set_partition.py)
-formal: mathlib Setoid.correspondence
+formal: mathlib Setoid.correspondence (the coarsenings, as order isomorphism), Finpartition.bind (a refinement from partitions of the blocks) ; new for the isomorphism of the refinements with the product and for the counts (Nat.bell is defined by recursion)
 needs: set-partitions.refinement-order set-partitions.as-equivalence set-partitions.counting
 test: {{1},{2,4},{3}} has 5 coarsenings and 2 refinements, itself included in both. not: {{1},{2,4},{3}} has 4 coarsenings.
 from: ; lean-categories #228
@@ -145,7 +145,7 @@ why: finite even set; Weingarten inverse for d outside finitely many integers
 origin: native
 compute: direct
 engines: Sage: sage.combinat.perfect_matching {PerfectMatching, PerfectMatchings} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/perfect_matching.html), sage.combinat.perfect_matching PerfectMatching.{loop_type, number_of_loops, Weingarten_function, to_graph, to_noncrossing_set_partition}
-formal: new
+formal: mathlib Equiv.Perm.card_of_cycleType (number of permutations of a given cycle type, so of the involutions without fixed point), Nat.doubleFactorial ; new for the bijection with partitions into pairs, (2n−1)‼, loop type, crossings and the Weingarten matrix
 needs: set-partitions.crossings-nestings graphs.matchings
 test: 3 on four points; not: a set of 3 points has one.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.perfect_matching *

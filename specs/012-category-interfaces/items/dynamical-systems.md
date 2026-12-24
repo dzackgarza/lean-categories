@@ -15,7 +15,7 @@ why: no finiteness
 origin: native
 compute: iterate
 engines: Sage: sage.dynamics.finite_dynamical_system {DiscreteDynamicalSystem, FiniteDynamicalSystem, InvertibleDiscreteDynamicalSystem, InvertibleFiniteDynamicalSystem} (https://github.com/sagemath/sage/tree/10.9/src/sage/dynamics), sage.dynamics.finite_dynamical_system DiscreteDynamicalSystem.{evolution, evolution_power, orbit}
-formal: mathlib Function.Semiconj | mathlib Function.Commute
+formal: mathlib Function.Semiconj, Function.Commute (morphisms and commuting maps ; the iterate is Nat.iterate) ; new for the bundled object
 needs: 001.map
 test: f^{m+n} = f^m∘f^n; not: a semiconjugacy maps orbits bijectively.
 from: cap:dynamics.finite-dynamical-systems; Sage names of the same operation: dynamics.finite_dynamical_system * dynamics.finite_dynamical_system_catalog *
@@ -28,7 +28,7 @@ why: finite X: every point is preperiodic; for infinite X existence may be undec
 origin: native
 compute: Brent or Floyd cycle finding
 engines: Sage: sage.dynamics.finite_dynamical_system FiniteDynamicalSystem.cycles (https://github.com/sagemath/sage/tree/10.9/src/sage/dynamics), sage.dynamics.finite_dynamical_system InvertibleFiniteDynamicalSystem.{orbits, orbit_lengths}
-formal: mathlib Function.IsPeriodicPt | mathlib Function.minimalPeriod | mathlib Function.periodicPts
+formal: mathlib Function.IsPeriodicPt, Function.minimalPeriod, Function.periodicPts, Function.periodicOrbit ; new for preperiod, limit set and zeta function
 needs: dynamical-systems.system
 test: on a finite set some iterate is idempotent; not: every point of a finite system is periodic.
 from: cap:dynamics.finite-dynamical-systems
@@ -41,7 +41,7 @@ why: finite orbits and characteristic 0 for averages
 origin: native
 compute: sum on each orbit
 engines: Sage: sage.dynamics.finite_dynamical_system DiscreteDynamicalSystem.is_homomesic (https://github.com/sagemath/sage/tree/10.9/src/sage/dynamics), sage.dynamics.finite_dynamical_system FiniteDynamicalSystem.is_invariant
-formal: mathlib birkhoffAverage
+formal: mathlib birkhoffAverage, birkhoffAverage_of_comp_eq (invariant functions) ; new for homomesy
 needs: dynamical-systems.periodic-points
 test: rowmotion on order ideals of [a]×[b] is homomesic for cardinality with average ab/2; not: each invariant is homomesic.
 from: cap:dynamics.finite-dynamical-systems
@@ -54,7 +54,7 @@ why: compactness for finiteness of covers
 origin: native
 compute: spectral radius for shifts of finite type
 engines: none
-formal: mathlib Dynamics.coverEntropy | mathlib omegaLimit
+formal: mathlib Dynamics.coverEntropy, Dynamics.netEntropyEntourage, omegaLimit ; new for Lyapunov functions and the entropy of subshifts of finite type
 needs: dynamical-systems.system
 test: the full shift on k symbols has entropy log k; not: equal entropy implies conjugacy.
 from: none

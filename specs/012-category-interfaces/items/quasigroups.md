@@ -80,7 +80,7 @@ why: finite Q for order and orbits (computability).
 origin: native
 compute: finite Q via permutation-groups.stabilizer-chain
 engines: GAP loops: MultiplicationGroup, InnerMappingGroup, LeftMultiplicationGroup (https://github.com/gap-packages/loops/blob/cc34bd4d0cd0/gap/core_methods.gd)
-formal: new Subgroup.closure in Equiv.Perm
+formal: mathlib Subgroup.closure, Equiv.Perm, MulAction.stabilizer, MulAction.IsPreprimitive (the ingredients) ; new for Mlt(Q), the inner mapping group and the criterion of simplicity
 needs: 010.translations permutation-groups.generated
 test: for a group G the inner mapping group is Inn(G) and |Mlt(S₃)|=36. not: Mlt(Q)≅Q for abelian and non-abelian groups alike.
 from: ; GAP package LOOPS
@@ -93,7 +93,7 @@ why: finite Q for listing (computability).
 origin: native
 compute: finite Q
 engines: GAP loops: LeftNucleus, MiddleNucleus, RightNucleus, Nuc, Commutant, Center (https://github.com/gap-packages/loops/blob/cc34bd4d0cd0/gap/core_methods.gd)
-formal: new; 010.center covers Z
+formal: mathlib IsMulCentral, Set.center (the centre Z(Q) of a set with a product, without associativity) ; new for the three nuclei, the commutant and the statements on loops
 needs: quasigroups.is-loop 010.center
 test: Q is a group iff N(Q)=Q for a loop Q. not: the commutant of a loop is always a subloop.
 from: ; GAP package LOOPS
@@ -119,7 +119,7 @@ why: nonemptiness: the empty magma is an associative quasigroup without unit (tr
 origin: native
 compute: finite: associativity test
 engines: none
-formal: mathlib Group.ofLeftAxioms
+formal: mathlib Group.ofLeftAxioms (a group from an associative product with given left unit and left inverses), Group.mulLeft_bijective (a group is a quasigroup, left multiplications) ; new for the unit and inverses from divisibility and for the full subcategory
 needs: quasigroups.quasigroup 010.is-associative
 test: an associative Latin square of order 6 is ℤ/6 or S₃. not: every Latin square of order 5 is a group table.
 from: ; survey 3.1

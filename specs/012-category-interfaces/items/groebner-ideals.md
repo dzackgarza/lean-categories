@@ -28,7 +28,7 @@ why: none
 origin: derived groebner-ideals.normal-form
 compute: division with quotients
 engines: Macaulay2: quotientRemainder (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: division (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: new
+formal: new from MonomialOrder.div_set (division with remainder by a set)
 needs: groebner-ideals.normal-form generated-ideals.from-family
 test: G={x²−y,xy−1,y²−x} gives 3 generators; not: every generating family is a Gröbner basis (x²−y, xy−1 for degree-lexicographic order).
 from: api:047-A16 leaf:047-r16
@@ -41,7 +41,7 @@ why: none
 origin: derived 009.monomial-order
 compute: a comparison of exponent vectors; equivalently a sort key in a linearly ordered group
 engines: Sage: TermOrder, greater_tuple_degrevlex, sortkey_lex (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/term_order.py) ; Oscar: lex, degrevlex, wdegrevlex, neglex (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/orderings.jl) ; Singular: ring (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib MonomialOrder.lex ; MonomialOrder.degLex
+formal: mathlib MonomialOrder.lex, MonomialOrder.degLex ; new for invlex, degrevlex, the weighted orders and the negative orders (MonomialOrder requires a well-order)
 needs: 009.monomial-order
 test: With x>y>z: xz<y² in degrevlex and xz>y² in deglex; not: neglex is a well-order (1>x>x²>…).
 from: m:rings:TermOrder m:rings:term_order m:rings:greater_tuple m:rings:greater_tuple_lex m:rings:greater_tuple_invlex m:rings:greater_tuple_deglex m:rings:greater_tuple_degrevlex m:rings:greater_tuple_degneglex m:rings:greater_tuple_wdeglex m:rings:greater_tuple_wdegrevlex m:rings:greater_tuple_neglex m:rings:greater_tuple_negdeglex m:rings:greater_tuple_negdegrevlex m:rings:greater_tuple_negwdeglex m:rings:greater_tuple_negwdegrevlex m:rings:sortkey m:rings:sortkey_lex m:rings:sortkey_invlex m:rings:sortkey_deglex m:rings:sortkey_degrevlex m:rings:sortkey_degneglex m:rings:sortkey_wdeglex m:rings:sortkey_wdegrevlex m:rings:sortkey_neglex m:rings:sortkey_negdeglex m:rings:sortkey_negdegrevlex m:rings:sortkey_negwdeglex m:rings:sortkey_negwdegrevlex m:rings:name m:rings:termorder_from_singular m:rings:singular_str m:rings:macaulay2_str m:rings:magma_str
@@ -67,7 +67,7 @@ why: finite S for the well-order (Dickson): for infinite S, x_1>x_2>… is possi
 origin: native
 compute: compare 1 with each variable
 engines: Sage: is_global, is_local (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/term_order.py) ; Oscar: is_global (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/groebner/factoring.jl), is_local (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-localizations.jl), is_mixed (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/orderings.jl)
-formal: mathlib MonomialOrder.bot_eq_zero (Mathlib orders are global by definition)
+formal: mathlib MonomialOrder.wellFoundedLT_syn, MonomialOrder.bot_eq_zero (every MonomialOrder is global) ; new for local and mixed orders, the equivalence and the ring of the order
 needs: groebner-ideals.matrix-and-block-orders
 test: degrevlex is global and negdegrevlex is local; not: lex on x>y as a block of a local and a global order is global.
 from: m:rings:is_global m:rings:is_local
@@ -93,7 +93,7 @@ why: sums: I=(x), J=(x+y): in(I)+in(J)=(x) for x>y, while in(I+J)=(x,y)
 origin: native
 compute: leading monomials of a Gröbner basis
 engines: Oscar: leading_ideal (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/groebner/leading-ideal.jl) ; Macaulay2: leadTerm (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: lead (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: new (Ideal.span of leading terms)
+formal: mathlib MonomialOrder.leadingTerm, MonomialOrder.span_leadingTerm_eq_span_monomial₀ (in(I) as the span of leading terms) ; new for monotonicity, equality of ideals with equal in(I), dimensions and products
 needs: groebner-ideals.leading-term 047.generated-by
 test: in((x²−y,xy−1))=(x²,xy,y²) for deglex; not: it is (x²,xy).
 from: Oscar leading_ideal ; Cox–Little–O'Shea ch. 2
@@ -106,7 +106,7 @@ why: K a field for monic normalisation; finite S (Noetherian) for finite G; < gl
 origin: native
 compute: Buchberger, F4, F5; equality test in K is needed; worst case doubly exponential degrees in |S|
 engines: Sage: groebner_basis (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/ideal.py) ; Oscar: groebner_basis, standard_basis (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/SubModuleOfFreeModule.jl) ; Macaulay2: gb (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: groebner, std, slimgb (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm) ; SymPy: groebner (https://github.com/sympy/sympy/blob/master/sympy/polys/groebnertools.py) ; GAP: ReducedGroebnerBasis (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: new
+formal: lean-categories MonomialOrder.IsGroebnerBasis, MonomialOrder.IsGroebnerBasis.IsMinimal, MonomialOrder.IsGroebnerBasis.IsReduced (definitions) ; new for finiteness, generation of I and existence and uniqueness of the reduced basis
 needs: groebner-ideals.initial-ideal 047.is-finitely-generated
 test: For (x²−y,xy−1), deglex x>y: {x²−y,xy−1,y²−x}; not: {x²−y,xy−1} is a Gröbner basis.
 from: api:047-A16 leaf:047-r16 cap:ideals.groebner-basis m:rings:groebner_basis m:rings:MPolynomialIdeal m:rings:MPolynomialIdeal_singular_repr m:rings:std
@@ -184,7 +184,7 @@ why: homogeneous: for inhomogeneous I use dimensions of the filtration by degree
 origin: native
 compute: recursion on monomial ideals
 engines: Sage: hilbert_series, hilbert_numerator, hilbert_polynomial (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial_ideal.py) ; Oscar: hilbert_series (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/hilbert.jl), hilbert_polynomial, hilbert_function (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-affine-algebras.jl) ; Macaulay2: hilbertSeries, hilbertPolynomial, hilbertFunction (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: hilb, hilbPoly (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib Polynomial.hilbertPoly (binomial part only)
+formal: mathlib Polynomial.hilbertPoly, Polynomial.coeff_mul_invOneSubPow_eq_hilbertPoly_eval (P from Q(t)/(1−t)^d) ; lean-categories LeanCategories.Algebra.HilbertFunction, LeanCategories.Algebra.GradedModuleHilbertPolynomialData (definitions) ; new for the rational form of H(t) of K[S]/I, dimension and degree
 needs: groebner-ideals.initial-ideal groebner-ideals.dimension-from-basis
 test: Twisted cubic: H=(1+2t)/(1−t)², P(m)=3m+1; not: P(m) equals the Hilbert function for all m≥0 (fails for (x,y)² in K[x,y,z] at m=0).
 from: m:rings:hilbert_series m:rings:hilbert_numerator m:rings:hilbert_polynomial
@@ -197,7 +197,7 @@ why: I≠irrelevant so that P≠0; integral for geometric≤arithmetic: truth, t
 origin: derived groebner-ideals.hilbert-series
 compute: from P; geometric genus by normalisation
 engines: Sage: genus (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial_ideal.py) ; Oscar: degree (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Curves/ProjectivePlaneCurve.jl), arithmetic_genus (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/ProjectiveSchemes/Objects/Attributes.jl) ; Macaulay2: degree, genus (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: genus, mult (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: new
+formal: lean-categories LeanCategories.AlgebraicGeometry.projectiveDegreeValueData (definition of the degree) ; new for the arithmetic and geometric genus
 needs: groebner-ideals.hilbert-series
 test: Plane cubic: P(m)=3m, degree 3, p_a=1; y²z=x³ has geometric genus 0; not: arithmetic and geometric genus agree for the cuspidal cubic.
 from: m:rings:genus

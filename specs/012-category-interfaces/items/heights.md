@@ -15,7 +15,7 @@ why: the product formula makes H well defined; finitely many places contribute
 origin: native
 compute: factor denominators; interval logs
 engines: Sage: sage.rings.rational Rational.{global_height, global_height_arch, global_height_non_arch, local_height, local_height_arch, height} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings)
-formal: mathlib Height.mulHeight | mathlib Height.logHeight
+formal: mathlib NumberField.absMulHeight₁, NumberField.absLogHeight₁ (the absolute heights of an algebraic number, normalization of the item), Projectivization.mulHeight, Projectivization.logHeight, Height.mulHeight (relative heights over K, equal to H^{[K:ℚ]}), Rat.mulHeight₁_eq_max ; new for the absolute height on P^n and h(φ(P)) = d·h(P)+O(1) as one statement
 needs: 023.fraction-field
 test: H(3/4) = 4; not: h(x+y) ≤ h(x)+h(y) without a constant log 2.
 from: cap:heights.rational-heights
@@ -28,7 +28,7 @@ why: bounded degree is required: roots of unity have height 0 in unbounded degre
 origin: native
 compute: enumerate coordinates in a box with gcd 1
 engines: Sage: sage.schemes.projective.projective_rational_point enum_projective_rational_field (https://github.com/sagemath/sage/tree/10.9/src/sage/schemes/projective)
-formal: mathlib Northcott (instance for Height.mulHeight₁ on a number field) | new version for bounded degree over Q̄ and for P^n
+formal: mathlib Northcott, NumberField.finite_setOfPred_mulHeight₁_le (elements of one number field), Polynomial.finite_mahlerMeasure_le (integer polynomials of bounded degree and Mahler measure) ; new for bounded degree over ℚ̄ and for P^n
 needs: heights.weil-height
 test: exactly 4 points of P^1(Q) have H = 1; not: finitely many algebraic numbers have height at most 1.
 from: cap:schemes.projective-schemes

@@ -15,7 +15,7 @@ why: Commutativity for bijectivity (truth): over M_2(K) all maximal left ideals 
 origin: derived 025.simple 025.point-annihilator
 compute: maximality of m must be proved or decided by the ring.
 engines: none
-formal: mathlib isSimpleModule_iff_quot_maximal
+formal: mathlib isSimpleModule_iff_quot_maximal, IsSimpleModule.toSpanSingleton_surjective, IsSimpleModule.ker_toSpanSingleton_isMaximal ; new for the criterion R/m ≅ R/m'
 needs: 025.simple 025.point-annihilator
 test: Z/p for p prime. not: Z/4.
 from: ; Mathlib, the declaration under formal
@@ -93,7 +93,7 @@ why: Separable (truth): R=K'=K(a^{1/p}), S=K': K' tensor_K K' is not reduced.
 origin: derived 025.extension-of-scalars 030.endomorphism-field
 compute: as 030.endomorphism-field.
 engines: GAP: MTX.IsAbsolutelyIrreducible (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; Hecke: is_absolutely_irreducible (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/MeatAxe.jl)
-formal: new from 030.endomorphism-field
+formal: mathlib IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed (End_R(S) = K for K algebraically closed) ; new for base change, separability and absolutely simple modules
 needs: 025.extension-of-scalars 030.endomorphism-field
 test: For K the reals, K[x]/(x^2+1) becomes a sum of two simples over C. not: simplicity is preserved by every extension.
 from: ; standard theory

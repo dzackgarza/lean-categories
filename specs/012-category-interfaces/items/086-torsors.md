@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: new
+formal: new full subcategory of the category of 074.g-set on the objects with a Torsor structure
 needs: 086.torsor 074.g-set
 test: a G-set isomorphic to a torsor is one. not: products of G-torsors are G-torsors.
 from: api:086-A01 leaf:086-r01
@@ -41,7 +41,7 @@ why: none
 origin: derived 086.forget-to-g-sets 074.transporter
 compute: 074.transporter
 engines: GAP: RepresentativeAction (https://github.com/gap-system/gap/blob/v4.14.0/lib/oprt.gd)
-formal: mathlib AddTorsor
+formal: mathlib Torsor (p₁ /ₛ p₂ is the element taking p₂ to p₁), sdiv_smul, sdiv_self, sdiv_mul_sdiv_cancel ; new for τ(gx,hy)=hτ(x,y)g⁻¹ in one formula and for τ(fx,fy)=τ(x,y)
 needs: 086.torsor 074.transporter 086.forget-to-g-sets
 test: in ℤ+1/2: τ(1/2,5/2)=2. not: τ(x,y)=τ(y,x).
 from: api:086-A02 leaf:086-r02 api:086-A03 leaf:086-r03
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: f(gx)=gf(x)
 engines: none
-formal: mathlib MulActionHom
+formal: mathlib MulActionHom, Equiv.smulConst (G≃X by a point) ; new for Hom_G(X,Y)≅Y, the inverse and the Aut(Y)-torsor
 needs: 086.trivialization
 test: |Hom_G(X,Y)|=|G|. not: constant maps are morphisms for G≠1.
 from: api:086-A03 leaf:086-r03
@@ -80,7 +80,7 @@ why: Iso(A,B)≠∅ (truth).
 origin: native
 compute: one isomorphism and generators of Aut
 engines: none
-formal: mathlib CategoryTheory.Iso.trans
+formal: mathlib CategoryTheory.Iso.trans (the two actions), CategoryTheory.Aut ; new for the torsor and bitorsor structures
 needs: 086.torsor 012.endomorphism-monoid
 test: linear orders on a 3-set form an S₃-torsor. not: left and right transporters agree.
 from: api:024-A05 leaf:024-r05
@@ -93,7 +93,7 @@ why: abelian G for the product X∧Y (truth).
 origin: derived 086.forget-to-g-sets 074.restriction
 compute: all by a point of X
 engines: none
-formal: new
+formal: new quotient of H×X by MulAction.orbitRel
 needs: 074.restriction 086.morphisms
 test: X∧X^{-1}≅G canonically. not: X∧Y is defined for left torsors of S₃ inside left torsors.
 from: ; Giraud

@@ -15,7 +15,7 @@ why: nonempty: ∅=(1,0)=(2,0) has no ends. Dense: in ℤ, (0,3)=[1,2].
 origin: native
 compute: total with decidable <.
 engines: Sage: InternalRealInterval lower upper lower_closed upper_closed lower_open upper_open is_point open closed open_closed closed_open point unbounded_below_closed real_line (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/real_set.py) ; SymPy: Interval (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/sets/sets.py)
-formal: mathlib Set.Ioo, Set.Icc, Set.Ico, Set.Ioc, Set.OrdConnected
+formal: mathlib Set.Ioo, Set.Icc, Set.Ico, Set.Ioc, Set.Iio, Set.Iic, Set.Ioi, Set.Ici, Set.OrdConnected
 needs: 009.linear-order 006.from-predicate
 test: [0,1)∩[1,2]=∅ and 1∈(0,1]. not: every order-convex subset of ℚ is an interval with ends in ℚ (x²<2).
 from: m:sets:InternalRealInterval m:sets:interval m:sets:open m:sets:closed m:sets:open_closed m:sets:closed_open m:sets:point m:sets:real_line m:sets:unbounded_below_closed m:sets:unbounded_below_open m:sets:unbounded_above_closed m:sets:unbounded_above_open m:sets:lower m:sets:upper m:sets:lower_closed m:sets:upper_closed m:sets:lower_open m:sets:upper_open m:sets:is_point ; survey 1.10, Mathlib.Order.Interval.Set.Defs
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: binary search in the normal form; inclusion and disjointness by one merge.
 engines: Sage: contains is_empty is_universe is_subset is_disjoint (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/real_set.py)
-formal: mathlib Set.OrdConnected
+formal: mathlib Set.mem_iUnion, Set.disjoint_iff (membership and disjointness of sets) ; new for the decision by ends of the pieces
 needs: interval-unions.normal-form 006.contains
 test: 1∉[0,1)∪(1,2]. not: A∩B=∅ implies that A∪B has at least 2 pieces.
 from: m:sets:is_empty m:sets:is_universe ; survey 1.10
@@ -54,7 +54,7 @@ why: finite: ⋃_n{n} for n∈ℕ in ℝ is not a finite union of intervals.
 origin: native
 compute: sweep over the sorted ends.
 engines: Sage: union intersection complement difference symmetric_difference (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/real_set.py)
-formal: mathlib BooleanSubalgebra, BooleanSubalgebra.closure
+formal: mathlib BooleanSubalgebra.closure (the general construction), Set.ordConnected_iInter (intersections of intervals) ; new for the equality with the interval unions
 needs: interval-unions.normal-form 006.to-boolean-algebras
 test: ℝ∖[0,1)=(−∞,0)∪[1,∞). not: the interval unions of ℝ form a complete Boolean algebra (ℤ is not in it).
 from: none ; survey 1.10
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: identity on points; lift and retract are the inclusion and its partial inverse (undefined outside A).
 engines: Sage: ambient lift retract (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/real_set.py)
-formal: mathlib Set.OrdConnected
+formal: mathlib Subtype.val (the inclusion of a subset), PFun.res (a map restricted to a set, as a partial map; for the identity the partial inverse)
 needs: 006.from-mono 087.partial-inverse
 test: retract to [0,1] is defined at 1/2 and undefined at 2. not: retract is a map L→A.
 from: m:sets:lift m:sets:retract ; survey 1.10
@@ -93,7 +93,7 @@ why: dense without ends: in ℤ every subset is open.
 origin: native
 compute: change flags on each piece, then interval-unions.normal-form (pieces may merge).
 engines: Sage: interior closure boundary boundary_points is_open is_closed (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/real_set.py)
-formal: mathlib interior, closure, frontier, closure_Ioo, interior_Icc
+formal: mathlib interior_Icc, interior_Ico, closure_Ioo, closure_Ico, frontier_Icc, frontier_Ico (one interval) ; new for finite unions
 needs: interval-unions.normal-form interval-unions.boolean-operations
 test: cl([0,1)∪(1,2))=[0,2], boundary {0,1,2}. not: closure preserves intersections ((0,1) and (1,2)).
 from: m:sets:interior m:sets:closure m:sets:boundary m:sets:boundary_points m:sets:is_open m:sets:is_closed ; survey 1.10, Mathlib.Topology.Order.DenselyOrdered
@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: first and last piece.
 engines: Sage: convex_hull (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/real_set.py)
-formal: mathlib convexHull, Set.OrdConnected
+formal: mathlib upperClosure, lowerClosure, ordConnected_iff_upperClosure_inter_lowerClosure (their intersection is the order-convex hull), Set.OrdConnected.convex (relation to convexHull for ordered modules) ; new for the description by the ends
 needs: interval-unions.normal-form
 test: conv({0}∪(1,2))=[0,2). not: conv A is closed.
 from: m:sets:convex_hull ; survey 1.10
@@ -145,7 +145,7 @@ why: dense without ends (truth): in ℤ the piece (0,3) has lower end 0 and infi
 origin: native
 compute: total on the normal form.
 engines: Sage: inf sup (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/real_set.py) ; SymPy: inf sup (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/sets/sets.py)
-formal: mathlib IsLUB
+formal: mathlib IsLUB, IsGLB, isLUB_Ioo, isGLB_Ioo (one interval) ; new for finite unions
 needs: interval-unions.normal-form
 test: sup (0,1)=1 is not attained. not: a bounded interval union has a maximum.
 from: m:sets:inf m:sets:sup ; survey 1.10
@@ -158,7 +158,7 @@ why: |A|=0 iff A finite holds for finite unions of intervals: ℚ has measure 0 
 origin: native
 compute: subtraction of ends.
 engines: SymPy: measure (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/sets/sets.py)
-formal: mathlib Real.volume_Icc, Real.volume_Ioo
+formal: mathlib Real.volume_Icc, Real.volume_Ico, Real.volume_Ioo, MeasureTheory.measure_union_add_inter, Set.Finite.measure_zero, Cardinal.mk_Ioo_real (cardinality of one interval) ; new for the sum over pieces and the two equivalences
 needs: interval-unions.normal-form
 test: |[0,1)∪{5}∪[2,4]|=3. not: |A|=0 implies A=∅.
 from: none ; survey 1.10, Mathlib.MeasureTheory.Measure.Lebesgue.Basic
@@ -171,7 +171,7 @@ why: finitely many monotone pieces: sin^{-1}([0,1]) is an infinite union.
 origin: native
 compute: apply φ to ends; for scaling x↦sx+t with s≠0 total; for s=0, A≠∅ the value is {t}.
 engines: Sage: __mul__ __rmul__ (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/real_set.py) ; SymPy: SetExpr (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/sets/setexpr.py)
-formal: mathlib Set.OrdConnected
+formal: mathlib Set.ordConnected_image, Set.ordConnected_preimage, OrderIso.image_Ioo (one interval) ; new for finite unions and for piecewise monotone maps
 needs: interval-unions.interval 006.direct-image
 test: −2·[0,1)=(−2,0]. not: φ(A)∩φ(B)=φ(A∩B) for x↦x².
 from: none ; survey 1.10
@@ -184,7 +184,7 @@ why: real algebraic coefficients for computing: the sign of a computable real nu
 origin: native
 compute: isolate the roots and evaluate signs between them.
 engines: Sage: RealSet from symbolic inequalities (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/real_set.py) ; SymPy: ConditionSet unevaluated form (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/sets/conditionset.py)
-formal: mathlib Polynomial.card_roots_Ioo_eq_sturmSignVariations_sub
+formal: mathlib Polynomial.rootSet_finite (finitely many ends), Polynomial.card_roots_Ioo_eq_sturmSignVariations_sub (number of roots in an interval, Sturm) ; new for the solution sets as interval unions
 needs: interval-unions.boolean-operations
 test: {x²−2>0}=(−∞,−√2)∪(√2,∞). not: {sin x>0} is an interval union.
 from: none ; survey 1.10

@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: for finite posets by exhaustive check; for infinite posets no algorithm from a decidable relation alone, so a proof must be supplied
 engines: Sage: JoinSemilattice, FiniteJoinSemilattice, MeetSemilattice, FiniteMeetSemilattice (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html)
-formal: mathlib SemilatSupCat (with a least element required there; the general case is SemilatticeSup)
+formal: mathlib SemilatticeSup, SemilatticeSup.mk' (from the operation), SupHom (morphisms) ; SemilatSupCat is the category with a least element ; new for the category without bottom
 needs: 008.is-semilattice-or-lattice
 test: finite nonempty subsets of ℕ under union. not: {2,3,12,18} under divisibility.
 from: m:orders:JoinSemilattice m:orders:FiniteJoinSemilattice m:orders:MeetSemilattice m:orders:FiniteMeetSemilattice
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib SemilatticeSup.mk'
+formal: mathlib SemilatticeSup.mk' (semilattice from an idempotent commutative semigroup operation) ; new for the functor and the monoid case
 needs: join-semilattices.join
 test: ({0,1}, max) is idempotent. not: (ℕ,+) comes from a semilattice.
 from: ; mathematics
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib SemilatSupCatEquivSemilatInfCat
+formal: mathlib SemilatSupCatEquivSemilatInfCat (semilattices with a least, respectively greatest, element) ; new without these elements
 needs: 008.dual join-semilattices.join
 test: in (ℕ_{>0},∣) the meet is gcd. not: x ∧ y = x ∨ y for all x, y in a 2-chain.
 from: ; Mathlib Order/Category/Semilat.lean
@@ -93,7 +93,7 @@ why: "finite" is truth: only finite joins exist in a semilattice.
 origin: native
 compute: any P with decidable ≤.
 engines: none
-formal: mathlib Finset.sup' (universal property on Finset; the category statement is new)
+formal: mathlib Finset.sup', Finset.apply_sup'_eq_sup'_comp (join-preserving maps commute with finite nonempty joins) ; new for the universal property and for posets
 needs: join-semilattices.forget-to-partial-orders 008.generated-lower-set
 test: free on 2 discrete elements has 3 elements. not: free on 2 discrete elements has 4 elements.
 from: ; universal algebra
@@ -119,7 +119,7 @@ why: finite subsets: definition of the closure under a binary operation; S and P
 origin: native
 compute: finite S gives a finite closure.
 engines: Sage: FiniteLatticePoset.subjoinsemilattice, submeetsemilattice (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html)
-formal: mathlib SupClosed
+formal: mathlib SupClosed, supClosure (joins of finite nonempty subsets)
 needs: join-semilattices.join
 test: closure of {2,3} in divisors of 12 under lcm is {2,3,6}. not: {2,3} is closed under lcm.
 from: m:orders:subjoinsemilattice m:orders:submeetsemilattice

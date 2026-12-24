@@ -15,7 +15,7 @@ why: the hypothesis: finite intervals make the convolution sums below finite.
 origin: native
 compute: by proof for infinite P.
 engines: none
-formal: mathlib LocallyFiniteOrder
+formal: mathlib LocallyFiniteOrder (chosen finite intervals), LocallyFiniteOrder.ofFiniteIcc (from finiteness as a property) ; new for the category and for generation by covers
 needs: 008.interval
 test: (ℕ_{>0},∣). not: (ℕ,∣) with 0 (0 is above every n), or ℚ.
 from: ; Mathlib Order/Interval/Finset/Defs.lean
@@ -28,7 +28,7 @@ why: finite products: truth, intervals in an infinite product are infinite.
 origin: native
 compute: immediate.
 engines: none
-formal: new inclusion
+formal: mathlib Subtype.instLocallyFiniteOrder, Prod.instLocallyFiniteOrder, OrderDual.instLocallyFiniteOrder (closure properties) ; new for the inclusion functor and for disjoint unions
 needs: locally-finite-posets.is-locally-finite
 test: ℤ² with the product order. not: ℤ^ℕ is locally finite.
 from: ; mathematics
@@ -41,7 +41,7 @@ why: local finiteness.
 origin: native
 compute: from a procedure that lists, for x ≤ y, the upper covers of x below y (all upper covers may be infinitely many, as in divisibility); finite P: filter.
 engines: Sage: FinitePoset.interval (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html)
-formal: mathlib Finset.Icc
+formal: mathlib Finset.Icc, Finset.Ico, Finset.Ioc, Finset.Ioo
 needs: locally-finite-posets.is-locally-finite 008.interval
 test: [2,12] = {2,4,6,12} in divisibility. not: [2,3] = {2,3} in divisibility (it is empty).
 from: ; Mathlib Order/Interval/Finset/Defs.lean
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: value: test ≤; powers from locally-finite-posets.interval-list.
 engines: Sage: IncidenceAlgebra.zeta (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/incidence_algebras.html)
-formal: mathlib IncidenceAlgebra.zeta
+formal: mathlib IncidenceAlgebra.zeta, IncidenceAlgebra.zeta_mul_zeta (the square counts the points of an interval) ; new for the general powers
 needs: locally-finite-posets.is-locally-finite algebras-with-basis.incidence-algebra
 test: ζ²(1,12) = 6 in divisibility. not: ζ²(1,12) = 1.
 from: m:orders:incidence_algebra
@@ -119,7 +119,7 @@ why: finiteness: finite sum; truth.
 origin: native
 compute: sum of locally-finite-posets.moebius.
 engines: Sage: FinitePoset.magnitude (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Macaulay2: Posets::magnitude (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: new magnitude; Mathlib has IncidenceAlgebra.eulerChar
+formal: mathlib IncidenceAlgebra.mu (Möbius function) ; new for the magnitude, since IncidenceAlgebra.eulerChar is the single value μ(⊥,⊤) of a bounded order
 needs: locally-finite-posets.moebius finite-posets.chains-and-order-complex
 test: 3-antichain: 3. not: 2²: 0.
 from: m:orders:magnitude

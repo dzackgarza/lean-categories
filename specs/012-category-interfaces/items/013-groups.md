@@ -210,7 +210,7 @@ why: none
 origin: native
 compute: finite or finitely generated target: image equals target
 engines: GAP: IsSurjective, IsInjective (https://github.com/gap-system/gap/blob/v4.14.0/lib/mapping.gd)
-formal: mathlib GrpCat.epi_iff_surjective
+formal: mathlib GrpCat.epi_iff_surjective, GrpCat.mono_iff_injective ; new for balanced, regular and protomodular
 needs: 013.image 013.amalgam
 test: every epimorphism is a cokernel of its kernel. not: the same holds in Mon (ℕ→ℤ is epi).
 from: ; Schreier
@@ -236,7 +236,7 @@ why: injective H→G_i for the normal form: for H=ℤ→1 the pushout kills the 
 origin: native
 compute: normal forms, equality, under the last hypothesis; other pushouts as presentations
 engines: none
-formal: mathlib Monoid.PushoutI.NormalWord
+formal: mathlib Monoid.PushoutI.homEquiv (universal property, for any family of maps H→G_i), Monoid.PushoutI.of_injective, Monoid.PushoutI.inf_of_range_eq_base_range, Monoid.PushoutI.NormalWord.equiv (normal forms for a transversal)
 needs: 013.coproduct 040.transversal
 test: ℤ/4∗_{ℤ/2}ℤ/6≅SL₂(ℤ). not: a pushout of finite groups is finite.
 from: ; Mathlib/GroupTheory/PushoutI.lean
@@ -275,7 +275,7 @@ why: none
 origin: derived 013.forget-to-monoids 010.colimit
 compute: elements at stages; equality is semidecidable if maps are not injective
 engines: none
-formal: mathlib GrpCat.FilteredColimits.colimitCocone
+formal: mathlib GrpCat.FilteredColimits.colimitCoconeIsColimit, GrpCat.FilteredColimits.forget_preservesFilteredColimits ; new for G as the colimit of its finitely generated subgroups
 needs: 010.colimit
 test: ⋃ℤ/p^n is the Prüfer group. not: U preserves all colimits.
 from: ; Mathlib/Algebra/Category/Grp/FilteredColimits.lean
@@ -509,7 +509,7 @@ why: finitely presented suffices for decision: G^ab is computed from the relatio
 origin: native
 compute: finitely presented and finite
 engines: GAP: IsPerfectGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: is_perfect (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; Oscar: is_perfect (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl)
-formal: mathlib Group.IsPerfect
+formal: mathlib Group.IsPerfect, Group.subsingleton_abelianization_iff_isPerfect ; new for the perfect radical and the coreflection
 needs: 013.abelianization
 test: SL₂(𝔽₅) is perfect. not: perfect groups are simple.
 from: m:groups:is_perfect
@@ -535,7 +535,7 @@ why: finite G for the criterion G=∏G_p over its Sylow subgroups: the direct su
 origin: native
 compute: finite; polycyclic; nilpotent quotients of presentations
 engines: GAP: IsNilpotentGroup, NilpotencyClassOfGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: is_nilpotent (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; SymPy: is_nilpotent (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/fp_groups.py)
-formal: mathlib Group.IsNilpotent
+formal: mathlib Group.IsNilpotent, Subgroup.nilpotent_iff_lowerCentralSeries, Subgroup.lowerCentralSeries_length_eq_nilpotencyClass, Subgroup.isNilpotent, Group.nilpotent_quotient_of_nilpotent, Group.isNilpotent_prod, Subgroup.isNilpotent_of_ker_le_center
 needs: 040.lower-central-series 040.upper-central-series
 test: D₈ has class 2. not: extensions of nilpotent groups are nilpotent (S₃).
 from: m:groups:is_nilpotent
@@ -574,7 +574,7 @@ why: finitely presented and residually finite gives a decidable word problem (co
 origin: native
 compute: free, polycyclic, finitely generated linear groups in characteristic 0 are; no decision for presentations
 engines: none
-formal: mathlib Group.ResiduallyFinite
+formal: mathlib Group.ResiduallyFinite, Group.residuallyFinite_of_forall_exists_finite_monoidHom, ProfiniteGrp.ProfiniteCompletion.etaFn_injective_iff_residuallyFinite, Group.instResiduallyFiniteSubtypeMemSubgroup, Group.instResiduallyFiniteProd (binary products) ; new for infinite products and coproducts
 needs: 013.quotient 013.order
 test: free groups are. not: BS(2,3) is.
 from: ; Malcev
@@ -613,7 +613,7 @@ why: finite G for a finite degree (truth).
 origin: native
 compute: finite
 engines: GAP: RegularActionHomomorphism (https://github.com/gap-system/gap/blob/v4.14.0/lib/ghom.gd)
-formal: mathlib Equiv.Perm.subgroupOfMulAction
+formal: mathlib Equiv.Perm.subgroupOfMulAction (every faithful action; for G on itself the left regular one) ; new for the right regular image as the centralizer
 needs: 013.standard-groups 074.regular-action
 test: Q₈ embeds in S₈. not: |G| is the least degree for all G.
 from: m:groups:as_permutation_group m:groups:as_permutation m:groups:permutation_group
@@ -665,7 +665,7 @@ why: finite X makes the two versions equal (truth).
 origin: native
 compute: finite; lamplighter by pairs of finitely supported function and h
 engines: GAP: WreathProduct, WreathProductProductAction (https://github.com/gap-system/gap/blob/v4.14.0/lib/gprd.gd) ; GAP: KernelOfMultiplicativeGeneralMapping (https://github.com/gap-system/gap/blob/v4.14.0/lib/mapphomo.gd) ; Oscar: wreath_product (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/directproducts.jl)
-formal: mathlib RegularWreathProduct
+formal: mathlib RegularWreathProduct (H acting on itself, all functions H→G), RegularWreathProduct.instMulActionProd (its imprimitive action), SemidirectProduct ; new for H acting on a set X, finite support and the product action
 needs: operator-groups.semidirect 001.finitely-supported-functions
 test: |ℤ/2≀ℤ/3|=24. not: G≀H is abelian for abelian G,H≠1.
 from: op:groups:Groups.example ; Kaloujnine–Krasner embedding of extensions

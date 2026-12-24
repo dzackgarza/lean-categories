@@ -15,7 +15,7 @@ why: loops: with a loop OS = 0; finite rank for total boundedness only
 origin: native
 compute: straightening through circuits
 engines: Sage: sage.algebras.orlik_solomon OrlikSolomonAlgebra (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/orlik_solomon.html), sage.algebras.orlik_solomon OrlikSolomonAlgebra.{subset_image, as_gca, as_cdga}; Macaulay2: orlikSolomon (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/HyperplaneArrangements.m2)
-formal: mathlib ExteriorAlgebra
+formal: new quotient of mathlib ExteriorAlgebra by the elements ∂e_C for Matroid.IsCircuit
 needs: matroids.matroid matroids.circuits
 test: U_{2,3} has Hilbert series 1+3t+2t²; not: OS depends on the realization.
 from: cap:algebras.orlik-solomon cap:algebras.orlik-solomon-terao; Sage names of the same operation: algebras.orlik_solomon OrlikSolomonAlgebra*
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.algebras.orlik_solomon OrlikSolomonAlgebra (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/orlik_solomon.html)
-formal: new from arrangement-algebras.orlik-solomon
+formal: new from arrangement-algebras.orlik-solomon ; mathlib CliffordAlgebra.contractLeft is the derivation ∂ on the exterior algebra
 needs: arrangement-algebras.orlik-solomon
 test: ∂² = 0; not: ∂ is multiplicative.
 from: cap:algebras.orlik-solomon cap:algebras.orlik-solomon-terao

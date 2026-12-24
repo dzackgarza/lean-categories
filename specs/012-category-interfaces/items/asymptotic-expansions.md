@@ -15,7 +15,7 @@ why: totally ordered in one variable, only partially ordered for several indepen
 origin: native
 compute: exponent arithmetic
 engines: Sage: sage.rings.asymptotic.growth_group {GrowthGroupFactory, MonomialGrowthGroup, ExponentialGrowthGroup, GenericGrowthGroup, ExponentialNonGrowthGroup, MonomialNonGrowthGroup} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings/asymptotic), sage.rings.asymptotic.growth_group_cartesian {CartesianProductFactory, UnivariateProduct, MultivariateProduct}
-formal: mathlib IsOrderedMonoid | new growth groups
+formal: new growth groups ; mathlib IsOrderedMonoid (the axioms), Tactic.ComputeAsymptotics.MultiseriesExpansion (monomials with real exponents in a well-ordered basis, one variable, tactic library)
 needs: 010.product 008.poset
 test: log(n)^5 < n^{1/100} < 2^n; not: x and y are comparable when both tend to infinity independently.
 from: cap:asymptotic.growth; Sage names of the same operation: rings.asymptotic.growth_group * rings.asymptotic.growth_group_cartesian * rings.asymptotic.misc *
@@ -41,7 +41,7 @@ why: quantifiers over a neighbourhood in the filter; a constant is a witness
 origin: native
 compute: limits of quotients when they exist
 engines: Sage: sage.functions.other Function_Order (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.symbolic.expression Expression.Order (https://github.com/sagemath/sage/tree/10.9/src/sage/symbolic)
-formal: mathlib Asymptotics.IsBigO | mathlib Asymptotics.IsLittleO | mathlib Asymptotics.IsEquivalent | mathlib Asymptotics.IsTheta
+formal: mathlib Asymptotics.IsBigO, Asymptotics.IsLittleO, Asymptotics.IsTheta, Asymptotics.IsEquivalent ; new for the quotient poset of germs by Θ
 needs: smooth-maps.limit
 test: sin n = O(1); not: f = O(g) and g = O(f) imply f ~ g.
 from: cap:calculus.documented-operations cap:functions.symbolic-and-special
@@ -67,7 +67,7 @@ why: finitely many summands; the exact elements form the group ring A[G]
 origin: native
 compute: merge in the poset of growth elements
 engines: Sage: sage.rings.asymptotic.asymptotic_ring {AsymptoticRing, AsymptoticExpansion} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings/asymptotic), sage.rings.asymptotic.asymptotic_ring AsymptoticExpansion.{O, B, exact_part, error_part, summands, monomial_coefficient, truncate, map_coefficients, has_same_summands, is_little_o_of_one, subs, limit}, sage.rings.asymptotic.asymptotic_ring AsymptoticRing.{B, change_parameter, create_summand}
-formal: new
+formal: new ; mathlib Tactic.ComputeAsymptotics.MultiseriesExpansion.Approximates (a multiseries approximating a real function, one variable, no O-terms)
 needs: asymptotic-expansions.term
 test: (1+O(1/n))(n+O(1)) = n+O(1); not: X − X = 0 for X = n+O(1).
 from: cap:asymptotic.growth; Sage names of the same operation: rings.asymptotic.asymptotic_ring *
@@ -93,7 +93,7 @@ why: expansions are divergent in general: for fixed n more terms do not improve 
 origin: native
 compute: Euler–Maclaurin summation with Bernoulli numbers
 engines: Sage: sage.rings.asymptotic.asymptotic_expansion_generators AsymptoticExpansionGenerators.{Stirling, log_Stirling, HarmonicNumber, Binomial_kn_over_n} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings/asymptotic), sage.rings.asymptotic.asymptotic_ring AsymptoticExpansion.{compare_with_values, plot_comparison}
-formal: mathlib Stirling.tendsto_stirlingSeq_sqrt_pi
+formal: mathlib Stirling.factorial_isEquivalent_stirling, Stirling.le_factorial_stirling, Real.tendsto_harmonic_sub_log (leading terms) ; new for further terms and binomial(kn,n)
 needs: asymptotic-expansions.asymptotic-ring combinatorial-numbers.counting-numbers
 test: H_n = log n + γ + 1/(2n) + O(1/n²); not: Stirling's series converges for n = 10.
 from: cap:asymptotic.growth

@@ -249,7 +249,7 @@ why: none
 origin: native
 compute: decidable for finite S, and for idempotent S with decidable equality by testing x+y=y
 engines: none
-formal: mathlib CanonicallyOrderedAdd
+formal: mathlib CanonicallyOrderedAdd (a given order is this relation), IdemSemiring.ofSemiring, IdemSemiring.add_eq_sup (the semilattice order for x+x=x) ; new for the preorder on a general semiring and the criterion for a partial order
 needs: 019.additive-monoid 008.poset
 test: On ℕ it is the usual order; not: on ℤ it is a partial order (x ≤ y for all x,y).
 from: Mathlib Algebra/Order
@@ -314,7 +314,7 @@ why: arbitrary sums must exist in the target: {0}∪… over ℕ with max has no
 origin: native
 compute: finite subsets of computable M are computable; regular subsets of a free monoid have decidable equality
 engines: none
-formal: mathlib SetSemiring ; Language (free monoids)
+formal: mathlib SetSemiring.imageHom, SetSemiring.instIdemSemiringOfMonoid, Language (free monoids), IsQuantale (products distribute over arbitrary suprema) ; new for the adjunction
 needs: 019.multiplicative-monoid 001.powerset 019.natural-order
 test: {a}·{b,c}={ab,ac}; not: the product of subsets distributes over intersection (for {a,1}, B={1}, C={a} the products meet in {a} while B∩C=∅).
 from: Mathlib Algebra/Order/Kleene, Computability/Language
@@ -327,7 +327,7 @@ why: none
 origin: native
 compute: decidable when additive inverses can be searched (finite S)
 engines: none
-formal: new (from Units and IsAddUnit)
+formal: mathlib Units, IsAddUnit.addSubmonoid, IsAddUnit.mul_left, IsAddUnit.mul_right (V(S) is a submonoid closed under multiplication by S) ; new for V(S) as a two-sided ideal and the criterion for a ring
 needs: 019.multiplicative-monoid 019.additive-monoid 012.units
 test: V(ℕ)={0}; not: ℕ×ℤ is a ring.
 from: recognises rings among semirings

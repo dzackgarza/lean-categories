@@ -16,7 +16,7 @@ why: signature (n,1): truth, for (n−1,2) the restriction to x^⊥ is indefinit
 origin: native
 compute: Store x up to positive scalar, compare q(x,y)²/(q(x,x)q(y,y)) exactly.
 engines: Sage: HyperbolicModelHM (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_model.html); Sage: HyperbolicSpace (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_interface.html)
-formal: new (sheet of a hyperboloid)
+formal: lean-categories LeanCategories.Lattices.Valued.positiveCone, LeanCategories.Lattices.Valued.positiveCone.upper, LeanCategories.Lattices.Valued.mul_self_le_associated_sq (cone of −q, its sheets, reversed Cauchy–Schwarz) ; new for H(V), its tangent spaces and the metric
 needs: 031.formed quadratic-spaces.signature
 test: n = 1: x = (sinh s,cosh s), d = |s−s'|. not: d(x,y) = √(q(x−y,x−y)).
 from: cap:hyperbolic-geometry.hyperbolic-models-and-points ; spec 006 hyperbolic space of a reflection group
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Rational maps in both directions, square root from Klein to hyperboloid.
 engines: Sage: HyperbolicModelUHP, HyperbolicModelPD, HyperbolicModelKM, HyperbolicModelHM (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_model.html); Sage: HyperbolicModelCoercion (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_coercion.html); Sage: HyperbolicPoint.to_model (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_point.html)
-formal: mathlib UpperHalfPlane
+formal: mathlib UpperHalfPlane (n = 2), Complex.UnitDisc (the set, without a metric) ; new for the Klein and ball models, all n, and the comparison maps
 needs: hyperbolic-spaces.hyperboloid
 test: Centre 0 of the disc ↦ i. not: Klein angles equal hyperbolic angles.
 from: cap:hyperbolic-geometry.hyperbolic-models-and-points
@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: Compare cosh d algebraically; numerical arcosh.
 engines: Sage: HyperbolicModel.dist (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_model.html); Sage: HyperbolicPlane (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_interface.html)
-formal: mathlib UpperHalfPlane.dist_eq
+formal: mathlib UpperHalfPlane.cosh_dist, UpperHalfPlane.dist_eq, UpperHalfPlane.instMetricSpace (n = 2, half plane) ; new for the disc, dimension n, unique geodesics, δ-hyperbolicity and CAT(−1)
 needs: hyperbolic-spaces.hyperboloid hyperbolic-spaces.models 083.metric-space
 test: d(i,2i) = log 2. not: d is a rational function of coordinates.
 from: cap:hyperbolic-geometry.hyperbolic-models-and-points
@@ -133,7 +133,7 @@ why: hyperbolic: axis exists; attracting point needs ℓ > 0
 origin: native
 compute: Eigenvectors for λ^{±1}.
 engines: Sage: HyperbolicIsometry.translation_length, HyperbolicIsometry.axis, HyperbolicIsometry.fixed_point_set, HyperbolicIsometry.attracting_fixed_point, HyperbolicIsometry.repelling_fixed_point (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_isometry.html)
-formal: new (displacement function)
+formal: new (displacement function; mathlib has the types Matrix.IsElliptic, Matrix.IsParabolic, Matrix.IsHyperbolic for 2×2 matrices)
 needs: hyperbolic-spaces.classification hyperbolic-spaces.geodesic
 test: diag(2,½): ℓ = 2 log 2, axis from 0 to ∞. not: ℓ(gh) = ℓ(g)+ℓ(h).
 from: cap:hyperbolic-geometry.hyperbolic-isometries
@@ -159,7 +159,7 @@ why: q(r,r) > 0: truth, for q(r,r) < 0, −s_r is the point involution
 origin: native
 compute: Matrix of s_r.
 engines: Sage: HyperbolicGeodesic.reflection_involution (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_geodesic.html); Sage: HyperbolicPoint.symmetry_involution (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_point.html)
-formal: new (hyperplane reflection)
+formal: lean-categories LeanCategories.Lattices.Valued.reflectIn, LeanCategories.Lattices.Valued.reflectIn_apply, LeanCategories.Lattices.Valued.reflectIn_mem_positiveConeStabilizer ; new for point involutions and for generation of Isom H(V) by at most n+1 reflections
 needs: hyperbolic-spaces.isometry-group 031.pairing
 test: z ↦ −z̄: reflection in the imaginary axis. not: the product of two reflections is always elliptic.
 from: cap:hyperbolic-geometry.hyperbolic-isometries ; spec 006 reflections
@@ -198,7 +198,7 @@ why: trivial stabilizer of x: D(x) is a fundamental domain; finite volume: finit
 origin: native
 compute: Enumerate short elements until the face pairing conditions hold.
 engines: SnapPy: dirichlet_domain, DirichletDomain (https://github.com/3-manifolds/SnapPy/blob/master/src/snappy/extensions/SnapPy/cython_src/core/manifold.pyx)
-formal: mathlib ProperlyDiscontinuousSMul
+formal: mathlib ProperlyDiscontinuousSMul (the notion only), MeasureTheory.IsFundamentalDomain ; new for discrete ⟺ properly discontinuous, Dirichlet domains, Poincaré's theorem and finite presentation
 needs: hyperbolic-spaces.polyhedra 013.group presented-groups.presentation
 test: PSL_2(ℤ), x = 2i: |Re z| ≤ ½, |z| ≥ 1. not: every finitely generated subgroup of PSL_2(ℝ) is discrete.
 from: cap:hyperbolic-geometry.hyperbolic-isometries

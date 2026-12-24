@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Points by representatives of primes; for finitely generated algebras over fields or ℤ, ideals by Gröbner bases.
 engines: Sage: Spec (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/generic/all.html); Oscar: spec (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/AffineSchemes.md)
-formal: mathlib AlgebraicGeometry.Spec
+formal: mathlib AlgebraicGeometry.Scheme.Spec (the functor), AlgebraicGeometry.Spec.fullyFaithful
 needs: 047.ideal 022.quotient
 test: Spec(ℤ/6) ≅ Spec 𝔽_2 ⊔ Spec 𝔽_3. not: Spec is covariant.
 from: api:036-A01 leaf:036-r01 cat:schemes:Schemes cap:schemes.generic-schemes
@@ -55,7 +55,7 @@ why: quasi-compact separated (Serre criterion): truth, an infinite disjoint unio
 origin: native
 compute: Glued data: construct Spec Γ and compare on charts.
 engines: none
-formal: mathlib AlgebraicGeometry.IsAffine
+formal: mathlib AlgebraicGeometry.IsAffine, AlgebraicGeometry.AffineScheme.equivCommRingCat ; new for Serre's criterion
 needs: 036.spec-gamma
 test: D(f) ⊂ Spec R is affine. not: 𝔸²∖{0} is affine.
 from: api:036-A02 leaf:036-r02
@@ -68,7 +68,7 @@ why: both conditions for Γ(X_f) = Γ(X)_f: truth, for X = ⊔_n Spec ℤ and f 
 origin: native
 compute: Quasi-compact by construction for finite covers; quasi-separated when each overlap of charts is a finite union of principal opens.
 engines: none
-formal: mathlib AlgebraicGeometry.QuasiCompact, AlgebraicGeometry.QuasiSeparated
+formal: mathlib AlgebraicGeometry.QuasiCompact, AlgebraicGeometry.QuasiSeparated (morphisms), AlgebraicGeometry.quasiSeparatedSpace_iff_forall_affineOpens, AlgebraicGeometry.isLocalization_basicOpen_of_qcqs
 needs: 036.is-affine 036.open-subscheme
 test: 𝔸²∖{0} = D(x)∪D(y) is quasi-compact and not affine. not: two copies of Spec k[x_1,x_2,…] glued outside the origin are quasi-separated.
 from: survey; Mathlib/AlgebraicGeometry/Morphisms/QuasiCompact.lean, Mathlib/AlgebraicGeometry/Morphisms/QuasiSeparated.lean
@@ -94,7 +94,7 @@ why: finite I for the last formula: truth, Spec of an infinite product of nonzer
 origin: derived 036.glue
 compute: Finite I: list of charts; affine case the product ring.
 engines: Oscar: disjoint_union (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/CoveredSchemes/Objects/Constructors.jl)
-formal: mathlib AlgebraicGeometry.sigmaOpenCover, AlgebraicGeometry.disjoint_opensRange_sigmaι, AlgebraicGeometry.sigmaSpec
+formal: mathlib AlgebraicGeometry.sigmaOpenCover, AlgebraicGeometry.disjoint_opensRange_sigmaι, AlgebraicGeometry.sigmaSpec, AlgebraicGeometry.instIsIsoSchemeSigmaSpecOfFinite (an isomorphism for finite I)
 needs: 036.glue 036.spec
 test: Spec k ⊔ Spec k = Spec(k×k). not: ⊔_{n∈ℕ} Spec k is affine.
 from: survey; Mathlib/AlgebraicGeometry/Limits.lean
@@ -133,7 +133,7 @@ why: locally of finite type: truth, for a discrete valuation ring V with fractio
 origin: native
 compute: Maximal ideals; enumeration over finite fields by degree.
 engines: none
-formal: mathlib closedPoints
+formal: mathlib closedPoints, JacobsonSpace.closure_inter_closedPoints, AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (density) ; new for the residue fields and the functor on closed points
 needs: 036.point
 test: Closed points of 𝔸¹_ℝ: ℝ ⊔ upper half plane. not: every morphism maps closed points to closed points.
 from: api:036-A02 leaf:036-r02
@@ -146,7 +146,7 @@ why: none
 origin: native
 compute: Solutions of equations in a test ring.
 engines: none
-formal: mathlib CategoryTheory.yoneda
+formal: mathlib CategoryTheory.yoneda, CategoryTheory.Yoneda.fullyFaithful, AlgebraicGeometry.Scheme.subcanonical_zariskiTopology, AlgebraicGeometry.Scheme.instSubcanonicalFpqcTopology ; new for full faithfulness on affine test schemes
 needs: 036.spec-gamma
 test: h_{𝔾_m}(R) = R^×. not: every functor CommRing → Sets is some h_X (the constant functor {0,1} is no sheaf).
 from: api:036-A02 leaf:036-r02
@@ -159,7 +159,7 @@ why: none for existence; finite: infinite products of nonempty non-affine scheme
 origin: native
 compute: Presentations: union of relations.
 engines: Oscar: fiber_product (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/MorphismsOfAffineSchemes.md); Sage: AffineScheme.base_extend (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/generic/scheme.html)
-formal: mathlib AlgebraicGeometry.pullbackSpecIso
+formal: mathlib AlgebraicGeometry.pullbackSpecIso, AlgebraicGeometry.specZIsTerminal, CategoryTheory.Limits.pullback (the general case, by the instance HasPullbacks of schemes) ; new for the comparison with the derived fibre product
 needs: 036.spec 036.glue 035.pushout 022.quotient 035.free-commutative-algebra
 test: {x=0}×_{𝔸²}{x²=y} = Spec k[y]/(y). not: the points of 𝔸²_k are the pairs of points of 𝔸¹_k (the generic points of curves are missing).
 from: api:036-A04 leaf:036-r04
@@ -172,7 +172,7 @@ why: none
 origin: native
 compute: Finite union of principal opens; quasi-compact opens only.
 engines: Oscar: hypersurface_complement (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/AffineSchemes.md); Sage: AlgebraicScheme_subscheme.complement (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/generic/algebraic_scheme.html)
-formal: mathlib AlgebraicGeometry.IsOpenImmersion
+formal: mathlib AlgebraicGeometry.Scheme.Opens.toScheme, AlgebraicGeometry.Scheme.Opens.ι, AlgebraicGeometry.IsOpenImmersion.lift, AlgebraicGeometry.IsOpenImmersion.lift_uniq
 needs: 036.spec
 test: D(2) ⊂ Spec ℤ is Spec ℤ[½]. not: every open of an affine scheme is principal.
 from: api:036-A03 leaf:036-r03
@@ -185,7 +185,7 @@ why: none
 origin: native
 compute: Gröbner bases for finitely generated ideals over effective rings.
 engines: Oscar: subscheme (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/AffineSchemes.md); Sage: AlgebraicScheme_subscheme (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/curves/curve.html)
-formal: mathlib AlgebraicGeometry.Scheme.IdealSheafData
+formal: mathlib AlgebraicGeometry.IsClosedImmersion.overEquivIdealSheafData, AlgebraicGeometry.Scheme.IdealSheafData, AlgebraicGeometry.Scheme.IdealSheafData.comap (inverse image)
 needs: 036.spec 047.ideal
 test: V(x²) ≠ V(x) in 𝔸¹. not: closed subsets of |X| correspond bijectively to closed subschemes.
 from: api:036-A03 leaf:036-r03
@@ -198,7 +198,7 @@ why: quasi-compact (kernel formula): truth, for ⊔_n Spec k[x]/x^n → 𝔸¹ t
 origin: native
 compute: Elimination.
 engines: Macaulay2: ker (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html)
-formal: mathlib AlgebraicGeometry.Scheme.Hom.image
+formal: mathlib AlgebraicGeometry.Scheme.Hom.ker, AlgebraicGeometry.Scheme.Hom.image, AlgebraicGeometry.Scheme.Hom.imageι
 needs: 036.closed-subscheme
 test: Image of t ↦ (t²,t³): V(y²−x³). not: it equals the set-theoretic image for 𝔾_m → 𝔸¹.
 from: api:036-A03 leaf:036-r03
@@ -211,7 +211,7 @@ why: none
 origin: native
 compute: Radical computation over perfect or effective fields.
 engines: Oscar: reduced_scheme (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/AffineSchemes/Objects/Attributes.jl); Macaulay2: radical (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/MinimalPrimes/html/index.html)
-formal: mathlib AlgebraicGeometry.IsReduced
+formal: mathlib AlgebraicGeometry.IsReduced (the property), AlgebraicGeometry.Scheme.nilradical, AlgebraicGeometry.Scheme.IdealSheafData.subscheme ; new for the universal property of X_red
 needs: 036.closed-subscheme
 test: (Spec k[x]/x²)_red = Spec k. not: (X×Y)_red = X_red×Y_red over imperfect k.
 from: api:036-A03 leaf:036-r03
@@ -224,7 +224,7 @@ why: none
 origin: native
 compute: Minimal primes by Gröbner bases; connectedness by factorization of idempotents.
 engines: Oscar: irreducible_components (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/AlgebraicSets/ProjectiveAlgebraicSet.md); Sage: AlgebraicScheme_subscheme.irreducible_components (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/generic/algebraic_scheme.html); Macaulay2: decompose (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html)
-formal: mathlib irreducibleComponents
+formal: mathlib irreducibleComponents, minimalPrimes.equivIrreducibleComponents, genericPoints.equiv, PrimeSpectrum.isIdempotentElemEquivClopens (affine case) ; new for the idempotents of Γ(X) in general
 needs: 036.closed-subscheme
 test: V(xy) has 2 components and is connected. not: it is irreducible.
 from: api:036-A03 leaf:036-r03
@@ -237,7 +237,7 @@ why: no finiteness in the definition: values may be infinite even for Noetherian
 origin: native
 compute: Finite type over fields, ℤ: degree of Hilbert polynomials or independent sets modulo leading ideals.
 engines: Oscar: dim (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/CoveredSchemes/Objects/Attributes.jl); Sage: AffineScheme.dimension (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/generic/scheme.html); Macaulay2: dim (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html)
-formal: mathlib topologicalKrullDim
+formal: mathlib topologicalKrullDim, PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, Order.coheight ; new for codim(Z,X) and dim_xX
 needs: 036.components
 test: dim 𝔸^n_ℤ = n+1. not: dim(X×Y) = dim X + dim Y over Spec ℤ.
 from: api:036-A04 leaf:036-r04
@@ -250,7 +250,7 @@ why: reduced and irreducible: truth, k[ε] and k×k have no field of fractions; 
 origin: native
 compute: Primality test of the ideal.
 engines: Oscar: is_integral (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/AffineSchemes/Objects/Properties.jl); Macaulay2: isPrime (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html)
-formal: mathlib AlgebraicGeometry.IsIntegral
+formal: mathlib AlgebraicGeometry.IsIntegral, AlgebraicGeometry.Scheme.functionField, AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen
 needs: 036.reduced 036.components 023.fraction-field
 test: 𝔸^n over a domain is integral. not: products of integral k-schemes are integral: Spec ℂ×_ℝSpec ℂ.
 from: api:036-A03 leaf:036-r03
@@ -263,7 +263,7 @@ why: this is the hypothesis itself: truth, needed for coherence theory; k[x_1,x_
 origin: native
 compute: Known by construction (Hilbert basis theorem).
 engines: none
-formal: mathlib AlgebraicGeometry.IsNoetherian
+formal: mathlib AlgebraicGeometry.IsLocallyNoetherian, AlgebraicGeometry.IsNoetherian, AlgebraicGeometry.IsNoetherian.noetherianSpace
 needs: 036.spec
 test: Spec ℤ[x] is Noetherian. not: Spec(ℚ̄⊗_ℚℚ̄) is.
 from: cap:schemes.generic-schemes
@@ -276,7 +276,7 @@ why: integral, dominant: truth, a nondominant map to the singular locus need not
 origin: native
 compute: Grauert–Remmert–de Jong.
 engines: Oscar: normalization (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/CommutativeAlgebra/affine_algebras.md); Macaulay2: integralClosure (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/IntegralClosure/html/index.html); Singular: normal (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/normal.lib)
-formal: mathlib integralClosure (affine case)
+formal: mathlib AlgebraicGeometry.Scheme.Hom.normalization, AlgebraicGeometry.Scheme.Hom.normalizationDesc (relative normalization of a morphism) ; new for normal schemes, X^ν from the generic point and finiteness
 needs: 036.integral
 test: Normalization of y² = x³ is 𝔸¹. not: normal implies regular (xy = z²).
 from:  ; spec 007 varieties
@@ -302,7 +302,7 @@ why: none
 origin: native
 compute: Charts from generators of S_+.
 engines: Oscar: proj (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/ProjectiveSchemes.md)
-formal: mathlib AlgebraicGeometry.Proj, AlgebraicGeometry.Proj.basicOpen
+formal: mathlib AlgebraicGeometry.Proj, AlgebraicGeometry.Proj.basicOpen, AlgebraicGeometry.Proj.isSeparated, AlgebraicGeometry.Proj.map (when T_+ is contained in the ideal generated by φ(S_+))
 needs: 036.glue 078.object
 test: Proj k[x,y] = ℙ¹. not: Proj S ≅ Proj T implies S ≅ T (S and S^{(d)}).
 from: cap:schemes.projective-schemes
@@ -315,7 +315,7 @@ why: none
 origin: native
 compute: Rees algebra by elimination.
 engines: Oscar: blow_up (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/ToricVarieties/BlowupMorphisms.md); Macaulay2: reesAlgebra (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/ReesAlgebra/html/index.html)
-formal: new (Proj of the Rees algebra)
+formal: new (Proj of the Rees algebra: mathlib reesAlgebra, AlgebraicGeometry.Proj) ; the module LeanCategories/AlgebraicGeometry/RelativeProj/Basic of lean-categories has relative Proj, the module Schemes/PointBlowupData only bundled data at a point of a surface
 needs: 036.proj 036.closed-subscheme divisors-line-bundles.cartier
 test: Bl_0𝔸² has E ≅ ℙ¹, E² = −1. not: Bl_ZX → X is an isomorphism over Z when Z is not Cartier.
 from:  ; spec 007 blowup universal property
@@ -328,7 +328,7 @@ why: none
 origin: native
 compute: Finite covers by finitely presented étale algebras.
 engines: none
-formal: mathlib AlgebraicGeometry.Scheme.Etale
+formal: mathlib AlgebraicGeometry.Scheme.Etale, AlgebraicGeometry.Scheme.smallEtaleTopology, AlgebraicGeometry.Scheme.pointSmallEtale, AlgebraicGeometry.Scheme.zariskiTopology, AlgebraicGeometry.Scheme.fppfTopology (the last two on all schemes) ; new for the comparison morphisms of topoi
 needs: 036.functor-of-points 037.etale
 test: x ↦ x² on 𝔾_m over ℤ[½] is an étale cover. not: it splits Zariski-locally.
 from:  ; spec 007 descent

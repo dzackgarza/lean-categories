@@ -15,7 +15,7 @@ why: Finitely generated over a left artinian ring (truth): an infinite sum of si
 origin: native
 compute: by theorems on R.
 engines: none
-formal: mathlib IsArtinian
+formal: mathlib IsArtinian, isArtinian_of_fg_of_artinian (finitely generated over an artinian ring), isFiniteLength_iff_isNoetherian_isArtinian (finite length) ; new for essential extensions of k^n over a noetherian local ring
 needs: 025.artinian
 test: Z[1/p]/Z. not: Z, and Q/Z (infinite sum of p-parts).
 from: ; Mathlib, the declaration under formal

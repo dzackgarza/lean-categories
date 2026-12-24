@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: lookup, or order of st when W is given otherwise
 engines: Sage: sage.categories.coxeter_groups CoxeterGroups.ParentMethods.{coxeter_matrix, coxeter_diagram, coxeter_type, index_set} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/coxeter_groups.html); Oscar: coxeter_matrix (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/CoxeterGroup.jl)
-formal: mathlib CoxeterMatrix
+formal: mathlib CoxeterMatrix, CoxeterSystem.simple_mul_simple_pow ((st)^m = 1), CoxeterMatrix.reindexGroupEquiv (isomorphic matrices) ; new for the exact order of st and the equivalence
 needs: cartan-types.coxeter-matrix
 test: for S_4 with adjacent transpositions the entries are 3,3,2; not: the matrix of the infinite dihedral group has a finite off-diagonal entry.
 from: op:coxeter_groups:CoxeterGroups.ParentMethods.coxeter_diagram op:coxeter_groups:CoxeterGroups.ParentMethods.coxeter_matrix op:coxeter_groups:CoxeterGroups.ParentMethods.coxeter_type op:coxeter_groups:CoxeterGroups.ParentMethods.index_set op:weyl_groups:WeylGroups.ParentMethods.coxeter_matrix cap:combinatorics.enumeration-and-structures; Sage names of the same operation: categories.weyl_groups WeylGroups.ParentMethods.coxeter_matrix combinat.root_system.reflection_group_real RealReflectionGroup.{coxeter_diagram, coxeter_matrix}
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: I with decidable equality; elements as reduced words or matrices of the geometric representation
 engines: Sage: sage.combinat.root_system.coxeter_group CoxeterGroup (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/coxeter_group.html), sage.combinat.root_system.cartan_matrix CartanMatrix.reflection_group (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_matrix.html); Oscar: weyl_group (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/test/WeylGroup-test.jl); Chevie.jl: coxeter_group (https://github.com/jmichel7/Chevie.jl/blob/dfbb4cef4f148d6c271613a22cc807833ea45f34/src/CoxGroups.jl)
-formal: mathlib CoxeterMatrix.Group
+formal: mathlib CoxeterMatrix.Group, CoxeterMatrix.toCoxeterSystem, CoxeterSystem.lift (the universal property, also for monoids), CoxeterSystem.ext_simple (uniqueness)
 needs: coxeter-systems.matrix-of 012.free-monoid
 test: the map S → {±1}, s ↦ -1, extends to the sign character; not: s_i ↦ i defines a homomorphism from W(A2) to Z.
 from: cap:groups.coxeter-reflection m:groups:cartan_type m:groups:index_set cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.reflection_group_real ReflectionGroup
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: lookup and one multiplication
 engines: Sage: sage.categories.complex_reflection_or_generalized_coxeter_groups ComplexReflectionOrGeneralizedCoxeterGroups.ParentMethods.{simple_reflection, simple_reflections, index_set, group_generators, number_of_simple_reflections, from_reduced_word} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/complex_reflection_or_generalized_coxeter_groups.html), sage.categories.complex_reflection_or_generalized_coxeter_groups ComplexReflectionOrGeneralizedCoxeterGroups.ElementMethods.{apply_simple_reflection, apply_simple_reflection_left, apply_simple_reflection_right, apply_simple_reflections, apply_reflections, apply_conjugation_by_simple_reflection}; Oscar: gens (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/ActionPolyRing/src/Content.jl)
-formal: mathlib CoxeterSystem.simple
+formal: mathlib CoxeterSystem.simple, CoxeterSystem.length_mul_simple, CoxeterSystem.length_simple_mul (length changes by 1; the statement on conjugation follows)
 needs: coxeter-systems.from-coxeter-matrix
 test: s_i² = 1; not: s_1s_2 = s_2s_1 in type A2.
 from: m:groups:simple_reflection op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ElementMethods.apply_conjugation_by_simple_reflection op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ElementMethods.apply_reflections op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ElementMethods.apply_simple_reflection op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ElementMethods.apply_simple_reflection_left op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ElementMethods.apply_simple_reflection_right op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ElementMethods.apply_simple_reflections op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ParentMethods.from_reduced_word op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ParentMethods.group_generators op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ParentMethods.index_set op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ParentMethods.number_of_simple_reflections op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ParentMethods.simple_reflection op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ParentMethods.simple_reflections cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.weyl_group WeylGroupElement.apply_simple_reflection combinat.root_system.weyl_group *.simple_reflection* combinat.root_system.reflection_group_real RealReflectionGroup.simple_root_index
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: every system with S decidable; strip descents
 engines: Sage: sage.categories.coxeter_groups CoxeterGroups.ElementMethods.length (https://doc.sagemath.org/html/en/reference/categories/sage/categories/coxeter_groups.html), sage.categories.coxeter_groups CoxeterGroups.ParentMethods.{elements_of_length, random_element_of_length}; Oscar: length (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/ActionPolyRing/src/Content.jl); GAP: Length (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/list.gd)
-formal: mathlib CoxeterSystem.length
+formal: mathlib CoxeterSystem.length, CoxeterSystem.length_inv, CoxeterSystem.length_mul_simple ; lean-categories LeanCategories/ForMathlib/Coxeter/StrongExchange.lean (the inversion sequence of a reduced word lists exactly the inversions; with CoxeterSystem.IsReduced.nodup_leftInvSeq this gives the count)
 needs: coxeter-systems.simple-reflections
 test: the longest element of S_4 has length 6; not: ℓ(uv) = ℓ(u) + ℓ(v).
 from: op:coxeter_groups:CoxeterGroups.ElementMethods.length op:coxeter_groups:CoxeterGroups.ParentMethods.elements_of_length op:coxeter_groups:CoxeterGroups.ParentMethods.random_element_of_length cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.reflection_group_element *.length
@@ -106,7 +106,7 @@ why: finite S: with infinite S even A1^∞ has infinitely many reflections
 origin: native
 compute: N(w) finite and computable for every w; T enumerable, finite iff W is finite for finite S
 engines: Sage: sage.categories.complex_reflection_or_generalized_coxeter_groups ComplexReflectionOrGeneralizedCoxeterGroups.ParentMethods.{reflection, reflections, reflection_index_set} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/complex_reflection_or_generalized_coxeter_groups.html), sage.categories.complex_reflection_or_generalized_coxeter_groups ComplexReflectionOrGeneralizedCoxeterGroups.ElementMethods.is_reflection, sage.categories.coxeter_groups CoxeterGroups.ElementMethods.{inversions_as_reflections, left_inversions_as_reflections} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/coxeter_groups.html), sage.categories.finite_coxeter_groups FiniteCoxeterGroups.ParentMethods.inversion_sequence (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_coxeter_groups.html); Chevie.jl: inversions (https://github.com/jmichel7/Chevie.jl/blob/dfbb4cef4f148d6c271613a22cc807833ea45f34/src/CoxGroups.jl)
-formal: mathlib CoxeterSystem.IsReflection
+formal: mathlib CoxeterSystem.IsReflection, CoxeterSystem.IsLeftInversion, CoxeterSystem.leftInvSeq, CoxeterSystem.IsReduced.nodup_leftInvSeq (distinct entries), CoxeterSystem.length_leftInvSeq ; lean-categories LeanCategories/ForMathlib/Coxeter/StrongExchange.lean (every inversion occurs in the sequence; strong exchange) ; new for the bijection with positive roots
 needs: coxeter-systems.length
 test: S_4 has 6 reflections; not: every involution of S_4 is a reflection.
 from: m:groups:reflection_index_set m:groups:reflections op:finite_coxeter_groups:FiniteCoxeterGroups.ParentMethods.reflections_from_w0 op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ElementMethods.is_reflection op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ParentMethods.reflection op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ParentMethods.reflection_index_set op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ParentMethods.reflections op:coxeter_groups:CoxeterGroups.ElementMethods.inversions_as_reflections op:coxeter_groups:CoxeterGroups.ElementMethods.left_inversions_as_reflections op:finite_coxeter_groups:FiniteCoxeterGroups.ParentMethods.inversion_sequence cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.weyl_group WeylGroup_gens.reflections combinat.root_system.weyl_group WeylGroup_permutation.{distinguished_reflections, reflection_index_set, number_of_reflections} combinat.root_system.reflection_group_element RealReflectionGroupElement.inversion_set
@@ -119,7 +119,7 @@ why: finite support: B(x,y) is a sum over S
 origin: native
 compute: finite m: over the real subfield of a cyclotomic field; infinite labels use B = -1
 engines: Sage: sage.categories.coxeter_groups CoxeterGroups.ParentMethods.{canonical_representation, reflection_representation} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/coxeter_groups.html), sage.categories.coxeter_groups CoxeterGroups.ElementMethods.canonical_matrix, sage.categories.finite_complex_reflection_groups FiniteComplexReflectionGroups.ElementMethods.to_matrix (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_complex_reflection_groups.html); Chevie.jl: reflrep (https://github.com/jmichel7/Chevie.jl/blob/dfbb4cef4f148d6c271613a22cc807833ea45f34/src/CoxGroups.jl)
-formal: new
+formal: lean-categories LeanCategories/Algebra/CoxeterPlaneData.lean (the Gram matrix of the form B) ; new for the representation, its faithfulness and the sign of roots
 needs: coxeter-systems.from-coxeter-matrix
 test: for A2 the matrix of s_1 has trace 0 on the 2-dimensional V; not: the form B is positive definite for affine types.
 from: op:coxeter_groups:CoxeterGroups.ElementMethods.canonical_matrix op:coxeter_groups:CoxeterGroups.ParentMethods.canonical_representation op:coxeter_groups:CoxeterGroups.ParentMethods.reflection_representation op:finite_complex_reflection_groups:FiniteComplexReflectionGroups.ElementMethods.to_matrix cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.reflection_group_element ComplexReflectionGroupElement.canonical_matrix
@@ -132,7 +132,7 @@ why: finite: an infinite Coxeter group has elements of arbitrary length
 origin: native
 compute: multiply by ascents until none
 engines: Sage: sage.categories.finite_coxeter_groups FiniteCoxeterGroups.ParentMethods.long_element (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_coxeter_groups.html); Oscar: longest_element (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/LieTheory/WeylGroup.jl); GAP: LongestWeylWordPerm (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/lierep.gd); Chevie.jl: longest (https://github.com/jmichel7/Chevie.jl/blob/dfbb4cef4f148d6c271613a22cc807833ea45f34/src/CoxGroups.jl)
-formal: new
+formal: lean-categories LeanCategories/Algebra/SatakeDiagramData.lean (the predicate of the longest element of W_X for a Cartan matrix) ; new for Coxeter systems, with existence and uniqueness
 needs: coxeter-systems.length
 test: for B2, w_0 = -1 on V; not: w_0 is central in S_3.
 from: op:finite_coxeter_groups:FiniteCoxeterGroups.ParentMethods.w0 op:finite_coxeter_groups:FiniteCoxeterGroups.ParentMethods.long_element cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.weyl_group WeylGroup_gens.long_element_hardcoded
@@ -145,7 +145,7 @@ why: none
 origin: native
 compute: strip descents in J
 engines: Sage: sage.categories.coxeter_groups CoxeterGroups.ElementMethods.{coset_representative, is_grassmannian, support, has_full_support} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/coxeter_groups.html), sage.categories.coxeter_groups CoxeterGroups.ParentMethods.grassmannian_elements, sage.categories.finite_coxeter_groups FiniteCoxeterGroups.ElementMethods.covered_reflections_subgroup (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_coxeter_groups.html); Oscar: parabolic_subgroup (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/WeylGroup.jl); Chevie.jl: reduced (https://github.com/jmichel7/Chevie.jl/blob/dfbb4cef4f148d6c271613a22cc807833ea45f34/src/CoxGroups.jl)
-formal: new
+formal: lean-categories LeanCategories/ForMathlib/Coxeter/Parabolic.lean (the subgroups W_J, the unique factorization into a minimal coset representative and an element of W_J, additivity of lengths) ; new for W_J as a Coxeter system with the restricted matrix and W_J ∩ S = J
 needs: coxeter-systems.descents
 test: S_4/W_J for J = {1,3} has 6 representatives; not: W_J is always normal in W.
 from: op:coxeter_groups:CoxeterGroups.ElementMethods.coset_representative op:coxeter_groups:CoxeterGroups.ElementMethods.has_full_support op:coxeter_groups:CoxeterGroups.ElementMethods.is_grassmannian op:coxeter_groups:CoxeterGroups.ElementMethods.support op:coxeter_groups:CoxeterGroups.ParentMethods.grassmannian_elements op:finite_coxeter_groups:FiniteCoxeterGroups.ElementMethods.covered_reflections_subgroup cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.reflection_group_element RealReflectionGroupElement.coset_representative combinat.root_system.reflection_group_real RealReflectionGroup.Element.{left_coset_representatives, right_coset_representatives} combinat.root_system.reflection_group_real RealReflectionGroup.right_coset_representatives combinat.root_system.weyl_group ClassicalWeylSubgroup.{simple_reflections, weyl_group} combinat.root_system.reflection_group_c {parabolic_iteration_application, reduce_in_coset}
@@ -184,7 +184,7 @@ why: finite S: the product must be finite; forest: for a cycle diagram there are
 origin: native
 compute: orientations of the diagram
 engines: Sage: sage.categories.coxeter_groups CoxeterGroups.ParentMethods.{coxeter_element, standard_coxeter_elements} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/coxeter_groups.html), sage.categories.finite_coxeter_groups FiniteCoxeterGroups.ElementMethods.is_coxeter_element (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_coxeter_groups.html); Chevie.jl: coxnum (https://github.com/jmichel7/Chevie.jl/blob/dfbb4cef4f148d6c271613a22cc807833ea45f34/src/PermRoot.jl)
-formal: new
+formal: lean-categories LeanCategories/Algebra/CoxeterPlaneData.lean (the bipartite Coxeter element and the Coxeter plane, definitions) ; new for all orders, conjugacy and the Coxeter number
 needs: coxeter-systems.simple-reflections
 test: in S_n they are n-cycles, of which 2^{n-2} are standard; not: every n-cycle of S_4 is a product of the simple reflections in some order.
 from: op:coxeter_groups:CoxeterGroups.ParentMethods.coxeter_element op:coxeter_groups:CoxeterGroups.ParentMethods.standard_coxeter_elements op:finite_coxeter_groups:FiniteCoxeterGroups.ElementMethods.is_coxeter_element cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.reflection_group_complex IrreducibleComplexReflectionGroup.Element.is_coxeter_element
@@ -249,7 +249,7 @@ why: none
 origin: native
 compute: length parity
 engines: Sage: sage.categories.coxeter_groups CoxeterGroups.ParentMethods.sign_representation (https://doc.sagemath.org/html/en/reference/categories/sage/categories/coxeter_groups.html)
-formal: mathlib CoxeterSystem.lengthParity
+formal: mathlib CoxeterSystem.lengthParity (values in the multiplicative form of ZMod 2), CoxeterSystem.lengthParity_simple, CoxeterSystem.lift (all homomorphisms) ; new for the description by classes in S
 needs: coxeter-systems.length
 test: B2 has 4 linear characters over Q; not: S_4 has 4 linear characters over Q.
 from: m:groups:sign_representation op:coxeter_groups:CoxeterGroups.ParentMethods.sign_representation
@@ -288,7 +288,7 @@ why: none
 origin: native
 compute: finite W via Kazhdan-Lusztig polynomials
 engines: Sage: sage.categories.coxeter_groups CoxeterGroups.ElementMethods.kazhdan_lusztig_cell (https://doc.sagemath.org/html/en/reference/categories/sage/categories/coxeter_groups.html), sage.categories.coxeter_groups CoxeterGroups.ParentMethods.kazhdan_lusztig_cells
-formal: new
+formal: lean-categories LeanCategories/ForMathlib/HeckeLeftCellModuleData.lean (the quotient module of a cell, for a preorder and basis that are supplied) ; new for the canonical basis, the preorders, the cells and the action
 needs: hecke-algebras.kazhdan-lusztig-basis
 test: for S_n left cells correspond to a fixed recording tableau, 4 cells for S_3; not: S_3 has 6 left cells.
 from: op:coxeter_groups:CoxeterGroups.ElementMethods.kazhdan_lusztig_cell op:coxeter_groups:CoxeterGroups.ParentMethods.kazhdan_lusztig_cells
@@ -327,7 +327,7 @@ why: finite S: otherwise infinitely many elements have length 1
 origin: native
 compute: recursion over subsets of S
 engines: Sage: sage.categories.coxeter_groups CoxeterGroups.ParentMethods.elements_of_length (https://doc.sagemath.org/html/en/reference/categories/sage/categories/coxeter_groups.html)
-formal: new PowerSeries
+formal: lean-categories LeanCategories/Combinatorics/CoxeterPoincare.lean (W(t) for finite W, definition) ; new for the series of infinite W over mathlib PowerSeries, rationality, the parabolic identity and the product over the degrees
 needs: coxeter-systems.length coxeter-systems.parabolic-factorization complex-reflection-groups.invariants-and-degrees
 test: the infinite dihedral group has (1+t)/(1−t); not: W(1) is finite for infinite W.
 from: none

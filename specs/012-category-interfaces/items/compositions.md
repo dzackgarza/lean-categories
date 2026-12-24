@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.composition {Composition, Compositions} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/composition.html), sage.combinat.composition Composition.{to_subset, to_code, partial_sums, descents, major_index, peaks}, sage.combinat.composition Compositions.{from_code, from_descents, from_subset}; Oscar: composition (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/EnumerativeCombinatorics/compositions.jl)
-formal: mathlib Composition | mathlib CompositionAsSet
+formal: mathlib Composition, CompositionAsSet, compositionEquiv, composition_card, Composition.sizeUpTo (partial sums) ; new for descents and major index
 needs: words.word
 test: 2^{n-1} compositions of n ≥ 1; not: (1,0,2) is a composition.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.composition *
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.composition Composition.{near_concatenation, shuffle_product, size} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/composition.html)
-formal: new
+formal: new ; mathlib Composition.append, Composition.append_blocks (concatenation as words of positive integers)
 needs: compositions.composition 012.free-monoid
 test: (1,2)·(3) = (1,2,3); not: near concatenation has a unit among non-empty compositions.
 from: cap:combinatorics.enumeration-and-structures
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.composition Composition.{finer, fatter, fatten, is_finer, join, meet, refinement_splitting, complement} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/composition.html), sage.combinat.posets.poset_examples Posets.IntegerCompositions (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/poset_examples.html)
-formal: new
+formal: new ; mathlib Composition.gather (the coarsening of a by a composition of its length), compositionEquiv (transport to subsets)
 needs: compositions.composition 007.boolean-algebra
 test: (1,1,1) is the finest; not: (1,2) and (2,1) are comparable.
 from: cap:combinatorics.enumeration-and-structures
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.composition Composition.{reversed, complement, conjugate, ribbon_decomposition, to_skew_partition, to_partition} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/composition.html)
-formal: new
+formal: mathlib Composition.reverse (reversal) ; new for complement and conjugate
 needs: compositions.refinement-order
 test: conjugate of (3) is (1,1,1); not: reversal exchanges finest and coarsest.
 from: cap:combinatorics.enumeration-and-structures
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.composition_signed SignedCompositions (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/composition_signed.html), sage.combinat.integer_vector {IntegerVectors, IntegerVector} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/integer_vector.html), sage.combinat.integer_vector_weighted {WeightedIntegerVectors} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/integer_vector_weighted.html); Oscar: weak_compositions (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/EnumerativeCombinatorics/weak_compositions.jl)
-formal: mathlib Sym
+formal: mathlib Finset.piAntidiag, Finset.Nat.antidiagonalTuple, Finset.map_sym_eq_piAntidiag, Sym.card_sym_eq_choose (weak compositions and their number) ; new for signed compositions and weighted vectors
 needs: compositions.composition
 test: weak compositions of 2 in 2 parts: 3; not: signed compositions of 2: 4 (there are 6).
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.composition_signed * combinat.integer_vector * combinat.integer_vector_weighted *
@@ -106,7 +106,7 @@ why: finite G
 origin: native
 compute: strong generating system
 engines: Sage: sage.combinat.integer_vectors_mod_permgroup IntegerVectorsModPermutationGroup (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/integer_vectors_mod_permgroup.html), sage.combinat.enumeration_mod_permgroup {canonical_representative_of_orbit_of, is_canonical, orbit} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/enumeration_mod_permgroup.html)
-formal: mathlib MulAction.orbitRel.Quotient
+formal: mathlib MulAction.orbitRel.Quotient, MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group (orbit set and Burnside's count) ; new for canonical representatives and the generating tree
 needs: compositions.signed-and-weak 046.enumeration
 test: G = S_k gives partitions with ≤ k parts; not: the number of orbits is the number of vectors over |G|.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.integer_vectors_mod_permgroup * combinat.enumeration_mod_permgroup *

@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.dyck_word {DyckWord, DyckWords, CompleteDyckWords} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/dyck_word.html), sage.combinat.dyck_word DyckWord.{heights, peaks, valleys, touch_points, to_area_sequence}, sage.combinat.dyck_word CompleteDyckWords.{from_area_sequence, from_Catalan_code, from_noncrossing_partition}
-formal: mathlib DyckWord
+formal: mathlib DyckWord, DyckWord.semilength, DyckWord.card_dyckWord_semilength_eq_catalan (count C_n), DyckWord.equivTreesOfNumNodesEq (binary trees) ; new for heights, area sequence, Catalan code, non-crossing partitions, 312-avoiding permutations, incomplete words and the enumeration
 needs: words.word
 test: C_3 = 5; not: 0 1 with 0 = down first is a Dyck word.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.dyck_word *

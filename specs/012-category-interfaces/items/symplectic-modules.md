@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Values on generators.
 engines: none
-formal: mathlib LinearMap.BilinForm.IsAlt
+formal: mathlib LinearMap.BilinForm.IsAlt, Matrix.J (the standard matrix) ; new for the standard object H^−(P) and the category
 needs: 032.alternating
 test: J = [[0,1],[−1,0]]. not: over 𝔽_2 [[1,1],[1,0]] is alternating.
 from:  ; spec 003 classifiers
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Identity.
 engines: none
-formal: mathlib LinearMap.BilinForm.IsAlt
+formal: mathlib LinearMap.BilinForm.IsAlt (the property defining the full subcategory) ; new for the functor and closure under ⊥ and restriction
 needs: symplectic-modules.form
 test: J ↦ J. not: closed under ⊗ with itself (alternating⊗alternating is symmetric).
 from:  ; category structure
@@ -42,7 +42,7 @@ why: PID: truth, over R = ℤ[√−5] the form on R³ with ω(e_1,e_2) = 2, ω(
 origin: native
 compute: Alternating Smith form.
 engines: Sage: Matrix.symplectic_form (https://doc.sagemath.org/html/en/reference/matrices/sage/matrix/matrix2.html)
-formal: mathlib LinearMap.BilinForm.IsAlt
+formal: lean-categories LeanCategories/Algebra/SymplecticBasisData.lean (the predicate of a symplectic basis over ℝ, type 1,…,1) ; new for existence, the type d_1|…|d_m and its uniqueness
 needs: symplectic-modules.form 058.finitely-generated
 test: [[0,2],[−2,0]]⊥[[0,3],[−3,0]] has type (1,6). not: type (2,3).
 from:  ; Frobenius theorem
@@ -81,7 +81,7 @@ why: field/PID: truth, transitivity can fail when N, N' are nonisomorphic projec
 origin: native
 compute: Extend an isotropic basis.
 engines: none
-formal: mathlib LinearMap.BilinForm.orthogonal
+formal: mathlib LinearMap.BilinForm.orthogonal ; lean-categories LeanCategories/Modules/Bilinear/Valued/Witt.lean (the predicate N=N^⊥ and the standard Lagrangian of a hyperbolic module over a field) ; new for existence, M ≅ N⊕N* and transitivity of Sp
 needs: symplectic-modules.symplectic-basis 050.isotropic
 test: In ℤ², every primitive line is Lagrangian. not: 2ℤe is.
 from:  ; period lattices of spec 008
@@ -94,7 +94,7 @@ why: none
 origin: derived symplectic-modules.to-bilinear 032.isotropic-reduction
 compute: Kernel and quotient.
 engines: none
-formal: new (032.isotropic-reduction)
+formal: new, as LeanCategories/Lattices/Valued/IsotropicReduction.lean does for symmetric forms
 needs: symplectic-modules.to-bilinear 032.isotropic-reduction
 test: For ℤ⁴ and N = ℤe_1: ℤ² with J. not: rank drops by rk N only.
 from:  ; symplectic reduction

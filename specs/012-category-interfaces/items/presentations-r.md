@@ -15,7 +15,7 @@ why: k, n finite define this category; ℚ over ℤ has infinite presentations o
 origin: native
 compute: storing one matrix.
 engines: CAP: AsLeftPresentation (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/ModulePresentationsForCAP/gap/ModulePresentationObject.gd#L47) ; Oscar: cokernel (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/SubquoModule.jl#L587) ; Sage: FGP_Module (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_module.py#L232) ; Hecke: abelian_group (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/GrpAb/GrpAbFinGen.jl#L33) ; AbstractAlgebra: quo (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/QuotientModule.jl#L20)
-formal: mathlib Module.Relations [Mathlib/Algebra/Module/Presentation/Basic.lean:55]
+formal: mathlib Module.Relations, Module.Relations.Quotient, Module.Presentation ; lean-categories LeanCategories/Modules/Presented.lean:21 (PresentedModule, modules with a chosen presentation, all maps of modules) ; new for the finite case with matrices
 needs: matrices-r.matrix 025.cokernel
 test: d = [6] presents ℤ/6. not: d = [2 3] (one generator, two relations) presents ℤ/2⊕ℤ/3 (it presents 0).
 from: api:052-A04 m:based:relations_matrix m:based:FGP_Module m:based:V m:based:W cap:modules.fg-pid m:based:module m:based:quotient_module
@@ -80,7 +80,7 @@ why: a finite cover with finitely generated kernel exists only for finitely pres
 origin: derived 058.choose-cover presentations-r.from-cover finitely-presented-modules-r.from-presentation
 compute: syzygies of the chosen generators.
 engines: Macaulay2: presentation (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/presentation-doc.m2#L15) ; Oscar: presentation (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/Iterators.jl#L323)
-formal: mathlib Module.FinitePresentation.exists_fin [Mathlib/Algebra/Module/FinitePresentation.lean:84]
+formal: mathlib Module.FinitePresentation.exists_fin' (n, m and an exact sequence R^m → R^n → M → 0) ; new for the quasi-inverse functor
 needs: 058.choose-cover presentations-r.from-cover presentations-r.to-modules finitely-presented-modules-r.from-presentation
 test: ℤ/6 may get [6] or the presentation of the generators 2̄,3̄. not: the selected matrices of a composite are equal to the products of the selected matrices.
 from: api:058-A01 api:052-A04 ; choice counterpart of A052-4
@@ -158,7 +158,7 @@ why: none
 origin: derived matrices-r.biproduct
 compute: concatenation, no linear algebra.
 engines: CAP: CokernelObject (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/UniversalObjects.gd#L212) ; Oscar: cokernel (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/SubquoModule.jl#L587) ; Sage: quotient_map (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_module.py#L1929)
-formal: new: from Module.Presentation.cokernel
+formal: mathlib Module.Presentation.cokernel (generators of the target, relations of the target together with lifts of the images) ; new for the finite matrix form (A | d')
 needs: presentations-r.to-modules matrices-r.biproduct 025.cokernel
 test: coker([2] : ([4]) → ([4])) is presented by (2 4), i.e. ℤ/2. not: it is ℤ/4.
 from: m:based:quotient_module m:based:quotient_map m:based:quotient_abstract m:based:cokernel_projection
@@ -249,7 +249,7 @@ why: none
 origin: derived matrices-r.base-change 025.extension-of-scalars
 compute: apply φ to entries.
 engines: Oscar: change_base_ring (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/ModulesGraded.jl#L3139) ; Macaulay2: promote (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/promote-doc.m2#L113) ; AbstractAlgebra: change_base_ring (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L7790)
-formal: new: instance of Module.FinitePresentation for S⊗M (unnamed in Mathlib)
+formal: mathlib FinitePresentation.of_isBaseChange (finite presentation is preserved, R and S commutative) ; new for the matrix φ(d)
 needs: presentations-r.to-modules matrices-r.base-change 025.extension-of-scalars
 test: ([6]) over ℤ becomes ([1]) = 0 over ℤ/5. not: base change commutes with kernels for all φ.
 from: m:based:base_extend m:based:change_ring
@@ -288,7 +288,7 @@ why: PID.
 origin: derived matrices-r.smith-form
 compute: ℤ, k[x]: transformation U and its inverse; V is not needed.
 engines: Sage: smith_form_gens (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_module.py#L1016) ; Sage: gens_to_smith (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_module.py#L1046) ; Sage: smith_to_gens (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_module.py#L1095) ; Hecke: snf (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/GrpAb/GrpAbFinGen.jl#L417) ; AbstractAlgebra: snf (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L6344) ; GAP: IndependentGeneratorsOfAbelianGroup (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/grp.gd#L3117) ; Sage: linear_combination_of_smith_form_gens (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_module.py#L636)
-formal: new: from Submodule.exists_smith_normal_form_of_le
+formal: mathlib Submodule.exists_smith_normal_form_of_le, Submodule.quotientEquivDirectSum (R^n/N as a direct sum of cyclic modules, only for N of rank n) ; new for the matrix form U d V = D
 needs: matrices-r.smith-form presentations-r.to-modules
 test: (diag(2,3)) → (diag(1,6)) by U = [[−1,1],[−3,2]]. not: U = 1 works for diag(2,3).
 from: m:based:gens_to_smith m:based:smith_to_gens m:based:smith_form_gens m:based:smith_form_gen m:based:coordinate_vector m:based:linear_combination_of_smith_form_gens m:based:invariants m:based:ngens
@@ -327,7 +327,7 @@ why: commutative.
 origin: derived 058.annihilator matrices-r.solve
 compute: ideal quotients and intersections.
 engines: Oscar: annihilator (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/SubquoModule.jl#L1517) ; Macaulay2: annihilator (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/m2/quotient.m2#L24) ; Sage: annihilator (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_module.py#L1858) ; Singular 4.3.2: quotient (kernel command)
-formal: mathlib Module.annihilator [Mathlib/RingTheory/Ideal/Maps.lean:871]
+formal: mathlib Module.annihilator (the definition) ; new for det(d) ∈ Ann and the generator over a PID
 needs: 058.annihilator matrices-r.solve
 test: Ann((diag(2,3))) = 6ℤ. not: Ann((diag(2,2))) = 4ℤ.
 from: m:based:annihilator
@@ -353,7 +353,7 @@ why: exactness of the continued resolution: for two-term complexes alone (A,B) w
 origin: derived 051.free-resolution 051.compatible-lifts
 compute: lifting through the next syzygies.
 engines: Macaulay2: resolution (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/ChainComplexExtras.m2#L1112) ; Oscar: free_resolution (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/FreeResolutions.jl#L116)
-formal: new: comparison theorem of projective resolutions
+formal: mathlib CategoryTheory.ProjectiveResolution.lift, CategoryTheory.ProjectiveResolution.liftHomotopy, CategoryTheory.ProjectiveResolution.homotopyEquiv ; new for the two-term version and the equivalence of categories
 needs: 051.free-resolution presentations-r.equality-of-morphisms
 test: [6] : ([6]) → ([6]) is zero since 6 = 6·1. not: H_0 is faithful on homotopy classes of maps of two-term complexes over ℤ/4 with d = d' = [2] (A = 0, B = 2).
 from: m:based:free_resolution
@@ -379,7 +379,7 @@ why: ℤ has infinite cyclic modules, k[x] infinite-dimensional ones.
 origin: derived presentations-r.fitting-ideal 058.order-and-length
 compute: determinant or Hermite form.
 engines: Sage: cardinality (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_space.py#L914) ; GAP: Size (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/coll.gd#L1535) ; Hecke: order (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/GrpAb/Dual.jl#L131) ; AbstractAlgebra: order (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Groups.jl#L74)
-formal: mathlib Module.length [Mathlib/RingTheory/Length.lean:33]
+formal: mathlib Submodule.natAbs_det_equiv, AddSubgroup.index_eq_natAbs_det (R = ℤ, N of rank n: |M/N| = |det|), Module.length ; new for the gcd of minors and R = k[x]
 needs: presentations-r.fitting-ideal 058.order-and-length 005.cardinality
 test: |coker [[2,1],[0,3]]| = 6. not: |coker (2 4)| = 8.
 from: m:based:cardinality m:based:is_finite
@@ -392,7 +392,7 @@ why: none
 origin: derived presentations-r.smith-decomposition 046.product-traversal
 compute: from the Smith form.
 engines: GAP: Enumerator (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/coll.gd#L1820) ; Sage: list (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix0.pyx#L121) ; Hecke: gens (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/GrpAb/Elem.jl#L54)
-formal: new: transport of Encodable structure
+formal: mathlib Encodable.ofEquiv (transport of the structure) ; new for the product enumeration of residues
 needs: presentations-r.smith-decomposition 046.enumeration 046.product-traversal
 test: coker diag(2,2) has the four elements 0, e_1, e_2, e_1+e_2. not: coker diag(2,3) has 5 elements.
 from: m:based:list m:based:cardinality

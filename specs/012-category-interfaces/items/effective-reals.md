@@ -28,7 +28,7 @@ why: inverse searches for a lower bound and does not terminate at zero
 origin: native
 compute: propagate precision through the operation
 engines: Sage: sage.rings.real_mpfr RealNumber.{sqrt, cube_root, nth_root} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings), sage.rings.complex_mpfr ComplexNumber.{sqrt, nth_root}
-formal: mathlib Real.sqrt | new effective inverse
+formal: mathlib Inclusion.Interval.add_mem, Inclusion.Interval.mul_mem, Inclusion.IntervalDyadicReal.inv_mem, Inclusion.IntervalDyadicReal.sqrt_mem (one enclosure at a given precision) ; new for the operations on names, the witness for the inverse and nth roots
 needs: effective-reals.name
 test: the name of 1/3 is the inverse of the name of 3; not: there is an algorithm that decides whether a given name represents zero.
 from: cap:rings-numerical.complex-numbers cap:rings-numerical.real-numbers
@@ -41,7 +41,7 @@ why: equality of general names is undecidable; with a root separation bound it i
 origin: native
 compute: refine until intervals separate or the separation bound is passed
 engines: Sage: sage.rings.complex_mpfr cmp_abs (https://github.com/sagemath/sage/tree/10.9/src/sage/rings)
-formal: new
+formal: mathlib Inclusion.Interval.lt, Inclusion.Interval.lt_mem (comparison of two enclosures, with an undetermined answer) ; new for refinement and separation bounds
 needs: effective-reals.name ordered-fields.real-root-isolation
 test: √2+√3 > 3.146 is decided; not: refinement alone ever proves √2·√3 = √6.
 from: cap:rings-numerical.complex-numbers
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: hypergeometric series with binary splitting; Brent–McMillan for γ
 engines: Sage: sage.symbolic.constants {Pi, EulerGamma, Catalan, Khinchin, Glaisher, Mertens, TwinPrime, GoldenRatio, Log2} (https://github.com/sagemath/sage/tree/10.9/src/sage/symbolic), sage.symbolic.constants Constant.{expression, domain}, sage.rings.real_mpfr RealField_class.{pi, euler_constant, catalan_constant, log2} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings)
-formal: mathlib Real.pi | mathlib Real.eulerMascheroniConstant | mathlib Real.goldenRatio
+formal: mathlib Real.pi, Real.eulerMascheroniConstant, Real.goldenRatio, Inclusion.IntervalDyadicReal.pi, Inclusion.IntervalDyadicReal.pi_mem, Inclusion.IntervalDyadicReal.logTwo_spec (enclosures at any precision) ; new for the constants of Catalan, Khinchin, Glaisher–Kinkelin, Mertens and the twin primes and for enclosures of γ
 needs: effective-reals.name
 test: the golden ratio satisfies φ² = φ+1; not: it is known that γ is irrational.
 from: cap:calculus.documented-operations cap:rings-numerical.real-numbers; Sage names of the same operation: symbolic.constants * symbolic.expression E
@@ -106,7 +106,7 @@ why: existence in every interval of positive length; for a point interval the po
 origin: native
 compute: common prefix of the continued fractions of the endpoints
 engines: Sage: sage.rings.real_mpfr RealNumber.{nearby_rational, simplest_rational, exact_rational, as_integer_ratio} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings), sage.rings.real_mpfi RealIntervalFieldElement.simplest_rational, sage.rings.real_double RealDoubleElement.as_integer_ratio
-formal: new
+formal: mathlib Real.exists_rat_abs_sub_le_and_den_le (Dirichlet), Real.convergent, Real.exists_rat_eq_convergent (Legendre) ; new for the simplest rational in an interval and nearest rationals with bounded denominator
 needs: continued-fractions.convergents
 test: the simplest rational in [3.14,3.15] is 22/7, in [−3/2,3/2] and in [−1/2,5/2] it is 0; not: the nearest fraction to x with denominator at most Q is always a convergent of x.
 from: cap:rings-numerical.real-balls-and-intervals cap:rings-numerical.real-numbers

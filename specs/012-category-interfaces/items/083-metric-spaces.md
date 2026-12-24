@@ -54,7 +54,7 @@ why: none
 origin: derived 083.forget-to-extended-pseudometric-spaces extended-pseudometric-spaces.nonexpansive-map
 compute: finite X: all pairs.
 engines: none
-formal: mathlib LipschitzWith
+formal: mathlib LipschitzWith (with constant 1), LipschitzWith.comp, LipschitzWith.id
 needs: extended-pseudometric-spaces.nonexpansive-map 083.forget-to-extended-pseudometric-spaces
 test: |·| : ℝ → ℝ. not: x ↦ x² on ℝ.
 from: api:083-A02 leaf:083-r02
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: finite spaces: search on distance matrices, up to relabelling.
 engines: none
-formal: mathlib Isometry, IsometryEquiv
+formal: mathlib Isometry, Isometry.injective, IsometryEquiv
 needs: 083.nonexpansive-map
 test: x ↦ x+1 on ℝ. not: every bijective nonexpansive map is an isometry (x ↦ x/2).
 from: ; Mathlib Topology/MetricSpace/Isometry.lean
@@ -93,7 +93,7 @@ why: none is assumed; first countable is a consequence, by the balls of radius 1
 origin: native
 compute: balls as basic opens; second countable when a countable dense set is given.
 engines: none
-formal: mathlib TopologicalSpace.MetrizableSpace
+formal: mathlib PseudoMetricSpace.toUniformSpace, Metric.isOpen_iff, Metric.continuous_iff, TopologicalSpace.MetrizableSpace (the property of the images); new the functor from metric spaces to topological spaces
 needs: 083.metric-space 082.generated-topology
 test: d and d/(1+d) give the same topology. not: every topological space is metrizable.
 from: api:083-A06 leaf:083-r06
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: identity.
 engines: none
-formal: new identity 2-cell
+formal: mathlib Metric.nhds_basis_ball, Metric.uniformity_basis_dist (the topology of a metric space is by definition that of its uniformity and the balls are a basis of it)
 needs: 083.to-topological-spaces extended-pseudometric-spaces.to-uniform-spaces uniform-spaces.to-topological-spaces
 test: identity at ℚ_p. not: the two routes give discrete and usual topology on ℝ.
 from: ; owner of parallel routes
@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: as X.
 engines: none
-formal: mathlib MetricSpace.induced
+formal: mathlib MetricSpace.induced, MetricSpace.isometry_induced
 needs: 083.metric-space 082.subspace
 test: the circle in ℝ² with chord distance. not: arc length is the induced distance on the circle.
 from: api:083-A03 leaf:083-r03
@@ -145,7 +145,7 @@ why: finiteness of J: truth, ℝ^ℕ has points at supremum distance ∞.
 origin: derived 083.forget-to-extended-pseudometric-spaces extended-pseudometric-spaces.limit
 compute: maximum of finitely many values.
 engines: none
-formal: mathlib dist_pi_def
+formal: mathlib dist_pi_def, Prod.dist_eq, LipschitzWith.prodMk; new the universal property in the category of metric spaces
 needs: extended-pseudometric-spaces.limit 083.forget-to-extended-pseudometric-spaces
 test: ({0,1} with d=1)^ℕ exists, with distance 1. not: ℝ^ℕ with the sup distance is an object of Met.
 from: api:083-A04 leaf:083-r04 api:083-A05 leaf:083-r05 cat:metric_spaces:MetricSpaces.CartesianProducts op:metric_spaces:MetricSpaces.CartesianProducts.ParentMethods.dist op:metric_spaces:MetricSpaces.CartesianProducts.extra_super_categories
@@ -171,7 +171,7 @@ why: none
 origin: derived extended-pseudometric-spaces.colimit extended-pseudometric-spaces.separation-quotient
 compute: finite Z: minimum.
 engines: none
-formal: mathlib Metric.glueDist, Metric.toGlueL, Metric.toGlueR
+formal: mathlib Metric.GlueSpace, Metric.toGlueL_isometry, Metric.toGlueR_isometry, Metric.toGlue_commute; new the universal property of the pushout
 needs: extended-pseudometric-spaces.colimit extended-pseudometric-spaces.separation-quotient
 test: two segments glued at a point. not: 1 ⊔ 1 exists in Met.
 from: ; Mathlib Topology/MetricSpace/Gluing.lean
@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: at a finite stage.
 engines: none
-formal: mathlib Metric.InductiveLimit, Metric.toInductiveLimit
+formal: mathlib Metric.InductiveLimit, Metric.toInductiveLimit, Metric.toInductiveLimit_isometry, Metric.toInductiveLimit_commute; new the universal property and directed systems other than sequences
 needs: 083.isometry
 test: ⋃ ℝ^n with Euclidean distances. not: the union of complete spaces is complete.
 from: ; Mathlib Topology/MetricSpace/Gluing.lean
@@ -210,7 +210,7 @@ why: compactness: truth, for arbitrary subsets the value may be ∞ or 0 for dis
 origin: native
 compute: finite sets: exact. Gromov–Hausdorff distance of finite spaces: finite search, NP-hard.
 engines: none
-formal: mathlib Metric.hausdorffDist, GromovHausdorff.GHSpace
+formal: mathlib TopologicalSpace.NonemptyCompacts.instMetricSpace, Metric.hausdorffDist, TopologicalSpace.NonemptyCompacts.instCompleteSpace, GromovHausdorff.ghDist, GromovHausdorff.toGHSpace_eq_toGHSpace_iff_isometryEquiv; new the action on nonexpansive maps
 needs: 083.distance-to-subset 082.is-compact
 test: d_H({0},{0,1}) = 1. not: d_H([0,1],(0,1)) > 0.
 from: ; Mathlib Topology/MetricSpace/GromovHausdorff.lean
@@ -223,7 +223,7 @@ why: finitely many balls: definition.
 origin: native
 compute: a net for each ε is the effective datum.
 engines: none
-formal: mathlib TotallyBounded, isCompact_iff_totallyBounded_isComplete
+formal: mathlib TotallyBounded, isCompact_iff_totallyBounded_isComplete, isCompact_iff_isSeqCompact
 needs: 083.balls complete-metric-spaces.is-complete 082.is-compact
 test: (0,1). not: ℕ with d = 1 for distinct points.
 from: ; Mathlib Topology/UniformSpace/Cauchy.lean
@@ -236,7 +236,7 @@ why: none
 origin: native
 compute: finite: triples.
 engines: none
-formal: mathlib IsUltrametricDist
+formal: mathlib IsUltrametricDist, IsUltrametricDist.isClopen_ball, IsUltrametricDist.ball_eq_of_mem
 needs: 083.metric-space
 test: ℚ_p. not: ℚ with the absolute value.
 from: ; Mathlib Topology/MetricSpace/Ultra/Basic.lean
@@ -249,7 +249,7 @@ why: countability: truth, an uncountable product of copies of [0,1] is not metri
 origin: native
 compute: from an effective basis, a metric to any precision.
 engines: none
-formal: mathlib TopologicalSpace.metrizableSpace_of_t3_secondCountable, UniformSpace.metrizableSpace
+formal: mathlib TopologicalSpace.metrizableSpace_of_t3_secondCountable, UniformSpace.pseudoMetricSpace, UniformSpace.metrizableSpace
 needs: 083.to-topological-spaces 082.countability 082.separation-axioms
 test: every compact Hausdorff second countable space. not: every compact Hausdorff space.
 from: ; Mathlib Topology/Metrizable/Urysohn.lean
@@ -262,7 +262,7 @@ why: separability only for the countable index set: totality of the target ℓ^�
 origin: native
 compute: coordinates of points.
 engines: none
-formal: mathlib kuratowskiEmbedding
+formal: mathlib kuratowskiEmbedding, kuratowskiEmbedding.isometry
 needs: 083.isometry 046.enumeration
 test: finite X with n points embeds in ℝ^n with max distance. not: every finite metric space embeds isometrically in a Euclidean space.
 from: ; Mathlib Topology/MetricSpace/Kuratowski.lean
@@ -275,7 +275,7 @@ why: none
 origin: native
 compute: self-similar sets with separation by an equation; not in general.
 engines: none
-formal: mathlib dimH
+formal: mathlib dimH, LipschitzWith.dimH_image_le
 needs: 083.balls
 test: Cantor set: log 2/log 3. not: ℚ has dimension 1.
 from: ; Mathlib Topology/MetricSpace/HausdorffDimension.lean

@@ -16,7 +16,7 @@ why: closure-finite and weak topology: definition; the discrete set of points of
 origin: native
 compute: Finite X: attaching words and degrees.
 engines: Sage: SimplicialSet (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set.html); GAP HAP: RegularCWComplex (https://github.com/gap-packages/hap/blob/master/lib/hap.gd)
-formal: mathlib Topology.CWComplex
+formal: mathlib Topology.CWComplex, Topology.RelCWComplex (cells in a given space), TopCat.RelativeCWComplex, TopCat.CWComplex (iterated attaching of cells) ; new for the equivalence of both descriptions
 needs: 082.colimit
 test: S^n = e^0∪e^n. not: the Hawaiian earring has a CW structure.
 from: cat:cw_complexes:CWComplexes
@@ -42,7 +42,7 @@ why: finite: equivalent to compactness
 origin: native
 compute: Read off the attachment data.
 engines: Sage: GenericCellComplex.cells, GenericCellComplex.n_cells (https://doc.sagemath.org/html/en/reference/topology/sage/topology/cell_complex.html); GAP HAP: HAPRegularCWComplex (https://github.com/gap-packages/hap/blob/master/lib/hap.gd)
-formal: mathlib Topology.RelCWComplex.openCell
+formal: mathlib Topology.RelCWComplex.openCell, Topology.RelCWComplex.disjoint_openCell_of_ne, Topology.RelCWComplex.finite_iff_finite_cells ; new for compactness as criterion and for cells as path components
 needs: cw-complexes.complex 001.coproduct
 test: Torus: 1, 2, 1 cells. not: the closure of a cell is a union of cells.
 from: op:cw_complexes:CWComplexes.ParentMethods.cells op:cw_complexes:CWComplexes.ElementMethods.dimension cat:cw_complexes:CWComplexes.Finite
@@ -55,7 +55,7 @@ why: finite-dimensional: names the subcategory with dim < ∞; finite ⇒ finite
 origin: native
 compute: Largest n with a cell.
 engines: Sage: GenericCellComplex.dimension (https://doc.sagemath.org/html/en/reference/topology/sage/topology/cell_complex.html)
-formal: new (supremum over cells)
+formal: mathlib Topology.RelCWComplex.FiniteDimensional (the predicate) ; lean-categories LeanCategories/Topology/CoveringDimension.lean:48 (covering dimension of a space, a definition) ; new for the number dim X and its equality with the covering dimension
 needs: cw-complexes.cells
 test: ℝP^n: n. not: a finite-dimensional CW complex is finite; not a homotopy invariant (ℝ^n ≃ pt).
 from: op:cw_complexes:CWComplexes.ParentMethods.dimension op:cw_complexes:CWComplexes.Finite.ParentMethods.dimension cat:cw_complexes:CWComplexes.FiniteDimensional op:cw_complexes:CWComplexes.SubcategoryMethods.FiniteDimensional
@@ -68,7 +68,7 @@ why: finite: algorithm
 origin: native
 compute: Graph search on X^1.
 engines: Sage: GenericCellComplex.is_connected (https://doc.sagemath.org/html/en/reference/topology/sage/topology/cell_complex.html)
-formal: mathlib ConnectedSpace
+formal: new (ConnectedSpace is the predicate on spaces ; no statement on skeleta of CW complexes exists)
 needs: cw-complexes.cells graphs.connected-components
 test: S¹ with one vertex: true. not: X connected iff X^0 is connected.
 from: cat:cw_complexes:CWComplexes.Connected op:cw_complexes:CWComplexes.SubcategoryMethods.Connected
@@ -81,7 +81,7 @@ why: none
 origin: native
 compute: Combine attachment data.
 engines: Sage: GenericCellComplex.disjoint_union, GenericCellComplex.wedge, GenericCellComplex.join (https://doc.sagemath.org/html/en/reference/topology/sage/topology/cell_complex.html)
-formal: mathlib Topology.RelCWComplex.Subcomplex
+formal: mathlib Topology.RelCWComplex.Subcomplex, Topology.RelCWComplex.skeleton ; new for cofibrations, quotients, cones, mapping cylinders and unions ; lean-categories LeanCategories/Topology/CWQuotientData.lean:41 (cells of a quotient, statement data)
 needs: cw-complexes.complex 082.quotient-space
 test: ℝP²/ℝP¹ = S². not: pushouts along arbitrary cellular maps X ← A → Y have a CW structure compatible with X and Y.
 from: cap:topology.remaining-constructive
@@ -94,7 +94,7 @@ why: countable or locally compact: truth, Dowker's example fails with continuum 
 origin: native
 compute: Tensor cell data, boundary by the Leibniz rule.
 engines: Sage: GenericCellComplex.product (https://doc.sagemath.org/html/en/reference/topology/sage/topology/cell_complex.html); GAP HAP: DirectProductOfRegularCWComplexes (https://github.com/gap-packages/hap/blob/master/lib/hap.gd)
-formal: new (product of CW complexes)
+formal: lean-categories LeanCategories/Topology/CWProductData.lean:32 (index set and open cells of the product, no CW structure proved) ; new for the CW structure and the topology
 needs: cw-complexes.cells 082.limit
 test: S¹×S¹: 1, 2, 1 cells. not: the diagonal X → X×X is cellular.
 from: cap:topology.remaining-constructive
@@ -107,7 +107,7 @@ why: finite: only for χ
 origin: native
 compute: Degrees from attaching maps; signs by regular subdivision.
 engines: Sage: GenericCellComplex.chain_complex, GenericCellComplex.homology, GenericCellComplex.euler_characteristic (https://doc.sagemath.org/html/en/reference/topology/sage/topology/cell_complex.html); GAP HAP: ChainComplexOfRegularCWComplex (https://github.com/gap-packages/hap/blob/master/lib/hap.gd)
-formal: mathlib AlgebraicTopology.singularHomologyFunctor
+formal: mathlib AlgebraicTopology.singularHomologyFunctor (singular homology only) ; lean-categories LeanCategories/Topology/CellularHomologyData.lean:42 (relative chains of skeleta, statement data) ; new for the cellular complex, its differential and the comparison
 needs: cw-complexes.cells 081.homology
 test: ℝP^n: ∂e_k = (1+(−1)^k)e_{k−1}. not: χ(X) depends on the chosen cell structure.
 from: cap:topology.remaining-constructive
@@ -159,7 +159,7 @@ why: finite [n]: the index category; sets Σ_n are arbitrary
 origin: native
 compute: Face tables; elementary subdivision.
 engines: Sage: DeltaComplex, DeltaComplex.chain_complex, DeltaComplex.elementary_subdivision, DeltaComplex.product (https://doc.sagemath.org/html/en/reference/topology/sage/topology/delta_complex.html); Sage: DeltaComplexExamples.SurfaceOfGenus, DeltaComplexExamples.Torus, DeltaComplexExamples.KleinBottle (https://doc.sagemath.org/html/en/reference/topology/sage/topology/delta_complex.html)
-formal: new (semi-simplicial set)
+formal: lean-categories LeanCategories/Topology/DeltaComplex.lean:50 (Hatcher's Δ-complex structure on a given space) ; new for the presheaf description, realization and chains
 needs: simplicial-sets.simplicial-set cw-complexes.cellular-chains
 test: Torus: 1 vertex, 3 edges, 2 triangles. not: a constant map from an edge to a point is a map of Δ-complexes.
 from: cap:topology.remaining-constructive
@@ -185,7 +185,7 @@ why: finite: algorithm; McCord's theorem holds for all Alexandrov T_0 spaces
 origin: native
 compute: Remove points with a unique upper or lower cover.
 engines: none
-formal: mathlib Topology.IsLowerSet
+formal: mathlib Topology.IsLowerSet, Topology.WithLowerSet (the topology on a poset) ; new for the comparison map, its weak homotopy equivalence and the core
 needs: 082.alexandrov simplicial-complexes.realization finite-posets.finite-spaces
 test: Four-point pseudocircle has π_1 = ℤ. not: weakly contractible finite spaces are contractible.
 from: cap:topology.remaining-constructive

@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: degreewise
 engines: Sage: sage.combinat.sf.sf SymmetricFunctions (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/sf/sf.html), sage.combinat.sf.sfa SymmetricFunctionAlgebra_generic_Element.{expand, skew_by} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/sf/sfa.html), sage.combinat.sf.sf SymmetricFunctions.from_polynomial; Macaulay2: symmetricRing (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/SchurRings.m2)
-formal: mathlib MvPolynomial.symmetricSubalgebra
+formal: mathlib MvPolynomial.symmetricSubalgebra, MvPolynomial.esymmAlgEquiv, MvPolynomial.mul_esymm_eq_sum (finitely many variables) ; new (the ring in countably many variables and its Hopf structure)
 needs: 035.free-commutative-algebra integer-partitions.partition
 test: Δh_n = Σh_i⊗h_{n-i}; not: Sym_n → R[x] is surjective.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.sf.sf * combinat.sf.sfa * combinat.sf.dual * combinat.sf.multiplicative * combinat.sf.orthotriang *

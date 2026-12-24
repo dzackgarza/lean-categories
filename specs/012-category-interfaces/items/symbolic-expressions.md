@@ -28,7 +28,7 @@ why: domains are part of the result: 1/x is undefined at 0
 origin: native
 compute: recursive evaluation, with enclosures for rigorous signs
 engines: Sage: sage.symbolic.callable {CallableSymbolicExpressionRingFactory, CallableSymbolicExpressionRing_class} (https://github.com/sagemath/sage/tree/10.9/src/sage/symbolic), sage.symbolic.expression Expression.{function, is_numeric, is_constant, pyobject}, sage.symbolic.expression_conversions {fast_callable, FastCallableConverter}
-formal: mathlib FirstOrder.Language.Term.realize
+formal: mathlib FirstOrder.Language.Term.realize (value in a structure with total functions) ; new for partial functions with their domain and for evaluation to a precision
 needs: symbolic-expressions.terms real-enclosures.extension
 test: x/x denotes 1 on R∖{0}; not: x/x and 1 have the same domain as partial functions on R.
 from: cap:calculus.documented-operations; Sage names of the same operation: symbolic.callable *
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: tree rewriting; matching modulo associativity and commutativity
 engines: Sage: sage.symbolic.expression Expression.{subs, substitute_function, find, has, match, has_wild} (https://github.com/sagemath/sage/tree/10.9/src/sage/symbolic), sage.symbolic.ring SymbolicRing.wild, sage.symbolic.expression_conversions SubstituteFunction, sage.symbolic.expression SubstitutionMap
-formal: mathlib FirstOrder.Language.Term.subst
+formal: mathlib FirstOrder.Language.Term.subst, FirstOrder.Language.Term.realize_subst, FirstOrder.Language.Term.substFunc (function symbols), FirstOrder.Language.BoundedFormula.subst ; new for pattern matching with wildcards
 needs: symbolic-expressions.terms
 test: substituting x ↦ y, y ↦ x at once in x−y gives y−x; not: simultaneous substitution equals sequential substitution.
 from: cap:calculus.documented-operations
@@ -54,7 +54,7 @@ why: entailment of polynomial inequalities over R is decidable; with sin it is u
 origin: native
 compute: cylindrical decomposition for polynomials, heuristics otherwise
 engines: Sage: sage.symbolic.assumptions {assume, assuming, assumptions, forget, GenericDeclaration} (https://github.com/sagemath/sage/tree/10.9/src/sage/symbolic), sage.symbolic.expression Expression.{assume, forget, contradicts}
-formal: mathlib FirstOrder.Language.Theory.ModelsBoundedFormula
+formal: mathlib FirstOrder.Language.Theory.ModelsBoundedFormula (semantic entailment), FirstOrder.Language.Theory.IsSatisfiable (no contradiction) ; new for assumptions on variables and rewriting relative to them
 needs: symbolic-expressions.terms
 test: x > 0 ⊢ √(x²) = x; not: √(x²) = x holds in the empty context for real x.
 from: cap:calculus.documented-operations; Sage names of the same operation: symbolic.assumptions *
@@ -67,7 +67,7 @@ why: zero testing is exact for rational functions in algebraically independent k
 origin: native
 compute: kernel extraction, then polynomial algorithms
 engines: Sage: sage.symbolic.expression Expression.{expand, collect, collect_common_factors, combine, factor, factor_list, numerator, denominator, numerator_denominator, partial_fraction, partial_fraction_decomposition, resultant, gcd, lcm, content, primitive_part, leading_coefficient, trailing_coefficient, low_degree, horner, normalize, distribute, simplify_rational} (https://github.com/sagemath/sage/tree/10.9/src/sage/symbolic), sage.calculus.functional expand (https://github.com/sagemath/sage/tree/10.9/src/sage/calculus)
-formal: new
+formal: mathlib Polynomial.resultant, Polynomial.content, Polynomial.div_prod_eq_quo_add_sum_rem_div (partial fractions), UniqueFactorizationMonoid.normalizedFactors (all of these on polynomials) ; new for expressions with subterms as variables
 needs: symbolic-expressions.terms 022.polynomial-ring 023.fraction-field
 test: (e^x)²−1 factors as (e^x−1)(e^x+1); not: treating sin x and cos x as independent detects sin²x+cos²x = 1.
 from: cap:calculus.documented-operations
@@ -132,7 +132,7 @@ why: |x|, floor and branch points need domain conditions
 origin: native
 compute: structural recursion
 engines: Sage: sage.symbolic.expression Expression.{derivative, gradient, hessian, implicit_derivative} (https://github.com/sagemath/sage/tree/10.9/src/sage/symbolic), sage.calculus.functional derivative (https://github.com/sagemath/sage/tree/10.9/src/sage/calculus), sage.calculus.functions {jacobian, wronskian}, sage.symbolic.operators {DerivativeOperator, FDerivativeOperator}; SymPy: diff (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/algebras/quaternion.py)
-formal: mathlib deriv | mathlib Polynomial.derivative
+formal: mathlib Polynomial.derivative (formal, polynomials only), deriv, fderiv, gradient (of functions) ; new for the formal derivative of terms and its compatibility with the interpretation
 needs: symbolic-expressions.interpretation smooth-maps.derivative
 test: d/dx sin(x²) = 2x cos(x²); not: vanishing of the Wronskian of smooth functions implies linear dependence.
 from: cap:calculus.documented-operations; Sage names of the same operation: calculus.functions * calculus.functional *

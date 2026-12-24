@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: all X with decidable equality and listed or decidable R
 engines: GAP: FactorFreeMonoidByRelations (https://github.com/gap-system/gap/blob/v4.14.0/lib/fpmon.gd)
-formal: mathlib PresentedMonoid
+formal: mathlib PresentedMonoid, PresentedMonoid.of, PresentedMonoid.lift, PresentedMonoid.mk_eq_mk_iff
 needs: 012.free-monoid 012.congruence-quotient
 test: ⟨a|a³=a⟩ has 3 elements. not: η is always injective.
 from: cap:monoids.word-quotients
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: mathlib PresentedMonoid
+formal: mathlib PresentedMonoid, PresentedMonoid.lift (the value on objects, and the maps out of it) ; new (the functor on presentations)
 needs: presented-monoids.presentation 012.monoid
 test: ⟨a,b|ab=ba⟩ realizes to (ℕ²,+). not: isomorphic realizations come from equal presentations.
 from: ; Mathlib/Algebra/PresentedMonoid/Basic.lean
@@ -41,7 +41,7 @@ why: the map φ is part of the data (truth): a homomorphism may send a generator
 origin: native
 compute: all
 engines: GAP: GeneratorsOfMonoid (https://github.com/gap-system/gap/blob/v4.14.0/lib/monoid.gd) ; Sage: monoid_generators (https://github.com/sagemath/sage/blob/10.9/src/sage/monoids/automatic_semigroup.py)
-formal: mathlib PresentedMonoid.of
+formal: mathlib PresentedMonoid.of, PresentedMonoid.lift ; new (the category of presentations and the naturality)
 needs: presented-monoids.presentation
 test: η(X) generates. not: X is an invariant of ⟨X|R⟩.
 from: m:groups:relations ; relations of a presentation are R itself
@@ -93,7 +93,7 @@ why: termination: local confluence alone does not give confluence (b→a,b→c,c
 origin: native
 compute: finite terminating systems
 engines: GAP: IsConfluent (https://github.com/gap-system/gap/blob/v4.14.0/lib/rws.gd) ; GAP kbmag: IsConfluent (https://github.com/gap-packages/kbmag/blob/833e92bb75cb/gap/kbsmg2.gi) ; Sage: is_confluent (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/finitely_presented.py)
-formal: mathlib Relation.church_rosser (for the abstract relation)
+formal: mathlib Relation.church_rosser (a sufficient condition for confluence of an abstract relation, where one side closes in at most one step) ; new (the lemma of Newman and the test by critical pairs)
 needs: presented-monoids.rewriting-system
 test: {ba→ab} on two letters is confluent. not: {aa→b} is (aaa gives ab and ba).
 from: m:groups:is_confluent

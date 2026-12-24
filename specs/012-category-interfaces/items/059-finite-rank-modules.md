@@ -106,7 +106,7 @@ why: R commutative. Constant rank n: for ranks n ≠ m there is no map Λ^n M �
 origin: derived 059.forget-to-free 025.exterior-power
 compute: exterior power in a basis: one minor.
 engines: AbstractAlgebra: exterior_power (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L3076) ; Macaulay2: exteriorPower (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/doc7.m2#L224) ; Oscar: exterior_power (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/ExteriorPowers/FreeModules.jl#L11)
-formal: mathlib exteriorPower.map [Mathlib/LinearAlgebra/ExteriorPower/Basic.lean:260]
+formal: mathlib exteriorPower.map, ModuleCat.exteriorPower.functor, exteriorPower.instFree, exteriorPower.finrank_eq ; new for det(f) invertible iff f is, and for det(M⊕N)≅det M⊗det N
 needs: 059.rank 059.finite-free 025.exterior-power 059.forget-to-free 059.determinant
 test: det(ℤ²) ≅ ℤ with generator e_1∧e_2. not: det M is canonically R (the isomorphism depends on a basis, by the unit det P).
 from: m:based:determinant

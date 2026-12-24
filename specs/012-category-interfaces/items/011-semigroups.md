@@ -41,7 +41,7 @@ why: finite M for termination of the congruence closure (computability).
 origin: native
 compute: finite M; free M by flattening trees
 engines: none
-formal: mathlib Magma.AssocQuotient.lift
+formal: mathlib Magma.AssocQuotient.lift, Magma.AssocQuotient.map, FreeMagmaAssocQuotientEquiv ; new for the adjunction between MagmaCat and Semigrp
 needs: 011.forget-to-magmas 010.generated-congruence 010.quotient
 test: the reflection of ({0,1},xy=1-x) has one element. not: a nonempty magma can have an empty reflection.
 from: ; Mathlib/Algebra/Free.lean FreeMagmaAssocQuotientEquiv
@@ -171,7 +171,7 @@ why: I nonempty for S/I to have the zero; for I=∅ the congruence is equality (
 origin: native
 compute: membership in I decidable
 engines: GAP: ReesCongruenceOfSemigroupIdeal (https://github.com/gap-system/gap/blob/v4.14.0/lib/smgideal.gd)
-formal: new from Con.Quotient
+formal: new from Con.Quotient ; Mathlib's SemigroupIdeal is a left ideal, the two-sided ideal is a condition to add
 needs: 011.ideal 010.quotient
 test: (ℤ_{>0},+)/{n≥4} has 4 elements with 2+2=0. not: every congruence of a semigroup is a Rees congruence.
 from: ; GAP lib semirel
@@ -249,7 +249,7 @@ why: ⟨x⟩ finite: 1 in (ℤ_{>0},+) has no repeated powers (truth).
 origin: native
 compute: x periodic and decidable equality: cycle detection in O(i+p) products and constant memory
 engines: Sage: pseudo_order (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/finite_monoids.py) ; GAP Semigroups: IndexPeriodOfSemigroupElement, SmallestIdempotentPower (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/elements/elements.gd)
-formal: mathlib Function.minimalPeriod
+formal: new ; mathlib Function.minimalPeriod gives the period p at the periodic point x^i, and orderOf is the case i=1 in a monoid with x of finite order
 needs: 011.power 010.idempotents
 test: in (ℤ/12,·), 2 has powers 2,4,8,4: index 2, period 2, x^ω=4. not: x^ω=8.
 from: op:finite_monoids:FiniteMonoids.ElementMethods.pseudo_order
@@ -288,7 +288,7 @@ why: finite S for deciding the identity (computability).
 origin: native
 compute: translation is one comparison
 engines: GAP: IsBand (https://github.com/gap-system/gap/blob/v4.14.0/lib/semigrp.gd) ; GAP Semigroups: IsSemilattice, IsRectangularBand (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/attributes/properties.gd) ; GAP Semigroups: SemigroupCongruence (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/congruences/cong.gd)
-formal: mathlib SemilatticeInf.mk' (Mathlib/Order/Lattice.lean)
+formal: mathlib SemilatticeInf.mk' (a commutative idempotent semigroup is a meet-semilattice) ; new for the isomorphism of categories and the decomposition of bands
 needs: 010.is-commutative 008.poset
 test: (P(X),∩) corresponds to inclusion order. not: every band is commutative.
 from: cat:examples.semigroups_cython:IdempotentSemigroups.ElementMethods op:examples.semigroups_cython:IdempotentSemigroups.ElementMethods.is_idempotent ; Mathlib/Order/Lattice.lean
@@ -301,7 +301,7 @@ why: finite S for the search (computability).
 origin: native
 compute: finite S
 engines: GAP: MultiplicativeZero, IsMultiplicativeZero (https://github.com/gap-system/gap/blob/v4.14.0/lib/mgmadj.gd) ; GAP Semigroups: LeftZeroSemigroup (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/semigroups/semicons.gd)
-formal: mathlib WithZero
+formal: mathlib SemigroupWithZero, WithZero.instSemigroupWithZero ; new for the adjunction on semigroups ; WithZero.lift' is the case of monoids
 needs: 011.semigroup
 test: 0 in (ℤ,·) is a zero. not: (ℤ_{>0},+) has a zero.
 from: ; Mathlib/Algebra/GroupWithZero
@@ -340,7 +340,7 @@ why: the added unit is needed for injectivity: L is constant on a null semigroup
 origin: native
 compute: all; finite S gives transformations of |S|+1 points
 engines: GAP: IsomorphismTransformationSemigroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/semitran.gd) ; Sage: regular_representation (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/semigroups.py)
-formal: mathlib MulAction.toEndHom
+formal: mathlib WithOne.coeMulHom, WithOne.coe_injective, MulAction.toEndHom (the action of the monoid WithOne S on itself) ; new for the injectivity of S→End(S^1) and the free S^1-set
 needs: 010.translations 012.endomorphism-monoid
 test: the null semigroup on 3 elements embeds in End of 4 points. not: L on U(S) is injective for every S.
 from: op:semigroups:Semigroups.ParentMethods.regular_representation
@@ -366,7 +366,7 @@ why: finiteness of the quotient is the definition of recognizable (truth): {a^n 
 origin: native
 compute: A a regular language: minimal automaton and its transition semigroup; A in a finite S: partition refinement
 engines: GAP Automata: SyntacticSemigroupLang (https://github.com/gap-packages/automata)
-formal: mathlib Language.leftQuotient (one-sided form)
+formal: new ; mathlib Language.leftQuotient, Language.isRegular_iff_finite_range_leftQuotient are the one-sided relation on free monoids
 needs: 010.congruence 010.quotient
 test: the syntactic monoid of "even number of a" in {a}* is ℤ/2. not: ~_A is the smallest congruence saturating A.
 from: ; Mathlib/Computability/MyhillNerode.lean

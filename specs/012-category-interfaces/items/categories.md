@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: finite categories given by a composition table: the axioms are decidable. An infinite category is given by programs for composition and identity.
 engines: CAP: CreateCapCategory CapCategory (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/CAP.gd) ; SymPy: Category Diagram (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/categories/baseclasses.py)
-formal: mathlib CategoryTheory.Category, CategoryTheory.Cat, CategoryTheory.SmallCategory
+formal: mathlib CategoryTheory.Category, CategoryTheory.Cat, CategoryTheory.SmallCategory, Preorder.smallCategory (preorders), CategoryTheory.SingleObj.category (monoids)
 needs: none
 test: the category with objects 0,1 and one non-identity morphism 0→1 has 3 morphisms. not: a set with a partial composition without units is a category.
 from: cat:objects:Objects.ParentMethods cat:objects:Objects.SubcategoryMethods ; survey 1.7, Mathlib.CategoryTheory.Category.Cat
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: evaluation of the programs of F.
 engines: Sage: __call__ _apply_functor _apply_functor_to_morphism domain codomain (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/functor.pyx) ; CAP: ApplyFunctor SourceOfFunctor RangeOfFunctor (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/CategoriesCategory.gd)
-formal: mathlib CategoryTheory.Functor
+formal: mathlib CategoryTheory.Functor.obj, CategoryTheory.Functor.map (source and target are type parameters of CategoryTheory.Functor)
 needs: categories.functor
 test: P_direct(k↦k+1:[2]→[3])({0,1})={1,2}. not: F(f) determines f for every F (constant functors).
 from: none ; survey 1.7
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: a component at each object; the naturality squares are decidable for finite C with decidable equality in D and proved otherwise.
 engines: CAP: NaturalTransformation AddNaturalTransformationFunction ApplyNaturalTransformation (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/CategoriesCategory.gd)
-formal: mathlib CategoryTheory.NatTrans, CategoryTheory.NatIso.ofComponents
+formal: mathlib CategoryTheory.NatTrans, CategoryTheory.NatIso.ofComponents, CategoryTheory.NatIso.isIso_of_isIso_app
 needs: categories.functor
 test: x↦{x} is natural id⇒P_direct. not: x↦X∖{x} is natural id⇒P_direct (for [2]→[1]: the image of {1} is {0}, but [1]∖{0}=∅).
 from: none ; Mathlib.CategoryTheory.NatTrans
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: componentwise.
 engines: CAP: HorizontalPreComposeFunctorWithNaturalTransformation HorizontalPreComposeNaturalTransformationWithFunctor (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/CategoriesCategory.gd)
-formal: mathlib CategoryTheory.NatTrans.vcomp, CategoryTheory.NatTrans.hcomp
+formal: mathlib CategoryTheory.NatTrans.vcomp, CategoryTheory.NatTrans.hcomp, CategoryTheory.NatTrans.exchange (interchange), CategoryTheory.Functor.whiskerLeft, CategoryTheory.Functor.whiskerRight
 needs: categories.natural-transformation
 test: both formulas for (θ*η)_x agree. not: (θ*η)_x=θ_x∘η_x (the types do not match).
 from: none ; survey 1.7
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: total.
 engines: Sage: reversed (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/homset.py) ; CAP: Opposite (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/OppositeCategory.gd)
-formal: mathlib CategoryTheory.Functor.op, CategoryTheory.opOpEquivalence
+formal: mathlib CategoryTheory.Category.opposite, CategoryTheory.Functor.op, CategoryTheory.NatTrans.op, CategoryTheory.Cat.opFunctor, CategoryTheory.opOpEquivalence ((C^op)^op≌C)
 needs: categories.category categories.functor
 test: Sets^op has initial object 1. not: C^op≅C for C=Sets: maps into ∅ in Sets come only from ∅, while in Sets^op the initial object 1 receives several maps.
 from: api:001-A36 leaf:001-r36 op:homset:Homset.reversed ; Mathlib.CategoryTheory.Opposites
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: inverse of a stored isomorphism.
 engines: none
-formal: mathlib CategoryTheory.Core, CategoryTheory.Iso.op
+formal: mathlib CategoryTheory.Groupoid.invEquivalence (f↦f⁻¹ for the groupoid Core C) ; new for Core(C^op)=Core(C)^op, from CategoryTheory.Core and CategoryTheory.Iso.op
 needs: categories.opposite categories.core
 test: for a one-object groupoid G it is g↦g^{-1}:G→G^op. not: the identity on morphisms is a functor G→G^op for non-abelian G.
 from: none ; Mathlib.CategoryTheory.Core
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: total.
 engines: CAP: IsCapProductCategory (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/ProductCategory.gd)
-formal: mathlib CategoryTheory.prod, CategoryTheory.Prod.fst, CategoryTheory.Prod.swap
+formal: mathlib CategoryTheory.prod, CategoryTheory.Prod.fst, CategoryTheory.Prod.snd, CategoryTheory.Functor.prod', CategoryTheory.functorProdFunctorEquiv (pairs of functors), CategoryTheory.Cat.chosenTerminalIsTerminal, CategoryTheory.pi, CategoryTheory.Functor.pi' (arbitrary products)
 needs: categories.category
 test: 2×2 for 2={0→1} has 9 morphisms. not: a functor out of C×D is determined by its restrictions to {c}×D and C×{d} for one c and one d.
 from: op:cartesian_product:CartesianProductsCategory.base_ring ; Mathlib.CategoryTheory.Products.Basic
@@ -158,7 +158,7 @@ why: X≠∅: codisc(∅)=∅ is not equivalent to 1.
 origin: native
 compute: total.
 engines: none
-formal: mathlib CategoryTheory.Codiscrete
+formal: mathlib CategoryTheory.Codiscrete, CategoryTheory.Codiscrete.functorToCat, CategoryTheory.Codiscrete.adj
 needs: categories.objects
 test: codisc([2]) has 4 morphisms and all are isomorphisms. not: codisc([2])≅1.
 from: none ; Mathlib.CategoryTheory.CodiscreteCategory
@@ -171,7 +171,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: mathlib CategoryTheory.Cat.objects
+formal: mathlib CategoryTheory.Cat.objects, CategoryTheory.Cat.connectedComponentsTypeToCatAdj, CategoryTheory.Cat.typeToCatObjectsAdj, CategoryTheory.Codiscrete.adj
 needs: categories.functor
 test: Ob(2)={0,1}. not: equivalent categories have isomorphic object sets (codisc([2])≃1).
 from: none ; Mathlib.CategoryTheory.Category.Cat
@@ -210,7 +210,7 @@ why: none
 origin: native
 compute: total; validity of a square by one equality test in C.
 engines: none
-formal: mathlib CategoryTheory.Arrow, CategoryTheory.Arrow.leftFunc, CategoryTheory.Functor.mapArrow
+formal: mathlib CategoryTheory.Arrow, CategoryTheory.Arrow.leftFunc, CategoryTheory.Arrow.rightFunc, CategoryTheory.Arrow.leftToRight (dom⇒cod), CategoryTheory.Functor.mapArrow ; new for id:C→Arr(C) as a functor and Arr(C)≌Fun(2,C)
 needs: categories.functor-category
 test: Arr(2) has 3 objects and is the chain 0<1<2. not: dom:Arr(C)→C is faithful.
 from: none ; survey 1.7, 041-arrows-sets, Mathlib.CategoryTheory.Comma.Arrow
@@ -223,7 +223,7 @@ why: none
 origin: native
 compute: isomorphisms are stored with inverses; deciding whether f is one depends on C.
 engines: none
-formal: mathlib CategoryTheory.Core, CategoryTheory.Core.inclusion
+formal: mathlib CategoryTheory.Core, CategoryTheory.Core.inclusion, CategoryTheory.Core.functorToCore (functors from a groupoid factor)
 needs: categories.groupoid
 test: Core(2) is discrete on 2 objects. not: ι is full for C=2.
 from: con:IsomorphicObjects ; survey 1.7, 002-core-sets, Mathlib.CategoryTheory.Core
@@ -236,7 +236,7 @@ why: pullbacks for u^*: in the cospan category a→c←b the maps a→c and b→
 origin: native
 compute: total when composition and equality in C are.
 engines: none
-formal: mathlib CategoryTheory.Over, CategoryTheory.Over.map, CategoryTheory.Over.pullback, CategoryTheory.Over.forget
+formal: mathlib CategoryTheory.Over, CategoryTheory.Over.map, CategoryTheory.Over.pullback, CategoryTheory.Over.forget, CategoryTheory.Over.mapPullbackAdj
 needs: categories.category
 test: Sets/[2]≃Sets×Sets. not: Σ_x:C/x→C is full.
 from: none ; survey 1.7, 060-slice-sets, Mathlib.CategoryTheory.Comma.Over.Basic
@@ -249,7 +249,7 @@ why: none
 origin: native
 compute: as categories.slice.
 engines: none
-formal: mathlib CategoryTheory.Under, CategoryTheory.Under.map
+formal: mathlib CategoryTheory.Under, CategoryTheory.Under.map, CategoryTheory.Under.opEquivOpOver (the equivalence with the slice of C^op)
 needs: categories.slice categories.opposite
 test: 1/Sets≅Sets_*. not: 1/Sets≅Sets/1.
 from: none ; 061-coslice-sets, Mathlib.CategoryTheory.Comma.Over.Basic
@@ -262,7 +262,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: mathlib CategoryTheory.Comma, CategoryTheory.Comma.natTrans, CategoryTheory.Comma.fst
+formal: mathlib CategoryTheory.Comma, CategoryTheory.Comma.fst, CategoryTheory.Comma.snd, CategoryTheory.Comma.natTrans ; new for the universal property
 needs: categories.natural-transformation
 test: F=G=id_C gives Arr(C); F=id_C, G=x:1→C gives C/x. not: (F↓G)≅(G↓F).
 from: none ; survey 1.7, Mathlib.CategoryTheory.Comma.Basic
@@ -275,7 +275,7 @@ why: isofibration: for the two points 1→codisc([2]) the strict pullback is emp
 origin: native
 compute: total with decidable isomorphisms of C.
 engines: none
-formal: mathlib CategoryTheory.Comma, CategoryTheory.CatCommSq
+formal: mathlib CategoryTheory.Limits.CategoricalPullback, CategoryTheory.Limits.CategoricalPullback.functorEquiv (its universal property), CategoryTheory.CatCommSq ; lean-categories CasCatalogue.IsIsoFibration, CasCatalogue.strict_and_isoComma_differ ; new for the comparison with the strict pullback
 needs: categories.comma
 test: for the inclusions 0,1:1→codisc([2]) it has one object. not: the strict pullback is always equivalent to it.
 from: none ; survey 1.7
@@ -288,7 +288,7 @@ why: none
 origin: native
 compute: C finite: a functor is a finite table, transformations are listed as families of components satisfying the finitely many squares of generating morphisms.
 engines: none
-formal: mathlib CategoryTheory.Functor.category, CategoryTheory.Functor.whiskeringLeft
+formal: mathlib CategoryTheory.Functor.category, CategoryTheory.Limits.functorCategoryHasLimitsOfShape, CategoryTheory.Limits.functorCategoryHasColimitsOfShape, CategoryTheory.Limits.evaluationJointlyReflectsLimits
 needs: categories.natural-transformation
 test: Fun(2,[n] as a poset) has n(n+1)/2 objects. not: limits in Fun(C,D) exist only when D has all limits.
 from: none ; survey 1.7, Mathlib.CategoryTheory.Functor.Category
@@ -314,7 +314,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: mathlib CategoryTheory.Functor.curry, CategoryTheory.Functor.currying
+formal: mathlib CategoryTheory.Functor.curry, CategoryTheory.Functor.currying (equivalence), CategoryTheory.Functor.curry_obj_uncurry_obj, CategoryTheory.Functor.uncurry_obj_curry_obj, CategoryTheory.Cat.cartesianClosed
 needs: categories.functor-category categories.product
 test: a functor 2×2→D is a commutative square. not: Fun(B×C,D)≅Fun(B,D)×Fun(C,D).
 from: none ; survey 1.7
@@ -340,7 +340,7 @@ why: none
 origin: native
 compute: total for finite presentations.
 engines: none
-formal: mathlib CategoryTheory.Grothendieck, CategoryTheory.Grothendieck.forget
+formal: mathlib CategoryTheory.Pseudofunctor.Grothendieck, CategoryTheory.Grothendieck (strict functors) ; lean-categories CategoryTheory.Pseudofunctor.Grothendieck.isCofibered_forget, CategoryTheory.Grothendieck.isCofibered_forget
 needs: categories.elements
 test: F:G→Cat for a group G acting on the one-object category H gives the one-object category H⋊G. not: every fibre π^{-1}(x) is a groupoid (it is F(x)).
 from: none ; survey 1.7, Mathlib.CategoryTheory.Grothendieck
@@ -353,7 +353,7 @@ why: none
 origin: native
 compute: membership is a decision of P. A partial claim "F is implemented on C_P" is a functor on C_P together with the identification with the restriction F∘ι_P.
 engines: Sage: is_full_subcategory full_super_categories (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/category.py)
-formal: mathlib CategoryTheory.ObjectProperty, CategoryTheory.ObjectProperty.FullSubcategory, CategoryTheory.ObjectProperty.ι
+formal: mathlib CategoryTheory.ObjectProperty.FullSubcategory, CategoryTheory.ObjectProperty.ι, CategoryTheory.ObjectProperty.fullyFaithfulι, CategoryTheory.ObjectProperty.lift
 needs: categories.functor
 test: finite sets and countable sets are full in Sets, and the first is contained in the second. not: groups are a full subcategory of sets.
 from: op:category:Category.is_full_subcategory op:category:Category.full_super_categories op:finite_sets:FiniteSets.SubcategoryMethods.Infinite op:sets_cat:Sets.SubcategoryMethods.Infinite cat:sets_cat:Sets.SubcategoryMethods cat:finite_sets:FiniteSets.SubcategoryMethods ; Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
@@ -366,7 +366,7 @@ why: none
 origin: native
 compute: membership of a morphism in W.
 engines: none
-formal: mathlib CategoryTheory.WideSubcategory, CategoryTheory.wideSubcategoryInclusion, CategoryTheory.MorphismProperty
+formal: mathlib CategoryTheory.WideSubcategory, CategoryTheory.wideSubcategoryInclusion, CategoryTheory.MorphismProperty.IsMultiplicative
 needs: categories.functor
 test: Core(C) is the wide subcategory of isomorphisms. not: the non-injective maps form a wide subcategory of Sets.
 from: none ; Mathlib.CategoryTheory.Widesubcategory
@@ -379,7 +379,7 @@ why: none
 origin: native
 compute: finite C. For properties: conjunction and disjunction.
 engines: Sage: is_subcategory join meet (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/category.py)
-formal: mathlib CategoryTheory.ObjectProperty, CategoryTheory.MorphismProperty
+formal: mathlib CategoryTheory.ObjectProperty (full subcategories: the lattice of predicates), CategoryTheory.MorphismProperty.multiplicativeClosure (the generated wide subcategory) ; new for general subcategories and their complete lattice ; CategoryTheory.Subgroupoid is the case of groupoids
 needs: categories.full-subcategory categories.wide-subcategory
 test: finite∧infinite sets is the empty category. not: the subcategory generated by two full subcategories is full: {0} and {1} in 0→1 generate the discrete category.
 from: op:category:Category.is_subcategory op:category:Category.join op:category:Category.meet op:category:JoinCategory.is_subcategory op:category:Category.or_subcategory ; survey 1.7
@@ -392,7 +392,7 @@ why: decidable congruence for computing: equality in a finitely presented monoid
 origin: native
 compute: finite C, by closure.
 engines: none
-formal: mathlib CategoryTheory.Quotient, CategoryTheory.Quotient.functor, CategoryTheory.Quotient.lift
+formal: mathlib CategoryTheory.Quotient, CategoryTheory.Quotient.functor, CategoryTheory.Quotient.lift, CategoryTheory.Quotient.lift_unique (any relation on hom-sets), CategoryTheory.Congruence, CategoryTheory.Quotient.functor_map_eq_iff
 needs: categories.functor 001.quotient
 test: one-object category ℕ with 2~0 gives ℤ/2. not: q reflects isomorphisms (1∈ℕ is not invertible).
 from: none ; Mathlib.CategoryTheory.Quotient
@@ -405,7 +405,7 @@ why: smallness: for a large C the zigzag hom-sets can be proper classes (truth).
 origin: native
 compute: normal forms exist under Ore conditions; in general equality of zigzags is undecidable (one object: word problem of groups).
 engines: none
-formal: mathlib CategoryTheory.MorphismProperty.Localization, CategoryTheory.Localization.Construction.lift, CategoryTheory.Functor.IsLocalization
+formal: mathlib CategoryTheory.MorphismProperty.Localization, CategoryTheory.Localization.Construction.lift, CategoryTheory.Localization.Construction.uniq, CategoryTheory.Functor.IsLocalization, CategoryTheory.Localization.functorEquivalence
 needs: categories.functor
 test: 2 localized at its arrow is equivalent to 1. not: C→C[W^{-1}] is always faithful: the one-object category {1,e}, e²=e, inverts e to the trivial category.
 from: none ; Mathlib.CategoryTheory.Localization.Construction
@@ -418,7 +418,7 @@ why: none
 origin: native
 compute: total.
 engines: Sage: Groupoid declaration only (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/groupoid.py)
-formal: mathlib CategoryTheory.SingleObj, CategoryTheory.SingleObj.mapHom
+formal: mathlib CategoryTheory.SingleObj, CategoryTheory.SingleObj.mapHom, Action.functorCategoryEquivalence (functors BM→C as actions) ; new for natural transformations of functors BM→BN
 needs: categories.category 012.monoid
 test: natural automorphisms of id_{BM} are the invertible central elements. not: isomorphic functors BM→BN come from equal monoid maps (conjugate group maps are isomorphic).
 from: none ; Mathlib.CategoryTheory.SingleObj
@@ -431,7 +431,7 @@ why: the decomposition needs a chosen x_i in each component (choice).
 origin: native
 compute: finite groupoids: components and automorphism groups by orbit search.
 engines: Sage: Groupoid (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/groupoid.py)
-formal: mathlib CategoryTheory.Groupoid, CategoryTheory.IsGroupoid, CategoryTheory.FreeGroupoid, CategoryTheory.ActionCategory
+formal: mathlib CategoryTheory.Groupoid, CategoryTheory.IsGroupoid, CategoryTheory.Groupoid.ofIsIso, CategoryTheory.ActionCategory ; new for the decomposition ⊔BAut(x_i), from CategoryTheory.decomposedEquiv
 needs: categories.delooping categories.connected-components
 test: the action groupoid of S_3 on [3] is equivalent to B(ℤ/2). not: a groupoid is determined up to equivalence by π_0.
 from: cat:groupoid:Groupoid ; Mathlib.CategoryTheory.Groupoid
@@ -444,7 +444,7 @@ why: finiteness for decision: for infinite C injectivity on hom-sets has no term
 origin: native
 compute: finite C and D.
 engines: none
-formal: mathlib CategoryTheory.Functor.Full, CategoryTheory.Functor.Faithful, CategoryTheory.Functor.EssSurj, CategoryTheory.Functor.FullyFaithful
+formal: mathlib CategoryTheory.Functor.Full, CategoryTheory.Functor.Faithful, CategoryTheory.Functor.EssSurj, CategoryTheory.Functor.FullyFaithful, CategoryTheory.reflectsIsomorphisms_of_full_and_faithful
 needs: categories.functor
 test: Sets_*→Sets is faithful and not full. not: a faithful functor is injective on objects.
 from: none ; Mathlib.CategoryTheory.Functor.FullyFaithful
@@ -457,7 +457,7 @@ why: the converse direction chooses for each d a pair (c,F(c)≅d): choice (trut
 origin: native
 compute: from chosen preimages: G(d)=c_d, G(g) the preimage of the conjugate.
 engines: none
-formal: mathlib CategoryTheory.Equivalence, CategoryTheory.Functor.IsEquivalence
+formal: mathlib CategoryTheory.Equivalence, CategoryTheory.Functor.IsEquivalence (defined as fully faithful and essentially surjective), CategoryTheory.Functor.asEquivalence
 needs: categories.full-faithful-essentially-surjective categories.natural-transformation
 test: matrices over a field K with objects ℕ are equivalent to finite-dimensional K-vector spaces. not: equivalent categories are isomorphic.
 from: none ; Mathlib.CategoryTheory.Equivalence
@@ -483,7 +483,7 @@ why: none
 origin: native
 compute: from η and R (or ε and L): f↦R(f)∘η_c and g↦ε_d∘L(g).
 engines: none
-formal: mathlib CategoryTheory.Adjunction, CategoryTheory.Adjunction.mkOfHomEquiv, CategoryTheory.Adjunction.comp, CategoryTheory.Adjunction.leftAdjointUniq
+formal: mathlib CategoryTheory.Adjunction, CategoryTheory.Adjunction.mkOfHomEquiv, CategoryTheory.Adjunction.comp, CategoryTheory.Adjunction.leftAdjointUniq, CategoryTheory.Adjunction.rightAdjoint_preservesLimits, CategoryTheory.Adjunction.leftAdjoint_preservesColimits
 needs: categories.natural-transformation categories.hom-functor
 test: 062.add-point ⊣ 062.forget. not: every functor preserving limits has a left adjoint without a size condition.
 from: none ; survey 1.7, Mathlib.CategoryTheory.Adjunction.Basic
@@ -496,7 +496,7 @@ why: none
 origin: native
 compute: total from unit and counit.
 engines: none
-formal: mathlib CategoryTheory.Adjunction.toMonad, CategoryTheory.Monad
+formal: mathlib CategoryTheory.Adjunction.toMonad, CategoryTheory.Monad.comparison, CategoryTheory.Monad.comparisonForget, CategoryTheory.MonadicRightAdjoint
 needs: categories.adjunction 064.monad
 test: free monoid ⊣ forget gives the list monad and K is an equivalence. not: K is an equivalence for disc ⊣ (points:Top→Sets).
 from: none ; Mathlib.CategoryTheory.Monad.Adjunction
@@ -509,7 +509,7 @@ why: none
 origin: native
 compute: total with decidable equality of morphisms.
 engines: none
-formal: mathlib CategoryTheory.Idempotents.Karoubi, CategoryTheory.Idempotents.toKaroubi, CategoryTheory.IsIdempotentComplete
+formal: mathlib CategoryTheory.Idempotents.Karoubi, CategoryTheory.Idempotents.toKaroubi, CategoryTheory.IsIdempotentComplete, CategoryTheory.Idempotents.karoubiUniversal
 needs: categories.functor-category
 test: for C=Sets it is an equivalence, e splitting through its image. not: Kar(C)≃C for the one-object category {1,e}, e²=e≠1: Kar has two non-isomorphic objects.
 from: none ; Mathlib.CategoryTheory.Idempotents.Karoubi
@@ -522,7 +522,7 @@ why: finite paths: infinite paths have no composite with a further edge.
 origin: native
 compute: total; paths are lists.
 engines: SymPy: Diagram composites of named morphisms (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/categories/baseclasses.py)
-formal: mathlib CategoryTheory.Paths, CategoryTheory.Paths.lift, CategoryTheory.Quiv, CategoryTheory.Quiv.adj
+formal: mathlib CategoryTheory.Paths, CategoryTheory.Paths.lift, CategoryTheory.Quiv, CategoryTheory.Quiv.forget, CategoryTheory.Quiv.adj
 needs: categories.category categories.adjunction
 test: Paths of one vertex with one loop is Bℕ. not: every category is free on a quiver (Bℤ/2).
 from: none ; Mathlib.CategoryTheory.PathCategory.Basic
@@ -548,7 +548,7 @@ why: conservative: truth, the functor Preord→Sets preserves limits and does no
 origin: native
 compute: not computable for arbitrary functors; for finite presented J, C, D by checking every cone.
 engines: none
-formal: mathlib CategoryTheory.Limits.PreservesLimit, CategoryTheory.Limits.ReflectsLimit, CategoryTheory.CreatesLimit, CategoryTheory.Adjunction.rightAdjoint_preservesLimits
+formal: mathlib CategoryTheory.Limits.PreservesLimit, CategoryTheory.Limits.ReflectsLimit, CategoryTheory.CreatesLimit, CategoryTheory.hasLimit_of_created, CategoryTheory.preservesLimit_of_createsLimit_and_hasLimit, CategoryTheory.Adjunction.rightAdjoint_preservesLimits, CategoryTheory.Limits.fullyFaithful_reflectsLimits, CategoryTheory.Limits.reflectsLimit_of_reflectsIsomorphisms
 needs: categories.limit-of-a-diagram categories.adjunction categories.monomorphism-epimorphism-isomorphism
 test: the forgetful functor Groups→Sets creates limits. not: it preserves coproducts.
 from: Mathlib CategoryTheory/Limits/Preserves/Basic.lean ; Mathlib CategoryTheory/Limits/Creates.lean
@@ -561,7 +561,7 @@ why: nonempty: truth, ∅→1; connected: truth, 1⊔1→1 has colim D∘u=D⊔D
 origin: native
 compute: for finite J and I by connectivity of each comma category; for a full subposet of a directed poset it is cofinality.
 engines: none
-formal: mathlib CategoryTheory.Functor.Final, CategoryTheory.Functor.Initial, CategoryTheory.Functor.Final.colimitIso
+formal: mathlib CategoryTheory.Functor.Final, CategoryTheory.Functor.Initial, CategoryTheory.Functor.Final.colimitIso, CategoryTheory.Functor.Initial.limitIso, CategoryTheory.Functor.final_iff_isIso_colimit_pre (small categories in one universe)
 needs: categories.comma categories.connected-components categories.limit-of-a-diagram
 test: the inclusion of a terminal object is final, and so are the even numbers in (ℕ,≤). not: {0}→(ℕ,≤) is final.
 from: Mathlib CategoryTheory/Limits/Final.lean
@@ -574,7 +574,7 @@ why: finite products: truth, only for the structure (×,1)
 origin: native
 compute: the identities are decidable for finite C and otherwise proved.
 engines: CAP: TensorProductOnObjects AssociatorLeftToRight LeftUnitor Braiding (https://github.com/homalg-project/CAP_project/tree/master/MonoidalCategories/gap)
-formal: mathlib CategoryTheory.MonoidalCategory, CategoryTheory.BraidedCategory, CategoryTheory.SymmetricCategory, CategoryTheory.MonoidalClosed
+formal: mathlib CategoryTheory.MonoidalCategory, CategoryTheory.BraidedCategory, CategoryTheory.SymmetricCategory, CategoryTheory.MonoidalClosed, CategoryTheory.FreeMonoidalCategory.subsingleton_hom (coherence), CategoryTheory.CartesianMonoidalCategory
 needs: categories.product categories.natural-transformation categories.adjunction
 test: Sets carries (×,1) and (⊔,∅), both symmetric. not: both are closed (−⊔Y does not preserve the initial object ∅ for Y≠∅).
 from: Mathlib CategoryTheory/Monoidal/Category.lean ; CAP MonoidalCategories
@@ -587,7 +587,7 @@ why: lax direction for monoids: truth, the multiplication is Fx⊗Fx→F(x⊗x)�
 origin: native
 compute: the coherence identities are decidable for finite C.
 engines: none
-formal: mathlib CategoryTheory.Functor.LaxMonoidal, CategoryTheory.Functor.OplaxMonoidal, CategoryTheory.Functor.Monoidal, CategoryTheory.Adjunction.rightAdjointLaxMonoidal
+formal: mathlib CategoryTheory.Functor.LaxMonoidal, CategoryTheory.Functor.OplaxMonoidal, CategoryTheory.Functor.Monoidal, CategoryTheory.Functor.Braided, CategoryTheory.Functor.mapMon, CategoryTheory.Functor.mapComon, CategoryTheory.Adjunction.laxMonoidalEquivOplaxMonoidal
 needs: categories.monoidal-structure categories.functor
 test: X↦R^{(X)} is strong monoidal from (Sets,×) to (Mod_R,⊗), R commutative, and Mod_R→Sets is lax. not: Mod_R→Sets is strong monoidal for (⊗,×).
 from: Mathlib CategoryTheory/Monoidal/Functor.lean
@@ -600,7 +600,7 @@ why: none
 origin: native
 compute: finite C, or by the characterization in the given category (001.injective-surjective in Sets).
 engines: CAP: IsMonomorphism IsEpimorphism IsIsomorphism (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/DerivedMethods.gi)
-formal: mathlib CategoryTheory.Mono, CategoryTheory.Epi, CategoryTheory.IsIso, CategoryTheory.Iso
+formal: mathlib CategoryTheory.Mono, CategoryTheory.Epi, CategoryTheory.IsIso, CategoryTheory.Iso, CategoryTheory.Functor.mapIso, CategoryTheory.SplitMono.map, CategoryTheory.SplitEpi.map
 needs: categories.hom-functor
 test: ℤ→ℚ is an epimorphism of rings. not: a morphism that is mono and epi is an isomorphism.
 from: none ; survey 1.7
@@ -639,7 +639,7 @@ why: none
 origin: native
 compute: the comparison map is built from the mediators.
 engines: none
-formal: mathlib CategoryTheory.IsPullback.paste_vert, CategoryTheory.IsPullback.paste_horiz
+formal: mathlib CategoryTheory.IsPullback.paste_horiz_iff, CategoryTheory.IsPullback.paste_vert_iff, CategoryTheory.IsPushout.paste_horiz_iff, CategoryTheory.IsPushout.paste_vert_iff
 needs: categories.limit-of-a-diagram
 test: preimage of a preimage is the preimage along the composite. not: if left and outer are pullbacks then the right one is: take the left column ∅→∅ and the right square [1]→[1] over [2]→[1], which is not a pullback.
 from: none ; Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
@@ -652,7 +652,7 @@ why: none
 origin: native
 compute: components at each object, checked on generating morphisms.
 engines: none
-formal: mathlib CategoryTheory.CatCommSq, CategoryTheory.Pseudofunctor
+formal: mathlib CategoryTheory.CatCommSq (one square with its chosen isomorphism) ; new for the condition on three routes
 needs: categories.natural-transformation
 test: the two routes ordered sets→sets through 046 and 067 agree with identity components. not: any two parallel functors are naturally isomorphic (categories.objects and categories.connected-components are not).
 from: none ; survey 1.7

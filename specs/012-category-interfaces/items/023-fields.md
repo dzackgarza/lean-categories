@@ -119,7 +119,7 @@ why: none
 origin: derived 022.derivation-module 023.fraction-field
 compute: quotient rule, then normal form
 engines: Sage: derivative (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial.pyx) ; AbstractAlgebra: derivative (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/AbsSeries.jl) ; SymPy: diff (https://github.com/sympy/sympy/blob/master/sympy/core/function.py)
-formal: mathlib Derivation.liftKaehlerDifferential ; Derivation.leibniz_div
+formal: mathlib KaehlerDifferential.isLocalizedModule_map (Ω of a localization), Derivation.liftKaehlerDifferential, Derivation.leibniz_div (the quotient formula for a derivation given on K) ; new for the extension and its uniqueness
 needs: 022.derivation-module 023.fraction-field polynomial-rings.partial-derivative
 test: d/dx(1/x)=−1/x²; not: d/dx is a ring morphism of k(x).
 from: op:quotient_fields:QuotientFields.ElementMethods.derivative
@@ -301,7 +301,7 @@ why: separable: F_p(x,y)/F_p(x^p,y^p) has degree p² and is not simple ; K infin
 origin: native
 compute: try small combinations and compare the degree of the minimal polynomial
 engines: Sage: gen (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/fraction_field.py) ; Hecke: absolute_primitive_element (https://github.com/thofma/Hecke.jl/blob/master/src/NumField/NfRel/absolute_field.jl), simple_extension (https://github.com/thofma/Hecke.jl/blob/master/src/NumField/NonSimpleNumField/Field.jl) ; PARI: rnfequation (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: PrimitiveElement (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib Field.exists_primitive_element ; Field.exists_primitive_element_iff_finite_intermediateField
+formal: mathlib Field.exists_primitive_element, Field.exists_primitive_element_of_finite_bot, Field.exists_primitive_element_iff_finite_intermediateField (for L/K algebraic)
 needs: 023.separable-and-perfect 023.subfield-lattice
 test: √2+√3 generates ℚ(√2,√3); not: √6 does.
 from: m:rings:RingExtensionWithGen ; Mathlib FieldTheory/PrimitiveElement
@@ -392,7 +392,7 @@ why: finitely generated for [F:K]<∞: truth, K̄/K is algebraic and may be infi
 origin: derived 023.to-commutative-rings 022.integral-closure-in ; over a field integral means algebraic
 compute: L finitely generated over ℚ or F_p by a presentation: primary decomposition of the presentation over extensions of K, or the constants of an integral closure
 engines: Sage: constant_field, exact_constant_field (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/function_field/function_field_polymod.py)
-formal: mathlib algebraicClosure ; separableClosure
+formal: mathlib algebraicClosure, algebraicClosure.algebraicClosure_eq_bot, separableClosure, separableClosure_le ; new for [F:K]<∞ when L is finitely generated (Algebra.finite_of_essFiniteType_of_isAlgebraic needs F itself finitely generated)
 needs: 023.to-commutative-rings 022.integral-closure-in 023.algebraic-element 023.separable-and-perfect
 test: the algebraic closure of ℚ in ℚ(x) is ℚ, in ℝ it is ℝ∩ℚ̄. not: F is algebraically closed (F=ℚ for L=ℚ(x)).
 from: Mathlib FieldTheory/AlgebraicClosure ; Mathlib FieldTheory/SeparableClosure

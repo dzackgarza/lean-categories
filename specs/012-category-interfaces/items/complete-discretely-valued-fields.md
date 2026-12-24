@@ -28,7 +28,7 @@ why: morphisms of discretely valued fields extend to completions by continuity
 origin: native
 compute: nothing to compute
 engines: none
-formal: mathlib Valuation.Completion
+formal: mathlib Valuation.Completion (the completion as an object) ; new for the category, the inclusion and the adjunction
 needs: complete-discretely-valued-fields.is-complete valued-fields.discrete
 test: Completion of (ℚ,v_p) is ℚ_p; not: ℚ_p has a discrete complete valuation other than v_p up to scale.
 from: op:complete_discrete_valuation:CompleteDiscreteValuationFields.super_categories
@@ -41,7 +41,7 @@ why: numerator and denominator depend on π
 origin: native
 compute: shift of digits
 engines: Sage: numerator, denominator (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/complete_discrete_valuation.py) ; Hecke: maximal_order (https://github.com/thofma/Hecke.jl/blob/master/src/LocalField/Ring.jl)
-formal: mathlib Valued.integer ; PadicInt.isFractionRing
+formal: mathlib Valued.integer, PadicInt.isFractionRing (only the p-adic case of K=Frac O) ; new for numerator and denominator with powers of a uniformiser
 needs: complete-discretely-valued-fields.is-complete discrete-valuation-rings.fraction-valued-field discrete-valuation-rings.uniformizer
 test: 3/p²: numerator 3, denominator p²; not: denominator(1/2)=2 in ℚ_3.
 from: op:complete_discrete_valuation:CompleteDiscreteValuationFields.ElementMethods.denominator op:complete_discrete_valuation:CompleteDiscreteValuationFields.ElementMethods.numerator op:complete_discrete_valuation:CompleteDiscreteValuationRings.ElementMethods.denominator op:complete_discrete_valuation:CompleteDiscreteValuationRings.ElementMethods.numerator
@@ -54,7 +54,7 @@ why: p prime: lim ℤ/10^n≅ℤ_2×ℤ_5 has zero-divisors
 origin: native
 compute: relative precision p^v(u+O(p^r)), absolute, fixed modulus, floating, lattice precision
 engines: Sage: Qp_class, Zp_class (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/padics/factory.py) ; Nemo: PadicField (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/FlintTypes.jl) ; GAP: PurePadicNumberFamily (https://docs.gap-system.org/doc/ref/chap0.html) ; PARI: O (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib Padic ; PadicInt ; Padic.normedField
+formal: mathlib Padic, PadicInt, PadicInt.toZModPow, PadicInt.lift (universal property of the limit), PadicInt.isFractionRing ; new for the structure of finite extensions (unramified part, Eisenstein equation, finitely many of given degree)
 needs: complete-discretely-valued-fields.is-complete integer-ring.integers
 test: −1=Σ(p−1)p^n in ℤ_p; not: ℚ_2≅ℚ_3.
 from: cap:padics.arithmetic
@@ -80,7 +80,7 @@ why: O(π^n) contains elements of every valuation ≥n
 origin: derived valued-fields.valuation complete-discretely-valued-fields.precision-models
 compute: least nonzero digit
 engines: Sage: valuation (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/complete_discrete_valuation.py) ; Nemo: valuation (https://github.com/Nemocas/Nemo.jl/blob/master/src/HeckeMoreStuff.jl) ; PARI: valuation (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib Padic.valuation ; PadicInt.valuation
+formal: mathlib Padic.valuation, PadicInt.valuation (exact elements of ℚ_p and ℤ_p only) ; new for balls and general K
 needs: complete-discretely-valued-fields.precision-models
 test: v(9+O(3^5))=2; not: v(O(3^5))=5 as an exact value.
 from: op:complete_discrete_valuation:CompleteDiscreteValuationFields.ElementMethods.valuation op:complete_discrete_valuation:CompleteDiscreteValuationRings.ElementMethods.valuation
@@ -132,7 +132,7 @@ why: complete, or Henselian; complete also for n=ef: over a non-complete discret
 origin: native
 compute: Montes/OM factorisation, resolvents
 engines: Sage: extension (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/padics/padic_generic.py) ; Hecke: unramified_extension, eisenstein_extension (https://github.com/thofma/Hecke.jl/blob/master/src/LocalField/LocalField.jl), ramification_index (https://github.com/thofma/Hecke.jl/blob/master/src/LocalField/LocalField.jl) ; PARI: padicfields (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib spectralNorm_unique ; new
+formal: mathlib spectralNorm_unique (uniqueness of the extended norm on algebraic extensions), IsKrasner.krasner, IsKrasner.of_completeSpace (Krasner's lemma) ; new for O_L free of rank ef and the tower of unramified and tame extensions
 needs: complete-discretely-valued-fields.is-complete valued-fields.extension-of-valuations valued-fields.newton-polygon
 test: ℚ_p(ζ_p) is totally ramified of degree p−1; not: ℚ_2 has only 3 quadratic extensions (it has 7).
 from: cap:padics.arithmetic ; Mathlib Analysis/Normed/Unbundled/SpectralNorm
@@ -145,7 +145,7 @@ why: κ finite: for infinite κ the cosets of the maximal ideal are an infinite 
 origin: derived complete-discretely-valued-fields.integer-ring 082.is-compact
 compute: decide whether the residue field is finite; read characteristic, e and f
 engines: none
-formal: mathlib IsNonarchimedeanLocalField
+formal: mathlib IsNonarchimedeanLocalField, Valued.integer.compactSpace_iff_completeSpace_and_isDiscreteValuationRing_and_finite_residueField, Valued.integer.properSpace_iff_completeSpace_and_isDiscreteValuationRing_integer_and_finite_residueField ; new for the classification as finite extensions of ℚ_p or Laurent series fields and the archimedean case
 needs: complete-discretely-valued-fields.integer-ring complete-discretely-valued-fields.extensions-and-ramification 082.is-compact 082.local-properties
 test: ℚ_5(√5) and 𝔽_4((t)) are local fields. not: ℂ((t)) is a local field.
 from: ; lean-categories #102
@@ -158,7 +158,7 @@ why: finite residue field: a field complete for a discrete valuation with residu
 origin: derived complete-discretely-valued-fields.extensions-and-ramification
 compute: n invertible in K: for each unramified part, Eisenstein polynomials up to the precision given by Krasner's lemma, then equality of subfields by root finding
 engines: PARI: padicfields (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: new IsNonarchimedeanLocalField and Krasner's lemma
+formal: new from IsNonarchimedeanLocalField and IsKrasner.krasner
 needs: complete-discretely-valued-fields.local-field complete-discretely-valued-fields.extensions-and-ramification 023.square-classes
 test: ℚ_p has 3 quadratic extensions for odd p and 7 for p=2. not: 𝔽_2((t)) has finitely many quadratic extensions.
 from: ; lean-categories #102
@@ -171,7 +171,7 @@ why: κ finite: for κ=ℂ every symbol is 1 while K^×/squares has order 2, and
 origin: native
 compute: formula; p=2 uses residues mod 8; larger K by norm tests
 engines: Sage: hilbert_symbol (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py) ; Hecke: hilbert_symbol (https://github.com/thofma/Hecke.jl/blob/master/src/NumField/Hilbert.jl) ; PARI: hilbert, nfhilbert (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: new
+formal: lean-categories LeanCategories/Lattices/Valued/Hasse.lean:28 (the symbol over any field, value 0 for a zero entry, symmetric, trivial on (a,−a) and (a,1−a), square classes) ; lean-categories LeanCategories/Lattices/Valued/PadicMixedSymbol.lean:310 (closed formula over ℚ_p, p odd, with bilinearity) ; lean-categories LeanCategories/Lattices/Valued/DyadicSymbol.lean (the case p=2) ; new for bimultiplicativity over other local fields and for non-degeneracy
 needs: complete-discretely-valued-fields.unit-filtration integer-ring.legendre-symbol
 test: (−1,−1)_2=−1, (2,5)_5=−1; not: (a,b)_p=(ab/p).
 from: m:rings:hilbert_symbol_negative_at_S ; Serre, A Course in Arithmetic ch. III
@@ -210,7 +210,7 @@ why: completeness for existence: x = 1+px² has no solution in ℤ_(p) for p = 5
 origin: native
 compute: κ with computable arithmetic and φ a program on digits: relaxed multiplication gives n digits in quasi-linear time; equality of two elements is refuted by a digit and never confirmed by finitely many digits
 engines: Sage: ZpER, RelaxedElement_unknown.set (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/padics/relaxed_template.pxi)
-formal: mathlib ContractingWith.fixedPoint
+formal: mathlib ContractingWith.fixedPoint, ContractingWith.fixedPoint_unique ; new for digit sequences and the digitwise recursion
 needs: complete-discretely-valued-fields.digit-expansion complete-discretely-valued-fields.integer-ring
 test: x = 1+px² has one solution in ℤ_p, x ≡ 1+p mod p². not: x = x² has one solution in ℤ_p.
 from: m:rings:relaxed_elements

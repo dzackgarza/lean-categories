@@ -28,7 +28,7 @@ why: finite field input in Paley
 origin: native
 compute: choose a construction by order
 engines: Sage: sage.combinat.matrices.hadamard_matrix {hadamard_matrix, hadamard_matrix_paleyI, hadamard_matrix_paleyII, williamson_type_quadruples_smallcases, hadamard_matrix_miyamoto_construction, hadamard_matrix_spence_construction, hadamard_matrix_turyn_type, hadamard_matrix_from_sds} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/matrices/hadamard_matrix.html); GAP GUAVA: HadamardMat (https://github.com/gap-packages/guava/blob/f2a40ef543dcf0af9973237ba3746376c15639a2/lib/matrices.gd)
-formal: new
+formal: mathlib Matrix.IsHadamard, Matrix.IsHadamard.kronecker (Sylvester's product), Matrix.IsHadamard.four_dvd_card ; new for the other constructions
 needs: hadamard-matrices.hadamard
 test: Paley I with q = 11 gives order 12; not: every known construction of order n gives an equivalent matrix.
 from: cap:combinatorics.enumeration-and-structures
@@ -41,7 +41,7 @@ why: finite order
 origin: native
 compute: block constructions
 engines: Sage: sage.combinat.matrices.hadamard_matrix {skew_hadamard_matrix, is_skew_hadamard_matrix, regular_symmetric_hadamard_matrix_with_constant_diagonal, amicable_hadamard_matrices, are_amicable_hadamard_matrices} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/matrices/hadamard_matrix.html)
-formal: new
+formal: mathlib Matrix.IsHadamard.card_eq_mul_star_of_const_col_sum (constant column sum s gives order s²) ; new for skew type, amicable pairs and good matrices
 needs: hadamard-matrices.hadamard
 test: a regular Hadamard matrix has order a perfect square; not: skewness is preserved by arbitrary Hadamard equivalence.
 from: cap:combinatorics.enumeration-and-structures
@@ -80,7 +80,7 @@ why: finite order: matrix products; the parity conditions: truth, W(4,3) exists 
 origin: native
 compute: multiply out
 engines: none
-formal: new
+formal: mathlib Matrix.IsHadamard, Matrix.IsHadamard.of_mul_conjTranspose (the case k=n) ; new for k<n and the necessary conditions
 needs: hadamard-matrices.hadamard
 test: W(4,3) exists; not: W(3,2) exists.
 from: none

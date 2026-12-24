@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Injectivity: kernel zero.
 engines: none
-formal: mathlib CategoryTheory.MonoOver
+formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Kernels.subobjectsBilinCategory ; new for monos = injective form maps
 needs: 033.arrow 033.kernel-lift
 test: ⟨4⟩ → ⟨1⟩, x ↦ 2x is a subobject. not: diag(1,0) → ⟨1⟩, x ↦ x_1 is one.
 from: api:050-A01 leaf:050-r01
@@ -29,7 +29,7 @@ why: none
 origin: derived 050.inclusion 033.source
 compute: Projection.
 engines: none
-formal: mathlib CategoryTheory.MonoOver.forget
+formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Kernels.subobjectsBilinDomainDeclaration
 needs: 050.subobject 033.source
 test: domain(⟨4⟩ → ⟨1⟩) = ⟨4⟩. not: domain is injective on objects over fixed B: 2ℤ and its image under −1 coincide but ℤe_1, ℤe_2 ≤ ⟨1,1⟩ share the domain ⟨1⟩.
 from: api:050-A01 leaf:050-r01 api:050-A03 leaf:050-r03
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Identity on data.
 engines: none
-formal: mathlib CategoryTheory.MonoOver.arrow
+formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Kernels.subobjectsBilinInclusionDeclaration
 needs: 050.subobject 033.image-factorization
 test: The reflection of diag(1,0) → ⟨1⟩ is id_⟨1⟩. not: the inclusion has a right adjoint equal to this reflection.
 from: api:050-A01 leaf:050-r01 api:050-A03 leaf:050-r03
@@ -68,7 +68,7 @@ why: none
 origin: native
 compute: Restriction and image.
 engines: Sage: FreeQuadraticModule_generic_pid.span (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module.html)
-formal: mathlib Submodule (order isomorphism with subobjects)
+formal: mathlib ModuleCat.subobjectModule (subobjects of a module are its submodules) ; lean-categories CasCatalogue.Modules.Bilinear.Valued.Kernels.forgetMonoLift (restriction of the form) ; new for the order isomorphism with subobjects of B
 needs: 050.subobject 033.lift-mono 028.submodule
 test: The subobjects of ⟨1⟩ over ℤ are nℤ, n ≥ 0. not: non-isometric subobjects correspond to one submodule.
 from: api:050-A02 leaf:050-r02 api:050-A05 leaf:050-r05 m:forms:zero_submodule m:forms:sublattice
@@ -81,7 +81,7 @@ why: none
 origin: derived 050.to-module-subobjects 028.submodule
 compute: Intersection by a kernel, sum by concatenation of generators.
 engines: Hecke: intersect (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: mathlib Submodule.mem_inf (meet and join of submodules)
+formal: mathlib Submodule.completeLattice, Submodule.instIsModularLattice (transported along 050.to-module-subobjects)
 needs: 050.to-module-subobjects 028.submodule
 test: In ⟨1⟩: 4ℤ ∧ 6ℤ = 12ℤ, 4ℤ ∨ 6ℤ = 2ℤ. not: the join of orthogonal S,T is S ⊥ T always (needs S ∩ T = 0; isotropic lines meet themselves).
 from: api:050-A05 leaf:050-r05
@@ -94,7 +94,7 @@ why: none
 origin: native
 compute: Preimage: kernel of B → C/T; image: generators.
 engines: none
-formal: mathlib Submodule.comap
+formal: mathlib Submodule.comap, Submodule.map, Submodule.gc_map_comap ; new for the pullback square of form maps
 needs: 050.to-module-subobjects 033.image-factorization
 test: For 2: ⟨4⟩ → ⟨1⟩, f⁻¹(6ℤ) = 3ℤ. not: f(f⁻¹(T)) = T for T = 3ℤ here.
 from: api:050-A06 leaf:050-r06
@@ -120,7 +120,7 @@ why: flat: truth, 2ℤ ≤ ℤ along ℤ → 𝔽_2 stops being a subobject; S f
 origin: native
 compute: Extension of generators.
 engines: none
-formal: new (flat base change of submodules)
+formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.ChangeValueLifts.changeValueMonoLift (CV_α) ; mathlib Submodule.baseChange, Submodule.baseChange_sup, Submodule.baseChange_comap (flat) ; new for finite meets, orthogonal complements and the lift of BC_q to subobjects
 needs: 050.meet-join 050.orthogonal-lift 033.lift-transport
 test: Over ℤ → ℚ, 2ℤ ≤ ⟨1⟩ becomes the top. not: BC to ℚ is injective on subobjects.
 from: api:050-A03 leaf:050-r03 api:050-A04 leaf:050-r04

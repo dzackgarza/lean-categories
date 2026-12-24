@@ -54,7 +54,7 @@ why: none
 origin: derived 071.morphism
 compute: total.
 engines: none
-formal: new projection of the covariant Grothendieck construction
+formal: lean-categories LeanCategories.Lattices.Valued.ModulesOverRingsExt.ring, CasCatalogue.Catalogue.FibrationRegistration.modulesExtRing_isCofibered (commutative rings only) ; new for associative rings
 needs: 071.morphism
 test: The fibre over Z is Ab. not: it is full.
 from: ; standard theory
@@ -80,7 +80,7 @@ why: none
 origin: derived 025.extension-restriction-adjunction
 compute: total both ways.
 engines: none
-formal: lean-categories LeanCategories.Modules.ModulesOverRings.reindex
+formal: mathlib ModuleCat.ExtendRestrictScalarsAdj.homEquiv, ModuleCat.extendRestrictScalarsAdj (the correspondence of maps, commutative rings) ; new for the isomorphism of categories
 needs: 071.cocartesian-lift 026.cartesian-lift 026.compose 025.extension-restriction-adjunction
 test: For q:Z->Z/3, reduction Z/6->Z/3 corresponds to the identity of Z/3. not: f injective iff g injective.
 from: api:071-A02 leaf:071-r02 ; standard theory
@@ -106,7 +106,7 @@ why: none
 origin: derived 026.regular-section 025.extension-composite-cell
 compute: total.
 engines: none
-formal: new from 026.regular-section
+formal: lean-categories LeanCategories.Lattices.Valued.regularSection (commutative rings only) ; new for associative rings and for the arrows being cocartesian
 needs: 026.regular-section 025.extension-composite-cell 071.cocartesian-lift
 test: q:Z->Z/6: Z/6 tensor Z=Z/6. not: the section is cartesian (q^*S=R only for isomorphisms q).
 from: api:071-A03 leaf:071-r03 ; standard theory
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: finite D of localizations at elements generating the unit ideal: gluing by a kernel.
 engines: none
-formal: mathlib CategoryTheory.Pseudofunctor.DescentData [Mathlib/CategoryTheory/Sites/Descent/DescentData.lean:62]
+formal: mathlib CategoryTheory.Pseudofunctor.DescentData (the case of a covering family and its overlaps) ; new for cocartesian sections over a diagram of rings
 needs: 071.cocartesian-lift 025.faithfully-flat-descent
 test: Over Z, Z[1/2],Z[1/3],Z[1/6]: an abelian group is glued from its localizations. not: a system (M_2,M_3) without an isomorphism over Z[1/6] determines a Z-module.
 from: ; Mathlib, the declaration under formal
@@ -132,7 +132,7 @@ why: Finitely generated for support as in 025.support: in general Supp(q_!M) lie
 origin: derived 025.extension-of-scalars 030.fitting-base-change
 compute: as the predicates.
 engines: none
-formal: mathlib Module.Flat.baseChange
+formal: mathlib Module.Free.tensor, Module.Projective.tensorProduct, Module.Flat.baseChange, Module.Finite.base_change ; new for Fitting ideals, the support formula and the negative statements
 needs: 025.extension-of-scalars 030.fitting-base-change 025.support
 test: S tensor R^2=S^2. not: S tensor M is torsion-free if M is (M=(x,y) in K[x,y], S=K[x,y]/(x)).
 from: ; Mathlib, the declaration under formal

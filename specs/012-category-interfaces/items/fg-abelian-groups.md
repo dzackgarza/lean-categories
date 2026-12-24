@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: mathlib Group.FG
+formal: mathlib AddGroup.FG, AddGroup.fg_of_surjective, CategoryTheory.ObjectProperty.ι, CategoryTheory.IsNoetherianObject (the property, quotients, the inclusion, Noetherian objects) ; new for the full subcategory, for extensions and for the comparison with Noetherian objects
 needs: 088.abelian-group 010.finitely-generated
 test: subgroups of ℤ^n are in it. not: ℚ is.
 from: cap:groups.finitely-generated-abelian
@@ -28,7 +28,7 @@ why: finitely generated: ℚ and ∏ℤ have no such form (truth).
 origin: native
 compute: Smith form of any presentation
 engines: GAP: AbelianInvariants (https://github.com/gap-system/gap/blob/v4.14.0/lib/ctbl.gd) ; Hecke: snf (https://github.com/thofma/Hecke.jl/blob/5b51e916e012/examples/RelNeq.jl) ; Sage: AdditiveAbelianGroup (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/additive_abelian/additive_abelian_group.py)
-formal: mathlib CommGroup.equiv_free_prod_prod_multiplicative_zmod
+formal: mathlib AddCommGroup.equiv_free_prod_directSum_zmod (existence of the prime power form) ; lean-categories LeanCategories/Algebra/FiniteAbelian.lean:29 (FiniteAbelianType and toElementaryDivisors: invariant factors as data for finite groups and their conversion) ; new for uniqueness and for existence of the invariant factor form
 needs: fg-abelian-groups.forget-to-abelian-groups matrices-r.smith-form
 test: ℤ²/⟨(2,0),(0,3)⟩≅ℤ/6. not: A splits canonically off its torsion.
 from: m:groups:invariants
@@ -93,7 +93,7 @@ why: finitely generated: multiplication by 2 on ℚ/ℤ is surjective and not in
 origin: native
 compute: none needed
 engines: none
-formal: mathlib OrzechProperty.injective_of_surjective_endomorphism
+formal: mathlib OrzechProperty.injective_of_surjective_endomorphism, monotone_stabilizes_iff_noetherian, isNoetherian_linearMap (over any commutative Noetherian ring, used for ℤ) ; new for the bound d(B) ≤ d(A)
 needs: fg-abelian-groups.structure
 test: a surjection ℤ²→ℤ² is invertible. not: injective endomorphisms are (2 on ℤ).
 from: ; Noetherian modules

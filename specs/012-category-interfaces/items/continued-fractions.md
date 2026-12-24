@@ -15,7 +15,7 @@ why: Euclidean algorithm terminates for rationals; irrational input needs exact 
 origin: native
 compute: Euclid; interval arithmetic for computable reals
 engines: Sage: sage.rings.continued_fraction {continued_fraction, ContinuedFraction_periodic, ContinuedFraction_real, ContinuedFraction_infinite} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings), sage.rings.continued_fraction ContinuedFraction_base.{quotients}, sage.rings.continued_fraction ContinuedFraction_periodic.{period, preperiod}; GAP: ContinuedFractionExpansionOfRoot (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/contfrac.gd); Oscar: continued_fraction_hirzebruch_jung (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/AlgebraicGeometry/ToricVarieties/CyclicQuotientSingularities/CyclicQuotientSingularities.jl)
-formal: mathlib GenContFract | mathlib GenContFract.of | mathlib SimpContFract
+formal: mathlib GenContFract.of, GenContFract.terminates_iff_rat, GenContFract.of_convergence, ContFract ; new for periodicity (Lagrange), comparison and arithmetic, and the bijection with infinite sequences
 needs: 009.linear-order
 test: √2 = [1;2,2,2,…]; not: the cube root of 2 has a periodic expansion.
 from: cap:diophantine.approximation; Sage names of the same operation: rings.continued_fraction *
@@ -54,7 +54,7 @@ why: d > 0 non-square; period is finite by Lagrange
 origin: native
 compute: convergent at the end of the period
 engines: Sage: sage.rings.continued_fraction ContinuedFraction_periodic.period_length (https://github.com/sagemath/sage/tree/10.9/src/sage/rings)
-formal: mathlib Pell.IsFundamental | mathlib Pell.Solution₁
+formal: mathlib Pell.Solution₁, Pell.existsUnique_pos_generator, Pell.IsFundamental.eq_zpow_or_neg_zpow (x²−dy²=1) ; new for the period of √d, norm −1 and reduced irrationals
 needs: continued-fractions.convergents binary-quadratic-forms.automorphs
 test: for d = 2 the least solution of x²−2y² = 1 is (3,2); not: x²−3y² = −1 has an integer solution.
 from: cap:diophantine.approximation

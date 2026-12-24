@@ -54,7 +54,7 @@ why: ordered field and finitely many constraints; strong duality fails for infin
 origin: native
 compute: dual multipliers read from the final basis
 engines: Sage: sage.numerical.interactive_simplex_method InteractiveLPProblem.{dual, is_primal} (https://github.com/sagemath/sage/tree/10.9/src/sage/numerical), sage.numerical.backends.glpk_backend GLPKBackend.{get_row_dual, get_col_dual} (https://github.com/sagemath/sage/tree/10.9/src/sage/numerical/backends)
-formal: mathlib ProperCone.hyperplane_separation | new linear programming duality
+formal: mathlib ProperCone.hyperplane_separation (separation from a closed cone over ℝ) ; lean-categories LeanCategories/ForMathlib/PointedConeFiniteDuality.lean:40 (Farkas's lemma for a finitely generated cone over an ordered field), LeanCategories/ForMathlib/PointedConeAlternative.lean:153 (Tucker's theorem; Gordan and Stiemke at lines 170 and 190) ; new for the dual program, weak and strong duality and complementary slackness
 needs: linear-programs.optimal-value
 test: the dual of the example has value 14/5 at y = (2/5,1/5); not: if the primal is infeasible the dual is unbounded.
 from: cap:numerical.analysis
@@ -67,7 +67,7 @@ why: decidable order on K; finite number of inequalities
 origin: native
 compute: matrix–vector products over Q
 engines: none
-formal: new
+formal: lean-categories LeanCategories/ForMathlib/PointedConeFiniteDuality.lean:40 (existence of a separating functional, from which completeness of the infeasibility certificate follows) ; new for certificates and their check
 needs: linear-programs.duality
 test: y = (2/5,1/5) proves that 14/5 is optimal; not: a primal solution within 10^{−9} of the optimum certifies the optimal value.
 from: none
@@ -80,7 +80,7 @@ why: rank condition on A; finitely many bases
 origin: native
 compute: exact pivoting over K
 engines: Sage: sage.numerical.interactive_simplex_method {LPDictionary, LPRevisedDictionary} (https://github.com/sagemath/sage/tree/10.9/src/sage/numerical), sage.numerical.interactive_simplex_method LPAbstractDictionary.{basic_solution, basic_variables, nonbasic_variables, entering, leaving, possible_entering, possible_leaving, ratios, dual_ratios, is_feasible, is_dual_feasible, is_optimal, update}, sage.numerical.backends.glpk_backend GLPKBackend.{eval_tab_row, eval_tab_col, warm_up} (https://github.com/sagemath/sage/tree/10.9/src/sage/numerical/backends)
-formal: new
+formal: mathlib Mathlib.Tactic.Linarith.SimplexAlgorithm.Tableau, Mathlib.Tactic.Linarith.SimplexAlgorithm.doPivotOperation, Mathlib.Tactic.Linarith.SimplexAlgorithm.chooseEnteringVar, Mathlib.Tactic.Linarith.SimplexAlgorithm.chooseExitingVar (rational tableaux of the linarith oracle, programs without theorems) ; new for dictionaries with their mathematical meaning, for duality and for the revised form
 needs: linear-programs.program matroids.represented
 test: the initial dictionary of the example is feasible because b ≥ 0; not: every pivot strictly increases the objective.
 from: cap:numerical.analysis; Sage names of the same operation: numerical.interactive_simplex_method *
@@ -93,7 +93,7 @@ why: termination from finitely many bases with an anti-cycling rule
 origin: native
 compute: pivoting; worst case exponential number of steps for known rules
 engines: Sage: sage.numerical.interactive_simplex_method LPAbstractDictionary.{run_simplex_method, run_dual_simplex_method} (https://github.com/sagemath/sage/tree/10.9/src/sage/numerical), sage.numerical.interactive_simplex_method InteractiveLPProblemStandardForm.{auxiliary_problem, initial_dictionary, feasible_dictionary, final_dictionary, run_simplex_method, run_revised_simplex_method}
-formal: new
+formal: mathlib Mathlib.Tactic.Linarith.SimplexAlgorithm.runSimplexAlgorithm (primal method with Bland's rule in the linarith oracle, a program without theorems) ; new for the methods as stated, for termination and for correctness
 needs: linear-programs.dictionary
 test: two pivots solve the example; not: the simplex method with arbitrary tie-breaking always terminates.
 from: cap:numerical.analysis
@@ -132,7 +132,7 @@ why: finite set of items; decision version NP-complete
 origin: native
 compute: dynamic programming, greedy algorithm, integer program
 engines: Sage: sage.numerical.knapsack {knapsack, Superincreasing} (https://github.com/sagemath/sage/tree/10.9/src/sage/numerical), sage.numerical.knapsack Superincreasing.{is_superincreasing, subset_sum, largest_less_than}, sage.numerical.optimize binpacking
-formal: new
+formal: mathlib Finset.subsetSum (the set of all subset sums of a finite set) ; new for knapsack, superincreasing sequences, dynamic programming and bin packing
 needs: linear-programs.integer-programming
 test: 1,2,5,21,69 is superincreasing and 28 = 21+5+2; not: the greedy algorithm solves subset sum for every set of weights.
 from: cap:numerical.analysis; Sage names of the same operation: numerical.knapsack *
@@ -158,7 +158,7 @@ why: standard form: equations and signs are the only constraints of a conic prog
 origin: native
 compute: Identity on (A,b,c).
 engines: none
-formal: new (orthant as a proper cone)
+formal: mathlib ProperCone, ProperCone.positive (the orthant as a proper cone) ; new for the functor and for the comparison of duals and values
 needs: linear-programs.standard-form linear-programs.duality conic-programs.conic-program
 test: min x with x−s = 1, x,s ≥ 0 has value 1 on both sides. not: every semidefinite program comes from a linear program.
 from: none ; category structure

@@ -16,7 +16,7 @@ why: finite type: local compactness; bounded: compactness of ℳ
 origin: native
 compute: Points handled through finite data only in dimension 1, berkovich-spaces.points.
 engines: Sage: Berkovich_Cp_Affine (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/berkovich/berkovich_space.html)
-formal: mathlib MulRingSeminorm
+formal: new (MulRingSeminorm is one multiplicative seminorm on a ring; the space of all of them extending the absolute value of K, its topology and the completed residue fields do not exist)
 needs: 035.finite-type valued-fields.absolute-value 082.topological-space
 test: A = K: one point. not: every point of A^an comes from a maximal ideal of A.
 from: cap:schemes.berkovich-spaces

@@ -145,7 +145,7 @@ why: infinite: for finite κ≥2 the least number of smaller summands is 2, a di
 origin: native
 compute: cof(ℵ_n)=ℵ_n, cof(ℵ_ω)=ℵ₀ as symbols.
 engines: none
-formal: mathlib Ordinal.cof, Cardinal.IsRegular, Cardinal.sum_lt_prod
+formal: mathlib Ordinal.cof (applied to Cardinal.ord: least cardinal of a cofinal subset), Cardinal.IsRegular, Cardinal.lt_power_cof_ord (κ<κ^{cof κ}) ; new for the description by sums of smaller cardinals, from Cardinal.sum_lt_prod
 needs: 003.sum 003.koenig 003.aleph
 test: 2^ℵ₀≠ℵ_ω, since cof(2^ℵ₀)>ℵ₀. not: ℵ_ω is regular.
 from: none ; Mathlib.SetTheory.Cardinal.Cofinality

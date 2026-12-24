@@ -15,7 +15,7 @@ why: finite alphabet; affine and Hill keys need invertible multiplier or matrix 
 origin: native
 compute: group action by letters or blocks
 engines: Sage: sage.crypto.classical {ShiftCryptosystem, AffineCryptosystem, SubstitutionCryptosystem, TranspositionCryptosystem, HillCryptosystem, VigenereCryptosystem} (https://github.com/sagemath/sage/tree/10.9/src/sage/crypto), sage.crypto.classical AffineCryptosystem.{enciphering, deciphering, inverse_key, brute_force, rank_by_chi_square}
-formal: mathlib MulAction
+formal: mathlib MulAction, MulAction.toPermHom (the action as permutations) ; new for the named ciphers
 needs: 010.product
 test: the composite of two affine maps x ↦ ax+b on Z/n is affine; not: x ↦ 2x+1 is invertible on Z/26.
 from: cap:cryptography.classical-and-stream-ciphers; Sage names of the same operation: crypto.classical * crypto.classical_cipher * crypto.cryptosystem * crypto.cipher * crypto.util *

@@ -54,7 +54,7 @@ why: Finitely generated I suffice since Tor commutes with filtered colimits; in 
 origin: derived 025.tor-long-exact
 compute: one ideal at a time.
 engines: none
-formal: mathlib Module.Flat.iff_rTensor_injective (injectivity of I tensor M->M; the form with Tor_1 is new)
+formal: mathlib Module.Flat.iff_rTensor_injective (R commutative: injectivity of I⊗M→M for finitely generated I) ; new for noncommutative R, the form with Tor_1 and the statement on short exact sequences
 needs: 025.tor-long-exact flat-modules-r.flat-module
 test: R/I flat, I finitely generated two-sided in commutative R, iff I=I^2. not: M,M' flat imply M/M' flat.
 from: ; Mathlib, the declaration under formal
@@ -67,7 +67,7 @@ why: Finitely presented (truth): R=prod_N F_2, M=R/F_2^(N).
 origin: derived flat-modules-r.equational-criterion
 compute: as 025.is-projective.
 engines: none
-formal: mathlib Module.Flat.projective_of_finitePresentation
+formal: mathlib Module.Flat.projective_of_finitePresentation, Module.free_of_flat_of_isLocalRing (R commutative) ; new for noncommutative R and for finitely generated flat modules over domains
 needs: flat-modules-r.equational-criterion projective-modules-r.projective-module
 test: Finitely generated flat over Z is free. not: Q over Z is projective.
 from: ; Mathlib, the declaration under formal

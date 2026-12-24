@@ -55,7 +55,7 @@ why: none
 origin: derived 034.forget-form 032.forget 058.finitely-generated
 compute: Rank of the idempotent or number of basis vectors.
 engines: Magma: Rank (https://magma.maths.usyd.edu.au/magma/handbook/lattices); Hecke: rank (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: mathlib Module.finrank
+formal: mathlib Module.finrank, Module.finrank_baseChange (rk L=dim_K L_K for free L), Module.finrank_prod (additivity, free modules), Module.rankAtStalk, Module.isLocallyConstant_rankAtStalk (constant rank over a domain)
 needs: 034.forget-form
 test: rk E8 = 8. not: isometric K-spaces force equal discriminant groups.
 from: api:034-A02 leaf:034-r02 api:034-A03 leaf:034-r03 m:forms:dim
@@ -68,7 +68,7 @@ why: R = ℤ (second sentence only): countability of ℤ; the cardinality statem
 origin: derived 025.forget-to-sets 002.cardinality
 compute: Transport only; no lattice algorithm.
 engines: none
-formal: mathlib Cardinal.mk
+formal: mathlib Cardinal.mk, Cardinal.mk_finsupp_lift_of_infinite (free modules) ; new for |U(L)|=|R| of a projective lattice and the enumeration
 needs: 034.forget-form 025.forget-to-sets 002.cardinality
 test: |E8| = ℵ_0. not: E8 has a canonical enumeration independent of a basis.
 from: api:034-A02 leaf:034-r02
@@ -289,7 +289,7 @@ why: none
 origin: native
 compute: Exponent of A_L from the Smith form.
 engines: Hecke: is_elementary, is_primary (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md)
-formal: new (annihilator of the discriminant group)
+formal: lean-categories LeanCategories/Lattices/Valued/Elementary.lean (the predicates I-elementary and p-elementary as annihilation of A_L, and the residue rank a) ; new for the equivalence with I L^# ⊆ L, A_L ≅ (ℤ/p)^a and the invariant δ
 needs: 034.discriminant-quadratic-form
 test: E8(2) has (r,a,δ) = (8,8,0); A1 has (1,1,1). not: A2 is 2-elementary.
 from:  ; spec 003 FR-023 I-elementary, (r,a,δ)
@@ -302,7 +302,7 @@ why: PID: an ideal is defined over any R; the generator needs principality
 origin: native
 compute: lcm of denominators of the entries of G⁻¹ and halves of the diagonal.
 engines: Sage: TernaryQF.level (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/ternary_qf.html); Magma: Level (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: new (annihilator of the discriminant quadratic form)
+formal: lean-categories LeanCategories.Lattices.Valued.levelIdeal, LeanCategories.Lattices.Valued.level (even ℤ-lattices) ; new for R a PID, the characterization by N G⁻¹ even, and det L | N^{rk L}
 needs: 034.discriminant-quadratic-form
 test: level A1 = 4, level A2 = 3, level E8 = 1. not: the level equals the exponent of A_L: A1 has exponent 2.
 from: m:forms:level m:forms:level__Tornaria m:forms:level_ideal
@@ -393,7 +393,7 @@ why: none
 origin: derived 034.discriminant-form-arrows 034.root-lattice
 compute: Inverse Cartan matrix.
 engines: Hecke: root_lattice (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: lean-categories LeanCategories.Lattices.Integral.rootADual
+formal: lean-categories LeanCategories.Lattices.Integral.rootA, LeanCategories.Lattices.Integral.rootADual, LeanCategories.Lattices.Integral.rootAToDual, CasCatalogue.rootADiscriminant (the objects and the first arrow) ; new for A_n^#/A_n ≅ ℤ/(n+1) and the values b_A, q_A on ω_1
 needs: 034.discriminant-form-arrows 034.root-lattice
 test: n = 1: ½; n = 2: q_A = 2/3 mod 2. not: A_{A_n} ≅ (ℤ/2)^n for n > 1.
 from: api:031-A06 leaf:031-r06
@@ -510,7 +510,7 @@ why: Noetherian: truth, chains of overlattices lie in the finitely generated L^#
 origin: native
 compute: Repeatedly add an isotropic element of A_L.
 engines: Sage: FreeQuadraticModule_integer_symmetric.maximal_overlattice (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html); Hecke: maximal_even_lattice (https://github.com/thofma/Hecke.jl/blob/master/src/QuadForm/IntegerLattices/ZLattices.jl)
-formal: new (.overlattice at a maximal isotropic subgroup)
+formal: new from the correspondence evenDiscriminantIsotropicSubgroupEquivEvenOverlattice of LeanCategories/Lattices/Valued/EvenGluing.lean
 needs: 034.even-overlattice
 test: A maximal even overlattice of A1^{⊥8} is E8. not: every maximal overlattice of a lattice is unimodular: A2.
 from: m:forms:maximal_overlattice
@@ -627,7 +627,7 @@ why: ordering of K: truth, no signature exists for K = ℚ(i)
 origin: derived 034.rational-space quadratic-spaces.signature
 compute: Diagonalize over K, signs of real embeddings.
 engines: Hecke: signature_tuple (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md); Sage: FreeQuadraticModule_integer_symmetric.signature_pair (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html); Magma: Signature (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: lean-categories LeanCategories.Lattices.Valued.integralSignature
+formal: lean-categories LeanCategories.Lattices.Valued.signature (over an ordered field, with the null rank), LeanCategories.Lattices.Valued.signature_sum, LeanCategories.Lattices.Valued.integralSignature (over ℤ), LeanCategories.Lattices.Valued.IsLorentzianLattice ((1,n) or (n,1)) ; new for a lattice over R at each ordering of K
 needs: 034.rational-space quadratic-spaces.signature
 test: sig(U) = (1,1). not: sig determines L.
 from: m:forms:signature m:forms:signature_pair ; spec 003 FR-027 signatures, loci, Lorentzian
@@ -640,7 +640,7 @@ why: real embedding: truth, orientation is a real notion
 origin: native
 compute: Sign of the determinant of the projection of g to a positive definite subspace.
 engines: none
-formal: new (real spinor norm)
+formal: lean-categories LeanCategories/Lattices/Valued/PositiveCone.lean (for a real form of signature (1,n) the stabilizer of a sheet of the positive cone, of index at most 2), LeanCategories/Lattices/Valued/CobleLattice.lean (O⁺, S̃O⁺ for one lattice of signature (2,9)) ; new for general signature and the comparison with the real spinor norm
 needs: 034.orthogonal-group 034.signature quadratic-spaces.spinor-norm
 test: In signature (1,n), −1 ∉ O⁺(L) and s_v ∈ O⁺(L) for N(v) < 0. not: s_v ∈ O⁺(L) for N(v) > 0.
 from:  ; spec 003 FR-029 O⁺, SO⁺, S̃O⁺, positive cone
@@ -679,7 +679,7 @@ why: Dedekind and primitive: truth, P^⊥/P must be projective
 origin: derived 032.isotropic-reduction 034.forget-form
 compute: Kernel and quotient basis.
 engines: Hecke: orthogonal_complement (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/basics.md)
-formal: new (032.isotropic-reduction on lattices)
+formal: lean-categories LeanCategories/Lattices/Valued/IsotropicReduction.lean (the reduction P^⊥/P with its form, nondegenerate), LeanCategories/Lattices/Valued/EvenReduction.lean (R a PID: projective, even if L is), LeanCategories/Lattices/Valued/IsotropicReductionDiscriminant.lean (the isometric injection A_{P^⊥/P}→H^⊥/H) ; new for Dedekind R, rank and signature, surjectivity of the last map, and the unimodular case
 needs: 032.isotropic-reduction 034.primitive 034.overlattice
 test: e^⊥/e for e ∈ II_{1,17} is E8² or D16⁺ up to sign. not: the class of e^⊥/e is the same for all primitive isotropic e ∈ II_{1,17}.
 from: api:034-A09 leaf:034-r09 ; spec 003 FR-034 isotropic reduction, spec 008 cusp lattices

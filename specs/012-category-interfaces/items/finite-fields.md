@@ -15,7 +15,7 @@ why: prime power: a field of order 6 would have two characteristics
 origin: native
 compute: q=p^n test, irreducible polynomial of degree n
 engines: Sage: FiniteFieldFactory (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/finite_rings/finite_field_constructor.py) ; Nemo: finite_field (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/fq_default.jl) ; GAP: GaloisField (https://docs.gap-system.org/doc/ref/chap0.html) ; PARI: ffgen (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Macaulay2: GF (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; SymPy: FiniteField (https://github.com/sympy/sympy/blob/master/sympy/polys/domains/finitefield.py)
-formal: mathlib GaloisField ; GaloisField.card ; FiniteField.algEquivOfCardEq
+formal: mathlib GaloisField, GaloisField.card, FiniteField.ringEquivOfCardEq, FiniteField.isPrimePow_card
 needs: 023.splitting-field 023.is-field integer-ring.is-prime
 test: |F_8|=8 and 1+1=0 in it; not: ℤ/8 is F_8.
 from: cat:finite_fields:FiniteFields op:finite_fields:FiniteFields.extra_super_categories cap:finite-rings.finite-field-realizations
@@ -41,7 +41,7 @@ why: the enumeration depends on the generator chosen
 origin: native
 compute: digits of 0..q−1 in base p
 engines: Sage: FiniteFieldFactory (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/finite_rings/finite_field_constructor.py), cardinality (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/finite_rings/finite_field_base.pyx) ; GAP: Elements (https://docs.gap-system.org/doc/ref/chap0.html) ; Nemo: order (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/fq_default.jl)
-formal: mathlib FiniteField.card
+formal: mathlib FiniteField.card, Module.Basis.equivFun, Module.card_eq_pow_finrank ; new for the enumeration in mixed radix
 needs: 088.forget-to-sets 046.product-traversal finite-fields.presentation
 test: F_9 has 9 elements; not: an enumeration compatible with + and with 0..8 exists.
 from: m:rings:cardinality m:rings:is_finite cap:finite-rings.finite-field-realizations
@@ -80,7 +80,7 @@ why: truth: an element of trace 0 is never normal (Σ of its conjugates vanishes
 origin: native
 compute: random α with a rank or gcd test; deterministically from the rational canonical form of Frobenius
 engines: GAP: NormalBase (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib IsGalois.normalBasis
+formal: mathlib IsGalois.normalBasis, IsGalois.normalBasis_apply (existence) ; new for the coprimality criterion and the torsor of normal elements
 needs: finite-fields.frobenius finite-fields.trace-norm-and-duality 023.normal-and-galois
 test: ω∈F_4 is normal over F_2, and F_8 has |F_2[ℤ/3]^×|=3 normal elements; not: every generator of F_8^× is normal (a root of x³+x+1 has trace 0).
 from: Mathlib FieldTheory/Galois/NormalBasis.lean ; GAP NormalBase
@@ -93,7 +93,7 @@ why: compatibility needs choices: independent roots do not commute
 origin: native
 compute: root finding or linear algebra (Allombert); Conway polynomials; lazy tower construction
 engines: Sage: algebraic_closure, embeddings (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/finite_rings/finite_field_base.pyx), an_embedding (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/finite_rings/finite_field_base.pyx) ; Hecke: embed (https://github.com/thofma/Hecke.jl/blob/master/src/Misc/FiniteField.jl) ; PARI: ffembed, ffextend, ffinvmap (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib AlgebraicClosure ; FiniteField.card_algHom_of_finrank_dvd
+formal: mathlib FiniteField.nonempty_algHom_iff_finrank_dvd, FiniteField.card_algHom_of_finrank_dvd, FiniteField.exists_forall_apply_eq_pow, AlgebraicClosure ; new for the compatible system and F̄_p as its union
 needs: finite-fields.frobenius 023.embeddings 023.algebraic-closure
 test: F_4→F_16 has 2 embeddings; not: any triangle of chosen embeddings F_4→F_16→F_256 commutes.
 from: cap:finite-rings.extensions-and-homomorphisms
@@ -132,7 +132,7 @@ why: h≠0; base not a generator: partial
 origin: native
 compute: Pohlig–Hellman, baby-step giant-step, ρ, index calculus; no polynomial-time algorithm known
 engines: Sage: discrete_log (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/generic.py) ; Hecke: disc_log (https://github.com/thofma/Hecke.jl/blob/master/src/EllCrv/Finite.jl) ; PARI: znlog, fflog (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: LogFFE (https://docs.gap-system.org/doc/ref/chap0.html) ; SymPy: discrete_log (https://github.com/sympy/sympy/blob/master/sympy/ntheory/residue_ntheory.py)
-formal: new
+formal: mathlib zmodMulEquivOfGenerator (ℤ/n≅G for a generator g; log_g is the inverse) ; new for solvability of g^x=h for other bases
 needs: finite-fields.multiplicative-generator
 test: log_3(6)=3 in F_7; not: log_2(3) exists in F_7.
 from: cap:finite-rings.finite-field-realizations
@@ -145,7 +145,7 @@ why: finite for the surjectivity of N: ℂ→ℝ
 origin: native
 compute: Frobenius powers
 engines: Sage: trace (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/finite_rings/element_base.pyx), norm (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/ideal.py) ; Hecke: tr, norm (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/Elem.jl) ; PARI: trace, norm (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: Trace, Norm (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib FiniteField.algebraMap_trace_eq_sum_pow ; FiniteField.algebraMap_norm_eq_pow
+formal: mathlib FiniteField.algebraMap_trace_eq_sum_pow, FiniteField.algebraMap_norm_eq_pow, Algebra.trace_surjective, FiniteField.norm_surjective, traceForm_nondegenerate, groupCohomology.exists_div_of_norm_eq_one (Hilbert 90 for the norm), AddChar.FiniteField.primitiveChar ; new for the additive form of Hilbert 90
 needs: 022.trace-norm finite-fields.frobenius
 test: F_4/F2: Tr(ω)=1, N(ω)=1; not: Tr(xy)=Tr(x)Tr(y).
 from: cap:finite-rings.finite-field-realizations ; Mathlib FieldTheory/Finite/Trace

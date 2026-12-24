@@ -15,7 +15,7 @@ why: finite G over any field containing enough roots of unity gives the algebrai
 origin: native
 compute: tables of characters for finite groups
 engines: none
-formal: mathlib PontryaginDual | mathlib AddChar
+formal: mathlib PontryaginDual, PontryaginDual.map (contravariant functor), AddChar.zmodAddEquiv (Z/n self-dual), AddChar.doubleDualEquiv (double dual of a finite group) ; new for G ≅ double dual for locally compact G and the duals of Z and R
 needs: 010.product
 test: the dual of R/Z is Z; not: a finite abelian group is canonically isomorphic to its dual.
 from: none
@@ -28,7 +28,7 @@ why: L¹ for the integral, L² by density; for finite G everything is a finite s
 origin: native
 compute: table and residue methods; quadrature
 engines: none
-formal: mathlib VectorFourier.fourierIntegral | mathlib FourierTransform
+formal: mathlib VectorFourier.fourierIntegral, MeasureTheory.Integrable.fourierInv_fourier_eq (inversion at points of continuity), MeasureTheory.Lp.norm_fourier_eq (Plancherel), Real.fourier_mul_convolution_eq (these three on finite-dimensional real inner product spaces), ZMod.dft, ZMod.dft_dft (Z/n) ; new for a general locally compact abelian group with dual measures
 needs: integral-transforms.pontryagin-dual smooth-maps.integral
 test: e^{−πx²} is its own transform for the kernel e^{−2πixy}; not: f̂ ∈ L¹(R) for every f ∈ L¹(R).
 from: none
@@ -54,7 +54,7 @@ why: finite or integrable functions; L¹∗L^p ⊆ L^p
 origin: native
 compute: transform, multiply, invert
 engines: Sage: sage.functions.piecewise PiecewiseFunction.EvaluationMethods.convolution (https://github.com/sagemath/sage/tree/10.9/src/sage/functions)
-formal: mathlib MeasureTheory.convolution | mathlib MonoidAlgebra
+formal: mathlib MeasureTheory.convolution, MeasureTheory.convolution_flip, MeasureTheory.convolution_assoc (with integrability hypotheses), MonoidAlgebra (finitely supported functions on a monoid, δ at the unit is 1) ; new for the subset and Walsh–Hadamard convolutions as named instances
 needs: integral-transforms.fourier-transform
 test: the convolution of two indicators of [0,1] is the tent function on [0,2]; not: L¹(R) has a unit for convolution.
 from: cap:functions.symbolic-and-special
@@ -93,7 +93,7 @@ why: a strip a < Re s < b fixed by growth at 0 and ∞; the same formula on diff
 origin: native
 compute: gamma factor tables
 engines: none
-formal: mathlib mellin | mathlib mellinInv | mathlib HasMellin
+formal: mathlib mellin, HasMellin, mellinInv, mellinInv_mellin_eq (inversion along a vertical line) ; new for poles of the continuation from asymptotic terms and for the Hankel transform
 needs: integral-transforms.fourier-transform special-functions.gamma-function
 test: M[e^{−t}](s) = Γ(s); not: a nonzero constant function has a Mellin transform on some strip.
 from: none

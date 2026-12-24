@@ -81,7 +81,7 @@ why: none
 origin: derived 032.forget-carrier 033.arrow
 compute: Identity.
 engines: none
-formal: mathlib CategoryTheory.Functor.mapArrow
+formal: mathlib CategoryTheory.Functor.mapArrowFunctor (applied to the comparison 032.forget-carrier)
 needs: 032.forget-carrier 033.to-module-arrows 033.to-variable-value-arrows
 test: On id_⟨1⟩ both routes give id_ℤ. not: Arr(Value)∘Arr(FV) gives the same functor.
 from: api:033-A02 leaf:033-r02
@@ -94,7 +94,7 @@ why: none
 origin: native
 compute: Restriction of a form.
 engines: none
-formal: new (cartesian lift; lean-categories lift interface)
+formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Kernels.forgetMonoLift, CasCatalogue.MonoLift.factor_hom, CasCatalogue.MonoLift.factor_map, CasCatalogue.MonoLift.factor_unique
 needs: 032.restriction 028.submodule
 test: For 2ℤ ≤ ℤ with form xy the lift is ⟨4⟩ on the generator 2. not: h exists for f with image not in K.
 from: api:033-A03 leaf:033-r03
@@ -107,7 +107,7 @@ why: none
 origin: derived 033.lift-mono 025.kernel
 compute: Kernel, then restriction.
 engines: none
-formal: new (.lift-mono of a kernel)
+formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.ModuleKernelRestriction.ordinaryKernelRestriction, CasCatalogue.Modules.Bilinear.Valued.ModuleKernelRestriction.ordinaryKernelInclusion (any linear map), CasCatalogue.Modules.Bilinear.Valued.Kernels.formedKernel, CasCatalogue.Modules.Bilinear.Valued.Kernels.formedKernelInclusion (a form map) ; new for the vanishing of the form on the kernel of a form map
 needs: 033.lift-mono 025.kernel
 test: For x_1+x_2: ℤ² → ℤ and dot, the lift is ⟨2⟩. not: this lift has zero form.
 from: api:033-A04 leaf:033-r04
@@ -159,7 +159,7 @@ why: none
 origin: native
 compute: Composition of the two comparison maps.
 engines: none
-formal: new (composition of cartesian lifts)
+formal: lean-categories CasCatalogue.MonoLift.comp, CasCatalogue.MonoLift.computation_comp_forward, CasCatalogue.MonoLift.computation_comp_backward, CasCatalogue.MonoLift.factor_comp ; new for the comparison with a direct lift along VU
 needs: 033.lift-mono 033.lift-change-value
 test: For CV_α followed by U the two lifts of 2ℤ ≤ ⟨1⟩ are equal to ⟨4⟩. not: the comparison is an identity for arbitrary chosen lifts.
 from: api:033-A09 leaf:033-r09 api:033-A07 leaf:033-r07

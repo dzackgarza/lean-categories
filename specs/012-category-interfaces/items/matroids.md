@@ -15,7 +15,7 @@ why: infinite matroids need the maximality axiom so that bases exist
 origin: native
 compute: oracle conversions; exchange test on bases
 engines: Sage: sage.matroids.constructor Matroid (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/constructor.html), sage.matroids.matroid Matroid (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/matroid.html), sage.matroids.matroid Matroid.{groundset, is_valid, equals, size}, sage.matroids.basis_matroid BasisMatroid (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/basis_matroid.html), sage.matroids.circuits_matroid CircuitsMatroid (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/circuits_matroid.html), sage.matroids.flats_matroid FlatsMatroid (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/flats_matroid.html), sage.matroids.rank_matroid RankMatroid (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/rank_matroid.html), sage.matroids.circuit_closures_matroid CircuitClosuresMatroid (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/circuit_closures_matroid.html); Oscar: matroid_from_bases (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/Matroids/matroids.jl), matroid_from_circuits, matroid_from_hyperplanes; Macaulay2: matroid (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Matroids.m2)
-formal: mathlib Matroid | mathlib IndepMatroid | mathlib Matroid.ExchangeProperty
+formal: mathlib Matroid, IndepMatroid, IndepMatroid.ofFinset, Matroid.ofExistsMatroid, Matroid.ExchangeProperty (bases, independent sets), Matroid.ext_isCircuit, Matroid.ext_spanning, Matroid.ext_indep (determination by circuits, spanning sets, independent sets) ; new for construction from circuits, rank, closure, flats and hyperplanes
 needs: 001.powerset
 test: all bases of a matroid have the same cardinality when one is finite; not: {{1},{2,3}} is the set of bases of a matroid.
 from: cap:matroids.combinatorial; Sage names of the same operation: matroids.matroid Matroid.* matroids.unpickling * matroids.utilities * matroids.set_system * matroids.constructor * matroids.basis_matroid * matroids.circuits_matroid * matroids.flats_matroid * matroids.circuit_closures_matroid * matroids.basis_exchange_matroid * matroids.rank_matroid *
@@ -28,7 +28,7 @@ why: the maximality axiom gives bases of subsets for infinite E
 origin: native
 compute: greedy with an oracle
 engines: Sage: sage.matroids.matroid Matroid.{is_independent, is_dependent, is_basis, independent_sets, dependent_sets, max_independent, augment, bases, nonbases, f_vector} (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/matroid.html); Oscar: bases (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/Matroids/properties.jl), nonbases, independent_sets; Macaulay2: bases (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Matroids.m2), isDependent
-formal: mathlib Matroid.IsBasis | mathlib Matroid.Dep | mathlib Matroid.Coindep
+formal: mathlib Matroid.Indep, Matroid.Dep, Matroid.IsBasis, Matroid.IsBase, Matroid.Indep.augment, Matroid.exists_isBasis ; new for counting (number of bases, f-vector) and for tests
 needs: matroids.matroid
 test: U_{2,4} has 6 bases; not: every maximal independent subset of a set is a basis of the matroid.
 from: cap:matroids.combinatorial
@@ -41,7 +41,7 @@ why: cardinal-valued rank is well behaved for finitary matroids; for finite rank
 origin: native
 compute: greedy
 engines: Sage: sage.matroids.matroid Matroid.{rank, corank, full_rank, full_corank, connectivity} (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/matroid.html); Oscar: rank (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/CliffordAlgOrd/src/CliffordOrder.jl), corank (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/Matroids/properties.jl), nullity
-formal: mathlib Matroid.eRk | mathlib Matroid.cRk | mathlib Matroid.eRank
+formal: mathlib Matroid.eRk, Matroid.eRank, Matroid.IsBasis.encard_eq_eRk, Matroid.eRk_inter_add_eRk_union_le, Matroid.eRk_dual_add_eRank ; new for the connectivity function
 needs: matroids.independence
 test: r(X) ≤ |X|; not: r(X∪Y) = r(X)+r(Y) for disjoint X, Y.
 from: cap:matroids.combinatorial
@@ -54,7 +54,7 @@ why: circuits are finite only in finitary matroids
 origin: native
 compute: bases and closure
 engines: Sage: sage.matroids.matroid Matroid.{circuit, circuits, is_circuit, fundamental_circuit, girth, nonspanning_circuits, cocircuits, cocircuit, fundamental_cocircuit, broken_circuits, no_broken_circuits_sets, circuit_closures} (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/matroid.html); Oscar: circuits (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/Matroids/properties.jl), fundamental_circuit, cocircuits; Macaulay2: circuits (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Matroids.m2), fundamentalCircuit
-formal: mathlib Matroid.IsCircuit | mathlib Matroid.fundCircuit | mathlib Matroid.IsCocircuit
+formal: mathlib Matroid.IsCircuit, Matroid.fundCircuit, Matroid.IsCocircuit, Matroid.IsCircuit.strong_elimination ; new for girth, broken circuits and circuit closures
 needs: matroids.independence 009.linear-order
 test: a circuit and a cocircuit never meet in exactly one element; not: symmetric differences of circuits are always disjoint unions of circuits, which holds exactly for binary matroids.
 from: cap:matroids.combinatorial
@@ -67,7 +67,7 @@ why: finite rank for a lattice of finite length
 origin: native
 compute: closure from rank
 engines: Sage: sage.matroids.matroid Matroid.{closure, flats, hyperplanes, is_closed, coclosure, coflats, lattice_of_flats, k_closure, flat_cover, modular_cut, linear_subclasses} (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/matroid.html); Oscar: flats (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/Matroids/properties.jl), closure (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/AlgebraicGeometry/Schemes/AffineAlgebraicSet/Objects/Constructors.jl), hyperplanes (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/InjectiveResolutions/src/MonoidAlgebra.jl), lattice_of_flats (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/PartiallyOrderedSet/functions.jl); Macaulay2: flats (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Matroids.m2), latticeOfFlats, modularCut
-formal: mathlib Matroid.closure | mathlib Matroid.IsFlat
+formal: mathlib Matroid.closure, Matroid.subtypeClosure, Matroid.IsFlat, Matroid.closure_exchange ; new for hyperplanes, the lattice of flats, k-closure and modular cuts
 needs: matroids.rank 008.poset
 test: the lattice of flats of the free matroid on 3 elements is the Boolean lattice; not: flats are closed under union.
 from: cap:matroids.combinatorial; Sage names of the same operation: matroids.extension LinearSubclasses*
@@ -80,7 +80,7 @@ why: the formula for r* requires finite E; the definition by bases does not
 origin: native
 compute: complement
 engines: Sage: sage.matroids.matroid Matroid.{dual, cobasis, is_cobasis, is_coindependent, max_coindependent} (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/matroid.html), sage.matroids.dual_matroid DualMatroid (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/dual_matroid.html); Oscar: dual_matroid (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/Matroids/matroids.jl)
-formal: mathlib Matroid.dual
+formal: mathlib Matroid.dual, Matroid.dual_dual, Matroid.dual_isBase_iff, Matroid.Coindep, Matroid.eRk_dual_add_eRank ; new for closure of classes under duality
 needs: matroids.independence
 test: U_{k,n}* = U_{n−k,n}; not: the dual of the cycle matroid of K_5 is graphic.
 from: cap:matroids.combinatorial; Sage names of the same operation: matroids.dual_matroid *
@@ -93,7 +93,7 @@ why: a minor test enumerates finitely many minors for finite E
 origin: native
 compute: rank function r(X∪C) − r(C)
 engines: Sage: sage.matroids.matroid Matroid.{delete, contract, minor, has_minor, has_line_minor, simplify, cosimplify, truncation, link} (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/matroid.html), sage.matroids.minor_matroid MinorMatroid (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/minor_matroid.html); Oscar: deletion (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/Matroids/matroids.jl), contraction, minor; Macaulay2: deletion (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Matroids.m2), contraction, hasMinor, simpleMatroid
-formal: mathlib Matroid.delete | mathlib Matroid.contract | mathlib Matroid.IsMinor
+formal: mathlib Matroid.delete, Matroid.contract, Matroid.IsMinor, Matroid.contract_delete_comm, Matroid.dual_contract ; new for simplification, truncation, link and the test up to isomorphism
 needs: matroids.duality
 test: (M/X)* = M*∖X; not: M/e = M∖e for every e.
 from: cap:matroids.combinatorial; Sage names of the same operation: matroids.minor_matroid *
@@ -106,7 +106,7 @@ why: the rank formula is for finite matroids
 origin: native
 compute: augmenting paths for union
 engines: Sage: sage.matroids.matroid Matroid.{direct_sum, union, partition} (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/matroid.html), sage.matroids.union_matroid {MatroidUnion, MatroidSum, PartitionMatroid} (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/union_matroid.html), sage.matroids.graphic_matroid GraphicMatroid.one_sum (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/graphic_matroid.html); Oscar: direct_sum (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/DoubleAndHyperComplexes/src/Objects/DirectSum.jl); Macaulay2: sum2 (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Matroids.m2), seriesConnection
-formal: mathlib Matroid.disjointSum | mathlib Matroid.sigma
+formal: mathlib Matroid.disjointSum, Matroid.sigma, Matroid.sum, Matroid.sum_indep_iff (direct sums) ; new for matroid union with its rank formula, for connections and for partition matroids
 needs: matroids.rank
 test: U_{1,2} ∨ U_{1,2} on the same set is free; not: the union of two binary matroids is binary.
 from: cap:matroids.combinatorial; Sage names of the same operation: matroids.union_matroid *
@@ -132,7 +132,7 @@ why: chordality checks finitely many circuits
 origin: native
 compute: closure of the empty set
 engines: Sage: sage.matroids.matroid Matroid.{loops, coloops, is_simple, is_cosimple, is_paving, is_sparse_paving, is_circuit_chordal, is_chordal, chordality} (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/matroid.html); Oscar: loops (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/Matroids/properties.jl), coloops, is_simple (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/FiniteRingUnits/src/Ktheory.jl); Macaulay2: loops (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Matroids.m2), coloops
-formal: mathlib Matroid.loops | mathlib Matroid.coloops | mathlib Matroid.Loopless
+formal: mathlib Matroid.loops, Matroid.coloops, Matroid.Loopless, Matroid.IsNonloop, Matroid.removeLoops, Matroid.dual_loops ; new for parallel classes, simple and paving matroids and chordality
 needs: matroids.circuits
 test: a coloop lies in every basis; not: a simple matroid has no coloops.
 from: cap:matroids.combinatorial
@@ -145,7 +145,7 @@ why: finite search
 origin: native
 compute: canonical graph of bases or circuits with refinement
 engines: Sage: sage.matroids.matroid Matroid.{is_isomorphic, isomorphism, is_isomorphism, automorphism_group, relabel} (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/matroid.html), sage.matroids.utilities get_nonisomorphic_matroids (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/utilities.html); Oscar: is_isomorphic (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/AlgebraicStatistics/test/PhylogeneticModels.jl), automorphism_group (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/GModule/src/Cohomology.jl); Macaulay2: getIsos (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Matroids.m2), quickIsomorphismTest
-formal: mathlib Matroid.mapEquiv
+formal: mathlib Matroid.mapEquiv, Matroid.mapSetEmbedding, Matroid.map (relabelling) ; new for a type of isomorphisms, for tests and for representatives
 needs: matroids.matroid graphs.isomorphism
 test: the automorphism group of U_{r,n} is S_n; not: matroids with equal Tutte polynomials are isomorphic.
 from: cap:matroids.combinatorial; Sage names of the same operation: matroids.utilities {cmp_elements_key, newlabel}
@@ -197,7 +197,7 @@ why: infinite families need care: partial transversals of an infinite family may
 origin: native
 compute: bipartite matching, Menger
 engines: Sage: sage.matroids.transversal_matroid TransversalMatroid (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/transversal_matroid.html), sage.matroids.transversal_matroid TransversalMatroid.{sets, transversal_extensions, reduce_presentation}, sage.matroids.gammoid Gammoid (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/gammoid.html)
-formal: new
+formal: mathlib Finset.all_card_le_biUnion_card_iff_exists_injective (Hall's theorem on transversals of a set system) ; new for the matroids
 needs: graphs.matchings matroids.duality
 test: every uniform matroid is transversal; not: M(K_4) is a gammoid.
 from: cap:matroids.combinatorial; Sage names of the same operation: matroids.transversal_matroid * matroids.gammoid *
@@ -301,7 +301,7 @@ why: named ones are finite; the free and uniform matroids of finite rank exist o
 origin: native
 compute: stored representations
 engines: Sage: sage.matroids.database_matroids {Uniform, PG, AG, Wheel, Whirl, Fano, Vamos, Pappus, Spike, Theta} (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/database_matroids.html), sage.matroids.database_collections AllMatroids (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/database_collections.html); Oscar: uniform_matroid (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/Matroids/matroids.jl), fano_matroid, projective_plane; Macaulay2: uniformMatroid (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Matroids.m2), allMatroids, specificMatroid
-formal: mathlib Matroid.freeOn | mathlib Matroid.loopyOn
+formal: mathlib Matroid.emptyOn, Matroid.freeOn, Matroid.loopyOn, Matroid.uniqueBaseOn (at most one base: U_{n,n}, U_{0,n} and their sums), Matroid.finite_setOfPred_matroid (finitely many on a finite set) ; new for all other families
 needs: matroids.matroid
 test: PG(2,2) is the Fano matroid; not: AG(3,2) and its relaxation AG(3,2)' are isomorphic.
 from: cap:matroids.combinatorial; Sage names of the same operation: matroids.database_matroids * matroids.database_collections * matroids.matroids_plot_helpers * matroids.matroids_catalog *

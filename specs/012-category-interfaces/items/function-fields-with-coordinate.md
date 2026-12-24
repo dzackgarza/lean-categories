@@ -41,7 +41,7 @@ why: K/k(x) finite: k[x] and k[1/x]_{(1/x)} are Nagata rings, so the integral cl
 origin: native
 compute: Round 2 or normalisation over k[x]
 engines: Sage: maximal_order (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/function_field/function_field_polymod.py), maximal_order_infinite, equation_order (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/function_field/function_field_polymod.py) ; Hecke: finite_maximal_order, infinite_maximal_order (https://github.com/thofma/Hecke.jl/blob/master/src/FunField/Divisor.jl)
-formal: mathlib FunctionField.ringOfIntegers
+formal: mathlib FunctionField.ringOfIntegers (O_fin), IsIntegralClosure.module_free (free over the PID, separable case), RatFunc.inftyValuation (the valuation of k(x) at infinity) ; new for O_∞ and the places over x
 needs: function-fields-with-coordinate.defining-equation function-fields.orders-and-ideals
 test: k(x): k[x] and k[1/x]_{(1/x)}; not: O_fin∩O_∞ is larger than k_0.
 from: cap:function-fields.ideals-orders-and-places
@@ -67,7 +67,7 @@ why: separating: otherwise f_y(y)=0
 origin: native
 compute: implicit differentiation
 engines: Sage: derivation (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/commutative_rings.py), higher_derivation (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/function_field/function_field_polymod.py) ; AbstractAlgebra: derivative (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Fraction.jl)
-formal: new
+formal: mathlib Differential.uniqueDifferentialAlgebraFiniteDimensional (unique extension of a derivation, characteristic 0), Polynomial.hasseDeriv (on polynomials) ; new for separable x in characteristic p, D(y) = −f_x/f_y and Hasse derivatives on the function field
 needs: function-fields.differentials function-fields-with-coordinate.defining-equation
 test: y²=x³+1: D(y)=3x²/(2y); not: D depends only on K.
 from: cap:function-fields.function-fields

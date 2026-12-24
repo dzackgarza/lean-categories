@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Projection.
 engines: none
-formal: mathlib CategoryTheory.Over.forget
+formal: mathlib CategoryTheory.Over.forget, CategoryTheory.Over.star, CategoryTheory.Over.forgetAdjStar
 needs: 037.over
 test: 𝔸¹_ℚ ↦ Spec ℚ[t]. not: it preserves products.
 from: api:037-A02 leaf:037-r02
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: As 036.spec.
 engines: none
-formal: lean-categories CategoryTheory.CommMon.relativeSpec
+formal: mathlib AlgebraicGeometry.algSpec (affine base) ; lean-categories LeanCategories.AlgebraicGeometry.relativeSpec (quasi-coherent algebras), CategoryTheory.CommMon.relativeSpecToBase
 needs: 036.spec 035.forget-to-commutative-rings
 test: A = R[x]: 𝔸¹_R. not: defined on noncommutative algebras.
 from: api:037-A02 leaf:037-r02
@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: On an affine chart U: decide 036.is-affine for f⁻¹(U).
 engines: none
-formal: mathlib AlgebraicGeometry.IsAffineHom
+formal: mathlib AlgebraicGeometry.IsAffineHom, AlgebraicGeometry.isAffineHom_of_forall_exists_isAffineOpen (one cover), AlgebraicGeometry.IsClosedImmersion ; lean-categories LeanCategories.AlgebraicGeometry.relativeSpecEquiv (X≅Spec_S f_*O_X)
 needs: 037.relative-spec 036.is-affine
 test: 𝔸¹∖0 → 𝔸¹ is affine, with algebra k[t,t⁻¹]. not: 𝔸²∖0 → 𝔸² is affine.
 from: survey; Mathlib/AlgebraicGeometry/Morphisms/Affine.lean
@@ -68,7 +68,7 @@ why: none
 origin: native
 compute: Transport.
 engines: none
-formal: lean-categories CategoryTheory.CommMon.relativeSpec
+formal: mathlib AlgebraicGeometry.algSpec.fullyFaithful, AlgebraicGeometry.essImage_algSpec (base Spec R) ; lean-categories LeanCategories.AlgebraicGeometry.relativeSpecEquiv (any base, quasi-coherent algebras)
 needs: 037.relative-spec 036.spec-gamma
 test: Aut_R(𝔸¹_R) = Aut_R(R[x])^op; for R a domain x ↦ ux+c. not: the same formula for R non-reduced (x ↦ x+εx²).
 from: api:037-A03 leaf:037-r03
@@ -81,7 +81,7 @@ why: no finiteness of I: 𝔸^I is a scheme for every I, of finite type iff I fi
 origin: native
 compute: Coordinates.
 engines: Oscar: affine_space, projective_space (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/ToricVarieties/NormalToricVarieties.md); Sage: AffineSpace, ProjectiveSpace (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/affine/all.html)
-formal: mathlib AlgebraicGeometry.AffineSpace
+formal: mathlib AlgebraicGeometry.AffineSpace, AlgebraicGeometry.AffineSpace.homOverEquiv, AlgebraicGeometry.AffineSpace.SpecIso (any index type) ; new for the functor of points of ℙ^n
 needs: 037.relative-spec 022.polynomial-ring
 test: 𝔸²(𝔽_3) has 9 points; ℙ²(𝔽_2) has 7. not: ℙ^n(R) = (R^{n+1}∖0)/R^× for every ring R.
 from: api:037-A01 leaf:037-r01 cap:schemes.affine-schemes
@@ -94,7 +94,7 @@ why: none; n+1 generating sections are the definition.
 origin: derived 037.affine-space 036.proj 037.base-change
 compute: T-points for T=Spec of a local ring: rows (a_0:…:a_n) with one invertible entry, up to units; products of rings componentwise
 engines: Sage: ProjectiveSpace (https://github.com/sagemath/sage/blob/10.9/src/sage/schemes/projective/projective_space.py)
-formal: new AlgebraicGeometry.Proj, CategoryTheory.Limits.pullback
+formal: new from AlgebraicGeometry.Proj, CategoryTheory.Limits.pullback, AlgebraicGeometry.Proj.affineOpenCoverOfIrrelevantLESpan (the charts), AlgebraicGeometry.Proj.instIsProperToSpecZeroOfFiniteTypeSubtypeMemOfNatNat (properness over the degree 0 part)
 needs: 037.affine-space 036.proj 037.base-change 036.functor-of-points
 test: |ℙ¹(ℤ/6)|=3·4=12. not: every R-point is given by a row (a_0,…,a_n) with (a_0,…,a_n)=R: the quotient ℤ[√−5]²→(2,1+√−5) is a point of ℙ¹ that is given by no such row.
 from: ; lean-categories #262
@@ -120,7 +120,7 @@ why: none
 origin: native
 compute: Tensor of presentations.
 engines: Sage: Scheme.base_extend (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/generic/scheme.html); Oscar: base_change (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/GeneralSchemes.md)
-formal: mathlib CategoryTheory.Over.pullback
+formal: mathlib CategoryTheory.Over.pullback, CategoryTheory.Over.mapPullbackAdj, CategoryTheory.Limits.pullback
 needs: 037.over 036.fibre-product
 test: (x²+1 = 0) over ℝ becomes two points over ℂ. not: base change preserves irreducibility.
 from: api:037-A04 leaf:037-r04 ; spec 007 FR-001
@@ -146,7 +146,7 @@ why: none
 origin: native
 compute: Solve or verify the equations.
 engines: Sage: SchemeHomset_points (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/toric/homset.html); Oscar: rational_point_coordinates (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/AffineAlgebraicSet/Objects/Methods.jl)
-formal: mathlib CategoryTheory.Over (morphisms from the terminal object)
+formal: mathlib CategoryTheory.Over.mkIdTerminal (sections are the morphisms from the terminal object), AlgebraicGeometry.algSpec.fullyFaithful (affine case: algebra maps A→R)
 needs: 037.over
 test: x²−2 over ℤ[√2]: two sections. not: a section is the same as a point of |X|.
 from: api:037-A05 leaf:037-r05
@@ -159,7 +159,7 @@ why: none
 origin: derived 037.base-change 036.point
 compute: Reduce coefficients.
 engines: Oscar: fiber (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Surfaces/EllipticSurface/EllipticSurface.jl)
-formal: mathlib AlgebraicGeometry.Scheme.Hom.fiber
+formal: mathlib AlgebraicGeometry.Scheme.Hom.fiber, AlgebraicGeometry.Scheme.Hom.fiberHomeo ; new for the geometric fibre and the comparison with A⊗_Rκ(𝔭)
 needs: 037.base-change 036.point
 test: xy = t over k[t]: fibre at 0 is two crossing lines. not: all fibres of a flat family are reduced if one is.
 from: api:037-A05 leaf:037-r05
@@ -172,7 +172,7 @@ why: the distinction finite type versus presentation: truth, Spec R/I with I not
 origin: native
 compute: By presentation.
 engines: none
-formal: mathlib AlgebraicGeometry.LocallyOfFinitePresentation
+formal: mathlib AlgebraicGeometry.LocallyOfFiniteType, AlgebraicGeometry.LocallyOfFinitePresentation, AlgebraicGeometry.QuasiCompact
 needs: 037.over
 test: 𝔸^n_S. not: Spec ℚ → Spec ℤ is of finite type.
 from:  ; spec 007 FR-001 finite presentation
@@ -185,7 +185,7 @@ why: none
 origin: native
 compute: Closedness of the diagonal on affine charts.
 engines: none
-formal: mathlib AlgebraicGeometry.IsSeparated
+formal: mathlib AlgebraicGeometry.IsSeparated, AlgebraicGeometry.IsSeparated.eq_valuativeCriterion
 needs: 036.fibre-product
 test: Affine and projective morphisms are separated. not: the line with doubled origin is.
 from:  ; spec 007 FR-001 separated, diagonal
@@ -198,7 +198,7 @@ why: Noetherian (coherence): truth of the coherent formulation
 origin: native
 compute: Decide for toric and embedded projective schemes from the presentation.
 engines: Oscar: is_proper (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/CoveredSchemes/Morphisms/MorphismFromRationalFunctions/Methods.jl)
-formal: mathlib AlgebraicGeometry.IsProper
+formal: mathlib AlgebraicGeometry.IsProper, AlgebraicGeometry.IsProper.eq_valuativeCriterion ; new for projective ⇒ proper, Chow's lemma and coherence of f_*
 needs: 037.separated 037.finite-type
 test: ℙ^n_S → S. not: 𝔸¹_k → Spec k is proper.
 from:  ; spec 007 FR-001 proper
@@ -224,7 +224,7 @@ why: integral Noetherian S, projective X (criterion): truth, for S = Spec k[ε] 
 origin: native
 compute: Tor_1 or local criterion; Gröbner bases with parameters.
 engines: Oscar: is_flat (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/CommutativeAlgebra/homological_algebra.md); Singular: flatteningStrat (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib)
-formal: mathlib AlgebraicGeometry.Flat
+formal: mathlib AlgebraicGeometry.Flat, AlgebraicGeometry.Flat.iff_flat_stalkMap, AlgebraicGeometry.UniversallyOpen.of_flat ; new for the criterion by Hilbert polynomials
 needs: 037.over
 test: xy = t over k[t] is flat. not: Bl_0𝔸² → 𝔸² is flat.
 from:  ; spec 007 FR-001 flat
@@ -237,7 +237,7 @@ why: lfp: truth, formally smooth maps like k → k(t^{1/p^∞}) are excluded
 origin: native
 compute: Jacobian minors generate the unit ideal.
 engines: Oscar: is_smooth (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/AffineSchemes/Objects/Properties.jl)
-formal: mathlib AlgebraicGeometry.Smooth
+formal: mathlib AlgebraicGeometry.Smooth, AlgebraicGeometry.SmoothOfRelativeDimension, AlgebraicGeometry.Scheme.Hom.smoothLocus (defined by standard smooth algebras), AlgebraicGeometry.Smooth.of_smooth_fiberToSpecResidueField ; new for the equivalences with regular geometric fibres and étale over 𝔸^n_S
 needs: 037.flat 037.finite-type quasicoherent-sheaves.differentials
 test: y² = x³+x over ℤ[½]. not: Spec ℤ[i] → Spec ℤ is smooth at 2.
 from:  ; spec 007 FR-001 smooth
@@ -250,7 +250,7 @@ why: connected S (Galois correspondence): truth, a degree is constant only there
 origin: native
 compute: Discriminant or Jacobian unit.
 engines: none
-formal: mathlib AlgebraicGeometry.Etale
+formal: mathlib AlgebraicGeometry.Etale, AlgebraicGeometry.FormallyUnramified ; new for finite étale covers and π_1^ét, from CategoryTheory.PreGaloisCategory
 needs: 037.smooth
 test: Spec K_1 → Spec K for finite separable K_1/K. not: Spec 𝔽_p(t^{1/p}) → Spec 𝔽_p(t) is unramified.
 from:  ; spec 007 FR-001 étale, unramified
@@ -263,7 +263,7 @@ why: fppf cover: truth of descent, a surjective map alone does not suffice
 origin: native
 compute: Nothing to compute; the item is a list of closure properties.
 engines: none
-formal: mathlib CategoryTheory.MorphismProperty.IsStableUnderBaseChange
+formal: mathlib CategoryTheory.MorphismProperty.IsStableUnderBaseChange, CategoryTheory.MorphismProperty.IsMultiplicative, AlgebraicGeometry.IsZariskiLocalAtTarget (with one instance for each class), CategoryTheory.MorphismProperty.DescendsAlong (instances for isomorphisms, open immersions, universally closed, finite type and presentation, smooth, étale) ; new for descent of affine, finite, proper, flat and closed immersions
 needs: 037.proper 037.finite 037.etale 037.base-change
 test: Proper maps compose. not: projective (closed in ℙ^n_S) is fppf-local on the base.
 from:  ; spec 007 FR-001 stability
@@ -276,7 +276,7 @@ why: proper: truth, 𝔸¹∖0 → 𝔸¹ is flat with χ(𝒪) of the fibres ju
 origin: native
 compute: Flatness by local criterion or Gröbner bases with constant Hilbert polynomial for projective f over an integral base.
 engines: Oscar: is_flat (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/CommutativeAlgebra/homological_algebra.md)
-formal: mathlib AlgebraicGeometry.IsFinite AlgebraicGeometry.Flat AlgebraicGeometry.IsProper
+formal: mathlib AlgebraicGeometry.IsFinite, AlgebraicGeometry.Flat, AlgebraicGeometry.IsProper, AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank (the degree of a cover) ; new for the Euler characteristic of a family
 needs: 037.finite 037.flat 037.proper 037.stability
 test: Spec ℤ[i] → Spec ℤ: degree 2, ramified at 2. not: the normalization of a node is in Cover.
 from:  ; spec 007 FR-004 covers and families as arrow loci
@@ -302,7 +302,7 @@ why: none
 origin: native
 compute: Hopf algebra identities.
 engines: none
-formal: mathlib CategoryTheory.Grp
+formal: mathlib CategoryTheory.Grp, CategoryTheory.GrpObj, AlgebraicGeometry.hopfSpec.fullyFaithful, AlgebraicGeometry.essImage_hopfSpec (commutative Hopf R-algebras and affine group schemes), CategoryTheory.Mod ; new for subgroup schemes and kernels
 needs: 037.over 076.is-hopf
 test: 𝔾_a, 𝔾_m, GL_n, μ_n; in characteristic p μ_p is nonreduced. not: a group structure on |G| suffices.
 from:  ; spec 007 FR-007 group objects and actions
@@ -315,7 +315,7 @@ why: orbits in affine opens: truth, Hironaka's threefold with an involution has 
 origin: native
 compute: Invariant rings.
 engines: Macaulay2: invariantRing (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/InvariantRing/html/index.html); Singular: invariant_ring (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/finvar.lib)
-formal: new (invariant subring and gluing)
+formal: new (gluing) ; mathlib Algebra.IsInvariant, Algebra.IsInvariant.isIntegral (A is integral over A^G)
 needs: 037.group-scheme 036.glue
 test: 𝔸²/±1 = V(xz−y²) over a field of characteristic ≠ 2. not: X → X/G is always étale.
 from:  ; spec 007 finite quotients

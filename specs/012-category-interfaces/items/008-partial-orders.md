@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: finite X and listed R: topological sort and closure.
 engines: Sage: Poset (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html) (a pair of elements and relations is always read this way, so it does not check transitivity of its input) ; Macaulay2: Posets::poset (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html) ; Oscar: partially_ordered_set (https://docs.oscar-system.org/stable/Combinatorics/posets/)
-formal: mathlib Relation.ReflTransGen (antisymmetry from acyclicity is new)
+formal: mathlib Relation.ReflTransGen (the closure) ; new for antisymmetry from acyclicity
 needs: preorders.generated-preorder 008.poset
 test: 1R2, 2R3 generates the 3-chain. not: 1R2, 2R1 on {1,2} is accepted.
 from: m:orders:Poset m:orders:cover_relations; Sage constructor from cover relations
@@ -210,7 +210,7 @@ why: directedness: truth (coequalizers create new relations and identifications)
 origin: native
 compute: representatives compared at each stage; only semidecidable for an infinite system.
 engines: none
-formal: new directed colimits of posets
+formal: mathlib PartOrdEmb.Limits.isColimitCocone (filtered colimits of posets along order embeddings, on the set colimit) ; new for monotone transition maps
 needs: 008.colimit
 test: ℕ = colim of chains {0<…<n}. not: 008.forget-to-sets preserves every coequalizer.
 from: ; mathematics (filtered colimits of relational structures)
@@ -301,7 +301,7 @@ why: finiteness: computability only.
 origin: native
 compute: finite: subgraph search, exponential in |Q|. Q finite and P infinite: semidecidable.
 engines: Sage: FinitePoset.has_isomorphic_subposet, isomorphic_subposets (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html)
-formal: mathlib PartOrdEmb
+formal: mathlib OrderEmbedding, PartOrdEmb (the category whose maps are the embeddings) ; new for the count by |Aut Q| and induced subposets
 needs: 008.embedding 001.hom-set
 test: the Boolean lattice on 3 atoms has 3 atoms, so it contains a 3-antichain. not: a chain contains a 2-antichain.
 from: m:orders:has_isomorphic_subposet m:orders:isomorphic_subposets m:orders:isomorphic_subposets_iterator
@@ -366,7 +366,7 @@ why: none
 origin: native
 compute: finite P: Idl(P) = P. Infinite P: elements given by cofinal sequences; inclusion not decidable.
 engines: none
-formal: mathlib Order.Ideal
+formal: mathlib Order.Ideal, Order.Ideal.principal (the map x ↦ ↓x), Order.isIdeal_sUnion_of_directedOn (directed unions) ; new for the universal property among posets with directed suprema
 needs: 008.principal-ideal 008.directed-completeness
 test: Idl(ℕ) = ℕ ∪ {ℕ}, one new top. not: the lower set {1,2,3} of (ℕ_{>0},∣) is a directed ideal.
 from: ; Mathlib Order/Ideal.lean
@@ -379,7 +379,7 @@ why: the condition is about infinite directed sets; a finite directed set has a 
 origin: native
 compute: true for finite P; otherwise by proof.
 engines: none
-formal: new DCPO as a category; Mathlib has ωCPO, for increasing sequences only
+formal: mathlib CompletePartialOrder (a chosen supremum of every directed subset, the empty one included, so with a least element), UpperScottContinuous (the morphisms) ; new for the version without least element and for DCPO as a category
 needs: 008.supremum
 test: ℕ ∪ {∞} is directed complete. not: (ℕ,≤) is directed complete.
 from: ; Mathlib Order/Category/OmegaCompletePartialOrder.lean
@@ -470,7 +470,7 @@ why: directedness for the colimit statement: in {x<a, x<b} the subset {a,b} is c
 origin: native
 compute: finite P: the least cofinal subset is the set of maximal elements. Infinite P: by proof.
 engines: none
-formal: mathlib IsCofinal, Order.cof
+formal: mathlib IsCofinal, Order.cof, Order.cof_eq_zero_iff, Order.cof_eq_one_iff, CategoryTheory.Functor.Final.colimitIso (colimits along a final functor) ; new for directedness of A and finality of its inclusion
 needs: 008.poset 008.subposet 002.cardinality
 test: the even numbers are cofinal in (ℕ,≤), cof(ℕ) = ℵ₀. not: the primes are cofinal in (ℕ_{>0},∣).
 from: ; Mathlib Order/Bounds/Defs.lean, SetTheory/Cardinal/Cofinality/Basic.lean
@@ -522,7 +522,7 @@ why: none is assumed; the remark says that maximal chains may be infinite.
 origin: native
 compute: finite P: paths in the Hasse diagram from minimal to maximal elements. Infinite P: existence uses choice, no algorithm.
 engines: Sage: FinitePoset.maximal_chains (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Macaulay2: Posets::maximalChains (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html) ; Oscar: maximal_chains (https://docs.oscar-system.org/stable/Combinatorics/posets/)
-formal: mathlib Flag
+formal: mathlib Flag, IsChain.exists_subset_flag (every chain lies in a maximal one)
 needs: 008.is-chain
 test: the Boolean lattice on 3 atoms has 6 maximal chains. not: every maximal chain of a finite poset has the same length (pentagon: lengths 2 and 3).
 from: m:orders:maximal_chains m:orders:maximal_chains_iterator m:orders:random_maximal_chain
@@ -535,7 +535,7 @@ why: none
 origin: native
 compute: finite P: maximal independent sets of the comparability graph. Infinite: no algorithm.
 engines: Sage: FinitePoset.maximal_antichains (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Macaulay2: Posets::maximalAntichains (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: mathlib IsMaxAntichain
+formal: mathlib IsMaxAntichain ; new for the existence above a given antichain, from zorn_subset_nonempty
 needs: 008.is-antichain
 test: in divisors of 12, {4,6} is maximal. not: {4} is maximal in divisors of 12.
 from: m:orders:maximal_antichains m:orders:random_maximal_antichain
@@ -548,7 +548,7 @@ why: none
 origin: native
 compute: finite P: graph components. Infinite P: equivalence semidecidable.
 engines: Sage: FinitePoset.connected_components, is_connected (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html)
-formal: new π₀ of a poset as the quotient by Relation.EqvGen
+formal: mathlib CategoryTheory.ConnectedComponents, CategoryTheory.decomposedEquiv (the coproduct of the components), CategoryTheory.IsConnected (all for P as a category, whose zigzags generate the relation of the statement)
 needs: 008.discrete 008.coproduct 001.quotient
 test: π₀(2-chain ⊔ 1) has 2 elements. not: (ℕ_{>0},∣) has infinitely many components.
 from: m:orders:connected_components m:orders:is_connected
@@ -626,7 +626,7 @@ why: none
 origin: native
 compute: finite P: closure system generated by the ↓x, output up to 2^|P|. Infinite: elements are cuts, order undecidable.
 engines: Sage: FinitePoset.completion_by_cuts, cuts (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html)
-formal: mathlib DedekindCut
+formal: mathlib DedekindCut, DedekindCut.principalEmbedding, DedekindCut.biSup_principal_left, DedekindCut.biInf_principal_right (join- and meet-density), DedekindCut.factorEmbedding (minimality) ; new for the unique isomorphism with every join- and meet-dense completion
 needs: 008.upper-bounds complete-lattices.is-complete 008.embedding
 test: DM(2-antichain) has 4 elements. not: DM(2-antichain) has 3 elements.
 from: m:orders:completion_by_cuts m:orders:cuts; Mathlib Order/Concept.lean
@@ -639,7 +639,7 @@ why: none
 origin: native
 compute: finite: topological sort. Computable infinite posets: a computable extension exists for an enumerated carrier.
 engines: Sage: FinitePoset.linear_extension (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html)
-formal: mathlib extend_partialOrder
+formal: mathlib extend_partialOrder ; new for the intersection of all linear extensions
 needs: 008.poset 009.linear-order
 test: divisors of 6 extend to 1<2<3<6. not: 1<6<2<3 is an extension.
 from: ; Mathlib Order/Extension/Linear.lean
@@ -665,7 +665,7 @@ why: well-foundedness: truth.
 origin: native
 compute: finite P: longest chain below x. Infinite: no algorithm.
 engines: none
-formal: mathlib WellFounded.rank
+formal: mathlib WellFounded.rank, WellFounded.rank_eq, WellFounded.rank_lt_of_rel ; new for minimality among strictly monotone maps
 needs: 008.is-well-founded 068.supremum
 test: rk(12) = 3 in divisibility. not: rk(12) = 5 in divisibility.
 from: ; Mathlib SetTheory/Ordinal/Rank.lean
@@ -678,7 +678,7 @@ why: none
 origin: native
 compute: finite P: longest path. Infinite P: lower bounds only.
 engines: Sage: FinitePoset.height (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) (counts elements, so its value is one more)
-formal: mathlib Order.height
+formal: mathlib Order.height, Order.krullDim, Order.krullDim_eq_iSup_height
 needs: 008.is-chain
 test: krull dimension of divisors of 12 is 3. not: krull dimension of divisors of 12 is 4.
 from: ; Mathlib Order/KrullDimension.lean

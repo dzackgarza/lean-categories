@@ -15,7 +15,7 @@ why: finite families for exhaustive enumeration
 origin: native
 compute: Algorithm X with dancing links, reduction to integer programming or SAT
 engines: Sage: sage.combinat.dlx {DLXMatrix, OneExactCover, AllExactCovers} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/dlx.html), sage.combinat.matrices.dancing_links dlx_solver (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/matrices/dancing_links.html), sage.combinat.matrices.dancing_links dancing_linksWrapper.{one_solution, all_solutions, number_of_solutions, restrict, split}, sage.combinat.matrices.dlxcpp {DLXCPP, OneExactCover, AllExactCovers} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/matrices/dlxcpp.html)
-formal: mathlib Setoid.IsPartition
+formal: mathlib Setoid.IsPartition (the condition on one solution, members nonempty) ; new for the problem, search and counting
 needs: 001.powerset
 test: {{1,2},{3},{2,3}} on {1,2,3} has the unique solution {{1,2},{3}}; not: a cover of X by members of 𝓢 always contains an exact cover.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.dlx * combinat.matrices.dancing_links * combinat.matrices.dlxcpp *
@@ -28,7 +28,7 @@ why: finite subsets, by definition of polyomino
 origin: native
 compute: orbits of a finite group
 engines: Sage: sage.combinat.tiling Polyomino (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/tiling.html), sage.combinat.tiling Polyomino.{canonical, isometric_copies, translated_copies, neighbor_edges, bounding_box}
-formal: new
+formal: new ; mathlib DiscreteTiling.Prototile, DiscreteTiling.PlacedTile (a subset with symmetry subgroup and its images under a group G acting on X)
 needs: 001.map
 test: the L-tromino has 4 rotated copies in the plane; not: a free tile and its reflection are always equal up to rotation.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.tiling *
@@ -41,7 +41,7 @@ why: finite region for enumeration; tiling the whole plane by a given finite til
 origin: native
 compute: exact cover solver
 engines: Sage: sage.combinat.tiling TilingSolver (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/tiling.html), sage.combinat.tiling TilingSolver.{is_suitable, number_of_solutions, solve, rows}
-formal: new
+formal: new ; mathlib DiscreteTiling.Protoset, DiscreteTiling.PlacedTile (tiles and placements, without the notion of a tiling)
 needs: exact-covers.exact-cover exact-covers.polyomino
 test: a 2×3 box has 3 domino tilings; not: a board with an even number of unit squares always has a domino tiling.
 from: cap:combinatorics.enumeration-and-structures

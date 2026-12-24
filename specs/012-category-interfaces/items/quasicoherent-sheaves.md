@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Projection.
 engines: none
-formal: new (bifibration structure of Modules)
+formal: mathlib AlgebraicGeometry.Scheme.Modules.pseudofunctor (X ↦ Mod(O_X) with f^* ⊣ f_*, the data of the bifibration) ; new for the total category and its projection
 needs: quasicoherent-sheaves.module
 test: (ℙ¹,O(1)) ↦ ℙ¹. not: it is faithful.
 from:  ; category structure
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Identity on sections.
 engines: none
-formal: mathlib AlgebraicGeometry.Scheme.Modules
+formal: mathlib SheafOfModules.toSheaf, AlgebraicGeometry.Scheme.Modules.toPresheaf (faithful, preserves limits) ; lean-categories LeanCategories/Algebra/Category/ModuleCat/Sheaf/Exactness.lean:115 (finite colimits)
 needs: quasicoherent-sheaves.module
 test: O_X ↦ O_X. not: it is full.
 from:  ; category structure
@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: Identity on presentations.
 engines: none
-formal: mathlib AlgebraicGeometry.tilde
+formal: mathlib AlgebraicGeometry.tilde, AlgebraicGeometry.tilde.adjunction, AlgebraicGeometry.tilde.fullyFaithfulFunctor, AlgebraicGeometry.essImage_tilde, AlgebraicGeometry.tildeEquiv
 needs: quasicoherent-sheaves.module 025.forget-to-sets
 test: (ℤ/2)~ is supported at (2). not: M ↦ M̃ into Mod(O_X) preserves infinite products.
 from: api:036-A02 leaf:036-r02 ; spec 007
@@ -68,7 +68,7 @@ why: locally Noetherian (coherent = finite type): truth, over k[x_1,x_2,…]-typ
 origin: native
 compute: By construction.
 engines: none
-formal: mathlib SheafOfModules.IsQuasicoherent
+formal: mathlib SheafOfModules.IsQuasicoherent, AlgebraicGeometry.isQuasicoherent_iff_isIso_fromTildeΓ (affine X) ; lean-categories LeanCategories/AlgebraicGeometry/Modules/Localization.lean:297 (criterion on affine opens), LeanCategories/AlgebraicGeometry/Modules/Quasicoherent/Colimits.lean:109 (colimits), LeanCategories/AlgebraicGeometry/Modules/Tensor/Product.lean:87 (tensor), LeanCategories/Schemes/Coherent.lean:29 (CoherentModuleCat) ; new for kernels, extensions and the Grothendieck property
 needs: quasicoherent-sheaves.tilde 036.noetherian
 test: Ideal sheaves of closed subschemes are quasi-coherent. not: the extension by zero j_!O_U for U = D(x) ⊂ 𝔸¹ is quasi-coherent.
 from:  ; spec 007 coherent
@@ -81,7 +81,7 @@ why: quasi-compact quasi-separated: truth, an infinite disjoint union pushes O t
 origin: native
 compute: Substitution; restriction of scalars.
 engines: Oscar: pushforward, pullback (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/IntersectionTheory/docs/src/AbstractVarietyMaps.md)
-formal: mathlib AlgebraicGeometry.Scheme.Modules
+formal: mathlib AlgebraicGeometry.Scheme.Modules.pullback, AlgebraicGeometry.Scheme.Modules.pushforward, AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ; lean-categories LeanCategories/AlgebraicGeometry/Modules/Pullback/Basic.lean:682 (f^* preserves QCoh), LeanCategories/AlgebraicGeometry/Modules/Quasicoherent/Pushforward/QuasiSeparated.lean:115 (f_* for qcqs f) ; new for the projection formula
 needs: quasicoherent-sheaves.quasi-coherent
 test: f^*O_Y = O_X. not: f^* is left exact for every f.
 from:  ; spec 007
@@ -94,7 +94,7 @@ why: none
 origin: native
 compute: Identity on generators.
 engines: none
-formal: mathlib AlgebraicGeometry.tilde (adjunction uniqueness)
+formal: mathlib AlgebraicGeometry.tilde.adjunction ; new for the two cells (uniqueness of adjoints)
 needs: quasicoherent-sheaves.pullback quasicoherent-sheaves.tilde 025.extension-of-scalars 025.restriction-of-scalars
 test: Fibre at 𝔭: M⊗κ(𝔭). not: f^* = f⁻¹.
 from: api:036-A04 leaf:036-r04
@@ -107,7 +107,7 @@ why: separated: truth, affine intersections; proper, coherent: truth, H⁰(𝔸�
 origin: native
 compute: Čech, or graded Ext/BGG on ℙ^n.
 engines: Oscar: sheaf_cohomology (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/ToricVarieties/cohomCalg.md); Macaulay2: HH (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html)
-formal: mathlib CategoryTheory.Sheaf.H
+formal: mathlib CategoryTheory.Sheaf.H (abelian sheaves on any site), CategoryTheory.GrothendieckTopology.MayerVietorisSquare.sequence_exact ; lean-categories LeanCategories/AlgebraicGeometry/Modules/AffineGlobalSections.lean:89 (Γ exact on quasi-coherent sheaves over Spec R) ; new for Γ(O_X)-modules, Čech comparison, vanishing, finiteness and χ
 needs: quasicoherent-sheaves.quasi-coherent
 test: h¹(ℙ¹,O(−2)) = 1. not: H^i(X,F) = 0 for X affine, F arbitrary abelian sheaf.
 from:  ; spec 007
@@ -133,7 +133,7 @@ why: none
 origin: native
 compute: Cokernel of the Jacobian matrix.
 engines: Oscar: cotangent_sheaf, tangent_sheaf (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/Sheaves.md); Macaulay2: cotangentSheaf (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Varieties/html/index.html)
-formal: mathlib KaehlerDifferential
+formal: mathlib KaehlerDifferential, KaehlerDifferential.linearMapEquivDerivation, KaehlerDifferential.exact_mapBaseChange_map, KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange (rings) ; lean-categories LeanCategories/Schemes/RelativeDifferentialsData.lean:110 (Δ^*(I/I²) from given conormal data) ; new for the sheaf on schemes and T
 needs: quasicoherent-sheaves.quasi-coherent
 test: Ω_{ℙ¹} = O(−2). not: I/I² → i^*Ω_X is injective for every Z (Z = Spec k[x]/x² ⊂ 𝔸¹, char 2).
 from:  ; spec 007
@@ -146,7 +146,7 @@ why: finitely presented: truth, over ∏𝔽_2 the module of a nonopen point is 
 origin: native
 compute: Fitting ideals.
 engines: none
-formal: mathlib Module.Projective
+formal: mathlib SheafOfModules.IsLocallyFree, SheafOfModules.IsFinitePresentation, Module.Flat.projective_of_finitePresentation (rings) ; lean-categories LeanCategories/Algebra/Category/ModuleCat/Sheaf/LocallyFree.lean:297 (tensor), LeanCategories/Algebra/Category/ModuleCat/Sheaf/Dualizable.lean:104 (dual), LeanCategories/AlgebraicGeometry/Modules/Pullback/Basic.lean:701 (pullback) ; new for V(F), det, Schur functors and semicontinuity
 needs: quasicoherent-sheaves.quasi-coherent 025.dual
 test: T_{ℙ²} is locally free of rank 2. not: the ideal sheaf I_p of a point p on a regular surface is locally free.
 from:  ; spec 007
@@ -159,7 +159,7 @@ why: finite presentation: truth, ℋom(⊕_ℕ O,O) = ∏_ℕ O on Spec ℤ is n
 origin: native
 compute: Hom and Ext of finitely presented modules on affine charts; truncated graded Ext on ℙ^n.
 engines: Macaulay2: sheafHom, sheafExt (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Varieties/html/index.html)
-formal: new (internal Hom of sheaves of modules)
+formal: lean-categories LeanCategories/AlgebraicGeometry/Modules/Tensor/Product.lean:82 (closed monoidal), LeanCategories/Algebra/Category/ModuleCat/Sheaf/InternalHom/Basic.lean:265 (sections over U), LeanCategories/AlgebraicGeometry/Modules/Dual.lean:73 (E^∨⊗G ≅ ℋom(E,G)) ; new for ℰxt, the spectral sequence and quasi-coherence of ℋom
 needs: quasicoherent-sheaves.quasi-coherent quasicoherent-sheaves.cohomology 025.dual
 test: ℰxt¹(O_p,O) ≅ O_p for a closed point p of a regular curve. not: Γ(X,ℰxt^i(F,G)) = Ext^i(F,G) for all X, F, G.
 from:  ; Hartshorne III.6 ; Macaulay2 Varieties sheafHom, sheafExt
@@ -172,7 +172,7 @@ why: finite type: truth, ⊕_p ℤ/p on Spec ℤ has as support the set of all c
 origin: native
 compute: Annihilator and Fitting ideals of a presentation on affine charts.
 engines: Macaulay2: annihilator (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html)
-formal: mathlib Module.support ; new (sheaf version)
+formal: mathlib Module.support, Module.support_eq_zeroLocus, Module.annihilator (modules over a ring) ; new for sheaves
 needs: quasicoherent-sheaves.quasi-coherent 025.annihilator 025.support
 test: Supp (R/I)~ = V(I). not: Supp F determines the scheme-theoretic support (O/𝔪 and O/𝔪²).
 from:  ; Stacks 01B4, 056J ; Mathlib RingTheory/Support
@@ -185,7 +185,7 @@ why: normal: truth, on the curve with local ring k[[t³,t⁴,t⁵]] the canonica
 origin: native
 compute: Double dual by Ext.
 engines: Macaulay2: reflexify (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/WeilDivisors/html/index.html)
-formal: mathlib Module.Dual.eval
+formal: mathlib Module.Dual.eval, Module.IsReflexive (modules over a ring) ; new for sheaves and for S₂
 needs: quasicoherent-sheaves.locally-free 036.normal
 test: On xy = z²: (x,z) is reflexive, not invertible, with (x,z)^{[2]} ≅ O. not: F^{⊗m} is reflexive if F is.
 from:  ; spec 007 reflexive sheaves, reflexive powers
@@ -224,7 +224,7 @@ why: generated in degree 1: truth, O(1) is not invertible on ℙ(1,1,2); Noether
 origin: native
 compute: Truncations and saturation.
 engines: Macaulay2: sheaf (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Varieties/html/index.html); Oscar: twist (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/CommutativeAlgebra/ModulesOverMultivariateRings/module_operations.md)
-formal: new (graded modules in Mathlib)
+formal: lean-categories LeanCategories/Schemes/ProjGradedModuleData.lean:111 (sections of M~ on Proj S as families of fractions) ; new for the sheaf, O(m), Γ_* and the equivalence
 needs: quasicoherent-sheaves.quasi-coherent 036.proj 078.object
 test: h⁰(ℙ^n,O(m)) = C(n+m,n) for m ≥ 0. not: M̃ ≅ Ñ implies M ≅ N.
 from: cap:schemes.projective-schemes

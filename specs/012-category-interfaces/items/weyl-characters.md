@@ -15,7 +15,7 @@ why: finite Weyl group: the numerator is a finite sum; infinite W needs a comple
 origin: native
 compute: all finite Cartan types
 engines: Sage: sage.combinat.root_system.weyl_characters WeylCharacterRing (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/weyl_characters.html), sage.combinat.root_system.weyl_characters WeylCharacterRing.{char_from_weights, lift_on_basis, irr_repr, adjoint_representation}, sage.combinat.root_system.weyl_characters WeylCharacterRing.Element.{highest_weight, multiplicity, is_irreducible}; Oscar: character (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/BasisLieHighestWeight/src/ModuleData.jl)
-formal: new invariants of AddMonoidAlgebra under a finite group
+formal: lean-categories LeanCategories.Algebra.weylFunctionCoefficientData (coefficients of the Weyl denominator, definition) ; new for invariants of AddMonoidAlgebra under a finite group and the characters χ_λ
 needs: based-root-systems.weyl-vector weyl-characters.weight-ring
 test: for A1, χ_2 = e^2 + 1 + e^-2 (weights in units of ω); not: χ_λ = Σ over the W-orbit of λ in general.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.weyl_characters WeylCharacterRing.{highest_root, simple_coroots, dynkin_diagram, extended_dynkin_diagram, level, affine_reflect, dot_reduce}
@@ -28,7 +28,7 @@ why: finite-dimensional weight spaces with finitely many weights make the charac
 origin: native
 compute: any X with decidable equality
 engines: Sage: sage.combinat.root_system.weyl_characters WeightRing (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/weyl_characters.html), sage.combinat.root_system.weyl_characters WeightRing.{space, wt_repr, weyl_character_ring, fundamental_weights, simple_roots, positive_roots}, sage.combinat.root_system.weyl_characters WeightRing.Element.{character, scale, shift, weyl_group_action}, sage.combinat.root_system.root_lattice_realizations RootLatticeRealizations.Algebras (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_lattice_realizations.html), sage.combinat.root_system.root_lattice_realization_algebras Algebras.ElementMethods.{acted_upon, expand} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_lattice_realization_algebras.html)
-formal: mathlib AddMonoidAlgebra
+formal: mathlib AddMonoidAlgebra ; lean-categories LeanCategories.Algebra.formalCharacterData (Σ dim V_μ e^μ, definition) ; new for the action of W and additivity and multiplicativity
 needs: based-root-systems.weight-action
 test: e^λ·e^μ = e^{λ+μ}; not: the weight ring of a rank 1 lattice is a polynomial ring (it is Laurent polynomials).
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.weyl_characters * combinat.root_system.root_lattice_realization_algebras Algebras.ParentMethods.{classical, q_project, q_project_on_basis}
@@ -41,7 +41,7 @@ why: finite type: used for positive definiteness; the affine version needs α wi
 origin: native
 compute: finite; recursion on dominant weights below λ
 engines: Sage: sage.combinat.root_system.weyl_characters irreducible_character_freudenthal (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/weyl_characters.html), sage.combinat.root_system.weyl_characters WeylCharacterRing.Element.weight_multiplicities; Oscar: dominant_character (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/SSLieAlgebraModule.jl), dominant_weights; GAP: DominantCharacter (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/lierep.gd), DominantWeights
-formal: new
+formal: new from lean-categories LeanCategories.Algebra.weightMultiplicity (dim V_μ, definition)
 needs: weyl-characters.object root-systems.scalar-product
 test: the zero weight of the adjoint character of A2 has multiplicity 2; not: every weight multiplicity of A2 characters is 1.
 from: cap:combinatorics.enumeration-and-structures
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: a weight map given by a matrix; apply and re-expand in irreducibles
 engines: Sage: sage.combinat.root_system.branching_rules {branch_weyl_character, branching_rule, branching_rule_from_plethysm, maximal_subgroups} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/branching_rules.html), sage.combinat.root_system.branching_rules BranchingRule.{Rtype, Stype, branch, describe}, sage.combinat.root_system.weyl_characters WeylCharacterRing.Element.branch (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/weyl_characters.html), sage.combinat.root_system.weyl_characters WeylCharacterRing.{maximal_subgroup, maximal_subgroups}
-formal: new
+formal: new from AddMonoidAlgebra.mapDomainRingHom (the ring map induced by X_G → X_H)
 needs: weyl-characters.object weyl-characters.weight-multiplicities
 test: restricting χ_{ω_1} of A2 to A1 gives χ_1 + χ_0; not: restriction sends irreducible characters to irreducible ones.
 from: cap:combinatorics.enumeration-and-structures

@@ -28,7 +28,7 @@ why: finite limits: truth, an infinite power of a two-element lattice is infinit
 origin: native
 compute: immediate.
 engines: none
-formal: new inclusion
+formal: lean-categories CasCatalogue.ClassifierIdentity.FinBddLat, CasCatalogue.ClassifierIdentity.FinBddLat.toBddLat (finite bounded lattices with bounded maps); new for all lattice maps and the empty lattice
 needs: finite-lattices.is-finite
 test: 2² × 2² is finite. not: infinite products of finite lattices are finite.
 from: ; mathematics
@@ -41,7 +41,7 @@ why: finiteness: truth, [0,1] ⊂ ℝ has every element but 0 join-irreducible a
 origin: native
 compute: finite L.
 engines: Sage: FiniteLatticePosets.ParentMethods.irreducibles_poset, join_irreducibles_poset, meet_irreducibles_poset (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_lattice_posets.html)
-formal: new Irr(L) and its completion
+formal: mathlib SupIrred, InfIrred, DedekindCut (the completion of any poset); new the isomorphism of L with the completion of Irr(L)
 needs: order-lattices.join-irreducible 008.dedekind-macneille 008.subposet
 test: for divisors of 12: {2,3,4,6}. not: J(M₃) ∪ M(M₃) is all of M₃.
 from: op:finite_lattice_posets:FiniteLatticePosets.ParentMethods.irreducibles_poset op:finite_lattice_posets:FiniteLatticePosets.ParentMethods.join_irreducibles_poset op:finite_lattice_posets:FiniteLatticePosets.ParentMethods.meet_irreducibles_poset
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: finite L.
 engines: Sage: FiniteLatticePoset.day_doubling (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html) (its documentation states x ≤ y ⇒ (x,1) ≤ (y,0), which fails in the output for x, y ∈ C)
-formal: new Day's doubling
+formal: lean-categories CasCatalogue.ClassifierIdentity.DayDoubling (the ordered set for a subset), CasCatalogue.ClassifierIdentity.DayDoubling.bundle (the lattice, for an interval [a,b]); new for convex subsets that are not intervals and the projection to L
 needs: order-lattices.lattice 008.interval
 test: doubling one point of the 1-chain gives the 2-chain. not: |L[C]| = 2|L| for every C.
 from: m:orders:day_doubling
@@ -145,7 +145,7 @@ why: finiteness: counting.
 origin: native
 compute: finite L.
 engines: Sage: FiniteLatticePoset.is_extremal, is_left_modular (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html) ; Sage: FiniteLatticePoset.is_trim (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html)
-formal: new extremal and trim lattices
+formal: lean-categories CasCatalogue.ClassifierIdentity.IsExtremal, CasCatalogue.ClassifierIdentity.IsTrim, CasCatalogue.ClassifierIdentity.IsLeftModular (for nonempty L); new that finite distributive lattices are trim
 needs: order-lattices.join-irreducible order-lattices.is-modular-element 008.height-of-element
 test: the pentagon is trim. not: M₃ is extremal.
 from: m:orders:is_extremal m:orders:is_trim m:orders:is_left_modular cat:lattice_posets:LatticePosets.Extremal cat:lattice_posets:LatticePosets.Trim op:lattice_posets:LatticePosets.SubcategoryMethods.Extremal op:lattice_posets:LatticePosets.SubcategoryMethods.Trim op:lattice_posets:LatticePosets.Extremal.ParentMethods.is_extremal op:lattice_posets:LatticePosets.Trim.ParentMethods.is_trim op:lattice_posets:LatticePosets.Trim.extra_super_categories

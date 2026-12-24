@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: finite; lazily for infinite
 engines: Sage: sage.combinat.words.words {Words, FiniteWords, InfiniteWords} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/words/words.html), sage.combinat.words.word Word (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/words/word.html), sage.combinat.words.finite_word FiniteWord_class.{concatenate, abelian_vector, evaluation_dict} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/words/finite_word.html), sage.combinat.words.abstract_word Word_class.length (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/words/abstract_word.html); GAP: FreeMonoid (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/monoid.gd)
-formal: mathlib FreeMonoid
+formal: mathlib FreeMonoid, FreeMonoid.of, FreeMonoid.lift, FreeMonoid.countP (finite words and letter counts) ; new (infinite and bi-infinite words with the left action of finite words)
 needs: 012.free-monoid
 test: |A*_n| = |A|^n; not: A* is commutative for |A| = 2.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.words.word * combinat.words.words * combinat.words.word_datatypes * combinat.words.word_infinite_datatypes * combinat.words.word_char * combinat.words.abstract_word * combinat.words.alphabet * combinat.words.infinite_word * combinat.words.word_options *
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: suffix tree for finite words
 engines: Sage: sage.combinat.words.finite_word FiniteWord_class.{factor_set, number_of_factors, factor_complexity, abelian_complexity, left_special_factors, bispecial_factors, return_words, rauzy_graph, suffix_tree, is_balanced, critical_exponent, topological_entropy} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/words/finite_word.html), sage.combinat.words.suffix_trees {SuffixTrie, ImplicitSuffixTree} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/words/suffix_trees.html)
-formal: new
+formal: new (for bi-infinite words the patterns on a finite shape are in Mathlib as SymbolicDynamics.FullShift.LanguageOn, and entropy as Dynamics.coverEntropy)
 needs: words.word
 test: Fibonacci word has p(n) = n+1; not: bounded complexity implies a periodic word from the start.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.words.suffix_trees * combinat.words.finite_word *
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: linear time
 engines: Sage: sage.combinat.words.finite_word FiniteWord_class.{border, periods, has_period, is_primitive, primitive, exponent, is_square_free, is_cube_free, is_overlap, is_conjugate_with, conjugates, quasiperiods, good_suffix_table, squares} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/words/finite_word.html)
-formal: mathlib List.IsRotated
+formal: mathlib List.HasPeriod, List.HasPeriod.gcd (the theorem of Fine and Wilf), List.IsRotated (conjugacy) ; new (borders, primitive roots, exponents, powers and search)
 needs: words.word
 test: a word of length 6 with periods 3 and 4 has period 1; not: abab is primitive.
 from: cap:combinatorics.enumeration-and-structures
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: linear time
 engines: Sage: sage.combinat.words.finite_word FiniteWord_class.{palindromes, lengths_maximal_palindromes, defect, is_palindrome, iterated_left_palindromic_closure, lacunas} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/words/finite_word.html), sage.combinat.words.abstract_word Word_class.iterated_right_palindromic_closure (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/words/abstract_word.html)
-formal: mathlib List.Palindrome
+formal: mathlib List.Palindrome, List.Palindrome.iff_reverse_eq (the notion) ; new (defect, maximal lengths, palindromic closure)
 needs: words.word
 test: defect(abca) = 1; not: every word has defect 0.
 from: cap:combinatorics.enumeration-and-structures
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: finite A
 engines: Sage: sage.combinat.words.morphism WordMorphism (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/words/morphism.html), sage.combinat.words.morphism WordMorphism.{incidence_matrix, is_primitive, is_injective, image, is_uniform, conjugate, list_of_conjugates, growing_letters, letter_growth_types, dual_map}
-formal: mathlib FreeMonoid.lift | mathlib FreeMonoid.map
+formal: mathlib FreeMonoid.lift, FreeMonoid.map, InformationTheory.IsUniquelyDecodable (codes) ; new (incidence matrices and the classes of morphisms)
 needs: words.word 012.free-monoid matrices-r.matrix
 test: Thue-Morse 0 ↦ 01, 1 ↦ 10 is uniform and primitive; not: incidence matrix determines φ.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.words.morphism *
@@ -132,7 +132,7 @@ why: finite A for Higman's lemma (or well-ordered letters)
 origin: native
 compute: direct
 engines: Sage: sage.combinat.words.finite_word FiniteWord_class.{lex_less, deg_lex_less, inv_lex_less, deg_inv_lex_less, deg_rev_lex_less, is_subword_of} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/words/finite_word.html)
-formal: new
+formal: mathlib List.instLinearOrder, List.Shortlex, List.Shortlex.wf, Set.PartiallyWellOrderedOn.partiallyWellOrderedOn_sublistForall₂ (lexicographic and shortlex order, and the lemma of Higman) ; new (the inverse lexicographic versions)
 needs: words.word 009.linear-order
 test: b > aab lexicographically; not: lexicographic order on A* is well-founded for |A| ≥ 2.
 from: cap:combinatorics.enumeration-and-structures
@@ -145,7 +145,7 @@ why: finite alphabet of steps for the standard grids; the map word to path is de
 origin: native
 compute: direct
 engines: Sage: sage.combinat.words.paths {WordPaths, WordPaths_all, WordPaths_square_grid, WordPaths_cube_grid} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/words/paths.html)
-formal: new
+formal: new (Mathlib has only DyckWord, balanced words in two letters)
 needs: words.morphisms 025.free
 test: rrUUllDD on the square grid is closed of area 4; not: closed paths are simple.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.words.paths *

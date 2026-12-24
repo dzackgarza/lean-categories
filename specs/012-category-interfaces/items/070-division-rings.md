@@ -132,7 +132,7 @@ why: Ore: the free algebra k⟨x,y⟩ has no such localisation, though it embeds
 origin: derived 020.ore-localization
 compute: left fractions with common multiples from left gcds
 engines: Sage: OreFunctionField (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/ore_function_field.py) ; AbstractAlgebra: fraction_field (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Fraction.jl)
-formal: mathlib OreLocalization
+formal: mathlib nonempty_oreSet_of_strongRankCondition (Noetherian domains are Ore, by StrongRankCondition.of_isNoetherian), OreLocalization.instDivisionRingNonZeroDivisors ; new for the adjunction and K(x;σ,δ)
 needs: 020.ore-localization 020.skew-polynomial-ring 070.is-division-ring
 test: ℂ(x;conj) is a division ring of infinite dimension over ℂ; not: it is commutative.
 from: Sage OreFunctionField ; Mathlib RingTheory/OreLocalization

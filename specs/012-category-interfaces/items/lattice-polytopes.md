@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Convex hull.
 engines: Sage: LatticePolytope, LatticePolytopeClass.vertices (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/lattice_polytope.html); Macaulay2: convexHull (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Polyhedra/html/index.html)
-formal: mathlib convexHull
+formal: mathlib Convexity.IsPolytope (convex hull of finitely many points), convexHull, Set.extremePoints, affineSpan ; new for the pair with the lattice M and for M_Δ
 needs: convex-polyhedra.from-points
 test: conv{0,e_1,e_2}. not: conv{0,½} is a lattice polytope in ℤ.
 from: cap:discrete-geometry.lattice-polytopes

@@ -15,7 +15,7 @@ why: simply connected and proper for existence, base point with direction for un
 origin: native
 compute: Szegő kernel through the Kerzman–Stein integral equation, Nyström method
 engines: Sage: sage.calculus.riemann Riemann_Map (https://github.com/sagemath/sage/tree/10.9/src/sage/calculus), sage.calculus.riemann Riemann_Map.{riemann_map, get_szego, get_theta_points, compute_on_grid}
-formal: mathlib ConformalAt | new Riemann mapping theorem
+formal: new Riemann mapping theorem and Ahlfors map (Mathlib has the Schwarz lemma Complex.dist_le_dist_of_mapsTo_ball for uniqueness and ConformalAt for conformality at one point, antiholomorphic maps included)
 needs: smooth-maps.complex-coordinates
 test: the upper half-plane is conformal to the disc by (z−i)/(z+i); not: C is conformal to the disc.
 from: cap:calculus.documented-operations; Sage names of the same operation: calculus.riemann *

@@ -93,7 +93,7 @@ why: disc f or 2 a nonzerodivisor (invariants only): for R = F_2, f = t² the gr
 origin: native
 compute: direct towers
 engines: Sage: sage.algebras.splitting_algebra {SplittingAlgebra, solve_with_extension} (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/splitting_algebra.html), sage.algebras.splitting_algebra SplittingAlgebra.{splitting_roots, is_completely_split, lifting_map, defining_polynomial}
-formal: new
+formal: mathlib Polynomial.UniversalFactorizationRing, Polynomial.UniversalFactorizationRing.homEquiv (the universal factorization of a monic f into two monic factors of degrees m and k), MvPolynomial.esymmAlgEquiv (the symmetric polynomials) ; new for the full splitting algebra, its rank n!, the action of S_n and the invariants
 needs: 022.quotient 022.polynomial-ring
 test: f = t²-a: rank 2; not: R_f is a field whenever R is a field and f irreducible.
 from: cap:algebras.specialized-noncommutative cap:algebras.splitting-algebra; Sage names of the same operation: algebras.splitting_algebra *

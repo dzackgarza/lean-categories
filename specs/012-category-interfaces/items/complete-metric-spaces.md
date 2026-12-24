@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: by proof; finite spaces are complete.
 engines: none
-formal: mathlib CompleteSpace
+formal: mathlib CompleteSpace, IsClosed.completeSpace_coe, IsComplete.isClosed
 needs: 083.metric-space
 test: ℝ, ℚ_p. not: ℚ.
 from: cat:metric_spaces:MetricSpaces.Complete op:metric_spaces:MetricSpaces.SubcategoryMethods.Complete
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib CompleteSpace
+formal: new full subcategory of metric spaces cut out by CompleteSpace (Mathlib has the reflective subcategory CpltSepUniformSpace of uniform spaces only)
 needs: complete-metric-spaces.is-complete
 test: finite products of complete spaces are complete. not: images of complete spaces under nonexpansive maps are complete.
 from: cat:metric_spaces:MetricSpaces.Complete.CartesianProducts op:metric_spaces:MetricSpaces.Complete.CartesianProducts.extra_super_categories
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: points as fast Cauchy sequences (d(x_n,x_m) ≤ 2^{−min(n,m)}); distances to any precision; equality co-semidecidable.
 engines: none
-formal: mathlib UniformSpace.Completion, UniformSpace.Completion.instMetricSpace
+formal: mathlib UniformSpace.Completion, UniformSpace.Completion.instMetricSpace, UniformSpace.Completion.coe_isometry, UniformSpace.Completion.extension, UniformSpace.Completion.uniformContinuous_extension, UniformSpace.Completion.extension_unique, LipschitzWith.completion_extension
 needs: complete-metric-spaces.is-complete uniform-spaces.completion
 test: ℚ ↦ ℝ and ℤ with the p-adic distance ↦ ℤ_p. not: X̂ is compact for every bounded X.
 from: ; Mathlib Topology/MetricSpace/Completion.lean
@@ -67,7 +67,7 @@ why: countability: truth, the uncountably many dense open sets ℝ∖{x}, x ∈ 
 origin: native
 compute: a point of the intersection is computable from effective dense open sets.
 engines: none
-formal: mathlib BaireSpace
+formal: mathlib BaireSpace.of_completelyPseudoMetrizable, BaireSpace.of_t2Space_locallyCompactSpace
 needs: complete-metric-spaces.is-complete 082.closure-interior
 test: ℝ is uncountable. not: ℚ has this property.
 from: ; Mathlib Topology/Baire/CompleteMetrizable.lean
@@ -80,7 +80,7 @@ why: countability is part of the definition.
 origin: native
 compute: with a dense sequence and computable distance: computable Polish spaces.
 engines: none
-formal: mathlib PolishSpace
+formal: mathlib PolishSpace, IsOpen.polishSpace (countable products are an instance there)
 needs: complete-metric-spaces.is-complete 082.countability 083.to-topological-spaces
 test: ℝ∖ℚ. not: ℚ.
 from: ; Mathlib Topology/MetricSpace/Polish.lean

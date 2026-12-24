@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: none
 engines: Sage: sage.combinat.ncsym.ncsym SymmetricFunctionsNonCommutingVariables (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/ncsym/ncsym.html)
-formal: new
+formal: new from Nat.bell (ranks)
 needs: 075.free-algebra set-partitions.set-partition
 test: degree 3 has rank 5; not: it is commutative.
 from: cap:combinatorics.enumeration-and-structures
@@ -28,7 +28,7 @@ why: (b−1)! units for e and h: in degree 3 the coefficient of p_{123} in e_{12
 origin: native
 compute: Möbius functions
 engines: Sage: sage.combinat.ncsym.ncsym SymmetricFunctionsNonCommutingVariables.{elementary, homogeneous, powersum, coarse_powersum, deformed_coarse_powersum, supercharacter, x_basis} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/ncsym/ncsym.html), sage.combinat.ncsym.ncsym {matchings, nesting}
-formal: new
+formal: new from Finpartition.instPartialOrder and IncidenceAlgebra.mu (refinement order and Möbius function of an incidence algebra)
 needs: set-partitions.refinement-order
 test: p_π p_σ = p_{π|σ}; not: m_πm_σ = m_{π|σ}.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.ncsym.ncsym * combinat.ncsym.bases *

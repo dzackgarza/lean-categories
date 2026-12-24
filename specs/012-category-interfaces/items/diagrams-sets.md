@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: finite J: finite table; J=(ℕ,≤): a program n↦(D(n)→D(n+1)); relations are checked by equality of maps, decidable for listed finite sets.
 engines: CAP: CapFunctor (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/CategoriesCategory.gd)
-formal: mathlib CategoryTheory.Functor, CategoryTheory.Paths.lift
+formal: mathlib CategoryTheory.Functor, CategoryTheory.Paths.lift (free category on a quiver), CategoryTheory.Quotient.lift (relations)
 needs: categories.functor-category categories.underlying-quiver 001.map
 test: a functor from the cospan category is a pair X→Z←Y. not: any family of sets and maps on the arrows of a poset is a diagram.
 from: none ; survey 1.7, Mathlib.CategoryTheory.Types.Basic
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: those of Sets at each j.
 engines: none
-formal: mathlib CategoryTheory.Limits.evaluationJointlyReflectsLimits, CategoryTheory.evaluation
+formal: mathlib CategoryTheory.Limits.evaluationJointlyReflectsLimits, CategoryTheory.Limits.evaluationJointlyReflectsColimits, CategoryTheory.NatTrans.mono_iff_mono_app, CategoryTheory.NatTrans.epi_iff_epi_app, CategoryTheory.NatTrans.isIso_iff_isIso_app
 needs: diagrams-sets.diagram 001.limit 001.colimit categories.evaluation
 test: the pullback of two transformations has value the pullback at j. not: an epimorphism of diagrams has a section (J=Bℤ/2: ℤ/2→1 with ℤ/2 acting by translation).
 from: none ; Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: finite J with listed finite values: by filtering the product. Infinite J: membership of a given family is only refutable.
 engines: none
-formal: mathlib CategoryTheory.Limits.lim, CategoryTheory.Limits.constLimAdj, CategoryTheory.Functor.sections
+formal: mathlib CategoryTheory.Limits.lim, CategoryTheory.Limits.constLimAdj, CategoryTheory.Functor.sections, CategoryTheory.Limits.Types.limitEquivSections
 needs: diagrams-sets.diagram 001.limit
 test: for J=Bℤ/2 it gives the fixed points. not: lim preserves surjections (the example ℤ/2→1 gives ∅→1).
 from: none ; survey 1.7, Mathlib.CategoryTheory.Limits.Types.Limits
@@ -54,7 +54,7 @@ why: filtered for finite limits: J discrete on 2 objects, D=E=const 1: colim(D×
 origin: native
 compute: finite J and listed values: union-find. For infinite J equality in the colimit is semi-decidable.
 engines: none
-formal: mathlib CategoryTheory.Limits.colimConstAdj, CategoryTheory.IsFiltered, CategoryTheory.Limits.filtered_colim_preservesFiniteLimits_of_types
+formal: mathlib CategoryTheory.Limits.colim, CategoryTheory.Limits.colimConstAdj, CategoryTheory.Functor.ColimitType, CategoryTheory.Limits.Types.colimitEquivColimitType
 needs: diagrams-sets.diagram 001.colimit
 test: for J=Bℤ/2 it gives the set of orbits. not: colim preserves products for J=Bℤ/2 (ℤ/2×ℤ/2 has 2 orbits).
 from: none ; survey 1.7, Mathlib.CategoryTheory.Limits.Types.Colimits
@@ -80,7 +80,7 @@ why: none
 origin: derived categories.elements categories.connected-components
 compute: as diagrams-sets.colimit-functor.
 engines: none
-formal: mathlib CategoryTheory.Functor.Elements, CategoryTheory.ConnectedComponents
+formal: new (bijection between CategoryTheory.Functor.ColimitType and CategoryTheory.ConnectedComponents of CategoryTheory.Functor.Elements)
 needs: diagrams-sets.colimit-functor categories.elements categories.connected-components
 test: D representable gives ∫D with an initial object, so colim J(j,−)≅1. not: colim D≅Ob(∫D).
 from: none ; survey 1.7
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: from a∈D(j): η_k(u)=D(u)(a).
 engines: none
-formal: mathlib CategoryTheory.yoneda, CategoryTheory.coyoneda, CategoryTheory.yonedaEquiv
+formal: mathlib CategoryTheory.coyoneda, CategoryTheory.coyonedaEquiv, CategoryTheory.Coyoneda.fullyFaithful ; new for the preservation of the limits of J^op by j↦J(j,−) as a functor to Fun(J,Sets)
 needs: categories.hom-functor categories.evaluation
 test: natural transformations from Sets(1,−) to P_direct correspond to the 2 elements of P(1). not: every D is representable (D=∅).
 from: none ; survey 1.7, Mathlib.CategoryTheory.Yoneda
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: finite J: search for an initial object.
 engines: none
-formal: mathlib CategoryTheory.Functor.IsRepresentable, CategoryTheory.Functor.RepresentableBy
+formal: mathlib CategoryTheory.Functor.IsCorepresentable, CategoryTheory.Functor.CorepresentableBy, CategoryTheory.Functor.Elements.isInitialOfCorepresentableBy, CategoryTheory.Functor.Elements.corepresentableByOfIsInitial
 needs: diagrams-sets.yoneda categories.elements
 test: P with preimages:Sets^op→Sets is represented by [2] with {1}. not: P with direct images is representable (Sets(X,1)=1 but P(1) has 2 elements).
 from: none ; Mathlib.CategoryTheory.Yoneda
@@ -158,7 +158,7 @@ why: fully faithful: as in diagrams-sets.left-kan-extension, for u:1⊔1→1 the
 origin: native
 compute: finite k↓u with listed values, or a finite initial subcategory.
 engines: none
-formal: mathlib CategoryTheory.Functor.rightKanExtension, CategoryTheory.Functor.ran
+formal: mathlib CategoryTheory.Functor.rightKanExtension, CategoryTheory.Functor.ran, CategoryTheory.Functor.ranAdjunction, CategoryTheory.Functor.pointwiseRightKanExtension
 needs: categories.comma diagrams-sets.restriction
 test: from finite sets to sets, the extension of the inclusion sends X to the set of ultrafilters on X. not: it is the identity on infinite sets.
 from: none ; survey 1.7, Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
@@ -184,7 +184,7 @@ why: none
 origin: derived diagrams-sets.left-kan-extension categories.adjunction
 compute: iterated colimit against colimit.
 engines: none
-formal: mathlib CategoryTheory.Adjunction.leftAdjointUniq, CategoryTheory.Adjunction.comp
+formal: new (from CategoryTheory.Functor.lanAdjunction, CategoryTheory.Adjunction.comp and CategoryTheory.Adjunction.leftAdjointUniq)
 needs: diagrams-sets.left-kan-extension categories.adjunction
 test: v:K→1 gives colim Lan_uD≅colim D. not: lim Lan_uD≅lim D.
 from: none ; survey 1.7
@@ -223,7 +223,7 @@ why: none
 origin: native
 compute: finite J with listed values.
 engines: none
-formal: mathlib CategoryTheory.Limits.coend, CategoryTheory.Limits.end_
+formal: mathlib CategoryTheory.Limits.Types.end_, CategoryTheory.Limits.Types.coend (the explicit sets), CategoryTheory.Limits.end_, CategoryTheory.Limits.coend ; new for Nat(F,G) as an end and for F⊗_JG
 needs: 001.coequalizer 001.equalizer categories.natural-transformation
 test: J(−,k)⊗_JG≅G(k). not: ∫^jD(j,j)≅⊔_jD(j,j).
 from: none ; survey 1.7, Mathlib.CategoryTheory.Limits.Shapes.End
@@ -236,7 +236,7 @@ why: finite J: I=ℕ, J discrete ℕ, D(i,j)=[1] if i≥j and ∅ otherwise: lef
 origin: native
 compute: the inverse picks one stage i dominating the finitely many stages used.
 engines: none
-formal: mathlib CategoryTheory.Limits.filtered_colim_preservesFiniteLimits_of_types
+formal: mathlib CategoryTheory.Limits.colimitLimitToLimitColimit_isIso, CategoryTheory.Limits.filtered_colim_preservesFiniteLimits_of_types, CategoryTheory.IsSifted.colim_preservesFiniteProducts_of_isSifted ; new for coproducts with connected limits
 needs: diagrams-sets.limit-functor diagrams-sets.colimit-functor
 test: (⋃X_i)×(⋃Y_i)=⋃(X_i×Y_i) for increasing unions. not: (⋃_i X_i)^ℕ=⋃_i X_i^ℕ.
 from: none ; survey 1.4, Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit

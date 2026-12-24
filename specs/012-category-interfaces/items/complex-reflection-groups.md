@@ -41,7 +41,7 @@ why: a finite generating set exists because the group is finite or given with ch
 origin: native
 compute: finite W: tables (Broué-Malle-Rouquier); coset enumeration
 engines: Sage: sage.categories.complex_reflection_or_generalized_coxeter_groups ComplexReflectionOrGeneralizedCoxeterGroups.ParentMethods.simple_reflection_orders (https://doc.sagemath.org/html/en/reference/categories/sage/categories/complex_reflection_or_generalized_coxeter_groups.html), sage.combinat.root_system.reflection_group_complex ComplexReflectionGroup.{braid_relations, cartan_matrix} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/reflection_group_complex.html); Chevie.jl: diagram (https://github.com/jmichel7/Chevie.jl/blob/dfbb4cef4f148d6c271613a22cc807833ea45f34/src/Diagrams.jl), braid_relations (https://github.com/jmichel7/Chevie.jl/blob/dfbb4cef4f148d6c271613a22cc807833ea45f34/src/CoxGroups.jl)
-formal: mathlib PresentedGroup
+formal: mathlib PresentedGroup (generators and relations in general), CoxeterMatrix.Group (all e_i = 2) ; new for the presentations of complex reflection groups and Shephard groups
 needs: complex-reflection-groups.reflections-and-hyperplanes coxeter-systems.from-coxeter-matrix
 test: 3[3]3 is G_4, of order 24; not: 3[4]3 has order 24 (it is G_5, order 72).
 from: op:complex_reflection_or_generalized_coxeter_groups:ComplexReflectionOrGeneralizedCoxeterGroups.ParentMethods.simple_reflection_orders cap:combinatorics.enumeration-and-structures
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: one-line notation with colours; composition formula; length and descents
 engines: Sage: sage.combinat.colored_permutations {ColoredPermutations, ColoredPermutation, SignedPermutations, SignedPermutation} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/colored_permutations.html), sage.combinat.colored_permutations ShephardToddFamilyGroup; GAP: WreathProduct (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/gprd.gd)
-formal: new subgroup of units of matrices; SemidirectProduct
+formal: new for the subgroups of monomial matrices ; mathlib SemidirectProduct (the ambient construction of μ_r^n ⋊ S_n)
 needs: complex-reflection-groups.presentation
 test: |G(3,1,2)| = 18; not: |G(4,2,2)| = 32 (it is 16).
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.colored_permutations *

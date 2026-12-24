@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.symmetric_group_algebra SymmetricGroupAlgebra_n.tabloid_module (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/symmetric_group_algebra.html), sage.combinat.specht_module TabloidModule (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/specht_module.html)
-formal: new
+formal: mathlib Representation.ofMulAction (permutation module of a set with group action) ; new for tabloids and the basis of Hom(M^λ,M^μ)
 needs: young-tableaux.tabloids 025.from-action
 test: rank n!/Πλ_i!; not: M^λ is irreducible for λ = (n-1,1).
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.specht_module *
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: integral matrices
 engines: Sage: sage.combinat.symmetric_group_algebra SymmetricGroupAlgebra_n.{specht_module, specht_module_dimension} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/symmetric_group_algebra.html), sage.combinat.diagram Diagram.{specht_module, specht_module_dimension} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/diagram.html); Macaulay2: spechtPolynomials (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/SpechtModule.m2), straighteningAlgorithm
-formal: new
+formal: new from YoungDiagram (shapes)
 needs: symmetric-group-representations.permutation-modules young-tableaux.standard
 test: rank S^{(2,1)} = 2; not: S^{(2)} and S^{(1,1)} are non-isomorphic over F_2.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.diagram *
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.symmetric_group_algebra SymmetricGroupAlgebra_n.{murphy_basis, murphy_basis_element, kazhdan_lusztig_cellular_basis, kazhdan_lusztig_basis_element, cell_module, cell_module_indices, cell_poset} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/symmetric_group_algebra.html), sage.combinat.symmetric_group_algebra {MurphyBasis, KLCellularBasis, SGACellularBasis}
-formal: new
+formal: new from lean-categories LeanCategories.Hecke.leftCellModuleCarrier (cell module of a supplied basis and preorder, definition)
 needs: young-tableaux.rsk hecke-algebras.kazhdan-lusztig-basis integer-partitions.dominance-order
 test: unit is x_{tt} for λ = (1^n); not: the two bases are equal for n ≥ 3.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.symmetric_group_algebra *CellularBasis* combinat.symmetric_group_algebra MurphyBasis*
@@ -93,7 +93,7 @@ why: n! invertible
 origin: native
 compute: n!×n! matrix
 engines: Sage: sage.combinat.symmetric_group_algebra SymmetricGroupAlgebra_n.dft (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/symmetric_group_algebra.html)
-formal: new
+formal: mathlib IsSemisimpleRing.exists_algEquiv_pi_matrix_of_isAlgClosed (existence for a semisimple algebra over an algebraically closed field) ; new for the isomorphism by representation matrices, its inverse and Plancherel
 needs: symmetric-group-representations.seminormal-and-orthogonal
 test: Σ(f^λ)² = n!; not: it exists over Z.
 from: cap:combinatorics.enumeration-and-structures
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.symmetric_group_algebra SymmetricGroupAlgebra_n.{canonical_embedding, retract_plain, retract_direct_product, retract_okounkov_vershik, left_action_product, right_action_product, monomial_from_smaller_permutation} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/symmetric_group_algebra.html)
-formal: new
+formal: mathlib Equiv.Perm.extendDomainHom, MonoidAlgebra.mapDomainRingHom (inclusion S_m → S_n and the induced ring map) ; new for the retractions
 needs: 025.restriction-of-scalars 025.extension-of-scalars
 test: retract∘embedding = id for the plain one; not: the retractions are multiplicative.
 from: cap:combinatorics.enumeration-and-structures
@@ -119,7 +119,7 @@ why: characteristic 0 coefficients field
 origin: native
 compute: finite
 engines: Sage: sage.combinat.sf.sfa SymmetricFunctionsBases.ParentMethods (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/sf/sfa.html); Macaulay2: toS (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/SchurRings.m2)
-formal: new
+formal: new from Rep.ind and Representation.char_orthonormal
 needs: symmetric-group-representations.irreducibles symmetric-functions.schur-basis
 test: ch(sgn_n) = e_n; not: the inner tensor product corresponds to s_λs_μ.
 from: cap:combinatorics.enumeration-and-structures

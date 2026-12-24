@@ -15,7 +15,7 @@ why: ℤ[√−5]: 6=2·3=(1+√−5)(1−√−5); the ring of algebraic intege
 origin: native
 compute: no algorithm from a presentation in general; rings of integers through class groups
 engines: Sage: is_unique_factorization_domain (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_ring.py) ; GAP: IsUniqueFactorizationRing (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib UniqueFactorizationMonoid ; UniqueFactorizationMonoid.iff_exists_prime_factors
+formal: mathlib UniqueFactorizationMonoid.iff_exists_prime_factors, UniqueFactorizationMonoid.iff_exists_prime_mem_of_isPrime (Kaplansky), UniqueFactorizationMonoid.iff_forall_isPrincipal_of_height_eq_one (Noetherian), UniqueFactorizationMonoid.of_isLocalization, MvPolynomial.uniqueFactorizationMonoid ; new for the class group
 needs: integral-domains.irreducible-element 022.prime-element
 test: ℤ[x_1,x_2,…] is a non-Noetherian UFD; not: ℤ[√−5] is one.
 from: cat:unique_factorization_domains:UniqueFactorizationDomains op:unique_factorization_domains:UniqueFactorizationDomains.ParentMethods.is_unique_factorization_domain m:rings:is_unique_factorization_domain
@@ -28,7 +28,7 @@ why: chain condition: ℤ+xℚ[x]
 origin: native
 compute: gcd from factorisations; in practice gcd is computed without factoring
 engines: none
-formal: mathlib UniqueFactorizationMonoid.toGCDMonoid
+formal: mathlib UniqueFactorizationMonoid.toGCDMonoid, ufm_of_decomposition_of_wfDvdMonoid (converse from the chain condition)
 needs: unique-factorization-domains.is-ufd gcd-domains.gcd
 test: gcd(2²3,2·3²)=2·3; not: ℤ+xℚ[x] is a UFD.
 from: op:unique_factorization_domains:UniqueFactorizationDomains.super_categories op:unique_factorization_domains:UniqueFactorizationDomains.additional_structure
@@ -54,7 +54,7 @@ why: prime: v_4(2·2)=1≠0+0
 origin: native
 compute: repeated exact division; binary splitting
 engines: Sage: valuation (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/integer_ring.pyx), ord (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; AbstractAlgebra: valuation (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/AbsSeries.jl), remove (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Fraction.jl) ; PARI: valuation (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: PValuation (https://docs.gap-system.org/doc/ref/chap0.html) ; SymPy: multiplicity (https://github.com/sympy/sympy/blob/master/sympy/ntheory/factor_.py)
-formal: mathlib emultiplicity ; multiplicity ; padicValRat
+formal: mathlib emultiplicity, emultiplicity_mul, min_le_emultiplicity_add, multiplicity_addValuation (additive valuation of a prime) ; padicValRat (only ℚ) ; new for Frac(R)
 needs: unique-factorization-domains.is-ufd
 test: v_2(12)=2, v_2(3/8)=−3, cofactor of 12 is 3; not: v_2(2+2)=min(1,1).
 from: cap:integers.valuation m:rings:valuation m:rings:ord
@@ -67,7 +67,7 @@ why: over a perfect field f∈K[x] is squarefree iff gcd(f,f')=1; over F_p(t), x
 origin: native
 compute: gcd(f,f') for polynomials in char 0; ℤ: no method known without factoring
 engines: Sage: is_squarefree (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; AbstractAlgebra: is_squarefree (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/algorithms/GenericFunctions.jl) ; Hecke: is_squarefree (https://github.com/thofma/Hecke.jl/blob/master/src/NumField/NfAbs/MPolyAbsFact.jl) ; PARI: issquarefree (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: is_sqf (https://github.com/sympy/sympy/blob/master/sympy/polys/polyclasses.py)
-formal: mathlib Squarefree ; Squarefree.isRadical
+formal: mathlib Squarefree, UniqueFactorizationMonoid.squarefree_iff_nodup_normalizedFactors, isRadical_iff_squarefree_or_zero ; new for R/(a) reduced as a combined statement
 needs: unique-factorization-domains.factorisation
 test: 30 is squarefree, 12 is not; not: 0 is squarefree.
 from: cap:integers.squarefree m:rings:is_squarefree
@@ -80,7 +80,7 @@ why: a≠0; char p polynomials need p-th roots of coefficients: K perfect or p-t
 origin: derived unique-factorization-domains.factorisation
 compute: Yun's algorithm for polynomials; ℤ through factorisation
 engines: Sage: squarefree_decomposition (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx), squarefree_part (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/integer.pyx), radical (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/ideal.py) ; AbstractAlgebra: factor_squarefree (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/algorithms/GenericFunctions.jl) ; Hecke: squarefree_part (https://github.com/thofma/Hecke.jl/blob/master/src/Misc/Integer.jl) ; PARI: core (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: sqf_list (https://github.com/sympy/sympy/blob/master/sympy/polys/polyclasses.py) ; Singular: sqrfree (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib UniqueFactorizationMonoid.radical ; new (squarefree part)
+formal: mathlib UniqueFactorizationMonoid.radical, UniqueFactorizationMonoid.squarefree_radical, IsFractionRing.exists_sq_mul_squarefree (a = s·t² in the fraction field) ; new for the decomposition Πa_i^i and uniqueness
 needs: unique-factorization-domains.squarefree unique-factorization-domains.factorisation
 test: 360=2³3²5: a_1=5,a_2=3,a_3=2, squarefree part 10, radical 30; not: the squarefree part equals the radical.
 from: cap:integers.squarefree m:rings:squarefree_decomposition op:unique_factorization_domains:UniqueFactorizationDomains.ElementMethods.radical op:unique_factorization_domains:UniqueFactorizationDomains.ElementMethods.squarefree_part
@@ -93,7 +93,7 @@ why: a≠0: every element divides 0
 origin: derived unique-factorization-domains.factorisation
 compute: product traversal over the exponents
 engines: Sage: divisors (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py) ; Hecke: divisors (https://github.com/thofma/Hecke.jl/blob/master/src/Misc/Matrix.jl) ; GAP: DivisorsInt (https://docs.gap-system.org/doc/ref/chap0.html) ; PARI: divisors (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: divisors (https://github.com/sympy/sympy/blob/master/sympy/ntheory/factor_.py)
-formal: mathlib Nat.divisors ; new (UFD version)
+formal: mathlib Associates.factors_le, UniqueFactorizationMonoid.dvd_iff_normalizedFactors_le_normalizedFactors, UniqueFactorizationMonoid.fintypeSubtypeDvd (finite if R^× is), Nat.divisors, Nat.card_divisors (ℕ) ; new for the count and the Boolean lattice over R
 needs: unique-factorization-domains.factorisation 046.product-traversal 008.poset
 test: 12 has divisors 1,2,3,4,6,12; not: 0 has finitely many divisors.
 from: cap:integers.divisors

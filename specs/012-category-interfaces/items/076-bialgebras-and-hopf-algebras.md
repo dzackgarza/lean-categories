@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: identity
 engines: none
-formal: new from the carrier of BialgCat
+formal: mathlib BialgCat.hasForgetToAlgebra, BialgCat.hasForgetToCoalgebra (the two functors) ; new for the identity cell
 needs: 076.forget-to-algebras 076.forget-to-coalgebras 075.forget-to-modules coalgebras-r.forget-to-modules
 test: a basis of R[G] found on either route is usable on the other ; not: the antipode may serve as the declared cell without changing coordinates
 from: survey
@@ -158,7 +158,7 @@ why: none
 origin: derived coalgebras-r.convolution coalgebras-r.iterated-coproduct
 compute: finite sums
 engines: Sage: convolution_power_of_id, convolution_product (https://github.com/sagemath/sage/blob/develop/src/sage/categories/bialgebras_with_basis.py)
-formal: mathlib LinearMap.convMul
+formal: mathlib LinearMap.convMul, LinearMap.convRing (powers on WithConv), LinearMap.convCommRing, HopfAlgebraStruct.antipode ; new for Ψ^mΨ^n=Ψ^{mn} and the algebra map statement
 needs: 076.bialgebra coalgebras-r.convolution
 test: on R[G], Ψ^n([g])=[g^n] ; not: Ψ^n is an algebra map on ℤ[S₃] ((gh)²≠g²h²)
 from: op:bialgebras_with_basis:BialgebrasWithBasis.ElementMethods.convolution_power_of_id op:bialgebras_with_basis:BialgebrasWithBasis.ElementMethods.convolution_product
@@ -236,7 +236,7 @@ why: domain R: R⊆R[G]; torsion-free: the identity above
 origin: native
 compute: decided for finitely generated abelian G (Laurent polynomials) and for every G with an exhibited torsion element
 engines: Sage: is_integral_domain (https://github.com/sagemath/sage/blob/develop/src/sage/categories/group_algebras.py)
-formal: mathlib UniqueProds (Mathlib/Algebra/MonoidAlgebra/NoZeroDivisors.lean: unique products and no zero divisors in R give no zero divisors in R[G])
+formal: mathlib UniqueProds (R[G] is a domain when G has unique products: unnamed IsDomain instance in Mathlib/Algebra/MonoidAlgebra/NoZeroDivisors.lean), TwoUniqueProds.of_covariant_left, TwoUniqueProds.of_covariant_right (orderable groups) ; new for torsion-freeness of G when R[G] is a domain
 needs: 076.group-algebra 020.is-domain
 test: ℤ[ℤ²] is a domain ; not: ℤ[C₂] is a domain ((1−g)(1+g)=0)
 from: op:group_algebras:GroupAlgebras.ParentMethods.is_integral_domain
@@ -249,7 +249,7 @@ why: none
 origin: derived 075.tensor-product coalgebras-r.tensor-product
 compute: factorwise
 engines: Sage: antipode_on_basis (https://github.com/sagemath/sage/blob/develop/src/sage/categories/filtered_hopf_algebras_with_basis.py) ; Sage: coproduct_on_basis (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/clifford_algebra.py)
-formal: mathlib HopfAlgebra (instance on A ⊗[R] B in Mathlib/RingTheory/HopfAlgebra/TensorProduct.lean)
+formal: mathlib TensorProduct.instHopfAlgebra, TensorProduct.antipode_def ; new for the coproduct of commutative and the product of cocommutative bialgebras
 needs: 076.bialgebra 076.antipode 075.tensor-product coalgebras-r.tensor-product
 test: R[G]⊗R[H]≅R[G×H] ; not: H⊗K is the product of Hopf algebras for noncocommutative H, K
 from: cat:hopf_algebras:HopfAlgebras.TensorProducts cat:hopf_algebras_with_basis:HopfAlgebrasWithBasis.TensorProducts; Mathlib/RingTheory/HopfAlgebra/TensorProduct.lean
@@ -314,7 +314,7 @@ why: none
 origin: native
 compute: sum over subsets of positions
 engines: Sage: coproduct_on_basis, antipode_on_basis, counit (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/tensor_algebra.py)
-formal: mathlib SymmetricAlgebra.instBialgebra (the case of T M is new, by the universal property of the tensor algebra)
+formal: mathlib SymmetricAlgebra.instBialgebra, SymmetricAlgebra.instIsCocomm (bialgebra Sym M) ; new for T(M), U(L) and the antipodes, by TensorAlgebra.lift and UniversalEnvelopingAlgebra.lift
 needs: 076.primitive-lie-algebra 075.tensor-algebra 035.symmetric-algebra
 test: Δ(ab)=ab⊗1+a⊗b+b⊗a+1⊗ab ; not: Δ is deconcatenation (that is the coproduct dual to concatenation, compatible with the shuffle product)
 from: cap:algebras.tensor-algebra; Mathlib/RingTheory/Bialgebra/SymmetricAlgebra.lean
@@ -353,7 +353,7 @@ why: connected: R[{1,e}], e²=e, filtered by F₀=R[{1,e}] has no antipode
 origin: native
 compute: recursion on the filtration degree
 engines: Sage: antipode, antipode_on_basis (https://github.com/sagemath/sage/blob/develop/src/sage/categories/filtered_hopf_algebras_with_basis.py) ; Sage: antipode_on_basis (https://github.com/sagemath/sage/blob/develop/src/sage/categories/graded_hopf_algebras_with_basis.py)
-formal: new from locally nilpotent convolution powers
+formal: new from locally nilpotent convolution powers and HopfAlgebra.ofConvInverse
 needs: 076.graded-filtered-connected 076.convolution-power
 test: divided power Hopf algebra: S(γ_n)=(−1)^nγ_n ; not: every graded bialgebra is Hopf (degree 0 part must be Hopf)
 from: op:filtered_hopf_algebras_with_basis:FilteredHopfAlgebrasWithBasis.Connected.ParentMethods.antipode op:filtered_hopf_algebras_with_basis:FilteredHopfAlgebrasWithBasis.Connected.ParentMethods.antipode_on_basis op:graded_hopf_algebras_with_basis:GradedHopfAlgebrasWithBasis.Connected.ParentMethods.antipode_on_basis; Takeuchi, Milnor–Moore
@@ -366,7 +366,7 @@ why: characteristic 0: in characteristic p, k[x]/(x^p) with x primitive is not a
 origin: native
 compute: P(H) by linear algebra in each filtration degree
 engines: none
-formal: new from PBW and primitive elements
+formal: new from PBW and Bialgebra.IsPrimitiveElem (primitive elements)
 needs: 076.primitive-lie-algebra 076.tensor-hopf-algebra 076.antipode-of-connected
 test: H=ℚ[x] gives P=ℚx, U(P)=H ; not: every connected cocommutative Hopf algebra over ℤ is U(P(H)) (the divided power algebra Γ_ℤ(ℤ) has P=ℤγ₁ and is larger than ℤ[γ₁])
 from: survey; Cartier, Milnor–Moore

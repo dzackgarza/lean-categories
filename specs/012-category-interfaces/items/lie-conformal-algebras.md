@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: g with computable bracket and form
 engines: Sage: sage.algebras.lie_conformal_algebras.affine_lie_conformal_algebra AffineLieConformalAlgebra.cartan_type (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_conformal_algebras/affine_lie_conformal_algebra.html)
-formal: new
+formal: new for the conformal algebra ; mathlib LieAlgebra.LoopAlgebra.twoCocycleOfBilinear (the 2-cocycle on the loop algebra of g, for the comparison with the affine Lie algebra)
 needs: lie-conformal-algebras.from-structure-coefficients lie-algebras.bracket
 test: for sl_2, e_(0)f = h and e_(1)f = K; not: e_(1)e = K.
 from: cap:algebras.lie-conformal-structure; Sage names of the same operation: algebras.lie_conformal_algebras.affine_lie_conformal_algebra AffineLieConformalAlgebra

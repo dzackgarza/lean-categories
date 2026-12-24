@@ -28,7 +28,7 @@ why: termination because grains leave through the reachable sink
 origin: native
 compute: queue of unstable vertices
 engines: Sage: sage.sandpiles.sandpile SandpileConfig (https://github.com/sagemath/sage/tree/10.9/src/sage/sandpiles), sage.sandpiles.sandpile SandpileConfig.{stabilize, fire_vertex, fire_script, unstable, is_stable}, sage.sandpiles.sandpile Sandpile.{stable_configs, markov_chain, max_stable}
-formal: new
+formal: new from SimpleGraph.lapMatrix (the Laplacian matrix of a simple graph)
 needs: sandpiles.laplacian
 test: the final configuration is independent of the order; not: every stable configuration is recurrent.
 from: cap:dynamics.sandpiles; Sage names of the same operation: sandpiles.sandpile SandpileConfig.*

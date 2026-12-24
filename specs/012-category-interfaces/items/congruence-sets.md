@@ -28,7 +28,7 @@ why: finite exceptions: {n!} differs from every periodic set by an infinite set.
 origin: native
 compute: from any presentation: common multiple of the moduli, then the least divisor N for which both P_± are invariant.
 engines: none
-formal: new from Function.Periodic and ZMod
+formal: new ; mathlib Nat.isSemilinearSet_iff_ultimately_periodic, FirstOrder.Language.presburger.definable₁_iff_ultimately_periodic (the objects for S⊆ℕ: semilinear, ultimately periodic, Presburger definable agree)
 needs: congruence-sets.progression
 test: {x≡0 or 2 mod 4} has N=2. not: the presentation by a union of residue classes is unique.
 from: none ; survey 1.10
@@ -41,7 +41,7 @@ why: finite operations: {n! : n∈ℕ} is a countable union of points and not ev
 origin: native
 compute: bring to a common N and combine tables; the intersection of two classes by the extended Euclidean algorithm.
 engines: none
-formal: mathlib Nat.chineseRemainder, Int.ModEq, BooleanSubalgebra
+formal: mathlib IsSemilinearSet.union, IsSemilinearSet.inter, IsSemilinearSet.compl, Int.modEq_and_modEq_iff_modEq_lcm, Nat.chineseRemainder'
 needs: congruence-sets.normal-form 006.to-boolean-algebras
 test: (1+4ℤ)∩(2+3ℤ)=5+12ℤ. not: (1+4ℤ)∩(2+6ℤ) is a residue class (it is empty).
 from: none ; survey 1.10
@@ -54,7 +54,7 @@ why: the decisions use the normal form: membership in an arbitrary subset of ℤ
 origin: native
 compute: x∈S by reduction mod N, comparison with 0 and lookup in E.
 engines: Sage: IntegerRange (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/integer_range.py)
-formal: mathlib Function.Periodic
+formal: mathlib IsSemilinearSet (predicate on Set ℤ and Set ℕ) ; new for the decisions from normal forms
 needs: congruence-sets.normal-form 006.contains
 test: 10^{100}∈1+3ℕ. not: the set of squares is an object.
 from: none ; survey 1.10
@@ -67,7 +67,7 @@ why: infinite sets have no last element, so the traversal starts at the bounded 
 origin: native
 compute: closed formula from counts per period: rank and k-th element in O(N+|E|) operations.
 engines: Sage: rank __getitem__ cardinality (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/integer_range.py) ; SymPy: Range (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/sets/fancysets.py)
-formal: mathlib Nat.nth, Nat.count
+formal: mathlib Nat.nth, Nat.count, Nat.nth_eq_orderIsoOfNat (S∩ℕ) ; new for S bounded above or unbounded on both sides
 needs: congruence-sets.normal-form 046.enumeration 046.integers-traversal
 test: position 5 (from 0) of 2+3ℕ is 17. not: S⊆S' preserves positions (4ℕ⊂2ℕ: 4 has positions 1 and 2).
 from: none ; survey 1.10
@@ -80,7 +80,7 @@ why: a≠0 for intersections: a=0 sends disjoint nonempty sets to the same point
 origin: native
 compute: total on normal forms, new modulus |a|N.
 engines: none
-formal: mathlib Int.ModEq, Set.range
+formal: mathlib IsSemilinearSet.image, IsSemilinearSet.vadd (image under x↦ax and translation) ; new for the formula on classes
 needs: congruence-sets.normal-form 006.direct-image
 test: 3x+2 sends 1+2ℤ to 5+6ℤ. not: 3x+2 sends ℤ onto ℤ.
 from: api:001-A63 leaf:001-r63 ; survey 1.10
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: extended Euclidean algorithm.
 engines: none
-formal: mathlib Int.ModEq, Set.preimage
+formal: mathlib IsSemilinearSet.preimage (preimage under x↦ax), Int.ModEq.cancel_left_div_gcd (uniqueness mod n/g) ; new for solvability iff g divides r−b
 needs: congruence-sets.affine-image 006.preimage
 test: {x : 4x≡2 mod 6}=2+3ℤ. not: {x : 4x≡1 mod 6} is nonempty.
 from: none ; survey 1.10
@@ -106,7 +106,7 @@ why: finite differences: with countable differences any two objects would be equ
 origin: native
 compute: compare normal forms.
 engines: none
-formal: mathlib Set.Finite
+formal: new ; mathlib Filter.cofinite (S and S' equal eventually along it iff SΔS' is finite)
 needs: congruence-sets.normal-form congruence-sets.boolean-operations
 test: 2ℤ∪{1}≈2ℤ. not: 2ℕ≈2ℤ.
 from: none ; survey 1.10
@@ -158,7 +158,7 @@ why: existence of the limit uses the prime number theorem in progressions (truth
 origin: native
 compute: φ(m) from the factorization of m.
 engines: Sage: density (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/primes.py)
-formal: mathlib Nat.isEquivalent_card_prime_modEq
+formal: mathlib Nat.isEquivalent_card_prime_modEq (number of primes ≤x in one class prime to q) ; new for finite unions, proportions and the Dirichlet density
 needs: congruence-sets.prime-subset-operations
 test: density of {p≡1 mod 4} is 1/2. not: density 0 implies empty ({2}).
 from: m:sets:density ; survey 1.10
@@ -171,7 +171,7 @@ why: n>0: every p divides 0, so the support of 0 is infinite.
 origin: derived unique-factorization-domains.prime-divisor-support unique-factorization-domains.multiplicity
 compute: integer factorization, no polynomial-time algorithm known.
 engines: Sage: factor prime_divisors valuation is_prime (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py)
-formal: mathlib Nat.primeFactors, Nat.factorization, Nat.Prime
+formal: mathlib Nat.primeFactors, Nat.factorizationEquiv, Nat.factorization_mul, Nat.primeFactors_mul, Nat.factorization_le_iff_dvd ; new for ℤ∖0 with the sign
 needs: 001.finitely-supported-functions 001.finite-subsets congruence-sets.prime-subset
 test: 360 has support {2,3,5} and exponents 3,2,1. not: v_p(m+n)=v_p(m)+v_p(n).
 from: api:001-A38 leaf:001-r38 api:001-A39 leaf:001-r39 ; survey 1.10

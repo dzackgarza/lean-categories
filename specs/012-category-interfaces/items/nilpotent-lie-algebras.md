@@ -15,7 +15,7 @@ why: finite products: ∏ of algebras of steps 1,2,3,… is not nilpotent
 origin: native
 compute: no computation
 engines: Sage: sage.categories.finite_dimensional_nilpotent_lie_algebras_with_basis FiniteDimensionalNilpotentLieAlgebrasWithBasis (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_nilpotent_lie_algebras_with_basis.html)
-formal: mathlib LieRing.IsNilpotent
+formal: mathlib LieRing.IsNilpotent, Function.Injective.lieAlgebra_isNilpotent (subobjects), Function.Surjective.lieAlgebra_isNilpotent (quotients), LieAlgebra.nilpotent_of_nilpotent_quotient (central extensions) ; new the reflector L ↦ L/L^{k+1}
 needs: lie-algebras.is-nilpotent
 test: the reflection of the free Lie algebra on x,y to step ≤ 2 is the Heisenberg algebra; not: the extension of Q by Q with nonzero action is nilpotent.
 from: cat:finite_dimensional_nilpotent_lie_algebras_with_basis:FiniteDimensionalNilpotentLieAlgebrasWithBasis
@@ -28,7 +28,7 @@ why: total order on X: chosen data for the basis; the algebra itself does not de
 origin: derived lie-algebras.free lie-algebras.quotient
 compute: X with decidable total order; Lyndon or Hall basis truncated at k
 engines: Sage: sage.algebras.lie_algebras.nilpotent_lie_algebra FreeNilpotentLieAlgebra (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/nilpotent_lie_algebra.html); GAP: NilpotentQuotientOfFpLieAlgebra (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: new quotient of FreeLieAlgebra by a term of LieModule.lowerCentralSeries
+formal: mathlib FreeLieAlgebra, FreeLieAlgebra.lift (universal property before the quotient), LieModule.lowerCentralSeries ; new the quotient, its universal property and the basis of Lyndon words
 needs: lie-algebras.free lie-algebras.lower-central-series
 test: on 2 generators with k = 3 the dimension is 5; not: it is 4.
 from: cap:algebras.lie-standard-families

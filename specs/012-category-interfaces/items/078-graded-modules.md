@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: test on homogeneous generators
 engines: Sage: FPModuleMorphism (https://github.com/sagemath/sage/blob/develop/src/sage/modules/fp_graded/morphism.py) ; Oscar: is_homogeneous (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/ModulesGraded.jl)
-formal: mathlib DirectSum.lmap, CategoryTheory.GradedObject.eval
+formal: mathlib CategoryTheory.GradedObject.categoryOfGradedObjects (morphisms are families), CategoryTheory.GradedObject.eval, DirectSum.lmap (the map of total modules) ; new for the criterion on ⊕M_i→⊕N_i and the abelian structure
 needs: 078.object 025.linear-map
 test: multiplication by x on R[x] is not of degree 0 ; not: every linear map of underlying modules is graded
 from: api:078-A01
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: homogeneous generators and relations
 engines: Sage: tensor (https://github.com/sagemath/sage/blob/develop/src/sage/categories/modules_with_basis.py) ; Oscar: tensor_product (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/HomologicalAlgebra.jl)
-formal: mathlib CategoryTheory.GradedObject.Monoidal.tensorObj
+formal: mathlib CategoryTheory.GradedObject.Monoidal.tensorObj, CategoryTheory.GradedObject.monoidalCategory, TensorProduct.directSum (Tot(M⊗N)≅Tot(M)⊗Tot(N)) ; new for Tot as a strong monoidal functor
 needs: 078.object 025.tensor 025.direct-sum
 test: R[x]⊗R[y]=R[x,y] with total degree ; not: the definition needs M and N to be nonzero in finitely many degrees
 from: api:078-A02 leaf:078-r02; Mathlib/CategoryTheory/GradedObject/Monoidal.lean
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: sign of the permutation of odd elements
 engines: none
-formal: mathlib CategoryTheory.GradedObject.Monoidal.braiding
+formal: mathlib TensorProduct.gradedComm, TensorProduct.gradedComm_symm (the sign (−1)^{ij} on the total modules), CategoryTheory.GradedObject.symmetricCategory (the plain swap) ; new for the signed symmetric monoidal structure and for bicharacters
 needs: 078.tensor
 test: for |x|=|y|=1, τ(x⊗y)=−y⊗x ; not: the plain swap and the Koszul swap are equal over ℤ
 from: api:080-A02; Mathlib/CategoryTheory/GradedObject/Braiding.lean
@@ -158,7 +158,7 @@ why: none
 origin: native
 compute: componentwise
 engines: Sage: degree_negation (https://github.com/sagemath/sage/blob/develop/src/sage/categories/graded_modules_with_basis.py)
-formal: mathlib LaurentPolynomial, DirectSum.lmap
+formal: mathlib LaurentPolynomial, DirectSum.lmap (the notions) ; new for the action and the comodule description
 needs: 078.object coalgebras-r.comodules
 test: on Λ(M), u=−1 is the grade involution ; not: x_n↦n·x_n is a monoidal automorphism (it is a derivation)
 from: op:graded_modules_with_basis:GradedModulesWithBasis.ElementMethods.degree_negation op:graded_modules_with_basis:GradedModulesWithBasis.ParentMethods.degree_negation
@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: regrouping
 engines: none
-formal: mathlib CategoryTheory.GradedObject.mapObj, CategoryTheory.GradedObject.comap
+formal: mathlib CategoryTheory.GradedObject.map (θ_!), CategoryTheory.GradedObject.comap (θ^*) ; new for θ_*, the two adjunctions and the monoidal structure of θ_!
 needs: 078.object 078.forget-to-modules
 test: ℤ²→ℤ, (a,b)↦a+b gives total degree on k[x,y] ; not: a ℤ-grading determines a ℤ²-grading
 from: api:080-A01; Mathlib/CategoryTheory/GradedObject.lean

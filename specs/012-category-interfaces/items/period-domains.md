@@ -16,7 +16,7 @@ why: signature (2,n): truth, (ω,ω̄) > 0 has connected solution set for signat
 origin: native
 compute: Points as exact vectors in number fields.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.latticePeriodDomainData
+formal: lean-categories LeanCategories.Lattices.Valued.latticePeriodDomainData (the set of lines with (ω,ω) = 0 and (ω,ω̄) > 0, for any integral bilinear form) ; new for the open embedding in the quadric, the complex structure, the two components in signature (2,n) and type IV
 needs: 034.signature complex-manifolds.atlas
 test: n = 1, T = U⊥⟨2⟩: two half planes. not: Ω_T is compact.
 from:  ; spec 008 FR-001 Ω_T, two components; spec 003 FR-024 type IV domains
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Orientation sign of a real 2×2 determinant.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.latticePeriodDomainData
+formal: lean-categories LeanCategories/Lattices/Valued/K3ArithmeticPeriodQuotientData.lean:83 (the projective transformation induced by an integral isometry, for the lattice ℓ^⊥ of a K3 polarization) ; new for the action of O(T_ℝ) on the domain, transitivity, O⁺, its index and the homogeneous description
 needs: period-domains.domain 034.o-plus
 test: s_v ∈ O⁺ for v² < 0, ∉ O⁺ for v² > 0. not: O(T) = O⁺(T) always (fails for U⊥U).
 from:  ; spec 008 FR-001 O(T_ℝ), O⁺(T)
@@ -81,7 +81,7 @@ why: finite index: truth, arithmeticity
 origin: native
 compute: Membership by discriminant action or reduction mod m; generators through period-domains.cusps and lorentzian-lattices.vinberg data when available.
 engines: none
-formal: new (subgroups of the isometry group)
+formal: lean-categories LeanCategories.Lattices.Valued.OrthogonalGroup.stableOrthogonalGroup (kernel of O(T) → O(A_T)), LeanCategories/Lattices/Valued/Cusps.lean:40 (FiniteIndexSubgroup of O(T)), LeanCategories/Lattices/Valued/CobleLattice.lean:1921 (cobleOPlus, O⁺ for the Coble lattice only) ; new for O⁺(T) in general, polarization stabilizers, principal congruence subgroups, torsion-freeness and neatness
 needs: period-domains.group-action 034.discriminant-quadratic-form
 test: Õ⁺ has index ≤ |O(A_T)|. not: Õ⁺(T) is torsion-free (contains s_v for v² = −2).
 from:  ; spec 008 FR-002 arithmetic subgroups
@@ -94,7 +94,7 @@ why: proper discontinuity: truth from discreteness of Γ and compact stabilizers
 origin: native
 compute: Stabilizers as finite groups of definite lattices.
 engines: none
-formal: new (quotient of group action groupoid)
+formal: lean-categories LeanCategories/Lattices/Valued/K3ArithmeticPeriodQuotientData.lean:111 (the set of orbits, for ℓ^⊥ of a K3 polarization with the root hyperplanes removed) ; new for the stack, the analytic structure, the quotient singularities and quasi-projectivity
 needs: period-domains.arithmetic-subgroup algebraic-stacks.quotient-stack
 test: n = 1: modular curves. not: the stack equals its coarse space (−1 acts trivially).
 from:  ; spec 008 FR-002 [Ω_T/Γ], coarse quotient
@@ -107,7 +107,7 @@ why: v² < 0: truth, for v² ≥ 0 the intersection with Ω is empty
 origin: native
 compute: Orbit enumeration by Eichler criterion when T contains U⊥U: orbits of Õ⁺ ↔ (v²,v/div(v)).
 engines: Oscar: borcherds_method (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Surfaces/EnriquesSurfaces.md); Hecke: short_vectors (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: new (hyperplane sections)
+formal: lean-categories LeanCategories.Lattices.Valued.latticePeriodOrthogonalDomainData (the locus of periods orthogonal to a sublattice, for S = ℤv the set H_v), LeanCategories.Lattices.Valued.k3EnriquesRootHyperplaneIntersectionData ; new for the signature of v^⊥, H(m,γ), local finiteness, invariance and branch divisors
 needs: period-domains.domain period-domains.arithmetic-subgroup 034.primitive 034.discriminant-quadratic-form
 test: K3 degree 2: (−2)-orbits: unigonal and nodal divisors. not: finitely many H_v for fixed m.
 from:  ; spec 008 FR-003 Heegner divisors with norm, divisibility and orbit labels
@@ -120,7 +120,7 @@ why: finite index: finiteness (Borel)
 origin: native
 compute: Isotropic orbits in A_T and genus enumeration of I^⊥/I; Witt cancellation where U splits.
 engines: Hecke: genus_representatives (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: new (orbits of isotropic subobjects)
+formal: lean-categories LeanCategories/Lattices/Valued/Cusps.lean:201 (CuspOrbits, orbits of primitive isotropic sublattices of rank k; CuspIncidence at line 212), LeanCategories/Lattices/Valued/CuspPlaneIncidence.lean:603 (IsPlaneIncidentOrbit) ; new for the correspondence with rational boundary components, the closure relation and the labels
 needs: period-domains.arithmetic-subgroup 034.isotropic-reduction lattice-genera.representatives
 test: Even II_{2,18}: one 0-cusp; two 1-cusps E_8², D_16⁺. not: cusps of rank 2 exist when T is anisotropic modulo a line.
 from:  ; spec 008 FR-008 boundary components, cusp poset
@@ -146,7 +146,7 @@ why: none
 origin: native
 compute: Strata from period-domains.cusps; equations rarely explicit.
 engines: none
-formal: new (Baily–Borel theorem as input)
+formal: lean-categories LeanCategories/Lattices/Valued/K3SBBBoundaryData.lean:145 (the set of the period domain with the closures of its rational boundary components adjoined, before the quotient, for K3 surfaces of degree two) ; new for Proj of the ring of modular forms, normality, projectivity, ampleness of λ and the codimension
 needs: period-domains.modular-forms period-domains.cusps 036.proj
 test: n = 1: modular curve plus cusps. not: BB is smooth.
 from:  ; spec 008 FR-008 Baily–Borel compactification
@@ -172,7 +172,7 @@ why: independence of I ⊂ J: truth, gluing along 1-cusps
 origin: native
 compute: Hyperplane arrangements of Heegner divisors: Σ_I = cells cut out by H_v ∋ I.
 engines: none
-formal: new (.toroidal-datum with weaker finiteness)
+formal: lean-categories LeanCategories/Lattices/Valued/ConicalLocus.lean:904 (IsAdmissibleDecomposition, Looijenga's datum), LeanCategories/Lattices/Valued/Semifan.lean:1379 (the Baily–Borel decomposition is admissible) ; new for the compactification X^Σ, its normality and the maps X^{tor} → X^Σ → X^{BB}
 needs: period-domains.toroidal-datum polyhedral-fans.semifan period-domains.baily-borel
 test: Arrangement of (−2)-divisors for degree 2 K3 surfaces. not: X^Σ → X^{BB} is small for toroidal Σ.
 from:  ; spec 008 FR-010 semifans, semitoroidal compactification
@@ -185,7 +185,7 @@ why: connected, locally simply connected: truth, for the monodromy equivalence
 origin: native
 compute: Images of generators of a finitely presented π_1.
 engines: Sage: RiemannSurface.monodromy_group (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/riemann_surfaces/riemann_surface.html)
-formal: mathlib FundamentalGroupoid
+formal: mathlib FundamentalGroupoid, FundamentalGroupoid.map, IsCoveringMap.monodromy (transport of fibres of a covering map) ; new for local systems of modules, the equivalence with functors on Π_1(X), monodromy representations and markings
 needs: topological-manifolds.fundamental-group 025.forget-to-sets
 test: Punctured disc: one invertible matrix. not: local systems on S¹ are constant.
 from:  ; spec 008 FR-004 local systems, monodromy representation, markings
@@ -211,7 +211,7 @@ why: signature (2,n), h^{2,0} = 1: truth, other cases map to other domains with 
 origin: native
 compute: Numerical periods with certified integration; exact for CM or modular families.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.MarkedWeightTwoHodgeData
+formal: lean-categories LeanCategories.Lattices.Valued.markedWeightTwoHodgeData (the period plane of one marked weight two Hodge structure) ; new for families, equivariance for monodromy and the map to the quotient
 needs: period-domains.variation period-domains.quotient-stack
 test: Isotrivial family: constant map. not: the lift B → Ω_T exists without a marking.
 from:  ; spec 008 FR-006 period map as morphism of stacks, functorial
@@ -237,7 +237,7 @@ why: none
 origin: derived period-domains.quotient-stack period-domains.heegner-divisor
 compute: Lattice arithmetic.
 engines: none
-formal: new (instance of .quotient-stack)
+formal: lean-categories LeanCategories/Lattices/Valued/CobleLattice.lean:122 (cobleLattice), LeanCategories/Lattices/Valued/CobleQuotientSignature.lean:138 (signature (2,9)) ; new for the isomorphism with I_{2,9}(2), O(T_Co) = O(I_{2,9}), the invariant lattice and the quotient
 needs: period-domains.quotient-stack period-domains.heegner-divisor equivariant-lattices.invariant
 test: disc = 2^{11}. not: T_Co is even unimodular scaled by 2.
 from:  ; spec 008 FR-007 T_Co, Γ_Co, Coble target

@@ -15,7 +15,7 @@ why: the relation needs no finiteness; the matrix form is for finite P, B
 origin: native
 compute: direct
 engines: Sage: sage.combinat.designs.incidence_structures IncidenceStructure (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/designs/incidence_structures.html), sage.combinat.designs.incidence_structures IncidenceStructure.{ground_set, blocks, n_points, n_blocks, block_sizes, degrees, is_simple, is_uniform, is_regular, is_connected, incidence_matrix, incidence_graph}
-formal: mathlib Configuration.Dual | mathlib Configuration.HasPoints
+formal: mathlib Configuration.lineCount, Configuration.pointCount (block sizes and point degrees; an incidence structure is a Membership instance) ; new for the bundled object, its constructors, the incidence matrix and the incidence graph
 needs: 001.powerset
 test: the incidence matrix M satisfies row sums = point degrees; not: two structures with equal degree sequences are isomorphic.
 from: cap:combinatorics.enumeration-and-structures cap:graphs.remaining-algorithms; Sage names of the same operation: combinat.designs.incidence_structures * combinat.designs.ext_rep * graphs.hypergraph_generators *
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: transpose or complement of the matrix
 engines: Sage: sage.combinat.designs.incidence_structures IncidenceStructure.{dual, complement, induced_substructure, trace, relabel, intersection_graph} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/designs/incidence_structures.html)
-formal: mathlib Configuration.Dual
+formal: mathlib Configuration.Dual ; new for complement, substructure, trace and the intersection graph
 needs: incidence-structures.incidence-structure
 test: dual of the dual is the original; not: duality preserves being a 2-design.
 from: cap:combinatorics.enumeration-and-structures
@@ -41,7 +41,7 @@ why: finite for the search to terminate
 origin: native
 compute: refinement and search on the coloured incidence graph
 engines: Sage: sage.combinat.designs.incidence_structures IncidenceStructure.{automorphism_group, canonical_label, is_isomorphic, isomorphic_substructures_iterator} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/designs/incidence_structures.html), sage.combinat.designs.subhypergraph_search SubHypergraphSearch (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/designs/subhypergraph_search.html)
-formal: new
+formal: lean-categories LeanCategories/Combinatorics/Configuration.lean (Automorphism, with refl, symm, trans) ; new for isomorphisms between two structures, canonical labels and copies
 needs: incidence-structures.incidence-structure graphs.isomorphism
 test: the Fano plane has 168 automorphisms; not: a 2-design always has a non-trivial automorphism.
 from: cap:combinatorics.enumeration-and-structures
@@ -67,7 +67,7 @@ why: finite: counting
 origin: native
 compute: count of t-subsets per block
 engines: Sage: sage.combinat.designs.incidence_structures IncidenceStructure.is_t_design (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/designs/incidence_structures.html), sage.combinat.designs.block_design {tdesign_params, WittDesign} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/designs/block_design.html)
-formal: new
+formal: mathlib Configuration.HasLines.card_le (v ≤ b if two points lie on exactly one block) ; new for t-designs, derived and residual designs, integrality and Fisher's inequality for λ > 1
 needs: incidence-structures.incidence-structure
 test: the Witt design S(5,8,24) has 759 blocks; not: integrality of all λ_i implies existence of a design.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.designs.block_design *
@@ -93,7 +93,7 @@ why: the geometry over any division ring is defined; the order count needs a fin
 origin: native
 compute: enumerate one and two dimensional subspaces
 engines: Sage: sage.combinat.designs.block_design {projective_plane, DesarguesianProjectivePlaneDesign, HughesPlane, ProjectiveGeometryDesign, AffineGeometryDesign, are_hyperplanes_in_projective_geometry_parameters} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/designs/block_design.html), sage.combinat.designs.designs_pyx is_projective_plane (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/designs/designs_pyx.html)
-formal: mathlib Configuration.ProjectivePlane | mathlib Configuration.ProjectivePlane.order
+formal: mathlib Configuration.ProjectivePlane, Configuration.ProjectivePlane.order, Configuration.ProjectivePlane.card_points, Configuration.ProjectivePlane.card_lines, Configuration.ofField.instProjectivePlaneProjectivizationForallFinOfNatNatOfDecidableEq (plane over a field) ; new for affine planes, flats, Hughes planes and Desargues
 needs: incidence-structures.incidence-structure 025.free
 test: a plane of order 2 is the Fano plane; not: a projective plane of order 6 exists.
 from: cap:combinatorics.enumeration-and-structures

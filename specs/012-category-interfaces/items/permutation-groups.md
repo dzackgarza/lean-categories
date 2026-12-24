@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: mathlib Subgroup.subtype
+formal: mathlib Subgroup.subtype (the inclusion G→Sym(S)) ; new for the category and the functor
 needs: permutation-groups.permutation-group 013.group
 test: S₃ in degrees 3 and 6 has isomorphic images. not: degree is an invariant of G.
 from: m:groups:PermutationGroupMorphism m:groups:PermutationGroupMorphism_from_gap m:groups:PermutationGroupMorphism_id m:groups:PermutationGroupMorphism_im_gens cap:groups.permutation-elements-and-morphisms
@@ -132,7 +132,7 @@ why: finite S (computability).
 origin: native
 compute: Schreier–Sims deterministic O(n^5) style, random with verification; sifting
 engines: GAP: StabChain, BaseStabChain, StrongGeneratorsStabChain, ListStabChain, BaseOfGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/stbc.gd) ; Sage: base, strong_generating_system (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; SymPy: schreier_sims, basic_transversals, base, strong_gens (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/perm_groups.py)
-formal: new
+formal: new ; lean-categories LeanCategories/ForMathlib/SchreierStabilizer.lean (generators of one point stabilizer)
 needs: permutation-groups.generated 040.transversal 074.stabilizer
 test: S₄: base (1,2,3), orbit lengths 4,3,2. not: bases have equal length in general.
 from: m:groups:base m:groups:strong_generating_system m:groups:from_gap_list cap:groups.stabilizer
@@ -145,7 +145,7 @@ why: none
 origin: derived permutation-groups.forget-to-groups 040.membership
 compute: from permutation-groups.stabilizer-chain, nearly linear in |S|·log|G|
 engines: GAP: Size (https://github.com/gap-system/gap/blob/v4.14.0/lib/coll.gd) ; GAP: IN (https://github.com/gap-system/gap/blob/v4.14.0/lib/list.gi) ; GAP: SiftedPermutation (https://github.com/gap-system/gap/blob/v4.14.0/lib/stbc.gd) ; Sage: order (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; Sage: cardinality (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; SymPy: order (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/perm_groups.py) ; SymPy: contains (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/perm_groups.py) ; SymPy: coset_factor (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/perm_groups.py)
-formal: new
+formal: new ; mathlib MulAction.card_orbit_mul_card_stabilizer_eq_card_group (one step |G|=|U_1|·|G_{b_1}|)
 needs: permutation-groups.stabilizer-chain 040.membership 013.order
 test: the cube group has order 43252003274489856000. not: membership needs a list of all elements.
 from: cap:groups.order-and-membership m:groups:cardinality m:groups:order
@@ -197,7 +197,7 @@ why: none
 origin: derived permutation-groups.forget-to-g-sets 074.blocks-and-primitivity
 compute: near-linear
 engines: GAP: Orbits, Blocks, IsPrimitive (https://github.com/gap-system/gap/blob/v4.14.0/lib/oprt.gd) ; GAP: Transitivity (https://github.com/gap-system/gap/blob/v4.14.0/lib/ctblfuns.gd) ; Sage: orbits, blocks_all, is_primitive (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; SymPy: orbits, minimal_blocks (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/perm_groups.py)
-formal: mathlib MulAction.IsPreprimitive
+formal: mathlib MulAction.orbitRel, MulAction.IsBlock, MulAction.IsPreprimitive, MulAction.IsMultiplyPretransitive
 needs: permutation-groups.forget-to-g-sets 074.orbits 074.blocks-and-primitivity
 test: S_n is primitive for n≥2. not: D₈ on 4 points is.
 from: cap:groups.orbit m:groups:orbits m:groups:blocks_all m:groups:is_primitive
@@ -223,7 +223,7 @@ why: finite (computability).
 origin: native
 compute: backtrack; libraries as invariants
 engines: GAP: IsConjugate, Normalizer (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; GAP: RepresentativeAction (https://github.com/gap-system/gap/blob/v4.14.0/lib/oprt.gd) ; Sage: is_isomorphic (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py)
-formal: mathlib Equiv.permCongr
+formal: mathlib Equiv.permCongrHom (conjugation Sym(S)≅Sym(S') by b), Subgroup.normalizer ; new for the category
 needs: permutation-groups.permutation-group 040.conjugate-subgroups 040.normalizer
 test: ⟨(12)⟩,⟨(13)⟩ in Sym(3). not: isomorphic groups are permutation isomorphic.
 from: cat:permutation_groups:PermutationGroups
@@ -236,7 +236,7 @@ why: finite G for the decomposition algorithm (computability).
 origin: native
 compute: decomposition from a stabilizer chain
 engines: GAP: DirectProduct, WreathProduct, WreathProductProductAction (https://github.com/gap-system/gap/blob/v4.14.0/lib/gprd.gd) ; Sage: direct_product, direct_product_permgroups, disjoint_direct_product_decomposition (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py)
-formal: new
+formal: mathlib Equiv.Perm.sumCongrHom (intransitive product), RegularWreathProduct, iteratedWreathToPermHom (regular and iterated wreath products) ; new for product actions, general wreath products and decompositions
 needs: permutation-groups.permutation-group 013.limit 013.wreath-product
 test: S₂×S₃ on 5 points. not: each intransitive group is a product along its orbits.
 from: m:groups:direct_product m:groups:direct_product_permgroups m:groups:disjoint_direct_product_decomposition
@@ -249,7 +249,7 @@ why: finite G and S (truth).
 origin: native
 compute: sum over conjugacy classes
 engines: GAP: CycleIndex (https://github.com/gap-system/gap/blob/v4.14.0/lib/oprt.gd) ; Sage: cycle_index (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/finite_permutation_groups.py)
-formal: new
+formal: new ; mathlib MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group (orbit count), Equiv.Perm.cycleType
 needs: permutation-groups.cycles 074.counting 022.polynomial-ring
 test: Z_{S₂}=(p_1²+p_2)/2. not: Z_G determines G up to permutation isomorphism.
 from: op:finite_permutation_groups:FinitePermutationGroups.ParentMethods.cycle_index
@@ -301,7 +301,7 @@ why: parameters: p^m with m≥3 for metacyclic (truth).
 origin: native
 compute: all
 engines: Sage: CyclicPermutationGroup, DihedralGroup, KleinFourGroup, QuaternionGroup, DiCyclicGroup, SemidihedralGroup, SplitMetacyclicGroup, GeneralDihedralGroup (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup_named.py) ; GAP: CyclicGroup, DihedralGroup, QuaternionGroup (https://github.com/gap-system/gap/blob/v4.14.0/grp/basic.gd)
-formal: mathlib DihedralGroup
+formal: mathlib DihedralGroup, QuaternionGroup (dicyclic of order 4n), IsKleinFour, IsCyclic ; new for semidihedral, metacyclic and generalized dihedral groups and the permutation actions
 needs: permutation-groups.permutation-group operator-groups.semidirect
 test: generalized dihedral of ℤ/n is dihedral. not: that of (ℤ/2)^k is nonabelian.
 from: m:groups:CyclicPermutationGroup m:groups:DihedralGroup m:groups:KleinFourGroup m:groups:QuaternionGroup m:groups:DiCyclicGroup m:groups:SemidihedralGroup m:groups:SplitMetacyclicGroup m:groups:GeneralDihedralGroup m:groups:PermutationGroup_unique m:groups:is_commutative cap:groups.permutation-named-and-cube
@@ -353,7 +353,7 @@ why: none
 origin: derived permutation-groups.forget-to-groups 040.normalizer
 compute: backtrack with refinement; solvable radical method
 engines: GAP: Centralizer (https://github.com/gap-system/gap/blob/v4.14.0/lib/magma.gd) ; GAP: Normalizer, SylowSubgroup, SolvableRadical (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; GAP: ConjugacyClasses (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: centralizer, normalizer, composition_series (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; SymPy: centralizer, derived_series (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/perm_groups.py)
-formal: new
+formal: mathlib Subgroup.centralizer, Subgroup.normalizer, Sylow ; new for their computation in a permutation representation
 needs: permutation-groups.stabilizer-chain 040.normalizer 040.centralizer finite-groups.sylow 013.conjugacy-classes
 test: C_{S₅}((12)) has order 12. not: centralizers are normal.
 from: cap:groups.permutation-actions-and-structure cap:groups.libgap-carriers-and-elements cap:groups.libgap-adapters

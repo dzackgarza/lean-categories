@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: computable whenever N is given
 engines: GAP: AdditiveGroup (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: new (projection NonUnitalRing.toNonUnitalNonAssocRing to the additive group)
+formal: mathlib NonUnitalNonAssocRing.toAddCommGroup, NonUnitalRingHom.toAddMonoidHom (objects and maps) ; new as a functor
 needs: nonunital-rings.hom
 test: The additive group of 2ℤ/8ℤ is cyclic of order 4; not: the additive group determines the multiplication (2ℤ/8ℤ against ℤ/4).
 from: the additive route
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: computable whenever N is given
 engines: none
-formal: new (projection)
+formal: mathlib NonUnitalRingHom.toMulHom (maps) ; new as a functor
 needs: nonunital-rings.hom
 test: In 2ℤ the operation sends (2,4) to 8; not: 2ℤ has a multiplicative identity.
 from: the multiplicative route
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: computable whenever N is
 engines: none
-formal: mathlib Unitization ; Unitization.lift (universal property over a scalar ring)
+formal: mathlib Unitization, Unitization.lift (over a commutative scalar ring; ℤ gives the first statement)
 needs: nonunital-rings.hom 020.hom 020.to-nonunital
 test: The unitization of the zero ring {0} is ℤ; not: the unitization of a ring R is R (for R=ℤ it is ≅ℤ×ℤ).
 from: Mathlib Algebra/Algebra/Unitization
@@ -106,7 +106,7 @@ why: none
 origin: derived nonunital-rings.to-two-operations 069.limit
 compute: componentwise for finite diagrams
 engines: none
-formal: mathlib Pi.nonUnitalRing
+formal: mathlib Pi.nonUnitalRing, NonUnitalRingHom.prod, NonUnitalRingHom.eqLocus (products and equalizers) ; new as limits in a category
 needs: nonunital-rings.to-two-operations 069.limit
 test: The equalizer of the two projections of 2ℤ×2ℤ is ≅2ℤ; not: products are coproducts here (ℤ×ℤ has zero products (1,0)(0,1)=0 that a coproduct lacks).
 from: created limits
@@ -145,7 +145,7 @@ why: none
 origin: native
 compute: normal form modulo the additive subgroup I when N is a computable finitely generated group
 engines: GAP: NaturalHomomorphismByIdeal (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib RingCon.Quotient (via TwoSidedIdeal.ringCon)
+formal: mathlib RingCon.Quotient, TwoSidedIdeal.ringCon, TwoSidedIdeal.span (the quotient ring and generated ideals) ; new for the universal property and N/ker f ≅ im f (RingCon.lift and RingCon.quotientKerEquivRange are for unital rings)
 needs: nonunital-rings.ideal 069.quotient
 test: 2ℤ/8ℤ has 4 elements and 2·2=4; not: 2ℤ/8ℤ≅ℤ/4 (the first has no unit).
 from: first isomorphism theorem
@@ -184,7 +184,7 @@ why: finitely many nonzero entries (truth): needed for the product sums to be fi
 origin: native
 compute: computable from the operations of N
 engines: none
-formal: mathlib Matrix.instNonUnitalRing
+formal: mathlib Matrix.instNonUnitalRing (finite index) ; new for the finite matrices over an infinite index set
 needs: nonunital-rings.hom
 test: E12·E21=E11 in M_2; not: M_ℕ(ℤ) with finite support has a unit.
 from: Mathlib Data/Matrix/Mul
@@ -197,7 +197,7 @@ why: surjectivity: the inclusion ℤ_(2)→ℚ sends the radical 2ℤ_(2) into a
 origin: native
 compute: finite N by search; finite-dimensional algebras by trace forms
 engines: none
-formal: new (Ring.jacobson covers unital rings)
+formal: mathlib IsQuasiregular, Ring.jacobson (quasi-regular elements; the radical of unital rings) ; new for the radical of a nonunital ring
 needs: nonunital-rings.ideal 020.jacobson-radical
 test: J(2ℤ/8ℤ)=2ℤ/8ℤ (nilpotent); not: J(2ℤ)=2ℤ.
 from: ring theory without unit

@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: mathlib CategoryTheory.ShortComplex.f
+formal: mathlib CategoryTheory.ShortComplex.fFunctor, CategoryTheory.ShortComplex.f
 needs: short-complexes-modules-r.short-complex 027.square
 test: A map of complexes gives a square on f. not: f is injective for every short complex.
 from: ; Mathlib, the declaration under formal
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: mathlib CategoryTheory.ShortComplex.g
+formal: mathlib CategoryTheory.ShortComplex.gFunctor, CategoryTheory.ShortComplex.g
 needs: short-complexes-modules-r.short-complex 027.square
 test: (f,g) short exact is recovered from g as (ker g->M,g). not: from g alone for complexes that are not exact.
 from: ; Mathlib, the declaration under formal
@@ -132,7 +132,7 @@ why: none
 origin: derived 048.kernel-correspondence
 compute: total.
 engines: none
-formal: mathlib CategoryTheory.ShortComplex.ShortExact
+formal: mathlib CategoryTheory.ShortComplex.ShortExact.fIsKernel, CategoryTheory.ShortComplex.ShortExact.gIsCokernel ; new for the two equivalences of categories
 needs: 048.kernel-correspondence short-complexes-modules-r.short-exact
 test: 2Z in Z <-> Z->Z/2. not: equivalence with arbitrary arrows.
 from: ; Mathlib, the declaration under formal
@@ -145,7 +145,7 @@ why: none
 origin: derived 028.inclusion-map
 compute: as 028.inclusion-map.
 engines: none
-formal: mathlib CategoryTheory.ShortComplex.toCycles
+formal: mathlib imageToKernel, CategoryTheory.ShortComplex.toCycles (the composite L→ker g), CategoryTheory.ShortComplex.exact_iff_epi_toCycles
 needs: 028.inclusion-map 025.kernel 025.image short-complexes-modules-r.short-complex
 test: 4Z->2Z for Z-4->Z->Z/2. not: it is onto for every complex.
 from: api:027-A08 leaf:027-r08 ; Mathlib, the declaration under formal
@@ -197,7 +197,7 @@ why: none
 origin: derived 048.subquotient-map
 compute: on generators of ker g.
 engines: CAP: HomologyObjectFunctorial (https://github.com/homalg-project/CAP_project/blob/master/CAP/gap/MethodRecord.gi)
-formal: mathlib CategoryTheory.ShortComplex.homologyMap
+formal: mathlib CategoryTheory.ShortComplex.homologyMap, CategoryTheory.ShortComplex.Homotopy.homologyMap_congr
 needs: 048.subquotient-map short-complexes-modules-r.homology
 test: Identity of Z on Z-4->Z->Z/2 to Z-2->Z->Z/2 induces Z/2->0. not: b injective implies the map on H injective.
 from: api:027-A09 leaf:027-r09 api:027-A11 leaf:027-r11 ; Mathlib, the declaration under formal
@@ -223,7 +223,7 @@ why: none
 origin: derived 025.split-sequence
 compute: as 025.split-sequence.
 engines: none
-formal: mathlib CategoryTheory.ShortComplex.Splitting
+formal: mathlib CategoryTheory.ShortComplex.Splitting, CategoryTheory.ShortComplex.Splitting.ext_r, CategoryTheory.ShortComplex.Splitting.ext_s ; new for the torsor under Hom(N,L)
 needs: 025.split-sequence short-complexes-modules-r.short-exact
 test: L->L+N->N with the canonical maps. not: a splitting is a property without choice (Z->Z^2->Z has infinitely many).
 from: ; Mathlib, the declaration under formal
@@ -236,7 +236,7 @@ why: none
 origin: derived 025.pullback 025.pushout
 compute: as these.
 engines: none
-formal: mathlib CategoryTheory.IsPullback
+formal: mathlib CategoryTheory.ShortComplex.ShortExact.pull, CategoryTheory.ShortComplex.ShortExact.push ; new for k_*h^*=h^*k_* and the functor of extension classes
 needs: 025.pullback 025.pushout short-complexes-modules-r.short-exact
 test: Pulling back 0->Z->Z->Z/2->0 along Z->Z/2 splits. not: pulling back along any map splits.
 from: ; Mathlib, the declaration under formal
@@ -249,7 +249,7 @@ why: none
 origin: derived 025.ext 025.ext-long-exact
 compute: class of a given sequence: lift a presentation of N; sequence of a given class: a pushout.
 engines: Macaulay2: yonedaExtension, yonedaMap (https://github.com/Macaulay2/M2/tree/master/M2/Macaulay2/packages/Complexes) ; Magma: Extension (https://docs.magma-maths.org/Algebras/BasicAlgebras/modules.html)
-formal: mathlib CategoryTheory.ShortComplex.ShortExact.extClass
+formal: mathlib CategoryTheory.ShortComplex.ShortExact.extClass (the class) ; lean-categories LeanCategories/Homological/Extensions.lean (Baer sum of two extensions of modules) ; new for the group of classes, its isomorphism with Ext^1 and the vanishing criterion
 needs: 025.ext 025.ext-long-exact short-complexes-modules-r.pullback-pushout short-complexes-modules-r.split
 test: Ext^1(Z/3,Z/3)=Z/3: classes 1,2 have isomorphic middle Z/9. not: isomorphic middle terms imply equal classes.
 from: ; Mathlib, the declaration under formal

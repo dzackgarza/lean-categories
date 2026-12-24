@@ -28,7 +28,7 @@ why: finite chains: definition; infima need not be attained for infinite X.
 origin: native
 compute: finite X: all-pairs shortest paths.
 engines: Sage: Graph.distance_all_pairs (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html)
-formal: mathlib PseudoMetricSpace.ofPreNNDist
+formal: mathlib PseudoMetricSpace.ofPreNNDist (for symmetric w with finite values and w(x,x) = 0), SimpleGraph.edist (all weights 1); new for values in [0,∞], symmetrization and the adjunction
 needs: extended-pseudometric-spaces.extended-pseudometric-space
 test: path graph 0–1–2 with unit weights: d(0,2) = 2. not: a disconnected graph has only finite distances.
 from: ; Mathlib Topology/Metrizable/Uniformity.lean
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: finite X: check pairs. ℝ-valued piecewise linear functions: slopes. In general proof.
 engines: none
-formal: mathlib LipschitzWith
+formal: mathlib LipschitzWith (with constant 1), LipschitzWith.comp, LipschitzWith.id
 needs: extended-pseudometric-spaces.extended-pseudometric-space 001.map
 test: x ↦ x/2 on ℝ. not: x ↦ 2x on ℝ.
 from: ; Mathlib Topology/EMetricSpace/Lipschitz.lean
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: new adjunctions for the forgetful functor
+formal: mathlib PseudoEMetricSpace.induced (initial lift of one map); new the topological functor and its two adjoints
 needs: extended-pseudometric-spaces.nonexpansive-map
 test: every function from the space with d = ∞ is nonexpansive. not: every function into it is.
 from: ; mathematics
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: finite spaces: shortest paths.
 engines: none
-formal: new colimits; Mathlib has Metric.glueDist for gluings
+formal: new (mathlib has Metric.glueDist for gluings and Metric.Sum.dist with a finite distance between summands, neither is this colimit)
 needs: 001.colimit extended-pseudometric-spaces.generated-pseudometric
 test: [0,1]⊔[0,1] glued at 1~0′ is [0,2]. not: the coproduct has finite distance between summands.
 from: ; survey 2.8
@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: decidable when d(x,y) = 0 is; for real values given by approximations it is not.
 engines: none
-formal: mathlib SeparationQuotient.instMetricSpace
+formal: mathlib SeparationQuotient.instMetricSpace (finite distances), instEMetricSpaceSeparationQuotient, SeparationQuotient.lift
 needs: 001.quotient extended-pseudometric-spaces.extended-pseudometric-space
 test: L^p seminorm functions modulo null functions. not: X → X/~ changes distances.
 from: ; Mathlib Topology/MetricSpace/Basic.lean
@@ -145,7 +145,7 @@ why: finite values: definition.
 origin: native
 compute: from the presentation of d.
 engines: none
-formal: new decomposition by finite distance
+formal: mathlib Metric.edistLtTopSetoid, Metric.boundedComponent; new the decomposition as coproduct and the adjunction
 needs: extended-pseudometric-spaces.colimit
 test: a graph with shortest-path distance: its connected components. not: ℝ has two classes.
 from: ; mathematics

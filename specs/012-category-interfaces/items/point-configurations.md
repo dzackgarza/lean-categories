@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Convex hull.
 engines: Sage: PointConfiguration, PointConfiguration.convex_hull (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/triangulation/all.html)
-formal: mathlib convexHull
+formal: mathlib convexHull, AffineMap.image_convexHull (functoriality)
 needs: convex-polyhedra.from-points
 test: 4 corners and the centre ↦ square. not: injective on configurations.
 from: cap:discrete-geometry.triangulations
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Determinants, kernels.
 engines: Sage: PointConfiguration.circuits, PointConfiguration.Gale_transform (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/triangulation/point_configuration.html); Macaulay2: orientedCircuits, chirotope (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Topcom/html/index.html)
-formal: mathlib affineIndependent_iff
+formal: mathlib affineIndependent_iff (independence as absence of affine dependences), Convex.radon_partition (a dependent family has disjoint parts with meeting hulls) ; new signed circuits and chirotope and Gale dual
 needs: point-configurations.hull 025.kernel
 test: Square: one circuit ({1,3},{2,4}). not: chirotope determines A up to affine maps.
 from: cap:discrete-geometry.triangulations

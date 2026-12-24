@@ -15,7 +15,7 @@ why: the relation form needs no finiteness; order and size are cardinals
 origin: native
 compute: adjacency lists
 engines: Sage: sage.graphs.graph Graph (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html), sage.graphs.generic_graph GenericGraph.{vertices, edges, order, size, neighbors, has_edge, has_vertex, edge_boundary, vertex_boundary, adjacency_matrix, incidence_matrix, density, loops, to_dictionary} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.graph_input {from_adjacency_matrix, from_incidence_matrix} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph_input.html); Macaulay2: graph (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2), adjacencyMatrix, neighbors; GAP Digraphs: Digraph (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/digraph.gd), DigraphNrEdges (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/attr.gd)
-formal: mathlib SimpleGraph | mathlib SimpleGraph.edgeSet | mathlib SimpleGraph.adjMatrix | mathlib Graph
+formal: mathlib SimpleGraph, Graph (vertices, edges and incidence as a relation, loops and multiple edges allowed), SimpleGraph.edgeSet, SimpleGraph.adjMatrix, SimpleGraph.incMatrix, Graph.toSimpleGraph ; new for the category of graphs with edge maps
 needs: 001.map
 test: K_n has n(n−1)/2 edges; not: a simple graph is determined by its degree sequence.
 from: op:graphs:Graphs.ParentMethods.vertices op:graphs:Graphs.ParentMethods.edges cat:graphs:Graphs op:graphs:Graphs.ParentMethods.dimension op:graphs:Graphs.ParentMethods.faces op:graphs:Graphs.ParentMethods.facets cap:graphs.finite-construction cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.graph Graph.{convexity_properties, graph6_string, sparse6_string, to_undirected, write_to_eps} graphs.graph_input * graphs.views EdgesView graphs.graph_list *
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: cliques by extension
 engines: Sage: sage.graphs.graph Graph.clique_complex (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html); Macaulay2: cliqueComplex (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2), independenceComplex
-formal: new
+formal: mathlib Geometry.AbstractSimplicialComplex.ofSimpleGraph (vertices and edges as faces) ; new for clique and independence complexes and functoriality
 needs: graphs.graph
 test: the clique complex of a 4-cycle is a circle; not: the clique complex of a triangle is a circle.
 from: cap:graphs.remaining-algorithms
@@ -41,7 +41,7 @@ why: finite graphs for enumeration; the compactness theorem transfers colourings
 origin: native
 compute: backtracking or integer programming
 engines: Sage: sage.graphs.generic_graph GenericGraph.{subgraph_search, subgraph_search_count, subgraph_search_iterator, is_subgraph} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.morphisms {has_homomorphism_to, is_homeomorphic, reduced_homeomorphic_graph} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/morphisms.html); GAP Digraphs: HomomorphismsDigraphs (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/grahom.gd), DigraphCore (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/attr.gd), EmbeddingsDigraphs
-formal: mathlib SimpleGraph.Hom | mathlib SimpleGraph.Embedding | mathlib SimpleGraph.Copy
+formal: mathlib SimpleGraph.Hom, SimpleGraph.Embedding, SimpleGraph.Copy, SimpleGraph.IsContained, SimpleGraph.Coloring (homomorphisms to the complete graph) ; new for cores, retracts and common subdivisions
 needs: graphs.graph
 test: a homomorphism C_5 → K_3 exists; not: a homomorphism K_3 → C_5 exists.
 from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.generic_graph_pyx {SubgraphSearch, SubgraphSearch.*}
@@ -54,7 +54,7 @@ why: finite vertex set for the search
 origin: native
 compute: individualization and refinement
 engines: Sage: sage.graphs.generic_graph GenericGraph.{is_isomorphic, automorphism_group, canonical_label, coarsest_equitable_refinement, is_vertex_transitive, is_cayley, is_circulant, is_self_complementary, relabel} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.graph Graph.{is_edge_transitive, is_arc_transitive, is_half_transitive, is_semi_symmetric} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html); GAP Digraphs: AutomorphismGroup (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/isomorph.gd), IsomorphismDigraphs, BlissCanonicalLabelling; GAP GRAPE: AutGroupGraph (https://github.com/gap-packages/grape/blob/570059292f131380873e4fbe8f5ff5f5b0ec8d3a/lib/grape.g), IsIsomorphicGraph
-formal: mathlib SimpleGraph.Iso
+formal: mathlib SimpleGraph.Iso (the isomorphisms, also the group G ≃g G) ; new for canonical labels, refinement and transitivity conditions
 needs: graphs.graph permutations.group-action
 test: the Petersen graph has automorphism group S_5; not: every vertex-transitive graph is a Cayley graph, since the Petersen graph is not one.
 from: cap:graphs.isomorphism cap:graphs.remaining-algorithms cap:groups.partition-refinement; Sage names of the same operation: graphs.bliss * groups.perm_gps.partn_ref.refinement_graphs * graphs.generic_graph graph_isom_equivalent_non_edge_labeled_graph
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.graphs.generic_graph GenericGraph.{subgraph, delete_vertex, delete_edge, subdivide_edge, subgraph_decompositions, add_edge, add_vertex} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html); Macaulay2: inducedSubgraph (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2), deleteEdges
-formal: mathlib SimpleGraph.Subgraph | mathlib SimpleGraph.induce | mathlib SimpleGraph.deleteEdges
+formal: mathlib SimpleGraph.Subgraph, SimpleGraph.induce, SimpleGraph.Subgraph.deleteVerts, SimpleGraph.deleteEdges ; new for subdivision and edge decompositions
 needs: graphs.graph
 test: the induced subgraph of K_n on k vertices is K_k; not: every subgraph is induced.
 from: cap:graphs.finite-construction cap:graphs.remaining-algorithms
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: products of vertex sets
 engines: Sage: sage.graphs.generic_graph GenericGraph.{disjoint_union, union, complement, cartesian_product, tensor_product, strong_product, lexicographic_product, disjunctive_product, power} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.graph Graph.{join, bipartite_double, folded_graph} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html), sage.graphs.line_graph {line_graph, is_line_graph, root_graph} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/line_graph.html), sage.graphs.graph_decompositions.graph_products {is_cartesian_product, rooted_product} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph_decompositions/graph_products.html); GAP Digraphs: DigraphHomomorphicProduct (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/oper.gd), DigraphMycielskian (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/attr.gd), LineUndirectedDigraph (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/constructors.gd); Macaulay2: lineGraph (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2), tensorProduct
-formal: mathlib SimpleGraph.boxProd | mathlib SimpleGraph.lineGraph | mathlib SimpleGraph.bipartiteDoubleCover
+formal: mathlib SimpleGraph.sum (disjoint union), SimpleGraph.boxProd (Cartesian product), SimpleGraph.lineGraph, SimpleGraph.bipartiteDoubleCover ; new for join, tensor, strong, lexicographic products, powers and Mycielskian
 needs: graphs.graph
 test: K_2 □ K_2 = C_4; not: a connected graph on at least 3 vertices has line graph determining it, since K_3 and K_{1,3} have the same line graph.
 from: cap:graphs.remaining-algorithms
@@ -106,7 +106,7 @@ why: none of the definitions needs finiteness; the search is for locally finite 
 origin: native
 compute: union–find or search
 engines: Sage: sage.graphs.connectivity {connected_components, number_of_connected_components, connected_component_containing_vertex, is_connected, connected_components_subgraphs} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/connectivity.html); Oscar: connected_components (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/AlgebraicGeometry/Schemes/AffineSchemes/Objects/Methods.jl), is_connected (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/AlgebraicGeometry/Schemes/AffineSchemes/Objects/Properties.jl); GAP Digraphs: DigraphConnectedComponents (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/attr.gd); Macaulay2: isConnected (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2)
-formal: mathlib SimpleGraph.ConnectedComponent | mathlib SimpleGraph.Reachable | mathlib SimpleGraph.Connected
+formal: mathlib SimpleGraph.ConnectedComponent, SimpleGraph.ConnectedComponent.lift (the universal property on sets), SimpleGraph.Reachable, SimpleGraph.Connected ; new for the adjunction with discrete graphs
 needs: graphs.graph 001.quotient
 test: a cycle has one component; not: a graph with n vertices and n−1 edges is connected.
 from: cap:graphs.connected-components cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.connectivity connected_components_sizes
@@ -119,7 +119,7 @@ why: finite graphs, where maximum equals minimum by Menger; infinite versions ne
 origin: native
 compute: maximum flow, depth-first search
 engines: Sage: sage.graphs.connectivity {vertex_connectivity, edge_connectivity, bridges, blocks_and_cut_vertices, blocks_and_cuts_tree, biconnected_components, is_triconnected, spqr_tree, minimal_separators, is_vertex_cut, is_edge_cut} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/connectivity.html), sage.graphs.generic_graph GenericGraph.{edge_cut, vertex_cut, vertex_disjoint_paths, edge_disjoint_paths} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.edge_connectivity GabowEdgeConnectivity (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/edge_connectivity.html); Macaulay2: vertexConnectivity (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2), edgeCuts; GAP Digraphs: ArticulationPoints (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/attr.gd), Bridges
-formal: mathlib SimpleGraph.IsBridge | mathlib SimpleGraph.IsEdgeConnected
+formal: mathlib SimpleGraph.IsBridge, SimpleGraph.IsEdgeConnected, Graph.edgeCut, Graph.IsBond ; new for vertex connectivity, blocks, SPQR trees and Menger's theorem
 needs: graphs.connected-components
 test: κ(G) ≤ λ(G) ≤ δ(G); not: κ(G) = λ(G) for all connected graphs.
 from: cap:graphs.connected-components cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.connectivity * graphs.edge_connectivity *
@@ -145,7 +145,7 @@ why: dimension |E| − |V| + c for finite graphs
 origin: native
 compute: spanning tree; Horton or de Pina for minimum weight bases
 engines: Sage: sage.graphs.generic_graph GenericGraph.{cycle_basis, minimum_cycle_basis, girth, odd_girth, triangles_count, is_cycle} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.cycle_enumeration {all_simple_cycles, all_cycles_iterator} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/cycle_enumeration.html); GAP Digraphs: DigraphCycleBasis (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/oper.gd), DigraphUndirectedGirth (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/attr.gd); Macaulay2: girth (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2)
-formal: mathlib SimpleGraph.girth
+formal: mathlib SimpleGraph.girth, SimpleGraph.Walk.IsCycle ; new for H_1, the cycle and cut spaces and cycle bases
 needs: graphs.trees 025.kernel
 test: the Petersen graph has girth 5 and cycle rank 6; not: every cycle basis is the set of fundamental cycles of a spanning tree.
 from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.cycle_enumeration *
@@ -158,7 +158,7 @@ why: definition needs none; diameters may be infinite
 origin: native
 compute: breadth-first search from each vertex
 engines: Sage: sage.graphs.generic_graph GenericGraph.{distance, distance_all_pairs, shortest_path, shortest_path_lengths, wiener_index, distance_matrix, average_distance} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.graph Graph.{eccentricity, diameter, radius, center, periphery, distance_graph, is_antipodal} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html), sage.graphs.distances_all_pairs {distances_all_pairs, szeged_index, antipodal_graph, distances_distribution} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/distances_all_pairs.html), sage.graphs.hyperbolicity hyperbolicity (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/hyperbolicity.html), sage.graphs.convexity_properties {ConvexityProperties, geodetic_closure} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/convexity_properties.html), sage.graphs.partial_cube is_partial_cube (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/partial_cube.html); GAP Digraphs: DigraphDiameter (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/attr.gd), DigraphShortestDistances; Macaulay2: distance (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2)
-formal: mathlib SimpleGraph.dist | mathlib SimpleGraph.ediam | mathlib SimpleGraph.radius
+formal: mathlib SimpleGraph.edist (values in ℕ∞), SimpleGraph.dist, SimpleGraph.eccent, SimpleGraph.ediam, SimpleGraph.radius, SimpleGraph.center ; new for the indices, distance graphs, hyperbolicity and geodetic closure
 needs: graphs.connected-components
 test: rad ≤ diam ≤ 2 rad for connected finite graphs; not: diam = 2 rad always.
 from: cat:graphs:Graphs.Connected cap:graphs.remaining-algorithms cap:graphs.shortest-path; Sage names of the same operation: graphs.distances_all_pairs * graphs.hyperbolicity * graphs.convexity_properties * graphs.partial_cube * graphs.generic_graph GenericGraph.shortest_path*
@@ -184,7 +184,7 @@ why: finite graphs; infinite graphs have a separate criterion with two-way infin
 origin: native
 compute: Hierholzer
 engines: Sage: sage.graphs.generic_graph GenericGraph.{is_eulerian, eulerian_circuit} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.orientations eulerian_orientation (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/orientations.html); Macaulay2: isEulerian (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2), hasEulerianTrail
-formal: mathlib SimpleGraph.IsEulerian
+formal: mathlib SimpleGraph.IsEulerian, SimpleGraph.isEulerian_iff, SimpleGraph.IsEulerian.even_degree (only: Eulerian implies even degrees) ; new for the converse and Eulerian orientations
 needs: graphs.connected-components
 test: K_5 is Eulerian; not: K_4 is Eulerian.
 from: cap:graphs.remaining-algorithms
@@ -223,7 +223,7 @@ why: maxima exist for finite graphs
 origin: native
 compute: Bron–Kerbosch, branch and bound
 engines: Sage: sage.graphs.graph Graph.{clique_maximum, cliques_maximal, clique_number, clique_polynomial, independent_set, vertex_cover, cliques_get_max_clique_graph, cliques_get_clique_bipartite, independent_set_of_representatives} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html), sage.graphs.generic_graph GenericGraph.{is_clique, is_independent_set} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.independent_sets IndependentSets (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/independent_sets.html); GAP Digraphs: DigraphMaximalCliques (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/cliques.gd), CliqueNumber; Macaulay2: independenceNumber (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2), vertexCovers
-formal: mathlib SimpleGraph.IsClique | mathlib SimpleGraph.cliqueNum | mathlib SimpleGraph.indepNum
+formal: mathlib SimpleGraph.IsClique, SimpleGraph.cliqueNum, SimpleGraph.IsIndepSet, SimpleGraph.indepNum, SimpleGraph.isIndepSet_compl, SimpleGraph.isVertexCover_compl, SimpleGraph.vertexCoverNum ; new for α + τ = |V|, the clique polynomial and the clique graph
 needs: graphs.graph
 test: α(C_5) = 2; not: every maximal clique is maximum.
 from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.cliquer * graphs.mcqd * graphs.independent_sets * graphs.graph Graph.clique* graphs.graph Graph.cores graphs.graph Graph.common_neighbors_matrix graphs.graph Graph.most_common_neighbors
@@ -262,7 +262,7 @@ why: König's theorem for infinite graphs is Aharoni's theorem; the algorithm is
 origin: native
 compute: two-colour by search
 engines: Sage: sage.graphs.generic_graph GenericGraph.is_bipartite (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.graph Graph.{bipartite_sets, bipartite_color, is_chordal_bipartite} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html), sage.graphs.bipartite_graph BipartiteGraph (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/bipartite_graph.html), sage.graphs.bipartite_graph BipartiteGraph.{bipartition, project_left, project_right, reduced_adjacency_matrix, matching, vertex_cover}; Oscar: is_bipartite (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/Graphs/functions.jl); Macaulay2: isBipartite (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2)
-formal: mathlib SimpleGraph.IsBipartite
+formal: mathlib SimpleGraph.IsBipartite, SimpleGraph.IsBipartiteWith (the chosen bipartition), SimpleGraph.isBipartite_iff_exists_isBipartiteWith ; new for König's theorem and chordal bipartite graphs
 needs: graphs.colorings
 test: a graph is bipartite iff it has no odd cycle; not: the bipartition of a disconnected bipartite graph is unique up to swapping.
 from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.bipartite_graph *
@@ -288,7 +288,7 @@ why: connected: the dual of a plane drawing is always connected, so two disjoint
 origin: derived graphs.planarity ribbon-graphs.duality
 compute: orbits of a permutation of 2E darts
 engines: Sage: sage.graphs.generic_graph GenericGraph.{faces, n_faces, planar_dual} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html); GAP Digraphs: DualPlanarGraph (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/planar.gd)
-formal: new from SimpleGraph and Equiv.Perm.cycleFactorsFinset
+formal: mathlib SimpleGraph.Dart, Equiv.Perm.cycleFactorsFinset (as ingredients) ; new for rotation systems, faces and the dual
 needs: graphs.planarity ribbon-graphs.duality graphs.connected-components
 test: the dual of the cube graph is the octahedron graph, and the dual of one edge is a loop. not: the dual depends only on the graph and not on the embedding.
 from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.generic_graph GenericGraph.{faces, n_faces, planar_dual}
@@ -444,7 +444,7 @@ why: finite graphs for the counting identities
 origin: native
 compute: counts; identity k(k−λ−1) = (v−k−1)μ
 engines: Sage: sage.graphs.generic_graph GenericGraph.{is_regular, degree_sequence, degree_histogram, average_degree} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.distances_all_pairs {is_distance_regular} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/distances_all_pairs.html), sage.graphs.strongly_regular_db {strongly_regular_graph, apparently_feasible_parameters, eigenmatrix} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/strongly_regular_db.html), sage.graphs.graph Graph.{seidel_switching, maximum_average_degree} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html); GAP GRAPE: IsDistanceRegular (https://github.com/gap-packages/grape/blob/570059292f131380873e4fbe8f5ff5f5b0ec8d3a/lib/grape.g); GAP Digraphs: IsDistanceRegularDigraph (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/prop.gd)
-formal: mathlib SimpleGraph.IsRegularOfDegree | mathlib SimpleGraph.IsSRGWith
+formal: mathlib SimpleGraph.IsRegularOfDegree, SimpleGraph.IsSRGWith, SimpleGraph.IsSRGWith.param_eq, SimpleGraph.IsSRGWith.matrix_eq ; new for distance-regular graphs, eigenvalue multiplicities and Seidel switching
 needs: graphs.graph
 test: the Petersen graph is strongly regular (10,3,0,1); not: every pair of vertices of a regular graph has the same number of common neighbours.
 from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.strongly_regular_db * graphs.generic_graph GenericGraph.degree* graphs.generic_graph GenericGraph.is_equitable graphs.graph Graph.is_*
@@ -470,7 +470,7 @@ why: finite vertex set for a finite probability space
 origin: native
 compute: pseudo-random bits
 engines: Sage: sage.graphs.generators.random {RandomGNP, RandomGNM, RandomRegular, RandomBarabasiAlbert, RandomTriangulation} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generators/random.html), sage.graphs.generic_graph GenericGraph.random_subgraph (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html); Macaulay2: generateRandomGraphs (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/NautyGraphs.m2)
-formal: mathlib SimpleGraph.binomialRandom
+formal: mathlib SimpleGraph.binomialRandom (G(n,p)) ; new for the other models
 needs: graphs.graph probability.random-variable
 test: the expected number of edges of G(n,p) is p·n(n−1)/2; not: G(n,p) and G(n,m) have the same distribution for m = p·n(n−1)/2.
 from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.generators.random * graphs.graph_generators_pyx * graphs.generic_graph GenericGraph.random_*
@@ -483,7 +483,7 @@ why: parameters finite; complete graphs on any set are defined
 origin: native
 compute: direct
 engines: Sage: sage.graphs.generators.basic {CompleteGraph, CycleGraph, PathGraph, CompleteBipartiteGraph} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generators/basic.html), sage.graphs.generators.families {KneserGraph, JohnsonGraph, HammingGraph, PaleyGraph, CubeGraph, CirculantGraph} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generators/families.html), sage.graphs.generators.smallgraphs PetersenGraph (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generators/smallgraphs.html), sage.graphs.generators.degree_sequence DegreeSequence (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generators/degree_sequence.html), sage.graphs.generators.intersection {IntersectionGraph, IntervalGraph, PermutationGraph} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generators/intersection.html), sage.graphs.generators.distance_regular distance_regular_graph (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generators/distance_regular.html); Oscar: complete_graph (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/Graphs/functions.jl); Macaulay2: kneserGraph (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2); GAP Digraphs: JohnsonDigraph (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/examples.gd)
-formal: mathlib SimpleGraph.completeGraph | mathlib SimpleGraph.cycleGraph | mathlib SimpleGraph.circulantGraph | mathlib SimpleGraph.turanGraph
+formal: mathlib SimpleGraph.completeGraph, SimpleGraph.completeMultipartiteGraph, SimpleGraph.cycleGraph, SimpleGraph.pathGraph, SimpleGraph.starGraph, SimpleGraph.circulantGraph, SimpleGraph.turanGraph, SimpleGraph.mulCayley ; new for wheels, Kneser, Johnson, Hamming, Paley and the other families
 needs: graphs.graph
 test: KG(5,2) is the Petersen graph; not: every graphical degree sequence has a unique realization.
 from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.generators.* *
@@ -522,7 +522,7 @@ why: finite graphs for counts
 origin: native
 compute: recursive, flow for outdegree bounds
 engines: Sage: sage.graphs.orientations {orientations, acyclic_orientations, strong_orientation, strong_orientations_iterator, bounded_outdegree_orientation, minimum_outdegree_orientation} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/orientations.html), sage.graphs.graph Graph.ear_decomposition (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html); GAP Digraphs: StrongOrientation (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/attr.gd)
-formal: new
+formal: mathlib Digraph.toSimpleGraphStrict, Digraph.toSimpleGraphInclusive (the graph underlying a digraph) ; new for orientations of a graph and their counts
 needs: graphs.graph digraphs.digraph
 test: a tree with m edges has 2^m acyclic orientations; not: every connected graph has a strong orientation.
 from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.orientations *

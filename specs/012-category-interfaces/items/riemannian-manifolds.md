@@ -16,7 +16,7 @@ why: Riemannian: pullback nondegenerate, a null line in Minkowski plane has pull
 origin: native
 compute: Symmetric matrices of scalar fields.
 engines: Sage: PseudoRiemannianMetric, PseudoRiemannianMetric.signature, PseudoRiemannianMetric.inverse, PseudoRiemannianMetric.restrict (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/metric.html); Sage: PseudoRiemannianManifold (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/pseudo_riemannian.html); Sage: Minkowski, Kerr (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/catalog.html)
-formal: mathlib Bundle.ContMDiffRiemannianMetric
+formal: mathlib Bundle.ContMDiffRiemannianMetric (Riemannian) ; lean-categories LeanCategories/Topology/PseudoRiemannianMetric.lean:45 (PseudoRiemannianMetricData, constant signature) ; new for existence and pullback
 needs: smooth-manifolds.tensor-fields vector-bundles.metric quadratic-spaces.signature
 test: dr²+r²dφ² is the flat metric. not: S² has a Lorentzian metric.
 from: cap:manifolds.metrics-and-connections
@@ -55,7 +55,7 @@ why: nondegenerate: truth of invertibility
 origin: native
 compute: Multiply by g_{ab} or g^{ab}.
 engines: Sage: TensorField.up, TensorField.down (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/tensorfield.html); Sage: VectorField.dot_product, VectorField.norm (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/vectorfield.html); Sage: grad (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/operators.html)
-formal: new (index raising)
+formal: lean-categories LeanCategories/Topology/RiemannianMusical.lean:58 (♭), :108 (♯), :129 (raising indices), :148 (gradient) ; new for smoothness, the bundle isomorphism and tensors
 needs: riemannian-manifolds.metric 031.formed
 test: Polar coordinates: grad f = ∂_rf ∂_r+r^{−2}∂_φf ∂_φ. not: grad f = Σ∂_if ∂_i in all coordinates.
 from: cap:manifolds.metrics-and-connections
@@ -68,7 +68,7 @@ why: none
 origin: native
 compute: Coefficients in frames; change by Γ' = P^{−1}ΓPP+P^{−1}∂P.
 engines: Sage: AffineConnection, AffineConnection.coef, AffineConnection.torsion, AffineConnection.connection_form (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/affine_connection.html)
-formal: mathlib CovariantDerivative
+formal: mathlib CovariantDerivative, CovariantDerivative.torsion, CovariantDerivative.finiteAffineCombination ; new for Christoffel symbols and the extension to tensors
 needs: vector-bundles.connection smooth-manifolds.frames
 test: Flat connection of a parallelization has torsion −C^c_{ab}. not: Γ is a tensor.
 from: cap:manifolds.metrics-and-connections
@@ -81,7 +81,7 @@ why: nondegenerate: existence and uniqueness; torsion-free: uniqueness
 origin: native
 compute: Koszul formula.
 engines: Sage: LeviCivitaConnection, LeviCivitaConnection.coef (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/levi_civita_connection.html); Sage: PseudoRiemannianMetric.connection, PseudoRiemannianMetric.christoffel_symbols (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/metric.html)
-formal: new (fundamental theorem of Riemannian geometry)
+formal: mathlib CovariantDerivative.IsLeviCivitaConnection, CovariantDerivative.isLeviCivitaConnection_leviCivitaConnection, CovariantDerivative.IsLeviCivitaConnection.uniqueness, CovariantDerivative.IsLeviCivitaConnection.apply_eq (Koszul formula) ; new for signature (p,q) and the coordinate formula
 needs: riemannian-manifolds.metric riemannian-manifolds.affine-connection
 test: Polar: Γ^r_{φφ} = −r, Γ^φ_{rφ} = 1/r. not: g determines ∇ without the torsion condition.
 from: cap:manifolds.metrics-and-connections
@@ -120,7 +120,7 @@ why: compact Riemannian: truth of the Hodge theorem; oriented: *, otherwise twis
 origin: native
 compute: √|det| and index contraction.
 engines: Sage: PseudoRiemannianMetric.volume_form, PseudoRiemannianMetric.hodge_star, PseudoRiemannianMetric.sqrt_abs_det (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/metric.html); Sage: DiffForm.hodge_dual (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/diff_form.html)
-formal: new (Hodge star)
+formal: mathlib exteriorPower.hodgeStar (one free module with a perfect form and a volume), Orientation.volumeForm (one inner product space) ; lean-categories LeanCategories/Topology/RiemannianIntegrationData.lean:35 (integral against vol_g) ; new for forms on M, δ, Δ and the Hodge theorem
 needs: riemannian-manifolds.musical smooth-manifolds.differential-forms smooth-manifolds.integration
 test: Euclidean plane: *dx = dy, *dy = −dx. not: ** = 1 on 1-forms in dimension 2.
 from: cap:manifolds.metrics-and-connections
@@ -133,7 +133,7 @@ why: d = 3: definition of × and curl
 origin: native
 compute: Components with √|g|.
 engines: Sage: grad, div, curl, laplacian, dalembertian (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/operators.html); Sage: VectorField.curl, VectorField.cross_product (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/vectorfield.html)
-formal: new (metric differential operators)
+formal: mathlib gradient, Laplacian.laplacian, crossProduct (flat space) ; lean-categories LeanCategories/Topology/RiemannianMusical.lean:148 (gradient on M) ; new for div, Δ on M, □ and curl
 needs: riemannian-manifolds.volume-hodge riemannian-manifolds.levi-civita
 test: Δ(1/r) = 0 on ℝ³∖0. not: curl curl = −Δ on all vector fields of ℝ³.
 from: cap:euclidean-spaces.geometry
@@ -146,7 +146,7 @@ why: none
 origin: native
 compute: Stored transition maps with domain conditions.
 engines: Sage: EuclideanSpace, EuclideanPlane.polar_coordinates, Euclidean3dimSpace.spherical_coordinates, Euclidean3dimSpace.cylindrical_coordinates, Euclidean3dimSpace.spherical_frame (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/examples/euclidean.html); Sage: Sphere (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/examples/sphere.html)
-formal: mathlib EuclideanSpace
+formal: mathlib EuclideanSpace, AffineIsometryEquiv, polarCoord ; new for cylindrical and spherical charts, frames and Isom = ℝ^n⋊O(n)
 needs: riemannian-manifolds.metric riemannian-manifolds.to-metric-spaces
 test: Spherical: dr²+r²dθ²+r²sin²θ dφ². not: polar coordinates form a chart on all of ℝ²∖0 (φ is discontinuous).
 from: cap:euclidean-spaces.geometry

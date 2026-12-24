@@ -15,7 +15,7 @@ why: finite meets: definition; infinite meets need not distribute over joins.
 origin: native
 compute: finite L: test distributivity.
 engines: none
-formal: mathlib Frm, Locale
+formal: mathlib Order.Frame, Frm, Locale, CompleteBooleanAlgebra.toCompleteDistribLattice, Fintype.toCompleteDistribLattice
 needs: complete-lattices.is-complete
 test: opens of ℝ. not: closed subsets of ℝ under inclusion ({0} against the join of [1/n,1]).
 from: ; Mathlib Order/Category/Frm.lean
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib FrameHom
+formal: mathlib FrameHom.tosSupHom (action on morphisms) ; new for the functor to complete join-semilattices and its monadicity
 needs: frames.frame complete-lattices.forget-to-sup
 test: preimage of opens under a continuous map. not: every frame map preserves infinite meets.
 from: ; Mathlib Order/Hom/CompleteLattice.lean
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: finite L.
 engines: none
-formal: mathlib Order.Frame (it extends HeytingAlgebra)
+formal: mathlib Order.Frame (it extends HeytingAlgebra), himp_eq_sSup ; new for the isomorphism of cores
 needs: frames.frame heyting-algebras.implication
 test: in opens of ℝ, (ℝ∖0 ⇒ ∅) = ∅. not: every continuous map's preimage preserves ⇒.
 from: ; Mathlib Order/CompleteBooleanAlgebra.lean
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: a frame presented by a basis when X is; membership questions only.
 engines: none
-formal: mathlib topCatOpToFrm, topToLocale
+formal: mathlib topCatOpToFrm, topToLocale, Locale.adjunctionTopToLocalePT
 needs: frames.frame 082.topological-space
 test: O(Sierpiński space) is a 3-chain. not: O is faithful on non-T₀ spaces.
 from: ; Mathlib Topology/Category/Locale.lean

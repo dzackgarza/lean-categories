@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: all
 engines: GAP: One, Identity (https://github.com/gap-system/gap/blob/v4.14.0/lib/arith.gd) ; Sage: one (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; Sage: identity (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/abelian_gps/abelian_group.py)
-formal: mathlib one_mul
+formal: mathlib one_mul, mul_one, MonoidHom.map_one
 needs: unital-magmas.unital-magma 062.point
 test: one(M₂(ℤ),·)= identity matrix. not: a magma homomorphism between unital magmas preserves e (0: (ℤ,·)→(ℤ,·)).
 from: op:magmas:Magmas.Unital.ParentMethods.one op:magmas:Magmas.Unital.CartesianProducts.ParentMethods.one op:magmas:Magmas.Unital.ParentMethods.is_empty m:groups:one m:groups:identity op:additive_magmas:AdditiveMagmas.AdditiveUnital.ParentMethods.is_empty
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: new forgetful functor between concrete categories on MulOneClass and Mul
+formal: mathlib MonoidHom.toMulHom (on morphisms), MagmaCat ; new for the category of unital magmas and the functor
 needs: unital-magmas.unital-magma 010.magma
 test: the zero map (ℤ,·)→(ℤ,·) is a magma homomorphism. not: it is a morphism of UMag.
 from: cat:magmas:Magmas.Unital
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: mathlib WithOne.lift
+formal: mathlib WithOne, WithOne.coeMulHom, WithOne.lift ; new for the adjunction as functors
 needs: unital-magmas.forget-to-magmas
 test: |M^1|=|M|+1. not: M^1≅M when M is already unital and finite.
 from: ; Mathlib/Algebra/Group/WithOne/Basic.lean
@@ -145,7 +145,7 @@ why: none
 origin: derived unital-magmas.forget-to-magmas 010.limit
 compute: as 010.limit
 engines: none
-formal: new in the unital setting; the product is Prod.instMulOneClass
+formal: mathlib Prod.instMulOneClass, Pi.mulOneClass, MonoidHom.mker ; new for the limits as a theorem on categories
 needs: 010.limit unital-magmas.one
 test: the kernel of ℤ/4→ℤ/2 (addition) is {0,2}. not: trivial kernel implies injective ((ℕ,max)→({0,1},max), 0↦0, n>0↦1).
 from: cat:magmas:Magmas.Unital.CartesianProducts cat:additive_magmas:AdditiveMagmas.AdditiveUnital.CartesianProducts op:additive_magmas:AdditiveMagmas.AdditiveUnital.CartesianProducts.ParentMethods.zero
@@ -158,7 +158,7 @@ why: none
 origin: derived 010.coproduct unital-magmas.congruence-quotient
 compute: coproducts of M_i with decidable equality: reduce trees by e·t→t, t·e→t, x·y→xy for siblings from one M_i; coequalizers of finite magmas by closure
 engines: none
-formal: new; pattern Monoid.CoprodI
+formal: mathlib Con.mulOneClass, Con.lift (quotients by a congruence) ; new for coproducts of unital magmas
 needs: 010.coproduct unital-magmas.congruence-quotient unital-magmas.adjoin-unit
 test: the coproduct of (ℤ/2,+) with itself has the two distinct elements (ab)a and a(ba). not: the coproduct of two finite unital magmas is finite.
 from: ; standard (varieties of algebras are cocomplete)
@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: finite X: check the interchange law
 engines: none
-formal: mathlib EckmannHilton.commMonoid
+formal: mathlib EckmannHilton.one, EckmannHilton.mul, EckmannHilton.mul_comm, EckmannHilton.mul_assoc, EckmannHilton.commMonoid ; new for the equivalence of categories
 needs: unital-magmas.unital-magma 010.medial-hom-structure
 test: horizontal and vertical composition on π₂ agree, so π₂ is abelian. not: interchange without units forces commutativity (left-zero operation with itself).
 from: ; Mathlib/GroupTheory/EckmannHilton.lean

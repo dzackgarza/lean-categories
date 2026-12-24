@@ -41,7 +41,7 @@ why: finite ring gives eventual periodicity
 origin: native
 compute: factor q^d − 1
 engines: Sage: sage.crypto.lfsr lfsr_autocorrelation (https://github.com/sagemath/sage/tree/10.9/src/sage/crypto), sage.crypto.stream_cipher ShrinkingGeneratorCipher
-formal: mathlib orderOf | new period of a recurring sequence
+formal: mathlib orderOf (order of an element of a monoid) ; new period of a recurring sequence and its equality with the order of x
 needs: linear-recurring-sequences.minimal-polynomial
 test: x³+x+1 over F_2 gives period 7; not: every irreducible polynomial over F_2 is primitive.
 from: cap:cryptography.classical-and-stream-ciphers; Sage names of the same operation: crypto.stream_cipher * crypto.stream *
@@ -54,7 +54,7 @@ why: none for the operator; binomials are integers so no denominators occur
 origin: derived 025.forget-to-abelian-groups combinatorial-numbers.finite-difference
 compute: subtract successive terms
 engines: Sage: sage.arith.misc differences (https://github.com/sagemath/sage/tree/10.9/src/sage/arith)
-formal: mathlib fwdDiff | mathlib shift_eq_sum_fwdDiff_iter
+formal: mathlib fwdDiff, shift_eq_sum_fwdDiff_iter, sum_range_shift_eq_sum_fwdDiff_iter, Polynomial.fwdDiff_iter_eq_zero_of_degree_lt
 needs: linear-recurring-sequences.sequence combinatorial-numbers.finite-difference 025.forget-to-abelian-groups
 test: Δ² of n² is 2; not: Δ kills every bounded sequence.
 from: cap:sequences.finite-differences

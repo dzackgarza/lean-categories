@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: identity.
 engines: none
-formal: mathlib CategoryTheory.wideSubcategoryInclusion
+formal: mathlib CategoryTheory.wideSubcategoryInclusion, CategoryTheory.wideSubcategory.faithful ; new for the preservation of pullbacks, equalizers and filtered colimits
 needs: 087.injection
 test: Hom([2],[3]) has image of 6 among 9 maps. not: 087 has binary products preserved by the functor (the projections are not injective).
 from: api:087-A01 leaf:087-r01 ; Mathlib.CategoryTheory.Widesubcategory
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: identity.
 engines: none
-formal: mathlib Equiv.toEmbedding, CategoryTheory.Core.inclusion
+formal: mathlib Equiv.toEmbedding (on arrows), CategoryTheory.Core.inclusion (of the core of any category) ; new for the functor from Core(Sets) and for the equality with the core of 087
 needs: 087.injection 002.iso
 test: every isomorphism of 087 is in the image. not: n↦n+1 on ℕ is.
 from: api:087-A04 leaf:087-r04 ; Mathlib.Logic.Equiv.Embedding
@@ -54,7 +54,7 @@ why: none
 origin: derived 087.to-sets 001.coproduct 001.pushout
 compute: tagged elements; the amalgam needs decidable images of Z.
 engines: none
-formal: mathlib Function.Embedding.sumMap, Function.Embedding.inl, Function.Embedding.inr
+formal: mathlib Function.Embedding.sumMap, Function.Embedding.inl, Function.Embedding.inr, Sum.elim_injective (the copairing criterion), CategoryTheory.Limits.Types.instMonoPushoutInl (legs of the amalgam) ; new for the functor on 087 and its monoidal structure
 needs: 087.injection 087.to-sets 001.coproduct 001.pushout
 test: [2]⊔[3] has 5 elements; two copies of [2] amalgamated over [1] have 3. not: [1]⊔[1] is a coproduct in 087 (the pair id,id:[1]→[1] has no injective copairing).
 from: ; Mathlib Logic/Embedding/Basic.lean
@@ -106,7 +106,7 @@ why: injective f: the map [2]→[1] sends the 2-element set to a 1-element set (
 origin: native
 compute: enumerated for enumerated X by 046.k-subsets-traversal.
 engines: Sage: Subsets_sk (https://github.com/sagemath/sage/blob/10.9/src/sage/combinat/subset.py) ; GAP: Combinations NrCombinations (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd) ; SymPy: subsets (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/utilities/iterables.py)
-formal: mathlib Set.powersetCard.map, Set.powersetCard.card ; lean-categories CasCatalogue.Foundation.TwoSubsets.twoSubsets
+formal: mathlib Set.powersetCard.map, Set.powersetCard.card, Set.powersetCard.ofSingleton (Sub_1(X)≅X) ; lean-categories CasCatalogue.Foundation.TwoSubsets.twoSubsets (k=2) ; new for the functor on 087
 needs: 087.injection 005.cardinality 001.image
 test: |Sub_2([5])|=10; Sub_2 of [2]→[3], {0,1}↦{0,1}. not: Sub_2 is a functor on Sets.
 from: api:087-A02 leaf:087-r02 api:001-A21 leaf:001-r21 cap:sets.finite-function-spaces ; Mathlib.Data.Set.PowersetCard
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: identity.
 engines: none
-formal: mathlib Set.powersetCard, Finset.powersetCard
+formal: mathlib Set.powersetCard (its elements are elements of Finset X), Set.powersetCard.prodEquiv (the decomposition of P_fin(X))
 needs: 087.k-subsets 001.powerset 001.finite-subsets
 test: 2^n=Σ_k C(n,k) for X=[n]. not: the coproduct of all Sub_k(ℕ) is P(ℕ).
 from: api:087-A03 leaf:087-r03 ; Mathlib.Data.Finset.Powerset
@@ -132,7 +132,7 @@ why: none
 origin: derived 087.k-subsets 087.core-inclusion 002.two-subsets
 compute: identity.
 engines: none
-formal: lean-categories CasCatalogue.Foundation.TwoSubsets.identification
+formal: lean-categories CasCatalogue.Foundation.TwoSubsets.onCore (defined from the action CasCatalogue.Foundation.TwoSubsets.map of embeddings) ; new for the equality with the composite through 087
 needs: 087.k-subsets 087.core-inclusion 002.two-subsets
 test: on e=swap of [2] both sides fix {0,1}. not: the comparison extends to constant maps.
 from: api:087-A04 leaf:087-r04 ; LeanCategories.Foundation.Subsets
@@ -145,7 +145,7 @@ why: injective (truth).
 origin: native
 compute: decidable domain needs decidable image f(X); value by inversion or search.
 engines: GAP: InverseGeneralMapping (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/mapping.gd)
-formal: mathlib PEquiv, Function.Injective.of_comp
+formal: mathlib Function.partialInv, Function.Injective.isPartialInv, Function.partialInv_left (f^†f=id), Function.IsPartialInv.comp (composites) ; new for the functor to partial maps
 needs: 087.injection partial-maps-sets.map
 test: f(n)=2n: f^†(6)=3, f^†(7) undefined. not: f f^†=id_Y for every injection.
 from: api:087-A01 leaf:087-r01 ; Mathlib.Data.PEquiv
@@ -158,7 +158,7 @@ why: finite: Hom([1],ℕ) is infinite (truth).
 origin: derived 087.injection 046.function-traversal
 compute: total.
 engines: GAP: Arrangements NrArrangements (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd) ; Sage: Arrangements (https://github.com/sagemath/sage/blob/10.9/src/sage/combinat/permutation.py) ; SymPy: ff (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/functions/combinatorial/factorials.py)
-formal: mathlib Fintype.card_embedding_eq, Nat.descFactorial
+formal: mathlib Fintype.card_embedding_eq, Nat.descFactorial (0 for k>n: Nat.descFactorial_eq_zero_iff_lt) ; new for the lexicographic enumeration
 needs: 087.injection 005.cardinality 087.k-subsets 046.function-traversal
 test: 6 injections [2]→[3]. not: 9.
 from: api:087-A02 leaf:087-r02 ; Mathlib.Data.Fintype.CardEmbedding

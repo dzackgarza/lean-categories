@@ -15,7 +15,7 @@ why: finite domain for tables
 origin: native
 compute: Möbius transform, Lagrange interpolation
 engines: Sage: sage.crypto.boolean_function BooleanFunction (https://github.com/sagemath/sage/tree/10.9/src/sage/crypto), sage.crypto.sbox SBox, sage.crypto.boolean_function BooleanFunction.{truth_table, algebraic_normal_form, is_balanced}, sage.crypto.sbox SBox.{interpolation_polynomial, is_permutation, inverse, fixed_points, is_involution, component_function, polynomials}
-formal: new functions on Fin n → ZMod 2
+formal: mathlib MvPolynomial.R, MvPolynomial.evalᵢ, MvPolynomial.ker_evalₗ, MvPolynomial.range_evalᵢ (every function K^n→K is one reduced polynomial; K=ZMod 2 is the algebraic normal form), Lagrange.interpolate (over 𝔽_{2^n}) ; new for truth tables, bit order and component data
 needs: 001.map 022.quotient
 test: there are 2^{2^n} Boolean functions in n variables; not: every permutation of F_2^n is affine for n ≥ 3.
 from: cap:cryptography.sboxes-and-boolean-functions; Sage names of the same operation: crypto.boolean_function * crypto.sbox *
@@ -28,7 +28,7 @@ why: finite n
 origin: native
 compute: linear algebra on monomials of bounded degree
 engines: Sage: sage.crypto.boolean_function BooleanFunction.{algebraic_degree, algebraic_immunity, annihilator} (https://github.com/sagemath/sage/tree/10.9/src/sage/crypto), sage.crypto.sbox SBox.{max_degree, min_degree}
-formal: new
+formal: new, from MvPolynomial.totalDegree on MvPolynomial.R ; new for degrees of components and the algebraic immunity
 needs: boolean-functions.function
 test: a permutation of F_2^n has degree < n for n ≥ 2; not: immunity can exceed ⌈n/2⌉.
 from: cap:cryptography.sboxes-and-boolean-functions
@@ -41,7 +41,7 @@ why: finite group F_2^n; bent functions only for even n
 origin: native
 compute: fast Walsh–Hadamard transform
 engines: Sage: sage.crypto.boolean_function BooleanFunction.{walsh_hadamard_transform, nonlinearity, is_bent, is_plateaued, correlation_immunity, resiliency_order, absolute_walsh_spectrum} (https://github.com/sagemath/sage/tree/10.9/src/sage/crypto), sage.crypto.sbox SBox.{linear_approximation_table, linearity, nonlinearity, is_almost_bent, linear_branch_number, is_bent}
-formal: new
+formal: new, from AddChar.wInner_cWeight_eq_boole (orthogonality of the characters of a finite abelian group)
 needs: boolean-functions.function
 test: x_1x_2+x_3x_4 is bent; not: a bent function is balanced.
 from: cap:cryptography.sboxes-and-boolean-functions
@@ -54,7 +54,7 @@ why: finite domain
 origin: native
 compute: count solutions of F(x+a)+F(x) = b
 engines: Sage: sage.crypto.boolean_function BooleanFunction.{derivative, autocorrelation, absolute_indicator, sum_of_square_indicator, linear_structures, is_linear_structure} (https://github.com/sagemath/sage/tree/10.9/src/sage/crypto), sage.crypto.sbox SBox.{difference_distribution_table, maximal_difference_probability, is_apn, boomerang_connectivity_table, boomerang_uniformity, differential_branch_number, autocorrelation_table}
-formal: new
+formal: new ; the derivative D_af is mathlib fwdDiff
 needs: boolean-functions.function
 test: x³ on F_{2^n} is APN; not: inversion on F_{2^n} is APN for n even.
 from: cap:cryptography.sboxes-and-boolean-functions

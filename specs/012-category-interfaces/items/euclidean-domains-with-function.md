@@ -15,7 +15,7 @@ why: not full: ℤ[i] conjugation does not commute with a rounding rule on half-
 origin: native
 compute: nothing to compute
 engines: none
-formal: mathlib EuclideanDomain (Mathlib takes the function as data)
+formal: mathlib EuclideanDomain (quotient, remainder and a well-founded relation as data) ; new for the category with a function δ and the functor
 needs: euclidean-domains.is-euclidean
 test: ℤ with floor division and ℤ with nearest-integer division map to the same ring; not: δ is determined by R.
 from: Mathlib Algebra/EuclideanDomain/Defs
@@ -28,7 +28,7 @@ why: a≠0: δ(0) undefined
 origin: native
 compute: absolute value, degree, norm, valuation
 engines: Sage: euclidean_degree (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; GAP: EuclideanDegree (https://docs.gap-system.org/doc/ref/chap0.html) ; AbstractAlgebra: degree (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Poly.jl)
-formal: mathlib EuclideanDomain ; EuclideanDomain.mod_lt
+formal: mathlib Int.euclideanDomain, Polynomial.instEuclideanDomain, GaussianInt.instEuclideanDomain, Field.toEuclideanDomain, IsDiscreteValuationRing.toEuclideanDomain, EuclideanDomain.mul_left_not_lt (submultiplicativity, for the relation) ; new for δ as a function, ℤ[ω] and the unit criterion
 needs: euclidean-domains.is-euclidean
 test: δ(3+4i)=25; not: deg is a Euclidean function on ℤ[x].
 from: op:euclidean_domains:EuclideanDomains.ElementMethods.euclidean_degree m:rings:euclidean_degree
@@ -41,7 +41,7 @@ why: b≠0. Uniqueness of (q,r) holds only for fields and K[x] with deg: 7=2·3+
 origin: native
 compute: exact division with remainder
 engines: Sage: quo_rem, mod (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; AbstractAlgebra: divrem, mod (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/algorithms/GenericFunctions.jl) ; PARI: divrem (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: QuotientRemainder, EuclideanQuotient (https://docs.gap-system.org/doc/ref/chap0.html) ; SymPy: div (https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py)
-formal: mathlib EuclideanDomain.div_add_mod ; EuclideanDomain.mod_lt
+formal: mathlib EuclideanDomain.div_add_mod, EuclideanDomain.mod_lt, Int.fdiv, Int.tdiv, GaussianInt.div_def (rounding) ; new for the comparison of conventions
 needs: euclidean-domains-with-function.function
 test: x³ by x²+1: q=x, r=−x; −7 by 2: floor (−4,1), truncated (−3,−1); not: rem(a+a',b)=rem(a,b)+rem(a',b).
 from: api:022-A09 leaf:022-r09 m:rings:quo_rem m:rings:mod op:euclidean_domains:EuclideanDomains.ElementMethods.quo_rem op:discrete_valuation:DiscreteValuationRings.ElementMethods.quo_rem
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: division in K
 engines: none
-formal: mathlib Field.toEuclideanDomain
+formal: mathlib Field.toEuclideanDomain (on objects) ; new for the functor
 needs: euclidean-domains-with-function.function euclidean-domains-with-function.division euclidean-domains-with-function.forget-function 023.to-commutative-rings 023.units-and-inverse
 test: in ℚ: quo(7,3)=7/3 and rem(7,3)=0. not: ℤ→ℚ is compatible with floor division on ℤ and this division on ℚ (2≠7/3).
 from: ; lean-categories #262
@@ -80,7 +80,7 @@ why: coprime: 2 has no inverse mod 4; m≠0 for a reduced representative
 origin: derived euclidean-domains-with-function.euclidean-algorithm 022.residue-ring
 compute: half-extended Euclid
 engines: Sage: inverse_mod (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py) ; Hecke: invmod (https://github.com/thofma/Hecke.jl/blob/master/src/AssociativeAlgebraOrders/Ideals.jl) ; PARI: Mod (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: invert (https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py) ; GAP: QuotientMod (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib ZMod.inv ; Nat.gcdA
+formal: mathlib EuclideanDomain.gcdA, EuclideanDomain.gcd_eq_gcd_ab (Bézout in any Euclidean domain), ZMod.inv, ZMod.mul_inv_of_unit (over ℤ) ; new for the inverse in R/(m) as a remainder
 needs: euclidean-domains-with-function.euclidean-algorithm 022.residue-ring
 test: 3^{-1} mod 7=5; x^{-1} mod x²+1=−x; not: 6 is invertible mod 9.
 from: cap:integers.modular-inverse m:rings:inverse_mod
@@ -93,7 +93,7 @@ why: n<0 requires a unit
 origin: derived 022.residue-ring euclidean-domains-with-function.modular-inverse
 compute: square and multiply, Montgomery reduction, O(log n) multiplications
 engines: Sage: power_mod (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py) ; Hecke: powermod (https://github.com/thofma/Hecke.jl/blob/master/src/AssociativeAlgebraOrders/Ideals.jl) ; PARI: Mod (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: PowerModInt, PowerMod (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib ZMod
+formal: mathlib npowBinRec (repeated squaring in any monoid, so in R/(m)), ZMod.unitOfCoprime (for negative exponents over ℤ) ; new for the result as a remainder in R
 needs: euclidean-domains-with-function.modular-inverse
 test: 2^{10} mod 1000=24; 2^{−1} mod 7=4; not: a^n mod m depends only on n mod m.
 from: cap:integers.modular-power
@@ -119,7 +119,7 @@ why: a_n≥2: [2;1,1]=[2;2]
 origin: derived euclidean-domains-with-function.euclidean-algorithm
 compute: Euclidean algorithm; for reals known to finite precision only a prefix is certain
 engines: Sage: continued_fraction (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/continued_fraction.py) ; Nemo: continued_fraction (https://github.com/Nemocas/Nemo.jl/blob/master/src/gaussiannumbers/continued_fraction.jl) ; PARI: contfrac, contfracpnqn (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: ContinuedFractionExpansionOfRoot (https://docs.gap-system.org/doc/ref/chap0.html) ; SymPy: continued_fraction (https://github.com/sympy/sympy/blob/master/sympy/ntheory/continued_fraction.py)
-formal: mathlib GenContFract.of ; GenContFract
+formal: mathlib GenContFract.of, GenContFract.terminates_iff_rat, SimpContFract.determinant (p_iq_{i−1}−p_{i−1}q_i = ±1) ; new for uniqueness, nearest-integer division and K((1/t))
 needs: euclidean-domains-with-function.euclidean-algorithm 022.continuant
 test: 355/113=[3;7,16]; √2=[1;2,2,…]; not: the expansion of x+y is computed termwise.
 from: cap:continued-fractions.expansion-of-rational

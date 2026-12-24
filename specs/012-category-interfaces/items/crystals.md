@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: any B with computable operators
 engines: Sage: sage.categories.crystals {Crystals, CrystalHomset, CrystalMorphism} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/crystals.html), sage.categories.crystals Crystals.MorphismMethods
-formal: new
+formal: lean-categories LeanCategories.Exceptional.Mathlib.crystalsToSets (only sets with partial operators indexed by ℕ, to Set) ; new for crystals with weights and the functor to pointed sets
 needs: 001.map
 test: a one-element crystal T_λ has e_i = f_i = 0; not: every morphism of crystals is injective.
 from: cat:crystals:CrystalHomset cat:crystals:CrystalMorphism cat:crystals:Crystals cat:crystals:Crystals.MorphismMethods
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: one element
 engines: Sage: sage.categories.crystals Crystals.ElementMethods.{e, f, epsilon, phi, weight, Epsilon, Phi, cartan_type, index_set} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/crystals.html), sage.categories.crystals Crystals.ParentMethods.{weight_lattice_realization, Lambda, cartan_type, index_set}
-formal: new
+formal: lean-categories LeanCategories.Exceptional.Mathlib.Crystal (e_i, f_i as partial maps, without axioms) ; new for ε_i, φ_i, wt and the axioms
 needs: root-systems.weight-lattice
 test: φ_i(b)-ε_i(b) = <α_i^∨,wt b>; not: ε_i(f_ib) = ε_i(b).
 from: op:crystals:Crystals.ElementMethods.Epsilon op:crystals:Crystals.ElementMethods.Phi op:crystals:Crystals.ElementMethods.all_paths_to_highest_weight op:crystals:Crystals.ElementMethods.cartan_type op:crystals:Crystals.ElementMethods.e op:crystals:Crystals.ElementMethods.e_string op:crystals:Crystals.ElementMethods.epsilon op:crystals:Crystals.ElementMethods.f op:crystals:Crystals.ElementMethods.f_string op:crystals:Crystals.ElementMethods.index_set op:crystals:Crystals.ElementMethods.is_highest_weight op:crystals:Crystals.ElementMethods.is_lowest_weight op:crystals:Crystals.ElementMethods.phi op:crystals:Crystals.ElementMethods.phi_minus_epsilon op:crystals:Crystals.ElementMethods.s op:crystals:Crystals.ElementMethods.subcrystal op:crystals:Crystals.ElementMethods.tensor op:crystals:Crystals.ElementMethods.to_highest_weight op:crystals:Crystals.ElementMethods.to_lowest_weight op:crystals:Crystals.ElementMethods.weight op:crystals:Crystals.ParentMethods.Lambda op:crystals:Crystals.ParentMethods.an_element op:crystals:Crystals.ParentMethods.cartan_type op:crystals:Crystals.ParentMethods.connected_components op:crystals:Crystals.ParentMethods.connected_components_generators op:crystals:Crystals.ParentMethods.crystal_morphism op:crystals:Crystals.ParentMethods.digraph op:crystals:Crystals.ParentMethods.direct_sum op:crystals:Crystals.ParentMethods.dot_tex op:crystals:Crystals.ParentMethods.index_set op:crystals:Crystals.ParentMethods.is_connected op:crystals:Crystals.ParentMethods.latex_file op:crystals:Crystals.ParentMethods.metapost op:crystals:Crystals.ParentMethods.number_of_connected_components op:crystals:Crystals.ParentMethods.plot op:crystals:Crystals.ParentMethods.plot3d op:crystals:Crystals.ParentMethods.subcrystal op:crystals:Crystals.ParentMethods.tensor op:crystals:Crystals.ParentMethods.weight_lattice_realization cap:combinatorics.enumeration-and-structures; Sage names of the same operation: categories.crystals Crystals.ElementMethods.* categories.crystals Crystals.ParentMethods.* combinat.crystals.crystals *

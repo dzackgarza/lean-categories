@@ -15,7 +15,7 @@ why: finite joins: definition; the statement about finite L is a sufficient cond
 origin: native
 compute: finite nonempty: automatic.
 engines: none
-formal: mathlib BddLat
+formal: mathlib BddLat, Fintype.toBoundedOrder (a finite nonempty lattice is bounded)
 needs: order-lattices.lattice bounded-posets.bounded-poset
 test: {0} ∪ {1/n} ⊂ ℚ is bounded. not: (ℤ,≤) is bounded.
 from: ; Mathlib Order/Category/BddLat.lean
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib latToBddLatForgetAdjunction
+formal: mathlib BddLat.hasForgetToLat, latToBddLatForgetAdjunction (the adjunction)
 needs: bounded-lattices.bounded-lattice order-lattices.lattice
 test: a constant map between bounded lattices is a map of lattices. not: a constant map to a lattice with 0 ≠ 1 preserves both bounds.
 from: ; Mathlib Order/Category/BddLat.lean
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib BddLat (its forgetful functor to BddOrd)
+formal: mathlib BddLat.hasForgetToBddOrd
 needs: bounded-lattices.bounded-lattice bounded-posets.bounded-poset
 test: bounds of divisors of 12 are 1 and 12. not: a bound-preserving monotone map preserves ∧.
 from: ; Mathlib Order/Category/BddLat.lean
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib latToBddLat
+formal: mathlib latToBddLat, latToBddLatForgetAdjunction (the universal property)
 needs: bounded-lattices.forget-to-lattices bounded-posets.with-bounds
 test: ℤ with ±∞ added. not: with-bounds(L) ≅ L for bounded L with 0 ≠ 1.
 from: ; Mathlib Order/Category/BddLat.lean
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: for finite posets by exhaustive check; for infinite posets no algorithm from a decidable relation alone, so a proof must be supplied
 engines: Sage: FiniteLatticePoset.is_relatively_complemented, is_sectionally_complemented, is_cosectionally_complemented (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html)
-formal: new conditions on Set.Icc; ComplementedLattice of intervals
+formal: mathlib IsModularLattice.complementedLattice_Icc, IsModularLattice.complementedLattice_Iic, IsModularLattice.complementedLattice_Ici (a complemented modular lattice is relatively complemented) ; new for the three conditions, from ComplementedLattice of intervals
 needs: bounded-lattices.is-complemented 008.interval
 test: Boolean lattices and geometric lattices are relatively complemented. not: the pentagon is relatively complemented.
 from: m:orders:is_relatively_complemented m:orders:is_sectionally_complemented m:orders:is_cosectionally_complemented
@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: for finite posets by exhaustive check; for infinite posets no algorithm from a decidable relation alone, so a proof must be supplied
 engines: Sage: FiniteLatticePoset.pseudocomplement, is_pseudocomplemented, is_join_pseudocomplemented (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html)
-formal: new pseudocomplement in a lattice; Mathlib defines compl for HeytingAlgebra
+formal: lean-categories CasCatalogue.ClassifierIdentity.IsPseudocomplement (a function x↦x* on a lattice with ⊥, that is a pseudocomplemented lattice) ; mathlib le_compl_iff_disjoint_right (Heyting algebras) ; new for one element x, uniqueness and the join-pseudocomplement
 needs: bounded-lattices.complement 008.greatest-element
 test: in divisors of 12, 2* = 3. not: M₃ is pseudocomplemented.
 from: m:orders:pseudocomplement m:orders:is_pseudocomplemented m:orders:is_join_pseudocomplemented

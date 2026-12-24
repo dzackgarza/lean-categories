@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Arithmetic.
 engines: Sage: BinaryQF, BinaryQF.principal, BinaryQF.discriminant (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/binary_qf.html)
-formal: new (MvPolynomial in two variables)
+formal: mathlib discrim (b²−4ac), QuadraticAlgebra.discr_emod_four_eq_zero_or_one, QuadraticAlgebra.discr_ediv_emod (every D ≡ 0,1 mod 4 occurs, stated for quadratic algebras) ; new for the forms and the content
 needs: based-quadratic-modules.coefficients
 test: (1,1,1) has D = −3. not: a form with D = 2 exists over ℤ.
 from:  ; Sage BinaryQF
@@ -42,7 +42,7 @@ why: nonsquare: truth, D = 4 = 2²·1 corresponds to the split algebra ℚ×ℚ
 origin: native
 compute: Factorization of D.
 engines: PARI: isfundamental, coredisc, quaddisc (https://pari.math.u-bordeaux.fr/dochtml/html/Arithmetic_functions.html)
-formal: new (ring of integers of quadratic fields)
+formal: mathlib Int.IsFundamentalDiscr, Int.isFundamentalDiscr_iff_squarefree, QuadraticAlgebra.Int.isIntegrallyClosed_iff ; new for D = f²D_0 and quaddisc
 needs: binary-quadratic-forms.form
 test: −4, 5, 8, −23 are fundamental. not: −12 is.
 from: cap:quadratic.fundamental-discriminant
@@ -94,7 +94,7 @@ why: nonsquare: truth, for D square the group is {±1}
 origin: native
 compute: Pell equation by the cycle length.
 engines: PARI: quadunitnorm (https://pari.math.u-bordeaux.fr/dochtml/html/Arithmetic_functions.html)
-formal: new (norm-one units of an order)
+formal: mathlib Pell.existsUnique_pos_generator, Pell.IsFundamental.eq_zpow_or_neg_zpow (solutions of x²−dy²=1, d>0), QuadraticAlgebra.Int.isUnit_iff_eq_one_or_neg_one (D<−4) ; new for Aut^+(q) and the equation t²−Du²=4
 needs: binary-quadratic-forms.reduce
 test: |Aut^+(x²+xy+y²)| = 6. not: Aut^+(x²−2y²) is finite.
 from:  ; Gauss theory
@@ -172,7 +172,7 @@ why: D < 0: truth, for D > 0 the roots are real
 origin: native
 compute: Exact in ℚ(√D).
 engines: Sage: BinaryQF.complex_point (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/binary_qf.html)
-formal: mathlib UpperHalfPlane
+formal: mathlib UpperHalfPlane (the target) ; new for the map and the bijection
 needs: binary-quadratic-forms.form
 test: (1,1,1) ↦ (−1+√−3)/2. not: τ_q determines q without a condition on the content: (1,1,1) and (2,2,2) have the same τ.
 from:  ; Sage BinaryQF

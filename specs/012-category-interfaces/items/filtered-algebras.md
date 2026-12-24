@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: from a normal form compatible with degree
 engines: Sage: degree_on_basis (https://github.com/sagemath/sage/blob/develop/src/sage/categories/filtered_algebras_with_basis.py)
-formal: mathlib IsRingFiltration
+formal: mathlib IsRingFiltration ; new for the filtration by degrees of generators
 needs: 079.object 075.from-central-map
 test: Weyl algebra with |x|=|∂|=1 ; not: F_n=words of length exactly n is a filtration
 from: cat:filtered_algebras:FilteredAlgebras cat:filtered_algebras_with_basis:FilteredAlgebrasWithBasis; Mathlib/RingTheory/FilteredAlgebra/Basic.lean
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: identity on data
 engines: none
-formal: mathlib IsRingFiltration
+formal: new functor (IsRingFiltration is a predicate on a family of subsets, no category exists)
 needs: filtered-algebras.object 075.hom
 test: U(𝔤) with PBW filtration forgets to U(𝔤) ; not: a bijective filtered algebra map is a filtered isomorphism
 from: survey
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: identity on data
 engines: none
-formal: mathlib IsRingFiltration
+formal: new functor (IsRingFiltration.toIsFiltration forgets the product)
 needs: filtered-algebras.object 079.object
 test: for R[x], F_n has rank n+1 ; not: it is full
 from: survey
@@ -93,7 +93,7 @@ why: none
 origin: derived filtered-algebras.forget-to-filtered-modules 079.splitting
 compute: relabelling of basis elements
 engines: Sage: from_graded_conversion, to_graded_conversion, projection, induced_graded_map (https://github.com/sagemath/sage/blob/develop/src/sage/categories/filtered_algebras_with_basis.py)
-formal: mathlib Module.Basis
+formal: new from Module.Basis.constr on a filtered basis
 needs: filtered-algebras.forget-to-filtered-modules 079.splitting 079.filtered-basis
 test: symmetrization Sym(𝔤)→U(𝔤) in characteristic 0 is another splitting ; not: φ(uv)=φ(u)φ(v)
 from: op:filtered_algebras_with_basis:FilteredAlgebrasWithBasis.ParentMethods.from_graded_conversion op:filtered_algebras_with_basis:FilteredAlgebrasWithBasis.ParentMethods.to_graded_conversion op:filtered_algebras_with_basis:FilteredAlgebrasWithBasis.ParentMethods.projection op:filtered_algebras_with_basis:FilteredAlgebrasWithBasis.ParentMethods.induced_graded_map
@@ -119,7 +119,7 @@ why: exhaustive as in 079.rees-module
 origin: native
 compute: generators a_st^{d_s}, t with homogenized relations
 engines: Oscar: rees_algebra (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/ReesAlgebra.jl)
-formal: mathlib reesAlgebra
+formal: mathlib reesAlgebra (the case F_{−n}=J^n of an ideal of a commutative ring, only the powers t^n with n≥0) ; new for filtered algebras and the two specialisations
 needs: filtered-algebras.object 079.rees-module graded-algebras.object
 test: homogenized Weyl algebra ∂x−x∂=t² for |x|=|∂|=1 ; not: t is a zero divisor in Rees(A)
 from: survey; Mathlib/RingTheory/ReesAlgebra.lean

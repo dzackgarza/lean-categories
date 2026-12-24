@@ -28,7 +28,7 @@ why: finite sets are excluded: they form the complementary full subcategory (tru
 origin: native
 compute: identity on data.
 engines: Sage: Infinite (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/sets_cat.py)
-formal: mathlib Infinite, CategoryTheory.ObjectProperty.ι
+formal: mathlib Infinite, CategoryTheory.ObjectProperty.ι, not_finite_iff_infinite, finite_or_infinite
 needs: infinite-sets.is-infinite categories.full-subcategory
 test: ℕ and ℝ are objects. not: the intersection with finite sets contains ∅.
 from: cat:sets_cat:Sets.Infinite cat:sets_cat:Sets.Infinite.SubcategoryMethods cat:infinite_enumerated_sets:InfiniteEnumeratedSets.ParentMethods ; survey 1.4
@@ -67,7 +67,7 @@ why: Y≠∅: X×∅=∅. |Y|≥2: 1^X=1. Finite fibres: ℕ→1. Choice for a p
 origin: native
 compute: as the underlying operations of Sets.
 engines: none
-formal: mathlib Infinite.of_injective, Infinite.of_surjective
+formal: mathlib Sum.infinite_of_left, Prod.infinite_of_left, Infinite.set, Function.infinite_of_left, Function.infinite_of_right, Set.Infinite.sdiff, Finite.exists_infinite_fiber, Infinite.of_injective, Infinite.of_surjective, Filter.TendstoCofinite.finite_preimage (maps with finite fibres: preimages of finite sets are finite)
 needs: infinite-sets.forget-to-sets 001.product 001.coproduct
 test: the equalizer of n↦n and n↦0 on ℕ is {0}, finite. not: infinite sets have a terminal object.
 from: none ; survey 1.4

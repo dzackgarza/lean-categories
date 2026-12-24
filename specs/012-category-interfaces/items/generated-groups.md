@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: evaluation of words
 engines: GAP: EpimorphismFromFreeGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/ghomfp.gd) ; GAP: MappedWord (https://github.com/gap-system/gap/blob/v4.14.0/lib/word.gd) ; Oscar: epimorphism_from_free_group (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/sub.jl) ; Sage: lift (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/abelian_gps/abelian_group_gap.py)
-formal: mathlib FreeGroup.lift
+formal: mathlib Group.Generators.lift, Group.Generators.lift_surjective
 needs: generated-groups.generated-group 013.free-adjunction 013.kernel
 test: for ℤ/3 with one generator ker π=⟨a³⟩. not: π is injective for ℤ² on 2 generators.
 from: api:013-A16 leaf:013-r16 api:013-A10 leaf:013-r10
@@ -67,7 +67,7 @@ why: membership and order bounds; shortest words for finite S by search in the C
 origin: native
 compute: stabilizer chain with words; breadth-first search
 engines: GAP: Factorization (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; GAP: PreImagesRepresentative (https://github.com/gap-system/gap/blob/v4.14.0/lib/mapping.gd) ; Sage: word_problem (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/abelian_gps/abelian_group.py) ; SymPy: generator_product (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/perm_groups.py)
-formal: new
+formal: mathlib Group.Generators.wordLength, Group.Generators.IsGeodesic, Group.Generators.exists_isGeodesic; new a function that chooses the word, and the coset description
 needs: generated-groups.to-presentation-surjection 040.membership
 test: (13)=(12)(23)(12). not: the shortest word is unique.
 from: m:groups:word_problem cap:groups.order-and-membership
@@ -80,7 +80,7 @@ why: finite S for local finiteness (truth).
 origin: native
 compute: balls of any radius with a solved word problem
 engines: Sage: cayley_graph (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/semigroups.py)
-formal: mathlib Quiver.SchreierGraph
+formal: mathlib Quiver.SchreierGraph (a labelled quiver for a monoid that acts on V), SimpleGraph.mulCayley (the undirected graph without labels); new the free action of G and connectedness
 needs: generated-groups.generated-group 074.free
 test: S₃ on {(12),(123)} has 6 vertices, 12 arrows. not: isomorphic Cayley graphs give isomorphic groups.
 from: ; Mathlib/GroupTheory/Schreier.lean neighbourhood, quiver version
@@ -93,7 +93,7 @@ why: finite S: otherwise β=∞ (truth).
 origin: native
 compute: automatic groups: rational series from the word acceptor; nilpotent groups: degree Σi·rank(γ_i/γ_{i+1})
 engines: GAP kbmag: GrowthFunction (https://github.com/gap-packages/kbmag/blob/833e92bb75cb/gap/kbsmg.gd) ; GAP: GrowthFunctionOfGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd)
-formal: new
+formal: new (from mathlib Group.Generators.wordLength)
 needs: generated-groups.factorization
 test: ℤ²: β(n)=2n²+2n+1. not: F₂ has polynomial growth.
 from: ; Bass, Gromov
@@ -106,7 +106,7 @@ why: finite G for computation (computability); finite p-group for the basis theo
 origin: native
 compute: finite groups through chief series
 engines: GAP: MinimalGeneratingSet, SmallGeneratingSet, RankPGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: minimal_generating_set, gens_small (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; Oscar: minimal_size_generating_set, small_generating_set (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl)
-formal: mathlib Group.rank
+formal: mathlib Group.rank (finitely generated G), frattini_nongenerating; new the theorem of Burnside for p-groups
 needs: generated-groups.generated-group 040.frattini
 test: d(S_n)=2 for n≥3. not: subgroups H satisfy d(H)≤d(G).
 from: m:groups:minimal_generating_set m:groups:gens_small
@@ -119,7 +119,7 @@ why: finite index for finite output (computability).
 origin: native
 compute: with coset action
 engines: SymPy: schreier_sims (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/perm_groups.py)
-formal: mathlib Subgroup.closure_mul_image_eq
+formal: mathlib Subgroup.closure_mul_image_eq, Subgroup.rank_le_index_mul_rank (d(H) ≤ [G:H]·d(G)); new the bound 1+[G:H](d(G)−1)
 needs: generated-groups.generated-group 040.transversal
 test: index 2 in F₂: 3 generators. not: infinite index subgroups of finitely generated groups are finitely generated.
 from: ; Mathlib/GroupTheory/Schreier.lean
@@ -145,7 +145,7 @@ why: finite index: the commutator subgroup of a free group on two letters has in
 origin: native
 compute: not computable: a multiplication program does not reveal generators. A listed finite family is a proof.
 engines: none
-formal: mathlib Group.FG
+formal: mathlib Group.FG, Group.fg_iff_nonempty_finite_generators
 needs: generated-groups.generated-group 040.subgroup
 test: ℚ is not finitely generated. not: the commutator subgroup of the free group on two letters is finitely generated.
 from: ; Mathlib GroupTheory/Finiteness

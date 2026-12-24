@@ -93,7 +93,7 @@ why: strict version separately, because over 𝔽₂ the polynomial ring 𝔽₂
 origin: native
 compute: homogeneous generators
 engines: Sage: SupercommutativeAlgebras (https://github.com/sagemath/sage/blob/develop/src/sage/categories/supercommutative_algebras.py)
-formal: new from GradedAlgebra
+formal: lean-categories LeanCategories/Algebra/GradedRingData.lean:57 (IsGradedCommutative, grading by ℕ) ; new for the grading by ℤ/2 and strictness
 needs: super-algebras.object super-algebras.signed-tensor-product
 test: Λ(M) strictly supercommutative ; not: x²=0 for every odd x in every supercommutative algebra
 from: cat:supercommutative_algebras:SupercommutativeAlgebras cat:supercommutative_algebras:SupercommutativeAlgebras.SignedTensorProducts cat:supercommutative_algebras:SupercommutativeAlgebras.WithBasis op:algebras:Algebras.SubcategoryMethods.Supercommutative op:super_algebras:SuperAlgebras.SubcategoryMethods.Supercommutative
@@ -158,7 +158,7 @@ why: finite dimension: the Weyl algebra (purely even) is simple with center k an
 origin: native
 compute: type of A_0 center, dimension mod squares and a Brauer class
 engines: none
-formal: new from BrauerGroup and GradedAlgebra
+formal: mathlib CliffordAlgebra.gradedAlgebra, GradedTensorProduct (ingredients) ; new for the Brauer–Wall group
 needs: super-algebras.supercenter super-algebras.signed-tensor-product semisimple-algebras.brauer-group 075.clifford-algebra
 test: BW(ℝ)≅ℤ/8 by Cl_{0,1} ; not: BW(ℂ)=0 (it is ℤ/2)
 from: survey; Wall, Lam

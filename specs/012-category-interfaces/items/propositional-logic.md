@@ -15,7 +15,7 @@ why: each formula is a finite tree over an arbitrary V
 origin: native
 compute: recursive descent parser
 engines: Sage: sage.logic.propcalc formula (https://github.com/sagemath/sage/tree/10.9/src/sage/logic), sage.logic.boolformula BooleanFormula, sage.logic.boolformula BooleanFormula.{tree, full_tree, length, implies, iff, ifthen, add_statement}, sage.logic.logic SymbolicLogic
-formal: new propositional formulas as an inductive type
+formal: mathlib Mathlib.Tactic.ITauto.IProp (inductive type of propositional formulas inside a tactic, atoms ℕ, intuitionistic) ; new for the type over a set V with ⊕ and parsing
 needs: 001.map
 test: each non-atomic formula has a unique main connective; not: (p∧q)∧r and p∧(q∧r) are syntactically equal.
 from: cap:recon-logic.documented-source-families; Sage names of the same operation: logic.logicparser * logic.propcalc * logic.logic * logic.boolformula *
@@ -41,7 +41,7 @@ why: finite set of occurring variables
 origin: native
 compute: distribute; Möbius transform for ANF
 engines: Sage: sage.logic.boolformula BooleanFormula.{convert_cnf, convert_cnf_table, convert_cnf_recur, satformat} (https://github.com/sagemath/sage/tree/10.9/src/sage/logic), sage.logic.logic SymbolicLogic.simplify
-formal: new
+formal: mathlib Sat.Fmla (lists of clauses), BooleanAlgebra.toBooleanRing (Boolean ring of a Boolean algebra) ; new for the conversions and the algebraic normal form
 needs: propositional-logic.semantics
 test: p⊕q has ANF p+q; not: Tseitin's form is logically equivalent in the original variables without quantifying the new ones.
 from: cap:recon-logic.documented-source-families

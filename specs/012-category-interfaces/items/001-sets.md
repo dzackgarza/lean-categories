@@ -431,7 +431,7 @@ why: directed: for A_1=A_2={0} indexed by a discrete pair the colimit is [2] and
 origin: derived 001.filtered-colimit 006.join
 compute: membership semi-decidable for listed directed families with decidable members; decidable when an index containing x is computable from x.
 engines: none
-formal: mathlib CategoryTheory.Limits.Types.jointly_surjective
+formal: mathlib CategoryTheory.Limits.Types.FilteredColimit.isColimitOf' (criterion: jointly surjective and eventually injective) ; new for the cocone of the subsets A_i ⊆ ⋃A_i
 needs: 001.filtered-colimit 006.join
 test: ℤ[x] as a set is the union of the sets of polynomials of degree <n. not: the union of {0,1} and {1,2} is the colimit of the discrete pair of these sets.
 from: api:001-A24 ; survey 1.11
@@ -444,7 +444,7 @@ why: none
 origin: native
 compute: the two maps are tag manipulations, always computable.
 engines: CAP: DirectProduct Coproduct (maps composed) (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gi)
-formal: mathlib CategoryTheory.FinitaryExtensive, CategoryTheory.IsUniversalColimit
+formal: mathlib CategoryTheory.types.finitaryExtensive (Sets is extensive), CategoryTheory.FinitaryExtensive.mono_ι, CategoryTheory.FinitaryExtensive.isPullback_initial_to_sigma_ι, CategoryTheory.FinitaryExtensive.isVanKampen_finiteCoproducts (finite coproducts) ; new for universality of all colimits (CategoryTheory.IsUniversalColimit) and for Sets/(X⊔Y)≃Sets/X×Sets/Y
 needs: 001.product 001.coproduct 001.pullback
 test: [2]×([3]⊔[1])≅([2]×[3])⊔([2]×[1]), 8 elements. not: X⊔(Y×Z)≅(X⊔Y)×(X⊔Z) (X=Y=Z=1 gives 2 and 4).
 from: api:001-A24 ; Mathlib.CategoryTheory.Extensive

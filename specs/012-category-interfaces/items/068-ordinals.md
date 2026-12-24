@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: listing for finite α; membership for notations.
 engines: none
-formal: mathlib Ordinal.ToType, Ordinal.enum, Ordinal.typein
+formal: mathlib Ordinal.ToType, Ordinal.ToType.mk (α≅{β:β<α}), Ordinal.type_toType, Ordinal.enum ; new for the functor and the equivalence
 needs: 068.le 065.initial-segment
 test: ω ↦ ℕ. not: the functor hits every well-order on the nose (only up to isomorphism).
 from: ; Mathlib SetTheory/Ordinal/Basic.lean
@@ -197,7 +197,7 @@ why: none
 origin: native
 compute: notations for countable α: 0, 1 or ℵ₀.
 engines: none
-formal: mathlib Ordinal.cof
+formal: mathlib Ordinal.cof, Ordinal.cof_zero, Ordinal.cof_add_one, Cardinal.isRegular_cof
 needs: 068.supremum 068.cardinality
 test: cf(ω_ω) = ℵ₀. not: α ≤ β ⇒ cf α ≤ cf β.
 from: ; Mathlib SetTheory/Cardinal/Cofinality
@@ -249,7 +249,7 @@ why: countable cofinality: truth, ω₁ has no such sequence.
 origin: native
 compute: on notations.
 engines: none
-formal: mathlib ONote.fundamentalSequence, ONote.fastGrowing
+formal: mathlib ONote.fundamentalSequence, ONote.fundamentalSequence_has_prop (it increases to the limit), ONote.fastGrowing
 needs: 068.cantor-normal-form 068.cofinality
 test: ω²[3] = ω·3. not: every limit ordinal is the supremum of an ω-sequence.
 from: ; Mathlib SetTheory/Ordinal/Notation.lean

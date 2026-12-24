@@ -15,7 +15,7 @@ why: finiteness: truth, the definition counts irreducibles; the infinite analogu
 origin: native
 compute: from order-lattices.congruence-lattice.
 engines: Sage: FiniteLatticePoset.is_congruence_uniform (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html)
-formal: new congruence-uniform lattices
+formal: lean-categories CasCatalogue.ClassifierIdentity.congruenceUniform, CasCatalogue.ClassifierIdentity.ConstructibleByIntervalDoubling (the property by interval doublings) ; new for |J(L)| = |M(L)| = |J(Con L)| and the decision
 needs: order-lattices.congruence-lattice order-lattices.join-irreducible
 test: the pentagon. not: M₃.
 from: m:orders:is_congruence_uniform cat:lattice_posets:LatticePosets.CongruenceUniform op:lattice_posets:LatticePosets.SubcategoryMethods.CongruenceUniform op:lattice_posets:LatticePosets.CongruenceUniform.ParentMethods.is_congruence_uniform
@@ -28,7 +28,7 @@ why: finite products: truth, the category contains only finite lattices.
 origin: native
 compute: immediate.
 engines: none
-formal: new inclusion
+formal: new (theorem between lean-categories CasCatalogue.ClassifierIdentity.congruenceUniform and CasCatalogue.ClassifierIdentity.semidistributive, and the closure properties)
 needs: congruence-uniform-lattices.is-congruence-uniform semidistributive-lattices.is-semidistributive
 test: Tamari lattices are in the image of the composite to lattices. not: every finite semidistributive lattice is congruence-uniform.
 from: op:lattice_posets:LatticePosets.CongruenceUniform.extra_super_categories op:lattice_posets:DistributiveLattices.extra_super_categories; Day 1979
@@ -67,7 +67,7 @@ why: finitely many steps: truth of the characterization.
 origin: native
 compute: finite L, by congruence computations.
 engines: Sage: FiniteLatticePoset.is_constructible_by_doublings (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html)
-formal: new classes of doubling-constructible lattices
+formal: lean-categories CasCatalogue.ClassifierIdentity.DayDoubling, CasCatalogue.ClassifierIdentity.ConstructibleByIntervalDoubling (the interval case) ; new for pseudo-intervals and arbitrary convex sets
 needs: finite-lattices.day-doubling
 test: 2² by interval doublings. not: M₃ by convex doublings.
 from: m:orders:is_constructible_by_doublings

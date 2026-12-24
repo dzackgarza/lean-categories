@@ -15,7 +15,7 @@ why: symmetric (Hermitian) matrices of finite size over a real field
 origin: native
 compute: interior point solver; exact data kept over Q
 engines: Sage: sage.numerical.sdp SemidefiniteProgram (https://github.com/sagemath/sage/tree/10.9/src/sage/numerical), sage.numerical.sdp SemidefiniteProgram.{new_variable, add_constraint, set_objective, number_of_constraints, number_of_variables}
-formal: mathlib Matrix.PosSemidef | mathlib ProperCone
+formal: mathlib Matrix.PosSemidef (the cone) ; new for the program
 needs: matrices-r.matrix conic-programs.conic-program
 test: [x,1;1,y] ⪰ 0 describes xy ≥ 1, x ≥ 0; not: every spectrahedron is a polyhedron.
 from: cap:numerical.analysis; Sage names of the same operation: numerical.sdp *
@@ -67,7 +67,7 @@ why: finite dimension: linear images and closures are controlled; C closed: trut
 origin: native
 compute: Storage of A, b, c and of the type of C; the value by conic-programs.solve.
 engines: Sage: sage.numerical.sdp SemidefiniteProgram (https://doc.sagemath.org/html/en/reference/numerical/sage/numerical/sdp.html)
-formal: mathlib ProperCone
+formal: mathlib PointedCone (a convex cone with 0 over an ordered ring), PointedCone.dual, ProperCone (the closed ones), ProperCone.relative_hyperplane_separation (feasibility of Ax=b, x∈C, up to closure, in real Hilbert spaces) ; new for the program, its value and duality
 needs: 025.hom-module ordered-fields.ordering
 test: C = V gives a linear system with objective: value −∞ unless c vanishes on ker A (or infeasible). not: the feasible set of a conic program is polyhedral.
 from: none ; category structure

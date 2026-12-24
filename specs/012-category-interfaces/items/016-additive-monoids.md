@@ -106,7 +106,7 @@ why: none
 origin: derived 016.multiplicative 012.free-adjunction
 compute: as 012
 engines: none
-formal: mathlib FreeMonoid.lift (additive form by to_additive)
+formal: mathlib FreeAddMonoid.lift, AddSubmonoid, AddCon.lift, AddLocalization, AddUnits, AddMonoid.End (additive versions by to_additive of the declarations cited in 012)
 needs: 016.multiplicative 012.free-adjunction 012.limit 012.coproduct 012.units 012.submonoid
 test: a+b and b+a are different in the free additive monoid on {a,b}. not: the free additive monoid on 2 letters is ℕ².
 from: api:016-A05 leaf:016-r05 api:016-A06 leaf:016-r06

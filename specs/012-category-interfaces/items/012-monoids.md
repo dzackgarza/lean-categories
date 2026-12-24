@@ -366,7 +366,7 @@ why: the Ore condition gives the fraction form; localizing F_Mon({a,b}) at itsel
 origin: native
 compute: Ore case with a computable common multiple; otherwise a presentation
 engines: none
-formal: mathlib OreLocalization.universalMulHom
+formal: mathlib OreLocalization.universalMulHom, OreLocalization.universalMulHom_unique (a submonoid with chosen Ore data) ; new for an arbitrary subset, as a presented monoid (CategoryTheory.MorphismProperty.Localization is the construction for the one-object category)
 needs: 012.group-completion 012.submonoid
 test: (ℕ_{>0},·) localized at itself is (ℚ_{>0},·). not: M→S^{-1}M is always injective.
 from: ; Mathlib/GroupTheory/OreLocalization/Basic.lean
@@ -392,7 +392,7 @@ why: the property is genuine: shift operators on sequences satisfy pq=1≠qp (tr
 origin: native
 compute: finite M: true
 engines: none
-formal: mathlib IsDedekindFiniteMonoid
+formal: mathlib IsDedekindFiniteMonoid, instIsDedekindFiniteMonoidOfFinite, instIsDedekindFiniteMonoid (commutative), instIsDedekindFiniteMonoidOfIsLeftCancelMul, instIsDedekindFiniteMonoidOfIsRightCancelMul
 needs: 012.is-unit
 test: 2×2 matrices over ℤ are Dedekind-finite. not: every monoid is.
 from: ; Mathlib/Algebra/Group/Monoid.lean
@@ -444,7 +444,7 @@ why: none
 origin: derived 012.forget-to-semigroups 011.semidirect-product
 compute: as there
 engines: none
-formal: mathlib RegularWreathProduct
+formal: mathlib SemidirectProduct, RegularWreathProduct (groups only, and the group acting on itself) ; new for monoids and an arbitrary set X
 needs: 011.semidirect-product
 test: S₂≀S₃ has order 48. not: (n,m)↦n is a homomorphism for every action.
 from: ; Mathlib/GroupTheory/RegularWreathProduct.lean

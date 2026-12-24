@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: mathlib CategoryTheory.coyoneda, CategoryTheory.Functor.IsCorepresentable
+formal: mathlib CategoryTheory.coyoneda, CategoryTheory.Coyoneda.fullyFaithful ; new for the isomorphisms with products and composites
 needs: 064.functor 001.hom-set
 test: y_{[2]}(X)=X². not: List is representable.
 from: api:064-A04 leaf:064-r04 ; Mathlib.CategoryTheory.Yoneda
@@ -158,7 +158,7 @@ why: connected limits only: List does not preserve the terminal object (truth).
 origin: native
 compute: elements are pairs of a shape and a table; enumerated if S and X are enumerated and the E_s finite.
 engines: CAP: ExponentialOnObjects (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gi)
-formal: mathlib PFunctor, PFunctor.Obj, PFunctor.comp
+formal: mathlib PFunctor, PFunctor.Obj, PFunctor.map, PFunctor.comp ; new for products, coproducts and connected limits
 needs: 064.representable 064.limits-and-colimits 060.dependent-product
 test: S=[2] with E_0=∅,E_1=[2]: X↦1⊔X², on [3] 10 points. not: P_fin is polynomial (it does not preserve pullbacks).
 from: api:064-A04 leaf:064-r04 ; Mathlib.Data.PFunctor.Univariate.Basic
@@ -171,7 +171,7 @@ why: none
 origin: native
 compute: for finite S,E and computable G: a transformation is a table (G(E_s)-values), equality of transformations is decidable if equality in G(E_s) is.
 engines: none
-formal: mathlib CategoryTheory.coyonedaEquiv, CategoryTheory.yonedaLemma
+formal: mathlib CategoryTheory.coyonedaEquiv, CategoryTheory.coyonedaLemma (naturality in A and G) ; new for transformations between polynomial functors
 needs: 064.representable 064.polynomial 064.transformation
 test: Nat(X²,X²) has 4 elements. not: Nat(List,List) has only identity and reversal.
 from: api:064-A04 leaf:064-r04 ; Mathlib.CategoryTheory.Yoneda
@@ -236,7 +236,7 @@ why: the existence of all colimits uses choice: surjections of sets split, so T 
 origin: native
 compute: finite X and finitary T given by finitely many operations.
 engines: none
-formal: mathlib CategoryTheory.Monad.Algebra, CategoryTheory.Monad.comparison
+formal: mathlib CategoryTheory.Monad.Algebra, CategoryTheory.Monad.adj, CategoryTheory.Monad.forgetCreatesLimits, CategoryTheory.Monad.comparison ; new for colimits of algebras of a monad on Sets
 needs: 064.monad
 test: algebras of X↦X⊔1 are pointed sets, of List monoids. not: every algebra is free.
 from: api:064-A05 leaf:064-r05 ; Mathlib.CategoryTheory.Monad.Algebra
@@ -249,7 +249,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: mathlib CategoryTheory.Kleisli, CategoryTheory.Kleisli.Adjunction.toKleisli
+formal: mathlib CategoryTheory.Kleisli, CategoryTheory.Kleisli.Adjunction.toKleisli, CategoryTheory.Kleisli.Adjunction.fromKleisli, CategoryTheory.Kleisli.Adjunction.adj ; new for the equivalence with the free algebras
 needs: 064.monad 064.algebras
 test: T=X⊔1: partial maps; T=P: relations. not: composition in Sets_T is composition of functions.
 from: api:064-A05 leaf:064-r05 ; Mathlib.CategoryTheory.Monad.Kleisli
@@ -288,7 +288,7 @@ why: ω^op-limits preserved: P has no final coalgebra (001.cantor) (truth). Equa
 origin: native
 compute: elements are programs producing finite approximations; h by corecursion.
 engines: none
-formal: mathlib CategoryTheory.Endofunctor.Coalgebra, CategoryTheory.Endofunctor.Coalgebra.Terminal.str_isIso, PFunctor.M
+formal: mathlib CategoryTheory.Endofunctor.Coalgebra, CategoryTheory.Endofunctor.Coalgebra.Terminal.str_isIso (a final coalgebra is a fixed point), PFunctor.M, PFunctor.M.corec, PFunctor.M.corec_unique (F polynomial) ; new for the limit of the chain 1←F1←F²1
 needs: 064.functor 064.limits-and-colimits
 test: the coalgebra n↦(n,n+1) on ℕ gives from 3 the sequence 3,4,5,…. not: the canonical map μF→νF is surjective for F=1⊔X.
 from: api:001-A28 leaf:001-r28 ; Mathlib.CategoryTheory.Endofunctor.Algebra
@@ -314,7 +314,7 @@ why: none
 origin: native
 compute: total from F on maps.
 engines: none
-formal: new (from CategoryTheory.Functor.map on types)
+formal: mathlib CategoryTheory.enrichedFunctorTypeEquivFunctor (functors are the functors enriched over Sets) ; new for the transformation st and its laws
 needs: 064.functor 064.transformation
 test: F=List: (x,(1,2))↦((x,1),(x,2)). not: st is a bijection for F=List.
 from: api:064-A04 leaf:064-r04 ; survey 1.12

@@ -41,7 +41,7 @@ why: d<0: these five are all Euclidean ones; PIDs for d=−19,−43,−67,−163
 origin: native
 compute: Euclidean minimum of the norm form
 engines: none
-formal: new (Mathlib has the instance for GaussianInt)
+formal: new ; mathlib GaussianInt.instEuclideanDomain (d=−1)
 needs: euclidean-domains.is-euclidean number-fields.ring-of-integers
 test: ℤ[√2] is norm-Euclidean; not: ℤ[√14] is norm-Euclidean.
 from: Mathlib NumberTheory/Zsqrtd/GaussianInt ; Harper 2004
@@ -54,7 +54,7 @@ why: Euclidean: over ℤ[(1+√−19)/2], E_2≠SL_2
 origin: native
 compute: Euclidean algorithm on columns
 engines: AbstractAlgebra: snf_with_transform (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Matrix.jl) ; GAP: SmithNormalFormIntegerMatTransforms (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: new
+formal: new ; mathlib Matrix.SpecialLinearGroup.exists_list_transvec_mul_diagonal_mul_list_transvec (transvections and a diagonal factor over a field), SpecialLinearGroup.SL2Z_generators (S and T generate SL₂(ℤ))
 needs: euclidean-domains-with-function.division matrices-r.smith-form
 test: [[0,−1],[1,0]] is a product of three elementary matrices over ℤ; not: SL_2(k[x,y])=E_2(k[x,y]).
 from: Cohn 1966 ; Mathlib LinearAlgebra/Matrix/Transvection

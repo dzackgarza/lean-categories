@@ -15,7 +15,7 @@ why: ℤ[√−3]: 4 and 2(1+√−3) have no gcd. Finite families; infinite one
 origin: native
 compute: ℤ Euclid, Lehmer, half-gcd; k[x] Euclid; multivariate: subresultants, modular (Brown), Zippel, EZ-GCD
 engines: Sage: gcd (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py) ; AbstractAlgebra: gcd (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Fraction.jl) ; GAP: Gcd (https://docs.gap-system.org/doc/ref/chap0.html) ; Macaulay2: gcd (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: gcd (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm) ; PARI: gcd (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: gcd (https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py)
-formal: mathlib GCDMonoid ; GCDMonoid.dvd_gcd
+formal: mathlib GCDMonoid, GCDMonoid.gcd_dvd_left, GCDMonoid.gcd_dvd_right, GCDMonoid.dvd_gcd, gcd_zero_right'
 needs: integral-domains.associates-and-divisibility-order
 test: gcd(x²−1,x²−3x+2)=x−1 in ℚ[x]; not: gcd(a,b) always equals ra+sb (gcd(x,y)=1 in ℚ[x,y]).
 from: cat:gcd_domains:GcdDomains m:rings:gcd op:principal_ideal_domains:PrincipalIdealDomains.ParentMethods.gcd
@@ -28,7 +28,7 @@ why: gcd(ac,bc)=c·gcd(a,b) needs the GCD hypothesis for all pairs
 origin: derived gcd-domains.gcd
 compute: one gcd, one exact division
 engines: Sage: lcm (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; AbstractAlgebra: lcm (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/algorithms/GenericFunctions.jl) ; GAP: Lcm (https://docs.gap-system.org/doc/ref/chap0.html) ; Macaulay2: lcm (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; PARI: lcm (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: lcm (https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py)
-formal: mathlib lcm_dvd ; GCDMonoid.gcd_mul_lcm
+formal: mathlib lcm_dvd, dvd_lcm_left, dvd_lcm_right, GCDMonoid.gcd_mul_lcm ; new for the ideal form (a)∩(b) and for existence of gcds from lcms
 needs: gcd-domains.gcd 047.intersection
 test: lcm(4,6)=12; not: gcd(a,b,c)·lcm(a,b,c)~abc for three elements (2,2,2).
 from: cat:gcd_domains:GcdDomains m:rings:lcm

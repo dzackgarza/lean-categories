@@ -15,7 +15,7 @@ why: sign and order: with the right pre-Lie identity of the header x≺y-y≻x i
 origin: native
 compute: direct
 engines: Sage: sage.combinat.free_dendriform_algebra FreeDendriformAlgebra (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/free_dendriform_algebra.html), sage.combinat.free_prelie_algebra FreePreLieAlgebra (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/free_prelie_algebra.html)
-formal: mathlib LieRing.ofAssociativeRing
+formal: mathlib LeftPreLieRing.instLieAdmissibleRing, RightPreLieRing.instLieAdmissibleRing, LieAdmissibleRing.instLieRing, LieAdmissibleAlgebra.instLieAlgebra (together pre-Lie → Lie, on objects) ; new for dendriform and Zinbiel algebras
 needs: lie-algebras.from-associative-algebra
 test: [x,y] satisfies Jacobi; not: every Lie algebra comes from a pre-Lie product.
 from: cap:algebras.free-dendriform-algebra cap:algebras.free-operadic-families cap:algebras.free-prelie-algebra cap:combinatorics.enumeration-and-structures

@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: conjugation by lifts
 engines: none
-formal: mathlib GroupExtension.conjAct
+formal: mathlib GroupExtension.conjAct (the action E→Aut(N) only) ; lean-categories LeanCategories/Algebra/GroupTheory.lean (the group Out(N) and its quotient map), LeanCategories/Homological/GroupFactorSet.lean (the condition that a given action of Q on N is the induced one) ; new for the induced map Q→Out(N) and for Q→Aut(N) with N abelian
 needs: group-extensions.extension 024.inner-automorphisms
 test: central extension iff N abelian with trivial action. not: Q acts on N for nonabelian N.
 from: ; outer action
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: mathlib GroupExtension.rightHom_inl
+formal: new (the middle group is a parameter of GroupExtension; GroupExtension.Equiv gives its isomorphisms, the functor on all morphisms is not there)
 needs: group-extensions.extension
 test: |E|=|N||Q|. not: E determines the extension class.
 from: ; projection
@@ -67,7 +67,7 @@ why: coprime orders: ℤ/4 (truth).
 origin: native
 compute: finite
 engines: none
-formal: mathlib Subgroup.exists_right_complement'_of_coprime
+formal: mathlib Subgroup.exists_right_complement'_of_coprime (existence) ; new for the conjugacy of complements
 needs: group-extensions.splitting finite-groups.sylow
 test: S₃. not: conjugacy fails for some coprime case.
 from: ; Mathlib/GroupTheory/SchurZassenhaus.lean
@@ -80,7 +80,7 @@ why: N abelian (truth: for nonabelian N see group-extensions.nonabelian); finite
 origin: native
 compute: linear algebra on a presentation or resolution of Q
 engines: GAP: TwoCohomology, TwoCocycles (https://github.com/gap-system/gap/blob/v4.14.0/lib/twocohom.gd) ; GAP: Extensions, ExtensionRepresentatives (https://github.com/gap-system/gap/blob/v4.14.0/lib/grppcext.gd) ; GAP hap: Cohomology, ResolutionFiniteGroup (https://github.com/gap-packages/hap/blob/cdbd12785b7d/lib/hap.gd)
-formal: mathlib groupCohomology.H2
+formal: mathlib groupCohomology.H2 (the group) ; lean-categories LeanCategories/Homological/GroupFactorSet.lean (the class of an extension), LeanCategories/Homological/GroupSectionDifference.lean (independence of the section), LeanCategories/Homological/FactorSetExtensionData.lean (the extension of a normalized cocycle) ; new for the bijection between classes
 needs: group-extensions.extension 025.kernel
 test: H^2(ℤ/2,ℤ/2)=ℤ/2: V₄ and ℤ/4. not: elements of H^2 biject with isomorphism classes of E.
 from: ; cohomology with coefficients is owned by 084-group-modules
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: finite Q,N
 engines: none
-formal: new
+formal: lean-categories LeanCategories/Algebra/GroupTheory.lean (the group Out(N)), LeanCategories/Homological/FourTermCrossedExtension.lean (the normalized three-cochain of a four-term crossed extension, not proved to be a cocycle) ; new for the obstruction of θ and the torsor under H²(Q,Z(N))
 needs: group-extensions.second-cohomology 024.inner-automorphisms
 test: Z(N)=1: exactly one extension for each θ. not: each θ is realized.
 from: ; Eilenberg–Mac Lane 1947

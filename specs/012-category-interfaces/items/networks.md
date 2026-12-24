@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: labels on edges
 engines: Sage: sage.graphs.generic_graph GenericGraph.{weighted, weighted_adjacency_matrix, set_edge_label, edge_label} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html); GAP Digraphs: EdgeWeightedDigraph (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/weights.gd), EdgeWeights
-formal: new
+formal: mathlib Quiver.Path.weight (weight of a path from weights of arrows, in a monoid) ; new for graphs with weights
 needs: graphs.graph
 test: weights identically one recover the graph metric; not: relabelling weights preserves isomorphism of weighted graphs.
 from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.generic_graph GenericGraph.edge_labels
@@ -28,7 +28,7 @@ why: the infimum is attained for finite digraphs without negative cycles
 origin: native
 compute: Dijkstra, Bellman–Ford, Johnson, Floyd–Warshall
 engines: Sage: sage.graphs.generic_graph GenericGraph.{shortest_path, shortest_paths, shortest_path_length, shortest_path_all_pairs} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.base.boost_graph {dijkstra_shortest_paths, bellman_ford_shortest_paths, floyd_warshall_shortest_paths, johnson_shortest_paths} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/base/boost_graph.html); Oscar: shortest_path_dijkstra (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/Graphs/functions.jl); GAP Digraphs: DigraphDijkstra (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/oper.gd), EdgeWeightedDigraphShortestPaths (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/weights.gd); Macaulay2: floydWarshall (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2)
-formal: new
+formal: mathlib Quiver.Path.weight, SimpleGraph.edist (weights 1) ; new for weighted distances and the algorithms
 needs: networks.weighted-graph digraphs.path-category
 test: the triangle inequality d(u,w) ≤ d(u,v)+d(v,w) holds; not: Dijkstra's algorithm is correct for negative weights.
 from: cap:graphs.shortest-path cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.distances_all_pairs floyd_warshall graphs.base.* *
@@ -41,7 +41,7 @@ why: finite connected graphs; infinite weights need not attain an infimum
 origin: native
 compute: Kruskal, Prim, Borůvka
 engines: Sage: sage.graphs.generic_graph GenericGraph.min_spanning_tree (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.spanning_tree {kruskal, boruvka, filter_kruskal} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/spanning_tree.html), sage.graphs.base.boost_graph min_spanning_tree (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/base/boost_graph.html); GAP Digraphs: EdgeWeightedDigraphMinimumSpanningTree (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/weights.gd); Macaulay2: kruskalSpanningForest (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Matroids.m2)
-formal: new
+formal: mathlib SimpleGraph.Connected.exists_isTree_le (a spanning tree exists) ; new for least weight
 needs: networks.weighted-graph graphs.trees matroids.weighted-basis
 test: if exactly one edge has least weight and it is not a loop, it lies in every minimum spanning forest; not: a shortest path tree is a minimum spanning tree.
 from: cap:graphs.minimum-spanning-tree cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.spanning_tree *

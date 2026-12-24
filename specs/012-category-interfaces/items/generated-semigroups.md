@@ -67,7 +67,7 @@ why: a well-order on X for the least word (truth); S finite or a finite search b
 origin: native
 compute: breadth-first search on the Cayley graph; Froidure–Pin gives all elements in |S|·|X| steps
 engines: GAP: Factorization (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: reduced_word (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/braid.py) ; GAP Semigroups: MinimalFactorization, Factorization (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/attributes/factor.gd)
-formal: new
+formal: mathlib List.Shortlex, List.Shortlex.wf (the order) ; new for the section of ev
 needs: generated-semigroups.word-value 009.linear-order
 test: in (ℤ/5∖0,·) with x=2 the element 3 has word xxx. not: the shortlex word of a product is the product of the shortlex words.
 from: cap:monoids.automatic-semigroup-closure
@@ -80,7 +80,7 @@ why: finite S and X for the full graph (computability); neighbours of a vertex n
 origin: native
 compute: neighbours in one product; full graph for finite S
 engines: Sage: cayley_graph (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/semigroups.py) ; Sage: succ_generators (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/finitely_generated_semigroups.py) ; GAP Semigroups: RightCayleyDigraph, LeftCayleyDigraph (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/main/froidure-pin.gd)
-formal: new Quiver
+formal: mathlib SimpleGraph.mulCayley (undirected, without labels) ; lean-categories LeanCategories.Topology.PresentedCayleyEdge (labelled, presented groups) ; new for the labelled quiver of a generated semigroup
 needs: generated-semigroups.generated-semigroup
 test: the right Cayley graph of ℤ/3 with generator 1 is a directed 3-cycle. not: the strongly connected components of the right graph are the L-classes.
 from: op:semigroups:Semigroups.ParentMethods.cayley_graph op:finitely_generated_semigroups:FinitelyGeneratedSemigroups.ParentMethods.succ_generators op:finite_groups:FiniteGroups.ParentMethods.cayley_graph_disabled

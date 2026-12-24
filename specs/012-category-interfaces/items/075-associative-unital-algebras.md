@@ -106,7 +106,7 @@ why: none
 origin: derived 075.forget-to-rings 020.additive-group
 compute: identity on data
 engines: none
-formal: mathlib RingCat (through its additive group)
+formal: mathlib RingCat.hasForgetToAddCommGrp ; new for the composite to MagmaCat, from the forgetful functors of AddCommGrpCat
 needs: 075.forget-to-rings 020.additive-group
 test: in add(M₂(ℤ)) the identity element is the zero matrix ; not: add(A) and mul(A) are naturally isomorphic (mul has the absorbing element 0)
 from: survey; two readings of the magma of an algebra
@@ -119,7 +119,7 @@ why: none
 origin: derived 075.forget-to-rings 020.multiplicative-monoid
 compute: identity on data
 engines: none
-formal: mathlib RingCat (through its multiplicative monoid)
+formal: mathlib RingCat.hasForgetToSemiRingCat, SemiRingCat.hasForgetToMonCat ; new for the composite to MagmaCat
 needs: 075.forget-to-rings 020.multiplicative-monoid
 test: mul(M₂(ℤ)) is not commutative ; not: a bijection preserving mul preserves add (x↦x³ on 𝔽₅ preserves products and not sums)
 from: survey; two readings of the magma of an algebra
@@ -262,7 +262,7 @@ why: none
 origin: derived 025.hom-module
 compute: matrices when M has a finite basis
 engines: Hecke: matrix_algebra (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AlgMat.jl) ; GAP: FullMatrixAlgebra (https://github.com/gap-system/gap/blob/master/lib/algebra.gd)
-formal: mathlib Module.End, Module.toModuleEnd
+formal: mathlib Module.End, Module.End.instAlgebra, Module.toModuleEnd (a module structure as a ring map), Algebra.lsmul (as an algebra map)
 needs: 025.hom-module 075.from-central-map
 test: End_ℤ(ℤ/4×ℤ/2) has 32 elements ; not: End_R(M) is commutative for every M
 from: survey; Mathlib/Algebra/Module/LinearMap/End.lean
@@ -314,7 +314,7 @@ why: 1 part of a basis: for R=k[ε]/(ε²) and A=R⊕kx with εx=0, x²=0, both 
 origin: native
 compute: uniqueness gives σ(e_i)=t_i−e_i from e_i²=t_ie_i−n_i, then a finite check on pairs of basis elements
 engines: Sage: has_standard_involution (https://github.com/sagemath/sage/blob/develop/src/sage/categories/algebras.py) ; Hecke: standard_involution (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AlgQuat.jl)
-formal: mathlib StarRing
+formal: mathlib StarRing, TrivialStar, StarModule (R-linear for TrivialStar R) ; new for standard involutions and their uniqueness
 needs: 075.opposite
 test: conjugation on ℍ is standard ; not: transpose on M₂(ℝ) is standard (aaᵗ need not be scalar)
 from: op:algebras:Algebras.ParentMethods.has_standard_involution; Voight Alg. 2.10
@@ -353,7 +353,7 @@ why: none
 origin: native
 compute: add commutators of generators to the relations
 engines: none
-formal: mathlib RingQuot (commutative quotient by the relation ab~ba)
+formal: mathlib RingQuot, RingQuot.liftAlgHom (the quotient by a relation and its universal property) ; new for the relation ab∼ba, commutativity of the quotient and the functor
 needs: 075.two-sided-ideal 075.quotient
 test: M₂(R)^{ab}=0 ; not: A^{ab} is the largest commutative subalgebra
 from: api:075-A01 leaf:075-r01; reflector to commutative algebras
@@ -379,7 +379,7 @@ why: none
 origin: native
 compute: over a field, finite dimensional A: linear algebra; finitely presented A: a two-sided Gröbner basis when finite
 engines: Hecke: left_ideal, right_ideal, twosided_ideal (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/Ideal.jl) ; GAP: TwoSidedIdeal, LeftIdeal (https://github.com/gap-system/gap/blob/master/lib/ideal.gd)
-formal: mathlib TwoSidedIdeal, TwoSidedIdeal.span
+formal: mathlib Ideal (left ideals), TwoSidedIdeal, TwoSidedIdeal.span, TwoSidedIdeal.instCompleteLattice (sums and intersections) ; new for the product IJ of two-sided ideals and for the form AXA of the span
 needs: 075.forget-to-modules 028.submodule 075.opposite
 test: M₂(k) has only the two-sided ideals 0 and M₂(k), and has nonzero proper left ideals ; not: the image of a two-sided ideal under every algebra map is an ideal
 from: cat:algebra_ideals:AlgebraIdeals op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.ParentMethods.ideal_submodule op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.ParentMethods.principal_ideal; Mathlib/RingTheory/TwoSidedIdeal/Lattice.lean
@@ -457,7 +457,7 @@ why: none
 origin: native
 compute: union of presentations; over a field k and for A,B≠0 reduced words in complements of k·1 give a basis
 engines: none
-formal: new quotient of TensorAlgebra on the product module by RingQuot
+formal: mathlib LinearAlgebra.FreeProduct, LinearAlgebra.FreeProduct.ι, LinearAlgebra.FreeProduct.lift, LinearAlgebra.FreeProduct.lift_unique (families of algebras) ; new for the colimit in AlgCat and for presentations
 needs: 075.presentation 075.tensor-algebra
 test: k[C₂]∗k[C₂]≅k[D_∞] ; not: A∗B≅A⊗B (x and y do not commute in k[x]∗k[y]=k⟨x,y⟩)
 from: survey; free product
@@ -470,7 +470,7 @@ why: none
 origin: native
 compute: structure constants multiply; presentation: union plus commutators of generators
 engines: Sage: tensor (https://github.com/sagemath/sage/blob/develop/src/sage/categories/tensor.py) ; Macaulay2: qTensorProduct (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/AssociativeAlgebras.m2)
-formal: mathlib Algebra.TensorProduct.lift, AlgCat.instSymmetricCategory
+formal: mathlib Algebra.TensorProduct.lift, Algebra.TensorProduct.liftEquiv (commuting pairs), AlgCat.instSymmetricCategory
 needs: 025.tensor 075.hom
 test: M_m(R)⊗M_n(R)≅M_{mn}(R) ; not: every pair f:A→C, g:B→C extends to A⊗B
 from: cat:algebras:Algebras.TensorProducts; Mathlib/RingTheory/TensorProduct/Maps.lean
@@ -522,7 +522,7 @@ why: none
 origin: derived 075.forget-to-rings 020.characteristic
 compute: order of 1 in the additive group
 engines: Hecke: characteristic (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AlgGrp.jl)
-formal: mathlib ringChar, CharP
+formal: mathlib ringChar, CharP, CharP.dvd_of_ringHom (char A | char R), charP_of_injective_algebraMap (equality)
 needs: 075.forget-to-rings 020.characteristic
 test: ℤ/2 as a ℤ-algebra has characteristic 2 while its base has characteristic 0 ; not: char(A)=char(R) for every R-algebra A
 from: op:algebras:Algebras.ParentMethods.characteristic
@@ -535,7 +535,7 @@ why: none
 origin: derived 075.forget-to-rings 025.restriction-of-scalars
 compute: on generators of A: matrices satisfying the relations
 engines: GAP: LeftAlgebraModule, RightAlgebraModule (https://github.com/gap-system/gap/blob/master/lib/algrep.gd) ; Hecke: module (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/Lattices/Basics.jl)
-formal: mathlib ModuleCat, Module.toModuleEnd
+formal: mathlib ModuleCat, Module.toModuleEnd, Module.compHom (the R-structure through R→A)
 needs: 075.endomorphism-algebra 075.forget-to-rings 025.restriction-of-scalars
 test: a k[x]-module is a k-space with one endomorphism ; not: an R-submodule of an A-module is an A-submodule
 from: cat:algebra_modules:AlgebraModules; Mathlib/Algebra/Category/ModuleCat/Basic.lean
@@ -561,7 +561,7 @@ why: none
 origin: derived 075.multiplicative-magma 020.units
 compute: finite dimensional A: a is a unit iff L_a is invertible; one-sided inverses are two-sided there
 engines: Hecke: is_invertible, inv (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/Elem.jl)
-formal: mathlib Units, Units.map
+formal: mathlib Units.map, MonCat.units, GrpCat.forget₂MonAdj (units of monoids), MonoidAlgebra.lift (Hom(R[G],A)≅Hom_Mon(G,A)) ; new for the composite adjunction Ass_R ⇄ Grp
 needs: 075.forget-to-rings 020.units 076.monoid-algebra 075.multiplicative-magma
 test: GL_n(R)=M_n(R)^× ; not: ab=1 implies ba=1 in every algebra (shift operators on R^{(ℕ)})
 from: survey; Mathlib/Algebra/Group/Units/Defs.lean

@@ -15,7 +15,7 @@ why: finite n
 origin: native
 compute: counting with the zigzag function
 engines: Sage: sage.modular.hypergeometric_motive {HypergeometricData, cyclotomic_to_gamma, alpha_to_cyclotomic, possible_hypergeometric_data} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular), sage.modular.hypergeometric_motive HypergeometricData.{hodge_numbers, weight, zigzag, gamma_list, wild_primes, canonical_scheme, twist, swap_alpha_beta, is_primitive}
-formal: new pairs of coprime products of Polynomial.cyclotomic of equal degree
+formal: mathlib Polynomial.cyclotomic ; new for pairs of coprime products of cyclotomic polynomials of equal degree and for all invariants
 needs: none
 test: α = (1/2,1/2), β = (0,0) has Hodge numbers 1,1; not: α and β may share an element.
 from: cap:modfrm.hypergeometric-motives; Sage names of the same operation: modular.hypergeometric_motive *
@@ -28,7 +28,7 @@ why: finite field sums; wild primes excluded from the general formula
 origin: native
 compute: traces over F_{p^r} with Newton's identities and the functional equation
 engines: Sage: sage.modular.hypergeometric_motive HypergeometricData.{H_value, padic_H_value, euler_factor, euler_factor_tame_contribution, lfunction, sign} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular), sage.modular.hypergeometric_misc hgm_coeffs
-formal: new
+formal: mathlib gaussSum (Gauss sums of a multiplicative and an additive character) ; new for hypergeometric sums, for the p-adic formula and for Euler factors
 needs: hypergeometric-motives.data dirichlet-characters.gauss-sums l-functions.motivic
 test: for α = (1/2,1/2), β = (0,0) the factor is that of a Legendre elliptic curve up to twist; not: the Euler factor at a wild prime is given by H_p.
 from: cap:modfrm.hypergeometric-motives; Sage names of the same operation: modular.hypergeometric_misc *

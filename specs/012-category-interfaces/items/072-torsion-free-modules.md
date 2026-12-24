@@ -93,7 +93,7 @@ why: A domain for the second sentence (truth): over Z x Z the ring Q x Q is not 
 origin: derived 025.localization 025.torsion-definitions
 compute: injectivity by construction.
 engines: none
-formal: mathlib Submodule.isTorsionFree_iff_torsion_eq_bot
+formal: mathlib IsLocalizedModule.injective_iff_isRegular (at the regular elements), IsLocalizedModule.isTorsionFree ; new for the embedding in K^(X)
 needs: 025.localization 025.torsion-definitions 022.total-fractions 030.rank
 test: Z^2 in Q^2. not: M is a lattice in K tensor M (Q itself is torsion-free and not finitely generated).
 from: ; Mathlib, the declaration under formal
@@ -119,7 +119,7 @@ why: Domain (truth), so that K tensor M is a vector space.
 origin: derived 028.is-saturated 025.localization-subobjects
 compute: intersection with a K-subspace over a PID.
 engines: none
-formal: mathlib Submodule.localized
+formal: mathlib Submodule.localized'gi (Galois insertion S↦K·S, V↦V∩M) ; new for the identification of its closed elements with quotients in this category
 needs: 028.is-saturated 025.localization-subobjects 072.embedding-in-fractions
 test: Saturated subgroups of Z^2 of rank 1 are the rational lines. not: S+T is saturated when S and T are.
 from: ; Mathlib, the declaration under formal
@@ -132,7 +132,7 @@ why: Prufer (truth): (x,y) in K[x,y] is torsion-free and not flat.
 origin: native
 compute: as the predicates.
 engines: none
-formal: mathlib Module.Flat.flat_iff_torsion_eq_bot_of_isBezout
+formal: mathlib Module.Flat.isTorsionFree, Module.Flat.flat_iff_torsion_eq_bot_of_isBezout, IsDedekindDomain.flat_iff_torsion_eq_bot ; new for Prüfer domains and projectivity of the finitely generated ones
 needs: 072.torsion-free-module 025.is-flat 025.is-projective
 test: Q over Z is flat. not: torsion-free implies free over Z for all modules (Q).
 from: ; Mathlib, the declaration under formal
@@ -145,7 +145,7 @@ why: Torsion-free (truth): Q/Z is divisible and not a Q-vector space.
 origin: derived 072.embedding-in-fractions 025.rational-structure-unique
 compute: divisibility by the generators of R suffices when there are finitely many prime elements to test, otherwise it is a proof input.
 engines: none
-formal: mathlib IsLocalizedModule
+formal: new ; mathlib IsLocalizedModule states that M→M' is the localization ; the equivalence of the three conditions and the injective hull are not stated
 needs: 072.embedding-in-fractions 025.rational-structure-unique 025.injective-hull
 test: The injective hull of Z is Q. not: Z[1/2] is divisible over Z.
 from: ; Mathlib, the declaration under formal

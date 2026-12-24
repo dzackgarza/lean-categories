@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: storing f by its values on generators.
 engines: Oscar: hom (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/ModulesGraded.jl#L2427) ; AbstractAlgebra: module_homomorphism (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/ModuleHomomorphism.jl#L257)
-formal: mathlib Module.AEval' [Mathlib/Algebra/Polynomial/Module/AEval.lean:198]
+formal: mathlib Module.AEval', Matrix.toLin'
 needs: 025.hom-module matrices-r.to-modules
 test: (ℤ², (x,y) ↦ (y,x)). not: a map ℤ² → ℤ³ gives an object.
 from: m:based:FiniteRankFreeModuleEndomorphism m:based:FreeModuleEndset m:based:endomorphism cat:finite_dimensional_modules_with_basis:FiniteDimensionalModulesWithBasis.Homsets.Endset.ElementMethods
@@ -28,7 +28,7 @@ why: R commutative for R[x]-linearity of scalars; for noncommutative R it holds 
 origin: derived 025.from-action 022.polynomial-ring
 compute: change of representation only.
 engines: AbstractAlgebra: module_homomorphism (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/ModuleHomomorphism.jl#L257)
-formal: mathlib Module.AEval [Mathlib/Algebra/Polynomial/Module/AEval.lean:43]
+formal: mathlib Module.AEval, Module.AEval.mapSubmodule, LinearEquiv.ofAEval; new the isomorphism of categories
 needs: endomorphism-modules.from-endomorphism 025.from-action 022.polynomial-ring
 test: k[x]/(x²) corresponds to (k²,J) with J nilpotent of rank 1. not: finitely generated R[x]-modules correspond to pairs with M finitely generated over R (R[x] itself).
 from: none ; survey 5.4
@@ -41,7 +41,7 @@ why: none
 origin: derived endomorphism-modules.equivalence-polynomial-modules 025.restriction-of-scalars
 compute: projection.
 engines: none
-formal: mathlib ModuleCat.restrictScalars [Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.lean:89]
+formal: mathlib ModuleCat.restrictScalars, ModuleCat.extendRestrictScalarsAdj, ModuleCat.restrictCoextendScalarsAdj
 needs: endomorphism-modules.equivalence-polynomial-modules 025.restriction-of-scalars
 test: both (ℤ²,0) and (ℤ²,id) go to ℤ². not: the functor is full.
 from: none ; survey 5.4
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: identities.
 engines: none
-formal: new: reflexivity up to Module.AEval type synonym
+formal: mathlib Module.AEval.of (the identity as R-linear equivalence)
 needs: endomorphism-modules.forget-to-modules endomorphism-modules.equivalence-polynomial-modules
 test: x·m = f(m) and 2·m = 2m in both descriptions. not: restriction along the map R[x] → R, x ↦ 0 followed by this one recovers (M,f).
 from: none ; coherence of the two routes
@@ -67,7 +67,7 @@ why: commutativity of R.
 origin: derived endomorphism-modules.equivalence-polynomial-modules
 compute: Horner or Paterson–Stockmeyer.
 engines: Sage: subs (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L147) ; AbstractAlgebra: evaluate (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Factor.jl#L77) ; Hecke: evaluate (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/GrpAb/Map.jl#L550) ; GAP: Value (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/ratfun.gd#L1098) ; Macaulay2: sub (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/DiffAlg.m2#L1241)
-formal: mathlib Polynomial.aeval [Mathlib/Algebra/Polynomial/AlgebraMap.lean:257]
+formal: mathlib Polynomial.aeval, Polynomial.algHom_ext
 needs: endomorphism-modules.equivalence-polynomial-modules 022.polynomial-ring
 test: for f = diag(1,2), (x²−3x+2)(f) = 0. not: (pq)(f) = p(q(f)).
 from: m:based:iterates m:based:act_on_polynomial
@@ -80,7 +80,7 @@ why: finitely generated: (R[x],x) has annihilator 0.
 origin: derived 058.annihilator endomorphism-modules.equivalence-polynomial-modules
 compute: kernel of 1,x,x²,… ↦ 1,f,f²,….
 engines: Oscar: annihilator (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/SubquoModule.jl#L1517) ; Sage: null_ideal (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_integer_dense.pyx#L5996)
-formal: mathlib Module.AEval.annihilator_eq_ker_aeval [Mathlib/Algebra/Polynomial/Module/AEval.lean:118]
+formal: mathlib Module.AEval.annihilator_eq_ker_aeval, LinearMap.exists_monic_and_aeval_eq_zero, Module.annihilator_prod
 needs: endomorphism-modules.polynomial-action 058.annihilator
 test: Ann(k²,diag(1,2)) = (x²−3x+2). not: Ann(ℤ/4,2·) is principal in ℤ[x] (it is (4, x−2)).
 from: m:based:annihilator
@@ -93,7 +93,7 @@ why: field or integrally closed domain: over ℤ/4, diag(0,2) is annihilated by 
 origin: derived endomorphism-modules.annihilator-ideal
 compute: first linear dependence of 1, f, f², …; or lcm over a generating set of vectors.
 engines: Sage: minpoly (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L3059) ; AbstractAlgebra: minpoly (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L5217) ; Hecke: minpoly (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/Misc/Poly.jl#L1094) ; PARI/GP 2.15.4: minpoly (built-in help ?minpoly) ; GAP: MinimalPolynomial (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/ringpoly.gd#L452)
-formal: mathlib minpoly [Mathlib/FieldTheory/Minpoly/Basic.lean:43]
+formal: mathlib minpoly, Module.End.hasEigenvalue_iff_isRoot
 needs: endomorphism-modules.annihilator-ideal
 test: μ of J_2(3) is (x−3)². not: μ_f = χ_f for f = id on k².
 from: op:finite_dimensional_modules_with_basis:FiniteDimensionalModulesWithBasis.Homsets.Endset.ElementMethods.minimal_polynomial m:based:minimal_polynomial m:based:minpoly
@@ -119,7 +119,7 @@ why: finitely generated: for multiplication by x on R[x] no monic polynomial ann
 origin: native
 compute: none.
 engines: none
-formal: mathlib LinearMap.aeval_self_charpoly [Mathlib/LinearAlgebra/Charpoly/Basic.lean:88]
+formal: mathlib LinearMap.aeval_self_charpoly, LinearMap.exists_monic_and_natDegree_eq_and_coeff_mem_pow_and_aeval_eq_zero, LinearMap.minpoly_dvd_charpoly
 needs: endomorphism-modules.characteristic-polynomial endomorphism-modules.annihilator-ideal
 test: for A = [[1,2],[3,4]]: A²−5A−2 = 0. not: every polynomial vanishing at f is a multiple of χ_f.
 from: none ; survey 5.2
@@ -145,7 +145,7 @@ why: ℚ-algebra: over 𝔽_p, tr(f^k) of 1_p and 0_p agree.
 origin: derived endomorphism-modules.characteristic-polynomial 059.determinant 059.trace
 compute: Faddeev–LeVerrier over ℚ-algebras.
 engines: Sage: trace (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L3638) ; AbstractAlgebra: tr (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L1927) ; AbstractAlgebra: det (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L2844)
-formal: mathlib LinearMap.det_eq_sign_charpoly_coeff [Mathlib/LinearAlgebra/Charpoly/BaseChange.lean:35]
+formal: mathlib LinearMap.det_eq_sign_charpoly_coeff, Matrix.trace_eq_sum_roots_charpoly_of_splits, Matrix.det_eq_prod_roots_charpoly_of_splits
 needs: endomorphism-modules.characteristic-polynomial 059.determinant 059.trace
 test: for [[1,2],[3,4]], tr(f²) = 29 = 5²+2·2. not: det f = −χ_f(0) for n = 2.
 from: m:based:trace m:based:determinant
@@ -158,7 +158,7 @@ why: finite rank: the shift e_i ↦ e_{i+1} on k^(ℕ) has no eigenvalue and f�
 origin: derived endomorphism-modules.characteristic-polynomial 025.kernel
 compute: roots of χ_f in a computable field; exact algebraic numbers over ℚ; floating point values are approximations and move by ε^{1/m} at an m-fold root.
 engines: Sage: eigenvalues (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L6988) ; GAP: Eigenvalues (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L768) ; SymPy: eigenvals (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L3714) ; Macaulay2: eigenvalues (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/eigenvalues-doc.m2#L6) ; PARI/GP 2.15.4: mateigen (built-in help ?mateigen)
-formal: mathlib Module.End.HasEigenvalue [Mathlib/LinearAlgebra/Eigenspace/Basic.lean:443]
+formal: mathlib Module.End.HasEigenvalue, Module.End.hasEigenvalue_iff_isRoot_charpoly (over a domain)
 needs: endomorphism-modules.characteristic-polynomial 025.kernel
 test: [[2,1],[1,2]] has eigenvalues 1, 3. not: [[0,−1],[1,0]] has an eigenvalue in ℝ.
 from: m:based:eigenvalues m:based:eigenvalue_multiplicity
@@ -171,7 +171,7 @@ why: domain for directness: over ℤ/6 the eigenspaces of 0 on (ℤ/6)¹ for λ 
 origin: derived 025.kernel endomorphism-modules.polynomial-action
 compute: kernels over the field k(λ); one computation for each irreducible factor of χ_f.
 engines: Sage: eigenspaces_right (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L6780) ; Sage: eigenspaces_left (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L6409) ; GAP: Eigenspaces (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L784) ; SymPy: eigenvects (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L3719) ; Sage: eigenmatrix_right (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L7893)
-formal: mathlib Module.End.eigenspace [Mathlib/LinearAlgebra/Eigenspace/Basic.lean:423]
+formal: mathlib Module.End.eigenspace, Module.End.eigenspaces_iSupIndep
 needs: 025.kernel endomorphism-modules.polynomial-action
 test: for the swap of k², char k ≠ 2: E_1 = k(1,1), E_{−1} = k(1,−1). not: left and right eigenvectors of a matrix coincide.
 from: m:based:eigenspaces m:based:eigenspaces_left m:based:eigenspaces_right m:based:eigenvectors m:based:eigenvectors_left m:based:eigenvectors_right m:based:eigenmatrix_left m:based:eigenmatrix_right m:based:decomposition
@@ -184,7 +184,7 @@ why: finite dimension: on k[x,x⁻¹]/xk[x] with f = x and λ = 0 the chain ker 
 origin: derived endomorphism-modules.eigenspaces endomorphism-modules.primary-decomposition
 compute: kernels of powers.
 engines: GAP: GeneralisedEigenspaces (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L750) ; SymPy: jordan_form (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L3766) ; Hecke: jordan_decomposition (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/Misc/jordan.jl#L487)
-formal: mathlib Module.End.maxGenEigenspace [Mathlib/LinearAlgebra/Eigenspace/Basic.lean:557]
+formal: mathlib Module.End.maxGenEigenspace, LinearMap.finrank_maxGenEigenspace_eq, LinearMap.finrank_eigenspace_le
 needs: endomorphism-modules.eigenspaces endomorphism-modules.characteristic-polynomial
 test: for J_2(3): E_3 is 1-dimensional and M^3 = k². not: algebraic and geometric multiplicities agree for every matrix over ℂ.
 from: m:based:eigenvalue_multiplicity
@@ -262,7 +262,7 @@ why: field, finite dimension as stated; perfect for the last equivalence.
 origin: derived endomorphism-modules.minimal-polynomial
 compute: gcd(μ_f,μ_f') = 1 for k perfect; squarefree test in general.
 engines: Sage: is_semisimple (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L10545) ; Hecke: is_semisimple (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/AlgAss/AbsAlgAss.jl#L1024)
-formal: mathlib Module.End.IsSemisimple [Mathlib/LinearAlgebra/Semisimple.lean:58]
+formal: mathlib Module.End.IsSemisimple, Module.End.isSemisimple_iff, Module.End.IsSemisimple.minpoly_squarefree
 needs: endomorphism-modules.minimal-polynomial
 test: rotation by 90° over ℝ is semisimple. not: J_2(0) is semisimple.
 from: m:based:is_semisimple
@@ -275,7 +275,7 @@ why: field: over ℤ the swap on ℤ² has distinct integer eigenvalues 1, −1 
 origin: derived endomorphism-modules.eigenspaces endomorphism-modules.minimal-polynomial
 compute: μ_f splits with distinct roots.
 engines: Sage: is_diagonalizable (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L12440) ; SymPy: is_diagonalizable (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L3726)
-formal: mathlib Module.End.eigenspaces_iSupIndep [Mathlib/LinearAlgebra/Eigenspace/Basic.lean:738]
+formal: new the property ⨆ λ, E_λ = ⊤ and its criterion by the minimal polynomial (mathlib Module.End.eigenspaces_iSupIndep gives only that the sum of the eigenspaces is direct)
 needs: endomorphism-modules.eigenspaces endomorphism-modules.minimal-polynomial
 test: x ↦ (x_1,2x_2) is diagonalizable. not: an f with f² = 0, f ≠ 0 is diagonalizable.
 from: m:based:is_diagonalizable
@@ -288,7 +288,7 @@ why: splitting: rotation over ℝ.
 origin: native
 compute: successive eigenvectors in quotients.
 engines: SymPy: jordan_form (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L3766) ; Hecke: jordan_normal_form (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/Misc/jordan.jl#L447)
-formal: mathlib Module.End.iSup_maxGenEigenspace_eq_top [Mathlib/LinearAlgebra/Eigenspace/Triangularizable.lean:74]
+formal: mathlib Module.End.iSup_maxGenEigenspace_eq_top (k algebraically closed: M is the sum of generalized eigenspaces); new the flag, the criterion that χ_f splits, and commuting families
 needs: endomorphism-modules.eigenspaces endomorphism-modules.characteristic-polynomial
 test: J_n(λ) has the flag of coordinate subspaces. not: every real matrix is triangularizable over ℝ.
 from: m:based:is_triangular
@@ -327,7 +327,7 @@ why: field and cyclic for finiteness: for id on k², k infinite, there are infin
 origin: derived 028.submodule endomorphism-modules.equivalence-polynomial-modules
 compute: stability test on generators.
 engines: Sage: restrict (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L6098)
-formal: mathlib Module.AEval.mapSubmodule [Mathlib/Algebra/Polynomial/Module/AEval.lean:139]
+formal: mathlib Module.End.invtSubmodule, Module.AEval.mapSubmodule
 needs: 028.submodule endomorphism-modules.equivalence-polynomial-modules
 test: for J_2(0) the stable subspaces are 0, ke_1, k². not: every subspace stable under f² is stable under f.
 from: m:based:restrict m:based:is_irreducible
@@ -353,7 +353,7 @@ why: field, for the PID k[x]. No size condition on k: a vector with μ_{f,m} = �
 origin: derived 085.decision endomorphism-modules.rational-canonical-form
 compute: combine vectors whose minimal polynomials have coprime parts.
 engines: Sage: krylov_matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L19004)
-formal: mathlib Module.IsPrincipal [Mathlib/LinearAlgebra/Span/Defs.lean:666]
+formal: mathlib Module.IsPrincipal (over k[x], the property that a cyclic vector exists); new the equivalence with μ_f = χ_f and with the commutant
 needs: 085.decision endomorphism-modules.rational-canonical-form
 test: diag(1,2) has the cyclic vector (1,1). not: id on k² has a cyclic vector.
 from: m:based:cyclic_subspace
@@ -366,7 +366,7 @@ why: field and finite dimension for the formula.
 origin: derived 058.homomorphism-group endomorphism-modules.equivalence-polynomial-modules
 compute: linear system of size nm, or gcds with a canonical form.
 engines: Hecke: hom (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/GrpAb/ChainComplex.jl#L672) ; Singular 4.3.2: syz (kernel command)
-formal: mathlib Module.AEval [Mathlib/Algebra/Polynomial/Module/AEval.lean:43]
+formal: mathlib Subalgebra.centralizer (of {f} in End M); new the dimension formula and the double commutant
 needs: 058.homomorphism-group endomorphism-modules.rational-canonical-form
 test: dim C(id on k²) = 4 = 3·1+1·1. not: dim C(f) = dim M for every f.
 from: m:based:hom m:based:FreeModuleHomspace
@@ -405,7 +405,7 @@ why: commutative R.
 origin: derived 025.direct-sum 025.tensor
 compute: Kronecker products or resultants for the characteristic polynomials.
 engines: AbstractAlgebra: kronecker_product (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L1832) ; Sage: block_sum (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix1.pyx#L2792) ; Hecke: tensor_product (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/GrpAb/ChainComplex.jl#L802)
-formal: mathlib TensorProduct.map [Mathlib/LinearAlgebra/TensorProduct/Map.lean:56]
+formal: mathlib LinearMap.prodMap, LinearMap.charpoly_prodMap, TensorProduct.map (gives f⊗g and f⊗1+1⊗g)
 needs: 025.direct-sum 025.tensor endomorphism-modules.characteristic-polynomial
 test: (k,2)⊗(k,3) = (k,6) and (k,5) for the two products. not: M⊗_{R[x]}N = M⊗_R N.
 from: m:based:tensor_product m:based:direct_sum
@@ -418,7 +418,7 @@ why: finite free for reflexivity: (k[x],x) has dual k^ℕ with the shift, not is
 origin: derived 025.dual 059.dual
 compute: transposition.
 engines: Sage: transpose (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_integer_dense.pyx#L5745) ; AbstractAlgebra: transpose (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L1789)
-formal: mathlib Module.Dual.transpose [Mathlib/LinearAlgebra/Dual/Defs.lean:84]
+formal: mathlib Module.Dual.transpose, Matrix.charpoly_transpose
 needs: 025.dual 059.dual endomorphism-modules.characteristic-polynomial
 test: J_2(0)ᵀ ≅ J_2(0) by the swap. not: the isomorphism (M,f) ≅ (M^*,f^*) is natural in (M,f).
 from: m:based:dual m:based:transpose
@@ -444,7 +444,7 @@ why: δ(rs) = θ(r)δ(s)+δ(r)s is needed for (rs)m = r(sm).
 origin: native
 compute: arithmetic of θ and δ; matrices by matrices-r.pseudolinear-matrix; kernels are modules over the ring of constants only.
 engines: Sage: FreeModulePseudoMorphism (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module_pseudomorphism.py#L29) ; Sage: ore_module (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module_pseudomorphism.py#L586)
-formal: mathlib LinearMap (θ-semilinear maps, δ = 0) [Mathlib/Algebra/Module/LinearMap/Defs.lean:85]
+formal: mathlib SkewPolynomial (δ = 0), LinearMap (θ-semilinear maps, δ = 0); new Ore extensions with a derivation and their modules
 needs: endomorphism-modules.equivalence-polynomial-modules 025.from-action
 test: d/dt on ℚ(t) with θ = id: X·(r·1) = r'. not: the kernel of d/dt is a ℚ(t)-subspace.
 from: m:based:FreeModulePseudoMorphism m:based:FreeModulePseudoHomspace m:based:pseudoHom m:based:pseudohom m:based:ore_module m:based:ore_ring m:based:twisting_derivation m:based:twisting_morphism m:based:side m:based:side_switch

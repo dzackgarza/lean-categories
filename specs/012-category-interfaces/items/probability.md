@@ -15,7 +15,7 @@ why: the discrete form allows countable support; the measure form needs σ-addit
 origin: native
 compute: finite sums for finite support
 engines: Sage: sage.probability.random_variable {DiscreteProbabilitySpace, DiscreteRandomVariable} (https://github.com/sagemath/sage/tree/10.9/src/sage/probability), sage.probability.random_variable DiscreteRandomVariable.function; Macaulay2: discreteProbabilityDistribution (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Probability.m2), probability
-formal: mathlib MeasureTheory.IsProbabilityMeasure | mathlib PMF | mathlib ProbabilityTheory.IndepFun | mathlib MeasureTheory.condExp
+formal: mathlib MeasureTheory.IsProbabilityMeasure | mathlib PMF.toMeasure | mathlib MeasureTheory.Measure.map, ProbabilityTheory.HasLaw (law of X) | mathlib ProbabilityTheory.IndepFun | mathlib ProbabilityTheory.cond (P(A|B)) | mathlib MeasureTheory.condExp
 needs: 001.map
 test: the law of a constant is a point mass; not: equality in distribution implies equality almost surely.
 from: cap:probability.distributions; Sage names of the same operation: probability.random_variable *
@@ -28,7 +28,7 @@ why: existence requires integrability: L¹ for the mean, L² for variance; corre
 origin: native
 compute: exact finite sums; quadrature otherwise
 engines: Sage: sage.probability.random_variable DiscreteRandomVariable.{expectation, variance, standard_deviation, covariance, correlation, translation_expectation} (https://github.com/sagemath/sage/tree/10.9/src/sage/probability)
-formal: mathlib ProbabilityTheory.variance | mathlib ProbabilityTheory.covariance | mathlib ProbabilityTheory.mgf | mathlib MeasureTheory.charFun
+formal: mathlib ProbabilityTheory.moment, ProbabilityTheory.centralMoment | mathlib ProbabilityTheory.variance | mathlib ProbabilityTheory.covariance | mathlib ProbabilityTheory.mgf, ProbabilityTheory.cgf | mathlib MeasureTheory.charFun | new for the correlation and the statistics under a group action
 needs: probability.random-variable
 test: E(X+Y) = E(X)+E(Y) without independence; not: zero covariance implies independence.
 from: cap:probability.distributions
@@ -41,7 +41,7 @@ why: H can be infinite for countable support
 origin: native
 compute: sums over support
 engines: Sage: sage.probability.random_variable DiscreteProbabilitySpace.entropy (https://github.com/sagemath/sage/tree/10.9/src/sage/probability)
-formal: mathlib InformationTheory.klDiv | mathlib Real.negMulLog
+formal: mathlib InformationTheory.klDiv (relative entropy), Real.negMulLog (the function −x log x), Real.binEntropy (two outcomes) ; new for H(X), conditional entropy, mutual information and the base
 needs: probability.random-variable
 test: uniform law on n points has entropy log n; not: relative entropy is symmetric.
 from: cap:probability.distributions
@@ -67,7 +67,7 @@ why: a density needs absolute continuity
 origin: native
 compute: special functions, root finding for quantiles
 engines: Sage: sage.probability.probability_distribution RealDistribution.{distribution_function, cum_distribution_function, cum_distribution_function_inv} (https://github.com/sagemath/sage/tree/10.9/src/sage/probability); Macaulay2: density (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Probability.m2), quantile
-formal: mathlib ProbabilityTheory.cdf | mathlib MeasureTheory.HasPDF
+formal: mathlib ProbabilityTheory.cdf | mathlib MeasureTheory.HasPDF | new for the quantile function
 needs: probability.distributions
 test: F(F^{-1}(u)) = u for continuous F and 0 < u < 1; not: every law on R has a density.
 from: cap:probability.distributions
@@ -106,7 +106,7 @@ why: finite sample; unbiased variance needs at least two values
 origin: native
 compute: exact arithmetic for exact data
 engines: Sage: sage.stats.basic_stats {mean, median, mode, variance, std, moving_average} (https://github.com/sagemath/sage/tree/10.9/src/sage/stats), sage.stats.r ttest
-formal: new
+formal: mathlib Finset.expect (the mean of a finite family) ; new for the other statistics
 needs: probability.moments
 test: variance with n−1 is unbiased; not: the median is additive.
 from: cap:stats.documented; Sage names of the same operation: stats.basic_stats * stats.intlist * stats.r *
@@ -119,7 +119,7 @@ why: finite series; stationarity is a hypothesis of the estimators
 origin: native
 compute: direct; Toeplitz system for autoregression
 engines: Sage: sage.stats.time_series TimeSeries (https://github.com/sagemath/sage/tree/10.9/src/sage/stats), sage.stats.time_series TimeSeries.{autocorrelation, autocovariance, autoregressive_fit, autoregressive_forecast, hurst_exponent, fft, range_statistic}, sage.stats.time_series autoregressive_fit
-formal: new
+formal: mathlib ZMod.dft (discrete Fourier transform of a function on ℤ/N) ; new for the rest
 needs: probability.statistics
 test: autocorrelation at lag 0 is 1 for a non-constant series; not: an autoregressive fit proves the data stationary.
 from: cap:stats.documented; Sage names of the same operation: stats.time_series *
@@ -158,7 +158,7 @@ why: none (no topology and no countability of I is needed for product measures; 
 origin: native
 compute: Finite supports: products of masses.
 engines: none
-formal: mathlib MeasureTheory.Measure.infinitePi | mathlib MeasureTheory.Measure.prod | mathlib ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map
+formal: mathlib MeasureTheory.Measure.infinitePi, MeasureTheory.Measure.infinitePi_pi, MeasureTheory.Measure.eq_infinitePi | mathlib MeasureTheory.Measure.prod, MeasureTheory.integral_prod (Fubini) | mathlib ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map
 needs: probability.random-variable 001.product
 test: two fair coins: each of the four outcomes has mass 1/4. not: a probability on Ω_1×Ω_2 is determined by its two marginals (the diagonal coupling has the same ones).
 from: none ; Mathlib/Probability/ProductMeasure.lean

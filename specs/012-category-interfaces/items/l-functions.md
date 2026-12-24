@@ -15,7 +15,7 @@ why: absolute convergence only for Re s > 1; elsewhere by continuation
 origin: native
 compute: Euler–Maclaurin, theta functions
 engines: Sage: sage.lfunctions.pari {lfun_character, lfun_number_field, lfun_quadratic_form} (https://github.com/sagemath/sage/tree/10.9/src/sage/lfunctions), sage.modular.dirichlet DirichletCharacter.lfunction (https://github.com/sagemath/sage/tree/10.9/src/sage/modular)
-formal: mathlib riemannZeta | mathlib DirichletCharacter.LFunction | mathlib HurwitzZeta.hurwitzZeta | mathlib NumberField.dedekindZeta
+formal: mathlib riemannZeta, riemannZeta_residue_one, riemannZeta_neg_nat_eq_bernoulli, HurwitzZeta.hurwitzZeta, HurwitzZeta.hurwitzZeta_residue_one, DirichletCharacter.LFunction, NumberField.dedekindZeta (only the Dirichlet series), NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT (class number formula) ; new for the continuation of the Dedekind zeta and for the zeta of a quadratic form
 needs: dirichlet-characters.character
 test: ζ(−1) = −1/12; not: L(s,χ) has a pole at 1 for non-principal χ.
 from: cap:modfrm.dirichlet-characters cap:recon-lfunctions.documented-source-families
@@ -41,7 +41,7 @@ why: precision requires about √N coefficients times a factor for the height
 origin: native
 compute: inverse Mellin transforms (Dokchitser), theta series
 engines: Sage: sage.lfunctions.pari LFunction (https://github.com/sagemath/sage/tree/10.9/src/sage/lfunctions), sage.lfunctions.pari LFunction.{derivative, taylor_series, Lambda, hardy, check_functional_equation, cost, sign, conductor}, sage.lfunctions.dokchitser Dokchitser, sage.lfunctions.lcalc LCalc.values_along_line
-formal: new
+formal: mathlib completedRiemannZeta, DirichletCharacter.completedLFunction, hardyZ (the functions) ; new for numerical values with stated precision, derivatives and number of coefficients
 needs: l-functions.motivic special-functions.gamma-function
 test: L(χ_{−4},1) = π/4; not: a check that residual of the functional equation is small proves it.
 from: cap:recon-lfunctions.documented-source-families; Sage names of the same operation: lfunctions.pari * lfunctions.dokchitser *
@@ -54,7 +54,7 @@ why: finitely many zeros below a height; order of vanishing above 1 cannot be pr
 origin: native
 compute: sign changes of Hardy's function; sums over prime powers
 engines: Sage: sage.lfunctions.pari LFunction.{zeros, hardy} (https://github.com/sagemath/sage/tree/10.9/src/sage/lfunctions), sage.lfunctions.lcalc LCalc.{zeros, zeros_in_interval, twist_zeros, twist_values, analytic_rank}, sage.lfunctions.zero_sums LFunctionZeroSum, sage.lfunctions.zero_sums LFunctionZeroSum_EllipticCurve.analytic_rank_upper_bound
-formal: mathlib riemannZeta_ne_zero_of_one_le_re
+formal: mathlib hardyZ_eq_zero_iff (zeros on the critical line as real zeros of the Hardy function), riemannZeta_ne_zero_of_one_le_re, DirichletCharacter.LFunction_ne_zero_of_one_le_re (no zeros for re s ≥ 1 only), RiemannHypothesis (statement) ; new for location of zeros, explicit formula sums and rank bounds
 needs: l-functions.values
 test: the first zero of ζ is at height 14.1347…; not: a numerically small L(E,1) equals zero.
 from: cap:recon-lfunctions.documented-source-families; Sage names of the same operation: lfunctions.zero_sums * lfunctions.lcalc *

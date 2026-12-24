@@ -119,7 +119,7 @@ why: finite: the half-sum exists only for finitely many positive roots
 origin: native
 compute: sum
 engines: Sage: sage.combinat.root_system.weight_lattice_realizations WeightLatticeRealizations.ParentMethods.{rho, rho_classical} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/weight_lattice_realizations.html); Oscar: weyl_vector (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/AlgebraicGeometry/Surfaces/K3Auto.jl)
-formal: new half-sum over RootPairing.Base.IsPos
+formal: lean-categories LeanCategories/Algebra/RootSystemData.lean (the half sum over a given finite set in a real vector space) ; new for the half sum over RootPairing.Base.IsPos, the equality with Σ ω_i, the values 1 on the simple coroots and the affine case
 needs: based-root-systems.fundamental-weights based-root-systems.positive-roots
 test: for A2, ρ = α_1 + α_2; not: ρ is always in the root lattice (A1).
 from: cap:combinatorics.enumeration-and-structures
@@ -132,7 +132,7 @@ why: finite W: for affine W and λ of negative level no dominant element in the 
 origin: native
 compute: apply s_i for a descent i until none
 engines: Sage: sage.combinat.root_system.root_lattice_realizations RootLatticeRealizations.ElementMethods.{is_dominant, is_dominant_weight, is_verma_dominant, to_dominant_chamber, reduced_word, smaller, greater, pred, succ, extraspecial_pair} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_lattice_realizations.html); Oscar: is_dominant (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/BasisLieHighestWeight/src/MainAlgorithm.jl), conjugate_dominant_weight (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/LieTheory/WeightLattice.jl), conjugate_dominant_weight_with_elem
-formal: new
+formal: lean-categories LeanCategories/Algebra/IntegralWeightPredicates.lean (the predicate of a dominant integral weight) ; new for the dominance order and the dominant element of an orbit
 needs: based-root-systems.fundamental-weights
 test: in A1 the dominant element of the orbit of -ω is ω; not: every root is dominant.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.weight_space WeightSpaceElement.{is_dominant, is_dominant_weight} combinat.root_system.root_space RootSpaceElement.{max_coroot_le, max_quantum_element, quantum_root}

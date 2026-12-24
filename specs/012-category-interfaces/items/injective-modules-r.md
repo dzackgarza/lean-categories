@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: for R left noetherian and E given with solvable systems: finitely generated ideals suffice, one at a time; not a finite test in general.
 engines: QPA: IsInjectiveModule (https://github.com/gap-packages/qpa/blob/master/lib/module.gd) ; Magma: IsInjective (https://docs.magma-maths.org/Algebras/BasicAlgebras/modules.html)
-formal: mathlib Module.Injective
+formal: mathlib Module.Injective, Module.Baer.iff_injective
 needs: 025.is-injective-module
 test: Q over Z. not: Z/2 over Z.
 from: ; Mathlib, the declaration under formal
@@ -41,7 +41,7 @@ why: Noetherian (truth): for R=K^N and E_n=K e_n, each E_n is injective and the 
 origin: native
 compute: Bass numbers mu_i(p,M)=dim Ext^i_{R_p}(k(p),M_p).
 engines: none
-formal: new from 025.injective-hull and noetherian-modules-r.noetherian-module
+formal: new (from lean-categories LeanCategories.Algebra.IsInjectiveHull and noetherian-modules-r.noetherian-module)
 needs: 025.injective-hull 025.direct-sum injective-modules-r.injective-module noetherian-modules-r.noetherian-module
 test: (Q/Z)=sum_p E(Z/p). not: decomposition into indecomposables exists over all rings.
 from: ; standard theory
@@ -54,7 +54,7 @@ why: none
 origin: derived 025.character-module 025.coextension-of-scalars
 compute: not finite data unless R is finite.
 engines: none
-formal: mathlib ModuleCat.enoughInjectives
+formal: mathlib ModuleCat.enoughInjectives; new the functorial embedding
 needs: 025.character-module 025.coextension-of-scalars injective-modules-r.injective-module
 test: Z/2->Q/Z. not: injective hulls are functorial.
 from: ; Mathlib, the declaration under formal
@@ -67,7 +67,7 @@ why: Existence for infinitely generated N/M uses Zorn's lemma.
 origin: derived 027.colift
 compute: finite-dimensional algebras; divisible groups E=Q/Z^k, N/M finitely generated.
 engines: CAP: InjectiveColift (https://github.com/homalg-project/CAP_project/blob/master/CAP/gap/MethodRecord.gi)
-formal: mathlib Module.Baer.ExtensionOf
+formal: mathlib Module.Injective.out (existence), CategoryTheory.Injective.factorThru (a chosen extension, in ModuleCat); new the torsor of all extensions
 needs: 027.colift injective-modules-r.injective-module
 test: 2Z->Q, 2|->1 extends by 1|->1/2. not: the extension is unique (into Q/Z).
 from: ; Mathlib, the declaration under formal
@@ -93,7 +93,7 @@ why: Conditions (truth): Z is not self-injective; K^N is self-injective and not 
 origin: native
 compute: finite-dimensional algebra: compare R with the dual of R_R.
 engines: QPA: IsSelfinjectiveAlgebra
-formal: new from 025.is-injective-module and 025.is-projective
+formal: lean-categories LeanCategories/Homological/FrobeniusAlgebra.lean (Frobenius algebras over a field are quasi-Frobenius); new the characterization by noetherian and self-injective and the duality
 needs: injective-modules-r.injective-module projective-modules-r.projective-module 025.dual
 test: Z/4 over itself is injective. not: K[x,y]/(x,y)^2 is self-injective.
 from: ; standard theory
@@ -119,7 +119,7 @@ why: none
 origin: derived injective-modules-r.enough-injectives 025.injective-hull
 compute: finite-dimensional algebras, degree by degree.
 engines: QPA: InjectiveResolution
-formal: mathlib CategoryTheory.InjectiveResolution
+formal: mathlib CategoryTheory.InjectiveResolution, CategoryTheory.InjectiveResolution.homotopyEquiv, CategoryTheory.injectiveResolutions; lean-categories LeanCategories.Algebra.IsMinimalInjectiveResolution (the minimality predicate)
 needs: injective-modules-r.enough-injectives 025.injective-hull 025.cokernel
 test: 0->Z->Q->Q/Z->0. not: every module has a finite one.
 from: ; Mathlib, the declaration under formal

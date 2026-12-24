@@ -93,7 +93,7 @@ why: none
 origin: derived 024.inclusion 040.center
 compute: as 040.center
 engines: none
-formal: mathlib Subgroup.centerCongr
+formal: mathlib Subgroup.centerCongr (the map on one isomorphism) ; new for the functor
 needs: 040.center
 test: e(Z(G))=Z(H). not: it extends to all homomorphisms.
 from: api:024-A03 leaf:024-r03
@@ -106,7 +106,7 @@ why: finite G for listing (computability).
 origin: derived 024.automorphism-group operator-groups.semidirect
 compute: finite
 engines: GAP: SemidirectProduct (https://github.com/gap-system/gap/blob/v4.14.0/lib/gprd.gd) ; Sage: holomorph (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py)
-formal: new
+formal: lean-categories LeanCategories/Algebra/GroupTheory.lean:63 (holomorph, the semidirect product) ; mathlib SemidirectProduct ; new for the equality with the normalizer of the left regular image
 needs: 024.automorphism-group operator-groups.semidirect
 test: Hol(ℤ/3)≅S₃. not: |Hol(ℤ/4)|=4.
 from: op:groups:Groups.ParentMethods.holomorph m:groups:holomorph
@@ -119,7 +119,7 @@ why: finite G or generators of the needed stabilizers (computability).
 origin: native
 compute: finite; finite quadratic modules
 engines: GAP: Orbits, Stabilizer (https://github.com/gap-system/gap/blob/v4.14.0/lib/oprt.gd) ; GAP: InducedAutomorphism (https://github.com/gap-system/gap/blob/v4.14.0/lib/grppclat.gd) ; Oscar: restrict_automorphism_group (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/abelian_aut.jl) ; Oscar: induced_automorphism (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/homomorphisms.jl)
-formal: mathlib MulAut.applyMulAction
+formal: mathlib MulAut.applyMulDistribMulAction, FixedPoints.subgroup, MulAction.orbitRel, Subgroup.pointwiseMulAction (action on Sub(G)), MulAut.characteristic (restriction to a characteristic subgroup), QuotientGroup.congr ; new for A-stable normal subgroups that are not characteristic and for the action on Cl(G)
 needs: 024.automorphism-group 074.orbits operator-groups.a-group
 test: Aut(V₄) has 2 orbits on V₄. not: G^A is normal in G.
 from: api:024-A04 leaf:024-r04 api:024-A06 leaf:024-r06

@@ -42,7 +42,7 @@ why: rational polyhedral: truth, {x ≥ √2 y ≥ 0} has a monoid that is not f
 origin: native
 compute: Normaliz algorithm.
 engines: Sage: ConvexRationalPolyhedralCone.Hilbert_basis, ConvexRationalPolyhedralCone.semigroup_generators (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/cone.html); Oscar: hilbert_basis (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/PolyhedralGeometry/cones.md); Macaulay2: hilbertBasis (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Polyhedra/html/index.html)
-formal: mathlib Submonoid.FG
+formal: mathlib AddSubmonoid.fg_eqLocusM (finite generation of the solutions of linear equations in ℕ^k, a form of Gordan's lemma), AddSubmonoid.closure_addIrreducible, addIrreducible_subset_of_addSubmonoidClosure_eq_top (irreducibles as the least generating set) ; new for σ∩N itself and saturation
 needs: rational-cones.from-generators 021.commutative-monoid
 test: cone{(1,0),(1,2)}: basis (1,0),(1,1),(1,2). not: primitive ray generators always generate.
 from:  ; spec 006 FR-006 σ^∨∩M
@@ -68,7 +68,7 @@ why: polyhedral: truth of finiteness
 origin: native
 compute: Incidence matrix closure.
 engines: Sage: ConvexRationalPolyhedralCone.face_lattice, ConvexRationalPolyhedralCone.facets, ConvexRationalPolyhedralCone.adjacent (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/cone.html); Macaulay2: faces (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Polyhedra/html/index.html)
-formal: mathlib PointedCone.IsFaceOf
+formal: mathlib PointedCone.IsFaceOf ; lean-categories LeanCategories.Lattices.Valued.IsLatticeRational.of_isFaceOf, LeanCategories.Lattices.Valued.finite_faces_of_isRationalCone (faces of rational cones are rational and finitely many) ; new for the grading and the duality τ ↦ σ^∨∩τ^⊥
 needs: rational-cones.dual 008.poset
 test: Quadrant: 4 faces. not: the face lattice determines (N,σ) up to isomorphism.
 from:  ; spec 006 faces
@@ -81,7 +81,7 @@ why: pointed: truth, a half plane has no extreme rays
 origin: native
 compute: Double description; reverse search.
 engines: Sage: IntegralRayCollection.rays, ConvexRationalPolyhedralCone.lines (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/cone.html); Macaulay2: rays (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Polyhedra/html/index.html); Oscar: rays (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/DeveloperDocumentation/SubObjectIterator.md)
-formal: mathlib PointedCone.lineal
+formal: mathlib PointedCone.lineal (lineality space) ; lean-categories PointedCone.fg_iff_dualFG (Minkowski–Weyl) ; new for rays, primitive generators and the rank criterion
 needs: rational-cones.face-lattice
 test: x,y ≥ 0, x+y ≥ 0: rays e_1,e_2. not: number of rays = number of facets in dimension 4.
 from: cap:discrete-geometry.cones-fans-and-polyhedral-complexes
@@ -133,7 +133,7 @@ why: linear independence: for dependent r_i the coefficients a_i are not determi
 origin: native
 compute: Smith normal form of the matrix (r_i); then the group N_σ/Λ is listed by mixed radix, in time linear in the index
 engines: Sage: parallelotope_points, ray_matrix_normal_form (https://github.com/sagemath/sage/blob/10.9/src/sage/geometry/integral_points.pxi); Normaliz: HilbertBasis (https://www.normaliz.uni-osnabrueck.de/)
-formal: new from Mathlib ZSpan.fundamentalDomain
+formal: mathlib ZSpan.fundamentalDomain, ZSpan.quotientEquiv (Π and the bijection with the quotient of the vector space) ; new for the restriction to N, the index and the decomposition of σ∩N
 needs: rational-cones.predicates rational-cones.to-monoids matrices-r.smith-form
 test: r = (1,0),(1,2) in ℤ²: the points are (0,0) and (1,1). not: the points of Π∩N always form a subgroup of N.
 from: m:geometry:parallelotope_points

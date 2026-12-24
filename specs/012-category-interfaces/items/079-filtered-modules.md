@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: F_i as submodules by generators; containment tests F_i⊆F_j
 engines: Sage: FilteredVectorSpace, get_degree (https://github.com/sagemath/sage/blob/develop/src/sage/modules/filtered_vector_space.py)
-formal: mathlib IsFiltration
+formal: mathlib IsFiltration (an increasing family in a preorder of subobjects with the family of the suprema of the smaller steps) ; new for the smallest filtration with m_s∈F_{d_s}
 needs: 028.submodule 009.linear-order
 test: F_n=polynomials of degree ≤n in R[x] ; not: polynomials of degree exactly n together with 0 form F_n
 from: con:Filtered api:079-A01 leaf:079-r01 cat:filtered_modules:FilteredModules cap:modules.filtered-graded-and-quadratic; Mathlib/RingTheory/FilteredAlgebra/Basic.lean
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: identity on data
 engines: none
-formal: mathlib Submodule.map
+formal: new (no category of filtered modules exists)
 needs: 079.object
 test: (R;F_0=0,F_1=R) and (R;F_0=R) have underlying module R ; not: this functor is conservative
 from: api:079-A01
@@ -132,7 +132,7 @@ why: field or flat for gr(M⊗N)≅gr M⊗gr N: over ℤ, F_0=2ℤ⊆F_1=ℤ giv
 origin: native
 compute: intersections and images of submodules
 engines: Sage: direct_sum, tensor_product, dual, exterior_power, symmetric_power, shift (https://github.com/sagemath/sage/blob/develop/src/sage/modules/filtered_vector_space.py)
-formal: mathlib Submodule.comap, Submodule.map
+formal: mathlib Submodule.comap, Submodule.map (one step on N and on M/N) ; new for the filtrations on sums, products, tensor and Hom and for gr of them
 needs: 079.object 079.associated-graded 025.tensor
 test: degree on k[x]⊗k[y] is total degree ; not: gr(M⊗N)=gr M⊗gr N over any ring
 from: cat:filtered_modules_with_basis:FilteredModulesWithBasis.Subobjects op:filtered_modules_with_basis:FilteredModulesWithBasis.Subobjects.ParentMethods.degree_on_basis cap:modules.filtered-graded-and-quadratic
@@ -158,7 +158,7 @@ why: gr_i projective: 2ℤ⊆ℤ with F_0=2ℤ,F_1=ℤ has gr=ℤ⊕ℤ/2; bound
 origin: native
 compute: solving section problems degree by degree
 engines: Sage: to_graded_conversion, projection (https://github.com/sagemath/sage/blob/develop/src/sage/categories/filtered_modules_with_basis.py)
-formal: mathlib Module.projective_lifting_property
+formal: mathlib LinearMap.exists_rightInverse_of_surjective, Module.projective_lifting_property (one projective quotient F_i→gr_i) ; new for the splitting of the filtration
 needs: 079.filtration-from-grading 079.gr-detects 054.basis
 test: basis x^n+lower terms gives a splitting of R[x] ; not: the splitting is unique (x↦x or x↦x+1)
 from: op:filtered_modules_with_basis:FilteredModulesWithBasis.ParentMethods.to_graded_conversion op:filtered_modules_with_basis:FilteredModulesWithBasis.ParentMethods.projection
@@ -171,7 +171,7 @@ why: none
 origin: native
 compute: degree of Σr_sb_s is max d_s over the support
 engines: Sage: FilteredModulesWithBasis, degree_on_basis, homogeneous_component_basis, truncate (https://github.com/sagemath/sage/blob/develop/src/sage/categories/filtered_modules_with_basis.py)
-formal: mathlib Module.Basis
+formal: new from Module.Basis
 needs: 079.splitting 054.basis
 test: PBW monomials of U(𝔤) by length ; not: every basis of M is filtered (1,1+x of span(1,x) is; x,x+1 is not)
 from: cat:vector_spaces:VectorSpaces.Filtered cat:vector_spaces:VectorSpaces.WithBasis.Filtered cat:filtered_modules_with_basis:FilteredModulesWithBasis op:filtered_modules_with_basis:FilteredModulesWithBasis.ParentMethods.basis op:filtered_modules_with_basis:FilteredModulesWithBasis.ParentMethods.homogeneous_component
@@ -184,7 +184,7 @@ why: finite length of F_i: definition of ℓ
 origin: derived 079.associated-graded 078.hilbert-series
 compute: from gr
 engines: Sage: hilbert_series (https://github.com/sagemath/sage/blob/develop/src/sage/categories/filtered_modules_with_basis.py)
-formal: new from Module.length
+formal: new from Module.length, Module.length_eq_add_of_exact
 needs: 079.associated-graded 078.hilbert-series
 test: R[x] over a field: ℓ(F_n)=n+1 ; not: the Hilbert series determines the filtration on a given module
 from: op:filtered_modules_with_basis:FilteredModulesWithBasis.ParentMethods.hilbert_series cat:filtered_modules_with_basis:FilteredModulesWithBasis.FiniteDimensional
@@ -197,7 +197,7 @@ why: 𝔪-primary: for I=0 and dim M>0 the length of M/IM is infinite. M≠0: fo
 origin: derived 079.hilbert-function
 compute: Hilbert series of the associated graded module over gr_I(R), from a standard basis in a local order.
 engines: Singular: hilb, mult (https://www.singular.uni-kl.de/Manual/latest/index.htm) ; Macaulay2: multiplicity in package ReesAlgebra (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/ReesAlgebra/html/)
-formal: new from Module.length, Polynomial.hilbertPoly
+formal: lean-categories LeanCategories/Algebra/HilbertSamuel.lean:32 (hilbertSamuelFunction, n↦length(R/𝔪^n) only), LeanCategories.Algebra.EventuallyPolynomialData ; new for modules, for the existence and degree of the polynomial and for the multiplicity
 needs: 079.hilbert-function 079.associated-graded 025.length 030.krull-dimension local-rings.is-local noetherian-rings.is-noetherian
 test: R=M=k[[x,y]]/(y²−x³), I=𝔪: length(R/𝔪^n)=2n−1 for n≥1, so e=2. not: e(I,M)=1 for every domain R=M and I=𝔪.
 from: ; standard theory
@@ -262,7 +262,7 @@ why: direct summands: for R=ℤ, F_0=2ℤ⊂F_1=ℤ and N=ℤ/2 in degree 0 the 
 origin: native
 compute: images of finitely presented steps; for infinitely many pairs (i,j) with i+j≤k only if the filtrations are bounded below.
 engines: none
-formal: new Submodule.map₂ on the steps, with lean-categories LeanCategories/ForMathlib/FiltrationGraded.lean
+formal: new from Submodule.map₂ (the step im(F_i⊗G_j))
 needs: 079.filtration-step 079.associated-graded 025.tensor 028.sum
 test: for ℤ filtered by F_0=2ℤ⊂F_1=ℤ and N=ℤ/2 in degree 0, H_0=0 and H_1=ℤ/2. not: gr(M)⊗gr(N)→gr(M⊗N) is injective for these two modules.
 from: api:079-A03 leaf:079-r03

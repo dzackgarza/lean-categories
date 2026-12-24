@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Nothing to compute in general; presentations through pseudofunctors.
 engines: none
-formal: mathlib CategoryTheory.Functor.IsFibered
+formal: mathlib CategoryTheory.Functor.IsFibered, CategoryTheory.Functor.IsStronglyCartesian, CategoryTheory.Functor.Fiber ; new for categories fibred in groupoids
 needs: 037.over
 test: QCoh → Sch. not: the choice of f^* is strictly functorial.
 from:  ; spec 007 FR-005 fibred categories, cartesian morphisms, fibred in groupoids
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Identity.
 engines: none
-formal: mathlib CategoryTheory.Pseudofunctor.IsStack
+formal: mathlib CategoryTheory.Pseudofunctor.CoGrothendieck.forget, CategoryTheory.Pseudofunctor.IsStack (a stack is a pseudofunctor to categories; its fibred category is the Grothendieck construction) ; new for the 2-category of stacks in groupoids and its inclusion
 needs: algebraic-stacks.fibred-category algebraic-stacks.stack
 test: BG. not: every category fibred in groupoids is a stack.
 from:  ; category structure
@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: Verify on a cover.
 engines: none
-formal: mathlib CategoryTheory.Pseudofunctor.IsPrestack
+formal: mathlib CategoryTheory.Pseudofunctor.IsPrestack, CategoryTheory.Pseudofunctor.IsPrestack.isSheaf, CategoryTheory.Pseudofunctor.IsStack, AlgebraicGeometry.Scheme.fppfTopology ; new for descent of quasi-coherent sheaves and of (quasi-)affine schemes
 needs: algebraic-stacks.descent-datum quasicoherent-sheaves.quasi-coherent
 test: QCoh. not: the presheaf of trivial G-torsors is a stack.
 from:  ; spec 007 FR-005 prestacks, stacks for the fppf topology
@@ -81,7 +81,7 @@ why: none
 origin: native
 compute: On an atlas.
 engines: none
-formal: new (representability by algebraic spaces)
+formal: mathlib CategoryTheory.Functor.relativelyRepresentable, CategoryTheory.MorphismProperty.relative (maps of presheaves representable by schemes, and properties of them) ; new for representability by algebraic spaces and for maps of stacks
 needs: algebraic-stacks.algebraic-space algebraic-stacks.two-fibre-product 037.stability
 test: pt → BG. not: BG → pt is representable for G ≠ 1.
 from:  ; spec 007 FR-006 representable morphisms, diagonals
@@ -107,7 +107,7 @@ why: none
 origin: native
 compute: Identity.
 engines: none
-formal: mathlib CategoryTheory.yoneda
+formal: mathlib CategoryTheory.yoneda, CategoryTheory.Bicategory.yoneda (the Yoneda pseudofunctor of a bicategory) ; new for algebraic spaces and stacks
 needs: algebraic-stacks.algebraic-stack 036.functor-of-points
 test: Hom(T,BG) = G-torsors on T. not: S ↦ 𝒳(S)/≅ determines 𝒳.
 from:  ; spec 007 FR-006 Sch → AlgSp → DM → AlgSt
@@ -211,7 +211,7 @@ why: none
 origin: native
 compute: Linear algebra over A after truncation.
 engines: none
-formal: new (.cotangent-complex)
+formal: mathlib derivationToSquareZeroEquivLift (lifts of an algebra map along a square-zero ideal, given one lift, are the derivations: the affine case of the torsor) ; new for schemes and stacks, for the obstruction and for the automorphisms (.cotangent-complex)
 needs: algebraic-stacks.cotangent-complex algebraic-stacks.algebraic-stack
 test: 𝒳 = BG, x a torsor P: groups H^{i+1}(T,ad P⊗M), i = −1,0,1. not: Ext² occurs here.
 from:  ; spec 007 FR-009 lifting problem, Ext^{−1,0,1}
@@ -276,7 +276,7 @@ why: none
 origin: native
 compute: On atlases: U×_𝒳U = R for a presentation 𝒳 = [U/R].
 engines: none
-formal: mathlib CategoryTheory.Limits.CategoricalPullback
+formal: mathlib CategoryTheory.Limits.CategoricalPullback, CategoryTheory.Limits.CategoricalPullback.functorEquiv (one fibre: the categories of triples and their universal property) ; new for stacks, for their algebraicity and for the inertia stack
 needs: categories.iso-comma algebraic-stacks.stack
 test: pt×_{BG}pt ≅ G. not: isomorphism classes of (𝒳×_𝒵𝒴)(T) are the fibre product of the sets of isomorphism classes (pt×_{BG}pt).
 from: none ; category structure

@@ -80,7 +80,7 @@ why: none
 origin: derived 014.multiplicative 010.limit
 compute: as the item of 010
 engines: none
-formal: new by transport of structure
+formal: new by transport of structure along 014.multiplicative ; the pieces for additive magmas from mathlib AddMagmaCat, FreeAddMagma.lift, AddCon.Quotient
 needs: 014.multiplicative 010.limit 010.colimit 010.free-adjunction 010.quotient 010.generated-submagma
 test: the free additive magma on {x} contains x+(x+x)≠(x+x)+x. not: an additional choice is needed for these operations.
 from: api:014-A04 leaf:014-r04 api:014-A05 leaf:014-r05 cat:additive_magmas:AdditiveMagmas.CartesianProducts cat:additive_magmas:AdditiveMagmas.AdditiveCommutative.CartesianProducts

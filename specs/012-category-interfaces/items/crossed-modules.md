@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: both laws on generators
 engines: GAP xmod: XModByBoundaryAndAction, XModByNormalSubgroup, XModByAutomorphismGroup, XModByCentralExtension (https://github.com/gap-packages/xmod/blob/58271199084d/lib/gp2obj.gd) ; GAP hap: CrossedModuleByNormalSubgroup (https://github.com/gap-packages/hap/blob/cdbd12785b7d/lib/SimplicialGroups/hapbar.gd)
-formal: new
+formal: lean-categories LeanCategories/Homological/CrossedModule.lean (the structure: boundary, action, both Peiffer identities) ; new for the examples and morphisms
 needs: operator-groups.a-group 039.arrow
 test: V₄→S₄. not: S₃→1 (M must be abelian).
 from: ; Whitehead 1949
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: finite
 engines: GAP xmod: KernelCokernelXMod (https://github.com/gap-packages/xmod/blob/58271199084d/lib/gp2obj.gd)
-formal: new
+formal: lean-categories LeanCategories/Homological/CrossedModuleEquivalence.lean:33 (four-term extension bundled with a crossed module), LeanCategories/Homological/FourTermCrossedExtension.lean:220 (three-cochain of such an extension) ; new for the functors and the class in H^3 of a crossed module
 needs: crossed-modules.crossed-module 013.quotient 013.kernel
 test: G→Aut(G): Out(G), Z(G). not: π₂ is nonabelian for some M.
 from: ; Mac Lane–Whitehead

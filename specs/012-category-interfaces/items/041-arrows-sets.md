@@ -132,7 +132,7 @@ why: none
 origin: derived 001.limit-map
 compute: as 001.limit and 001.colimit.
 engines: CAP: DirectProductFunctorial CoproductFunctorial (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/UniversalObjects.gd)
-formal: mathlib CategoryTheory.Limits.combinedIsLimit, CategoryTheory.Limits.evaluationJointlyReflectsLimits
+formal: mathlib CategoryTheory.Arrow.hasLimits, CategoryTheory.Arrow.hasColimits, CategoryTheory.Comma.coneOfPreservesIsLimit, CategoryTheory.Comma.coconeOfPreservesIsColimit (componentwise)
 needs: 041.arrow 001.limit 001.colimit 001.limit-map
 test: (f×g)(x,y)=(f(x),g(y)). not: the product of f and g is the map X×X'→Y⊔Y'.
 from: op:cartesian_product:CartesianProductsCategory.CartesianProducts api:041-A04 leaf:041-r04 ; Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
@@ -171,7 +171,7 @@ why: none
 origin: native
 compute: whenever F is computable on maps.
 engines: none
-formal: mathlib CategoryTheory.Functor.mapArrow
+formal: mathlib CategoryTheory.Functor.mapArrow, CategoryTheory.Functor.mapArrowFunctor (action on transformations)
 needs: 041.square categories.functor
 test: Arr(P) sends f to the direct image map P(X)→P(Y). not: Arr(F) preserves injections for every F.
 from: api:041-A02 leaf:041-r02 ; Mathlib.CategoryTheory.Comma.Arrow

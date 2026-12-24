@@ -16,7 +16,7 @@ why: finite type, separated: truth of dimension theory and uniqueness of extensi
 origin: native
 compute: Primality test of the equations.
 engines: Oscar: is_integral (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/CoveredSchemes/Objects/Properties.jl); Macaulay2: isPrime (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html)
-formal: mathlib AlgebraicGeometry.IsIntegral
+formal: mathlib AlgebraicGeometry.IsIntegral, AlgebraicGeometry.IsSeparated, AlgebraicGeometry.LocallyOfFiniteType (with quasi-compactness these are the conditions) ; new for the full subcategory and for the dimension
 needs: 036.integral 037.separated 037.finite-type
 test: ℙ^n, 𝔸^n. not: V(xy).
 from:  ; spec 007 FR-002 variety, curves, surfaces
@@ -55,7 +55,7 @@ why: reduced, separated: truth, uniqueness of the maximal representative
 origin: native
 compute: Forms with syzygies; graph closure.
 engines: Macaulay2: rationalMap, isDominant, degreeMap (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Cremona/html/index.html); Oscar: rational_map (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/ProjectiveSchemes/Morphisms/Constructors.jl)
-formal: mathlib AlgebraicGeometry.Scheme.RationalMap
+formal: mathlib AlgebraicGeometry.Scheme.RationalMap, AlgebraicGeometry.Scheme.RationalMap.domain, AlgebraicGeometry.Scheme.RationalMap.comp, AlgebraicGeometry.Scheme.RationalMap.comp_assoc, AlgebraicGeometry.Scheme.RationalMap.equivFunctionFieldOver ; new for the degree
 needs: algebraic-varieties.variety
 test: x ↦ 1/x on ℙ¹ is a morphism. not: every rational map to a projective variety is a morphism (surfaces).
 from: cap:schemes.generic-schemes
@@ -68,7 +68,7 @@ why: none
 origin: native
 compute: Inverse of a given map: decidable; deciding rationality: curves (genus 0 with point), surfaces over algebraically closed fields (Castelnuovo); no algorithm is known in general.
 engines: Macaulay2: isBirational, inverseMap (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Cremona/html/index.html)
-formal: mathlib AlgebraicGeometry.Scheme.Birational
+formal: mathlib AlgebraicGeometry.Scheme.BirationalOver, AlgebraicGeometry.Scheme.BirationalMap, AlgebraicGeometry.Scheme.PartialIso.toBirationalMap, AlgebraicGeometry.Scheme.IsRationalOver, AlgebraicGeometry.Scheme.birationalAutOver ; new for the equivalence with k(X)≅k(Y) and for a partial isomorphism from a birational map
 needs: algebraic-varieties.rational-map
 test: A smooth quadric with a k-point is rational. not: every cubic threefold is rational.
 from:  ; Cremona
@@ -81,7 +81,7 @@ why: perfect: truth, Spec k(t^{1/p}) over k = 𝔽_p(t) is a variety with empty 
 origin: derived 037.smooth 036.regular
 compute: Jacobian.
 engines: Oscar: singular_locus (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/Schemes/docs/src/Singularities/space_germs.md); Sage: ToricVariety_field.is_smooth, Curve_generic.singular_subscheme (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/toric/variety.html)
-formal: mathlib AlgebraicGeometry.Smooth
+formal: mathlib AlgebraicGeometry.Scheme.Hom.smoothLocus, AlgebraicGeometry.Scheme.Hom.isOpen_smoothLocus, AlgebraicGeometry.Scheme.Hom.dense_smoothLocus_of_perfectField, AlgebraicGeometry.Smooth ; new for the comparison with regularity over k̄
 needs: 037.smooth
 test: The nodal cubic has one singular point. not: Sing(X) has codimension ≥ 2 for every X (true for normal X).
 from:  ; spec 007
@@ -107,7 +107,7 @@ why: smooth projective model: resolution in characteristic 0
 origin: native
 compute: Sheaf cohomology of differentials.
 engines: Oscar: geometric_genus (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Curves/ProjectiveCurves.md)
-formal: new (quasicoherent-sheaves.cohomology)
+formal: lean-categories LeanCategories/Schemes/KodairaDimensionData.lean:96 (IsKodairaDimensionData, from a supplied pluricanonical section ring), LeanCategories/Geometry/HolomorphicFormSheafData.lean (P_0 and P_1 of a complex manifold) ; new for schemes, for P_m with m≥2, h^{p,q} and the birational invariance (quasicoherent-sheaves.cohomology)
 needs: quasicoherent-sheaves.cohomology quasicoherent-sheaves.dualizing
 test: Quartic K3: P_m = 1, κ = 0, h^{1,1} = 20. not: h^{1,1} is a birational invariant.
 from:  ; spec 008 Hodge numbers

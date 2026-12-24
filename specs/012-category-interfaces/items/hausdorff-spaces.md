@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: finite X: iff discrete. By proof otherwise.
 engines: none
-formal: mathlib T2Space
+formal: mathlib T2Space, t2_iff_nhds, t2_iff_ultrafilter
 needs: 082.topological-space
 test: every metric space. not: the line with two origins.
 from: ; survey 2.8
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: new inclusion of a reflective subcategory
+formal: mathlib T2Space, CategoryTheory.ObjectProperty.ι, compHausToTop.reflective (the compact Hausdorff analogue) ; new for the category of Hausdorff spaces, for limits and for the adjunction
 needs: hausdorff-spaces.is-hausdorff
 test: products in Haus are those of Top. not: coequalizers in Haus are those of Top.
 from: ; mathematics
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: none in general.
 engines: none
-formal: mathlib T2Quotient
+formal: mathlib T2Quotient, T2Quotient.lift, T2Quotient.lift_mk, T2Quotient.unique_lift
 needs: 082.quotient-space hausdorff-spaces.is-hausdorff
 test: the line with two origins ↦ ℝ. not: X → H(X) is injective for every T₁ space X.
 from: ; Mathlib Topology/Separation/Hausdorff.lean
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: none needed.
 engines: none
-formal: mathlib isClosed_eq
+formal: mathlib isClosed_eq, DenseRange.equalizer, Continuous.isClosed_graph ; new for the converse (epimorphisms have dense image)
 needs: hausdorff-spaces.is-hausdorff 082.limit
 test: f = g on ℚ implies f = g for maps ℝ → ℝ. not: this holds for a target with two origins.
 from: ; Mathlib Topology/Separation/Hausdorff.lean
@@ -80,7 +80,7 @@ why: F proper: the improper filter converges to every point.
 origin: native
 compute: none for general input; computable with a modulus in metric spaces.
 engines: none
-formal: mathlib Filter.Tendsto, tendsto_nhds_unique
+formal: mathlib tendsto_nhds_unique, tendsto_nhds_limUnder, SequentialSpace
 needs: hausdorff-spaces.is-hausdorff
 test: 1/n → 0 in ℝ. not: in Ind({a,b}) limits are unique.
 from: ; Mathlib Topology/Separation/Hausdorff.lean

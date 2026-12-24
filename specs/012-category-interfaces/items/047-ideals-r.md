@@ -262,7 +262,7 @@ why: finite intersections only: for R=ℤ, M={p^k}, ∩_n(p^n)=0 localises to 0 
 origin: derived 047.extension-contraction 022.localization
 compute: saturation by the generators of M, or by elimination
 engines: Oscar: saturated_ideal (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/AffineSchemes/Objects/Methods.jl)
-formal: mathlib IsLocalization.orderEmbedding ; IsLocalization.orderIsoOfPrime
+formal: mathlib IsLocalization.map_under (every ideal of M⁻¹R is extended), IsLocalization.orderEmbedding, IsLocalization.mem_map_algebraMap_iff, IsLocalization.map_inf, IsLocalization.map_radical, Ideal.map_sup, Ideal.map_mul ; new for the bijection with the ideals satisfying (I:m)=I ; IsLocalization.orderIsoOfPrime is the bijection for primes
 needs: 047.extension-contraction 022.localization 047.saturation
 test: (6)ℤ[1/2] contracts to (3); not: every ideal of ℤ is contracted from ℤ[1/2].
 from: api:047-A14 ; Mathlib RingTheory/Localization/Ideal
@@ -353,7 +353,7 @@ why: maximal: (x²,xy) has prime radical (x) and is not primary
 origin: native
 compute: from the associated primes: exactly one
 engines: Sage: is_primary (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/ideal.py) ; Oscar: is_primary (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-ideals.jl) ; Macaulay2: isPrimary (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/)
-formal: mathlib Ideal.IsPrimary ; Ideal.isPrime_radical
+formal: mathlib Ideal.IsPrimary, Ideal.isPrimary_iff, Submodule.isPrimary_iff_zero_divisor_quotient_imp_nilpotent_smul, Ideal.isPrime_radical, Ideal.isPrimary_of_isMaximal_radical
 needs: 047.is-prime 047.radical
 test: (4)⊂ℤ and (x,y²)⊂ℚ[x,y] are primary; not: (6)⊂ℤ is.
 from: m:rings:is_primary
@@ -366,7 +366,7 @@ why: finite when R is Noetherian; in F2^ℕ the ideal 0 has infinitely many
 origin: native
 compute: affine algebras over computable fields: characteristic sets or GTZ; ℤ: prime divisors
 engines: Sage: minimal_associated_primes (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/ideal.py) ; Oscar: minimal_primes (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/Sheaves/IdealSheaves.jl) ; Macaulay2: minimalPrimes (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: minAssGTZ (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib Ideal.minimalPrimes ; Ideal.sInf_minimalPrimes
+formal: mathlib Ideal.minimalPrimes, Ideal.sInf_minimalPrimes, Ideal.exists_minimalPrimes_le
 needs: 047.is-prime 047.radical
 test: Min((xy))={(x),(y)}; not: Min((x²,xy)) contains (x,y).
 from: m:rings:minimal_associated_primes
@@ -379,7 +379,7 @@ why: Noetherian: over a non-Noetherian ring a nonzero module may have no associa
 origin: native
 compute: from a primary decomposition, or by Ext modules
 engines: Sage: associated_primes, embedded_primes (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/ideal.py) ; Macaulay2: associatedPrimes (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Oscar: primary_decomposition (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-ideals.jl) ; Singular: minAssGTZ (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib associatedPrimes ; associatedPrimes.finite
+formal: mathlib associatedPrimes, associatedPrimes.finite, associatedPrimes.nonempty, Module.associatedPrimes.minimalPrimes_annihilator_subset_associatedPrimes, biUnion_associatedPrimes_eq_zero_divisors (for the module R/I) ; new for the name of the embedded primes
 needs: 047.annihilator 047.minimal-primes
 test: Ass of (x²,xy) is {(x),(x,y)} with (x,y) embedded; not: Ass depends on the choice of primary decomposition.
 from: m:rings:associated_primes m:rings:embedded_primes
@@ -392,7 +392,7 @@ why: Noetherian: in the Boolean ring ∏_ℕF2 primary ideals are maximal with r
 origin: native
 compute: polynomial rings over computable fields (GTZ, Shimoyama–Yokoyama), over ℤ (Oscar)
 engines: Sage: primary_decomposition (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/ideal.py), complete_primary_decomposition (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial_ideal.py) ; Oscar: primary_decomposition, equidimensional_decomposition_weak (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-ideals.jl) ; Macaulay2: primaryDecomposition (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: primdecGTZ, equidim (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib Submodule.IsMinimalPrimaryDecomposition ; Submodule.isLasker
+formal: mathlib Submodule.IsMinimalPrimaryDecomposition, Submodule.isLasker, Submodule.IsLasker.exists_isMinimalPrimaryDecomposition, Submodule.IsMinimalPrimaryDecomposition.image_radical_eq_associated_primes, Submodule.IsMinimalPrimaryDecomposition.comap_localized₀_eq_iInf (second uniqueness theorem)
 needs: 047.is-primary 047.associated-primes 047.intersection
 test: (x²,xy)=(x)∩(x²,y)=(x)∩(x²,xy,y²): the equation holds for both; not: (x²,y) is determined by the ideal.
 from: m:rings:primary_decomposition m:rings:complete_primary_decomposition m:rings:equidim api:047-A18 leaf:047-r18
@@ -431,7 +431,7 @@ why: algebraically closed for k-points: (x²+1)⊂ℝ[x] has no real point and i
 origin: derived 047.radical 022.spectrum
 compute: radical and membership computations
 engines: Oscar: algebraic_set (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/AffineAlgebraicSet/Objects/Constructors.jl) ; Macaulay2: ideal (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/)
-formal: mathlib PrimeSpectrum.gc ; PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical ; MvPolynomial.vanishingIdeal_zeroLocus_eq_radical
+formal: mathlib PrimeSpectrum.gc, PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical, PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure, PrimeSpectrum.zeroLocus_sup, PrimeSpectrum.zeroLocus_mul, MvPolynomial.vanishingIdeal_zeroLocus_eq_radical (polynomial ring in finitely many variables)
 needs: 047.radical 022.spectrum 047.sum 047.product
 test: V((12))={(2),(3)}⊂Spec ℤ; not: V(I)=V(J) implies I=J.
 from: Mathlib RingTheory/Spectrum/Prime, RingTheory/Nullstellensatz
@@ -457,7 +457,7 @@ why: Noetherian for the reduction criterion
 origin: native
 compute: integral closure of the Rees algebra R[It] in R[t]
 engines: Sage: integral_closure (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial_ideal.py) ; Macaulay2: integralClosure (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: normalI (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: new (IsIntegral over the Rees algebra reesAlgebra)
+formal: new (IsIntegral of rt over the Rees algebra reesAlgebra) ; the definition in lean-categories LeanCategories/Algebra/AtiyahMacdonald/IdealIntegralClosure.lean has a_i∈I instead of a_i∈I^i and gives √I
 needs: 047.powers 022.integral-closure-in 047.rees-algebra
 test: The integral closure of (x²,y²) in ℚ[x,y] is (x²,xy,y²); not: (x²,y²) is integrally closed.
 from: m:rings:integral_closure
@@ -470,7 +470,7 @@ why: none
 origin: derived 047.powers 022.polynomial-ring
 compute: kernel of R[T_1..T_k]→R[t], T_i↦a_it by elimination
 engines: Macaulay2: reesAlgebra, associatedGradedRing (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Oscar: rees_algebra (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/ReesAlgebra.jl) ; Singular: ReesAlgebra (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib reesAlgebra
+formal: mathlib reesAlgebra ; lean-categories Ideal.AssociatedGradedRing (gr_I R with its ring structure Ideal.associatedGradedRingMul) ; new for gr_I R ≅ R[It]/I R[It], the fiber ring and the functor
 needs: 047.powers 022.polynomial-ring 022.image-kernel-comparison
 test: For I=(x,y)⊂ℚ[x,y], R[It]≅ℚ[x,y,T,U]/(xU−yT); not: gr_{(x)}ℚ[x]≅ℚ[x]/(x²).
 from: Mathlib RingTheory/ReesAlgebra
@@ -496,7 +496,7 @@ why: finite n: with infinitely many primes the ideal (x,y)⊂k[x,y], k any field
 origin: native
 compute: finite search produces an element outside given primes
 engines: none
-formal: mathlib Ideal.subset_union_prime ; Ideal.IsPrime.inf_le
+formal: mathlib Ideal.subset_union_prime, Ideal.IsPrime.inf_le' (finite intersections)
 needs: 047.is-prime 047.intersection
 test: In ℤ, (30) is contained in none of (7),(11), and 30∉(7)∪(11); not: an ideal contained in a union of three ideals lies in one (in F2[x,y]/(x,y)², (x,y)=(x)∪(y)∪(x+y)).
 from: Mathlib RingTheory/Ideal/Operations
@@ -509,7 +509,7 @@ why: S finite: otherwise f may be 0, as for ℤ⊂ℚ
 origin: derived 047.colon
 compute: orders by linear algebra over ℤ; affine rings by presentations
 engines: Hecke: conductor (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAssAbsOrd/Order.jl) ; Macaulay2: conductor (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/)
-formal: mathlib conductor (for R<x>) 
+formal: mathlib conductor (the conductor of R<x> in S, an ideal of S) ; new for (R:S) of an extension and the statement on integrally closed localizations
 needs: 047.colon 022.integral-closure-in
 test: The conductor of ℤ[√5] in ℤ[(1+√5)/2] is (2); not: it is the unit ideal.
 from: Mathlib RingTheory/Conductor

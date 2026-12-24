@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: for finite posets by exhaustive check; for infinite posets no algorithm from a decidable relation alone, so a proof must be supplied
 engines: none
-formal: mathlib IsOrderedMonoid (commutative case)
+formal: mathlib MulLeftMono, MulRightMono (both for noncommutative M), IsOrderedMonoid (commutative M)
 needs: 008.poset 012.monoid
 test: (ℕ^n,+) componentwise. not: (ℤ,·) with ≤.
 from: cat:partially_ordered_monoids:PartiallyOrderedMonoids
@@ -67,7 +67,7 @@ why: none
 origin: derived 008.dual ordered-monoids.forget-to-partial-orders
 compute: immediate.
 engines: none
-formal: new instances for OrderDual
+formal: mathlib OrderDual.mulLeftMono, OrderDual.mulRightMono, OrderDual.isOrderedMonoid
 needs: ordered-monoids.is-compatible 008.dual
 test: (ℕ,+,≥). not: (ℕ,+,≥) ≅ (ℕ,+,≤).
 from: ; mathematics
@@ -80,7 +80,7 @@ why: none
 origin: derived 008.limit ordered-monoids.forget-to-partial-orders
 compute: as 008.limit.
 engines: none
-formal: new limits of ordered monoids
+formal: mathlib Pi.isOrderedMonoid, Submonoid.toIsOrderedMonoid (M commutative) ; new for the universal properties
 needs: 008.limit 012.limit
 test: ℕ^X for every set X. not: the lexicographic order on ℤ×ℤ is the categorical product order.
 from: ; survey 2.3
@@ -106,7 +106,7 @@ why: strictness: truth, for M = {0,1} with max: (0,5) < (1,0) but adding (1,0) r
 origin: derived 008.ordinal-product ordered-monoids.forget-to-partial-orders
 compute: from the parts.
 engines: none
-formal: new instance for Lex products
+formal: mathlib Prod.Lex.isOrderedMonoid (commutative monoids, strictly ordered first factor) ; new for noncommutative monoids
 needs: 008.ordinal-product ordered-monoids.is-compatible
 test: ℤ ×_lex ℤ. not: ({0,1},max) ×_lex (ℕ,+) is an ordered monoid.
 from: ; Mathlib Algebra/Order/Monoid/Lex.lean
@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: finite M.
 engines: none
-formal: mathlib IsQuantale
+formal: mathlib IsQuantale, Quantale.leftMulResiduation, Quantale.rightMulResiduation (quantales) ; new for residuated ordered monoids in general
 needs: ordered-monoids.is-compatible preorders.galois-connection complete-lattices.is-complete
 test: ideals of a ring: I\J = (J : I). not: (ℕ,+) with ≤ has 3\2.
 from: ; Mathlib Algebra/Order/Quantale.lean
@@ -145,7 +145,7 @@ why: choice: the Hahn embedding uses Zorn; Hölder needs none.
 origin: native
 compute: by structure of generators.
 engines: none
-formal: mathlib Archimedean
+formal: mathlib Archimedean, Archimedean.embedReal (Hölder), hahnEmbedding_isOrderedModule (Hahn, for ordered modules over an Archimedean field)
 needs: ordered-monoids.positive-cone 009.linear-order
 test: ℤ[√2] ⊂ ℝ. not: ℤ ×_lex ℤ.
 from: ; Mathlib Algebra/Order/Archimedean/Basic.lean
@@ -158,7 +158,7 @@ why: none
 origin: native
 compute: as 008.divisibility-order.
 engines: none
-formal: mathlib CanonicallyOrderedAdd
+formal: mathlib CanonicallyOrderedMul, CanonicallyOrderedAdd ; new for the full subcategory
 needs: 008.divisibility-order ordered-monoids.is-compatible
 test: (ℕ,+). not: (ℤ,+) with ≤.
 from: ; Mathlib Algebra/Order/Monoid/Canonical/Defs.lean

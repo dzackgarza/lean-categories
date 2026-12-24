@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: finite I: one pass over entries
 engines: Sage: sage.combinat.root_system.cartan_matrix CartanMatrix.{coxeter_matrix, coxeter_diagram} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_matrix.html), sage.combinat.root_system.cartan_type CartanType_abstract.{coxeter_matrix, coxeter_diagram, coxeter_type} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_type.html), sage.combinat.root_system.coxeter_matrix CoxeterMatrix (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/coxeter_matrix.html); Oscar: coxeter_from_cartan_matrix (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/CoxeterGroup.jl)
-formal: mathlib CoxeterMatrix
+formal: mathlib Matrix.IsGeneralizedCartan, CoxeterMatrix (source and target; the entry ∞ is written 0) ; lean-categories LeanCategories.Algebra.coxeterGraphOfCartanMatrix (the products a_ij a_ji) ; new for the map to Coxeter matrices
 needs: cartan-types.generalized-cartan-matrix cartan-types.coxeter-matrix
 test: B3 and C3 have the same Coxeter matrix; not: G2 has m_12 = 4.
 from: cap:combinatorics.enumeration-and-structures
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: finite I
 engines: Sage: sage.combinat.root_system.dynkin_diagram DynkinDiagram (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/dynkin_diagram.html), sage.combinat.root_system.dynkin_diagram DynkinDiagram_class.{add_edge, cartan_matrix, row, column, symmetrizer, relabel, coxeter_diagram, dynkin_diagram}, sage.combinat.root_system.cartan_matrix CartanMatrix.dynkin_diagram (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_matrix.html), sage.combinat.root_system.cartan_type CartanType_crystallographic.dynkin_diagram (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_type.html); Oscar: show_dynkin_diagram (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/DynkinDiagram.jl)
-formal: new
+formal: lean-categories LeanCategories.Algebra.dynkinEdgeMultiplicity, LeanCategories.Algebra.dynkinAdjacent, LeanCategories.Algebra.dynkinArrowToward (edges, multiplicities and arrows) ; new for the category of weighted digraphs and the isomorphism
 needs: cartan-types.generalized-cartan-matrix
 test: A2 has two opposite edges of label 1; not: the diagram of B2 is symmetric under exchanging its vertices with labels kept.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.dynkin_diagram precheck
@@ -93,7 +93,7 @@ why: finite set: an infinite connected diagram such as A_∞ is locally finite b
 origin: native
 compute: recognition by graph isomorphism with the list
 engines: Sage: sage.combinat.root_system.coxeter_matrix recognize_coxeter_type_from_matrix (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/coxeter_matrix.html), sage.combinat.root_system.cartan_matrix find_cartan_type_from_matrix (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_matrix.html), sage.combinat.root_system.coxeter_matrix CoxeterMatrix.{is_affine, is_crystallographic, is_irreducible, is_simply_laced}, sage.combinat.root_system.coxeter_type CoxeterType.{is_affine, is_crystallographic, is_simply_laced} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/coxeter_type.html); Oscar: cartan_type (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/LieTheory/CartanMatrix.jl), is_cartan_type (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/DynkinDiagram.jl)
-formal: mathlib CoxeterMatrix.E₈
+formal: mathlib Matrix.IsFiniteCartan, CartanMatrix.DynkinType, Matrix.HasDynkinType (the statement in the crystallographic case), Matrix.IsFiniteCartan.hasDynkinType_addLeaf_A (the case of a leaf attached to A_n), CoxeterMatrix.H₃, CoxeterMatrix.H₄, CoxeterMatrix.I (the matrices of the other types) ; new for the classification
 needs: cartan-types.coxeter-matrix
 test: the 4-cycle with all labels 3 is affine, not finite; not: the path with labels 5,3,3,3 is finite.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.cartan_type CartanType_abstract.{is_affine, is_atomic, is_compound, is_crystallographic, is_implemented, is_irreducible, is_reducible, is_simply_laced} combinat.root_system.type_* CartanType*.is_* combinat.root_system.dynkin_diagram DynkinDiagram_class.{is_affine, is_crystallographic, is_irreducible} combinat.root_system.coxeter_type CoxeterTypeFromCartanType.is_*
@@ -106,7 +106,7 @@ why: finite connected type is needed for a unique highest root
 origin: native
 compute: finite list or integer kernel of the matrix
 engines: Sage: sage.combinat.root_system.cartan_type CartanType_standard_finite.affine (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_type.html), sage.combinat.root_system.cartan_type CartanType_affine.{classical, basic_untwisted, special_node, special_nodes, row_annihilator, col_annihilator, c, translation_factors, other_affinization, is_untwisted_affine}, sage.categories.affine_weyl_groups AffineWeylGroups.ParentMethods.special_node (https://doc.sagemath.org/html/en/reference/categories/sage/categories/affine_weyl_groups.html)
-formal: new
+formal: lean-categories LeanCategories.Lattices.Valued.AffineADEType.negativeGramMatrix, LeanCategories.Lattices.Valued.AffineADEType.marks (tables of the simply laced untwisted types) ; new for the construction from the highest root, comarks, twisted types and special nodes
 needs: cartan-types.cartan-matrix based-root-systems.highest-root
 test: for G2^(1) the marks are 1,2,3; not: E8^(1) has more than one special node.
 from: op:affine_weyl_groups:AffineWeylGroups.ParentMethods.special_node cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.type_* CartanType*.{classical, basic_untwisted, special_node, affine, is_untwisted_affine}
@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: finite I; graph search
 engines: Sage: sage.combinat.root_system.cartan_matrix CartanMatrix.{subtype, principal_submatrices} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_matrix.html), sage.combinat.root_system.dynkin_diagram DynkinDiagram_class.subtype (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/dynkin_diagram.html), sage.combinat.root_system.type_marked CartanType.marked_nodes (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/type_marked.html), sage.combinat.root_system.cartan_type CartanType_abstract.marked_nodes (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_type.html), sage.combinat.root_system.type_marked CartanType_*; Oscar: irreducible_factors (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/WeylGroup.jl)
-formal: new
+formal: mathlib Matrix.IsGeneralizedCartan.submatrix ; lean-categories LeanCategories.Algebra.IsFiniteTypeCartanMatrix.isFiniteTypeSubdiagram ; new for the decomposition into components
 needs: cartan-types.generalized-cartan-matrix graphs.connected-components
 test: removing the central node of D4 gives A1×A1×A1; not: every subdiagram of E8 is connected.
 from: cap:combinatorics.enumeration-and-structures
@@ -145,7 +145,7 @@ why: finite connected type is needed for the highest root and for w_0
 origin: native
 compute: table or from positive roots
 engines: Sage: sage.combinat.root_system.cartan_type CartanType_standard_finite.{coxeter_number, dual_coxeter_number, opposition_automorphism} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_type.html), sage.combinat.root_system.root_system RootSystem.{coxeter_number, dual_coxeter_number} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_system.html), sage.combinat.root_system.cartan_type CartanType_crystallographic.index_set_bipartition
-formal: new
+formal: new, from RootPairing.Base.height
 needs: cartan-types.cartan-matrix based-root-systems.highest-root
 test: for G2, h = 6, h^∨ = 4; not: h = h^∨ for B3.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.type_* CartanType.{coxeter_number, dual_coxeter_number}
@@ -184,7 +184,7 @@ why: finite: search must terminate
 origin: native
 compute: graph isomorphism of labelled digraphs
 engines: Oscar: cartan_type_with_ordering (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/LieTheory/CartanMatrix.jl); Sage: sage.combinat.root_system.cartan_matrix CartanMatrix.cartan_type (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_matrix.html)
-formal: new
+formal: mathlib CartanMatrix.DynkinType, Matrix.IsOfDynkinType (a relabelling to the standard matrix of a finite type exists) ; new for the affine types and the decision
 needs: cartan-types.to-dynkin-diagram
 test: D3 ≅ A3 with the bijection sending the central node to node 2; not: B4 ≅ C4.
 from: cap:combinatorics.enumeration-and-structures

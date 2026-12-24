@@ -15,7 +15,7 @@ why: Both chain conditions are needed (truth): Z is noetherian only, Z[1/p]/Z ar
 origin: native
 compute: finite modules; finite-dimensional modules over algebras over a field K, of length at most dim_K M.
 engines: none
-formal: mathlib isFiniteLength_iff_isNoetherian_isArtinian
+formal: mathlib IsFiniteLength, isFiniteLength_iff_isNoetherian_isArtinian, isFiniteLength_iff_exists_compositionSeries, Module.length_eq_add_of_exact, Module.length_ne_top_iff (the last two give extensions)
 needs: 025.length 025.composition-series
 test: Z/n for n>0. not: Z; Z[1/p]/Z.
 from: ; Mathlib, the declaration under formal
@@ -28,7 +28,7 @@ why: Finite sums only (truth): sum_N Z/2 has infinite length.
 origin: native
 compute: total.
 engines: none
-formal: mathlib IsFiniteLength
+formal: mathlib IsFiniteLength, IsFiniteLength.of_injective, IsFiniteLength.of_surjective (closure under submodules and quotients) ; new for the full subcategory, for its abelian structure and for sums of indecomposables
 needs: finite-length-modules-r.finite-length-module noetherian-modules-r.inclusion artinian-modules-r.inclusion
 test: Extensions of Z/2 by Z/2. not: closed under infinite sums.
 from: ; Mathlib, the declaration under formal
@@ -41,7 +41,7 @@ why: none
 origin: derived 025.composition-series
 compute: as 025.composition-series.
 engines: Hecke: composition_series (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/MeatAxe.jl) ; GAP: MTX.BasesCompositionSeries (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; Magma: CompositionSeries (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations)
-formal: mathlib isFiniteLength_iff_exists_compositionSeries
+formal: mathlib CompositionSeries (of the lattice Submodule), isFiniteLength_iff_exists_compositionSeries (existence) ; new for the category of pairs
 needs: 025.composition-series finite-length-modules-r.finite-length-module
 test: 0<2Z/4<Z/4. not: the series is unique ((Z/2)^2 has three).
 from: ; Mathlib, the declaration under formal
@@ -54,7 +54,7 @@ why: none
 origin: derived 025.composition-series 021.free-commutative-monoid
 compute: as 025.composition-series with isomorphism tests.
 engines: GAP: MTX.CollectedFactors (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; Hecke: composition_factors_with_multiplicity (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/MeatAxe.jl) ; Magma: CompositionFactors (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations)
-formal: mathlib CompositionSeries.jordan_holder
+formal: mathlib CompositionSeries.jordan_holder, JordanHolderLattice.Iso.linearEquiv (factors agree up to order and isomorphism) ; new for the multiplicity function, its additivity and G_0
 needs: 025.composition-series 021.free-commutative-monoid simple-modules-r.isomorphism-decision
 test: Z/12: {Z/2,Z/2,Z/3}. not: a complete invariant.
 from: ; Mathlib, the declaration under formal
@@ -93,7 +93,7 @@ why: Artin algebra for hulls of finite length (truth): over general artinian rin
 origin: derived 025.projective-cover 025.injective-hull
 compute: finite-dimensional algebra over a computable field.
 engines: QPA: ProjectiveCover, InjectiveEnvelope (https://github.com/gap-packages/qpa/blob/master/lib/modulehomalg.gd) ; Magma: ProjectiveCover, InjectiveHull (https://docs.magma-maths.org/Algebras/BasicAlgebras/modules.html)
-formal: new from 025.projective-cover, 025.injective-hull, 025.top
+formal: lean-categories LeanCategories.Algebra.IsInjectiveHull (the predicate of an injective hull) ; new for projective covers, for existence and for the correspondence with simple modules, from 025.projective-cover, 025.injective-hull, 025.top
 needs: 025.projective-cover 025.injective-hull 025.top finite-length-modules-r.finite-length-module
 test: Over Z/4: P(Z/2)=Z/4=E(Z/2). not: P(M) is a functor.
 from: ; standard theory
@@ -106,7 +106,7 @@ why: Artin algebra (truth): needs k with injective cogenerator and finite length
 origin: native
 compute: transpose of the action matrices.
 engines: QPA: DualOfModule, DualOfModuleHomomorphism (https://github.com/gap-packages/qpa/blob/master/lib/functors.gd) ; GAP: MTX.DualModule (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; Magma: Dual (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations)
-formal: new from 025.hom-module and injective-modules-r.matlis-duality
+formal: mathlib Module.evalEquiv (double dual over a field, finite dimension), LinearMap.dualMap ; new for Artin algebras, for the module structures and for the equivalence of categories, from 025.hom-module and injective-modules-r.matlis-duality
 needs: 025.hom-module 025.right-modules finite-length-modules-r.finite-length-module
 test: D(simple) is simple. not: D(M) equals Hom_R(M,R) (they agree up to twist only for Frobenius algebras).
 from: ; standard theory
@@ -171,7 +171,7 @@ why: The sequence 0->R->T_0->T_1->0 is needed (truth): T=0 has pd T<=1 and Ext^1
 origin: native
 compute: finite-dimensional algebra: three conditions.
 engines: QPA: TiltingModule (https://github.com/gap-packages/qpa/blob/master/lib/modulehomalg.gd)
-formal: new from 025.ext and 025.homological-dimensions
+formal: mathlib CategoryTheory.Abelian.TorsionTheory (torsion pairs in an abelian category) ; new for tilting modules and for the equivalences, from 025.ext and 025.homological-dimensions
 needs: 025.ext 025.homological-dimensions 025.endomorphism-ring
 test: T=R. not: every faithful module without self-extensions is tilting of projective dimension <=1.
 from: ; standard theory

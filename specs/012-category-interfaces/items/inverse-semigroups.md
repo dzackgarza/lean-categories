@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: partial permutations: invert the graph; finite S by search in a D-class
 engines: GAP: Inverse (https://github.com/gap-system/gap/blob/v4.14.0/lib/arith.gd)
-formal: mathlib PEquiv.symm
+formal: mathlib PEquiv.symm, PEquiv.symm_trans_self (partial bijections only) ; new for an inverse semigroup
 needs: inverse-semigroups.inverse-semigroup
 test: the partial map 1↦2 has inverse 2↦1. not: x'x=xx' for every x.
 from: ; Mathlib/Data/PEquiv.lean
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: decidable equality: test x=xx'y
 engines: GAP: NaturalPartialOrder (https://github.com/gap-system/gap/blob/v4.14.0/lib/invsgp.gd) ; GAP Semigroups: NaturalPartialOrder (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/attributes/inverse.gi)
-formal: mathlib PEquiv.le_def
+formal: mathlib PEquiv.le_def, PEquiv.instSemilatticeInfOfDecidableEq (partial bijections only) ; new for an inverse semigroup
 needs: inverse-semigroups.inverse 011.natural-idempotent-order
 test: for partial bijections it is restriction. not: it is trivial for every inverse semigroup.
 from: ; Mathlib/Data/PEquiv.lean
@@ -67,7 +67,7 @@ why: finite X only for listing (computability).
 origin: native
 compute: finite X as partial permutations
 engines: GAP: SymmetricInverseSemigroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/semipperm.gd) ; GAP: PartialPerm (https://github.com/gap-system/gap/blob/v4.14.0/lib/pperm.gd)
-formal: mathlib PEquiv
+formal: mathlib PEquiv, PEquiv.trans, PEquiv.refl ; new for the monoid structure, the units and the cardinality
 needs: inverse-semigroups.inverse-semigroup
 test: |I({1,2,3})|=34. not: |I({1,2,3})|=27.
 from: ; GAP lib pperm

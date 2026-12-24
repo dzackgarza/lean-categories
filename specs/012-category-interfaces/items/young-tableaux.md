@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.tableau {Tableau, Tableaux, from_chain, from_shape_and_word} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/tableau.html), sage.combinat.tableau Tableau.{shape, weight, to_word_by_row, to_word_by_column, to_chain, conjugate, restrict, is_semistandard, is_standard}; Oscar: young_tableau (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/EnumerativeCombinatorics/tableaux.jl); Macaulay2: readingWord (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/SpechtModule.m2)
-formal: mathlib SemistandardYoungTableau
+formal: mathlib YoungDiagram, YoungDiagram.transpose, SemistandardYoungTableau (straight shape, entries natural numbers) ; new (skew, shifted and tuple shapes, reading words, other alphabets)
 needs: integer-partitions.young-lattice
 test: rows (1,2),(3): word 312; not: conjugate of semistandard is semistandard.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.tableau *
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.tableau {SemistandardTableaux, SemistandardTableau} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/tableau.html), sage.combinat.sf.sfa zee (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/sf/sfa.html), sage.combinat.tableau Tableau.{to_Gelfand_Tsetlin_pattern, bender_knuth_involution}; Oscar: semistandard_tableaux (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/EnumerativeCombinatorics/tableaux.jl)
-formal: mathlib SemistandardYoungTableau
+formal: mathlib SemistandardYoungTableau (the type for one shape) ; new (weights, counts and the bijection with patterns)
 needs: young-tableaux.tableau
 test: K_{(2,1),(1,1,1)} = 2; not: K_{λμ} ≠ 0 implies μ ⊵ λ.
 from: cap:combinatorics.enumeration-and-structures

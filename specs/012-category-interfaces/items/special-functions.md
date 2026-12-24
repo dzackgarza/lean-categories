@@ -15,7 +15,7 @@ why: a D-finite specification has finite order and polynomial coefficients
 origin: native
 compute: numerical continuation along a path
 engines: Sage: sage.symbolic.function {BuiltinFunction, GinacFunction} (https://github.com/sagemath/sage/tree/10.9/src/sage/symbolic), sage.functions.other {Function_crootof, Function_real_nth_root} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions)
-formal: mathlib AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq | mathlib AnalyticAt | new Riemann surface of a germ
+formal: mathlib AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq (identity theorem), AnalyticAt ; new for the Riemann surface of a germ
 needs: smooth-maps.map
 test: √z on C∖(−∞,0] with √1 = 1 is a principal branch; not: a holomorphic square root of z exists on C∖{0}.
 from: cap:functions.symbolic-and-special cap:calculus.documented-operations; Sage names of the same operation: functions.other * functions.min_max *
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: argument reduction, Taylor series
 engines: Sage: sage.functions.log {Function_exp, Function_log1, Function_log2, Function_exp_polar} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.functions.trig {Function_sin, Function_cos, Function_tan, Function_arcsin, Function_arccos, Function_arctan, Function_arctan2}, sage.functions.hyperbolic {Function_sinh, Function_cosh, Function_tanh, Function_arcsinh, Function_arccosh, Function_arctanh}; SymPy: exp (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/algebras/quaternion.py), log
-formal: mathlib Complex.exp | mathlib Complex.log | mathlib Real.arcsin | mathlib Real.arsinh
+formal: mathlib Complex.exp, Complex.log, Complex.arg, Complex.isCoveringMap_exp, Real.logb, Real.arcsin, Real.arsinh
 needs: special-functions.function smooth-maps.exponential-and-trigonometric
 test: log(−1) = πi on the principal branch; not: log(zw) = log z + log w for all z,w ∉ (−∞,0].
 from: cap:functions.symbolic-and-special; Sage names of the same operation: functions.trig * functions.hyperbolic * functions.log *
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: Stirling series with shift; binary splitting at rationals
 engines: Sage: sage.functions.gamma {gamma, Function_gamma, Function_log_gamma, Function_beta} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.rings.complex_arb ComplexBall.{log_gamma, rgamma, barnes_g, rising_factorial} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings)
-formal: mathlib Complex.Gamma | mathlib Complex.betaIntegral | mathlib Complex.Gamma_mul_Gamma_one_sub
+formal: mathlib Complex.Gamma, Complex.betaIntegral, Complex.Gamma_mul_Gamma_one_sub, Complex.differentiable_one_div_Gamma, Real.eq_Gamma_of_log_convex, Complex.digamma ; new for log Γ on C and Barnes G
 needs: special-functions.function
 test: Γ(1/2) = √π; not: Γ(s+1) = sΓ(s) with Γ(1) = 1 determines Γ among all functions on R_{>0}.
 from: cap:functions.symbolic-and-special cap:rings-numerical.complex-balls-and-intervals; Sage names of the same operation: functions.gamma *
@@ -67,7 +67,7 @@ why: not elementary functions (Liouville), so they are added as new primitives
 origin: native
 compute: series near 0, continued fraction or asymptotic expansion far away
 engines: Sage: sage.functions.error {Function_erf, Function_erfc, Function_erfi, Function_erfinv, Function_Fresnel_sin, Function_Fresnel_cos} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.functions.exp_integral {Function_exp_integral_e, Function_exp_integral_e1, Function_exp_integral, Function_log_integral, Function_log_integral_offset, Function_sin_integral, Function_cos_integral, Function_sinh_integral, Function_cosh_integral}
-formal: mathlib integral_gaussian | new error function
+formal: new ; mathlib integral_gaussian (the value over the whole line)
 needs: special-functions.incomplete-gamma-and-psi
 test: erf(x) → 1 for x → +∞; not: li(x) and Li(x) = li(x) − li(2) agree at x = 3.
 from: cap:functions.symbolic-and-special; Sage names of the same operation: functions.error * functions.exp_integral *
@@ -80,7 +80,7 @@ why: the solution space has dimension 2; J_ν and J_{−ν} form a basis exactly
 origin: native
 compute: series, asymptotic expansion, recurrence in ν
 engines: Sage: sage.functions.bessel {Function_Bessel_J, Function_Bessel_Y, Function_Bessel_I, Function_Bessel_K, Function_Hankel1, Function_Hankel2, Function_Struve_H, Function_Struve_L, SphericalBesselJ, SphericalBesselY, Bessel} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.functions.airy {airy_ai, airy_bi}
-formal: new
+formal: mathlib Complex.besselJ, Complex.besselJ_int_neg, Complex.analyticAt_besselJ_int ; new for the differential equation, Y, H, I, K, Airy and Struve functions
 needs: special-functions.function
 test: J_{1/2}(x) = √(2/(πx)) sin x for x > 0; not: J_n and J_{−n} are linearly independent for integral n.
 from: cap:functions.symbolic-and-special; Sage names of the same operation: functions.bessel * functions.airy *
@@ -106,7 +106,7 @@ why: series converge for Re s > 1 or |z| < 1 only
 origin: native
 compute: Euler–Maclaurin; Riemann–Siegel; inversion formulas
 engines: Sage: sage.functions.transcendental {Function_zeta, Function_HurwitzZeta, hurwitz_zeta, Function_zetaderiv, Function_stieltjes, zeta_symmetric} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.functions.log {Function_polylog, Function_dilog}, sage.rings.complex_double ComplexDoubleElement.dilog (https://github.com/sagemath/sage/tree/10.9/src/sage/rings)
-formal: mathlib riemannZeta | mathlib HurwitzZeta.hurwitzZeta | mathlib completedRiemannZeta
+formal: mathlib riemannZeta, HurwitzZeta.hurwitzZeta, completedRiemannZeta, riemannZetaZeros, hardyZ ; new for Stieltjes constants, polylogarithm, dilogarithm and Lerch transcendent
 needs: special-functions.gamma-function l-functions.dirichlet
 test: ζ(−1) = −1/12; not: ζ(s,a) is periodic in a with period 1.
 from: cap:functions.symbolic-and-special cap:rings-numerical.complex-numbers; Sage names of the same operation: functions.transcendental {Function_zeta, Function_HurwitzZeta, hurwitz_zeta}
@@ -119,7 +119,7 @@ why: π(x) is a finite count for every real x
 origin: native
 compute: Meissel–Lehmer; piecewise power series for ρ
 engines: Sage: sage.functions.prime_pi {PrimePi, legendre_phi} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.functions.transcendental DickmanRho.{approximate, power_series}
-formal: mathlib Nat.primeCounting | new Dickman function
+formal: mathlib Nat.primeCounting, Nat.smoothNumbers (the sets) ; new for φ(x,a) and the Dickman function
 needs: special-functions.function
 test: ρ(2) = 1 − log 2; not: ρ is constant on [1,2].
 from: cap:functions.symbolic-and-special; Sage names of the same operation: functions.prime_pi * functions.transcendental DickmanRho
@@ -145,7 +145,7 @@ why: Λ of rank two; degenerate m = 0,1 gives trigonometric and hyperbolic funct
 origin: native
 compute: theta series with nome |q| ≤ e^{−π√3/2} (q = e^{πiτ}) after reduction
 engines: Sage: sage.functions.jacobi {Jacobi, InverseJacobi, JacobiAmplitude, jacobi, inverse_jacobi} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.rings.complex_arb ComplexBall.{elliptic_p, elliptic_zeta, elliptic_sigma, elliptic_invariants, elliptic_roots, jacobi_theta} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings), sage.functions.special elliptic_j
-formal: mathlib jacobiTheta | mathlib jacobiTheta₂ | mathlib PeriodPair.weierstrassP
+formal: mathlib jacobiTheta, jacobiTheta₂, PeriodPair.weierstrassP, PeriodPair.derivWeierstrassP_sq, PeriodPair.g₂, PeriodPair.g₃ ; new for sn, cn, dn, Weierstrass ζ and σ and the conversions
 needs: special-functions.elliptic-integrals
 test: sn²+cn² = 1 and dn²+m·sn² = 1; not: the Weierstrass ζ-function is doubly periodic.
 from: cap:functions.symbolic-and-special cap:rings-numerical.complex-balls-and-intervals; Sage names of the same operation: functions.jacobi *
@@ -171,7 +171,7 @@ why: products of two distributions are not defined in general; values at a point
 origin: native
 compute: symbolic rules under the integral sign
 engines: Sage: sage.functions.generalized {FunctionDiracDelta, FunctionHeaviside, FunctionSignum, FunctionUnitStep, FunctionKroneckerDelta} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.functions.spike_function SpikeFunction
-formal: mathlib SchwartzMap | mathlib TemperedDistribution | new distribution calculus
+formal: mathlib Distribution, Distribution.lineDerivCLM, Distribution.smulLeftCLM, Distribution.delta, TestFunction, TemperedDistribution, SchwartzMap ; new for θ'=δ, spike trains and the sheaf property
 needs: smooth-maps.integral
 test: xδ(x) = 0; not: δ² is a well-defined distribution.
 from: cap:functions.symbolic-and-special; Sage names of the same operation: functions.generalized * functions.spike_function *

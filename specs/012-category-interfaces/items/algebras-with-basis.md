@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: identity on data
 engines: none
-formal: mathlib Module.Basis
+formal: new functor (the data Module.Basis on an algebra exists in Mathlib, the category and the functor do not)
 needs: algebras-with-basis.from-structure-constants 075.hom 054.basis
 test: M₂(ℤ) with the matrix units ; not: every algebra over ℤ has a module basis (ℤ/2 has none)
 from: cat:algebras_with_basis:AlgebrasWithBasis cat:unital_algebras:UnitalAlgebras.WithBasis; Mathlib/LinearAlgebra/Basis/Defs.lean
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: identity on data
 engines: Sage: CombinatorialFreeModule (https://github.com/sagemath/sage/blob/develop/src/sage/combinat/free_module.py)
-formal: mathlib Module.Basis.repr
+formal: mathlib Module.Basis.repr (coordinates), Module.Basis.constr, LinearMap.toMatrix ; new for the functor
 needs: algebras-with-basis.from-structure-constants 054.basis 056.coordinates
 test: coordinates of (1+i)² in (1,i) are (0,2) ; not: a based algebra map preserves supports
 from: cat:algebras_with_basis:AlgebrasWithBasis; Mathlib/LinearAlgebra/Basis/Defs.lean
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: finite I: linear system; infinite I: 1 has finite support, found by the data or by enumeration
 engines: GAP: IdentityFromSCTable (https://github.com/gap-system/gap/blob/master/lib/algebra.gd) ; Hecke: find_one (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/StructureConstantAlgebra.jl) ; Sage: one_basis, one_from_one_basis, from_base_ring (https://github.com/sagemath/sage/blob/develop/src/sage/categories/unital_algebras.py)
-formal: new from Module.Basis.repr applied to 1
+formal: new from Module.Basis.repr applied to 1 and Module.Basis.ext_elem
 needs: algebras-with-basis.from-structure-constants 056.coordinates
 test: for matrix units 1=E₁₁+E₂₂, not a basis element ; not: 1 is always a basis element
 from: op:unital_algebras:UnitalAlgebras.WithBasis.ParentMethods.one_basis op:unital_algebras:UnitalAlgebras.WithBasis.ParentMethods.one op:unital_algebras:UnitalAlgebras.WithBasis.ParentMethods.one_from_one_basis op:unital_algebras:UnitalAlgebras.WithBasis.ParentMethods.from_base_ring op:unital_algebras:UnitalAlgebras.WithBasis.ParentMethods.from_base_ring_from_one_basis op:algebras_with_basis:AlgebrasWithBasis.CartesianProducts.ParentMethods.one
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: conjugation by P; P triangular for an order on I inverts recursively
 engines: GAP: StructureConstantsTable (https://github.com/gap-system/gap/blob/master/lib/basis.gd)
-formal: mathlib Module.Basis.toMatrix, Module.Basis.reindex
+formal: mathlib Module.Basis.toMatrix, Module.Basis.reindex ; new for the transported structure constants
 needs: algebras-with-basis.forget-to-algebras matrices-r.matrix
 test: ℚ[C₂]: from (1,g) to ((1+g)/2,(1−g)/2) the table becomes diagonal ; not: isomorphic algebras have equal tables
 from: op:magmatic_algebras:MagmaticAlgebras.WithBasis.FiniteDimensional.ParentMethods.to_finite_dimensional_algebra; realizations
@@ -93,7 +93,7 @@ why: finite bases only for writing f as a finite matrix
 origin: derived algebras-with-basis.forget-to-algebras 025.free-forgetful-adjunction
 compute: finite check when I is finite
 engines: Sage: FiniteDimensionalAlgebraMorphism, matrix (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/finite_dimensional_algebras/finite_dimensional_algebra_morphism.py) ; GAP: AlgebraWithOneHomomorphismByImages (https://github.com/gap-system/gap/blob/master/lib/alghom.gd)
-formal: mathlib AlgHom.ofLinearMap, Module.Basis.constr
+formal: mathlib Module.Basis.constr (the linear map), AlgHom.ofLinearMap (algebra map from f 1 = 1 and multiplicativity for all elements) ; new for testing multiplicativity on basis elements only
 needs: algebras-with-basis.from-structure-constants 075.hom 025.free-forgetful-adjunction
 test: ℂ→M₂(ℝ), 1↦I, i↦[[0,−1],[1,0]] ; not: i↦[[0,1],[1,0]] defines an algebra map (its square is +I)
 from: survey; Mathlib/Algebra/Algebra/Hom.lean
@@ -106,7 +106,7 @@ why: finite K: Πℤ over ℕ is not a free ℤ-module; the unit (1)_k is missin
 origin: native
 compute: block-diagonal tables
 engines: Hecke: direct_product (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/StructureConstantAlgebra.jl) ; Sage: one_from_cartesian_product_of_one_basis (https://github.com/sagemath/sage/blob/develop/src/sage/categories/algebras_with_basis.py)
-formal: mathlib Module.Basis.prod
+formal: mathlib Module.Basis.prod, DFinsupp.basis (direct sums), Pi.basis (finite products) ; new for the product table
 needs: algebras-with-basis.forget-to-algebras 075.product 001.coproduct
 test: M₂×M₃ has basis of size 13 ; not: 1 of ℤ×ℤ is a basis element of the union basis
 from: cat:algebras_with_basis:AlgebrasWithBasis.CartesianProducts op:algebras_with_basis:AlgebrasWithBasis.CartesianProducts.ParentMethods.one_from_cartesian_product_of_one_basis
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: product of tables
 engines: Sage: product_on_basis, one_basis (https://github.com/sagemath/sage/blob/develop/src/sage/categories/algebras_with_basis.py)
-formal: mathlib Module.Basis.tensorProduct
+formal: mathlib Module.Basis.tensorProduct ; new for the structure constants
 needs: algebras-with-basis.forget-to-algebras 075.tensor-product 001.product
 test: E_{ij}⊗E_{kl} gives the matrix units of M_{mn} ; not: every element of A⊗B is a pure tensor
 from: cat:algebras_with_basis:AlgebrasWithBasis.TensorProducts op:algebras_with_basis:AlgebrasWithBasis.TensorProducts.ParentMethods.one_basis op:algebras_with_basis:AlgebrasWithBasis.TensorProducts.ParentMethods.product_on_basis
@@ -145,7 +145,7 @@ why: 1 in the basis: truth, for the semilattice M={a,b,ab} the algebra R[M] has 
 origin: derived 076.monoid-algebra 025.free
 compute: table of M
 engines: GAP: FreeMagmaRing (https://github.com/gap-system/gap/blob/master/lib/mgmring.gd)
-formal: mathlib MonoidAlgebra
+formal: mathlib MonoidAlgebra, MonoidAlgebra.lift ; new for the characterisation by a multiplicative basis and for contracted semigroup algebras
 needs: algebras-with-basis.forget-to-algebras 076.monoid-algebra
 test: M_n(R) with the matrix units is the contracted algebra of the semigroup {E_ij}∪{0} ; not: every based algebra has a multiplicative basis
 from: survey
@@ -158,7 +158,7 @@ why: locally finite: the sum over [x,z] must be finite; finitely many intervals 
 origin: native
 compute: pointwise, finite sums; inverse by recursion on interval length
 engines: Sage: IncidenceAlgebra, product_on_basis, is_unit, to_matrix (https://github.com/sagemath/sage/blob/develop/src/sage/combinat/posets/incidence_algebras.py)
-formal: mathlib IncidenceAlgebra
+formal: mathlib IncidenceAlgebra, IncidenceAlgebra.zeta_mul_mu (zeta and mu are inverse) ; new for the unit criterion and the basis
 needs: 008.poset 008.interval 075.hom algebras-with-basis.from-structure-constants
 test: for the chain 0<1, I(P,R) is the algebra of upper triangular 2×2 matrices ; not: I(P,R) is commutative for every P
 from: cap:algebras.incidence-algebra cap:algebras.incidence-moebius; Mathlib/Combinatorics/Enumerative/IncidenceAlgebra.lean

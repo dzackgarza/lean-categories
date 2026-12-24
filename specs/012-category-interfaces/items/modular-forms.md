@@ -28,7 +28,7 @@ why: finite index; k = 1 has no closed formula
 origin: native
 compute: sums over cusps and elliptic points
 engines: Sage: sage.modular.dims {dimension_cusp_forms, dimension_eis, dimension_modular_forms, dimension_new_cusp_forms, sturm_bound, CohenOesterle} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular), sage.modular.arithgroup.arithgroup_generic ArithmeticSubgroup.{dimension_cusp_forms, dimension_modular_forms, dimension_eis, sturm_bound} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/arithgroup)
-formal: new
+formal: mathlib ModularForm.dimension_level_one, ModularForm.levelOne_odd_weight_rank_zero, ModularForm.rank_eq_one_add_rank_cuspForm, ModularForm.sturm_bound_levelOne (level one over ℂ) ; new for higher level, characters and new parts
 needs: modular-forms.space-of-forms arithmetic-subgroups.elliptic-points-and-genus
 test: dim S_12(SL_2(Z)) = 1; not: dim S_k(Γ) is given by the same formula in weight 1.
 from: cap:modfrm.modular-forms cap:recon-arithgroup.documented-source-families; Sage names of the same operation: modular.dims *
@@ -41,7 +41,7 @@ why: the Sturm bound uses finite index
 origin: native
 compute: linear algebra on truncated series
 engines: Sage: sage.modular.modform.element ModularForm_abstract.{q_expansion, qexp, padded_list, valuation} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/modform), sage.modular.modform.space ModularFormsSpace.{q_expansion_basis, q_echelon_basis, q_integral_basis, integral_basis, find_in_space}
-formal: new
+formal: mathlib UpperHalfPlane.qExpansion, ModularForm.qExpansionAlgHom, ModularForm.qExpansionAlgHom_injective, ModularForm.hasSum_qExpansion, ModularForm.sturm_bound_levelOne (the bound in level one) ; new for other cusps, for the Sturm bound of higher level and for echelon and integral bases
 needs: modular-forms.space-of-forms power-series-rings.power-series-ring
 test: E_4² = E_8 checked on the constant coefficient; not: two forms with equal first coefficient are equal.
 from: cap:modfrm.modular-forms
@@ -54,7 +54,7 @@ why: convergence for k ≥ 3 as lattice sums; k = 1, 2 by Hecke regularization
 origin: native
 compute: divisor sums with Bernoulli numbers
 engines: Sage: sage.modular.modform.eis_series {eisenstein_series_qexp, compute_eisenstein_params} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/modform), sage.modular.modform.element EisensteinSeries, sage.modular.modform.eisenstein_submodule EisensteinSubmodule_params.{eisenstein_series, parameters}
-formal: mathlib EisensteinSeries.eisensteinSeriesSIF | mathlib ModularForm.E
+formal: mathlib ModularForm.eisensteinSeriesMF (level N, weight at least 3, by a vector modulo N), ModularForm.E, EisensteinSeries.q_expansion_bernoulli (level one), EisensteinSeries.E2 ; new for series attached to pairs of characters and for their q-expansions
 needs: modular-forms.q-expansion dirichlet-characters.bernoulli
 test: E_4 = 1 + 240Σσ_3(n)q^n; not: E_2 is a modular form of weight 2 for SL_2(Z).
 from: cap:modfrm.modular-forms; Sage names of the same operation: modular.modform.eis_series * modular.modform.eis_series_cython * modular.modform.eisenstein_submodule *
@@ -67,7 +67,7 @@ why: weight half-integral requires 4 | N
 origin: native
 compute: product and lacunary series
 engines: Sage: sage.modular.modform.vm_basis {victor_miller_basis, delta_qexp} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/modform), sage.modular.modform.j_invariant j_invariant_qexp, sage.modular.modform.theta {theta_qexp, theta2_qexp}, sage.modular.modform.half_integral half_integral_weight_modform_basis, sage.modular.modform.l_series_gross_zagier_coeffs bqf_theta_series
-formal: mathlib ModularForm.discriminant | mathlib jacobiTheta
+formal: mathlib ModularForm.discriminant, ModularForm.discriminant_eq_q_prod, jacobiTheta ; new for the j function, the Victor Miller basis, theta series of forms and half-integral weight
 needs: modular-forms.q-expansion
 test: Δ = (E_4³ − E_6²)/1728; not: j is a holomorphic modular form of weight 0.
 from: cap:modfrm.modular-forms; Sage names of the same operation: modular.modform.l_series_gross_zagier_coeffs * modular.modform.vm_basis *
@@ -80,7 +80,7 @@ why: finitely many divisors of N give a finite rank lattice
 origin: native
 compute: linear congruences
 engines: Sage: sage.modular.etaproducts {EtaGroup, EtaProduct, EtaGroupElement, CuspFamily, AllCusps, eta_poly_relations} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular), sage.modular.etaproducts EtaGroupElement.{divisor, order_at_cusp, q_expansion}
-formal: mathlib ModularForm.eta
+formal: mathlib ModularForm.eta (the function), ModularForm.discriminant_eq_q_prod (its 24-th power) ; new for quotients, their level, orders and relations
 needs: modular-forms.q-expansion arithmetic-subgroups.cusps
 test: (η(τ)/η(2τ))^{24} is a function on X_0(2); not: η(τ)² is a form on SL_2(Z) with trivial character.
 from: cap:modfrm.modular-forms; Sage names of the same operation: modular.etaproducts *
@@ -93,7 +93,7 @@ why: truncation precision must exceed n times the Sturm bound
 origin: native
 compute: apply to an echelon basis
 engines: Sage: sage.modular.modform.hecke_operator_on_qexp {hecke_operator_on_qexp, hecke_operator_on_basis} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/modform), sage.modular.modform.numerical NumericalEigenforms
-formal: new
+formal: mathlib HeckeRing (the abstract ring of double cosets) ; new for the operators on modular forms
 needs: hecke-modules.hecke-module modular-forms.q-expansion
 test: T_2Δ = −24Δ; not: products of eigenforms are always eigenforms.
 from: cap:modfrm.modular-forms; Sage names of the same operation: modular.modform.numerical *
@@ -119,7 +119,7 @@ why: the Petersson pairing converges when one form is cuspidal
 origin: native
 compute: power series; integration along paths
 engines: Sage: sage.modular.modform.element ModularForm_abstract.{serre_derivative, eval_at_tau, petersson_norm, period, symsquare_lseries, lseries} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/modform), sage.modular.modform.element ModularFormElement.twist
-formal: mathlib ModularForm.mul
+formal: mathlib ModularForm.mul, SlashAction, Derivative.serreDerivativeMF, UpperHalfPlane.petersson ; new for twists, the symmetric square, the Petersson norm and period integrals
 needs: modular-forms.q-expansion
 test: ∂E_4 = −E_6/3; not: the ordinary derivative of a modular form of non-zero weight is modular.
 from: cap:modfrm.modular-forms
@@ -132,7 +132,7 @@ why: finite generation from ampleness of ω on a compact curve
 origin: native
 compute: linear algebra weight by weight
 engines: Sage: sage.modular.modform.ring ModularFormsRing (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/modform), sage.modular.modform.ring ModularFormsRing.{gen_forms, q_expansion_basis, cuspidal_ideal_generators, modular_forms_of_weight}, sage.modular.modform.element GradedModularFormElement
-formal: mathlib ModularForm.instGCommRing
+formal: mathlib ModularForm.instGCommRing, ModularForm.mvPolynomialEquiv, ModularForm.adjoin_E₄_E₆_eq_top (level one over ℂ) ; new over ℚ and other rings and for higher level
 needs: modular-forms.operations
 test: M_12 has dimension 2 with basis E_4³, E_6²; not: M_*(SL_2(Z);Z) is generated by E_4 and E_6.
 from: cap:modfrm.modular-forms; Sage names of the same operation: modular.modform.ring *
@@ -145,7 +145,7 @@ why: characteristic 0 for the denominator 12
 origin: native
 compute: Ramanujan's equations
 engines: Sage: sage.modular.quasimodform.ring QuasiModularForms (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/quasimodform), sage.modular.quasimodform.element QuasiModularFormsElement, sage.modular.quasimodform.element QuasiModularFormsElement.{derivative, depth, homogeneous_components, polynomial, serre_derivative, is_modular_form}, sage.modular.quasimodform.ring QuasiModularForms.{basis_of_weight, quasimodular_forms_of_weight}
-formal: mathlib EisensteinSeries.E2
+formal: mathlib EisensteinSeries.E2, Derivative.normalizedDerivOfComplex, Derivative.normalizedDerivOfComplex_E₂, Derivative.normalizedDerivOfComplex_E₄, Derivative.normalizedDerivOfComplex_E₆ (Ramanujan's formulas) ; new for the ring of quasimodular forms and its depth filtration
 needs: modular-forms.graded-ring
 test: DE_2 = (E_2² − E_4)/12; not: D preserves depth (DE_4 = (E_2E_4 − E_6)/3 has depth 1).
 from: cap:modfrm.quasimodular-forms; Sage names of the same operation: modular.quasimodform.* *
@@ -158,7 +158,7 @@ why: D prime to N in the stated functional equation: for common factors the cond
 origin: native
 compute: coefficients exactly from a_n and the reduced binary form of 𝒜; values and Taylor coefficients to a stated error, with about N|D| coefficients
 engines: Sage: GrossZagierLseries (https://github.com/sagemath/sage/blob/10.9/src/sage/modular/modform/l_series_gross_zagier.py)
-formal: new
+formal: mathlib ModularForm.L, ModularForm.Λ (L-function and completed L-function of a modular form for an arithmetic subgroup) ; new for the series twisted by an ideal class, its functional equation and the formula
 needs: modular-forms.newforms l-functions.values binary-quadratic-forms.to-ideals
 test: class number 1: L_𝒜(f,s) = L(f,s)·L(f⊗ε,s). not: every L_𝒜(f,s) has an Euler product.
 from: m:tail-misc:gross_zagier_lseries

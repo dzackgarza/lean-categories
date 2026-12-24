@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.binary_tree BinaryTree.{over, under, over_decomposition, left_right_symmetry, dendriform_shuffle, to_ordered_tree_left_branch, to_dyck_word, to_tilting, to_poset} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/binary_tree.html)
-formal: new
+formal: mathlib DyckWord.equivTree, DyckWord.equivTreesOfNumNodesEq (bijection with Dyck words), BinaryTree.left, BinaryTree.right (the decomposition at the root) ; new for the over and under products, symmetry, ordered trees and the remaining operations
 needs: binary-trees.binary-tree catalan-structures.dyck-path
 test: over is associative; not: over is commutative.
 from: cap:combinatorics.enumeration-and-structures

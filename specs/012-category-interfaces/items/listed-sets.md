@@ -15,7 +15,7 @@ why: 1⊔X instead of X: ∅ has no map ℕ→∅ but must be an object (truth);
 origin: native
 compute: any program producing values with delays.
 engines: Sage: RecursivelyEnumeratedSet (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/recursively_enumerated_set.pyx) ; Sage: EnumeratedSetFromIterator (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/set_from_iterator.py) ; Haskell logict: Logic (https://hackage.haskell.org/package/logict-0.8.1.0/docs/Control-Monad-Logic.html)
-formal: mathlib Part, Encodable
+formal: mathlib Encodable (decode : ℕ → Option X is a listing, together with a chosen position of each element), countable_iff_exists_surjective ; new for a listing without a chosen section
 needs: 001.map 001.coproduct
 test: ℓ(n)=n mod 3 lists [3] with repeats. not: every (X,ℓ) determines |X| by a computation.
 from: m:sets:EnumeratedSetFromIterator m:sets:RecursivelyEnumeratedSet ; survey 1.2
@@ -28,7 +28,7 @@ why: countable describes the image: a listing gives a surjection from a subset o
 origin: native
 compute: identity.
 engines: none
-formal: new (projection of the pair)
+formal: lean-categories LeanCategories.Foundation.EnumeratedSetCat.forget (for sets with a chosen Encodable structure) ; new for listed sets
 needs: listed-sets.listing
 test: the two listings 0,1,0,1,… and 1,0,1,0,… of [2] have the same image. not: P(ℕ) has a listing.
 from: none ; survey 1.2
@@ -41,7 +41,7 @@ why: choice for the quasi-inverse (choice).
 origin: native
 compute: identity.
 engines: none
-formal: mathlib Set.Countable.exists_eq_range, countable_iff_exists_injective
+formal: lean-categories LeanCategories.Foundation.enumeratedToCountable (for sets with a chosen Encodable structure) ; mathlib Set.Countable.exists_eq_range, countable_iff_exists_surjective (each countable set has a listing) ; new for listed sets
 needs: listed-sets.listing 045.countable
 test: ℚ lifts. not: the functor is injective on objects.
 from: none ; survey 1.2
@@ -93,7 +93,7 @@ why: equality test on X: without it "first occurrence" cannot be recognised, as 
 origin: native
 compute: with an equality test e(n) by search, stopping iff n<|X|; rank always; |X| never uniformly.
 engines: Sage: EnumeratedSetFromIterator (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/set_from_iterator.py) ; Haskell universe: universe without repeats is a law, not checked (https://hackage.haskell.org/package/universe-base-1.1.4/docs/Data-Universe-Helpers.html)
-formal: mathlib Nat.nth, Denumerable.ofEncodableOfInfinite
+formal: mathlib Nat.nth, Denumerable.ofEncodableOfInfinite (ingredients: re-indexing by the n-th occupied position, X infinite) ; new for the functor and the finite case
 needs: listed-sets.from-enumeration 046.from-encoding
 test: ℓ=2,∗,2,0,… (then constant 0) on {0,2} gives e=(2,0). not: D is computable for groups given by generators and relations.
 from: none ; survey 1.2
@@ -158,7 +158,7 @@ why: uniform family: listings chosen separately need countable choice (choice); 
 origin: native
 compute: total from the uniform program.
 engines: Haskell universe: diagonal (https://hackage.haskell.org/package/universe-base-1.1.4/docs/Data-Universe-Helpers.html) ; Haskell logict: interleave (https://hackage.haskell.org/package/logict-0.8.1.0/docs/Control-Monad-Logic.html)
-formal: mathlib Set.countable_iUnion, Nat.unpair
+formal: mathlib Sigma.encodable (the coproduct with a chosen encoding), Set.countable_iUnion (the union, existence only), Nat.unpair
 needs: listed-sets.listing listed-sets.image
 test: ⋃_i{multiples of i} is ℕ. not: listing X_0 completely and then X_1 lists X_0⊔X_1 for infinite X_0.
 from: none ; survey 1.2
@@ -171,7 +171,7 @@ why: semi-decidable equality in B: with B=[2]^ℕ (0-1 sequences given by progra
 origin: native
 compute: total as a listing; emptiness and |X×_B Y| are not computable (Hilbert's tenth problem for X=ℕ^k, B=ℤ).
 engines: Haskell logict: >>- interleave (https://hackage.haskell.org/package/logict-0.8.1.0/docs/Control-Monad-Logic.html) ; Sage: ConditionSet (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/condition_set.py)
-formal: mathlib CategoryTheory.Limits.Types.pullbackLimitCone
+formal: mathlib CategoryTheory.Limits.Types.pullbackLimitCone (the pullback of sets), Subtype.encodable (a listing of a subset with a decidable predicate) ; new for semi-decidable equality
 needs: listed-sets.product 001.pullback
 test: {(x,y,z)∈ℕ_{>0}³ : x²+y²=z²} is listed and (3,4,5) appears. not: a listing of a pullback shows that it is empty when it is.
 from: api:001-A64 leaf:001-r64 ; survey 1.2

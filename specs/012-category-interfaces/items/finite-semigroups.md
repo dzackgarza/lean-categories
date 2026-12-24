@@ -41,7 +41,7 @@ why: finiteness: (ℤ_{>0},+) has no idempotent (truth); nonempty for the same r
 origin: native
 compute: 011.index-period
 engines: none
-formal: mathlib exists_idempotent_of_compact_t2_of_continuous_mul_left
+formal: mathlib exists_idempotent_of_compact_t2_of_continuous_mul_left (with the discrete topology on S); new x^ω = x^{n!} and its naturality
 needs: 011.index-period
 test: in S₃ the only idempotent is 1. not: every infinite semigroup has an idempotent.
 from: ; Mathlib/Topology/Algebra/Semigroup.lean
@@ -106,7 +106,7 @@ why: finiteness of S (truth): simple group divisors of an infinite group need no
 origin: native
 compute: finite transformation semigroup: holonomy decomposition
 engines: GAP SgpDec: HolonomyCascadeSemigroup (https://github.com/gap-packages/sgpdec)
-formal: new
+formal: new (mathlib RegularWreathProduct is the wreath product of groups only)
 needs: 011.semidirect-product 011.aperiodic
 test: S is aperiodic iff no nontrivial group divides S. not: ℤ/4 divides a wreath product of aperiodic semigroups.
 from: ; Krohn and Rhodes 1965

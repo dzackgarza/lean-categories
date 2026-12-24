@@ -93,7 +93,7 @@ why: p-adic convergence needs finite slope and growth bound
 origin: native
 compute: moments of the overconvergent lift
 engines: Sage: sage.modular.pollack_stevens.padic_lseries pAdicLseries (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/pollack_stevens), sage.modular.pollack_stevens.padic_lseries pAdicLseries.{series, interpolation_factor}, sage.modular.pollack_stevens.modsym PSModularSymbolElement_dist.padic_lseries
-formal: new
+formal: mathlib AbstractMeasure.amiceTransformEquiv (integral measures on the p-adic integers are power series over them, the Amice transform) ; new (the transform for distributions of an overconvergent eigensymbol, interpolation factors and twists)
 needs: modular-symbols.overconvergent-symbols
 test: at the trivial character it interpolates L(E,1)/Ω times (1−1/α)² for good ordinary p; not: that factor is non-zero in the split multiplicative case, where it is 1−1/α with α = 1.
 from: cap:modsym.overconvergent-modular-symbols

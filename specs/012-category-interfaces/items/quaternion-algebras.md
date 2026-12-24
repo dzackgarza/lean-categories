@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: diagonal form ⟨1,−a,−c,ac⟩ for b=0
 engines: Sage: inner_product_matrix, gram_matrix, ternary_quadratic_form (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/quatalg/quaternion_algebra.py)
-formal: new from QuadraticMap and QuaternionAlgebra
+formal: new from QuadraticMap ; mathlib QuaternionAlgebra.star_mul_eq_coe (x̄x is a scalar)
 needs: quaternion-algebras.reduced-norm quadratic-modules.quadratic-map
 test: ℍ: sum of four squares ; not: N is additive
 from: cap:algebras.quaternion
@@ -93,7 +93,7 @@ why: none
 origin: derived quaternion-algebras.forget-to-algebras semisimple-algebras.reduced-norm-trace
 compute: 2x+by
 engines: Sage: reduced_trace (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/quatalg/quaternion_algebra_element.pyx) ; Hecke: trred (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AlgQuat.jl)
-formal: mathlib QuaternionAlgebra
+formal: mathlib QuaternionAlgebra.self_add_star' (parametrized version) ; new for linearity as a form, Trd(pq)=Trd(qp) and the general Q
 needs: quaternion-algebras.conjugation semisimple-algebras.reduced-norm-trace
 test: Trd(1)=2 ; not: Trd is the regular trace (that is 2Trd)
 from: cap:quaternions.reduced-trace
@@ -119,7 +119,7 @@ why: field for minimality: over ℤ/4, q=2i is annihilated by X² and by 2X
 origin: native
 compute: from trace and norm
 engines: Sage: reduced_characteristic_polynomial (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/quatalg/quaternion_algebra_element.pyx) ; Hecke: reduced_charpoly (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AlgQuat.jl)
-formal: mathlib Polynomial
+formal: new ; mathlib QuaternionAlgebra.self_add_star', QuaternionAlgebra.star_mul_eq_coe (trace and norm as scalars, which give the equation)
 needs: quaternion-algebras.reduced-trace quaternion-algebras.reduced-norm
 test: i: X²−bX−a ; not: X²−Trd X+N is minimal for q∈R
 from: cap:quaternions.reduced-characteristic-polynomial
@@ -158,7 +158,7 @@ why: field: over R=k×k with D/k a division quaternion algebra, M_2(k)×D is Azu
 origin: native
 compute: local symbols over number fields; conic solving gives an explicit isomorphism with M_2
 engines: Sage: is_division_algebra, is_matrix_ring, is_isomorphic, ramified_places, discriminant (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/quatalg/quaternion_algebra.py) ; Hecke: is_split (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AlgCyc.jl) ; Hecke: isomorphism (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AlgQuat.jl) ; Hecke: ramified_infinite_places (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/Ramification.jl)
-formal: mathlib Matrix, QuaternionAlgebra
+formal: new from QuaternionAlgebra and Matrix
 needs: quaternion-algebras.reduced-norm semisimple-algebras.brauer-group
 test: (1,c)≅M_2(k) ; not: Q≅Q' implies equal parameters ((−1,−1)≅(−1,−2) over ℚ)
 from: cap:algebras.quaternion

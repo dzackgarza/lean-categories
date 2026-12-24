@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: conversion of normal forms: apply simple reflections along a reduced word
 engines: Sage: sage.combinat.root_system.extended_affine_weyl_group ExtendedAffineWeylGroup (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/extended_affine_weyl_group.html), sage.combinat.root_system.extended_affine_weyl_group ExtendedAffineWeylGroup_Class.{PW0, W0P, FW, WF, PvW0, W0Pv, PW0_to_WF_func, WF_to_PW0_func}
-formal: new
+formal: new from SemidirectProduct
 needs: affine-weyl-groups.translations affine-weyl-groups.fundamental-group-omega
 test: s_0 = t_{θ^∨}s_θ; not: t_λ ∈ W_a for every coweight λ of A1.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.extended_affine_weyl_group *
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: strip descents; core by adding addable i-nodes
 engines: Sage: sage.categories.affine_weyl_groups AffineWeylGroups.ElementMethods.{is_affine_grassmannian, affine_grassmannian_to_core, affine_grassmannian_to_partition} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/affine_weyl_groups.html), sage.categories.affine_weyl_groups AffineWeylGroups.ParentMethods.affine_grassmannian_elements_of_given_length, sage.combinat.root_system.extended_affine_weyl_group ExtendedAffineWeylGroup_Class.Realizations.ElementMethods.{is_affine_grassmannian, to_affine_grassmannian} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/extended_affine_weyl_group.html)
-formal: new
+formal: lean-categories LeanCategories/ForMathlib/Coxeter/Parabolic.lean:348 (minimal coset representatives, existence and uniqueness for any Coxeter system and parabolic subgroup) ; new for the affine Weyl group and the bijections with cores and bounded partitions
 needs: coxeter-systems.parabolic-factorization integer-partitions.cores
 test: for A2^(1) the numbers by length are 1,1,2,2,3,3; not: each length has exactly one such element in A2^(1).
 from: op:affine_weyl_groups:AffineWeylGroups.ElementMethods.affine_grassmannian_to_core op:affine_weyl_groups:AffineWeylGroups.ElementMethods.affine_grassmannian_to_partition op:affine_weyl_groups:AffineWeylGroups.ElementMethods.is_affine_grassmannian op:affine_weyl_groups:AffineWeylGroups.ParentMethods.affine_grassmannian_elements_of_given_length cap:combinatorics.enumeration-and-structures
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: finite composition of affine maps
 engines: Sage: sage.combinat.root_system.extended_affine_weyl_group ExtendedAffineWeylGroup_Class.Realizations.ElementMethods.{action, dual_action, action_on_affine_roots, alcove_walk_signs, face_data} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/extended_affine_weyl_group.html)
-formal: new
+formal: lean-categories LeanCategories/Algebra/CoxeterAffineSliceData.lean:77 (affine hyperplane of the contragredient representation, a definition without the action theorem) ; new for the level k action, alcoves and dot action
 needs: affine-weyl-groups.translations based-root-systems.alcove-geometry
 test: s_0 fixes the hyperplane <x,θ> = 1; not: W_a fixes the origin.
 from: cap:combinatorics.enumeration-and-structures

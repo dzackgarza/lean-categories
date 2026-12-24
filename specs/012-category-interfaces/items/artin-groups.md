@@ -28,7 +28,7 @@ why: reduced words for the section: it is not multiplicative (truth).
 origin: native
 compute: words modulo s²
 engines: Sage: coxeter_group (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/artin.py) ; Sage: permutation (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/braid.py)
-formal: mathlib CoxeterSystem.lift
+formal: new ; mathlib CoxeterSystem.lift (universal property of W(m) only)
 needs: artin-groups.to-presented-groups
 test: B₃→S₃. not: the section is a homomorphism.
 from: cap:groups.artin-and-braid m:groups:coxeter_matrix

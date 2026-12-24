@@ -93,7 +93,7 @@ why: algebraically closed of characteristic 0: over R an orbit splits into sever
 origin: native
 compute: every finite Cartan type; tables or sl_2-triples; for classical types partitions
 engines: GAP SLA: NilpotentOrbits (https://github.com/gap-packages/sla/blob/71d8ca36dc9f5d60ce28acc451417f48962a0792/gap/nilporb.gd), SL2Triple, SignatureTable, WeightedDynkinDiagram, NilpotentOrbit; GAP: FindSl2 (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib IsSl2Triple
+formal: mathlib IsSl2Triple (the notion of triple only) ; new for the correspondence with orbits, finiteness and weighted diagrams
 needs: lie-algebras.is-semisimple
 test: sl_n has as many nilpotent orbits as n has partitions; not: G2 has 4 nilpotent orbits (it has 5).
 from: none
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: L of finite rank over a computable field; compare [L_1,L_k] with L_{k+1}
 engines: Sage: sage.categories.graded_lie_algebras GradedLieAlgebras.{Stratified, SubcategoryMethods.Stratified} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/graded_lie_algebras.html), sage.categories.graded_lie_algebras GradedLieAlgebras.Stratified.FiniteDimensional, sage.categories.finite_dimensional_graded_lie_algebras_with_basis FiniteDimensionalGradedLieAlgebrasWithBasis.Stratified (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_graded_lie_algebras_with_basis.html)
-formal: new
+formal: new (condition on mathlib GradedLieAlgebra with LieSubalgebra.lieSpan)
 needs: graded-lie-algebras.homogeneous-component lie-algebras.subalgebra
 test: the free nilpotent algebra with generators in degree 1 is stratified; not: the Heisenberg algebra graded with p in degree 1, q in degree 2, z in degree 3 is stratified.
 from: cat:finite_dimensional_graded_lie_algebras_with_basis:FiniteDimensionalGradedLieAlgebrasWithBasis.Stratified cat:graded_lie_algebras:GradedLieAlgebras.Stratified cat:graded_lie_algebras:GradedLieAlgebras.Stratified.FiniteDimensional op:graded_lie_algebras:GradedLieAlgebras.SubcategoryMethods.Stratified

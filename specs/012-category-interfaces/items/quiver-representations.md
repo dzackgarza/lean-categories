@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: finite Q: adjacency lists
 engines: QPA: Quiver, OppositeQuiver (https://github.com/gap-packages/qpa/blob/master/lib/quiver.gd) ; Sage: PathSemigroup (https://github.com/sagemath/sage/blob/develop/src/sage/quivers/path_semigroup.py)
-formal: mathlib Quiver, CategoryTheory.Paths
+formal: mathlib Quiver, CategoryTheory.Quiv, CategoryTheory.Paths, CategoryTheory.Quiv.adj (free category left adjoint to the underlying quiver)
 needs: 001.map
 test: one loop: Path(Q)=ℕ ; not: paths of a finite quiver are finitely many (needs no oriented cycles)
 from: cap:quivers.representations-and-morphisms; Mathlib/CategoryTheory/PathCategory/Basic.lean
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: matrices for arrows; relations checked by evaluating paths
 engines: QPA: RightModuleOverPathAlgebra (https://github.com/gap-packages/qpa/blob/master/lib/module.gd) ; Sage: QuiverRep, representation (https://github.com/sagemath/sage/blob/develop/src/sage/quivers/representation.py)
-formal: mathlib CategoryTheory.Paths.lift
+formal: mathlib CategoryTheory.Paths.lift, CategoryTheory.Abelian.functorCategoryAbelian (functors Path(Q)→Mod_R, abelian) ; new for relations
 needs: quiver-representations.quiver quiver-representations.relations 025.linear-map
 test: any two maps k²→k² are a representation of the Kronecker quiver ; not: M_a may be arbitrary with relations present
 from: cap:quivers.representations-and-morphisms
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: linear system
 engines: QPA: HomOverAlgebra, KernelInclusion, CoKernelProjection, ImageProjectionInclusion (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd) ; Sage: QuiverHomSpace, QuiverRepHom (https://github.com/sagemath/sage/blob/develop/src/sage/quivers/homspace.py)
-formal: mathlib CategoryTheory.NatTrans
+formal: mathlib CategoryTheory.NatTrans, CategoryTheory.Paths.liftNatTrans (naturality on arrows suffices) ; new for the presentation as a kernel
 needs: quiver-representations.object 025.kernel
 test: End(k→¹k)=k ; not: families f_v are always morphisms
 from: cap:quivers.representations-and-morphisms
@@ -119,7 +119,7 @@ why: 𝔯^mM=0: the loop with M_x=1 is simple and not S_v; then 𝔯M≠rad M in
 origin: native
 compute: images and kernels of arrows
 engines: QPA: RadicalOfModule, SocleOfModule, TopOfModule (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd) ; QPA: ProjectiveCover, InjectiveEnvelope (https://github.com/gap-packages/qpa/blob/master/lib/modulehomalg.gd) ; QPA: SimpleModules (https://github.com/gap-packages/qpa/blob/master/lib/modulespecial.gd) ; Sage: radical, socle, top, support, is_semisimple (https://github.com/sagemath/sage/blob/develop/src/sage/quivers/representation.py)
-formal: mathlib Module.jacobson
+formal: mathlib Module.jacobson (radical of a module) ; new for 𝔯M, socle, top and projective covers
 needs: quiver-representations.object quiver-representations.evaluation
 test: rad P_1=P_2 for 1→2 ; not: rad M=0 implies M is projective
 from: cap:quivers.representations-and-morphisms
@@ -158,7 +158,7 @@ why: finite dimensional: V→V**
 origin: native
 compute: transposes
 engines: QPA: DualOfModule, StarOfModule, NakayamaFunctorOfModule, TensorProductOfModules (https://github.com/gap-packages/qpa/blob/master/lib/functors.gd) ; Sage: linear_dual, algebraic_dual (https://github.com/sagemath/sage/blob/develop/src/sage/quivers/representation.py)
-formal: mathlib CategoryTheory.Functor.lan
+formal: mathlib CategoryTheory.Functor.lanAdjunction, CategoryTheory.Functor.ranAdjunction ; new for the dualities and the Nakayama functor
 needs: quiver-representations.evaluation quiver-representations.hom
 test: ν P_1=I_1 ; not: D and Hom_A(−,A) agree
 from: cap:quivers.representations-and-morphisms
@@ -184,7 +184,7 @@ why: finite dimensional: idempotents split and lift
 origin: derived quiver-representations.hom 025.krull-schmidt
 compute: idempotents of End(M) modulo radical; needs a field with factorization of polynomials (finite fields, number fields)
 engines: QPA: DecomposeModule (https://github.com/gap-packages/qpa/blob/master/lib/moduledecomp.gd) ; QPA: IsIndecomposableModule (https://github.com/gap-packages/qpa/blob/master/lib/module.gd) ; QPA: IsomorphicModules (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd) ; QPA: DecomposeModuleWithMultiplicities (https://github.com/gap-packages/qpa/blob/master/lib/moduledecomp.gd) ; Sage: direct_sum (https://github.com/sagemath/sage/blob/develop/src/sage/quivers/representation.py)
-formal: mathlib IsLocalRing
+formal: new from IsLocalRing and CategoryTheory.Indecomposable
 needs: quiver-representations.hom 025.krull-schmidt finite-dimensional-algebras.idempotent-lifting
 test: (k²→k) of rank 1: (k→k)⊕(k→0) ; not: the summands are canonical submodules
 from: cap:quivers.representations-and-morphisms
@@ -223,7 +223,7 @@ why: none
 origin: derived quiver-representations.module-comparison 081.ext-tor
 compute: minimal projective resolutions
 engines: QPA: ExtOverAlgebra, NthSyzygy (https://github.com/gap-packages/qpa/blob/master/lib/modulehomalg.gd) ; QPA: ProjectiveResolution, YonedaProduct (https://github.com/gap-packages/qpa/blob/master/lib/complex.gd) ; QPA: DominantDimensionOfAlgebra, GlobalDimensionOfAlgebra (https://github.com/gap-packages/qpa/blob/master/lib/modulehomalg.gd)
-formal: mathlib CategoryTheory.Abelian.Ext
+formal: mathlib CategoryTheory.Abelian.Ext, CategoryTheory.HasProjectiveDimensionLT, CategoryTheory.HasInjectiveDimensionLT ; new for syzygies, dominant dimension and Hochschild cohomology
 needs: quiver-representations.module-comparison 081.ext-tor
 test: k[ε]: Ext^i(k,k)=k for all i ; not: Ω^nM is well defined without minimality (only up to projective summands)
 from: cap:quivers.ar-and-algebra

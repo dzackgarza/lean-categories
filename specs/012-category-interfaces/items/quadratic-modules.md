@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: For M free on e_i: values q(e_i) and b_q(e_i,e_j), i<j; for M presented, check relations.
 engines: Sage: QuadraticForm (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: mathlib QuadraticMap
+formal: mathlib QuadraticMap ; lean-categories LeanCategories.Modules.Quadratic.Valued.QuadModuleCat (the category), LeanCategories.Modules.Quadratic.Valued.quadraticMaps (contravariant functor of M, values in sets)
 needs: 025.hom-module
 test: q(x,y) = xy on ℤ² has b_q(e_1,e_2) = 1. not: q(x) = |x| on ℤ is quadratic.
 from:  ; Mathlib LinearAlgebra/QuadraticForm/Basic, spec 003 FR-006
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Presentation from a presentation of M.
 engines: none
-formal: new (degree 2 part of the divided power algebra)
+formal: mathlib DividedPowerAlgebra (the whole algebra) ; new its degree 2 part and the universal property for quadratic maps
 needs: quadratic-modules.quadratic-map
 test: Γ_2(ℤ²) ≅ ℤ³. not: Γ_2(M) ≅ Sym²(M) naturally over ℤ: x^{[2]} ↦ ½x² is not integral.
 from:  ; spec 003 FR-006 Γ_2 representability
@@ -55,7 +55,7 @@ why: no 2-torsion: truth, x² and 0 over 𝔽_2 on 𝔽_2 have the same polar fo
 origin: native
 compute: Polarize.
 engines: Sage: QuadraticForm.bilinear_map (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: mathlib QuadraticMap.polarBilin
+formal: mathlib QuadraticMap.polarBilin, QuadraticMap.polarBilin_injective (2 a unit of R)
 needs: quadratic-modules.quadratic-map 032.symmetric
 test: P(x²) = 2xy. not: P(xy) = 0 over 𝔽_2.
 from: m:forms:bilinear_map ; spec 003 FR-006 P
@@ -81,7 +81,7 @@ why: projective: truth, on M = 𝔽_2 over R = ℤ/4 with W = ℤ/4 the map q(x)
 origin: native
 compute: Evaluate; a preimage of q is the upper triangular form.
 engines: none
-formal: mathlib LinearMap.BilinMap.toQuadraticMap
+formal: mathlib LinearMap.BilinMap.toQuadraticMap, LinearMap.BilinMap.toQuadraticMap_surjective (M free) ; new the exact sequence for projective M
 needs: quadratic-modules.polar 032.alternating
 test: D([[0,1],[0,0]]) = xy. not: every q over ℤ is D(b) with b symmetric: xy is not.
 from:  ; spec 003 FR-006 D
@@ -120,7 +120,7 @@ why: 2 injective on W: over 𝔽_2 the form b=0 on 𝔽_2 has the two refinement
 origin: derived quadratic-modules.polar quadratic-modules.quadratic-refinement
 compute: for M free with a basis: divide the diagonal of the Gram matrix by 2
 engines: none
-formal: new QuadraticMap.polar, QuadraticMap.associated
+formal: mathlib QuadraticMap.polarBilin_injective (2 a unit of R), QuadraticMap.associated (½b, 2 invertible) ; new the case where 2 is only injective on W, with the image
 needs: quadratic-modules.polar quadratic-modules.quadratic-refinement
 test: over ℤ the form with Gram matrix [[2,1],[1,2]] has the unique refinement x²+xy+y². not: over 𝔽_2 every alternating form has exactly one refinement.
 from: ; lean-categories #262
@@ -133,7 +133,7 @@ why: none
 origin: native
 compute: Concatenate coefficients.
 engines: Sage: GenusSymbol_global_ring.direct_sum (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/genera/genus.html)
-formal: mathlib QuadraticMap.prod
+formal: mathlib QuadraticMap.prod, QuadraticMap.pi (finite families), QuadraticMap.polar_prod
 needs: quadratic-modules.quadratic-map
 test: x² ⊥ y² = x²+y². not: ⊥ is a coproduct.
 from: m:forms:direct_sum
@@ -146,7 +146,7 @@ why: none
 origin: native
 compute: Apply the homomorphism to coefficients.
 engines: Sage: QuadraticForm.change_ring (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: mathlib QuadraticForm.baseChange (2 invertible)
+formal: lean-categories QuadraticMap.baseChange' (any commutative rings and modules), QuadraticMap.baseChange'_tmul, QuadraticMap.baseChangePolar ; mathlib QuadraticForm.baseChange (2 invertible) ; new uniqueness without 2 invertible
 needs: quadratic-modules.representing-module 025.extension-of-scalars
 test: x²+xy+y² over ℤ stays anisotropic over 𝔽_2. not: base change preserves zero radicals: 2xy along ℤ → 𝔽_2 is 0.
 from: m:forms:change_ring ; spec 003 FR-006 Roby base change
@@ -159,7 +159,7 @@ why: none
 origin: native
 compute: Compose.
 engines: none
-formal: mathlib LinearMap.compQuadraticMap
+formal: mathlib LinearMap.compQuadraticMap, LinearMap.compQuadraticMap_polar ; lean-categories LeanCategories.Modules.Quadratic.Valued.quadraticValueFibers (the functor Mod_R → Cat)
 needs: quadratic-modules.quadratic-map
 test: x² over ℤ along ℤ → ℤ/2 is additive. not: change of value preserves the radical.
 from:  ; spec 003 FR-006
@@ -185,7 +185,7 @@ why: none
 origin: native
 compute: Kernel, then the zero set of a Frobenius-semilinear map if 2 = 0.
 engines: none
-formal: mathlib QuadraticMap.radical
+formal: mathlib QuadraticMap.radical, QuadraticMap.le_radical_iff (q descends to M/N iff N ≤ Rad(q)) ; new the adjunction
 needs: quadratic-modules.polar 032.radicals
 test: Over 𝔽_2: x²+yz has polar radical ⟨e_1⟩ and quadratic radical 0. not: Rad(q) = M^⊥ in characteristic 2.
 from: m:forms:is_zero_singular m:forms:is_zero_nonsingular
@@ -198,7 +198,7 @@ why: finite projective: truth, perfection needs M ≅ M**; semiregular: truth, o
 origin: native
 compute: Determinant of the polar matrix; half-determinant polynomial for odd n.
 engines: none
-formal: mathlib QuadraticMap.Anisotropic
+formal: lean-categories LeanCategories.Modules.Quadratic.Valued.QuadModuleCat.IsPerfect ; mathlib QuadraticMap.Anisotropic ; new semiregular forms and the half-discriminant
 needs: quadratic-modules.polar 031.perfect
 test: xy is regular over ℤ. not: x² is regular over ℤ, though semiregular.
 from: m:forms:is_anisotropic m:forms:is_zero
@@ -211,7 +211,7 @@ why: regular: truth, for x² + 0·y² the vector e_2 does not lie in a hyperboli
 origin: native
 compute: Arithmetic base only: quadratic-spaces.isotropic.
 engines: none
-formal: mathlib QuadraticMap.Anisotropic
+formal: mathlib QuadraticMap.not_anisotropic_iff_exists ; new totally singular submodules and the hyperbolic summand
 needs: quadratic-modules.radical quadratic-modules.regular
 test: e is singular in xy. not: in characteristic 2 b_q(x,x) = 0 implies q(x) = 0.
 from: m:forms:is_isotropic
@@ -237,7 +237,7 @@ why: no 2-torsion: truth, over 𝔽_2, |O(xy)| = 2 and |Sp_2(𝔽_2)| = 6
 origin: native
 compute: Finite groups: orders by formula and generators; orthogonal groups over fields by reflections (Cartan–Dieudonné).
 engines: Magma: AutomorphismGroup (https://magma.maths.usyd.edu.au/magma/handbook/lattices_with_group_action)
-formal: mathlib QuadraticMap.IsometryEquiv
+formal: mathlib QuadraticMap.IsometryEquiv (the set of isometries) ; lean-categories LeanCategories.Lattices.Valued.instGroupIsometryEquiv (group structure, real quadratic forms only) ; new the group in general and the special subgroup and the Dickson invariant
 needs: quadratic-modules.polar 032.isometry-group
 test: O(xy over ℤ) ≅ (ℤ/2)². not: O(M,q) = O(M,P(q)) in characteristic 2.
 from: m:forms:orthogonal_group

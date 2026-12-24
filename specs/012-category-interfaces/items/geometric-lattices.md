@@ -15,7 +15,7 @@ why: finite length is part of the definition: the matroid rank must be finite.
 origin: native
 compute: for finite posets by exhaustive check; for infinite posets no algorithm from a decidable relation alone, so a proof must be supplied
 engines: Sage: FiniteLatticePoset.is_geometric (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html) ; Macaulay2: Posets::isGeometric (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: new Mathlib has IsAtomistic and IsUpperModularLattice separately
+formal: new ; mathlib IsAtomistic, IsUpperModularLattice (the two conditions separately)
 needs: modular-lattices.is-semimodular bounded-posets.atoms
 test: partitions of an n-set by refinement. not: the 3-chain (its top is not a join of atoms).
 from: m:orders:is_geometric
@@ -41,7 +41,7 @@ why: finite rank: truth, flats of an infinite-rank matroid need not form a latti
 origin: native
 compute: finite: flats by closure of independent sets.
 engines: Oscar: lattice_of_flats (https://docs.oscar-system.org/stable/Combinatorics/posets/) ; Sage: Matroid.lattice_of_flats (https://doc.sagemath.org/html/en/reference/matroids/sage/matroids/matroid.html)
-formal: new lattice of flats; Mathlib has Matroid and Matroid.IsFlat
+formal: new lattice of flats ; mathlib Matroid.IsFlat, Matroid.IsFlat.iInter (flats and their intersections)
 needs: geometric-lattices.is-geometric graded-posets.rank-function
 test: Boolean lattice 2^n ↔ the matroid with every subset independent. not: matroids with a loop correspond to a distinct geometric lattice from the one without it.
 from: ; survey 2.6
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: none needed.
 engines: none
-formal: new relative complementation of geometric lattices
+formal: new ; mathlib complementedLattice_of_isAtomistic (complete, modular, compactly generated case)
 needs: geometric-lattices.is-geometric bounded-lattices.is-relatively-complemented modular-lattices.length-valuation
 test: {1|2|3} ≤ {12|3} ≤ {123}: complements {13|2} and {1|23}. not: complements in a geometric lattice are unique.
 from: ; Birkhoff, Crapo–Rota

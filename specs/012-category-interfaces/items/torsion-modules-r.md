@@ -15,7 +15,7 @@ why: Commutative R as in 025.torsion.
 origin: native
 compute: finitely generated over a commutative domain with ELA: Ann(M)≠0, or rank 0.
 engines: none
-formal: mathlib Module.IsTorsion
+formal: mathlib Module.IsTorsion ; new for the criterion Q(R) ⊗ M = 0
 needs: 025.torsion
 test: Q/Z, sum_p Z/p. not: prod_p Z/p.
 from: ; Mathlib, the declaration under formal
@@ -67,7 +67,7 @@ why: Dedekind (truth): see 025.primary-component.
 origin: derived 025.primary-component
 compute: Ann(x) factored for each x.
 engines: none
-formal: mathlib Submodule.isInternal_prime_power_torsion
+formal: mathlib Submodule.isInternal_prime_power_torsion (finitely generated torsion modules only) ; new for all torsion modules and for the equivalence with the product of p-primary categories
 needs: 025.primary-component 025.completion
 test: Q/Z=sum_p Z[1/p]/Z. not: M is the product of its Gamma_p.
 from: ; Mathlib, the declaration under formal
@@ -80,7 +80,7 @@ why: Finitely generated (truth): Hom(Q/Z,Q/Z)=Z^ is torsion-free.
 origin: derived 025.tensor 025.tor
 compute: total.
 engines: none
-formal: mathlib Module.IsTorsion (the closure statements are new)
+formal: mathlib Module.IsTorsion ; lean-categories LeanCategories/Homological/TorTorsionClass.lean (isAddTorsion_tensorProduct_left, isAddTorsion_Tor_left: torsion of the additive group) ; new for general R, for Tor of all M over a domain, Hom and Ext
 needs: 025.tensor 025.tor 025.hom-module torsion-modules-r.torsion-module
 test: Tor_1(Q/Z,Q/Z)=Q/Z. not: Hom(M,N) is torsion for M torsion.
 from: ; Mathlib, the declaration under formal

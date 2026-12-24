@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.finite_state_machine {FiniteStateMachine, Automaton, Transducer, FSMState, FSMTransition} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/finite_state_machine.html), sage.combinat.finite_state_machine FiniteStateMachine.{is_deterministic, is_complete, accessible_components, coaccessible_components, completion, adjacency_matrix}
-formal: mathlib NFA | mathlib DFA | mathlib εNFA
+formal: mathlib DFA, NFA, εNFA (acceptors; DFA is complete by definition) ; new for output alphabets, components and accessible or coaccessible parts
 needs: words.word digraphs.digraph
 test: trimming keeps the language; not: every automaton is deterministic.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.finite_state_machine *
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.finite_state_machine FiniteStateMachine.{process, iter_process, language, number_of_words} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/finite_state_machine.html), sage.combinat.finite_state_machine Automaton.{process, language}
-formal: mathlib DFA.accepts
+formal: mathlib DFA.accepts, NFA.accepts, εNFA.accepts (languages) ; new for weighted series, outputs, and enumeration by length
 needs: automata.finite-state-machine
 test: words without 11: Fibonacci counts; not: a^nb^n is recognizable.
 from: cap:combinatorics.enumeration-and-structures
@@ -41,7 +41,7 @@ why: finite state sets and finite alphabets: products and subset automata stay f
 origin: native
 compute: finite constructions; complement by determinization
 engines: Sage: sage.combinat.finite_state_machine FiniteStateMachine.{intersection, composition, concatenation, kleene_star, transposition, disjoint_union, product_FiniteStateMachine, projection} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/finite_state_machine.html), sage.combinat.finite_state_machine Automaton.{complement, is_equivalent}
-formal: mathlib Language.IsRegular
+formal: mathlib Language.IsRegular.add, Language.IsRegular.inf, Language.IsRegular.compl, Language.IsRegular.reverse, DFA.union, DFA.inter, NFA.reverse, εNFA.toNFA_correct (ε-removal) ; new for concatenation, star, projections, composition of transducers and the decisions
 needs: automata.behaviour
 test: L ∩ L^c = ∅; not: regular languages are closed under infinite union.
 from: cap:combinatorics.enumeration-and-structures
@@ -54,7 +54,7 @@ why: finite index: for termination
 origin: native
 compute: exponential for subsets
 engines: Sage: sage.combinat.finite_state_machine Automaton.{determinisation, minimization} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/finite_state_machine.html), sage.combinat.finite_state_machine FiniteStateMachine.{quotient, equivalence_classes, prepone_output, merged_transitions}, sage.combinat.recognizable_series RecognizableSeries.minimized (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/recognizable_series.html)
-formal: mathlib Language.leftQuotient
+formal: mathlib NFA.toDFA, NFA.toDFA_correct (subset construction), Language.toDFA, Language.accepts_toDFA, Language.isRegular_iff_finite_range_leftQuotient (Myhill–Nerode automaton) ; new for minimality, partition refinement, Brzozowski's method and minimal linear representations
 needs: automata.closure-operations
 test: a^* b over {a,b} has 3 states when complete; not: minimal NFA are unique.
 from: cap:combinatorics.enumeration-and-structures
@@ -119,7 +119,7 @@ why: A finite: A^1 for A infinite is the behaviour of a two-state automaton and 
 origin: native
 compute: Expression to automaton by position or derivative construction; automaton to expression by state elimination, exponential size.
 engines: GAP Automata: RatExpToAut, FAtoRatExp, RationalExpression (https://github.com/gap-packages/automata)
-formal: mathlib RegularExpression | new Kleene theorem
+formal: mathlib RegularExpression, RegularExpression.matches' (the language), RegularExpression.rmatch (matching by derivatives) ; new for Kleene's theorem and rational series
 needs: automata.closure-operations automata.recognizable-series
 test: (a+b)^*b denotes the words ending in b, two states. not: every regular language has a star-free expression with complement ((aa)^*).
 from: none ; Mathlib/Computability/RegularExpressions.lean

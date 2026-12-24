@@ -15,7 +15,7 @@ why: finitely generated: the algebraic closure of k(x) is not one
 origin: native
 compute: from generators and relations by elimination
 engines: Hecke: function_field (https://github.com/thofma/Hecke.jl/blob/master/src/FunField/Divisor.jl) ; Sage: FunctionField (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/function_field/function_field.py)
-formal: mathlib FunctionField
+formal: mathlib FunctionField (with a chosen k(x)→K), FunctionField.finiteDimensional_of_adjoin_transcendental (every transcendental x)
 needs: 023.transcendence-degree 023.fraction-field
 test: Frac(k[x,y]/(y²−x³−x)); not: k(x,y) with x,y independent is one.
 from: cat:function_fields:FunctionFields op:function_fields:FunctionFields.super_categories m:rings:function_field cap:function-fields.function-fields
@@ -67,7 +67,7 @@ why: f≠0
 origin: native
 compute: factorisation of ideals in the two maximal orders
 engines: Sage: divisor, degree (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/function_field/divisor.py) ; Hecke: divisor (https://github.com/thofma/Hecke.jl/blob/master/src/FunField/ClassUnitGroup.jl)
-formal: new (Finsupp of places)
+formal: lean-categories LeanCategories.Algebra.NormalizedDiscretePlaceData, LeanCategories.Algebra.FunctionFieldDivisorData, LeanCategories.Algebra.functionFieldPrincipalDivisorData, LeanCategories.Algebra.FunctionFieldDivisorClassGroupData, LeanCategories.Algebra.functionFieldDivisorDegreeData, LeanCategories.Algebra.FunctionFieldDegreeZeroClassData (definitions, degree over F_p) ; new for finite support, deg div(f)=0 and the kernel k_0^×
 needs: function-fields.places 001.finitely-supported-functions dedekind-domains.ideal-factorisation
 test: div(x)=(0)−(∞) on k(x); not: every degree-0 divisor is principal.
 from: cap:function-fields.divisors-and-differentials

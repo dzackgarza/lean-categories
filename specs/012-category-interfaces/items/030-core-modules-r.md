@@ -171,7 +171,7 @@ why: Domain (truth): needed for K. PID and finite generation: without them M/tor
 origin: derived 030.rank 025.localization
 compute: rank of a relation matrix over K.
 engines: Oscar: rank (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/SubquoModule.jl)
-formal: mathlib IsLocalizedModule.rank_eq
+formal: mathlib IsLocalizedModule.rank_eq, Module.basisOfFiniteTypeTorsionFree' (a finite basis of a torsion-free module over a PID), finrank_quotient_torsion_eq (the case of ℤ)
 needs: 030.rank 025.localization 023.fraction-field
 test: rank(Z+Z/2)=dim(Q)=1. not: rank_R(M)=dim_k(k tensor M) for a residue field k (Z/2 over Z at k=F_2).
 from: ; Mathlib, the declaration under formal
@@ -275,7 +275,7 @@ why: Finite generation (truth): for Q over Z, d is 1 at (0) and 0 at (p).
 origin: derived 025.extension-of-scalars 030.fitting-ideal
 compute: rank of a presentation matrix over k(p), or the Fitting ideals once for all p.
 engines: none
-formal: new from 025.extension-of-scalars and 022.residue-field (for flat M: Module.rankAtStalk)
+formal: new from 025.extension-of-scalars and 022.residue-field ; mathlib Module.rankAtStalk (the case of flat M)
 needs: 025.extension-of-scalars 030.fitting-ideal 022.residue-field 022.spectrum
 test: For Z/6: d=1 at (2),(3), 0 elsewhere. not: d_M constant implies M projective (R=K[x]/(x^2), M=K).
 from: api:025-A29 leaf:025-r29 api:030-A12 leaf:030-r12 ; Mathlib, the declaration under formal
@@ -327,7 +327,7 @@ why: Finitely generated: for R=ℤ localized at p and M=ℚ all β_i are 0 and M
 origin: derived 025.tor
 compute: ranks of a minimal free resolution: matrices with entries in the maximal ideal.
 engines: Macaulay2: betti (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: mres (https://www.singular.uni-kl.de/Manual/latest/index.htm)
-formal: new from CategoryTheory.Tor and CategoryTheory.projectiveDimension
+formal: new from CategoryTheory.Tor and CategoryTheory.projectiveDimension ; mathlib IsLocalRing.spanFinrank_eq_finrank_quotient (β_0, the least number of generators)
 needs: 025.tor 025.homological-dimensions local-rings.residue-field local-rings.nakayama noetherian-rings.is-noetherian
 test: for ℤ/2 over ℤ/4 all β_i=1, so the projective dimension is infinite. not: β_i(M)=0 for large i for every M.
 from: ; standard theory
@@ -353,7 +353,7 @@ why: Finite dimension is used to compute D by linear algebra (computability); K 
 origin: derived 025.schur-lemma 030.end
 compute: finite-dimensional over a computable field.
 engines: GAP: MTX.IsAbsolutelyIrreducible (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; Hecke: is_absolutely_irreducible (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/MeatAxe.jl)
-formal: mathlib Module.End.instDivisionRing
+formal: mathlib Module.End.instDivisionRing ; new for absolutely simple modules (IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed is the case of an algebraically closed field)
 needs: 025.schur-lemma 030.end
 test: C as K[x]-module, K the reals, x acting as i: D=C. not: every simple module is absolutely simple.
 from: ; Mathlib, the declaration under formal

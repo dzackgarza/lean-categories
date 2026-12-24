@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: no computation
 engines: Sage: sage.algebras.iwahori_hecke_algebra IwahoriHeckeAlgebra (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/iwahori_hecke_algebra.html)
-formal: new quotient of FreeAlgebra
+formal: new (existence of the algebra; lean-categories LeanCategories/ForMathlib/HeckeGenericAlgebraData.lean has GenericAlgebraData, the multiplication on the free module on W as data)
 needs: 075.free-algebra
 test: for W = S_3 the rank is 6; not: the rank depends on the parameters.
 from: cap:algebras.hecke-families
@@ -28,7 +28,7 @@ why: finitely generated: computability only
 origin: native
 compute: W finitely generated; multiplication along reduced words
 engines: Sage: sage.algebras.iwahori_hecke_algebra IwahoriHeckeAlgebra.{T, coxeter_group, coxeter_type, q1, q2} (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/iwahori_hecke_algebra.html), sage.algebras.iwahori_hecke_algebra IwahoriHeckeAlgebra; Chevie.jl: hecke (https://github.com/jmichel7/Chevie.jl/blob/dfbb4cef4f148d6c271613a22cc807833ea45f34/src/HeckeAlgebras.jl), Tbasis (https://github.com/jmichel7/Chevie.jl/blob/dfbb4cef4f148d6c271613a22cc807833ea45f34/src/Algebras.jl)
-formal: new
+formal: lean-categories LeanCategories/ForMathlib/HeckeGenericAlgebraData.lean (GenericAlgebraData: the rules for the multiplication as data, a_s = q_1+q_2, b_s = −q_1q_2) ; new for existence, uniqueness and the case R[W]
 needs: hecke-algebras.forget-to-algebras coxeter-systems.reduced-words
 test: for q_1q_2 invertible T_s^-1 = (T_s - q_1 - q_2)/(-q_1q_2); not: T_s² = 1 for q_1 = q ≠ 1, q_2 = -1.
 from: cap:algebras.hecke-families; Sage names of the same operation: algebras.iwahori_hecke_algebra *
@@ -67,7 +67,7 @@ why: finite W: classification of simple modules
 origin: derived hecke-algebras.iwahori-hecke coxeter-systems.demazure-product
 compute: direct
 engines: Sage: sage.categories.coxeter_groups CoxeterGroups.ParentMethods.demazure_product (https://doc.sagemath.org/html/en/reference/categories/sage/categories/coxeter_groups.html), sage.combinat.symmetric_group_representations * (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/symmetric_group_representations.html)
-formal: new MonoidAlgebra of (W,∗)
+formal: new (MonoidAlgebra of (W,∗))
 needs: hecke-algebras.iwahori-hecke coxeter-systems.demazure-product
 test: for S_3 there are 4 simple modules; not: the 0-Hecke algebra of S_3 is semisimple.
 from: op:coxeter_groups:CoxeterGroups.ParentMethods.demazure_product cap:combinatorics.enumeration-and-structures
@@ -197,7 +197,7 @@ why: finite W: finite-dimensional algebra; field: semisimplicity by Schur elemen
 origin: native
 compute: exact arithmetic
 engines: Chevie.jl: schur_elements (https://github.com/jmichel7/Chevie.jl/blob/dfbb4cef4f148d6c271613a22cc807833ea45f34/src/HeckeAlgebras.jl)
-formal: mathlib IsSemisimpleRing
+formal: mathlib IsSemisimpleRing (the notion only) ; new for the three criteria
 needs: hecke-algebras.centre-and-characters
 test: H(S_3) at q = -1 is not semisimple; not: H(S_3) over Q at q = 2 is not semisimple.
 from: none
@@ -249,7 +249,7 @@ why: none
 origin: derived hecke-algebras.kazhdan-lusztig-basis coxeter-systems.kazhdan-lusztig-cells
 compute: for finite W the W-graph: the descent sets and the numbers μ(z,w) on Γ
 engines: Chevie.jl: LeftCell, representation (https://github.com/jmichel7/Chevie.jl/blob/dfbb4cef4f148d6c271613a22cc807833ea45f34/src/KL.jl)
-formal: lean-categories LeanCategories.Hecke.leftCellModuleCarrier
+formal: lean-categories LeanCategories.Hecke.leftCellModuleCarrierBy (the quotient of the two spans as a scalar module, for a family and a preorder given as arguments) ; new for C'_w, ≤_L, the left ideals, the action and the basis
 needs: hecke-algebras.kazhdan-lusztig-basis coxeter-systems.kazhdan-lusztig-cells 025.quotient
 test: for S_3 with S={s,t} and Γ={t,st}: C'_s[C'_t]=[C'_{st}] and C'_t[C'_{st}]=[C'_t]; the four left cell modules have ranks 1+2+2+1=6. not: the span of C'_t and C'_{st} is a left ideal (C'_tC'_{st}=C'_{tst}+C'_t).
 from: ; lean-categories #241

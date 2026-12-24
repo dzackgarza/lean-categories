@@ -15,7 +15,7 @@ why: the base may be any ring; morphism condition by the resultant for n finite
 origin: native
 compute: polynomial composition
 engines: Sage: sage.dynamics.arithmetic_dynamics.generic_ds DynamicalSystem (https://github.com/sagemath/sage/tree/10.9/src/sage/dynamics/arithmetic_dynamics), sage.dynamics.arithmetic_dynamics.projective_ds DynamicalSystem_projective, sage.dynamics.arithmetic_dynamics.affine_ds DynamicalSystem_affine, sage.dynamics.arithmetic_dynamics.product_projective_ds DynamicalSystem_product_projective, sage.dynamics.arithmetic_dynamics.projective_ds DynamicalSystem_projective.{nth_iterate_map, dehomogenize, conjugate, degree_sequence, dynamical_degree}, sage.dynamics.arithmetic_dynamics.affine_ds DynamicalSystem_affine.homogenize
-formal: mathlib CategoryTheory.End
+formal: mathlib CategoryTheory.End (iterates of an endomorphism), Polynomial.homogenize (one variable to two) ; new for the map given by homogeneous polynomials without common zero, dehomogenization of maps, specialization, Weil restriction and the degree of an iterate
 needs: dynamical-systems.system
 test: iterates of a degree d endomorphism of P^n have degree d^m; not: this holds for rational maps with indeterminacy.
 from: cap:dynamics.arithmetic-dynamical-systems; Sage names of the same operation: dynamics.arithmetic_dynamics.affine_ds * dynamics.arithmetic_dynamics.product_projective_ds * dynamics.arithmetic_dynamics.generic_ds *
@@ -41,7 +41,7 @@ why: degree ≥ 2: on P^1 there are then finitely many points of period n; for x
 origin: native
 compute: resultants and factorization
 engines: Sage: sage.dynamics.arithmetic_dynamics.projective_ds DynamicalSystem_projective.{dynatomic_polynomial, periodic_points, preperiodic_points, multiplier, multiplier_spectra, sigma_invariants, possible_periods} (https://github.com/sagemath/sage/tree/10.9/src/sage/dynamics/arithmetic_dynamics), sage.dynamics.arithmetic_dynamics.projective_ds DynamicalSystem_projective_field.{all_periodic_points, all_preperiodic_points, rational_preperiodic_graph, lift_to_rational_periodic}
-formal: new
+formal: mathlib Function.ptsOfPeriod, Function.minimalPeriod (periodic points and exact periods of a self-map of a set) ; new for dynatomic polynomials, multipliers and their spectra, possible periods and the preperiodic graph
 needs: arithmetic-dynamical-systems.orbits-and-preimages
 test: for x² + c, Φ_2^* = x² + x + c + 1; not: roots of Φ_n^* always have exact period n.
 from: cap:dynamics.arithmetic-dynamical-systems
@@ -54,7 +54,7 @@ why: d ≥ 2 and a global field; zero exactly at preperiodic points over number 
 origin: native
 compute: telescoping with error bounds
 engines: Sage: sage.dynamics.arithmetic_dynamics.projective_ds DynamicalSystem_projective.{canonical_height, green_function, height_difference_bound, critical_height, arakelov_zhang_pairing} (https://github.com/sagemath/sage/tree/10.9/src/sage/dynamics/arithmetic_dynamics)
-formal: new
+formal: mathlib Height.logHeight, Height.logHeight_eval_le, Height.logHeight_eval_ge (two-sided bound of h(f(P))−d·h(P)) ; new for the limit, Green functions, the critical height and the Arakelov–Zhang pairing
 needs: arithmetic-dynamical-systems.system heights.weil-height
 test: for f = x² the height is h itself; not: ĥ(P) = 0 implies periodic.
 from: cap:dynamics.arithmetic-dynamical-systems
@@ -80,7 +80,7 @@ why: characteristic 0 or tame ramification; P^1
 origin: native
 compute: Jacobian determinant and orbit closure
 engines: Sage: sage.dynamics.arithmetic_dynamics.projective_ds DynamicalSystem_projective.{critical_points, critical_subscheme, critical_point_portrait, is_postcritically_finite, postcritical_set, is_chebyshev, is_Lattes, Lattes_to_curve, is_dynamical_belyi_map, ramification_type} (https://github.com/sagemath/sage/tree/10.9/src/sage/dynamics/arithmetic_dynamics), sage.dynamics.arithmetic_dynamics.projective_ds DynamicalSystem_projective_field.{is_newton, is_polynomial}
-formal: new
+formal: mathlib Polynomial.newtonMap, Polynomial.Chebyshev.T, Polynomial.Chebyshev.T_mul (Newton and Chebyshev maps) ; new for critical points, postcritical sets and portraits, Lattès and Belyi maps, ramification types and recognition
 needs: arithmetic-dynamical-systems.periodic-points
 test: x² − 1 is postcritically finite; not: x² + 1 is postcritically finite.
 from: cap:dynamics.arithmetic-dynamical-systems; Sage names of the same operation: dynamics.arithmetic_dynamics.projective_ds *
@@ -93,7 +93,7 @@ why: finite field gives a finite set of points
 origin: native
 compute: cycle detection
 engines: Sage: sage.dynamics.arithmetic_dynamics.projective_ds DynamicalSystem_projective_finite_field.{cyclegraph, orbit_structure} (https://github.com/sagemath/sage/tree/10.9/src/sage/dynamics/arithmetic_dynamics), sage.dynamics.arithmetic_dynamics.affine_ds DynamicalSystem_affine_finite_field.{cyclegraph, orbit_structure}
-formal: new
+formal: mathlib Function.minimalPeriod, Function.periodicOrbit (period and orbit of a periodic point of a self-map) ; new for the tail, the cycle graph on rational points and the automorphism group
 needs: arithmetic-dynamical-systems.system dynamical-systems.periodic-points
 test: x^p on P^1(F_p) is the identity; not: every polynomial map of F_p is a permutation.
 from: cap:dynamics.arithmetic-dynamical-systems

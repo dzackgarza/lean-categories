@@ -301,7 +301,7 @@ why: n = 3: for a commutative ring and other n the composite Λ²M ≅ M^* does 
 origin: derived 056.standard-pairing 025.dual
 compute: ring arithmetic.
 engines: Sage: cross_product (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module_element.pyx#L2702) ; Sage: cross_product_matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module_element.pyx#L2812)
-formal: mathlib crossProduct [Mathlib/LinearAlgebra/CrossProduct.lean:49]
+formal: mathlib crossProduct, cross_self, jacobi_cross, triple_product_eq_det ; new for the factorization through Λ²M≅M^* and for dimension 7
 needs: 056.standard-pairing 056.coordinates
 test: e_1×e_2 = e_3. not: × is associative ((e_1×e_1)×e_2 = 0 ≠ e_1×(e_1×e_2) = −e_2).
 from: m:based:cross_product m:based:cross_product_matrix

@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: finite X: meet by pairs of labels, join by union-find.
 engines: GAP: MeetEquivalenceRelations JoinEquivalenceRelations (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/relation.gd) ; Sage: inf sup refinements coarsenings (https://github.com/sagemath/sage/blob/10.9/src/sage/combinat/set_partition.py)
-formal: mathlib Setoid.completeLattice, Setoid.sup_eq_eqvGen
+formal: mathlib Setoid.completeLattice, Setoid.sup_eq_eqvGen, Setoid.sSup_eq_eqvGen ; new for the quotients as image in the product and as pushout
 needs: 073.relation-comparison 073.generated-equivalence 001.pushout
 test: on ℤ: (mod 4)∧(mod 6)=(mod 12), (mod 4)∨(mod 6)=(mod 2). not: the lattice is distributive for |X|=3.
 from: api:073-A01 leaf:073-r01 ; Mathlib.Data.Setoid.Basic
@@ -236,7 +236,7 @@ why: infinite products of surjections being surjective is equivalent to choice (
 origin: derived 041.limits-and-colimits
 compute: total with decidable relations.
 engines: none
-formal: mathlib Setoid.prodQuotientEquiv, Setoid.comap
+formal: mathlib Setoid.prodQuotientEquiv, Setoid.comapQuotientEquiv (A/(E∩A²) is the image), Setoid.piQuotientEquiv ; new for the disjoint union
 needs: 073.from-relation 041.limits-and-colimits
 test: (ℤ×ℤ)/(mod 2,mod 3) has 6 classes. not: the equalizer in 041 of two maps of quotients is a quotient (it need not be surjective).
 from: api:073-A03 leaf:073-r03 ; Mathlib.Data.Setoid.Basic

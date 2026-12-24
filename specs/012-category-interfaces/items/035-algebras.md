@@ -41,7 +41,7 @@ why: finite B and finite presentation enter only `compute`: computability of the
 origin: native
 compute: h_A(B) is enumerable when B is countable with decidable equality and A is finitely presented; finite and computable when B is finite
 engines: none
-formal: new coyoneda embedding applied to CommAlgCat with 035.presentation
+formal: mathlib CategoryTheory.coyoneda, CategoryTheory.Coyoneda.fullyFaithful (at C=CommAlgCat R) ; new for the formula h_A(B)={b : f(b)=0 for f∈I}
 needs: 035.hom 035.presentation
 test: h_{ℤ[x]/(x²−1)}(ℤ/8) has 4 elements 1,3,5,7 ; not: h_{ℤ[x]/(x²−1)}(ℤ/8) has 2 elements
 from: survey; functor of points
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: identity on data
 engines: Oscar: base_ring (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly.jl)
-formal: mathlib CommAlgCat.hasForgetToCommRingCat
+formal: mathlib CommAlgCat.hasForgetToCommRingCat, commAlgCatEquivUnder (the under category) ; new for the statements on limits, colimits and the coproduct criterion
 needs: 035.hom 020.hom
 test: U_ring of the ℚ-algebra map ℚ[x]→ℚ, x↦0, is a ring map with kernel (x) ; not: U_ring is full for R=ℚ(√2) (conjugation of ℚ(√2) is a ring map that is not ℚ(√2)-linear)
 from: survey; Mathlib/Algebra/Category/CommAlgCat/Basic.lean
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: identity on data; ranks, bases and coordinates of A as a module come from Mod_R through this functor
 engines: Oscar: vector_space_dim, monomial_basis (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-affine-algebras.jl)
-formal: mathlib AlgCat.hasForgetToModule (through 035.forget-to-associative-algebras)
+formal: mathlib CommAlgCat.hasForgetToAlgCat, AlgCat.hasForgetToModule (the composite) ; new for the created limits and the left adjoint
 needs: 035.from-structure-map 025.from-action
 test: U_mod(ℤ[x]/(x²)) is free of rank 2 over ℤ ; not: an R-linear map between algebras is an algebra map (a↦2a on ℤ is linear, not multiplicative)
 from: api:035-A03; Mathlib/Algebra/Category/AlgCat/Basic.lean
@@ -119,7 +119,7 @@ why: none
 origin: derived 035.forget-to-commutative-rings 020.additive-group
 compute: identity on data
 engines: none
-formal: mathlib CommRingCat (through its additive group)
+formal: new composite of mathlib CommAlgCat.hasForgetToCommRingCat, CommRingCat.hasForgetToRingCat, RingCat.hasForgetToAddCommGrp and AddSemigrp.hasForgetToAddMagmaCat
 needs: 035.forget-to-commutative-rings 020.additive-group
 test: In add(ℤ), 2*3=5 ; not: in add(ℤ), 2*3=6
 from: survey; ambiguity of the word magma for rings
@@ -132,7 +132,7 @@ why: none
 origin: derived 035.forget-to-commutative-rings 020.multiplicative-monoid
 compute: identity on data
 engines: none
-formal: mathlib CommRingCat (through its multiplicative monoid)
+formal: new composite of mathlib CommAlgCat.hasForgetToCommRingCat, SemiRingCat.hasForgetToMonCat, MonCat.hasForgetToSemigroup and Semigrp.hasForgetToMagmaCat
 needs: 035.forget-to-commutative-rings 020.multiplicative-monoid
 test: In mul(ℤ), 2*3=6 ; not: mul(ℤ) is a group (2 has no inverse)
 from: survey; ambiguity of the word magma for rings
@@ -171,7 +171,7 @@ why: none
 origin: native
 compute: ℤ, ℚ, ℤ/n have decidable equality; equality in ℝ and ℂ is not decidable on computable reals; it is decidable on the real algebraic numbers
 engines: Sage: AlgebraicRealField (https://github.com/sagemath/sage/blob/develop/src/sage/rings/qqbar.py)
-formal: lean-categories CasCatalogue.Algebra.NamedCommutativeRings.realRationalAlgebra
+formal: lean-categories CasCatalogue.Algebra.NamedCommutativeRings.realIntegerAlgebra, CasCatalogue.Algebra.NamedCommutativeRings.realRationalAlgebra, CasCatalogue.Algebra.NamedCommutativeRings.complexIntegerAlgebra, CasCatalogue.Algebra.NamedCommutativeRings.complexRationalAlgebra, CasCatalogue.Algebra.NamedCommutativeRings.complexRealAlgebra ; mathlib Ring.toIntAlgebra (ℤ→ℚ, ℤ→ℤ/n)
 needs: 035.from-structure-map 035.restriction-of-scalars
 test: Restricting ℝ→ℂ along ℚ→ℝ gives the named algebra ℚ→ℂ ; not: ℂ is finitely generated as a ℚ-algebra
 from: api:035-A02 leaf:035-r02
@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: immediate
 engines: none
-formal: mathlib CommAlgCat.isInitialSelf
+formal: mathlib CommAlgCat.isInitialSelf, CommRingCat.punitIsTerminal (the terminal zero ring, in rings)
 needs: 035.from-structure-map
 test: Hom_{Alg_ℤ}(ℤ,ℤ/5) has one element ; not: R is terminal in Alg_R (R[x]→R has many maps)
 from: op:unital_algebras:UnitalAlgebras.WithBasis.ParentMethods.from_base_ring; Mathlib/Algebra/Category/CommAlgCat/Basic.lean
@@ -249,7 +249,7 @@ why: none
 origin: native
 compute: from generators m_i and relations Σr_{ij}m_i of M: R[x_i]/(Σr_{ij}x_i)
 engines: Macaulay2: symmetricAlgebra (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Macaulay2Doc/functions/symmetricAlgebra-doc.m2)
-formal: mathlib SymmetricAlgebra.lift
+formal: mathlib SymmetricAlgebra.lift, SymmetricAlgebra.ι ; new for the functor with its adjunction, the grading and Sym(M⊕N)≅Sym(M)⊗Sym(N)
 needs: 075.tensor-algebra 035.forget-to-modules 035.quotient-by-ideal
 test: Sym_ℤ(ℤ/2)≅ℤ[x]/(2x) ; not: Sym(M) is a domain when R is (2·x=0 in Sym_ℤ(ℤ/2))
 from: api:075-A03 leaf:075-r03; Mathlib/LinearAlgebra/SymmetricAlgebra/Basic.lean
@@ -275,7 +275,7 @@ why: finite rank in the duality only: for M=R^{(ℕ)} the dual of Sym^d(M^∨) i
 origin: native
 compute: presented by generators and relations from a presentation of M; free case by basis
 engines: none
-formal: lean-categories LeanCategories.Modules.DividedPowers.dividedPowerAlgebraFunctor
+formal: mathlib DividedPowerAlgebra, DividedPowerAlgebra.dp, DividedPowerAlgebra.map ; lean-categories LeanCategories.Modules.DividedPowers.dividedPowerAlgebraFunctor ; new for the grading, the basis, Γ(M⊕N), base change and the duality with Sym
 needs: 035.free-commutative-algebra 035.quotient-by-ideal
 test: Γ²_ℤ(ℤ/2)≅ℤ/4 and Γ²_ℤ(ℤ/4)≅ℤ/8 ; not: Γ²(M)≅Sym²(M) for all M (Sym²(ℤ/2)=ℤ/2)
 from: api:075-A05 leaf:075-r05; Mathlib/RingTheory/DividedPowerAlgebra/Init.lean
@@ -301,7 +301,7 @@ why: none
 origin: native
 compute: for finite families componentwise; for infinite families elements are functions on I
 engines: Hecke: direct_product (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/StructureConstantAlgebra.jl)
-formal: mathlib AlgCat.HasLimits.limitCone (for associative algebras; CommAlgCat products from Pi.algebra)
+formal: mathlib AlgHom.pi, Pi.evalAlgHom, AlgHom.equalizer, instHasLimitsCommAlgCat
 needs: 035.forget-to-modules 025.product 001.limit
 test: ℤ×_{ℤ/2}ℤ={(a,b):a≡b mod 2} is a ℤ-algebra of rank 2 ; not: A×B is the coproduct of A and B
 from: cat:algebras:Algebras.CartesianProducts cat:unital_algebras:UnitalAlgebras.CartesianProducts op:unital_algebras:UnitalAlgebras.CartesianProducts.ParentMethods.one
@@ -314,7 +314,7 @@ why: none on the family; infinite tensor products need the units of A_i to form 
 origin: native
 compute: presentations: disjoint union of generators and of relations
 engines: Oscar: tensor_product (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/MPolyQuo.jl) ; Macaulay2: tensorCommutativity (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes/Tor.m2)
-formal: mathlib CommAlgCat.binaryCofan, CommAlgCat.binaryCofanIsColimit, Algebra.TensorProduct.lift
+formal: mathlib CommAlgCat.binaryCofan, CommAlgCat.binaryCofanIsColimit, Algebra.TensorProduct.lift, instHasColimitsCommAlgCat (all families) ; new for the infinite coproduct as filtered colimit of finite tensor products
 needs: 025.tensor 035.forget-to-modules
 test: ℤ/2⊗_ℤ ℤ/3=0 ; not: the legs A→A⊗B are always injective (ℤ/2→ℤ/2⊗ℤ/3=0)
 from: api:035-A05 api:035-A07 leaf:035-r05 leaf:035-r07 cat:commutative_algebras:CommutativeAlgebras.TensorProducts cat:algebras:Algebras.TensorProducts; Mathlib/Algebra/Category/CommAlgCat/Basic.lean
@@ -327,7 +327,7 @@ why: none
 origin: derived 035.free-commutative-algebra 001.coproduct
 compute: renaming of variables
 engines: none
-formal: mathlib MvPolynomial.algebraTensorAlgEquiv (one step), MvPolynomial.sumAlgEquiv
+formal: mathlib MvPolynomial.tensorEquivSum
 needs: 035.free-commutative-algebra 035.coproduct 001.coproduct
 test: ℚ[x]⊗ℚ[y]≅ℚ[x,y] ; not: R[S]⊗R[T]≅R[S×T]
 from: api:035-A05; Mathlib/Algebra/MvPolynomial/Equiv.lean
@@ -379,7 +379,7 @@ why: none
 origin: derived 075.subalgebra 035.forget-to-associative-algebras
 compute: membership for finitely generated A over a field: elimination (SAGBI or Gröbner of the graph)
 engines: Oscar: subalgebra_membership (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-affine-algebras.jl) ; Singular: algebra_containment, inSubring (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/algebra.lib)
-formal: mathlib Algebra.adjoin, Subalgebra
+formal: mathlib Subalgebra, Algebra.adjoin, Algebra.adjoin_range_eq_range_aeval, Subalgebra.gc_map_comap
 needs: 075.subalgebra 035.free-commutative-algebra
 test: x⁴+x²∈ℚ[x²] ; not: x³∈ℚ[x²]
 from: survey; Mathlib/Algebra/Algebra/Subalgebra/Basic.lean
@@ -405,7 +405,7 @@ why: none
 origin: native
 compute: over a field or ℤ with A finitely presented: normal form by Gröbner basis; equality in A/I is ideal membership
 engines: Oscar: quo, simplify (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/MPolyQuo.jl) ; Sage: QuotientRing (https://github.com/sagemath/sage/blob/develop/src/sage/rings/quotient_ring.py)
-formal: mathlib Ideal.Quotient.liftₐ, Ideal.Quotient.mkₐ
+formal: mathlib Ideal.Quotient.mkₐ, Ideal.Quotient.liftₐ, Ideal.relIsoOfSurjective (ideals of A/I)
 needs: 022.quotient 047.ideal 035.hom
 test: In ℚ[x,y]/(y²−x³), y⁴=x⁶ ; not: y=0 in this quotient (y²∈(x³) but y∉(y²−x³))
 from: api:035-A06 leaf:035-r06 cat:algebras:Algebras.Quotients op:algebras:Algebras.Quotients.ParentMethods.algebra_generators
@@ -418,7 +418,7 @@ why: none of S, J is assumed finite; finiteness is 035.finite-presentation
 origin: native
 compute: comparing two presentations: a supplied pair of mutually inverse maps is checked by ideal membership when the data are finite
 engines: Oscar: quo, hom (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/MPolyQuo.jl)
-formal: mathlib Algebra.Presentation, Algebra.Generators
+formal: mathlib Algebra.Generators, Algebra.Presentation, Algebra.Presentation.quotientEquiv, Algebra.Generators.self (S=|A|) ; new for Hom(A,B)={b : f_j(b)=0} and the category of presented algebras
 needs: 035.free-commutative-algebra 035.quotient-by-ideal
 test: ℚ presented over ℤ by generators y_n (n≥1) and relations n·y_n−1 ; not: ℚ has a finite presentation over ℤ
 from: api:035-A06 leaf:035-r06; Mathlib/RingTheory/Extension/Presentation/Basic.lean
@@ -444,7 +444,7 @@ why: Noetherian in the comparison with finite type: for R=k[x₁,x₂,…] the q
 origin: native
 compute: given a finite presentation all presentations with finitely many generators have finitely generated relation ideals, computed by substitution
 engines: none
-formal: mathlib Algebra.FinitePresentation
+formal: mathlib Algebra.FinitePresentation, Algebra.FinitePresentation.of_finiteType (R Noetherian), CommRingCat.isFinitelyPresentable_under (finitely presented implies compact) ; new for the converse
 needs: 035.presentation 035.finite-type
 test: ℤ[1/2]=ℤ[x]/(2x−1) is finitely presented ; not: finite type implies finite presentation over every R
 from: survey; Mathlib/RingTheory/FinitePresentation.lean
@@ -457,7 +457,7 @@ why: finite generation is the definition
 origin: derived 035.forget-to-modules 058.finitely-generated
 compute: for A=k[x]/I over a field: finite iff for each i some power of x_i is a leading monomial of I
 engines: Oscar: is_finite (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/MPolyMap/AffineAlgebras.jl) ; Singular: mapIsFinite, finitenessTest (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/algebra.lib)
-formal: mathlib Module.Finite, Algebra.IsIntegral
+formal: mathlib Module.Finite, Algebra.finite_iff_isIntegral_and_finiteType
 needs: 035.forget-to-modules 058.finitely-generated 035.integral-element
 test: ℤ[x]/(x²+1) is finite over ℤ, ℤ[x]/(2x−1) is not ; not: finite type implies finite (ℚ[x])
 from: survey; Mathlib/RingTheory/IntegralClosure/IsIntegral/Basic.lean
@@ -470,7 +470,7 @@ why: none
 origin: derived 035.from-structure-map 020.hom
 compute: identity on data
 engines: none
-formal: mathlib AlgCat.restrictScalars
+formal: mathlib AlgCat.restrictScalars (associative algebras), CategoryTheory.Under.map (with commAlgCatEquivUnder) ; new functor on CommAlgCat
 needs: 035.from-structure-map 035.forget-to-modules 025.restriction-of-scalars
 test: ℂ as ℝ-algebra restricted to ℚ is an infinite dimensional ℚ-algebra ; not: q^* is full for ℚ→ℚ(√2)
 from: api:035-A07; Mathlib/Algebra/Category/AlgCat/Basic.lean
@@ -483,7 +483,7 @@ why: none
 origin: derived 035.pushout 035.from-structure-map
 compute: apply q to the coefficients of a presentation
 engines: Oscar: map_coefficients (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-ideals.jl)
-formal: mathlib Algebra.TensorProduct.lift, Algebra.TensorProduct.leftAlgebra
+formal: mathlib CommRingCat.tensorProd (the functor on under categories of rings), Algebra.TensorProduct.lift ; new for the adjunction with restriction on CommAlgCat
 needs: 035.pushout 035.restriction-of-scalars 025.extension-of-scalars
 test: ℂ⊗_ℝ ℂ≅ℂ×ℂ ; not: a base change of a field is a field
 from: api:035-A07 leaf:035-r07
@@ -509,7 +509,7 @@ why: none
 origin: native
 compute: one element f: presentation above; localization at a prime of an affine algebra: standard bases with local orderings
 engines: Oscar: localization, inverted_set (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/localization_interface.jl)
-formal: mathlib IsLocalization, Localization, IsLocalization.lift
+formal: mathlib IsLocalization, IsLocalization.lift, IsLocalization.flat, IsLocalization.eq_iff_exists (the kernel), IsLocalization.Away.mvPolynomialQuotientEquiv
 needs: 035.presentation 023.fraction-field
 test: ℤ/6[1/2]≅ℤ/3 ; not: A→A[M⁻¹] is injective for all M
 from: survey; Mathlib/RingTheory/Localization/Basic.lean
@@ -522,7 +522,7 @@ why: none
 origin: native
 compute: kernel of the Jacobian matrix over A, computable for finitely presented A over a field
 engines: Macaulay2: derivation (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/AssociativeAlgebras.m2)
-formal: mathlib Derivation, Derivation.leibniz
+formal: mathlib Derivation, Derivation.instLieAlgebra ; new for derivations of R[S]/I as solutions of the Jacobian equations
 needs: 035.forget-to-modules 025.kernel
 test: Der_ℚ(ℚ[x],ℚ[x])=ℚ[x]·d/dx ; not: d(a)=0 forces a∈R (in characteristic p, d(x^p)=0)
 from: survey; Mathlib/RingTheory/Derivation/Basic.lean
@@ -535,7 +535,7 @@ why: no finiteness; finite support holds because each f_j is a polynomial
 origin: derived 035.from-structure-map 022.kahler-differentials
 compute: cokernel of the Jacobian matrix for finite presentations; no finiteness in the definition
 engines: Oscar: kaehler_differentials, exterior_derivative, de_rham_complex (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/deRhamComplexes.jl)
-formal: mathlib KaehlerDifferential.D, Derivation.liftKaehlerDifferential, KaehlerDifferential.span_range_derivation
+formal: mathlib KaehlerDifferential.D, KaehlerDifferential.linearMapEquivDerivation, Algebra.Presentation.differentials (the presentation by ∂f_j/∂x_s), KaehlerDifferential.tensorKaehlerEquiv (base change)
 needs: 035.derivations 035.presentation 025.cokernel 035.from-structure-map 022.kahler-differentials
 test: For A=ℚ[x,y]/(y²−x³): 2y·dy=3x²·dx in Ω ; not: Ω of this A is free of rank 1 (at the origin it needs 2 generators)
 from: api:035-A08 leaf:035-r08; Mathlib/RingTheory/Kaehler/Basic.lean
@@ -561,7 +561,7 @@ why: finite presentation separates smooth from formally smooth: a localization �
 origin: derived 035.from-structure-map 022.etale-decision
 compute: Jacobian criterion for finite presentations over a field: ideal of minors is the unit ideal
 engines: Hecke: is_etale (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl)
-formal: mathlib Algebra.FormallySmooth, Algebra.FormallyUnramified, Algebra.FormallyEtale, Algebra.Smooth, Algebra.Etale
+formal: mathlib Algebra.FormallySmooth.iff_comp_surjective, Algebra.FormallyUnramified.iff_comp_injective, Algebra.FormallyEtale.iff_comp_bijective, Algebra.Smooth, Algebra.Unramified, Algebra.Etale, Algebra.SubmersivePresentation (invertible Jacobian)
 needs: 035.kaehler-differentials 035.finite-presentation 035.from-structure-map 022.etale-decision
 test: ℤ[i][1/2] is étale over ℤ[1/2] ; not: ℤ[i] is étale over ℤ (2 is ramified)
 from: survey; Mathlib/RingTheory/Smooth/Basic.lean
@@ -574,7 +574,7 @@ why: finite projective: trace of an endomorphism of ℚ[x] over ℚ is not defin
 origin: derived 035.from-structure-map 022.trace-norm
 compute: a determinant over R once a basis is chosen; the value does not depend on it
 engines: Hecke: tr, norm, charpoly (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/Elem.jl) ; Sage: trace, norm (https://github.com/sagemath/sage/blob/develop/src/sage/rings/ring_extension.pyx)
-formal: mathlib Algebra.trace, Algebra.norm, charpoly_leftMulMatrix
+formal: mathlib Algebra.trace, Algebra.norm, LinearMap.charpoly, LinearMap.aeval_self_charpoly, Algebra.trace_trace, Algebra.norm_norm, LinearMap.trace_baseChange, LinearMap.det_baseChange (modules with a finite basis) ; new for A projective without a basis, where Mathlib's trace is 0 and its norm 1
 needs: 075.left-regular-representation 035.forget-to-modules 035.from-structure-map 022.trace-norm
 test: N_{ℤ[√2]/ℤ}(1+√2)=−1, trace 2 ; not: an algebra map A→B satisfies Tr_B(f(a))=Tr_A(a) (ℤ→ℤ², 1↦(1,1): 2≠1)
 from: survey; Mathlib/RingTheory/Trace/Defs.lean
@@ -600,7 +600,7 @@ why: finite module: R[b] for b=1/2 over ℤ is not finite and 1/2 is not integra
 origin: derived 035.from-structure-map 022.integral-element
 compute: for fields and affine algebras: b is integral iff a monic polynomial lies in the elimination ideal
 engines: Oscar: integral_basis (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-affine-algebras.jl) ; Singular: mapIsFinite, normal (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/normal.lib)
-formal: mathlib IsIntegral, integralClosure, IsIntegral.add
+formal: mathlib IsIntegral, integralClosure, IsIntegral.fg_adjoin_singleton, AlgHom.mapIntegralClosure, integralClosure_idem
 needs: 035.subalgebra 035.presentation 035.from-structure-map 022.integral-element
 test: (1+√5)/2 is integral over ℤ ; not: 1/2 is integral over ℤ
 from: survey; Mathlib/RingTheory/IntegralClosure/IsIntegralClosure/Defs.lean
@@ -613,7 +613,7 @@ why: injective: the map of the nodal cubic ℚ[x,y]/(y²−x²−x³)→ℚ, x,y
 origin: derived 035.from-structure-map 022.integral-closure-in
 compute: Grauert–Remmert–de Jong algorithm for affine domains over a perfect field
 engines: Oscar: normalization, integral_basis (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-affine-algebras.jl) ; Singular: normal, normalP, isNormal (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/normal.lib)
-formal: mathlib integralClosure, IsIntegrallyClosed
+formal: mathlib integralClosure, IsIntegrallyClosed (the notions) ; new for the ring Ã in Q(A), its universal map and the finiteness over a field
 needs: 035.integral-element 035.localization 035.from-structure-map 022.integral-closure-in
 test: The normalization of ℚ[x,y]/(y²−x³) is ℚ[t], t=y/x ; not: ℚ[x,y]/(y²−x³) is normal
 from: survey; Mathlib/RingTheory/IntegralClosure/IntegrallyClosed.lean
@@ -626,7 +626,7 @@ why: finite type over a field only for the formula: dim ℤ=1 while its fraction
 origin: derived 035.forget-to-commutative-rings 022.krull-dimension
 compute: for k[x]/I: from the leading monomial ideal of I; over ℤ: maximum over generic and special fibres
 engines: Oscar: dim, krull_dim (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/MPolyQuo.jl) ; Sage: dimension (https://github.com/sagemath/sage/blob/develop/src/sage/rings/polynomial/multi_polynomial_ideal.py)
-formal: mathlib ringKrullDim
+formal: mathlib ringKrullDim ; new for the equality with the transcendence degree of A/𝔭
 needs: 035.forget-to-commutative-rings
 test: dim ℚ[x,y]/(xy,x²)=1 and dim ℤ[x]=2 ; not: dim ℤ[x]=1
 from: api:035-A09 leaf:035-r09; Mathlib/RingTheory/KrullDimension/Basic.lean
@@ -639,7 +639,7 @@ why: field: ℤ[1/2] is algebraic over ℤ, so the only candidate is ℤ itself,
 origin: native
 compute: generic linear or triangular change of coordinates, then Gröbner basis
 engines: Oscar: noether_normalization (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-affine-algebras.jl) ; Singular: noetherNormal (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/algebra.lib)
-formal: mathlib exists_integral_inj_algHom_of_fg
+formal: mathlib exists_integral_inj_algHom_of_fg ; new for d=dim A and the linear combinations over an infinite field
 needs: 035.finite-algebra 035.krull-dimension
 test: ℚ[x,y]/(xy−1) is finite over ℚ[x+y] ; not: it is finite over ℚ[x]
 from: survey; Mathlib/RingTheory/NoetherNormalization.lean
@@ -652,7 +652,7 @@ why: domain over a field: in k[x,y,z]/(xz,yz) both {z} and {x,y} are maximal ind
 origin: derived 035.free-commutative-algebra 035.image-factorization
 compute: elimination ideal of relations is 0; Jacobian rank in characteristic 0
 engines: Oscar: is_algebraically_independent, is_algebraically_independent_with_relations (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-affine-algebras.jl) ; Singular: algDependent, alg_kernel (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/algebra.lib)
-formal: mathlib AlgebraicIndependent, Algebra.trdeg
+formal: mathlib AlgebraicIndependent, Algebra.trdeg, IsTranscendenceBasis.lift_cardinalMk_eq_trdeg
 needs: 035.free-commutative-algebra 035.image-factorization
 test: x+y, xy are independent in ℚ[x,y] ; not: x², x³ are independent in ℚ[x]
 from: survey; Mathlib/RingTheory/AlgebraicIndependent/Basic.lean
@@ -665,7 +665,7 @@ why: finitely many idempotents: a product 𝔽₂^ℕ has no finest finite decom
 origin: native
 compute: primary decomposition of 0 grouped by connected components, for affine algebras; for finite dimensional algebras linear algebra
 engines: Hecke: central_primitive_idempotents, decompose (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl) ; Sage: primary_decomposition (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/finite_dimensional_algebras/finite_dimensional_algebra.py)
-formal: mathlib CompleteOrthogonalIdempotents, CompleteOrthogonalIdempotents.ringEquivOfComm
+formal: mathlib CompleteOrthogonalIdempotents.ringEquivOfComm, instBooleanAlgebraSubtypeIsIdempotentElem (Idem(A)) ; new for the finest decomposition and the functor Idem
 needs: 035.product 035.presentation
 test: ℤ/6≅ℤ/2×ℤ/3 by e=3, 1−e=4 ; not: ℤ[x]/(x²−1) is a product of two copies of ℤ (its idempotents are 0 and 1)
 from: survey; Mathlib/RingTheory/Idempotents.lean

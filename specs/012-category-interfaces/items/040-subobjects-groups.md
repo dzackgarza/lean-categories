@@ -275,7 +275,7 @@ why: finite G: ℤ has infinitely many subgroups (truth for finiteness of the li
 origin: native
 compute: cyclic extension; lifting through the solvable radical; abelian groups by formula
 engines: GAP: ConjugacyClassesSubgroups, LatticeSubgroups, NormalSubgroups, CharacteristicSubgroups (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; GAP: AllSubgroups (https://github.com/gap-system/gap/blob/v4.14.0/lib/teaching.g) ; Sage: conjugacy_classes_subgroups, subgroups, normal_subgroups (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; Sage: all_subgroups (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/abelian_gps/abelian_group_gap.py) ; Oscar: subgroup_classes (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl) ; Oscar: normal_subgroups (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/sub.jl)
-formal: new
+formal: mathlib Subgroup.Normal, Subgroup.Characteristic (the predicates), MulAction.orbitRel (for the conjugation action of ConjAct G on subgroups) ; new for the listing and the counts
 needs: 040.conjugate-subgroups 040.normal-subgroup
 test: S₄ has 30 subgroups in 11 classes. not: A₄ has a subgroup of order 6.
 from: m:groups:all_subgroups m:groups:subgroups m:groups:conjugacy_classes_subgroups m:groups:normal_subgroups m:groups:number_of_subgroups
@@ -379,7 +379,7 @@ why: finite for nilpotency and computation (truth, computability).
 origin: native
 compute: finite
 engines: GAP: FrattiniSubgroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: frattini_subgroup (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; Oscar: frattini_subgroup (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl)
-formal: mathlib frattini
+formal: mathlib frattini, frattini_nongenerating (one direction, for a coatomic subgroup lattice), frattini_nilpotent (finite G) ; new for equality with the set of nongenerators and Φ=G'G^p for p-groups
 needs: 040.maximal-and-minimal
 test: Φ(ℤ/4)=2ℤ/4. not: Φ(H)⊆Φ(G) for each H≤G.
 from: m:groups:frattini_subgroup
@@ -418,7 +418,7 @@ why: chain conditions for existence: ℤ has none (truth).
 origin: native
 compute: finite: constructive recognition; pc groups directly
 engines: GAP: CompositionSeries, ChiefSeries, DisplayCompositionSeries (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: composition_series (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; SymPy: composition_series (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/fp_groups.py) ; Oscar: composition_series, chief_series (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/sub.jl)
-formal: mathlib CompositionSeries.jordan_holder
+formal: mathlib CompositionSeries.jordan_holder (for a JordanHolderLattice) ; new for groups (no such instance on subgroups) and for chief series
 needs: 040.normal-subgroup 013.is-simple
 test: S₄ has factors 2,3,2,2. not: the factors determine G (ℤ/4,V₄).
 from: m:groups:composition_series
@@ -431,7 +431,7 @@ why: finite, or pc groups with N abelian by linear equations (computability).
 origin: native
 compute: these
 engines: GAP: ComplementClassesRepresentatives (https://github.com/gap-system/gap/blob/v4.14.0/lib/grppccom.gd) ; Oscar: complement_classes (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl)
-formal: mathlib Subgroup.IsComplement
+formal: mathlib Subgroup.IsComplement, SemidirectProduct.mulEquivSubgroup, GroupExtension.Splitting, GroupExtension.IsConj (sections and their N-conjugacy) ; new for the bijection of the classes with nonabelian H¹
 needs: 040.lattice 040.transversal
 test: ⟨(12)⟩ complements A₃ in S₃. not: 2ℤ/4 has a complement.
 from: ; Mathlib/GroupTheory/Complement.lean
@@ -444,7 +444,7 @@ why: no general decision; arithmetic groups and finitely generated subgroups of 
 origin: native
 compute: these cases by index computations
 engines: none
-formal: mathlib Subgroup.Commensurable
+formal: mathlib Subgroup.Commensurable, Subgroup.Commensurable.commensurator
 needs: 040.index 040.lattice
 test: 2ℤ~3ℤ in ℚ. not: ℤ~0.
 from: ; Mathlib/GroupTheory/Commensurable.lean
@@ -457,7 +457,7 @@ why: finite for listing (computability).
 origin: native
 compute: finite
 engines: GAP: SubdirectProducts, SubdirectProduct (https://github.com/gap-system/gap/blob/v4.14.0/lib/gprd.gd)
-formal: mathlib Subgroup.goursat
+formal: mathlib Subgroup.goursat (existence of the quintuple) ; new for its uniqueness and the bijection
 needs: 040.normal-subgroup 040.quotient-functor 013.limit
 test: graph of θ: G≅H is the case N=M=1. not: subgroups of G×H are products.
 from: ; Mathlib/GroupTheory/Goursat.lean

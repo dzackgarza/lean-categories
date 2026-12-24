@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: finite distributive H: join of {z : z∧x ≤ y}.
 engines: none
-formal: mathlib HeytAlg (HeytingAlgebra)
+formal: mathlib HeytingAlgebra, le_himp_iff, HeytAlg
 needs: distributive-lattices.is-distributive bounded-lattices.bounded-lattice preorders.galois-connection
 test: in the 3-chain 0<a<1: a ⇒ 0 = 0. not: in the 3-chain a ⇒ 0 = a.
 from: ; Mathlib Order/Heyting/Basic.lean
@@ -41,7 +41,7 @@ why: none
 origin: derived bounded-lattices.forget-to-lattices order-lattices.limit
 compute: as order-lattices.limit.
 engines: none
-formal: new limits in HeytAlg
+formal: mathlib Pi.instHeytingAlgebra (products of objects); new limits in the category HeytAlg
 needs: heyting-algebras.implication order-lattices.limit
 test: product of two chains with componentwise ⇒. not: a sublattice of a Heyting algebra with bounds is closed under ⇒.
 from: ; survey 2.3
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: finite H.
 engines: Sage: FiniteLatticePoset.skeleton (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html)
-formal: mathlib Heyting.Regular
+formal: mathlib Heyting.Regular, Heyting.Regular.toRegular (as order map); new that x ↦ x** is a Heyting map and the left adjoint HeytAlg → BoolAlg
 needs: heyting-algebras.implication 007.boolean-algebra
 test: skeleton of divisors of 12 is {1,3,4,12}. not: S(H) is always a sublattice of H.
 from: m:orders:skeleton; Mathlib Order/Heyting/Regular.lean
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: for finite posets by exhaustive check; for infinite posets no algorithm from a decidable relation alone, so a proof must be supplied
 engines: Sage: FiniteLatticePoset.is_stone (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html)
-formal: new Stone identity for pseudocomplemented lattices
+formal: lean-categories CasCatalogue.ClassifierIdentity.IsStone (finite bounded distributive lattices); new for infinite ones
 needs: heyting-algebras.skeleton bounded-lattices.pseudocomplement
 test: opens of an extremally disconnected space. not: the 5-element lattice of lower sets of the poset with two minimal elements below one top.
 from: m:orders:is_stone cat:lattice_posets:LatticePosets.Stone op:lattice_posets:LatticePosets.SubcategoryMethods.Stone op:lattice_posets:LatticePosets.Stone.ParentMethods.is_stone

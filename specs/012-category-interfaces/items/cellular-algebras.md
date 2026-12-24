@@ -15,7 +15,7 @@ why: finite Λ and T(λ): Graham–Lehrer theory uses finite rank for the classi
 origin: native
 compute: axioms are a finite check on products b·C^λ_{st}
 engines: Sage: CellularBasis, cell_poset, cell_module_indices, product_on_basis (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/cellular_basis.py)
-formal: new on Module.Basis indexed by a sigma type
+formal: new (data on Module.Basis indexed by a sigma type)
 needs: algebras-with-basis.from-structure-constants 008.poset
 test: M_n(R): Λ one point, C_{st}=E_{st}, ι transpose ; not: the cells of a cell datum are subalgebras
 from: cat:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.Cellular op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.SubcategoryMethods.Cellular op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.Cellular.ParentMethods.cell_poset op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.Cellular.ParentMethods.cell_module_indices op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.Cellular.ParentMethods.cells op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.Cellular.ParentMethods.cellular_basis; Graham–Lehrer 1996

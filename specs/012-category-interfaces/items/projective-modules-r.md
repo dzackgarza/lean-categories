@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: as 025.is-projective.
 engines: CAP: IsProjective (https://github.com/homalg-project/CAP_project/blob/master/CAP/gap/MethodRecord.gi) ; QPA: IsProjectiveModule (https://github.com/gap-packages/qpa/blob/master/lib/module.gd)
-formal: mathlib Module.Projective.of_lifting_property'
+formal: mathlib Module.Projective.of_lifting_property', Module.Projective.of_split (from a section), Module.projective_def' (dual basis)
 needs: 025.is-projective
 test: Image of an idempotent endomorphism of R^(X). not: Z/2 over Z.
 from: ; Mathlib, the declaration under formal
@@ -80,7 +80,7 @@ why: Finite presentation (truth): Q over Z.
 origin: derived 025.is-flat 025.tensor-direct-sum
 compute: total.
 engines: none
-formal: mathlib Module.Flat.projective_of_finitePresentation
+formal: mathlib Module.Flat.of_projective, Module.Flat.projective_of_finitePresentation (converse over commutative R) ; new the converse over noncommutative rings and perfect rings
 needs: 025.is-flat 025.tensor-direct-sum projective-modules-r.projective-module
 test: Z^(N) is flat. not: finitely generated flat implies projective for all commutative R (a countable product of fields modulo the ideal of finitely supported elements).
 from: ; Mathlib, the declaration under formal
@@ -93,7 +93,7 @@ why: F is not finitely generated in general (truth): over Z/6, 2Z/6+F=F forces F
 origin: native
 compute: F=(P+Q)^(N) for P+Q free.
 engines: none
-formal: new from projective-modules-r.inclusion
+formal: mathlib Module.free_of_flat_of_isLocalRing (finite modules over a commutative local ring) ; new the swindle and Kaplansky's theorems
 needs: projective-modules-r.inclusion 025.direct-sum
 test: 2Z/6 + (Z/6)^(N)=(Z/6)^(N). not: P+R^n is free for every finitely generated projective P.
 from: ; standard theory
@@ -119,7 +119,7 @@ why: Finite generation (truth): id of K^(N) has no trace. Commutativity: for gen
 origin: derived projective-modules-r.dualizable 025.evaluation-pairing
 compute: finite sum.
 engines: AbstractAlgebra: tr of a matrix of f ; Hecke: tr
-formal: mathlib LinearMap.trace
+formal: mathlib LinearMap.trace (free modules with a finite basis; 0 by convention otherwise) ; new the trace for projective modules that are not free
 needs: projective-modules-r.dualizable 025.evaluation-pairing
 test: tr(id)=2 on R^2. not: tr(fg)=tr(f)tr(g).
 from: api:025-A15 leaf:025-r15 ; Mathlib, the declaration under formal
@@ -132,7 +132,7 @@ why: Finitely generated projective, commutative (truth): needed for top powers. 
 origin: derived 025.exterior-power projective-modules-r.rank
 compute: an idempotent presentation: determinant of (f+1) on R^n.
 engines: AbstractAlgebra: det of a matrix of f ; Hecke: det
-formal: mathlib LinearMap.det
+formal: mathlib LinearMap.det (free modules with a finite basis; 1 by convention otherwise) ; new the determinant for projective modules that are not free
 needs: 025.exterior-power projective-modules-r.dual-basis projective-modules-r.rank
 test: det(2 on Z^3)=8. not: det(f+g)=det f+det g.
 from: api:025-A15 leaf:025-r15 ; Mathlib, the declaration under formal
@@ -158,7 +158,7 @@ why: Finitely generated projective (truth) for local constancy: over R=F_2^N wit
 origin: derived 030.fibre-dimension
 compute: Fitting ideals of a presentation: idempotents of R.
 engines: none
-formal: mathlib Module.rankAtStalk
+formal: mathlib Module.rankAtStalk, Module.isLocallyConstant_rankAtStalk, Module.rankAtStalk_prod, Module.rankAtStalk_tensorProduct
 needs: 030.fibre-dimension projective-modules-r.projective-module
 test: 3Z/6 over Z/6 has rank 1 at (2) and 0 at (3). not: equal rank implies isomorphic.
 from: ; Mathlib, the declaration under formal
@@ -171,7 +171,7 @@ why: Finite generation is automatic from L tensor L'=R (only finitely many terms
 origin: derived 025.tensor-monoidal projective-modules-r.dualizable projective-modules-r.rank
 compute: a finitely generated ideal L containing a nonzerodivisor of a commutative ELA ring: L·(R:L)=R.
 engines: none
-formal: mathlib Module.Invertible
+formal: mathlib Module.Invertible, CommRing.Pic, CommRing.Pic.functor
 needs: 025.tensor-monoidal projective-modules-r.dualizable projective-modules-r.rank 025.exterior-power
 test: (2,1+sqrt(-5)) in Z[sqrt(-5)], L^2=(2)≅R. not: L is always free.
 from: ; Mathlib, the declaration under formal
@@ -184,7 +184,7 @@ why: Finitely presented in the second condition (truth): R=prod_N F_2, P=R/F_2^(
 origin: native
 compute: Fitting ideals (030.rank-strata).
 engines: Singular: isLocallyFree (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib)
-formal: mathlib Module.projective_of_localization_maximal
+formal: mathlib Module.projective_of_localization_maximal (from finitely presented with projective localizations), Module.freeLocus_eq_univ (finite flat modules have free stalks), Module.finitePresentation_of_projective ; new the equivalence with a finite cover by D(f_i)
 needs: 025.local-global projective-modules-r.is-flat 030.rank-strata
 test: An ideal of a Dedekind domain. not: it is globally free.
 from: ; Mathlib, the declaration under formal
@@ -210,7 +210,7 @@ why: PID (truth): Z/6 and Z[sqrt(-5)].
 origin: native
 compute: finitely generated: 058.structure-theorem.
 engines: none
-formal: mathlib Submodule.nonempty_basis_of_pid
+formal: mathlib Submodule.nonempty_basis_of_pid (submodules of free modules of finite rank) ; new infinite rank and Dedekind domains and Quillen–Suslin
 needs: projective-modules-r.projective-module 057.submodules-over-pid 057.quillen-suslin
 test: Subgroups of Z^(N) are free. not: subgroups of Z^N are free.
 from: ; Mathlib, the declaration under formal

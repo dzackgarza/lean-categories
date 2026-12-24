@@ -15,7 +15,7 @@ why: Artinian: ℤ, k[x] have J=0; dim finite for the short criterion
 origin: native
 compute: J(A)=0 by finite-dimensional-algebras.radical
 engines: Sage: SemisimpleAlgebras, radical_basis (https://github.com/sagemath/sage/blob/develop/src/sage/categories/semisimple_algebras.py) ; Hecke: is_semisimple (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl) ; GAP: RadicalOfAlgebra (https://github.com/gap-system/gap/blob/master/lib/algebra.gd)
-formal: mathlib IsSemisimpleRing
+formal: mathlib IsSemisimpleRing, IsSemisimpleRing.isSemisimpleModule, isSemisimpleRing_iff_pi_matrix_divisionRing, isSemisimpleRing_mulOpposite_iff, IsArtinianRing.isSemisimpleRing_iff_jacobson
 needs: 020.semisimple-decomposition finite-dimensional-algebras.radical
 test: ℚ[S₃] ; not: k[x] is semisimple since J=0
 from: cat:semisimple_algebras:SemisimpleAlgebras cat:semisimple_algebras:SemisimpleAlgebras.FiniteDimensional op:algebras:Algebras.SubcategoryMethods.Semisimple op:semisimple_algebras:SemisimpleAlgebras.ParentMethods.radical_basis cat:finite_dimensional_semisimple_algebras_with_basis:FiniteDimensionalSemisimpleAlgebrasWithBasis op:finite_dimensional_semisimple_algebras_with_basis:FiniteDimensionalSemisimpleAlgebrasWithBasis.ParentMethods.radical_basis
@@ -106,7 +106,7 @@ why: splitting: Galois descent makes coefficients lie in k
 origin: native
 compute: from the regular representation by extracting an n-th root in k[x], or in a splitting field
 engines: Hecke: normred, trred, reduced_charpoly (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AlgQuat.jl)
-formal: new from Matrix.charpoly and descent
+formal: lean-categories BrauerGroup/SplittingOfCSA.lean:183 (degree), :204 (splitting over an algebraic closure) ; new for Prd, Trd and Nrd (from Matrix.charpoly and descent)
 needs: semisimple-algebras.central-simple 075.left-regular-representation
 test: quaternions: x²−Trd x+Nrd ; not: Nrd is always surjective (ℍ: positive)
 from: cap:quaternions.reduced-characteristic-polynomial
@@ -132,7 +132,7 @@ why: finitely generated projective faithful: definition of invertibility in the 
 origin: native
 compute: check on fibres at maximal ideals when finite free
 engines: none
-formal: mathlib IsAzumaya
+formal: mathlib IsAzumaya, AlgHom.mulLeftRight, Algebra.IsCentral.instIsAzumaya ; new for the étale local form, separability, ideals and base change
 needs: semisimple-algebras.separable-algebra semisimple-algebras.central-simple 077.enveloping-ring
 test: End_R(P), P finitely generated projective faithful ; not: ℤ-quaternions (−1,−1) are Azumaya over ℤ (fail at 2)
 from: survey; Mathlib/Algebra/Azumaya/Defs.lean
@@ -145,7 +145,7 @@ why: Galois finite: normal basis and centrality
 origin: native
 compute: structure constants over a basis of L
 engines: Hecke: cyclic_algebra (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AlgCyc.jl)
-formal: new from SkewMonoidAlgebra with cocycle
+formal: lean-categories BrauerGroup/Mathlib/Algebra/CrossProduct/CentralSimple.lean:71 (ring), :164 (u_σu_τ), :194 (central), :277 (simple), :287 (asCSA) ; new for cyclic algebras and H²(G,L^×) ≅ Br(L/k)
 needs: semisimple-algebras.brauer-group 084.group-cohomology 076.module-algebra-smash
 test: (ℂ/ℝ,conj,−1)=ℍ ; not: every division algebra is a crossed product
 from: survey
@@ -171,7 +171,7 @@ why: A/K separable for finiteness of overorders: K[ε] has infinite chains R+a^{
 origin: native
 compute: p-maximal overorders by radical idealizers
 engines: Hecke: maximal_order, discriminant, locally_free_class_group (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAssAbsOrd/SFC.jl)
-formal: new from IsIntegralClosure-type lattices
+formal: mathlib Submodule.IsLattice (lattices in K-spaces) ; new for orders, maximality, discriminants and class sets
 needs: semisimple-algebras.reduced-norm-trace 035.normalization 057.projective-torsion-free
 test: M_n(R)⊆M_n(K) ; not: maximal orders are unique
 from: survey; Reiner

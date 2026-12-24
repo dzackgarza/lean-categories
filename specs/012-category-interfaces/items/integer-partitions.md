@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.partition {Partition, Partitions} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/partition.html), sage.combinat.partition Partitions_all.{from_exp, from_frobenius_coordinates, from_zero_one, from_beta_numbers}, sage.combinat.partition Partition.{size, length, to_exp, to_list, frobenius_coordinates, zero_one_sequence, beta_numbers}; Oscar: partition (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/EnumerativeCombinatorics/partitions.jl); GAP: Partitions (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd)
-formal: mathlib Nat.Partition | mathlib YoungDiagram
+formal: mathlib Nat.Partition, YoungDiagram, YoungDiagram.equivPartition, YoungDiagram.equivListRowLens ; new for Frobenius coordinates, zero-one sequences and beta numbers
 needs: 021.free-commutative-monoid
 test: (3,1,1) has Frobenius rank 1 and coordinates (2|2); not: (1,2) is a partition.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.partition Partition.*
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.partition Partition.{conjugate, is_symmetric} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/partition.html); Oscar: conjugate (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/EnumerativeCombinatorics/partitions.jl)
-formal: mathlib YoungDiagram.transpose
+formal: mathlib Nat.Partition.conjugate, Nat.Partition.conjugate_conjugate, YoungDiagram.transpose, YoungDiagram.transposeOrderIso ; new for the antiautomorphism of dominance
 needs: integer-partitions.partition
 test: (3,1)' = (2,1,1); not: conjugation preserves dominance.
 from: cap:combinatorics.enumeration-and-structures
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.partition Partition.{cells, arm_length, leg_length, hook_length, hook_lengths, content, residue, rim, hook_product, upper_hook, lower_hook, generalized_pochhammer_symbol, arms_legs_coeff, weighted_size} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/partition.html); Oscar: hook_length (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/EnumerativeCombinatorics/tableaux.jl), hook_lengths
-formal: new
+formal: mathlib YoungDiagram.cells, YoungDiagram.rowLen, YoungDiagram.colLen ; new for arm, leg, content, hooks, rim, residues, addable and removable cells
 needs: integer-partitions.partition
 test: f^λ = n!/Πh; not: Σh = n² for every λ.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.partition Partition.*
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.partition Partition.{is_regular, is_restricted, glaisher_franklin, glaisher_franklin_inverse, is_k_bounded, k_irreducible} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/partition.html), sage.combinat.partition {RegularPartitions, RestrictedPartitions_generic}
-formal: mathlib Nat.Partition.odds | mathlib Nat.Partition.distincts
+formal: mathlib Nat.Partition.countRestricted (e-regular), Nat.Partition.restricted, Nat.Partition.card_restricted_eq_card_countRestricted (Glaisher, as equality of counts) ; new for e-restricted, the bijections, k-bounded and irreducible partitions
 needs: integer-partitions.conjugate
 test: odd parts ↔ distinct parts; not: e-regular = e-restricted.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.partition *
@@ -145,7 +145,7 @@ why: none
 origin: native
 compute: exact
 engines: Sage: sage.combinat.partition {number_of_partitions, number_of_partitions_length, number_of_partitions_max_length_max_part, PartitionsInBox, Partitions_parts_in} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/partition.html), sage.combinat.partition Partition.crank; GAP: NrPartitions (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd); Oscar: number_of_partitions (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/EnumerativeCombinatorics/partitions.jl)
-formal: mathlib Nat.Partition
+formal: mathlib Nat.Partition.genFun, Nat.Partition.hasProd_genFun, Nat.Partition.hasProd_powerSeriesMk_card_restricted (parts in a set; all parts give p(n)) ; new for Gaussian binomials, the exact evaluation, rank and crank
 needs: integer-partitions.partition
 test: p(5) = 7; not: p(n) is multiplicative.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.partitions *
@@ -171,7 +171,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.skew_partition {SkewPartition, SkewPartitions} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/skew_partition.html), sage.combinat.skew_partition SkewPartition.{is_ribbon, is_connected, overlap, conjugate, row_lengths, to_dag}
-formal: mathlib YoungDiagram
+formal: new (pairs μ ≤ λ of mathlib YoungDiagram)
 needs: integer-partitions.young-lattice
 test: (3,2)/(1) has size 4; not: the cell set determines (λ,μ).
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.skew_partition *

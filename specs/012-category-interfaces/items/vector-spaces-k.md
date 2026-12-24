@@ -15,7 +15,7 @@ why: Division ring (truth): over Z/6 all modules are projective and Z/2 is not f
 origin: native
 compute: total.
 engines: none
-formal: mathlib Module.Free.of_divisionRing
+formal: mathlib Module.Free.of_divisionRing ; new for the converse
 needs: 025.from-scalar-operation 057.free
 test: Q-vector spaces. not: Z-modules.
 from: cat:vector_spaces:VectorSpaces ; Mathlib, the declaration under formal
@@ -28,7 +28,7 @@ why: Uses the axiom of choice for infinite dimension (it is equivalent to it ove
 origin: native
 compute: V given by a finite generating set with decidable linear dependence: greedy selection.
 engines: Sage: vector space basis ; Magma: ExtendBasis
-formal: mathlib Module.Basis.ofVectorSpace
+formal: mathlib Module.Basis.ofVectorSpace, Module.Basis.extend, Module.Basis.ofSpan, mk_eq_mk_of_basis
 needs: 025.is-linearly-independent 025.is-generating-family vector-spaces-k.as-modules
 test: (1,1),(1,2) in Q^2. not: a basis of the reals over Q can be listed by an algorithm.
 from: ; Mathlib, the declaration under formal
@@ -41,7 +41,7 @@ why: V,W finite-dimensional in the formula for Hom (truth): dim Hom(K^(N),K)=dim
 origin: derived 030.rank
 compute: V finitely presented over a computable division ring: elimination.
 engines: Oscar: vector_space_dim (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/SubquoModule.jl) ; QPA: Dimension (https://github.com/gap-packages/qpa/blob/master/lib/module.gd) ; Sage: dimension ; Macaulay2: rank (https://github.com/Macaulay2/M2/blob/master/M2/Macaulay2/packages/Macaulay2Doc/functions/rank-doc.m2)
-formal: mathlib rank_eq_card_basis
+formal: mathlib rank_eq_card_basis, rank_tensorProduct, Module.finrank_linearMap, Submodule.rank_quotient_add_rank
 needs: 030.rank vector-spaces-k.basis-exists
 test: dim K[x]=aleph_0, dim K^N is uncountable. not: dim V=card V.
 from: op:vector_spaces:VectorSpaces.ParentMethods.dimension ; Mathlib, the declaration under formal
@@ -67,7 +67,7 @@ why: none
 origin: derived 028.complement vector-spaces-k.basis-exists
 compute: extend a basis of U to V.
 engines: none
-formal: mathlib Submodule.exists_isCompl
+formal: mathlib Submodule.exists_isCompl ; new for the torsor of complements
 needs: 028.complement vector-spaces-k.basis-exists
 test: Complement of K(1,1) in K^2: K(1,0). not: a complement is canonical.
 from: ; Mathlib, the declaration under formal
@@ -80,7 +80,7 @@ why: Finite dimension in the last statement (truth): the shift on K^(N).
 origin: derived 027.rank-nullity 027.equivalence-and-conjugacy
 compute: echelon form.
 engines: none
-formal: mathlib LinearMap.rank_range_add_rank_ker
+formal: mathlib LinearMap.rank_range_add_rank_ker, LinearMap.injective_iff_surjective_of_finrank_eq_finrank ; new for the classification by rank, nullity and corank
 needs: 027.rank-nullity 027.equivalence-and-conjugacy vector-spaces-k.all-subspaces-split
 test: Rank 1 maps K^2->K^2 are one class. not: rank f=rank g implies conjugate.
 from: ; Mathlib, the declaration under formal
@@ -93,7 +93,7 @@ why: Finite dimension (truth) as stated.
 origin: derived 025.dual 028.annihilator-duality
 compute: finite dimension: transposed maps.
 engines: none
-formal: mathlib Module.eval_ker
+formal: mathlib Module.eval_ker, rank_dual_eq_card_dual_of_aleph0_le_rank, Subspace.dualAnnihilator_dualCoannihilator_eq, Subspace.orderIsoFiniteDimensional
 needs: 025.dual 025.double-dual 028.annihilator-duality vector-spaces-k.basis-exists
 test: (K[x])^*≅K^N. not: every subspace of V^* is U^perp for some U (infinite dim V).
 from: cat:vector_spaces:VectorSpaces.DualObjects ; Mathlib, the declaration under formal
@@ -106,7 +106,7 @@ why: Finite dimension as stated (truth): id of K^(N) has infinite rank.
 origin: derived 025.hom-tensor-comparison 025.tensor-direct-sum
 compute: total.
 engines: none
-formal: mathlib dualTensorHom
+formal: mathlib dualTensorHom, dualTensorHom_bijective, Module.Flat (exactness) ; new for injectivity, the image and the intersection formula
 needs: 025.hom-tensor-comparison 025.tensor-direct-sum vector-spaces-k.as-modules
 test: The rank of a tensor in V tensor W is the rank of V^*->W. not: V^* tensor W^*->(V tensor W)^* is onto for infinite dimension of both.
 from: cat:vector_spaces:VectorSpaces.TensorProducts ; Mathlib, the declaration under formal
@@ -119,7 +119,7 @@ why: The restriction is this subcategory; Vect_K itself has all dimensions.
 origin: derived 059.finite-free vector-spaces-k.as-modules
 compute: all operations of 025 are finite linear algebra over a computable field.
 engines: Magma: VectorSpace (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations) ; Oscar: vector_space ; Sage: VectorSpace
-formal: mathlib FiniteDimensional
+formal: mathlib FiniteDimensional, FGModuleCat, FGModuleCat.instAbelian ; new for the equality with the dualizable objects
 needs: 059.finite-free vector-spaces-k.as-modules matrices-r.to-modules
 test: Hom(K^2,K^3) has dimension 6. not: K^N is an object.
 from: cat:vector_spaces:VectorSpaces.FiniteDimensional cat:modules:Modules.FiniteDimensional op:modules:Modules.SubcategoryMethods.FiniteDimensional cat:vector_spaces:VectorSpaces.FiniteDimensional.TensorProducts cat:modules:Modules.FiniteDimensional.TensorProducts ; Mathlib, the declaration under formal
@@ -132,7 +132,7 @@ why: d finite for transitivity (truth): then the codimension is determined by d 
 origin: derived 028.lattice 025.exterior-power
 compute: K finite: enumeration by reduced echelon forms.
 engines: none
-formal: new from 028.lattice and vector-spaces-k.dimension (Module.Grassmannian of Mathlib parametrises submodules with projective quotient of rank k)
+formal: new from 028.lattice and vector-spaces-k.dimension ; mathlib Module.Grassmannian (submodules with projective quotient of rank k: subspaces of codimension k) ; lean-categories LeanCategories/Topology/RealGrassmannian.lean (quotient of orthonormal frames in ℝ^k)
 needs: 028.lattice 025.exterior-power vector-spaces-k.dimension
 test: |Gr_1(F_2^3)|=7. not: Gr_d(V) is a vector space.
 from: ; standard theory
@@ -145,7 +145,7 @@ why: k in K division rings; no finiteness, the product is of cardinals.
 origin: derived 025.restriction-of-scalars 025.extension-of-scalars
 compute: finite values.
 engines: none
-formal: mathlib rank_mul_rank
+formal: mathlib rank_mul_rank, Module.rank_baseChange
 needs: 025.restriction-of-scalars 025.extension-of-scalars vector-spaces-k.dimension
 test: dim over the reals of C^2 is 4. not: dim is preserved by restriction.
 from: op:fields:Fields.ParentMethods.vector_space ; Mathlib, the declaration under formal

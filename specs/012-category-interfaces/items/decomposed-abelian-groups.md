@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: new
+formal: mathlib AddCommGroup.equiv_free_prod_directSum_zmod (essentially surjective, with prime powers) ; new for the category and the functor
 needs: decomposed-abelian-groups.decomposition fg-abelian-groups.structure
 test: two decompositions of V₄ are isomorphic objects. not: Aut fixing the generators equals Aut(A).
 from: cap:groups.finitely-generated-abelian
@@ -67,7 +67,7 @@ why: a discrete logarithm algorithm in A when A is given abstractly (computabili
 origin: native
 compute: given φ: immediate; realized in finite groups by baby-step giant-step and Pohlig–Hellman
 engines: GAP: IndependentGeneratorExponents (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: exponents (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/abelian_gps/abelian_group_gap.py) ; Sage: discrete_exp, discrete_log (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/additive_abelian/additive_abelian_wrapper.py) ; Hecke: disc_log (https://github.com/thofma/Hecke.jl/blob/5b51e916e012/src/AlgAssAbsOrd/PicardGroup.jl)
-formal: mathlib DirectSum.component
+formal: mathlib DirectSum.component, ZMod.val (the representative 0 ≤ n < d)
 needs: decomposed-abelian-groups.decomposition 012.discrete-log
 test: 5=3^5 in (ℤ/7)^×. not: exponents add without reduction mod d_i.
 from: m:groups:exponents m:groups:word_problem m:groups:list m:groups:tuple
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: all
 engines: Sage: AbelianGroupWithValues (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/abelian_gps/values.py)
-formal: new
+formal: mathlib DirectSum.toAddMonoid, ZMod.lift (homomorphisms out of ⊕ℤ/d_i are families of values killed by d_i) ; new for the criterion of injectivity
 needs: decomposed-abelian-groups.decomposition 088.free-abelian
 test: ℤ/2×ℤ→ℚ^×,(−1,5). not: values (2,4) embed ℤ².
 from: cap:groups.abelian-values m:groups:AbelianGroupMap m:groups:AbelianGroupMorphism m:groups:AdditiveAbelianGroupWrapper m:groups:AdditiveAbelianGroupWrapperElement m:groups:UnwrappingMorphism m:groups:universe m:groups:element m:groups:basis_from_generators m:groups:expand_basis
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: Smith form; prime factorization of d_i for the primary form
 engines: Hecke: snf (https://github.com/thofma/Hecke.jl/blob/5b51e916e012/examples/RelNeq.jl) ; GAP: IndependentGeneratorsOfAbelianGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: basis_from_generators (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/additive_abelian/additive_abelian_wrapper.py)
-formal: mathlib AddCommGroup.equiv_directSum_zmod_of_finite
+formal: mathlib AddCommGroup.equiv_directSum_zmod_of_finite, AddCommGroup.equiv_free_prod_directSum_zmod (existence of the primary form) ; lean-categories LeanCategories/Algebra/FiniteAbelian.lean (invariant factors, elementary divisors and the conversions as lists of numbers, definitions) ; new for the invariant-factor isomorphism, uniqueness and the change isomorphism
 needs: decomposed-abelian-groups.decomposition fg-abelian-groups.structure
 test: (4,6)→(2,12). not: (2,2,3) is an invariant-factor list.
 from: m:groups:as_AbelianGroup m:groups:elementary_divisors m:groups:basis_from_generators m:groups:minimal_generating_set
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: all
 engines: Sage: AbelianGroup_subgroup (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/abelian_gps/abelian_group.py) ; Sage: AbelianGroupSubgroup_gap, AbelianGroupQuotient_gap (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/abelian_gps/abelian_group_gap.py) ; Hecke: sub, intersect (https://github.com/thofma/Hecke.jl/blob/5b51e916e012/src/AlgAssAbsOrd/Ideal.jl) ; Hecke: quo (https://github.com/thofma/Hecke.jl/blob/5b51e916e012/src/AlgAss/Conversions.jl)
-formal: mathlib Submodule.comapMkQRelIso
+formal: mathlib Submodule.comapMkQRelIso (submodules of a quotient ↔ submodules above the kernel) ; new for the Hermite form and the algorithms
 needs: decomposed-abelian-groups.decomposition 040.lattice
 test: in ℤ/4 L=2ℤ gives 2ℤ/4. not: H inherits a subset of the generators.
 from: m:groups:AbelianGroup_subgroup m:groups:AbelianGroupSubgroup_gap m:groups:AbelianGroupQuotient_gap m:groups:lift m:groups:retract m:groups:is_subgroup
@@ -132,7 +132,7 @@ why: none
 origin: derived decomposed-abelian-groups.forget-decomposition 046.product-traversal
 compute: all
 engines: Sage: list (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; GAP: Enumerator (https://github.com/gap-system/gap/blob/v4.14.0/lib/coll.gd)
-formal: mathlib ZMod.fintype
+formal: mathlib ZMod.fintype, finPiFinEquiv (mixed radix) ; new for the diagonal order
 needs: 046.product-traversal decomposed-abelian-groups.exponent-vector
 test: ℤ/2⊕ℤ/3 has 6 terms. not: the order of enumeration is additive.
 from: m:groups:list

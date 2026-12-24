@@ -41,7 +41,7 @@ why: finite matrix or compact convex sets with continuity
 origin: native
 compute: exact simplex algorithm
 engines: Sage: sage.game_theory.normal_form_game NormalFormGame.is_constant_sum (https://github.com/sagemath/sage/tree/10.9/src/sage/game_theory), sage.numerical.mip MixedIntegerLinearProgram (https://github.com/sagemath/sage/tree/10.9/src/sage/numerical)
-formal: new
+formal: mathlib Sion.exists_isSaddlePointOn (compact convex sets; apply to two simplices and the bilinear payoff), isSaddlePointOn_value (max min = min max at a saddle point) ; new for the polytopes of optimal strategies and the linear programs
 needs: games.nash-equilibria linear-programs.duality
 test: rock–paper–scissors has value 0 with the uniform strategy; not: optimal strategies are always unique.
 from: cap:numerical.analysis cap:recon-game-theory.documented-source-families

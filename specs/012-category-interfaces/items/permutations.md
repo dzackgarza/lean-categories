@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.permutation {Permutation, Permutations, from_cycles, from_lehmer_code, from_lehmer_cocode, from_major_code, from_rank, from_reduced_word, to_standard, bistochastic_as_sum_of_permutations} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/permutation.html), sage.combinat.permutation Permutation.{inverse, to_cycles, to_matrix, to_lehmer_code, rank}; Oscar: perm (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/WeylGroup.jl); Macaulay2: permutation (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Permutations.m2)
-formal: new
+formal: mathlib Equiv.Perm, Equiv.Perm.permMatrix, Equiv.Perm.cycleType, Equiv.Perm.toCycle ; new for one-line words, Lehmer code, major code, rank and standardization
 needs: 001.identity
 test: (12)(23) = (123) under this composition; not: S_X for X empty has 0 elements.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.SJT * combinat.permutation * combinat.permutation_cython * combinat.shuffle *
@@ -41,7 +41,7 @@ why: finite degree for genus
 origin: native
 compute: permutation group algorithms
 engines: Sage: sage.combinat.constellation {Constellation, Constellations} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/constellation.html), sage.combinat.constellation Constellation_class.{genus, profile, braid_group_action, is_isomorphic}; GAP: Orbits (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/oprt.gi), Stabilizer (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/oprt.gd)
-formal: mathlib MulAction
+formal: mathlib Equiv.Perm.applyMulAction, MulAction.orbit, MulAction.stabilizer, MulAction.IsPretransitive ; new for constellations, their genus and the braid action
 needs: permutations.permutation
 test: g_1 = g_2^{-1} an n-cycle has genus 0; not: any tuple is a constellation.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.constellation *
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: recursion on descents
 engines: Sage: sage.combinat.permutation Permutation.{reduced_word, reduced_words, number_of_reduced_words, reduced_word_lexmin} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/permutation.html); Macaulay2: reducedWords (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Permutations.m2)
-formal: new
+formal: mathlib Equiv.Perm.mclosure_swap_castSucc_succ (adjacent transpositions generate), CoxeterSystem.IsReduced (reduced words of an abstract Coxeter system) ; new for S_n as Coxeter system, counting and Edelman–Greene
 needs: permutations.bruhat-and-weak coxeter-systems.reduced-words
 test: 321 has 2 reduced words; not: 4321 has 14 (it has 16).
 from: cap:combinatorics.enumeration-and-structures
@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: constant amortized
 engines: Sage: sage.combinat.permutation {Permutations_mset, StandardPermutations_descents, StandardPermutations_bruhat_smaller, CyclicPermutations} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/permutation.html), sage.combinat.permutation Permutation.{next, prev}; GAP: PermutationsList (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd)
-formal: mathlib List.permutations
+formal: mathlib List.permutations, List.mem_permutations (all arrangements, not in lexicographic order), Equiv.Perm.card_of_cycleType (number with given cycle type) ; new for the orders, successor, and lists with given descents or in an interval
 needs: permutations.permutation 046.enumeration
 test: next of 132 is 213; not: 321 has a next.
 from: cap:combinatorics.enumeration-and-structures

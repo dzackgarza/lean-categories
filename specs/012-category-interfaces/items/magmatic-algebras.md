@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: for a finite presentation of A: μ is given on generators and must respect the relations
 engines: GAP: NullAlgebra (https://github.com/gap-system/gap/blob/master/lib/algebra.gd) ; Sage: FiniteDimensionalAlgebra (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/finite_dimensional_algebras/finite_dimensional_algebra.py)
-formal: mathlib NonUnitalNonAssocSemiring, TensorProduct.lift
+formal: mathlib NonUnitalNonAssocSemiring, LinearMap.mul, TensorProduct.lift (the product of an algebra as a bilinear map) ; new for the algebra defined by a bilinear map
 needs: 025.tensor 025.from-action
 test: ℝ³ with the cross product: (e₁×e₂)×e₂=−e₁ and e₁×(e₂×e₂)=0 ; not: μ(ra,sb)=(r+s)μ(a,b)
 from: cat:magmatic_algebras:MagmaticAlgebras; Mathlib/Algebra/Ring/Defs.lean
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: associativity on a finite module spanning set: finitely many triples; reflector by generated ideal
 engines: Sage: is_associative, is_unitary (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/finite_dimensional_algebras/finite_dimensional_algebra.py) ; GAP: IsAssociative (https://github.com/gap-system/gap/blob/master/lib/algebra.gi)
-formal: mathlib NonUnitalAlgHom, NonUnitalRing
+formal: mathlib AlgHom.toNonUnitalAlgHom, NonUnitalAlgHom, NonUnitalRing, associator_eq_zero_iff_associative ; new for the reflector (quotient by TwoSidedIdeal.span of the associators)
 needs: magmatic-algebras.hom 075.hom magmatic-algebras.quotient
 test: 2ℤ is associative and nonunital ; not: 075→Alg^{mag} is full (the zero map is a magmatic morphism)
 from: cat:associative_algebras:AssociativeAlgebras; Mathlib/Algebra/Ring/Defs.lean
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: finite free A: solve the linear system xe_i=e_i=e_ix
 engines: Sage: one, is_unitary (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/finite_dimensional_algebras/finite_dimensional_algebra.py) ; GAP: IdentityFromSCTable (https://github.com/gap-system/gap/blob/master/lib/algebra.gd) ; Hecke: find_one (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/StructureConstantAlgebra.jl)
-formal: mathlib NonAssocSemiring
+formal: mathlib NonAssocSemiring, IsUnital.toNonAssocSemiring, NonAssocSemiring.toNonUnitalNonAssocSemiring_injective (unital structure and uniqueness of the unit) ; new for the map R → A with values in the centre
 needs: magmatic-algebras.hom magmatic-algebras.nucleus-center
 test: the null algebra on R≠0 has no unit ; not: a one-sided unit is a unit (in the span of E₁₁,E₁₂ the element E₁₁ is only a left unit)
 from: cat:unital_algebras:UnitalAlgebras op:unital_algebras:UnitalAlgebras.WithBasis.ParentMethods.one; Mathlib/Algebra/Ring/Defs.lean
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: direct formula
 engines: none
-formal: mathlib Unitization.lift
+formal: mathlib Unitization, Unitization.instNonAssocRing, Unitization.lift (the unital algebra for every A; the universal property for associative A and target) ; new for the universal property in the nonassociative case and A⁺ ≅ R×A for unital A
 needs: magmatic-algebras.unital-algebras 025.direct-sum
 test: (xℚ[x])⁺≅ℚ[x] ; not: A⁺≅A when A is unital
 from: survey; Mathlib/Algebra/Algebra/Unitization.lean
@@ -145,7 +145,7 @@ why: none
 origin: native
 compute: generators and relations of M
 engines: none
-formal: new from 025.tensor, 025.direct-sum and planar binary trees
+formal: new from 025.tensor, 025.direct-sum and planar binary trees (mathlib BinaryTree.treesOfNumNodesEq)
 needs: magmatic-algebras.forget-to-modules 025.tensor 025.direct-sum magmatic-algebras.free-on-set
 test: degree 2 part of the free algebra on ℤ/2 is ℤ/2 ; not: degree 3 part is M^{⊗3} (it is M^{⊗3}⊕M^{⊗3})
 from: survey
@@ -158,7 +158,7 @@ why: finite support as in 025.free; no finiteness of M
 origin: derived magmatic-algebras.multiplicative-magma 025.free
 compute: product by the multiplication of M on supports; R[M] is a field for a monoid M iff R is a field and M trivial
 engines: Sage: Magmas.Algebras (https://github.com/sagemath/sage/blob/develop/src/sage/categories/magmas.py) ; Sage: product_on_basis, algebra_generators (https://github.com/sagemath/sage/blob/develop/src/sage/categories/semigroups.py)
-formal: mathlib MonoidAlgebra.liftMagma
+formal: mathlib MonoidAlgebra.liftMagma (universal property) ; new for the criteria for associativity, commutativity and the unit of R[M]
 needs: magmatic-algebras.multiplicative-magma 010.magma 025.free
 test: M={0,1} under max: R[M]≅R×R ; not: R[M] is unital for every semigroup M (left zero semigroup of 2 elements)
 from: cat:additive_magmas:AdditiveMagmas.AdditiveCommutative.Algebras cat:additive_magmas:AdditiveMagmas.AdditiveUnital.Algebras cat:additive_magmas:AdditiveMagmas.AdditiveUnital.Algebras.ParentMethods cat:additive_magmas:AdditiveMagmas.Algebras cat:additive_magmas:AdditiveMagmas.Algebras.ParentMethods cat:magmas:Magmas.Algebras cat:magmas:Magmas.Algebras.ParentMethods cat:magmas:Magmas.Commutative.Algebras cat:magmas:Magmas.Unital.Algebras survey; groups coverage rows for Magmas.Algebras, Semigroups.Algebras, AdditiveMagmas.Algebras
@@ -197,7 +197,7 @@ why: none
 origin: native
 compute: componentwise
 engines: GAP: DirectSumOfAlgebras (https://github.com/gap-system/gap/blob/master/lib/algebra.gd)
-formal: mathlib NonUnitalAlgHom.prod
+formal: mathlib NonUnitalAlgHom.prodEquiv, Pi.nonUnitalNonAssocSemiring, NonUnitalAlgHom.equalizer (binary products with the universal property, the algebra ΠA_i, equalizers) ; new for the universal property of infinite products
 needs: magmatic-algebras.forget-to-modules 025.product
 test: A→A×B, a↦(a,0) is a morphism of magmatic algebras ; not: A×B is the coproduct
 from: cat:unital_algebras:UnitalAlgebras.CartesianProducts
@@ -236,7 +236,7 @@ why: none
 origin: native
 compute: on generators of the module A
 engines: none
-formal: mathlib associator, AddMonoidHom.associator
+formal: mathlib associator, AddMonoidHom.associator, associator_eq_zero_iff_associative, associator_cocycle
 needs: magmatic-algebras.from-bilinear-map
 test: cross product: (e₁,e₂,e₂)=−e₁ ; not: the associator is alternating in every algebra
 from: survey; Mathlib/Algebra/Ring/Associator.lean
@@ -249,7 +249,7 @@ why: none
 origin: native
 compute: kernels of linear maps built from the table
 engines: none
-formal: new from associators and Submodule kernels
+formal: mathlib NonUnitalSubalgebra.center, IsMulCentral (the centre) ; new for the nucleus
 needs: magmatic-algebras.associator-commutator 025.kernel
 test: the nucleus and the center of the octonions over ℝ are ℝ ; not: every element commuting with A lies in the nucleus
 from: survey
@@ -262,7 +262,7 @@ why: none
 origin: native
 compute: finite free A: close matrices L_{e_i}, R_{e_i} under products
 engines: GAP: AdjointBasis (https://github.com/gap-system/gap/blob/master/lib/algebra.gd) ; GAP: AdjointAssociativeAlgebra (https://github.com/gap-system/gap/blob/master/lib/alglie.gd)
-formal: mathlib LinearMap.mulLeft, LinearMap.mulRight, Algebra.adjoin
+formal: mathlib LinearMap.mulLeft, LinearMap.mulRight, Algebra.adjoin, CentroidHom (multiplications, generated subalgebra, the centroid of the ring) ; new for the ideals as M(A)-submodules and the R-linear centroid
 needs: magmatic-algebras.quotient 075.endomorphism-algebra 075.subalgebra
 test: for M_n(k), M(A)=End_k(A) of dimension n⁴ ; not: L:A→End(A) is multiplicative for nonassociative A
 from: survey
@@ -327,7 +327,7 @@ why: characteristic ≠2 for the diagonal basis i²=a: in characteristic 2 this 
 origin: native
 compute: all operations by structure constants
 engines: Sage: OctonionAlgebra, conjugate, norm, real_part, imag_part, is_unit, quadratic_form (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/octonion_algebra.pyx) ; GAP: OctaveAlgebra (https://github.com/gap-system/gap/blob/master/lib/algebra.gd)
-formal: new from cayley-dickson over Mathlib Quaternion
+formal: lean-categories LeanCategories.Algebra.SplitOctonionData, LeanCategories.Algebra.SplitOctonionData.mul (split octonions as vector matrices, definitions) ; new for the general O(a,b,c) from cayley-dickson over Mathlib Quaternion
 needs: magmatic-algebras.cayley-dickson magmatic-algebras.composition-algebra quaternion-algebras.from-parameters
 test: O(−1,−1,−1) over ℝ is a division algebra with norm the sum of 8 squares ; not: O over ℂ is a division algebra
 from: cap:algebras.octonion
@@ -340,7 +340,7 @@ why: 2 invertible: the product ab+ba over ℤ/2 forgets squares, the quadratic o
 origin: native
 compute: table identities on linearizations over a finite spanning set
 engines: Sage: JordanAlgebra (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/jordan_algebra.py)
-formal: mathlib IsJordan, SymAlg
+formal: mathlib IsCommJordan, SymAlg, SymAlg.instIsCommJordan (commutative Jordan algebras and the symmetrized product) ; new for H(A,σ) and special and exceptional algebras
 needs: magmatic-algebras.from-bilinear-map 075.hom
 test: E₁₁∘E₁₂=E₁₂/2 in M₂(ℚ)⁺ ; not: A⁺ is associative for every A
 from: survey; Mathlib/Algebra/Jordan/Basic.lean
@@ -379,7 +379,7 @@ why: finite dimension over a field: in infinite dimension the sum of solvable id
 origin: native
 compute: linear algebra on the table; simplicity through magmatic-algebras.multiplication-algebra and the MeatAxe
 engines: GAP: IsSimpleAlgebra (https://github.com/gap-system/gap/blob/master/lib/algebra.gd) ; Hecke: is_simple (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl)
-formal: mathlib LieAlgebra.IsSolvable, IsSimpleRing (associative and Lie cases)
+formal: mathlib IsSimpleRing (only ideals 0 and A, for nonassociative rings, without the condition AA≠0), LieAlgebra.IsSolvable, LieAlgebra.radical (Lie case) ; new for solvable and nilpotent nonassociative algebras and the largest solvable ideal
 needs: magmatic-algebras.quotient magmatic-algebras.multiplication-algebra
 test: k×k has the ideal k×0 ; not: the null algebra k is simple
 from: survey

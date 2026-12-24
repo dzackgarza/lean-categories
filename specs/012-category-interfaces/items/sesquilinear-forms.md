@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Values on generators.
 engines: Hecke: hermitian_space (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/basics.md)
-formal: mathlib LinearMap.IsRefl (sesquilinear maps M →ₛₗ M →ₗ R)
+formal: new ; mathlib LinearMap.IsAdjointPair (adjoint maps for maps M →ₗ M →ₛₗ[I] M₃ over commutative rings)
 needs: 025.hom-module 032.form
 test: On ℂ, h(x,y) = xȳ. not: h(x,y) = xy over ℂ is sesquilinear for conjugation.
 from:  ; Mathlib LinearAlgebra/SesquilinearForm
@@ -29,7 +29,7 @@ why: σ(λ) = −λ: truth, none exists for σ = id, char ≠ 2
 origin: native
 compute: Compare values.
 engines: Hecke: hermitian_lattice (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/lattices.md)
-formal: mathlib Matrix.IsHermitian
+formal: mathlib LinearMap.IsSymm (I(B x y)=B y x over a commutative ring), Matrix.IsHermitian (Gram matrices) ; new for noncommutative E, skew-hermitian and even forms and the scaling by λ
 needs: sesquilinear-forms.form
 test: [[1,i],[−i,2]] is hermitian over ℤ[i]. not: [[i]] is.
 from:  ; hermitian forms

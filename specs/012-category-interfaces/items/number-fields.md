@@ -28,7 +28,7 @@ why: K⊗L is a field only when one defining polynomial stays irreducible over t
 origin: native
 compute: nothing to compute
 engines: none
-formal: mathlib NumberField ; Rat.numberField
+formal: mathlib NumberField, Rat.numberField
 needs: number-fields.is-number-field
 test: ℚ(i)⊗ℚ(i)≅ℚ(i)×ℚ(i); not: ℚ(i)⊗ℚ(i) is a number field.
 from: op:number_fields:NumberFields.super_categories
@@ -41,7 +41,7 @@ why: count equals n since char 0 is separable
 origin: native
 compute: isolated roots of f; Sturm sequence for r_1
 engines: Sage: complex_embeddings (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field.py), signature, automorphisms, embeddings (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field.py) ; Hecke: complex_embeddings (https://github.com/thofma/Hecke.jl/blob/master/src/NumField/ComplexEmbeddings/Generic.jl), signature (https://github.com/thofma/Hecke.jl/blob/master/src/NumField/Field.jl), automorphism_list (https://github.com/thofma/Hecke.jl/blob/master/src/Grp/Morphisms.jl) ; PARI: nfgaloisconj, polsturm (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib NumberField.Embeddings.card ; NumberField.InfinitePlace.nrRealPlaces
+formal: mathlib NumberField.Embeddings.card, NumberField.InfinitePlace.nrRealPlaces, NumberField.InfinitePlace.card_add_two_mul_card_eq_rank (n = r_1 + 2r_2), NumberField.Embeddings.range_eval_eq_rootSet_minpoly, NumberField.mixedEmbedding (K → ℝ^{r_1}×ℂ^{r_2})
 needs: number-fields.is-number-field 023.embeddings
 test: x³−2: signature (1,1); ℚ(√5): (2,0); not: ℚ(2^{1/3}) has 3 automorphisms.
 from: m:rings:signature m:rings:complex_embedding m:rings:complex_embeddings m:rings:embeddings m:rings:automorphisms m:rings:defining_morphism cap:number-fields.core-and-arithmetic
@@ -80,7 +80,7 @@ why: |d_K|>1 for K≠ℚ (Minkowski)
 origin: derived dedekind-domains.different-and-discriminant
 compute: with O_K
 engines: Sage: discriminant (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field.py), absolute_discriminant, relative_discriminant (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field_rel.py) ; Hecke: discriminant (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAssAbsOrd/Order.jl), absolute_discriminant (https://github.com/thofma/Hecke.jl/blob/master/src/NumField/SimpleNumField/Field.jl) ; PARI: nfdisc (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: Discriminant (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib NumberField.discr ; NumberField.finite_of_discr_bdd
+formal: mathlib NumberField.discr, NumberField.discr_eq_discr (any ℤ-basis), NumberField.sign_discr, NumberField.not_dvd_discr_iff_isUnramifiedIn, NumberField.discr_dvd_discr (divisibility in towers), NumberField.finite_of_discr_bdd (Hermite, inside a fixed field) ; new d_K ≡ 0,1 mod 4
 needs: number-fields.ring-of-integers dedekind-domains.different-and-discriminant
 test: ℚ(i): −4; ℚ(√5): 5; x³−x²−2x−8: −503 with index 2; not: d_K=disc(f) for every f.
 from: m:rings:absolute_discriminant m:rings:discriminant m:rings:relative_discriminant cap:number-fields.degree-one-case
@@ -93,7 +93,7 @@ why: x≠0 for the product formula
 origin: native
 compute: primes above p by dedekind-domains.extension-and-ramification; infinite ones from isolated roots
 engines: Sage: places (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field.py), primes_above (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field.py) ; Hecke: infinite_places (https://github.com/thofma/Hecke.jl/blob/master/src/NumField/InfinitePlaces.jl), prime_ideals_over (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAssAbsOrd/Ideal.jl) ; PARI: idealprimedec (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib NumberField.InfinitePlace ; NumberField.FinitePlace ; NumberField.prod_abs_eq_one
+formal: mathlib NumberField.InfinitePlace, NumberField.FinitePlace, NumberField.prod_abs_eq_one
 needs: number-fields.embeddings number-fields.ring-of-integers valued-fields.ostrowski-and-product-formula
 test: ℚ(i) has one infinite place, complex; over 5 two places; not: every finite place of ℚ has n places above it.
 from: m:rings:places cap:number-fields.degree-one-case
@@ -119,7 +119,7 @@ why: finiteness uses finite residue fields and Minkowski's theorem
 origin: derived dedekind-domains.class-group
 compute: Buchmann: relations among small primes; unconditional check up to Minkowski's bound, otherwise under GRH
 engines: Sage: class_group (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field.py), class_number (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field.py) ; Hecke: class_group (https://github.com/thofma/Hecke.jl/blob/master/src/NumFieldOrd/NfOrd/Clgp.jl) ; PARI: bnfinit, quadclassunit, bnfcertify (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib NumberField.classNumber
+formal: mathlib NumberField.classNumber, NumberField.exists_ideal_in_class_of_norm_le (Minkowski bound), NumberField.classNumber_eq_one_iff
 needs: dedekind-domains.class-group number-fields.ring-of-integers number-fields.discriminant
 test: h(ℚ(√−23))=3, h(ℚ)=1; not: h(ℚ(√−5))=1.
 from: m:rings:class_group m:rings:class_number cap:number-fields.core-and-arithmetic cap:number-fields.degree-one-case
@@ -132,7 +132,7 @@ why: r_1+r_2−1=0 exactly for ℚ and imaginary quadratic fields
 origin: native
 compute: with class group; continued fractions for real quadratic
 engines: Sage: unit_group (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field.py), units (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field.py), regulator (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field.py) ; Hecke: unit_group (https://github.com/thofma/Hecke.jl/blob/master/src/NumFieldOrd/NfOrd/Clgp.jl), regulator (https://github.com/thofma/Hecke.jl/blob/master/src/NumFieldOrd/NfOrd/Clgp.jl), torsion_units (https://github.com/thofma/Hecke.jl/blob/master/src/NumFieldOrd/NfOrd/TorsionUnits.jl) ; PARI: bnfunits, quadunit, bnfinit (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib NumberField.Units.regulator ; new (choice of fundamental units is a def in Mathlib)
+formal: mathlib NumberField.Units.regulator, NumberField.isUnit_iff_norm, NumberField.Units.fundSystem (a chosen fundamental system), NumberField.Units.exist_unique_eq_mul_prod (Dirichlet)
 needs: number-fields.ring-of-integers number-fields.embeddings 020.units
 test: ℤ[√2]^×=±(1+√2)^ℤ; not: ℤ[√3]^×=±(1+√3)^ℤ (N=−2).
 from: m:rings:units cap:number-fields.core-and-arithmetic ; Mathlib NumberTheory/NumberField/Units/DirichletTheorem
@@ -184,7 +184,7 @@ why: Re s>1 for convergence
 origin: native
 compute: coefficients from splitting of primes; values by functional equation to finite precision
 engines: Sage: zeta_function (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/number_fields.py) ; PARI: lfuncreate, dirzetak (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib NumberField.dedekindZeta ; NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT
+formal: mathlib NumberField.dedekindZeta (the Dirichlet series), NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT (class number formula for real s → 1⁺) ; new Euler product and meromorphic continuation
 needs: number-fields.class-group number-fields.units number-fields.ideals-enumerated
 test: ζ_{ℚ(i)}(s)=ζ(s)L(χ_4,s), residue π/4; not: ζ_K determines K up to isomorphism.
 from: op:number_fields:NumberFields.ParentMethods.zeta_function ; Mathlib NumberTheory/NumberField/DedekindZeta
@@ -197,7 +197,7 @@ why: abelian; finite index
 origin: native
 compute: Kummer theory after adjoining roots of unity; complex multiplication for imaginary quadratic
 engines: Hecke: ray_class_group (https://github.com/thofma/Hecke.jl/blob/master/src/AssociativeAlgebraOrders/RayClassGroup.jl), ray_class_field, hilbert_class_field (https://github.com/thofma/Hecke.jl/blob/master/src/RCF/class_fields.jl) ; PARI: bnrinit, rnfkummer, quadhilbert (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: new
+formal: mathlib NumberField.IdeleClassGroup ; lean-categories LeanCategories/Algebra/GlobalRayClassData.lean (moduli and the carrier of the ray class group without its group law) ; new the Artin map, its kernel and the correspondence with abelian extensions
 needs: number-fields.class-group dedekind-domains.decomposition-groups
 test: Hilbert class field of ℚ(√−5) is ℚ(√−5,i); not: ℚ(√−23) has a trivial Hilbert class field.
 from: cap:number-fields.core-and-arithmetic ; Hecke ray_class_field
@@ -210,7 +210,7 @@ why: even: reciprocity
 origin: native
 compute: local symbols at primes dividing 2ab and real places
 engines: Sage: hilbert_symbol, hilbert_conductor (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py), hilbert_symbol_negative_at_S (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/rational_field.py) ; Hecke: hilbert_symbol (https://github.com/thofma/Hecke.jl/blob/master/src/NumField/Hilbert.jl) ; PARI: nfhilbert, hilbert (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: new
+formal: lean-categories LeanCategories.Lattices.Valued.hilbertSymbol (the symbol over any field by isotropy of z²−ax²−by²), LeanCategories.Lattices.Valued.hilbertSymbol_real (real places) ; new product formula and existence with prescribed signs and the link with quaternion algebras
 needs: complete-discretely-valued-fields.local-hilbert-symbol number-fields.places 070.quaternion-algebra
 test: (−1,−1) over ℚ is −1 exactly at 2 and ∞; not: some a,b∈ℚ^× have −1 at exactly one place.
 from: m:rings:hilbert_symbol_negative_at_S cap:number-fields.core-and-arithmetic
@@ -236,7 +236,7 @@ why: bounded degree for finiteness: roots of unity
 origin: native
 compute: from minimal polynomial (Mahler measure) or local factors
 engines: Sage: global_height, local_height, local_height_arch (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx), range_by_height (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/rational_field.py)
-formal: mathlib Height.mulHeight₁ ; Height.logHeight₁
+formal: mathlib Height.mulHeight₁, Height.logHeight₁, NumberField.finite_setOfPred_mulHeight₁_le (finitely many elements of a fixed field) ; new Northcott for bounded degree and H(x)=1 iff x is 0 or a root of unity
 needs: number-fields.places 046.enumeration
 test: H(−3/4)=4; rationals with H<3: 0,±1,±2,±1/2; not: H(xy)=H(x)H(y).
 from: cap:rationals.enumeration-by-height m:rings:global_height m:rings:local_height m:rings:local_height_arch m:rings:range_by_height
@@ -249,7 +249,7 @@ why: ℚ(2^{1/3}) is neither
 origin: native
 compute: signature and automorphisms
 engines: Sage: is_totally_positive (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field_element.pyx) ; Hecke: is_totally_real (https://github.com/thofma/Hecke.jl/blob/master/src/NumField/NfAbs/Conjugates.jl), is_cm_field (https://github.com/thofma/Hecke.jl/blob/master/src/Map/NumberField.jl), is_totally_positive (https://github.com/thofma/Hecke.jl/blob/master/src/NumField/ComplexEmbeddings/Generic.jl)
-formal: mathlib NumberField.IsTotallyReal ; NumberField.IsCMField
+formal: mathlib NumberField.IsTotallyReal, NumberField.IsCMField, NumberField.IsCMField.complexConj
 needs: number-fields.embeddings
 test: ℚ(ζ_n), n≥3, is CM; not: 1+√2 is totally positive.
 from: cap:number-fields.core-and-arithmetic ; Mathlib NumberTheory/NumberField/CMField
@@ -262,7 +262,7 @@ why: finite S; for b=0 or without the unit condition there are infinitely many
 origin: native
 compute: Baker bounds, LLL reduction, sieving
 engines: Sage: solve_S_unit_equation (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/S_unit_solver.py) ; Hecke: sunit_group (https://github.com/thofma/Hecke.jl/blob/master/src/Misc/Integer.jl) ; PARI: thue (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: new
+formal: mathlib Set.unit (the group O_S^×) ; new finiteness of the solutions
 needs: dedekind-domains.s-integers-and-s-units
 test: ℚ, S={2}: (2,−1),(−1,2),(1/2,1/2); not: x+y=1 has infinitely many solutions in S-units.
 from: cap:number-fields.core-and-arithmetic ; Sage S_unit_solver

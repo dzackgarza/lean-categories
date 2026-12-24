@@ -81,7 +81,7 @@ why: number field: product formula
 origin: native
 compute: Exact as a product of norms and real algebraic numbers.
 engines: Sage: SchemeMorphism_point_projective_ring.global_height, SchemeMorphism_point_projective_ring.local_height (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/projective/projective_point.html)
-formal: mathlib NumberField
+formal: mathlib Projectivization.mulHeight, Projectivization.logHeight, Height.logHeight_smul_eq_logHeight, NumberField.finite_setOfPred_mulHeight₁_le (finitely many elements of K of bounded height) ; new for the absolute normalization of points and for Northcott on ℙ^n(K) and in bounded degree
 needs: embedded-projective-schemes.points
 test: h([1:2]) = log 2. not: h is invariant under PGL.
 from: cap:schemes.projective-schemes
@@ -107,7 +107,7 @@ why: R a field: dimensions
 origin: native
 compute: Leading ideal of a Gröbner basis.
 engines: Oscar: hilbert_polynomial, degree, arithmetic_genus (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/CommutativeAlgebra/affine_algebras.md); Macaulay2: hilbertPolynomial (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html); Sage: AlgebraicScheme_subscheme_projective.hilbert_polynomial (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/projective/projective_subscheme.html)
-formal: new (graded module of S/J)
+formal: lean-categories LeanCategories/AlgebraicGeometry/ProjectiveHilbertData.lean:58 (projectiveHilbertFunctionData, ProjectiveHilbertPolynomialData, projectiveDegreeValueData, for vanishing ideals over an algebraically closed field) ; new for general graded ideals, for existence, χ and the genus
 needs: embedded-projective-schemes.homogeneous-ring quasicoherent-sheaves.cohomology
 test: Plane curve of degree d: dm+1−(d−1)(d−2)/2. not: HP determines X up to isomorphism.
 from: cap:schemes.projective-schemes
@@ -146,7 +146,7 @@ why: none
 origin: derived embedded-projective-schemes.points embedded-projective-schemes.segre
 compute: Componentwise.
 engines: Sage: ProductProjectiveSpaces_ring (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/product_projective/space.html)
-formal: new (product of points)
+formal: mathlib Height.mulHeight_fun_prod_eq (the product height is the height of the tuple of products) ; new for the points, forms, enumeration and maps (product of points)
 needs: embedded-projective-schemes.segre embedded-projective-schemes.points
 test: |(ℙ¹×ℙ¹)(𝔽_2)| = 9. not: multidegree (1,0) forms define divisors ample on ℙ¹×ℙ¹.
 from: cap:schemes.product-projective-schemes

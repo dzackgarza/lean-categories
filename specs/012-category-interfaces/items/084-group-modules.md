@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: linear system ρ_W(s)f=fρ_V(s) over generators s
 engines: GAP: MTX (https://github.com/gap-system/gap/blob/master/lib/meataxe.gd) ; Hecke: basis_of_hom (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/ModAlgAss.jl) ; Oscar: ghom (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/GModule/src/GModule.jl)
-formal: mathlib Representation.IntertwiningMap, Subrepresentation
+formal: mathlib Representation.IntertwiningMap, Representation.invariantsEquivIntertwiningMap (Hom_R(V,W)^G), Subrepresentation, Subrepresentation.quotient, Rep.instAbelian
 needs: 084.object 025.linear-map 025.kernel
 test: Hom_G(R[G],V)≅V ; not: every linear map between representations is equivariant
 from: api:084-A01 leaf:084-r01
@@ -106,7 +106,7 @@ why: finitely generated for filtered colimits: for G=∪G_n=ℤ^{(ℕ)}, G_n=ℤ
 origin: native
 compute: kernel of a finite block matrix when S is finite and V effective
 engines: Sage: invariant_module, twisted_invariant_module (https://github.com/sagemath/sage/blob/develop/src/sage/modules/with_basis/representation.py) ; Oscar: H_zero (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/GModule/src/Cohomology.jl)
-formal: mathlib Representation.invariants, Rep.invariantsFunctor, Rep.invariantsAdjunction
+formal: mathlib Rep.invariantsFunctor, Rep.invariantsAdjunction, Representation.invariants_eq_inter ; new for the twist by χ, the reduction to generators and filtered colimits
 needs: 084.trivial-representation 084.hom 025.kernel
 test: R[G]^G=R·Σg for G finite, 0 for G infinite ; not: right exact (R=𝔽₂, G=ℤ/2, 𝔽₂[G]→𝔽₂)
 from: op:finite_dimensional_modules_with_basis:FiniteDimensionalModulesWithBasis.ParentMethods.invariant_module m:based:FiniteDimensionalInvariantModule m:based:invariant_module api:084-A02 leaf:084-r02; Mathlib/RepresentationTheory/Invariants.lean
@@ -158,7 +158,7 @@ why: none
 origin: native
 compute: block matrices
 engines: GAP: DirectSumGModule (https://github.com/gap-system/gap/blob/master/lib/meataxe.gd) ; Oscar: direct_sum (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/GModule/src/Cohomology.jl)
-formal: mathlib Representation.directSum, Representation.prod
+formal: mathlib Representation.directSum, Representation.prod, Rep.instAbelian ; new for the external tensor product V⊠W
 needs: 084.object 025.direct-sum
 test: R[G×H]=R[G]⊠R[H] ; not: every representation of G×H is V⊠W
 from: api:084-A01
@@ -184,7 +184,7 @@ why: none
 origin: derived 084.group-algebra-modules 025.restriction-of-scalars
 compute: matrices of φ(h) as words in generators
 engines: GAP: RestrictedClassFunction (https://github.com/gap-system/gap/blob/master/lib/ctblfuns.gd) ; Oscar: restrict (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/GModule/src/Cohomology.jl)
-formal: mathlib Rep.res
+formal: mathlib Rep.res, Rep.resFunctor ; new for inflation being fully faithful and for the conjugation cells
 needs: 084.group-algebra-modules 013.homomorphism 025.restriction-of-scalars
 test: restricting R[G] to H of index n gives R[H]^n ; not: restriction to a subgroup is full
 from: api:084-A03 leaf:084-r03
@@ -236,7 +236,7 @@ why: dim V<∞ (or dim V<|k|): k(x) as a representation of the group k(x)^× ove
 origin: derived 084.group-algebra-modules 025.schur-lemma
 compute: nullspace for Hom_G
 engines: Hecke: is_absolutely_irreducible (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/ModAlgAss.jl) ; GAP: MTX.IsAbsolutelyIrreducible (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi)
-formal: mathlib CategoryTheory.finrank_endomorphism_simple_eq_one
+formal: mathlib Module.End.instDivisionRing, LinearMap.bijective_or_eq_zero (over R[G]), CategoryTheory.finrank_endomorphism_simple_eq_one, FDRep.finrank_hom_simple_simple
 needs: 084.hom 084.group-algebra-modules 025.schur-lemma
 test: End_{S₃}(k²)=k, char k≠3 ; not: End=k for every simple V
 from: api:084-A04 leaf:084-r04
@@ -249,7 +249,7 @@ why: G finite for 𝔭 maximal: ℚ is a simple ℤ[ℚ^×]-module with 𝔭=0
 origin: native
 compute: over finite fields and number fields: MeatAxe for finite dimensional V
 engines: GAP: MTX.IsIrreducible (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; Hecke: is_irreducible (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/ModAlgAss.jl) ; Hecke: meataxe (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/MeatAxe.jl) ; Hecke: is_semisimple (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl) ; Oscar: is_irreducible (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/GModule/src/GModule.jl) ; Sage: is_irreducible, composition_factors, composition_series (https://github.com/sagemath/sage/blob/develop/src/sage/modules/with_basis/representation.py)
-formal: mathlib Representation.IsIrreducible, Representation.IsSemisimpleRepresentation
+formal: mathlib Representation.IsIrreducible, Representation.irreducible_iff_isSimpleModule_asModule (field), Representation.IsSemisimpleRepresentation, sSup_simples_eq_top_iff_isSemisimpleModule ; new for the socle functor and the annihilator of a simple V
 needs: 084.hom
 test: 𝔽_p[ℤ/p] is indecomposable, not semisimple ; not: indecomposable implies simple
 from: m:based:QuotientRepresentation m:based:Subrepresentation m:based:composition_factors m:based:composition_series m:based:find_subrepresentation m:based:quotient_representation m:based:subrepresentation api:084-A04 leaf:084-r04; Mathlib/RepresentationTheory/Semisimple.lean
@@ -288,7 +288,7 @@ why: semisimple V for V=⊕V_S: 𝔽_p[ℤ/p] has socle of dimension 1
 origin: native
 compute: with |G|∈k^×: V_S=e_SV with central idempotents e_S; else Hom_G(S,V) by linear algebra
 engines: Hecke: central_primitive_idempotents (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl) ; Hecke: composition_factors (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/MeatAxe.jl)
-formal: mathlib isotypicComponent, isotypicComponents, IsIsotypic
+formal: mathlib isotypicComponent, sSupIndep_isotypicComponents, sSup_isotypicComponents (semisimple M), LinearMap.le_comap_isotypicComponent ; new for Hom_G(S,V)⊗_D S≅V_S
 needs: 084.irreducible-and-semisimple 084.schur-lemma semisimple-algebras.central-idempotents
 test: k[G]=⊕V_S over ℂ with V_S≅S^{dim S} ; not: V_S=⊕S^{m} has canonical summands S
 from: op:finite_dimensional_modules_with_basis:FiniteDimensionalModulesWithBasis.ParentMethods.twisted_invariant_module m:based:FiniteDimensionalTwistedInvariantModule m:based:project m:based:project_ambient m:based:projection_matrix m:based:twisted_invariant_module api:084-A04 leaf:084-r04; Mathlib/RingTheory/SimpleModule/Isotypic.lean
@@ -327,7 +327,7 @@ why: |G|∈k^×: the formula divides; algebraically closed (or splitting): over 
 origin: native
 compute: class sums with class sizes
 engines: GAP: ScalarProduct, Irr (https://github.com/gap-system/gap/blob/master/lib/ctbl.gi) ; Oscar: scalar_product, character_table (https://github.com/oscar-system/Oscar.jl/blob/master/src/Groups/group_characters.jl)
-formal: mathlib FDRep.average_char_eq_finrank_invariants, Representation.char_orthonormal
+formal: mathlib FDRep.scalar_product_char_eq_finrank_equivariant, Representation.char_orthonormal (algebraically closed) ; new for the basis of class functions and for χ_V determining V
 needs: 084.character 084.averaging 084.maschke
 test: ⟨χ_{reg},χ_V⟩=dim V ; not: ⟨χ_V,χ_V⟩=1 characterizes simple V over non-splitting fields
 from: api:084-A04
@@ -340,7 +340,7 @@ why: finite G: finitely many irreducible complex characters
 origin: native
 compute: Dixon–Schneider; Conlon for supersolvable groups
 engines: GAP: CharacterTable, Irr, CharacterDegrees (https://github.com/gap-system/gap/blob/master/lib/ctbl.gd) ; GAP: PowerMap, PossibleClassFusions (https://github.com/gap-system/gap/blob/master/lib/ctblmaps.gd) ; GAP: ConstituentsOfCharacter (https://github.com/gap-system/gap/blob/master/lib/ctblfuns.gd) ; GAP: DecompositionMatrix (https://github.com/gap-system/gap/blob/master/lib/ctbl.gd) ; Oscar: character_table (https://github.com/oscar-system/Oscar.jl/blob/master/src/Groups/group_characters.jl) ; Sage: character_table (https://github.com/sagemath/sage/blob/develop/src/sage/modules/with_basis/representation.py)
-formal: new from FDRep over ℂ and conjugacy classes
+formal: lean-categories LeanCategories/Algebra/ClassFunctionData.lean:69 (irreducibleCharacterTableData, the table over ℂ as a function) ; new for the cyclotomic entries, the degrees and squareness
 needs: 084.character-orthogonality
 test: S₃: degrees 1,1,2 ; not: D₄ and Q₈ have different tables
 from: m:groups:character_table survey
@@ -353,7 +353,7 @@ why: |H| in the induction formula cancels when written over a transversal; Newto
 origin: native
 compute: class arithmetic
 engines: GAP: InducedClassFunction, RestrictedClassFunction, SymmetricParts, AntiSymmetricParts, Symmetrizations, DeterminantOfCharacter, KernelOfCharacter, CentreOfCharacter, PermutationCharacter (https://github.com/gap-system/gap/blob/master/lib/ctblfuns.gd) ; Oscar: induce, restrict (https://github.com/oscar-system/Oscar.jl/blob/master/src/Groups/group_characters.jl)
-formal: new from ConjClasses functions
+formal: mathlib Representation.char_tensor, Representation.char_dual, Representation.char_linHom ; lean-categories LeanCategories/Algebra/ClassFunctionData.lean:102 (inducedGeneralizedCharacterData, the formula over ℂ) ; new for Adams operations, powers, kernel and center
 needs: 084.character 084.induction 084.restriction 084.schur-functors
 test: ψ²χ=χ_{Sym²}−χ_{Λ²} ; not: ψ^nχ is always a character of a representation
 from: survey
@@ -379,7 +379,7 @@ why: flat: V=ℤ sign representation of ℤ/2, S=𝔽₂; finitely generated: R=
 origin: native
 compute: matrices entrywise
 engines: Oscar: extension_of_scalars, restriction_of_scalars (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/GModule/src/GModule.jl) ; GAP: DecompositionMatrix (https://github.com/gap-system/gap/blob/master/lib/ctbl.gd)
-formal: mathlib ModuleCat.extendScalars
+formal: mathlib ModuleCat.extendScalars, CategoryTheory.Functor.mapAction (the notions) ; new for the functor on Rep, its adjunction and the comparison of invariants
 needs: 084.object 084.invariants 025.extension-of-scalars
 test: ℂ⊗_ℝ(ℝ² of ℤ/3)=ω⊕ω² ; not: simple stays simple
 from: api:084-A01
@@ -405,7 +405,7 @@ why: finite index for corestriction: sum over cosets
 origin: native
 compute: resolutions for finite, polycyclic, or word-hyperbolic groups with given finite type resolution
 engines: Oscar: cohomology_group, all_extensions (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/GModule/src/Cohomology.jl) ; GAP: TwoCohomology, TwoCocycles (https://github.com/gap-system/gap/blob/master/lib/twocohom.gd)
-formal: mathlib groupCohomology, groupHomology, Rep.barResolution
+formal: mathlib groupCohomology, groupCohomologyIsoExt, groupHomology, groupHomologyIsoTor, groupCohomology.map (restriction, inflation), groupCohomology.coindIso ; lean-categories LeanCategories/Homological/GroupCohomologyCupProduct.lean:56 (groupCohomologyCupCochain, trivial coefficients ℤ) ; new for corestriction, general cup products and |G|H^i=0
 needs: 084.group-algebra-modules 084.invariants 084.coinduction 081.ext-tor
 test: H^i(ℤ/n,ℤ)=ℤ/n for i>0 even ; not: H^i(G,V)=0 for i>0 for G finite
 from: api:084-A02
@@ -431,7 +431,7 @@ why: field of characteristic p: over ℤ all Sylow subgroups are needed
 origin: native
 compute: MeatAxe plus idempotents
 engines: Oscar: indecomposition (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/GModule/src/GModule.jl)
-formal: mathlib Module.Projective
+formal: mathlib Module.Projective, FDRep.instProjectiveOfNeZeroCastCard (|G| invertible in a field), Representation.leftRegularTensorTrivialIsoFree ; new for the Sylow criterion, vertices and the stable category
 needs: 084.group-algebra-modules 084.tensor 084.restriction 025.is-projective
 test: k[G/H] is projective iff p∤|H| ; not: every permutation module is projective
 from: survey
@@ -457,7 +457,7 @@ why: torsion-free: on V=ℤ/4 with the action of −1 one has V^G={0,2}, and V/V
 origin: native
 compute: nothing to compute.
 engines: none
-formal: mathlib Representation.invariants
+formal: mathlib Representation.invariants (the notion) ; new for the saturation
 needs: 084.invariants 028.saturation 025.torsion
 test: for the exchange of coordinates on ℤ² the quotient by the diagonal is ℤ. not: the same quotient for the module 2ℤ²+ℤ(1,1) has torsion.
 from: ; mathematics

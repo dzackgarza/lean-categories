@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: for finite posets by exhaustive check; for infinite posets no algorithm from a decidable relation alone, so a proof must be supplied
 engines: Sage: FiniteLatticePoset.is_semidistributive, is_join_semidistributive, is_meet_semidistributive (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html)
-formal: new semidistributive laws
+formal: lean-categories CasCatalogue.ClassifierIdentity.IsSemidistributive, CasCatalogue.ClassifierIdentity.IsJoinSemidistributive, CasCatalogue.ClassifierIdentity.IsMeetSemidistributive ; new for the duality and the distributive case
 needs: order-lattices.lattice order-lattices.dual
 test: the pentagon. not: M₃.
 from: m:orders:is_semidistributive m:orders:is_join_semidistributive m:orders:is_meet_semidistributive cat:lattice_posets:LatticePosets.Semidistributive op:lattice_posets:LatticePosets.SubcategoryMethods.Semidistributive op:lattice_posets:LatticePosets.Semidistributive.ParentMethods.is_semidistributive
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: new inclusion of a full subcategory
+formal: lean-categories CasCatalogue.ClassifierIdentity.semidistributive (full subcategory of finite bounded lattices) ; new for all lattices and for the closure properties
 needs: semidistributive-lattices.is-semidistributive
 test: sublattices of free lattices are in the image. not: every quotient of a semidistributive lattice is semidistributive.
 from: ; Freese, Ježek, Nation

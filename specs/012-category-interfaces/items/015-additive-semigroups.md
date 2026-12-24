@@ -80,7 +80,7 @@ why: none
 origin: derived 015.multiplicative 011.free-adjunction
 compute: as 011
 engines: none
-formal: new by transport of structure
+formal: mathlib FreeAddSemigroup, FreeAddSemigroup.lift, Pi.addSemigroup, AddHom.eqLocus, AddSubsemigroup, AddCon.Quotient (the additive forms that to_additive generates) ; new, by transport along 015.multiplicative or its counterpart, for colimits, Green's relations and everything that is new in 011
 needs: 015.multiplicative 011.free-adjunction 011.limit 011.colimit 011.green-relations
 test: the free additive semigroup on {x} is (ℤ_{>0},+). not: the free one on {x,y} is commutative.
 from: api:015-A04 leaf:015-r04 api:015-A05 leaf:015-r05 cat:additive_semigroups:AdditiveSemigroups.CartesianProducts

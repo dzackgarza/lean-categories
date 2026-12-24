@@ -106,7 +106,7 @@ why: finitely generated: the shift on ℤ^(ℕ). Commutative (or left Noetherian
 origin: native
 compute: decide surjectivity through the cokernel.
 engines: Sage: is_surjective (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module_morphism.py#L658)
-formal: mathlib OrzechProperty.injective_of_surjective_endomorphism [Mathlib/RingTheory/OrzechProperty.lean:100]
+formal: mathlib CommRing.orzechProperty, OrzechProperty.bijective_of_surjective_endomorphism, OrzechProperty.injective_of_surjective_of_submodule ; new for f⁻¹ as a polynomial in f
 needs: 058.finitely-generated 058.nakayama
 test: a surjective endomorphism of ℤ/6⊕ℤ is bijective. not: an injective endomorphism of ℤ is surjective.
 from: m:based:FGP_Morphism m:based:is_surjective m:based:is_injective m:based:is_bijective

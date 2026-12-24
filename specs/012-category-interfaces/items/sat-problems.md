@@ -15,7 +15,7 @@ why: NP-complete for finite instances; infinite clause sets by compactness
 origin: native
 compute: conflict driven clause learning; integer programming as a fallback
 engines: Sage: sage.sat.solvers.satsolver {SAT, SatSolver} (https://github.com/sagemath/sage/tree/10.9/src/sage/sat/solvers), sage.sat.solvers.satsolver SatSolver.{add_clause, conflict_clause, learnt_clauses}, sage.sat.solvers.sat_lp SatLP, sage.sat.solvers.picosat PicoSAT, sage.sat.solvers.cryptominisat CryptoMiniSat, sage.sat.solvers.dimacs DIMACS
-formal: new
+formal: mathlib Sat.Clause, Sat.Fmla, Sat.Valuation.satisfies_fmla, Sat.Fmla.refute (refutation from a checked LRAT proof) ; new for the solver, assumptions, learnt clauses and counting
 needs: propositional-logic.normal-forms
 test: {x∨y, ¬x, ¬y} is unsatisfiable; not: a clause set in which every two clauses are jointly satisfiable is satisfiable.
 from: cap:recon-sat.documented-source-families; Sage names of the same operation: sat.solvers.* *

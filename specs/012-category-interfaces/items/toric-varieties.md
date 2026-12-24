@@ -29,7 +29,7 @@ why: finite: finite type; infinite fans give schemes locally of finite type
 origin: native
 compute: Charts from maximal cones.
 engines: Sage: ToricVariety (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/toric/all.html); Oscar: normal_toric_variety, toric_morphism (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/ToricVarieties/NormalToricVarieties.md); Macaulay2: normalToricVariety (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/NormalToricVarieties/html/index.html)
-formal: lean-categories LeanCategories.AlgebraicGeometry.Toric.affineToricFunctor (affine case)
+formal: lean-categories LeanCategories.AlgebraicGeometry.Toric.affineToricFunctor (spectra of the semigroup algebras of the rational dual cones, without the lattice M), LeanCategories.Lattices.Valued.Fan ; new for U_σ of the semigroup σ^∨∩M, open immersions of faces, gluing, separatedness and functoriality in Σ
 needs: toric-varieties.affine polyhedral-fans.fan-morphism 036.glue
 test: Fan of ℙ^n. not: X_Σ is projective for every complete Σ.
 from: cap:schemes.toric-varieties ; spec 006 FR-007 X_Σ as colimit over the face diagram, covariant functor from fans
@@ -68,7 +68,7 @@ why: none
 origin: native
 compute: Identity on Cox coordinates.
 engines: Sage: ToricVariety_field.cartesian_product (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/toric/variety.html)
-formal: new (monoid algebras of products)
+formal: mathlib AddMonoidAlgebra.tensorEquiv, AddMonoidAlgebra.scalarTensorEquiv (on rings: the monoid algebra of a product, as a linear equivalence, and base change, as algebras) ; new for multiplicativity of the first and for the toric varieties
 needs: toric-varieties.from-fan 036.fibre-product
 test: 𝔸¹×𝔸¹. not: fibre products over nontrivial toric bases are toric (normal).
 from:  ; category structure

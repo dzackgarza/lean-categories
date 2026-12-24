@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: all
 engines: GAP: IsFinite (https://github.com/gap-system/gap/blob/v4.14.0/lib/coll.gd)
-formal: mathlib FiniteGrp
+formal: mathlib FiniteGrp (the category) ; new for the closure properties
 needs: 013.group 013.order
 test: a subgroup of a finite group is finite. not: ℤ/2∗ℤ/2 is finite.
 from: cat:finite_groups:FiniteGroups
@@ -41,7 +41,7 @@ why: finite G for divisibility in ℕ (truth).
 origin: native
 compute: all
 engines: none
-formal: mathlib Subgroup.card_subgroup_dvd_card
+formal: mathlib Subgroup.card_subgroup_dvd_card, Subgroup.card_mul_index, orderOf_dvd_card, pow_card_eq_one
 needs: finite-groups.forget-to-groups 040.index
 test: orders of subgroups of S₃ are 1,2,3,6. not: each divisor of |A₄| is an order of a subgroup.
 from: ; Lagrange
@@ -54,7 +54,7 @@ why: p prime: S₃ has no element of order 6 (truth).
 origin: native
 compute: power of a random element of order divisible by p
 engines: none
-formal: mathlib exists_prime_orderOf_dvd_card
+formal: mathlib exists_prime_orderOf_dvd_card ; new for the number of solutions of x^p=1
 needs: finite-groups.lagrange 074.counting
 test: S₃ has elements of orders 2 and 3. not: 4 | |V₄| gives an element of order 4.
 from: ; Cauchy, McKay
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: mathlib Group.nat_card_center_add_sum_card_noncenter_eq_card
+formal: mathlib Group.nat_card_center_add_sum_card_noncenter_eq_card, card_comm_eq_card_conjClasses_mul_card, ConjClasses.card_carrier, IsPGroup.center_nontrivial
 needs: 013.conjugacy-classes 040.centralizer 074.counting
 test: 6=1+2+3 for S₃. not: Z(G)≠1 for all solvable G.
 from: m:groups:conjugacy_classes op:finite_groups:FiniteGroups.ParentMethods.conjugacy_classes
@@ -80,7 +80,7 @@ why: finite G: ⊕ and free products can have nonconjugate maximal p-subgroups (
 origin: native
 compute: permutation, pc, matrix groups with stabilizer chain
 engines: GAP: SylowSubgroup, SylowSystem (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: sylow_subgroup (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; SymPy: sylow_subgroup (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/perm_groups.py) ; Oscar: sylow_subgroup (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl)
-formal: mathlib Sylow
+formal: mathlib Sylow, Sylow.card_eq_multiplicity, IsPGroup.exists_le_sylow, Sylow.isPretransitive_of_finite, Sylow.card_dvd_index, card_sylow_modEq_one, Sylow.normalizer_normalizer
 needs: finite-groups.cauchy 040.conjugate-subgroups 040.normalizer
 test: n_2(S₄)=3. not: Sylow subgroups are normal.
 from: m:groups:sylow_subgroup
@@ -93,7 +93,7 @@ why: solvable: A₅ has no subgroup of order 15 (truth).
 origin: native
 compute: solvable G by pc methods
 engines: GAP: HallSubgroup, HallSystem, SylowComplement (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Oscar: hall_subgroup (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/deprecations.jl) ; Oscar: hall_system, sylow_system (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl)
-formal: new
+formal: mathlib Subgroup.exists_right_complement'_of_coprime (Schur–Zassenhaus: a normal Hall subgroup has a complement) ; new for Hall subgroups of solvable groups, their conjugacy, the converse, Sylow systems and the π-core
 needs: finite-groups.sylow 013.is-solvable
 test: S₄, π={3}: order 3; π={2,3}: S₄. not: GL₃(𝔽₂) has one class of subgroups of order 24.
 from: ; P. Hall
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: order
 engines: GAP: IsPGroup, PrimePGroup, Agemo (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; GAP: Omega (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: is_pgroup, is_elementary_abelian (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; Oscar: is_pgroup (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl)
-formal: mathlib IsPGroup
+formal: mathlib IsPGroup, IsPGroup.iff_card, IsPGroup.isNilpotent, IsPGroup.center_nontrivial, IsPGroup.isCoatom_iff_index_eq_prime, Subgroup.normal_of_index_eq_minFac_card ; new for the criterion of elementary abelian groups
 needs: finite-groups.class-equation 013.is-nilpotent
 test: D₈ is a 2-group. not: ℤ/6 is a p-group.
 from: m:groups:is_p_group m:groups:is_pgroup m:groups:is_elementary_abelian
@@ -171,7 +171,7 @@ why: none
 origin: native
 compute: small orders; libraries of tables of marks
 engines: GAP: LatticeSubgroups, EulerianFunction (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; GAP: MoebiusTom (https://github.com/gap-system/gap/blob/v4.14.0/lib/tom.gd) ; Sage: subgroups (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py)
-formal: new
+formal: mathlib IncidenceAlgebra.mu (Möbius function of a locally finite order, to apply to the lattice of subgroups) ; new for classes of subgroups and for the number of generating tuples
 needs: 040.subgroup-classes 074.burnside-ring 008.poset
 test: φ_2(S₃)=18. not: the lattice determines G.
 from: m:groups:subgroups m:groups:conjugacy_classes_subgroups
@@ -197,7 +197,7 @@ why: solvable for pc (truth).
 origin: native
 compute: all
 engines: GAP: IsomorphismPermGroup, IsomorphismPcGroup, IsomorphismFpGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Oscar: isomorphism (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/homomorphisms.jl)
-formal: new
+formal: mathlib Equiv.Perm.subgroupOfMulAction (a faithful action as a subgroup of permutations), PresentedGroup (presentations) ; new for the functors from data categories, for pc, matrix and table groups
 needs: 013.cayley-theorem polycyclic-groups.pc-group permutation-groups.permutation-group presented-groups.presentation-from-group
 test: S₄ has all of them. not: A₅ has a pc copy.
 from: cap:groups.libgap-adapters m:groups:FiniteGroup

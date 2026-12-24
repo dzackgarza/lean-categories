@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Over fields by a Weierstrass equation from elliptic-curves.riemann-roch of 3O.
 engines: Sage: EllipticCurve (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/all.html)
-formal: new (Mathlib has WeierstrassCurve.IsElliptic)
+formal: new (Mathlib has only equations: WeierstrassCurve.IsElliptic) ; lean-categories LeanCategories/Schemes/BiellipticSurfaceData.lean (a predicate for elliptic curves among schemes, without group law)
 needs: algebraic-curves.jacobian 037.proper 037.smooth
 test: A cubic with a rational point. not: every genus 1 curve over ℚ is one: 3x³+4y³+5z³ = 0.
 from: cap:arithmetic-curves.elliptic-curve-arithmetic
@@ -120,7 +120,7 @@ why: number field: truth, E(ℂ) uncountable
 origin: native
 compute: Descent and point search; unconditional only when bounds meet; no proof of termination in general.
 engines: Sage: EllipticCurve_rational_field.gens, EllipticCurve_rational_field.rank, EllipticCurve_rational_field.torsion_subgroup (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_rational_field.html); PARI: ellrank, ellgenerators, elltors (https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html)
-formal: new (Mordell–Weil as theorem)
+formal: mathlib WeierstrassCurve.Affine.finite_torsion (finitely many rational torsion points on a Weierstrass equation) ; new for finite generation and the list of torsion groups
 needs: elliptic-curves.elliptic-curve weierstrass-curves.search-points 058.finitely-generated
 test: 37a: ℤ, generator (0,0). not: r = 0 for 389a (r = 2).
 from: cap:elliptic.mordell-weil-point-search
@@ -133,7 +133,7 @@ why: global field: product formula
 origin: native
 compute: Silverman's algorithm, Tate's series.
 engines: PARI: ellheight, ellheightmatrix, ellpadicheight, ellpadicregulator (https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html)
-formal: new (Tate limit)
+formal: mathlib WeierstrassCurve.Affine.Point.naiveHeight, WeierstrassCurve.Affine.approx_parallelogram_law, WeierstrassCurve.Affine.finite_naiveHeight_le (naive height) ; new for the limit, the quadratic form, regulator and local heights
 needs: elliptic-curves.mordell-weil 034.metric-dual
 test: ĥ(2P) = 4ĥ(P). not: ĥ equals the naive height.
 from: cap:arithmetic-curves.elliptic-curve-heights-and-lseries
@@ -146,7 +146,7 @@ why: global field: truth of finiteness
 origin: native
 compute: Class and unit groups of K(E[n]) or resolvent algebras; quartic search.
 engines: Sage: EllipticCurve_rational_field.selmer_rank, EllipticCurve_rational_field.sha (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_rational_field.html); PARI: ell2cover, ellrank (https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html)
-formal: new (group cohomology)
+formal: mathlib ContinuousCohomology.tateShafarevich (for a Galois module and a family of field extensions: the classes in the kernel of all restrictions) ; new (the Tate-Shafarevich and Selmer groups of an elliptic curve, the exact sequence, finiteness, descents and the Cassels-Tate pairing)
 needs: elliptic-curves.isogeny elliptic-curves.mordell-weil
 test: 571a: Ш[2] ≅ (ℤ/2)². not: rank Sel² = r + dim E(ℚ)[2] always.
 from: cap:arithmetic-curves.elliptic-curve-descent-and-modular-data
@@ -198,7 +198,7 @@ why: |j| > 1: truth, good reduction curves have no q
 origin: native
 compute: AGM; q-series.
 engines: PARI: ellperiods, ellwp, ellztopoint, ellpointtoz, ellzeta, ellsigma, elltaniyama (https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html); Sage: PeriodLattice_ell, TateCurve (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/period_lattice.html)
-formal: mathlib UpperHalfPlane
+formal: mathlib PeriodPair, PeriodPair.weierstrassP, PeriodPair.derivWeierstrassP_sq (the cubic equation for ℘ and ℘') ; new for the isomorphism, the equivalence with lattices and the Tate curve
 needs: elliptic-curves.elliptic-curve abelian-varieties.complex-torus
 test: Λ = ℤ[i]: g_3 = 0. not: ℂ/Λ ≅ ℂ/Λ' only if Λ = Λ'.
 from: cap:arithmetic-curves.elliptic-curve-local-arithmetic

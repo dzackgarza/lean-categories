@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: finitely presented modules degreewise
 engines: Sage: sage.algebras.steenrod.steenrod_algebra SteenrodAlgebra_generic.Element (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/steenrod/steenrod_algebra.html)
-formal: new
+formal: lean-categories LeanCategories/Topology/SteenrodOperationData.lean:44 (type of families H^n → H^{n+i} mod 2), :63 (top square), :72 (instability as a predicate) ; new for modules over A and all operations
 needs: steenrod-algebras.forget-to-hopf-algebras 025.from-action
 test: Sq^1x = x² on RP^∞; not: Sq^2(x) ≠ 0 there.
 from: cap:algebras.steenrod

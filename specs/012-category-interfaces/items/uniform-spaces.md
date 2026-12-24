@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: pseudometric presentations.
 engines: none
-formal: mathlib UniformSpace, UniformSpaceCat
+formal: mathlib UniformSpace, UniformSpaceCat, UniformSpace.Core.mkOfBasis (from a base), UniformSpace.pseudoMetrizableSpace (one pseudometric if countably generated) ; new for families of pseudometrics
 needs: 082.topological-space
 test: ℝ with |x−y| < ε. not: {{(x,y): x ≤ y}} generates a uniformity on ℝ.
 from: ; Mathlib Topology/UniformSpace/Defs.lean
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib UniformSpaceCat.hasForgetToTop
+formal: mathlib UniformSpaceCat.hasForgetToTop, UniformSpace.toCompletelyRegularSpace, CompletelyRegularSpace.exists_uniformSpace (the image)
 needs: uniform-spaces.uniform-space
 test: ℝ and (0,1) are homeomorphic images of nonisomorphic uniform spaces. not: the functor is full.
 from: ; Mathlib Topology/Category/UniformSpace.lean
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: as presented.
 engines: none
-formal: mathlib Pi.uniformSpace
+formal: mathlib Pi.uniformSpace, uniformContinuous_pi (products), UniformSpace.comap (subspaces) ; new for limits in UniformSpaceCat
 needs: 001.limit uniform-spaces.uniform-space
 test: ℝ^ℕ. not: colimits are preserved by uniform-spaces.to-topological-spaces.
 from: ; Mathlib Topology/UniformSpace/Pi.lean
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: elements as Cauchy filters with moduli; equality co-semidecidable at best.
 engines: none
-formal: mathlib UniformSpaceCat.completionFunctor, UniformSpace.Completion
+formal: mathlib UniformSpaceCat.completionFunctor, UniformSpaceCat.adj, UniformSpace.Completion.denseRange_coe, UniformSpace.Completion.extension_unique, UniformSpace.Completion.coe_injective (for separated X)
 needs: uniform-spaces.uniform-space
 test: ℚ ↦ ℝ. not: the completion depends only on the topology ((0,1) and ℝ).
 from: ; Mathlib Topology/UniformSpace/Completion.lean
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: as presented.
 engines: none
-formal: mathlib IsTopologicalGroup.rightUniformSpace
+formal: mathlib IsTopologicalGroup.leftUniformSpace, IsTopologicalGroup.rightUniformSpace, isUniformGroup_of_commGroup, uniformContinuous_monoidHom_of_continuous (uniform groups, for example abelian) ; new for homomorphisms of arbitrary groups
 needs: uniform-spaces.uniform-space 013.group
 test: p-adic uniformity on ℤ from subgroups p^nℤ. not: left and right uniformities always coincide.
 from: cat:groups:Groups.Topological ; Mathlib Topology/Algebra/IsUniformGroup/Defs.lean

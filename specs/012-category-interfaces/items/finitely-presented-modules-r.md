@@ -15,7 +15,7 @@ why: none
 origin: derived 025.cokernel 025.free
 compute: total for any computable R; equality of elements needs an ELA ring.
 engines: Oscar: cokernel, SubquoModule (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/SubquoModule.jl) ; CAP: AsLeftPresentation (https://github.com/homalg-project/CAP_project/tree/master/ModulePresentationsForCAP/gap) ; Macaulay2: cokernel (https://github.com/Macaulay2/M2/blob/master/M2/Macaulay2/packages/Macaulay2Doc/functions/cokernel-doc.m2) ; Sage: FGP_Module over Z (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_module.py)
-formal: mathlib Module.FinitePresentation.exists_fin
+formal: mathlib Module.finitePresentation_of_surjective, Module.FinitePresentation.exists_fin (every such module is a quotient of R^n by a finitely generated submodule)
 needs: 025.cokernel 025.free
 test: (2,0;0,3) gives Z/6. not: K over K[x_1,x_2,..].
 from: api:025-A23 leaf:025-r23 ; Mathlib, the declaration under formal
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: total.
 engines: Oscar: present_as_cokernel, presentation (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/Presentation.jl)
-formal: lean-categories LeanCategories.Modules.PresentedModule
+formal: mathlib Module.Presentation (generators and relations of any cardinality) ; lean-categories LeanCategories.Modules.PresentedModule (category with all linear maps, forgetful functor full and faithful) ; new for the restriction to finite presentations and the category of commuting pairs
 needs: finitely-presented-modules-r.from-presentation
 test: Z/2 as coker(2), and as coker(2,0;0,1). not: the two presentations are isomorphic as arrows.
 from: ; standard theory
@@ -80,7 +80,7 @@ why: Finite generation of M' or of N (truth): R^(N)->0 has kernel R^(N), which i
 origin: derived 025.snake-lemma
 compute: explicit from one presentation and a comparison of generators.
 engines: none
-formal: mathlib Module.FinitePresentation.fg_ker
+formal: mathlib Module.FinitePresentation.fg_ker, Module.finitePresentation_of_surjective, Module.finitePresentation_of_ker
 needs: 025.snake-lemma finitely-presented-modules-r.from-presentation
 test: Z^3->Z/2 has finitely generated kernel. not: M'' and M finitely presented imply M' finitely presented for all R.
 from: ; Mathlib, the declaration under formal
@@ -93,7 +93,7 @@ why: Finite presentation (truth): M=Q, N=Z, T=Z-0: 0 against Q.
 origin: derived 025.hom-from-presentation 025.filtered-colimit
 compute: reduces to finite powers of N.
 engines: none
-formal: mathlib Module.FinitePresentation.linearEquivMap
+formal: mathlib Module.FinitePresentation.linearEquivMap (localisation), Module.FinitePresentation.isBaseChange_map (flat base change, commutative rings) ; new for filtered colimits and for tensor with products
 needs: 025.hom-from-presentation 025.filtered-colimit 025.localization 025.extension-monoidal
 test: Hom(Z/2,Z) tensor Q=0=Hom(0,Q). not: the first statement holds for M=Z^(N).
 from: ; Mathlib, the declaration under formal

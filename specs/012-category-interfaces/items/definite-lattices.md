@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Exact Gram matrix; coordinates in a real closed field only when asked.
 engines: none
-formal: mathlib IsZLattice
+formal: mathlib IsZLattice (the target property) ; lean-categories LeanCategories/Lattices/Valued/Topological.lean (realLatticeImageIsZLattice), LeanCategories/Lattices/Valued/RealTorus.lean (realQuotient_compact) ; new for functoriality on isometries
 needs: definite-lattices.to-rational rational-lattices.real-space-lattice
 test: A2 ↦ the hexagonal lattice with minimal length √2. not: every Euclidean ℤ-lattice has a rational Gram matrix.
 from:  ; spec 003 ZLattice comparison
@@ -81,7 +81,7 @@ why: none
 origin: derived definite-lattices.minimum 034.determinant
 compute: Exact γ^n ∈ ℚ.
 engines: Magma: HermiteNumber, HermiteConstant, CentreDensity, Density (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: new (.minimum, determinant)
+formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.exists_ne_zero_pairing_le (γ(L) ≤ n for positive definite integral lattices) ; new for γ, the centre density and the density
 needs: definite-lattices.minimum
 test: γ(E8) = 2, γ(A2)² = 4/3. not: γ(L^#) = γ(L) for all L.
 from: m:based:gaussian_heuristic m:based:hadamard_ratio ; Magma Lattices
@@ -94,7 +94,7 @@ why: definite: truth, as definite-lattices.short-vectors
 origin: native
 compute: Enumeration with offset; Babai start.
 engines: Sage: FreeQuadraticModule_integer_symmetric.enumerate_close_vectors (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html); Hecke: close_vectors (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md); Magma: CloseVectors, ClosestVectors (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: new (finiteness of bounded sets)
+formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.representationSet_finite (finite shells about t = 0) ; new for balls about any t and for closest vectors
 needs: definite-lattices.short-vectors based-lattices.nearest-plane
 test: In ℤ², t = (½,½): 4 closest vectors at squared distance ½. not: the closest vector is unique for all t.
 from: m:based:closest_vector m:forms:enumerate_close_vectors
@@ -133,7 +133,7 @@ why: definite: truth, coefficients are infinite otherwise
 origin: native
 compute: Enumeration, or basis of a modular form space with finitely many coefficients.
 engines: Sage: QuadraticForm.theta_series, QuadraticForm.theta_by_pari, QuadraticForm.theta_by_cholesky (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html); Magma: ThetaSeries (https://magma.maths.usyd.edu.au/magma/handbook/lattices); PARI: qfrep (https://pari.math.u-bordeaux.fr/dochtml/html/Arithmetic_functions.html)
-formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.thetaSeries
+formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.thetaSeries, LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.coeff_thetaSeries (formal series Σ r_L(c)X^c for integral lattices) ; new for θ_{L⊥M} = θ_Lθ_M, the function of τ and the determination of n, d(L), min(L)
 needs: definite-lattices.short-vectors
 test: θ_{E8} = 1+240q+2160q²+6720q³+…. not: θ_L = θ_M implies L ≅ M: E8², D16⁺.
 from: m:forms:theta_series m:forms:theta_by_cholesky m:forms:theta_by_pari ; spec 003 FR-035 theta series
@@ -146,7 +146,7 @@ why: even: truth, for ⟨1⟩ only the theta subgroup acts; the character and n 
 origin: native
 compute: Coefficients up to the Sturm bound determine θ_L.
 engines: Magma: ThetaSeriesModularFormSpace, ThetaSeriesModularForm (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: mathlib jacobiTheta (rank one)
+formal: mathlib jacobiTheta, jacobiTheta_S_smul (the case L = ℤ) ; new for rank n, level N, the character and even unimodular lattices
 needs: definite-lattices.theta-series 034.level 034.metric-dual
 test: θ_{E8} = E_4. not: θ_{A2} ∈ M_1(SL_2(ℤ)).
 from:  ; spec 003 FR-035 modular transformation, Poisson
@@ -250,7 +250,7 @@ why: finite rank gives finiteness: every sublattice of index m contains mL and L
 origin: native
 compute: Hermite normal forms; isotropic subgroups for overlattices.
 engines: Magma: Sublattices, SublatticeClasses (https://magma.maths.usyd.edu.au/magma/handbook/lattices_with_group_action)
-formal: new (finitely many subgroups of L/mL)
+formal: lean-categories LeanCategories/Algebra/SubgroupFiniteness.lean (finite_subgroups_of_index, for any finitely generated group) ; new for orbits under O(L), overlattices and the isometry condition
 needs: definite-lattices.automorphism-group 034.overlattice
 test: ℤ² has 3 sublattices of index 2. not: they form one O(ℤ²)-orbit (D2 and ⟨1,4⟩).
 from: m:forms:sublattice
@@ -263,7 +263,7 @@ why: even unimodular definite, rank ≤ 24: truth, in rank 32 the mass exceeds 4
 origin: native
 compute: Neighbours and mass check.
 engines: Hecke: genus_representatives (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md); Magma: LatticeDatabase (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: new (mass formula)
+formal: new (classification; lean-categories has e8Lattice_isUnimodular in LeanCategories/Lattices/Valued/Standard.lean and the Gram matrix leechGramMatrixData in LeanCategories/Lattices/Valued/LeechLatticeData.lean)
 needs: definite-lattices.root-type lattice-genera.mass
 test: E8³ and D16⁺⊥E8 both have Coxeter number 30. not: root systems classify even unimodular lattices of rank 32.
 from:  ; Niemeier 1973

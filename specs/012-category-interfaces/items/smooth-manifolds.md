@@ -16,7 +16,7 @@ why: second countable, Hausdorff: definition; needed for partitions of unity
 origin: native
 compute: Differentiate symbolic transition maps.
 engines: Sage: DifferentiableManifold, DifferentiableManifold.diff_degree (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/manifold.html); Sage: Manifold (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/manifold.html); Sage: DiffChart (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/chart.html)
-formal: mathlib IsManifold
+formal: mathlib IsManifold, contDiffGroupoid, StructureGroupoid.maximalAtlas, IsManifold.prod, MulAction.instChartedSpaceQuotient, ChartedSpace.locallyRingedSpace (charts, maximal atlas, products, quotients by free properly discontinuous actions, the sheaf of smooth functions) ; new (regular level sets, and the equivalence with the description by sheaves)
 needs: topological-manifolds.atlas smooth-maps.map
 test: ℝ with chart x³ is a different structure, diffeomorphic to the standard one. not: the identity between them is a diffeomorphism.
 from: cat:manifolds:Manifolds.Differentiable cat:manifolds:Manifolds.Smooth cat:manifolds:Manifolds.Analytic op:manifolds:Manifolds.SubcategoryMethods.Differentiable op:manifolds:Manifolds.SubcategoryMethods.Smooth op:manifolds:Manifolds.SubcategoryMethods.Analytic cap:manifolds.differentiable-manifolds
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Drop differentiability.
 engines: Sage: DifferentiableManifold (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/manifold.html)
-formal: mathlib ChartedSpace
+formal: mathlib ModelWithCorners.MfldCat, ModelWithCorners.MfldCat.hasForgetToTopCat (for a fixed model with corners)
 needs: smooth-manifolds.atlas topological-manifolds.forget
 test: Freedman's E_8 manifold is not in the image. not: homeomorphic smooth manifolds are diffeomorphic.
 from:  ; category structure
@@ -55,7 +55,7 @@ why: second countable source: Sard, critical values of a C^r map have measure 0 
 origin: native
 compute: Symbolic Jacobian matrix.
 engines: Sage: DiffMap, DiffMap.differential, DiffMap.jacobian_matrix, DiffMap.pullback, DiffMap.pushforward (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/diff_map.html)
-formal: mathlib ContMDiffMap
+formal: mathlib ContMDiffMap, mfderiv, IsLocalDiffeomorph ; new (the criterion by bijective differentials)
 needs: smooth-manifolds.atlas smooth-manifolds.tangent-bundle
 test: t ↦ (cos t,sin t): rank 1. not: a C^∞ homeomorphism is a diffeomorphism (x³).
 from: cap:manifolds.differentiable-manifolds
@@ -68,7 +68,7 @@ why: r = ∞, Hausdorff second countable: truth
 origin: native
 compute: Symbolic scalar fields.
 engines: Sage: DiffScalarField, DiffScalarField.differential (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/scalarfield.html); Sage: DiffScalarFieldAlgebra (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/scalarfield_algebra.html)
-formal: mathlib ContMDiffMap
+formal: mathlib ContMDiffMap, ContMDiffMap.algebra ; new (maps, points and vector fields recovered from the algebra)
 needs: smooth-manifolds.smooth-map 035.derivations
 test: Evaluation at 0 on C^∞(ℝ). not: holds for holomorphic functions on compact complex manifolds.
 from: cap:manifolds.differentiable-manifolds
@@ -81,7 +81,7 @@ why: paracompact: truth; Whitney needs second countable and bounded dimension
 origin: native
 compute: Explicit bump functions in charts.
 engines: none
-formal: mathlib SmoothPartitionOfUnity
+formal: mathlib SmoothPartitionOfUnity, SmoothPartitionOfUnity.exists_isSubordinate, exists_embedding_euclidean_of_compact (partitions, and an embedding of a compact manifold in some Euclidean space) ; new (the dimension bounds of Whitney and acyclic sheaves of modules)
 needs: smooth-manifolds.atlas
 test: ℝ covered by (−∞,1), (−1,∞). not: analytic partitions of unity subordinate to a nontrivial cover exist.
 from: cap:manifolds.differentiable-manifolds
@@ -94,7 +94,7 @@ why: r = ∞: derivation description, for finite r ≥ 1 the space of derivation
 origin: native
 compute: Jacobians as transition functions.
 engines: Sage: DifferentiableManifold.tangent_bundle, DifferentiableManifold.cotangent_bundle, DifferentiableManifold.tangent_space, DifferentiableManifold.tensor_bundle (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/manifold.html); Sage: TangentSpace (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/tangent_space.html)
-formal: mathlib TangentBundle
+formal: mathlib TangentBundle, PointDerivation (the bundle, and derivations at a point) ; new (their identification, the cotangent and tensor bundles)
 needs: smooth-manifolds.atlas vector-bundles.bundle
 test: TS¹ ≅ S¹×ℝ. not: TS² is trivial.
 from: cap:manifolds.differentiable-manifolds
@@ -120,7 +120,7 @@ why: X of class C^1 or locally Lipschitz: uniqueness, y' = 3y^{2/3} has several 
 origin: native
 compute: Numerical integration with error control; symbolic for linear systems.
 engines: Sage: IntegratedCurve, IntegratedCurve.solve, IntegratedCurve.solve_analytical (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/integrated_curve.html); Sage: DifferentiableCurve (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/curve.html)
-formal: mathlib IsMIntegralCurve
+formal: mathlib IsMIntegralCurve, exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless, isMIntegralCurve_eq_of_contMDiff, exists_isMIntegralCurve_of_isMIntegralCurveOn ; new (maximal intervals and the flow)
 needs: smooth-manifolds.vector-fields
 test: −y∂_x+x∂_y: rotations. not: x²∂_x has a flow for all t.
 from: cap:manifolds.differentiable-manifolds
@@ -133,7 +133,7 @@ why: none
 origin: native
 compute: Matrix inversion over scalar fields; components transform by P.
 engines: Sage: VectorFrame, VectorFrame.structure_coeff, VectorFrame.coframe, CoordFrame (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/vectorframe.html); Sage: DifferentiableManifold.is_manifestly_parallelizable, DifferentiableManifold.change_of_frame (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/manifold.html)
-formal: new (local trivialization of the tangent bundle)
+formal: mathlib IsLocalFrameOn, IsLocalFrameOn.toBasisAt, VectorField.mlieBracket ; lean-categories LeanCategories/Topology/DualFrame.lean:43 (the dual coframe of a rough frame) ; new (the coordinate criterion by brackets and parallelizability)
 needs: smooth-manifolds.tangent-bundle matrices-r.inverse
 test: Polar frame (∂_r, r^{−1}∂_φ): C = −1/r for [e_r,e_φ]. not: every frame is a coordinate frame.
 from: cap:manifolds.differentiable-manifolds
@@ -146,7 +146,7 @@ why: none
 origin: native
 compute: Component arrays with declared symmetries.
 engines: Sage: TensorField, TensorField.contract, TensorField.symmetrize, TensorField.antisymmetrize, TensorField.up, TensorField.down (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/tensorfield.html); Sage: AutomorphismField (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/automorphismfield.html)
-formal: new (sections of tensor bundles)
+formal: mathlib TensorialAt, TensorialAt.mkHom, ContMDiffSection (an operation on sections that is linear over functions is given at each point by a linear map) ; new (tensor bundles of type (p,q) and their operations)
 needs: smooth-manifolds.frames tensors-r.tensor-space
 test: Trace of the identity (1,1) field = d. not: X ↦ [X,Y] is a tensor.
 from: cap:manifolds.differentiable-manifolds
@@ -159,7 +159,7 @@ why: none
 origin: native
 compute: Coordinate formula with first derivatives of components.
 engines: Sage: TensorField.lie_derivative (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/tensorfield.html)
-formal: new (derivative along a flow)
+formal: mathlib VectorField.mlieBracket, VectorField.mlieBracket_smul_left (the case of vector fields) ; new (the derivative of a tensor field along a flow)
 needs: smooth-manifolds.flow smooth-manifolds.tensor-fields
 test: L_{∂_x}(x dy) = dy. not: L_{fX}T = f L_XT in general.
 from: cap:manifolds.differentiable-manifolds
@@ -172,7 +172,7 @@ why: none
 origin: native
 compute: Antisymmetric component arrays.
 engines: Sage: DiffForm, DiffForm.exterior_derivative, DiffForm.wedge, DiffForm.interior_product (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/diff_form.html); Sage: MixedForm (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/mixed_form.html)
-formal: mathlib extDeriv
+formal: mathlib extDeriv, extDeriv_extDeriv, extDeriv_apply_vectorField (forms on a normed space only) ; new (forms on manifolds, wedge of forms, interior product and the formula of Cartan)
 needs: smooth-manifolds.tensor-fields dg-algebras.commutative
 test: d(x dy) = dx∧dy. not: every closed form on ℝ²∖0 is exact.
 from: cap:manifolds.differentiable-manifolds
@@ -185,7 +185,7 @@ why: finite good cover: finite-dimensionality, compact M suffices; ℝ²∖ℤ²
 origin: native
 compute: Čech–de Rham from a good cover, or a triangulation.
 engines: Sage: DeRhamCohomologyRing, DeRhamCohomologyClass (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/de_rham_cohomology.html)
-formal: new (de Rham theorem)
+formal: lean-categories LeanCategories/Topology/DeRhamCohomologyData.lean:45 (cohomology of a supplied complex of forms) ; new (the complex of forms of a manifold, the comparison theorem and the lemma of Poincaré)
 needs: smooth-manifolds.differential-forms simplicial-complexes.cohomology-ring
 test: H¹(ℝ²∖0) spanned by (x dy−y dx)/(x²+y²). not: torsion of H^*(M;ℤ) is visible.
 from: cap:manifolds.differentiable-manifolds
@@ -237,7 +237,7 @@ why: constant rank or transversality: truth, x² = y² has a singular point
 origin: native
 compute: Rank of a symbolic Jacobian; Gröbner bases for polynomial maps.
 engines: Sage: DifferentiableSubmanifold (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/differentiable_submanifold.html); Sage: DiffMap.jacobian_matrix (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/diff_map.html)
-formal: mathlib Manifold.IsImmersion
+formal: mathlib Manifold.IsImmersion, Manifold.IsImmersion.mfderiv_injective, Manifold.IsSubmersion, Manifold.IsSmoothEmbedding ; new (regular values and transversal preimages)
 needs: smooth-manifolds.smooth-map topological-manifolds.submanifold
 test: |x|² = 1 in ℝ^{n+1}. not: an injective immersion is an embedding (figure six).
 from: cap:manifolds.differentiable-manifolds
@@ -250,7 +250,7 @@ why: free: truth, stabilizers give orbifolds; proper: truth, an irrational line 
 origin: native
 compute: Slices as charts.
 engines: none
-formal: lean-categories LeanCategories.ForMathlib.isManifold_quotient_complex
+formal: mathlib MulAction.instChartedSpaceQuotient, IsManifold (free properly discontinuous actions of a discrete group by C^n maps; the instance that the quotient is a C^n manifold has no written name and follows the first declaration in its file) ; new (free and proper actions of Lie groups of positive dimension, and the principal bundle)
 needs: smooth-manifolds.submanifolds lie-groups.smooth-action
 test: S³/U(1) = S². not: ℝ²/⟨−1⟩ is a smooth manifold with smooth submersive projection.
 from: cap:manifolds.differentiable-manifolds

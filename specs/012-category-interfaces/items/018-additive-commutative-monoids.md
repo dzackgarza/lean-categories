@@ -80,7 +80,7 @@ why: none
 origin: derived 018.multiplicative 021.free-adjunction
 compute: as 021
 engines: none
-formal: mathlib Finsupp.liftAddHom
+formal: mathlib Finsupp.liftAddHom (the free object, with M:=ℕ), DirectSum.toAddMonoid (biproducts), TensorProduct.lift (R:=ℕ), Algebra.GrothendieckAddGroup.lift, AddSubmonoid.LocalizationMap.lift ; new for factorization
 needs: 018.multiplicative 021.free-adjunction 021.biproduct 021.grothendieck-group
 test: free on 2 letters is ℕ². not: the group completion of (ℕ∪{∞},+) is ℤ.
 from: api:018-A04 leaf:018-r04 api:018-A05 leaf:018-r05

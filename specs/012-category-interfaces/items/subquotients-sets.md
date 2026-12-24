@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: a decidable R gives equality in Q; listed finite X gives a listing of Q by first members.
 engines: Sage: Subquotients (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/sets_cat.py)
-formal: mathlib Setoid, Quotient, Set.InjOn
+formal: mathlib Setoid, Quotient (applied to the subtype of S), Partition.Rel (the partial equivalence relation on X of a partition of S) ; new for the passage from a partial equivalence relation to S and for the inverse statement
 needs: 001.quotient 006.from-predicate
 test: X=ℤ×ℤ, S={b≠0}, ad'=a'd gives Q≅ℚ. not: every subquotient has S=X.
 from: api:073-A04 leaf:073-r04 con:Subquotients cat:finite_sets:FiniteSets.Subquotients op:sets_cat:Sets.SubcategoryMethods.Subquotients cat:sets_cat:Sets.Subquotients cat:sets_cat:Sets.Subquotients.ParentMethods cat:sets_cat:Sets.Subquotients.ElementMethods ; survey 1.9
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: projections.
 engines: none
-formal: mathlib Quotient.map
+formal: mathlib Quotient.mk (the map S → Q), Function.Embedding (the inclusion S → X) ; new for the three functors
 needs: subquotients-sets.presentation 073.from-surjection 006.from-mono
 test: the category is the pullback of 006 and 073 over Sets along S. not: (X←S→Q)↦Q is faithful.
 from: none ; survey 1.9
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: finite S: two finite checks; c is evaluated on representatives.
 engines: none
-formal: mathlib Quotient.map, Set.MapsTo
+formal: mathlib Set.MapsTo, Set.MapsTo.restrict (b), Quotient.map (c from s~s' ⇒ a(s)~a(s')) ; new for the converse and the uniqueness
 needs: subquotients-sets.presentation 001.factor-through-mono 073.descend
 test: a(m,n)=(n,m) on ℤ×ℤ with Q=ℚ fails at S (n=0). not: c exists whenever a(S)⊆T.
 from: none ; leaf spec 073 row 4
@@ -106,7 +106,7 @@ why: finite X for a computed join (computability); |Q|≤|S| uses a section, cho
 origin: native
 compute: listed finite X by union-find on S.
 engines: none
-formal: mathlib Setoid
+formal: mathlib Setoid.completeLattice, Setoid.map_of_le, Setoid.inf_def, Setoid.sup_eq_eqvGen (all for equivalence relations on the whole of X), Cardinal.mk_quotient_le, Cardinal.mk_set_le ; new for partial equivalence relations
 needs: subquotients-sets.presentation 001.section
 test: on [3] with S={0,1}, 0~1: |Q|=1. not: R⊆R' implies |Q_R|≤|Q_{R'}| (identity on X against the total relation).
 from: none ; survey 1.9

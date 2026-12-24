@@ -16,7 +16,7 @@ why: proper: truth, GL_2 is a noncommutative connected group variety
 origin: native
 compute: From Jacobians, products of elliptic curves, modular symbols.
 engines: Sage: ModularAbelianVariety_abstract (https://doc.sagemath.org/html/en/reference/modabvar/sage/modular/abvar/abvar.html)
-formal: new (group objects in Mathlib)
+formal: lean-categories LeanCategories/AlgebraicGeometry/AbelianVariety.lean (the structure AbelianVariety); mathlib AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral, AlgebraicGeometry.smooth_of_grpObj; new projectivity, rigidity for morphisms, degree of [n], semisimplicity up to isogeny
 needs: 037.group-scheme 037.proper 037.smooth
 test: Jacobians. not: 𝔾_m is an abelian variety.
 from: cat:schemes:AbelianVarieties
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Identity.
 engines: none
-formal: new (forgetful)
+formal: mathlib CategoryTheory.Grp.forget (for all group schemes over k); new its restriction to abelian varieties and fullness on maps that preserve 0
 needs: abelian-varieties.abelian-variety
 test: A ↦ A. not: full.
 from:  ; category structure
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Points.
 engines: none
-formal: mathlib CategoryTheory.yoneda
+formal: mathlib CategoryTheory.yonedaGrp (group-valued points of a group object); new the sheaf property and the restriction to abelian varieties
 needs: abelian-varieties.abelian-variety 088.forget-to-sets
 test: A(k̄)[n] ≅ (ℤ/n)^{2g} for char ∤ n. not: A(k) is finitely generated for k = ℂ.
 from:  ; category structure
@@ -68,7 +68,7 @@ why: finite field (classification): truth
 origin: native
 compute: Kernel through lattice quotients over ℂ.
 engines: none
-formal: new (.hom-group)
+formal: new (lean-categories LeanCategories/AlgebraicGeometry/IsogenyData.lean defines isogenies of affine algebraic groups only)
 needs: abelian-varieties.hom-group
 test: E → E/⟨P⟩. not: isogenous implies isomorphic.
 from: cat:schemes:AbelianVarieties.Homsets
@@ -94,7 +94,7 @@ why: polarizable: truth, a general torus with g ≥ 2 has no nonconstant meromor
 origin: native
 compute: Period matrices.
 engines: Sage: ModularAbelianVariety_abstract.lattice (https://doc.sagemath.org/html/en/reference/modabvar/sage/modular/abvar/abvar.html)
-formal: new (GAGA and exponential)
+formal: new (lean-categories LeanCategories/Lattices/Valued/ComplexTorus.lean has the torus V/L as a complex Lie group)
 needs: abelian-varieties.complex-torus abelian-varieties.polarization algebraic-varieties.analytification
 test: g = 1: every torus is algebraic. not: g = 2: every torus is.
 from:  ; spec 003 complex torus
@@ -120,7 +120,7 @@ why: ample: truth, on E×E the bundle p_1^*M⊗p_2^*M^{−1}, M ample on E, give
 origin: native
 compute: Smith form of E.
 engines: none
-formal: new (alternating form of a line bundle)
+formal: lean-categories LeanCategories/Lattices/Valued/ComplexStructure.lean (IsRiemannForm, the form E over ℂ); new λ: A → A^∨ over a field and the type
 needs: abelian-varieties.dual symplectic-modules.form
 test: Jacobians: principal. not: every abelian variety has a principal polarization.
 from:  ; spec 003 polarization
@@ -133,7 +133,7 @@ why: none
 origin: native
 compute: Siegel reduction (g ≤ 2 fundamental domain).
 engines: none
-formal: mathlib UpperHalfPlane (g = 1)
+formal: mathlib UpperHalfPlane, jacobiTheta₂ (both only for g = 1); new the Siegel upper half space and the equivalence
 needs: abelian-varieties.polarization symplectic-modules.symplectic-basis
 test: g = 1: SL_2(ℤ)\ℌ. not: the action of Sp_{2g}(ℤ) is free.
 from:  ; spec 008 period domains
@@ -146,7 +146,7 @@ why: ℓ ≠ char k: truth of the rank 2g; number field: truth of finiteness
 origin: native
 compute: Lattice quotients (1/n)L/L.
 engines: Sage: FiniteSubgroup, TorsionPoint, QQbarTorsionSubgroup (https://doc.sagemath.org/html/en/reference/modabvar/sage/modular/abvar/abvar.html)
-formal: new (inverse limit)
+formal: new (lean-categories LeanCategories/AlgebraicGeometry/SerreEllAdicHomologyData.lean specifies a candidate Tate module of a Jacobian; the file does not compile with the pinned Mathlib)
 needs: abelian-varieties.abelian-variety abelian-varieties.dual
 test: |A[2]| = 16 for a surface, char ≠ 2. not: T_p has rank 2g in characteristic p.
 from: cap:modabvar.modular-abelian-varieties
@@ -198,7 +198,7 @@ why: k finitely generated: truth, A(ℚ̄) has infinite rank and A(ℂ) is uncou
 origin: native
 compute: Torsion by reduction at good primes; upper rank bound by Selmer groups; generators by descent if some Ш(A/k)[p^∞] is finite, no unconditional algorithm known.
 engines: none
-formal: new (theorem input)
+formal: mathlib AddCommGroup.fg_of_descent (the descent step), WeierstrassCurve.Affine.finite_torsion (elliptic curves); new the theorem and the canonical height
 needs: abelian-varieties.isogeny abelian-varieties.torsion-and-tate abelian-varieties.polarization 058.finitely-generated
 test: J_0(23)(ℚ) ≅ ℤ/11, rank 0. not: A(k) is finite for every abelian variety of dimension ≥ 2 over ℚ.
 from: none ; Mordell–Weil theorem in all dimensions

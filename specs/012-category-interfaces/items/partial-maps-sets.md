@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: total on X→Y⊔1 forms.
 engines: GAP: CompositionMapping (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/mapping.gd)
-formal: mathlib PFun.comp, PartialFun
+formal: mathlib PFun.comp, PFun.dom_comp, PFun.comp_assoc, PartialFun
 needs: partial-maps-sets.map 006.preimage
 test: (1/x)∘(x−1) on ℚ has domain ℚ∖{1}. not: dom(g∘f)=dom f.
 from: none ; survey 1.6
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: identity.
 engines: none
-formal: mathlib typeToPartialFun
+formal: mathlib typeToPartialFun (the functor) ; new (left adjoint to adjoining a point)
 needs: partial-maps-sets.map
 test: n↦n² goes to a total map. not: it is full.
 from: op:sets_with_partial_maps:SetsWithPartialMaps.super_categories ; Mathlib.CategoryTheory.Category.PartialFun
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: mathlib PFun.graph, CategoryTheory.RelCat
+formal: mathlib PFun.graph, CategoryTheory.RelCat (the graph and the category of relations) ; new (the functor, its faithfulness and image)
 needs: partial-maps-sets.map relations-sets.relation
 test: 1/x goes to {(x,y) : xy=1}. not: it is full.
 from: none ; survey 1.11
@@ -119,7 +119,7 @@ why: compatibility: x↦0 and x↦1 have no common extension (truth). Default ex
 origin: native
 compute: total for decidable domains.
 engines: none
-formal: mathlib PFun.res, PFun.lift
+formal: mathlib PFun.res (restriction of a total function to a subset) ; new (restriction of a partial map, least upper bounds of compatible families, extension by a default value)
 needs: partial-maps-sets.domain-of-definition 006.join
 test: ⋃ of n↦n! on [k] over k is the factorial. not: two partial maps always have an upper bound.
 from: none ; survey 1.6

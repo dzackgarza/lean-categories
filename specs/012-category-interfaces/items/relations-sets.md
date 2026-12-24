@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: total.
 engines: GAP: InverseGeneralMapping (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/mapping.gd)
-formal: mathlib SetRel.inv, CategoryTheory.RelCat
+formal: mathlib SetRel.inv, SetRel.inv_comp, SetRel.inv_inv, CategoryTheory.RelCat.opEquivalence
 needs: relations-sets.relation
 test: converse of < is >. not: R°∘R=Δ for every R.
 from: none ; survey 1.11
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: total; from R to f: value by search in Y.
 engines: GAP: UnderlyingRelation IsMapping IsSingleValued IsTotal (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/mapping.gd)
-formal: mathlib CategoryTheory.RelCat.graphFunctor
+formal: mathlib CategoryTheory.RelCat.graphFunctor, CategoryTheory.RelCat.graphFunctor_faithful, Function.graph ; new the characterization of the image by total and single-valued relations and by right adjoints
 needs: relations-sets.relation 041.graph
 test: Γ_f°∘Γ_f=ker f. not: every relation with full domain is a graph.
 from: none ; survey 1.11, Mathlib.CategoryTheory.Category.RelCat
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: finite listed A: union of the sets R(x).
 engines: GAP: Successors (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/relation.gd) ; GAP: ImagesSet (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/mapping.gd)
-formal: mathlib SetRel.image, CategoryTheory.Kleisli
+formal: mathlib SetRel.image (R(A)) ; new the adjunction with the graph functor and Rel as the Kleisli category of the power set monad
 needs: relations-sets.graph 064.powerset-functors 064.kleisli
 test: divisibility: {2,3}↦2ℕ∪3ℕ. not: R(A∩B)=R(A)∩R(B).
 from: none ; survey 1.11
@@ -119,7 +119,7 @@ why: composition does not preserve ∩ or complements (truth): R={(0,0)}, R'={(0
 origin: derived 006.join 006.meet 006.complement
 compute: pointwise; residuals need finite quantifier ranges.
 engines: GAP: through sets of pairs (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/relation.gd)
-formal: mathlib SetRel, SetRel.comp
+formal: mathlib SetRel (a set of pairs, so a complete Boolean algebra), SetRel.comp_iUnion, SetRel.iUnion_comp ; new residuals
 needs: relations-sets.compose 006.join 006.meet 006.complement
 test: (<)∪(Δ)=(≤) on ℤ. not: S∘(R∩R')=(S∘R)∩(S∘R').
 from: none ; survey 1.11
@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: finite X: at most |X|³ tests.
 engines: GAP: IsReflexiveBinaryRelation IsSymmetricBinaryRelation IsTransitiveBinaryRelation IsAntisymmetricBinaryRelation IsPreOrderBinaryRelation IsPartialOrderBinaryRelation IsEquivalenceRelation (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/relation.gd)
-formal: mathlib Std.Refl, IsTrans, Setoid
+formal: mathlib SetRel.IsRefl, SetRel.IsIrrefl, SetRel.IsSymm, SetRel.IsTrans, Std.Antisymm, Std.Total, Setoid, IsPreorder, IsPartialOrder
 needs: relations-sets.compose relations-sets.converse
 test: | on ℕ is a partial order. not: | on ℤ is antisymmetric (1 and −1).
 from: none ; survey 1.11

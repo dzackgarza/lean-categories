@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: commutation of the actions is checked on ring generators and module generators
 engines: GAP: BiAlgebraModule, BiAlgebraModuleByGenerators, LeftActingAlgebra, RightActingAlgebra (https://github.com/gap-system/gap/blob/master/lib/algrep.gd)
-formal: mathlib Bimod
+formal: mathlib Bimod, ModuleCat.monModuleEquivalenceAlgebra (bimodule objects over two monoid objects of a monoidal category; for C the ℤ-modules the monoids are the rings), Subbimodule.mk (the unbundled form: commuting actions of A and B on M) ; new for the regular bimodule and for _αT_β
 needs: 025.from-action 020.opposite
 test: ℤ^{m×n} is an (M_m(ℤ),M_n(ℤ))-bimodule ; not: a left R-module over noncommutative R becomes an (R,R)-bimodule by mr=rm
 from: api:077-A01 leaf:077-r01 cat:bimodules:Bimodules op:bimodules:Bimodules.left_base_ring op:bimodules:Bimodules.right_base_ring; Mathlib/CategoryTheory/Monoidal/Bimod.lean
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: linear system over a central base when M, N are finite there
 engines: none
-formal: mathlib Bimod.Hom
+formal: mathlib Bimod.Hom (as 077.object) ; new for the module structure over k and for End_{R,R}(R)=Z(R)
 needs: 077.object 025.hom-group
 test: End of the regular (M₂(k),M₂(k))-bimodule is k ; not: every left R-linear map R→R is a bimodule map (right multiplications are left linear only)
 from: api:077-A01
@@ -41,7 +41,7 @@ why: none
 origin: derived 077.enveloping-ring 025.restriction-of-scalars
 compute: identity on data
 engines: none
-formal: mathlib ModuleCat.restrictScalars
+formal: mathlib Bimod.forget (to the underlying object of C), ModuleCat.restrictScalars, ModuleCat.restrictCoextendScalarsAdj (any rings: the right adjoint) ; new for the left adjoint N↦N⊗_ℤS, since ModuleCat.extendRestrictScalarsAdj is for commutative rings
 needs: 077.object 025.from-action 077.enveloping-ring 025.restriction-of-scalars
 test: L(_ℤℚ_ℚ)=ℚ as abelian group ; not: L is full
 from: api:077-A01
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: generators r⊗1, 1⊗s
 engines: QPA: EnvelopingAlgebra, AlgebraAsModuleOverEnvelopingAlgebra (https://github.com/gap-packages/qpa/blob/master/lib/pathalgtensor.gd)
-formal: mathlib TensorProduct.Algebra.module
+formal: mathlib TensorProduct.Algebra.module (commuting actions of A and B give a module over A⊗_kB; put B=S^op) ; new for the isomorphism of categories
 needs: 077.object 020.opposite 075.tensor-product 025.from-action
 test: A as A^e-module for A=k[x] is k[x,y]/(x−y) ; not: ⊗_ℤ and ⊗_k give the same bimodules (_1ℂ_σ is not a ℂ⊗_ℂℂ-module)
 from: api:077-A01; Mathlib/Algebra/Module/Bimodule.lean
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: presentation of M and N gives one of M⊗_SN over a central base
 engines: Macaulay2: tensor (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes/Tor.m2)
-formal: mathlib Bimod.tensorBimod
+formal: mathlib Bimod.tensorBimod (in a monoidal category whose tensor preserves coequalizers) ; lean-categories LeanCategories.Homological.RelativeTensor, LeanCategories.Homological.relativeTensorModule (the quotient M⊗_ℤN/(ms⊗n−m⊗sn) for a noncommutative ring) ; new for the universal property of balanced maps
 needs: 077.object 025.tensor 025.cokernel
 test: k^{m×1}⊗_kk^{1×n}≅k^{m×n} ; not: M⊗_SN has a natural S-module structure for noncommutative S and one-sided M, N
 from: api:077-A02 leaf:077-r02
@@ -132,7 +132,7 @@ why: none
 origin: derived 077.object 025.hom-group
 compute: linear system
 engines: none
-formal: mathlib LinearMap.module
+formal: mathlib LinearMap.module (the action of T through the target P), LinearMap.instModuleDomMulActOfSMulCommClass (the action through the source M) ; new for the two actions as one bimodule
 needs: 077.hom 077.tensor
 test: Hom_R(R,P)≅P by f↦f(1) ; not: Hom_R(M,P) is an R-module for noncommutative R and one-sided M, P
 from: survey
@@ -145,7 +145,7 @@ why: none
 origin: native
 compute: transposes are direct formulas
 engines: none
-formal: mathlib TensorProduct.lift, ModuleCat.extendRestrictScalarsAdj (ring map case)
+formal: mathlib TensorProduct.lift.equiv (one commutative ring), ModuleCat.extendRestrictScalarsAdj (a map of commutative rings) ; new for bimodules over noncommutative rings
 needs: 077.tensor 077.hom-bimodule
 test: for R=S commutative and M=R^{(I)}: M⊗_RN=N^{(I)}, Hom_R(M,P)=P^I, and both sides are Hom_R(N,P)^I ; not: Hom_R(M,−) is left adjoint to M⊗−
 from: survey
@@ -158,7 +158,7 @@ why: none
 origin: native
 compute: direct
 engines: none
-formal: mathlib ModuleCat.extendScalars, ModuleCat.restrictScalars, ModuleCat.extendRestrictScalarsAdj
+formal: mathlib ModuleCat.extendScalars, ModuleCat.restrictScalars, ModuleCat.extendRestrictScalarsAdj, ModuleCat.extendScalarsComp (commutative rings) ; new for the bimodules q_* and q^* and for noncommutative rings
 needs: 077.tensor 077.associator 025.restriction-of-scalars 025.extension-of-scalars
 test: for ℤ→ℚ the counit ℚ⊗_ℤℚ→ℚ is an isomorphism ; not: the counit is an isomorphism for every q (ℤ→ℤ×ℤ)
 from: api:077-A03 leaf:077-r03
@@ -197,7 +197,7 @@ why: none
 origin: native
 compute: over finite dimensional algebras by progenerator tests
 engines: none
-formal: mathlib MoritaEquivalence, CommRing.Pic
+formal: mathlib MoritaEquivalence (an equivalence of module categories, linear over a central k), CommRing.Pic (commutative rings, central modules) ; lean-categories LeanCategories/Homological/MoritaContext.lean:47 (WeibelMoritaContext, the pair of bimodules with M⊗_SN≅R and N⊗_RM≅S) ; new for the group Pic(R) of a noncommutative ring and for Aut(R)→Pic(R)
 needs: 077.bicategory 077.central-bimodules
 test: _1ℂ_σ has order 2 in the Picard group of bimodules of ℂ over ℝ ; not: that group is trivial because ℂ is a field
 from: survey
@@ -236,7 +236,7 @@ why: none
 origin: native
 compute: direct formula
 engines: QPA: TrivialExtensionOfQuiverAlgebra (https://github.com/gap-packages/qpa/blob/master/lib/pathalgtensor.gd)
-formal: mathlib TrivSqZeroExt
+formal: mathlib TrivSqZeroExt, TrivSqZeroExt.liftEquiv (the maps out of A⋉M, noncommutative A) ; lean-categories LeanCategories/Homological/HochschildExtensions.lean (square-zero extensions of a noncommutative algebra by a bimodule) ; new for sections = derivations and for triangular rings
 needs: 077.object 077.derivations-and-hochschild
 test: R⋉R=R[ε]/(ε²) for commutative R ; not: A⋉M has a nonzero product on M
 from: survey; Mathlib/Algebra/TrivSqZeroExt
@@ -249,7 +249,7 @@ why: A projective over k for the Tor/Ext formula: for A=ℤ/2 over ℤ the bar c
 origin: native
 compute: linear algebra when A, M are finite free over k; no finiteness in the definition
 engines: Sage: HochschildComplex, homology, cohomology (https://github.com/sagemath/sage/blob/develop/src/sage/homology/hochschild_complex.py) ; Sage: hochschild_complex (https://github.com/sagemath/sage/blob/develop/src/sage/categories/algebras_with_basis.py)
-formal: new from the bar construction, 081.homology and 081.ext-tor
+formal: lean-categories LeanCategories/Homological/HochschildComplex.lean:116 (hochschildHomology, hochschildCohomology with their complexes), LeanCategories/Homological/HochschildDerivations.lean:35 (hochschildDerivations, principalDerivations) ; new for HH^1 = derivations modulo inner ones and for the comparison with Tor and Ext over A^e
 needs: 077.enveloping-ring 081.homology 081.ext-tor magmatic-algebras.derivations
 test: HH_0(M_n(k),M_n(k))≅k and HH_n=0 for n>0 ; not: HH^1(k[x],k[x])=0 (d/dx is not inner)
 from: op:algebras_with_basis:AlgebrasWithBasis.ParentMethods.hochschild_complex cap:homology.chain-complexes; Loday

@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: none: for ℝ no definable instance is provable in ZFC. For an enumerated set use 009.order-from-enumeration.
 engines: none
-formal: mathlib WellOrderingRel
+formal: mathlib WellOrderingRel, WellOrderingRel.isWellOrder ; lean-categories LeanCategories.Foundation.WellOrderedSetCat (the category) ; new for the absence of a natural choice
 needs: 065.is-well-ordered 009.forget-to-sets
 test: an enumerated set has a computable well-order. not: there is a natural choice for all 2-element sets.
 from: ; Mathlib SetTheory/Cardinal/Order.lean

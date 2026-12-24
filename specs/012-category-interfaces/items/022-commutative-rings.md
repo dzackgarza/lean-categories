@@ -392,7 +392,7 @@ why: none
 origin: native
 compute: computable whenever R is
 engines: Sage: BooleanPolynomialRing_base (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial_ring_base.pyx)
-formal: mathlib BooleanRing.toBooleanAlgebra
+formal: mathlib BooleanRing.toBooleanAlgebra, BooleanAlgebra.toBooleanRing (the inverse construction), boolRingCatEquivBoolAlg (the equivalence of categories), BooleanRing.toCommRing, BooleanRing.add_self
 needs: 022.to-rings 007.boolean-algebra
 test: F2×F2 corresponds to the power set of 2 points; not: F4 is a Boolean ring.
 from: m:rings:BooleanPolynomialRing_base ; Mathlib Algebra/Ring/BooleanRing
@@ -431,7 +431,7 @@ why: none
 origin: native
 compute: T finite over Frac(R), R a finitely generated domain over ℤ or a field with finite normalisation; Round 2/4 algorithms for orders, de Jong's algorithm for affine rings
 engines: Hecke: maximal_order (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAssAbsOrd/Order.jl), integral_closure (https://github.com/thofma/Hecke.jl/blob/master/src/GenOrd/GenOrd.jl) ; Macaulay2: integralClosure (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Sage: maximal_order (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field.py) ; PARI: nfbasis (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Singular: normal (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib integralClosure
+formal: mathlib integralClosure, integralClosure_idem (idempotence), IsLocalization.integralClosure (localization)
 needs: 022.integral-element
 test: The integral closure of ℤ in ℚ(√5) is ℤ[(1+√5)/2]; not: it is ℤ[√5].
 from: op:dedekind_domains:DedekindDomains.ParentMethods.integral_closure op:fields:Fields.ParentMethods.integral_closure ; Mathlib RingTheory/IntegralClosure
@@ -561,7 +561,7 @@ why: finite R for finite orbits: 2 acts on ℚ with infinite orbits; q a unit so
 origin: derived 020.multiplicative-monoid 074.orbits
 compute: finite listing
 engines: Sage: cyclotomic_cosets (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/commutative_rings.py)
-formal: mathlib MulAction.orbitRel.Quotient
+formal: mathlib MulAction.orbitRel.Quotient (the set of orbits, for the powers of q acting on R), Polynomial.natDegree_of_dvd_cyclotomic_of_irreducible, Polynomial.normalizedFactors_cyclotomic_card (degree and number of the irreducible factors of Φ_n over F_q) ; new for the bijection of orbits on ℤ/n with the irreducible factors of x^n−1
 needs: 020.units 074.orbits
 test: For q=2, n=7 the cosets are {0},{1,2,4},{3,5,6}; not: for n=9, q=2 there are 4 cosets (they are {0},{3,6},{1,2,4,5,7,8}).
 from: op:commutative_rings:CommutativeRings.Finite.ParentMethods.cyclotomic_cosets cat:commutative_rings:CommutativeRings.Finite
@@ -574,7 +574,7 @@ why: finite (or Artinian): ℤ is no product of local rings
 origin: derived 022.connected-components 022.localization-at-prime
 compute: finite search or primary decomposition of 0; unit group by generators
 engines: Sage: IntegerModRing_generic, unit_gens (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/finite_rings/integer_mod_ring.py) ; Hecke: unit_group (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAssAbsOrd/ResidueRingMultGrp.jl) ; GAP: Units (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib IsArtinianRing.equivPi (reduced case) ; IsArtinianRing.isMaximal_of_isPrime
+formal: mathlib IsArtinianRing.of_finite, IsArtinianRing.quotNilradicalPowEquivPi (product of the local rings R/m^n), MaximalSpectrum.toPiLocalizationEquiv (R≃Π R_m for discrete spectrum), MulEquiv.piUnits (units of a product) ; new for the uniqueness, |R_i| a power of the residue characteristic, and R_i^×≅κ_i^××(1+m_i)
 needs: 022.connected-components 022.localization-at-prime 020.units
 test: (ℤ/9)^× is cyclic of order 6; not: (ℤ/8)^× is cyclic.
 from: cat:commutative_rings:CommutativeRings.Finite.ParentMethods ; Mathlib RingTheory/Artinian

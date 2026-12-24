@@ -353,7 +353,7 @@ why: pullback square: with P=∅, X=Y=Z=[1] the left side is [1], the right ∅ 
 origin: native
 compute: both sides computable for finite sets.
 engines: none
-formal: mathlib CategoryTheory.MonoOver.pullback, CategoryTheory.Over.pullback
+formal: mathlib CategoryTheory.Subobject.map_pullback (the case f and g injective, in any category with pullbacks), CategoryTheory.Limits.Types.exists_of_isPullback (lifting of points of a pullback) ; new for all f and g, and for ∀_f
 needs: 006.image-adjunctions 001.pullback
 test: fibre products of finite sets satisfy it, e.g. f=g: S↦{z : f(z)∈f(S)}. not: it holds for every commutative square.
 from: api:006-A06 leaf:006-r06 ; Mathlib.CategoryTheory.Subobject.MonoOver
@@ -392,7 +392,7 @@ why: image needed: the two morphisms (∅→[1])⇉([2]→[2]) picking the point
 origin: native
 compute: as 001.limit and 001.colimit together with 001.image.
 engines: none
-formal: mathlib CategoryTheory.Reflective, CategoryTheory.Limits.Types.limitCone
+formal: mathlib CategoryTheory.Arrow.hasLimits, CategoryTheory.Arrow.hasColimits (the arrow category) ; new for the reflection of arrows of sets onto injections and for the resulting limits and colimits of 006
 needs: 006.inclusion-to-arrows 041.limits-and-colimits 001.image
 test: ({0}⊂[2])×({1}⊂[3])=({(0,1)}⊂[2]×[3]). not: domain preserves all colimits.
 from: api:006-A05 leaf:006-r05 ; Mathlib.CategoryTheory.Adjunction.Reflective
@@ -405,7 +405,7 @@ why: none
 origin: native
 compute: decidable for finite X; undecidable for decidable infinite families.
 engines: GAP: PartitionsSet (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd) ; SymPy: Partition (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/combinatorics/partitions.py)
-formal: mathlib Setoid.IsPartition, Set.iUnion_eq_univ_iff
+formal: mathlib Set.iUnion_eq_univ_iff (covers), Setoid.IsPartition (partitions as sets of subsets), IndexedPartition (chosen data), Set.sigmaEquiv (∐S_j≅X)
 needs: 006.join 006.disjoint
 test: residue classes mod 3 partition ℤ. not: {2ℤ,3ℤ} covers ℤ.
 from: api:043-A04 leaf:043-r04 ; Mathlib.Data.Setoid.Partition

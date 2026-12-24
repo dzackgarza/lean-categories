@@ -80,7 +80,7 @@ why: I finite: the stated counterexample; the converse needs a set with 2 elemen
 origin: native
 compute: not computable: no object exists; for finite I use 046.function-traversal.
 engines: none
-formal: mathlib Cardinal.cantor, CategoryTheory.MonoidalClosed
+formal: mathlib Cardinal.cantor (ℵ₀<2^ℵ₀), CategoryTheory.MonoidalClosed (the notion) ; new for the statement on CountableSets
 needs: 001.hom-set 001.cantor 045.finite-limits
 test: ℤ^[3] is an exponential in CountableSets. not: Hom(ℕ,ℕ) is an object of CountableSets.
 from: api:045-A03 leaf:045-r03 ; Mathlib.SetTheory.Cardinal.Basic
@@ -145,7 +145,7 @@ why: choice as in 045.choose-enumeration, because W is an equivalence only with 
 origin: native
 compute: G'(X) is computed from any supplied enumeration of X; the result depends on it only by the given isomorphism.
 engines: none
-formal: mathlib CategoryTheory.Equivalence, CategoryTheory.Functor.EssSurj
+formal: mathlib CategoryTheory.Equivalence.congrLeft (precomposition with an equivalence) ; lean-categories LeanCategories.Foundation.EnumeratedSetCat.forget (the functor to Sets) ; new for W as an equivalence onto CountableSets
 needs: 045.choose-enumeration 046.change-of-enumeration
 test: G=P_fin on enumerated sets descends to P_fin on countable sets. not: X↦first(X) on nonempty sets descends to a functor Core(CountableSets)→Sets_*.
 from: api:045-A02 leaf:045-r02 api:046-A03 leaf:046-r03 ; survey 1.2
@@ -158,7 +158,7 @@ why: ω-chain: every set is the directed union of its finite subsets, so arbitra
 origin: native
 compute: with an enumeration: X_i={e_k : k<i}.
 engines: none
-formal: mathlib Set.Countable.finiteExhaustion, CategoryTheory.Limits.Types.FilteredColimit.Rel
+formal: mathlib Set.Countable.finiteExhaustion, Set.FiniteExhaustion (an increasing chain of finite subsets with union the set), Set.countable_iUnion (the converse) ; new for the colimit form
 needs: 001.filtered-colimit 005.is-finite
 test: ℚ=⋃_n {p/q : |p|,q≤n}. not: ℝ is the union of a chain X_0⊆X_1⊆… of finite sets.
 from: api:045-A04 leaf:045-r04 ; Mathlib.Data.Set.FiniteExhaustion

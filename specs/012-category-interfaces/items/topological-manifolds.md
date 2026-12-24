@@ -16,7 +16,7 @@ why: second countable: definition; Hausdorff: not implied by gluing (line with t
 origin: native
 compute: Symbolic transition functions with domain conditions.
 engines: Sage: TopologicalManifold, TopologicalManifold.chart, TopologicalManifold.atlas (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/manifold.html); Sage: Chart.transition_map, CoordChange (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/chart.html)
-formal: mathlib ChartedSpace
+formal: mathlib ChartedSpace, ChartedSpaceCore, TopCat.GlueData (atlas; a space from charts; gluing along open sets)
 needs: 082.topological-space 082.colimit
 test: S^n: two stereographic charts, transition x ↦ x/|x|². not: every gluing of two lines along a common open subset is Hausdorff.
 from: cat:manifolds:Manifolds cap:manifolds.topological-manifolds
@@ -68,7 +68,7 @@ why: compact: truth of the spectrum statement
 origin: native
 compute: Symbolic expressions with equality subject to simplification, so zero testing is only semi-decidable for elementary functions.
 engines: Sage: ScalarField, ScalarField.expr, ScalarField.restrict (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/scalarfield.html); Sage: ContinuousMap, ContinuousMap.expression (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/continuous_map.html); Sage: TopologicalManifold.scalar_field_algebra (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/manifold.html)
-formal: mathlib ContinuousMap
+formal: mathlib ContinuousMap, ContinuousMap.instCommRingOfIsTopologicalRing
 needs: topological-manifolds.atlas compact-hausdorff-spaces.gelfand-duality
 test: x²+y²+z² = 1 on S² as a scalar field. not: C(M) is a domain for connected M of positive dimension.
 from: cap:manifolds.topological-manifolds
@@ -81,7 +81,7 @@ why: free and properly discontinuous: truth, ℝ/⟨−1⟩ is not a manifold wi
 origin: native
 compute: Product of atlases; fundamental domain charts.
 engines: Sage: TopologicalManifold.open_subset (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/manifold.html); Sage: Torus, RealProjectiveSpace (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/catalog.html)
-formal: lean-categories LeanCategories.ForMathlib.isManifold_quotient_complex
+formal: mathlib TopologicalSpace.Opens.instChartedSpace, prodChartedSpace, MulAction.instChartedSpaceQuotient, isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul (opens, products, quotients by free properly discontinuous actions) ; new for the connected sum
 needs: topological-manifolds.atlas 082.limit
 test: T²#ℝP² ≅ ℝP²#ℝP²#ℝP². not: # is cancellative.
 from: cap:manifolds.topological-manifolds
@@ -94,7 +94,7 @@ why: path connected intersection: truth, otherwise S¹ = two arcs gives the triv
 origin: native
 compute: From a triangulation or CW structure, by cw-complexes.fundamental-group.
 engines: Sage: SimplicialComplex.fundamental_group (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_complex.html); GAP HAP: FundamentalGroup (https://github.com/gap-packages/hap/blob/master/lib/hap.gd); SnapPy: fundamental_group (https://github.com/3-manifolds/SnapPy/blob/master/src/snappy/extensions/SnapPy/cython_src/core/orbifold.pyx)
-formal: mathlib FundamentalGroup
+formal: mathlib FundamentalGroup, FundamentalGroup.map, FundamentalGroup.fundamentalGroupMulEquivOfPath (the group and change of base point) ; new for van Kampen and the finiteness statements
 needs: 082.homotopy 013.group 062.point
 test: π_1(S¹) = ℤ, π_1(T²) = ℤ². not: π_1(X∨Y) = π_1(X)×π_1(Y).
 from: cap:topology.remaining-constructive
@@ -107,7 +107,7 @@ why: semilocally simply connected: truth, the Hawaiian earring has no universal 
 origin: native
 compute: Permutation representations of a presentation.
 engines: SnapPy: cover, covers (https://github.com/3-manifolds/SnapPy/blob/master/dev/homology_test/hard_homology.py); GAP HAP: UniversalCover (https://github.com/gap-packages/hap/blob/master/lib/hap.gd)
-formal: mathlib IsCoveringMap
+formal: mathlib IsCoveringMap, IsCoveringMap.monodromyFunctor, deck (the action on fibres and the deck group) ; lean-categories LeanCategories.Topology.IsUniversalCover, LeanCategories.Topology.SemilocallySimplyConnected (definitions) ; new for the equivalence and the existence of the universal cover
 needs: topological-manifolds.fundamental-group 074.g-set
 test: S¹: n-sheeted connected cover for each n ≥ 1. not: every covering is Galois.
 from: cap:manifolds.topological-manifolds
@@ -120,7 +120,7 @@ why: simply connected: sufficient; k = ℝ
 origin: native
 compute: Signs of transition Jacobians or of degrees on overlaps.
 engines: Sage: TopologicalManifold.orientation, TopologicalManifold.set_orientation, TopologicalManifold.has_orientation (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/manifold.html)
-formal: new (orientation local system)
+formal: lean-categories LeanCategories.Topology.ROrientationData, LeanCategories.Topology.IsROrientableData (definitions) ; new for w_1, the torsor and the orientation cover
 needs: topological-manifolds.dimension topological-manifolds.coverings
 test: ℝP² has double cover S². not: ℝP³ is nonorientable.
 from: cap:manifolds.topological-manifolds
@@ -133,7 +133,7 @@ why: closed and oriented: truth, ℤ-duality fails for ℝP²
 origin: native
 compute: Cap product on a triangulation.
 engines: none
-formal: new (Poincaré duality)
+formal: lean-categories LeanCategories.Topology.singularCapProductChainMap (cap product on singular chains) ; new for the fundamental class and the theorem
 needs: topological-manifolds.orientation simplicial-complexes.cohomology-ring
 test: χ(M) = 0 for closed odd-dimensional M. not: H_i(M;ℤ) ≅ H_{d−i}(M;ℤ).
 from: cap:manifolds.topological-manifolds
@@ -146,7 +146,7 @@ why: simply connected: truth of the classification
 origin: native
 compute: Cup products on middle cocycles.
 engines: none
-formal: new (intersection form)
+formal: lean-categories LeanCategories/Topology/FourManifoldIntersectionData.lean (the file does not compile with the pinned Mathlib; dimension 4, definitions relative to a supplied evaluation on [M]) ; new for general dimension, unimodularity and Freedman's theorem
 needs: topological-manifolds.poincare-duality 034.lattice 034.signature 031.formed
 test: K3 surface: U³⊥E_8(−1)². not: every unimodular lattice is the form of a smooth closed simply connected 4-manifold (E_8, by Rokhlin).
 from: cap:manifolds.topological-manifolds
@@ -172,7 +172,7 @@ why: locally flat: definition; the Alexander horned sphere is embedded in S³ bu
 origin: native
 compute: From a chart in which S is a coordinate slice.
 engines: Sage: TopologicalSubmanifold, TopologicalSubmanifold.set_immersion, TopologicalSubmanifold.adapted_chart (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/topological_submanifold.html)
-formal: mathlib Topology.IsEmbedding
+formal: mathlib Topology.IsEmbedding, Continuous.isClosedEmbedding (topological embeddings; injective continuous maps from a compact to a Hausdorff space) ; new for locally flat subsets
 needs: topological-manifolds.atlas
 test: Equator in S². not: an injective continuous map from a noncompact manifold is an embedding.
 from: cap:manifolds.topological-manifolds
@@ -185,7 +185,7 @@ why: second countable: collar theorem
 origin: native
 compute: Boundary faces of a triangulation: (d−1)-simplices in one facet.
 engines: GAP HAP: BoundaryOfPureRegularCWComplex (https://github.com/gap-packages/hap/blob/master/lib/hap.gd); SnapPy: Triangulation (https://github.com/3-manifolds/SnapPy/blob/master/src/snappy/__init__.py)
-formal: mathlib ModelWithCorners.boundary
+formal: mathlib ModelWithCorners.boundary, ModelWithCorners.interior_union_boundary_eq_univ (the boundary for a chosen model) ; new for the independence of charts, collars, the double and bordism
 needs: topological-manifolds.atlas topological-manifolds.orientation
 test: ∂(Möbius band) = S¹. not: ℂP² bounds a compact oriented 5-manifold (σ = 1).
 from: cap:manifolds.topological-manifolds

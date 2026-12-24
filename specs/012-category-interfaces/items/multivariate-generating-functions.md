@@ -28,7 +28,7 @@ why: field K; finite number of factors ends the recursion
 origin: native
 compute: Gröbner bases for certificates
 engines: Sage: sage.rings.asymptotic.asymptotics_multivariate_generating_functions FractionWithFactoredDenominator.{leinartas_decomposition, nullstellensatz_certificate, nullstellensatz_decomposition, algebraic_dependence_certificate, algebraic_dependence_decomposition, univariate_decomposition} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings/asymptotic)
-formal: new
+formal: new (for one variable Mathlib has Polynomial.div_prod_eq_quo_add_sum_rem_div, the partial fraction decomposition)
 needs: multivariate-generating-functions.factored-fraction groebner-ideals.normal-form
 test: 1/((1−x)(1−2x)) = 2/(1−2x) − 1/(1−x); not: the decomposition is unique for d ≥ 2.
 from: cap:asymptotic.growth

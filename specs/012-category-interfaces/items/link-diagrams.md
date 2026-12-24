@@ -107,7 +107,7 @@ why: alternating: definiteness
 origin: native
 compute: Signed graph Laplacian.
 engines: Spherogram: goeritz_matrix, white_graph (https://github.com/3-manifolds/Spherogram/blob/master/spherogram_src/links/invariants.py)
-formal: new (Gordon–Litherland form)
+formal: mathlib SimpleGraph.lapMatrix (Laplacian of a simple graph, no signs) ; new for the checkerboard graph and the Goeritz form
 needs: link-diagrams.crossing-data graphs.spectral 034.lattice
 test: Trefoil: G = (3) or [[2,−1],[−1,2]]. not: G is unimodular for all knots.
 from: cap:knots.invariants ; lattice of a link diagram

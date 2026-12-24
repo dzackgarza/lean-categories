@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Values on pairs of generators, checked on relations.
 engines: Sage: FreeQuadraticModule (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module.html)
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModule
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilinModuleCat, LeanCategories.Modules.Bilinear.Valued.bilinearForms (B_W with values in sets), CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModule ; new for the values of B_W in Mod_R
 needs: 025.tensor 025.hom-module
 test: On ℤ² with W = ℤ the forms are a free module of rank 4. not: the forms with b(x,y) = b(y,x) are of rank 4 (rank 3).
 from: api:032-A01 leaf:032-r01 api:032-A05 leaf:032-r05 api:032-A12 leaf:032-r12 m:forms:FreeQuadraticModule m:forms:FreeQuadraticModule_ambient m:forms:inner_product_matrix
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Equality of finitely many values c(f e_i, f e_j) = b(e_i,e_j).
 engines: none
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModule (morphisms)
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.homMk, LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.map_pairing ; new for ker f≤rad_L(b)∩rad_R(b)
 needs: 032.form
 test: x ↦ (x,0) is a form map (ℤ,xy) → (ℤ²,dot). not: x ↦ (x,x) is one (it doubles the form).
 from: api:032-A01 leaf:032-r01
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Projection.
 engines: none
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModuleForget
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.forget, CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModuleForget ; new for the statement that U is a discrete fibration
 needs: 032.hom 032.restriction
 test: U(ℤ²,dot) = ℤ². not: U has a left adjoint for W = R = ℤ: the unit at ℤ would be an element of fixed norm mapping onto elements of every norm.
 from: api:032-A02 leaf:032-r02
@@ -81,7 +81,7 @@ why: none
 origin: native
 compute: Evaluate b on images of generators of K; in matrices FᵀGF.
 engines: none
-formal: mathlib LinearMap.BilinForm.restrict
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.restrict, LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.restrictInclusion (submodules, any W) ; mathlib LinearMap.compl₁₂ (f^*b) ; new for the cartesian property and the isomorphism of slices
 needs: 032.hom 025.kernel
 test: dot on ℤ² restricted to ℤ(1,1) is 2xy. not: restriction preserves nondegeneracy: the hyperbolic plane restricted to ℤe is 0.
 from: api:032-A03 leaf:032-r03 api:032-A04 leaf:032-r04 api:032-A05 leaf:032-r05 m:forms:span m:forms:span_of_basis
@@ -107,7 +107,7 @@ why: none
 origin: native
 compute: Immediate.
 engines: Sage: DiagonalQuadraticForm (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: mathlib QuadraticMap.weightedSumSquares (its bilinear form)
+formal: mathlib Matrix.toBilin', Matrix.diagonal (the form of the diagonal matrix), QuadraticMap.weightedSumSquares (its quadratic form) ; new for the monoid functor
 needs: 032.form 032.orthogonal-sum
 test: ⟨2,3⟩ takes the value 5 at ((1,1),(1,1)). not: ⟨2,3⟩ ≅ ⟨1,1⟩ over ℚ: the determinants 6 and 1 differ by a non-square.
 from: api:032-A07 leaf:032-r07 m:forms:DiagonalQuadraticForm
@@ -133,7 +133,7 @@ why: 2 invertible (splitting only): truth, over 𝔽_2 no natural linear project
 origin: native
 compute: Compare finitely many values.
 engines: none
-formal: mathlib LinearMap.BilinForm.IsSymm
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.isSymmetricBilinModule, LeanCategories.Modules.Bilinear.Valued.SymBilinModuleCat (any W) ; mathlib LinearMap.BilinForm.IsSymm (W=R) ; new for the projection b↦½(b+bᵗ)
 needs: 032.hom 031.transpose
 test: [[1,2],[2,5]] is symmetric. not: [[1,2],[3,5]] is.
 from:  ; spec 003 classifiers
@@ -146,7 +146,7 @@ why: no 2-torsion (last claim): truth, xy over 𝔽_2 is skew and not alternatin
 origin: native
 compute: On generators: b(e_i,e_i) = 0 and b(e_i,e_j) = −b(e_j,e_i).
 engines: none
-formal: mathlib LinearMap.BilinForm.IsAlt
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.isAlternatingBilinModule, LeanCategories.Modules.Bilinear.Valued.alternatingToSkew, LeanCategories.Modules.Bilinear.Valued.isSkewSymmetricBilinModule ; mathlib LinearMap.BilinForm.IsAlt (W=R) ; new for the converse without 2-torsion
 needs: 032.hom
 test: [[0,1],[−1,0]] is alternating. not: every skew form over 𝔽_2 is alternating.
 from:  ; spec 003 classifiers
@@ -172,7 +172,7 @@ why: none
 origin: derived 032.fixed-value 031.left-radical
 compute: As 031.left-radical.
 engines: none
-formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.leftRadical
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.leftRadical, LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.rightRadical, LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.leftRadicalInclusion ; new for functoriality along surjective form maps
 needs: 032.fixed-value 031.left-radical
 test: rad of diag(1,0) on ℤ² is ℤe_2. not: rad(M,b) is preserved by every form map: ℤe → hyperbolic plane sends rad = ℤe outside rad = 0.
 from: api:032-A08 leaf:032-r08 api:032-A15 leaf:032-r15
@@ -185,7 +185,7 @@ why: none
 origin: native
 compute: Block-diagonal data.
 engines: Sage: QuadraticForm.__add__ (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html); Magma: DirectSum (https://magma.maths.usyd.edu.au/magma/handbook/lattices); Hecke: direct_sum (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md)
-formal: mathlib QuadraticMap.prod
+formal: lean-categories LeanCategories.Lattices.Valued.orthogonalSumBilinMap (two forms, any W), LeanCategories.Lattices.Valued.indexedOrthogonalSumBilinMap (finite families) ; new for the universal property, infinite families and the monoidal structure
 needs: 032.hom 025.direct-sum
 test: ⟨1⟩ ⊥ ⟨1⟩ has b(e_1,e_2) = 0. not: ⊥ is the coproduct: the two maps ⟨1⟩ → ⟨1⟩, id and id, do not extend to ⟨1,1⟩ → ⟨1⟩.
 from: api:032-A09 leaf:032-r09 api:032-A15 leaf:032-r15 m:forms:direct_sum
@@ -211,7 +211,7 @@ why: none
 origin: native
 compute: Kernel of a linear map.
 engines: Sage: FreeQuadraticModule_integer_symmetric.orthogonal_complement (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html); Hecke: orthogonal_complement (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/basics.md)
-formal: mathlib LinearMap.BilinForm.orthogonal
+formal: mathlib Submodule.orthogonalBilin (S^{⊥R}, any value module), LinearMap.BilinForm.orthogonal (W=R), LinearMap.BilinForm.orthogonal_le, LinearMap.BilinForm.le_orthogonal_orthogonal (reflexive forms) ; new for the pair (⊥L,⊥R) as a Galois connection
 needs: 032.restriction 025.kernel 028.submodule
 test: In (ℤ²,dot), (ℤ(1,1))^⊥ = ℤ(1,−1). not: S ⊕ S^⊥ = M here (index 2), and not: S = S^{⊥⊥} for S = ℤ(2,2).
 from: api:032-A09 leaf:032-r09 api:032-A15 leaf:032-r15 m:forms:orthogonal_complement
@@ -237,7 +237,7 @@ why: none
 origin: native
 compute: Compose with α.
 engines: none
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModuleChangeValue
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.changeValue, LeanCategories.Modules.Bilinear.Valued.changeValue_comp, LeanCategories.Modules.Bilinear.Valued.changeValue_id, LeanCategories.Modules.Bilinear.Valued.valueFibers (the functor Mod_R→Cat), CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModuleChangeValue
 needs: 032.form 031.change-value
 test: ℤ → ℤ/2 sends ⟨2⟩ to the zero form. not: CV_α is faithful on isomorphism classes: ⟨1⟩ and ⟨3⟩ over ℤ become isometric in values ℤ/2.
 from: api:032-A10 leaf:032-r10
@@ -250,7 +250,7 @@ why: none
 origin: native
 compute: Apply q to values.
 engines: Sage: QuadraticForm.change_ring (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html); Hecke: ambient_space (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModuleBaseChange
+formal: lean-categories LeanCategories.Lattices.Valued.baseChangeBilin (the functor, any W), CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModuleBaseChange, LeanCategories.Lattices.Valued.BilinFormsOverRings (the total category of the pseudofunctor) ; mathlib LinearMap.BilinMap.baseChange
 needs: 032.form 031.base-change
 test: ⟨2⟩ over ℤ becomes ⟨2⟩ over ℚ, isometric there to ⟨8⟩. not: ⟨2⟩ ≅ ⟨8⟩ over ℤ.
 from: api:032-A10 leaf:032-r10 m:forms:change_ring
@@ -276,7 +276,7 @@ why: none
 origin: native
 compute: Restriction of b along i; i need not be injective.
 engines: none
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.ChangeValueLifts.pulledBack
+formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.ChangeValueLifts.pulledBack, CasCatalogue.Modules.Bilinear.Valued.ChangeValueLifts.pulledBackHom, CasCatalogue.Modules.Bilinear.Valued.ChangeValueLifts.pulledBackIso, CasCatalogue.Modules.Bilinear.Valued.ChangeValueLifts.changeValueMonoLift (the factorization, i a monomorphism) ; new for the factorization along any i and the isomorphism of slices
 needs: 032.change-value 032.restriction
 test: For X = (ℤ²,dot), α = mod 2, K = ⟨0⟩ over ℤ/2 on ℤ and i(1) = (1,1), the lift is ⟨2⟩. not: the lift is the zero form with values in ℤ.
 from: api:032-A11 leaf:032-r11 api:032-A13 leaf:032-r13
@@ -289,7 +289,7 @@ why: none
 origin: native
 compute: Check generators of K against generators of M; quotient module.
 engines: none
-formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.leftRadical (kernel used in the descent)
+formal: mathlib LinearMap.liftQ₂, LinearMap.IsRefl.liftQ₂ (the form on M/K, any W) ; lean-categories LeanCategories/Lattices/Valued/Radical.lean (M/rad for lattices) ; new for the equivalence, uniqueness and the adjunction
 needs: 032.radicals 025.quotient
 test: diag(1,0)/ℤe_2 ≅ ⟨1⟩. not: ⟨2⟩ on ℤ descends to ℤ/2 with values in ℤ.
 from: api:032-A08 leaf:032-r08 api:032-A15 leaf:032-r15
@@ -302,7 +302,7 @@ why: none
 origin: derived 032.quotient-descent 025.cokernel
 compute: Submodule containment.
 engines: none
-formal: new (quotient-descent)
+formal: new from 032.quotient-descent (mathlib LinearMap.liftQ₂) ; lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.cokernelIsColimit (the cokernel in the other category, whose morphisms also change the value module)
 needs: 032.quotient-descent 032.hom
 test: id and −id on ⟨1⟩ have no coequalizer. not: BilinModule(R,W) has all coequalizers.
 from:  ; category structure
@@ -328,7 +328,7 @@ why: filtered: truth, coproducts do not exist (see 032.orthogonal-sum)
 origin: native
 compute: Enumerated chains with decidable equality: evaluation at a finite stage.
 engines: none
-formal: new (TensorProduct commutes with direct limits)
+formal: new (tensor products commute with filtered colimits, mathlib TensorProduct.directLimitLeft)
 needs: 032.hom 001.colimit
 test: The union of ⟨1⟩^{⊥n}, n ∈ ℕ, is the dot form on ℤ^(ℕ). not: its adjoint ℤ^(ℕ) → Hom(ℤ^(ℕ),ℤ) is surjective.
 from:  ; category structure
@@ -341,7 +341,7 @@ why: finite projective, summand: truth, for S = 2ℤe in the hyperbolic plane S^
 origin: derived 032.orthogonal-complement 032.quotient-descent
 compute: Kernel then quotient.
 engines: none
-formal: new (orthogonal complement and descent)
+formal: mathlib LinearMap.liftQ₂ (the descent) ; lean-categories LeanCategories/Lattices/Valued/IsotropicReduction.lean (S^⊥/S and its form for a finite nondegenerate symmetric lattice and a primitive S) ; new for reflexive forms with any W, and for perfectness and rank
 needs: 032.orthogonal-complement 032.quotient-descent
 test: In U ⊥ ⟨2⟩ with S = ℤe the reduction is ⟨2⟩. not: S need not be contained in S^⊥ for the construction.
 from: api:032-A15 leaf:032-r15
@@ -354,7 +354,7 @@ why: stated for all forms; the algorithms need the arithmetic subcategories name
 origin: native
 compute: Symmetric forms over finite fields, ℚ, number fields (local invariants), lattices over ℤ (definite by short vectors; indefinite by genus and spinor genus, or in low rank by reduction). For arbitrary R no algorithm is known.
 engines: Hecke: is_isometric_with_isometry (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md); Magma: IsIsometric (https://magma.maths.usyd.edu.au/magma/handbook/lattices_with_group_action)
-formal: mathlib LinearMap.BilinForm.IsometryEquiv
+formal: mathlib LinearMap.BilinForm.IsometryEquiv, LinearMap.BilinForm.Equivalent (W=R) ; lean-categories LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.isoMk (any W) ; new for the invariants
 needs: 032.hom 032.base-change
 test: ⟨1,1⟩ ≅ ⟨2,2⟩ over ℚ via (1,1),(1,−1). not: they are isometric over ℤ.
 from:  ; spec 003
@@ -367,7 +367,7 @@ why: none
 origin: native
 compute: Membership: finite check. Generators: finite groups for definite lattices; matrix equations XᵀGX = G over finite fields; finitely many generators exist for ℤ-lattices (arithmetic groups).
 engines: Magma: AutomorphismGroup (https://magma.maths.usyd.edu.au/magma/handbook/lattices_with_group_action); Hecke: automorphism_group_generators (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: mathlib LinearMap.BilinForm.IsometryEquiv (self-equivalences)
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.OrthogonalGroup (any W), LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.OrthogonalGroup.congr, LeanCategories.Lattices.Valued.orthogonalGroupBaseChangeHom (finite projective, W=R) ; new for O(M,b)=O(M,rb) and base change of general forms
 needs: 032.hom 013.forget-to-monoids
 test: O(⟨1,1⟩ over ℤ) is dihedral of order 8. not: O(M,b) = GL(M) for b = xy on ℤ² with matrix [[0,1],[1,0]].
 from: m:forms:automorphism_group m:forms:orthogonal_group ; spec 003
@@ -393,7 +393,7 @@ why: perfect (existence): truth, for ⟨1⟩ ⊥ ⟨2⟩ over ℤ and φ = E_12 
 origin: native
 compute: For b(x,y) = xᵀGy and φ = F on columns: F* = G⁻¹FᵀG.
 engines: none
-formal: mathlib LinearMap.IsAdjointPair
+formal: mathlib LinearMap.IsAdjointPair (the relation), LinearMap.IsAdjointPair.mul, LinearMap.BilinForm.isAdjointPair_unique_of_nondegenerate, LinearMap.IsSelfAdjoint, LinearMap.IsSkewAdjoint, LinearMap.BilinForm.leftAdjointOfNondegenerate (vector spaces of finite dimension) ; new for the anti-isomorphism of End_R(M), b perfect over R
 needs: 031.perfect 032.form
 test: For the dot form φ* is the transpose. not: φ ↦ φ* is a ring homomorphism End(M) → End(M).
 from:  ; Mathlib LinearAlgebra/SesquilinearForm
@@ -432,7 +432,7 @@ why: finite projective (perfection): truth, fails for P = ℤ^(ℕ)
 origin: native
 compute: Block matrix [[0,I],[I,0]].
 engines: Hecke: hyperbolic_plane_lattice (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: mathlib QuadraticForm.dualProd (its polar form)
+formal: mathlib LinearMap.dualProd, LinearMap.isSymm_dualProd (W=R, on Dual⊕M), LinearMap.separatingLeft_dualProd ; new for general W, the skew version, perfectness and the functor
 needs: 032.form 025.dual 025.hom-module
 test: U takes value 2 at (1,1),(1,1). not: ⟨1,−1⟩ ≅ U over ℤ (U is even).
 from: m:forms:is_hyperbolic ; spec 003 lattice U
@@ -458,7 +458,7 @@ why: none
 origin: derived 032.fixed-value 031.tensor
 compute: Kronecker product.
 engines: Sage: FreeQuadraticModule_integer_symmetric.tensor_product (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html); Magma: TensorProduct (https://magma.maths.usyd.edu.au/magma/handbook/lattices); Hecke: tensor_product (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/abelian/structural.md)
-formal: mathlib LinearMap.BilinForm.tmul
+formal: mathlib LinearMap.BilinMap.tmul (values in W⊗W'), LinearMap.BilinForm.tmul (W=W'=R), LinearMap.IsSymm.tmul ; new for alternating forms, distributivity and the bifunctor
 needs: 031.tensor 032.orthogonal-sum
 test: ⟨a⟩⊗⟨b⟩ ≅ ⟨ab⟩. not: the tensor of two even ℤ-lattices takes all norms in 4ℤ: e⊗e + f⊗f in U⊗U has norm 2.
 from: m:forms:tensor_product
@@ -471,7 +471,7 @@ why: none
 origin: native
 compute: k×k minors.
 engines: Magma: ExteriorSquare, SymmetricSquare (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: mathlib ModuleCat.exteriorPower (module; the form is new)
+formal: mathlib exteriorPower.pairingDual, exteriorPower.pairingDual_ιMulti_ιMulti (det of a matrix of values, for Λ^k(M^*)×Λ^k M), exteriorPower.map ; new for the form of b (composite with Λ^k of the adjoint map) and for Sym^k
 needs: 032.form 025.tensor
 test: Λ²⟨a,b⟩ = ⟨ab⟩. not: Λ² of an even lattice is even: Λ²(A2) = ⟨3⟩.
 from:  ; determinant line in spec 003
@@ -484,7 +484,7 @@ why: finite projective of constant rank: truth, Λ^n M must be invertible
 origin: derived 032.exterior-power-form 032.form
 compute: Determinant of a Gram matrix on each local free piece.
 engines: Sage: FreeQuadraticModule_generic.determinant (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module.html); Magma: Determinant (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: mathlib LinearMap.BilinForm.discr (free case)
+formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.determinantLine, LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.determinantAdjoint, LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.intrinsicDiscriminantIdeal (lattices over a domain) ; mathlib LinearMap.BilinForm.discr (free, with a chosen isomorphism Λ^n M≅R) ; new over a general commutative ring
 needs: 032.exterior-power-form
 test: det([[2,1],[1,2]]) = ⟨3⟩. not: the determinant of a free form is a well defined element of R (it is defined up to squares of units).
 from: m:forms:det m:forms:discriminant ; spec 003 FR-010 determinant line
@@ -510,7 +510,7 @@ why: none
 origin: native
 compute: Finite table for finite families; for enumerated families a counterexample is semidecidable.
 engines: none
-formal: mathlib LinearMap.BilinForm.iIsOrtho
+formal: mathlib LinearMap.BilinForm.iIsOrtho, LinearMap.IsOrthoᵢ (any value module), LinearMap.BilinForm.linearIndependent_of_iIsOrtho (fields) ; new for independence over a ring
 needs: 032.gram-point
 test: (1,1),(1,−1) is orthogonal in ℤ². not: an orthogonal family is always independent: (e, 2e) in the zero form.
 from:  ; Mathlib LinearAlgebra/BilinearForm/Orthogonal

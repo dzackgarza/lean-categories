@@ -15,7 +15,7 @@ why: ordered Γ; the axiom on sums: v=−log|·| on ℚ fails for 1+1
 origin: native
 compute: for given K: orders at primes, degrees, Gauss extensions
 engines: Nemo: valuation (https://github.com/Nemocas/Nemo.jl/blob/master/src/HeckeMoreStuff.jl) ; PARI: valuation (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Sage: valuation (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/integer_ring.pyx)
-formal: mathlib Valuation ; AddValuation
+formal: mathlib Valuation, AddValuation, Valuation.one (trivial), Valuation.map_add_eq_of_lt_left, Valuation.exists_map_eq_of_map_sum_eq_zero (minimum attained twice)
 needs: 023.is-field 009.linear-order
 test: On ℚ: v_p for each prime and the trivial one; not: v(x)=−log_2|x| is one.
 from: cap:valuations.nonarchimedean cap:valuations.padic-valuation-object
@@ -28,7 +28,7 @@ why: φ:ℚ→ℚ is the identity and is no morphism v_2→v_3
 origin: native
 compute: nothing to compute
 engines: none
-formal: mathlib Valued
+formal: mathlib Valuation.one (trivial valuation, for surjectivity), Valued (class of a ring with a valuation and its uniform structure) ; new for the category of valued fields and the functor
 needs: valued-fields.valuation
 test: K=F_p-algebraic fields have only the trivial valuation; not: every field has a nontrivial valuation.
 from: cap:valuations.nonarchimedean
@@ -41,7 +41,7 @@ why: equivalence is up to isomorphism of Γ
 origin: native
 compute: test v(x)≥0
 engines: none
-formal: mathlib Valuation.valuationSubring ; ValuationSubring
+formal: mathlib Valuation.valuationSubring, ValuationSubring, ValuationSubring.valuation (converse), ValuationSubring.ValueGroup ; new as a functor
 needs: valued-fields.valuation bezout-domains.is-valuation-ring local-rings.is-local
 test: v_p on ℚ: O=ℤ_(p), κ=F_p, uniformiser p; not: O=ℤ_p.
 from: cap:valuations.padic-valuation-object ; Mathlib RingTheory/Valuation/ValuationSubring
@@ -54,7 +54,7 @@ why: the section is a ring morphism only in special cases (k⊂k[[x]]); none for
 origin: native
 compute: numerators and denominators mod p; representatives 0..p−1 or Teichmüller
 engines: Sage: reduce (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/ideal.py), lift (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/morphism.pyx) ; Hecke: residue_field (https://github.com/thofma/Hecke.jl/blob/master/src/NumFieldOrd/NfOrd/ResidueField.jl)
-formal: mathlib IsLocalRing.residue ; Valuation.integer
+formal: mathlib IsLocalRing.residue, IsLocalRing.residue_surjective, Valuation.valuationSubring (the local ring) ; new for the place K → κ_v ∪ {∞}
 needs: valued-fields.valuation-subring local-rings.residue-field
 test: 3/5 mod 2 is 1; not: 3/2 has a residue at 2.
 from: cap:valuations.padic-valuation-object
@@ -67,7 +67,7 @@ why: Γ=ℤ² lexicographic has rank 2
 origin: native
 compute: from the presentation of Γ: convex subgroups of a finitely generated ordered group
 engines: Nemo: valuation (https://github.com/Nemocas/Nemo.jl/blob/master/src/HeckeMoreStuff.jl)
-formal: mathlib Valuation.RankOne ; Valuation.IsRankOneDiscrete
+formal: mathlib Valuation.RankOne (with a chosen embedding), Archimedean.exists_orderAddMonoidHom_real_injective (Hölder), Valuation.IsRankOneDiscrete, Valuation.IsRankOneDiscrete.valueGroup₀_equiv_withZeroMulInt (Γ ≅ ℤ) ; new for the rank by convex subgroups
 needs: valued-fields.valuation
 test: v_p has rank 1; not: ℤ² lex embeds in ℝ as an ordered group.
 from: cap:valuations.nonarchimedean
@@ -80,7 +80,7 @@ why: surjective onto ℤ fixes the scale: e·v is a non-normalised copy
 origin: native
 compute: v(x), unit part
 engines: Sage: valuation (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/discrete_valuation.py), uniformizer (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/function_field/valuation.py) ; Hecke: uniformizer (https://github.com/thofma/Hecke.jl/blob/master/src/GenOrd/Ideal.jl)
-formal: mathlib Valuation.IsUniformizer ; Valuation.IsRankOneDiscrete
+formal: mathlib Valuation.IsRankOneDiscrete, Valuation.IsUniformizer, Valuation.valuationSubring_isDiscreteValuationRing, Valuation.exists_pow_Uniformizer ; new for the full subcategory
 needs: valued-fields.rank-and-discreteness valued-fields.valuation-subring
 test: (ℚ,v_5), (k(x),ord_x); not: Q̄_p with v_p is discrete.
 from: cat:discrete_valuation:DiscreteValuationFields op:discrete_valuation:DiscreteValuationFields.super_categories op:discrete_valuation:DiscreteValuationFields.ParentMethods.uniformizer
@@ -106,7 +106,7 @@ why: trivial on k: k(x) for k=ℚ has others extending v_p; the place with finit
 origin: native
 compute: factor numerator and denominator
 engines: Sage: places (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/rational_field.py) ; Hecke: infinite_places (https://github.com/thofma/Hecke.jl/blob/master/src/NumField/InfinitePlaces.jl)
-formal: mathlib Rat.AbsoluteValue.equiv_real_or_padic ; NumberField.prod_abs_eq_one
+formal: mathlib Rat.AbsoluteValue.equiv_real_or_padic, RatFunc.valuation_isEquiv_infty_or_adic, NumberField.prod_abs_eq_one (number fields) ; new for the product formula of k(x) and the theorem of Artin–Whaples
 needs: valued-fields.absolute-value dedekind-domains.valuation-at-prime
 test: 6: 6·(1/2)·(1/3)=1; not: the product over finite places alone is 1.
 from: m:rings:places ; Mathlib NumberTheory/Ostrowski
@@ -132,7 +132,7 @@ why: equality fails with defect; uniqueness needs Henselian: v_5 has two extensi
 origin: native
 compute: MacLane's augmented valuations; factorisation over the completion
 engines: Sage: extensions (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/function_field/valuation.py), mac_lane_approximants (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/valuation/valuation.py) ; Hecke: prime_decomposition (https://github.com/thofma/Hecke.jl/blob/master/src/NumFieldOrd/NfOrd/Ideal/Prime.jl) ; PARI: idealprimedec (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib Valuation.HasExtension ; spectralNorm
+formal: mathlib Valuation.HasExtension (the relation), LocalSubring.exists_le_valuationSubring (dominating valuation ring), spectralNorm, spectralNorm_unique (complete K), Ideal.sum_ramification_inertia_eq_finrank (finite flat case) ; lean-categories LeanCategories/Algebra/ValuationExtensionOrbitData.lean (ValuationExtensionData: the set of extensions) ; new for the correspondence with primes, the inequality Σe_if_i ≤ [L:K] and the norm formula
 needs: valued-fields.valuation 023.extension-degree dedekind-domains.extension-and-ramification
 test: v_3 has one extension to ℚ(i), e=1,f=2; not: v_5 has one.
 from: cap:valuations.padic-valuation-object ; Sage mac_lane
@@ -145,7 +145,7 @@ why: φ key (monic, irreducible for v, minimal): otherwise w is not multiplicati
 origin: native
 compute: φ-adic expansion
 engines: Sage: GaussValuation, augmentation (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/valuation/gauss_valuation.py)
-formal: mathlib Polynomial.gaussNorm
+formal: mathlib Polynomial.gaussNorm (with weight c, so also the monomial case, real-valued), Polynomial.gaussNorm_isAbsoluteValue ; new for general value groups, augmentations and the theorem of MacLane
 needs: valued-fields.valuation 022.polynomial-ring
 test: Gauss valuation for v_2: v(2x+4)=1; not: v(f)=v(leading coefficient).
 from: cap:valuations.padic-valuation-object cap:valuations.nonarchimedean ; MacLane 1936
@@ -158,7 +158,7 @@ why: a_0≠0, else roots with v=∞; the roots live over a Henselian field for a
 origin: native
 compute: convex hull of finitely many points
 engines: Sage: newton_slopes (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; PARI: newtonpoly (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Hecke: newton_polygon (https://github.com/thofma/Hecke.jl/blob/master/src/NumFieldOrd/NfOrd/MaxOrd/Polygons.jl)
-formal: new from valued-fields.valuation and 022.polynomial-ring and valued-fields.extension-of-valuations
+formal: lean-categories LeanCategories/Algebra/NewtonPolygonData.lean (newtonPolygonFromHeights: the lower convex envelope) ; new for the theorem on slopes and valuations of roots
 needs: valued-fields.valuation 022.polynomial-ring valued-fields.extension-of-valuations
 test: x²+2x+8 at 2: points (0,3),(1,1),(2,0): valuations 2 and 1; not: a polynomial with one slope is irreducible (x²−1).
 from: m:rings:newton_slopes
@@ -184,7 +184,7 @@ why: convex: otherwise Γ/H has no induced order. Composite only up to equivalen
 origin: native
 compute: from generators of Γ and the values of elements
 engines: none
-formal: mathlib ValuationSubring.ofPrime ; ValuationSubring.primeSpectrumOrderEquiv
+formal: mathlib ValuationSubring.ofPrime, ValuationSubring.primeSpectrumOrderEquiv (primes of O_v ↔ rings between O_v and K) ; new for the convex subgroups of Γ and for composite valuations
 needs: valued-fields.valuation-subring valued-fields.rank-and-discreteness
 test: on k((y))((x)) the rank 2 valuation in ℤ² lex is the composite of v_x and v_y. not: v_p on ℚ has a coarsening other than itself and the trivial one.
 from: ; Mathlib RingTheory/Valuation/ValuationSubring

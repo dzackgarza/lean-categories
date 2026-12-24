@@ -16,7 +16,7 @@ why: finitely many points: definition, the closed disc is the hull of its circle
 origin: native
 compute: Remove redundancy by linear programming.
 engines: Sage: Polyhedron (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/polyhedron/constructor.html); Oscar: convex_hull (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/PolyhedralGeometry/Polyhedra/constructions.md); Macaulay2: convexHull (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Polyhedra/html/index.html)
-formal: mathlib convexHull
+formal: mathlib convexHull, Convexity.IsPolytope, PointedCone.hull ; new for the sum of the three parts
 needs: 025.forget-to-sets rational-cones.from-generators
 test: Square from 4 points. not: every convex set is of this form (disc).
 from: cap:discrete-geometry.polyhedra cat:polyhedra:PolyhedralSets
@@ -29,7 +29,7 @@ why: finitely many rows: definition, a disc needs infinitely many
 origin: native
 compute: Double description to vertices; exact simplex for feasibility.
 engines: Sage: Polyhedron (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/polyhedron/constructor.html); Oscar: polyhedron (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/PolyhedralGeometry/intro.md); Macaulay2: polyhedronFromHData (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Polyhedra/html/index.html)
-formal: mathlib Convex
+formal: mathlib PointedCone.DualFG (cones given by finitely many inequalities) ; lean-categories LeanCategories/ForMathlib/PointedConeFiniteDuality.lean:40 (a functional that separates a point from a finitely generated cone, over any ordered field: the certificate) ; new for inhomogeneous systems
 needs: 025.forget-to-sets rational-cones.dual
 test: x ≥ 0, y ≥ 0, x+y ≤ 1: triangle. not: infinitely many inequalities give a polyhedron.
 from: cap:discrete-geometry.polyhedra
@@ -68,7 +68,7 @@ why: P a polytope for atomic: truth, a half space has no vertices
 origin: native
 compute: Closure of vertex–facet incidences.
 engines: Sage: Polyhedron_base4.face_lattice, Polyhedron_base3.f_vector, Polyhedron_base4.combinatorial_automorphism_group, Polyhedron_base4.is_combinatorially_isomorphic, CombinatorialPolyhedron (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/polyhedron/base4.html); Oscar: f_vector (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/Combinatorics/simplicialcomplexes.md)
-formal: new (faces as exposed subsets)
+formal: mathlib IsExposed (faces P∩{⟨a,x⟩=max}), PointedCone.Face, PointedCone.Face.instCompleteLattice (the face lattice of a cone) ; new for polyhedra, for gradedness and for the numbers
 needs: convex-polyhedra.minkowski-weyl 008.poset
 test: 3-cube: (8,12,6). not: the f-vector determines the combinatorial type.
 from: cap:discrete-geometry.polyhedra
@@ -81,7 +81,7 @@ why: polytopes: truth, cancellation fails with rays
 origin: native
 compute: On V-descriptions for sums, H for intersections.
 engines: Sage: Polyhedron_base5.minkowski_sum, Polyhedron_base5.minkowski_difference, Polyhedron_base5.product, Polyhedron_base5.pyramid, Polyhedron_base.is_minkowski_summand (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/polyhedron/base5.html); Oscar: minkowski_sum (https://github.com/oscar-system/Oscar.jl/blob/master/src/PolyhedralGeometry/Polyhedron/standard_constructions.jl); Macaulay2: minkowskiSum (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Polyhedra/html/index.html)
-formal: new (pointwise sum)
+formal: mathlib convexHull_add, Convexity.IsPolytope.image, Convexity.IsPolytope.convexHull_union ; new for the other operations and for the decomposition
 needs: convex-polyhedra.minkowski-weyl
 test: Segment+segment = parallelogram. not: (P+Q)−Q = P for unbounded P,Q.
 from: cap:discrete-geometry.polyhedra cat:polyhedra:PolyhedralSets
@@ -107,7 +107,7 @@ why: coordinate volume: Euclidean volume of a lower-dimensional P may need a squ
 origin: native
 compute: Signed decomposition, triangulation.
 engines: Sage: Polyhedron_base7.volume, Polyhedron_base7.integrate, Polyhedron_base7.triangulate, Polyhedron_base7.centroid (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/polyhedron/base7.html); Oscar: volume (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/PolyhedralGeometry/Polyhedra/auxiliary.md); Macaulay2: volume (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Polyhedra/html/index.html)
-formal: mathlib MeasureTheory.Measure.addHaar_image_linearMap (scaling law)
+formal: mathlib MeasureTheory.Measure.addHaar_image_linearMap, MeasureTheory.Measure.addHaar_smul (scaling laws) ; new for polytopes, triangulations and mixed volumes
 needs: convex-polyhedra.minkowski-weyl
 test: Standard n-simplex: 1/n!. not: vol(P+Q) = vol P+vol Q.
 from: cap:discrete-geometry.polyhedra
@@ -120,7 +120,7 @@ why: rational data for integer version: truth of attainment
 origin: native
 compute: Exact simplex; branch and bound.
 engines: Sage: Polyhedron_base.to_linear_program (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/polyhedron/base.html); Oscar: solve_lp (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/PolyhedralGeometry/Optimization/linear_programs.md)
-formal: new (Farkas lemma)
+formal: new (strong duality from LeanCategories/ForMathlib/PointedConeFiniteDuality.lean:40 in lean-categories)
 needs: convex-polyhedra.from-inequalities
 test: max x+y on unit square = 2. not: the integer optimum is a vertex of P.
 from: cap:discrete-geometry.polyhedra
@@ -133,7 +133,7 @@ why: none
 origin: native
 compute: Closed formulas.
 engines: Sage: Polytopes (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/polyhedron/library.html); Oscar: cyclic_polytope, birkhoff_polytope, cross_polytope (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/PolyhedralGeometry/Polyhedra/constructions.md)
-formal: new (.from-points)
+formal: mathlib Convexity.StdSimplex, doublyStochastic, doublyStochastic_eq_convexHull_permMatrix (simplices and Birkhoff polytopes) ; new for the others (.from-points)
 needs: convex-polyhedra.from-points
 test: C(n,4) is 2-neighbourly. not: 120-cell has rational coordinates.
 from: cap:discrete-geometry.polyhedra
@@ -159,7 +159,7 @@ why: P ≠ ∅: every v satisfies ∅+v ⊂ ∅ although the homogeneous system 
 origin: native
 compute: Homogenize the inequalities; implicit equations by linear programming.
 engines: Oscar: recession_cone, lineality_space, affine_hull, dim (https://docs.oscar-system.org/stable/PolyhedralGeometry/Polyhedra/polyhedra/) ; Sage: Polyhedron_base0.rays, Polyhedron_base0.lines, Polyhedron_base6.affine_hull (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/polyhedron/base6.html)
-formal: mathlib affineSpan | mathlib intrinsicInterior | mathlib PointedCone.lineal
+formal: mathlib affineSpan, intrinsicInterior, intrinsicInterior_nonempty, PointedCone.lineal (of a cone) ; lean-categories LeanCategories/ForMathlib/PointedConeMinkowskiWeyl.lean:62 (finitely generated = finitely many inequalities, for cones) ; new for rec(P) and for P=Q+rec(P)
 needs: convex-polyhedra.minkowski-weyl rational-cones.from-generators
 test: {y ≥ |x|}: rec = itself, one vertex. not: Q in P = Q+rec(P) is unique.
 from: none ; Ziegler, Lectures on Polytopes, Section 1.5

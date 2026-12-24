@@ -15,7 +15,7 @@ why: 0 has no maximal ideal; ℤ/6 has two
 origin: native
 compute: finite rings: no idempotents except 0,1; Artinian affine algebras: primary decomposition; localisations by construction
 engines: Oscar: is_local (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-localizations.jl) ; Singular: ring (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib IsLocalRing ; IsLocalRing.of_nonunits_add
+formal: mathlib IsLocalRing, IsLocalRing.nonunits_add, IsLocalRing.of_nonunits_add, IsLocalRing.of_isUnit_or_isUnit_one_sub_self, IsLocalRing.of_unique_max_ideal, IsLocalRing.maximal_ideal_unique
 needs: 020.is-unit 047.is-maximal
 test: ℤ/8 and ℤ_(2) are local; not: ℤ/12 is local.
 from: Mathlib RingTheory/LocalRing/Defs ; survey 4.2
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: nothing to compute
 engines: none
-formal: new
+formal: lean-categories LeanCategories.Algebra.localRingIncl (the full inclusion, with all ring maps), LeanCategories.Algebra.LocalRingHomProperty (local homomorphisms as a property of morphisms) ; new for the category with local homomorphisms only (a CategoryTheory.WideSubcategory) and conservativity
 needs: local-rings.local-hom
 test: ℤ_(p)→ℚ is in the target and not in the image; not: the inclusion is full.
 from: Mathlib AlgebraicGeometry/Stalks
@@ -54,7 +54,7 @@ why: local: ℤ_(p)→ℚ induces no map F_p→ℚ
 origin: derived 022.quotient
 compute: reduce modulo m_R
 engines: Hecke: residue_field (https://github.com/thofma/Hecke.jl/blob/master/src/NumFieldOrd/NfOrd/ResidueField.jl) ; Oscar: residue_field (https://github.com/oscar-system/Oscar.jl/blob/master/src/TropicalGeometry/semiring_map.jl)
-formal: mathlib IsLocalRing.ResidueField ; IsLocalRing.ResidueField.map
+formal: mathlib IsLocalRing.ResidueField, IsLocalRing.ResidueField.map, IsLocalRing.ResidueField.map_id, IsLocalRing.ResidueField.map_comp
 needs: local-rings.local-hom 023.is-field 022.quotient
 test: κ(ℤ_(p))=F_p; not: κ(k[[x]])=k((x)).
 from: Mathlib RingTheory/LocalRing/ResidueField/Defs
@@ -67,7 +67,7 @@ why: φ^{-1}(q)=p, not just φ(p)⊆q: ℤ→ℚ with p=(2), q=(0)
 origin: native
 compute: numerators and denominators; ideal membership in p
 engines: Oscar: localization (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/localization_interface.jl) ; Sage: Localization (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/localization.py)
-formal: mathlib Localization.AtPrime ; Localization.localRingHom
+formal: mathlib Localization.AtPrime, Localization.localRingHom, Localization.isLocalHom_localRingHom, Localization.AtPrime.map_eq_maximalIdeal, IsLocalization.AtPrime.isUnit_mk'_iff, Ideal.ResidueField (the residue field, which is a fraction field of A/p by an instance)
 needs: local-rings.local-hom 022.localization-at-prime 022.residue-field
 test: κ(ℤ[x]_{(x)})=ℚ; not: ℤ[x]_{(x)} has residue field ℤ.
 from: Mathlib RingTheory/Localization/AtPrime
@@ -106,7 +106,7 @@ why: simple root: x²−3 over ℤ_2 has the double root 1 mod 2 and no root
 origin: native
 compute: Newton iteration to any precision in complete rings; algebraic elements for R^h
 engines: Hecke: hensel_lift (https://github.com/thofma/Hecke.jl/blob/master/src/Misc/Poly.jl) ; PARI: polhensellift (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Sage: hensel_lift (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element_generic.py)
-formal: mathlib HenselianLocalRing ; HenselianRing
+formal: mathlib HenselianLocalRing, HenselianRing (relative to an ideal), IsAdicComplete.henselianRing (complete rings) ; new for uniqueness of the root and the henselization
 needs: local-rings.residue-field 022.completion
 test: x²+1 has a root in ℤ_5 lifting 2; not: ℤ_(5) is Henselian.
 from: Mathlib RingTheory/Henselian

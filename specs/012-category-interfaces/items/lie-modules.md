@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: no computation
 engines: Sage: sage.algebras.lie_algebras.representation Representation_abstract (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/representation.html)
-formal: mathlib LieModule
+formal: mathlib LieModule, LieModuleHom ; lean-categories LeanCategories/Homological/LieModuleCategory.lean (LieModuleCat, preadditive category) ; new for the forgetful functor, its exactness and adjoints
 needs: 025.forget-to-sets
 test: the adjoint module of sl_2(Q) goes to Q³; not: the functor is full.
 from: cap:algebras.lie-modules-and-representations
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: check of the relation on generators of L when V is finitely presented
 engines: Sage: sage.algebras.lie_algebras.representation RepresentationByMorphism (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/representation.html), sage.categories.lie_algebras LieAlgebras.ParentMethods.representation (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras.html), sage.algebras.lie_algebras.representation Representation_abstract.{lie_algebra, representation_matrix, side}; Oscar: abstract_module (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebraModule.jl), transformation_matrix; GAP: LeftAlgebraModule (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/algrep.gd), MatrixOfAction
-formal: mathlib LieModule.toEnd
+formal: mathlib LieModule.toEnd (homomorphism of a module), LieRingModule.compLieHom, LieModule.compLieHom with LieModule.ofAssociativeModule (module of a homomorphism) ; new for the bijection
 needs: lie-algebras.from-associative-algebra
 test: x ↦ x defines the standard sl_2(Q)-module Q²; not: x ↦ -x defines an sl_2(Q)-module.
 from: op:lie_algebras:LieAlgebras.ParentMethods.representation cap:algebras.lie-modules-and-representations
@@ -41,7 +41,7 @@ why: none
 origin: derived lie-algebras.universal-enveloping-algebra lie-modules.from-homomorphism
 compute: action of a monomial x_1···x_k by composing actions
 engines: Sage: sage.algebras.lie_algebras.poincare_birkhoff_witt PoincareBirkhoffWittBasis.lie_algebra (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/poincare_birkhoff_witt.html)
-formal: mathlib UniversalEnvelopingAlgebra.lift
+formal: mathlib UniversalEnvelopingAlgebra.lift ; lean-categories LeanCategories/Algebra/VermaAnnihilatorData.lean (ueaModuleData: the U(L)-module of an L-module, over a field) ; new for the isomorphism of categories
 needs: lie-modules.from-homomorphism
 test: h² ∈ U(sl_2) acts on the standard module Q² as the identity; not: ef acts on it as the identity.
 from: cap:algebras.lie-enveloping-and-center
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: invariants: common kernel of the actions of generators; coinvariants: cokernel
 engines: Sage: sage.categories.lie_algebras LieAlgebras.ParentMethods.trivial_representation (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras.html), sage.algebras.lie_algebras.representation TrivialRepresentation (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/representation.html); Oscar: trivial_module (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebraModule.jl)
-formal: mathlib LieModule.IsTrivial
+formal: mathlib LieModule.IsTrivial, LieModule.maxTrivSubmodule (invariants) ; lean-categories LeanCategories/Homological/LieModuleCategory.lean (trivialFunctor, invariantsFunctor, coinvariantsFunctor) ; new for the two adjunctions
 needs: lie-modules.forget-to-modules
 test: the invariants of the standard sl_2(Q)-module are 0; not: the coinvariants of the adjoint module of the Heisenberg algebra are 0 (they have dimension 2).
 from: op:lie_algebras:LieAlgebras.ParentMethods.trivial_representation cap:algebras.lie-modules-and-representations
@@ -80,7 +80,7 @@ why: none
 origin: derived lie-modules.forget-to-modules 025.quotient
 compute: V finitely generated over a computable field or PID; closure of a set under the generators of L
 engines: GAP: SubAlgebraModule (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/algrep.gd); Oscar: kernel (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/DoubleAndHyperComplexes/src/Morphisms/simplified_complexes.jl), image (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/FiniteRingUnits/src/Map.jl)
-formal: mathlib LieSubmodule
+formal: mathlib LieSubmodule, LieSubmodule.Quotient.lieQuotientLieModule, LieSubmodule.Quotient.mk', LieModuleHom.ker, LieModuleHom.range ; new for the universal property of the quotient
 needs: 025.kernel 025.quotient
 test: Q·1 is a submodule of the adjoint module of gl_2(Q); not: Q·e is a submodule of the adjoint module of sl_2(Q).
 from: none
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: as 025.tensor
 engines: Oscar: tensor_product (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/DoubleAndHyperComplexes/src/Morphisms/tensor_product.jl), exterior_power (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/DoubleAndHyperComplexes/src/Objects/Methods.jl), symmetric_power (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/IntersectionTheory/src/bott.jl), tensor_power (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebraModule.jl); GAP: TensorProductOfAlgebraModules (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/algrep.gd), ExteriorPowerOfAlgebraModule, SymmetricPowerOfAlgebraModule
-formal: mathlib TensorProduct.LieModule.lieModule
+formal: mathlib TensorProduct.LieModule.lieModule, TensorProduct.LieModule.map ; new for the symmetric monoidal category and the action on Sym^n and Λ^n
 needs: 025.tensor lie-algebras.enveloping-hopf-structure
 test: for the standard module V of sl_2(Q), Λ²V is trivial; not: V⊗V is irreducible.
 from: none
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: V finitely presented, as 025.hom-module; Hom_L by linear equations for generators of L
 engines: Oscar: dual (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/GModule/src/GModule.jl)
-formal: mathlib LieModuleHom
+formal: mathlib LinearMap.instLieModule (the action on Hom_R), TensorProduct.LieModule.liftLie (adjunction), LieModule.maxTrivLinearMapEquivLieModuleHom (invariants), Module.Dual.instLieModule (dual)
 needs: 025.hom-module lie-modules.tensor-product
 test: the dual of the standard module of sl_2(Q) is isomorphic to it; not: the dual of the standard module of sl_3(Q) is isomorphic to it.
 from: none
@@ -132,7 +132,7 @@ why: none
 origin: derived lie-modules.to-enveloping-modules 025.extension-of-scalars
 compute: restriction always; induction when L is free over M with a PBW complement basis
 engines: none
-formal: new extension of scalars along UniversalEnvelopingAlgebra.lift
+formal: mathlib LieModule.compLieHom (restriction on objects) ; new for the two adjoints, extension of scalars along UniversalEnvelopingAlgebra.lift
 needs: lie-modules.to-enveloping-modules 025.extension-of-scalars
 test: inducing the trivial module from 0 ⊂ L gives U(L); not: induction from a proper subalgebra of sl_2(Q) of a nonzero module can be finite-dimensional.
 from: none
@@ -145,7 +145,7 @@ why: finite dimensional: computability only
 origin: native
 compute: V finite dimensional over a finite field or number field: MeatAxe on the matrix algebra generated by L
 engines: none
-formal: mathlib LieModule.IsIrreducible
+formal: mathlib LieModule.IsIrreducible ; lean-categories LeanCategories/Algebra/CompletelyReducibleLieModuleData.lean (IsCompletelyReducibleLieModuleData: internal direct sum of irreducible submodules)
 needs: lie-modules.submodule-quotient
 test: the adjoint module of sl_2(Q) is irreducible; not: every module over the 1-dimensional Lie algebra is completely reducible.
 from: none
@@ -171,7 +171,7 @@ why: finitely generated projective: the trace of an endomorphism needs it
 origin: native
 compute: computable R; matrix products
 engines: Sage: sage.algebras.lie_algebras.poincare_birkhoff_witt PoincareBirkhoffWittBasis.casimir_element (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/poincare_birkhoff_witt.html)
-formal: mathlib LieModule.traceForm
+formal: mathlib LieModule.traceForm, LieModule.traceForm_isSymm, LieModule.traceForm_lieInvariant, killingForm ; new for additivity in V
 needs: lie-modules.from-homomorphism
 test: for the standard module of sl_2(Q), τ(h,h) = 2 and τ(e,f) = 1; not: τ equals the Killing form.
 from: cap:algebras.lie-enveloping-and-center
@@ -184,7 +184,7 @@ why: nilpotent: for non-nilpotent H generalized weight spaces need not be submod
 origin: native
 compute: V finite dimensional over a computable field containing the eigenvalues
 engines: GAP: WeightVecFFE (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/listcoef.gd)
-formal: mathlib LieModule.genWeightSpace
+formal: mathlib LieModule.genWeightSpace, LieModule.iSupIndep_genWeightSpace, LieModule.iSup_genWeightSpace_eq_top
 needs: lie-modules.submodule-quotient lie-algebras.is-nilpotent
 test: for h on the module Sym²(Q²) the weights are 2, 0, -2; not: the weights of Sym³(Q²) include 0.
 from: cap:algebras.lie-modules-and-representations
@@ -223,7 +223,7 @@ why: projective: the Chevalley-Eilenberg resolution of R is by projective U(L)-m
 origin: native
 compute: L of finite rank, V finitely generated over a computable field or PID; Smith form
 engines: Sage: sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.cohomology (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html); GAP: Cocycles (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/lierep.gd), Coboundaries
-formal: mathlib LieModule.Cohomology.d₂₃
+formal: mathlib LieModule.Cohomology.d₁₂, LieModule.Cohomology.d₂₃, LieModule.Cohomology.d₂₃_comp_d₁₂, LieModule.Cohomology.twoCocycle (degrees 1 to 3 only) ; lean-categories LeanCategories/Homological/LieHomology.lean (lieCohomology of a chosen injective resolution) ; new for all degrees by cochains, the low degree identifications and Ext
 needs: lie-modules.cochain-complex
 test: for the Heisenberg algebra over Q with trivial coefficients the Betti numbers are 1, 2, 2, 1; not: H¹ of sl_2(Q) with trivial coefficients is nonzero.
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.cohomology
@@ -236,7 +236,7 @@ why: projective: as for lie-modules.cohomology
 origin: native
 compute: L of finite rank, V finitely generated over a computable field or PID
 engines: Sage: sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.homology (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html)
-formal: new homology of the exterior complex
+formal: lean-categories LeanCategories/Homological/LieHomology.lean (lieHomology of a chosen projective resolution), LeanCategories/Homological/ChevalleyEilenberg.lean (chevalleyEilenbergBoundary with values in U(L) ⊗ Λ^p L) ; new for the comparison of the two, H_0, H_1 and Tor
 needs: lie-modules.cochain-complex lie-algebras.derived-series
 test: H_1(gl_2(Q),Q) = Q; not: H_1(sl_2(Z),Z) = 0 (it is Z/2 ⊕ Z/2).
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.homology
@@ -262,7 +262,7 @@ why: split: the weight λ must be a character of h
 origin: native
 compute: weight spaces finite-dimensional, computed by PBW monomials in n⁻
 engines: Sage: sage.algebras.lie_algebras.verma_module VermaModule (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/verma_module.html), sage.algebras.lie_algebras.verma_module VermaModule.{highest_weight, highest_weight_vector, pbw_basis, homogeneous_component_basis, lie_algebra, is_projective}, sage.algebras.lie_algebras.virasoro VermaModule (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/virasoro.html), sage.algebras.lie_algebras.virasoro VermaModule.{central_charge, conformal_weight, highest_weight_vector}
-formal: new extension of scalars along the inclusion of enveloping algebras
+formal: lean-categories LeanCategories/Algebra/VermaModuleData.lean (VermaModuleData: U(L) modulo the relations of λ and n⁺, for a LieAlgebra.Basis), LeanCategories/Algebra/VermaAnnihilatorData.lean (vermaAnnihilatorQuotientMapData: the map given by a vector) ; new for the bijection of the universal property, U(L) ⊗_{U(b)} K_λ and triangular decompositions in general
 needs: lie-modules.restriction-induction triangular-kac-moody-algebras.triangular-decomposition
 test: for sl_2 the weight λ-2k space of M(λ) has dimension 1 for every k ≥ 0; not: M(0) for sl_2(Q) is irreducible.
 from: op:triangular_kac_moody_algebras:TriangularKacMoodyAlgebras.ParentMethods.verma_module cap:algebras.lie-modules-and-representations; Sage names of the same operation: algebras.lie_algebras.virasoro VirasoroAlgebra.verma_module categories.triangular_kac_moody_algebras TriangularKacMoodyAlgebras.ParentMethods.verma_module algebras.lie_algebras.verma_module ModulePrinting
@@ -314,7 +314,7 @@ why: finite-dimensional split semisimple: the bijection with dominant integral w
 origin: native
 compute: weight spaces via ranks of lie-modules.contravariant-form; dimension via based-root-systems.weyl-dimension-formula
 engines: Sage: sage.categories.triangular_kac_moody_algebras TriangularKacMoodyAlgebras.ParentMethods.simple_module (https://doc.sagemath.org/html/en/reference/categories/sage/categories/triangular_kac_moody_algebras.html), sage.algebras.lie_algebras.bgg_dual_module {SimpleModule, FiniteDimensionalSimpleModule} (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/bgg_dual_module.html), sage.algebras.lie_algebras.bgg_dual_module SimpleModuleIndices.weight_space_basis; Oscar: simple_module (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/SSLieAlgebraModule.jl); GAP: HighestWeightModule (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/lierep.gd)
-formal: new quotient of a Verma module
+formal: new quotient of a Verma module (predicates in lean-categories: LeanCategories/Algebra/StandardCyclicModuleData.lean, IsStandardCyclicModule ; LeanCategories/Algebra/IntegralWeightPredicates.lean, IsDominantIntegralWeight)
 needs: lie-modules.contravariant-form
 test: for sl_2 and λ = 3 the dimension is 4; not: L(1/2) for sl_2(Q) is finite dimensional.
 from: op:triangular_kac_moody_algebras:TriangularKacMoodyAlgebras.ParentMethods.simple_module cap:algebras.lie-modules-and-representations; Sage names of the same operation: algebras.lie_algebras.bgg_dual_module SimpleModule.{homogeneous_component_basis, pbw_basis, dual, highest_weight, highest_weight_vector, lie_algebra}
@@ -379,7 +379,7 @@ why: solvable: sl_2 on Q² has no common eigenvector; characteristic 0: the Heis
 origin: native
 compute: over a computable field with the eigenvalues; iterate common eigenvectors along the derived series
 engines: none
-formal: mathlib LieModule.exists_nontrivial_weightSpace_of_isSolvable
+formal: mathlib LieModule.exists_nontrivial_weightSpace_of_isSolvable (the common eigenvector) ; new for the flag and the nilpotent action of [L,L]
 needs: lie-algebras.is-solvable lie-modules.weight-space lie-modules.submodule-quotient
 test: upper triangular matrices on Q^n have the eigenvector e_1; not: a solvable Lie algebra over Q acts by commuting matrices on every module.
 from: ; Mathlib/Algebra/Lie/LieTheorem.lean

@@ -29,7 +29,7 @@ why: finite free: essential image, a projective nonfree module has no basis
 origin: native
 compute: Identity on data.
 engines: none
-formal: mathlib QuadraticMap
+formal: lean-categories LeanCategories/Modules/Quadratic/Valued/Based.lean:38 (coordQuadModuleToQuad, on pairs of a quadratic module and coordinates) ; mathlib QuadraticMap.basisRepr ; new for the essential image
 needs: based-quadratic-modules.coefficients 054.basis
 test: x²+xy+y² and x²−xy+y² have isometric images. not: they are equal forms.
 from:  ; category structure

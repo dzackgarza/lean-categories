@@ -54,7 +54,7 @@ why: Bézout for solvability by gcd; domain for rank n−1
 origin: derived bezout-domains.bezout-identity
 compute: iterated xgcd
 engines: AbstractAlgebra: solve (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Solve.jl) ; PARI: matsolvemod (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: diop_linear (https://github.com/sympy/sympy/blob/master/sympy/solvers/diophantine/diophantine.py)
-formal: mathlib Int.gcd_dvd_iff
+formal: mathlib IsBezout.span_gcd, IsBezout.span_gcd_eq_span_gcd, Int.gcd_dvd_iff (two integers) ; new for n coefficients and the kernel of (a_1..a_n)
 needs: bezout-domains.bezout-identity
 test: 6x+10y=4 has (−1,1)+t(5,−3); not: 6x+10y=5 is solvable.
 from: SymPy diop_linear ; Mathlib Data/Int/GCD
@@ -67,7 +67,7 @@ why: Bézout: over k[x,y] the row (x,y) has gcd 1 and is no row of a matrix in G
 origin: native
 compute: product of 2×2 matrices [[u,v],[−b/g,a/g]]
 engines: AbstractAlgebra: hnf_with_transform (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Matrix.jl) ; PARI: mathnf (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Sage: hermite_form (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx)
-formal: new
+formal: mathlib IsCoprime.exists_SL2_row (n=2), Submodule.nonempty_basis_of_pid, Module.free_of_finite_type_torsion_free' (principal ideal domains) ; new for Bézout domains and the Hermite form
 needs: bezout-domains.bezout-identity matrices-r.matrix 025.free
 test: (2,3) completes to [[2,3],[1,2]], det 1; not: (2,4) is a row of a matrix in GL_2(ℤ).
 from: Kaplansky, Elementary divisors and modules

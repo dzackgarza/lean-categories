@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: finite free M over effective A: matrix of φ with σ, δ
 engines: Sage: OreModule, pseudohom (https://github.com/sagemath/sage/blob/develop/src/sage/modules/ore_module.py) ; Sage: OreModules, ore_ring, twisting_morphism, twisting_derivation (https://github.com/sagemath/sage/blob/develop/src/sage/categories/ore_modules.py)
-formal: new from SkewPolynomial and modules
+formal: mathlib SkewPolynomial (x·a = σ(a)x, the case δ=0) ; new for derivations δ and for the correspondence with pseudo-linear maps
 needs: 020.skew-polynomial-ring 025.from-action
 test: A=ℚ(t), δ=d/dt, φ(m)=m'+m/t ; not: φ is A-linear
 from: cat:ore_modules:OreModules op:ore_modules:OreModules.twisting_morphism op:ore_modules:OreModules.twisting_derivation op:ore_modules:OreModules.ore_ring cap:oremodules.modules cap:recon-oremodules.documented-source-families
@@ -28,7 +28,7 @@ why: σ bijective: truth, for A=k[t], σ(t)=0, δ=0 one has xt=0 and tx∉Σ_n x
 origin: derived ore-modules.object 025.restriction-of-scalars
 compute: identity on data
 engines: none
-formal: mathlib ModuleCat.restrictScalars
+formal: mathlib ModuleCat.restrictScalars, SkewPolynomial.CRingHom (the map A→S for δ=0) ; new for the filtered left adjoint over a noncommutative ring
 needs: ore-modules.object 025.restriction-of-scalars
 test: S forgets to the free module on 1,x,x²,… ; not: φ is recovered from M
 from: cap:oremodules.modules
@@ -54,7 +54,7 @@ why: division ring: A=ℤ has (2,x); σ bijective for the left versions: k(t)[x;
 origin: native
 compute: Euclid's algorithm
 engines: Sage: right_quo_rem, left_quo_rem, right_gcd, left_lcm, left_xgcd (https://github.com/sagemath/sage/blob/develop/src/sage/rings/polynomial/ore_polynomial_element.pyx)
-formal: new from SkewPolynomial
+formal: mathlib SkewPolynomial (the ring for δ=0) ; new for degree, division, gcrd and lclm
 needs: ore-modules.ore-polynomial-arithmetic
 test: in ℚ(t)[∂]: gcrd(∂²,∂)=∂ ; not: left and right gcd agree
 from: cap:noncommutative-polynomials.ore-and-skew
@@ -80,7 +80,7 @@ why: σ of finite order: otherwise Z(S)=F only
 origin: native
 compute: determinants over k[x^r]
 engines: Sage: center, reduced_norm, reduced_trace, reduced_charpoly (https://github.com/sagemath/sage/blob/develop/src/sage/rings/polynomial/skew_polynomial_finite_order.pyx)
-formal: new from Subalgebra.center
+formal: mathlib Subalgebra.center, Algebra.IsCentral, IsSimpleRing (the notions) ; new for the centre of S, for the localisation and for the reduced norm
 needs: ore-modules.ore-polynomial-arithmetic semisimple-algebras.reduced-norm-trace
 test: ℂ[x;conj]: Z=ℝ[x²], Nrd(x−a)=±(x²−|a|²) ; not: Z(ℚ(t)[∂])∋∂
 from: cap:noncommutative-polynomials.ore-and-skew
@@ -93,7 +93,7 @@ why: division ring: gives finite length of S/Sf
 origin: native
 compute: via reduced norm over finite fields; via hyperexponential solutions for ℚ(t)[∂]
 engines: Sage: factor, factorizations, is_irreducible (https://github.com/sagemath/sage/blob/develop/src/sage/rings/polynomial/skew_polynomial_finite_field.pyx) ; Singular: facWeyl (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/ncfactor.lib)
-formal: new from Module.length of S/Sf
+formal: mathlib Module.length, CompositionSeries.jordan_holder (applied to S/Sf) ; new for factorizations in S and for similarity
 needs: ore-modules.division-gcd ore-modules.center-and-reduced-norm 025.composition-series
 test: in ℂ[x;conj], x²−1=(x−u)(x+ū) for every |u|=1 ; not: factorization is unique up to units
 from: cap:noncommutative-polynomials.ore-and-skew
@@ -106,7 +106,7 @@ why: division ring A (or left Ore domain with σ injective): left Ore condition 
 origin: derived ore-modules.division-gcd 020.ore-localization
 compute: lclm normalizes fractions
 engines: Sage: OreFunctionField (https://github.com/sagemath/sage/blob/develop/src/sage/rings/polynomial/ore_function_field.py)
-formal: mathlib OreLocalization
+formal: mathlib OreLocalization, OreLocalization.nonempty_oreSet_iff_of_noZeroDivisors, OreLocalization.instDivisionRingNonZeroDivisors ; new for the Ore condition of S and for extension of morphisms
 needs: ore-modules.division-gcd 020.ore-localization
 test: ∂^{-1}∈ℚ(t)(∂) ; not: right fractions exist for σ not surjective
 from: cap:noncommutative-polynomials.ore-and-skew
@@ -119,7 +119,7 @@ why: A central fixed elements for linearity: a·f commutes with φ only then
 origin: native
 compute: over a field k with finite dimensional M: linear over the fixed field; torsion of cokernels over a PID
 engines: Sage: hom, kernel, image, cokernel, coimage (https://github.com/sagemath/sage/blob/develop/src/sage/modules/ore_module_morphism.py) ; Sage: OreModule_homspace (https://github.com/sagemath/sage/blob/develop/src/sage/modules/ore_module_homspace.py)
-formal: mathlib LinearMap
+formal: mathlib LinearMap (over S, and over A), Submodule.map, Submodule.comap, LinearMap.ker, LinearMap.range ; new for the description by φ and for the module structure over the constants
 needs: ore-modules.object 025.hom-group 025.kernel 025.cokernel
 test: Hom_S(S/S(∂−a),S/S(∂−b))={u:u'=(a−b)u} ; not: Hom_S is an A-module
 from: cap:oremodules.modules cap:recon-oremodules.documented-source-families
@@ -132,7 +132,7 @@ why: PID and finite rank: freeness of torsion free quotients; σ injective: am�
 origin: native
 compute: Hermite and Smith forms
 engines: Sage: span, quotient, saturate, fitting_index (https://github.com/sagemath/sage/blob/develop/src/sage/modules/ore_module.py)
-formal: new from Submodule.span
+formal: mathlib Submodule.span ; new for the span by powers of φ and for saturation
 needs: ore-modules.hom 028.saturation
 test: φ=t·d/dt on ℚ[t]: tℚ[t] is stable with saturation ℚ[t] ; not: every φ-stable submodule is saturated
 from: cap:oremodules.modules
@@ -145,7 +145,7 @@ why: δ≠0: for σ=id, δ=0 the module k² with φ=0 is not cyclic
 origin: native
 compute: division by f
 engines: Sage: quotient_module (https://github.com/sagemath/sage/blob/develop/src/sage/rings/polynomial/ore_polynomial_ring.py) ; Sage: OreModule (https://github.com/sagemath/sage/blob/develop/src/sage/modules/ore_module.py)
-formal: new quotient of SkewPolynomial
+formal: mathlib SkewPolynomial (the ring for δ=0) ; new for S/Sf, its basis, the companion map and cyclic vectors ; lean-categories CasCatalogue.Algebra.LinearAlgebra.companion (companion matrix over a commutative ring, σ=id, δ=0)
 needs: ore-modules.division-gcd ore-modules.object
 test: S/S(∂²−1): basis 1,∂ ; not: S/Sf=S/Sg implies f=g (similar polynomials)
 from: cap:oremodules.modules cap:recon-oremodules.documented-source-families
@@ -158,7 +158,7 @@ why: φ^{lin} bijective (étale): truth, for M=N=A, φ_M=0, φ_N=σ no φ on Hom
 origin: native
 compute: Kronecker products
 engines: none
-formal: new from TensorProduct
+formal: mathlib TensorProduct, TensorProduct.map, LinearMap (the underlying modules) ; new for all pseudo-linear structures
 needs: ore-modules.object 025.tensor
 test: det of a differential module: trace of the matrix ; not: a single formula φ⊗φ works for derivations
 from: cap:oremodules.modules
@@ -197,7 +197,7 @@ why: none
 origin: native
 compute: exponent vectors with a scalar
 engines: Sage: qCommutingPolynomials, qCommutingLaurentPolynomials (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/q_commuting_polynomials.py)
-formal: new from twisted SkewMonoidAlgebra
+formal: mathlib SkewMonoidAlgebra (twist by an action, no cocycle) ; new for the relations, the monomial basis and twisting by a cocycle
 needs: ore-modules.iterated-and-g-algebra 076.group-algebra
 test: yx=qxy, y²x=q²xy² ; not: the ordered monomials are independent when q_{ij}q_{ji}≠1
 from: cap:noncommutative-polynomials.plural
@@ -210,7 +210,7 @@ why: bijective linearization: φ=0 has no fixed points; finite dimension: contin
 origin: native
 compute: kernel of φ−1, an additive equation
 engines: Sage: OreModule (https://github.com/sagemath/sage/blob/develop/src/sage/modules/ore_module.py)
-formal: new from frobenius and Representation
+formal: mathlib WittVector.Isocrystal (Frobenius-semilinear automorphisms over Witt vectors, the analogue in characteristic zero), LinearMap.frobenius ; new for étale φ-modules over fields of characteristic p
 needs: ore-modules.object ore-modules.tensor-and-dual 084.object
 test: A=𝔽_p: M with φ∈GL ; not: every φ-module has a basis of fixed vectors over 𝔽_p
 from: cap:recon-oremodules.documented-source-families

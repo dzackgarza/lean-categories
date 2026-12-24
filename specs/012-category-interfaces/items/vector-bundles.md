@@ -16,7 +16,7 @@ why: constant rank: truth, for multiplication by t on the line bundle ℝ×ℝ �
 origin: native
 compute: Cocycles over a finite cover.
 engines: Sage: TopologicalVectorBundle, TopologicalVectorBundle.trivialization, TopologicalVectorBundle.fiber (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/vector_bundle.html); Sage: TopologicalManifold.vector_bundle (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/manifold.html)
-formal: mathlib VectorBundle
+formal: mathlib VectorBundle ; new for kernels, images and cokernels of constant rank
 needs: 082.topological-space 025.product
 test: Möbius bundle on S¹: rank 1, nontrivial. not: every surjection with vector space fibres is locally trivial.
 from: cat:vector_bundles:VectorBundles cap:manifolds.topological-manifolds
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Matrix products on overlaps.
 engines: Sage: TransitionMap (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/trivialization.html); Sage: TopologicalVectorBundle.transition, TopologicalVectorBundle.transitions (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/vector_bundle.html)
-formal: mathlib VectorBundleCore
+formal: mathlib VectorBundleCore (bundle from a cocycle) ; new for the isomorphism criterion and H¹(B,GL_r)
 needs: vector-bundles.bundle matrices-r.matrix
 test: S¹ with two arcs, g = 1 and −1: Möbius. not: every family (g_{ij}) is a cocycle.
 from: cap:manifolds.topological-manifolds
@@ -42,7 +42,7 @@ why: paracompact: truth of homotopy invariance
 origin: native
 compute: Pull back the cocycle.
 engines: Sage: TopologicalVectorBundle.base_space (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/vector_bundle.html)
-formal: mathlib Bundle.Pullback
+formal: mathlib Bundle.Pullback, VectorBundle.pullback (cartesian lifts) ; new for the category of bundles and the functor
 needs: vector-bundles.bundle 082.limit
 test: Pullback of the Möbius bundle under z ↦ z² is trivial. not: f^* depends on f only through its image.
 from:  ; category structure
@@ -55,7 +55,7 @@ why: B paracompact manifold: truth
 origin: native
 compute: Forget differentiability of g_{ij}.
 engines: Sage: DifferentiableVectorBundle (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/vector_bundle.html); Sage: DifferentiableManifold.diff_degree (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/manifold.html)
-formal: mathlib ContMDiffVectorBundle
+formal: mathlib ContMDiffVectorBundle, VectorBundleCore.IsContMDiff
 needs: vector-bundles.cocycle smooth-manifolds.atlas
 test: Tangent bundle of a smooth manifold. not: degree 0 holomorphic line bundles on an elliptic curve are isomorphic because they are so topologically.
 from: cat:vector_bundles:VectorBundles.Differentiable cat:vector_bundles:VectorBundles.Smooth op:vector_bundles:VectorBundles.SubcategoryMethods.Differentiable op:vector_bundles:VectorBundles.SubcategoryMethods.Smooth
@@ -68,7 +68,7 @@ why: compact Hausdorff: truth for C(B); bounded number of trivializing opens suf
 origin: native
 compute: Frames and component arrays.
 engines: Sage: Section, TrivialSection (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/section.html); Sage: SectionModule, SectionFreeModule (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/section_module.html); Sage: LocalFrame (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/local_frame.html)
-formal: mathlib ContMDiffSection
+formal: mathlib ContMDiffSection, IsLocalFrameOn, contMDiffOn_baseSet_iff_localFrameCoeff (C^n sections, local frames and components)
 needs: vector-bundles.bundle projective-modules-r.projective-module
 test: Möbius: projective nonfree module over C(S¹). not: TS² has a nowhere zero section.
 from: cap:manifolds.topological-manifolds
@@ -81,7 +81,7 @@ why: paracompact: truth of splitting, holomorphic Euler sequence does not split
 origin: native
 compute: Apply the functor to transition matrices.
 engines: Sage: TensorBundle (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/vector_bundle.html)
-formal: mathlib Bundle.ContinuousLinearMap.vectorBundle
+formal: mathlib VectorBundle.prod, Bundle.ContinuousLinearMap.vectorBundle, Bundle.ContinuousAlternatingMap.instVectorBundle (E⊕E', Hom(E,E'), alternating forms) ; new for tensor products, exterior and symmetric powers, complexification and splitting
 needs: vector-bundles.cocycle 025.tensor 025.hom-module 059.exterior-symmetric-powers
 test: Möbius⊗Möbius trivial. not: E ≅ E^* for complex line bundles.
 from: cap:manifolds.differentiable-manifolds
@@ -94,7 +94,7 @@ why: CW complex with dim B ≤ 2r, k = ℂ: truth of cancellation; real bundles 
 origin: native
 compute: Characteristic classes obstruct; a frame certifies.
 engines: Sage: TopologicalVectorBundle.is_manifestly_trivial, TopologicalVectorBundle.has_orientation, TopologicalVectorBundle.set_orientation (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/vector_bundle.html)
-formal: new (global frame)
+formal: new from IsLocalFrameOn (a frame on the whole base)
 needs: vector-bundles.sections vector-bundles.characteristic-classes
 test: TS³ trivial. not: vanishing characteristic classes imply triviality.
 from: cap:manifolds.topological-manifolds
@@ -107,7 +107,7 @@ why: paracompact: existence of a metric
 origin: native
 compute: Same cocycle.
 engines: Sage: LocalFrame, CoFrame (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/local_frame.html)
-formal: new (associated bundle)
+formal: new from FiberBundleCore (bundles with structure cocycle)
 needs: vector-bundles.cocycle lie-groups.lie-group
 test: Reductions of TM to O(d) = Riemannian metrics. not: every oriented bundle has a spin structure (Tℂℙ²).
 from: cap:manifolds.differentiable-manifolds
@@ -120,7 +120,7 @@ why: paracompact: truth
 origin: native
 compute: Clutching functions; Plücker data of an embedding in a trivial bundle.
 engines: none
-formal: new (classifying space)
+formal: new from lean-categories LeanCategories.Topology.RealGrassmannian (the finite real Grassmannian as a topological space)
 needs: vector-bundles.to-base 082.homotopy
 test: Complex line bundles on S²: ℤ; real bundles on S¹: ranks with w_1. not: rank r real bundles on S⁴ are classified by one integer for r = 4.
 from: cap:manifolds.topological-manifolds
@@ -146,7 +146,7 @@ why: compact Hausdorff: definition by bundles represents K-theory there
 origin: native
 compute: Atiyah–Hirzebruch spectral sequence.
 engines: none
-formal: new (topological K-theory)
+formal: new from Algebra.GrothendieckAddGroup (group completion)
 needs: vector-bundles.operations 012.group-completion
 test: K⁰(S²) = ℤ[H]/(H−1)². not: K⁰(B) determines bundles up to isomorphism.
 from: cap:manifolds.topological-manifolds
@@ -159,7 +159,7 @@ why: paracompact: existence
 origin: native
 compute: Gram matrices on frames.
 engines: Sage: PseudoRiemannianMetric (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/metric.html)
-formal: mathlib Bundle.RiemannianBundle
+formal: mathlib Bundle.RiemannianBundle, IsContinuousRiemannianBundle, Bundle.ContMDiffRiemannianMetric (positive definite metrics) ; new for indefinite and hermitian forms and existence over a paracompact base
 needs: vector-bundles.operations smooth-manifolds.partition-of-unity
 test: TS² from ℝ³. not: every bundle has a metric of signature (1,r−1) (TS²).
 from: cap:manifolds.metrics-and-connections
@@ -172,7 +172,7 @@ why: smooth, paracompact B: existence
 origin: native
 compute: Matrix-valued forms on frames.
 engines: Sage: BundleConnection, BundleConnection.connection_form, BundleConnection.curvature_form (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/bundle_connection.html)
-formal: mathlib CovariantDerivative
+formal: mathlib CovariantDerivative, CovariantDerivative.difference (connections and their difference as an End(E)-valued form) ; new for the local form d+A, curvature, Bianchi and parallel transport
 needs: vector-bundles.regularity smooth-manifolds.differential-forms
 test: Line bundle with A: F = dA. not: A is a globally defined End E-valued form on every bundle.
 from: cap:manifolds.differentiable-manifolds

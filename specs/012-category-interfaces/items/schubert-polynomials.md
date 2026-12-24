@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: exact division
 engines: Sage: sage.combinat.key_polynomial {divided_difference, isobaric_divided_difference, isobaric_divided_difference_bar} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/key_polynomial.html)
-formal: new
+formal: new from MvPolynomial.rename (action of permutations on variables)
 needs: hecke-algebras.nil-coxeter
 test: ∂_i² = 0, π_i² = π_i; not: ∂_i(fg) = ∂_i(f)g+f∂_i(g).
 from: cap:combinatorics.enumeration-and-structures

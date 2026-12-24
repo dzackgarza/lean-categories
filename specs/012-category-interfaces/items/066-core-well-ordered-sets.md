@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: as 066.order-type.
 engines: none
-formal: mathlib Ordinal.type_le_iff'
+formal: mathlib Ordinal.type_le_iff' (order embeddings on the objects) ; new for the functor
 needs: 066.order-type 065.comparison-theorem 068.le
 test: evens ⊂ ℕ: ω ≤ ω. not: a surjective monotone map W → W′ gives type(W) ≤ type(W′).
 from: ; Mathlib SetTheory/Ordinal/Basic.lean

@@ -158,7 +158,7 @@ why: condition on σ: for the automorphism of k[y,z] exchanging y and z the rela
 origin: native
 compute: direct
 engines: Oscar: pbw_algebra (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Rings/PBWAlgebra.jl); Sage: sage.rings.polynomial.ore_polynomial_ring OrePolynomialRing (https://github.com/sagemath/sage/tree/10.9/src/sage/rings/polynomial)
-formal: new from pbw-algebras.from-relations and lie-algebras.universal-enveloping-algebra
+formal: mathlib UniversalEnvelopingAlgebra, SkewPolynomial (Ore extension with δ = 0 only) ; lean-categories LeanCategories/Algebra/PBWFiltrationData.lean (PBW filtration of U(L) and its graded pieces without the product) ; new Ore extensions with a derivation and the PBW bases and the graded algebra
 needs: pbw-algebras.from-relations lie-algebras.universal-enveloping-algebra
 test: gr U(g) = S(g); not: every iterated Ore extension with non-injective σ is PBW here.
 from: cap:noncommutative-polynomials.ore-and-skew cap:polynomial-rings.commutative-and-quotient

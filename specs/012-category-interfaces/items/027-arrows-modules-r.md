@@ -301,7 +301,7 @@ why: Finite length makes the difference meaningful (truth).
 origin: derived 027.kernel-cokernel-sequence 025.length
 compute: finite-dimensional or finitely generated Z-modules with finite kernel and cokernel.
 engines: none
-formal: new from 027.kernel-cokernel-sequence and 025.length
+formal: mathlib LinearMap.index, LinearMap.index_comp, LinearMap.index_eq_of_finiteDimensional (dimensions instead of lengths, the same sign) ; new for finite length over a general ring, from 027.kernel-cokernel-sequence, 025.length and Module.length_eq_add_of_exact
 needs: 027.kernel-cokernel-sequence 025.length
 test: The left shift on K^(N) (kernel one-dimensional, onto) has chi=1. not: chi(f)=0 for every endomorphism with finite kernel and cokernel.
 from: ; standard theory

@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: all; finite lists of relators for algorithms
 engines: GAP: FactorGroupFpGroupByRels, FreeGroupOfFpGroup, RelatorsOfFpGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grpfp.gd) ; Sage: FinitelyPresentedGroup (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/finitely_presented.py) ; Sage: relations (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/finitely_presented.py) ; SymPy: FpGroup (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/fp_groups.py) ; Oscar: fp_group (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/homomorphisms.jl) ; Oscar: relators (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl)
-formal: mathlib PresentedGroup
+formal: mathlib PresentedGroup, PresentedGroup.toGroup (universal property)
 needs: 013.free-group 013.quotient 040.normal-closure
 test: ⟨a,b|a²,b²,(ab)³⟩≅S₃. not: X embeds in ⟨X|R⟩ always.
 from: api:013-A10 leaf:013-r10 m:groups:FinitelyPresentedGroup m:groups:FinitelyPresentedGroupElement cap:groups.finitely-presented
@@ -80,7 +80,7 @@ why: finite index: necessary and sufficient for termination of the Todd–Coxete
 origin: derived presented-groups.realize 040.cosets
 compute: Todd–Coxeter HLT, Felsch; no bound on time computable from the input
 engines: GAP: CosetTable (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; GAP: CosetTableFromGensAndRels (https://github.com/gap-system/gap/blob/v4.14.0/lib/grpfp.gd) ; GAP: FactorCosetAction (https://github.com/gap-system/gap/blob/v4.14.0/lib/factgrp.gd) ; SymPy: coset_enumeration_r, coset_enumeration_c (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/coset_table.py) ; Sage: cosets (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py)
-formal: new
+formal: lean-categories LeanCategories/ForMathlib/CosetTable.lean (a checked table on k points proves index ≤ k, with equality iff the named cosets are distinct) ; new the enumeration that finds the table
 needs: presented-groups.presentation 040.cosets 074.g-set
 test: ⟨a,b|a²,b²,(ab)³⟩ over ⟨a⟩ gives 3 cosets. not: it halts for H=1 in ℤ.
 from: cap:groups.presentation-coset-enumeration api:040-A11 leaf:040-r11 api:013-A17 leaf:013-r17
@@ -158,7 +158,7 @@ why: finite index for a finite result (computability).
 origin: native
 compute: from the coset table; then presented-groups.tietze
 engines: GAP: PresentationSubgroupRrs, PresentationNormalClosureRrs (https://github.com/gap-system/gap/blob/v4.14.0/lib/sgpres.gd) ; GAP: IsomorphismFpGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; SymPy: reidemeister_presentation, subgroup (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/fp_groups.py)
-formal: new
+formal: mathlib Subgroup.closure_mul_image_eq (Schreier's lemma: the elements γ(t,x) generate H) ; new the rewritten relators and the resulting presentation
 needs: presented-groups.coset-enumeration generated-groups.schreier-lemma
 test: the kernel of ⟨a,b|a²,b²⟩→ℤ/2, a,b↦1, is ℤ. not: finitely generated subgroups of finitely presented groups are finitely presented.
 from: ; Mathlib has only the generator part
@@ -171,7 +171,7 @@ why: finitely generated: F(ℕ) has infinitely many subgroups of index 2 (truth)
 origin: native
 compute: backtrack on partial coset tables (Sims)
 engines: GAP: LowIndexSubgroupsFpGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grpfp.gd) ; GAP: GQuotients (https://github.com/gap-system/gap/blob/v4.14.0/lib/morpheus.gd) ; Oscar: low_index_subgroup_classes (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl) ; SymPy: low_index_subgroups (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/fp_groups.py)
-formal: new
+formal: lean-categories LeanCategories/Algebra/SubgroupFiniteness.lean (a finitely generated group has finitely many subgroups of each finite index, by actions on Fin m) ; new the enumeration up to conjugacy
 needs: presented-groups.coset-enumeration 074.cosets-as-g-sets
 test: F₂ has 3 subgroups of index 2. not: ℤ has 2 subgroups of index 3.
 from: ; Sims
@@ -184,7 +184,7 @@ why: finite X (computability).
 origin: derived presented-groups.realize 040.lower-central-series
 compute: p-covering and collection; all finite presentations and each c
 engines: GAP: PQuotient, EpimorphismPGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/pquot.gd) ; GAP: EpimorphismSolvableQuotient, SolvableQuotient (https://github.com/gap-system/gap/blob/v4.14.0/lib/grppcfp.gd) ; GAP anupq: Pq (https://github.com/gap-packages/anupq/blob/cb0223247a04/lib/anupq.gd) ; GAP nq: NilpotentQuotient, NqEpimorphismNilpotentQuotient (https://github.com/gap-packages/nq/blob/c98b426de452/gap/nq.gd)
-formal: new
+formal: mathlib Subgroup.lowerCentralSeries (the subgroup γ_{c+1}) ; new the universal property of the quotients and the lower exponent-p series and the computation from (X,R)
 needs: 040.lower-central-series 040.p-central-and-jennings-series polycyclic-groups.pc-group
 test: F₂/γ_3 is the Heisenberg group over ℤ. not: a group with trivial nilpotent quotients is trivial.
 from: ; Macdonald, Newman, O'Brien, Nickel
@@ -210,7 +210,7 @@ why: finite X,R for a finite matrix (computability).
 origin: native
 compute: over ℤ[ℤ^n] Laurent polynomials for free G^{ab}; with torsion in the group algebra
 engines: Sage: alexander_matrix, abelian_alexander_matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/finitely_presented.py)
-formal: new
+formal: lean-categories LeanCategories/Topology/CayleyComplexData.lean (index sets of the cells of the Cayley complex) ; new Fox derivatives and the chain complex and its exactness
 needs: 013.fox-derivative presented-groups.abelian-invariants 076.monoid-algebra
 test: ⟨a,b|aba=bab⟩: entries give t²−t+1 up to units. not: the matrix itself is an invariant of G.
 from: m:groups:alexander_matrix m:groups:abelian_alexander_matrix
@@ -249,7 +249,7 @@ why: finitely many generators for finite outputs (computability).
 origin: native
 compute: all
 engines: GAP: DirectProduct, FreeProduct (https://github.com/gap-system/gap/blob/v4.14.0/lib/gprd.gd) ; Sage: direct_product, semidirect_product (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py)
-formal: mathlib Monoid.Coprod.lift
+formal: mathlib PresentedGroup.coprodPresentations (free product), HNNExtension, Monoid.PushoutI ; new presentations of direct and semidirect products and extensions and amalgams
 needs: presented-groups.realize 013.coproduct 013.colimit operator-groups.semidirect
 test: ℤ²=⟨a,b|[a,b]⟩. not: ∏_ℕℤ is generated by the factor generators.
 from: api:013-A13 leaf:013-r13 api:013-A15 leaf:013-r15
@@ -262,7 +262,7 @@ why: none
 origin: native
 compute: all parameters in range (n≥1; alternating n≥3)
 engines: Sage: CyclicPresentation, DihedralPresentation, DiCyclicPresentation, SymmetricPresentation, AlternatingPresentation, KleinFourPresentation, QuaternionPresentation, BinaryDihedralPresentation, FinitelyGeneratedHeisenbergPresentation, FinitelyGeneratedAbelianPresentation, CactusPresentation (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/finitely_presented_named.py) ; GAP: DicyclicGroup, DihedralGroup (https://github.com/gap-system/gap/blob/v4.14.0/grp/basic.gd)
-formal: mathlib DihedralGroup ; QuaternionGroup
+formal: mathlib DihedralGroup (the group), QuaternionGroup (the group), CoxeterMatrix.A (with CoxeterMatrix.Group) ; new the presentations and their isomorphisms with the models
 needs: presented-groups.presentation
 test: dihedral n=4 has order 8. not: ⟨a,b|a⁴,b²,(ab)²⟩≅Q₈.
 from: cap:groups.named-presentations m:groups:CyclicPresentation m:groups:DihedralPresentation m:groups:DiCyclicPresentation m:groups:SymmetricPresentation m:groups:AlternatingPresentation m:groups:KleinFourPresentation m:groups:QuaternionPresentation m:groups:BinaryDihedralPresentation m:groups:FinitelyGeneratedHeisenbergPresentation m:groups:FinitelyGeneratedAbelianPresentation m:groups:CactusPresentation
@@ -275,7 +275,7 @@ why: finite presentability: ℤ/2≀ℤ has none (truth).
 origin: native
 compute: finite groups; polycyclic; ℤ-matrix groups SL_n(ℤ) by known theorems
 engines: GAP: IsomorphismFpGroup, IsomorphismFpGroupByGenerators (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: as_finitely_presented_group (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; SymPy: presentation, strong_presentation (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/perm_groups.py) ; Oscar: isomorphism (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/homomorphisms.jl)
-formal: new
+formal: mathlib Group.IsFinitelyPresented (the predicate), Group.IsFinitelyPresented.instOfFinite (existence for finite groups), Group.Presentation.presentedGroupEquiv ; new the computation and polycyclic groups
 needs: presented-groups.realize generated-groups.to-presentation-surjection
 test: S₃ on (12),(23): a²,b²,(ab)³. not: each finitely generated group is finitely presented.
 from: m:groups:as_finitely_presented_group

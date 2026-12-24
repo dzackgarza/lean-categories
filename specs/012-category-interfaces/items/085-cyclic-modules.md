@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: over a PID: at most one invariant factor (085.decision).
 engines: GAP: IsCyclic (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/ctbl.gd#L1203)
-formal: mathlib Submodule.IsPrincipal [Mathlib/LinearAlgebra/Span/Defs.lean:53]
+formal: mathlib Submodule.IsPrincipal, Submodule.isPrincipal_iff, LinearMap.quotKerEquivOfSurjective, Ideal.quotTorsionOfEquivSpanSingleton
 needs: 058.finitely-generated
 test: ℤ/6 and 0 are cyclic over ℤ. not: ℤ/2⊕ℤ/2 is cyclic over ℤ.
 from: api:085-A01 leaf:085-r01
@@ -41,7 +41,7 @@ why: none
 origin: derived 025.quotient
 compute: arithmetic of R modulo I: reduction needs decidable membership in I; normal forms for ℤ, k[x], and Gröbner bases for k[x_1..x_n].
 engines: Sage: quotient_module (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module.py#L1881) ; Oscar: quo (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/SubquoModuleElem.jl#L669) ; Macaulay2: comodule (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/comodule-doc.m2#L6)
-formal: mathlib Submodule.mkQ (any left ideal), Ideal.Quotient.mk (two-sided)
+formal: mathlib Submodule.mkQ, Submodule.factor (the maps for I ⊆ J)
 needs: 085.cyclic 025.quotient 047.ideal
 test: ℤ/6 is ℤ modulo 6ℤ; ℤ/0 = ℤ. not: Ann_R(R/I) = I for every left ideal I of a noncommutative ring (R = M_2(k), I = R·E_11: Ann = 0).
 from: api:085-A02 leaf:085-r02
@@ -54,7 +54,7 @@ why: none
 origin: derived 051.fibre-is-poset 025.free-forgetful-adjunction
 compute: the annihilator of m by syzygies or, over ℤ, additive order.
 engines: Macaulay2: annihilator (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/m2/quotient.m2#L24) ; Oscar: annihilator (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/SubquoModule.jl#L1517)
-formal: mathlib LinearMap.toSpanSingleton [Mathlib/LinearAlgebra/Span/Basic.lean:764]
+formal: mathlib LinearMap.toSpanSingleton, Ideal.torsionOf (its kernel) ; new for the equivalence with left ideals
 needs: 051.fibre-is-poset 085.from-ideal
 test: for 2̄ ∈ ℤ/6: Ann = 3ℤ and the image is {0,2,4}, so q is no cover of ℤ/6. not: q_m is an isomorphism whenever m generates.
 from: api:085-A03 leaf:085-r03 api:051-A01
@@ -67,7 +67,7 @@ why: commutative: over M_2(k) with M = k² every nonzero vector generates and Au
 origin: derived 085.generator-cover
 compute: units of ℤ/n, k[x]/(f) by gcd.
 engines: GAP: PrimitiveRootMod (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/numtheor.gd#L274)
-formal: mathlib IsUnit [Mathlib/Algebra/Group/Units/Defs.lean:370]
+formal: mathlib IsUnit (the notion) ; new for Gen(R/I)=(R/I)^× as a torsor
 needs: 085.generator-cover 085.from-ideal
 test: Gen(ℤ/6) = {1,5}. not: Gen(ℤ/5) = {1}.
 from: none ; A085-3 selected generator
@@ -80,7 +80,7 @@ why: commutative for the ideal quotient (J:I) as stated.
 origin: derived 051.hom-by-images
 compute: gcd over a PID; ideal quotients by Gröbner bases over k[x_1..x_n].
 engines: Macaulay2: Hom (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/ov_modules.m2#L520) ; Oscar: hom (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/ModulesGraded.jl#L2427) ; Sage: FGP_Homset (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_morphism.py#L461)
-formal: mathlib Submodule.liftQSpanSingleton [Mathlib/LinearAlgebra/Quotient/Basic.lean:140]
+formal: mathlib Submodule.liftQSpanSingleton (principal ideals), Submodule.liftQ ; new for the bijection with {n : In=0} and the case R/J
 needs: 051.hom-by-images 085.from-ideal
 test: Hom(ℤ/4,ℤ/6) = {0, 1̄ ↦ 3̄}. not: 1̄ ↦ 1̄ defines a map ℤ/4 → ℤ/6.
 from: m:based:hom m:based:im_gens
@@ -106,7 +106,7 @@ why: principal ideals: (2,x) ⊆ ℤ[x] is a submodule of a cyclic module that n
 origin: derived 051.quotient-cover 051.tensor
 compute: sums of ideals.
 engines: none
-formal: mathlib TensorProduct.quotTensorEquivQuotSMul [Mathlib/LinearAlgebra/TensorProduct/Quotient.lean:155]
+formal: mathlib Submodule.IsPrincipal.map (images), TensorProduct.quotTensorEquivQuotSMul ; new for the submodule criterion
 needs: 085.cyclic 051.quotient-cover 051.tensor
 test: ℤ/4⊗ℤ/6 ≅ ℤ/2. not: ℤ/2⊕ℤ/2 is a quotient of ℤ.
 from: api:085-A01
@@ -132,7 +132,7 @@ why: none
 origin: derived 085.generator-cover 025.image
 compute: span of one vector.
 engines: Sage: span (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module.py#L617) ; AbstractAlgebra: sub (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L785) ; GAP: SubmoduleNC (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/module.gd#L647)
-formal: mathlib Submodule.span_singleton_le_iff_mem [Mathlib/LinearAlgebra/Span/Defs.lean:547]
+formal: mathlib Ideal.quotTorsionOfEquivSpanSingleton (Rm ≅ R/Ann m), Submodule.colon
 needs: 085.generator-cover 025.image
 test: the subgroup generated by 4̄ in ℤ/6 is {0,2,4}. not: R m = R m' implies m' = ±m over ℤ/5 as ℤ-module.
 from: m:based:additive_order
@@ -158,7 +158,7 @@ why: none
 origin: native
 compute: maximality of I: primality over a PID; over k[x_1..x_n] by dimension and primality tests.
 engines: none
-formal: mathlib IsSimpleModule.toSpanSingleton_surjective [Mathlib/RingTheory/SimpleModule/Basic.lean:153]
+formal: mathlib IsSimpleModule.toSpanSingleton_surjective, isSimpleModule_iff_quot_maximal
 needs: 085.from-ideal 085.generator-cover
 test: ℤ/5 is simple. not: ℤ/4 is simple.
 from: none ; Mathlib RingTheory/SimpleModule

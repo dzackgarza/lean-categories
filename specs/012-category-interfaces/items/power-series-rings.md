@@ -41,7 +41,7 @@ why: domain: (2x)(2x)=0 over ℤ/4. For a lazy series no algorithm decides a=0, 
 origin: native
 compute: compute coefficients until a nonzero one appears; explicit bound needed for a total function
 engines: Sage: valuation (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/power_series_ring_element.pyx) ; AbstractAlgebra: coeff (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/generic/AbsSeries.jl), valuation (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/AbsSeries.jl) ; PARI: polcoef, serprec (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib PowerSeries.coeff ; PowerSeries.order
+formal: mathlib MvPowerSeries.coeff, MvPowerSeries.order, MvPowerSeries.le_order_mul, MvPowerSeries.order_mul, MvPowerSeries.min_order_le_add
 needs: power-series-rings.power-series-ring
 test: ord(x²+x³)=2; not: ord of a series given by a rule is computable.
 from: api:020-A17 leaf:020-r17 m:rings:valuation
@@ -80,7 +80,7 @@ why: x is no unit; over ℤ, 2+x is not
 origin: native
 compute: recursion or Newton iteration b←b(2−ab)
 engines: Sage: inverse_series_trunc (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; AbstractAlgebra: inv (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/AbsSeries.jl) ; PARI: Ser (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: rs_series_inversion (https://github.com/sympy/sympy/blob/master/sympy/polys/ring_series.py)
-formal: mathlib PowerSeries.isUnit_iff_constantCoeff ; PowerSeries.invOfUnit
+formal: mathlib MvPowerSeries.isUnit_iff_constantCoeff, PowerSeries.isUnit_iff_constantCoeff, PowerSeries.invOfUnit, MvPowerSeries.instIsLocalRing
 needs: power-series-rings.power-series-ring 020.units
 test: (1−x)^{-1}=Σx^n; not: (1+x)^{-1} is a polynomial.
 from: api:020-A17 leaf:020-r17 m:rings:inverse_series_trunc
@@ -93,7 +93,7 @@ why: g_0=0: Σx^n at g=1 is no element of ℤ
 origin: native
 compute: Horner modulo x^n; Brent–Kung
 engines: Sage: compose_trunc (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; AbstractAlgebra: compose (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/AbsSeries.jl) ; PARI: subst (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: rs_subs (https://github.com/sympy/sympy/blob/master/sympy/polys/ring_series.py)
-formal: mathlib PowerSeries.subst ; PowerSeries.HasSubst
+formal: mathlib PowerSeries.subst, PowerSeries.HasSubst, PowerSeries.substAlgHom, PowerSeries.subst_comp_subst
 needs: power-series-rings.power-series-ring power-series-rings.coefficient-and-order
 test: 1/(1−y)∘x²=Σx^{2n}; not: exp(1+x) has rational coefficients.
 from: m:rings:compose_trunc ; Mathlib RingTheory/PowerSeries/Substitution
@@ -106,7 +106,7 @@ why: g_1 unit: x² has no inverse
 origin: native
 compute: Newton iteration or Lagrange inversion
 engines: Sage: revert_series (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; PARI: serreverse (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: rs_series_reversion (https://github.com/sympy/sympy/blob/master/sympy/polys/ring_series.py)
-formal: new
+formal: mathlib PowerSeries.substInv, PowerSeries.subst_substInv_right, PowerSeries.subst_substInv_left ; new (the coefficient formula of Lagrange)
 needs: power-series-rings.composition
 test: x−x² ↦Σ C_{n−1}x^n with Catalan numbers C_n; not: reversion is additive.
 from: m:rings:revert_series ; PARI serreverse
@@ -119,7 +119,7 @@ why: ℚ⊆R: x has no antiderivative over F2
 origin: native
 compute: coefficientwise
 engines: Sage: integral (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/power_series_poly.pyx), derivative (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/power_series_ring_element.pyx) ; AbstractAlgebra: derivative, integral (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/AbsSeries.jl) ; PARI: intformal, deriv (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib PowerSeries.derivative
+formal: mathlib PowerSeries.derivative (the derivation) ; new (the integral)
 needs: power-series-rings.power-series-ring 022.derivation-module
 test: ∫1/(1−x)=Σx^n/n; not: f'=0 implies f constant over F_p.
 from: m:rings:integral ; Mathlib RingTheory/PowerSeries/Derivative
@@ -132,7 +132,7 @@ why: ℚ⊆R; constant term 0: exp(1) is not in ℚ
 origin: native
 compute: Newton iteration, O(M(n))
 engines: Sage: exp, log (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/power_series_ring_element.pyx) ; AbstractAlgebra: exp (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/AbsSeries.jl), log (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/RelSeries.jl) ; PARI: exp, log (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: rs_exp, rs_log (https://github.com/sympy/sympy/blob/master/sympy/polys/ring_series.py)
-formal: mathlib PowerSeries.exp ; PowerSeries.exp_mul_exp_eq_exp_add
+formal: mathlib PowerSeries.exp, PowerSeries.exp_mul_exp_eq_exp_add, PowerSeries.log, PowerSeries.subst_exp_log, PowerSeries.subst_log_exp_sub_one, PowerSeries.binomialSeries ; new (the group isomorphism for all series without constant term)
 needs: power-series-rings.composition power-series-rings.derivative-and-integral
 test: exp(x)exp(−x)=1; not: exp(x)∈ℤ[[x]].
 from: cap:power-series.formal-and-lazy ; Mathlib RingTheory/PowerSeries/Exp
@@ -158,7 +158,7 @@ why: ℚ⊆R: f'=f, f(0)=1 has no solution over F_p
 origin: native
 compute: f=e^A(c+∫be^{−A}), A=∫a
 engines: Sage: solve_linear_de (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/power_series_ring_element.pyx) ; PARI: serial iteration with intformal
-formal: new
+formal: mathlib PowerSeries.exp_unique_of_derivative_eq_self (the equation of the exponential) ; new (linear and general first order equations)
 needs: power-series-rings.derivative-and-integral power-series-rings.exponential-and-logarithm
 test: f'=f,f(0)=1 gives exp; not: 2 initial values may be prescribed.
 from: cap:power-series.formal-and-lazy ; Sage solve_linear_de
@@ -184,7 +184,7 @@ why: some coefficient a unit: p∈ℤ_p[[x]] has none; completeness for the divi
 origin: native
 compute: to finite precision by iteration
 engines: none (Singular and Oscar local orderings give the polynomial case by standard bases)
-formal: mathlib PowerSeries.IsWeierstrassFactorization ; Polynomial.IsDistinguishedAt
+formal: mathlib PowerSeries.exists_isWeierstrassFactorization, PowerSeries.IsWeierstrassFactorization.unique, PowerSeries.exists_isWeierstrassDivision, Polynomial.IsDistinguishedAt ; new (the change of variables in several variables)
 needs: power-series-rings.power-series-ring local-rings.is-local
 test: p+x+x² in ℤ_p[[x]] has n=1; not: every f∈ℤ_p[[x]] has finite Weierstrass degree.
 from: Mathlib RingTheory/PowerSeries/WeierstrassPreparation
@@ -210,7 +210,7 @@ why: well-ordered support so that products are finite sums; a_α→0 for evaluat
 origin: native
 compute: finite precision in K
 engines: Sage: TateAlgebra_generic (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/tate_algebra.py)
-formal: mathlib HahnSeries
+formal: mathlib HahnSeries, HahnSeries.instField, MvPowerSeries.IsRestricted, MvPowerSeries.Restricted ; new (Noetherian property, division and Gröbner bases of the restricted series)
 needs: power-series-rings.laurent-and-puiseux complete-discretely-valued-fields.is-complete
 test: Σp^nx^n∈ℚ_p⟨x⟩; not: Σx^n∈ℚ_p⟨x⟩.
 from: cap:power-series.formal-and-lazy ; Mathlib RingTheory/HahnSeries
@@ -223,7 +223,7 @@ why: ℚ⊆R for the exponential one
 origin: native
 compute: coefficientwise scaling by n!
 engines: Sage: egf_to_ogf, ogf_to_egf (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/power_series_ring_element.pyx), LazyDirichletSeriesRing (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/lazy_series_ring.py) ; PARI: direuler, dirmul, serlaplace (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib ArithmeticFunction ; new (egf)
+formal: mathlib PowerSeries, ArithmeticFunction, ArithmeticFunction.LSeries_mul ; new (the exponential generating function)
 needs: power-series-rings.power-series-ring
 test: ζ(s)²=Σd(n)n^{−s}; not: egf(ab)=egf(a)egf(b) for pointwise products.
 from: cap:power-series.formal-and-lazy ; PARI dirmul

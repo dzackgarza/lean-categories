@@ -15,7 +15,7 @@ why: a list is available only for finite P: totality of that input format; the c
 origin: native
 compute: finite: check covers against positions.
 engines: Sage: FinitePoset (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Sage: FinitePoset.linear_extension, is_linear_extension (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Sage: LinearExtensionOfPoset.poset, to_poset (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/linear_extensions.html) ; Macaulay2: Posets::indexLabeling (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: mathlib LinearExtension
+formal: mathlib LinearExtension (a type synonym of P carrying one extension selected by choice) ; new structure with a given order ⊑ containing ≤ and the listing of a finite P
 needs: 008.poset 009.linear-order
 test: 1,2,3,6 for divisors of 6. not: 1,6,2,3 for divisors of 6.
 from: m:orders:LinearExtensionOfPoset m:orders:linear_extension m:orders:is_linear_extension m:orders:with_linear_extension m:orders:poset m:orders:to_poset
@@ -28,7 +28,7 @@ why: choice: surjectivity on objects for infinite P is Szpilrajn's theorem, whic
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib toLinearExtension (the monotone identity map P → LinearExtension P)
+formal: mathlib extend_partialOrder (Szpilrajn: every partial order is contained in a linear one), toLinearExtension (the monotone identity map P → LinearExtension P) ; new the functor
 needs: linear-extensions.linear-extension 008.has-linear-extension
 test: two extensions of the 2-antichain have the same image. not: the functor is an equivalence.
 from: ; choice of a compatible listing is structure
@@ -67,7 +67,7 @@ why: choice for nonempty at infinite P (Szpilrajn); none for the set itself; the
 origin: native
 compute: finite P: enumeration with constant amortized time (Pruesse–Ruskey).
 engines: Sage: FinitePoset.linear_extensions (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Sage: LinearExtensionsOfPoset.LinearExtensionsOfPoset (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/linear_extensions.html) ; Macaulay2: Posets::linearExtensions (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: mathlib LinearExtension (one extension; the set is new)
+formal: mathlib extend_partialOrder (nonempty for every P), LinearExtension (one element of the set) ; new the set 𝓛(P), its finiteness and the bijection with maximal chains of J(P)
 needs: linear-extensions.linear-extension 008.isomorphism
 test: 2² has 2 linear extensions. not: divisors of 12 have 4 linear extensions (5).
 from: m:orders:linear_extensions m:orders:LinearExtensionsOfPoset

@@ -15,7 +15,7 @@ why: finite stages: definition of the pro-category.
 origin: native
 compute: as a system of finite sets with maps: points to any finite precision.
 engines: none
-formal: mathlib Profinite
+formal: mathlib Profinite, Profinite.asLimit, Profinite.limitConeIsLimit
 needs: compact-hausdorff-spaces.is-compact-hausdorff 005.is-finite
 test: p-adic integers. not: [0,1].
 from: ; Mathlib Topology/Category/Profinite/Basic.lean
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib CompHaus.toProfinite, profiniteToCompHaus
+formal: mathlib profiniteToCompHaus, CompHaus.toProfinite, Profinite.toProfiniteAdjToCompHaus, Profinite.toCompHaus.createsLimits
 needs: stone-spaces.stone-space 082.components
 test: components of [0,1] ⊔ [0,1]: two points. not: quotients of Stone spaces are Stone spaces ([0,1] is one).
 from: ; Mathlib Topology/Category/Profinite/Basic.lean
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: for X = lim X_i with X_i finite: a clopen is a subset of some X_i.
 engines: none
-formal: mathlib TopologicalSpace.Clopens
+formal: mathlib TopologicalSpace.Clopens, TopologicalSpace.Clopens.instBooleanAlgebra (the Boolean algebra) ; new for the functor and Stone duality
 needs: stone-spaces.stone-space 007.boolean-algebra 082.is-connected
 test: Clop(ℝ) = {0,1}. not: Clop(Cantor set) has an atom.
 from: ; Mathlib Topology/Sets/Closeds.lean
@@ -54,7 +54,7 @@ why: none
 origin: derived compact-hausdorff-spaces.stone-cech 082.discrete-and-indiscrete
 compute: principal ultrafilters only.
 engines: none
-formal: mathlib Stonean, Ultrafilter
+formal: mathlib Ultrafilter.extend, continuous_ultrafilter_extend, ultrafilter_extend_extends, Stonean, CompactT2.projective_iff_extremallyDisconnected ; new for the retracts of ultrafilter spaces
 needs: compact-hausdorff-spaces.stone-cech
 test: for finite X it is X. not: βℕ is metrizable.
 from: ; Mathlib Topology/Category/Stonean/Basic.lean

@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Identity.
 engines: none
-formal: new (full subcategory of invertible objects)
+formal: lean-categories LeanCategories/Schemes/PicardGroupData.lean (the full subcategory of tensor-invertible modules on one scheme) ; new for the category over all schemes
 needs: divisors-line-bundles.line-bundle quasicoherent-sheaves.module
 test: O(1) ↦ O(1). not: it is full (O(−1) → O on ℙ¹ is no morphism of pairs).
 from:  ; category structure
@@ -42,7 +42,7 @@ why: regular in codimension 1: truth, orders are not valuations at a node; Noeth
 origin: native
 compute: Factorization of ideals; class groups of cones by linear algebra.
 engines: Sage: Divisor_curve (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/curves/curve.html); Macaulay2: divisor, isLinearEquivalent (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/WeilDivisors/html/index.html); Oscar: weil_divisor (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/Cycles.md)
-formal: lean-categories LeanCategories.Schemes.WeilDivisor
+formal: mathlib AlgebraicGeometry.AlgebraicCycle.weilDivisors (locally finite cycles of codimension one on any scheme), AlgebraicGeometry.Scheme.ordHom (order of vanishing of rational functions) ; lean-categories LeanCategories.Schemes.WeilDivisor (free abelian group on prime divisors), LeanCategories/Schemes/PrincipalDivisorData.lean (the divisor of a rational function, as a predicate), LeanCategories/Schemes/WeilDivisorClassGroupData.lean (linear equivalence) ; new for the homomorphism div and excision
 needs: 036.normal 023.fraction-field
 test: Cl(xy = z²) = ℤ/2. not: Cl X = 0 for each affine X.
 from:  ; spec 007 Weil divisors, Cl
@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: Local generators.
 engines: Oscar: cartier_divisor, effective_cartier_divisor (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/Cycles.md); Macaulay2: isCartier (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/WeilDivisors/html/index.html)
-formal: lean-categories LeanCategories.Schemes.CartierDivisorData
+formal: lean-categories LeanCategories.Schemes.CartierDivisorData (global sections of K^*/O^* for supplied total quotient data), LeanCategories/Schemes/CartierLineBundleData.lean (the canonical case and local equations), LeanCategories/Schemes/EffectiveCartierDivisorData.lean (effective divisors and their ideals) ; new for the class group
 needs: 036.closed-subscheme
 test: A line on ℙ². not: a line through the vertex of the quadric cone is Cartier.
 from:  ; spec 007 Cartier divisors
@@ -81,7 +81,7 @@ why: normal: truth, injectivity fails for the cusp
 origin: native
 compute: Orders of local equations.
 engines: Macaulay2: OO, isCartier, nonCartierLocus (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/WeilDivisors/html/index.html)
-formal: lean-categories LeanCategories.Schemes.WeilDivisor
+formal: new for the map, its injectivity, the factorial case and rank one reflexive sheaves ; lean-categories LeanCategories.Schemes.WeilDivisor (the target), LeanCategories.Schemes.CartierDivisorData (the source)
 needs: divisors-line-bundles.weil divisors-line-bundles.cartier quasicoherent-sheaves.reflexive
 test: Regular X: isomorphism. not: Pic = Cl on the quadric cone.
 from:  ; spec 007
@@ -107,7 +107,7 @@ why: none
 origin: native
 compute: Module of global sections of a reflexive sheaf.
 engines: Oscar: linear_system (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Surfaces/EllipticSurface.md); Macaulay2: mapToProjectiveSpace, baseLocus (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/WeilDivisors/html/index.html)
-formal: new (.line-bundle and 037.affine-space)
+formal: lean-categories LeanCategories/Schemes/CompleteLinearSystemData.lean (|D| as effective divisors linearly equivalent to D, sub-systems, fixed part, base points) ; new for |D| = ℙ(H⁰) and the map φ_V
 needs: divisors-line-bundles.cartier-to-line-bundle quasicoherent-sheaves.cohomology
 test: |O(2)| on ℙ²: ℙ⁵ of conics. not: |D| nonempty for deg D > 0 on curves.
 from:  ; spec 007
@@ -120,7 +120,7 @@ why: projective (closure): truth, proper nonprojective X has empty ample cone
 origin: native
 compute: Rational polyhedral case: finite check on generators of NE.
 engines: Macaulay2: isVeryAmple (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/WeilDivisors/html/index.html) ; Oscar: is_ample (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/ToricVarieties/ToricDivisors.md)
-formal: new (statement)
+formal: lean-categories LeanCategories/AlgebraicGeometry/AmpleSheaf.lean (ample invertible sheaf on a noetherian scheme by global generation of twists) ; new for very ample, nef, big, semiample, the criteria and the cones
 needs: divisors-line-bundles.line-bundle divisors-line-bundles.intersection-number rational-cones.dual
 test: O(a,b) on ℙ¹×ℙ¹ ample iff a,b > 0. not: L·C > 0 for all curves C implies ample (Mumford's example).
 from:  ; spec 006 nef, Mori, ample cones
@@ -133,7 +133,7 @@ why: none
 origin: native
 compute: Euler characteristics or transverse sections.
 engines: Oscar: integral, intersection_matrix (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/IntersectionTheory/docs/src/AbstractVarieties.md); Macaulay2: integral (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Schubert2/html/index.html)
-formal: new (from χ)
+formal: lean-categories LeanCategories/Schemes/CurveIntersectionNumberData.lean (two closed curves on a complex surface, as the sum of local multiplicities) ; new for (L_1⋯L_n·V) from χ
 needs: divisors-line-bundles.line-bundle quasicoherent-sheaves.cohomology
 test: Bézout: degrees multiply on ℙ^n. not: effective divisors satisfy D·C ≥ 0.
 from:  ; spec 008 surface lattices
@@ -146,7 +146,7 @@ why: proper: truth, finiteness of rank; algebraic closure: algebraic equivalence
 origin: native
 compute: Upper bounds by reduction mod p, lower bounds by exhibited curves.
 engines: none
-formal: new (theorem of the base as input)
+formal: lean-categories LeanCategories/Topology/NeronSeveriCohomologyData.lean (NS(X) as the image in H²(X,ℤ) of a supplied cycle class map, and its rank; the file does not compile with the pinned Mathlib) ; new for numerical and algebraic equivalence, N¹, Pic⁰, Pic^τ and finite generation (theorem of the base as input)
 needs: divisors-line-bundles.intersection-number 058.finitely-generated
 test: ρ(ℙ¹×ℙ¹) = 2. not: Pic X = NS X for elliptic curves.
 from:  ; spec 008 Néron–Severi lattice
@@ -198,7 +198,7 @@ why: m invertible: truth, x^p = s is inseparable
 origin: native
 compute: Adjoin y with y^m = s.
 engines: Sage: CyclicCover (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/cyclic_covers/all.html)
-formal: new (relative Spec)
+formal: lean-categories CategoryTheory.CommMon.relativeSpec (relative Spec of a quasi-coherent algebra) ; new for the algebra ⊕L^{−i}, normality and the index-one cover
 needs: divisors-line-bundles.line-bundle divisors-line-bundles.reflexive-power 037.relative-spec
 test: Double plane branched on a sextic: K3. not: Y is integral for s = t^m.
 from: cap:schemes.cyclic-covers ; spec 007 cyclic covers ⊕L^{−i}
@@ -211,7 +211,7 @@ why: normal: truth, uses codimension one determination
 origin: derived quasicoherent-sheaves.reflexive divisors-line-bundles.cartier-to-weil
 compute: Symbolic powers of ideals.
 engines: Macaulay2: reflexivePower (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/WeilDivisors/html/index.html)
-formal: new (double dual powers)
+formal: new for the double dual powers and the index ; lean-categories LeanCategories/Schemes/KodairaDimensionData.lean (the pluricanonical section algebra as supplied data, and the Kodaira dimension)
 needs: quasicoherent-sheaves.reflexive divisors-line-bundles.cartier-to-weil
 test: ω^{[2]} is invertible on ¼(1,1). not: ω is invertible there.
 from:  ; spec 007 reflexive powers

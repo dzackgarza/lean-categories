@@ -249,7 +249,7 @@ why: none
 origin: native
 compute: each finite stage over a Noetherian ring with a syzygy algorithm and finite covers; termination after finitely many steps only when a free syzygy module appears (Hilbert: over k[x_1..x_n]).
 engines: Sage: free_resolution (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module.py#L1930) ; Oscar: free_resolution (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/FreeResolutions.jl#L116) ; Macaulay2: resolution (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/ChainComplexExtras.m2#L1112) ; Singular 4.3.2: res, mres (kernel commands)
-formal: new: from ModuleCat projective resolutions (Mathlib CategoryTheory/Abelian/Projective) with .from-generators at each degree
+formal: mathlib ModuleCat.projectiveResolution, CategoryTheory.Abelian.LeftResolution.chainComplexFunctor, CategoryTheory.Abelian.LeftResolution.exactAt_map_chainComplex_succ (the functorial resolution from the free module on the set of M), CategoryTheory.ProjectiveResolution.homotopyEquiv ; new for resolutions from selected covers
 needs: 051.relations 051.compatible-lifts 051.canonical-cover
 test: ℤ/2 over ℤ has the resolution 0 → ℤ → ℤ with map 2. not: ℤ/2 as a ℤ/4-module has a finite resolution by free modules of finite rank.
 from: m:based:free_resolution

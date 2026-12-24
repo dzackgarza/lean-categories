@@ -15,7 +15,7 @@ why: finite extension degree m gives finite matrices
 origin: native
 compute: rank computation over F_q
 engines: Sage: sage.coding.linear_rank_metric {LinearRankMetricCode, rank_weight, rank_distance, to_matrix_representation, from_matrix_representation} (https://doc.sagemath.org/html/en/reference/coding/sage/coding/linear_rank_metric.html), sage.coding.linear_rank_metric AbstractLinearRankMetricCode.{minimum_distance, rank_support_of_vector}
-formal: mathlib Matrix.rank | new rank metric code
+formal: mathlib Matrix.rank (the weight) ; new for the metric, minimum distance and the bound
 needs: linear-codes.linear-code matrices-r.matrix
 test: rank weight ≤ Hamming weight; not: monomial scalings by F_{q^m} per coordinate preserve rank weight.
 from: cap:recon-coding.documented-source-families; Sage names of the same operation: coding.linear_rank_metric *

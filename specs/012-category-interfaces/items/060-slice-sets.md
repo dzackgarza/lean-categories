@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: identity on data.
 engines: none
-formal: mathlib CategoryTheory.Over.iteratedSliceEquiv
+formal: mathlib CategoryTheory.Over.iteratedSliceEquiv (as an equivalence of categories), Types.monoOverEquivalenceSet (subobjects of a set)
 needs: 060.object 060.morphism
 test: for B=1 it is the identity of Sets/X. not: (Sets/B)/p≅Sets/B for every p.
 from: ; Mathlib/CategoryTheory/Comma/Over/Basic.lean
@@ -145,7 +145,7 @@ why: pullback square: D=∅ with A=B=C=1 gives X on the left and ∅ on the righ
 origin: native
 compute: components are reindexings of the fibres.
 engines: none
-formal: mathlib CategoryTheory.Over.mapPullbackAdj, CategoryTheory.TwoSquare
+formal: new from CategoryTheory.Over.mapPullbackAdj and CategoryTheory.mateEquiv
 needs: 060.sum 060.dependent-product 060.base-change
 test: (k^*h_!X)_c=∐_{h(a)=k(c)}X_a=(h'_!k'^*X)_c. not: it holds for every commutative square.
 from: api:060-A02 leaf:060-r02 ; Mathlib.CategoryTheory.Adjunction.Mates
@@ -210,7 +210,7 @@ why: surjective: for ∅→1 the target category is trivial and Sets/1 is not (t
 origin: native
 compute: quotient by a decidable relation.
 engines: none
-formal: mathlib CategoryTheory.EffectiveEpi, CategoryTheory.Over.pullback
+formal: new from CategoryTheory.Pseudofunctor.DescentData and CategoryTheory.Pseudofunctor.isEquivalence_toDescentData, which need that Sets/(−) is a stack for the surjections
 needs: 060.base-change 001.quotient 073.from-relation
 test: over [2]→[1], (X_0,X_1,φ:X_0≅X_1) descends to X_0. not: every family over A descends.
 from: api:060-A02 leaf:060-r02 ; Mathlib.CategoryTheory.EffectiveEpi.Basic

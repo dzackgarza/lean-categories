@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Structure maps as functions; identity checked on generators.
 engines: Sage: SimplicialSet (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set.html); Sage: Simplex, Horn (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set_examples.html); GAP HAP: SimplicialMap (https://github.com/gap-packages/hap/blob/master/lib/hap.gd)
-formal: mathlib SSet
+formal: mathlib SSet, SSet.stdSimplex, SSet.boundary, SSet.horn
 needs: 001.map 001.coproduct
 test: Δ^n has (n+1)-choose-(k+1) nondegenerate k-simplices. not: the face identities alone determine a simplicial set.
 from: cat:simplicial_sets:SimplicialSets cap:topology.remaining-constructive
@@ -29,7 +29,7 @@ why: finite: input format; the normal form holds for every X
 origin: native
 compute: Rewrite degeneracy words to s_{i_r}…s_{i_1}, i_r > … > i_1.
 engines: Sage: AbstractSimplex, NonDegenerateSimplex, standardize_degeneracies, all_degeneracies (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set.html); Sage: SimplicialSet_arbitrary.nondegenerate_simplices (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set.html)
-formal: mathlib SSet.nonDegenerate
+formal: mathlib SSet.exists_nonDegenerate, SSet.unique_nonDegenerate_dim, SSet.unique_nonDegenerate_simplex, SSet.unique_nonDegenerate_map
 needs: simplicial-sets.simplicial-set
 test: S¹ = Δ¹/∂Δ¹: nondegenerate v, e with d_0e = d_1e = v. not: faces of nondegenerate simplices are nondegenerate.
 from: cat:simplicial_sets:SimplicialSets.Finite op:simplicial_sets:SimplicialSets.ParentMethods.is_finite
@@ -68,7 +68,7 @@ why: Y Kan: truth of the last clause, Map(pt,Δ¹) = Δ¹ is not Kan
 origin: native
 compute: Enumerate maps from prisms.
 engines: Sage: SimplicialSetHomset (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set_morphism.html)
-formal: mathlib CategoryTheory.MonoidalClosed
+formal: mathlib CategoryTheory.MonoidalClosed, SSet.instKanComplexObjIhom
 needs: simplicial-sets.limits-colimits simplicial-sets.homset
 test: Map(Δ⁰,Y) = Y. not: Map(X,Y)_n = Hom(X,Y) for all n (X = Δ⁰, Y = Δ¹, n = 1: 3 against 2).
 from: cap:topology.remaining-constructive
@@ -81,7 +81,7 @@ why: none
 origin: native
 compute: Discard nondegenerate simplices above n.
 engines: Sage: SimplicialSet_finite.n_skeleton (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set.html)
-formal: mathlib SSet.skeleton
+formal: mathlib SSet.skeleton, SSet.iSup_skeleton, SSet.coskAdj (truncation and coskeleton), SSet.HasDimensionLT
 needs: simplicial-sets.from-nondegenerate
 test: sk_{n−1}Δ^n = ∂Δ^n. not: dim(X×Y) = max(dim X,dim Y).
 from: cap:topology.remaining-constructive
@@ -94,7 +94,7 @@ why: none
 origin: native
 compute: List faces in order.
 engines: Sage: SimplicialSet (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set.html)
-formal: mathlib SSet
+formal: new ; mathlib PartOrd.nerveFunctor (the case of the order complex of a poset)
 needs: simplicial-sets.chains simplicial-complexes.chains simplicial-complexes.ordered-product
 test: Triangle boundary: 3 vertices, 3 edges. not: S¹ with one vertex and one edge comes from an ordered complex.
 from: cap:topology.remaining-constructive
@@ -107,7 +107,7 @@ why: finite C with chains of nonidentity morphisms of bounded length: only for f
 origin: native
 compute: Chains of composable nonidentity morphisms.
 engines: Sage: Nerve (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set_examples.html); Sage: ClassifyingSpace (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set_examples.html)
-formal: mathlib CategoryTheory.nerve
+formal: mathlib CategoryTheory.nerve, CategoryTheory.nerveAdjunction, CategoryTheory.nerveFunctor.fullyfaithful, CategoryTheory.Nerve.isStrictSegal ; new for the criterion by unique inner horn fillers
 needs: simplicial-sets.simplicial-set 012.nerve categories.category
 test: N([n]) = Δ^n; N(ℤ/2) has one nondegenerate simplex in each degree. not: N(C) is Kan for every category C.
 from: cap:topology.remaining-constructive
@@ -120,7 +120,7 @@ why: the product topology is compactly generated (one factor locally finite, or 
 origin: native
 compute: Cell data from nondegenerate simplices.
 engines: none
-formal: mathlib SSet.toTop
+formal: mathlib SSet.toTop, sSetTopAdj, SSet.relativeCellComplex (cells of X, before realization) ; new for the CW structure of |X| and the product homeomorphism
 needs: simplicial-sets.simplicial-set 082.colimit cw-complexes.complex
 test: |Δ¹/∂Δ¹| = S¹. not: Sing(T) is finite for T = S¹.
 from: cap:topology.remaining-constructive
@@ -146,7 +146,7 @@ why: Y Kan: truth of symmetry and transitivity
 origin: native
 compute: π_0 by union-find on edges.
 engines: Sage: SimplicialSet_arbitrary.is_connected, SimplicialSet_arbitrary.graph (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set.html)
-formal: mathlib SSet.Homotopy
+formal: mathlib SSet.Homotopy, SSet.π₀Functor
 needs: simplicial-sets.kan simplicial-sets.limits-colimits
 test: The two maps Δ⁰ → Δ¹ are homotopic from 0 to 1. not: homotopic from 1 to 0 in one step.
 from: cap:topology.remaining-constructive
@@ -159,7 +159,7 @@ why: finite: matrices finite; levelwise finite suffices for each degree
 origin: native
 compute: Sparse boundary on nondegenerate simplices; Smith form for homology.
 engines: Sage: SimplicialSet_arbitrary.chain_complex, SimplicialSet_arbitrary.homology, SimplicialSet_arbitrary.cohomology, SimplicialSet_arbitrary.betti (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set.html); GAP HAP: ChainComplexOfSimplicialGroup (https://github.com/gap-packages/hap/blob/master/lib/SimplicialGroups/hapbar.gd)
-formal: mathlib SSet.normalizedChainComplex
+formal: mathlib SSet.normalizedChainComplex, SSet.homotopyEquivNormalizedChainComplex, SSet.homology ; new for the comparison with |X|
 needs: simplicial-sets.from-nondegenerate 081.dold-kan 081.homology
 test: Dunce-type set with d_0t = e, d_1t = e, d_2t = e: H_* = H_*(pt). not: ∂t = 0 there.
 from: cap:topology.remaining-constructive
@@ -172,7 +172,7 @@ why: none
 origin: native
 compute: Sum over (p,q)-shuffles.
 engines: Sage: SimplicialSet_arbitrary.alexander_whitney (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set.html); Sage: GenericCellComplex.cohomology_ring (https://doc.sagemath.org/html/en/reference/topology/sage/topology/cell_complex.html)
-formal: new (Eilenberg–Zilber contraction)
+formal: lean-categories LeanCategories/Homological/AlexanderWhitney.lean (degreewise Alexander–Whitney and shuffle components of a bisimplicial object) ; new for the chain maps, the contraction and the products
 needs: simplicial-sets.chains 081.tensor-complex 081.contraction steenrod-algebras.forget-to-hopf-algebras
 test: S¹×S¹: cup product of the degree 1 classes generates H². not: the cochain cup product is commutative.
 from: cap:topology.remaining-constructive
@@ -198,7 +198,7 @@ why: finite n: finiteness; ℝP^∞ and BG are infinite with finite skeleta
 origin: native
 compute: Stored face tables, homology check.
 engines: Sage: Sphere, Torus, RealProjectiveSpace, ComplexProjectiveSpace, HopfMap, ClassifyingSpace, PresentationComplex (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set_examples.html)
-formal: mathlib SSet.S1
+formal: mathlib SSet.S1, SSet.stdSimplex, SSet.boundary, SSet.horn ; new for the other models
 needs: simplicial-sets.from-nondegenerate simplicial-sets.nerve
 test: H_*(ℝP³;ℤ) = ℤ, ℤ/2, 0, ℤ. not: the minimal S² is the boundary of a 3-simplex.
 from: cap:topology.remaining-constructive

@@ -80,7 +80,7 @@ why: finite for rings of integers of global fields; every abelian group is Cl(R)
 origin: native
 compute: number fields: Buchmann's relation method, correctness proven by Minkowski bound or under GRH; function fields: divisor class group
 engines: Sage: class_group (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field.py) ; Hecke: class_group (https://github.com/thofma/Hecke.jl/blob/master/src/NumFieldOrd/NfOrd/Clgp.jl), is_principal (https://github.com/thofma/Hecke.jl/blob/master/src/NumFieldOrd/NfOrd/Clgp/Map.jl) ; PARI: bnfinit, bnfisprincipal (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib ClassGroup ; ClassGroup.equivPic ; NumberField.classNumber
+formal: mathlib ClassGroup, toPrincipalIdeal, ClassGroup.equivPic, card_classGroup_eq_one_iff (finite class group: trivial iff PID), IsPrincipalIdealRing.of_isDedekindDomain_of_uniqueFactorizationMonoid, NumberField.classNumber ; new for exactness at K^× and for the class as isomorphism class of the ideal
 needs: dedekind-domains.fractional-ideal 022.picard-group
 test: Cl(ℤ[√−5])=ℤ/2; not: Cl is functorial with I↦I∩R for extensions.
 from: api:047-A07 m:rings:class_group m:rings:class_number op:principal_ideal_domains:PrincipalIdealDomains.ParentMethods.class_group ; Mathlib RingTheory/ClassGroup
@@ -197,7 +197,7 @@ why: S finite over R: holds for L/K separable and can fail for inseparable L/K; 
 origin: derived dedekind-domains.order-in-field 022.localization-at-prime
 compute: iterate A↦(I:I) at the primes 𝔭 whose square divides the discriminant ideal of A
 engines: PARI: nfbasis (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Hecke: pmaximal_overorder (https://github.com/thofma/Hecke.jl/blob/master/src/NumFieldOrd/NfOrd/MaxOrd/MaxOrd.jl)
-formal: new IsLocalization.AtPrime, integralClosure
+formal: mathlib IsLocalization.integralClosure (S_𝔭 is the integral closure of R_𝔭), Submodule.eq_of_localization_maximal (equality from all localizations) ; new for the criterion of Zassenhaus, the order A' and the decision
 needs: dedekind-domains.order-in-field 022.localization-at-prime 047.radical 047.colon
 test: ℤ[√5] is maximal at every prime except 2, where the larger order is ℤ[(1+√5)/2]. not: an order of discriminant divisible by p² is not maximal at p (ℤ[i] has discriminant −4).
 from: ; lean-categories #235

@@ -15,7 +15,7 @@ why: surjectivity uses separability (char 0)
 origin: native
 compute: nothing to compute
 engines: none
-formal: new
+formal: new ; mathlib Field.exists_primitive_element (surjectivity on objects)
 needs: 023.primitive-element number-fields.is-number-field
 test: (ℚ(√2),√2) and (ℚ(√2),1+√2) have the same image; not: the category requires φ(a)=a'.
 from: api:023-A06 leaf:023-r06 ; survey 4.1
@@ -54,7 +54,7 @@ why: none
 origin: derived 022.adjoin-root euclidean-domains-with-function.modular-inverse
 compute: exact rational arithmetic; common denominators
 engines: AbstractAlgebra: inv (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Matrix.jl) ; PARI: Mod (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: AlgebraicExtension (https://docs.gap-system.org/doc/ref/chap0.html) ; Sage: minpoly (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field_element.pyx)
-formal: mathlib AdjoinRoot.instField
+formal: mathlib AdjoinRoot.instField, AdjoinRoot.powerBasis, AdjoinRoot.modByMonicHom (coordinates by remainders)
 needs: number-fields-with-generator.power-basis euclidean-domains-with-function.modular-inverse
 test: (1+√2)^{-1}=√2−1; not: equality of real approximations decides equality.
 from: api:023-A06 leaf:023-r06 cap:number-fields.core-and-arithmetic

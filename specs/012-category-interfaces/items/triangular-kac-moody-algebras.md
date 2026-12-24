@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: by weight, on brackets of generators
 engines: Sage: sage.categories.triangular_kac_moody_algebras TriangularKacMoodyAlgebras.FiniteDimensional.ElementMethods.transpose (https://doc.sagemath.org/html/en/reference/categories/sage/categories/triangular_kac_moody_algebras.html), sage.categories.triangular_kac_moody_algebras TriangularKacMoodyAlgebras.FiniteDimensional.ParentMethods.transpose
-formal: new
+formal: new ; mathlib RootPairing.GeckConstruction.ωConj (finite type only: the conjugation exchanging e_i and f_i)
 needs: triangular-kac-moody-algebras.chevalley-generators
 test: on gl_n matrices τ is the matrix transpose; not: τ is a homomorphism of Lie algebras for sl_2.
 from: op:triangular_kac_moody_algebras:TriangularKacMoodyAlgebras.FiniteDimensional.ElementMethods.transpose op:triangular_kac_moody_algebras:TriangularKacMoodyAlgebras.FiniteDimensional.ParentMethods.transpose cap:algebras.lie-enveloping-and-center; Sage names of the same operation: algebras.lie_algebras.poincare_birkhoff_witt PoincareBirkhoffWittBasisSemisimpleLieAlgebra.transpose
@@ -80,7 +80,7 @@ why: the hypotheses make a_ij integers ≤ 0 for i ≠ j; otherwise r_ir_j can h
 origin: derived triangular-kac-moody-algebras.to-cartan-datum weyl-groups.from-root-datum
 compute: matrices acting on h*
 engines: Sage: sage.categories.kac_moody_algebras KacMoodyAlgebras.ParentMethods.weyl_group (https://doc.sagemath.org/html/en/reference/categories/sage/categories/kac_moody_algebras.html)
-formal: mathlib RootPairing.weylGroup
+formal: mathlib RootPairing.weylGroup (of a root pairing, so with the real roots as given data), CartanMatrix.Realisation.weylGroup (from simple roots and coroots, finite type) ; new for the group of an arbitrary generalized Cartan matrix and its Coxeter system
 needs: triangular-kac-moody-algebras.to-cartan-datum weyl-groups.from-root-datum
 test: the Weyl group of affine sl_2 is infinite dihedral; not: that of sl_3 has order 8.
 from: op:kac_moody_algebras:KacMoodyAlgebras.ParentMethods.weyl_group

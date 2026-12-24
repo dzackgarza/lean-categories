@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: Canonical (pseudo-)Hermite forms.
 engines: Hecke: is_sublattice (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: mathlib Submodule
+formal: mathlib Submodule.span_le (inclusion checked on generators), Submodule
 needs: rational-lattices.lattice
 test: ℤ(1,1)+ℤ(1,−1) = D2. not: isometric lattices of the same V are equal.
 from:  ; submodule equality
@@ -94,7 +94,7 @@ why: flat over R: truth, along ℤ → 𝔽_2 no ambient exists
 origin: native
 compute: Same inverse matrix.
 engines: none
-formal: new (flat base change of Hom for finitely presented modules)
+formal: mathlib LinearMap.BilinForm.dualSubmodule, IsBaseChange.dual (the dual lattice; base change of the dual of a finite free module) ; new for the comparison in V' over a Dedekind domain
 needs: rational-lattices.dual rational-lattices.localize
 test: At p = 3, A1^#⊗ℤ_3 = A1⊗ℤ_3. not: at p = 2 also.
 from:  ; spec 003 FR-015
@@ -159,7 +159,7 @@ why: none
 origin: native
 compute: Scale basis or Gram matrix.
 engines: Hecke: rescale (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md); Magma: ScaledLattice (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: new (.lattice)
+formal: lean-categories LeanCategories.Lattices.Valued.scaleLattice_pairing, LeanCategories.Lattices.Valued.scaleIdeal (scaled form and scale ideal of an integral lattice) ; new for rational lattices, 𝔞L and the formulas for duals and volumes
 needs: rational-lattices.scale rational-lattices.dual
 test: 2·A1 ≅ A1(4). not: 𝔞L is free whenever L is.
 from: m:forms:scale_by_factor m:forms:divide_variable m:forms:multiply_variable ; spec 003 FR-032 twist and ideal multiple laws
@@ -172,7 +172,7 @@ why: Dedekind: truth, invertibility of the index ideal
 origin: native
 compute: Determinant of a transition matrix.
 engines: Magma: Index (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: new (determinant of the transition map)
+formal: mathlib AddSubgroup.relIndex, ZLattice.covolume_div_covolume_eq_relIndex (index for R = ℤ and L ⊆ M) ; new for the fractional ideal [M:L] over a Dedekind domain
 needs: rational-lattices.scale rational-lattices.equal
 test: [ℤ²:D2] = 2ℤ. not: M/L is determined by the index.
 from:  ; spec 003 FR-010
@@ -211,7 +211,7 @@ why: Dedekind: truth, as rational-lattices.localize
 origin: native
 compute: Combine 𝔭^k L ⊆ M ⊆ 𝔭^{−k}L.
 engines: Sage: local_modification (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html); Magma: LocalModification (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: new (local-global description of lattices)
+formal: mathlib Submodule.eq_of_localization₀_maximal (uniqueness, for localizations) ; new for existence and for completions
 needs: rational-lattices.localize
 test: Modifying ℤ² at 2 to D2⊗ℤ_2 gives D2. not: the modification changes L at 3.
 from: m:forms:local_modification
@@ -237,7 +237,7 @@ why: Dedekind with K global (one genus): truth, relies on Hensel's lemma at each
 origin: native
 compute: Prime by prime, adjoining isotropic vectors.
 engines: Hecke: maximal_integral_lattice, is_maximal_integral (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: new (Zorn on finitely many primes)
+formal: new from lean-categories LeanCategories.Lattices.Valued.normIdeal and LeanCategories.Lattices.Valued.Overlattice.lattice (finitely many overlattices above L)
 needs: rational-lattices.scale rational-lattices.localize
 test: E8 is maximal for 𝔞 = ℤ. not: D8 is.
 from: m:forms:maximal_overlattice
@@ -250,7 +250,7 @@ why: positive definite: truth, covolume uses the Euclidean measure (for indefini
 origin: native
 compute: det G exact.
 engines: none
-formal: mathlib ZLattice.covolume
+formal: mathlib IsZLattice, ZLattice.covolume, ZLattice.covolume_eq_det_inv (lattice in ℝ^ι and covolume as a determinant) ; new for √(det G) and the converse for rational Gram matrices
 needs: rational-lattices.lattice 034.determinant
 test: covol(A2) = √3. not: covol(L^#) = covol(L).
 from:  ; spec 003 covolume, ZLattice comparison

@@ -28,7 +28,7 @@ why: choice: that infinite products of compact Hausdorff spaces are compact uses
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib CompHaus (compHausToTop)
+formal: mathlib compHausToTop, CompHausLike.fullyFaithfulCompHausLikeToTop, compHausToTop.reflective, compHausToTop.createsLimits
 needs: compact-hausdorff-spaces.is-compact-hausdorff
 test: an arbitrary product of copies of [0,1]. not: infinite coproducts in CompHaus are those of Top.
 from: ; Mathlib Topology/Category/CompHaus/Basic.lean
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: none needed.
 engines: none
-formal: mathlib Continuous.isClosedMap
+formal: mathlib Continuous.isClosedMap, Continuous.homeoOfEquivCompactToT2, IsClosedMap.isQuotientMap
 needs: compact-hausdorff-spaces.is-compact-hausdorff 082.homeomorphism
 test: [0,1]/(0~1) → circle is a homeomorphism. not: [0,1) → circle is a homeomorphism.
 from: ; Mathlib Topology/Separation/Hausdorff.lean
@@ -67,7 +67,7 @@ why: choice: compactness of βX for infinite X uses the ultrafilter lemma; witho
 origin: native
 compute: none for infinite X; β of a finite discrete space is itself.
 engines: none
-formal: mathlib topToCompHaus, stoneCechEquivalence, StoneCech, stoneCechExtend
+formal: mathlib topToCompHaus, stoneCechEquivalence, StoneCech, stoneCechExtend, t35Space_iff_isEmbedding_stoneCechUnit
 needs: compact-hausdorff-spaces.forget-to-topological-spaces
 test: β(ℕ) = ultrafilters on ℕ. not: β((0,1)) = [0,1].
 from: ; Mathlib Topology/Compactification/StoneCech.lean
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: with a description of compact sets.
 engines: none
-formal: mathlib OnePoint
+formal: mathlib OnePoint, OnePoint.instCompactSpace, OnePoint.instNormalSpaceOfWeaklyLocallyCompactSpaceOfR1Space, OnePoint.instT1Space, OnePoint.isOpen_compl_image_coe ; new for X locally compact Hausdorff when OnePoint X is Hausdorff
 needs: compact-hausdorff-spaces.is-compact-hausdorff 082.local-properties
 test: ℝ^n ↦ the n-sphere. not: ℚ⁺ is Hausdorff.
 from: ; Mathlib Topology/Compactification/OnePoint/Basic.lean
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: as given.
 engines: none
-formal: mathlib uniformSpaceOfCompactR1
+formal: mathlib uniformSpaceOfCompactR1, unique_uniformity_of_compact, nhdsSet_diagonal_eq_uniformity, CompactSpace.uniformContinuous_of_continuous ; new for the functor to UniformSpaceCat
 needs: uniform-spaces.uniform-space compact-hausdorff-spaces.is-compact-hausdorff
 test: continuous functions on [0,1] are uniformly continuous. not: x² is uniformly continuous on ℝ.
 from: ; Mathlib Topology/UniformSpace/Compact.lean
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: none.
 engines: none
-formal: mathlib WeakDual.CharacterSpace.homeoEval, gelfandStarTransform
+formal: mathlib WeakDual.CharacterSpace.homeoEval, gelfandStarTransform, WeakDual.CharacterSpace.homeoEval_naturality, gelfandStarTransform_naturality ; new for the bundled equivalence of categories
 needs: compact-hausdorff-spaces.is-compact-hausdorff
 test: C(two points) = ℂ². not: every commutative ring is some C(X,ℂ).
 from: ; Mathlib Analysis/CStarAlgebra/GelfandDuality.lean
@@ -132,7 +132,7 @@ why: closed: truth, ℝ/ℤ modulo the image of ℚ has the indiscrete topology.
 origin: native
 compute: none for general input.
 engines: none
-formal: new from Topology.IsQuotientMap and t2_iff_isClosed_diagonal
+formal: mathlib CompHaus.effectiveEpi_tfae (every surjection is the quotient by its kernel pair), T2Quotient (the largest Hausdorff quotient) ; new for X/R Hausdorff iff R closed
 needs: compact-hausdorff-spaces.is-compact-hausdorff compact-hausdorff-spaces.closed-map-theorem 082.quotient-space
 test: [0,1] with 0 ~ 1 gives the circle. not: X/R is Hausdorff for every equivalence relation R.
 from: ; Bourbaki, General Topology I §10.4; Mathlib Topology/Separation/Hausdorff.lean
@@ -145,7 +145,7 @@ why: closed: truth, 1/x on (0,1] does not extend to [0,1]. The proof uses depend
 origin: native
 compute: in a metric space f = d(x,A)/(d(x,A)+d(x,B)) for A, B nonempty; otherwise none.
 engines: none
-formal: mathlib exists_continuous_zero_one_of_isClosed, ContinuousMap.exists_restrict_eq
+formal: mathlib exists_continuous_zero_one_of_isClosed, ContinuousMap.exists_restrict_eq, ContinuousMap.exists_restrict_eq_forall_mem_of_closed
 needs: compact-hausdorff-spaces.is-compact-hausdorff 082.separation-axioms
 test: points of a compact Hausdorff space are separated by maps to [0,1]. not: the extension of g is unique.
 from: ; Mathlib Topology/UrysohnsLemma.lean, Topology/TietzeExtension.lean

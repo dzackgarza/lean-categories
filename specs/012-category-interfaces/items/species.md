@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: finite U
 engines: Sage: sage.combinat.species.species GenericCombinatorialSpecies (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/species/species.html), sage.combinat.species.set_species SetSpecies (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/species/set_species.html), sage.combinat.species.linear_order_species LinearOrderSpecies (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/species/linear_order_species.html), sage.combinat.species.cycle_species CycleSpecies (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/species/cycle_species.html), sage.combinat.species.permutation_species PermutationSpecies (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/species/permutation_species.html), sage.combinat.species.subset_species SubsetSpecies (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/species/subset_species.html), sage.combinat.species.partition_species PartitionSpecies (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/species/partition_species.html), sage.combinat.species.characteristic_species {CharacteristicSpecies, EmptySetSpecies, SingletonSpecies} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/species/characteristic_species.html), sage.combinat.species.empty_species EmptySpecies (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/species/empty_species.html), sage.combinat.species.library SimpleGraphSpecies (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/species/library.html)
-formal: new CategoryTheory.Functor on finite sets with bijections
+formal: mathlib CategoryTheory.Core, FintypeCat (the functor category of species is built from them) ; new the notion of species and the basic species
 needs: 001.map
 test: L and S have the same number of structures; not: L ≅ S.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.species.* *
@@ -106,7 +106,7 @@ why: commutative R: composition needs λ-operations, given for ℤ by binomial c
 origin: native
 compute: finite sums with subgroups given by generators: products of groups, double cosets, centralizers; factorization in the polynomial ring over a factorial R with factorization of polynomials
 engines: Sage: PolynomialSpecies, PolynomialSpeciesElement.{derivative, hadamard_product, factor, tilde} (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/species.py)
-formal: new from Mathlib MvPolynomial
+formal: mathlib MvPolynomial (the polynomial ring only) ; new the ring of molecular species and its isomorphism and the operations
 needs: species.multisort-molecular species.generating-series 022.polynomial-ring 013.is-conjugate
 test: the tilde species of E_3 is E_3+X·E_2+C_3. not: the cycle index is injective on P_ℚ (two Klein four-groups in S_6 that are not conjugate give equal cycle indices).
 from: m:tail-misc:polynomial_species

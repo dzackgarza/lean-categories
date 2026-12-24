@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Cohomology of Koszul or free resolutions.
 engines: Oscar: geometric_genus (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Curves/ProjectiveCurves.md); Macaulay2: HH (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html)
-formal: new (varieties of dimension 2)
+formal: lean-categories LeanCategories/Schemes/BirationalSurfaceModels.lean:46 (SmoothProjectiveComplexSurface: integral, smooth of relative dimension 2, projective over ℂ) ; new over other fields and for the invariants
 needs: algebraic-varieties.variety divisors-line-bundles.riemann-roch
 test: K3: K² = 0, e = 24, τ = −16. not: e is a birational invariant.
 from:  ; spec 007 FR-002 surfaces
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Topological: triangulation or handle data; algebraic: generators for rational surfaces.
 engines: Hecke: k3_lattice (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: new (singular cohomology)
+formal: lean-categories LeanCategories/Topology/FourManifoldIntersectionData.lean:135 (the cup product form on H²/torsion, as a predicate on a supplied form and fundamental class; the file does not compile with the pinned Mathlib), LeanCategories.Lattices.Valued.k3Lattice, LeanCategories.Lattices.Valued.k3Lattice_isUnimodular, LeanCategories.Lattices.Valued.k3Lattice_integralSignature, LeanCategories/Lattices/Valued/CobleLattice.lean:111 (cobleEnriquesLattice, E_8⊥U) ; new for the existence of the form, for its signature and for the identification with the lattices
 needs: algebraic-surfaces.surface 034.lattice 034.even-unimodular
 test: ℙ²: ⟨1⟩. not: H² of Enriques surfaces is torsion-free.
 from:  ; spec 008 FR-013 H²(X,ℤ)/torsion with cup form, U and I_{1,k}
@@ -55,7 +55,7 @@ why: projective: truth, a nonprojective K3 may have NS negative definite or 0
 origin: native
 compute: Lower bounds by curves, upper bounds by two reductions mod p.
 engines: Oscar: abstract_K3_surface, elliptic_surface (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/IntersectionTheory/docs/src/AbstractVarieties.md)
-formal: new (divisors-line-bundles.numerical-group in dimension 2)
+formal: lean-categories LeanCategories/Topology/NeronSeveriCohomologyData.lean:90 (NeronSeveriCohomologyData, the image of a supplied divisor class map, and picardNumberData; the file does not compile with the pinned Mathlib) ; new for the class map c_1, for the intersection form and for the signature
 needs: algebraic-surfaces.h2-lattice divisors-line-bundles.numerical-group
 test: Fermat quartic: ρ = 20, disc −64. not: NS X = Pic X for abelian surfaces.
 from:  ; spec 008 FR-013 NS, Pic, intersection form
@@ -81,7 +81,7 @@ why: projective: polarization by h
 origin: native
 compute: Periods of 2-forms.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.IsK3TypeWeightTwoHodgeData
+formal: lean-categories LeanCategories.Lattices.Valued.WeightTwoHodgeStructureData, LeanCategories.Lattices.Valued.IsWeightTwoPolarizationData, LeanCategories.Lattices.Valued.IsK3TypeWeightTwoHodgeData (decompositions and predicates on a finite free ℤ-module) ; new for the decomposition of H²(X,ℂ) and for T(X)
 needs: algebraic-surfaces.h2-lattice hodge-structures.pure hodge-structures.polarization 034.orthogonal-complement
 test: ρ = 20 K3: T(X) positive definite of rank 2. not: NS⊕T = H² (index |disc NS| for unimodular H²).
 from:  ; spec 008 FR-013 Hodge decomposition, transcendental lattice NS^⊥
@@ -107,7 +107,7 @@ why: none
 origin: native
 compute: Divisor class arithmetic.
 engines: Oscar: blow_up (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/ToricVarieties/BlowupMorphisms.md); Macaulay2: adjunctionProcess (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/AdjunctionForSurfaces/html/index.html)
-formal: new (036.blow-up in dimension 2)
+formal: lean-categories LeanCategories/Topology/PointBlowupData.lean:46 (affineOrigin, the blow-up of affine space at the origin as an incidence set; IsMinusOneCurveData), LeanCategories/Schemes/BirationalSurfaceModels.lean:78 (IsMinimal) ; new for the blow-up of a surface, for NS and for Castelnuovo's theorem (036.blow-up in dimension 2)
 needs: algebraic-surfaces.neron-severi 036.blow-up
 test: Bl_9ℙ²: K² = 0. not: minimal models are unique for rational surfaces.
 from:  ; spec 007 FR-004 blowups
@@ -120,7 +120,7 @@ why: algebraically closed: truth, a surface with q = P_2 = 0 over k may be a non
 origin: native
 compute: Plurigenera and nef tests.
 engines: Macaulay2: adjunctionProcess (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/AdjunctionForSurfaces/html/index.html)
-formal: new (theorem input)
+formal: lean-categories LeanCategories/Schemes/KodairaDimensionData.lean:96 (IsKodairaDimensionData, from a supplied section ring), LeanCategories/Schemes/BiellipticSurfaceData.lean:109 (IsBiellipticSurfaceData), LeanCategories/Topology/K3SurfaceData.lean:43 (IsK3SurfaceData, relative to a supplied notion of trivial canonical bundle) ; new for the other classes and for the classification (theorem input)
 needs: algebraic-surfaces.blow-up algebraic-varieties.plurigenera
 test: Quartic surface: K3. not: p_g = q = 0 implies rational (Enriques).
 from:  ; surface classification
@@ -172,7 +172,7 @@ why: char ≠ 2: truth, the cover may be inseparable or α_2 in char 2
 origin: native
 compute: Vinberg and Borcherds methods.
 engines: Oscar: enriques_surface_automorphism_group, generic_enriques_surface, invariant_lattice_of_K3_cover (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Surfaces/EnriquesSurfaces.md)
-formal: lean-categories LeanCategories.Lattices.Valued.k3EnriquesPeriodDomainData
+formal: lean-categories LeanCategories.Lattices.Valued.k3EnriquesPeriodDomainData, LeanCategories.Lattices.Valued.k3EnriquesAntiInvariantRootSetData (the period domain without the (−2)-hyperplanes, in coordinates of the K3 lattice) ; new for the surfaces, the double cover, the arithmetic quotient and the nodal chambers
 needs: algebraic-surfaces.k3 equivariant-lattices.invariant period-domains.heegner-divisor
 test: dim moduli = 10. not: Aut(Y) finite for generic Y.
 from:  ; spec 006 folding, spec 008
@@ -185,7 +185,7 @@ why: char ≠ 2: double cover
 origin: native
 compute: Blow-up lattice arithmetic.
 engines: none
-formal: new (.blow-up and double covers)
+formal: lean-categories LeanCategories/AlgebraicGeometry/TenNodalStratumClosure.lean:1067 (IsTenNodalSextic), LeanCategories/Lattices/Valued/CobleLattice.lean:122 (cobleLattice, ⟨2⟩⊥E(2)) ; new for the surface (.blow-up and double covers)
 needs: algebraic-surfaces.blow-up algebraic-surfaces.k3 divisors-line-bundles.cyclic-cover period-domains.coble-period-target
 test: K_S² = 9−10 = −1. not: C survives on S̄.
 from:  ; spec 007 FR-013 Coble instance, 2K_S+C ~ 0, C² = −4; spec 008 FR-007 Coble family
@@ -224,7 +224,7 @@ why: char 0: truth, several analytic types share a graph in char 2,3,5
 origin: native
 compute: Successive blow-ups.
 engines: Oscar: is_du_val_singularity, decide_du_val_singularity, has_du_val_singularities (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/RationalPointsAffine.md)
-formal: new (root system comparison)
+formal: lean-categories LeanCategories/Topology/HirzebruchJungResolutionData.lean:132 (duValAHypersurface, uv=w^{n+1}, and the quotient by μ_{n+1} with its resolution data) ; new for D_n and E_n, for the resolution and for the equivalences
 needs: algebraic-surfaces.blow-up 037.finite-quotient 034.root-lattice
 test: xy = z²: A_1. not: ¼(1,1) is Du Val.
 from:  ; spec 007 FR-004 minimal resolutions of rational double points with minimality

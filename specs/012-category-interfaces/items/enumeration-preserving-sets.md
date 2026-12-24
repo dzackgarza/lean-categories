@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: total: compare |X|,|Y|∈ℕ∪{∞}; the map is e_Y∘r_X.
 engines: none
-formal: mathlib Quiver.IsThin, ENat
+formal: mathlib Quiver.IsThin (the property that Hom has at most one element), ENat (the total order as target) ; new for the category, for its thinness and for the equivalence
 needs: 046.enumeration
 test: Hom(ℤ,ℕ) has one element, sending 0,−1,1,−2 to 0,1,2,3. not: Hom([3],[2]) is nonempty.
 from: api:046-A06 leaf:046-r06 ; survey 1.2
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: identity.
 engines: none
-formal: mathlib Fin.castLEOrderEmb
+formal: mathlib Fin.castLEOrderEmb (the inclusion of finite initial segments is an order embedding) ; lean-categories LeanCategories.Foundation.EnumeratedMonotoneSetCat (the target) ; new for the source category and the functor
 needs: enumeration-preserving-sets.thin 067.monotone-map
 test: [2]⊂ℕ goes to a monotone map. not: the functor is full.
 from: api:067-A01 leaf:067-r01 ; survey 1.2
@@ -41,7 +41,7 @@ why: none
 origin: derived enumeration-preserving-sets.to-monotone 067.to-enumerated
 compute: identity.
 engines: none
-formal: new (composite)
+formal: lean-categories LeanCategories.Foundation.enumeratedMonotoneInclusion (the second factor, 067 into 046) ; new for the first factor and the composite
 needs: enumeration-preserving-sets.to-monotone 067.to-enumerated
 test: the image of Hom([2],[2]) has 1 of the 4 functions. not: isomorphic objects of 046 are non-isomorphic here (|X|=|Y| in both).
 from: api:067-A02 leaf:067-r02 ; survey 1.2
@@ -67,7 +67,7 @@ why: enumeration-preserving maps: for a general function f:X→Y the square fail
 origin: native
 compute: evaluate e_X; inverse r_X.
 engines: none
-formal: lean-categories LeanCategories.Foundation.EnumeratedSetCat.nthMap_indexMap
+formal: lean-categories LeanCategories.Foundation.EnumeratedSetCat.nthMap_indexMap, LeanCategories.Foundation.EnumeratedSetCat.nthMap (for one object: the n-th element at realised positions, and that it undoes the index map) ; new for L as a functor and for naturality
 needs: enumeration-preserving-sets.thin 046.nth 046.rank
 test: for [2]⊂ℕ both ways round the square send 1 to 1. not: X↦e_X is natural for the constant maps of 046.
 from: api:046-A02 leaf:046-r02 ; survey 1.2
@@ -80,7 +80,7 @@ why: preserving chain colimits: X↦[2]^X (contravariant data) or X↦P(X) by di
 origin: native
 compute: the extended value needs a map m↦X_{<m} producing finite initial segments; an algorithm for finite enumerated sets then serves the infinite case unchanged. The extension is a theorem, not an implementation.
 engines: none
-formal: mathlib CategoryTheory.Functor.leftKanExtension, CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtension
+formal: mathlib CategoryTheory.Functor.leftKanExtension, CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtension (the notions) ; new for the theorem that U is the pointwise extension from the finite objects
 needs: enumeration-preserving-sets.thin 001.filtered-colimit diagrams-sets.left-kan-extension
 test: nth(ℕ×ℕ box order,5) computed in [3]² is (1,2). not: the functor X↦P(X) is the left Kan extension of its restriction to finite objects.
 from: api:005-A05 leaf:005-r05 api:046-A06 leaf:046-r06 ; Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
@@ -106,7 +106,7 @@ why: connected for U: the product of [2],[3] here is [2], in Sets it has 6 point
 origin: native
 compute: smallest object of the diagram; for infinitely many objects the minimum is attained but not computable from a program j↦|X_j|.
 engines: none
-formal: mathlib ENat, CategoryTheory.Limits.CompleteLattice.limitCone
+formal: mathlib ENat, CategoryTheory.Limits.CompleteLattice.limitCone, CategoryTheory.Limits.CompleteLattice.hasLimits_of_completeLattice (limits in the complete lattice ENat are infima) ; new for EnumPres and for what U preserves
 needs: enumeration-preserving-sets.thin
 test: the pullback of [2]⊂ℕ⊃[3] is [2]. not: [1] is terminal.
 from: api:046-A06 leaf:046-r06 ; survey 1.2

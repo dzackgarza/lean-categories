@@ -16,7 +16,7 @@ why: Hausdorff, second countable: definition; second countability is automatic f
 origin: native
 compute: Symbolic holomorphic transition functions.
 engines: Sage: Manifold (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/manifold.html)
-formal: mathlib IsManifold
+formal: mathlib IsManifold (over ℂ with smoothness ω or 1), smoothSheaf (the sheaf of maps of the given smoothness, over any field) ; new for the canonical orientation and submanifolds from regular values
 needs: smooth-manifolds.atlas
 test: ℙ¹: z ↦ 1/z. not: z ↦ z̄ is an admissible transition map.
 from: cat:manifolds:ComplexManifolds op:manifolds:Manifolds.SubcategoryMethods.Complex
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Real and imaginary parts of charts.
 engines: Sage: Manifold (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/manifold.html)
-formal: mathlib ContMDiff
+formal: new for the functor on manifolds and the orientation ; mathlib ContDiff.restrict_scalars (complex differentiable maps of vector spaces are real differentiable), ContMDiff (smooth maps)
 needs: complex-manifolds.atlas smooth-manifolds.atlas
 test: All elliptic curves over ℂ map to T². not: every oriented even-dimensional manifold is in the image (S⁴).
 from:  ; category structure
@@ -42,7 +42,7 @@ why: dim 4: J exists with c_1 = c iff c² = 2χ+3σ and c ≡ w_2 mod 2 (closed 
 origin: native
 compute: Components of J; N_J by brackets.
 engines: Sage: TensorField, AutomorphismField (https://doc.sagemath.org/html/en/reference/manifolds/sage/manifolds/differentiable/metric.html)
-formal: new (endomorphism of the tangent bundle with square −1)
+formal: lean-categories LeanCategories/Lattices/Valued/ComplexStructure.lean (a complex structure J on one real vector space and its ℂ-module) ; new for the tensor field on a manifold, T^{1,0}, T^{0,1} and the Nijenhuis tensor
 needs: smooth-manifolds.tensor-fields smooth-manifolds.vector-fields
 test: S⁶ with J from octonions, N_J ≠ 0. not: S⁴ has an almost complex structure.
 from: cat:manifolds:Manifolds.AlmostComplex op:manifolds:Manifolds.SubcategoryMethods.AlmostComplex
@@ -68,7 +68,7 @@ why: free and properly discontinuous: truth
 origin: native
 compute: Fundamental domain with side pairings.
 engines: Sage: sage.modular.arithgroup.farey_symbol Farey.{fundamental_domain, pairing_matrices} (https://github.com/sagemath/sage/tree/10.9/src/sage/modular/arithgroup) for X = ℍ and Γ ≤ PSL_2(ℤ) of finite index
-formal: lean-categories LeanCategories.ForMathlib.isManifold_quotient_complex
+formal: mathlib MulAction.instChartedSpaceQuotient, MulAction.instIsManifoldQuotient (free properly discontinuous action of a group of C^n maps, over any field) ; lean-categories LeanCategories.ForMathlib.isManifold_quotient_complex (E/L for a discrete subgroup L) ; new for the fundamental groups and finite stabilizers
 needs: complex-manifolds.atlas topological-manifolds.coverings
 test: ℂ/Λ; (ℂ²∖0)/⟨2⟩ Hopf surface. not: ℍ/SL_2(ℤ) is a quotient by a free action.
 from: cat:manifolds:ComplexManifolds ; spec 008 FR-001 quotient manifolds
@@ -81,7 +81,7 @@ why: compact connected: truth of the first statement
 origin: native
 compute: None for general X; Laurent expansion in charts.
 engines: none
-formal: mathlib AnalyticOnNhd
+formal: mathlib MDifferentiable.apply_eq_of_compactSpace (compact connected: constant), MDifferentiableOn.norm_eqOn_of_isPreconnected_of_isMaxOn (maximum principle), AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq (identity theorem on vector spaces) ; new for the meromorphic function field and Siegel's theorem
 needs: complex-manifolds.atlas
 test: 𝒪(ℙ^n) = ℂ. not: tr.deg ℳ = n for every compact X (generic complex 2-torus: 0).
 from: cat:manifolds:ComplexManifolds
@@ -107,7 +107,7 @@ why: compact: finite dimension and duality
 origin: native
 compute: Čech cohomology on Stein covers; algebraic X by coherent cohomology.
 engines: Macaulay2: hh (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Varieties/html/index.html)
-formal: new (Dolbeault complex)
+formal: lean-categories LeanCategories/Geometry/HolomorphicFormSheafData.lean (the sheaves Ω^p, H^q(X,Ω^p) and h^{p,q}, definitions) ; new for the forms of type (p,q), ∂̄, the Dolbeault isomorphism, Serre duality and Frölicher's inequality
 needs: complex-manifolds.to-almost-complex smooth-manifolds.differential-forms
 test: Elliptic curve: h^{0,0} = h^{1,0} = h^{0,1} = h^{1,1} = 1. not: h^{1,0} = h^{0,1} for the Hopf surface (0 and 1).
 from: cat:manifolds:ComplexManifolds
@@ -120,7 +120,7 @@ why: compact: truth of the decomposition
 origin: native
 compute: Check dω = 0 and positivity in charts.
 engines: Macaulay2: hh (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Varieties/html/index.html)
-formal: new (Kähler condition)
+formal: lean-categories LeanCategories/Topology/KahlerFormData.lean (Kähler metrics, forms and manifolds, for a supplied fundamental form and exterior derivative) ; mathlib CovariantDerivative.IsLeviCivitaConnection (for the condition that J is parallel) ; new for the cone of classes, submanifolds, products and the Hodge decomposition
 needs: complex-manifolds.dolbeault smooth-manifolds.symplectic-form hodge-structures.pure riemannian-manifolds.levi-civita
 test: ℙ^n with Fubini–Study. not: the Hopf surface is Kähler (b_1 = 1).
 from: cat:manifolds:ComplexManifolds ; spec 008 Hodge structures of complex surfaces

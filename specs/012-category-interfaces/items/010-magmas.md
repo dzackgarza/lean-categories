@@ -392,7 +392,7 @@ why: finite M for decision (computability).
 origin: native
 compute: finite M: rows (columns) of the table have distinct entries
 engines: none
-formal: mathlib IsCancelMul
+formal: mathlib IsLeftCancelMul, IsRightCancelMul, IsCancelMul (classes on any Mul) ; new for the closure under submagmas and products
 needs: 010.op 010.opposite
 test: (ℤ_{>0},·) is cancellative. not: (ℤ,·) is.
 from: ; Mathlib/Algebra/Group/Semigroup.lean
@@ -470,7 +470,7 @@ why: none
 origin: native
 compute: finite subsets of any computable magma
 engines: GAP: ListX (https://github.com/gap-system/gap/blob/v4.14.0/lib/coll.gd)
-formal: mathlib Set.mul
+formal: mathlib Set.mul, Set.singletonMulHom, Set.mul_empty, Set.empty_mul, Set.image_mul (the direct image is multiplicative) ; new for the functor on MagmaCat
 needs: 010.op 001.powerset
 test: in (ℤ,+), {0,1}{0,2}={0,1,2,3}. not: A↦AA is a homomorphism P(S₃)→P(S₃).
 from: ; Mathlib/Algebra/Group/Pointwise/Set/Basic.lean
@@ -509,7 +509,7 @@ why: finite M for computation (computability).
 origin: native
 compute: finite M: backtrack on a small generating set, with a stabilizer chain
 engines: GAP Semigroups: AutomorphismGroup (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/attributes/isomorph.gi)
-formal: mathlib MulAut
+formal: mathlib MulAut.instGroup (the group of M≃*M for any Mul), MulAut.congr (conjugation by an isomorphism)
 needs: 010.hom-set
 test: Aut of a left-zero magma on 3 elements is S₃. not: Aut((ℤ/4,+)) has order 4.
 from: api:010-A05 leaf:010-r05

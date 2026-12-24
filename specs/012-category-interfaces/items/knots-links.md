@@ -42,7 +42,7 @@ why: peripheral pair (μ,λ): completeness; square and granny knots have isomorp
 origin: derived knots-links.complement topological-manifolds.fundamental-group
 compute: Read a diagram.
 engines: Sage: Link.fundamental_group (https://doc.sagemath.org/html/en/reference/knots/sage/knots/link.html); SnapPy: fundamental_group (https://github.com/3-manifolds/SnapPy/blob/master/src/snappy/extensions/SnapPy/cython_src/core/orbifold.pyx); GAP HAP: KnotGroup (https://github.com/gap-packages/hap/blob/master/lib/hap.gd)
-formal: mathlib FundamentalGroup
+formal: mathlib FundamentalGroup (π_1 of any space, so of the complement) ; new for the presentation of Wirtinger, the abelianization and the peripheral invariant
 needs: knots-links.complement presented-groups.presentation link-diagrams.pd-code
 test: Trefoil: ⟨x,y | xyx = yxy⟩. not: π_K determines K up to isotopy.
 from: cap:knots.invariants

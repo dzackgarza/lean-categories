@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: for finite posets by exhaustive check; for infinite posets no algorithm from a decidable relation alone, so a proof must be supplied
 engines: Sage: FiniteLatticePoset.is_modular (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html) ; Macaulay2: Posets::isModular (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: mathlib IsModularLattice
+formal: mathlib IsModularLattice ; new for the pentagon criterion and the criterion by inverse maps between intervals
 needs: order-lattices.lattice
 test: subspaces of a vector space of any dimension. not: all subgroups of the dihedral group of order 8.
 from: m:orders:is_modular
@@ -54,7 +54,7 @@ why: finiteness of the chains: truth of the comparison; [a,b] may have none.
 origin: native
 compute: finite length intervals with computable covers.
 engines: none
-formal: mathlib CompositionSeries.jordan_holder
+formal: mathlib CompositionSeries.jordan_holder with JordanHolderLattice.instOfIsWeakLowerModularLattice (instance for weakly lower modular, hence modular lattices), CompositionSeries.Equivalent.length_eq
 needs: modular-lattices.diamond-isomorphism 008.maximal-chains
 test: [⟨12⟩,ℤ] has length 3. not: all maximal chains of N₅ have equal length.
 from: ; Mathlib Order/JordanHolder.lean
@@ -67,7 +67,7 @@ why: finite length in the converse: truth, a lattice without covers satisfies bo
 origin: native
 compute: for finite posets by exhaustive check; for infinite posets no algorithm from a decidable relation alone, so a proof must be supplied
 engines: Sage: FiniteLatticePoset.is_upper_semimodular, is_lower_semimodular (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/lattices.html) ; Macaulay2: Posets::isUpperSemimodular, isLowerSemimodular (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: mathlib IsUpperModularLattice, IsLowerModularLattice
+formal: mathlib IsUpperModularLattice, IsLowerModularLattice, IsModularLattice.to_isUpperModularLattice, IsModularLattice.to_isLowerModularLattice ; new for the converse in finite length
 needs: modular-lattices.is-modular 008.covers
 test: partitions of a 4-set are upper semimodular. not: partitions of a 4-set are lower semimodular.
 from: m:orders:is_upper_semimodular m:orders:is_lower_semimodular
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: as 028.submodule: effective for finitely presented modules over rings with solvable linear algebra.
 engines: none
-formal: mathlib Submodule (IsModularLattice instance)
+formal: mathlib Submodule.completeLattice, IsModularLattice (the instance for Submodule in Mathlib/LinearAlgebra/Span/Basic.lean)
 needs: 028.submodule modular-lattices.is-modular complete-lattices.is-complete
 test: Sub(ℤ) ≅ (ℕ,∣)^op. not: Sub(k²) is distributive for a field k.
 from: ; Mathlib LinearAlgebra/Span; mathematics

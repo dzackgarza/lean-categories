@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: finite: check covers. Infinite: proof.
 engines: Oscar: rank (https://docs.oscar-system.org/stable/Combinatorics/posets/) ; Macaulay2: Posets::rankPoset (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: mathlib GradeOrder
+formal: mathlib GradeOrder (with 𝕆 = ℤ, on one poset), grade ; lean-categories LeanCategories/Orders/FiniteGradedPoset.lean:28 (FiniteGradedPoset, finite posets with a ℤ-grading and their category) ; new for the category without finiteness and the torsor statement
 needs: 008.poset 008.covers
 test: (ℕ_{>0},∣) with ρ = number of prime factors with multiplicity. not: the pentagon with any ρ.
 from: ; Mathlib Order/Grade.lean
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib GradeOrder
+formal: lean-categories LeanCategories/Orders/FiniteGradedPoset.lean:54 (forget, finite posets and grade-preserving monotone maps, to PartOrd) ; new for infinite posets
 needs: graded-posets.graded-poset
 test: ρ and ρ+1 have the same image. not: every finite poset is in the image.
 from: ; mathematics
@@ -54,7 +54,7 @@ why: bounded below on each component: truth, ℤ has no canonical normalization;
 origin: native
 compute: finite: propagate.
 engines: Sage: FinitePoset.rank_function, rank (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Macaulay2: Posets::rankFunction (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html) ; Oscar: rank, node_ranks (https://docs.oscar-system.org/stable/Combinatorics/posets/)
-formal: mathlib GradeMinOrder
+formal: mathlib GradeMinOrder (the data with minimal elements in minimal grade; 𝕆 = ℕ), Order.height (the supremum of lengths of chains below x, in ℕ∞, for any preorder) ; new for ρ = height on a ranked poset with 0̂ and the normalization on components
 needs: graded-posets.is-ranked 008.connected-components
 test: ρ(12) = 3 in divisibility. not: ρ(12) = 5 in divisibility.
 from: m:orders:rank_function m:orders:rank
@@ -106,7 +106,7 @@ why: finiteness of intervals: μ must be defined; truth.
 origin: native
 compute: from locally-finite-posets.moebius.
 engines: Sage: FinitePoset.is_eulerian (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html)
-formal: new Eulerian posets
+formal: mathlib IncidenceAlgebra.mu (the Möbius function) ; new for Eulerian posets
 needs: locally-finite-posets.moebius graded-posets.rank-function
 test: 2^n and face lattices of polytopes. not: the 3-chain.
 from: m:orders:is_eulerian
@@ -119,7 +119,7 @@ why: finite sum.
 origin: native
 compute: from μ.
 engines: Sage: FinitePoset.characteristic_polynomial (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Macaulay2: Posets::characteristicPolynomial, poincarePolynomial (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: new characteristic polynomial
+formal: mathlib IncidenceAlgebra.mu (the Möbius function) ; new for the characteristic polynomial and the count of regions
 needs: locally-finite-posets.moebius graded-posets.rank-function
 test: partitions of a 4-set: (q−1)(q−2)(q−3). not: 2²: q²−1.
 from: m:orders:characteristic_polynomial
@@ -171,7 +171,7 @@ why: finite sum.
 origin: native
 compute: from μ.
 engines: Sage: FinitePoset.M_triangle (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html)
-formal: new M-triangle
+formal: mathlib IncidenceAlgebra.mu (the Möbius function) ; new for the M-triangle
 needs: locally-finite-posets.moebius graded-posets.rank-function
 test: 2-chain: 1 − y + xy. not: 2-chain: 1 + y + xy.
 from: m:orders:M_triangle

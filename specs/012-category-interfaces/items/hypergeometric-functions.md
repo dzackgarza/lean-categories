@@ -15,7 +15,7 @@ why: p = q+1 for a Fuchsian equation; termination when some α_i is a nonpositiv
 origin: native
 compute: coefficient recurrence
 engines: Sage: sage.functions.hypergeometric {Hypergeometric, Hypergeometric_M, Hypergeometric_U} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.functions.hypergeometric_algebraic {HypergeometricFunctions, HypergeometricAlgebraic}, sage.functions.hypergeometric_algebraic HypergeometricAlgebraic.{top, bottom, scalar, power_series, polynomial, is_polynomial}
-formal: mathlib ordinaryHypergeometric | mathlib ordinaryHypergeometricSeries
+formal: mathlib Complex.regularizedHGFunSeries, Complex.regularizedHGFun, Complex.regularizedHGFunCoeff_add_one_div_self, Complex.radius_regularizedHGFunSeries_eq_top, Complex.radius_regularizedHGFunSeries_eq_one, Complex.radius_regularizedHGFunSeries_eq_top_of_finite (pFq over ℂ divided by Π Γ(β_j)), ordinaryHypergeometric, ordinaryHypergeometricSeries (2F1) ; new for radius 0 when p>q+1, other coefficient fields and the unregularized pFq
 needs: power-series-rings.power-series-ring special-functions.function
 test: 2F1(1,1;2;x) = −log(1−x)/x; not: 2F0(1,1;;x) has positive radius of convergence.
 from: cap:functions.symbolic-and-special; Sage names of the same operation: functions.hypergeometric * functions.hypergeometric_algebraic *
@@ -41,7 +41,7 @@ why: irreducible exactly when α_i − β_j ∉ Z for all i,j, with β_{p} = 1 i
 origin: native
 compute: Ore algebra arithmetic
 engines: Sage: sage.functions.hypergeometric_algebraic HypergeometricAlgebraic.{differential_operator, derivative, shift} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.functions.hypergeometric Hypergeometric_M.EvaluationMethods.generalized
-formal: new
+formal: mathlib Complex.deriv_regularizedHGFun (derivative), Complex.regularizedHGFun_zero_singleton_eq_mul_add_mul (contiguity of 0F1) ; new for the operator D(α;β), exponents, local solutions and general contiguity
 needs: hypergeometric-functions.series ore-modules.weyl-algebra
 test: for 1F0(a;;x) the operator is θ − x(θ+a); not: the operator depends on the order of the α_i.
 from: cap:functions.symbolic-and-special
@@ -93,7 +93,7 @@ why: convergence at x = 1 needs Re(c−a−b) > 0 unless terminating
 origin: native
 compute: pattern table on reduced parameters
 engines: Sage: sage.functions.hypergeometric closed_form (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.symbolic.expression Expression.simplify_hypergeometric (https://github.com/sagemath/sage/tree/10.9/src/sage/symbolic)
-formal: new Gauss summation theorem
+formal: mathlib binomialSeries_eq_ordinaryHypergeometricSeries (binomial series), Complex.regularizedHGFun_zero_zero (exponential) ; new for the theorems of Gauss, Kummer, Pfaff–Euler and Saalschütz and for the Meijer G function
 needs: hypergeometric-functions.series special-functions.gamma-function
 test: 2F1(1,1;3;1) = 2; not: 2F1(1,1;2;1) is finite.
 from: cap:calculus.documented-operations cap:functions.symbolic-and-special

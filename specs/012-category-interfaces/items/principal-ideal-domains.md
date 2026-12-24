@@ -28,7 +28,7 @@ why: Noetherian: ring of entire functions is Bézout and not a PID
 origin: native
 compute: nothing to compute
 engines: none
-formal: mathlib IsBezout.of_isPrincipalIdealRing
+formal: mathlib IsBezout.of_isPrincipalIdealRing, IsBezout.tfae (a Bézout domain is Noetherian iff principal)
 needs: principal-ideal-domains.is-pid bezout-domains.is-bezout
 test: (a_1,a_2,…)⊆ℤ infinite family has a gcd in its ideal; not: the ring of entire functions is a PID.
 from: op:principal_ideal_domains:PrincipalIdealDomains.super_categories op:principal_ideal_domains:PrincipalIdealDomains.additional_structure
@@ -119,7 +119,7 @@ why: PID for the primary decomposition of the torsion module K/R; 1/(xy) in k(x,
 origin: derived unique-factorization-domains.factorisation bezout-domains.bezout-identity
 compute: xgcd between coprime parts and division with remainder
 engines: Sage: partial_fraction_decomposition (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/quotient_fields.py) ; SymPy: apart (https://github.com/sympy/sympy/blob/master/sympy/polys/partfrac.py)
-formal: new
+formal: mathlib Polynomial.mul_prod_pow_inverse_eq_quo_add_sum_rem_mul_pow_inverse (existence with powers for polynomials), Polynomial.quo_add_sum_rem_mul_pow_inverse_unique (uniqueness) ; new ℤ and general principal ideal domains
 needs: unique-factorization-domains.factorisation bezout-domains.bezout-identity principal-ideal-domains.is-pid
 test: 1/(x²−1)=½/(x−1)−½/(x+1); 5/6=1/2+1/3; 1/6=−1+1/2+2/3; not: the integral part c is always 0 for 0≤x<1.
 from: op:quotient_fields:QuotientFields.ElementMethods.partial_fraction_decomposition

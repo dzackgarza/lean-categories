@@ -67,7 +67,7 @@ why: small family: the class of all cardinals has no upper bound (truth). Equali
 origin: native
 compute: finite families: maximum and minimum of normal forms.
 engines: none
-formal: mathlib Cardinal.iSup_le_sum
+formal: mathlib Cardinal.iSup_le_sum, Cardinal.sum_eq_iSup_of_mk_le_iSup (equality, for an infinite index set of size ≤ the supremum), Cardinal.lt_wf (minima)
 needs: 004.order 003.sum
 test: sup_n n=ℵ₀. not: sup of finitely many finite cardinals is ℵ₀.
 from: api:004-A04 leaf:004-r04 ; Mathlib.SetTheory.Cardinal.Order

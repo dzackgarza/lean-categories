@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: by proof; discrete case immediate.
 engines: none
-formal: mathlib ContinuousAdd, T2Space
+formal: lean-categories CasCatalogue.Algebra.Series.HausdorffTopAddCommMon, CasCatalogue.Algebra.Series.asTopMonoid ; mathlib ContinuousAdd, T2Space (the two laws)
 needs: 021.commutative-monoid hausdorff-spaces.is-hausdorff 082.limit
 test: ([0,∞],+). not: ([−∞,∞] with ∞+(−∞) = 0).
 from: api:038-A01 leaf:038-r01; Mathlib Topology/Algebra/Monoid.lean
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib ContinuousAddMonoidHom
+formal: lean-categories CasCatalogue.Algebra.Series.HausdorffTopAddCommMon.forgetTopology ; new for the left adjoint (discrete topology) and preservation of limits
 needs: 038.topological-commutative-monoid 021.commutative-monoid
 test: discrete ℤ and p-adic ℤ have the same image. not: the functor is full.
 from: api:038-A01 leaf:038-r01
@@ -93,7 +93,7 @@ why: finite partial sums: only finite sums exist in a monoid.
 origin: native
 compute: undecidable for general input; decided in the cases of 038.locally-finite-family.
 engines: none
-formal: mathlib HasSum
+formal: mathlib HasSum (with the default SummationFilter.unconditional), HasSum.unique, HasSum.map
 needs: 038.topological-commutative-monoid 021.unordered-product hausdorff-spaces.limit-of-filter
 test: Σ_{n≥0} t^n sums to 1/(1−t) in R[[t]]. not: Σ (−1)^n/n (n ≥ 1) is summable in ℝ in this sense.
 from: api:038-A03 leaf:038-r03
@@ -106,7 +106,7 @@ why: finite partial sums: definition of the sum; I is any set.
 origin: native
 compute: membership not decidable in general.
 engines: none
-formal: mathlib Summable
+formal: mathlib Summable, summable_of_hasFiniteSupport, summable_iff_cauchySeq_finset, Summable.comp_injective ; lean-categories CasCatalogue.Algebra.Series.summableFamilies
 needs: 038.has-sum
 test: every family in ([0,∞],+) is summable. not: every subfamily of a summable family is summable in every Y (monoids without completeness).
 from: api:001-A76 leaf:001-r76 api:038-A02 leaf:038-r02 api:038-A03 leaf:038-r03
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: value to finite precision when a bound for the tail is given.
 engines: none
-formal: mathlib tsum, HasSum.add
+formal: lean-categories CasCatalogue.Algebra.Series.seriesSum (the map Sum(Y,I)→U(Y)) ; mathlib tsum (total, 0 on families that are not summable), HasSum.add, Equiv.hasSum_iff, Function.Injective.hasSum_iff
 needs: 038.summable-families
 test: f(Σ a_i) = Σ f(a_i) for f continuous. not: this holds for a discontinuous homomorphism f in general.
 from: api:038-A02 leaf:038-r02 api:038-A03 leaf:038-r03
@@ -132,7 +132,7 @@ why: regularity of Y: truth of the passage to the limit; a Hausdorff topological
 origin: native
 compute: as 038.sum.
 engines: none
-formal: mathlib tsum_sigma'
+formal: mathlib HasSum.sigma (Y regular), Summable.sigma (complete groups)
 needs: 038.sum 082.separation-axioms
 test: double series in ℓ¹. not: Σ_j(1−1) = 0 implies that the family 1,−1,1,−1,… is summable in ℝ.
 from: ; Mathlib Topology/Algebra/InfiniteSum/Basic.lean
@@ -158,7 +158,7 @@ why: none
 origin: native
 compute: elements as rules for coefficients; equality co-semidecidable, addition and product coefficientwise.
 engines: Sage: LazyPowerSeriesRing (https://doc.sagemath.org/html/en/reference/power_series/sage/rings/lazy_series_ring.html)
-formal: mathlib PowerSeries.WithPiTopology.instT2Space, PowerSeries.WithPiTopology.hasSum_iff_hasSum_coeff
+formal: lean-categories CasCatalogue.Algebra.Series.powerSeriesTAdic (X={t}, R discrete) ; mathlib MvPowerSeries.WithPiTopology.instT2Space, MvPowerSeries.WithPiTopology.instIsTopologicalRing, MvPowerSeries.WithPiTopology.instCompleteSpace, PowerSeries.WithPiTopology.hasSum_iff_hasSum_coeff
 needs: 038.limit 022.polynomial-ring 020.additive-group
 test: f = Σ_n [t^n]f·t^n as a sum of monomials. not: the polynomials are closed in R[[t]].
 from: api:038-A01 leaf:038-r01 api:038-A04 leaf:038-r04
@@ -171,7 +171,7 @@ why: inverses: truth, a topological monoid has no canonical uniformity.
 origin: derived uniform-spaces.from-topological-group uniform-spaces.completion
 compute: as uniform-spaces.completion.
 engines: none
-formal: mathlib UniformSpace.Completion
+formal: mathlib UniformSpace.Completion, UniformSpace.Completion.isDenseInducing_toCompl, AddMonoidHom.extension, AddMonoidHom.continuous_extension
 needs: uniform-spaces.completion uniform-spaces.from-topological-group
 test: ℤ[t] with the t-adic topology ↦ ℤ[[t]]. not: ℤ with the discrete topology is changed by this construction.
 from: ; Mathlib Topology/Algebra/GroupCompletion.lean

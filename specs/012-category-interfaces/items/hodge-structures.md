@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Subspace arithmetic.
 engines: none
-formal: mathlib CategoryTheory.Subobject
+formal: mathlib CategoryTheory.FilteredObject, CategoryTheory.Filtration, CategoryTheory.FilteredObject.IsStrictHom, CategoryTheory.FilteredObject.forget; new gr and its exactness on strict sequences
 needs: 079.object
 test: Trivial filtration. not: Fil(𝒜) is abelian (a filtered bijection need not be an isomorphism).
 from:  ; spec 003 FR-024 filtered objects
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Linear algebra over the field of definition of F.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.WeightTwoHodgeStructureData (weight two)
+formal: lean-categories LeanCategories.Lattices.Valued.WeightTwoHodgeStructureData (weight two, on a finite free ℤ-module); new other weights, torsion, morphisms
 needs: hodge-structures.filtered-object 025.extension-of-scalars
 test: ℤ(1) type (−1,−1). not: a structure of odd weight can have odd rank.
 from:  ; spec 003 FR-024 pure Hodge structures over ℝ, ℚ, ℤ
@@ -94,7 +94,7 @@ why: R ⊂ ℝ: truth, positivity
 origin: native
 compute: Signature on H^{p,q} pieces.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.IsK3TypeWeightTwoHodgeData
+formal: lean-categories LeanCategories.Lattices.Valued.IsWeightTwoPolarizationData (weight two, with the sign of the cup form, conditions on the (2,0) part only); new other weights and the condition on (1,1)
 needs: hodge-structures.tensor 034.signature
 test: H¹ of a curve with ± cup product. not: every pure ℚ-HS is polarizable (general torus).
 from:  ; spec 003 FR-024 polarizations
@@ -120,7 +120,7 @@ why: none
 origin: native
 compute: Integer relations of exact periods; numerical periods give no proof.
 engines: none
-formal: new (Hom from Tate objects)
+formal: new (lean-categories LeanCategories/Lattices/Valued/K3GenericPeriodData.lean has T = S^⊥ for a sublattice S only)
 needs: hodge-structures.tensor
 test: K3: Hdg¹ = NS. not: rank Hdg¹ is constant in families.
 from:  ; spec 008 FR-013 transcendental lattice

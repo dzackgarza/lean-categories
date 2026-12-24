@@ -15,7 +15,7 @@ why: Finitely generated M over noetherian R (truth): sum_N R is not noetherian f
 origin: native
 compute: by theorems on R: fields, PIDs, finite rings, R[x], quotients and localizations of these.
 engines: none
-formal: mathlib isNoetherian_of_isNoetherianRing_of_finite
+formal: mathlib isNoetherian_iff (ascending chain condition), isNoetherian_of_isNoetherianRing_of_finite, isNoetherian_of_range_eq_ker (extensions, hence finite filtrations)
 needs: 025.noetherian 058.finitely-generated
 test: Z^n; Z/n. not: Q over Z.
 from: ; Mathlib, the declaration under formal
@@ -41,7 +41,7 @@ why: Finitely generated algebra (truth): K[x_1,x_2,..].
 origin: native
 compute: for ELA fields and Z, Groebner bases give the generators of submodules.
 engines: none
-formal: mathlib Polynomial.isNoetherianRing
+formal: mathlib Polynomial.isNoetherianRing, Ideal.Quotient.isNoetherianRing, IsLocalization.isNoetherianRing, Algebra.FiniteType.isNoetherianRing (all for commutative R) ; new for noncommutative left noetherian R
 needs: noetherian-modules-r.noetherian-module 022.polynomial-ring
 test: Submodules of Z[x,y]^n are finitely generated. not: subrings of noetherian rings are noetherian (K[x_1,x_2,..] in its fraction field).
 from: ; Mathlib, the declaration under formal
@@ -67,7 +67,7 @@ why: Noetherian (truth): the left shift on K^(N).
 origin: native
 compute: total.
 engines: none
-formal: mathlib IsNoetherian.injective_of_surjective_endomorphism
+formal: mathlib IsNoetherian.injective_of_surjective_endomorphism, WellFoundedGT.finite_ne_bot_of_iSupIndep (no infinite independent family) ; new for the decomposition into indecomposable modules
 needs: 025.noetherian 025.is-surjective 025.indecomposable
 test: On Z^n: onto implies iso. not: injective implies onto (2 on Z).
 from: ; Mathlib, the declaration under formal
@@ -80,7 +80,7 @@ why: Noetherian for existence of n (truth). Computability: the first n with S_n=
 origin: native
 compute: chains given by a recursion S_{n+1}=F(S_n): stop at the first repetition.
 engines: none
-formal: mathlib monotone_stabilizes_iff_noetherian
+formal: mathlib monotonicSequenceLimitIndex, WellFoundedGT.iSup_eq_monotonicSequenceLimit, monotone_stabilizes_iff_noetherian
 needs: 025.noetherian 028.sum 028.equality
 test: (12Z:2^n): 12Z,6Z,3Z,3Z: n=2. not: n is bounded by the number of generators of M.
 from: ; Mathlib, the declaration under formal

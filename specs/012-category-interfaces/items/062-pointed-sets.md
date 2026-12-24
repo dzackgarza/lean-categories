@@ -119,7 +119,7 @@ why: none
 origin: derived 062.limits 062.forget 001.limit
 compute: identity.
 engines: none
-formal: mathlib CategoryTheory.preservesLimitIso
+formal: mathlib CategoryTheory.preservesLimitIso (the comparison map of any functor that preserves limits), Pointed.hasForget ; new for limits in Pointed
 needs: 062.limits
 test: U((X,x)×(Y,y))=X×Y. not: U(X∨Y)≅X⊔Y.
 from: api:062-A02 leaf:062-r02 ; Mathlib.CategoryTheory.Limits.Preserves.Limits
@@ -210,7 +210,7 @@ why: none
 origin: native
 compute: decidable membership if y=y_0 is decidable; emptiness of supp f undecidable for I=ℕ.
 engines: none
-formal: mathlib Function.support
+formal: mathlib Function.support, Function.support_comp_subset, Function.support_extend_zero
 needs: 062.point 006.from-predicate
 test: supp(0,3,0,5)={1,3}. not: supp(g∘f)=supp f for every pointed g.
 from: api:062-A04 leaf:062-r04 ; Mathlib.Algebra.Group.Support
@@ -223,7 +223,7 @@ why: x=a decidable to compute X∖{x} (computability).
 origin: native
 compute: total with an equality test.
 engines: none
-formal: mathlib Pointed.Iso.mk, Equiv.setCongr
+formal: mathlib Pointed.Iso.mk (from a bijection that preserves the point) ; new for the statement with cardinals and for the recovery from the complement
 needs: 062.add-point 002.exists-isomorphism
 test: ([3],0)≅([3],2). not: there is only one isomorphism ([3],0)→([3],2).
 from: api:062-A01 leaf:062-r01 ; Mathlib.Logic.Equiv.Option

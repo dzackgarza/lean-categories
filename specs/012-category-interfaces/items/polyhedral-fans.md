@@ -29,7 +29,7 @@ why: locally finite: truth, a limit ray in the interior destroys the local toric
 origin: native
 compute: Finite orbit data.
 engines: Oscar: polyhedral_fan (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/PolyhedralGeometry/fans.md)
-formal: new (set of cones)
+formal: lean-categories LeanCategories.Lattices.Valued.Fan (finite sets of salient rational cones with faces and intersections) ; new locally finite and Γ-admissible fans and the order by refinement
 needs: polyhedral-fans.from-cones
 test: {0}; the infinite periodic fan of a Hilbert modular cusp. not: every locally finite set of cones is a fan.
 from:  ; spec 006 FR-009; spec 008 FR-009
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Arrangements: Γ-orbits of hyperplanes, locally finite in C.
 engines: none
-formal: new (Looijenga, locally rational decompositions)
+formal: lean-categories LeanCategories/Lattices/Valued/LocallyRationalDecomposition.lean (IsLocallyRationalDecomposition: Looijenga's Definition 4.2 for a cone in the real form of a rational space) ; new Γ-invariance for one cone and pullback along embeddings
 needs: rational-cones.face-lattice
 test: Trivial semifan: faces of C^{rc}. not: every semifan is a fan (one hyperplane arrangement with infinite stabilizers).
 from:  ; spec 008 FR-010 semifan axioms; FOUNDATIONS Def. 58.5
@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: Containment tests.
 engines: Sage: RationalPolyhedralFan.common_refinement (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/fan.html); Oscar: common_refinement (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/PolyhedralGeometry/polyhedral_complexes.md)
-formal: new (order on cone sets)
+formal: lean-categories LeanCategories/Lattices/Valued/FibreRefinement.lean (Refines: every member lies in a member of the coarser set, reflexive and transitive) ; new equality of supports and the common refinement
 needs: polyhedral-fans.semifan rational-cones.operations
 test: Stellar subdivision. not: any two complete fans are comparable.
 from:  ; spec 006 FR-005 coarsening
@@ -94,7 +94,7 @@ why: finite Σ: compactness
 origin: native
 compute: Linear programming for polytopality.
 engines: Sage: RationalPolyhedralFan.is_complete, RationalPolyhedralFan.is_smooth, RationalPolyhedralFan.is_polytopal, RationalPolyhedralFan.primitive_collections (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/fan.html); Oscar: is_complete, is_regular (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/CommutativeAlgebra/homological_algebra.md); Macaulay2: isPolytopal (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Polyhedra/html/index.html)
-formal: new (.fan)
+formal: lean-categories LeanCategories.Lattices.Valued.Fan.support, LeanCategories.Lattices.Valued.Fan.IsComplete ; mathlib PointedCone.IsSimplicial (one cone) ; new smooth and polytopal fans and f-vector and primitive collections
 needs: polyhedral-fans.from-cones rational-cones.predicates
 test: All complete 2-dimensional fans are polytopal. not: every complete smooth 3-dimensional fan is.
 from: cap:discrete-geometry.cones-fans-and-polyhedral-complexes
@@ -146,7 +146,7 @@ why: none
 origin: native
 compute: Incidence data.
 engines: Sage: PolyhedralComplex, PolyhedralComplex.subdivide, PolyhedralComplex.chain_complex, PolyhedralComplex.join (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/polyhedral_complex.html); Oscar: polyhedral_complex (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/TropicalGeometry/variety.md)
-formal: mathlib Geometry.SimplicialComplex
+formal: mathlib Geometry.SimplicialComplex (all cells simplices) ; new polyhedral cells and the remaining operations
 needs: convex-polyhedra.face-lattice
 test: Boundary of a cube. not: recession cones always form a fan.
 from: cap:discrete-geometry.cones-fans-and-polyhedral-complexes

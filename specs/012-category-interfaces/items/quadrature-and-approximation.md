@@ -15,7 +15,7 @@ why: finite partition; on overlaps the pieces would have to agree
 origin: native
 compute: sort breakpoints, refine
 engines: Sage: sage.functions.piecewise PiecewiseFunction.EvaluationMethods.{pieces, domains, domain, expressions, expression_at, end_points, extension, restriction, piecewise_add, unextend_zero, critical_points, items} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions), sage.functions.piecewise PiecewiseFunction.simplify, sage.functions.other Function_cases
-formal: mathlib Set.piecewise | mathlib Function.extend
+formal: mathlib Set.piecewise, Function.extend
 needs: 001.coproduct interval-unions.normal-form
 test: |x| is −x on (−∞,0) and x on [0,∞); not: a function with polynomial pieces is continuous at the breakpoints.
 from: cap:functions.symbolic-and-special; Sage names of the same operation: functions.piecewise *
@@ -54,7 +54,7 @@ why: n nodes are finite data; Gauss reaches the maximal degree 2n−1 with posit
 origin: native
 compute: zeros of orthogonal polynomials by Newton iteration
 engines: Sage: sage.numerical.gauss_legendre {nodes, integrate_vector, integrate_vector_N} (https://github.com/sagemath/sage/tree/10.9/src/sage/numerical)
-formal: mathlib trapezoidal_integral | mathlib trapezoidal_error_le | new Gauss quadrature
+formal: mathlib trapezoidal_integral, trapezoidal_error_le (composite trapezoidal rule with error bound) ; new for the other rules and the degree of exactness
 needs: quadrature-and-approximation.interpolation special-functions.orthogonal-polynomials
 test: the two-point Gauss rule on [−1,1] uses ±1/√3 and is exact for cubics; not: an n-point rule is exact in degree 2n.
 from: cap:numerical.analysis; Sage names of the same operation: numerical.gauss_legendre *
@@ -67,7 +67,7 @@ why: convergence needs Riemann integrability; Monte Carlo needs finite variance 
 origin: native
 compute: adaptive bisection on the largest estimated error
 engines: Sage: sage.calculus.integration {numerical_integral, monte_carlo_integral} (https://github.com/sagemath/sage/tree/10.9/src/sage/calculus), sage.calculus.calculus nintegral, sage.symbolic.expression Expression.nintegral (https://github.com/sagemath/sage/tree/10.9/src/sage/symbolic), sage.functions.piecewise PiecewiseFunction.EvaluationMethods.{trapezoid, integral} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions)
-formal: mathlib intervalIntegral
+formal: mathlib intervalIntegral (the integral that is approximated), ProbabilityTheory.strong_law_ae (convergence of Monte Carlo means) ; new for the approximations and their estimates
 needs: quadrature-and-approximation.quadrature-rule real-enclosures.verified-integral
 test: a Monte Carlo estimate halves its standard error with four times as many samples; not: agreement of two quadrature orders bounds the true error.
 from: cap:numerical.definite-integration cap:calculus.documented-operations cap:functions.symbolic-and-special; Sage names of the same operation: calculus.integration *
@@ -93,7 +93,7 @@ why: exact for polynomials of degree below the number of nodes
 origin: native
 compute: Fornberg recursion
 engines: none
-formal: mathlib fwdDiff
+formal: mathlib fwdDiff, fwdDiff_iter_eq_sum_shift, shift_eq_sum_fwdDiff_iter (differences and Newton's forward form) ; new for difference weights on arbitrary nodes, order of accuracy and Richardson extrapolation
 needs: quadrature-and-approximation.interpolation
 test: Δ^n of a degree n monic polynomial is n!; not: the weights for the second derivative are independent of the nodes.
 from: none
@@ -106,7 +106,7 @@ why: dimension n+1 of the subspace is finite; the Haar condition gives uniquenes
 origin: native
 compute: Remez exchange
 engines: none
-formal: mathlib ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints | new alternation theorem
+formal: mathlib exists_polynomial_near_of_continuousOn, ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints (density), Polynomial.Chebyshev.leadingCoeff_le_of_forall_abs_le_one (extremal property of Chebyshev polynomials) ; new for best approximation, the alternation theorem and the Remez algorithm
 needs: special-functions.orthogonal-polynomials
 test: the best constant for f = x on [0,1] is 1/2; not: best uniform approximation is a linear map in f.
 from: none

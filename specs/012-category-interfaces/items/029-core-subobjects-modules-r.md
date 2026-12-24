@@ -158,7 +158,7 @@ why: M free of finite rank over a PID (truth): in M=Z/2+Z/4 the subgroups genera
 origin: native
 compute: Smith form (matrices-r.smith-form); finite M: orbit computation.
 engines: AbstractAlgebra: snf (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/InvariantFactorDecomposition.jl)
-formal: new from the stacked basis theorem, Mathlib Submodule.smithNormalForm
+formal: new from the stacked basis theorem, mathlib Submodule.smithNormalForm, Submodule.quotientEquivDirectSum (M/S as a sum of cyclic modules when rank S=rank M)
 needs: 029.isomorphism 030.isomorphism-decision 029.quotient
 test: Z(1,2) and Z(1,0) in Z^2 are in one orbit. not: Z(2,0) and Z(1,0) are.
 from: api:029-A04 leaf:029-r04 ; standard theory
@@ -171,7 +171,7 @@ why: Commutativity as in 025.torsion.
 origin: derived 028.saturation 025.torsion
 compute: as 028.saturation.
 engines: none
-formal: mathlib Submodule.torsion
+formal: mathlib Submodule.torsion (tors of a module over a commutative semiring) ; lean-categories LeanCategories.Lattices.Valued.saturation (sat(S), R a domain) ; new for sat(S) over a commutative ring and the isomorphism sat(S)/S≅tors(M/S)
 needs: 028.saturation 025.torsion 029.quotient
 test: For Z(2,4) in Z^2 it is Z/2. not: it is an invariant of the module S alone.
 from: api:029-A04 leaf:029-r04 ; Mathlib, the declaration under formal
@@ -184,7 +184,7 @@ why: Finite length replaces "finite index" when R is not Z (truth): lines over a
 origin: derived 028.intersection 025.length
 compute: finitely generated over Z: rank S=rank T=rank S∩T.
 engines: none
-formal: mathlib Subgroup.Commensurable
+formal: mathlib Subgroup.Commensurable, Subgroup.Commensurable.trans (finite index, any group: the case over ℤ with finitely generated quotients) ; new for finite length over R
 needs: 028.intersection 025.length
 test: 2Z and 3Z in Q. not: Z(1,0) and Z(0,1) in Z^2.
 from: ; Mathlib, the declaration under formal
@@ -197,7 +197,7 @@ why: k finite is a choice of index poset; any poset is allowed as index.
 origin: derived 028.order
 compute: as 029.isomorphism, member by member.
 engines: none
-formal: mathlib LTSeries
+formal: mathlib CategoryTheory.ComposableArrows (chains in any category, with their morphisms), LTSeries (strict chains, without morphisms) ; new for the groupoid of chains of submodules
 needs: 028.order 029.isomorphism
 test: Complete flags of K^n form one orbit of Aut(K^n). not: pairs of flags form one orbit.
 from: ; Mathlib, the declaration under formal

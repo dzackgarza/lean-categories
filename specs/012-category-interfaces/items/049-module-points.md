@@ -184,7 +184,7 @@ why: none
 origin: derived 026.limits 025.pushout
 compute: as the constituents.
 engines: none
-formal: new from 026.limits and 025.pushout
+formal: mathlib CategoryTheory.Functor.Elements (the category), CategoryTheory.Functor.Elements.instHasLimitsOfShape, CategoryTheory.Functor.Elements.instCreatesLimitsOfShapeπ (limits in the category of elements of a limit-preserving functor) ; new for limits of 026 and the coproducts of a fibre
 needs: 026.limits 025.pushout 049.projection
 test: (Z,1)+(Z,1)=(Z,1) in the fibre over Z. not: the coproduct is (M+N,(x,y)).
 from: ; standard theory

@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Any R; b is given by its values on pairs of generators, checked on relations of M; for finitely presented M, W over a ring with solvable linear systems the check is finite.
 engines: none
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilWForm
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.of (object of the Grothendieck construction LeanCategories.Modules.Bilinear.Valued.BilWFormCat), CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilWForm ; new for the equivalence with the comma category (T ↓ Id)
 needs: 025.tensor
 test: formed(ℤ, ℤ, xy) has b(2,3) = 6. not: (x,y) ↦ x² y is a bilinear map ℤ × ℤ → ℤ.
 from: api:031-A01 leaf:031-r01
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Check α(b(e_i,e_j)) = b'(f e_i, f e_j) on generators e_i of M; decidable when M is finitely generated and equality in W' is decidable.
 engines: none
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilWForm (morphisms of the same category)
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.homMk, LeanCategories.Modules.Bilinear.Valued.BilWFormCat.hom_ext, LeanCategories.Modules.Bilinear.Valued.BilWFormCat.carrierMap_comp, LeanCategories.Modules.Bilinear.Valued.BilWFormCat.valueMap_comp
 needs: 031.formed 025.hom-module
 test: (x ↦ 2x, w ↦ 4w) is an endomorphism of (ℤ,ℤ,xy). not: (x ↦ 2x, w ↦ 2w) is one.
 from: api:031-A02 leaf:031-r02 api:031-A04 leaf:031-r04
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Inverting a given pair: linear algebra. Existence of a pair between two lattices over ℤ is decidable (reduction theory); over ℤ[x_1..x_n] no algorithm is known in general, so the decision is offered on arithmetic subcategories only.
 engines: none
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilWForm (isomorphisms of the category)
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.isoMk (from bijective f and α) ; new for the converse as a statement and for the decision problem
 needs: 031.hom
 test: (ℤ,ℤ,xy) ≅ (ℤ,ℤ,−xy) by (id, −1). not: these two are isomorphic by a pair with α = id.
 from: api:031-A04 leaf:031-r04
@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: Projection of data.
 engines: none
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilWFormCarrier
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.carrierFunctor (expression CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilWFormCarrier) ; new for the two adjoints
 needs: 031.hom 031.free-form 031.zero-form
 test: Carrier(ℤ²,ℤ,dot product) = ℤ². not: Carrier is faithful: (0, α) and (0, α') on (0,ℤ,0) have the same carrier map 0.
 from: api:031-A01 leaf:031-r01 api:031-A03 leaf:031-r03
@@ -68,7 +68,7 @@ why: none
 origin: native
 compute: Projection of data.
 engines: none
-formal: new (second projection of the comma category)
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.valueProjection ; new for the left adjoint and the absence of a right adjoint
 needs: 031.hom 031.value-only
 test: Value(ℤ²,ℤ,dot) = ℤ. not: Value preserves binary coproducts: (ℤ,0) ⊔ (ℤ,0) has value module ℤ² by 031.colimit.
 from: api:031-A03 leaf:031-r03
@@ -81,7 +81,7 @@ why: none
 origin: native
 compute: Data construction.
 engines: none
-formal: new (comma category and the initial object of Mod_R)
+formal: new from LeanCategories.Modules.Bilinear.Valued.BilWFormCat.of and the zero module
 needs: 031.hom
 test: Hom((0,ℤ,0),(ℤ²,ℤ,dot)) ≅ ℤ. not: V is right adjoint to Value.
 from:  ; comma category structure
@@ -94,7 +94,7 @@ why: none
 origin: native
 compute: Data construction.
 engines: none
-formal: new (comma category and the terminal object of Mod_R)
+formal: new from LeanCategories.Modules.Bilinear.Valued.BilWFormCat.of and the zero module
 needs: 031.hom
 test: Hom((ℤ²,ℤ,dot),(ℤ,0,0)) ≅ ℤ². not: Hom((ℤ,0,0),(ℤ,ℤ,xy)) ≅ ℤ; it is 0, since f(x)² = 0 forces f = 0.
 from:  ; comma category structure
@@ -107,7 +107,7 @@ why: none
 origin: native
 compute: M⊗M for finitely presented M from generators e_i⊗e_j; any module with a presentation has one.
 engines: none
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilWForm (object M ⊗ M with the identity structure map)
+formal: new from LeanCategories.Modules.Bilinear.Valued.BilWFormCat.of with the identity of M⊗M, and TensorProduct.lift
 needs: 031.hom 025.tensor
 test: On M = ℤ² the value module is ℤ⁴. not: its value module is Sym²(ℤ²) = ℤ³ (that is universal for symmetric forms only).
 from:  ; comma category structure
@@ -120,7 +120,7 @@ why: none
 origin: native
 compute: Bilinear expansion on coordinates in generators; exact when R has exact arithmetic.
 engines: Sage: FreeModuleElement.inner_product (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module_element.pyx)
-formal: mathlib LinearMap.BilinMap (evaluation of an element of M →ₗ M →ₗ W)
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.pairing, LeanCategories.Modules.Bilinear.Valued.BilWFormCat.form ; mathlib LinearMap.BilinMap
 needs: 031.formed 025.forget-to-sets 001.product
 test: For the form with matrix [[0,1],[0,0]] on ℤ², b(e1,e2) = 1. not: b(e2,e1) = 1.
 from: api:031-A03 leaf:031-r03
@@ -133,7 +133,7 @@ why: none
 origin: native
 compute: Finitely presented M: images of generators as homomorphisms.
 engines: none
-formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.leftRadical (the map whose kernel this is)
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.adjoint ; mathlib TensorProduct.lift.equiv (the tensor-Hom bijection)
 needs: 031.pairing 025.hom-module
 test: For matrix G on R^n acting by b(x,y) = xᵀGy, λ(x) is the functional xᵀG. not: λ is natural for all morphisms as a map M → Hom(M,W) of functors; Hom(M,W) is contravariant in M.
 from: api:031-A03 leaf:031-r03
@@ -146,7 +146,7 @@ why: none
 origin: derived 031.transpose 031.left-adjoint-map
 compute: As 031.left-adjoint-map.
 engines: none
-formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.rightRadical (the map whose kernel this is)
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.rightAdjoint, LeanCategories.Modules.Bilinear.Valued.BilWFormCat.IsSymmetric ; mathlib LinearMap.flip (bᵗ)
 needs: 031.left-adjoint-map 031.transpose
 test: For G = [[0,1],[0,0]]: ρ(e2) = (x ↦ x1), ρ(e1) = 0. not: ρ(e2) = 0 for this form.
 from: api:031-A03 leaf:031-r03
@@ -159,7 +159,7 @@ why: none
 origin: native
 compute: Swap of arguments.
 engines: none
-formal: mathlib LinearMap.BilinForm.flip
+formal: mathlib LinearMap.flip (bᵗ for any value module; LinearMap.BilinForm.flip is W=R) ; new for the functor
 needs: 031.hom
 test: bᵗᵗ = b. not: (M,W,b) ≅ (M,W,bᵗ) always: on M = ℤ ⊕ ℤ/2 with b((a,s),(a',s')) = s a' ∈ ℤ/2, rad_L = ℤ ⊕ 0 and rad_R = 2ℤ ⊕ ℤ/2 are not isomorphic.
 from:  ; spec 003 FR-004
@@ -172,7 +172,7 @@ why: none
 origin: native
 compute: Kernel of a linear map M → Hom(M,W); finitely presented M,W over a coherent ring with solvable linear systems.
 engines: none
-formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.leftRadical
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.leftRadical, LeanCategories.Modules.Bilinear.Valued.BilWFormCat.rightRadical
 needs: 031.left-adjoint-map 025.kernel 028.submodule
 test: For [[0,1],[0,0]] on ℤ²: rad_L = ℤe2, rad_R = ℤe1. not: rad_L = rad_R for every form.
 from: api:031-A03 leaf:031-r03 ; spec 003 FR-004
@@ -211,7 +211,7 @@ why: no hypothesis on M: for non-free or infinite M the two conditions stay diff
 origin: native
 compute: Vanishing of a kernel; matrices of full column and row rank over a domain.
 engines: none
-formal: mathlib LinearMap.Nondegenerate
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.IsNondegenerate, LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.isNondegenerate_iff_radicals_eq_bot, LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.isLeftNondegenerate_iff_leftRadical_eq_bot, LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.isRightNondegenerate_iff_rightRadical_eq_bot ; mathlib LinearMap.Nondegenerate, LinearMap.separatingLeft_iff_ker_eq_bot
 needs: 031.left-radical
 test: (ℤ,ℤ,2xy) is nondegenerate. not: left separating implies right separating: on ℤ^(ℕ) with b(e_i,e_j) = 1 if j = i+1 and 0 otherwise, rad_L = 0 and rad_R = ℤe_0.
 from:  ; spec 003 FR-004
@@ -224,7 +224,7 @@ why: biduality (last sentence): truth, ρ_b = λ_b^*∘η_M with λ_b^* = Hom(λ
 origin: native
 compute: Radical and defect vanish; for a Gram matrix over R, the determinant is a unit.
 engines: none
-formal: mathlib LinearMap.IsPerfPair
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.IsLeftPerfect, LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.IsRightPerfect, LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.IsPerfect ; mathlib LinearMap.IsPerfPair (W=R only) ; new for the comparison with the biduality map
 needs: 031.left-radical 031.left-defect
 test: (ℤ,ℤ,xy) is perfect. not: (ℤ,ℤ,2xy) is perfect, although nondegenerate.
 from:  ; spec 003 FR-004
@@ -237,7 +237,7 @@ why: none
 origin: native
 compute: Compose b with α on generators.
 engines: none
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModuleChangeValue
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.valueBaseChangeObject, LeanCategories.Modules.Bilinear.Valued.valueBaseChangeHom, LeanCategories.Modules.Bilinear.Valued.valueBaseChangeHom_isStronglyCocartesian (cocartesian over α for the value projection) ; new for the functor to pairs (Carrier, Value)
 needs: 031.hom
 test: Changing (ℤ,ℤ,xy) along ℤ → ℤ/2 gives a form with b(1,1) = 1. not: change of value preserves nondegeneracy: (ℤ,ℤ,2xy) changed along ℤ → ℤ/2 is 0.
 from: api:031-A05 leaf:031-r05 api:031-A09 leaf:031-r09
@@ -250,7 +250,7 @@ why: none
 origin: native
 compute: Apply q to values on generators.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.baseChangeBilWForm
+formal: lean-categories LeanCategories.Lattices.Valued.baseChangeBilWForm, LeanCategories.Lattices.Valued.baseChangeAlong ; new for the restriction functor and the adjunction
 needs: 031.hom 025.extension-of-scalars 025.restriction-of-scalars
 test: ℤ → ℚ sends (ℤ,ℤ,2xy) to (ℚ,ℚ,2xy), which is perfect. not: base change preserves zero radicals: along ℤ → ℤ/2 the form 2xy becomes 0.
 from: api:031-A05 leaf:031-r05 api:031-A09 leaf:031-r09
@@ -263,7 +263,7 @@ why: none
 origin: native
 compute: Identity on representatives.
 engines: none
-formal: new (definitional comparison for the comma category)
+formal: lean-categories LeanCategories.Lattices.Valued.baseChangeAlong_comp_valueProjection (Value: equality of functors), LeanCategories.Lattices.Valued.carrierMap_baseChangeBilWForm_map (Carrier: on morphisms) ; new for the isomorphism of functors for Carrier
 needs: 031.base-change 031.carrier 031.value
 test: At (ℤ²,ℤ,dot), q: ℤ → 𝔽_5, the component is id of 𝔽_5². not: the cell also identifies rad(q_*b) with S⊗rad(b) for all q.
 from: api:031-A09 leaf:031-r09
@@ -276,7 +276,7 @@ why: flat: truth, 2xy over ℤ → ℤ/2 has rad 0 before and 𝔽_2 after; fini
 origin: native
 compute: Compare the two kernels.
 engines: none
-formal: new (Module.FinitePresentation base change of Hom)
+formal: mathlib LinearMap.tensorKerEquiv (flat base change of a kernel), Module.FinitePresentation.isBaseChange_map (flat base change of Hom_R(M,W) for M finitely presented) ; new for the two isomorphisms of the form
 needs: 031.base-change 031.left-radical 031.left-defect
 test: For ℤ → ℚ and diag(0,2): both radicals are one-dimensional. not: it holds along ℤ → ℤ/2.
 from:  ; spec 003 FR-004
@@ -289,7 +289,7 @@ why: none
 origin: native
 compute: Finite diagrams of finitely presented modules over a coherent ring; products of enumerated families by coordinates.
 engines: none
-formal: new (limits in a comma category)
+formal: new from CategoryTheory.Comma.coneOfPreservesIsLimit, CategoryTheory.Comma.hasLimit (limits in a comma category) after the equivalence of LeanCategories.Modules.Bilinear.Valued.BilWFormCat with (T ↓ Id)
 needs: 031.hom 001.limit 025.product 025.kernel
 test: (ℤ,ℤ,xy) × (ℤ,ℤ,xy) = (ℤ²,ℤ²,((x,x'),(y,y')) ↦ (xy,x'y')). not: its value module is ℤ.
 from:  ; comma category structure
@@ -302,7 +302,7 @@ why: none
 origin: native
 compute: Pushout of finitely presented modules for finite diagrams.
 engines: none
-formal: new (pushout in Mod_R over the tensor square)
+formal: new (CategoryTheory.Comma.hasColimit does not apply: M↦M⊗M does not preserve colimits) ; the case of a cokernel is lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.cokernelIsColimit
 needs: 031.hom 031.free-form 001.colimit 025.direct-sum 025.cokernel
 test: The coproduct of (M,W,b), (M',W',b') has value W ⊕ W' ⊕ (M⊗M') ⊕ (M'⊗M). not: the coproduct is (M⊕M', W⊕W', b⊕b').
 from:  ; comma category structure
@@ -315,7 +315,7 @@ why: none
 origin: derived 031.limit 025.kernel
 compute: Two kernel computations.
 engines: none
-formal: new (kernel in a comma category)
+formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Kernels.formedKernel, CasCatalogue.Modules.Bilinear.Valued.Kernels.formedKernelInclusion (fixed value module) ; new for the kernel of the value map and the universal property
 needs: 031.limit
 test: The kernel of (mod 2, mod 2): (ℤ,ℤ,xy) → (ℤ/2,ℤ/2,xy) is (2ℤ,2ℤ,xy). not: its value module is 4ℤ, the submodule generated by the values of the pairing on 2ℤ.
 from:  ; spec 003 FR-005
@@ -341,7 +341,7 @@ why: none
 origin: native
 compute: Tensor of presentations.
 engines: none
-formal: mathlib LinearMap.BilinForm.tmul (case W = R)
+formal: mathlib LinearMap.BilinMap.tmul (any W, W') ; new for the symmetric monoidal structure and the two strong monoidal functors
 needs: 031.hom 025.tensor
 test: The tensor of matrices G, G' is the Kronecker product G⊗G'. not: the radical of a tensor product is the tensor product of the radicals: 0-form ⊗ unit form on ℤ ⊗ ℤ has radical ℤ while ℤ ⊗ 0 = 0.
 from: m:forms:tensor_product
@@ -354,7 +354,7 @@ why: none
 origin: native
 compute: Scalar multiplication.
 engines: none
-formal: new (bilinearity)
+formal: new from LeanCategories.Modules.Bilinear.Valued.BilWFormCat.homMk and bilinearity
 needs: 031.hom
 test: For r = −1 it is (−id, id), an isometry of every form. not: (r·, r·) is an endomorphism for every r.
 from:  ; spec 003 FR-032

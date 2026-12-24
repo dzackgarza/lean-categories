@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: no computation
 engines: Sage: sage.categories.lie_algebras_with_basis LieAlgebrasWithBasis.ParentMethods.{module, from_vector} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras_with_basis.html), sage.categories.lie_algebras_with_basis LieAlgebrasWithBasis.ElementMethods.to_vector, sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ElementMethods.to_vector (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html)
-formal: mathlib Module.Basis
+formal: mathlib Module.Basis, Module.Basis.repr (target objects and coordinates) ; new for the functor
 needs: 054.basis 056.coordinates
 test: the coordinates of [e,f] in (e,h,f) are (0,1,0); not: the coordinates of an element are the same in every basis.
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ElementMethods.to_vector op:lie_algebras_with_basis:LieAlgebrasWithBasis.ElementMethods.to_vector op:lie_algebras_with_basis:LieAlgebrasWithBasis.ParentMethods.from_vector op:lie_algebras_with_basis:LieAlgebrasWithBasis.ParentMethods.module cap:algebras.lie-core-and-structure-coefficients; Sage names of the same operation: algebras.lie_algebras.lie_algebra_element StructureCoefficientsElement.to_vector algebras.lie_algebras.structure_coefficients LieAlgebraWithStructureCoefficients.{from_vector, module, term} algebras.lie_algebras.lie_algebra {LieAlgebra.term, LieAlgebra.get_order, LieAlgebraFromAssociative.Element.monomial_coefficients} algebras.lie_algebras.lie_algebra_element LieSubalgebraElementWrapper.monomial_coefficients
@@ -80,7 +80,7 @@ why: free module: for general R-modules L the map L → U(L) can fail to be inje
 origin: native
 compute: I computable with computable order; straightening b_j b_i = b_i b_j + [b_j,b_i]
 engines: Sage: sage.categories.lie_algebras_with_basis LieAlgebrasWithBasis.ParentMethods.pbw_basis (https://doc.sagemath.org/html/en/reference/categories/sage/categories/lie_algebras_with_basis.html), sage.categories.lie_algebras_with_basis LieAlgebrasWithBasis.ElementMethods.lift, sage.algebras.lie_algebras.poincare_birkhoff_witt PoincareBirkhoffWittBasis.lie_algebra (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/poincare_birkhoff_witt.html), sage.algebras.lie_algebras.free_lie_algebra FreeLieAlgebra.Lyndon.pbw_basis (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/free_lie_algebra.html); GAP: UniversalEnvelopingAlgebra (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gi); Oscar: universal_enveloping_algebra (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebra.jl)
-formal: new basis of UniversalEnvelopingAlgebra indexed by Multiset I
+formal: lean-categories LeanCategories/Algebra/PBWFiltrationData.lean (pbwFiltrationData, PBWGradedPieceData: only the filtration of U(L) and its graded pieces) ; new for the theorem: basis of UniversalEnvelopingAlgebra indexed by Multiset I
 needs: lie-algebras.universal-enveloping-algebra
 test: in U(sl_2), f·e = e·f - h; not: the monomials e·f and f·e are both basis elements for the order e < h < f.
 from: op:lie_algebras_with_basis:LieAlgebrasWithBasis.ElementMethods.lift op:lie_algebras_with_basis:LieAlgebrasWithBasis.ParentMethods.pbw_basis cap:algebras.lie-enveloping-and-center cap:algebras.lie-standard-families
@@ -93,7 +93,7 @@ why: finite basis: the sum must be finite; nondegenerate: dual basis exists
 origin: native
 compute: finite I over a computable field or when the Gram matrix is invertible
 engines: Sage: sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.casimir_element (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html), sage.algebras.lie_algebras.poincare_birkhoff_witt PoincareBirkhoffWittBasis.casimir_element (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/poincare_birkhoff_witt.html)
-formal: new sum over a dual basis in UniversalEnvelopingAlgebra
+formal: lean-categories LeanCategories/Algebra/CasimirData.lean (casimirElementFromDualFamilies: the sum for given families) ; new for centrality, independence of the basis and higher elements
 needs: lie-algebras.killing-form lie-algebras-with-basis.pbw-basis
 test: for the trace form of sl_2, Ω = ef + fe + h²/2; not: ef + fe is central in U(sl_2(Q)).
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.casimir_element cap:algebras.lie-enveloping-and-center
@@ -119,7 +119,7 @@ why: finite rank: in the source the target category has finite bases; the functo
 origin: native
 compute: no computation
 engines: Sage: sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.as_finite_dimensional_algebra (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html)
-formal: new NonUnitalNonAssocRing structure from the bracket
+formal: mathlib LieRing.toNonUnitalNonAssocRing (the bracket as multiplication on the same group) ; new for the functor on based algebras
 needs: lie-algebras-with-basis.from-structure-constants
 test: in the algebra from sl_2, e·e = 0 and e·f = h; not: that algebra is associative.
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.as_finite_dimensional_algebra

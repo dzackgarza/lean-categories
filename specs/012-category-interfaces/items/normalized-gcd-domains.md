@@ -15,7 +15,7 @@ why: multiplicative: choosing representatives arbitrarily breaks ν(ab)=ν(a)ν(
 origin: native
 compute: a unit u(a) for each a
 engines: Sage: canonical_associate (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial.pyx), monic (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; AbstractAlgebra: canonical_unit (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Rings.jl) ; GAP: StandardAssociate (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib NormalizationMonoid ; normalize
+formal: mathlib NormalizationMonoid, normalize, Int.strongNormalizationMonoid, Polynomial.instNormalizationMonoid ; new for normal forms by a monomial order
 needs: integral-domains.associates-and-divisibility-order
 test: ν(−6)=6 and ν(2x+4)=x+2 in ℚ[x]; not: conjugation of ℤ[i] preserves a chosen ν.
 from: m:rings:canonical_associate m:rings:monic
@@ -28,7 +28,7 @@ why: not full: complex conjugation of ℤ[i]
 origin: native
 compute: nothing to compute
 engines: none
-formal: mathlib NormalizedGCDMonoid ; GCDMonoid
+formal: mathlib NormalizedGCDMonoid, GCDMonoid, UniqueFactorizationMonoid.toNormalizedGCDMonoid (every unique factorization domain, from a normalization) ; new for the functor and for the failure of fullness
 needs: normalized-gcd-domains.normal-form gcd-domains.gcd
 test: ℤ has the sections n↦|n| and those with signs (±) chosen on each prime; not: the fibre over ℤ is a point.
 from: Mathlib Algebra/GCDMonoid/Basic
@@ -41,7 +41,7 @@ why: none
 origin: derived normalized-gcd-domains.normal-form gcd-domains.gcd
 compute: gcd followed by ν
 engines: Sage: gcd (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py) ; AbstractAlgebra: gcd (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Fraction.jl) ; SymPy: gcd_list (https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py) ; GAP: Gcd (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib NormalizedGCDMonoid ; Finset.gcd ; Multiset.gcd
+formal: mathlib NormalizedGCDMonoid, normalize_gcd, gcd_comm, gcd_assoc, gcd_same, gcd_zero_left, gcd_mul_left, Finset.gcd, Multiset.gcd
 needs: normalized-gcd-domains.normal-form gcd-domains.gcd gcd-domains.lcm
 test: gcd(−4,6)=2; not: gcd(a,b)=gcd(b,a) for the unnormalised output of a remainder sequence.
 from: api:001-A37 leaf:001-r37 cap:euclidean.gcd m:rings:gcd m:rings:lcm

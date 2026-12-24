@@ -15,7 +15,7 @@ why: finite and characteristic 0: otherwise two coroots for the same root can ex
 origin: native
 compute: finite Φ: check of axioms
 engines: Oscar: root_system (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/BasisLieHighestWeight/src/BirationalSequence.jl); Sage: sage.combinat.root_system.root_system RootSystem (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_system.html), sage.combinat.root_system.cartan_type CartanType_abstract.root_system (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_type.html), sage.combinat.root_system.cartan_matrix CartanMatrix.root_system (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_matrix.html); GAP: RootSystem (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib RootPairing
+formal: mathlib RootPairing, RootPairing.IsRootSystem, RootPairing.mk'' (from roots and coroots over a field of characteristic 0), RootPairing.IsRootSystem.ext (the roots determine the coroots)
 needs: 025.dual
 test: {±1} ⊂ Q with coroots ±2 is type A1; not: {±1, 3} with coroots 2/x is a root system in Q.
 from: cap:combinatorics.enumeration-and-structures
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: swap of data
 engines: Sage: sage.combinat.root_system.root_lattice_realizations RootLatticeRealizations.ParentMethods.dual_type_cospace (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_lattice_realizations.html), sage.combinat.root_system.root_lattice_realizations RootLatticeRealizations.ElementMethods.to_dual_type_cospace; Oscar: dual (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/GModule/src/GModule.jl)
-formal: mathlib RootPairing.flip
+formal: mathlib RootPairing.flip, CartanMatrix.DynkinType.dual_B, CartanMatrix.DynkinType.dual_C (exchange of B and C, on types) ; new for the action on morphisms
 needs: root-systems.object
 test: the dual of a long root of B2 is short; not: the dual of B3 is isomorphic to B3.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.root_space RootSpace.to_coroot_space_morphism
@@ -54,7 +54,7 @@ why: finite: the sum over roots; ordered subfield: for the roots of the complex 
 origin: native
 compute: direct
 engines: Sage: sage.combinat.root_system.root_lattice_realizations RootLatticeRealizations.ElementMethods.{scalar, symmetric_form, norm_squared} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_lattice_realizations.html), sage.combinat.root_system.root_space RootSpaceElement.scalar (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_space.html), sage.combinat.root_system.weight_space WeightSpaceElement.scalar (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/weight_space.html); Oscar: dot (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/AlgebraicGeometry/ToricVarieties/Proj/constructors.jl); GAP: BilinearFormMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib RootPairing.RootForm
+formal: mathlib RootPairing.RootForm, RootPairing.rootForm_reflection_reflection_apply (invariance), RootPairing.rootForm_restrict_nondegenerate_of_ordered, RootPairing.rootForm_restrict_nondegenerate_of_isAnisotropic (nondegenerate on the span of the roots)
 needs: root-systems.object
 test: <α,β^∨><β,α^∨> ∈ {0,1,2,3} for non-proportional roots of a finite crystallographic system; not: <α,β^∨> = <β,α^∨> always.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.ambient_space AmbientSpaceElement.inner_product combinat.root_system.weight_lattice_realizations WeightLatticeRealizations.ElementMethods.symmetric_form combinat.root_system.type_affine AmbientSpace.Element.inner_product
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.root_system.root_lattice_realizations RootLatticeRealizations.ElementMethods.{reflection, associated_reflection} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_lattice_realizations.html), sage.combinat.root_system.ambient_space AmbientSpace.reflection (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/ambient_space.html), sage.combinat.root_system.root_lattice_realizations RootLatticeRealizations.ParentMethods.{projection, weyl_group}; Oscar: reflect (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/LieTheory/RootSystem.jl)
-formal: mathlib RootPairing.reflection
+formal: mathlib RootPairing.reflection, RootPairing.coreflection, RootPairing.reflection_sq, RootPairing.mapsTo_reflection_root, RootPairing.weylGroup
 needs: root-systems.object
 test: in A2, s_α β = α + β for simple α ≠ β; not: s_α fixes α.
 from: cap:combinatorics.enumeration-and-structures
@@ -93,7 +93,7 @@ why: coroots span: otherwise P has a vector space inside
 origin: native
 compute: finite Cartan type: Smith form of the Cartan matrix
 engines: Sage: sage.combinat.root_system.root_system RootSystem.{weight_lattice, weight_space, coweight_lattice, coweight_space} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_system.html), sage.combinat.root_system.weight_space WeightSpace (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/weight_space.html), sage.combinat.root_system.weight_lattice_realizations WeightLatticeRealizations.ElementMethods.to_weight_space (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/weight_lattice_realizations.html), sage.combinat.root_system.weight_space WeightSpaceElement.to_weight_space; Oscar: weight_lattice (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/LieTheory/RootSystem.jl)
-formal: new dual lattice of the coroot span
+formal: lean-categories LeanCategories/Algebra/IntegralWeightPredicates.lean (the set of integral weights of a Lie algebra with a Cartan subalgebra), LeanCategories/Algebra/RootSystemFundamentalGroup.lean (the quotient P/Q for given P and Q) ; new for P of a root system, Q ⊆ P and |P/Q| = det of the Cartan matrix
 needs: root-systems.scalar-product
 test: P/Q for D4 is Z/2×Z/2; not: P/Q for E8 is nontrivial.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.weight_space WeightSpaceElement.to_ambient
@@ -106,7 +106,7 @@ why: finite: classification; crystallographic: H3 has no integral structure
 origin: native
 compute: finite Φ; graph components and type recognition
 engines: Sage: sage.combinat.root_system.root_system RootSystem.is_irreducible (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_system.html); Oscar: root_system_type_with_ordering (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/LieTheory/RootSystem.jl), is_simple (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/FiniteRingUnits/src/Ktheory.jl)
-formal: mathlib RootPairing.IsIrreducible
+formal: mathlib RootPairing.IsIrreducible (definition), RootPairing.Base.equivOfCartanMatrixEq (the Cartan matrix determines the system), Matrix.IsFiniteCartan.hasDynkinType_addLeaf_A (a part of the classification) ; new for the decomposition, the complete classification and BC_n
 needs: root-systems.roots-and-coroots cartan-types.finite-type-classification
 test: {±e1, ±e2} is A1×A1; not: D4 is reducible.
 from: cap:combinatorics.enumeration-and-structures
@@ -119,7 +119,7 @@ why: finite type gives a Euclidean model; affine type needs the extra coordinate
 origin: native
 compute: tables; linear map in given bases
 engines: Sage: sage.combinat.root_system.root_system RootSystem.{ambient_space, ambient_lattice, coambient_space} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_system.html), sage.combinat.root_system.ambient_space AmbientSpace.{to_ambient_space_morphism, from_vector_notation, smallest_base_ring} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/ambient_space.html), sage.combinat.root_system.root_space RootSpace.to_ambient_space_morphism (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_space.html), sage.combinat.root_system.weight_space WeightSpace.to_ambient_space_morphism (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/weight_space.html), sage.combinat.root_system.root_lattice_realizations RootLatticeRealizations.ElementMethods.to_ambient (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_lattice_realizations.html)
-formal: mathlib RootPairing.ofBilinear
+formal: lean-categories LeanCategories/ForMathlib/HumphreysClassicalRootModels.lean, LeanCategories/ForMathlib/HumphreysE8RootModel.lean, LeanCategories/ForMathlib/HumphreysF4RootModel.lean, LeanCategories/ForMathlib/HumphreysExceptionalCrystallographicRootModels.lean (the root sets in coordinates over ℝ, without the axioms) ; mathlib Matrix.IsFiniteCartan.toRootPairing (a root system from its Cartan matrix) ; new for the proofs, the isometric map and the affine types
 needs: root-systems.object
 test: A2 lies in the plane x+y+z = 0 of Q³; not: e1 is a root of D4.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.type_* AmbientSpace.* combinat.root_system.ambient_space AmbientSpaceElement.{coerce_to_e6, coerce_to_e7, coerce_to_sl, to_ambient} combinat.root_system.root_lattice_realizations RootLatticeRealizations.ParentMethods.to_ambient_space_morphism combinat.root_system.type_reducible AmbientSpace.{ambient_spaces, component_types, inject_weights}
@@ -158,7 +158,7 @@ why: finite: otherwise strings can be infinite or broken; linearly independent: 
 origin: native
 compute: finite Φ: membership tests
 engines: none
-formal: mathlib RootPairing.chainTopCoeff, RootPairing.chainBotCoeff
+formal: mathlib RootPairing.setOfPred_root_add_zsmul_eq_Icc_of_linearIndependent, RootPairing.chainBotCoeff_sub_chainTopCoeff, RootPairing.chainBotCoeff_add_chainTopCoeff_le_three (with p = RootPairing.chainBotCoeff and q = RootPairing.chainTopCoeff)
 needs: root-systems.roots-and-coroots root-systems.reflection
 test: in G2 the string of a short simple root through the long simple root has p = 0, q = 3; not: in A2 a string has 3 roots.
 from: review: Bourbaki, Lie VI §1.3; Mathlib LinearAlgebra.RootSystem.Chain

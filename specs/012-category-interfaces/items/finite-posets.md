@@ -15,7 +15,7 @@ why: the hypothesis itself.
 origin: native
 compute: depends on the presentation of U(P).
 engines: none
-formal: mathlib FinPartOrd
+formal: mathlib FinPartOrd ; new for closure under products, coproducts, finite colimits and hom-posets
 needs: 008.poset 005.cardinality
 test: divisors of 12. not: (ℕ,≤).
 from: cat:finite_posets:FinitePosets m:orders:FinitePosets_n m:orders:cardinality
@@ -28,7 +28,7 @@ why: finite limits and colimits: truth, infinite products and coproducts leave t
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib FinPartOrd
+formal: mathlib FinPartOrd.hasForgetToPartOrd ; new for the creation of finite limits and colimits
 needs: finite-posets.is-finite
 test: 2-chain × 2-chain is finite. not: every limit of finite posets is finite.
 from: ; Mathlib Order/Category/FinPartOrd.lean
@@ -41,7 +41,7 @@ why: finiteness makes every topology Alexandrov: truth for the finite statement.
 origin: derived 082.alexandrov finite-posets.forget-to-partial-orders
 compute: immediate.
 engines: none
-formal: new finite T₀ spaces and finite posets
+formal: mathlib Topology.WithUpperSet, Topology.WithUpperSet.map, topToPreord, orderIsoSpecializationWithUpperSetTopology, homeoWithUpperSetTopologyorderIso (all preorders and Alexandrov-discrete spaces) ; new for the equivalence of categories and the finite T₀ case
 needs: 082.alexandrov finite-posets.is-finite
 test: the 2-chain ↔ Sierpiński space. not: a finite Hausdorff space corresponds to the 2-chain.
 from: ; survey 2.8
@@ -54,7 +54,7 @@ why: finiteness: truth, covers need not generate ≤ in an infinite poset such a
 origin: native
 compute: transitive reduction.
 engines: Sage: FinitePoset.hasse_diagram, cover_relations_graph (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Macaulay2: Posets::hasseDiagram (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html) ; Oscar: graph (https://docs.oscar-system.org/stable/Combinatorics/posets/)
-formal: new Hasse digraph of a finite poset; Mathlib has CovBy and WCovBy
+formal: mathlib CovBy, SimpleGraph.hasse (undirected), le_iff_reflTransGen_covBy ; new for the Digraph with adjacency CovBy and its characterization
 needs: 008.covers finite-posets.is-finite
 test: 2² has 4 edges. not: a triangle 0→1→2, 0→2 is a Hasse diagram.
 from: m:orders:hasse_diagram m:orders:cover_relations_graph
@@ -67,7 +67,7 @@ why: none for the definition on any poset; perfection concerns finite subgraphs.
 origin: native
 compute: listed for finite P.
 engines: Sage: FinitePoset.comparability_graph, incomparability_graph (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Macaulay2: Posets::comparabilityGraph, incomparabilityGraph (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html) ; Oscar: comparability_graph (https://docs.oscar-system.org/stable/Combinatorics/posets/)
-formal: mathlib SimpleGraph (the functor is new)
+formal: new (SimpleGraph.fromRel applied to ≤; mathlib has the relations IncompRel and Relation.SymmGen; perfection is new)
 needs: 008.lt
 test: of a chain: complete graph. not: the 5-cycle is a comparability graph.
 from: m:orders:comparability_graph m:orders:incomparability_graph
@@ -80,7 +80,7 @@ why: only finite chains are simplices: definition.
 origin: native
 compute: finite P: enumerate chains.
 engines: Sage: FinitePoset.order_complex, chains (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Macaulay2: Posets::orderComplex, chains (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: new order complex; Mathlib has the nerve of a preorder
+formal: mathlib CategoryTheory.nerve, PartialOrder.mem_nerve_nonDegenerate_iff_strictMono (nondegenerate simplices are the strict chains) ; new for the simplicial complex of finite chains
 needs: 008.is-chain
 test: Δ(2-antichain) is two points. not: Δ(P) is contractible for every P.
 from: m:orders:order_complex m:orders:chains
@@ -93,7 +93,7 @@ why: finiteness (ascending chain condition suffices): truth, ℕ is a lower set 
 origin: native
 compute: immediate.
 engines: Sage: FinitePosets.ParentMethods.antichains, order_ideal_generators, order_filter_generators (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_posets.html) ; Macaulay2: Posets::antichains (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: mathlib lowerClosure (the bijection for well-founded orders is new)
+formal: mathlib lowerClosure, upperClosure, IsAntichain.maximal_mem_lowerClosure_iff_mem, IsAntichain.minimal_mem_upperClosure_iff_mem (max(↓A) = A and min(↑A) = A) ; new for ↓max(I) = I in finite or well-founded orders and the bijection
 needs: 008.generated-lower-set 008.maximal-elements 008.is-antichain
 test: {4,6} ↔ ↓{4,6} in divisors of 12. not: divisors of 12 have 9 antichains (they have 10).
 from: m:orders:antichains m:orders:antichains_iterator op:finite_posets:FinitePosets.ParentMethods.antichains op:finite_posets:FinitePosets.ParentMethods.order_ideal_generators op:finite_posets:FinitePosets.ParentMethods.order_filter_generators
@@ -106,7 +106,7 @@ why: finiteness of P: truth for enumeration and counting; the lattice exists for
 origin: derived distributive-lattices.birkhoff-duality finite-posets.forget-to-partial-orders
 compute: exponential output; counting is #P-complete.
 engines: Sage: FinitePosets.ParentMethods.order_ideals_lattice, directed_subsets (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_posets.html) ; Macaulay2: Posets::distributiveLattice (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: mathlib OrderIso.lowerSetSupIrred
+formal: mathlib LowerSet, OrderIso.supIrredLowerSet, LowerSet.supIrred_iff_of_finite, LowerSet.supIrred_Iic (join-irreducibles of J(P) are the ↓x) ; new for |J(P)| = number of antichains and the enumeration
 needs: distributive-lattices.birkhoff-duality
 test: |J(n-antichain)| = 2^n. not: |J(n-chain)| = n.
 from: op:finite_posets:FinitePosets.ParentMethods.directed_subsets m:orders:random_order_ideal
@@ -158,7 +158,7 @@ why: finitely many variables is not needed for the definition; the toggles below
 origin: native
 compute: exact in K.
 engines: Sage: FinitePosets.ParentMethods.birational_free_labelling (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_posets.html)
-formal: new labellings of WithTop (WithBot P)
+formal: new (functions on WithBot (WithTop P))
 needs: bounded-posets.with-bounds 023.fraction-field 022.polynomial-ring
 test: for a one-point P the generic labelling has 3 variables. not: labels are required to be monotone.
 from: op:finite_posets:FinitePosets.ParentMethods.birational_free_labelling
@@ -210,7 +210,7 @@ why: totality: the value is in ℕ ∪ {∞} for infinite P.
 origin: derived 008.height-of-element finite-posets.forget-to-partial-orders
 compute: longest path, linear in the Hasse diagram.
 engines: Sage: FinitePoset.height, maximal_chain_length, level_sets (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html)
-formal: mathlib Order.krullDim (one less)
+formal: mathlib Set.chainHeight (number of elements of a longest chain), LTSeries.longestOf (such a chain), Order.krullDim, Order.krullDim_eq_iSup_height (one less) ; new for the level sets and their number
 needs: 008.height-of-element
 test: divisors of 12: 4. not: divisors of 12: 3.
 from: m:orders:height m:orders:maximal_chain_length m:orders:level_sets
@@ -327,7 +327,7 @@ why: finiteness: matrix inversion and finite rank K₀.
 origin: native
 compute: exact integer linear algebra.
 engines: Sage: FinitePoset.coxeter_transformation, coxeter_polynomial, coxeter_smith_form (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Macaulay2: Posets::coxeterPolynomial (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: new Coxeter transformation of a poset
+formal: new (from mathlib IncidenceAlgebra.zeta and IncidenceAlgebra.mu)
 needs: locally-finite-posets.zeta-function matrices-r.matrix matrices-r.smith-form
 test: 3-chain: x³+x²+x+1. not: 3-chain: (x−1)³.
 from: m:orders:coxeter_transformation m:orders:coxeter_polynomial m:orders:coxeter_smith_form
@@ -405,7 +405,7 @@ why: finiteness: truth, a uniform measure needs a finite set.
 origin: native
 compute: coupling from the past for lower sets; Markov chain with certified bound for linear extensions.
 engines: Sage: FinitePoset.random_order_ideal, random_linear_extension, random_maximal_chain, random_maximal_antichain, random_subposet (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html)
-formal: mathlib MeasureTheory.Measure.uniformOfFinset
+formal: mathlib MeasureTheory.Measure.uniformOfFinset ; new for the samplers and their laws
 needs: finite-posets.ideals-lattice 008.maximal-chains linear-extensions.linear-extensions-set
 test: each of the 3 lower sets of the 2-chain has probability 1/3. not: choosing covers uniformly step by step from below gives the uniform law on maximal chains of every poset.
 from: m:orders:random_order_ideal m:orders:random_linear_extension m:orders:random_maximal_chain m:orders:random_maximal_antichain m:orders:random_subposet
@@ -418,7 +418,7 @@ why: finite parameters.
 origin: native
 compute: listed; sizes grow as binomials, Bell or Catalan numbers.
 engines: Macaulay2: Posets::chain, booleanLattice, partitionLattice, dominanceLattice, ncpLattice, facePoset, intersectionLattice, lcmLattice (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html) ; Sage: posets catalogue (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/poset_examples.html) ; Oscar: maximal_ranked_poset, face_poset (https://docs.oscar-system.org/stable/Combinatorics/posets/)
-formal: new examples
+formal: mathlib Finpartition.instPartialOrder (set partitions by refinement), Matroid.IsFlat (flats), Finset.instLattice (2^n) ; new for dominance order, noncrossing partitions and face posets of polytopes
 needs: finite-posets.is-finite 008.poset
 test: noncrossing partitions of a 4-set: 14 elements. not: set partitions of a 4-set: 14 elements (15).
 from: op:posets:Posets.example

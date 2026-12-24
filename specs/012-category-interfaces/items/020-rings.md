@@ -496,7 +496,7 @@ why: none
 origin: native
 compute: for commutative finitely generated algebras by ideal membership on generators of S
 engines: none
-formal: mathlib Algebra.IsEpi (commutative case)
+formal: mathlib Algebra.isEpi_iff_forall_one_tmul_eq, Algebra.isEpi_of_surjective_algebraMap (R commutative, S an R-algebra), CommRingCat.epi_iff_epi, IsLocalization.epi (both commutative) ; new for noncommutative R
 needs: 020.hom 025.tensor
 test: ℤ→ℤ[1/2] is an epimorphism; not: ℤ→ℤ[i] is one (two morphisms ℤ[i]→ℂ agree on ℤ).
 from: Mathlib RingTheory/TensorProduct/IsEpi
@@ -626,7 +626,7 @@ why: none
 origin: native
 compute: computable from R and e; generators e r e
 engines: none
-formal: mathlib IsIdempotentElem.Corner
+formal: mathlib IsIdempotentElem.Corner, instRingCorner ; new for the equivalence of module categories when ReR=R ; IsMoritaEquivalent.matrix is the case of matrix rings
 needs: 020.idempotents
 test: E11 M_2(R) E11≅R; not: eRe is a subring of R (its unit is e).
 from: Mathlib Algebra/Ring/Idempotent
@@ -639,7 +639,7 @@ why: surjective: ℤ_(2)→ℚ sends 2 to a unit
 origin: native
 compute: finite rings; finite-dimensional algebras over perfect fields by trace forms; commutative affine algebras over a field: equals the nilradical
 engines: GAP: RadicalOfAlgebra (https://docs.gap-system.org/doc/ref/chap0.html) ; Hecke: radical (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/radical.jl)
-formal: mathlib Ring.jacobson
+formal: mathlib Ring.jacobson, Ring.jacobson_eq_sInf_isMaximal, Ideal.mem_jacobson_iff (left inverses), Ring.jacobson_quotient_jacobson, TwoSidedIdeal.jacobson_matrix ; new for the maximal right ideals and the units 1−rx
 needs: 020.two-sided-ideal 020.is-unit
 test: J(ℤ/12)=6ℤ/12ℤ; not: J(ℤ)≠0.
 from: Mathlib RingTheory/Jacobson/Radical
@@ -678,7 +678,7 @@ why: Ore condition: in ℤ⟨x,y⟩ no nonzero common left multiples of x and y 
 origin: native
 compute: computable with an algorithm for common multiples, e.g. skew polynomial rings over fields
 engines: Oscar: localization (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/localization_interface.jl)
-formal: mathlib OreLocalization
+formal: mathlib OreLocalization.OreSet, OreLocalization, OreLocalization.universalHom, OreLocalization.instDivisionRingNonZeroDivisors ; new for the universal inverting ring of an arbitrary S
 needs: 020.regular-elements 020.quotient 070.hom
 test: For D=ℚ[t][∂;d/dt], ∂^{-1}t is a well-defined fraction; not: every domain satisfies the Ore condition.
 from: m:rings:QuotientRing_nc ; Mathlib RingTheory/OreLocalization
@@ -691,7 +691,7 @@ why: none
 origin: native
 compute: computable from R,σ,δ; right division f=qg+r for g with invertible leading coefficient; so over a division ring every left ideal is principal
 engines: Sage: OrePolynomialRing (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/ore_polynomial_ring.py) ; Oscar: weyl_algebra (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/PBWAlgebra.jl) ; Macaulay2: WeylAlgebra option of polynomial rings (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/)
-formal: mathlib SkewMonoidAlgebra (case δ=0) ; SkewPolynomial
+formal: mathlib SkewPolynomial, SkewPolynomial.X_mul (δ=0, σ given as an action of Multiplicative ℕ) ; new for δ≠0 and the universal property
 needs: 020.hom 020.derivation
 test: In the Weyl algebra ℚ[t][∂], ∂t−t∂=1; not: degrees add in R[x;σ] for every R (R with zero divisors, or σ not injective).
 from: Sage ore_polynomial_ring
@@ -717,7 +717,7 @@ why: none
 origin: native
 compute: finite rings; finite-dimensional algebras by the center and radical
 engines: GAP: IsSimpleAlgebra (https://docs.gap-system.org/doc/ref/chap0.html) ; Hecke: is_simple (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl)
-formal: mathlib IsSimpleRing
+formal: mathlib IsSimpleRing, IsSimpleRing.matrix, IsSimpleRing.isField_center
 needs: 020.two-sided-ideal
 test: M_2(ℚ) is simple; not: ℤ/4 is simple.
 from: Mathlib RingTheory/SimpleRing
@@ -730,7 +730,7 @@ why: J(R)=0 alone does not suffice: ℤ has J=0 and is not semisimple
 origin: native
 compute: finite-dimensional algebras over ℚ, number fields, finite fields: split the center, then find D_i by maximal orders or norm equations
 engines: Hecke: decompose, components (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/Decompose.jl) ; GAP: DirectSumDecomposition (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing
+formal: mathlib IsSemisimpleRing, isSemisimpleRing_iff_pi_matrix_divisionRing, IsArtinianRing.isSemisimpleRing_iff_jacobson ; new for the uniqueness of the pairs (n_i,D_i)
 needs: 020.jacobson-radical 020.product-decomposition 020.matrix-ring 070.hom
 test: ℚ[S3]≅ℚ×ℚ×M_2(ℚ); not: F3[S3] is semisimple.
 from: Mathlib RingTheory/SimpleModule/WedderburnArtin
@@ -743,7 +743,7 @@ why: unit: the additive Prüfer group with zero multiplication is Artinian and n
 origin: native
 compute: not decidable from an arbitrary presentation; known for finite rings, ℤ-finite rings, iterated skew polynomial rings over Noetherian rings with σ bijective
 engines: Sage: is_noetherian (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/noetherian_rings.py) ; AbstractAlgebra: is_noetherian (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Module.jl)
-formal: mathlib IsNoetherianRing ; IsArtinianRing
+formal: mathlib IsNoetherianRing, IsArtinianRing (left ideals; the right conditions are those of the opposite ring), instIsNoetherianRingOfIsArtinianRing, instIsNoetherianRingMatrix
 needs: 020.quotient
 test: The ring [[ℤ,ℚ],[0,ℚ]] is right Noetherian and not left Noetherian; not: every subring of a Noetherian ring is Noetherian (k[x,xy,xy²,…]⊂k[x,y]).
 from: one-sided conditions differ

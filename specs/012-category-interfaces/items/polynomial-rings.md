@@ -41,7 +41,7 @@ why: domain (or regular leading coefficient): (2x+1)²=1 over ℤ/4
 origin: native
 compute: over a ring with undecidable equality the degree is not computable; for floating coefficients the leading term may be spurious
 engines: Sage: degree (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx), weighted_degree (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial.pyx) ; AbstractAlgebra: degree (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Poly.jl), total_degree (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/generic/MPoly.jl) ; Macaulay2: degree (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; PARI: poldegree (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Singular: deg (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm) ; SymPy: degree (https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py), total_degree (https://github.com/sympy/sympy/blob/master/sympy/polys/polyclasses.py) ; GAP: DegreeOfLaurentPolynomial (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib Polynomial.natDegree ; MvPolynomial.totalDegree ; MvPolynomial.weightedTotalDegree
+formal: mathlib Polynomial.degree, Polynomial.degree_mul, Polynomial.degree_mul_le, MvPolynomial.totalDegree, MvPolynomial.totalDegree_mul, MvPolynomial.totalDegree_mul_of_isDomain, MvPolynomial.degreeOf, MvPolynomial.weightedTotalDegree
 needs: polynomial-rings.coefficients
 test: deg(x²y+x)=3, deg_x=2; not: deg(x+(−x+1))=1.
 from: m:rings:degree m:rings:weighted_degree m:rings:Polynomial_generic_dense_inexact
@@ -93,7 +93,7 @@ why: S finite for finite rank
 origin: native
 compute: group terms by degree; enumerate compositions of d
 engines: Sage: homogeneous_components, is_homogeneous, homogenize (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial.pyx), monomials_of_degree (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial_ring_base.pyx) ; Oscar: homogeneous_component, is_homogeneous (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-graded.jl) ; Macaulay2: homogenize, isHomogeneous, basis (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: homog (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm) ; SymPy: homogenize (https://github.com/sympy/sympy/blob/master/sympy/polys/polyclasses.py)
-formal: mathlib MvPolynomial.homogeneousComponent ; MvPolynomial.IsHomogeneous ; MvPolynomial.homogeneousSubmodule
+formal: mathlib MvPolynomial.homogeneousComponent, MvPolynomial.IsHomogeneous, MvPolynomial.homogeneousSubmodule, MvPolynomial.gradedAlgebra, Polynomial.homogenize (the grading, and homogenisation of a polynomial in one variable) ; new (the count of monomials as a rank and homogenisation in several variables)
 needs: polynomial-rings.degree 046.product-traversal
 test: (x²+y)^h=x²+yt; k[x,y]_3 has dimension 4; not: x²+y is homogeneous for the standard grading.
 from: m:rings:homogeneous_components m:rings:is_homogeneous m:rings:homogenize m:rings:monomials_of_degree m:rings:polynomials m:rings:monics
@@ -119,7 +119,7 @@ why: char p: ∂(x^p)=0, so f'=0 does not imply constant
 origin: derived 022.derivation-module
 compute: termwise
 engines: Sage: derivative, gradient (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial.pyx) ; AbstractAlgebra: derivative (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Poly.jl) ; Macaulay2: diff, jacobian (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; PARI: deriv (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Singular: diff (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm) ; SymPy: diff (https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py) ; GAP: Derivative (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib MvPolynomial.pderiv ; Polynomial.derivative ; Polynomial.hasseDeriv
+formal: mathlib MvPolynomial.pderiv, MvPolynomial.mkDerivation, MvPolynomial.IsHomogeneous.sum_X_mul_pderiv, Polynomial.derivative, Polynomial.hasseDeriv
 needs: 022.derivation-module 022.polynomial-ring
 test: ∂_x(x²y)=2xy; not: ∂(fg)=∂f·∂g.
 from: api:001-A73 leaf:001-r73 m:rings:derivative m:rings:gradient
@@ -158,7 +158,7 @@ why: formal degrees are part of the data: under reduction the true degree can dr
 origin: native
 compute: write down
 engines: Sage: sylvester_matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial.pyx) ; AbstractAlgebra: sylvester_matrix (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Poly.jl) ; PARI: polsylvestermatrix (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: sylvester (https://github.com/sympy/sympy/blob/master/sympy/polys/subresultants_qq_zz.py)
-formal: mathlib Polynomial.sylvester
+formal: mathlib Polynomial.sylvester, Polynomial.sylvesterMap
 needs: polynomial-rings.coefficients matrices-r.matrix
 test: x²+bx+c, 2x+b: 3×3 with det 4c−b²; not: its size is deg f·deg g.
 from: m:rings:sylvester_matrix
@@ -171,7 +171,7 @@ why: formal degrees fixed for naturality: x+1,2x+1 mod 2
 origin: native
 compute: subresultant sequence, modular methods, evaluation–interpolation
 engines: Sage: resultant (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; AbstractAlgebra: resultant (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Poly.jl) ; PARI: polresultant (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Macaulay2: resultant (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: resultant (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm) ; SymPy: resultant (https://github.com/sympy/sympy/blob/master/sympy/polys/polyclasses.py) ; GAP: Resultant (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib Polynomial.resultant
+formal: mathlib Polynomial.resultant, Polynomial.resultant_comm, Polynomial.resultant_mul_right, Polynomial.resultant_eq_prod_eval, Polynomial.resultant_eq_zero_iff
 needs: polynomial-rings.sylvester-matrix
 test: Res(x²−2,x−1)=−1; not: Res(f,g)=0 implies a common root in R.
 from: m:rings:resultant
@@ -184,7 +184,7 @@ why: n fixed: as a polynomial of formal degree 2, 0x²+bx+c has disc b²
 origin: native
 compute: from the resultant, exact division by a done universally
 engines: Sage: discriminant (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial.pyx), universal_discriminant (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; AbstractAlgebra: discriminant (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Poly.jl) ; PARI: poldisc (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Macaulay2: discriminant (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; SymPy: discriminant (https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py) ; GAP: Discriminant (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib Polynomial.discr
+formal: mathlib Polynomial.discr, Polynomial.resultant_deriv (definition and the relation with the resultant), Cubic.discr_eq_prod_three_roots (degree three) ; new (the product over root differences in every degree and the product rule)
 needs: polynomial-rings.resultant polynomial-rings.partial-derivative
 test: x²+bx+c: b²−4c; x³+px+q: −4p³−27q²; not: disc(f)≠0 implies f irreducible.
 from: m:rings:discriminant m:rings:universal_discriminant
@@ -223,7 +223,7 @@ why: L a domain: x²−1 has four roots in ℤ/8, so Σm≤deg f fails; f≠0: e
 origin: native
 compute: linear factors over L; complex approximations by Aberth or companion eigenvalues, certified by discs; one root suffices for splitting-field steps
 engines: Sage: roots, any_root, complex_roots (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; AbstractAlgebra: roots (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/generic/Misc/Poly.jl) ; Hecke: roots (https://github.com/thofma/Hecke.jl/blob/master/src/Misc/Poly.jl) ; PARI: polroots, nfroots, polrootsmod (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Macaulay2: roots (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: laguerre (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm) ; SymPy: roots (https://github.com/sympy/sympy/blob/master/sympy/polys/polyroots.py), nroots (https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py) ; GAP: RootsOfPolynomial (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib Polynomial.roots ; Polynomial.rootMultiplicity ; Polynomial.card_roots'
+formal: mathlib Polynomial.roots, Polynomial.rootMultiplicity, Polynomial.card_roots', Polynomial.splits_iff_card_roots
 needs: 022.evaluation unique-factorization-domains.polynomial-factorisation
 test: x³−x²−x+1: roots 1 (2), −1 (1); not: every cubic over ℚ has a rational root.
 from: api:001-A44 leaf:001-r44 api:022-A09 leaf:022-r09 m:rings:roots m:rings:any_root m:rings:complex_roots cap:polynomials.univariate-factorization
@@ -236,7 +236,7 @@ why: f'(x_k) unit; over ℝ convergence is local: x³−2x+2 from 0 cycles 0,1
 origin: native
 compute: exact in ℚ (heights double), or with increasing precision
 engines: Sage: newton_raphson (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; PARI: polrootsreal (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: nsolve (https://github.com/sympy/sympy/blob/master/sympy/solvers/solvers.py)
-formal: mathlib Polynomial.newtonMap ; Polynomial.existsUnique_nilpotent_sub_and_aeval_eq_zero
+formal: mathlib Polynomial.newtonMap, Polynomial.aeval_pow_two_pow_dvd_aeval_iterate_newtonMap (quadratic growth of divisibility), Polynomial.existsUnique_nilpotent_sub_and_aeval_eq_zero (nilpotent value), hensels_lemma (p-adic integers) ; new (convergence in complete valued fields)
 needs: polynomial-rings.partial-derivative 022.evaluation
 test: x²−2 from 1: 3/2,17/12; not: the iteration converges from every start.
 from: m:rings:newton_raphson
@@ -249,7 +249,7 @@ why: char∤deg g for Ritt-type algorithms
 origin: native
 compute: Horner; Brent–Kung
 engines: Sage: compose_power, reverse, shift, reciprocal_transform (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; AbstractAlgebra: compose, shift_left (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Poly.jl), reverse (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Poly.jl) ; PARI: subst, polrecip (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: decompose (https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py), compose (https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py)
-formal: mathlib Polynomial.comp ; Polynomial.reverse ; Polynomial.taylor
+formal: mathlib Polynomial.comp, Polynomial.comp_assoc, Polynomial.natDegree_comp, Polynomial.reverse, Polynomial.taylor ; new (functional decomposition)
 needs: 022.evaluation polynomial-rings.degree
 test: x⁴+2x²+2=(y²+1)∘(x²+1); not: f∘(g+h)=f∘g+f∘h.
 from: m:rings:compose_power m:rings:reverse m:rings:shift m:rings:reciprocal_transform
@@ -314,7 +314,7 @@ why: domain, f≠0; S finite
 origin: native
 compute: convex hull
 engines: Sage: newton_polytope (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial.pyx) ; Oscar: newton_polytope (https://github.com/oscar-system/Oscar.jl/blob/master/src/PolyhedralGeometry/Polyhedron/standard_constructions.jl) ; PARI: newtonpoly (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib MvPolynomial.support ; new (polytope)
+formal: new (the convex hull of MvPolynomial.support; for one variable the lower boundary is in lean-categories LeanCategories/Algebra/NewtonPolygonData.lean)
 needs: polynomial-rings.coefficients
 test: 1+x+y+xy is a square; not: New(f)=New(g) implies f=cg.
 from: m:rings:newton_polytope
@@ -327,7 +327,7 @@ why: irreducible over ℚ, not over F_p in general: for p∤n all irreducible fa
 origin: native
 compute: exact division or Möbius product; Graeffe test
 engines: Sage: cyclotomic_polynomial (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_ring.py), is_cyclotomic, is_cyclotomic_product, has_cyclotomic_factor, cyclotomic_part (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; Nemo: cyclotomic (https://github.com/Nemocas/Nemo.jl/blob/master/src/flint/fmpz_poly.jl) ; PARI: polcyclo, poliscyclo, poliscycloprod (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: CyclotomicPolynomial (https://docs.gap-system.org/doc/ref/chap0.html) ; SymPy: cyclotomic_poly (https://github.com/sympy/sympy/blob/master/sympy/polys/specialpolys.py)
-formal: mathlib Polynomial.cyclotomic ; Polynomial.cyclotomic.irreducible_rat ; Polynomial.prod_cyclotomic_eq_X_pow_sub_one
+formal: mathlib Polynomial.cyclotomic, Polynomial.prod_cyclotomic_eq_X_pow_sub_one, Polynomial.cyclotomic.irreducible_rat, NumberField.Embeddings.pow_eq_one_of_norm_le_one, Polynomial.cyclotomic_dvd_of_mahlerMeasure_eq_one
 needs: unique-factorization-domains.factorisation 022.roots-of-unity
 test: Φ_12=x⁴−x²+1; not: all coefficients of Φ_n are 0,±1 (Φ_105).
 from: m:rings:cyclotomic_polynomial m:rings:is_cyclotomic m:rings:is_cyclotomic_product m:rings:has_cyclotomic_factor m:rings:cyclotomic_part
@@ -353,7 +353,7 @@ why: f≠0
 origin: native
 compute: M(f) numerically with error bound; factor coefficients by Mignotte
 engines: Sage: global_height, local_height (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; PARI: polrootsbound (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib Polynomial.mahlerMeasure ; Polynomial.mahlerMeasure_mul
+formal: mathlib Polynomial.mahlerMeasure, Polynomial.mahlerMeasure_mul, Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots, Polynomial.norm_coeff_le_choose_mul_mahlerMeasure, Polynomial.finite_mahlerMeasure_le, Polynomial.gaussNorm_mul ; new (global heights and the inequality of Gelfond)
 needs: number-fields.heights polynomial-rings.coefficients
 test: M(x²−x−1)=(1+√5)/2; not: H(fg)=H(f)H(g).
 from: m:rings:global_height m:rings:local_height m:rings:local_height_arch ; Mathlib Analysis/Polynomial/MahlerMeasure
@@ -379,7 +379,7 @@ why: ℚ⊆R: over 𝔽_p the polynomial x^{p−1} has no primitive, and x^p has
 origin: native
 compute: solve n·p_n=f_{n−1} in R for each n; in a ring with decidable divisibility by integers.
 engines: Sage: integral (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; Oscar: integral (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Poly.jl)
-formal: mathlib Polynomial.derivative
+formal: mathlib Polynomial.derivative ; lean-categories CasCatalogue.Algebra.Differentials.mem_primitives_fromCoordinate (the set of primitives of a differential, in coordinates) ; new (the coset structure and the normalised primitive)
 needs: polynomial-rings.partial-derivative 022.polynomial-ring
 test: over ℚ the p with p'=2x and p(0)=3 is x²+3. not: x has a primitive in 𝔽₂[x].
 from: api:001-A73 leaf:001-r73
@@ -392,7 +392,7 @@ why: none
 origin: derived 022.kahler-differentials polynomial-rings.partial-derivative
 compute: termwise.
 engines: none
-formal: mathlib KaehlerDifferential.polynomialEquiv
+formal: mathlib KaehlerDifferential.polynomialEquiv, KaehlerDifferential.polynomialEquiv_D, KaehlerDifferential.polynomialEquiv_comp_D
 needs: 022.kahler-differentials polynomial-rings.partial-derivative
 test: d(x³)=3x²·dx. not: d(x·x)=x·dx.
 from: api:001-A68 leaf:001-r68

@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: mathlib CommGrpCat.fullyFaithfulForget₂ToGrp
+formal: mathlib CommGrpCat.fullyFaithfulForget₂ToGrp, GrpCat.abelianizeAdj
 needs: 088.abelian-group 013.group
 test: unit at an abelian group is invertible. not: coproducts are preserved.
 from: api:088-A01 leaf:088-r01 api:088-A03 leaf:088-r03
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: mathlib CommGrpCat.forget₂CommMonAdj
+formal: mathlib CommGrpCat.forget₂CommMonAdj (the right adjoint, units), Algebra.GrothendieckAddGroup (values of the left adjoint)
 needs: 088.abelian-group 021.commutative-monoid
 test: units of (ℤ/8,·) as right adjoint. not: submonoids of abelian groups are groups.
 from: api:088-A01 leaf:088-r01
@@ -67,7 +67,7 @@ why: none
 origin: derived 088.forget-to-groups 013.forget-to-sets
 compute: all
 engines: none
-formal: mathlib CommGrpCat.forget_preservesLimits
+formal: mathlib CommGrpCat.coyonedaObjIsoForget, CommGrpCat.forget_preservesLimits; new monadicity
 needs: 013.forget-to-sets 088.forget-to-groups
 test: U(A×B)=U(A)×U(B). not: U is additive.
 from: api:088-A01 leaf:088-r01
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: all; matrices over ℤ for finitely generated
 engines: none
-formal: mathlib AddCommGroup.uniqueIntModule
+formal: mathlib ModuleCat.forget₂AddCommGroupIsEquivalence, AddCommGroup.uniqueIntModule
 needs: 088.abelian-group 013.zpow 025.forget-to-abelian-groups
 test: tensor, Hom, exactness of 025 apply. not: additive maps of ℚ[i]-modules are ℚ[i]-linear.
 from: api:088-A01 leaf:088-r01 api:014-A01 leaf:014-r01
@@ -106,7 +106,7 @@ why: finitely generated source, target with presentation for generators (computa
 origin: derived 088.forget-to-groups 013.limit
 compute: integer kernel by Hermite form
 engines: Hecke: kernel (https://github.com/thofma/Hecke.jl/blob/5b51e916e012/src/AssociativeAlgebraLattice/Map/Basics.jl) ; Oscar: kernel (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/experimental/GModule/src/Cohomology.jl)
-formal: mathlib AddCommGrpCat.kernelIsLimit
+formal: mathlib AddCommGrpCat.kernelIsLimit (the kernel of one map; the equalizer of f and g is the kernel of f − g)
 needs: 013.limit 088.hom-group 088.forget-to-groups
 test: eq(1,−1 on ℤ)=0. not: fg^{-1} is a homomorphism in all groups.
 from: api:088-A05 leaf:088-r05
@@ -223,7 +223,7 @@ why: none
 origin: derived 088.to-modules 025.tensor
 compute: finitely generated
 engines: Hecke: tensor_product (https://github.com/thofma/Hecke.jl/blob/5b51e916e012/src/GrpAb/ChainComplex.jl) ; Oscar: tensor_product (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/group_characters.jl)
-formal: mathlib TensorProduct
+formal: mathlib TensorProduct, CategoryTheory.Tor, CategoryTheory.Abelian.Ext (for modules over ℤ); new the vanishing for i ≥ 2 and the classification of extensions
 needs: 088.to-modules 025.tensor
 test: ℤ/4⊗ℤ/6=ℤ/2. not: ℚ/ℤ⊗ℚ/ℤ≠0.
 from: ; owner is 025-modules-r
@@ -236,7 +236,7 @@ why: n rational: for irrational n, nℤ is not contained in ℚ; m solutions nee
 origin: native
 compute: exact arithmetic of rationals; for n > 0 enumeration by order and then by numerator
 engines: Sage: QmodnZ, QmodnZ_Element.{lift, additive_order, division_by} (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/additive_abelian/qmodnz.py)
-formal: mathlib AddCircle
+formal: mathlib AddCircle, AddCircle.equivIco, AddCircle.addOrderOf_div_of_gcd_eq_one, AddCircle.equivAddCircle (for the field ℚ and period n)
 needs: 088.torsion-subgroup 088.divisible 088.roots-of-unity
 test: the class of 1/3 has order 6 in ℚ/2ℤ. not: it has order 3 there.
 from: m:groups:rationals_mod_n

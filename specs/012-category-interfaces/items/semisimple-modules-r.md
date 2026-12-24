@@ -15,7 +15,7 @@ why: none
 origin: derived 025.direct-sum 025.simple
 compute: total.
 engines: none
-formal: mathlib IsSemisimpleModule
+formal: mathlib isSemisimpleModule_iff_exists_linearEquiv_dfinsupp, IsSemisimpleModule.sSup_simples_eq_top
 needs: 025.direct-sum 025.simple 025.semisimple
 test: Z/2+Z/2+Z/3. not: Z/4.
 from: ; Mathlib, the declaration under formal
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: a complement: a maximal set of simple summands independent of N; for infinite sums this uses Zorn's lemma.
 engines: none
-formal: mathlib IsSemisimpleModule.extension_property, IsSemisimpleModule.lifting_property
+formal: mathlib isSemisimpleModule_iff, IsSemisimpleModule.extension_property, IsSemisimpleModule.lifting_property
 needs: 025.semisimple 025.split-sequence
 test: In K^2 every line has a complement. not: the complement is unique.
 from: ; Mathlib, the declaration under formal
@@ -93,7 +93,7 @@ why: This entry says the usual finiteness conditions agree for semisimple module
 origin: derived 025.length semisimple-modules-r.multiplicity
 compute: total for given decompositions.
 engines: none
-formal: mathlib IsSemisimpleModule
+formal: mathlib IsSemisimpleModule.finite_tfae ; new for length as sum of multiplicities
 needs: 025.length semisimple-modules-r.multiplicity 025.noetherian 025.artinian
 test: Z/2+Z/3 has length 2. not: sum_p Z/p is finitely generated.
 from: ; Mathlib, the declaration under formal

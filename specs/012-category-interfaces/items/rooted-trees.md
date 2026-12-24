@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.ordered_tree {OrderedTree, OrderedTrees, LabelledOrderedTree} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/ordered_tree.html), sage.combinat.ordered_tree OrderedTree.{to_binary_tree_left_branch, to_dyck_word, left_right_symmetry, to_poset, normalize}
-formal: new
+formal: mathlib BinaryTree, DyckWord.equivTree, DyckWord.card_dyckWord_semilength_eq_catalan (binary trees and Dyck words), RootedTree (unordered, as an order) ; new for ordered trees and their bijections to these
 needs: rooted-trees.rooted-tree
 test: 5 plane trees on 4 nodes; not: forgetting is injective.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.ordered_tree *
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: linear time
 engines: Sage: sage.combinat.abstract_tree AbstractTree.{pre_order_traversal, post_order_traversal, breadth_first_order_traversal, contour_traversal, paths, subtrees, to_hexacode} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/abstract_tree.html), sage.combinat.abstract_tree from_hexacode
-formal: new
+formal: mathlib BinaryTree.traverse (preorder of binary trees), RootedTree.subtrees (immediate subtrees) ; new for postorder, breadth-first, contour and encodings
 needs: rooted-trees.ordered-tree
 test: hexacode of a node with two leaves is 200; not: preorder labels determine the shape.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.abstract_tree *

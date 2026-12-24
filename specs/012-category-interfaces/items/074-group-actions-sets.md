@@ -54,7 +54,7 @@ why: finite G,S for listing (computability).
 origin: native
 compute: values φ(h) for given h
 engines: none
-formal: mathlib arrowAction (with the other convention)
+formal: new ; mathlib arrowAction (the action (gφ)(h)=φ(g⁻¹h) on maps G→X; the item's convention by h↦h⁻¹)
 needs: 074.forget-to-sets
 test: Hom_G(X,C(S))≅Map(X,S). not: (gφ)(h)=φ(gh) is a left action for S₃.
 from: api:074-A03 leaf:074-r03
@@ -210,7 +210,7 @@ why: none
 origin: derived 074.g-set 013.kernel
 compute: finite: kernel by stabilizer chain
 engines: GAP: Kernel (https://github.com/gap-system/gap/blob/v4.14.0/lib/overload.g) ; GAP: ActionHomomorphism (https://github.com/gap-system/gap/blob/v4.14.0/lib/oprt.gd) ; Oscar: action_homomorphism (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl) ; Oscar: is_semiregular (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/gsets.jl)
-formal: mathlib FaithfulSMul
+formal: mathlib MulAction.toPermHom, FaithfulSMul, MulAction.toPerm_injective, Subgroup.normalCore_eq_ker (transitive case G/H) ; new for ker ρ=⋂G_x in general
 needs: 013.kernel 074.stabilizer
 test: S₄ on 3 pairings of 4 points has kernel V₄. not: transitive actions are faithful.
 from: ; action homomorphisms
@@ -275,7 +275,7 @@ why: finite G,X (truth: cardinal arithmetic loses the division).
 origin: native
 compute: sum over conjugacy classes
 engines: none
-formal: mathlib MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group
+formal: mathlib MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group, IsPGroup.card_modEq_card_fixedPoints, MulAction.card_eq_sum_card_group_div_card_stabilizer
 needs: 074.orbits 074.fixed-points 013.conjugacy-classes
 test: 2-colourings of 4 beads under C₄: 6. not: |G\X|=|X|/|G| for all actions.
 from: ; Mathlib/GroupTheory/GroupAction/Quotient.lean
@@ -301,7 +301,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: mathlib CategoryTheory.ActionCategory
+formal: mathlib CategoryTheory.ActionCategory, CategoryTheory.ActionCategory.instGroupoid, CategoryTheory.ActionCategory.stabilizerIsoEnd ; new for X//G≃⊔BG_x and the equivalence with discrete opfibrations over BG
 needs: 074.stabilizer 074.orbits 013.delooping
 test: G acting on a point gives BG. not: X//G≃G\X for nonfree actions.
 from: api:013-A18 leaf:013-r18

@@ -15,7 +15,7 @@ why: injections: truth, [2]→[1] sends a 2-subset to a 1-subset; finite X for t
 origin: derived 087.k-subsets 001.finite-subsets 046.k-subsets-traversal
 compute: direct
 engines: Sage: sage.combinat.subset {Subsets, Subsets_sk, powerset} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/subset.html), sage.combinat.combination {Combinations, from_rank} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/combination.html), sage.combinat.subsets_hereditary subsets_with_hereditary_property (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/subsets_hereditary.html), sage.combinat.subsets_pairwise PairwiseCompatibleSubsets (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/subsets_pairwise.html); GAP: Combinations (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd); Oscar: combinations (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Combinatorics/EnumerativeCombinatorics/combinations.jl)
-formal: mathlib Finset.powersetCard
+formal: mathlib Set.powersetCard, Set.powersetCard.map, Set.powersetCard.card, Finset.powersetCard ; new for the lexicographic listing with rank and unrank and for hereditary families
 needs: 001.finite-subsets 087.k-subsets 046.k-subsets-traversal 046.enumeration
 test: |binom([4],2)|=6, and {1,3} has rank 4 (counted from 0) among the 2-subsets of {0,1,2,3}; not: binom(−,2) is a functor on all maps by direct image.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.subset * combinat.combination * combinat.subsets_* *
@@ -41,7 +41,7 @@ why: the functor exists for every set X; enumeration in product order works for 
 origin: native
 compute: direct
 engines: Sage: sage.combinat.tuple Tuples (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/tuple.html), sage.combinat.cartesian_product CartesianProduct_iters (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/cartesian_product.html), sage.combinat.permutation Arrangements (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/permutation.html), sage.combinat.combinat {tuples, unordered_tuples, number_of_tuples} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/combinat.html); GAP: Tuples (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd), Arrangements, NrArrangements
-formal: mathlib Function.Embedding
+formal: mathlib Function.Embedding, Fintype.card_embedding_eq, Fintype.piFinset, derangements (of a set) ; new for arrangements and derangements of a multiset and the iteration order
 needs: 001.product 046.product-traversal
 test: n(n-1)…(n-k+1); not: all tuples of an infinite set are reached by naive nested loops.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.cartesian_product *
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.subword {Subwords, smallest_positions} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/subword.html)
-formal: new
+formal: mathlib List.Sublist, List.sublist_iff_exists_fin_orderEmbedding_get_eq, List.sublistsLen ; new for smallest positions and counts without multiplicity
 needs: words.word
 test: ab occurs in abab at 3 pairs of positions; not: distinct position sets give distinct words.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.subword *
@@ -67,7 +67,7 @@ why: finite alphabet for counting
 origin: native
 compute: Sawada's algorithm
 engines: Sage: sage.combinat.necklace Necklaces (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/necklace.html)
-formal: new
+formal: mathlib Cycle (words up to rotation) ; new for representatives, bracelets and the count
 needs: words.lyndon-words
 test: binary necklaces of length 4: 6; not: 16/4 = 4.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.necklace *
