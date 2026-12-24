@@ -1241,7 +1241,7 @@ Budget: 3h
 Paths: `LeanCategories/Catalogue/Refinement.lean`
 Budget: 1h
 
-- [ ] T725 id = "T725"
+- [x] T725 id = "T725"
     order = 83
     prerequisites = []
     requirements = ["FR-015"]
