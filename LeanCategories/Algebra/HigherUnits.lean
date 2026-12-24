@@ -50,7 +50,7 @@ abbrev localPrincipalUnitSet [IsLocalRing R] : Set Rˣ :=
 least `v`.  For the source's intended range `0 ≤ v`, this is exactly
 `U^v = U^⌈v⌉`.  The definition is total on `ℝ`, avoiding a proof-valued
 nonnegative-real index. -/
-def realHigherUnitSet (I : Ideal R) (v : ℝ) : Set Rˣ :=
+noncomputable def realHigherUnitSet (I : Ideal R) (v : ℝ) : Set Rˣ :=
   higherUnitSet I ⌈v⌉₊
 
 end LeanCategories.Algebra
