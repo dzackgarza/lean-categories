@@ -1181,7 +1181,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/PairsFunctor.lean`
 Budget: 0.5h
 
-- [ ] T912 id = "T912"
+- [x] T912 id = "T912"
     order = 77
     prerequisites = ["T697"]
     requirements = ["FR-019"]
