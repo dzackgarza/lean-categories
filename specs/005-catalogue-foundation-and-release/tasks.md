@@ -1961,7 +1961,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/PullbackSections.lean`
 Budget: 1h
 
-- [ ] T934 id = "T934"
+- [x] T934 id = "T934"
     order = 132
     prerequisites = ["T714"]
     requirements = ["FR-019"]
