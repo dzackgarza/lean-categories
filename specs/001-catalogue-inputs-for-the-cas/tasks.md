@@ -2565,7 +2565,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/Quadratic/Valued/ModuleOverRings.lean`
 Budget: 1h
 
-- [ ] T706 id = "T706"
+- [x] T706 id = "T706"
     order = 173
     prerequisites = []
     requirements = ["FR-027"]
