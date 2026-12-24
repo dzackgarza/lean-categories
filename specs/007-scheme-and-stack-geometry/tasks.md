@@ -1035,7 +1035,7 @@ Acceptance: just test-push
 ### Unit 080: T572
 Paths: LeanCategories/Combinatorics/StableGraph.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 0.5h
-- [ ] T572 id = "T572"
+- [x] T572 id = "T572"
     order = 80
     prerequisites = []
     requirements = ["FR-014"]
