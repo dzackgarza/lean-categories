@@ -1293,7 +1293,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/IntegerScaling.lean`
 Budget: 0.5h
 
-- [ ] T914 id = "T914"
+- [x] T914 id = "T914"
     order = 85
     prerequisites = ["T700", "T913"]
     requirements = ["FR-019"]
