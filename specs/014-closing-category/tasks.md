@@ -151,7 +151,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/CoreTriangleApp.lean`
 Budget: 1h
 
-- [ ] T017 id = "T017"
+- [x] T017 id = "T017"
     order = 10
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
