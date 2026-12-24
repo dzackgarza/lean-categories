@@ -929,7 +929,7 @@ The tasks T693 to T707 and T902 to T920 are units: each is one new file, given i
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/Dihedral.lean`
 Budget: 1h
 
-- [ ] T693 id = "T693"
+- [x] T693 id = "T693"
     order = 59
     prerequisites = []
     requirements = ["FR-019"]
