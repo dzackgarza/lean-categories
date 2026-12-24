@@ -837,10 +837,26 @@ it derives, then validates the result. -/
 def SemanticState.ofEntries (entries : Array SemanticEntry) : SemanticState :=
   entries.foldl SemanticState.apply {}
 
+/-- The first conflict of surface names of functors: two functors with one nonempty name, or a
+functor whose nonempty name is the name of a category. -/
+def SemanticState.functorNameConflict (state : SemanticState) : Option String := Id.run do
+  let named := state.functors.filter (!·.name.isEmpty)
+  for h : i in [0:named.size] do
+    let functor := named[i]
+    for h' : j in [i + 1:named.size] do
+      let other := named[j]
+      if other.name == functor.name then
+        return some s!"functor name {functor.name} is used by {functor.id.raw} and {other.id.raw}"
+    match state.categories.find? (fun category => category.name == functor.name) with
+    | some category =>
+        return some s!"functor name {functor.name} is the name of the category {category.id.raw}"
+    | none => pure ()
+  return none
+
 /-- Fail-loud check of a whole entry sequence: duplicate stable IDs, duplicate category
-expressions, unresolved registry references, unbalanced opaque companions, and every
-ID-bearing field of every row (`SemanticState.unresolvedReference`). This is the check a
-consumer's fold runs over a snapshot plus its own derived rows. -/
+expressions, unresolved registry references, conflicting functor names, unbalanced opaque
+companions, and every ID-bearing field of every row (`SemanticState.unresolvedReference`).
+This is the check a consumer's fold runs over a snapshot plus its own derived rows. -/
 def validateEntries (entries : Array SemanticEntry) : Except String Unit :=
   let state := SemanticState.ofEntries entries
   match validatePersistedSemanticState state with
@@ -848,7 +864,10 @@ def validateEntries (entries : Array SemanticEntry) : Except String Unit :=
   | .ok () =>
       match state.unresolvedReference with
       | some message => .error s!"dangling registry reference: {message}"
-      | none => .ok ()
+      | none =>
+          match state.functorNameConflict with
+          | some message => .error message
+          | none => .ok ()
 
 /-- The result type of a declaration after exposing all of its parameters. -/
 def declarationResultType (declaration : Name) : MetaM Expr := do
@@ -3152,6 +3171,8 @@ def validateSemanticEntryDeclaration (entry : SemanticEntry) : MetaM Unit := do
       unless e.name.isEmpty do
         if state.categories.any (·.name == e.name) then
           throwError "category {e.id.raw}: a category is already named {e.name}"
+      if let some message := (state.apply entry).functorNameConflict then
+        throwError message
   | .categoryFamily e => do
       ensureCategoryFamilyRealization e.id e.schema e.realization
       validateCategoryFamilyTransportDecl e.id e.schema e.realization e.transport
@@ -3171,6 +3192,8 @@ def validateSemanticEntryDeclaration (entry : SemanticEntry) : MetaM Unit := do
       ensureFunctorRealization e.realization
       validateFunctorDeclarationRealization state e.expression e.declaration e.realization
       validateImmediateFunctor state e
+      if let some message := (state.apply entry).functorNameConflict then
+        throwError message
   | .opaque e => do
       ensureCategoryDeclaration e.declaration
       ensureCategoryRealization e.realization
