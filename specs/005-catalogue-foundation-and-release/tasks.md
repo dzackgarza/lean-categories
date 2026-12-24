@@ -1611,7 +1611,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/PullbackCoherence.lean`
 Budget: 0.5h
 
-- [ ] T923 id = "T923"
+- [x] T923 id = "T923"
     order = 107
     prerequisites = ["T922"]
     requirements = ["FR-019"]
