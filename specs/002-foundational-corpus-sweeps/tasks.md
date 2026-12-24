@@ -175,7 +175,7 @@ Budget: 0.5h
 ### Unit 0008: T4417
 Paths: LeanCategories/Catalogue/Semantics/Modules/LinearMapsTests.lean, LeanCategories/Catalogue/Semantics/Modules/CoordinateLinearityTests.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T4417 id = "T4417"
+- [x] T4417 id = "T4417"
     order = 7
     prerequisites = []
     requirements = ["FR-021"]

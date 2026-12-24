@@ -24,7 +24,7 @@ linearity law, at any chosen module and scalar. -/
 example (K : CommRingCat.{u})
     (M : ModuleCat.{v} ((forget₂ CommRingCat RingCat).obj K)) (a : K) :
     IsLinearMap ((forget₂ CommRingCat RingCat).obj K)
-      (M := M) (M₂ := M) (fun x : M => (M.smul a).hom x) := by
+      (M := M) (M₂ := M) (fun x : M => (M.smul a).asHom.hom x) := by
   run_tac linearEvidence
 
 /-- The published reindexing family and uncurried scalar-action map retain the
@@ -56,7 +56,7 @@ ring, uniformly in the modulus and scalar. -/
 example (n : ℕ) (a : ZMod n) :
     let S := (forget₂ CommRingCat RingCat).obj (Algebra.NamedCommutativeRings.integersMod n)
     let N := regularModule S
-    IsLinearMap S (M := N) (M₂ := N) (fun x : N => (N.smul a).hom x) := by
+    IsLinearMap S (M := N) (M₂ := N) (fun x : N => (N.smul a).asHom.hom x) := by
   run_tac linearEvidence
 
 /-- An arbitrary reindexed morphism keeps its full laws when presented through

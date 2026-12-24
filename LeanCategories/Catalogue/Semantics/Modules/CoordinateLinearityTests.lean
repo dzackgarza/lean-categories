@@ -51,14 +51,14 @@ example (R : RingCat.{u}) (M N : ModuleCat.{v} R) (f : M ⟶ N) :
 /-- The additive-group scalar-action morphism has its exact point action. Its
 linearity here uses the selected commutative scalar structure. -/
 example (R : CommRingCat.{u}) (M : ModuleCat.{v} R) (a : R) :
-    IsLinearMap R (M := M) (M₂ := M) (fun x : M => (M.smul a).hom x) := by
+    IsLinearMap R (M := M) (M₂ := M) (fun x : M => (M.smul a).asHom.hom x) := by
   run_tac linearEvidence
 
 /-- Restriction of scalars retains the actual module and selected base action. -/
 example (R : CommRingCat.{0}) (S : RingCat.{0})
     (q : (forget₂ CommRingCat RingCat).obj R ⟶ S) (N : ModuleCat.{0} S) (a : R) :
     let M := (ModuleCat.restrictScalars q.hom).obj N
-    IsLinearMap R (M := M) (M₂ := M) (fun x : M => (M.smul a).hom x) := by
+    IsLinearMap R (M := M) (M₂ := M) (fun x : M => (M.smul a).asHom.hom x) := by
   run_tac linearEvidence
 
 /-- The public uncurried scalar-action declaration is read at that same
@@ -107,7 +107,7 @@ example : True := by
 scalar linear over the original noncommutative scalar ring. -/
 theorem noncentral_action_not_linear (R : RingCat.{u}) (a b : R)
     (noncommute : a * b ≠ b * a) :
-    ¬ IsLinearMap R (fun x : R => ((ModuleCat.of R R).smul a).hom x) := by
+    ¬ IsLinearMap R (fun x : R => ((ModuleCat.of R R).smul a).asHom.hom x) := by
   intro h
   have impossible := h.map_smul b 1
   change a * (b * 1) = b * (a * 1) at impossible
@@ -117,7 +117,7 @@ theorem noncentral_action_not_linear (R : RingCat.{u}) (a b : R)
 example : ¬ IsLinearMap (Matrix (Fin 2) (Fin 2) ℤ)
     (fun x : Matrix (Fin 2) (Fin 2) ℤ =>
       ((ModuleCat.of (Matrix (Fin 2) (Fin 2) ℤ)
-        (Matrix (Fin 2) (Fin 2) ℤ)).smul !![0, 1; 0, 0]).hom x) := by
+        (Matrix (Fin 2) (Fin 2) ℤ)).smul !![0, 1; 0, 0]).asHom.hom x) := by
   apply noncentral_action_not_linear
     (RingCat.of (Matrix (Fin 2) (Fin 2) ℤ)) !![0, 1; 0, 0] !![0, 0; 1, 0]
   intro h
@@ -128,7 +128,7 @@ example : ¬ IsLinearMap (Matrix (Fin 2) (Fin 2) ℤ)
 /-- No unconditional scalar-action admission is introduced. -/
 example (R : RingCat.{u}) (a b : R) (_noncommute : a * b ≠ b * a) : True := by
   fail_if_success
-    have : IsLinearMap R (fun x : R => ((ModuleCat.of R R).smul a).hom x) := by
+    have : IsLinearMap R (fun x : R => ((ModuleCat.of R R).smul a).asHom.hom x) := by
       run_tac linearEvidence
   trivial
 
