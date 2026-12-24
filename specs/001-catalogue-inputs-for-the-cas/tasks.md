@@ -995,7 +995,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/MvPolynomialDimension.lean`
 Budget: 0.5h
 
-- [ ] T637 id = "T637"
+- [x] T637 id = "T637"
     order = 66
     prerequisites = []
     requirements = ["FR-009"]
