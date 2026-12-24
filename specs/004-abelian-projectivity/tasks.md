@@ -42,7 +42,7 @@ Acceptance: just test-push
 ### Unit 0: T505
 Paths: LeanCategories/Geometry/TrivialBundleSections.lean
 Budget: 0.5h
-- [ ] T505 id = "T505"
+- [x] T505 id = "T505"
     order = 0
     prerequisites = []
     requirements = ["FR-001"]
