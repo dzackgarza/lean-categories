@@ -1111,7 +1111,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/Conjugation.lean`
 Budget: 0.5h
 
-- [ ] T907 id = "T907"
+- [x] T907 id = "T907"
     order = 72
     prerequisites = ["T697"]
     requirements = ["FR-019"]
