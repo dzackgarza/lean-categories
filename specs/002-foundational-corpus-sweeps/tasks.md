@@ -415,7 +415,7 @@ Budget: 4h
 ### Unit 0028: T367
 Paths: scripts/lean-toolchain-bin.sh, tests/test_lean_toolchain_bin.py, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 1h
-- [ ] T367 id = "T367"
+- [x] T367 id = "T367"
     order = 27
     prerequisites = ["T365"]
     requirements = ["FR-021"]
