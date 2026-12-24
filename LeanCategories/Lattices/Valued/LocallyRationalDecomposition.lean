@@ -2157,7 +2157,7 @@ theorem isFaceOf_hull_singleton {x y : realified V} (hx0 : x ≠ 0)
       (PointedCone.hull ℝ ({x, y} : Set (realified V))) where
   le := Submodule.span_le.2 fun z hz => PointedCone.subset_hull (by
     rcases Set.mem_singleton_iff.1 hz with rfl
-    exact Set.mem_insert _ _)
+    exact Set.mem_insert_self _ _)
   mem_of_smul_add_mem := by
     obtain ⟨m, hmx, hmy⟩ := exists_dual_eq_zero_of_notMem hy
     have hxnotin : x ∉ Submodule.span ℝ ({y} : Set (realified V)) := by

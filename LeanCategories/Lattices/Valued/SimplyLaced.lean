@@ -143,7 +143,7 @@ theorem mem_span_of_pairing_triangle (L : FiniteProjectiveLatticeCat ℤ ℤ)
     exact hsum
   rw [hzeq]
   refine Submodule.neg_mem _ (Submodule.add_mem _ ?_ ?_)
-  · exact Submodule.subset_span (Set.mem_insert x {y})
+  · exact Submodule.subset_span (Set.mem_insert_self x {y})
   · exact Submodule.subset_span (Set.mem_insert_of_mem x rfl)
 
 /-- Orthogonality of two subsets is inherited by the sublattices they span. -/

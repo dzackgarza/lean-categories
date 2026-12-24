@@ -229,7 +229,7 @@ theorem isAcyclic_rootBaseGraph (hL : IsNegativeDefiniteLattice L) (hB : IsRootB
   rw [List.mem_toFinset] at hyS
   obtain ⟨a, b, hab, hset⟩ := Set.ncard_eq_two.mp (hp.ncard_neighborSet_toSubgraph_eq_two hyS)
   have hya : p.toSubgraph.Adj y a := by
-    have : a ∈ p.toSubgraph.neighborSet y := by rw [hset]; exact Set.mem_insert a {b}
+    have : a ∈ p.toSubgraph.neighborSet y := by rw [hset]; exact Set.mem_insert_self a {b}
     exact this
   have hyb : p.toSubgraph.Adj y b := by
     have : b ∈ p.toSubgraph.neighborSet y := by rw [hset]; exact Set.mem_insert_of_mem a rfl

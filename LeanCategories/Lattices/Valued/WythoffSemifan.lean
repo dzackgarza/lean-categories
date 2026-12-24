@@ -596,7 +596,7 @@ theorem aetWythoffSemifan_orbits_finite :
       exact Or.inr ⟨V, (Finset.mem_filter.mp hV).2, rfl⟩
   · intro D hD
     rcases mem_aetWythoffSemifan.mp hD with ⟨g, hg, rfl⟩ | ⟨g, hg, V, hV, rfl⟩
-    · exact ⟨aetGeneralizedChamber φ WJ, Set.mem_insert _ _, g, hg, rfl⟩
+    · exact ⟨aetGeneralizedChamber φ WJ, Set.mem_insert_self _ _, g, hg, rfl⟩
     · refine ⟨aetChamberFace φ V, ?_, g, hg, rfl⟩
       exact Set.mem_insert_of_mem _
         (Finset.mem_image.mpr ⟨V, Finset.mem_filter.mpr ⟨Finset.mem_univ V, hV⟩, rfl⟩)

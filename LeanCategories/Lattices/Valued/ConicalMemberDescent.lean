@@ -172,7 +172,7 @@ theorem vSigma_fibreRay_eq_realify_plane (hBsym : BQ.IsSymm) (F : ConicalLine BQ
   have hgen : rationalPoint F.gen ∈
       Submodule.span ℝ ({rationalPoint F.gen, rationalPoint (F.planeRay G h)} :
         Set (realified V)) :=
-    Submodule.subset_span (Set.mem_insert _ _)
+    Submodule.subset_span (Set.mem_insert_self _ _)
   have hdiff : rationalPoint (F.planeRay G h) - (c : ℝ) • rationalPoint F.gen ∈
       Submodule.span ℝ ({rationalPoint F.gen, rationalPoint (F.planeRay G h)} :
         Set (realified V)) :=
@@ -539,7 +539,7 @@ theorem orthogonal_realify_eq_ker_inf_ker (hBsym : BQ.IsSymm) (F : ConicalLine B
     LinearMap.mem_ker]
   constructor
   · intro hx
-    exact ⟨hx _ (Submodule.subset_span (Set.mem_insert _ _)),
+    exact ⟨hx _ (Submodule.subset_span (Set.mem_insert_self _ _)),
       hx _ (Submodule.subset_span (Set.mem_insert_of_mem _ (Set.mem_singleton _)))⟩
   · rintro ⟨h1, h2⟩ y hy
     obtain ⟨a, b, rfl⟩ := Submodule.mem_span_pair.1 hy

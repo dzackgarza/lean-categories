@@ -598,7 +598,7 @@ theorem span_dir_eq : Submodule.span ℚ ({G.dir, G.dirAlt} : Set V) = G.plane :
     rw [show x = G.basis.repr ⟨x, hx⟩ 0 • G.dir + G.basis.repr ⟨x, hx⟩ 1 • G.dirAlt
       from G.repr_eq ⟨x, hx⟩]
     exact Submodule.add_mem _
-      (Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_insert _ _)))
+      (Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_insert_self _ _)))
       (Submodule.smul_mem _ _
         (Submodule.subset_span (Set.mem_insert_of_mem _ (Set.mem_singleton _))))
 
