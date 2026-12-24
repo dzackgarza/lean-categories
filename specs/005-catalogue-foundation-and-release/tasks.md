@@ -1489,7 +1489,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/RouteComparisons/ResidueTwo.lean`
 Budget: 0.5h
 
-- [ ] T707 id = "T707"
+- [x] T707 id = "T707"
     order = 99
     prerequisites = ["T706"]
     requirements = ["FR-019"]
