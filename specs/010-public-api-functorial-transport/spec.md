@@ -194,7 +194,9 @@ history, and stale/failing feedback. All remain required.
   among them) in a changed module, fail the commit check and the push check. The
   complete declaration audit of the library runs at the push. The push check compiles
   every outgoing module and every module that imports one of them, directly or through
-  other modules, and gives a result within 600 seconds.
+  other modules, and gives a result within 600 seconds. It names
+  `Integration/RegistryConsumer` as not checked; `just test-registry-consumer` checks
+  that package.
 - **FR-012:** Every published row that the language spells has its surface name in
   the row itself, and the name determines the row: within one category a name of
   an object or of a morphism belongs to one row of that kind, and the name of a
@@ -578,7 +580,7 @@ after the number marks the parts that this repository pushes separately.
 | --- | --- | --- |
 | v1.1 | T041 | The tests of the monoid operations compile at the present Mathlib revision. |
 | v1.3a | T001 to T008, T024, T025, T042 | A push check that compiles every outgoing module and all its importers in one run, and the initial interface: finite sets, isomorphisms, cardinality, arrows, sums, products, pointed sets, free pointing, the fixed coslice, their bodies, laws and names. |
-| v1.3b | T040, T011 | One Lean toolchain and one Mathlib revision for all repositories, and the separate package that reads the pushed interface. |
+| v1.3b | T011, T040 | The separate package that reads the pushed interface, and the document that states where the one Lean toolchain and the one Mathlib revision of all repositories are fixed. |
 | v1.15 | T020 | The snapshot of the published rows with which later mathematics is compared. |
 | v1.17a | T009, T021 | The diagonal of a pointed set, for the frozen consumer. |
 | v1.17b | T010, T608, T022 | The category of arrows of pointed sets with its two functors, its composed operation and the obligations. |

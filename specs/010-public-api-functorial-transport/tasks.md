@@ -1,6 +1,6 @@
 # Tasks for [public API functorial transport](https://github.com/dzackgarza/lean-categories/issues/264)
 
-The tasks below are the authority for the work of this feature. The first list was rendered from the records in [records/](records/), which hold the full text of each task. Boxes and evidence are changed by the workflow only; ids are never reused. The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) lists the milestones of all versions, and [plan/milestones.tsv](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/milestones.tsv) has one row for each milestone with its title, its features and its task counts. The repository is pushed after the last task of each `## Milestone` section, when `just test-push` has passed, and at no other point.
+The tasks below are the authority for the work of this feature. The first list was rendered from the records in [records/](records/), which hold the full text of each task. Boxes and evidence are changed by the workflow only; ids are never reused. The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) lists the milestones of all versions, and [plan/milestones.tsv](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/milestones.tsv) has one row for each milestone with its title, its features and its task counts. The repository is pushed after the last task of each `## Milestone` section, when `just test-push` has passed. The workflow also pushes the landed tasks when the assignment of a run ends before the last task of a milestone, as with T011 while T040 waits for another repository. It is pushed at no other point.
 
 <!-- itree-task-document:v1:start -->
 ## Milestone v1.1: The monoid operation tests compile at the present Mathlib revision
@@ -162,29 +162,29 @@ Deliverable: `docs/toolchain.md`, which states where the Lean toolchain and the 
 Inspect: `just test-registry-consumer` prints a line that begins with `Build completed successfully`; `Integration/RegistryConsumer/lake-manifest.json` names the pushed revision of v1.3a.
 Acceptance: just test-registry-consumer
 
-### Unit 13: T040
-Paths: docs/toolchain.md, specs/010-public-api-functorial-transport/**
-Budget: 0.5h
-- [ ] T040 id = "T040"
-    order = 12
-    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#16:T023"]
-    requirements = ["FR-011"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Record which files fix the Lean toolchain and the Mathlib revision. Role: formalization. Agent: weaker. Proves: the repositories that are built together use one compiler and one Mathlib. Full text: [records/v1.3.md](records/v1.3.md), section T040."
-    acceptance = "- `test -f docs/toolchain.md && ! grep -qE 'v4\\.[0-9]+|[0-9a-f]{40}' docs/toolchain.md; echo $?` prints `0`: the document names no version.\n- With a checkout of lean-cas-dsl-leaf-contracts at its `main` beside this one, `diff lean-toolchain ../lean-cas-dsl-leaf-contracts/lean-toolchain` prints nothing, and `diff <(jq -r '.packages[] | select(.name == \"mathlib\").rev' lake-manifest.json) <(jq -r '.packages[] | select(.name == \"mathlib\").rev' ../lean-cas-dsl-leaf-contracts/lake-manifest.json)` prints nothing.\n- `just test-commit` exits 0."
-
-### Unit 14: T011
+### Unit 13: T011
 Paths: Integration/RegistryConsumer/**, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean, justfile, README.md, specs/010-public-api-functorial-transport/**
 Budget: 2h
 - [ ] T011 id = "T011"
-    order = 13
+    order = 12
     prerequisites = ["T001", "T002", "T003", "T004", "T005", "T006", "T007", "T008", "T024", "T025"]
     requirements = ["FR-001", "FR-002", "FR-004", "FR-005", "FR-006", "FR-010", "FR-011", "SC-009"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Check the published interface from the separate registry consumer. Role: formalization. Items: `001.map`, `001.product`, `001.coproduct`, `002.cardinality`, `041.arrow`, `061.object`, `062.pointed-set`, `062.add-point`. Agent: frontier. Proves: a consumer needs only the published rows and bodies, not the source files. Full text: [records/v1.3.md](records/v1.3.md), section T011."
     acceptance = "- `diff lean-toolchain Integration/RegistryConsumer/lean-toolchain` prints nothing; `diff <(jq -r '.packages[] | select(.name == \"mathlib\").rev' lake-manifest.json) <(jq -r '.packages[] | select(.name == \"mathlib\").rev' Integration/RegistryConsumer/lake-manifest.json)` prints nothing; and `grep -cE 'v4\\.[0-9]+' Integration/RegistryConsumer/README.md Integration/RegistryConsumer/lakefile.toml` prints `0` for both files.\n- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem initialPublication : InitialPublication`.\n- `just test-file LeanCategories/Catalogue/Registry/ComputationProbes.lean` exits 0.\n- `just test-registry-consumer` exits 0. The recipe also prepares the dependencies of the package, which the commit and the push of this task need, because they check its changed files in it.\n- `lake exe cas-catalogue-snapshot | grep -cE 'mor.pointed_sets.diagonal|cat.arrows_pointed_sets'` prints `0`.\n- `just test-push` exits 0."
+
+### Unit 14: T040
+Paths: docs/toolchain.md, specs/010-public-api-functorial-transport/**
+Budget: 0.5h
+- [ ] T040 id = "T040"
+    order = 13
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#16:T023"]
+    requirements = ["FR-011"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Record which files fix the Lean toolchain and the Mathlib revision. Role: formalization. Agent: weaker. Proves: the repositories that are built together use one compiler and one Mathlib. Full text: [records/v1.3.md](records/v1.3.md), section T040."
+    acceptance = "- `test -f docs/toolchain.md && ! grep -qE 'v4\\.[0-9]+|[0-9a-f]{40}' docs/toolchain.md; echo $?` prints `0`: the document names no version.\n- With a checkout of lean-cas-dsl-leaf-contracts at its `main` beside this one, `diff lean-toolchain ../lean-cas-dsl-leaf-contracts/lean-toolchain` prints nothing, and `diff <(jq -r '.packages[] | select(.name == \"mathlib\").rev' lake-manifest.json) <(jq -r '.packages[] | select(.name == \"mathlib\").rev' ../lean-cas-dsl-leaf-contracts/lake-manifest.json)` prints nothing.\n- `just test-commit` exits 0."
 
 ## Milestone v1.15: The published formal baseline is recorded
 Deliverable: A tracked snapshot of every registry row of the published revision, and a script that shows whether a later revision only adds rows.

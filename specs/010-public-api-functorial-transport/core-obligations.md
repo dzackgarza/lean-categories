@@ -189,9 +189,10 @@ mathematical binding/telescope facts do not depend on native availability.
 3. The existing distinct references `meth.cardinality` and
    `fun.sets.cardinality` have their actual published identities even though
    both resolve to `CasCatalogue.Foundation.Cardinality.setsCardinality`.
-   Require two distinct positive publications: a checked whole-lawful-Functor
-   prerequisite slot addressed exactly as `.method meth.cardinality`, and a
-   separate slot addressed exactly as `.functor fun.sets.cardinality`. Each
+   Require two distinct accepted bodies: the published one, with a checked
+   whole-lawful-Functor prerequisite slot addressed exactly as
+   `.method meth.cardinality`, and the same plan with a slot addressed exactly as
+   `.functor fun.sets.cardinality`, which a probe validates without publishing it. Each
    remains its declared tagged address through template application and later
    alias additions; neither is substituted for the other. The method-addressed
    control required by the accepted design is mandatory. An unaddressed shared

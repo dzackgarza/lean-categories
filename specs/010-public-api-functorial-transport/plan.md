@@ -88,8 +88,8 @@ The number of a milestone in the first column is the same in all repositories.
 | v1.3a, public interface | T001–T003 | Finite set/map, coproduct and pointed constructors expose their full guaranteed APIs. |
 | v1.3a, functorial transport | T004–T008 | $F$, $U$, products, composites and separating domains have checked definitions and laws. |
 | v1.3a, names and isomorphisms | T024, T025 | Every row that the language spells has a name that is unique as FR-012 states, the snapshot command prints all rows, and an isomorphism of sets is given by two maps with both inverse laws. |
-| v1.3b, toolchain | T040 | `docs/toolchain.md` states where the toolchain and the Mathlib revision of all repositories are fixed and in which order they change. |
 | v1.3b, initial publication | T011 | The package `Integration/RegistryConsumer` resolves and applies the pushed interface of T001–T008, T024 and T025. The contract and cas-dsl 001 T160 use this publication. |
+| v1.3b, toolchain | T040 | `docs/toolchain.md` states where the toolchain and the Mathlib revision of all repositories are fixed and in which order they change. |
 | v1.15, runtime baseline | cas-dsl 001 T168, after T020 | The consumer implements the initial witness and records its baseline. |
 | v1.15, formal baseline | T020, after T011 and 013 T016 | The snapshot of the published rows and the script that shows that a later revision only adds rows. |
 | v1.17a, diagonal | T009, T021 | The diagonal is published after the baseline of cas-dsl 001 T168, and T021 shows with the snapshot of T020 that the registry only grew. The later tasks of cas-dsl and of the contract use this publication. Its body uses the initial interface unchanged. The fixed source text of the question is written in cas-dsl by its test role. |
@@ -122,8 +122,9 @@ from the mathematics alone. The recorded baseline stays as it is; a proof may be
 prepared earlier in a separate workspace, but it is not published before the
 baseline exists.
 
-T001 waits for T042, because the commit check of T001 elaborates every file that
-imports the changed registry module, and T042 lets it do this in one build. It
+T001 waits for T042, because the commit check of T001 elaborates
+`scripts/reference_graph.lean`, which imports the whole library, and before T042
+this rewrites a tracked file. It
 waits for no recorder of timings and no resident process. The entire tooling
 programme of feature 001, the catalogue-wide release of feature 005 and all
 advanced corpus definitions are not prerequisites of the finite witness. When
@@ -264,7 +265,9 @@ as soon as its prerequisites are done. Mathematical interface work uses the
 mathematical statement route of `research-plan`, followed by its bound
 `research-task` proof workflow; the proposition, definitions and laws are reviewed
 at their full intended generality. T040 and T042 change tooling and documents, not
-mathematics; T041 adapts two tests to a changed Mathlib structure. The authors of
+mathematics. T001 to T008, T011, T024 and T025 are implemented through `owner-sdd`,
+because `interface.md` and `core-obligations.md` already fix their statements;
+T041 adapts two tests to a changed Mathlib structure. The authors of
 the choices T016 and T606 are separate from the authors of the base, the leaves,
 the contract and the protected source text, because a choice made by one of them
 could be fitted to what the base already does. T017 proves and publishes the chosen
