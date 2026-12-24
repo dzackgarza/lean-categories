@@ -123,7 +123,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/NoBinaryProduct.lean`
 Budget: 1h
 
-- [ ] T015 id = "T015"
+- [x] T015 id = "T015"
     order = 8
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
