@@ -193,7 +193,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/ToCardinalitiesNotFaithful.lean`
 Budget: 1h
 
-- [ ] T020 id = "T020"
+- [x] T020 id = "T020"
     order = 13
     prerequisites = ["T008"]
     requirements = ["FR-002", "FR-003", "FR-005"]
