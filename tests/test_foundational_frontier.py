@@ -209,6 +209,26 @@ class DefinitionReadinessTest(unittest.TestCase):
             spans = after_section.split("Delivered/direct-reuse spans: ", 1)[1].splitlines()[0]
             self.assertIn("`FC15-C07-U004`", spans)
 
+    def test_theorem_marker_without_realized_leaves_mixed_unit_pending(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            corpus = Path(directory)
+            (corpus / "foundational-corpus-status.md").write_text(
+                "| FC15 | Synthetic source | [x] | [x] | [ ] | [ ] |\n"
+            )
+            (corpus / "foundational-corpus-units-fc15-fixture.md").write_text(
+                "| ID | Kind | Source statement | Dependencies |\n"
+                "| FC15-C07-U004 | Definition: mixed unit | A construction with laws | |\n"
+            )
+            (corpus / "mapping.md").write_text(
+                "| FC15-C07-U004 | [definition-only] [theorems-realized] | reference-port | theorem clauses |\n"
+            )
+            command = [sys.executable, str(REPO_ROOT / "scripts/foundational_frontier.py"),
+                       "--references", str(corpus)]
+            output = subprocess.check_output(command, text=True, timeout=25)
+            pending = "Delivered/directly reusable by mapping: **0/1**"
+            self.assertIn(f"## FC15 \u2014 Definitions\n\n{pending}", output)
+            self.assertIn(f"## FC15 \u2014 Theorems\n\n{pending}", output)
+
     def test_independent_reference_port_remains_ready(self) -> None:
         self.assertEqual(self.blockers("FC05-C09-U124"), ())
 
