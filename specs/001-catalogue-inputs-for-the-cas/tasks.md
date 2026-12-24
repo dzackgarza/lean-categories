@@ -1143,7 +1143,7 @@ Budget: 3h
 Paths: `LeanCategories/AlgebraicGeometry/SpecOverBase.lean`
 Budget: 1h
 
-- [ ] T728 id = "T728"
+- [x] T728 id = "T728"
     order = 76
     prerequisites = []
     requirements = ["FR-010"]
