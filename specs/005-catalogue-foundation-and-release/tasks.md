@@ -1751,7 +1751,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/UnitGroups.lean`
 Budget: 0.5h
 
-- [ ] T928 id = "T928"
+- [x] T928 id = "T928"
     order = 117
     prerequisites = ["T709"]
     requirements = ["FR-019"]
