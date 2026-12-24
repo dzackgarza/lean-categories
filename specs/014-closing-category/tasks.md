@@ -81,7 +81,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/InstDecidableInjectiveOfFintypeOfDecidableEq.lean`
 Budget: 1h
 
-- [ ] T012 id = "T012"
+- [x] T012 id = "T012"
     order = 5
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
