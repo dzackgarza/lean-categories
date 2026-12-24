@@ -1431,7 +1431,7 @@ Budget: 3h
 Paths: `LeanCategories/Orders/LatticeRoutes.lean`
 Budget: 0.5h
 
-- [ ] T714 id = "T714"
+- [x] T714 id = "T714"
     order = 96
     prerequisites = ["T712", "T713"]
     requirements = ["FR-019"]
