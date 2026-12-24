@@ -1139,7 +1139,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/Counting.lean`
 Budget: 0.5h
 
-- [ ] T909 id = "T909"
+- [x] T909 id = "T909"
     order = 74
     prerequisites = ["T697"]
     requirements = ["FR-019"]
