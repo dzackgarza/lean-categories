@@ -43,12 +43,12 @@ example (R : RingCat.{0}) :
 /-- The inherited identity is the complete identity automorphism. -/
 example (G : GrpCat.{0}) :
     one ((forget₂ GrpCat MonCat).obj
-      ((Automorphisms.automorphisms GrpCat).obj ⟨G⟩)) 0 = Iso.refl G := rfl
+      ((Automorphisms.automorphisms GrpCat).obj ⟨G⟩)) 0 = Aut.of (Iso.refl G) := rfl
 
 /-- The inherited multiplication keeps Mathlib's actual composition order. -/
 example (G : GrpCat.{0}) (a b : Aut G) :
     (mul ((forget₂ GrpCat MonCat).obj
-      ((Automorphisms.automorphisms GrpCat).obj ⟨G⟩)) (a, b)).hom =
-        b.hom ≫ a.hom := rfl
+      ((Automorphisms.automorphisms GrpCat).obj ⟨G⟩)) (a, b)).asIso.hom =
+        b.asIso.hom ≫ a.asIso.hom := rfl
 
 end CasCatalogue.Algebra.MonoidOperationsTests

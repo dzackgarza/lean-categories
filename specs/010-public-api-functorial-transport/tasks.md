@@ -11,7 +11,7 @@ Acceptance: just test-push
 ### Unit 1: T041
 Paths: LeanCategories/Catalogue/Semantics/Algebra/MonoidOperationsTests.lean, specs/010-public-api-functorial-transport/**
 Budget: 0.5h
-- [ ] T041 id = "T041"
+- [x] T041 id = "T041"
     order = 0
     prerequisites = []
     requirements = ["FR-011"]
