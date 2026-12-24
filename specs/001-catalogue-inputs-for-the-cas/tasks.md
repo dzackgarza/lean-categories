@@ -2621,7 +2621,7 @@ Budget: 3h
 Paths: `LeanCategories/Lattices/Valued/CuspLattice.lean`
 Budget: 0.5h
 
-- [ ] T707 id = "T707"
+- [x] T707 id = "T707"
     order = 177
     prerequisites = []
     requirements = ["FR-029"]
