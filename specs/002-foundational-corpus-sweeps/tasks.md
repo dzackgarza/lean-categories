@@ -492,7 +492,7 @@ Budget: 0.5h
 ### Unit 0034: T4412
 Paths: docs/agents/corpus-acceptance.md, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T4412 id = "T4412"
+- [x] T4412 id = "T4412"
     order = 33
     prerequisites = []
     requirements = ["FR-008"]
