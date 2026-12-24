@@ -545,4 +545,89 @@ theorem domainAndIdentityControls : DomainAndIdentityControls.{u} where
   numbering n := List.ext_get (by simp) (by simp)
   plan_cardinality := finiteCardinalityPlan_correct
 
+/-! ## T025 -/
+
+/-- The exchange of `0` and `1` on `Fin 2`. -/
+def exchange : fin 2 ⟶ fin 2 := TypeCat.ofHom (Equiv.swap 0 1)
+
+theorem exchange_exchange : exchange ≫ exchange = 𝟙 (fin 2) := by
+  ext x
+  fin_cases x <;> rfl
+
+/-- The exchange, with itself as inverse, as a morphism of `Core(Sets)`. -/
+def exchangeCore : Core.mk (fin 2) ⟶ Core.mk (fin 2) :=
+  coreMk (fin 2) (fin 2) exchange exchange exchange_exchange exchange_exchange
+
+/-- The exchange as a morphism of `Core(FiniteSets)`. -/
+def exchangeFinite : (Core.mk (FintypeCat.of (Fin 2)) : coreFiniteSetsCategory.{0}) ⟶
+    Core.mk (FintypeCat.of (Fin 2)) :=
+  CoreHom.mk (FintypeCat.equivEquivIso (Equiv.swap 0 1))
+
+/-- The map from the empty set to the one-element set. -/
+def emptyMap : fin 0 ⟶ fin 1 := TypeCat.ofHom Fin.elim0
+
+/-- Isomorphisms of sets given by two maps, and their cardinality law (T025). -/
+structure CoreMaps : Prop where
+  forward_mk : ∀ (A B : Sets.{u}) (f : A ⟶ B) (g : B ⟶ A) (left : f ≫ g = 𝟙 A)
+    (right : g ≫ f = 𝟙 B), coreForward (coreMk A B f g left right) = f
+  backward_mk : ∀ (A B : Sets.{u}) (f : A ⟶ B) (g : B ⟶ A) (left : f ≫ g = 𝟙 A)
+    (right : g ≫ f = 𝟙 B), coreBackward (coreMk A B f g left right) = g
+  eta : ∀ {A B : Sets.{u}} (e : Core.mk A ⟶ Core.mk B),
+    e = coreMk A B (coreForward e) (coreBackward e) (coreForward_backward e)
+      (coreBackward_forward e)
+  ext : ∀ {A B : Sets.{u}} (e e' : Core.mk A ⟶ Core.mk B), coreForward e = coreForward e' → e = e'
+  comp_forward : ∀ {A B C : Sets.{u}} (f : A ⟶ B) (g : B ⟶ A) (left : f ≫ g = 𝟙 A)
+    (right : g ≫ f = 𝟙 B) (f' : B ⟶ C) (g' : C ⟶ B) (left' : f' ≫ g' = 𝟙 B)
+    (right' : g' ≫ f' = 𝟙 C),
+    coreForward (coreMk A B f g left right ≫ coreMk B C f' g' left' right') = f ≫ f'
+  comp_backward : ∀ {A B C : Sets.{u}} (f : A ⟶ B) (g : B ⟶ A) (left : f ≫ g = 𝟙 A)
+    (right : g ≫ f = 𝟙 B) (f' : B ⟶ C) (g' : C ⟶ B) (left' : f' ≫ g' = 𝟙 B)
+    (right' : g' ≫ f' = 𝟙 C),
+    coreBackward (coreMk A B f g left right ≫ coreMk B C f' g' left' right') = g' ≫ g
+  inverse : ∀ (A B : Sets.{u}) (f : A ⟶ B) (g : B ⟶ A) (left : f ≫ g = 𝟙 A)
+    (right : g ≫ f = 𝟙 B), Groupoid.inv (coreMk A B f g left right) = coreMk B A g f right left
+  cardinal_eq : ∀ {A B : Sets.{u}}, (Core.mk A ⟶ Core.mk B) → Cardinal.mk A = Cardinal.mk B
+  cardinality_map : ∀ {A B : Sets.{u}} (e : Core.mk A ⟶ Core.mk B),
+    setsCardinality.map e = eqToHom (congrArg Discrete.mk (cardinal_eq_of_coreHom e))
+  exchange_ne_identity : exchangeCore ≠ 𝟙 (Core.mk (fin 2))
+  exchange_finite : coreForward ((Constructors.coreMap FintypeCat.incl).map exchangeFinite) =
+    coreForward exchangeCore
+  exchange_cardinality : finiteCardinality.map exchangeFinite = 𝟙 _
+  constant_not_forward : ∀ e : Core.mk (fin 2) ⟶ Core.mk (fin 2), coreForward e ≠ constantZero
+  empty_map_cardinals : Cardinal.mk (fin 0) ≠ Cardinal.mk (fin 1)
+  no_cardinality_on_maps : ∀ F : Sets.{0} ⥤ cardinalsCategory.{0},
+    (∀ X : Sets.{0}, F.obj X = ⟨Cardinal.mk X⟩) → False
+
+theorem coreMaps : CoreMaps.{u} where
+  forward_mk _ _ _ _ _ _ := rfl
+  backward_mk _ _ _ _ _ _ := rfl
+  eta _ := rfl
+  ext _ _ h := Core.hom_ext h
+  comp_forward _ _ _ _ _ _ _ _ := rfl
+  comp_backward _ _ _ _ _ _ _ _ := rfl
+  inverse _ _ _ _ _ _ := rfl
+  cardinal_eq e := cardinal_eq_of_coreHom e
+  cardinality_map _ := rfl
+  exchange_ne_identity h := by
+    have h₂ := congrArg (fun e => coreForward e (0 : Fin 2)) h
+    exact absurd h₂ (by change ¬ (1 : Fin 2) = 0; decide)
+  exchange_finite := rfl
+  exchange_cardinality := rfl
+  constant_not_forward e h := by
+    have h₀ := congrArg (fun φ => φ (0 : Fin 2)) (coreForward_backward e)
+    have h₁ := congrArg (fun φ => φ (1 : Fin 2)) (coreForward_backward e)
+    change coreBackward e (coreForward e 0) = 0 at h₀
+    change coreBackward e (coreForward e 1) = 1 at h₁
+    rw [h] at h₀ h₁
+    exact absurd (h₀.symm.trans h₁) (by change ¬ (0 : Fin 2) = 1; decide)
+  empty_map_cardinals h := by
+    rw [mk_fin, mk_fin] at h
+    exact absurd (Nat.cast_injective h) (by decide)
+  no_cardinality_on_maps F hF := by
+    have h := Discrete.eq_of_hom (F.map emptyMap)
+    rw [hF, hF] at h
+    change Cardinal.mk (Fin 0) = Cardinal.mk (Fin 1) at h
+    rw [mk_fin, mk_fin] at h
+    exact absurd (Nat.cast_injective h) (by decide)
+
 end CasCatalogue.Foundation.PublicTransportChecks

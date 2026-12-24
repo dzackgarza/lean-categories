@@ -65,7 +65,7 @@ run_meta do
       throwError "the object name {name} must belong to exactly {id}, found {rows.map (·.id.raw)}"
   let morphisms : List (String × String) :=
     [("PointedMap", "mor.pointed_sets.make"), ("CosliceMap", "mor.coslice_two.make"),
-      ("ArrowMap", "mor.arrows_sets.make")]
+      ("ArrowMap", "mor.arrows_sets.make"), ("CoreMap", "mor.core_sets.make")]
   for (name, id) in morphisms do
     let rows := state.morphisms.filter (·.name == name)
     unless rows.map (·.id.raw) == #[id] do

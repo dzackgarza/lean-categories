@@ -122,6 +122,17 @@ theorem coreForward_backward {X Y : coreSetsCategory.{u}} (e : X ⟶ Y) :
 theorem coreBackward_forward {X Y : coreSetsCategory.{u}} (e : X ⟶ Y) :
     coreBackward e ≫ coreForward e = 𝟙 Y.of := e.iso.inv_hom_id
 
+/-- The isomorphism of sets with forward map `f` and backward map `g`. Both inverse equations are
+inputs: a pair of maps without them is no input of this constructor. -/
+def coreMk (A B : Sets.{u}) (f : A ⟶ B) (g : B ⟶ A) (left : f ≫ g = 𝟙 A)
+    (right : g ≫ f = 𝟙 B) : Core.mk A ⟶ Core.mk B :=
+  CoreHom.mk ⟨f, g, left, right⟩
+
+/-- Isomorphic sets have the same cardinal. -/
+theorem cardinal_eq_of_coreHom {A B : Sets.{u}} (e : Core.mk A ⟶ Core.mk B) :
+    Cardinal.mk A = Cardinal.mk B :=
+  Cardinal.mk_congr e.iso.toEquiv
+
 /-- `Core(FiniteSets)`. -/
 def coreFiniteSetsCategory := Constructors.core LeanCategories.Foundation.Mathlib.FiniteSets.{u}
 
@@ -1143,5 +1154,11 @@ normalized_computation_derivation
     prerequisites := #[.method ⟨"meth.cardinality"⟩]
     plan := `CasCatalogue.Foundation.PublicTransport.finiteCardinalityPlan
     correctness := `CasCatalogue.Foundation.PublicTransport.finiteCardinalityPlan_correct }
+
+/-! ## Registry rows (T025) -/
+
+normalized_registry .morphism
+  { id := ⟨"mor.core_sets.make"⟩, category := CategoryId.coreSets, name := "CoreMap"
+    declaration := `CasCatalogue.Foundation.PublicTransport.coreMk }
 
 end CasCatalogue
