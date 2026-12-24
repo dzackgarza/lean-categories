@@ -1869,7 +1869,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/NonnegativeRealSqrt.lean`
 Budget: 1h
 
-- [ ] T642 id = "T642"
+- [x] T642 id = "T642"
     order = 125
     prerequisites = []
     requirements = ["FR-035"]
