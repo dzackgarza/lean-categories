@@ -38,3 +38,6 @@
 {"unit": "002/T367", "at": "2026-12-24T22:08:24Z", "what": "candidate", "sha": "dd98267698040b2edbdb4ff4971024c10167c35f"}
 {"unit": "002/T367", "at": "2026-12-24T22:08:24Z", "what": "checking", "sha": "dd98267698040b2edbdb4ff4971024c10167c35f", "run": "check-1798150159698"}
 {"unit": "002/T367", "at": "2026-12-24T22:12:45Z", "what": "passed", "sha": "dd98267698040b2edbdb4ff4971024c10167c35f"}
+{"unit": "002/T367", "at": "2026-12-24T22:14:57Z", "what": "written anew from the record"}
+{"unit": "002/T367", "at": "2026-12-24T22:14:57Z", "what": "failed", "why": "Every model worked on these files, so one of them writes the unit anew from its record."}
+{"unit": "002/T367", "at": "2026-12-24T22:14:57Z", "what": "writing", "slot": "lane-1", "writer": "deepseek/deepseek-v4.1-flash", "chat": "chat-462b95b95e"}
