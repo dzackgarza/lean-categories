@@ -245,7 +245,8 @@ theorem decompose_map_eq_sum {ι κ M N S T : Type*}
           (decompose ℳ x i : M))) j : N) := by rw [sum_support_decompose]
     _ = ∑ i ∈ (decompose ℳ x).support,
         (decompose 𝓝 (f (decompose ℳ x i : M)) j : N) := by
-      simp only [map_sum, decompose_sum, sum_apply]
+      simp only [map_sum, decompose_sum]
+      rw [DirectSum.sum_apply]
       exact map_sum (AddSubmonoidClass.subtype (𝓝 j)) _ _
     _ = _ := by simp_rw [hproj]; rw [Finset.sum_filter]
 

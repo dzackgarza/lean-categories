@@ -153,8 +153,8 @@ lemma map_comap_includeRight (I : TwoSidedIdeal (A ⊗[K] B)) :
     exact (mem_bot _).2 <| Ideal.Quotient.eq_zero_iff_mem.2 <| (mem_comap _).2 h1y
   have hbot := (map_eq_bot_iff_le_ker (f := g) I).1 <|
     eq_bot_of_comap_includeRight_eq_bot (I.map g) hcomap
-  refine hbot.trans (Ideal.toTwoSided_le_iff.2 ?_)
-  rw [hker, hJ]
+  refine hbot.trans (Ideal.toTwoSided_le_iff.2 (hker.le.trans ?_))
+  rw [hJ]
   exact map_le_twoSided (f := (includeRight : B →ₐ[K] A ⊗[K] B)) _
 
 omit [IsSimpleRing A] hA in

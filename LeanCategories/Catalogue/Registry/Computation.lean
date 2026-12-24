@@ -127,8 +127,10 @@ private def requireCheckedComputationDeclaration (id : ComputationDerivationId)
     throwError "computation derivation {id.raw}: {name} is unsafe"
   -- This is the existing release axiom budget (Tools/AxiomAudit.lean), without
   -- importing the root aggregate into the registry that it imports.
+  -- `collectAxioms` reads only the bodies this module loads; the audit resolves the axioms of
+  -- the imported declarations that `name` depends on, for `name` as for every declaration.
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
-  for assumption in ← collectAxioms name do
+  for assumption in ← collectAxioms name (onUnresolved := .ignore) do
     unless permitted.contains assumption do
       throwError "computation derivation {id.raw}: {name} depends on {assumption}"
 

@@ -6,7 +6,7 @@ module
 
 public import Mathlib.Data.DFinsupp.FiniteInfinite
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
-public import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
+public import Mathlib.Algebra.Order.GroupWithZero.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
 public import Mathlib.SetTheory.ZFC.Class
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition

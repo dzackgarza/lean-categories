@@ -39,6 +39,15 @@ variable (K : Type u) [Field K] [NumberField K]
 variable (R : Type u) [CommRing R] [IsDedekindDomain R] [Algebra R K]
   [IsFractionRing R K]
 
+/-- The field of fractions instance as a single named proof.
+
+The type of the finite integral adele ring contains this proof. When instance search builds it
+from several lemmas, each definition abstracts it into its own auxiliary lemma, and comparing two
+lattice categories over that ring then unfolds both completely. -/
+instance ringOfIntegersIsFractionRing (K : Type u) [Field K] [NumberField K] :
+    IsFractionRing (𝓞 K) K :=
+  inferInstance
+
 /-- Scalar extension of integral lattices from `R` to its full ring adele ring. -/
 def ringAdeleBaseChangeOf :
     IntegralLatticeCat R ⥤ IntegralLatticeCat (RingAdeleRingOf R K) :=

@@ -31,9 +31,13 @@ def audit : CommandElabM Unit := do
   let env ← getEnv
   let names := env.constants.toList.map Prod.fst |>.filter fun name =>
     (`LeanCategories).isPrefixOf name || (`CasCatalogue).isPrefixOf name
+  -- The bodies of imported declarations are not in `env` under the module system. This request
+  -- imports the same modules with their private data and collects the axioms of all names at once.
+  let assumptionsOf ← CollectAxioms.handleRequest
+    { imports := env.header.imports, searchPath := (← searchPathRef.get).toArray
+      consts := names.toArray } {}
   let mut violations : Array (Name × Array Name) := #[]
-  for name in names do
-    let assumptions ← collectAxioms name
+  for name in names, assumptions in assumptionsOf do
     let unexpected := assumptions.filter fun assumption => !permitted.contains assumption
     if !unexpected.isEmpty then
       violations := violations.push (name, unexpected.qsort Name.lt)

@@ -276,11 +276,9 @@ private def duplicateCategoryExpressionProbeState : SemanticState :=
         declaration := ``sameEndpoint, expression := .atom ⟨"probe.expression"⟩,
         realization := ``sameEndpoint }] }
 
-example : duplicateCategoryExpressionProbeState.duplicateCategoryExpression.isSome := by
-  native_decide
+#guard duplicateCategoryExpressionProbeState.duplicateCategoryExpression.isSome
 
-example : duplicateCategoryExpressionProbeState.category? (.atom ⟨"probe.expression"⟩) = none := by
-  native_decide
+#guard duplicateCategoryExpressionProbeState.category? (.atom ⟨"probe.expression"⟩) = none
 
 /-- Whether an expression denotes the stable category ID of an opaque port endpoint. -/
 def denotesCategory (expression : CategoryExpr) (endpoint : CategoryExpr) : Bool :=
@@ -357,23 +355,21 @@ private def ancestryProbeState : SemanticState :=
         declaration := ``sameEndpoint, host := .atom ⟨"cat.host"⟩
         realization := ``sameEndpoint,}] }
 
-example : refinementHostInChain ancestryProbeState (.atom ⟨"cat.host"⟩)
-    (.refine (.refine (.atom ⟨"cat.host"⟩) ⟨"clf.first"⟩) ⟨"clf.second"⟩) := by
-  native_decide
+#guard refinementHostInChain ancestryProbeState (.atom ⟨"cat.host"⟩)
+    (.refine (.refine (.atom ⟨"cat.host"⟩) ⟨"clf.first"⟩) ⟨"clf.second"⟩)
 
-example : !refinementHostInChain ancestryProbeState (.atom ⟨"cat.host"⟩)
-    (.refine (.atom ⟨"cat.other"⟩) ⟨"clf.latest"⟩) := by
-  native_decide
+#guard !refinementHostInChain ancestryProbeState (.atom ⟨"cat.host"⟩)
+    (.refine (.atom ⟨"cat.other"⟩) ⟨"clf.latest"⟩)
 
 example : !categoryIdMatchesExpression ⟨"cat.host"⟩ (.atom ⟨"cat.other"⟩) := by
-  native_decide
+  decide
 
 example : !categoryIdMatchesExpression ⟨"cat.named"⟩ (.opaque ⟨"cat.other"⟩) := by
-  native_decide
+  decide
 
 example : duplicateOpaquePortId
     [⟨"port.same"⟩, ⟨"port.same"⟩] = some ⟨"port.same"⟩ := by
-  native_decide
+  decide
 
 partial def CategoryExpr.isRegistered (state : SemanticState) : CategoryExpr → Bool
   | .atom id =>
@@ -547,9 +543,8 @@ private def importedOpaquePortProbeEntries : Array (Array SemanticEntry) := #[
       (.atom ⟨"cat.second"⟩) ``sameEndpoint ``sameEndpoint "probe"],
     reason := "probe",}] ]
 
-example : duplicateImportedOpaquePortId importedOpaquePortProbeEntries =
-    some ⟨"port.imported"⟩ := by
-  native_decide
+#guard duplicateImportedOpaquePortId importedOpaquePortProbeEntries =
+    some ⟨"port.imported"⟩
 
 private def duplicateImportedStableIdProbeEntries : Array (Array SemanticEntry) := #[
   #[SemanticEntry.category {
@@ -561,10 +556,9 @@ private def duplicateImportedStableIdProbeEntries : Array (Array SemanticEntry) 
     declaration := ``sameEndpoint, host := .atom ⟨"probe.duplicate"⟩,
     realization := ``sameEndpoint,}]]
 
-example : SemanticState.duplicateEntryId
+#guard SemanticState.duplicateEntryId
     (mkStateFromImportedEntries SemanticState.apply {} duplicateImportedStableIdProbeEntries) =
-    some "probe.duplicate" := by
-  native_decide
+    some "probe.duplicate"
 
 private def allRegistryKindsDuplicateProbeState : SemanticState :=
   { categories := #[{
@@ -603,7 +597,7 @@ private def localCrossKindDuplicateProbeEntry : SemanticEntry := .classifier {
   realization := ``sameEndpoint,}
 
 example : localCrossKindDuplicateProbeState.hasEntryId localCrossKindDuplicateProbeEntry := by
-  native_decide
+  decide
 
 private def localNamedOpaqueCompanionProbeState : SemanticState :=
   { categories := #[{
@@ -615,20 +609,20 @@ private def localNamedOpaqueCompanionProbeEntry : SemanticEntry := .opaque {
   id := ⟨"probe.local-companion"⟩, declaration := ``sameEndpoint,
   realization := ``sameEndpoint, ports := #[], reason := "probe",}
 
-example : !localNamedOpaqueCompanionProbeState.hasEntryId
-    localNamedOpaqueCompanionProbeEntry := by
-  native_decide
+#guard !localNamedOpaqueCompanionProbeState.hasEntryId
+    localNamedOpaqueCompanionProbeEntry
 
-example : !opaqueCategoryMatchesCategory
-    { id := ⟨"cat.fake.opaque"⟩,
-      declaration := ``sameEndpoint, expression := .opaque ⟨"existing"⟩,
-      realization := ``sameEndpoint,}
-    { id := ⟨"cat.fake.opaque"⟩, declaration := ``sameEndpoint,
-      realization := ``sameEndpoint, ports := #[], reason := "probe",} := by
-  have differentIds : !((.opaque ⟨"existing"⟩ : CategoryExpr).syntacticEq
-      (.opaque ⟨"cat.fake.opaque"⟩)) := by
-    native_decide
-  simp [opaqueCategoryMatchesCategory, differentIds]
+private def mismatchedOpaqueExpressionProbeCategory : NamedCategoryEntry :=
+  { id := ⟨"cat.fake.opaque"⟩,
+    declaration := ``sameEndpoint, expression := .opaque ⟨"existing"⟩,
+    realization := ``sameEndpoint,}
+
+private def mismatchedOpaqueExpressionProbeOpaque : OpaqueCategoryEntry :=
+  { id := ⟨"cat.fake.opaque"⟩, declaration := ``sameEndpoint,
+    realization := ``sameEndpoint, ports := #[], reason := "probe",}
+
+#guard !opaqueCategoryMatchesCategory
+    mismatchedOpaqueExpressionProbeCategory mismatchedOpaqueExpressionProbeOpaque
 
 def validatePersistedSemanticState (state : SemanticState) : Except String Unit := do
   if let some id := state.duplicateEntryId then
@@ -718,9 +712,8 @@ private def persistedWrongOpaquePortOwnerProbeState : SemanticState :=
         ``sameEndpoint ``sameEndpoint "probe"],
       reason := "probe" }] }
 
-example : registryValidationFailed
-    (validatePersistedSemanticState persistedWrongOpaquePortOwnerProbeState) := by
-  native_decide
+#guard registryValidationFailed
+    (validatePersistedSemanticState persistedWrongOpaquePortOwnerProbeState)
 
 private def importedWrongOpaquePortOwnerProbeEntries : Array (Array SemanticEntry) := #[
   #[SemanticEntry.category {
@@ -735,10 +728,9 @@ private def importedWrongOpaquePortOwnerProbeEntries : Array (Array SemanticEntr
       ``sameEndpoint ``sameEndpoint "probe"],
     reason := "probe" }]]
 
-example : registryValidationFailed
+#guard registryValidationFailed
     (validatePersistedSemanticState
-      (mkStateFromImportedEntries SemanticState.apply {} importedWrongOpaquePortOwnerProbeEntries)) := by
-  native_decide
+      (mkStateFromImportedEntries SemanticState.apply {} importedWrongOpaquePortOwnerProbeEntries))
 
 private initialize semanticExt : SimplePersistentEnvExtension SemanticEntry SemanticState ←
   registerSimplePersistentEnvExtension {

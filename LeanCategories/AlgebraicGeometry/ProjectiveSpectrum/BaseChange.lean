@@ -101,7 +101,9 @@ theorem baseChangeProjection_toSpecCoeff :
   apply RingHom.ext
   intro r
   apply Subtype.ext
-  simp [baseChangeMap, GradedRingHom.gradedZeroRingHom]
+  change baseChangeMap S 𝒜 (algebraMap R A r) = algebraMap R S r ⊗ₜ[R] (1 : A)
+  rw [baseChangeMap_apply, Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one,
+    TensorProduct.smul_tmul]
 
 theorem isPullback_away_baseChange {f : A} {n : ℕ}
     (hf : f ∈ 𝒜 n) :
