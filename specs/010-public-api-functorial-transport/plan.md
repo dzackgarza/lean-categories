@@ -177,7 +177,7 @@ types. The chosen-product comparisons obey the same distinction.
 T007 publishes the required finite comparison components as genuine morphism
 families through the existing morphism reference and checked-body interface,
 retaining their cell ownership and exact endpoints. C14 components reduce to
-identity; T010/T012 publish the FinPointed-specific Arrow comparison using its
+identity; T010 and T022 publish the FinPointed-specific Arrow comparison using its
 supplied left/right component maps and the initial generic public square
 constructor. The concrete extension control is the component family of the
 existing `arrowIdentityComparison` at FinPointed: the identity square on each
@@ -346,9 +346,9 @@ At each publication (T011, T021, T022, T012 and T017) run the required delivery
 checks of the repository for the touched closure, and publish the actual revision
 and the list of its declarations. A clean import from a separate package is checked
 for T011, T012, T013 and T017. It uses `Integration/RegistryConsumer`, which reads
-the pushed repository, with `lake lean RegistryConsumer.lean` after the normal
+the pushed repository, with the recipe `just test-registry-consumer` after the normal
 dependency refresh. T011 moves this package to the toolchain of this repository and adds the
-recipe `just test-registry-consumer`. A package can only pin a pushed revision.
+recipe, which builds under the common admission. A package can only pin a pushed revision.
 Therefore T011 pins the revision pushed at the end of v1.3a, and the imports for
 T012, T013 and T017 are the separate tasks T605, T604 and T607 of the following
 milestone.

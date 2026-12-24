@@ -8,7 +8,7 @@ write the consumer does each. All eight follow cas-dsl T172.
 
 The tasks T195 to T203 and T210 to T212 of feature 005 and T102 to T104 of feature 003
 are tasks of the present plan; their prerequisites and milestones are in the `tasks.md`
-of these features. The tasks T174 to T176 and T180 to T182 of feature 009 are former
+of these features. The tasks T174 to T182 of feature 009 are former
 tasks: [replaced-tasks.md](../009-algebraic-category-catalogue/replaced-tasks.md) of
 that feature states which catalogue items hold their content and in which scope they
 are done. Each row in [api-obligations.md](api-obligations.md) gives the typed
@@ -78,7 +78,7 @@ old checked task.
 
 ## selected-module-constructions
 
-**Owner:** [009-algebraic-category-catalogue T177, T178, T179](../009-algebraic-category-catalogue/tasks.md).
+**Owner:** the catalogue items that hold the content of the former tasks T177, T178 and T179 of 009-algebraic-category-catalogue, as its [replaced-tasks.md](../009-algebraic-category-catalogue/replaced-tasks.md) states.
 
 **Exact domain.** General existing ModuleCat kernels/images/submodules and core rank at their precise hypotheses; the computational restriction is the selected exact finite matrix/submodule domain from Sets3, including rational finite generating families. Preserve Nontrivial R for the current matrix natural-rank observation and the exact field hypothesis for current span dimension. No whole module tensor/Hom/power or presented-module programme is included.
 

@@ -228,14 +228,14 @@ Catalogue items: 001.diagonal
 Proves: a changed library is used at its new revision and never at an old one
 
 ### Write
-1. Before the update run `lake lean RegistryConsumer.lean` in `Integration/RegistryConsumer` at the revision before T013 with an added `example` that uses `diagonal_swap`. Record that it fails with an unknown identifier: the old build does not contain the law.
-2. Update the revision of lean-categories in `lake-manifest.json` with `lake update lean_categories` to the pushed revision of v2.12a, which contains the commit of T013, build and run the file again; it passes.
+1. Before the update add to `Integration/RegistryConsumer/RegistryConsumer.lean`, at the revision before T013, an `example` that uses `diagonal_swap`. Run `just test-registry-consumer` and record that it fails with an unknown identifier: the old build does not contain the law.
+2. Update the revision of lean-categories in `lake-manifest.json` with `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update lean_categories` to the pushed revision of v2.12a, which contains the commit of T013, and run `just test-registry-consumer` again; it passes.
 3. Add both runs to the table of T013, with the revision of the library that each of them used.
 
 The time of an answer of the language on the changed library is measured by cas-dsl 002 T288 with a limit of 2 seconds after the start of the session. It is a separate time and is not added to the times of this table.
 
 ### Accept
-- In `Integration/RegistryConsumer`, `lake lean RegistryConsumer.lean` exits 0 at the new revision.
+- `just test-registry-consumer` exits 0 at the new revision.
 - `just test-push` exits 0.
 
 # Milestone v2.107: Categories with chosen data and the functors that forget the choice

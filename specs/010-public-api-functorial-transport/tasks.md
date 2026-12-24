@@ -26,7 +26,7 @@ Inspect: `lake env lean LeanCategories/Demo/PointedSets.lean` prints the values 
 Acceptance: just test-file LeanCategories/Catalogue/Registry/TransportNameProbes.lean
 
 ### Unit 2: T042
-Paths: justfile, .gitignore, README.md, tests/focused_build/test_focused_build_recipes.py, archives/**, docs/build-timings.md, docs/evidence/**, docs/beam-feedback.md, results/**, .tmp/*.lean, FC05U045Probe.lean, FC05U077Bridge.lean, FC05U077Probe.lean, scripts/reference_graph.lean, specs/010-public-api-functorial-transport/**
+Paths: justfile, tests/focused_build/test_focused_build_recipes.py, archives/**, docs/evidence/**, docs/beam-feedback.md, results/**, .tmp/*.lean, FC05U045Probe.lean, FC05U077Bridge.lean, FC05U077Probe.lean, scripts/reference_graph.lean, specs/010-public-api-functorial-transport/**
 Budget: 1.5h
 - [ ] T042 id = "T042"
     order = 1
@@ -35,7 +35,7 @@ Budget: 1.5h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Let the shared push tier build the outgoing modules and all their importers. Role: integration. Agent: weaker. Proves: the push check of a whole milestone gives a result within its limit of 600 seconds. Full text: [records/v1.3.md](records/v1.3.md), section T042."
-    acceptance = "- The library is built with `lake build` before the commands of this list. The changed script imports the whole library, and the checks read that build.\n- `uv sync --locked --project ~/ai-review-ci` ran once on this machine, and the toolchain of `lean-toolchain` is installed.\n- `just test-push` exits 0 at the commit of this task and prints `Test passed: tests/focused_build/test_focused_build_recipes.py`; `git status --short` prints nothing after it.\n- `just test-file tests/focused_build/test_focused_build_recipes.py` exits 0 and prints `17 passed`. `just test-file README.md` exits 2 and prints `test-file: expected one .lean or .py source path`.\n- `git check-ignore build-timings/x.log build-timings/x.tsv` prints both names, and `git diff --name-only HEAD~1 HEAD -- build-timings` prints nothing.\n- For the next two items make a clone with `git clone --shared . \"$DIR\"` and `cp -al .lake \"$DIR/.lake\"`, set its `user.name` and `user.email`, and make each change in a commit with `git commit --no-verify` on top of `origin/main`, one at a time. In the clone `just test-push` exits with a status other than 0 for each of these five cases:\n  1. a library module with `example : (1 : Nat) = 2 := rfl` at its end; the output has the error of the compiler;\n  2. a module whose changed declaration type compiles in the module itself, while a module that imports it only through a third one does not compile; the output names that module;\n  3. a new file `scripts/Broken.lean`, outside the library, with the line `example : (1 : Nat) = 2 := rfl`; the output names the file;\n  4. a library module with `theorem pushProbe : True := by sorry` at its end;\n  5. the change of the next item, run as `LEAN_PUSH_BUDGET=1s just test-push`.\n- One push of milestone size: the commit adds `theorem pushProbe : True := trivial` to the end of `LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean`, a module that about 130 files import directly or through others. `just test-push` exits 0 and prints a line `Lean: Lake compiled 1 changed and <n> importing file(s) in <s> s` with `n` at least 120 and `s` less than 600, and a line that begins with `Not checked` and names `Integration/RegistryConsumer/RegistryConsumer.lean`. `git status --short` prints nothing after it.\n- `git ls-files 'docs/evidence/**.lean' 'results/*.lean' '.tmp/*.lean' 'FC05*.lean' | wc -l` prints `0`, and `git diff -M100% --summary HEAD~1 HEAD | grep -c 'rename .*(100%)'` prints `24`.\n- `just test-commit` exits 0."
+    acceptance = "- The library is built with `lake build` before the commands of this list. The changed script imports the whole library, and the checks read that build.\n- `uv sync --locked --project ~/ai-review-ci` ran once on this machine, and the toolchain of `lean-toolchain` is installed.\n- `just test-push` exits 0 at the commit of this task and prints `Test passed: tests/focused_build/test_focused_build_recipes.py`; `git status --short -- . ':!build-timings'` prints nothing after it. The timing records of the run stay new files in `build-timings/`, which this command leaves out; they are committed as `docs/build-timings.md` says.\n- `just test-file tests/focused_build/test_focused_build_recipes.py` exits 0 and prints `17 passed`. `just test-file README.md` exits 2 and prints `test-file: expected one .lean or .py source path`.\n- For the next two items make a clone with `git clone --shared . \"$DIR\"` and `cp -al .lake \"$DIR/.lake\"`, set its `user.name` and `user.email`, and make each change in a commit with `git commit --no-verify` on top of `origin/main`, one at a time. In the clone `just test-push` exits with a status other than 0 for each of these five cases:\n  1. a library module with `example : (1 : Nat) = 2 := rfl` at its end; the output has the error of the compiler;\n  2. a module whose changed declaration type compiles in the module itself, while a module that imports it only through a third one does not compile; the output names that module;\n  3. a new file `scripts/Broken.lean`, outside the library, with the line `example : (1 : Nat) = 2 := rfl`; the output names the file;\n  4. a library module with `theorem pushProbe : True := by sorry` at its end;\n  5. the change of the next item, run as `LEAN_PUSH_BUDGET=1s just test-push`.\n- One push of milestone size: the commit adds `theorem pushProbe : True := trivial` to the end of `LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean`, a module that about 130 files import directly or through others. `just test-push` exits 0 and prints a line `Lean: Lake compiled 1 changed and <n> importing file(s) in <s> s` with `n` at least 120 and `s` less than 600, and a line that begins with `Not checked` and names `Integration/RegistryConsumer/RegistryConsumer.lean`. `git status --short -- . ':!build-timings'` prints nothing after it.\n- `git ls-files 'docs/evidence/**.lean' 'results/*.lean' '.tmp/*.lean' 'FC05*.lean' | wc -l` prints `0`, and `git diff -M100% --summary HEAD~1 HEAD | grep -c 'rename .*(100%)'` prints `24`.\n- `just test-commit` exits 0."
 
 ### Unit 3: T001
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/Computation.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/Catalogue.lean, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
@@ -159,7 +159,7 @@ Budget: 3h
 
 ## Milestone v1.3b: A separate package reads the published interface
 Deliverable: `docs/toolchain.md`, which states where the Lean toolchain and the Mathlib revision of all repositories are fixed and in which order they change; and the package `Integration/RegistryConsumer`, built with that toolchain against the pushed revision of v1.3a, which resolves every published row, reads every published body and applies the declarations.
-Inspect: `just test-registry-consumer` ends with `Build completed successfully`; `Integration/RegistryConsumer/lake-manifest.json` names the pushed revision of v1.3a.
+Inspect: `just test-registry-consumer` prints a line that begins with `Build completed successfully`; `Integration/RegistryConsumer/lake-manifest.json` names the pushed revision of v1.3a.
 Acceptance: just test-registry-consumer
 
 ### Unit 13: T040
@@ -184,7 +184,7 @@ Budget: 2h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Check the published interface from the separate registry consumer. Role: formalization. Items: `001.map`, `001.product`, `001.coproduct`, `002.cardinality`, `041.arrow`, `061.object`, `062.pointed-set`, `062.add-point`. Agent: frontier. Proves: a consumer needs only the published rows and bodies, not the source files. Full text: [records/v1.3.md](records/v1.3.md), section T011."
-    acceptance = "- `diff lean-toolchain Integration/RegistryConsumer/lean-toolchain` prints nothing; `diff <(jq -r '.packages[] | select(.name == \"mathlib\").rev' lake-manifest.json) <(jq -r '.packages[] | select(.name == \"mathlib\").rev' Integration/RegistryConsumer/lake-manifest.json)` prints nothing; and `grep -cE 'v4\\.[0-9]+' Integration/RegistryConsumer/README.md Integration/RegistryConsumer/lakefile.toml` prints `0` for both files.\n- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem initialPublication : InitialPublication`.\n- `just test-file LeanCategories/Catalogue/Registry/ComputationProbes.lean` exits 0.\n- `just test-registry-consumer` exits 0. In `Integration/RegistryConsumer`, `lake lean RegistryConsumer.lean` exits 0. The recipe also prepares the dependencies of the package, which the commit and the push of this task need, because they check its changed files in it.\n- `lake exe cas-catalogue-snapshot | grep -cE 'mor.pointed_sets.diagonal|cat.arrows_pointed_sets'` prints `0`.\n- `just test-push` exits 0."
+    acceptance = "- `diff lean-toolchain Integration/RegistryConsumer/lean-toolchain` prints nothing; `diff <(jq -r '.packages[] | select(.name == \"mathlib\").rev' lake-manifest.json) <(jq -r '.packages[] | select(.name == \"mathlib\").rev' Integration/RegistryConsumer/lake-manifest.json)` prints nothing; and `grep -cE 'v4\\.[0-9]+' Integration/RegistryConsumer/README.md Integration/RegistryConsumer/lakefile.toml` prints `0` for both files.\n- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem initialPublication : InitialPublication`.\n- `just test-file LeanCategories/Catalogue/Registry/ComputationProbes.lean` exits 0.\n- `just test-registry-consumer` exits 0. The recipe also prepares the dependencies of the package, which the commit and the push of this task need, because they check its changed files in it.\n- `lake exe cas-catalogue-snapshot | grep -cE 'mor.pointed_sets.diagonal|cat.arrows_pointed_sets'` prints `0`.\n- `just test-push` exits 0."
 
 ## Milestone v1.15: The published formal baseline is recorded
 Deliverable: A tracked snapshot of every registry row of the published revision, and a script that shows whether a later revision only adds rows.
@@ -230,7 +230,7 @@ Budget: 1h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Publish the diagonal and show that the publication is additive. Role: formalization. Items: `001.diagonal`. Agent: weaker. Proves: the published baseline is unchanged by a new operation. Full text: [records/v1.17.md](records/v1.17.md), section T021."
-    acceptance = "- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py docs/transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`; the number of rows added is the number of lines in the section `## Added`.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `just test-push` exits 0."
+    acceptance = "- `lake exe cas-catalogue-snapshot > .tmp-new.json && python3 tests/Registry/check_additive.py docs/transport/base-A.snapshot.json .tmp-new.json` exits 0 and prints a line that starts with `additive:`; the number of rows added is the number of lines in the section `## Added`.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `just test-push` exits 0."
 
 ## Milestone v1.17b: The category of arrows of pointed sets
 Deliverable: A published category whose objects are the pointed maps and whose morphisms are commuting squares, with its domain, codomain and diagonal functors.
@@ -259,7 +259,7 @@ Budget: 1h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Publish the arrow category and show that the publication is additive. Role: formalization. Items: `041.arrow`, `041.square`, `041.domain`, `041.codomain`. Agent: weaker. Proves: the published baseline is unchanged by a new source category. Full text: [records/v1.17.md](records/v1.17.md), section T022."
-    acceptance = "- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py docs/transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`; the number of rows added is the number of lines in the section `## Added`.\n- `just test-push` exits 0."
+    acceptance = "- `lake exe cas-catalogue-snapshot > .tmp-new.json && python3 tests/Registry/check_additive.py docs/transport/base-A.snapshot.json .tmp-new.json` exits 0 and prints a line that starts with `additive:`; the number of rows added is the number of lines in the section `## Added`.\n- `just test-push` exits 0."
 
 ## Milestone v1.18a: Complete publication of the transport mathematics
 Deliverable: One published revision whose fixed check proves all public transport interfaces, laws and both fixed extensions, and which a separate project can import.
@@ -271,12 +271,12 @@ Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChe
 Budget: 1.5h
 - [ ] T012 id = "T012"
     order = 19
-    prerequisites = ["T010", "T011"]
+    prerequisites = ["T010", "T011", "T022"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004", "FR-005", "FR-006", "FR-007", "FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Check and publish the complete transport mathematics. Role: formalization. Items: `001.finite-set`, `001.map`, `001.compose`, `001.product`, `001.coproduct`, `001.diagonal`, `002.cardinality`, `062.point`. Agent: frontier. Proves: the formal part of functorial transport is complete at one importable revision. Full text: [records/v1.18.md](records/v1.18.md), section T012."
-    acceptance = "- `lake lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean` exits 0 with no output.\n- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py docs/transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`.\n- `just test-commit` exits 0 on the staged files; `just test-push` exits 0.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`."
+    acceptance = "- `lake lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean` exits 0 with no output.\n- `lake exe cas-catalogue-snapshot > .tmp-new.json && python3 tests/Registry/check_additive.py docs/transport/base-A.snapshot.json .tmp-new.json` exits 0 and prints a line that starts with `additive:`.\n- `just test-commit` exits 0 on the staged files; `just test-push` exits 0.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`."
 
 ## Milestone v1.18b: Mathematics chosen after the freeze
 Deliverable: The definitions and theorem statements of one new derived construction (named C16) and one new source category (named C17), chosen after the baseline was frozen by a rule that nobody could apply earlier.
@@ -293,7 +293,7 @@ Budget: 0.5h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Check the publication of the extensions from the separate package. Role: integration. Items: `001.diagonal`, `041.arrow`. Agent: weaker. Proves: the extensions are usable from their published rows and bodies alone. Full text: [records/v1.18.md](records/v1.18.md), section T605."
-    acceptance = "- `just test-registry-consumer` exits 0; in `Integration/RegistryConsumer`, `lake lean RegistryConsumer.lean` exits 0.\n- `git merge-base --is-ancestor \"$(jq -r '.packages[] | select(.name == \"lean_categories\").rev' Integration/RegistryConsumer/lake-manifest.json)\" origin/main` exits 0: the revision is pushed.\n- `just test-commit` exits 0 on the staged files."
+    acceptance = "- `just test-registry-consumer` exits 0. It builds `RegistryConsumer.lean` under the admission of T011.\n- `git merge-base --is-ancestor \"$(jq -r '.packages[] | select(.name == \"lean_categories\").rev' Integration/RegistryConsumer/lake-manifest.json)\" origin/main` exits 0: the revision is pushed.\n- `just test-commit` exits 0 on the staged files."
 
 ### Unit 22: T023
 Paths: docs/transport/base-B.toml, docs/transport/base-B.snapshot.json
@@ -305,7 +305,7 @@ Budget: 0.5h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Record the frozen baseline. Role: formalization. Agent: weaker. Proves: later publications are compared with a fixed baseline by a script. Full text: [records/v1.18.md](records/v1.18.md), section T023."
-    acceptance = "- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py docs/transport/base-B.snapshot.json /tmp/new.json` prints a line that starts with `additive:` and ends with `0 rows added`."
+    acceptance = "- `lake exe cas-catalogue-snapshot > .tmp-new.json && python3 tests/Registry/check_additive.py docs/transport/base-B.snapshot.json .tmp-new.json` prints a line that starts with `additive:` and ends with `0 rows added`."
 
 ### Unit 23: T016
 Paths: LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md, tests/Registry/selected_choice.py, docs/transport/independent-choices.md
@@ -333,7 +333,7 @@ Budget: 2h
 
 ## Milestone v1.18c: Proofs and publication of the independent mathematics
 Deliverable: A published revision in which every statement fixed for C16 and C17 is a theorem and both constructions are registered, with every baseline row unchanged.
-Inspect: `lake env lean LeanCategories/Demo/Independent.lean` prints both new constructions on their finite examples; `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py docs/transport/base-B.snapshot.json /tmp/new.json` prints `additive: <n> base rows unchanged, <m> rows added` with m at least 1.
+Inspect: `lake env lean LeanCategories/Demo/Independent.lean` prints both new constructions on their finite examples; `lake exe cas-catalogue-snapshot > .tmp-new.json && python3 tests/Registry/check_additive.py docs/transport/base-B.snapshot.json .tmp-new.json` prints `additive: <n> base rows unchanged, <m> rows added` with m at least 1.
 Acceptance: just test-push
 
 ### Unit 25: T017
@@ -346,11 +346,11 @@ Budget: 3.5h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Prove, register and publish C16 and C17. Role: formalization. Agent: weaker. Proves: mathematics published after the freeze is complete and additive. Full text: [records/v1.18.md](records/v1.18.md), section T017."
-    acceptance = "- `just test-file tests/Registry/IndependentPublication.lean` exits 0, and `lake env lean LeanCategories/Demo/Independent.lean` prints the values that `independent-choices.md` states for the finite examples.\n- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py docs/transport/base-B.snapshot.json /tmp/new.json` prints a line starting with `additive:` and exits 0.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `grep -c 'Statement : Prop' LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean` equals the number of theorems of the form `: <name>.Statement` in that file, and likewise for `IndependentSource.lean`.\n- `just test-push` exits 0."
+    acceptance = "- `just test-file tests/Registry/IndependentPublication.lean` exits 0, and `lake env lean LeanCategories/Demo/Independent.lean` prints the values that `independent-choices.md` states for the finite examples.\n- `lake exe cas-catalogue-snapshot > .tmp-new.json && python3 tests/Registry/check_additive.py docs/transport/base-B.snapshot.json .tmp-new.json` prints a line starting with `additive:` and exits 0.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `grep -c 'Statement : Prop' LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean` equals the number of theorems of the form `: <name>.Statement` in that file, and likewise for `IndependentSource.lean`.\n- `just test-push` exits 0."
 
 ## Milestone v1.18d: The independent mathematics used from the separate package
 Deliverable: The separate package pins the revision of v1.18c, resolves the rows of C16 and C17 and applies both constructions.
-Inspect: `just test-registry-consumer` ends with `Build completed successfully`; `Integration/RegistryConsumer/lake-manifest.json` names the pushed revision of v1.18c.
+Inspect: `just test-registry-consumer` prints a line that begins with `Build completed successfully`; `Integration/RegistryConsumer/lake-manifest.json` names the pushed revision of v1.18c.
 Acceptance: just test-registry-consumer
 
 ### Unit 26: T607
@@ -363,7 +363,7 @@ Budget: 0.5h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Check the independent mathematics from the separate package. Role: integration. Agent: weaker. Proves: mathematics published after the freeze is usable from its published rows and bodies alone. Full text: [records/v1.18.md](records/v1.18.md), section T607."
-    acceptance = "- `just test-registry-consumer` exits 0; in `Integration/RegistryConsumer`, `lake lean RegistryConsumer.lean` exits 0.\n- `git merge-base --is-ancestor \"$(jq -r '.packages[] | select(.name == \"lean_categories\").rev' Integration/RegistryConsumer/lake-manifest.json)\" origin/main` exits 0: the revision is pushed.\n- `just test-commit` exits 0 on the staged files."
+    acceptance = "- `just test-registry-consumer` exits 0. It builds `RegistryConsumer.lean` under the admission of T011.\n- `git merge-base --is-ancestor \"$(jq -r '.packages[] | select(.name == \"lean_categories\").rev' Integration/RegistryConsumer/lake-manifest.json)\" origin/main` exits 0: the revision is pushed.\n- `just test-commit` exits 0 on the staged files."
 
 ## Milestone v2.10: Timing records of every run of this repository
 Deliverable: Every setup, build and check of this repository leaves one record in the shared format, which is published with the next commit of the workflow and which the shared reader compares with earlier runs.
@@ -503,7 +503,7 @@ Budget: 2h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Use the edited module in the separate project. Role: integration. Items: `001.diagonal`. Agent: weaker. Proves: a changed library is used at its new revision and never at an old one. Full text: [records/later.md](records/later.md), section T604."
-    acceptance = "- In `Integration/RegistryConsumer`, `lake lean RegistryConsumer.lean` exits 0 at the new revision.\n- `just test-push` exits 0."
+    acceptance = "- `just test-registry-consumer` exits 0 at the new revision.\n- `just test-push` exits 0."
 
 ## Milestone v2.107: Categories with chosen data and the functors that forget the choice
 Deliverable: For six pairs of an existence category and a category with chosen data, checked statements that the functor forgets the choice, that it is or is not an equivalence, and that no functor in the other direction exists where this is claimed.
