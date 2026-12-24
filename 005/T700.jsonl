@@ -1,2 +1,4 @@
 {"unit": "005/T700", "at": "2026-12-24T18:53:49Z", "what": "candidate", "sha": "7a1a1db82706728fd1a9ffd5b19acd7fc182176f", "writers": ["an unrecorded agent"]}
 {"unit": "005/T700", "at": "2026-12-24T20:38:37Z", "what": "checking", "sha": "7a1a1db82706728fd1a9ffd5b19acd7fc182176f", "run": "check-1798144930772"}
+{"unit": "005/T700", "at": "2026-12-24T20:45:41Z", "what": "passed", "sha": "7a1a1db82706728fd1a9ffd5b19acd7fc182176f"}
+{"unit": "005/T700", "at": "2026-12-24T20:45:41Z", "what": "reviewing", "sha": "7a1a1db82706728fd1a9ffd5b19acd7fc182176f", "review": {"model": "mistralai/mistral-5-nano", "chat": "chat-8d9a003276", "commits": {"005/T901": "10679843dd2dc0e75837e1d95c73003cf7e05d3a", "005/T700": "7a1a1db82706728fd1a9ffd5b19acd7fc182176f", "005/T717": "8c3e9f0527a9ab3533d2c23aa94770a245012b73", "007/T573": "4d5537b2d831545f2197ac200f6c2cf2e645a70a"}}}
