@@ -2009,7 +2009,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/PolynomialRootMultiplicity.lean`
 Budget: 0.5h
 
-- [ ] T650 id = "T650"
+- [x] T650 id = "T650"
     order = 135
     prerequisites = []
     requirements = ["FR-038"]
