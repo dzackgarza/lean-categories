@@ -1027,7 +1027,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/ConstructorFunctors.lean`
 Budget: 0.5h
 
-- [ ] T906 id = "T906"
+- [x] T906 id = "T906"
     order = 66
     prerequisites = ["T902", "T903", "T904", "T905"]
     requirements = ["FR-019"]
