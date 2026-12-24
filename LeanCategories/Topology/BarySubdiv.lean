@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LeanCategories.Topology.BarySign
+public import LeanCategories.Topology.BarycentricSubdivision
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
@@ -86,10 +87,8 @@ certificate's section 8, which restated `BarySign`'s declarations, is replaced b
 the imported module; and `ite_eq_left`/`ite_eq_right`, deprecated at the current Mathlib head, are
 `ite_eq_left`/`ite_eq_right`.
 
-`baryWeight` is the same coordinate formula as `LeanCategories.Topology.faceBarycenterCoordinates`
-(`LeanCategories/Topology/BarycentricSubdivision.lean`), which is indexed by `Fin (n + 1)` while
-this file's recursion and coefficients are stated at a general `Fin N`; the general-N form is
-kept here rather than restated at `Fin (n + 1)`.  See the COMPLAINTS entry for the merge.
+The barycentre of a face is `LeanCategories.Topology.faceBarycenterCoordinates`
+(`LeanCategories/Topology/BarycentricSubdivision.lean`), used here for the vertex set `Fin N`.
 
 The `_mem` statements of sections 6, 10 and 16 are stated with the set-level
 `stdSimplex ℝ ι`, which the current Mathlib deprecates in favour of `Convexity.StdSimplex`; the
@@ -592,32 +591,6 @@ denotes the affine simplex on its barycentres in the descending order, and that 
 prepend is the geometric cone, is *not* proved here; see `proofs/README.md`.
 -/
 
-/-- The barycentre of a face of the standard simplex, as a weight vector on the vertices.  The same
-coordinate formula as `LeanCategories.Topology.faceBarycenterCoordinates`, restated at a general
-`Fin N` because the recursion below is stated at a general `N`; see the COMPLAINTS entry. -/
-noncomputable def baryWeight {N : ℕ} (F : Finset (Fin N)) : Fin N → ℝ :=
-  fun i => if i ∈ F then ((F.card : ℝ))⁻¹ else 0
-
-theorem baryWeight_mem {N : ℕ} {F : Finset (Fin N)} (hF : F.Nonempty) :
-    baryWeight F ∈ stdSimplex ℝ (Fin N) := by
-  have hcard : (F.card : ℝ) ≠ 0 := by
-    have hpos : 0 < F.card := Finset.card_pos.mpr hF
-    have : (0 : ℝ) < (F.card : ℝ) := by exact_mod_cast hpos
-    exact ne_of_gt this
-  have hbw : baryWeight F = fun i => if i ∈ F then ((F.card : ℝ))⁻¹ else 0 := rfl
-  constructor
-  · intro i
-    change (0 : ℝ) ≤ if i ∈ F then ((F.card : ℝ))⁻¹ else 0
-    by_cases hi : i ∈ F
-    · rw [ite_eq_left hi]
-      positivity
-    · rw [ite_eq_right hi]
-  · have h1 : (Finset.univ.filter (fun i : Fin N => i ∈ F)) = F := by
-      ext i
-      simp
-    rw [hbw, ← Finset.sum_filter, h1, Finset.sum_const, nsmul_eq_mul]
-    exact mul_inv_cancel₀ hcard
-
 /-- The affine map spanned by an ordered list of vertex weight vectors: the point of the standard
 simplex whose weights are those of `x`, spread over the listed vertices. -/
 def affineMap {N : ℕ} (m : ℕ) (v : Fin (m + 1) → Fin N → ℝ) : (Fin (m + 1) → ℝ) → Fin N → ℝ :=
@@ -685,17 +658,17 @@ theorem descFace_nonempty {N : ℕ} (π : Equiv.Perm (Fin N)) (k : Fin N) :
 /-- The descending barycentric vertex list of the chain of `π`: vertex `k` is the barycentre of
 the face of the `N-k` lowest vertices `π 0, …, π (N-1-k)`. -/
 noncomputable def descVertex {N : ℕ} (π : Equiv.Perm (Fin N)) (k : Fin N) : Fin N → ℝ :=
-  baryWeight (descFace π k)
+  faceBarycenterCoordinates (descFace π k)
 
 theorem descVertex_mem {N : ℕ} (π : Equiv.Perm (Fin N)) (k : Fin N) :
     descVertex π k ∈ stdSimplex ℝ (Fin N) :=
-  baryWeight_mem (descFace_nonempty π k)
+  faceBarycenterCoordinates_mem_stdSimplex (descFace_nonempty π k)
 
 /-- **The cone prepends the barycentre of the whole simplex**: the first vertex of the descending
 chain is `b_{Δ^{N-1}}`, the barycentre of the whole standard simplex, and the last is a barycentre
 of a single vertex. This is the ordering the recursion's `b_λ` produces. -/
 theorem descVertex_zero {M : ℕ} (π : Equiv.Perm (Fin (M + 1))) :
-    descVertex π 0 = baryWeight (Finset.univ : Finset (Fin (M + 1))) := by
+    descVertex π 0 = faceBarycenterCoordinates (Finset.univ : Finset (Fin (M + 1))) := by
   have hrev : Fin.rev (0 : Fin (M + 1)) = Fin.last M := Fin.ext (by simp [Fin.rev, Fin.last])
   have h : descFace π 0 = Finset.univ := by
     ext i
@@ -1384,8 +1357,8 @@ barycentric coordinate `x 0`, which is exactly what `S λ = b_λ (S ∂λ)` does
 
 /-- The faces of the descending chain of `π`, read as barycentres, are the descending vertex list.
 -/
-theorem map_baryWeight_chainOf_peel {M : ℕ} (π : Equiv.Perm (Fin (M + 1))) :
-    (chainOf (Finset.univ : Finset (Fin (M + 1))) (peel π)).map baryWeight
+theorem map_faceBarycenterCoordinates_chainOf_peel {M : ℕ} (π : Equiv.Perm (Fin (M + 1))) :
+    (chainOf (Finset.univ : Finset (Fin (M + 1))) (peel π)).map faceBarycenterCoordinates
       = List.ofFn (fun k : Fin (M + 1) => descVertex π k) := by
   rw [chainOf_peel_eq_ofFn_descFace, List.map_ofFn]
   rfl
@@ -1394,14 +1367,14 @@ theorem map_baryWeight_chainOf_peel {M : ℕ} (π : Equiv.Perm (Fin (M + 1))) :
 carries the whole chain of `π` to its descending vertex list, and the recursion to the signed sum
 of those lists. -/
 theorem map_subdiv_univ_bary {M : ℕ} :
-    FreeAddCommGroup.map (fun c : List (Finset (Fin (M + 1))) => c.map baryWeight)
+    FreeAddCommGroup.map (fun c : List (Finset (Fin (M + 1))) => c.map faceBarycenterCoordinates)
         (subdiv (Finset.univ : Finset (Fin (M + 1))))
       = ∑ π : Equiv.Perm (Fin (M + 1)),
           ((-1 : ℤ) ^ ((M + 1) * ((M + 1) - 1) / 2) * ((π.sign : ℤˣ) : ℤ)) •
             FreeAddCommGroup.of (List.ofFn (fun k : Fin (M + 1) => descVertex π k)) := by
   rw [subdiv_univ_eq_sum_perm, map_sum]
   refine Finset.sum_congr rfl fun π _ => ?_
-  rw [map_zsmul, FreeAddCommGroup.map_of_apply, map_baryWeight_chainOf_peel]
+  rw [map_zsmul, FreeAddCommGroup.map_of_apply, map_faceBarycenterCoordinates_chainOf_peel]
 
 /-- **The prepend formula in coordinates.** Prepending an apex `b` to a vertex list gives the
 affine map whose value is the apex weighted by `x 0` plus the tail evaluated on the remaining
@@ -1446,7 +1419,7 @@ recursion. -/
 definition is junk; on the recursion's chains every entry is a face of the right length. -/
 noncomputable def chainAffineMap {M : ℕ} (c : List (Finset (Fin (M + 1)))) :
     C(Fin (M + 1) → ℝ, Fin (M + 1) → ℝ) :=
-  ⟨affineMap M (fun k => baryWeight (c.getD k.val ∅)), continuous_affineMap _⟩
+  ⟨affineMap M (fun k => faceBarycenterCoordinates (c.getD k.val ∅)), continuous_affineMap _⟩
 
 /-- The affine barycentric simplex `Δ̄_π`: its vertices are the barycentres of the descending
 flags of `π`, the barycentre of the whole simplex first (`descVertex_zero`). -/
@@ -1458,7 +1431,8 @@ noncomputable def barySimplex {M : ℕ} (π : Equiv.Perm (Fin (M + 1))) :
 theorem chainAffineMap_chainOf_peel {M : ℕ} (π : Equiv.Perm (Fin (M + 1))) :
     chainAffineMap (chainOf (Finset.univ : Finset (Fin (M + 1))) (peel π)) = barySimplex π := by
   have hverts : (fun k : Fin (M + 1) =>
-        baryWeight ((chainOf (Finset.univ : Finset (Fin (M + 1))) (peel π)).getD k.val ∅))
+        faceBarycenterCoordinates
+      ((chainOf (Finset.univ : Finset (Fin (M + 1))) (peel π)).getD k.val ∅))
       = fun k : Fin (M + 1) => descVertex π k := by
     funext k
     rw [chainOf_peel_eq_ofFn_descFace, List.getD_eq_getElem?_getD, List.getElem?_ofFn,
@@ -1564,7 +1538,7 @@ stays inside. -/
 noncomputable def chainSingular {M : ℕ} (c : List (Finset (Fin (M + 1)))) :
     (TopCat.toSSet.obj (TopCat.of (Fin (M + 1) → ℝ))).obj (Opposite.op (SimplexCategory.mk M)) :=
   (TopCat.toSSetObjEquiv (TopCat.of (Fin (M + 1) → ℝ)) (Opposite.op (SimplexCategory.mk M))).symm
-    ⟨fun x => affineMap M (fun k => baryWeight (c.getD k.val ∅)) ⇑x.weights,
+    ⟨fun x => affineMap M (fun k => faceBarycenterCoordinates (c.getD k.val ∅)) ⇑x.weights,
       (continuous_affineMap _).comp
         (Convexity.StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (M + 1))).continuous⟩
 
@@ -1580,7 +1554,8 @@ noncomputable def barySingular {M : ℕ} (π : Equiv.Perm (Fin (M + 1))) :
 theorem chainSingular_chainOf_peel {M : ℕ} (π : Equiv.Perm (Fin (M + 1))) :
     chainSingular (chainOf (Finset.univ : Finset (Fin (M + 1))) (peel π)) = barySingular π := by
   have hverts : (fun k : Fin (M + 1) =>
-        baryWeight ((chainOf (Finset.univ : Finset (Fin (M + 1))) (peel π)).getD k.val ∅))
+        faceBarycenterCoordinates
+      ((chainOf (Finset.univ : Finset (Fin (M + 1))) (peel π)).getD k.val ∅))
       = fun k : Fin (M + 1) => descVertex π k := by
     funext k
     rw [chainOf_peel_eq_ofFn_descFace, List.getD_eq_getElem?_getD, List.getElem?_ofFn,
@@ -1625,13 +1600,14 @@ through `σ` — not a separately defined formula.
 face, with a fixed vertex as junk fallback off the support. -/
 noncomputable def chainVertex {M : ℕ} (c : List (Finset (Fin (M + 1)))) (k : Fin (M + 1)) :
     Fin (M + 1) → ℝ :=
-  if (c.getD k.val ∅).Nonempty then baryWeight (c.getD k.val ∅) else vertexWeight (0 : Fin (M + 1))
+  if (c.getD k.val ∅).Nonempty then faceBarycenterCoordinates (c.getD k.val ∅)
+  else vertexWeight (0 : Fin (M + 1))
 
 theorem chainVertex_mem {M : ℕ} (c : List (Finset (Fin (M + 1)))) (k : Fin (M + 1)) :
     chainVertex c k ∈ stdSimplex ℝ (Fin (M + 1)) := by
   rw [chainVertex]
   split
-  · next h => exact baryWeight_mem h
+  · next h => exact faceBarycenterCoordinates_mem_stdSimplex h
   · exact vertexWeight_mem 0
 
 /-- **The chain's affine map, corestricted to the standard simplex.** -/
