@@ -869,7 +869,7 @@ Role: formalization. Agent: weaker, except where a record of this milestone chan
 Paths: `LeanCategories/Foundation/SubsetsWholeDomain.lean`
 Budget: 0.5h
 
-- [ ] T700 id = "T700"
+- [x] T700 id = "T700"
     order = 57
     prerequisites = []
     requirements = ["FR-002"]
