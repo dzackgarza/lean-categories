@@ -480,7 +480,7 @@ Budget: 3h
 ### Unit 0033: T4411
 Paths: docs/agents/corpus-execution.md, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T4411 id = "T4411"
+- [x] T4411 id = "T4411"
     order = 32
     prerequisites = []
     requirements = ["FR-008"]

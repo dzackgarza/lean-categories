@@ -96,13 +96,14 @@ plans, including plans that describe their input mappings as “verified.”
    establishes the obligation independently.
 4. In Definitions and Theorems, implement the actual obligation at its mathematical
    owner. Check the meaning of project definitions used as premises. In the Definitions
-   sweep, transcribe only the source's definitions and constructions. **There is no proof
-   work in Sweep III.** If a proposed Lean representation asks the worker to prove an
-   identity, law, descent statement, well-definedness theorem, existence/uniqueness claim,
-   universal property, or any other proposition in order to construct the value, that
-   representation is not an admissible Sweep-III route. Use the source's data-level
-   presentation or a located reference definition that keeps those results separate.
-   Reuse an existing formalization first.
+   sweep, realize only the source's definitions and constructions, each together with the
+   proofs that its construction needs: well-definedness, descent to a quotient, closure,
+   independence of the chosen representatives, and the laws that the fields of a structure
+   demand. Without them the declared value does not exist, and the unit is not realized.
+   The theorems that the source states about the constructed object are not part of the
+   unit; they belong to Sweep IV. The
+   [construction boundary](#sweep-iii-construction-boundary) separates the two.
+   Reuse an existing formalization first, with the proofs that it contains.
    Repair a faulty owner and affected uses before
    extending that dependency chain. Continue independent mathematics while another worker
    owns the repair.
@@ -138,9 +139,9 @@ standing over a definition layer less than half built. Across FC05 through FC12 
 definitions pending against 3959 theorems.
 
 So within a source, the Definitions sweep finishes before Theorems work begins.
-Definitions contain no supporting-proof programme: the sweep writes declarations and
-constructions only, with **no proof exception**. Properties and consequences of
-an already formalized definition belong to Sweep IV. Examples,
+The sweep writes declarations and constructions with the proofs that the constructions
+need ([construction boundary](#sweep-iii-construction-boundary)), and nothing beyond them.
+Properties and consequences of an already formalized definition belong to Sweep IV. Examples,
 counterexamples and witness constructions are theorem work and wait with the rest: a run of
 commits building one counterexample — a product that fails to be epi, a witness space, an
 obstruction — is deep theorem work on a single unit while the definitions its source depends on
@@ -395,21 +396,27 @@ evidence and a statement of why the remaining owned code is minimal.
 
 Defining a predicate or a structure with a law field does not require proving that law for
 an instance. For example, stating the definition of a complex requires no square-zero
-theorem. Constructing a particular object by a bundled API that demands square-zero evidence
-does not make that evidence definition work; use a source-faithful data representation and
-leave the assertion that the data satisfy square-zero to Sweep IV.
+theorem. Constructing a particular complex requires one: the value is a complex only
+together with the proof that its differential squares to zero, so this proof is part of the
+construction. A record of the groups and maps without the proof is not the complex, and it
+does not realize the unit that introduces the complex.
 Recording formulas does not require proving their later properties; conversely, a data-only
 record must contain all data that the source definition specifies.
 
-Normal forms, identities, functoriality, existence/uniqueness, exactness, centrality,
-square-zero, universality, comparison isomorphisms, well-definedness results, descent results,
-and examples remain Sweep-IV work without exception. Importing a reference file does not make
-its theorems part of the current task. Extract only the definitional data/construction.
+The test is whether the declared value exists without the proposition. If it does not, the
+proof belongs to the definitional unit: the multiplication of a quotient ring needs the proof
+that products of congruent elements are congruent, a subgroup needs closure, a map that is
+defined by a choice needs independence of the choice, and a functor needs its two laws. If the
+value exists already, the proposition is Sweep-IV work: normal forms, further identities,
+exactness, centrality, universal properties that the construction does not use, comparison
+isomorphisms, classifications and examples. Importing a reference file does not make all its
+theorems part of the current task. Extract the definition with the proofs that it uses.
 
-Mixed source units are split by grammatical/mathematical role. Only the definitional clause
-is realized in Sweep III; every proposition/result clause remains for Sweep IV. A theorem
-cannot become a Sweep-III prerequisite merely because a chosen Lean encoding bundles it into
-the constructor.
+Mixed source units are split by grammatical/mathematical role. The definitional clause, with
+the proofs that it needs, is realized in Sweep III; every other proposition/result clause
+remains for Sweep IV. A theorem that the source proves about the finished object cannot become
+a Sweep-III prerequisite merely because a chosen Lean encoding bundles it into the
+constructor: choose an encoding that asks only for what the definition of the source asks.
 
 ### Judge progress by what later mathematics can safely use
 
