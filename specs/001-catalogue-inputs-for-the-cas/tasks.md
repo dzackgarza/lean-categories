@@ -1727,7 +1727,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Foundation/CardinalOrderedArithmetic.lean`
 Budget: 1h
 
-- [ ] T641 id = "T641"
+- [x] T641 id = "T641"
     order = 116
     prerequisites = []
     requirements = ["FR-033", "SC-013"]
