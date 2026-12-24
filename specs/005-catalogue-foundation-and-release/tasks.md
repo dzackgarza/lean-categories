@@ -1891,7 +1891,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/TwoAdicIndex.lean`
 Budget: 0.5h
 
-- [ ] T933 id = "T933"
+- [x] T933 id = "T933"
     order = 127
     prerequisites = ["T711", "T712"]
     requirements = ["FR-019"]
