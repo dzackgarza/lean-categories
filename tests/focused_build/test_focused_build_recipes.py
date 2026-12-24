@@ -141,6 +141,14 @@ def snapshot(directory: Path) -> dict:
     }
 
 
+OUTER_PREFIXES = ("LEAN_ADMISSION_", "AI_REVIEW_CI_", "BUILD_TIMING_", "BUILD_RUN_")
+
+
+def outer_environment() -> dict:
+    """The environment without the deadline, lock and refs of a check that runs these tests."""
+    return {key: value for key, value in os.environ.items() if not key.startswith(OUTER_PREFIXES)}
+
+
 def make_workspace(
     base: Path, *, complete_marker: bool, root_name="Mathlib", with_entry: bool = True
 ) -> dict:
@@ -163,6 +171,8 @@ def make_workspace(
     workspace = base / "workspace"
     (workspace / "scripts").mkdir(parents=True)
     shutil.copy2(CACHE_GET, workspace / "scripts" / "cache-get.sh")
+    for helper in ("lean-admission.sh", "duration-ms.py"):
+        shutil.copy2(ROOT / "scripts" / helper, workspace / "scripts" / helper)
     if TOOLCHAIN_SCRIPT.exists():
         shutil.copy2(TOOLCHAIN_SCRIPT, workspace / "scripts" / "lean-toolchain-bin.sh")
     (workspace / "lean-toolchain").write_text(PIN + "\n")
@@ -244,9 +254,10 @@ def run_cache_get(
     build_exit: int = 0,
     mv_fail=None,
 ) -> subprocess.CompletedProcess:
-    env = dict(os.environ)
+    env = outer_environment()
     env.update(
         {
+            "LEAN_ADMISSION_LOCK_FILE": str(fixture["workspace"].parent / "admission.lock"),
             "ELAN_HOME": str(fixture["elan_home"]),
             "MATHLIB_BUILD_STORE": str(fixture["store"]),
             "STUB_LAKE_LOG": str(fixture["lake-log"]),
@@ -590,7 +601,7 @@ def recipe_workspace(base: Path) -> tuple[Path, dict]:
     git(workspace, "commit", "--no-verify", "-qm", "fixture workspace")
     (base / "elan").mkdir()
     (base / "tmp").mkdir()
-    env = dict(os.environ, ELAN_HOME=str(base / "elan"), TMPDIR=str(base / "tmp"))
+    env = dict(outer_environment(), ELAN_HOME=str(base / "elan"), TMPDIR=str(base / "tmp"))
     return workspace, env
 
 
@@ -626,10 +637,11 @@ def test_push_gate_without_lean_needs_no_toolchain(scratch):
     git(workspace, "commit", "--no-verify", "-qm", "notes")
     outgoing = head(workspace)
 
+    env = dict(env, AI_REVIEW_CI_PRE_PUSH_REMOTE="origin")
     code, output = run_gate(workspace, env, "test-push", f"refs/heads/main {outgoing} refs/heads/main {base}\n")
 
     assert code == 0, output
-    assert "test-push: no outgoing/selected Lean files; shared non-Lean and no-sorry checks already ran" in output, output
+    assert "Push feedback: 0 defect(s)" in output, output
 
 
 def test_commit_gate_with_lean_requires_the_pinned_toolchain(scratch):
@@ -642,3 +654,18 @@ def test_commit_gate_with_lean_requires_the_pinned_toolchain(scratch):
 
     assert code != 0, output
     assert "lean-toolchain-bin: the toolchain this repository pins is not installed." in output, output
+
+
+def test_focused_recipe_runs_a_python_test_file(tmp_path: Path) -> None:
+    workspace, env = recipe_workspace(tmp_path)
+    result = subprocess.run(
+        ["just", "test-file", "tests/test_selector_content.py"],
+        cwd=workspace,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    output = result.stdout + result.stderr
+    assert result.returncode == 0, output
+    assert "5 passed" in output

@@ -198,7 +198,7 @@ linter suppression was introduced.
 
 ## Axiom evidence
 
-`logs/axioms-probe.lean` was elaborated with the same project toolchain setup as `just test-file`
+`archives/docs/evidence/feature-005-t005/logs/axioms-probe.lean` was elaborated with the same project toolchain setup as `just test-file`
 (`PATH` first extended with `scripts/lean-toolchain-bin.sh`), followed by
 
 ```

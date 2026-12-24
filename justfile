@@ -60,7 +60,7 @@ loop +MODULES:
         done
     ' _ {{MODULES}}
 
-[doc("Elaborate one small Lean file, rejecting missing, empty or multiple selectors.")]
+[doc("Elaborate one small Lean file or run one Python test file, rejecting missing, empty or multiple selectors.")]
 test-file *FILES:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -68,8 +68,9 @@ test-file *FILES:
     source_path="$1"
     case "$source_path" in
         /*|*..*) echo "test-file: expected a repository-relative Lean source path" >&2; exit 2 ;;
+        *.py) exec python3 {{ai_review_ci}}/scripts/test-focus.py --runner pytest --python "$(command -v python3)" --file "$source_path" ;;
         *.lean) ;;
-        *) echo "test-file: expected one .lean source path" >&2; exit 2 ;;
+        *) echo "test-file: expected one .lean or .py source path" >&2; exit 2 ;;
     esac
     [ -f "$source_path" ] || { echo "test-file: no such Lean file: $source_path" >&2; exit 2; }
     [ -s "$source_path" ] || { echo "test-file: an empty source file selects no elaboration case" >&2; exit 2; }
@@ -211,6 +212,9 @@ test-commit *MODULES:
     standalone_files=()
     for source_path in "${files[@]}"; do
       case "$source_path" in
+        archives/*) echo "test-commit: $source_path is an archived record and is not compiled"; continue ;;
+      esac
+      case "$source_path" in
         /*|*..*) echo "test-commit: expected repository-relative Lean paths, got: $source_path" >&2; exit 2 ;;
         *.lean) ;;
         *) echo "test-commit: expected .lean source paths, got: $source_path" >&2; exit 2 ;;
@@ -321,7 +325,7 @@ reference-graph:
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
     scripts/beam-release-workspace.sh
-    scripts/lean-admission.sh scripts/build-timing.sh --log lake lean scripts/reference_graph.lean
+    REFERENCE_GRAPH_WRITE=1 scripts/lean-admission.sh scripts/build-timing.sh --log lake lean scripts/reference_graph.lean
 
 [private]
 publish-prove2me *ARGS:
@@ -355,143 +359,40 @@ _lean-unused-variables:
     fi
 
 [private]
-test-push *MODULES:
+test-push:
     #!/usr/bin/env bash
     set -euo pipefail
     just test-projection
-    sorry_scan="$HOME/ai-review-ci/tool-artifacts/scripts/lean_sorry_scan.py"
-    git rev-parse --git-dir >/dev/null 2>&1 || { echo "test-push: not a git work tree" >&2; exit 2; }
-    files=( "$@" )
-    head_sha="$(git rev-parse HEAD)"
-    if [ -n "$(git diff --name-only HEAD -- '*.lean')" ]; then
-      echo "test-push: the working tree has Lean changes not present in the candidate $head_sha" >&2
-      git diff --name-only HEAD -- '*.lean' >&2
-      exit 2
-    fi
-    if [ -n "$(git ls-files --others --exclude-standard -- '*.lean')" ]; then
-      echo "test-push: untracked Lean files are present; the candidate is not isolated" >&2
-      git ls-files --others --exclude-standard -- '*.lean' >&2
-      exit 2
-    fi
-    if [ ${#files[@]} -eq 0 ] && [ ! -t 0 ]; then
+    refs=/dev/null
+    if [ -n "${AI_REVIEW_CI_PRE_PUSH_REMOTE+x}" ]; then
       refs="$(mktemp)"
       trap 'rm -f -- "$refs"' EXIT
       cat > "$refs"
-      if [ ! -s "$refs" ]; then
-        echo "test-push: no ref lines on stdin; refusing to guess the outgoing candidate" >&2
-        exit 2
-      fi
-      just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . test-push < "$refs"
-      while read -r local_ref local_sha remote_ref remote_sha; do
-        [ -n "${local_ref:-}" ] || continue
-        case "$local_sha" in ''|*[!0-9a-fA-F]*) echo "test-push: invalid outgoing sha: '$local_sha'" >&2; exit 2 ;; esac
-        [ "${local_sha}" = "0000000000000000000000000000000000000000" ] && continue
-        git cat-file -e "${local_sha}^{commit}" 2>/dev/null || { echo "test-push: unresolved outgoing sha: $local_sha" >&2; exit 2; }
-        [ "$local_sha" = "$head_sha" ] || {
-          echo "test-push: pushed candidate $local_sha is not the checked-out HEAD $head_sha; check it out before pushing" >&2
-          exit 2
-        }
-        if [ -z "${remote_sha:-}" ] || [ "${remote_sha}" = "0000000000000000000000000000000000000000" ]; then
-          first="$(git rev-list --reverse "$local_sha" --not --remotes --topo-order | head -1)"
-          if [ -z "$first" ]; then
-            echo "test-push: no outgoing commits for $local_sha; nothing new to check"
-            continue
-          fi
-          if base="$(git rev-parse "$first^" 2>/dev/null)"; then
-            range="$base..$local_sha"
-          else
-            range="4b825dc642cb6eb9a060e54bf8d69288fbee4904..$local_sha"
-          fi
-        else
-          git cat-file -e "${remote_sha}^{commit}" 2>/dev/null || { echo "test-push: unresolved remote sha: $remote_sha" >&2; exit 2; }
-          range="${remote_sha}..${local_sha}"
-        fi
-        while IFS= read -r -d '' f; do files+=("$f"); done < <(git diff --name-only --diff-filter=ACMR -z "$range" -- '*.lean')
-      done < "$refs"
     fi
-    if [ ${#files[@]} -gt 0 ]; then
-      mapfile -t files < <(printf '%s\n' "${files[@]}" | awk '!seen[$0]++')
-    fi
-    if [ ${#files[@]} -eq 0 ]; then
-      echo "test-push: no outgoing/selected Lean files; shared non-Lean and no-sorry checks already ran"
-      just -f {{ai_review_ci}}/justfiles/lean.just -d . lean-no-sorry
+    if ! BEAM_ENV_ROOT="$PWD" bash scripts/lean-toolchain-bin.sh >/dev/null 2>&1; then
+      just -f {{ai_review_ci}}/justfiles/lean.just -d . test-push < "$refs"
       exit 0
     fi
-    source scripts/beam-env.sh
-    build_files=()
-    standalone_files=()
-    for source_path in "${files[@]}"; do
-      case "$source_path" in
-        /*|*..*) echo "test-push: expected repository-relative Lean paths, got: $source_path" >&2; exit 2 ;;
-        *.lean) ;;
-        *) echo "test-push: expected .lean source paths, got: $source_path" >&2; exit 2 ;;
-      esac
-      if ! git cat-file -e "${head_sha}:${source_path}" 2>/dev/null; then
-        echo "test-push: $source_path is not present in the committed candidate $head_sha" >&2
-        exit 2
-      fi
-      git show "${head_sha}:${source_path}" | python3 "$sorry_scan" --stdin "$source_path" || {
-        echo "ERROR: outgoing source contains sorry declarations: $source_path" >&2
-        exit 1
-      }
-      if ! git diff --quiet HEAD -- "$source_path"; then
-        echo "test-push: $source_path differs from HEAD; commit it before pushing, or select the committed path" >&2
-        exit 2
-      fi
-      case "$source_path" in
-        LeanCategories/*|BrauerGroup/*) build_files+=("$source_path") ;;
-        *) echo "test-push: $source_path is outside the package library; it will be elaborated standalone" >&2
-           standalone_files+=("$source_path") ;;
-      esac
-    done
-    echo "test-push: outgoing Lean files: ${files[*]}"
-    importers=()
-    for source_path in "${build_files[@]}"; do
-      module="${source_path%.lean}"; module="${module//\//.}"
-      while IFS= read -r importer; do
-        [ -n "$importer" ] && importers+=("$importer")
-      done < <(rg -l --glob '*.lean' "(public )?import ${module}\$" LeanCategories 2>/dev/null || true)
-    done
-    if [ ${#importers[@]} -gt 0 ]; then
-      mapfile -t importers < <(printf '%s\n' "${importers[@]}" | awk '!seen[$0]++')
-      echo "test-push: direct importing modules: ${importers[*]}"
-    else
-      echo "test-push: no direct importing modules in LeanCategories"
-    fi
-    export BUILD_TIMING_INPUT="test-push ${build_files[*]} ${standalone_files[*]}"
-    export LEAN_CATEGORIES_PUSH_IMPORTERS="$(printf '%s\n' "${importers[@]}")"
+    export BUILD_TIMING_INPUT="test-push $(git rev-parse HEAD)"
     export LEAN_ADMISSION_BUDGET="${LEAN_PUSH_BUDGET:-600s}"
     entry_ms=$(awk '{printf "%.0f", $1 * 1000}' /proc/uptime)
     export LEAN_ADMISSION_ENTRY_MS="$entry_ms"
+    source scripts/beam-env.sh
     scripts/beam-release-workspace.sh
     scripts/lean-admission.sh scripts/build-timing.sh --log bash -c '
       set -euo pipefail
-      tmp="${TMPDIR:-$PWD/.tmp}"
-      mkdir -p "$tmp"
-      check_file() {
-        local source_path="$1" module out
-        case "$source_path" in *.lean) ;; *) echo "test-push: not a .lean path: $source_path" >&2; exit 2 ;; esac
-        module="${source_path%.lean}"; module="${module//\//.}"
-        out="$tmp/lean-push-$$-$(printf "%s" "$module" | tr "/." "__").olean"
-        echo "test-push: compile $module"
-        lake build --no-ansi "+$module"
-        echo "test-push: elaborate $source_path"
-        lake lean "$source_path" -- -o "$out"
-      }
-      for source_path in "$@"; do
-        case "$source_path" in
-          LeanCategories/*|BrauerGroup/*) check_file "$source_path" ;;
-          *) echo "test-push: elaborate standalone $source_path"
-             lake lean "$source_path" ;;
-        esac
-      done
-      if [ -n "${LEAN_CATEGORIES_PUSH_IMPORTERS:-}" ]; then
-        while IFS= read -r importer; do
-          [ -n "$importer" ] && check_file "$importer"
-        done <<< "$LEAN_CATEGORIES_PUSH_IMPORTERS"
+      now_ms=$(awk "{printf \"%.0f\", \$1 * 1000}" /proc/uptime)
+      seconds=$(( (LEAN_ADMISSION_ENTRY_MS + LEAN_ADMISSION_BUDGET_MS - now_ms) / 1000 - 5 ))
+      export AI_REVIEW_CI_LOCAL_BUDGET=$(( seconds > 0 ? seconds : 0 ))
+      export AI_REVIEW_CI_HEAVY_GATE_HELD="${LEAN_ADMISSION_TOKEN%%-*}"
+      output="$(mktemp)"
+      trap '"'"'rm -f -- "$output"'"'"' EXIT
+      just -f {{ai_review_ci}}/justfiles/lean.just -d . test-push < "$1" 2>&1 | tee "$output"
+      if grep -q "^No result: Lean:" "$output"; then
+        echo "test-push: no result within $LEAN_ADMISSION_BUDGET; this push is not checked" >&2
+        exit 1
       fi
-      just -f "$HOME/ai-review-ci/justfiles/lean.just" -d . lean-no-sorry
-    ' _ "${build_files[@]}" "${standalone_files[@]}"
+    ' _ "$refs"
 
 [private]
 site-build:
