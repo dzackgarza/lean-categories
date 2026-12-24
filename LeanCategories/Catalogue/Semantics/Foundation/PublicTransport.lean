@@ -915,7 +915,8 @@ normalized_registry .functor
     target := CasCatalogue.Algebra.Automorphisms.Registration.PointedSets
     declaration := `CasCatalogue.Foundation.PublicTransport.freePointing
     realization := `CasCatalogue.Foundation.PublicTransport.freePointingRealization
-    expression := Foundation.PublicTransport.FreePointingExpr }
+    expression := Foundation.PublicTransport.FreePointingExpr
+    name := "FreePointing" }
 
 normalized_computation_derivation
   { id := ⟨"derive.sets.free_pointing"⟩
@@ -1031,7 +1032,8 @@ normalized_registry .functor
     declaration := `CasCatalogue.Foundation.PublicTransport.cosliceForget
     realization := `CasCatalogue.Foundation.PublicTransport.cosliceForgetRealization
     expression := Foundation.PublicTransport.CosliceForgetExpr
-    structural := true }
+    structural := true
+    name := "CosliceForget" }
 
 normalized_registry .functor
   { id := FunctorId.cosliceTwoSelectPoint0, source := Foundation.PublicTransport.CosliceTwoExpr
@@ -1039,7 +1041,8 @@ normalized_registry .functor
     declaration := `CasCatalogue.Foundation.PublicTransport.selectPoint0
     realization := `CasCatalogue.Foundation.PublicTransport.selectPoint0Realization
     expression := Foundation.PublicTransport.SelectPoint0Expr
-    structural := true }
+    structural := true
+    name := "SelectPoint(0)" }
 
 normalized_registry .functor
   { id := FunctorId.cosliceTwoSelectPoint1, source := Foundation.PublicTransport.CosliceTwoExpr
@@ -1047,7 +1050,8 @@ normalized_registry .functor
     declaration := `CasCatalogue.Foundation.PublicTransport.selectPoint1
     realization := `CasCatalogue.Foundation.PublicTransport.selectPoint1Realization
     expression := Foundation.PublicTransport.SelectPoint1Expr
-    structural := true }
+    structural := true
+    name := "SelectPoint(1)" }
 
 normalized_registry .cell
   { id := ⟨"cell.coslice_two.forget_point_0"⟩
