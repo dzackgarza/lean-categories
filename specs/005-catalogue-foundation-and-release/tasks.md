@@ -1013,7 +1013,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/QuandleCategory.lean`
 Budget: 1h
 
-- [ ] T905 id = "T905"
+- [x] T905 id = "T905"
     order = 65
     prerequisites = []
     requirements = ["FR-019"]
