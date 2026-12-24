@@ -665,7 +665,7 @@ Budget: 3h
 ### Unit 0048: T4408
 Paths: LeanCategories/Topology/BarycentricSubdivision.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T4408 id = "T4408"
+- [x] T4408 id = "T4408"
     order = 47
     prerequisites = []
     requirements = ["FR-023"]
