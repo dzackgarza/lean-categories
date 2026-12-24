@@ -1307,7 +1307,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/BilinearCategory.lean`
 Budget: 0.5h
 
-- [ ] T915 id = "T915"
+- [x] T915 id = "T915"
     order = 86
     prerequisites = ["T913"]
     requirements = ["FR-019"]
