@@ -289,4 +289,45 @@ run_meta do
   requireRejected "a slot used only in a proof"
     { arrow with plan := ``proofOnlyArrowPlan, correctness := ``proofOnlyArrowPlan_correct }
 
+/-!
+The two references of cardinality (T008). `fun.sets.cardinality` and `meth.cardinality` have
+the one declaration `setsCardinality`. The published body of
+`fun.core_finite_sets.cardinality` takes it as the method slot; the same body with the functor
+slot is a different publication, and neither address replaces the other.
+-/
+
+run_meta do
+  let state ← semanticState
+  let method : ComputationRef := .method ⟨"meth.cardinality"⟩
+  let functor : ComputationRef := .functor FunctorId.setsCardinality
+  let published ← checkedComputationDerivations (.functor ⟨"fun.core_finite_sets.cardinality"⟩)
+  let some card := published.find? (·.entry.id.raw == "derive.core_finite_sets.cardinality")
+    | throwError "the published body of finite cardinality is absent"
+  unless card.entry.prerequisites == #[method] do
+    throwError "the published body lost its method slot"
+  unless card.prerequisites.map (·.reference) == #[method] do
+    throwError "the checked body lost its method slot"
+  let viaFunctor ← withoutModifyingState do
+    validateComputationDerivation state
+      { card.entry with id := ⟨"probe.cardinality.functor_slot"⟩, prerequisites := #[functor] }
+  unless viaFunctor.prerequisites.map (·.reference) == #[functor] do
+    throwError "the functor slot was replaced by another address"
+  let declaration := ``CasCatalogue.Foundation.Cardinality.setsCardinality
+  let mut owners : Array ComputationRef := #[]
+  for entry in state.operations do
+    if entry.declaration == declaration then owners := owners.push (.operation entry.id)
+  for entry in state.functors do
+    if entry.declaration == declaration then owners := owners.push (.functor entry.id)
+  for entry in state.methods do
+    if (← (ComputationRef.method entry.id).declaration state) == declaration then
+      owners := owners.push (.method entry.id)
+  for entry in state.constructions do
+    if entry.declaration == declaration then owners := owners.push (.construction entry.id)
+  for entry in state.morphisms do
+    if entry.declaration == declaration then owners := owners.push (.morphism entry.id)
+  for entry in state.objects do
+    if entry.declaration == declaration then owners := owners.push (.object entry.id)
+  unless owners == #[functor, method] do
+    throwError "setsCardinality must be named by exactly fun.sets.cardinality and meth.cardinality"
+
 end CasCatalogue.ComputationProbes

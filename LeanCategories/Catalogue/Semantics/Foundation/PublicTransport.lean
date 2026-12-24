@@ -746,6 +746,56 @@ noncomputable def selectPoint1Realization :
   { sourceRealization := cosliceTwoRealization
     targetRealization := CasCatalogue.Algebra.Automorphisms.Registration.pointedSetsRealization }
 
+/-! ## 9. Missing inputs and the two references of cardinality (T008) -/
+
+/-- No family gives every finite set a point: its value at the empty set would be an element of
+`Fin 0`. -/
+theorem no_point_of_every_finite_set :
+    IsEmpty (∀ X : FintypeCat.{0}, FintypeCat.of (Fin 1) ⟶ X) :=
+  ⟨fun h => (h (FintypeCat.of (Fin 0)) (0 : Fin 1)).elim0⟩
+
+/-- The body of `fun.core_finite_sets.cardinality`. Cardinality enters as the slot
+`.method ⟨"meth.cardinality"⟩`, because its declaration `setsCardinality` is the declaration of
+both `fun.sets.cardinality` and `meth.cardinality` and so is no head. -/
+def finiteCardinalityPlan (card : coreSetsCategory.{u} ⥤ cardinalsCategory.{u}) :
+    coreFiniteSetsCategory.{u} ⥤ cardinalsCategory.{u} :=
+  Constructors.coreMap FintypeCat.incl ⋙ card
+
+theorem finiteCardinalityPlan_correct :
+    finiteCardinalityPlan.{u} setsCardinality = finiteCardinality := rfl
+
+/-! Source for the audit of a consumer. None of these is registered. -/
+namespace Controls
+
+/-- `finiteCardinality` with `setsCardinality` applied as a head. A consumer refuses this body:
+its head `setsCardinality` is the declaration of the two rows `fun.sets.cardinality` and
+`meth.cardinality`, so it names no unique row. -/
+def finiteCardinalityByHead : coreFiniteSetsCategory.{u} ⥤ cardinalsCategory.{u} :=
+  Constructors.coreMap FintypeCat.incl ⋙ setsCardinality
+
+/-- A body that calls `Fin.rev`, a function that is no row. A consumer refuses it: its head has
+no row. -/
+def unregisteredHelper : fin 2 ⟶ fin 2 := TypeCat.ofHom Fin.rev
+
+/-- A point of every set, an operation that the category of sets does not have. A consumer
+refuses a request for it: no row supplies the point, and none can, by
+`no_point_of_every_finite_set`. -/
+def pointFromNothing : Type 1 := ∀ X : Sets.{0}, fin 1 ⟶ X
+
+/-- Operation `cardinality` with one argument, at pointed sets. A request for `cardinality` with
+two arguments meets this operation first on the path through pointed sets; its arguments do not
+match, so that path has no candidate. -/
+noncomputable def cardinalityWithArityOne (P : pointedSetsCategory.{0}) : Cardinal.{0} :=
+  Cardinal.mk P.obj
+
+/-- Operation `cardinality` with two arguments, at sets. It is not reached from pointed sets by a
+request with two arguments, because the path through pointed sets stops at
+`cardinalityWithArityOne`. -/
+noncomputable def cardinalityWithArityTwo (X Y : Sets.{0}) : Cardinal.{0} :=
+  Cardinal.mk (prodObj X Y)
+
+end Controls
+
 end CasCatalogue.Foundation.PublicTransport
 
 namespace CasCatalogue
@@ -1080,5 +1130,14 @@ normalized_computation_derivation
     prerequisites := #[.morphism ⟨"mor.sets.id"⟩]
     plan := `CasCatalogue.Foundation.PublicTransport.cosliceComponent01Plan
     correctness := `CasCatalogue.Foundation.PublicTransport.cosliceComponent01Plan_correct }
+
+/-! ## Registry rows and body (T008) -/
+
+normalized_computation_derivation
+  { id := ⟨"derive.core_finite_sets.cardinality"⟩
+    target := .functor FunctorId.coreFiniteSetsCardinality
+    prerequisites := #[.method ⟨"meth.cardinality"⟩]
+    plan := `CasCatalogue.Foundation.PublicTransport.finiteCardinalityPlan
+    correctness := `CasCatalogue.Foundation.PublicTransport.finiteCardinalityPlan_correct }
 
 end CasCatalogue
