@@ -60,26 +60,47 @@ noncomputable def cosimplicialObject (A : Iᵒᵖ ⥤ C) : CosimplicialObject C 
   map_id n := by
     apply Pi.hom_ext
     intro c
-    simp only [Category.assoc, Pi.lift_π]
+    have hπ {a b : SimplexCategory} (f : a ⟶ b) (c : Chain I b.len) :
+        (Pi.lift fun c : Chain I b.len =>
+          Pi.π (fun d : Chain I a.len => A.obj (op (d 0))) (pullbackChain f c) ≫
+            A.map (initialHom f c).op) ≫
+          Pi.π (fun c : Chain I b.len => A.obj (op (c 0))) c =
+        Pi.π (fun d : Chain I a.len => A.obj (op (d 0))) (pullbackChain f c) ≫
+          A.map (initialHom f c).op := by
+      apply Pi.lift_comp_π
+    rw [hπ (𝟙 n) c, Category.id_comp]
     have hc : pullbackChain (𝟙 n) c = c := by
       ext i
       rfl
-    cases hc
     have hinit : initialHom (𝟙 n) c = 𝟙 (c 0) := Subsingleton.elim _ _
-    rw [hinit, op_id, A.map_id, Category.comp_id]
+    have hA : A.map (initialHom (𝟙 n) c).op = 𝟙 (A.obj (op (c 0))) :=
+      (congrArg (fun φ => A.map φ.op) hinit).trans (A.map_id (op (c 0)))
+    refine (congrArg (fun ψ => _ ≫ ψ) hA).trans ?_
+    exact Pi.π_comp_eqToHom _ hc
   map_comp f g := by
     apply Pi.hom_ext
     intro c
-    simp only [Category.assoc, Pi.lift_π]
+    have hπ {a b : SimplexCategory} (f : a ⟶ b) (c : Chain I b.len) :
+        (Pi.lift fun c : Chain I b.len =>
+          Pi.π (fun d : Chain I a.len => A.obj (op (d 0))) (pullbackChain f c) ≫
+            A.map (initialHom f c).op) ≫
+          Pi.π (fun c : Chain I b.len => A.obj (op (c 0))) c =
+        Pi.π (fun d : Chain I a.len => A.obj (op (d 0))) (pullbackChain f c) ≫
+          A.map (initialHom f c).op := by
+      apply Pi.lift_comp_π
+    rw [hπ (f ≫ g) c]
+    rw [Category.assoc, hπ g c, ← Category.assoc, hπ f (pullbackChain g c), Category.assoc]
     have hc : pullbackChain (f ≫ g) c = pullbackChain f (pullbackChain g c) := by
       ext i
       rfl
-    cases hc
-    rw [← Category.assoc, Pi.lift_π_assoc]
-    rw [Category.assoc, ← A.map_comp]
-    congr 1
-    apply A.map_eq
-    apply Quiver.Hom.unop_inj
-    apply Subsingleton.elim
+    have hinit : initialHom (f ≫ g) c = initialHom g c ≫ initialHom f (pullbackChain g c) :=
+      Subsingleton.elim _ _
+    have hA : A.map (initialHom (f ≫ g) c).op =
+        A.map (initialHom f (pullbackChain g c)).op ≫ A.map (initialHom g c).op :=
+      (congrArg (fun φ => A.map φ.op) hinit).trans (A.map_comp _ _)
+    refine (congrArg (fun ψ => _ ≫ ψ) hA).trans ?_
+    refine congrArg (fun χ => χ ≫
+      (A.map (initialHom f (pullbackChain g c)).op ≫ A.map (initialHom g c).op)) ?_
+    exact (Category.comp_id _).symm.trans (Pi.π_comp_eqToHom _ hc)
 
 end LeanCategories.Homological.Roos

@@ -259,7 +259,7 @@ Budget: 1h
 ### Unit 0015: T4423
 Paths: LeanCategories/Homological/RoosComplex.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 2h
-- [ ] T4423 id = "T4423"
+- [x] T4423 id = "T4423"
     order = 14
     prerequisites = []
     requirements = ["FR-021"]
