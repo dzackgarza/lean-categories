@@ -2255,7 +2255,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/MatrixRankNullity.lean`
 Budget: 1h
 
-- [ ] T660 id = "T660"
+- [x] T660 id = "T660"
     order = 152
     prerequisites = []
     requirements = ["FR-042"]
