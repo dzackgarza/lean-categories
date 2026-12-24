@@ -143,4 +143,59 @@ theorem chosenCoproductLaws : ChosenCoproductLaws.{u} where
   finite X Y := sumObj_finite X Y
   plan := sumMapPlan_correct
 
+/-! ## T003 -/
+
+/-- Points, pointed sets, their maps and the comparison with `Pointed` (T003). -/
+structure PointedConstructors : Prop where
+  element : ∀ (X : Sets.{0}) (a : X), pointEquiv X (constantPoint a) = a
+  map : ∀ (X : Sets.{0}) (x : fin 1 ⟶ X), constantPoint (pointEquiv X x) = x
+  natural : ∀ {X Y : Sets.{0}} (f : X ⟶ Y) (x : fin 1 ⟶ X),
+    pointEquiv Y (x ≫ f) = f (pointEquiv X x)
+  natural_inverse : ∀ {X Y : Sets.{0}} (f : X ⟶ Y) (a : X),
+    constantPoint a ≫ f = constantPoint (f a)
+  carrier : ∀ (X : Sets.{0}) (x : fin 1 ⟶ X), (pointed X x).obj = X
+  point : ∀ (X : Sets.{0}) (x : fin 1 ⟶ X), selectedPoint (pointed X x) = x
+  eta : ∀ P : pointedSetsCategory.{0}, pointed P.obj (selectedPoint P) = P
+  underlying : ∀ (P Q : pointedSetsCategory.{0}) (f : P.obj ⟶ Q.obj)
+    (h : selectedPoint P ≫ f = selectedPoint Q), (pointedMap P Q f h).hom = f
+  underlying_id : ∀ P : pointedSetsCategory.{0}, Functor.Elements.Hom.hom (𝟙 P) = 𝟙 P.obj
+  underlying_comp : ∀ {P Q R : pointedSetsCategory.{0}} (f : P ⟶ Q) (g : Q ⟶ R),
+    (f ≫ g).hom = f.hom ≫ g.hom
+  hom_equiv : ∀ (P Q : pointedSetsCategory.{0}) (f : P ⟶ Q),
+    (pointedHomEquiv P Q f).val = f.hom
+  hom_equiv_symm : ∀ (P Q : pointedSetsCategory.{0})
+    (f : {f : P.obj ⟶ Q.obj // selectedPoint P ≫ f = selectedPoint Q}),
+    ((pointedHomEquiv P Q).symm f).hom = f.val
+  separate : ∀ f : pointed (fin 2) (constantPoint 0) ⟶ pointed (fin 2) (constantPoint 1),
+    f.hom ≠ 𝟙 (fin 2)
+  equiv_obj : ∀ P : pointedSetsCategory.{0},
+    (pointedEquivalence.functor.obj P).X = P.obj ∧
+      (pointedEquivalence.functor.obj P).point ≍ P.val
+  equiv_map : ∀ {P Q : pointedSetsCategory.{0}} (f : P ⟶ Q) (x : P.obj),
+    (pointedEquivalence.functor.map f).toFun x = f.hom x
+  unit : ∀ P : pointedSetsCategory.{0}, (pointedEquivalence.unitIso.hom.app P).hom = 𝟙 P.obj
+  counit : ∀ P : Pointed.{0}, (pointedEquivalence.counitIso.hom.app P).toFun = id
+
+theorem pointedConstructors : PointedConstructors where
+  element _ _ := rfl
+  map X := (pointEquiv X).left_inv
+  natural := pointEquiv_naturality
+  natural_inverse _ _ := rfl
+  carrier _ _ := rfl
+  point := selectedPoint_pointed
+  eta _ := rfl
+  underlying _ _ _ _ := rfl
+  underlying_id _ := rfl
+  underlying_comp := pointedMap_comp
+  hom_equiv _ _ _ := rfl
+  hom_equiv_symm _ _ _ := rfl
+  separate f h := by
+    have h₁ : f.hom (0 : Fin 2) = (1 : Fin 2) := f.map_val
+    rw [h] at h₁
+    exact absurd h₁ (by change ¬ (0 : Fin 2) = 1; decide)
+  equiv_obj _ := ⟨rfl, HEq.rfl⟩
+  equiv_map _ _ := rfl
+  unit _ := rfl
+  counit _ := rfl
+
 end CasCatalogue.Foundation.PublicTransportChecks
