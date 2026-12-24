@@ -7,6 +7,8 @@ module
 public import LeanCategories.Catalogue.Semantics.Algebra.ComputationDerivations
 public meta import LeanCategories.Catalogue.Semantics.Algebra.ComputationDerivations
 public meta import LeanCategories.Catalogue.Registry.Computation
+public import LeanCategories.Catalogue.Semantics.Foundation.PublicTransport
+public meta import LeanCategories.Catalogue.Semantics.Foundation.PublicTransport
 
 @[expose] public section
 
@@ -20,6 +22,10 @@ do not install implementations, inspect leaves, or compare computational answers
 open CategoryTheory
 
 namespace CasCatalogue.ComputationProbes
+
+export LeanCategories.Foundation.Mathlib (Sets)
+open CasCatalogue.Foundation.PublicTransport (setsArrowMk setsArrowSource setsArrowTarget)
+open CasCatalogue.Foundation.Objects (fin)
 
 open CasCatalogue.Algebra
 
@@ -78,6 +84,61 @@ def selectedUniversePlan := Ports.ringsMultiplicative.{0}
 theorem selectedUniversePlan_correct :
     selectedUniversePlan = Ports.ringsMultiplicative.{0} := rfl
 
+/-! Object families: the arrow constructor `obj.arrows_sets.make` and the arrow source
+`obj.sets.arrow_source` of `Arrow Sets`, at every universe (feature 010 T001). -/
+
+/-- The whole arrow constructor is its own derivation. -/
+def identityArrowPlan.{u} (make : ∀ {X Y : Sets.{u}}, (X ⟶ Y) → Arrow Sets.{u})
+    {X Y : Sets.{u}} (f : X ⟶ Y) : Arrow Sets.{u} := make f
+
+theorem identityArrowPlan_correct.{u} :
+    @identityArrowPlan.{u} setsArrowMk = @setsArrowMk.{u} := rfl
+
+/-- The whole source family, whose values are sets, is its own derivation. -/
+def identitySourcePlan.{u} (source : Arrow Sets.{u} → Sets.{u}) (a : Arrow Sets.{u}) :
+    Sets.{u} := source a
+
+theorem identitySourcePlan_correct.{u} :
+    identitySourcePlan.{u} setsArrowSource = setsArrowSource.{u} := rfl
+
+/-- The target family, returned for the source: the wrong endpoint of an arrow. -/
+def identityTargetPlan.{u} (target : Arrow Sets.{u} → Sets.{u}) (a : Arrow Sets.{u}) :
+    Sets.{u} := target a
+
+theorem identityTargetPlan_correct.{u} :
+    identityTargetPlan.{u} setsArrowTarget = setsArrowTarget.{u} := rfl
+
+/-- One selected arrow, the identity of `fin 1`, not the constructor. -/
+def selectedArrowPlan (make : ∀ {X Y : Sets.{0}}, (X ⟶ Y) → Arrow Sets.{0}) :
+    Arrow Sets.{0} := make (𝟙 (fin 1))
+
+theorem selectedArrowPlan_correct :
+    selectedArrowPlan setsArrowMk = setsArrowMk (𝟙 (fin 1)) := rfl
+
+/-- The constructor at universe zero only. -/
+def zeroArrowPlan (make : ∀ {X Y : Sets.{0}}, (X ⟶ Y) → Arrow Sets.{0}) {X Y : Sets.{0}}
+    (f : X ⟶ Y) : Arrow Sets.{0} := make f
+
+theorem zeroArrowPlan_correct : @zeroArrowPlan setsArrowMk = @setsArrowMk.{0} := rfl
+
+/-- A slot bound by an unused `let`. -/
+def unusedArrowPlan.{u} (make : ∀ {X Y : Sets.{u}}, (X ⟶ Y) → Arrow Sets.{u})
+    {X Y : Sets.{u}} (f : X ⟶ Y) : Arrow Sets.{u} :=
+  let _discarded := @make
+  setsArrowMk f
+
+theorem unusedArrowPlan_correct.{u} :
+    @unusedArrowPlan.{u} setsArrowMk = @setsArrowMk.{u} := rfl
+
+/-- A slot occurring only in a `have` of a proposition. -/
+def proofOnlyArrowPlan.{u} (make : ∀ {X Y : Sets.{u}}, (X ⟶ Y) → Arrow Sets.{u})
+    {X Y : Sets.{u}} (f : X ⟶ Y) : Arrow Sets.{u} :=
+  have _ : make f = make f := rfl
+  setsArrowMk f
+
+theorem proofOnlyArrowPlan_correct.{u} :
+    @proofOnlyArrowPlan.{u} setsArrowMk = @setsArrowMk.{u} := rfl
+
 open Lean Meta
 
 meta def requireRejected (label : String) (entry : ComputationDerivationEntry) : MetaM Unit := do
@@ -87,6 +148,14 @@ meta def requireRejected (label : String) (entry : ComputationDerivationEntry) :
       pure false
     catch _ => pure true
   unless rejected do throwError "computation probe accepted {label}"
+
+/-!
+The probes below accept a self-dependent plan, which is valid mathematics and
+establishes no computational availability (only a consumer grounds a derivation
+tree); check that every existing family kind resolves to its exact published
+declaration; and resolve exact object references as whole dependent families at
+rigid universes.
+-/
 
 run_meta do
   let state ← semanticState
@@ -156,8 +225,6 @@ run_meta do
     { id := ⟨"probe.selected_universe"⟩, target := .functor FunctorId.ringsMultiplicative
       prerequisites := #[]
       plan := ``selectedUniversePlan, correctness := ``selectedUniversePlan_correct }
-  -- A self-dependent equation is valid mathematics. This check establishes no
-  -- computational availability; only a consumer can ground a derivation tree.
   let cycle ← validateComputationDerivation state
     { id := ⟨"probe.cycle"⟩, target := .operation ⟨"op.monoids.mul"⟩
       prerequisites := #[.operation ⟨"op.monoids.mul"⟩]
@@ -173,7 +240,6 @@ run_meta do
   forallTelescope power.familyType fun parameters _ => do
     unless parameters.size == 2 do
       throwError "the complete ring and exponent parameters were not preserved"
-  -- All existing family kinds use their exact published declarations.
   for entry in state.methods do
     let actual ← (ComputationRef.method entry.id).declaration state
     let expected ← (ComputationRef.functor entry.functor).declaration state
@@ -184,5 +250,43 @@ run_meta do
   for entry in state.morphisms do
     unless (← (ComputationRef.morphism entry.id).declaration state) == entry.declaration do
       throwError "morphism reference lost its registered family"
+  for entry in state.objects do
+    unless (← (ComputationRef.object entry.id).declaration state) == entry.declaration do
+      throwError "object reference lost its registered family"
+  let make : ComputationRef := .object ⟨"obj.arrows_sets.make"⟩
+  let source : ComputationRef := .object ⟨"obj.sets.arrow_source"⟩
+  let arrow : ComputationDerivationEntry :=
+    { id := ⟨"probe.object.arrow"⟩, target := make, prerequisites := #[make]
+      plan := ``identityArrowPlan, correctness := ``identityArrowPlan_correct }
+  let accepted ← withoutModifyingState do validateComputationDerivation state arrow
+  unless accepted.targetDeclaration ==
+      ``CasCatalogue.Foundation.PublicTransport.setsArrowMk do
+    throwError "the object reference lost its registered declaration"
+  unless accepted.universeParams.length == 1 do
+    throwError "the object reference lost the universe parameter of its family"
+  let _ ← withoutModifyingState do
+    validateComputationDerivation state
+      { id := ⟨"probe.object.source"⟩, target := source, prerequisites := #[source]
+        plan := ``identitySourcePlan, correctness := ``identitySourcePlan_correct }
+  requireRejected "an unknown object"
+    { arrow with target := .object ⟨"obj.unregistered"⟩ }
+  requireRejected "an object address with the wrong kind"
+    { arrow with target := .morphism ⟨"obj.arrows_sets.make"⟩ }
+  requireRejected "the wrong endpoint of an arrow"
+    { id := ⟨"probe.object.endpoint"⟩, target := source
+      prerequisites := #[.object ⟨"obj.sets.arrow_target"⟩]
+      plan := ``identityTargetPlan, correctness := ``identityTargetPlan_correct }
+  requireRejected "a body at one selected object"
+    { arrow with plan := ``selectedArrowPlan, correctness := ``selectedArrowPlan_correct }
+  requireRejected "a body in universe 0 only"
+    { arrow with plan := ``zeroArrowPlan, correctness := ``zeroArrowPlan_correct }
+  requireRejected "an omitted slot"
+    { arrow with prerequisites := #[] }
+  requireRejected "a slot of another family"
+    { arrow with prerequisites := #[source] }
+  requireRejected "a discarded slot"
+    { arrow with plan := ``unusedArrowPlan, correctness := ``unusedArrowPlan_correct }
+  requireRejected "a slot used only in a proof"
+    { arrow with plan := ``proofOnlyArrowPlan, correctness := ``proofOnlyArrowPlan_correct }
 
 end CasCatalogue.ComputationProbes

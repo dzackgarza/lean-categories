@@ -40,7 +40,7 @@ Budget: 1.5h
 ### Unit 3: T001
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/Computation.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/Catalogue.lean, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 3h
-- [ ] T001 id = "T001"
+- [x] T001 id = "T001"
     order = 2
     prerequisites = ["T042"]
     requirements = ["FR-001", "FR-002", "FR-005", "FR-006"]
