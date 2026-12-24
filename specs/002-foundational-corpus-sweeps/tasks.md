@@ -211,7 +211,7 @@ Budget: 3h
 ### Unit 0011: T4420
 Paths: LeanCategories/ForMathlib/ComplexShapeSigns.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T4420 id = "T4420"
+- [x] T4420 id = "T4420"
     order = 10
     prerequisites = []
     requirements = ["FR-021"]
