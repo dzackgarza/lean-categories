@@ -75,6 +75,23 @@ def IsRightNondegenerate (X : BilWFormCat R) : Prop :=
 def IsNondegenerate (X : BilWFormCat R) : Prop :=
   X.formed.bilinMap.Nondegenerate
 
+/-- The map `x ↦ b(x, -)` of an object of the total category is bijective. -/
+def IsLeftPerfect (X : BilWFormCat R) : Prop :=
+  Function.Bijective X.adjoint
+
+/-- The map `y ↦ b(-, y)` of an object of the total category is bijective. -/
+def IsRightPerfect (X : BilWFormCat R) : Prop :=
+  Function.Bijective X.rightAdjoint
+
+/-- Both correlation maps of an object of the total category are bijective. -/
+def IsPerfect (X : BilWFormCat R) : Prop :=
+  X.IsLeftPerfect ∧ X.IsRightPerfect
+
+/-- A perfect form is nondegenerate. -/
+theorem isNondegenerate_of_isPerfect (X : BilWFormCat R) (hX : X.IsPerfect) :
+    X.IsNondegenerate := by
+  exact BilinModuleCat.isNondegenerate_of_isPerfect X.formed hX
+
 /-- Symmetry of a formed module in the total category. -/
 def IsSymmetric (X : BilWFormCat R) : Prop :=
   X.formed.IsSymmetric
@@ -266,5 +283,38 @@ theorem fixedValueInclusion_formed (W : ModuleCat.{u} R)
     (L : BilinModuleCat R W) :
     ((fixedValueInclusion R W).obj L).formed = L :=
   rfl
+
+/-! The inclusion of the forms with values in `W` preserves and reflects separation and
+perfection. -/
+
+theorem fixedValueInclusion_isLeftNondegenerate_iff (W : ModuleCat.{u} R)
+    (L : BilinModuleCat R W) :
+    ((fixedValueInclusion R W).obj L).IsLeftNondegenerate ↔ L.IsLeftNondegenerate := by
+  exact Iff.rfl
+
+theorem fixedValueInclusion_isRightNondegenerate_iff (W : ModuleCat.{u} R)
+    (L : BilinModuleCat R W) :
+    ((fixedValueInclusion R W).obj L).IsRightNondegenerate ↔ L.IsRightNondegenerate := by
+  exact Iff.rfl
+
+theorem fixedValueInclusion_isNondegenerate_iff (W : ModuleCat.{u} R)
+    (L : BilinModuleCat R W) :
+    ((fixedValueInclusion R W).obj L).IsNondegenerate ↔ L.IsNondegenerate := by
+  exact Iff.rfl
+
+theorem fixedValueInclusion_isLeftPerfect_iff (W : ModuleCat.{u} R)
+    (L : BilinModuleCat R W) :
+    ((fixedValueInclusion R W).obj L).IsLeftPerfect ↔ L.IsLeftPerfect := by
+  exact Iff.rfl
+
+theorem fixedValueInclusion_isRightPerfect_iff (W : ModuleCat.{u} R)
+    (L : BilinModuleCat R W) :
+    ((fixedValueInclusion R W).obj L).IsRightPerfect ↔ L.IsRightPerfect := by
+  exact Iff.rfl
+
+theorem fixedValueInclusion_isPerfect_iff (W : ModuleCat.{u} R)
+    (L : BilinModuleCat R W) :
+    ((fixedValueInclusion R W).obj L).IsPerfect ↔ L.IsPerfect := by
+  exact Iff.rfl
 
 end LeanCategories.Modules.Bilinear.Valued
