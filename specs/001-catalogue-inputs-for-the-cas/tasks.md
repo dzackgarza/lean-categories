@@ -1981,7 +1981,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/GreatestCommonDivisor.lean`
 Budget: 1h
 
-- [ ] T649 id = "T649"
+- [x] T649 id = "T649"
     order = 133
     prerequisites = []
     requirements = ["FR-037"]
