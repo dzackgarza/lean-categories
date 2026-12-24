@@ -1911,7 +1911,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/IntegerFactorization.lean`
 Budget: 0.5h
 
-- [ ] T646 id = "T646"
+- [x] T646 id = "T646"
     order = 128
     prerequisites = ["T645"]
     requirements = ["FR-036"]
