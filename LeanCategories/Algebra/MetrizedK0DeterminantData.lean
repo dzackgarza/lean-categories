@@ -55,8 +55,8 @@ def metrizedDeterminantMetricData
 `K₀ = F₀/R₀`, once the type `P` of isometry classes and relation subgroup
 have been supplied by FC09-C03-U092/U093. -/
 abbrev MetrizedKZeroCarrierData
-    (P : Type uP) (relations : AddSubgroup (FreeAbelianGroup P)) :=
-  FreeAbelianGroup P ⧸ relations
+    (P : Type uP) (relations : AddSubgroup (FreeAddCommGroup P)) :=
+  FreeAddCommGroup P ⧸ relations
 
 /-- The determinant-class assignment on the free abelian group `F₀`.
 
@@ -68,8 +68,8 @@ here. -/
 def metrizedDeterminantFreeHomData
     {P : Type uP} {Pic : Type uPic} [CommGroup Pic]
     (detClass : P → Pic) :
-    FreeAbelianGroup P →+ Additive Pic :=
-  FreeAbelianGroup.lift fun p => Additive.ofMul (detClass p)
+    FreeAddCommGroup P →+ Additive Pic :=
+  FreeAddCommGroup.lift fun p => Additive.ofMul (detClass p)
 
 /-- Representative-level characterization of Neukirch's determinant map on
 `K₀`.
@@ -79,12 +79,12 @@ The fact that such a function is well defined on the quotient is precisely the
 later determinant-multiplicativity/descent theorem. -/
 def IsMetrizedKZeroDeterminantData
     {P : Type uP} {Pic : Type uPic} [CommGroup Pic]
-    (relations : AddSubgroup (FreeAbelianGroup P))
+    (relations : AddSubgroup (FreeAddCommGroup P))
     (detClass : P → Pic)
     (det :
       MetrizedKZeroCarrierData P relations → Additive Pic) : Prop :=
   ∀ p : P,
-    det (QuotientAddGroup.mk' relations (FreeAbelianGroup.of p)) =
+    det (QuotientAddGroup.mk' relations (FreeAddCommGroup.of p)) =
       Additive.ofMul (detClass p)
 
 /-- Neukirch's determinant map on the Grothendieck quotient, selected by its
@@ -96,7 +96,7 @@ Neukirch's sense, and is induced by the free homomorphism above all depend on
 the exact-sequence determinant isometry of FC09-C03-U091 and remain Sweep IV. -/
 def metrizedKZeroDeterminantData
     {P : Type uP} {Pic : Type uPic} [CommGroup Pic]
-    (relations : AddSubgroup (FreeAbelianGroup P))
+    (relations : AddSubgroup (FreeAddCommGroup P))
     (detClass : P → Pic) :
     MetrizedKZeroCarrierData P relations → Additive Pic :=
   Classical.epsilon (IsMetrizedKZeroDeterminantData relations detClass)

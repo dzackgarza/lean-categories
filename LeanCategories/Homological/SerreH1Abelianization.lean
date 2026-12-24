@@ -34,8 +34,8 @@ variable (G : Type) [Group G]
 /-- Serre's convention identifying `H₁(G, ℤ)` with the additive form of the
 abelianization `G/G'` (FC10-C07-U021). -/
 noncomputable def serreH1AbelianizationEquiv :
-    groupHomology (Rep.trivial ℤ G ℤ) 1 ≃+ Additive (Abelianization G) :=
+    groupHomology (Rep.trivial ℤ G ℤ) 1 ≃+ Additive (Group.Abelianization G) :=
   (groupHomology.H1AddEquivOfIsTrivial (Rep.trivial ℤ G ℤ)).trans
-    (TensorProduct.rid ℤ (Additive (Abelianization G))).toAddEquiv
+    (TensorProduct.rid ℤ (Additive (Group.Abelianization G))).toAddEquiv
 
 end LeanCategories.Homological
