@@ -1445,7 +1445,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Orders/SemilatticeDuality.lean`
 Budget: 0.5h
 
-- [ ] T715 id = "T715"
+- [x] T715 id = "T715"
     order = 97
     prerequisites = ["T712", "T713"]
     requirements = ["FR-019"]
