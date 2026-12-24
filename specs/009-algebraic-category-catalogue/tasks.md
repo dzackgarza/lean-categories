@@ -53,7 +53,7 @@ Budget: 1h
 ### Unit 511: T511
 Paths: LeanCategories/Modules/FreeTorsionSplittingCriterion.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 0.5h
-- [ ] T511 id = "T511"
+- [x] T511 id = "T511"
     order = 2
     prerequisites = ["T509", "T510"]
     requirements = ["FR-002"]
