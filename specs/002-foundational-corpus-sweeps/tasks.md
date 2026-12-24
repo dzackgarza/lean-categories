@@ -151,7 +151,7 @@ Budget: 0.5h
 ### Unit 0006: T4415
 Paths: LeanCategories/Algebra/UniversalSideDivisor.lean, LeanCategories/Topology/SingularCrossProduct.lean, LeanCategories/Algebra/RootReflectionRepresentativeData.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T4415 id = "T4415"
+- [x] T4415 id = "T4415"
     order = 5
     prerequisites = []
     requirements = ["FR-021"]

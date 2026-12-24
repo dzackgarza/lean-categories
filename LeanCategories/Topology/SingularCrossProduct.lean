@@ -6,6 +6,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LeanCategories.Homological.AlexanderWhitney
+public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.AlgebraicTopology.TopologicalSimplex
 public import Mathlib.Data.Finsupp.Basic
 
