@@ -1167,7 +1167,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/SquarePairs.lean`
 Budget: 0.5h
 
-- [ ] T911 id = "T911"
+- [x] T911 id = "T911"
     order = 76
     prerequisites = ["T909", "T910"]
     requirements = ["FR-019"]
