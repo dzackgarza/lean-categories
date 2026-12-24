@@ -1171,7 +1171,7 @@ Budget: 3h
 Paths: `LeanCategories/Algebra/NonzeroElements.lean`
 Budget: 0.5h
 
-- [ ] T729 id = "T729"
+- [x] T729 id = "T729"
     order = 78
     prerequisites = []
     requirements = ["FR-010"]
