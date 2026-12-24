@@ -1083,7 +1083,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/Definitions.lean`
 Budget: 0.5h
 
-- [ ] T697 id = "T697"
+- [x] T697 id = "T697"
     order = 70
     prerequisites = []
     requirements = ["FR-019"]
