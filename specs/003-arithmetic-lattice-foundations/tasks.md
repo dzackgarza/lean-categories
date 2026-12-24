@@ -446,7 +446,7 @@ Budget: 2h
 ### Unit 35: T551
 Paths: LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/PairingLaws.lean
 Budget: 1h
-- [ ] T551 id = "T551"
+- [x] T551 id = "T551"
     order = 34
     prerequisites = []
     requirements = ["FR-001"]
