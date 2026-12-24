@@ -999,7 +999,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/ConjugationQuandle.lean`
 Budget: 0.5h
 
-- [ ] T904 id = "T904"
+- [x] T904 id = "T904"
     order = 64
     prerequisites = []
     requirements = ["FR-019"]
