@@ -587,7 +587,7 @@ Budget: 1h
 ### Unit 47: T557
 Paths: LeanCategories/Modules/Bilinear/Valued/Complements.lean
 Budget: 1h
-- [ ] T557 id = "T557"
+- [x] T557 id = "T557"
     order = 46
     prerequisites = []
     requirements = ["FR-031"]
