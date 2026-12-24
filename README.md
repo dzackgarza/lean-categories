@@ -111,6 +111,11 @@ Rows exist only when the catalogue modules are imported, so a consumer imports
 and resolves everything else by stable ID. No generated Sage mapping, Python seed, hand-authored
 DOT file or research branch artifact is an input to that resolution.
 
+`just test-registry-consumer` builds that package and so checks the interface published by
+feature 010 from a separate package: its rows, its bodies and its declarations, as
+[`specs/010-public-api-functorial-transport/interface.md`](specs/010-public-api-functorial-transport/interface.md)
+states them.
+
 The consumers of this contract are the tasks of the
 [cas-dsl task list](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md).
 [downstream-owners.md](specs/010-public-api-functorial-transport/downstream-owners.md#exact-receiving-tasks)
