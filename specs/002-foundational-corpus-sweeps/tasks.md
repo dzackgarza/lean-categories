@@ -283,7 +283,7 @@ Budget: 0.5h
 ### Unit 0017: T4425
 Paths: LeanCategories/Schemes/RelativePicardData.lean, LeanCategories/Modules/Quadratic/Valued/ResidueFormData.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T4425 id = "T4425"
+- [x] T4425 id = "T4425"
     order = 16
     prerequisites = []
     requirements = ["FR-021"]

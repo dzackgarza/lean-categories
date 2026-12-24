@@ -89,7 +89,7 @@ degree-zero invertible sheaves modulo twisting by pullbacks from the base.
 relation, so no externally chosen carrier or class map is needed. -/
 def RelativePicardZeroQuotientData
     {X T product : Scheme.{u}}
-    (D : RelativePicardFibreDegreeData X T product) : Type u :=
+    (D : RelativePicardFibreDegreeData X T product) : Type (u + 1) :=
   Quot (fun L M : RelativePicardZeroSheafData D =>
     RelativePicardBaseTwistData D L M)
 
@@ -107,7 +107,7 @@ with the class of every fibrewise-degree-zero invertible sheaf. -/
 structure RelativePicardZeroCandidateData
     {X T product : Scheme.{u}}
     (D : RelativePicardFibreDegreeData X T product) where
-  carrier : Type u
+  carrier : Type (u + 1)
   classOf : RelativePicardZeroSheafData D → carrier
 
 /-- Exact source specification of the relative degree-zero Picard quotient.
@@ -128,7 +128,7 @@ Source-faithfulness is recorded separately by `IsRelativePicardZeroData`. -/
 abbrev RelativePicardZeroData
     {X T product : Scheme.{u}}
     {D : RelativePicardFibreDegreeData X T product}
-    (P : RelativePicardZeroCandidateData D) : Type u :=
+    (P : RelativePicardZeroCandidateData D) : Type (u + 1) :=
   P.carrier
 
 end LeanCategories.Schemes
