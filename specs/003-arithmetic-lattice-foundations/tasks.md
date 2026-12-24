@@ -51,7 +51,7 @@ Acceptance: just test-push
 ### Unit 1: T547
 Paths: LeanCategories/Modules/Bilinear/Valued/ShiftForm.lean
 Budget: 1h
-- [ ] T547 id = "T547"
+- [x] T547 id = "T547"
     order = 0
     prerequisites = []
     requirements = ["FR-001", "FR-002"]
