@@ -1695,7 +1695,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/Isomorphism.lean`
 Budget: 0.5h
 
-- [ ] T709 id = "T709"
+- [x] T709 id = "T709"
     order = 113
     prerequisites = ["T708"]
     requirements = ["FR-019"]
