@@ -473,7 +473,7 @@ Budget: 4h
 Paths: `FOUNDATIONS.md`
 Budget: 0.5h
 
-- [ ] T018 id = "T018"
+- [x] T018 id = "T018"
     order = 30
     prerequisites = []
     requirements = ["FR-017"]

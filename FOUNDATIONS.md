@@ -40,6 +40,17 @@ sources.
 
 When a term has several standard meanings, the definition adopted here is stated explicitly.
 
+The following words are used in the whole report and are defined in its first addendum: adjunction
+([Definition 1.1](#def-adjunction)), free object and free presentation
+([Definitions 2.2](#def-free-object-essential-image) and [2.3](#def-chosen-free-presentation)), essential
+image ([Definition 3.1](#def-essential-image)), precomposition, corestriction and inverse image of a
+classifier ([Definitions 4.1](#def-precomposition), [4.2](#def-corestriction) and
+[4.3](#def-inverse-image-classifier-functor)), mate ([Definition 5.1](#def-mate-transformation)) and
+reflective localization ([Definition 6.1](#def-reflective-localization)). A functor is called free or
+forgetful relative to such an adjunction, or to a structural functor in the sense of
+[Definition 5.5](#def-forgetful-morphism) of the report. The word "restriction" has one of the meanings
+of [Convention 17.3](#conv-restrictions-construction) of the first addendum.
+
 ***
 
 # Part I. The higher-categorical ambient
@@ -1038,6 +1049,12 @@ These conditions are owned at the module level. They are not obtained by pulling
 The finite and finitely presented module conditions are [@The25, tag 0518]. Finite locally
 free modules and their equivalence with finite projectivity are [@The25, tags 00NW, 00NX].
 
+A free module is an object of the essential image of the free module functor
+\(F_R:\mathbf{Set}\to R\text{-}\mathbf{Mod}\), the left adjoint of the underlying-set functor, and a
+finite free module is an object of the essential image of the restriction of \(F_R\) to finite sets
+([Definition 9.1](#def-free-R-module-functor) and [Corollary 9.2](#cor-free-finite-free-essential-image)
+of the first addendum).
+
 ### Definition 13.5 (Framed generators and framed bases) {#def-module-generators-bases}
 
 > **Superseded (2026-09-28)** by Definition 13.10 (resolutions). "Frame" conflicts with its
@@ -1127,7 +1144,9 @@ be the space of finite ordered bases of \(M\). A chosen basis is a point of this
 Freeness is the propositional truncation of the assertion that \(\operatorname{Basis}(M)\)
 is inhabited. Thus freeness is a property, whereas a basis is structure. A category of
 coordinatized modules is useful for matrix calculus but should not be substituted for the
-basis-frame classifier.
+basis-frame classifier. Modules with a chosen basis form one category with all linear maps and
+another one with the maps that carry basis vectors to basis vectors (Remark 9.3 of the first
+addendum). A statement about modules with a basis says which of the two it uses.
 
 The same property-versus-structure pattern governs the whole finiteness hierarchy: finite
 generation is the truncation of the classifier of chosen generating presentations
@@ -1186,10 +1205,11 @@ is a separate property.
 The presently implemented FreeCover, BasedModule and Coord in
 LeanCategories/Modules/TruncatedResolutions.lean use separate structured
 arrow categories; the index I in those definitions indexes generators,
-**not** a truncation degree. Their registration does not supply the
-general n-truncated augmented-object/cofiber classifier or the
-specialization/forgetful functors from it. This remains the formalization
-obligation of GitHub issue dzackgarza/lean-categories#62.
+**not** a truncation degree. The general category is `AugmentedGradedObject` of
+`LeanCategories/Modules/AugmentedObjects.lean`: an object is a sequence of chosen terms and
+differentials with a chosen augmentation, as in Definition 76.1, and no exactness is required.
+Task T613 of `specs/005-catalogue-foundation-and-release/tasks.md` gives the functors into it from
+the free covers, the based modules and the coordinates.
 
 ### Definition 13.10 (Resolutions) {#def-resolution}
 
@@ -1308,6 +1328,22 @@ appropriate truncation. Write
 for the corresponding categories. Their structural functors to modules, rings, and sets are
 induced by the operadic forgetful morphisms and the algebraic spine.
 The algebra-object and operadic conventions are [@Maz21, §§10.3.2, 11.6.7].
+
+The free constructions with values in these categories are defined in the first addendum:
+
+- the tensor algebra \(T_R\), the left adjoint of the underlying-module functor
+  \(\mathbf{Alg}_R\to R\text{-}\mathbf{Mod}\) ([Definition 10.1](#def-tensor-algebra-functor));
+- the free associative \(R\)-algebra \(R\langle X\rangle=T_R(R^{(X)})\) on a set \(X\)
+  ([Definition 10.2](#def-free-associative-R-algebra-set));
+- the symmetric algebra \(\operatorname{Sym}_R\), the left adjoint of the underlying-module functor
+  \(\mathbf{CAlg}_R\to R\text{-}\mathbf{Mod}\), and the free commutative \(R\)-algebra
+  \(R[X]=\operatorname{Sym}_R(R^{(X)})\) on a set \(X\) ([Definition 10.3](#def-symmetric-algebra));
+- the free \(\mathcal O\)-algebra on an object of a monoidal \(\infty\)-category
+  ([Definition 11.1](#def-free-operadic-algebra)).
+
+The categories \(\mathbf{Alg}_R\) and \(\mathbf{CAlg}_R\) contain all algebra objects. The free algebras
+are the essential images of the free functors, and most algebras are not free (Remark 11.2 of the first
+addendum).
 
 ## 14. Structures on categories
 
@@ -2750,6 +2786,15 @@ called **sheafification**.
 This is standard in topos theory and higher topos theory.  Left exactness is the property
 that permits finite-limit constructions to be performed before or after sheafification. The
 higher construction is [@Lur09a, §§6.2.2–6.2.3].
+
+Thus sheaves form a reflective localization of presheaves
+([Definition 6.1](#def-reflective-localization) of the first addendum), and its local objects are
+recognized by the unit: a presheaf \(F\) is a sheaf if and only if \(F\to a_JF\) is an equivalence
+([Theorem 7.1](#thm-sheafification-adjunction) there). The free abelian sheaf on a presheaf of sets
+\(F\) is the sheafification of the presheaf \(U\mapsto\mathbb Z[F(U)]\)
+([Definition 7.4](#def-free-abelian-sheaf) there). For a functor of sites, precomposition is defined on
+presheaves; whether it carries sheaves to sheaves is a theorem about the functor, and in general its
+result is sheafified ([Definition 7.5](#def-change-site-presheaf) there).
 
 ### Definition 30.5 (Yoneda embedding and representability) {#def-yoneda-representable}
 
@@ -8571,49 +8616,19 @@ means:
 
 These are theorem obligations. A displayed list of properties of construction values proves only containment in \(\mathcal D.Q\), not equality with it.
 
-***
+### Convention 17.5 (Data of a free-module construction on structured sets) {#conv-free-module-construction-data}
 
-# Part VIII. Amendments to the foundations report
-
-## 18. Required amendments
-
-### Amendment 18.1 (General categorical foundations)
-
-Insert Definitions 1.1--6.1 before the first use of free, forgetful, localization, image, restriction, or corestriction terminology. The original report currently uses adjunctions and essential images only incidentally and therefore does not support systematic reasoning about them.
-
-### Amendment 18.2 (Module section)
-
-After the total module family, add Definition 9.1 and Corollary 9.2. The statements “free module” and “finite free module” should be tied to the essential images of the free \(R\)-module functor and its restriction to finite sets.
-
-The categories of modules equipped with bases must retain the morphism distinction in Remark 9.3.
-
-### Amendment 18.3 (Algebra section)
-
-The section on \(R\)-algebras should add:
-
-- tensor algebra and its adjunction;
-- the free associative \(R\)-algebra on a set;
-- symmetric algebra and the free commutative \(R\)-algebra on a set;
-- free \(\mathcal O\)-algebras in a monoidal \(\infty\)-category;
-- the distinction between all algebra objects and free algebra objects.
-
-### Amendment 18.4 (Sheafification section)
-
-The sheafification theorem should be expanded to state that sheaves form a reflective localization of presheaves, with local objects characterized by the unit. Add the free abelian sheaf construction and the change-of-site contingency of Definition 7.5.
-
-### Amendment 18.5 (Free-module constructions on structured sets)
-
-Any undifferentiated description of “the \(R\)-algebra of an object of \(\mathcal C\)” should be replaced by:
+The phrase “the \(R\)-algebra of an object of \(\mathcal C\)” describes no construction. A construction of this kind states:
 
 1. a chosen structural functor \(U_{\mathcal C}:\mathcal C\to\mathbf{Set}\);
-2. the composite free \(R\)-module functor \(F_RU_{\mathcal C}\);
-3. the specific lift induced by the selected algebraic structure, when it exists;
-4. the codomain of that lift;
-5. optionally, the essential image and a theorem characterizing it.
+2. the composite free \(R\)-module functor \(F_RU_{\mathcal C}\) ([Definition 16.2](#def-underlying-free-module));
+3. the specific lift induced by the selected algebraic structure, when it exists ([Definition 16.3](#def-free-module-lift));
+4. the codomain of that lift ([Convention 17.1](#conv-construction-codomain-first));
+5. optionally, the essential image and a theorem characterizing it ([Convention 17.4](#conv-essential-image-characterization)).
 
-For monoids, the required objects are the monoid algebra functor, the functor of group-like elements, their adjunction, the essential-image factorization, and—under the connected-base hypothesis—the counit recognition theorem of Theorem 14.3.
+For monoids these are the monoid algebra functor ([Definition 13.1](#def-monoid-algebra-functor)), the functor of group-like elements ([Definition 13.3](#def-group-like-elements)), their adjunction ([Theorem 13.5](#thm-monoid-algebra-adjunction)), the factorization through the essential image, and, over a nonzero base ring with connected spectrum, the recognition by the counit ([Theorem 14.3](#thm-monoid-algebra-counit)).
 
-### Amendment 18.6 (Prohibited ambiguous substitutions)
+### Convention 17.6 (Invalid substitutions) {#conv-invalid-substitutions}
 
 The following substitutions are invalid:
 
