@@ -2523,7 +2523,7 @@ Budget: 3h
 Paths: `LeanCategories/Lattices/Valued/ModuleOverRings.lean`
 Budget: 1h
 
-- [ ] T704 id = "T704"
+- [x] T704 id = "T704"
     order = 170
     prerequisites = []
     requirements = ["FR-026"]
