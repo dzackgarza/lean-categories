@@ -460,4 +460,85 @@ theorem parallelRouteComparisons : ParallelRouteComparisons where
   plan_component_1 := cosliceComponent1Plan_correct
   plan_component_01 := cosliceComponent01Plan_correct
 
+/-! ## T008 -/
+
+/-- The constant map `0` of `Fin 2`. -/
+def constantZero : fin 2 ⟶ fin 2 := TypeCat.ofHom fun _ => 0
+
+/-- The set `X = S(K,1)` of the example of T007. -/
+abbrev exampleSet : Sets.{0} := sumObj two (fin 1)
+
+/-- The map `q = i_L : K ⟶ X`. -/
+abbrev exampleMap : two ⟶ exampleSet := sumInl two (fin 1)
+
+/-- The point `z = i_R` of `X`. -/
+abbrev examplePoint : fin 1 ⟶ exampleSet := sumInr two (fin 1)
+
+/-- The endomorphism `e = [q, q ∘ k₀]` of `X`. -/
+abbrev exampleEndo : exampleSet ⟶ exampleSet := copair exampleMap (twoPoint 0 ≫ exampleMap)
+
+/-- Missing inputs and equal endpoints (T008). -/
+structure DomainAndIdentityControls : Prop where
+  no_point_of_every_finite_set : IsEmpty (∀ X : FintypeCat.{0}, FintypeCat.of (Fin 1) ⟶ X)
+  no_pointing_of_sets :
+    IsEmpty {F : Sets.{0} ⥤ pointedSetsCategory.{0} //
+      F ⋙ pointedSetsProjectionDeclaration = 𝟭 Sets.{0}}
+  selected_point_supplies : ∀ P : pointedSetsCategory.{0}, pointed P.obj (selectedPoint P) = P
+  points_differ :
+    selectedPoint (pointed (fin 2) (constantPoint 0)) ≠
+      selectedPoint (pointed (fin 2) (constantPoint 1))
+  not_pointed : ∀ g : pointed (fin 2) (constantPoint 0) ⟶ pointed (fin 2) (constantPoint 1),
+    g.hom ≠ identity (fin 2)
+  equal_source :
+    setsArrowSource (setsArrowMk (identity (fin 2))) = setsArrowSource (setsArrowMk constantZero)
+  equal_target :
+    setsArrowTarget (setsArrowMk (identity (fin 2))) = setsArrowTarget (setsArrowMk constantZero)
+  identity_ne_constant : identity (fin 2) ≠ constantZero
+  example_points_01 : twoPoint 0 ≫ exampleMap ≠ twoPoint 1 ≫ exampleMap
+  example_points_0z : twoPoint 0 ≫ exampleMap ≠ examplePoint
+  example_points_1z : twoPoint 1 ≫ exampleMap ≠ examplePoint
+  example_fix : exampleMap ≫ exampleEndo = exampleMap
+  example_move : examplePoint ≫ exampleEndo = twoPoint 0 ≫ exampleMap
+  incl_full : FintypeCat.incl.{0}.Full
+  incl_faithful : FintypeCat.incl.{0}.Faithful
+  numbering : ∀ n : ℕ, List.ofFn (fun i : fin n => (i : ℕ)) = List.range n
+  plan_cardinality : finiteCardinalityPlan.{u} setsCardinality = finiteCardinality
+
+theorem domainAndIdentityControls : DomainAndIdentityControls.{u} where
+  no_point_of_every_finite_set := no_point_of_every_finite_set
+  no_pointing_of_sets := ⟨fun ⟨F, h⟩ => by
+    have e : (F.obj (fin 0)).obj = fin 0 := Functor.congr_obj h (fin 0)
+    exact (cast e (F.obj (fin 0)).val : Fin 0).elim0⟩
+  selected_point_supplies _ := rfl
+  points_differ h := by
+    have h₂ := congrArg (fun f => f (0 : Fin 1)) h
+    exact absurd h₂ (by change ¬ (0 : Fin 2) = 1; decide)
+  not_pointed g h := by
+    have v := g.map_val
+    rw [h] at v
+    exact absurd v (by change ¬ (0 : Fin 2) = 1; decide)
+  equal_source := rfl
+  equal_target := rfl
+  identity_ne_constant h := by
+    have h₂ := congrArg (fun f => f (1 : Fin 2)) h
+    exact absurd h₂ (by change ¬ (1 : Fin 2) = 0; decide)
+  example_points_01 h := by
+    have h₂ := congrArg (fun f => f (0 : Fin 1)) h
+    change (Sum.inl (Sum.inl 0) : (Fin 1 ⊕ Fin 1) ⊕ Fin 1) = Sum.inl (Sum.inr 0) at h₂
+    simp at h₂
+  example_points_0z h := by
+    have h₂ := congrArg (fun f => f (0 : Fin 1)) h
+    change (Sum.inl (Sum.inl 0) : (Fin 1 ⊕ Fin 1) ⊕ Fin 1) = Sum.inr 0 at h₂
+    simp at h₂
+  example_points_1z h := by
+    have h₂ := congrArg (fun f => f (0 : Fin 1)) h
+    change (Sum.inl (Sum.inr 0) : (Fin 1 ⊕ Fin 1) ⊕ Fin 1) = Sum.inr 0 at h₂
+    simp at h₂
+  example_fix := rfl
+  example_move := rfl
+  incl_full := inferInstance
+  incl_faithful := inferInstance
+  numbering n := List.ext_get (by simp) (by simp)
+  plan_cardinality := finiteCardinalityPlan_correct
+
 end CasCatalogue.Foundation.PublicTransportChecks
