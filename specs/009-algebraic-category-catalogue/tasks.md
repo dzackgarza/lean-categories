@@ -41,7 +41,7 @@ Budget: 0.5h
 ### Unit 510: T510
 Paths: LeanCategories/Modules/TorsionComplement.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 1h
-- [ ] T510 id = "T510"
+- [x] T510 id = "T510"
     order = 1
     prerequisites = []
     requirements = ["FR-002"]
