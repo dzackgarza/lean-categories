@@ -1723,7 +1723,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/Coordinates.lean`
 Budget: 1h
 
-- [ ] T926 id = "T926"
+- [x] T926 id = "T926"
     order = 115
     prerequisites = ["T709"]
     requirements = ["FR-019"]
