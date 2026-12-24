@@ -1097,7 +1097,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/HomsFromSquare.lean`
 Budget: 1h
 
-- [ ] T698 id = "T698"
+- [x] T698 id = "T698"
     order = 71
     prerequisites = []
     requirements = ["FR-019"]
