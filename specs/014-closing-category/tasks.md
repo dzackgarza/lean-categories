@@ -165,7 +165,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/MkLeMkIff.lean`
 Budget: 1h
 
-- [ ] T018 id = "T018"
+- [x] T018 id = "T018"
     order = 11
     prerequisites = ["T008"]
     requirements = ["FR-002", "FR-003", "FR-005"]
