@@ -575,7 +575,7 @@ Acceptance: just test-push
 ### Unit 46: T556
 Paths: LeanCategories/Modules/Bilinear/Valued/QuotientForm.lean
 Budget: 1h
-- [ ] T556 id = "T556"
+- [x] T556 id = "T556"
     order = 45
     prerequisites = []
     requirements = ["FR-031"]
