@@ -2,11 +2,6 @@ module
 
 @[expose] public section
 
-/-
-Copyright (c) 2026 Dzack Garza. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /-!
 # Stable identity types
 
@@ -178,6 +173,8 @@ def wPrime : ParameterId := ⟨"W'"⟩
 def n : ParameterId := ⟨"n"⟩
 def i : ParameterId := ⟨"I"⟩
 def domain : ParameterId := ⟨"domain"⟩
+/-- The base `K = S(1,1)` of the coslice `cat.coslice_two`. -/
+def k : ParameterId := ⟨"K"⟩
 end ParameterId
 
 namespace ParameterMorphismId
