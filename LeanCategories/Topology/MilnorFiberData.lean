@@ -35,11 +35,11 @@ namespace LeanCategories.Topology
 abbrev MilnorCoordinateSpaceData (n : ℕ) := EuclideanSpace ℂ (Fin (n + 1))
 
 /-- The punctured open parameter disk `Δ*(r)`. -/
-def milnorPuncturedDiskData (r : ℝ) : Set ℂ :=
+noncomputable def milnorPuncturedDiskData (r : ℝ) : Set ℂ :=
   Metric.ball 0 r \ {0}
 
 /-- The source's small tube over the punctured parameter disk. -/
-def milnorTubeSetData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
+noncomputable def milnorTubeSetData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
     (η r : ℝ) : Set (MilnorCoordinateSpaceData n) :=
   {z | ‖z‖ ^ 2 < η} ∩ f ⁻¹' milnorPuncturedDiskData r
 
@@ -49,13 +49,13 @@ abbrev MilnorTubeData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
 
 /-- Restriction of `f` to the actual tube and punctured-disk carriers.
 Its codomain membership is already part of each tube point. -/
-def milnorTubeProjectionData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
+noncomputable def milnorTubeProjectionData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
     (η r : ℝ) : MilnorTubeData f η r → milnorPuncturedDiskData r :=
   fun z ↦ ⟨f z.1, z.2.2⟩
 
 /-- The fibre over the chosen nonzero parameter, inside the source's
 Euclidean neighbourhood. -/
-def milnorFiberSetData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
+noncomputable def milnorFiberSetData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
     (η : ℝ) {r : ℝ} (t : milnorPuncturedDiskData r) :
     Set (MilnorCoordinateSpaceData n) :=
   {z | ‖z‖ ^ 2 < η ∧ f z = t.1}
