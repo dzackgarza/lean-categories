@@ -1375,7 +1375,7 @@ Budget: 4h
 Paths: `LeanCategories/ForMathlib/Order/Category/JoinSemilat.lean`
 Budget: 0.5h
 
-- [ ] T712 id = "T712"
+- [x] T712 id = "T712"
     order = 92
     prerequisites = []
     requirements = ["FR-019"]
