@@ -207,7 +207,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/NoCardinalityOnMaps.lean`
 Budget: 1h
 
-- [ ] T021 id = "T021"
+- [x] T021 id = "T021"
     order = 14
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
