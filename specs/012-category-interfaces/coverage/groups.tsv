@@ -1,0 +1,174 @@
+cap:groups.coxeter-reflection	moved	tail-rep:Coxeter and reflection groups
+cap:groups.nilpotent-lie	moved	tail-rep:Lie groups of nilpotent Lie algebras
+cat:additive_groups:AdditiveGroups.Algebras	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:additive_groups:AdditiveGroups.Algebras.ParentMethods	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:additive_groups:AdditiveGroups.Finite.Algebras	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:additive_groups:AdditiveGroups.Finite.Algebras.ParentMethods	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:additive_magmas:AdditiveMagmas.AdditiveCommutative.Algebras	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:additive_magmas:AdditiveMagmas.AdditiveUnital.AdditiveInverse.CartesianProducts.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:additive_magmas:AdditiveMagmas.AdditiveUnital.Algebras	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:additive_magmas:AdditiveMagmas.AdditiveUnital.Algebras.ParentMethods	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:additive_magmas:AdditiveMagmas.AdditiveUnital.CartesianProducts.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:additive_magmas:AdditiveMagmas.AdditiveUnital.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:additive_magmas:AdditiveMagmas.AdditiveUnital.Homsets.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:additive_magmas:AdditiveMagmas.AdditiveUnital.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:additive_magmas:AdditiveMagmas.AdditiveUnital.SubcategoryMethods	excluded	not a mathematical operation (class machinery)
+cat:additive_magmas:AdditiveMagmas.AdditiveUnital.WithRealizations.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:additive_magmas:AdditiveMagmas.Algebras	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:additive_magmas:AdditiveMagmas.Algebras.ParentMethods	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:additive_magmas:AdditiveMagmas.CartesianProducts.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:additive_magmas:AdditiveMagmas.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:additive_magmas:AdditiveMagmas.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:additive_magmas:AdditiveMagmas.SubcategoryMethods	excluded	not a mathematical operation (class machinery)
+cat:additive_monoids:AdditiveMonoids.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:additive_semigroups:AdditiveSemigroups.Algebras	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:additive_semigroups:AdditiveSemigroups.Algebras.ParentMethods	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:additive_semigroups:AdditiveSemigroups.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:commutative_additive_groups:CommutativeAdditiveGroups.Algebras	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:commutative_additive_groups:CommutativeAdditiveGroups.CartesianProducts.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:finite_groups:FiniteGroups.Algebras	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:finite_groups:FiniteGroups.Algebras.ParentMethods	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:finite_groups:FiniteGroups.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:finite_groups:FiniteGroups.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:finite_monoids:FiniteMonoids.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:finite_monoids:FiniteMonoids.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:finite_permutation_groups:FinitePermutationGroups.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:finite_permutation_groups:FinitePermutationGroups.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:finite_semigroups:FiniteSemigroups.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:finitely_generated_magmas:FinitelyGeneratedMagmas.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:finitely_generated_semigroups:FinitelyGeneratedSemigroups.Finite.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:finitely_generated_semigroups:FinitelyGeneratedSemigroups.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:groups:Groups.CartesianProducts.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:groups:Groups.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:groups:Groups.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:groups:Groups.Topological	moved	orders:groups with a topology need the topological structure
+cat:magmas:Magmas.Algebras	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:magmas:Magmas.Algebras.ParentMethods	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:magmas:Magmas.CartesianProducts.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:magmas:Magmas.Commutative.Algebras	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:magmas:Magmas.Commutative.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:magmas:Magmas.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:magmas:Magmas.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:magmas:Magmas.Realizations.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:magmas:Magmas.SubcategoryMethods	excluded	not a mathematical operation (class machinery)
+cat:magmas:Magmas.Subquotients.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:magmas:Magmas.Unital.Algebras	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:magmas:Magmas.Unital.CartesianProducts.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:magmas:Magmas.Unital.CartesianProducts.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:magmas:Magmas.Unital.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:magmas:Magmas.Unital.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:magmas:Magmas.Unital.Realizations.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:magmas:Magmas.Unital.SubcategoryMethods	excluded	not a mathematical operation (class machinery)
+cat:monoids:Monoids.Algebras	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:monoids:Monoids.Algebras.ElementMethods	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:monoids:Monoids.Algebras.ParentMethods	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:monoids:Monoids.CartesianProducts.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:monoids:Monoids.CartesianProducts.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:monoids:Monoids.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:monoids:Monoids.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:monoids:Monoids.Subquotients.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:monoids:Monoids.WithRealizations.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:semigroups:Semigroups.Algebras	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:semigroups:Semigroups.Algebras.ParentMethods	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+cat:semigroups:Semigroups.ElementMethods	excluded	not a mathematical operation (class machinery)
+cat:semigroups:Semigroups.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:semigroups:Semigroups.Quotients.ParentMethods	excluded	not a mathematical operation (class machinery)
+cat:semigroups:Semigroups.SubcategoryMethods	excluded	not a mathematical operation (class machinery)
+m:groups:ComplexReflectionGroup	moved	tail-rep:reflection and Coxeter structure
+m:groups:GroupMixinLibGAP	excluded	not a mathematical operation (conversion to an engine or unpickling)
+m:groups:cartan_type	moved	tail-rep:reflection and Coxeter structure
+m:groups:character	moved	algebras:characters and representations are owned by 084-group-modules
+m:groups:character_table	moved	algebras:characters and representations are owned by 084-group-modules
+m:groups:class_function	moved	algebras:characters and representations are owned by 084-group-modules
+m:groups:codegrees	moved	tail-rep:reflection and Coxeter structure
+m:groups:degrees	moved	tail-rep:reflection and Coxeter structure
+m:groups:gap	excluded	not a mathematical operation (conversion to an engine or unpickling)
+m:groups:hap_decorator	excluded	not a mathematical operation (conversion to an engine or unpickling)
+m:groups:index_set	moved	tail-rep:reflection and Coxeter structure
+m:groups:irreducible_characters	moved	algebras:characters and representations are owned by 084-group-modules
+m:groups:load_hap	excluded	not a mathematical operation (conversion to an engine or unpickling)
+m:groups:make_permgroup_element	excluded	not a mathematical operation (conversion to an engine or unpickling)
+m:groups:make_permgroup_element_v2	excluded	not a mathematical operation (conversion to an engine or unpickling)
+m:groups:ramification_module_decomposition_hurwitz_curve	excluded	application, not a mathematical interface: ramification modules of Hurwitz and modular curves
+m:groups:ramification_module_decomposition_modular_curve	excluded	application, not a mathematical interface: ramification modules of Hurwitz and modular curves
+m:groups:reflection_index_set	moved	tail-rep:reflection and Coxeter structure
+m:groups:reflections	moved	tail-rep:reflection and Coxeter structure
+m:groups:short_name	excluded	not a mathematical operation (printing)
+m:groups:sign_representation	moved	algebras:characters and representations are owned by 084-group-modules
+m:groups:simple_reflection	moved	tail-rep:reflection and Coxeter structure
+m:groups:trivial_character	moved	algebras:characters and representations are owned by 084-group-modules
+op:additive_magmas:AdditiveMagmas.AdditiveCommutative.Algebras.extra_super_categories	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:additive_magmas:AdditiveMagmas.AdditiveCommutative.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:additive_magmas:AdditiveMagmas.AdditiveUnital.AdditiveInverse.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:additive_magmas:AdditiveMagmas.AdditiveUnital.Algebras.ParentMethods.one_basis	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:additive_magmas:AdditiveMagmas.AdditiveUnital.Algebras.extra_super_categories	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:additive_magmas:AdditiveMagmas.AdditiveUnital.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:additive_magmas:AdditiveMagmas.AdditiveUnital.Homsets.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:additive_magmas:AdditiveMagmas.AdditiveUnital.additional_structure	excluded	not a mathematical operation (class machinery)
+op:additive_magmas:AdditiveMagmas.Algebras.ParentMethods.algebra_generators	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:additive_magmas:AdditiveMagmas.Algebras.ParentMethods.product_on_basis	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:additive_magmas:AdditiveMagmas.Algebras.extra_super_categories	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:additive_magmas:AdditiveMagmas.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:additive_magmas:AdditiveMagmas.Homsets.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:additive_magmas:AdditiveMagmas.super_categories	excluded	not a mathematical operation (class machinery)
+op:additive_monoids:AdditiveMonoids.Homsets.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:additive_semigroups:AdditiveSemigroups.Algebras.ParentMethods.algebra_generators	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:additive_semigroups:AdditiveSemigroups.Algebras.ParentMethods.product_on_basis	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:additive_semigroups:AdditiveSemigroups.Algebras.extra_super_categories	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:additive_semigroups:AdditiveSemigroups.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:additive_semigroups:AdditiveSemigroups.Homsets.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:aperiodic_semigroups:AperiodicSemigroups.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:finite_groups:FiniteGroups.Algebras.extra_super_categories	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:finite_groups:FiniteGroups.ParentMethods.some_elements	excluded	not a mathematical operation (sample object for tests)
+op:finite_groups:FiniteGroups.example	excluded	not a mathematical operation (sample object for tests)
+op:finite_permutation_groups:FinitePermutationGroups.example	excluded	not a mathematical operation (sample object for tests)
+op:finite_permutation_groups:FinitePermutationGroups.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:finitely_generated_semigroups:FinitelyGeneratedSemigroups.Finite.ParentMethods.some_elements	excluded	not a mathematical operation (sample object for tests)
+op:finitely_generated_semigroups:FinitelyGeneratedSemigroups.example	excluded	not a mathematical operation (sample object for tests)
+op:finitely_generated_semigroups:FinitelyGeneratedSemigroups.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:g_sets:GSets.an_instance	excluded	not a mathematical operation (sample object for tests)
+op:g_sets:GSets.super_categories	excluded	not a mathematical operation (class machinery)
+op:groups:Groups.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:h_trivial_semigroups:HTrivialSemigroups.Finite_extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:h_trivial_semigroups:HTrivialSemigroups.Inverse_extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:j_trivial_semigroups:JTrivialSemigroups.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:l_trivial_semigroups:LTrivialSemigroups.Commutative_extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:l_trivial_semigroups:LTrivialSemigroups.RTrivial_extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:l_trivial_semigroups:LTrivialSemigroups.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:magmas:Magmas.Algebras.ParentMethods.is_field	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:magmas:Magmas.Algebras.extra_super_categories	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:magmas:Magmas.CartesianProducts.example	excluded	not a mathematical operation (sample object for tests)
+op:magmas:Magmas.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:magmas:Magmas.Commutative.Algebras.extra_super_categories	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:magmas:Magmas.Commutative.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:magmas:Magmas.Realizations.ParentMethods.product_by_coercion	excluded	not a mathematical operation (coercion)
+op:magmas:Magmas.SubcategoryMethods.Distributive	moved	rings:distributivity relates two operations
+op:magmas:Magmas.Unital.Algebras.extra_super_categories	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:magmas:Magmas.Unital.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:magmas:Magmas.Unital.Inverse.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:magmas:Magmas.Unital.additional_structure	excluded	not a mathematical operation (class machinery)
+op:magmas:Magmas.super_categories	excluded	not a mathematical operation (class machinery)
+op:monoids:Monoids.Algebras.ElementMethods.is_central	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:monoids:Monoids.Algebras.ParentMethods.algebra_generators	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:monoids:Monoids.Algebras.ParentMethods.is_field	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:monoids:Monoids.Algebras.ParentMethods.one_basis	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:monoids:Monoids.Algebras.extra_super_categories	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:monoids:Monoids.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:permutation_groups:PermutationGroups.super_categories	excluded	not a mathematical operation (class machinery)
+op:r_trivial_semigroups:RTrivialSemigroups.Commutative_extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:r_trivial_semigroups:RTrivialSemigroups.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:semigroups:Semigroups.Algebras.ParentMethods.algebra_generators	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:semigroups:Semigroups.Algebras.ParentMethods.gen	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:semigroups:Semigroups.Algebras.ParentMethods.gens	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:semigroups:Semigroups.Algebras.ParentMethods.ngens	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:semigroups:Semigroups.Algebras.ParentMethods.product_on_basis	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:semigroups:Semigroups.Algebras.ParentMethods.regular_representation	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:semigroups:Semigroups.Algebras.ParentMethods.representation	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:semigroups:Semigroups.Algebras.ParentMethods.trivial_representation	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:semigroups:Semigroups.Algebras.extra_super_categories	moved	algebras:magma, monoid and group algebras are owned by 075 and its subcategories
+op:semigroups:Semigroups.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery)
+op:semigroups:Semigroups.ParentMethods.representation	moved	algebras:linear representations are modules over the monoid algebra
+op:semigroups:Semigroups.ParentMethods.trivial_representation	moved	algebras:linear representations are modules over the monoid algebra
+op:semigroups:Semigroups.Quotients.example	excluded	not a mathematical operation (sample object for tests)
+op:semigroups:Semigroups.Subquotients.example	excluded	not a mathematical operation (sample object for tests)
+op:semigroups:Semigroups.example	excluded	not a mathematical operation (sample object for tests)

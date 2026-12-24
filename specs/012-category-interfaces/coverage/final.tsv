@@ -1,0 +1,17 @@
+m:rings:Algebra	excluded	legacy base class; the category is 075-associative-unital-algebras / 035-algebras
+m:rings:CommutativeAlgebra	excluded	legacy base class; the category is 075-associative-unital-algebras / 035-algebras
+m:rings:RingExtensionFactory	excluded	class machinery: declares or combines Sage axioms, no operation
+op:modules:Modules.SubcategoryMethods.Filtered	excluded	class machinery: declares or combines Sage axioms, no operation
+op:modules:Modules.SubcategoryMethods.Graded	excluded	class machinery: declares or combines Sage axioms, no operation
+op:modules:Modules.SubcategoryMethods.Super	excluded	class machinery: declares or combines Sage axioms, no operation
+op:additive_magmas:AdditiveMagmas.AdditiveCommutative.Algebras.extra_super_categories	excluded	class machinery: declares or combines Sage axioms, no operation
+op:additive_magmas:AdditiveMagmas.AdditiveUnital.Algebras.extra_super_categories	excluded	class machinery: declares or combines Sage axioms, no operation
+op:additive_magmas:AdditiveMagmas.Algebras.extra_super_categories	excluded	class machinery: declares or combines Sage axioms, no operation
+op:additive_semigroups:AdditiveSemigroups.Algebras.extra_super_categories	excluded	class machinery: declares or combines Sage axioms, no operation
+op:finite_groups:FiniteGroups.Algebras.extra_super_categories	excluded	class machinery: declares or combines Sage axioms, no operation
+op:magmas:Magmas.Algebras.extra_super_categories	excluded	class machinery: declares or combines Sage axioms, no operation
+op:magmas:Magmas.Commutative.Algebras.extra_super_categories	excluded	class machinery: declares or combines Sage axioms, no operation
+op:magmas:Magmas.SubcategoryMethods.Distributive	excluded	class machinery: declares or combines Sage axioms, no operation
+op:magmas:Magmas.Unital.Algebras.extra_super_categories	excluded	class machinery: declares or combines Sage axioms, no operation
+op:monoids:Monoids.Algebras.extra_super_categories	excluded	class machinery: declares or combines Sage axioms, no operation
+op:semigroups:Semigroups.Algebras.extra_super_categories	excluded	class machinery: declares or combines Sage axioms, no operation

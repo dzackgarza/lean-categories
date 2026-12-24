@@ -1,0 +1,261 @@
+api:001-A32	moved	groups:units of a monoid: 012.units, 012.is-unit, 012.divisibility
+leaf:001-r32	moved	groups:units of a monoid: 012.units, 012.is-unit, 012.divisibility
+api:001-A37	moved	rings:gcd of a finite family of integers: normalized-gcd-domains.gcd-map
+leaf:001-r37	moved	rings:gcd of a finite family of integers: normalized-gcd-domains.gcd-map
+api:001-A40	moved	rings:univariate polynomials, coefficients, degree: 022.polynomial-ring, polynomial-rings.coefficients, polynomial-rings.degree
+leaf:001-r40	moved	rings:univariate polynomials, coefficients, degree: 022.polynomial-ring, polynomial-rings.coefficients, polynomial-rings.degree
+api:001-A41	moved	rings:evaluation of polynomials: 022.evaluation
+leaf:001-r41	moved	rings:evaluation of polynomials: 022.evaluation
+api:001-A42	moved	rings:factorization of polynomials: unique-factorization-domains.polynomial-factorisation, unique-factorization-domains.factorisation, unique-factorization-domains.multiplicity
+api:001-A43	moved	rings:factorization of polynomials: unique-factorization-domains.polynomial-factorisation, unique-factorization-domains.factorisation, unique-factorization-domains.multiplicity
+leaf:001-r42	moved	rings:factorization of polynomials: unique-factorization-domains.polynomial-factorisation, unique-factorization-domains.factorisation, unique-factorization-domains.multiplicity
+leaf:001-r43	moved	rings:factorization of polynomials: unique-factorization-domains.polynomial-factorisation, unique-factorization-domains.factorisation, unique-factorization-domains.multiplicity
+api:001-A44	moved	rings:roots with multiplicity: polynomial-rings.roots-with-multiplicity
+leaf:001-r44	moved	rings:roots with multiplicity: polynomial-rings.roots-with-multiplicity
+api:001-A55	moved	rings:irreducibility of polynomials: integral-domains.irreducible-element, unique-factorization-domains.polynomial-factorisation
+leaf:001-r55	moved	rings:irreducibility of polynomials: integral-domains.irreducible-element, unique-factorization-domains.polynomial-factorisation
+api:001-A56	moved	rings:gcd of polynomials: gcd-domains.gcd-of-polynomials, polynomial-rings.gcd-over-field
+leaf:001-r56	moved	rings:gcd of polynomials: gcd-domains.gcd-of-polynomials, polynomial-rings.gcd-over-field
+api:001-A73	moved	rings:antiderivatives of a polynomial as a torsor: polynomial-rings.partial-derivative (analytic case: smooth-maps.fundamental-theorem)
+leaf:001-r73	moved	rings:antiderivatives of a polynomial as a torsor: polynomial-rings.partial-derivative (analytic case: smooth-maps.fundamental-theorem)
+api:001-A53	moved	rings:quotient ring R[x]/(p): 022.adjoin-root
+leaf:001-r53	moved	rings:quotient ring R[x]/(p): 022.adjoin-root
+api:001-A61	moved	rings:multivariate polynomials: 022.polynomial-ring, polynomial-rings.degree
+leaf:001-r61	moved	rings:multivariate polynomials: 022.polynomial-ring, polynomial-rings.degree
+api:001-A68	moved	rings:Kähler differentials of R[x] over R: 022.kahler-differentials
+leaf:001-r68	moved	rings:Kähler differentials of R[x] over R: 022.kahler-differentials
+api:001-A75	moved	rings:formal power series: power-series-rings.power-series-ring, power-series-rings.coefficient-and-order
+api:001-A78	moved	rings:formal power series: power-series-rings.power-series-ring, power-series-rings.coefficient-and-order
+leaf:001-r75	moved	rings:formal power series: power-series-rings.power-series-ring, power-series-rings.coefficient-and-order
+leaf:001-r78	moved	rings:formal power series: power-series-rings.power-series-ring, power-series-rings.coefficient-and-order
+api:001-A77	moved	rings:truncated power series R[[t]]/(t^n): power-series-rings.truncation
+leaf:001-r77	moved	rings:truncated power series R[[t]]/(t^n): power-series-rings.truncation
+api:001-A76	moved	orders:summable families in a Hausdorff topological monoid: 038.summable-families
+leaf:001-r76	moved	orders:summable families in a Hausdorff topological monoid: 038.summable-families
+api:001-A46	moved	based:matrices and their entries: matrices-r.matrix, matrices-r.entries
+api:001-A54	moved	based:matrices and their entries: matrices-r.matrix, matrices-r.entries
+leaf:001-r46	moved	based:matrices and their entries: matrices-r.matrix, matrices-r.entries
+leaf:001-r54	moved	based:matrices and their entries: matrices-r.matrix, matrices-r.entries
+api:001-A47	moved	based:matrices-r.determinant, matrices-r.trace, matrices-r.rank
+leaf:001-r47	moved	based:matrices-r.determinant, matrices-r.trace, matrices-r.rank
+api:001-A48	moved	based:matrices-r.kernel
+leaf:001-r48	moved	based:matrices-r.kernel
+api:001-A50	moved	groups:powers in a monoid: 012.power
+leaf:001-r50	moved	groups:powers in a monoid: 012.power
+api:001-A52	moved	forms:sets of bilinear maps: 025.balanced-map, 025.hom-module, 032 items
+leaf:001-r52	moved	forms:sets of bilinear maps: 025.balanced-map, 025.hom-module, 032 items
+op:action:Action.act	moved	groups:the action map G×X→X, its acting group and set, restriction along a map: 074.g-set, 074.forget-to-sets, 074.restriction
+op:action:Action.actor	moved	groups:the action map G×X→X, its acting group and set, restriction along a map: 074.g-set, 074.forget-to-sets, 074.restriction
+op:action:Action.codomain	moved	groups:the action map G×X→X, its acting group and set, restriction along a map: 074.g-set, 074.forget-to-sets, 074.restriction
+op:action:Action.domain	moved	groups:the action map G×X→X, its acting group and set, restriction along a map: 074.g-set, 074.forget-to-sets, 074.restriction
+op:action:Action.is_left	moved	groups:the action map G×X→X, its acting group and set, restriction along a map: 074.g-set, 074.forget-to-sets, 074.restriction
+op:action:Action.left_domain	moved	groups:the action map G×X→X, its acting group and set, restriction along a map: 074.g-set, 074.forget-to-sets, 074.restriction
+op:action:Action.operation	moved	groups:the action map G×X→X, its acting group and set, restriction along a map: 074.g-set, 074.forget-to-sets, 074.restriction
+op:action:Action.right_domain	moved	groups:the action map G×X→X, its acting group and set, restriction along a map: 074.g-set, 074.forget-to-sets, 074.restriction
+op:action:InverseAction.codomain	moved	groups:the action map G×X→X, its acting group and set, restriction along a map: 074.g-set, 074.forget-to-sets, 074.restriction
+op:action:PrecomposedAction.codomain	moved	groups:the action map G×X→X, its acting group and set, restriction along a map: 074.g-set, 074.forget-to-sets, 074.restriction
+op:action:PrecomposedAction.domain	moved	groups:the action map G×X→X, its acting group and set, restriction along a map: 074.g-set, 074.forget-to-sets, 074.restriction
+op:action:PrecomposedAction.left_precomposition	moved	groups:the action map G×X→X, its acting group and set, restriction along a map: 074.g-set, 074.forget-to-sets, 074.restriction
+op:action:PrecomposedAction.right_precomposition	moved	groups:the action map G×X→X, its acting group and set, restriction along a map: 074.g-set, 074.forget-to-sets, 074.restriction
+op:algebra_functor:AlgebrasCategory.ParentMethods.coproduct_on_basis	moved	modules:coproduct of a monoid algebra on the basis: 076.monoid-algebra
+op:algebra_functor:AlgebraFunctor.base_ring	moved	modules:free module and monoid algebra on a set: 025.free, 076.monoid-algebra
+op:algebra_functor:GroupAlgebraFunctor.group	moved	modules:free module and monoid algebra on a set: 025.free, 076.monoid-algebra
+op:sets_cat:Sets.Algebras.ParentMethods.construction	excluded	not a mathematical operation: coercion plumbing (records the functor that built a parent)
+cat:finite_sets:FiniteSets.Algebras	moved	modules:free module K[S] on a set: 025.free; monoid algebra: 076.monoid-algebra
+op:finite_sets:FiniteSets.Algebras.extra_super_categories	moved	modules:free module K[S] on a set: 025.free; monoid algebra: 076.monoid-algebra
+cat:sets_cat:Sets.Algebras	moved	modules:free module K[S] on a set: 025.free; monoid algebra: 076.monoid-algebra
+cat:sets_cat:Sets.Algebras.ParentMethods	moved	modules:free module K[S] on a set: 025.free; monoid algebra: 076.monoid-algebra
+op:sets_cat:Sets.Algebras.extra_super_categories	moved	modules:free module K[S] on a set: 025.free; monoid algebra: 076.monoid-algebra
+op:sets_cat:Sets.ParentMethods.algebra	moved	modules:free module K[S] on a set: 025.free; monoid algebra: 076.monoid-algebra
+op:sets_cat:Sets.SubcategoryMethods.Algebras	moved	modules:free module K[S] on a set: 025.free; monoid algebra: 076.monoid-algebra
+con:Algebras	moved	modules:free module K[S] on a set: 025.free; monoid algebra: 076.monoid-algebra
+con:Filtered	moved	algebras:filtrations: 079.object, filtered-algebras.object
+con:Super	moved	algebras:ℤ/2-gradings: 080.object, super-algebras.object
+con:DualObjects	moved	modules:dual module: 025.dual
+cat:signed_tensor:SignedTensorProductFunctor	moved	algebras:signed tensor product: 080.tensor-and-symmetry, super-algebras.signed-tensor-product
+op:signed_tensor:SignedTensorProductsCategory.SignedTensorProducts	moved	algebras:signed tensor product: 080.tensor-and-symmetry, super-algebras.signed-tensor-product
+op:signed_tensor:SignedTensorProductsCategory.base	moved	algebras:signed tensor product: 080.tensor-and-symmetry, super-algebras.signed-tensor-product
+con:SignedTensorProducts	moved	algebras:signed tensor product: 080.tensor-and-symmetry, super-algebras.signed-tensor-product
+cat:tensor:TensorProductFunctor	moved	modules:tensor product: 025.tensor
+op:tensor:TensorProductsCategory.TensorProducts	moved	modules:tensor product: 025.tensor
+op:tensor:TensorProductsCategory.base	moved	modules:tensor product: 025.tensor
+con:TensorProducts	moved	modules:tensor product: 025.tensor
+op:sets_cat:Sets.SubcategoryMethods.Metric	moved	orders:metric spaces: 083.metric-space
+con:Metric	moved	orders:metric spaces: 083.metric-space
+op:sets_cat:Sets.SubcategoryMethods.Topological	moved	orders:topological spaces: 082.topological-space
+con:Topological	moved	orders:topological spaces: 082.topological-space
+op:examples.with_realizations:SubsetAlgebra.Bases.ParentMethods.from_set	excluded	not a mathematical operation: example class of the Sage documentation (class machinery)
+op:examples.with_realizations:SubsetAlgebra.Bases.ParentMethods.one	excluded	not a mathematical operation: example class of the Sage documentation (class machinery)
+op:examples.semigroups_cython:IdempotentSemigroups.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes)
+cat:examples.semigroups_cython:IdempotentSemigroups.ElementMethods	moved	groups:idempotent semigroups: 011.bands-and-semilattices, 010.idempotents
+op:examples.semigroups_cython:IdempotentSemigroups.ElementMethods.is_idempotent	moved	groups:idempotent semigroups: 011.bands-and-semilattices, 010.idempotents
+cap:sets.typed-python-carriers	excluded	not a mathematical operation: a parent for all objects of a Python class (class machinery)
+m:sets:Set_PythonType	excluded	not a mathematical operation: a parent for all objects of a Python class (class machinery)
+m:sets:Set_PythonType_class	excluded	not a mathematical operation: a parent for all objects of a Python class (class machinery)
+m:sets:object	excluded	not a mathematical operation: a parent for all objects of a Python class (class machinery)
+op:realizations:Realizations	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+cat:sets_cat:Sets.Realizations.ParentMethods	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+op:sets_cat:Sets.Realizations.ParentMethods.realization_of	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+cat:sets_cat:Sets.WithRealizations.ParentMethods	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+op:sets_cat:Sets.WithRealizations.ParentMethods.Realizations.super_categories	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+op:sets_cat:Sets.WithRealizations.ParentMethods.a_realization	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+op:sets_cat:Sets.WithRealizations.ParentMethods.facade_for	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+op:sets_cat:Sets.WithRealizations.ParentMethods.inject_shorthands	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+op:sets_cat:Sets.WithRealizations.ParentMethods.realizations	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+op:sets_cat:Sets.WithRealizations.example	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+op:sets_cat:Sets.WithRealizations.extra_super_categories	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+op:with_realizations:WithRealizations	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+con:Realizations	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+con:WithRealizations	excluded	not a mathematical operation: class machinery for several presentations of one object; the mathematics is isomorphism of objects (con:IsomorphicObjects)
+cat:facade_sets:FacadeSets.ParentMethods	excluded	not a mathematical operation: class machinery deciding which parent an element belongs to
+op:facade_sets:FacadeSets.ParentMethods.facade_for	excluded	not a mathematical operation: class machinery deciding which parent an element belongs to
+op:facade_sets:FacadeSets.ParentMethods.is_parent_of	excluded	not a mathematical operation: class machinery deciding which parent an element belongs to
+op:facade_sets:FacadeSets.example	excluded	not a mathematical operation: class machinery deciding which parent an element belongs to
+op:sets_cat:Sets.SubcategoryMethods.Facade	excluded	not a mathematical operation: class machinery deciding which parent an element belongs to
+m:sets:DisjointSet_of_hashables	excluded	duplicate of cap:sets.disjoint-set-union-find (representation classes of the same structure)
+m:sets:DisjointSet_of_integers	excluded	duplicate of cap:sets.disjoint-set-union-find (representation classes of the same structure)
+op:pushout:pushout	excluded	not a mathematical operation: coercion plumbing that searches a common parent by names of construction functors; categorical pushouts are 001.pushout and 022 items
+op:pushout:AlgebraicClosureFunctor.merge	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:AlgebraicExtensionFunctor.expand	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:AlgebraicExtensionFunctor.merge	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:CompletionFunctor.commutes	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:CompletionFunctor.merge	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:CompositeConstructionFunctor.expand	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:ConstructionFunctor.common_base	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:ConstructionFunctor.commutes	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:ConstructionFunctor.expand	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:ConstructionFunctor.merge	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:ConstructionFunctor.pushout	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:InfinitePolynomialFunctor.expand	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:InfinitePolynomialFunctor.merge	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:LaurentPolynomialFunctor.merge	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:MatrixFunctor.merge	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:MultiPolynomialFunctor.expand	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:MultiPolynomialFunctor.merge	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:MultivariateConstructionFunctor.common_base	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:PermutationGroupFunctor.gens	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:PermutationGroupFunctor.merge	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:PolynomialFunctor.merge	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:QuotientFunctor.merge	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:SubspaceFunctor.merge	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:VectorFunctor.merge	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:construction_tower	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:expand_tower	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:pushout_lattice	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:pushout:type_to_parent	excluded	not a mathematical operation: coercion plumbing (merging and commuting recorded construction functors of parents)
+op:sets_cat:Sets.CartesianProducts.ParentMethods.construction	excluded	not a mathematical operation: coercion plumbing (records how a parent was built)
+op:sets_cat:Sets.ParentMethods.construction	excluded	not a mathematical operation: coercion plumbing (records how a parent was built)
+m:sets:construction	excluded	not a mathematical operation: coercion plumbing (records how a parent was built)
+op:enumerated_sets:EnumeratedSets.ParentMethods.random_element	excluded	not a mathematical operation: pseudo-random choice of a point; the uniform distribution of a finite set is determined by 005.cardinality
+op:infinite_enumerated_sets:InfiniteEnumeratedSets.ParentMethods.random_element	excluded	not a mathematical operation: pseudo-random choice of a point; the uniform distribution of a finite set is determined by 005.cardinality
+op:sets_cat:Sets.CartesianProducts.ParentMethods.random_element	excluded	not a mathematical operation: pseudo-random choice of a point; the uniform distribution of a finite set is determined by 005.cardinality
+m:sets:random_element	excluded	not a mathematical operation: pseudo-random choice of a point; the uniform distribution of a finite set is determined by 005.cardinality
+op:sets_cat:Sets.CartesianProducts.ParentMethods.an_element	excluded	not a mathematical operation: sample points for testing; the choice of a point is 001.choice
+op:sets_cat:Sets.ParentMethods.an_element	excluded	not a mathematical operation: sample points for testing; the choice of a point is 001.choice
+op:sets_cat:Sets.ParentMethods.some_elements	excluded	not a mathematical operation: sample points for testing; the choice of a point is 001.choice
+m:sets:an_element	excluded	not a mathematical operation: sample points for testing; the choice of a point is 001.choice
+m:sets:some_elements	excluded	not a mathematical operation: sample points for testing; the choice of a point is 001.choice
+op:category:Category.an_instance	excluded	not a mathematical operation: class machinery (sample parent for documentation)
+op:category:Category.example	excluded	not a mathematical operation: class machinery (sample parent for documentation)
+op:category_types:Category_ideal.an_instance	excluded	not a mathematical operation: class machinery (sample parent for documentation)
+op:category_types:Category_over_base.an_instance	excluded	not a mathematical operation: class machinery (sample parent for documentation)
+op:category_types:Elements.an_instance	excluded	not a mathematical operation: class machinery (sample parent for documentation)
+op:finite_enumerated_sets:FiniteEnumeratedSets.IsomorphicObjects.example	excluded	not a mathematical operation: class machinery (sample parent for documentation)
+op:groupoid:Groupoid.an_instance	excluded	not a mathematical operation: class machinery (sample parent for documentation)
+op:sets_cat:Sets.CartesianProducts.example	excluded	not a mathematical operation: class machinery (sample parent for documentation)
+op:sets_cat:Sets.example	excluded	not a mathematical operation: class machinery (sample parent for documentation)
+op:category:Category.additional_structure	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category:Category.all_super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category:Category.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category:JoinCategory.additional_structure	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category:JoinCategory.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category_types:Elements.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category_with_axiom:Bars.Unital_extra_super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category_with_axiom:Bars.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category_with_axiom:Blahs.Blue_extra_super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category_with_axiom:Blahs.Flying.extra_super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category_with_axiom:Blahs.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category_with_axiom:CategoryWithAxiom.additional_structure	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category_with_axiom:CategoryWithAxiom.extra_super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category_with_axiom:CategoryWithAxiom.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category_with_axiom:DummyObjectsOverBaseRing.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category_with_axiom:TestObjects.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:covariant_functorial_construction:CovariantConstructionCategory.additional_structure	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:covariant_functorial_construction:CovariantConstructionCategory.default_super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:covariant_functorial_construction:FunctorialConstructionCategory.extra_super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:covariant_functorial_construction:FunctorialConstructionCategory.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:covariant_functorial_construction:RegressiveCovariantConstructionCategory.default_super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:enumerated_sets:EnumeratedSets.additional_structure	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:finite_sets:FiniteSets.Subquotients.extra_super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:groupoid:Groupoid.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:isomorphic_objects:IsomorphicObjectsCategory.default_super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:objects:Objects.additional_structure	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:objects:Objects.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:pointed_sets:PointedSets.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:sets_cat:Sets.CartesianProducts.extra_super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:sets_cat:Sets.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:sets_with_grading:SetsWithGrading.super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:subobjects:SubobjectsCategory.default_super_categories	excluded	not a mathematical operation: class machinery (list of declared parent classes); the forgetful functors are items of each category
+op:category_cy_helper:AxiomContainer.add	excluded	not a mathematical operation: class machinery for combining axioms; the mathematics is categories.subcategory-order
+op:category_cy_helper:canonicalize_axioms	excluded	not a mathematical operation: class machinery for combining axioms; the mathematics is categories.subcategory-order
+op:category_cy_helper:category_sort_key	excluded	not a mathematical operation: class machinery for combining axioms; the mathematics is categories.subcategory-order
+op:category_cy_helper:get_axiom_index	excluded	not a mathematical operation: class machinery for combining axioms; the mathematics is categories.subcategory-order
+op:category_cy_helper:join_as_tuple	excluded	not a mathematical operation: class machinery for combining axioms; the mathematics is categories.subcategory-order
+op:category_with_axiom:CategoryWithAxiom.axioms	excluded	not a mathematical operation: class machinery for combining axioms; the mathematics is categories.subcategory-order
+op:category_with_axiom:CategoryWithAxiom.base_category	excluded	not a mathematical operation: class machinery for combining axioms; the mathematics is categories.subcategory-order
+op:category_with_axiom:axiom	excluded	not a mathematical operation: class machinery for combining axioms; the mathematics is categories.subcategory-order
+op:category_with_axiom:axiom_of_nested_class	excluded	not a mathematical operation: class machinery for combining axioms; the mathematics is categories.subcategory-order
+op:category_with_axiom:base_category_class_and_axiom	excluded	not a mathematical operation: class machinery for combining axioms; the mathematics is categories.subcategory-order
+op:category_with_axiom:uncamelcase	excluded	not a mathematical operation: class machinery for combining axioms; the mathematics is categories.subcategory-order
+op:covariant_functorial_construction:CovariantConstructionCategory.is_construction_defined_by_base	excluded	not a mathematical operation: class machinery for functorial constructions; the constructions are the con: rows
+op:covariant_functorial_construction:CovariantFunctorialConstruction.category_from_categories	excluded	not a mathematical operation: class machinery for functorial constructions; the constructions are the con: rows
+op:covariant_functorial_construction:CovariantFunctorialConstruction.category_from_category	excluded	not a mathematical operation: class machinery for functorial constructions; the constructions are the con: rows
+op:covariant_functorial_construction:CovariantFunctorialConstruction.category_from_parents	excluded	not a mathematical operation: class machinery for functorial constructions; the constructions are the con: rows
+op:covariant_functorial_construction:FunctorialConstructionCategory.base_category	excluded	not a mathematical operation: class machinery for functorial constructions; the constructions are the con: rows
+op:covariant_functorial_construction:FunctorialConstructionCategory.category_of	excluded	not a mathematical operation: class machinery for functorial constructions; the constructions are the con: rows
+op:category:Category.axioms	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category:Category.category	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category:Category.category_graph	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category:Category.element_class	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category:Category.morphism_class	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category:Category.parent_class	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category:Category.required_methods	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category:Category.structure	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category:Category.subcategory_class	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category:category_graph	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category:category_sample	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category_types:Category_ideal.ring	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category_types:Category_in_ambient.ambient	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category_types:Category_over_base.base	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category_types:Category_over_base_ring.base_ring	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:category_types:Elements.object	excluded	not a mathematical operation: class machinery (Python classes, base parameters and graph of declared categories)
+op:homset:Homset.element_class_set_morphism	excluded	not a mathematical operation: class machinery (element class and coercion map of a hom-set)
+op:homset:Homset.natural_map	excluded	not a mathematical operation: class machinery (element class and coercion map of a hom-set)
+op:map:Map.extend_codomain	excluded	not a mathematical operation: coercion plumbing (composes with a registered coercion; the composite is 001.compose)
+op:map:Map.extend_domain	excluded	not a mathematical operation: coercion plumbing (composes with a registered coercion; the composite is 001.compose)
+op:map:FormalCompositeMap.domains	excluded	not a mathematical operation: class machinery and coercion plumbing
+op:map:Map.category_for	excluded	not a mathematical operation: class machinery and coercion plumbing
+op:map:Map.domains	excluded	not a mathematical operation: class machinery and coercion plumbing
+op:map:Map.parent	excluded	not a mathematical operation: class machinery and coercion plumbing
+op:map:is_Map	excluded	not a mathematical operation: class machinery and coercion plumbing
+op:map:unpickle_map	excluded	not a mathematical operation: class machinery and coercion plumbing
+op:morphism:Morphism.category	excluded	not a mathematical operation: class machinery and coercion plumbing
+op:morphism:Morphism.pushforward	excluded	not a mathematical operation: class machinery and coercion plumbing
+op:morphism:Morphism.register_as_coercion	excluded	not a mathematical operation: class machinery and coercion plumbing
+op:morphism:Morphism.register_as_conversion	excluded	not a mathematical operation: class machinery and coercion plumbing
+op:morphism:is_Morphism	excluded	not a mathematical operation: class machinery and coercion plumbing
+cat:finite_enumerated_sets:FiniteEnumeratedSets.IsomorphicObjects.ParentMethods	excluded	not a mathematical operation: class machinery (container of methods whose rows are separate)
+cat:finite_enumerated_sets:FiniteEnumeratedSets.ParentMethods	excluded	not a mathematical operation: class machinery (container of methods whose rows are separate)
+cat:sets_cat:Sets.ElementMethods	excluded	not a mathematical operation: class machinery (container of methods whose rows are separate)
+cat:sets_with_grading:SetsWithGrading.ParentMethods	excluded	not a mathematical operation: class machinery (container of methods whose rows are separate)
+cat:sets_cat:EmptySetError	excluded	not a mathematical operation: class machinery
+op:sets_cat:print_compare	excluded	not a mathematical operation: class machinery
+m:sets:Decorator	excluded	not a mathematical operation: class machinery, caching or conversion to a Python type
+m:sets:DummyExampleForPicklingTest	excluded	not a mathematical operation: class machinery, caching or conversion to a Python type
+m:sets:EnumeratedSetFromIterator_function_decorator	excluded	not a mathematical operation: class machinery, caching or conversion to a Python type
+m:sets:EnumeratedSetFromIterator_method_caller	excluded	not a mathematical operation: class machinery, caching or conversion to a Python type
+m:sets:EnumeratedSetFromIterator_method_decorator	excluded	not a mathematical operation: class machinery, caching or conversion to a Python type
+m:sets:clear_cache	excluded	not a mathematical operation: class machinery, caching or conversion to a Python type
+m:sets:f	excluded	not a mathematical operation: class machinery, caching or conversion to a Python type
+m:sets:frozenset	excluded	not a mathematical operation: class machinery, caching or conversion to a Python type
+m:sets:set	excluded	not a mathematical operation: class machinery, caching or conversion to a Python type

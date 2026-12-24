@@ -1,0 +1,51 @@
+api:025-A03	moved	based: the linear map of a matrix between standard based modules is matrices-r.to-modules; a matrix is not itself a morphism of 025
+api:025-A14	moved	based: coordinates and change of basis need a chosen basis: 054.basis, 056.coordinates, matrices-r.to-modules
+leaf:025-r03	moved	based: the linear map of a matrix between standard based modules is matrices-r.to-modules; a matrix is not itself a morphism of 025
+leaf:025-r14	moved	based: coordinates and change of basis need a chosen basis: 054.basis, 056.coordinates, matrices-r.to-modules
+cat:left_modules:LeftModules.ElementMethods	excluded	class machinery: Python container class for methods; each method has its own row
+cat:left_modules:LeftModules.ParentMethods	excluded	class machinery: Python container class for methods; each method has its own row
+cat:modules:Modules.CartesianProducts.ElementMethods	excluded	class machinery: Python container class for methods; each method has its own row
+cat:modules:Modules.CartesianProducts.ParentMethods	excluded	class machinery: Python container class for methods; each method has its own row
+cat:modules:Modules.ElementMethods	excluded	class machinery: Python container class for methods; each method has its own row
+op:modules:Modules.FiniteDimensional.TensorProducts.extra_super_categories	excluded	class machinery: declares the Python superclass of a Sage category; the mathematical inclusions are the forgetful and inclusion functors of 025 and its subcategory files
+op:modules:Modules.FiniteDimensional.extra_super_categories	excluded	class machinery: declares the Python superclass of a Sage category; the mathematical inclusions are the forgetful and inclusion functors of 025 and its subcategory files
+op:modules:Modules.FinitelyPresented.extra_super_categories	excluded	class machinery: declares the Python superclass of a Sage category; the mathematical inclusions are the forgetful and inclusion functors of 025 and its subcategory files
+cat:modules:Modules.Homsets.ParentMethods	excluded	class machinery: Python container class for methods; each method has its own row
+op:modules:Modules.Homsets.base_ring	excluded	duplicate: the base ring is 026.projection, and is fixed inside 025
+cat:modules:Modules.ParentMethods	excluded	class machinery: Python container class for methods; each method has its own row
+cat:modules:Modules.SubcategoryMethods	excluded	class machinery: Python container class for methods; each method has its own row
+op:modules:Modules.SubcategoryMethods.Filtered	moved	algebras: filtered modules are 079-filtered-modules; the variant with basis adds the data of 054
+op:modules:Modules.SubcategoryMethods.Graded	moved	algebras: graded modules are 078-graded-modules; the variant with basis adds the data of 054
+op:modules:Modules.SubcategoryMethods.Super	moved	algebras: 080-super-modules
+op:modules:Modules.SubcategoryMethods.WithBasis	moved	based: a chosen basis is the data of 054-based-module; products, tensor products and finite-dimensional objects with their bases are operations there
+op:modules:Modules.TensorProducts.extra_super_categories	excluded	class machinery: declares the Python superclass of a Sage category; the mathematical inclusions are the forgetful and inclusion functors of 025 and its subcategory files
+op:modules:Modules.additional_structure	excluded	class machinery: tells Sage whether morphisms preserve further structure
+op:modules:Modules.super_categories	excluded	class machinery: declares the Python superclass of a Sage category; the mathematical inclusions are the forgetful and inclusion functors of 025 and its subcategory files
+cat:right_modules:RightModules.ElementMethods	excluded	class machinery: Python container class for methods; each method has its own row
+cat:right_modules:RightModules.ParentMethods	excluded	class machinery: Python container class for methods; each method has its own row
+op:vector_spaces:VectorSpaces.CartesianProducts.extra_super_categories	excluded	class machinery: declares the Python superclass of a Sage category; the mathematical inclusions are the forgetful and inclusion functors of 025 and its subcategory files
+op:vector_spaces:VectorSpaces.DualObjects.extra_super_categories	excluded	class machinery: declares the Python superclass of a Sage category; the mathematical inclusions are the forgetful and inclusion functors of 025 and its subcategory files
+cat:vector_spaces:VectorSpaces.ElementMethods	excluded	class machinery: Python container class for methods; each method has its own row
+cat:vector_spaces:VectorSpaces.Filtered	moved	algebras: filtered modules are 079-filtered-modules; the variant with basis adds the data of 054
+op:vector_spaces:VectorSpaces.FiniteDimensional.TensorProducts.extra_super_categories	excluded	class machinery: declares the Python superclass of a Sage category; the mathematical inclusions are the forgetful and inclusion functors of 025 and its subcategory files
+cat:vector_spaces:VectorSpaces.Graded	moved	algebras: graded modules are 078-graded-modules; the variant with basis adds the data of 054
+cat:vector_spaces:VectorSpaces.ParentMethods	excluded	class machinery: Python container class for methods; each method has its own row
+op:vector_spaces:VectorSpaces.TensorProducts.extra_super_categories	excluded	class machinery: declares the Python superclass of a Sage category; the mathematical inclusions are the forgetful and inclusion functors of 025 and its subcategory files
+cat:vector_spaces:VectorSpaces.WithBasis	moved	based: a chosen basis is the data of 054-based-module; products, tensor products and finite-dimensional objects with their bases are operations there
+cat:vector_spaces:VectorSpaces.WithBasis.CartesianProducts	moved	based: a chosen basis is the data of 054-based-module; products, tensor products and finite-dimensional objects with their bases are operations there
+op:vector_spaces:VectorSpaces.WithBasis.CartesianProducts.extra_super_categories	excluded	class machinery: declares the Python superclass of a Sage category; the mathematical inclusions are the forgetful and inclusion functors of 025 and its subcategory files
+cat:vector_spaces:VectorSpaces.WithBasis.Filtered	moved	algebras: filtered modules are 079-filtered-modules; the variant with basis adds the data of 054
+op:vector_spaces:VectorSpaces.WithBasis.Filtered.example	excluded	not an operation: returns a demonstration object for documentation
+cat:vector_spaces:VectorSpaces.WithBasis.FiniteDimensional	moved	based: a chosen basis is the data of 054-based-module; products, tensor products and finite-dimensional objects with their bases are operations there
+cat:vector_spaces:VectorSpaces.WithBasis.FiniteDimensional.TensorProducts	moved	based: a chosen basis is the data of 054-based-module; products, tensor products and finite-dimensional objects with their bases are operations there
+op:vector_spaces:VectorSpaces.WithBasis.FiniteDimensional.TensorProducts.extra_super_categories	excluded	class machinery: declares the Python superclass of a Sage category; the mathematical inclusions are the forgetful and inclusion functors of 025 and its subcategory files
+cat:vector_spaces:VectorSpaces.WithBasis.Graded	moved	algebras: graded modules are 078-graded-modules; the variant with basis adds the data of 054
+op:vector_spaces:VectorSpaces.WithBasis.Graded.example	excluded	not an operation: returns a demonstration object for documentation
+cat:vector_spaces:VectorSpaces.WithBasis.TensorProducts	moved	based: a chosen basis is the data of 054-based-module; products, tensor products and finite-dimensional objects with their bases are operations there
+op:vector_spaces:VectorSpaces.WithBasis.TensorProducts.extra_super_categories	excluded	class machinery: declares the Python superclass of a Sage category; the mathematical inclusions are the forgetful and inclusion functors of 025 and its subcategory files
+op:vector_spaces:VectorSpaces.WithBasis.is_abelian	excluded	duplicate: vector spaces with a chosen basis and all linear maps are equivalent to Mod_K (054), which is abelian by 025.is-abelian-category
+op:vector_spaces:VectorSpaces.additional_structure	excluded	class machinery: tells Sage whether morphisms preserve further structure
+op:vector_spaces:VectorSpaces.base_field	excluded	duplicate: the base ring is 026.projection, and is fixed inside 025
+op:vector_spaces:VectorSpaces.super_categories	excluded	class machinery: declares the Python superclass of a Sage category; the mathematical inclusions are the forgetful and inclusion functors of 025 and its subcategory files
+m:modules:is_Module	excluded	type test on Python objects; the field condition is 023.is-field
+m:modules:is_VectorSpace	excluded	type test on Python objects; the field condition is 023.is-field

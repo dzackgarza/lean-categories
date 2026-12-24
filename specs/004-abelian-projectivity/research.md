@@ -18,7 +18,7 @@ on completion of the stacks/KSBA or period-map programmes").
 
 **Decision**: The owning tasks execute in the repository-wide definition-first Spec Kit order. Feature 002 T111
 checks aggregate acceptance, after T110 (002 D11), without delaying its definition tasks.
-The actual inputs are 003 T036 and T037 (Hodge categories and complex tori), 002 T125
+The actual inputs are 003 T036, T526 and T037 (Hodge categories and complex tori), 002 T125
 (complex analytic spaces), and the required corpus units of FR-008 at their 002 owners
 (the corresponding Sweep-IV results of T101 and T102 where needed).
 
@@ -42,8 +42,11 @@ FC12-C05-U009 (complex tori; a projective complex torus is an abelian variety), 
 **Decision**: Appell–Humbert, the canonical theta functions, $h^0 = \operatorname{Pf}(E)$ and the
 Lefschetz theorem are read from Birkenhake–Lange, *Complex Abelian Varieties*, Chapters 1–4, with
 Mumford, *Abelian Varieties*, Chapter I, as the second source; Chow's theorem from Griffiths–Harris,
-*Principles of Algebraic Geometry*, Chapter 1. Task T001 records the item keys and the page locators
-of each statement before any statement is written (002 research D16). A source that the library
+*Principles of Algebraic Geometry*, Chapter 1. The statements used are Thm. 2.2.3
+(Appell–Humbert), §3.2 with Cor. 3.2.8 (canonical theta functions and $h^0$) and Thm. 4.5.1 (Lefschetz)
+of Birkenhake–Lange, 2nd ed., and Griffiths–Harris Ch. 1 §3 (Chow); task T001 states each as a Lean
+proposition and checks these numbers against the source (002 research D16). Birkenhake–Lange use
+$E = \operatorname{Im} H$ with $E(ix, x) > 0$; the library's Riemann form is $-E$. A source that the library
 does not hold is added to it first, by the same rule.
 
 **Source**: constitution M2, M8; docs/agents/citation-sources.md; the plan ("Appell–Humbert

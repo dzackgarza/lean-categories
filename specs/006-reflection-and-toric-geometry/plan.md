@@ -17,12 +17,12 @@ toric schemes by a covariant functor, and defines the charge of Looijenga pairs.
 **Language/Version**: Lean 4, toolchain of `lean-toolchain`
 **Primary Dependencies**: Mathlib (`PointedCone`, `CoxeterSystem`, `AlgebraicGeometry.Scheme`, `MonoidAlgebra`)
 **Storage**: Lean source under `LeanCategories/Lattices/Valued/` (folding, Vinberg, Wythoff) and `LeanCategories/AlgebraicGeometry/Toric/`
-**Testing**: tier-1 elaboration of each changed module and its test module; `just test` at the milestone
+**Testing**: tier-1 elaboration of each changed module and its test module; `just test-push` at the milestone
 **Target Platform**: Linux, research image `ghcr.io/dzackgarza/sage:develop`
 **Project Type**: Lean library (formal mathematics)
 **Performance Goals**: tier-1 loop of each change under 300 s
 **Constraints**: one Lean process through the machine-wide admission mechanism (see E10); no `sorry`, no project axiom
-**Scale/Scope**: 3 issues; 10 requirements; 14 tasks
+**Scale/Scope**: 3 issues; 10 requirements; the tasks and their budgets are in [tasks.md](tasks.md)
 
 ## Constitution Check
 
@@ -47,10 +47,10 @@ own revision.
 
 | Item | In the source | Missing |
 | --- | --- | --- |
-| folding | `Lattices/Valued/{FoldingWitness,FoldingChamberImage,FoldingRootTransferEquivalence,FoldingInvariantChamberOfAmbientSigns,FoldingE10Rigidity}.lean` and tests | the general statement for signature $(1, n)$; the published worked example; build membership (002 T130) |
+| folding | `Lattices/Valued/{FoldingWitness,FoldingChamberImage,FoldingRootTransferEquivalence,FoldingInvariantChamberOfAmbientSigns,FoldingE10Rigidity}.lean` and tests | one collecting theorem (`isChamberWithWalls_invariant_of_foldedRootSet` and its tests `FoldingTheoremTests.lean` exist); the literal diagram matrix (`FoldingAEGSExample.lean` has the entry cases) |
 | Vinberg | `Lattices/Valued/{VinbergE10Roots,VinbergE10Chamber}.lean` | the bounded algorithm on a general datum |
-| Wythoff | `Lattices/Valued/{WythoffSemifan,WythoffCoarsenedFamily,FanCoarsening}.lean`, `ForMathlib/RootSystem/WythoffAscent.lean` | the functor and its laws (after 002 T121) |
-| toric | `AlgebraicGeometry/Toric/AffineToric.lean` (`coneDual`, `affineToricScheme`, `affineToricRingMap`) | the open immersion of a face; the colimit; the functor |
+| Wythoff | `Lattices/Valued/{WythoffSemifan,WythoffCoarsenedFamily,FanCoarsening}.lean`, `ForMathlib/RootSystem/WythoffAscent.lean` | the family for linearly dependent walls, the functor and its laws (after 002 T121) |
+| toric | `AlgebraicGeometry/Toric/AffineToric.lean` (`coneDual`, `affineToricScheme`, `affineToricRingMap`) | the semigroup of lattice points $\sigma^\vee \cap M$ (`coneDual` has all rational points); the open immersion of a face; the colimit; the functor |
 | Looijenga pairs | none found by name | the pair, charge and blowup theorems |
 
 ## Focused elaboration repair for #244

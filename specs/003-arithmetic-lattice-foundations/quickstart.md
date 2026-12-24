@@ -28,7 +28,7 @@ After T034, `Λ_K3` is built as `U^{⊥3} ⊥ E8^{⊥2}` from the generic operat
 ## 4. The phase gate
 
 ```bash
-just test
+just test-push
 ```
 
 Expected: build, `lean-no-sorry`, vacuity audit, Mathlib lint audit, unused-variable check and axiom

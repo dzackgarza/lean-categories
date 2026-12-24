@@ -1,0 +1,127 @@
+cat:finite_dimensional_modules_with_basis:FiniteDimensionalModulesWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): Python container class; each of its methods has its own row
+cat:finite_dimensional_modules_with_basis:FiniteDimensionalModulesWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): Python container class; each of its methods has its own row
+op:finite_dimensional_modules_with_basis:FiniteDimensionalModulesWithBasis.ParentMethods.invariant_module	moved	algebras: 084.invariants
+op:finite_dimensional_modules_with_basis:FiniteDimensionalModulesWithBasis.ParentMethods.twisted_invariant_module	moved	algebras: isotypic part of a character and its averaging projection, 084.isotypic-decomposition and 084.averaging
+op:finite_dimensional_modules_with_basis:FiniteDimensionalModulesWithBasis.TensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares super-categories; the inclusions are forgetful functors of 053 and 054
+cat:modules_with_basis:ModulesWithBasis.CartesianProducts.ParentMethods	excluded	not a mathematical operation (class machinery): Python container class; each of its methods has its own row
+op:modules_with_basis:ModulesWithBasis.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares super-categories; the inclusions are forgetful functors of 053 and 054
+op:modules_with_basis:ModulesWithBasis.DualObjects.extra_super_categories	excluded	not a mathematical operation (class machinery): declares super-categories; the inclusions are forgetful functors of 053 and 054
+cat:modules_with_basis:ModulesWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): Python container class; each of its methods has its own row
+cat:modules_with_basis:ModulesWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): Python container class; each of its methods has its own row
+op:modules_with_basis:ModulesWithBasis.ParentMethods.random_element	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+cat:modules_with_basis:ModulesWithBasis.TensorProducts.ElementMethods	excluded	not a mathematical operation (class machinery): Python container class; each of its methods has its own row
+cat:modules_with_basis:ModulesWithBasis.TensorProducts.ParentMethods	excluded	not a mathematical operation (class machinery): Python container class; each of its methods has its own row
+op:modules_with_basis:ModulesWithBasis.TensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares super-categories; the inclusions are forgetful functors of 053 and 054
+op:modules_with_basis:ModulesWithBasis.is_abelian	excluded	synonym/axiom declaration not a separate category: returns whether the framework treats modules with basis as abelian (true over a field); no operation
+m:based:CellModule	moved	algebras: cellular-algebras.cell-module
+m:based:ComplexDoubleVectorSpace_class	excluded	not a mathematical operation (class machinery): floating-point implementation of 056.coordinates over the reals or complex numbers
+m:based:Element	excluded	not a mathematical operation (class machinery): Python class of the elements
+m:based:FiniteDimensionalInvariantModule	moved	algebras: 084.invariants
+m:based:FiniteDimensionalTwistedInvariantModule	moved	algebras: isotypic part of a character and its averaging projection, 084.isotypic-decomposition and 084.averaging
+m:based:HKZ	moved	forms: needs a bilinear form, based-lattices.hkz
+m:based:IntegerLattice	moved	forms: a lattice in Z^n with the restricted dot product and a chosen basis is based-lattices.gram
+m:based:NaturalMatrixRepresentation	moved	algebras: matrix representations as objects, 084.object
+m:based:QuotientRepresentation	moved	algebras: subobjects and simple subquotients of representations, 084.irreducible-and-semisimple
+m:based:RealDoubleVectorSpace_class	excluded	not a mathematical operation (class machinery): floating-point implementation of 056.coordinates over the reals or complex numbers
+m:based:ReflectionRepresentation	moved	algebras: matrix representations as objects, 084.object
+m:based:RegularRepresentation	moved	algebras: the group algebra as a module over itself, 084.group-algebra-modules
+m:based:Representation	moved	algebras: a representation is a module over the group or monoid algebra, 084.object and 084.group-algebra-modules
+m:based:Representation_Exterior	moved	algebras: 084.schur-functors
+m:based:Representation_ExteriorAlgebra	moved	algebras: 084.schur-functors
+m:based:Representation_Symmetric	moved	algebras: 084.schur-functors
+m:based:Representation_Tensor	moved	algebras: 084.tensor
+m:based:Representation_abstract	moved	algebras: a representation is a module over the group or monoid algebra, 084.object and 084.group-algebra-modules
+m:based:SchurFunctorRepresentation	moved	algebras: 084.schur-functors
+m:based:SignRepresentationCoxeterGroup	moved	algebras: one-dimensional representation by a sign homomorphism, an object of 084.object
+m:based:SignRepresentationMatrixGroup	moved	algebras: one-dimensional representation by a sign homomorphism, an object of 084.object
+m:based:SignRepresentationPermgroup	moved	algebras: one-dimensional representation by a sign homomorphism, an object of 084.object
+m:based:SignRepresentation_abstract	moved	algebras: one-dimensional representation by a sign homomorphism, an object of 084.object
+m:based:SimpleModule	moved	algebras: quotient of a cell module by the radical of its form, cellular-algebras.cell-form
+m:based:Subrepresentation	moved	algebras: subobjects and simple subquotients of representations, 084.irreducible-and-semisimple
+m:based:TrivialRepresentation	moved	algebras: 084.trivial-representation
+m:based:approximate_closest_vector	moved	forms: needs a bilinear form, based-lattices.nearest-plane
+m:based:babai	moved	forms: needs a bilinear form, based-lattices.nearest-plane
+m:based:bilinear_form	moved	algebras: the form on a cell module is cellular-algebras.cell-form
+m:based:brauer_character	moved	algebras: 084.brauer-characters
+m:based:cellular_algebra	moved	algebras: cellular-algebras.cell-module
+m:based:character	moved	algebras: 084.character
+m:based:closest_vector	moved	forms: needs a bilinear form, definite-lattices.close-vectors
+m:based:composition_factors	moved	algebras: subobjects and simple subquotients of representations, 084.irreducible-and-semisimple
+m:based:composition_series	moved	algebras: subobjects and simple subquotients of representations, 084.irreducible-and-semisimple
+m:based:compositional_inverse	excluded	application, not a mathematical interface: symbolic equation solving for the inverse of a map given by a vector of expressions, which is not linear
+m:based:construction	excluded	not a mathematical operation (coercion plumbing): records the functor and base ring used by the coercion model; the functors are 025.free, matrices-r.matrix and 025.extension-of-scalars
+m:based:create_key	excluded	not a mathematical operation (class machinery): implementation choice, caching key or unpickling
+m:based:create_object	excluded	not a mathematical operation (class machinery): implementation choice, caching key or unpickling
+m:based:dense_matrix	excluded	not a mathematical operation: dense or sparse storage of the same matrix, vector or module; the mathematical object is matrices-r.matrix, 054.coordinates or 053.coordinates
+m:based:dense_module	excluded	not a mathematical operation: dense or sparse storage of the same matrix, vector or module; the mathematical object is matrices-r.matrix, 054.coordinates or 053.coordinates
+m:based:dense_vector	excluded	not a mathematical operation: dense or sparse storage of the same matrix, vector or module; the mathematical object is matrices-r.matrix, 054.coordinates or 053.coordinates
+m:based:discriminant	moved	forms: needs a bilinear form, 034.determinant; the volume is the square root of the Gram determinant
+m:based:display	excluded	not a mathematical operation: printing or plotting
+m:based:display_comp	excluded	not a mathematical operation: printing or plotting
+m:based:element_class	excluded	not a mathematical operation (class machinery): Python class of the elements
+m:based:find_subrepresentation	moved	algebras: subobjects and simple subquotients of representations, 084.irreducible-and-semisimple
+m:based:function	excluded	not a mathematical operation (coercion plumbing): turns a vector of symbolic expressions into a callable object; application to entries is matrices-r.entry-map
+m:based:gaussian_heuristic	moved	forms: needs a bilinear form, functions of the Gram determinant and basis norms, definite-lattices.hermite and based-lattices.gram-schmidt
+m:based:get_matrix_class	excluded	not a mathematical operation (class machinery): implementation choice, caching key or unpickling
+m:based:graded_free_resolution	moved	algebras: needs a grading, 078.betti-numbers and 078.minimal-generators
+m:based:hadamard_ratio	moved	forms: needs a bilinear form, functions of the Gram determinant and basis norms, definite-lattices.hermite and based-lattices.gram-schmidt
+m:based:ideal_or_fractional	excluded	not a mathematical operation (class machinery): helper that builds an ideal from generators; ideals are 047.ideal
+m:based:invariant_module	moved	algebras: 084.invariants
+m:based:is_dense	excluded	not a mathematical operation: dense or sparse storage of the same matrix, vector or module; the mathematical object is matrices-r.matrix, 054.coordinates or 053.coordinates
+m:based:is_exact	excluded	not a mathematical operation: flag saying that the coefficient implementation is exact; approximations are matrices-r.numerical-approximation
+m:based:is_immutable	excluded	not a mathematical operation: mutability flag of the stored array
+m:based:is_mutable	excluded	not a mathematical operation: mutability flag of the stored array
+m:based:is_sparse	excluded	not a mathematical operation: dense or sparse storage of the same matrix, vector or module; the mathematical object is matrices-r.matrix, 054.coordinates or 053.coordinates
+m:based:iter_up_to_sign	excluded	duplicate of m:based:list (054.enumeration): the enumeration restricted to one representative of each pair {x,-x}
+m:based:make_FreeModuleElement_generic_dense	excluded	not a mathematical operation (class machinery): implementation choice, caching key or unpickling
+m:based:make_FreeModuleElement_generic_dense_v1	excluded	not a mathematical operation (class machinery): implementation choice, caching key or unpickling
+m:based:make_FreeModuleElement_generic_sparse	excluded	not a mathematical operation (class machinery): implementation choice, caching key or unpickling
+m:based:make_FreeModuleElement_generic_sparse_v1	excluded	not a mathematical operation (class machinery): implementation choice, caching key or unpickling
+m:based:new_matrix	excluded	not a mathematical operation (class machinery): implementation choice, caching key or unpickling
+m:based:nintegral	excluded	application, not a mathematical interface: floating-point quadrature of the entries; applying an operation to entries is matrices-r.entry-map
+m:based:numpy	excluded	not a mathematical operation: export to a floating-point array; the approximation is matrices-r.numerical-approximation
+m:based:one_basis	moved	algebras: unit and structure constants of an algebra with basis, algebras-with-basis
+m:based:plot	excluded	not a mathematical operation: printing or plotting
+m:based:plot_step	excluded	not a mathematical operation: printing or plotting
+m:based:prepare	excluded	not a mathematical operation (class machinery): implementation choice, caching key or unpickling
+m:based:print_bases	excluded	not a mathematical operation: printing or plotting
+m:based:product_by_coercion	moved	algebras: a representation is a module over the group or monoid algebra, 084.object and 084.group-algebra-modules
+m:based:product_on_basis	moved	algebras: unit and structure constants of an algebra with basis, algebras-with-basis
+m:based:project	moved	algebras: isotypic part of a character and its averaging projection, 084.isotypic-decomposition and 084.averaging
+m:based:project_ambient	moved	algebras: isotypic part of a character and its averaging projection, 084.isotypic-decomposition and 084.averaging
+m:based:projection_matrix	moved	algebras: isotypic part of a character and its averaging projection, 084.isotypic-decomposition and 084.averaging
+m:based:quotient_representation	moved	algebras: subobjects and simple subquotients of representations, 084.irreducible-and-semisimple
+m:based:radical_basis	moved	algebras: quotient of a cell module by the radical of its form, cellular-algebras.cell-form
+m:based:random_bistochastic_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+m:based:random_diagonalizable_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+m:based:random_echelonizable_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+m:based:random_element	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+m:based:random_fgp_module	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+m:based:random_fgp_morphism_0	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+m:based:random_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+m:based:random_rref_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+m:based:random_subspaces_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+m:based:random_unitary_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+m:based:random_vector	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+m:based:randomize	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+m:based:schur_functor	moved	algebras: 084.schur-functors
+m:based:semigroup	moved	algebras: a representation is a module over the group or monoid algebra, 084.object and 084.group-algebra-modules
+m:based:semigroup_algebra	moved	algebras: a representation is a module over the group or monoid algebra, 084.object and 084.group-algebra-modules
+m:based:set_immutable	excluded	not a mathematical operation: mutability flag of the stored array
+m:based:set_name	excluded	not a mathematical operation: display name of an object
+m:based:shortest_vector	moved	forms: needs a bilinear form, definite-lattices.minimum and definite-lattices.short-vectors
+m:based:simple_module	moved	algebras: quotient of a cell module by the radical of its form, cellular-algebras.cell-form
+m:based:some_elements	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
+m:based:sparse_matrix	excluded	not a mathematical operation: dense or sparse storage of the same matrix, vector or module; the mathematical object is matrices-r.matrix, 054.coordinates or 053.coordinates
+m:based:sparse_module	excluded	not a mathematical operation: dense or sparse storage of the same matrix, vector or module; the mathematical object is matrices-r.matrix, 054.coordinates or 053.coordinates
+m:based:sparse_vector	excluded	not a mathematical operation: dense or sparse storage of the same matrix, vector or module; the mathematical object is matrices-r.matrix, 054.coordinates or 053.coordinates
+m:based:str	excluded	not a mathematical operation: printing or plotting
+m:based:subrepresentation	moved	algebras: subobjects and simple subquotients of representations, 084.irreducible-and-semisimple
+m:based:subspaces	moved	modules: 028.all-submodules
+m:based:twisted_invariant_module	moved	algebras: isotypic part of a character and its averaging projection, 084.isotypic-decomposition and 084.averaging
+m:based:unpickle	excluded	not a mathematical operation (class machinery): implementation choice, caching key or unpickling
+m:based:update_reduced_basis	moved	forms: needs a bilinear form, the reduced basis after adding a vector is based-lattices.lll on a generating family
+m:based:visualize_structure	excluded	not a mathematical operation: printing or plotting
+m:based:volume	moved	forms: needs a bilinear form, 034.determinant; the volume is the square root of the Gram determinant
+m:based:voronoi_cell	moved	forms: needs a bilinear form, definite-lattices.voronoi-cell
+m:based:voronoi_relevant_vectors	moved	forms: needs a bilinear form, definite-lattices.voronoi-cell

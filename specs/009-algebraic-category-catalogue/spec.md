@@ -1,5 +1,7 @@
 # Feature Specification: The algebraic categories of the catalogue
 
+> **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The order and the number of the tasks are those of [tasks.md](tasks.md) and not those of this document.
+
 **Feature Branch**: `009-algebraic-category-catalogue` (work lands on `main`)
 
 **Created**: 2026-11-25

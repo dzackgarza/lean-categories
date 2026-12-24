@@ -19,24 +19,63 @@ Use the domain lean-formalization for declarations and proofs; research-infrastr
 
 The [register of owner requirements](https://github.com/dzackgarza/cas-dsl/blob/main/docs/owner-requirements.md) in cas-dsl states what the project owner requires of this repository and of the other three cas-dsl repositories. Read it before you plan, specify or review work here. An owner requirement ranks above a specification clause, and a clause that contradicts one is corrected.
 
-## CAS core prerequisite: public API transport
+## Role, inputs and order of work
 
-For cas-dsl-directed work, first complete the mathematical prerequisite
-[feature 010](specs/010-public-api-functorial-transport/spec.md) and its
-[concrete tasks](specs/010-public-api-functorial-transport/tasks.md). A separate
-implementer in this repository owns these declarations and proofs; the cas-dsl
-worker consumes the published pin. Constructors take outputs of public APIs;
-functor actions use only the operations guaranteed on their declared source
-and compose them into target constructors. No class inheritance, ancestral
-payload, packet, or remembered construction history supplies missing structure.
+This repository is the mathematical authority of the ecosystem. It owns the [interface catalogue](specs/012-category-interfaces/README.md), the Lean declarations and proofs, and the registry of categories, functors, obligations and comparisons that every other repository uses.
 
-The finite set/pointed-set witness, its map actions, products and compositional
-extension are prerequisites of cas-dsl's core gate T172. For cas-dsl assignments,
-substantial later category mathematics follows that gate. Follow exact missing
-prerequisites immediately; do not require a whole unrelated category, corpus
-sweep, tooling programme or release. Other authorized mathematical work retains
-its existing repository-wide order. The complete later requests and their owner
-tasks are linked by [downstream-owners.md](specs/010-public-api-functorial-transport/downstream-owners.md).
+**Roles.** The formalization role works here. The integration role may update pins, tooling and documents outside `LeanCategories/`. No other role writes here.
+
+**What you may read.** The catalogue, this repository, Mathlib and the literature that the catalogue or a task names. You do not read cas-dsl beyond the owner requirements, its constitution, the roadmap and the rules for statements; you do not read its kernel or its tests, the contract repository, or any leaf. Nobody inspects the code of another role to decide what to write. A formal definition is never adapted to what an engine or the kernel does.
+
+**What you hand over.** A pushed revision whose registry rows (`normalized_registry`) state the categories, the functors, the obligations with their source category and class of maps, the regions of objects and the named classes of maps, the facts that place constructor forms in regions, the witnesses, the references to laws, the extensions, and the answers to parallel routes. The contract role generates the published interface from these rows, and the kernel reads only them. If another role needs more than the rows say, the rows are incomplete, and that is a task here.
+
+**How to formalize.**
+
+- The general category comes first. A subcategory is an `ObjectProperty.FullSubcategory`, or a named class of maps, of the general one, and owns only the statements that need its hypothesis.
+- Every operation is a functor, a natural transformation, a lift or a decision, on a named source category with named maps.
+- "Data exist" and "data are given" are different categories with a functor between them. The pairs are listed in [existence-and-choice.md](specs/012-category-interfaces/existence-and-choice.md).
+- An object is never defined by a matrix, a presentation or a normal form.
+- A ring need not be commutative, and a module is a left module, unless a hypothesis says otherwise and gives its reason. A matrix acts on column vectors only over a commutative ring.
+- Every hypothesis has its reason in the documentation comment: truth with a counterexample, computability with the obstruction, or a choice.
+- Constructors take outputs of public declarations. The action of a functor on objects and maps uses only operations that its source category guarantees. No class inheritance, stored packet or remembered history of construction supplies missing structure.
+
+**Parallel routes.** When a category or a functor is added, run `lake exe cas-catalogue-routes --category <category id>`. It lists every pair of distinct composites of forgetful functors with the same source and target. Each pair needs one row in the registry: an invertible 2-cell with its components and naturality, a preferred route with a reason, two named functors with a proof that the routes differ, or an open pair with a question. The first three are answers for everybody. The fourth is for two routes that are not isomorphic when the mathematics and its usage do not decide which one is meant: it states the question in words, and the author of an implementation answers it. The published interface shows the question together with what each route does to an object and to a map. The next published revision of this repository replaces the open pair by a row with the answer, as [section 11.8 of the interface of obligations](specs/013-obligations-and-routes/obligations.md#118-a-pair-that-is-left-open) describes. The build fails while a pair has none of the four. The command is delivered by feature 013 in milestone v1.12.
+
+**Extensions.** A row that says that a functor is determined on a category by its values on a subcategory needs three declarations. The first is the proof that the functor is the pointwise left or right Kan extension of its restriction (Mathlib `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtension`, `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtension`). The second is a computable presentation of each object: as a colimit of objects of the subcategory for a left extension, and by maps from the object to objects of the subcategory for a right one. The third is the law that relates the values. The statement that some extension exists is not enough: the power set is not the left Kan extension of its restriction to finite sets, which is the functor of finite subsets.
+
+**Partial implementations.** You always register an obligation on its full category. Which part of it an implementation covers is said by the claims of that implementation. For this you register named regions. A region has a property of objects, such as "finite" or "infinite" for enumerated sets, and a class of maps, such as all maps, isomorphisms or injective maps. Each property and each class has an example inside and an example outside. An implementation of an operation on finite sets with injective maps names both parts. You do not narrow an obligation because an engine is limited.
+
+**Values for readers.** Every milestone adds a file to `LeanCategories/Demo/`, and the task that writes it names it. The file has `#eval` commands and comments, `lake env lean LeanCategories/Demo/<Name>.lean` prints sets, maps and equations in mathematical notation, and a mathematician who does not read Lean can check the output. It declares nothing that another file uses, and `LeanCategories/All.lean` does not import it.
+
+**Trust.** Correctness on the formal side comes from proofs and from the comparison of definitions with their sources. Trust in a leaf comes only from the sealed test suite of cas-dsl. Neither a statement of a leaf about itself nor an inspection of its code is evidence.
+
+**Order of work.** For work that serves cas-dsl, the [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) gives the order. A milestone has the same number in every repository, and a letter after the number marks the parts that this repository pushes separately. The complete task texts are the files `records/v1.N.md` of the feature.
+
+| Version | Feature directories in this repository | Milestones |
+| --- | --- | --- |
+| 1 | [010-public-api-functorial-transport](specs/010-public-api-functorial-transport/): finite sets, pointed sets, sums, products, the fixed extensions | v1.1, v1.3, v1.15, v1.17, v1.18 |
+| 1 | [011-rankings-and-frames](specs/011-rankings-and-frames/): enumerated sets, the traversal of products, modules with a basis | v1.6, v1.8, v1.14, v1.17 |
+| 1 | [013-obligations-and-routes](specs/013-obligations-and-routes/): obligation rows, regions with classes of maps, extensions, the report of parallel routes and its open questions | v1.10, v1.12, v1.14 |
+| 1 | [014-closing-category](specs/014-closing-category/): sets with injective maps, the closing audit | v1.19 |
+| 2 | [015-version-2](specs/015-version-2/): sets, orders, magmas to groups, rings, modules, and the corrections to declarations that are published already | v2.1 and later |
+| 3, 4, 5 | one directory for each version: algebras, presented groups, commutative algebra, topology, geometry; then forms and lattices; then the remaining families | v3.1 and later |
+
+The [interface catalogue](specs/012-category-interfaces/README.md) serves all versions. Features 001 to 009 keep their requirements and tasks; the milestones above say when the parts that cas-dsl needs are done.
+
+Version 2 and later versions start after the core exit in milestone v1.18 and the closing audit in v1.19. A missing prerequisite is a task of its own, and it is done first; it does not require a whole unrelated category, corpus sweep or release. Mathematical work that does not serve cas-dsl keeps the repository-wide order stated below. The [map of owners](specs/010-public-api-functorial-transport/downstream-owners.md) records which earlier task owns each part of each category version.
+
+**Size of the work.** A task is one commit and at most 4 hours. Its record states a budget. If the work does not fit, hand the task back as too large; it is split, and its budget does not grow. The branch is pushed when the last task of a milestone is committed. The commands are `just test-file FILE` while you work, `just test-commit` before a commit and `just test-push` before a push. A run that ends with `No result` reached its time limit and is not evidence.
+
+## Reporting a defect
+
+If you cannot finish a task with what you were given, because a statement is false, a row is missing, a value has no form in the contract or a pair of routes has no answer, do not work around it and do not read the other repositories to find out what was meant. Open one issue in the repository that owns the defect. Its title is `contract-defect: <item id>: <one line>`. Its body has four fields:
+
+- `Observed`: what happened, with the command and its output;
+- `Expected by`: the sentence of the specification, the catalogue item or the published interface that is violated;
+- `Smallest example`: one statement, one manifest line or one declaration;
+- `Proposed row or text`: the correction that you propose.
+
+The integration role turns the issue into a task in the owning repository, before the task that reported it. The time of the reporting task does not run while the issue is open. Continue with another task that is ready.
 
 # Ground everything in INTENT.md (read before anything else)
 
@@ -126,8 +165,8 @@ never believed. The firewall exists because leaf code will be bad; it is the shi
 Consequences:
 - A leaf holds zero semantic authority. It never decides what a value is, which values are equal,
   what holds of them, or which operations an object has.
-- A leaf is a registration (operation, input form, opaque implementation). It ships no mathematics
-  and no Lean.
+- A leaf is a list of claims (obligation, region, backend) with an opaque implementation. It ships no
+  mathematics and no Lean. A claim says where an implementation answers, not that its answers are right.
 - The kernel and language never use leaf declarations or outputs as authority for mathematical
   meaning, types or operation availability. Acceptance consumes answers as observations, not proofs.
 - The workflow runs one way: formalization, then assertions, then implementations. A leaf's
@@ -179,7 +218,7 @@ Consequences:
 > agent (common CAS-DSL constitution VII–VIII).
 
 
-Select the next unchecked Spec Kit task using the [repository-wide execution order](specs/002-foundational-corpus-sweeps/tasks.md#repository-wide-execution-order) and its actual prerequisites.
+Work that serves cas-dsl follows the [order of work](#role-inputs-and-order-of-work) above. For all other work, select the next unchecked Spec Kit task using the [repository-wide execution order](specs/002-foundational-corpus-sweeps/tasks.md#repository-wide-execution-order) and its actual prerequisites.
 Constitution [M11](.specify/memory/constitution.md#m11-definition-first-spec-kit-execution) requires
 repository-wide definitions and constructions before independent theorems and lemmas. Intake
 issues are routed to their owning features; the issue tree does not select work. Read the

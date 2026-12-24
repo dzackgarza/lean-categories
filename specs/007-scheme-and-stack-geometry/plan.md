@@ -25,7 +25,7 @@ stable graphs and $\overline{\mathcal M}_{g,n}$; registry rows; the milestone.
 **Project Type**: Lean library (formal mathematics)
 **Performance Goals**: tier-1 loop of each change under 300 s
 **Constraints**: one Lean process through the machine-wide admission mechanism (see E10); no `sorry`, no project axiom
-**Scale/Scope**: 3 issues; 16 requirements; 20 tasks
+**Scale/Scope**: 3 issues; 16 requirements; the tasks and their budgets are in [tasks.md](tasks.md)
 
 ## Constitution Check
 

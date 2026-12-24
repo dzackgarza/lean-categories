@@ -6,8 +6,8 @@ Each decision settles a point that #8, #24 or #116 leaves open, and names its so
 
 **Decision**: The fixed sublattice $M^\sigma$ is the limit of the $BC_2$-action of $\sigma$ on
 $M$, the invariant sublattice, not the coinvariant lattice. The folded root set and the chamber
-theorem are those of the source that task T001 reads; a difference between that statement and
-the question of #116 is recorded under LC-05 and the source's statement is formalized.
+theorem are those of Alexeev–Engel–Garza–Schaffler, arXiv:2312.03638, Definition 3.7 and Lemma 3.8;
+the library has them as `foldedRootSet` and `isChamberWithWalls_invariant_of_foldedRootSet`.
 
 **Source**: #116 ("the fixed sublattice $M^\sigma$"); #1, touchstone-compliance record
 (folding as the limit of the $BC_2 \to \mathbf{Lat}$ action); [FOUNDATIONS.md](../../FOUNDATIONS.md)
@@ -17,7 +17,9 @@ the question of #116 is recorded under LC-05 and the source's statement is forma
 
 **Decision**: The algorithm is a total function of a Lorentzian reflection datum and a bound into
 `Option` of a walled fundamental chamber; a returned chamber carries its proof; termination and
-completeness are not claimed.
+completeness are not claimed. The proof has two parts: the accepted roots are exactly the walls up to
+the bound, and when the cone they cut out has all its extreme rays in the closed positive cone there
+is no further wall.
 
 **Source**: #8, ambiguity resolutions (2026-07-22); #1, decision record 3, §10;
 [FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 60.5.
@@ -25,7 +27,8 @@ completeness are not claimed.
 ## D3. The referent of the Wythoff coarsening
 
 **Decision**: The Wythoff coarsening is the coarsened fan of Alexeev–Engel–Thompson,
-arXiv:1903.09742v3, Def. 4.16, built by Maxwell's Wythoff construction (*Wythoff's Construction
+arXiv:1903.09742v3, Def. 4.16, in the domain of a finite wall set of finite volume and an elliptic
+set of inactive walls, built by Maxwell's Wythoff construction (*Wythoff's Construction
 for Coxeter Groups*, Props. 5.1–5.5), as feature 002 task T121 compares it. It is a functor from
 the category of folded chamber data to the category of fans of
 [FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 58.4.
@@ -58,9 +61,10 @@ cone.
 **Decision**: A Looijenga pair is a smooth projective rational surface $Y$ with an anticanonical
 cycle $D = D_1 + \cdots + D_n$ of rational curves; its charge is $Q(Y, D) = 12 - D^2 - n$; a toric
 (corner) blowup preserves $Q$, an interior blowup raises it by one, and the strict transform of
-$D$ is the new anticanonical cycle. Task T011 reads these statements from Gross–Hacking–Keel,
-*Mirror symmetry for log Calabi–Yau surfaces I* (Publ. Math. IHÉS 122, 2015), §1, through the
-live library.
+$D$ is the new anticanonical cycle. Here $D^2 = \sum D_i^2 + 2n$ for $n \ge 2$ and $D^2 = D_1^2$
+for the nodal curve $n = 1$. Task T011 proves the numerical statements for the cycle of
+self-intersections; the source is Gross–Hacking–Keel,
+*Mirror symmetry for log Calabi–Yau surfaces I* (Publ. Math. IHÉS 122, 2015), §1.
 
 **Source**: #8, ambiguity resolutions (toric conventions); constitution M2.
 

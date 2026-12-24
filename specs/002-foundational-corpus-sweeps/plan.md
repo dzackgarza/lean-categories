@@ -10,16 +10,17 @@ the validation runs in [quickstart.md](quickstart.md).
 ## Summary
 
 The programme realizes the seventeen corpus sources in four sweeps. Sweep I is complete. The
-remaining work is selected by the repository-wide M11 order in `tasks.md`: establish actual
-prerequisites, repair the frontier and definitions, take in missing consumer definitions (including
-FR-027, the pinned research-book catalogue), complete definitions across all feature owners, then
-independent proofs and the remaining whole-feature acceptance. The original corpus obligations,
-counts at the revision of record, and continuations remain intact.
+remaining work is the scope `v5.100–v5.457` of version 5 in `tasks.md`, whose milestones end in
+declarations and checks that a person can run: the gate and the tools, the consumer requests, the
+constructions, the open definition units, the comparison of every definition with its source, the
+entries of the research book (FR-027), the mapping rows of Kerodon, the theorems source by source,
+and the closing refactoring. The original corpus obligations,
+counts at the revision of record are unchanged.
 
 The book intake (D25) uses the same source and reuse comparison at each mathematical owner.
-T134 maps each pinned label and verifies the owning definition tasks;
-T135 verifies the owning independent proof tasks. Existing feature tasks execute the
-mathematics once, not through a second completion state.
+T134 writes the table of the pinned labels; the tasks after it fill the table and realize the
+definitional entries that no other task owns. T135 and the tasks after it do the same for the
+theorems. A statement that another task proves is cited, not proved twice.
 
 ## Technical Context
 
@@ -45,7 +46,7 @@ mathematics once, not through a second completion state.
 | M6 | Typed identity; comparison cells; chosen structure as data | Contract D |
 | M7 | Registry rows name the corpus declaration | FR-024; Contract D |
 | M8 | Search record before authoring, in the mapping row | Search before authoring; D4 |
-| M9 | Consumer requests taken in at once | T004–T005 immediately; T006–T008 in the proof band unless an actual M9 prerequisite (D9); T112–T125 (D23), T132, T133 (D24) |
+| M9 | Consumer requests taken in first | the milestones on consumer requests: T004–T008 (D9), T112–T125, T136, T137 (D23), T132, T133 (D24) |
 | M10 | Independent review; content changes go to the mathematician | Contract R; D17 |
 | M11 | Definition-first Spec Kit order across features; issues and TODO.md order nothing | D1, D11, D25; constitution 4.0.0 |
 | M12 | Issues in COMPLAINTS.md; workarounds with the five fields of LC-12 | FR-020; every contract |
@@ -66,7 +67,7 @@ Gate result: pass. No violation is justified in Complexity Tracking.
 | --- | --- | --- |
 | Tier 1 | `just loop <modules>` (feature 001 T001, which comes first) for each changed module and each module that imports it in the change | constitution E1; `TODO.md`, "One Lean process" |
 | Selector | `just foundational-frontier`; `python3 scripts/foundational_definition_index.py`; `python3 scripts/stub_population.py`; `python3 scripts/output_check.py` before each new unit | [data-model.md](data-model.md) |
-| Commit | `just test-commit` (no check; a partial unit can be banked) | `justfile`; D15 |
+| Commit | `just test-commit` (the shared check of the files that are not Lean, and the compilation of the staged Lean modules within its time limit) | `justfile`; D15 |
 | Push | `test-push` (`lean-no-sorry`) | `justfile`; D15 |
 | Full gate | `just test` (build, `lean-no-sorry`, vacuity audit, Mathlib lint audit, unused-variable check, axiom audit) | `justfile`; constitution M3 |
 | CI | `just test-ci` on push | `.github/workflows/ci.yml` |
@@ -77,19 +78,21 @@ process is alive (LC-08).
 
 ## The sweeps and their order
 
-| Phase of tasks.md | Sweep | Comes after | Done when |
+| Milestones of tasks.md, in order | Sweep | First and last task with an id below T500 | Done when |
 | --- | --- | --- | --- |
-| 1 | records and gates | none | the generator exits 0; `just test` green (T129) |
-| 2 | M9 intake | actual prerequisites | definition requirements constructed; independent proofs retain their tasks |
-| 3, 4 | III | Milestone 1 (closed 2026-09-18) | every Definitions cell ticked |
-| 5 | III | every Definitions cell ticked | ownership audit converged |
-| 6 | III | ownership audit converged | Milestone 2 |
-| 7 | II | Milestone 2 (scheduling precedence, D11) | FC16, FC17 Mapping ticked |
-| 8 | IV | Milestone 2 and, per source, its Mapping cell | every Theorems cell ticked |
-| 9 | continuation acceptance | actual owning tasks (D11, D22) | original acceptance, without gating definition tasks on independent proofs |
-| 10 | independent consumer proofs | required definitions and source inputs | source statements proved at their owners (T135, T136) |
+| compiled modules, tools that check a unit, a task and a milestone | records and gates | T001, T003 | `just test` exits 0; `just _corpus-task` and `just _corpus-milestone` exist |
+| consumer requests of COMPLAINTS.md | M9 intake | T112, T125 | the requested declarations exist and the entries are closed |
+| "Constructions of …" | III | T009, T028 | `python3 scripts/stub_population.py` prints no row |
+| definition units of FC06, FC11, FC12, FC16, each after the block of theorems that its constructions use | III, with the needed units of IV | T029, T067 | every Definitions cell ticked |
+| audit of authored definitions | III | T068 | each row with an external route names the external declaration or its reason |
+| definitions compared with the source | III | T069, T086 | every definitional row holds its comparison (Milestone 2 of the corpus) |
+| research book: provenance and definitions | FR-027 | T134 | the definitional entries are declarations |
+| Kerodon mapping | II | T088, T089 | FC16 and FC17 Mapping ticked |
+| theorems, by source | IV | T090, T106 | every Theorems cell ticked |
+| research book: theorems | FR-027 | T135 | the other entries are proved, or recorded as conjectures or questions |
+| refactoring, lint and structure | closing | T107, T111 | `just test` exits 0 on the final structure |
 
-Inside a phase, a unit is ready when its recorded prerequisites are delivered; source order breaks
+Inside a milestone, a unit is ready when its recorded prerequisites are delivered; source order breaks
 ties (D12). A unit follows only the units that it records as prerequisites, and the workstream
 does those units first.
 
@@ -221,7 +224,8 @@ the phase classification, and writes for each unticked ledger cell its delivered
 counts and its next five ready units (`--limit N` shows more on standard output). It never ticks a
 cell. `python3 scripts/foundational_definition_index.py` writes `FOUNDATIONAL_DEFINITIONS.tsv`.
 Both regenerate in the commit that changes the mapping state (FR-018). At `fc549baa` the generator
-fails on three rows (units.md, "Scheduler defects"); task T001 repairs them. A failure of the
+failed on three rows (units.md, "Scheduler defects"); they are repaired, and task T001 adds the
+regression test. A failure of the
 generator is repaired first, before the next unit is selected (corpus-execution.md, "Repair the
 scheduler").
 

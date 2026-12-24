@@ -110,7 +110,8 @@ $\mathbb P^2_k$; a fan morphism gives a toric morphism and composition is preser
   fans, with group invariance and local finiteness as theorems, and its referent fixed by
   research D3.
 - **FR-006 (#24)**: For a rational polyhedral cone $\sigma$, $U_\sigma = \operatorname{Spec} k[\sigma^\vee \cap M]$
-  MUST be declared with the open immersion $U_\tau \hookrightarrow U_\sigma$ of a face
+  MUST be declared, with $\sigma^\vee \cap M$ the
+  lattice points of the dual cone (not all rational points), and with the open immersion $U_\tau \hookrightarrow U_\sigma$ of a face
   $\tau \preceq \sigma$ ([FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 59.1).
 - **FR-007 (#24)**: The toric scheme $X_\Sigma = \operatorname{colim}_{\sigma \in \Sigma} U_\sigma$
   MUST be the colimit over the face diagram, and $\Sigma \mapsto X_\Sigma$ MUST be a covariant
@@ -144,7 +145,9 @@ $\mathbb P^2_k$; a fan morphism gives a toric morphism and composition is preser
 
 ## Assumptions
 
-- Feature 002 task T121 delivers the comparison of the AET families and the Wythoff coarsened
-  family (#180, #181); this feature consumes it and builds no second coarsened family.
+- Feature 002 task T121 delivers the fan laws of the coarsened family for linearly independent
+  walls (#180, #181). The walls of a folded chamber can be linearly dependent, so this feature
+  extends the family to all finite wall sets of finite volume with an elliptic inactive set, and
+  proves that the two families agree on their common domain (tasks T508, T007).
 - This feature is a consumer intake of the research programme (constitution M9); it runs in its
   repository-wide definition-first Spec Kit order and does a declaration it needs that another feature's task owns by that task, at once (research D7).

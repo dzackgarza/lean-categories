@@ -7,9 +7,9 @@ The tasks cite decisions by their number.
 ## D1. One work order
 
 **Decision**: The repository-wide execution order in [tasks.md](tasks.md#repository-wide-execution-order)
-selects tasks from their nine owning Spec Kit features under constitution M11 v4.0.0. The task
-lists retain the only completion checkboxes; GitHub issues and `TODO.md` retain source and
-historical records. Definitions precede independent proof obligations across all features.
+selects tasks from the Spec Kit features by version and scope, under constitution M11 v4.0.0. The
+task lists retain the only completion checkboxes; GitHub issues and `TODO.md` retain source and
+historical records. In each task list definitions precede the independent proofs about them.
 
 **Source**: constitution M11 and its governance clause; the programme rule that planning happens
 only in the Spec Kit workflow.
@@ -112,17 +112,14 @@ workers own disjoint paths and commit by pathspec; acceptance stays with the pri
 dispatch of subagents, the dispatcher states their number, model and token cost, and the
 mathematician consents.
 
-**Source**: `TODO.md`, "Subagent buckets for the definition tail"; the owner's standing direction
-on the cost of subagent fan-out.
+**Source**: `TODO.md`, "Subagent buckets for the definition tail"; the programme rule on the cost of parallel agents.
 
 ## D9. The orthogonal-group structure theorem
 
 **Decision**: `orthogonal-group-direct-sum-structure` is a consumer request (the research preamble
-and the lattice database consume it). T004–T005 are taken in at once under constitution M9;
-T006–T008 are independent result tasks in the M11 proof band, except where an actual
-construction/consumer requires that exact proof. In that case execute the required proof and
-its exact prerequisites before that consumer, without waiting for Sweep IV or unrelated residue
-audit. Missing source-faithful definitions are realized first, with their sources and mapping rows.
+and the lattice database consume it). T004–T008 form one milestone among the
+consumer requests of constitution M9: its proofs use only the lattice declarations that exist and
+do not wait for Sweep IV or an unrelated residue audit. Missing source-faithful definitions are realized first, with their sources and mapping rows.
 
 **Source**: constitution M9, M11; corpus-acceptance.md ("a consumer that genuinely uses an
 unproved theorem must depend on that theorem specifically"); the source manifest, "Sweep-IV
@@ -228,7 +225,7 @@ such evidence, the residue audit is run for it. For `FC15-C06-U009` and `FC15-C0
 `Construction prerequisites:` clause takes the form that the generator parses.
 
 **Source**: corpus-execution.md, "Repair the scheduler, do not route around it" and "The scheduler
-is not the worker's to change" (this feature is the owner's task list); the validator
+is not the worker's to change" (this feature is the task list of the programme); the validator
 `validate_phase_classification`.
 
 ## D19. Correctness repairs and rework
@@ -276,9 +273,9 @@ and format.
 
 **Decision**: `arithmetic-lattice-foundations` is feature
 [003](../003-arithmetic-lattice-foundations/spec.md) and `abelian-projectivity` is feature
-[004](../004-abelian-projectivity/spec.md). Task T107 executes the tasks of 003 and task T111 executes
-004 T001–T010, in the repository-wide M11 bands. These aggregate tasks are acceptance checks,
-not execution gates for their definition-bearing child tasks. Feature 003 also
+[004](../004-abelian-projectivity/spec.md). Feature 003 belongs to version 4 and precedes this
+list; T107 checks its closing task 003 T049 and removes second versions of its theorems. Feature 004
+belongs to `v5.458–v5.471` and follows this list; T111 states the inputs that it takes from the corpus. Feature 003 also
 carries the four theorem programmes of the vault feature FEATURE-ARITHMETIC-LATTICE-FOUNDATIONS
 (ADE realization, indefinite classification, Siegel mass formula, theta modularity).
 
@@ -290,9 +287,10 @@ features 003 and 004; 003 research D1, D2; 004 research D2.
 
 **Decision**: Every open formalization request that COMPLAINTS.md records for this repository has a
 task. A consumer request (a research, Coble, Looijenga, AET, Satake or catalogue consumer) is a
-Phase 2 task (T112–T125), taken in at once (constitution M9). A lattice or form item that belongs to
+task of the milestones on consumer requests (T112–T125, T136, T137), before the constructions of the
+corpus (constitution M9). A lattice or form item that belongs to
 the arithmetic foundation is a task of feature 003 (003 research D25). A gate, contribution-rule or
-tooling defect is a Phase 1 task (T126–T129). A request of the registry and catalogue surface is
+tooling defect is a task of the first two milestones (T126–T129). A request of the registry and catalogue surface is
 feature 001's. Each task first compares its entry with the source at its revision, because an entry
 can lag a repair (for example the gallery bridge of #181 is now proved in
 `ForMathlib/RootSystem/WythoffAscent.lean`).
@@ -305,10 +303,10 @@ LC-11; COMPLAINTS.md, read in full at `533e9259`; the closed GitHub issues #26, 
 
 **Decision**: #144 (the gate builds only the import closure of the root module) and #118 (build
 and test inside the research image on its shared Mathlib) are gate and environment defects and are
-Phase 1 tasks (T130, T131); T130 precedes T129 so that the green gate covers every module. #89 (the
+tasks of the first two milestones (T130, T131); T130 precedes T129 so that the green gate covers every module. #89 (the
 presentations of $\mathrm{SL}_2(\mathbb Z)$ and $\mathrm{GL}_2(\mathbb Z)$ for the research preamble)
-and #178 (Tor one for arbitrary $A$ for a qualifying-exam card) are consumer requests and are Phase 2
-tasks (T132, T133), taken in at once (constitution M9). The repository pin follows the research
+and #178 (Tor one for arbitrary $A$ for a qualifying-exam card) are consumer requests and are
+tasks of the milestones on consumer requests (T132, T133; constitution M9). The repository pin follows the research
 image's Mathlib at `master`; a Mathlib change that breaks the build is repaired in source.
 
 **Source**: #144 and its comment of 2026-11-15; #118, body and the owner decisions of 2026-11-10 and
@@ -316,8 +314,7 @@ image's Mathlib at `master`; a Mathlib change that breaks the build is repaired 
 
 **Addendum (#272, 2026-12-18)**: following the image includes its dependencies. A dependency with
 no commit that builds against the image's Mathlib is forked under `dzackgarza` or absorbed, never
-patched by an upstream pull request (owner, 2026-12-18: "never upstream PRs", "just fork or
-absorb"). BrauerGroup is absorbed: one checkout and one gate move at each image change, where a
+patched by a pull request against its own repository. BrauerGroup is absorbed: one checkout and one gate move at each image change, where a
 fork would add a second repository to port and gate at every move; its closure has no `sorry` and
 keeps its Apache 2.0 licence and notices (`BrauerGroup/README.md`). Recording an image digest in CI
 would hold Mathlib off by a pin and is ruled out by this decision. A failing `test-image-lock` after
@@ -337,7 +334,8 @@ source-entry counts, not counts of missing declarations. The admitted FC01–FC1
 unchanged.
 
 **Decision:** Apply M2, M4, M8–M11 and LC-02/09/17/19 to all labels, including statement and proof
-citations separately. T134 owns source intake and verification of the definition layer; T135 verifies the proof
-layer. The actual declarations and proofs are delivered only by their owning feature tasks. Route each uncovered obligation to an existing feature before creating any new feature.
+citations separately. T134 writes the table of the entries; the tasks after it fill it and realize the definitional
+entries without another owner. T135 and the tasks after it treat the theorems in the same way. An entry
+that a task of the corpus or of another feature proves is cited there and not proved twice.
 No new axiom, unproved conjecture or false definition is inferred from the book's unresolved
 uses. Only the actual reviewed declarations and original acceptance discharge #226.

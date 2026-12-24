@@ -1,5 +1,7 @@
 # Implementation Plan: The algebraic categories of the catalogue
 
+> **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The order and the number of the tasks are those of [tasks.md](tasks.md) and not those of this document.
+
 **Branch**: `009-algebraic-category-catalogue` (work lands on `main`) | **Date**: 2026-11-25 | **Spec**: [spec.md](spec.md)
 **Input**: Feature specification from `specs/009-algebraic-category-catalogue/spec.md`
 
@@ -25,7 +27,7 @@ the milestone.
 **Project Type**: Lean library (formal mathematics and its registry)
 **Performance Goals**: tier-1 loop of each change under 300 s
 **Constraints**: one Lean process through the machine-wide admission mechanism (see E10); no `sorry`, no project axiom
-**Scale/Scope**: 8 issues; 11 requirements; 14 tasks
+**Scale/Scope**: 8 issues; 11 requirements; the tasks and their budgets are in [tasks.md](tasks.md)
 
 ## Constitution Check
 

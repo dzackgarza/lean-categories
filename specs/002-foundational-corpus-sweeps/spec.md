@@ -281,14 +281,16 @@ definition is duplicated.
 - **FR-024**: A semantic registry row whose object is a corpus object MUST name the declaration of
   that unit's mapping row (constitution M7).
 - **FR-025**: The [repository-wide execution order](tasks.md#repository-wide-execution-order)
-  MUST select the owning Spec Kit task across all features by definition-first bands and actual
-  prerequisites (constitution M11). Only the owning task checkbox records completion. `TODO.md`
+  MUST select the owning Spec Kit task across all features by version, scope and actual
+  prerequisites, with definitions and constructions before the theorems about them in each task
+  list (constitution M11). Only the owning task checkbox records completion. `TODO.md`
   and the GitHub issue tree MUST NOT independently order work.
 - **FR-026**: Every open formalization request, gate defect, contribution-rule defect and tooling
   defect recorded for this repository in
   [COMPLAINTS.md](../../COMPLAINTS.md) or in the additional gate and environment issues
   #144 and #118 identified in D24 MUST have a task: a consumer
-  request in Phase 2 of this feature, a gate, rule or tooling defect in Phase 1, a foundation item
+  request in the milestones on consumer requests of [tasks.md](tasks.md), a gate, rule or tooling
+  defect in its first two milestones, a foundation item
   of the arithmetic lattice theory in feature 003, a registry or catalogue item in feature 001,
   and an item of a body of work that features 005–009 hold in that feature (research D23, D24).
 
@@ -341,7 +343,7 @@ The start values are the selector at `fc549baa` ([units.md](units.md)).
   source locator from the unit ID alone, through the definition index and the mapping row.
 - **SC-003**: Every realization accepted in Sweep III has an independent source comparison
   (constitution M10) in its mapping row.
-- **SC-004**: Milestone 2 and the repository-wide definition band hold before independent
+- **SC-004**: Milestone 2 of the corpus (T086) holds before independent
   Sweep-IV proof work. Only a proof actually required to construct a definition or an actual
   M9 consumer prerequisite is performed earlier (constitution M9, M11).
 - **SC-005**: Every ledger cell reaches its tick by the whole-source closure check, and no cell is

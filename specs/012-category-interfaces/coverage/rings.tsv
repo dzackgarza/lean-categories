@@ -1,0 +1,97 @@
+op:commutative_rings:CommutativeRings.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of a class in the Sage category graph
+cat:commutative_rings:CommutativeRings.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+op:commutative_rings:CommutativeRings.Finite.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of a class in the Sage category graph
+cat:commutative_rings:CommutativeRings.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+op:commutative_rings:CommutativeRings.ParentMethods.over	moved	algebras:structure map R->S and S as an R-algebra
+cat:complete_discrete_valuation:CompleteDiscreteValuationFields.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:complete_discrete_valuation:CompleteDiscreteValuationRings.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:dedekind_domains:DedekindDomains.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:dedekind_domains:DedekindDomains.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:discrete_valuation:DiscreteValuationFields.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:discrete_valuation:DiscreteValuationFields.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:discrete_valuation:DiscreteValuationRings.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:discrete_valuation:DiscreteValuationRings.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+op:distributive_magmas_and_additive_magmas:DistributiveMagmasAndAdditiveMagmas.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of a class in the Sage category graph
+cat:distributive_magmas_and_additive_magmas:DistributiveMagmasAndAdditiveMagmas.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:division_rings:DivisionRings.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:division_rings:DivisionRings.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:domains:Domains.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:domains:Domains.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:euclidean_domains:EuclideanDomains.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:euclidean_domains:EuclideanDomains.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:fields:Fields.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:fields:Fields.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+op:fields:Fields.ParentMethods.vector_space	moved	modules:an overring as a based module over a subring, or the module R^n
+cat:finite_fields:FiniteFields.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:finite_fields:FiniteFields.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:function_fields:FunctionFields.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:function_fields:FunctionFields.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:gcd_domains:GcdDomains.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:gcd_domains:GcdDomains.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:integral_domains:IntegralDomains.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:integral_domains:IntegralDomains.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+op:magmas_and_additive_magmas:MagmasAndAdditiveMagmas.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of a class in the Sage category graph
+cat:magmas_and_additive_magmas:MagmasAndAdditiveMagmas.SubcategoryMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+op:magmas_and_additive_magmas:MagmasAndAdditiveMagmas.additional_structure	excluded	not a mathematical operation (class machinery): declares the place of a class in the Sage category graph
+op:magmas_and_additive_magmas:MagmasAndAdditiveMagmas.super_categories	excluded	not a mathematical operation (class machinery): declares the place of a class in the Sage category graph
+cat:noetherian_rings:NoetherianRings.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:noetherian_rings:NoetherianRings.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:number_fields:NumberFields.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:number_fields:NumberFields.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:principal_ideal_domains:PrincipalIdealDomains.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:principal_ideal_domains:PrincipalIdealDomains.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:quotient_fields:QuotientFields.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:quotient_fields:QuotientFields.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+op:quotient_fields:QuotientFields.super_categories	excluded	not a mathematical operation (class machinery): declares the place of a class in the Sage category graph
+cat:rings:Rings.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:rings:Rings.MorphismMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:rings:Rings.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+op:rings:Rings.ParentMethods.free_module	moved	modules:an overring as a based module over a subring, or the module R^n
+op:rings:Rings.ParentMethods.is_ring	excluded	not a mathematical operation (class machinery): constantly true on objects of the category
+op:rings:Rings.ParentMethods.random_element	excluded	not a mathematical operation (class machinery): test data with no specified distribution
+cat:rings:Rings.SubcategoryMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:unique_factorization_domains:UniqueFactorizationDomains.ElementMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+cat:unique_factorization_domains:UniqueFactorizationDomains.ParentMethods	excluded	not a mathematical operation (class machinery): container class for methods, each of which is a source row of its own
+m:rings:Algebra	moved	algebras:legacy base class for algebras over a commutative ring
+m:rings:CommutativeAlgebra	moved	algebras:legacy base class for algebras over a commutative ring
+m:rings:MPolynomialIdeal_macaulay2_repr	excluded	not a mathematical operation (class machinery): conversion of ideals to the syntax of an external system
+m:rings:MPolynomialIdeal_magma_repr	excluded	not a mathematical operation (class machinery): conversion of ideals to the syntax of an external system
+m:rings:MPolynomialIdeal_singular_base_repr	excluded	not a mathematical operation (class machinery): conversion of ideals to the syntax of an external system
+m:rings:MPolynomial_libsingular	excluded	duplicate of m:rings:MPolynomialRing_base (element implementation class)
+m:rings:PolynomialQuotientRing_coercion	excluded	not a mathematical operation (coercion plumbing); the map is that of m:rings:PolynomialQuotientRing_generic
+m:rings:PolynomialRing_cdvf	excluded	duplicate of m:rings:PolynomialRing_generic (implementation class chosen by base ring)
+m:rings:PolynomialRing_cdvr	excluded	duplicate of m:rings:PolynomialRing_generic (implementation class chosen by base ring)
+m:rings:PolynomialRing_dense_mod_n	excluded	duplicate of m:rings:PolynomialRing_generic (implementation class chosen by base ring)
+m:rings:PolynomialRing_dense_mod_p	excluded	duplicate of m:rings:PolynomialRing_generic (implementation class chosen by base ring)
+m:rings:PolynomialRing_dense_padic_field_capped_relative	excluded	duplicate of m:rings:PolynomialRing_generic (implementation class chosen by base ring)
+m:rings:PolynomialRing_dense_padic_field_generic	excluded	duplicate of m:rings:PolynomialRing_generic (implementation class chosen by base ring)
+m:rings:PolynomialRing_dense_padic_ring_capped_absolute	excluded	duplicate of m:rings:PolynomialRing_generic (implementation class chosen by base ring)
+m:rings:PolynomialRing_dense_padic_ring_capped_relative	excluded	duplicate of m:rings:PolynomialRing_generic (implementation class chosen by base ring)
+m:rings:PolynomialRing_dense_padic_ring_fixed_mod	excluded	duplicate of m:rings:PolynomialRing_generic (implementation class chosen by base ring)
+m:rings:PolynomialRing_dense_padic_ring_generic	excluded	duplicate of m:rings:PolynomialRing_generic (implementation class chosen by base ring)
+m:rings:RequireField	excluded	not a mathematical operation (class machinery): decorator raising an error when the base ring is not a field
+m:rings:Ring	excluded	duplicate of cat:rings:Rings (legacy base class)
+m:rings:RingExtensionFactory	moved	algebras:a ring extension S/R is a commutative R-algebra with chosen structure map
+m:rings:RingExtensionFractionField	moved	algebras:a ring extension S/R is a commutative R-algebra with chosen structure map
+m:rings:RingExtension_generic	moved	algebras:a ring extension S/R is a commutative R-algebra with chosen structure map
+m:rings:backend	excluded	not a mathematical operation (class machinery): access to the implementing parent
+m:rings:category	excluded	not a mathematical operation (coercion plumbing)
+m:rings:construction	excluded	not a mathematical operation (coercion plumbing)
+m:rings:create_key	excluded	not a mathematical operation (caching and pickling)
+m:rings:create_key_and_extra_args	excluded	not a mathematical operation (caching and pickling)
+m:rings:create_object	excluded	not a mathematical operation (caching and pickling)
+m:rings:free_module	moved	modules:an overring as a based module over a subring, or the module R^n
+m:rings:from_base_ring	moved	algebras:structure map R->S and S as an R-algebra
+m:rings:has_coerce_map_from	excluded	not a mathematical operation (coercion plumbing)
+m:rings:is_sparse	excluded	not a mathematical operation (class machinery): choice of implementation
+m:rings:karatsuba_threshold	excluded	not a mathematical operation (class machinery): choice of implementation
+m:rings:make_generic_polynomial	excluded	not a mathematical operation (caching and pickling)
+m:rings:plot	excluded	not a mathematical operation (printing)
+m:rings:print_options	excluded	not a mathematical operation (printing)
+m:rings:repr_long	excluded	not a mathematical operation (printing)
+m:rings:set_karatsuba_threshold	excluded	not a mathematical operation (class machinery): choice of implementation
+m:rings:some_elements	excluded	not a mathematical operation (class machinery): test data with no specified distribution
+m:rings:unpickle_MPolynomialRing_generic	excluded	not a mathematical operation (caching and pickling)
+m:rings:unpickle_MPolynomialRing_generic_v1	excluded	not a mathematical operation (caching and pickling)
+m:rings:variable_names	excluded	not a mathematical operation (printing)
+m:rings:weyl_algebra	moved	algebras:the Weyl algebra is a noncommutative algebra over the base ring

@@ -35,10 +35,33 @@ The public APIs, rather than the constructor that happened to create an object,
 determine what can be used next.
 
 [Feature 010](specs/010-public-api-functorial-transport/spec.md) fixes the first
-finite set/pointed-set witness and its formal decomposition. It must work with
-the kernel and skeleton leaves before cas-dsl prioritizes substantial downstream
-mathematics. That later work remains due at its original owners. Historical uses
-of “inheritance” below do not authorize a second transport mechanism.
+finite set/pointed-set witness and its formal decomposition. Version 1 of the
+[roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md)
+demonstrates the whole ecosystem on this witness, on enumerated sets and on the
+enumeration of a module through a chosen basis; the ordinary categories follow in
+version 2, algebras and geometry in version 3, forms and lattices in version 4.
+That later work remains due at its original owners. Historical uses of
+“inheritance” below do not authorize a second transport mechanism.
+
+## Interfaces, claims and trust
+
+The complete interface of every category is written in the
+[catalogue](specs/012-category-interfaces/README.md) before any part of it is
+formalized or implemented. An obligation is registered on the full category on
+which it is true. An implementation claims a region of it, for example the finite
+enumerated sets, or the finite sets with injective maps, and says nothing about the rest; what no implementation covers is
+computed from the claims and reported before a computation starts. Where the
+historical discussion below says that a leaf registers an operation or implements a
+category, read it in this sense.
+
+Where two routes between the same categories differ and the mathematics does not decide
+which one a word means, the formal part publishes the question, an implementation
+answers it, and the next formal revision makes the answer the same for everybody.
+
+The parts of the system meet only in published data: registry rows, the generated
+contract, claims and answers. Nobody reads the code of another part to write their
+own. Trust in the formal part comes from proofs. Trust in a leaf comes only from
+the sealed test suite, whose expected values are established independently.
 
 ## Current API ownership
 

@@ -1,5 +1,7 @@
 # Feature Specification: Catalogue inputs for the computer-algebra roadmap
 
+> **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The order and the number of the tasks are those of [tasks.md](tasks.md) and not those of this document.
+
 **Feature Branch**: `001-catalogue-inputs-for-the-cas` (work lands on `main`)
 **Created**: 2026-11-25
 **Status**: Draft

@@ -1,10 +1,12 @@
 # Feature Specification: public API composition and functorial transport
 
-Status: specification candidate. Implementation and proofs are future work;
-their required owner-local decomposition is delivered in [tasks.md](tasks.md)
-at the planning stage. This specification does not certify that task artifact's
-commit, review or publication.
-Authority: [#264](https://github.com/dzackgarza/lean-categories/issues/264), which carries the owner's 2026-12-12 cas-dsl planning assignment.
+Status: approved for implementation in the order of the section [Order](#order).
+The signatures, registry identifiers, surface names and published bodies are in
+[interface.md](interface.md); the complete task texts are the files
+`records/v1.N.md`; the fixed statements are in
+[core-obligations.md](core-obligations.md). This file does not state that a
+task is done; the check marks of [tasks.md](tasks.md) do.
+Authority: [#264](https://github.com/dzackgarza/lean-categories/issues/264).
 Consumer: [cas-dsl feature 001, T160–T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md).
 Owner: lean-categories; an independently assigned formal implementer works here.
 
@@ -64,7 +66,11 @@ the frozen base invalidates independent-choice evidence and requires new choices
 after requalification and refreeze. The original fixed examples and full later
 T056 remain required.
 
-### User Story 3 — obtain current feedback while developing the core (Priority: P1)
+### User Story 3 — obtain current feedback while developing the core (Priority: P2)
+
+This story belongs to version 2. No task of version 1 depends on it. In version 1
+the feedback on an edit is the result of `just test-file FILE`, `just test-commit`
+and `just test-push`; a run that ends with `No result` is not evidence.
 
 The formal and language implementers work on a genuine core API edit and receive
 current source-located diagnostics and a refreshed current-consumer result. The
@@ -80,8 +86,7 @@ current success; the CAS response bound does not become a formal rebuild budget.
 versioned diagnostics and affected consumer after the working runtime baseline.
 Measure the formal edit/refresh at its actual governed boundaries, then the warm
 CAS cell response on that refreshed tuple after explicit worker/engine
-initialization. The task can begin early and does not await full later tooling
-or mathematics.
+initialization.
 
 **Acceptance scenarios:**
 
@@ -156,7 +161,7 @@ history, and stale/failing feedback. All remain required.
   port's actual admitted domain, with only its explicitly required extensions.
   A larger category carrier class does not widen every earlier port. Preserve
   every original requirement and prior completion state.
-- **FR-009:** The narrow finite-core feedback task must deliver a real source edit,
+- **FR-009** (version 2)**:** The narrow finite-core feedback task must deliver a real source edit,
   current versioned diagnostics and refreshed dependent consumer under the
   formal owner's applicable E4/#248 admitted budgets. On that current tuple,
   separately require the original CAS warm-cell response below two seconds after
@@ -172,6 +177,14 @@ history, and stale/failing feedback. All remain required.
   generic consumer must interpret that expression and validate its complete
   public-call closure; a declaration name, source-category rule or new bespoke
   native port does not supply its body.
+- **FR-011:** This repository, its package `Integration/RegistryConsumer`,
+  lean-cas-dsl-leaf-contracts and cas-dsl use one Lean toolchain and one Mathlib
+  revision, both named in `docs/toolchain.md`. A linter warning in a changed Lean
+  file fails the commit check and the push check.
+- **FR-012:** Every published row that the language spells has its surface name in
+  the row itself, and the name belongs to one row only. The command
+  `lake exe cas-catalogue-snapshot` prints every registry row with its identifier,
+  name, declarations and types.
 
 ### Key entities
 
@@ -470,7 +483,13 @@ not two unrelated fixtures or a choice made by route ordering.
   and kernel owners. Existing serialization is a view of checked declarations,
   not a second semantic authority.
 - The exact later owner tasks and their decompositions in
-  [downstream-owners.md](downstream-owners.md).
+  [downstream-owners.md](downstream-owners.md). The tasks that delivered one category
+  version in the features 001, 005 and 009 have been replaced by the tasks of the category
+  catalogue and are no longer in `tasks.md` of these features;
+  the files `replaced-tasks.md` of [001](../001-catalogue-inputs-for-the-cas/replaced-tasks.md),
+  [005](../005-catalogue-foundation-and-release/replaced-tasks.md) and
+  [009](../009-algebraic-category-catalogue/replaced-tasks.md) give for each old
+  identifier the catalogue items and the milestones that take its place.
 
 A mathematical implementation is complete only when the declarations and proofs
 exist, the required checks pass, and independent source review confirms their
@@ -483,7 +502,7 @@ The handoff names this feature, the exact tasks, the mathematical requirements,
 the pinned source declarations, and the consuming task. It supplies no leaf code,
 backend result, or acceptance answer as mathematical authority. The implementer
 returns the actual formal commit, declaration names, proof/check evidence, and
-release pin. The consuming task remains blocked until these outputs are present.
+release pin. These outputs are prerequisites of the consuming task.
 
 The contract repository owns invocation and native bindings. Leaves own primitive
 computations. cas-dsl owns generic evaluation and independent computational
@@ -502,8 +521,9 @@ leaves to produce proofs of their answers.
 | SC-004: growth works against the frozen baseline | Independently supplied diagonal and arrow-source bodies use the original primitive APIs; a separate extension pin is exercised against the recorded unchanged kernel/leaf baseline, which was developed without exposure to those additions. |
 | SC-005: both releases are usable | A clean consumer imports each exact public release with its finite restrictions and derivations intact, in the initial/freeze/extension order; no broad unrelated mathematics is required to bootstrap it. |
 | SC-006: later versions have complete owner tasks | Each inventoried category version has three real unchecked receiving child IDs at its formal owner for constructors/APIs, maps/derived bodies with their typing laws, and remaining laws/comparisons/publication. All three cover every cumulative port on its actual admitted domain and only the explicitly required per-port extensions, with a separate implementing worker and consumer; all three must complete for a version release. |
-| SC-007: feedback is current | A genuine finite-core edit produces current diagnostics and a refreshed dependent consumer within the formal owner's applicable governed budgets. The original warm CAS cell response is separately below two seconds after initialization on that refreshed tuple, with exact revision/dependency identity and stale/failure controls. |
+| SC-007 (version 2): feedback is current | A genuine finite-core edit produces current diagnostics and a refreshed dependent consumer within the formal owner's applicable governed budgets. The original warm CAS cell response is separately below two seconds after initialization on that refreshed tuple, with exact revision/dependency identity and stale/failure controls. |
 | SC-008: the formal body is the executable program | A clean consumer reads the checked Lean templates and complete types, admits their public-call closure, and executes initial and extension bodies generically. A private/unregistered computational leaf is rejected before a native call; no derived target gains a bespoke primitive port. |
+| SC-009: a separate package reads the interface | `just test-registry-consumer` builds `Integration/RegistryConsumer` with the common toolchain against a pushed revision; the package resolves every row and reads every body of [interface.md](interface.md) without a copy of a signature. |
 
 Finite examples accompany the general proofs; examples alone do not establish
 functoriality or constructor sufficiency. The separate cas-dsl core gate proves
@@ -528,3 +548,36 @@ the corresponding runtime mechanism through real skeleton leaves.
   not establish that a native provider computes correctly.
 - Native resource lifetime is governed by the invocation contract; this feature
   adds no mathematical state recovered from handles, provenance or replay.
+
+## Order
+
+The milestones have the same numbers in all repositories of the project. A letter
+after the number marks the parts that this repository pushes separately.
+
+| Milestone | Tasks | Content |
+| --- | --- | --- |
+| v1.1 | T040 | One Lean toolchain and one Mathlib revision for all repositories. |
+| v1.3a | T001 to T008, T027, T024, T025 | The initial interface: finite sets, isomorphisms, cardinality, arrows, sums, products, pointed sets, free pointing, the fixed coslice, their bodies, laws and names. |
+| v1.3b | T011 | The separate package reads the pushed interface. |
+| v1.15 | T020 | The snapshot of the published rows with which later mathematics is compared. |
+| v1.17a | T009, T021 | The diagonal of a pointed set, for the frozen consumer. |
+| v1.17b | T010, T022 | The category of arrows of pointed sets and its composed operation. |
+| v1.18a | T012 | The publication of both extensions. |
+| v1.18b | T023, T016 | The final baseline and the choice of two further pieces of mathematics after it is fixed. |
+| v1.18c | T017 | Their proofs and additive publication. |
+
+The tasks T013, T014, T015, T018 and T019, which record timings and keep a resident
+Lean process, are in version 2. No task that writes mathematics has one of them as a
+prerequisite. The tasks T026 and T028 to T033 test pairs of categories that differ by
+chosen data, such as finite sets with and without an order of the elements, and are in
+version 2 as well. T034 is the same test for bilinear modules with and without a basis.
+It is in version 4, with the forms that it uses. The functors of these tests pass the
+report of parallel routes of [feature 013](../013-obligations-and-routes/).
+
+Each published part has a file in `LeanCategories/Demo/` whose output shows the values
+of its constructions in mathematical notation: `PointedSets.lean` (v1.3a),
+`Diagonal.lean` (v1.17a), `Arrows.lean` (v1.17b) and `Independent.lean` (v1.18c). It is
+run with `lake env lean`.
+
+T001 to T023 keep their meaning and their grouping: the first unit is T001 to T003,
+the second is T004 to T008.

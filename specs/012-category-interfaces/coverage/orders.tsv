@@ -1,0 +1,41 @@
+cat:finite_lattice_posets:FiniteLatticePosets.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+op:finite_lattice_posets:FiniteLatticePosets.extra_super_categories	excluded	synonym declaration, not a separate category: declares nonempty finite lattices bounded, which is bounded-lattices.bounded-lattice
+cat:finite_posets:FinitePosets.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+op:finite_posets:FinitePosets.ParentMethods.rowmotion_orbits_plots	excluded	not a mathematical operation (printing or drawing)
+op:finite_posets:FinitePosets.ParentMethods.toggling_orbits_plots	excluded	not a mathematical operation (printing or drawing)
+cat:lattice_posets:DistributiveLattices.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:lattice_posets:LatticePosets.ChainGraded.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:lattice_posets:LatticePosets.CongruenceUniform.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:lattice_posets:LatticePosets.Extremal.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:lattice_posets:LatticePosets.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:lattice_posets:LatticePosets.Semidistributive.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:lattice_posets:LatticePosets.Stone.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+op:lattice_posets:LatticePosets.Stone.extra_super_categories	excluded	synonym declaration, not a separate category: declares that finite Stone lattices are trim and graded, a consequence of finite-lattices.is-extremal for distributive lattices
+cat:lattice_posets:LatticePosets.SubcategoryMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:lattice_posets:LatticePosets.Trim.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+op:lattice_posets:LatticePosets.super_categories	excluded	class machinery; the inclusion into posets is order-lattices.forget-to-join-semilattices followed by join-semilattices.forget-to-partial-orders
+cat:metric_spaces:MetricSpaces.CartesianProducts.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:metric_spaces:MetricSpaces.ElementMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:metric_spaces:MetricSpaces.Homsets.ElementMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:metric_spaces:MetricSpaces.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:metric_spaces:MetricSpaces.SubcategoryMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:metric_spaces:MetricSpaces.WithRealizations.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+op:metric_spaces:MetricSpacesCategory.default_super_categories	excluded	class machinery; the functor to topological spaces is 083.to-topological-spaces
+cat:partially_ordered_monoids:PartiallyOrderedMonoids.ElementMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:partially_ordered_monoids:PartiallyOrderedMonoids.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+op:partially_ordered_monoids:PartiallyOrderedMonoids.super_categories	excluded	class machinery; the functors are ordered-monoids.forget-to-partial-orders and ordered-monoids.forget-to-monoids
+cat:posets:Posets.Bounded.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:posets:Posets.ElementMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:posets:Posets.ParentMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+cat:posets:Posets.SubcategoryMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+op:posets:Posets.super_categories	excluded	class machinery; the functor to sets is 008.forget-to-sets
+op:topological_spaces:TopologicalSpaces.CartesianProducts.extra_super_categories	excluded	class machinery; states that the product is a topological space, which is 082.limit
+cat:topological_spaces:TopologicalSpaces.SubcategoryMethods	excluded	not a mathematical operation (class machinery): a container of methods; each method is its own row
+m:orders:check	excluded	not a mathematical operation (assertion for debugging); the validity condition is the constructor linear-extensions.linear-extension
+m:orders:graphviz_string	excluded	not a mathematical operation (printing or drawing)
+m:orders:list	excluded	duplicate of another source row: listing the elements of a finite poset is 046.enumeration of its underlying set; the poset has no preferred listing
+m:orders:order_ideal_plot	excluded	not a mathematical operation (printing or drawing)
+m:orders:plot	excluded	not a mathematical operation (printing or drawing)
+m:orders:show	excluded	not a mathematical operation (printing or drawing)
+m:orders:tikz	excluded	not a mathematical operation (printing or drawing)
+m:orders:unwrap	excluded	not a mathematical operation (coercion of an element wrapper to its label)

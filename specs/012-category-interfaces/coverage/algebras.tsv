@@ -1,0 +1,159 @@
+cat:algebras:Algebras.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:algebras:Algebras.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:algebras:Algebras.Quotients.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:algebras:Algebras.SubcategoryMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:algebras:Algebras.TensorProducts.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:algebras:Algebras.TensorProducts.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:algebras_with_basis:AlgebrasWithBasis.CartesianProducts.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:algebras_with_basis:AlgebrasWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:algebras_with_basis:AlgebrasWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:algebras_with_basis:AlgebrasWithBasis.TensorProducts.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:algebras_with_basis:AlgebrasWithBasis.TensorProducts.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:bialgebras:Bialgebras.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:bialgebras_with_basis:BialgebrasWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:bialgebras_with_basis:BialgebrasWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:bimodules:Bimodules.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:bimodules:Bimodules.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:chain_complexes:ChainComplexes.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:coalgebras:Coalgebras.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:coalgebras:Coalgebras.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:coalgebras:Coalgebras.Realizations.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:coalgebras:Coalgebras.SubcategoryMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:coalgebras:Coalgebras.Super.SubcategoryMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:coalgebras:Coalgebras.TensorProducts.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:coalgebras:Coalgebras.TensorProducts.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:coalgebras:Coalgebras.WithRealizations.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:coalgebras_with_basis:CoalgebrasWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:coalgebras_with_basis:CoalgebrasWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:filtered_algebras:FilteredAlgebras.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:filtered_algebras_with_basis:FilteredAlgebrasWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:filtered_algebras_with_basis:FilteredAlgebrasWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:filtered_hopf_algebras_with_basis:FilteredHopfAlgebrasWithBasis.Connected.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:filtered_hopf_algebras_with_basis:FilteredHopfAlgebrasWithBasis.Connected.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:filtered_modules:FilteredModules.SubcategoryMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:filtered_modules_with_basis:FilteredModulesWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:filtered_modules_with_basis:FilteredModulesWithBasis.FiniteDimensional.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:filtered_modules_with_basis:FilteredModulesWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:filtered_modules_with_basis:FilteredModulesWithBasis.Subobjects.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:filtered_modules_with_basis:FilteredModulesWithBasis.Subobjects.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.Cellular.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.Cellular.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.Cellular.TensorProducts.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.SubcategoryMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:finite_dimensional_hopf_algebras_with_basis:FiniteDimensionalHopfAlgebrasWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:finite_dimensional_hopf_algebras_with_basis:FiniteDimensionalHopfAlgebrasWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:finite_dimensional_semisimple_algebras_with_basis:FiniteDimensionalSemisimpleAlgebrasWithBasis.Commutative.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:finite_dimensional_semisimple_algebras_with_basis:FiniteDimensionalSemisimpleAlgebrasWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_algebras:GradedAlgebras.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_algebras:GradedAlgebras.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_algebras:GradedAlgebras.SubcategoryMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_algebras_with_basis:GradedAlgebrasWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_algebras_with_basis:GradedAlgebrasWithBasis.FiniteDimensional.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_algebras_with_basis:GradedAlgebrasWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_algebras_with_basis:GradedAlgebrasWithBasis.SignedTensorProducts.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_coalgebras:GradedCoalgebras.SubcategoryMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_hopf_algebras_with_basis:GradedHopfAlgebrasWithBasis.Connected.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_hopf_algebras_with_basis:GradedHopfAlgebrasWithBasis.Connected.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_hopf_algebras_with_basis:GradedHopfAlgebrasWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_hopf_algebras_with_basis:GradedHopfAlgebrasWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_modules:GradedModules.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_modules:GradedModules.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_modules_with_basis:GradedModulesWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_modules_with_basis:GradedModulesWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_modules_with_basis:GradedModulesWithBasis.Quotients.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:graded_modules_with_basis:GradedModulesWithBasis.Quotients.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:group_algebras:GroupAlgebras.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:group_algebras:GroupAlgebras.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hecke_modules:HeckeModules	excluded	duplicate of 025.from-action: a Hecke module is a module over the anemic Hecke algebra, a commutative ring; its morphisms are the linear maps over that ring
+cat:hecke_modules:HeckeModules.Homsets	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hecke_modules:HeckeModules.Homsets.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hecke_modules:HeckeModules.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hopf_algebras:HopfAlgebras.DualCategory.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hopf_algebras:HopfAlgebras.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hopf_algebras:HopfAlgebras.Morphism	excluded	not a mathematical operation (class machinery): the class body is empty; Hopf algebra maps are 076.hom
+cat:hopf_algebras:HopfAlgebras.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hopf_algebras:HopfAlgebras.Realizations.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hopf_algebras:HopfAlgebras.Super.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hopf_algebras:HopfAlgebras.TensorProducts.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hopf_algebras:HopfAlgebras.TensorProducts.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hopf_algebras_with_basis:HopfAlgebrasWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hopf_algebras_with_basis:HopfAlgebrasWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hopf_algebras_with_basis:HopfAlgebrasWithBasis.TensorProducts.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:hopf_algebras_with_basis:HopfAlgebrasWithBasis.TensorProducts.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:magmatic_algebras:MagmaticAlgebras.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:magmatic_algebras:MagmaticAlgebras.WithBasis.FiniteDimensional.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:magmatic_algebras:MagmaticAlgebras.WithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:semisimple_algebras:SemisimpleAlgebras.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:super_algebras:SuperAlgebras.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:super_algebras:SuperAlgebras.SubcategoryMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:super_algebras_with_basis:SuperAlgebrasWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:super_algebras_with_basis:SuperAlgebrasWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:super_hopf_algebras_with_basis:SuperHopfAlgebrasWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:super_modules:SuperModules.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:super_modules:SuperModules.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:super_modules_with_basis:SuperModulesWithBasis.ElementMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:super_modules_with_basis:SuperModulesWithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:supercommutative_algebras:SupercommutativeAlgebras.WithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:unital_algebras:UnitalAlgebras.CartesianProducts.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:unital_algebras:UnitalAlgebras.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+cat:unital_algebras:UnitalAlgebras.WithBasis.ParentMethods	excluded	not a mathematical operation (class machinery): container class of methods; each method is a source row of its own
+op:algebra_ideals:AlgebraIdeals.algebra	excluded	not a mathematical operation (class machinery): accessor for the base algebra, a parameter of the category
+op:algebra_ideals:AlgebraIdeals.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:algebra_modules:AlgebraModules.algebra	excluded	not a mathematical operation (class machinery): accessor for the base algebra, a parameter of the category
+op:algebra_modules:AlgebraModules.an_instance	excluded	not a mathematical operation (class machinery): returns a sample category object for tests
+op:algebra_modules:AlgebraModules.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:algebras:Algebras.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:algebras:Algebras.DualObjects.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:algebras:Algebras.TensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:algebras_with_basis:AlgebrasWithBasis.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:algebras_with_basis:AlgebrasWithBasis.TensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:algebras_with_basis:AlgebrasWithBasis.example	excluded	not a mathematical operation (class machinery): returns a sample parent for tests
+op:bialgebras:Bialgebras.additional_structure	excluded	not a mathematical operation (class machinery): flag of the Sage category graph
+op:bialgebras:Bialgebras.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:bimodules:Bimodules.additional_structure	excluded	not a mathematical operation (class machinery): flag of the Sage category graph
+op:bimodules:Bimodules.an_instance	excluded	not a mathematical operation (class machinery): returns a sample category object for tests
+op:bimodules:Bimodules.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:chain_complexes:ChainComplexes.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:coalgebras:Coalgebras.DualObjects.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:coalgebras:Coalgebras.Super.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:coalgebras:Coalgebras.TensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:coalgebras:Coalgebras.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:coalgebras_with_basis:CoalgebrasWithBasis.Super.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:commutative_algebra_ideals:CommutativeAlgebraIdeals.algebra	excluded	not a mathematical operation (class machinery): accessor for the base algebra, a parameter of the category
+op:commutative_algebra_ideals:CommutativeAlgebraIdeals.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:commutative_algebras:CommutativeAlgebras.TensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:filtered_hopf_algebras_with_basis:FilteredHopfAlgebrasWithBasis.WithRealizations.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:filtered_modules:FilteredModules.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.Cellular.TensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:graded_algebras:GradedAlgebras.SignedTensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:graded_algebras_with_basis:GradedAlgebrasWithBasis.SignedTensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:graded_coalgebras:GradedCoalgebras.SignedTensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:graded_coalgebras_with_basis:GradedCoalgebrasWithBasis.SignedTensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:graded_hopf_algebras_with_basis:GradedHopfAlgebrasWithBasis.Connected.example	excluded	not a mathematical operation (class machinery): returns a sample parent for tests
+op:graded_hopf_algebras_with_basis:GradedHopfAlgebrasWithBasis.WithRealizations.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:graded_hopf_algebras_with_basis:GradedHopfAlgebrasWithBasis.example	excluded	not a mathematical operation (class machinery): returns a sample parent for tests
+op:graded_modules:GradedModulesCategory.default_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph
+op:group_algebras:GroupAlgebras.example	excluded	not a mathematical operation (class machinery): returns a sample parent for tests
+op:group_algebras:GroupAlgebras.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:hecke_modules:HeckeModules.Homsets.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:hecke_modules:HeckeModules.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:hopf_algebras:HopfAlgebras.TensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:hopf_algebras:HopfAlgebras.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:hopf_algebras_with_basis:HopfAlgebrasWithBasis.TensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:hopf_algebras_with_basis:HopfAlgebrasWithBasis.example	excluded	not a mathematical operation (class machinery): returns a sample parent for tests
+op:magmatic_algebras:MagmaticAlgebras.additional_structure	excluded	not a mathematical operation (class machinery): flag of the Sage category graph
+op:magmatic_algebras:MagmaticAlgebras.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:matrix_algebras:MatrixAlgebras.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:ore_modules:OreModules.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:semisimple_algebras:SemisimpleAlgebras.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:super_algebras:SuperAlgebras.SignedTensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:super_algebras:SuperAlgebras.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:super_algebras_with_basis:SuperAlgebrasWithBasis.SignedTensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:super_algebras_with_basis:SuperAlgebrasWithBasis.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:super_modules:SuperModules.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:super_modules:SuperModules.super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:super_modules:SuperModulesCategory.default_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph
+op:supercommutative_algebras:SupercommutativeAlgebras.SignedTensorProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own
+op:unital_algebras:UnitalAlgebras.CartesianProducts.extra_super_categories	excluded	not a mathematical operation (class machinery): declares the place of the category in the Sage category graph; the functors are entries of their own

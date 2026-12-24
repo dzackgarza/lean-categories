@@ -25,7 +25,7 @@ a projective variety.
 **Project Type**: Lean library (formal mathematics)
 **Performance Goals**: tier-1 loop of each change under 300 s
 **Constraints**: one Lean process through the machine-wide admission mechanism (see E10); no `sorry`, no project axiom
-**Scale/Scope**: 4 success criteria; 10 tasks
+**Scale/Scope**: 4 success criteria; the tasks and their budgets are in [tasks.md](tasks.md)
 
 ## Constitution Check
 

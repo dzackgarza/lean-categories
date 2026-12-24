@@ -10,8 +10,8 @@ just foundational-frontier
 python3 scripts/foundational_definition_index.py
 ```
 
-Expected: both exit 0. At `fc549baa` the first fails on the three rows of
-[units.md](units.md#scheduler-defects); task T001 repairs them.
+Expected: both exit 0. The three rows of [units.md](units.md#scheduler-defects) that stopped the
+first command at `fc549baa` are repaired; task T001 adds the regression test.
 
 ## 2. A unit resolves to its declaration (US1)
 
@@ -30,7 +30,7 @@ the index gives route `reference-port` and action `reuse`.
 python3 scripts/stub_population.py
 ```
 
-Expected after Phase 3: no output on standard output and `0 open` on standard error.
+Expected after the milestones on constructions: no output on standard output and `0 open` on standard error.
 
 ## 4. A definition agrees with its source (US3)
 

@@ -1,0 +1,5 @@
+m:forms:FreeQuadraticModule_ambient_domain	excluded	not a mathematical operation (class machinery): implementation class of the object built by 032.form over a domain
+m:forms:FreeQuadraticModule_ambient_pid	excluded	not a mathematical operation (class machinery): implementation class of the object built by 032.form over a PID
+m:forms:FreeQuadraticModule_generic	excluded	not a mathematical operation (class machinery): abstract base class of the objects built by 032.form
+m:forms:FreeQuadraticModule_generic_pid	excluded	not a mathematical operation (class machinery): abstract base class of the objects built by 032.form over a PID
+m:forms:base_ring	excluded	not a mathematical operation (class machinery): accessor of the parameter R of the category

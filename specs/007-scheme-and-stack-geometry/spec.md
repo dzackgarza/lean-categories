@@ -61,8 +61,8 @@ space by the fully faithful embedding; a coarse moduli space is not automaticall
 ### User Story 3 - A mathematician states the KSBA moduli problem (Priority: P2)
 
 The mathematician forms a log pair, its discrepancies and singularity class, a stable pair and a
-stable family over $T$, and the KSBA moduli fibred category with fixed dimension, coefficient set
-and volume, and uses the theorem that it is a stack. The Coble instance is a named predicate on
+stable family over $T$, and the KSBA moduli fibred category with fixed dimension, coefficient
+vector and volume, and uses the theorem that it is a stack. The Coble instance is a named predicate on
 this general object.
 
 **Why this priority**: the research programme identifies the KSBA compactification of the Coble
@@ -106,7 +106,7 @@ poset elaborate; the stack condition is a theorem.
 - **FR-001**: Schemes over $S$ MUST be the slice $\mathbf{Sch}_{/S}$ with base change; proper,
   flat, finite, separated, smooth, étale, unramified and locally of finite presentation MUST be
   morphism properties on arrow categories with their stability under composition and base change,
-  from Mathlib ([FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 32.2, 33.1).
+  from Mathlib; unramified means formally unramified and locally of finite type ([FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 32.2, 33.1).
 - **FR-002**: A variety over a field $k$ MUST be an integral scheme separated and of finite type
   over $k$ (research D3); curves and surfaces MUST be the values at dimension $1$ and $2$ of one
   dimension-parameterized family of proper varieties, dimension being that of the underlying
@@ -147,19 +147,27 @@ poset elaborate; the stack condition is a theorem.
   $\mathbb Q$-Gorenstein with index MUST be declared from their sources (research D7;
   [FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 62.3, 62.4).
 - **FR-011**: A stable pair MUST be a projective slc pair with $K_X + \Delta$ ample; a stable family
-  over $T$ MUST be flat and proper with Kollár's condition on the reflexive powers (research D7).
-- **FR-012**: The KSBA moduli fibred category with fixed dimension, coefficient set and volume MUST
-  be declared over $(\mathbf{Sch}_{/k})_{\mathrm{fppf}}$, and its stack condition MUST be proved
-  (research D2, D8).
-- **FR-013**: The Coble instance MUST be a predicate on stable pairs: the stable object is the
-  singular quotient carrying its $\tfrac14(1,1)$ point, with $2K_S + C \sim 0$ and $C^2 = -4$, and
-  the invariants of arXiv:2312.03638 §§5, 7 (research D8).
+  over $T$ MUST be flat and projective, its boundary MUST consist of marked relative Mumford divisors
+  that are K-flat, and it MUST satisfy Kollár's condition on $\omega^{[m]}_{X/T}(m\Delta)$ for each
+  $m \ge 1$ for which $m\Delta$ has integral coefficients (research D7).
+- **FR-012**: The KSBA moduli fibred category with fixed dimension, coefficient vector
+  $(b_1, \dots, b_r)$, $b_i \in (0,1] \cap \mathbb Q$, of the marked divisors, and fixed volume MUST be
+  declared over $(\mathbf{Sch}_{/k})_{\mathrm{fppf}}$ for $k$ of characteristic $0$, and its stack condition
+  MUST be proved (research D2, D8).
+- **FR-013**: The Coble instance MUST be a predicate on stable pairs $(\bar S, \Delta)$. It involves
+  two surfaces, and each equation is stated on the surface on which it holds. On the stable object
+  $\bar S$, a normal projective surface with one $\tfrac14(1,1)$ point $p$ and otherwise smooth or
+  ADE points, $2K_{\bar S} \sim 0$ and $K_{\bar S}$ is not Cartier at $p$. On the minimal resolution
+  $\pi : S \to \bar S$ of $p$, the exceptional curve $C$ is a smooth rational curve with
+  $C^2 = -4$, and $2K_S + C \sim 0$, that is $K_S = \pi^*K_{\bar S} - \tfrac12 C$. The curve $C$ is
+  contracted to $p$ and is not a divisor on $\bar S$. The remaining invariants are those of
+  arXiv:2312.03638 §§2.3, 2.4 and 5 (research D8).
 
 **Stable curves (#39)**
 
 - **FR-014**: Stable marked graphs, their isomorphisms and contractions, and the specialization
   poset of the boundary MUST be declared; the moduli fibred category $\overline{\mathcal M}_{g,n}$
-  of stable curves MUST be declared with its stack condition proved
+  of stable curves MUST be declared for $2g - 2 + n > 0$ with its stack condition proved
   ([FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 35.4, §38).
 
 **Registry, process**
@@ -181,7 +189,7 @@ poset elaborate; the stack condition is a theorem.
 
 | ID | Outcome | Measure |
 | --- | --- | --- |
-| SC-001 | Universal properties of FR-004 proved | 4 of 4 |
+| SC-001 | FR-004: universal properties of the blowup, the cyclic cover and the finite quotient, and minimality of the resolution of the $A_1$ singularity, proved | 4 of 4 |
 | SC-002 | Stack conditions proved | $BG$, $[X/G]$, KSBA, $\overline{\mathcal M}_{g,n}$ |
 | SC-003 | Placeholder fields standing for a property | 0 |
 | SC-004 | Categories without a registry row | 0 |
@@ -189,7 +197,7 @@ poset elaborate; the stack condition is a theorem.
 
 ## Assumptions
 
-- Feature 002 owns the Hartshorne units (divisors 002 T029, T030; relative Proj T031; projective
-  bundles T032; relative differentials T033); this feature consumes their owners.
-- Feature 001 owns the registry rows of `cat.schemes`, `cat.schemes_over` and $\mathbf{Sch} \to \mathbf{Top}$.
+- The generated interface tasks of `v3.86–v3.94` deliver schemes, relative Proj, quasi-coherent and
+  dualizing sheaves, Weil and Cartier divisors and the registry rows of `cat.schemes`,
+  `cat.schemes_over` and $\mathbf{Sch} \to \mathbf{Top}$; this feature consumes them.
 - This feature is a consumer intake (research D1).

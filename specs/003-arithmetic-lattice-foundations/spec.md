@@ -365,7 +365,8 @@ its hypotheses are explicit.
   with signature and discriminant form as monoid homomorphisms on genera under $\perp$
   (research D29).
 - **FR-039**: The subgroups $SO(L)$, $\widetilde O(L) = \ker(O(L) \to O(A_L, q_L))$ with the image of
-  that map, $O^+(L)$ by the real spinor norm, $SO^+(L)$, $\widetilde{SO}(L)$ and $\widetilde{SO}^+(L)$
+  that map, $O^+(L)$ as the kernel of the real spinor norm of $-q$
+  (a reflection in a vector of negative square has norm $+1$), $SO^+(L)$, $\widetilde{SO}(L)$ and $\widetilde{SO}^+(L)$
   MUST be declared from the generic constructions; the positive-cone description of $O^+(L)$ MUST
   be a theorem under its hyperbolic hypotheses; generators of a subgroup MUST be given only when
   constructed (#106).
@@ -380,14 +381,15 @@ its hypotheses are explicit.
 - **FR-031**: Every definition and proof obligation MUST be searched before it is written
   (constitution M8), with the reference ports of research D24; every workaround MUST carry the
   five fields of LC-12, and every missing theorem MUST be filed under LC-11.
-- **FR-032**: Each change MUST pass tier 1; each phase MUST end with `just test`; the library MUST
+- **FR-032**: Each change MUST pass tier 1; each milestone MUST end with `just test-push`; the library MUST
   hold no `sorry` and no project axiom (constitution M3, E1).
 - **FR-033**: The open lattice and form items of research D25 MUST be closed at their owners:
   the orthogonal-sum symmetric monoidal structure on quadratic modules, the $\Gamma_2$
   representability of quadratic maps and Roby's base change, the characterization of cocartesian
   morphisms in a Grothendieck construction by invertible fibre parts, the argument half of Milgram's
   formula, the transport of $O(L)$ along the sign twist $L \mapsto L(-1)$, the coordinate-free
-  Lorentz cone, and the infinitude of $O(L)$ for indefinite lattices from a read source (research
+  Lorentz cone, and the infinitude of $O(L)$ for indefinite lattices of rank at least 3, and of rank 2
+  when $-\det$ is not a square, by the direct proof of tasks T046 and T534 (research
   D21).
 
 ### Key Entities
@@ -425,9 +427,9 @@ its hypotheses are explicit.
 
 ## Assumptions
 
-- Feature 002 reaches Milestone 2 (002 T086) before the first task of this feature; this feature
-  then runs as 002 T107 (research D2).
-- Feature 001 registers the semantic-registry rows of the lattice loci (001 T057–T062); this
+- The prerequisites of each task are the ones listed in [tasks.md](tasks.md); no milestone of
+  feature 002 precedes this feature.
+- Feature 001 registers the semantic-registry rows of the lattice loci (001 T058, T060 and T062); this
   feature owns their mathematics and registers no row that 001 owns.
 - The live library holds the cited sources ([@MH73], [@Nik80], [@Rot15], [@Wei82], [@Ger08],
   [@Jac85], [@Cas08a], [@Hum90], [@Bou08], [@Sch21], [@Mor19], [@LZ16], [@PK16], [@CS88], [@Ros21],

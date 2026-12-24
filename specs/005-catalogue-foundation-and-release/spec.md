@@ -1,5 +1,7 @@
 # Feature Specification: Classifier foundation, proof-carrying registry and catalogue release
 
+> **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The order and the number of the tasks are those of [tasks.md](tasks.md) and not those of this document.
+
 **Feature Branch**: `005-catalogue-foundation-and-release` (work lands on `main`)
 
 **Created**: 2026-11-25
@@ -378,4 +380,4 @@ module and card.
 
 ## Retained higher universe and realization requirement
 
-The existing classifier/realization scope includes the full retained CAS FR-012, with its universe-stratified higher mapping data, selected homotopy-fibre points, complete extension/operadic boundaries and coherences, exact ordinary reduction adequacy and actual stable/derived semantic object. Its concrete receiving decomposition is [T204–T209](tasks.md#complete-higher-interface-and-realization-adequacy), fixed by [higher-obligations.md](higher-obligations.md). Preserve the original ordinary and bounded-complex scopes and all existing statuses. These mathematical deliveries follow the CAS core T172 gate; they neither require general higher-cell execution in the core nor let an ordinary bicategory stand for the full higher realization.
+The existing classifier/realization scope includes the full retained CAS FR-012, with its universe-stratified higher mapping data, selected homotopy-fibre points, complete extension/operadic boundaries and coherences, exact ordinary reduction adequacy and actual stable/derived semantic object. Its concrete receiving decomposition is [T204–T209](tasks.md), fixed by [higher-obligations.md](higher-obligations.md). Preserve the original ordinary and bounded-complex scopes and all existing statuses. These mathematical deliveries follow the CAS core T172 gate; they neither require general higher-cell execution in the core nor let an ordinary bicategory stand for the full higher realization.

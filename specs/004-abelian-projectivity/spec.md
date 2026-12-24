@@ -57,7 +57,8 @@ hermitian forms with integral imaginary part.
 **Acceptance Scenarios**:
 
 1. **Given** a Riemann form $E$ of the torus (the `IsAbelianVariety` predicate), **When** the
-   mathematician forms $H(x, y) = E(ix, y) + iE(x, y)$, **Then** $H$ is positive definite and gives a
+   mathematician forms $H(x, y) = E(x, iy) - iE(x, y)$ (the library's Riemann form has
+   $E(x, ix) > 0$, so $\operatorname{Im} H = -E$), **Then** $H$ is positive definite and gives a
    line bundle by Appell–Humbert.
 
 ---
@@ -125,7 +126,9 @@ manifolds and the hypotheses of Chow's theorem.
   $0 \to \operatorname{Pic}^0(T) \to \operatorname{Pic}(T) \to \operatorname{NS}(T) \to 0$.
 - **FR-004**: A theorem MUST compare `IsAbelianVariety` (a Riemann form integral on the period
   lattice) with the existence of a positive definite $H$ in $\operatorname{NS}(T)$, and with the
-  weight-one polarized Hodge structure of feature 003 T036.
+  weight-one polarized Hodge structure of feature 003 T529. With the library's sign
+  $E(x, ix) > 0$ the form is $H(x, y) = E(x, iy) - iE(x, y)$ and $\operatorname{Im} H = -E$; the
+  Pfaffian is taken of $\operatorname{Im} H$.
 - **FR-005**: The canonical theta functions MUST be identified with $H^0(T, L(H, \alpha))$, and
   $h^0 = \operatorname{Pf}(E)$ MUST be proved for positive definite $H$.
 - **FR-006**: The Lefschetz theorem MUST be proved: for positive definite $H$, $L^{\otimes 3}$ is very
@@ -166,9 +169,9 @@ manifolds and the hypotheses of Chow's theorem.
 
 ## Assumptions
 
-- Feature 003 T036 and T037 (Hodge categories, complex tori) are delivered first; this feature runs
+- Feature 003 T529 and T037 (polarized Hodge structures, complex tori) are delivered first; this feature runs
   as feature 002 T111 (research D2).
-- The complex analytic spaces of feature 002 T125 supply the closed analytic subsets that Chow's
+- The holomorphic sheaf and local models of feature 002 T125 and T552 supply the closed analytic subsets that Chow's
   theorem uses.
 - The live library holds the sources of research D4; a source that a worker cannot reach is made
   reachable, or added to the library, first (002 research D16), then read.

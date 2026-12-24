@@ -28,7 +28,7 @@ four theorem programmes.
 **Storage**: Lean source under `LeanCategories/` (lattice owners mainly under `Lattices/Valued/` and
 `Modules/{Bilinear,Quadratic}/Valued/`)
 **Testing**: tier-1 elaboration of each changed module and of the test modules of the changed
-owner; `just test` at the end of each phase; CI `just test-ci`
+owner; `just test-push` at the end of each milestone; CI `just test-ci`
 **Target Platform**: Linux, research image `ghcr.io/dzackgarza/sage:develop` (constitution E5)
 **Project Type**: Lean library (formal mathematics)
 **Performance Goals**: tier-1 loop of each change under 300 s (constitution E1, E4)
@@ -53,7 +53,7 @@ owner; `just test` at the end of each phase; CI `just test-ci`
 | M11 | Definition-first Spec Kit order; 002 T107 checks aggregate acceptance | D2 |
 | M12 | Missing theorems and workarounds recorded under LC-05, LC-11, LC-12 | FR-031 |
 | M13 | No artifact certifies itself; review is independent | Contract O review step |
-| E1, E4 | Tier 1 per change; `just test` per phase | Checks |
+| E1, E4 | Tier 1 per change; `just test-push` per milestone | Checks |
 | E2 | Mathematical assertions at the owners: positive and separating examples | Contract O |
 | E5 | One platform: Linux and the research image | Technical Context |
 | E3 | No policy change in this feature | none |
@@ -79,7 +79,7 @@ The subtraction of the vault plan from the source at `533e9259`. Evidence is the
 | Plan item | In the source | Remaining |
 | --- | --- | --- |
 | metric $I$-duality, $I$-modularity | `IdealDual.lean`: fractional ideals, `IsFractionalIModular`, `FractionalIModularLatticeCat`; `idealDual` as integral case | comparisons with `metricDual`; $K/I$ and $K/2I$ forms on $A_L^I$ |
-| determinant line, Steinitz, discriminant ideal | `DeterminantLine.lean` (Steinitz class as Picard class), `FittingIdeal.lean` | $\operatorname{Cl} \cong \operatorname{Pic}$; invertibility of $\bigwedge^n P$; classification; Gram recovery |
+| determinant line, Steinitz, discriminant ideal | `DeterminantLine.lean` (Steinitz class as Picard class), `FittingIdeal.lean` | $\operatorname{Cl} \cong \operatorname{Pic}$ is `ClassGroup.equivPic`; invertibility of $\bigwedge^n P$; classification; Gram recovery |
 | equivariant lattices | `Equivariant.lean` (invariants, coinvariants, centralizer, normalizer) | $G \to O(L)$ equivalence; discriminant action; equivariant scalar change; $C_2$ comparison with `Involution.lean` |
 | elementary and dyadic | `Elementary.lean`, `Dyadic.lean` | none at the owner; dyadic classification in N18 |
 | ring adeles, adelic genus | number rings: `IntegralAdeleRing.lean`, `Adele.lean`, `AdelicClass.lean`, `IdeleGroup.lean`; $\mathbb Z$ comparison `LocalGlobal.lean` | arithmetic base; placewise theorem in general; double-coset classification; nonfree stabilizer |
@@ -88,12 +88,15 @@ The subtraction of the vault plan from the source at `533e9259`. Evidence is the
 | Jordan, Witt, dyadic classification | `JordanRecursion.lean` (2 invertible), `Witt.lean`, `DyadicSquares.lean` | uniqueness data; dyadic layer |
 | signatures and loci | `Signature.lean` ($\mathbb Z$), `DefiniteIndefinite.lean` | real places of an arithmetic base; totally definite, Lorentzian |
 | analytic comparison, complex tori | `Topological.lean`, `ComplexStructure.lean`, `ComplexTorus.lean` | covolume relation; Hodge categories; period domains |
-| class sets, mass, densities | `Mass.lean` (explicit family), `ClassFiniteness.lean` (Hermite bound), `LocalDensity.lean`, `DensityProduct.lean` | genus finiteness; mass of a genus; Siegel formula |
+| class sets, mass, densities | `Mass.lean` (explicit family), `ClassFiniteness.lean` (Hermite bound), `LocalDensity.lean`, `DensityProduct.lean` | genus finiteness; mass of a genus; counting densities compared with the Haar volumes; Siegel formula |
 | theta series | `Theta.lean` | Mathlib analytic comparison; modularity |
 | named lattices | `Standard.lean`, `RootLattice.lean`, `ADERealization.lean`; $E_8$ comparison `LeanCategoriesSpherePacking/E8/Comparison.lean` | generic-construction derivations of invariants; realization independence |
 | presentations | `CoordLatticeCat`, `TruncatedResolutions.lean` | $\mathbf{SymMat}_n$, $\operatorname{Gram}_n$ and their equivalence; arbitrary-index coordinate lattices; framed lattice pullbacks |
 
 ## Phases and order
+
+The milestones and units of [tasks.md](tasks.md) give the execution order; the phases below group
+the requirements by owner row. New tasks T500 to T546 belong to the phase of the task they extend.
 
 | Phase of tasks.md | Content | Owner rows | Gate to leave |
 | --- | --- | --- | --- |

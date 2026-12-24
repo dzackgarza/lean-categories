@@ -1,24 +1,42 @@
 # Quickstart: validate scheme and stack geometry
 
-Run from the repository root on the research image; `pgrep -a -x 'lean|lake'` prints nothing first.
+Run from the repository root. Each `just test-file` command takes one repository-relative file, ends
+with exit code 0 and prints no warning.
 
 ## 1. Universal properties (US1)
 
-After T006 and T007, elaborate `LeanCategories/AlgebraicGeometry/Blowup.lean` and
-`Covers.lean` with `just loop <module>` (feature 001 T001). Expected: exit 0; the universal
-property of the blowup of $\mathbb A^2_k$ at the origin is a theorem.
+```sh
+just test-file LeanCategories/AlgebraicGeometry/BlowupTests.lean
+just test-file LeanCategories/AlgebraicGeometry/CoversTests.lean
+just test-file LeanCategories/AlgebraicGeometry/FiniteQuotientTests.lean
+just test-file LeanCategories/Schemes/MinimalResolutionTests.lean
+```
+
+The universal property of the blowup is applied to $\mathbb A^2_k$ at the origin; the identity of
+$\mathbb A^2_k$ has no factorization through it.
 
 ## 2. Stack conditions (US2, US3, US4)
 
-After T010, T015 and T018, the stack conditions of $BG$, $[X/G]$, the KSBA fibred category and
-$\overline{\mathcal M}_{g,n}$ are theorems; `#print axioms` lists only `propext`,
-`Classical.choice` and `Quot.sound`.
+```sh
+just test-file LeanCategories/AlgebraicGeometry/Stacks/QuotientTests.lean
+just test-file LeanCategories/AlgebraicGeometry/Pairs/KSBA.lean
+just test-file LeanCategories/AlgebraicGeometry/Stacks/StableCurvesTests.lean
+```
+
+The stack conditions of $BG$, $[X/G]$, the KSBA fibred category and $\overline{\mathcal M}_{g,n}$ are
+theorems; `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## 3. Invalid placements
 
-A coarse moduli space is not a variety by construction; a stack is not Deligne–Mumford by
-construction; a pair that is not slc is not stable. Each is a test of the module that owns it.
+```sh
+just test-file LeanCategories/AlgebraicGeometry/Pairs/StableTests.lean
+just test-file LeanCategories/AlgebraicGeometry/Pairs/LogPairTests.lean
+just test-file LeanCategories/AlgebraicGeometry/Stacks/ModuliTests.lean
+```
 
-## 4. The milestone gate
+A pair that is not slc is not stable, a pair whose $K_X + \Delta$ is not $\mathbb Q$-Cartier is not a
+log pair, and $BG$ for a finite group $G \ne 1$ has no fine moduli scheme.
 
-`just test` passes on the milestone revision.
+## 4. The whole library
+
+`just test-push` and `just test-ci` pass.

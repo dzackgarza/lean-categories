@@ -1,353 +1,1329 @@
-# Tasks: Scheme and stack geometry
+# Tasks for [scheme and stack geometry](https://github.com/dzackgarza/lean-categories/issues/39)
 
-**Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md),
-[quickstart.md](quickstart.md)
+This file is an [itree v1 task document](https://github.com/dzackgarza/itree/blob/e32c566/src/itree/tasks.py). Specification: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md). The related subjects are schemes ([#38](https://github.com/dzackgarza/lean-categories/issues/38)), stacks ([#39](https://github.com/dzackgarza/lean-categories/issues/39)) and compactifications ([#9](https://github.com/dzackgarza/lean-categories/issues/9)).
 
-**Tests**: each task's check is the tier-1 elaboration of its modules and the theorems it names;
-the milestone runs `just test`. Each task applies Contract O of feature 003.
+**What this feature adds.** The categories `036-schemes`, `037-schemes-over-ring`, `quasicoherent-sheaves`, `divisors-line-bundles`, `algebraic-varieties` and the embedded schemes receive their interfaces from the generated tasks of `v3.86–v3.94` ([feature 012](../012-category-interfaces/spec.md)), which come before this list. This feature consumes those declarations and adds the formal geometry on top of them: morphism properties over a base, demi-normal schemes, blowups and covers, stacks, deformation theory, log pairs, stable pairs and stable curves. The later interface rows `algebraic-stacks.*` and `log-pairs.*` of `v5.472–v5.480` call the declarations of this list and define none of them again.
 
-Paths are relative to `LeanCategories/`.
+**Rules for every task.**
 
-## Format: `[ID] [P?] [Story] Description`
+- Read the [formalization rules](../../AGENTS.md) first. One task is one commit. Search Mathlib and `LeanCategories/` for each notion before it is defined; use an existing definition through a theorem or an abbreviation and do not state it twice.
+- Paths in a description are relative to `LeanCategories/`. New declarations are in the namespace `LeanCategories.AlgebraicGeometry` unless a task names another one. A declaration that a description calls new does not exist yet and is written by that task under the given name.
+- A file `XTests.lean` holds only assertions: `example` declarations proved from the public declarations. The acceptance command `just test-file LeanCategories/<file>` ends with exit code 0 and prints no warning.
+- A definition is never a field that stands for a missing theorem. A theorem that is used and not proved here appears as an explicit hypothesis with its name, never as an axiom.
+- Algebraicity, properness and separatedness of moduli stacks, resolution of singularities and the minimal model programme are not proved and not assumed (research D2).
 
-`[P]` marks a task whose drafting can run beside its neighbours; Lean checks run one at a time
-(constitution E10). Inputs from other features are cited as "002 Tnnn".
+**Notation.** `Sch/S` is Mathlib `Over S` for `S : Scheme.{u}`. The fppf topology on it is `S.overGrothendieckTopology (@Flat ⊓ @LocallyOfFinitePresentation)`, and on all schemes it is `Scheme.fppfTopology`. A category fibred in groupoids is a `Pseudofunctor` `LocallyDiscrete (Over S)ᵒᵖ ⥤ᵖ Cat` whose values are groupoids; `Pseudofunctor.IsPrestack`, `IsStack` and `DescentData` are Mathlib's. ω^{[m]} is the reflexive hull of ω^{⊗m}. `k` is a field.
 
-## Execution order
+**Mathlib facts that the tasks rely on.** Present: `IsProper`, `Flat`, `IsFinite`, `IsSeparated`, `Smooth`, `Etale`, `FormallyUnramified`, `LocallyOfFiniteType`, `LocallyOfFinitePresentation`, `Scheme.IdealSheafData`, `Scheme.Birational`, `IsRegularLocalRing`, `topologicalKrullDim`, `Pseudofunctor.CoGrothendieck`, `Limits.CategoricalPullback`, `Functor.relativelyRepresentable`, `GrpObj`, `ModObj`, `TrivSqZeroExt`, `Algebra.Extension.cotangentComplex`, `Algebra.H1Cotangent`, `reesAlgebra`. Absent, hence written here: blowups, algebraic spaces and stacks, scheme torsors, demi-normal schemes, discrepancies, the full cotangent complex and stable curves.
 
-Use the [repository-wide Spec Kit execution order](../002-foundational-corpus-sweeps/tasks.md#repository-wide-execution-order)
-under constitution M11. The task IDs here are the implementation units and their checkboxes
-own completion. The phase headings group related requirements, not a competing scheduler.
-Do the exact prerequisites of the selected task first, in their owning features. Definitions
-precede independent proof work, including across features. Immediate intake retains the feature’s source and review obligations (M9).
+<!-- itree-task-document:v1:start -->
+## Milestone v3.95: Schemes over a base, varieties, curves and surfaces
+Deliverable: morphism properties with their stability, the category of varieties over a field, its dimension, and curves and surfaces as two values of one family
+Inspect: open LeanCategories/Schemes/VarietyTests.lean and see that the projective line is a curve, the projective plane is a surface and Spec k[x]/(x²) is not a variety
+Acceptance: just test-push
 
-## Phase 1: Sources
+### Unit 001: T001
+Paths: FOUNDATIONS.md, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T001 id = "T001"
+    order = 0
+    prerequisites = []
+    requirements = ["FR-002", "FR-010", "FR-011", "FR-013", "FR-016"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Write the definitions of this feature that FOUNDATIONS.md lacks, with their sources, in Parts VII and XII. Add these headings with the given anchors and the text of research D3, D4, D7 and D8. (1) `{#def-variety}` Definition 33.6: a variety over k is an integral scheme whose structure morphism to Spec k is separated and of finite type; its dimension is the Krull dimension of its underlying space (Stacks Project, chapter Varieties, definition of a variety). (2) `{#def-demi-normal}` Definition 62.3a: a scheme is demi-normal when it satisfies Serre's condition S₂ and each point of codimension 1 is regular or a node; a node is a local ring S/(f) with S regular local of dimension 2, f in 𝔪² and the class of f in 𝔪²/𝔪³ not a square (Kollár, Singularities of the Minimal Model Program, §5.1). (3) `{#def-discrepancy}` Definition 62.3b: for f : Y → X proper birational with Y normal, K_Y + f_*⁻¹Δ = f^*(K_X+Δ) + Σ a(E,X,Δ) E over the exceptional prime divisors, and a(D,X,Δ) = −coeff_D(Δ) for a prime divisor D on X; the classes terminal, canonical, klt, plt, lc and dlt (Kollár–Mori, Birational Geometry of Algebraic Varieties, §2.3, dlt by Def. 2.37); slc by the normalization (Kollár, loc. cit., §5.2). (4) `{#def-stable-family}` Definition 62.3c: K-flat families of divisors (Kollár, Families of divisors, arXiv:1910.00937, Def. 1 and Def. 2) and families of stable pairs (the same paper, Def. 10, and Kollár, Families of Varieties of General Type, chapters 7 and 8). (5) `{#def-coble-pair}` Definition 62.3d: the table of research D8 with its two surfaces. Link Definition 62.3 to these entries and state there that the coefficients of a moduli problem are a vector (b₁,…,b_r) of rational numbers in (0,1] attached to marked divisors."
+    acceptance = "`for a in def-variety def-demi-normal def-discrepancy def-stable-family def-coble-pair; do test \"$(grep -c \"{#$a}\" FOUNDATIONS.md)\" = 1 || exit 1; done` exits 0, each entry names its source with a section or definition number, and `just test-commit` passes."
 
-- [ ] T001 Read through the live library (the `zotero` skill, `health()` first) the definitions
-  of research D3, D4, D7 and D8: the Stacks Project definitions of a variety, an algebraic space,
-  an algebraic stack and a Deligne–Mumford stack; Kollár–Mori §2.3; Kollár, *Singularities of the
-  MMP*, §5; Kollár, *Families of Varieties of General Type*, the chapters on stable families;
-  arXiv:2312.03638 §§5, 7. Record each item key, tag and locator in #38 or #39, and run the search
-  of constitution M8 for every notion of FR-001–FR-014. A source that the library does not hold
-  is added to it first (002 research D16).
+### Unit 002: T002
+Paths: LeanCategories/AlgebraicGeometry/Scheme/MorphismProperty.lean, LeanCategories/AlgebraicGeometry/Scheme/MorphismPropertyTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T002 id = "T002"
+    order = 1
+    prerequisites = ["T001"]
+    requirements = ["FR-001"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Scheme/MorphismProperty.lean`. For each P in the list `@IsProper`, `@Flat`, `@IsFinite`, `@IsSeparated`, `@Smooth`, `@Etale`, `@LocallyOfFinitePresentation` and the new `unramified := @FormallyUnramified ⊓ @LocallyOfFiniteType`, state the instances `MorphismProperty.IsStableUnderBaseChange P`, `MorphismProperty.IsStableUnderComposition P` and that P contains the isomorphisms; prove them from Mathlib's instances. Define `HasStructuralProperty (P) (X : Over S) : Prop := P X.hom`. Unramified contains the finite type condition because the Stacks Project definition does and a formally unramified morphism need not be of finite type. Prove for `HasStructuralProperty P` that base change `Over.pullback f` preserves it."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Scheme/MorphismPropertyTests.lean` passes. The tests state for all eight P stability under base change and composition, that the closed immersion Spec 𝔽₂ → Spec ℤ is finite, proper and unramified and is not flat, and that Spec ℤ[1/2] → Spec ℤ is étale and is not proper."
 
-## Phase 2: Schemes (US1, #38)
+### Unit 500: T500
+Paths: LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/Catalogue/Semantics/Algebra/SchemesTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T500 id = "T500"
+    order = 2
+    prerequisites = ["T002"]
+    requirements = ["FR-001", "FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "The test file `SchemesTests.lean` is new. In `Catalogue/Semantics/Algebra/Schemes.lean` add to the rows `cat.schemes_over` the functors that change the base: for f : S' → S the pullback functor `Over.pullback f : Sch/S ⥤ Sch/S'` and the functor `Over.map f : Sch/S' ⥤ Sch/S` with the adjunction `Over.mapPullbackAdj f`, and the composition isomorphism `Over.pullbackComp`. A base change functor is a chosen pullback, so two composites agree by a natural isomorphism and are not equal; the row records that isomorphism. For each property P of T002 add the property subcategory of `Sch/S` of the objects with `HasStructuralProperty P` and its base-change functor."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/Algebra/SchemesTests.lean` passes. The tests form 𝔸¹_ℤ over Spec ℤ, pull it back along Spec ℚ → Spec ℤ and prove that the result is isomorphic over Spec ℚ to 𝔸¹_ℚ, and check that the smooth objects are preserved."
 
-- [ ] T002 [US1] FR-001: register $\mathbf{Sch}_{/S}$ with base change and the morphism properties
-  of FR-001 as Mathlib `MorphismProperty`s with their stability theorems. Files:
-  `AlgebraicGeometry/Scheme/`, `Catalogue/Semantics/Algebra/Schemes.lean`. Inputs: T001, 001 T023
-  (slices and Spec), 001 T046 ($\mathbf{Sch} \to \mathbf{Top}$).
-  Check: a new `AlgebraicGeometry/Scheme/MorphismPropertyTests.lean`.
-- [ ] T003 [US1] FR-002: varieties by D3, their dimension, and curves and surfaces as values of
-  one family of proper varieties; compare `Schemes/Varieties.lean` and
-  `AlgebraicGeometry/ClassicalVariety.lean` with D3 and keep one owner. Inputs: T002. Decision: D3.
-  Check: $\mathbb P^1_k$ is a curve and $\mathbb P^2_k$ a surface; $\operatorname{Spec} k[x]/(x^2)$
-  is not a variety.
-- [ ] T004 [US1] FR-003: coherent sheaves, reflexive sheaves as the isomorphism locus of
-  $F \to F^{\vee\vee}$ and reflexive powers. Files: `AlgebraicGeometry/Modules/`. Inputs: T002.
-  Check: a new `AlgebraicGeometry/Modules/ReflexiveTests.lean`.
-- [ ] T005 [US1] FR-003: Weil and Cartier divisors, $\mathbb Q$-divisors, the class group, the
-  Picard group, the canonical and dualizing sheaves and the demi-normal data of D4, at the corpus
-  owners. Files: `Schemes/Divisors.lean`, `Schemes/WeilDivisorClassGroupData.lean`. Inputs: T004,
-  002 T029, 002 T030. Decision: D4. Check: $\operatorname{Cl}(\mathbb P^n_k) \cong \mathbb Z$.
-- [ ] T006 [US1] FR-004: the blowup of a scheme along a closed subscheme with its universal
-  property. Files: a new `AlgebraicGeometry/Blowup.lean`. Inputs: T002. Check: the blowup of
-  $\mathbb A^2_k$ at the origin and its universal property.
-- [ ] T007 [US1] FR-004: cyclic covers with their governing algebra and root datum, finite
-  quotients with their action, minimal resolutions of rational double points with their
-  minimality, and covers and families as arrow-category loci. Files: a new
-  `AlgebraicGeometry/Covers.lean`, `AlgebraicGeometry/Blowup.lean`. Inputs: T005, T006. Check:
-  the double cover of $\mathbb P^1_k$ branched at two points.
+### Unit 003: T003
+Paths: LeanCategories/Schemes/Variety.lean, LeanCategories/Schemes/Varieties.lean, LeanCategories/AlgebraicGeometry/ClassicalVariety.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T003 id = "T003"
+    order = 3
+    prerequisites = ["T002"]
+    requirements = ["FR-002"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `Schemes/Variety.lean` as the one owner of varieties. For a field k define `IsVariety k (X : Over (Spec (.of k))) : Prop` as the conjunction of `IsIntegral X.left`, `IsSeparated X.hom`, `LocallyOfFiniteType X.hom` and `QuasiCompact X.hom`, and `VarietyCat k` as the corresponding full subcategory of schemes over k with all morphisms over k. Irreducibility over an algebraic closure is not required. In `Schemes/Varieties.lean` the predicates `IsProjectiveVariety` and `IsQuasiProjectiveVariety` ask only for an immersion into projective space over a commutative ring and do not ask for integrality: rename them `IsProjectiveScheme` and `IsQuasiProjectiveScheme`, change every use, and prove that an integral projective scheme over a field is a variety. In `AlgebraicGeometry/ClassicalVariety.lean` change only the module text: `AffineVariety` there is the classical notion of an irreducible closed subset of kⁿ, and it is not a second owner of varieties."
+    acceptance = "`just test-file LeanCategories/Schemes/Variety.lean` passes, `grep -rn \"IsProjectiveVariety\\|IsQuasiProjectiveVariety\" LeanCategories` finds nothing, and `just test-commit` passes for the files that used the old names."
 
-## Phase 3: Stacks (US2, #39)
+### Unit 501: T501
+Paths: LeanCategories/Schemes/Variety.lean, LeanCategories/Schemes/VarietyTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T501 id = "T501"
+    order = 4
+    prerequisites = ["T003"]
+    requirements = ["FR-002"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "In `Schemes/Variety.lean` define `varietyDim X : WithBot ℕ∞ := topologicalKrullDim X.left` and, for d : ℕ, the category `ProperVarietyCat k d`: the full subcategory of `VarietyCat k` of the X with `IsProper X.hom` and `varietyDim X = d`. Define the abbreviations `CurveCat k := ProperVarietyCat k 1` and `SurfaceCat k := ProperVarietyCat k 2`; no other declaration defines curves or surfaces. Prove that isomorphic varieties have equal dimension, and that for a nonempty affine open Spec A of X one has `varietyDim X = ringKrullDim A`; the second statement needs X of finite type over a field and is false for a general integral scheme, for instance for the spectrum of a discrete valuation ring and its generic point."
+    acceptance = "`just test-file LeanCategories/Schemes/VarietyTests.lean` passes with the test that Spec k is a variety of dimension 0 and with the counterexample: ℤ_(2) has Krull dimension 1 and its open point Spec ℚ has dimension 0."
 
-- [ ] T008 [US2] FR-005: categories fibred in groupoids over $\mathbf{Sch}_{/S}$, descent data,
-  prestacks and stacks for the fppf topology. Files: a new `AlgebraicGeometry/Stacks/Basic.lean`.
-  Inputs: T002. Decision: D5. Check: the stack of quasi-coherent sheaves satisfies descent.
-- [ ] T009 [US2] FR-006: algebraic spaces, algebraic and Deligne–Mumford stacks, representable
-  morphisms, diagonals, atlases and the fully faithful chain of FR-006. Files: a new
-  `AlgebraicGeometry/Stacks/Algebraic.lean`. Inputs: T008. Decision: D6. Check: a scheme is an
-  algebraic space through the embedding; a coarse moduli space is not taken to be a variety.
-- [ ] T010 [US2] FR-007: group objects and actions, torsors, $BG$ and $[X/G]$ with their stack
-  conditions and the coarse orbit sheaf. Files: a new `AlgebraicGeometry/Stacks/Quotient.lean`.
-  Inputs: T009. Check: $[\operatorname{Spec} k / G]$ is $BG$ for a finite group $G$.
-  Acceptance also includes the geometric torsor transport and inverse comparisons, as specified in the [ordinary mathematical interfaces](../001-catalogue-inputs-for-the-cas/spec.md#mathematical-interfaces-of-the-category-versions).
-- [ ] T011 [US2] FR-008: moduli problems, fine moduli objects and coarse moduli spaces. Files: a
-  new `AlgebraicGeometry/Stacks/Moduli.lean`. Inputs: T009. Check: the moduli problem of
-  $G$-torsors is the stack $BG$, which has no fine moduli scheme for a nontrivial finite $G$.
-- [ ] T012 [US2] FR-009: square-zero extensions, deformation groupoids, the cotangent complex and
-  the two deformation problems of D9 through the transitivity triangle. Files: a new
-  `AlgebraicGeometry/Deformation.lean`, `CategoryTheory/Deformation.lean`. Inputs: T002.
-  Decision: D9. Check: the tangent space of $\operatorname{Spec} k[x]$ at the origin is $k$.
+### Unit 502: T502
+Paths: LeanCategories/Schemes/VarietyTests.lean, LeanCategories/Schemes/Variety.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T502 id = "T502"
+    order = 5
+    prerequisites = ["T501"]
+    requirements = ["FR-002"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove `projectiveSpace_varietyDim : varietyDim (ProjectiveSpace k n) = n` from the affine chart Spec k[x₁,…,xₙ] and `MvPolynomial.ringKrullDim_of_isNoetherianRing`, and prove that `ProjectiveSpace k n` is integral, separated and proper over k, using Mathlib's properness of `Proj` and `relativeProjIsoProj`. Add the refusal: k[x]/(x²) has the nonzero nilpotent class of x, so its spectrum is not integral."
+    acceptance = "`just test-file LeanCategories/Schemes/VarietyTests.lean` passes. It contains ℙ¹_k as an object of `CurveCat k`, ℙ²_k as an object of `SurfaceCat k`, and `¬ IsVariety k (Spec k[x]/(x²))`."
 
-## Phase 4: Pairs and the KSBA stack (US3, #39, #9)
+## Milestone v3.96: Reflexive sheaves, divisor classes, canonical sheaves and demi-normal schemes
+Deliverable: reflexive powers, the class group of projective space, ℚ-divisors with their index, the canonical sheaf and demi-normal schemes with their conductor
+Inspect: open LeanCategories/AlgebraicGeometry/Modules/ReflexiveTests.lean and LeanCategories/AlgebraicGeometry/Pairs/DemiNormalTests.lean: the ideal of a ruling of the quadric cone is reflexive with trivial second reflexive power, the cross xy = 0 is demi-normal and the cusp is not
+Acceptance: just test-push
 
-- [ ] T013 [US3] FR-010: log pairs, discrepancies on divisorial valuations, and the classes of
-  D7. Files: a new `AlgebraicGeometry/Pairs/Singularities.lean`. Inputs: T005, T006. Decision: D7.
-  Check: an $A_1$ surface singularity is canonical; a pair whose $K_X + \Delta$ is not
-  $\mathbb Q$-Cartier is refused.
-- [ ] T014 [US3] FR-011: stable pairs and stable families with Kollár's condition. Files: a new
-  `AlgebraicGeometry/Pairs/Stable.lean`. Inputs: T013. Decision: D7. Check: a smooth curve of
-  genus $2$ with $\Delta = 0$ is stable; $\mathbb P^1$ with $\Delta = 0$ is not.
-- [ ] T015 [US3] FR-012: the KSBA moduli fibred category and its stack condition. Files: a new
-  `AlgebraicGeometry/Pairs/KSBA.lean`. Inputs: T008, T014. Decisions: D2, D8. Check: tier 1 with
-  the descent theorem.
-- [ ] T016 [US3] FR-013: the Coble instance predicate. Files: `AlgebraicGeometry/Pairs/KSBA.lean`.
-  Inputs: T015, T001. Decision: D8. Check: the invariants are those read from the source.
+### Unit 004: T004
+Paths: LeanCategories/AlgebraicGeometry/Modules/Reflexive.lean, LeanCategories/AlgebraicGeometry/Modules/ReflexiveTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T004 id = "T004"
+    order = 6
+    prerequisites = ["T002"]
+    requirements = ["FR-003"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Modules/Reflexive.lean`. On a locally Noetherian scheme X use the coherent sheaves `CoherentModuleCat` of `Schemes/Coherent.lean` and the dual F^∨ = Hom(F, 𝒪_X) of `AlgebraicGeometry/Modules/Dual.lean`. Define the natural evaluation map `toDoubleDual F : F ⟶ F^∨∨` and `IsReflexive F : Prop := IsIso (toDoubleDual F)`, so the reflexive sheaves are the isomorphism locus of a natural transformation. Prove that locally free sheaves of finite rank are reflexive, that F^∨ is reflexive for every coherent F when X is integral, and that on Spec A the condition agrees with bijectivity of M → Hom(Hom(M,A),A) for a finitely generated A-module M. Input: the generated declarations of `quasicoherent-sheaves.reflexive` and `quasicoherent-sheaves.sheaf-hom-and-ext`."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Modules/ReflexiveTests.lean` passes: 𝒪_X is reflexive, and the ideal (x,y) of k[x,y] is not reflexive because its double dual is k[x,y]."
 
-## Phase 5: Stable curves (US4, #39)
+### Unit 503: T503
+Paths: LeanCategories/AlgebraicGeometry/Modules/Reflexive.lean, LeanCategories/AlgebraicGeometry/Modules/ReflexiveTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T503 id = "T503"
+    order = 7
+    prerequisites = ["T004"]
+    requirements = ["FR-003"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "For F coherent of rank one on a normal integral locally Noetherian scheme define `reflexivePower F m` for m : ℤ by (F^{⊗m})^∨∨ for m ≥ 0 and (F^{⊗(−m)})^∨ for m < 0. Prove reflexivePower F 0 ≅ 𝒪, reflexivePower F 1 ≅ F for reflexive F, the canonical isomorphism (reflexivePower F a ⊗ reflexivePower F b)^∨∨ ≅ reflexivePower F (a+b), and F^{⊗m} ≅ reflexivePower F m for invertible F. The declaration is the one that `divisors-line-bundles.reflexive-power` names; add the comparison 𝒪(D)^{[m]} ≅ 𝒪(mD) for a Weil divisor D."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Modules/ReflexiveTests.lean` passes with the four isomorphisms applied to 𝒪(1) on ℙ¹_k."
 
-- [ ] T017 [P] [US4] FR-014: stable marked graphs, isomorphisms, contractions and the
-  specialization poset. Files: a new `Combinatorics/StableGraph.lean`. Check: the four stable
-  graphs of $\overline{\mathcal M}_{0,4}$ and their poset.
-- [ ] T018 [US4] FR-014: the moduli fibred category $\overline{\mathcal M}_{g,n}$ of stable curves
-  and its stack condition; the dual-graph map to the poset of T017. Files: a new
-  `AlgebraicGeometry/Stacks/StableCurves.lean`. Inputs: T008, T017. Decision: D2. Check: tier 1.
+### Unit 504: T504
+Paths: LeanCategories/AlgebraicGeometry/Modules/ReflexiveTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T504 id = "T504"
+    order = 8
+    prerequisites = ["T503"]
+    requirements = ["FR-003"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Add the quadric cone as the separating test. Let A = k[x,y,z]/(xz − y²) and I = (x,y). Prove that A is a normal domain, that I is reflexive and is not principal, that I² = x·(x,y,z), and that the second reflexive power of I is xA ≅ A. The ordinary square I² is not reflexive, so the test separates tensor powers from reflexive powers."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Modules/ReflexiveTests.lean` passes with the four statements about (x,y) in k[x,y,z]/(xz − y²)."
 
-## Phase 6: Registry and milestone
+### Unit 005: T005
+Paths: LeanCategories/Schemes/WeilDivisorClassGroupData.lean, LeanCategories/Schemes/WeilDivisorClassGroupTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T005 id = "T005"
+    order = 9
+    prerequisites = ["T502"]
+    requirements = ["FR-003"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Work with the Weil divisors, principal divisors and class group that the generated tasks `divisors-line-bundles.weil`, `.cartier` and `.cartier-to-weil` place in `Schemes/Divisors.lean` and `Schemes/WeilDivisorClassGroupData.lean`; add no second definition. Their domain is a Noetherian integral separated scheme regular in codimension one. Prove `classGroup_projectiveSpace : Cl(ℙⁿ_k) ≃+ ℤ` for n ≥ 1: the degree of a prime divisor is the degree of its homogeneous equation, a rational function has degree 0, and a divisor of degree 0 is principal. The hypothesis n ≥ 1 is necessary: ℙ⁰_k is a point and its class group is 0."
+    acceptance = "`just test-file LeanCategories/Schemes/WeilDivisorClassGroupTests.lean` passes: a hyperplane of ℙ²_k has class 1, a smooth conic has class 2, and Cl(ℙ⁰_k) is trivial."
 
-- [ ] T019 FR-015: registry rows for the categories of this feature with their structural
-  functors; update the "Lean realization status" paragraphs of `FOUNDATIONS.md` Part VII that the
-  feature changes. Files: `Catalogue/Semantics/Algebra/Schemes.lean`, a new
-  `Catalogue/Semantics/Algebra/Stacks.lean`. Inputs: T002–T018. Check:
-  `Catalogue/Registry/SnapshotTests.lean` lists the rows.
-- [ ] T020 Milestone: every requirement holds, the success-criteria table is measured at the
-  milestone revision, and `just test` passes. Performs no other work.
+### Unit 505: T505
+Paths: LeanCategories/Schemes/RationalDivisor.lean, LeanCategories/Schemes/RationalDivisorTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T505 id = "T505"
+    order = 10
+    prerequisites = ["T005"]
+    requirements = ["FR-003"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Use the ℚ-divisors Div(X) ⊗ ℚ of `divisors-line-bundles.q-divisor`, represented by finitely supported functions from prime divisors to ℚ. In the new file `Schemes/RationalDivisor.lean` prove for X Noetherian normal integral and separated: `IsQCartier D` holds exactly when mD is an integral Cartier divisor for some m ≥ 1; the set of all such integers m is a subgroup of ℤ, so its positive generator `cartierIndex D` divides every such m; pullback of ℚ-Cartier divisors along a dominant morphism of normal integral schemes is defined by f^*D = (1/m) f^*(mD), is independent of m and is ℚ-linear."
+    acceptance = "`just test-file LeanCategories/Schemes/RationalDivisorTests.lean` passes: on the quadric cone xz = y² the ruling x = y = 0 has Cartier index 2."
 
-## Dependencies & Execution Order
+### Unit 506: T506
+Paths: LeanCategories/Schemes/CanonicalSheaf.lean, LeanCategories/Schemes/CanonicalSheafTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T506 id = "T506"
+    order = 11
+    prerequisites = ["T503", "T505"]
+    requirements = ["FR-003"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `Schemes/CanonicalSheaf.lean`. For a scheme X, separated, of finite type and equidimensional of dimension n over k, let ω_X be the sheaf H^{−n} of the normalized dualizing complex of `quasicoherent-sheaves.dualizing`. For X normal and k perfect prove `canonicalSheafIso : ω_X ≅ (Ωⁿ_{X/k})^∨∨`, by the comparison on the smooth locus, whose complement has codimension at least 2, and by reflexivity of both sides. For X normal define the canonical class K_X in Cl(X) as the class of the divisor of a nonzero rational section of ω_X, and prove that it does not depend on the section."
+    acceptance = "`just test-file LeanCategories/Schemes/CanonicalSheafTests.lean` passes: K of ℙ²_k has degree −3 and K of ℙ¹_k has degree −2."
 
-- T001 first. T002 needs 001 T023 and 001 T046 and precedes Phases 2–5. T005 needs 002 T029 and
-  002 T030. T008 before T009–T011, T015, T018.
-- T013 needs T005, T006; T014 needs T013; T015 needs T008, T014; T016 needs T015.
-- T019 after T002–T018; T020 last.
+### Unit 507: T507
+Paths: LeanCategories/AlgebraicGeometry/Pairs/DemiNormal.lean, LeanCategories/AlgebraicGeometry/Pairs/DemiNormalTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T507 id = "T507"
+    order = 12
+    prerequisites = ["T001"]
+    requirements = ["FR-003", "FR-010"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Pairs/DemiNormal.lean`. Define `depth` of a Noetherian local ring as the largest length of a regular sequence in its maximal ideal, `IsSTwo X` as depth 𝒪_{X,x} ≥ min(2, dim 𝒪_{X,x}) for every point x, and `IsNodeRing R`: R ≅ S/(f) with S a regular local ring of dimension 2, f ∈ 𝔪² and f mod 𝔪³ not the square of an element of 𝔪/𝔪². Define `IsDemiNormal X` for locally Noetherian X as `IsSTwo X` together with: each local ring of dimension 1 is regular or satisfies `IsNodeRing`. Prove that a normal locally Noetherian scheme is demi-normal and that a demi-normal scheme is reduced. The condition on f mod 𝔪³ is needed: it excludes the cusp, for which f mod 𝔪³ is a square."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/DemiNormal.lean` passes with the two implications."
 
-## Public API substeps for CAS-directed owner tasks
+### Unit 508: T508
+Paths: LeanCategories/AlgebraicGeometry/Pairs/Conductor.lean, LeanCategories/AlgebraicGeometry/Pairs/ConductorTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T508 id = "T508"
+    order = 13
+    prerequisites = ["T506", "T507"]
+    requirements = ["FR-003", "FR-010"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Pairs/Conductor.lean`. For X demi-normal, separated and of finite type over k with normalization π : X^ν → X (Mathlib `AlgebraicGeometry/Normalization.lean`), define the conductor ideal Hom_{𝒪_X}(π_*𝒪_{X^ν}, 𝒪_X), the conductor subschemes D ⊂ X and D^ν ⊂ X^ν, and prove that D^ν is a reduced divisor. The proof is local at the nodes, where the conductor is the maximal ideal. Define the isomorphism ω_{X^ν}(D^ν) ≅ (π^*ω_X)^∨∨ and prove it over the locus where X is regular or a node; both sides are reflexive and the complement has codimension at least 2."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/ConductorTests.lean` passes: for the cross k[x,y]/(xy) the normalization is k[x] × k[y], the conductor ideal is (x,y), and D^ν consists of the two origins."
 
-[Feature 010](../010-public-api-functorial-transport/spec.md) establishes the core
-mechanism first. The [complete domain map](../010-public-api-functorial-transport/downstream-owners.md)
-names which category versions consume the tasks below. For each named unchecked
-task, the numbered substeps below are part of its full acceptance. Its original
-checkbox owns its whole scope; the exact domain children below own their named releases. These substeps do not replace its earlier
-requirements. Previously checked tasks referenced by the map remain unchanged:
-they contribute only their actual published results, and do not discharge new
-domain expansion owned by an unchecked task.
+### Unit 509: T509
+Paths: LeanCategories/AlgebraicGeometry/Pairs/DemiNormalTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T509 id = "T509"
+    order = 14
+    prerequisites = ["T507"]
+    requirements = ["FR-010"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Add the separating examples. (a) k[x,y]/(xy) is demi-normal. (b) k[x,y]/(y² − x³) is not demi-normal: it satisfies S₂, and y² − x³ is congruent to y² modulo 𝔪³. (c) Two planes that meet in one point, k[x,y,z,w]/((x,y) ∩ (z,w)), are regular in codimension 1 and are not demi-normal, because the local ring at the origin has dimension 2 and depth 1. Characteristic 2 is allowed in (a), since xy is not a square of a linear form there."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/DemiNormalTests.lean` passes with (a), (b) and (c)."
 
-For each version, use its complete linked domain and public-signature request,
-including later expansions. Independently establish the mathematics from this
-repository, Mathlib and cited sources. A consumer request is not evidence of a
-theorem. A separate formal implementer is assigned here and returns the exact
-commit, declarations, checks and release pin. For cas-dsl-directed work these
-later substeps follow cas-dsl T172; the exact finite prerequisite is instead
-owned by feature 010 T001–T012.
+## Milestone v3.97: Blowups, cyclic covers, finite quotients and the resolution of the A₁ singularity
+Deliverable: the blowup with its universal property, cyclic covers with theirs, quotients by finite groups with theirs, and minimal resolutions with their minimality condition
+Inspect: open LeanCategories/AlgebraicGeometry/BlowupTests.lean and LeanCategories/AlgebraicGeometry/CoversTests.lean
+Acceptance: just test-push
 
-Each decomposition ends with a checked export at the public mathematical owner.
-Constructor inputs have public producers; object and arrow expressions use only
-their declared source API; laws and comparisons hold on the full domain; positive
-and separating cases use the actual public declarations. Constructor history,
-packets, inherited layout and backend results provide no mathematical structure.
+### Unit 006: T006
+Paths: LeanCategories/AlgebraicGeometry/Blowup.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T006 id = "T006"
+    order = 15
+    prerequisites = ["T002"]
+    requirements = ["FR-004"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Blowup.lean`. For a scheme X and an ideal sheaf I : X.IdealSheafData with closed subscheme Z, define the Rees algebra ⊕_{m≥0} Iᵐ as a quasi-coherent graded 𝒪_X-algebra from Mathlib `reesAlgebra` on affine opens, and `blowup X I := relativeProj` of it with the projection `blowupMap : blowup X I ⟶ X` from `AlgebraicGeometry/RelativeProj/`. The construction assumes I of finite type, because then the Rees algebra is generated by finitely many elements of degree 1 over each affine open. Prove that blowupMap is an isomorphism over the complement of Z and that the blowup of an affine scheme Spec A is Proj of the Rees algebra of the ideal."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Blowup.lean` passes with the three declarations `blowup`, `blowupMap` and `blowupMap_isIso_over_compl`."
 
-| Task | Substep 1: constructors and inputs | Substep 2: actual map action | Substep 3: laws and publication |
-| --- | --- | --- | --- |
-| T002 | Actual base-scheme structure arrows, ring maps, localization and affine presentation inputs. | Spec actions, base-change/pushout maps, fibre-product projections and universal factors. | Prove variance, commuting-triangle and universal equations, including nilpotent and selected-prime cases. |
-| T003 | Actual scheme/property restrictions and dimension inputs. | The declared invariant and restriction maps. | Prove comparisons on the exact domain; reduction cannot silently replace the requested scheme. |
-| T004 | Coherent module/sheaf presentations and actual base/stalk inputs. | Induced stalk/module maps and local-freeness/Fitting comparisons. | Prove the prescribed sheaf and module laws through public ring/module APIs. |
+### Unit 510: T510
+Paths: LeanCategories/AlgebraicGeometry/Blowup.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T510 id = "T510"
+    order = 16
+    prerequisites = ["T006"]
+    requirements = ["FR-004"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove the universal property. Define the inverse image ideal I·𝒪_T for g : T → X and `IsEffectiveCartierIdeal J`: J is locally generated by one nonzerodivisor. Prove that I·𝒪 of the blowup is an effective Cartier ideal, and `blowup_universal`: a morphism g : T → X for which I·𝒪_T is an effective Cartier ideal factors through blowupMap by a unique morphism. State the consequences: the blowup of an effective Cartier divisor is an isomorphism, and the factorization is natural in T. The statement is about schemes T for which the ideal becomes Cartier and not about all T: the identity of 𝔸² does not factor through the blowup of the origin."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Blowup.lean` passes with `blowup_universal`."
 
-## Exact domain delivery children
+### Unit 511: T511
+Paths: LeanCategories/AlgebraicGeometry/BlowupTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T511 id = "T511"
+    order = 17
+    prerequisites = ["T510"]
+    requirements = ["FR-004"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Test the blowup of 𝔸²_k at the origin. Prove that it is covered by the two charts Spec k[x, y/x] and Spec k[y, x/y], that it is an integral regular scheme of dimension 2, that the exceptional divisor is isomorphic to ℙ¹_k, and apply `blowup_universal` to the map Spec k[s,t] → 𝔸², x = s, y = st, for which the ideal (x,y) pulls back to (s)."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/BlowupTests.lean` passes, including the statement that the identity of 𝔸²_k has no factorization."
 
-Each of the following children has its own complete dependent mathematical
-statement, receiving module and exact prerequisite edges. The [fixed API
-obligations](../010-public-api-functorial-transport/api-obligations.md) enumerate
-all619 original public rows and expand the actual types, equations, universal
-properties, selected-model comparisons and admission conditions. The complete
-version domains are preserved in [downstream-owners.md](../010-public-api-functorial-transport/downstream-owners.md).
-The previous three check names are fixed finite products of every enumerated
-Axx.values, Axx.actions and Axx.laws member; they no longer leave proposition
-selection to an implementer. Bind the accepted mathematical statement pin and
-these exact members before proof or executable implementation allocation.
+### Unit 007: T007
+Paths: LeanCategories/AlgebraicGeometry/Covers.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T007 id = "T007"
+    order = 18
+    prerequisites = ["T006", "T503"]
+    requirements = ["FR-004"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Covers.lean`. A root datum on X is a triple (L, s, m) with m ≥ 1, L invertible and s a global section of L^{⊗m}. Its governing algebra is A = ⊕_{i=0}^{m−1} L^{⊗(−i)} with the product L^{−i} ⊗ L^{−j} → L^{−(i+j)} for i+j < m, followed by multiplication by s : L^{−m} → 𝒪_X for i+j ≥ m. Prove associativity and commutativity, and define `cyclicCover X L s m := relativeSpec A` with its projection to X from `AlgebraicGeometry/RelativeSpec/`. Prove that the projection is finite and flat of degree m. This is the object that `divisors-line-bundles.cyclic-cover` names."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Covers.lean` passes with `cyclicCover`, `cyclicCover_isFinite` and `cyclicCover_flat`."
 
-Follow [the declaration dependency DOT](../010-public-api-functorial-transport/declaration-dependencies.dot).
-Pinned existing declarations are usable mathematical inputs, not unfinished
-whole-category releases. A new row's checked-body/admission publication is owned
-by its exact action/release children, except the specifically shared complete
-narrow producers in [declaration-producers.md](../010-public-api-functorial-transport/declaration-producers.md).
-Historical cross-category mentions in the domain are source requirements, not
-extra whole-version blocking edges. The listed exact declarations and task
-edges replace the former implicit “co-develop” scheduling instruction. No
-coordinator is required to discover missing intermediate ownership while executing.
+### Unit 512: T512
+Paths: LeanCategories/AlgebraicGeometry/Covers.lean, LeanCategories/AlgebraicGeometry/CoversTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T512 id = "T512"
+    order = 19
+    prerequisites = ["T007"]
+    requirements = ["FR-004"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove the universal property of the cyclic cover: for g : T → X the morphisms T → cyclicCover X L s m over X are in natural bijection with the sections t of g^*L with t^{⊗m} = g^*s. Deduce the action of the group scheme μ_m over X by t ↦ ζt. Prove étaleness of the cover over the open set where s is invertible, under the hypothesis that m is invertible on X; the hypothesis is needed because in characteristic p the cover t^p = s is purely inseparable."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/CoversTests.lean` passes: for X = Spec k, L = 𝒪 and s = 1 the cover is μ_m, Spec k[t]/(t^m − 1)."
 
-Each literal Unit is one attributable commit. A constructor child includes all
-laws needed to type its actual objects, homomorphisms and input values. Actions
-include all laws needed to type their lawful functors/cones/mediators. The final
-child retains every remaining comparison, universal property, negative admission
-and complete publication requirement. Distinct prerequisite sets are allocated
-as these separate units, so a narrow input can precede an unrelated later
-algorithm without closing the whole version. All three children and every
-cumulative per-port obligation remain necessary for full version completion.
-Only an expressly required per-port extension widens a domain; a later carrier
-class does not extend every earlier operation. Whole-source transport still
-requires every called operation to be guaranteed on every admitted source input.
+### Unit 513: T513
+Paths: LeanCategories/AlgebraicGeometry/FiniteQuotient.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T513 id = "T513"
+    order = 20
+    prerequisites = ["T002"]
+    requirements = ["FR-004"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/FiniteQuotient.lean`, affine case. Let a finite group G act on a commutative ring A (`MulSemiringAction G A`). Define `affineQuotient A G := Spec (A^G)` with the map q : Spec A → Spec A^G and the action. Prove: A is integral over A^G; the fibres of q are the G-orbits; the topology of the target is the quotient topology; 𝒪_{Spec A^G} = (q_*𝒪_{Spec A})^G; and q is universal among G-invariant morphisms from Spec A to schemes."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/FiniteQuotient.lean` passes with `affineQuotient_universal`."
 
-Every unit uses its exact authenticated task assignment under feature010
-[Owner task dispatch](../010-public-api-functorial-transport/plan.md#owner-task-dispatch),
-with the actual mathematical statement/proof workflow. The private unit check
-is `just test-commit`; the complete-version outgoing-ref check is `just test-push`.
-Focused Lean commands run through the admitted `just test-file` producer and
-required independent kernel replay; no new runner, signature/body registry or
-status ledger is introduced. New definitions update existing M9/M11 definition,
-corpus and All.lean references. Exact typed public identities and checked Lean
-bodies remain authoritative; no Name/type/provider heuristic or private native
-constructor recipe supplies an operation.
+### Unit 514: T514
+Paths: LeanCategories/AlgebraicGeometry/FiniteQuotient.lean, LeanCategories/AlgebraicGeometry/FiniteQuotientTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T514 id = "T514"
+    order = 21
+    prerequisites = ["T513"]
+    requirements = ["FR-004"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Extend to schemes. For a finite group G acting on a scheme X such that each orbit lies in an affine open subset, prove that X is covered by G-stable affine opens, glue the affine quotients and define `finiteQuotient X G` with the action retained as data, and prove the universal property for all G-invariant morphisms to schemes. The hypothesis on orbits holds for quasi-projective X over an affine base and cannot be dropped: for Hironaka's involution the quotient is an algebraic space and not a scheme."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/FiniteQuotientTests.lean` passes: for char k ≠ 2 the quotient of 𝔸²_k by (x,y) ↦ (−x,−y) is Spec k[a,b,c]/(ac − b²) with a = x², b = xy, c = y²."
+
+### Unit 515: T515
+Paths: LeanCategories/Schemes/MinimalResolution.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T515 id = "T515"
+    order = 22
+    prerequisites = ["T506"]
+    requirements = ["FR-004"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `Schemes/MinimalResolution.lean`. For a normal surface X over an algebraically closed field define `Resolution X`: a proper birational morphism f : Y → X with Y regular. Define `IsMinimalResolution f`: for each integral proper curve E ⊂ Y contracted by f the intersection number K_Y·E is at least 0. By adjunction a contracted curve with K_Y·E < 0 and E² < 0 is a smooth rational curve with E² = −1, so the condition says that Y has no contractible (−1)-curve over X; prove this implication from the adjunction formula of `divisors-line-bundles.intersection-number`, with negativity of E² as a hypothesis. A rational double point is recorded as a normal surface point with a resolution f for which K_Y ~ f^*K_X near the fibre."
+    acceptance = "`just test-file LeanCategories/Schemes/MinimalResolution.lean` passes with `Resolution`, `IsMinimalResolution` and the (−1)-curve criterion."
+
+### Unit 516: T516
+Paths: LeanCategories/Schemes/MinimalResolutionTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T516 id = "T516"
+    order = 23
+    prerequisites = ["T515", "T511", "T514"]
+    requirements = ["FR-004"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Resolve the A₁ singularity X = Spec k[x,y,z]/(xz − y²), k algebraically closed. Prove that the blowup Y of the origin is covered by Spec k[x,t] with y = xt, z = xt² and Spec k[z,u] with y = zu, x = zu², that Y is regular, that the exceptional curve C is isomorphic to ℙ¹_k with normal bundle 𝒪(−2), hence C² = −2, that K_Y·C = 0, and that Y → X is a minimal resolution. The form dx∧dy/x generates ω_X and pulls back to dx∧dt on the first chart, so K_Y = f^*K_X."
+    acceptance = "`just test-file LeanCategories/Schemes/MinimalResolutionTests.lean` passes with C² = −2, K_Y·C = 0 and `IsMinimalResolution`."
+
+### Unit 517: T517
+Paths: LeanCategories/AlgebraicGeometry/Covers.lean, LeanCategories/AlgebraicGeometry/CoversTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T517 id = "T517"
+    order = 24
+    prerequisites = ["T512", "T500"]
+    requirements = ["FR-001", "FR-004"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Define the two loci of the arrow category of schemes: `coverProperty := @IsFinite ⊓ @Flat` and `familyProperty := @Flat ⊓ @IsProper`, with stability under composition and base change from T002, and the property subcategories of the arrow category. Prove coverProperty ≤ familyProperty. Test: on ℙ¹_k with coordinates x₀, x₁, L = 𝒪(1), m = 2 and s = x₀x₁, the cyclic cover is isomorphic to ℙ¹_k with projection [u:v] ↦ [u²:v²]. For char k ≠ 2 it is étale exactly outside the two points 0 and ∞."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/CoversTests.lean` passes with the isomorphism and, for char k ≠ 2, with the branch locus {0, ∞}."
+
+## Milestone v3.98: Categories fibred in groupoids and fppf stacks
+Deliverable: fibred categories over schemes, descent data, fppf stacks, 2-fibre products with inertia, and the theorem that quasi-coherent sheaves form a stack
+Inspect: open LeanCategories/AlgebraicGeometry/Stacks/DescentTests.lean and read the instance that quasi-coherent sheaves satisfy fppf descent
+Acceptance: just test-push
+
+### Unit 008: T008
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Basic.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T008 id = "T008"
+    order = 25
+    prerequisites = ["T002"]
+    requirements = ["FR-005"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/Basic.lean`. Define `FibredInGroupoids S` as the pseudofunctors F : LocallyDiscrete (Over S)ᵒᵖ ⥤ᵖ Cat with `IsGroupoid (F.obj U)` for all U; its 1-morphisms are `Pseudofunctor.StrongTrans` and its 2-morphisms are the modifications. Prove for the projection p of Mathlib's `Pseudofunctor.CoGrothendieck F` that p is fibred (`Functor.IsFibered`) and that every arrow of the total category is cartesian. This is the condition of FOUNDATIONS Def. 31.2."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/Basic.lean` passes with `FibredInGroupoids` and `coGrothendieck_allCartesian`."
+
+### Unit 518: T518
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Cleavage.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T518 id = "T518"
+    order = 26
+    prerequisites = ["T008"]
+    requirements = ["FR-005"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/Cleavage.lean`. For a functor p : 𝒳 ⥤ Over S that is fibred with every arrow cartesian, construct from a chosen cleavage (`CategoryTheory/Cleavage.lean`) the pseudofunctor U ↦ 𝒳_U with values in groupoids, and prove that its `CoGrothendieck` category is equivalent to 𝒳 over `Over S`. Two cleavages give equivalent pseudofunctors; state the equivalence as a declaration. The pullback functors compose up to the chosen isomorphisms and are not strictly functorial."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/Cleavage.lean` passes with the equivalence over `Over S`."
+
+### Unit 519: T519
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Fppf.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T519 id = "T519"
+    order = 27
+    prerequisites = ["T518"]
+    requirements = ["FR-005"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/Fppf.lean`. Define `fppfOver S := S.overGrothendieckTopology (@Flat ⊓ @LocallyOfFinitePresentation)`. Define `FppfPrestack S` and `FppfStack S` as the objects of `FibredInGroupoids S` with `IsPrestack`, respectively `IsStack`, for this topology. For a presheaf of sets P on Over S define the pseudofunctor with discrete values and prove that it is a stack exactly when P is a sheaf. Deduce the fully faithful embedding of fppf sheaves of sets in stacks: morphisms between two such stacks form a discrete category equivalent to the set of sheaf morphisms."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/Fppf.lean` passes with `FppfStack`, `sheaf_isStack_iff` and the full faithfulness statement."
+
+### Unit 520: T520
+Paths: LeanCategories/AlgebraicGeometry/Stacks/FibreProduct.lean, LeanCategories/AlgebraicGeometry/Stacks/FibreProductTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T520 id = "T520"
+    order = 28
+    prerequisites = ["T519"]
+    requirements = ["FR-005"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/FibreProduct.lean`. For 1-morphisms F : 𝒳 → 𝒵 and G : 𝒴 → 𝒵 in `FibredInGroupoids S` define the 2-fibre product whose value at T is Mathlib's `Limits.CategoricalPullback` of F_T and G_T: triples (x, y, α : F x ≅ G y). Prove its universal property up to a unique 2-isomorphism, and that it is a stack when 𝒳, 𝒴 and 𝒵 are. Define the diagonal Δ : 𝒳 → 𝒳 × 𝒳 and the inertia I𝒳 = 𝒳 ×_{𝒳×𝒳} 𝒳, and prove that I𝒳(T) is equivalent to the groupoid of pairs (x, g) with g an automorphism of x."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/FibreProductTests.lean` passes: for a stack of sets the inertia is equivalent to the stack itself."
+
+### Unit 521: T521
+Paths: LeanCategories/AlgebraicGeometry/Stacks/ModuleDescent.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T521 id = "T521"
+    order = 29
+    prerequisites = ["T519"]
+    requirements = ["FR-005"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/ModuleDescent.lean`, affine part. For a faithfully flat ring map A → B prove that A-modules are equivalent to B-modules N with an isomorphism N ⊗_A B ≅ B ⊗_A N that satisfies the cocycle condition, through Mathlib's `Pseudofunctor.DescentDataAsCoalgebra` and the comparison `025.faithfully-flat-descent` of the module interface; the inverse functor takes the equalizer {n : φ(n ⊗ 1) = 1 ⊗ n}."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/ModuleDescent.lean` passes with the equivalence for every faithfully flat A → B."
+
+### Unit 522: T522
+Paths: LeanCategories/AlgebraicGeometry/Stacks/ModuleDescent.lean, LeanCategories/AlgebraicGeometry/Stacks/DescentTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T522 id = "T522"
+    order = 30
+    prerequisites = ["T521"]
+    requirements = ["FR-005"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Define the pseudofunctor QCoh of quasi-coherent modules on Over S with pullback of modules (Mathlib `AlgebraicGeometry/Modules/Sheaf.lean`) and prove `QCoh.IsStack (fppfOver S)`: Zariski descent of modules, reduction of an fppf covering of an affine scheme to a finite covering by affine schemes, and T521. Take the core in each fibre to obtain an object of `FppfStack S`. All finite presentation hypotheses of the covering are used only to make the image open; the module statement needs only faithful flatness."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/DescentTests.lean` passes: QCoh is a stack for `fppfOver S`, and a line bundle on ℙ¹_k is obtained from its transition unit on the two standard charts."
+
+## Milestone v3.99: Algebraic spaces, algebraic stacks and Deligne–Mumford stacks
+Deliverable: the four categories of geometric objects over a base and the fully faithful chain between them
+Inspect: open LeanCategories/AlgebraicGeometry/Stacks/AlgebraicTests.lean and read the chain from schemes to algebraic stacks
+Acceptance: just test-push
+
+### Unit 009: T009
+Paths: LeanCategories/AlgebraicGeometry/Stacks/AlgebraicSpace.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T009 id = "T009"
+    order = 31
+    prerequisites = ["T519"]
+    requirements = ["FR-006"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/AlgebraicSpace.lean`. Define for a presheaf morphism f : F ⟶ G on Over S representability by schemes with Mathlib's `Functor.relativelyRepresentable` for the Yoneda embedding, and for a property P of scheme morphisms stable under base change the property that f is representable and each base change to a scheme has P. Define `IsAlgebraicSpace F`: F is a sheaf for `fppfOver S`, its diagonal F → F × F is representable by schemes, and there are a scheme U over S and a morphism U → F that is representable, étale and surjective (FOUNDATIONS Def. 33.2). Define `AlgebraicSpaceCat S` as the full subcategory of fppf sheaves."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/AlgebraicSpace.lean` passes with `IsAlgebraicSpace` and `AlgebraicSpaceCat`."
+
+### Unit 523: T523
+Paths: LeanCategories/AlgebraicGeometry/Stacks/AlgebraicSpace.lean, LeanCategories/AlgebraicGeometry/Stacks/AlgebraicTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T523 id = "T523"
+    order = 32
+    prerequisites = ["T009"]
+    requirements = ["FR-006"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove that the functor of points of a scheme over S is an fppf sheaf (Mathlib states that the fppf topology is subcanonical through its fpqc topology), that it is an algebraic space with the identity as étale atlas, and that `Over S ⥤ AlgebraicSpaceCat S` is fully faithful by the Yoneda lemma. No converse is stated: an algebraic space need not be a scheme."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/AlgebraicTests.lean` passes: 𝔸¹_S is an algebraic space, and morphisms 𝔸¹_S → 𝔾_{m,S} of algebraic spaces agree with morphisms of schemes."
+
+### Unit 524: T524
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Representable.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T524 id = "T524"
+    order = 33
+    prerequisites = ["T523", "T520"]
+    requirements = ["FR-006"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/Representable.lean`. For a 1-morphism f : 𝒳 → 𝒴 of fppf stacks define `RepresentableBySpaces f`: for each scheme T and T → 𝒴 the 2-fibre product 𝒳 ×_𝒴 T is equivalent to an algebraic space, and `RepresentableBySchemes f` in the same way with schemes. For P stable under base change and local for the étale topology on the source or fppf local on the target, as Smooth, Etale, Surjective, Flat, IsProper and IsSeparated are for the forms used here, define `HasProperty P f` by the base changes (FOUNDATIONS Def. 32.2). Prove stability under composition and base change, and that Δ_𝒳 is representable exactly when Isom_T(x,y) is an algebraic space for all T and all x, y in 𝒳(T)."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/Representable.lean` passes with the Isom criterion for the diagonal."
+
+### Unit 525: T525
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Algebraic.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T525 id = "T525"
+    order = 34
+    prerequisites = ["T524"]
+    requirements = ["FR-006"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/Algebraic.lean`. Define an atlas of a stack 𝒳 as a scheme U with a 1-morphism U → 𝒳 that is representable by algebraic spaces, smooth and surjective. Define `IsAlgebraicStack 𝒳`: the diagonal is representable by algebraic spaces and an atlas exists (FOUNDATIONS Def. 33.3). Define `IsDeligneMumford 𝒳`: an algebraic stack with an étale surjective atlas (Def. 33.4). Define the full sub-2-categories of `FppfStack S`. The constructor of an algebraic stack takes the diagonal and the atlas and concludes nothing about étale atlases, properness or separatedness."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/Algebraic.lean` passes with both predicates and the two full sub-2-categories."
+
+### Unit 526: T526
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Algebraic.lean, LeanCategories/AlgebraicGeometry/Stacks/AlgebraicTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T526 id = "T526"
+    order = 35
+    prerequisites = ["T525"]
+    requirements = ["FR-006"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove the fully faithful chain Sch/S → AlgSp/S → DM/S → AlgSt/S. An algebraic space is a stack with discrete fibres by T519; its diagonal is representable by schemes and its étale atlas is an atlas; hence it is a Deligne–Mumford stack. The last inclusion is full by definition. Prove that the composite sends U to its representable stack and the 2-Yoneda equivalence Hom(U, 𝒳) ≃ 𝒳(U) (FOUNDATIONS Thm. 31.7)."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/AlgebraicTests.lean` passes with the three functors, their full faithfulness and the 2-Yoneda equivalence at 𝔸¹_S."
+
+## Milestone v3.100: Torsors, classifying stacks, quotient stacks and moduli spaces
+Deliverable: torsors under affine group schemes, the stacks BG and [X/G] with proved descent, and fine and coarse moduli of a moduli problem
+Inspect: open LeanCategories/AlgebraicGeometry/Stacks/QuotientTests.lean and LeanCategories/AlgebraicGeometry/Stacks/ModuliTests.lean
+Acceptance: just test-push
+
+### Unit 010: T010
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Torsor.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T010 id = "T010"
+    order = 36
+    prerequisites = ["T522"]
+    requirements = ["FR-007"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/Torsor.lean`. Let G be a group scheme over S (`GrpObj` in Over S) that is affine, flat and locally of finite presentation over S. For a scheme T over S define `GTorsor G T`: a scheme P over T with a right action of G_T (`ModObj`) such that there is an fppf covering {T_i → T} over which P is equivariantly isomorphic to G. Equivalent form to prove: P → T is an fppf covering and the map P ×_S G → P ×_T P, (p,g) ↦ (p, pg), is an isomorphism. Affineness of G is used so that an fppf locally trivial sheaf with G-action is a scheme."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/Torsor.lean` passes with `GTorsor` and the equivalence of the two forms."
+
+### Unit 527: T527
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Torsor.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T527 id = "T527"
+    order = 37
+    prerequisites = ["T010"]
+    requirements = ["FR-007"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove that each equivariant morphism of G-torsors over T is an isomorphism, so the torsors over T form a groupoid; define the pullback of torsors and the pseudofunctor BG in `FibredInGroupoids S`. Prove that a torsor is trivial exactly when P → T has a section, and that the automorphism group of the trivial torsor over T is G(T)."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/Torsor.lean` passes with `BG` and `autTrivialTorsor : Aut (trivial T) ≃* G(T)`."
+
+### Unit 528: T528
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Torsor.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T528 id = "T528"
+    order = 38
+    prerequisites = ["T527"]
+    requirements = ["FR-007"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove `BG.IsStack (fppfOver S)`. Morphisms glue because they are morphisms of affine schemes over T. For objects: a descent datum of torsors gives a descent datum of quasi-coherent algebras, since P → T is affine; it is effective by T522 applied to the algebra and its multiplication; the action descends by gluing of morphisms, and local triviality is local."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/Torsor.lean` passes with the instance that BG is an fppf stack."
+
+### Unit 529: T529
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Quotient.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T529 id = "T529"
+    order = 39
+    prerequisites = ["T528"]
+    requirements = ["FR-007"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/Quotient.lean`. For a scheme X over S with a right action of G define the stack [X/G] with value at T the groupoid of pairs of a G-torsor P → T and an equivariant morphism φ : P → X over S, with the isomorphisms of torsors compatible with φ. Define the pullback, the morphism X → [X/G] given by the trivial torsor X × G and the action, and the forgetful morphism [X/G] → BG. By definition BG = [S/G] for the trivial action on S."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/Quotient.lean` passes with `quotientStack X G`, the atlas map and the equivalence [S/G] ≃ BG."
+
+### Unit 530: T530
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Quotient.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T530 id = "T530"
+    order = 40
+    prerequisites = ["T529"]
+    requirements = ["FR-007"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove that [X/G] is an fppf stack: descend the torsor by T528 and the equivariant morphism φ by the sheaf property of Hom(−, X). Prove that the 2-fibre product T ×_{[X/G]} X for an object (P, φ) over T is P, so X → [X/G] is a G-torsor."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/Quotient.lean` passes with the stack instance for `quotientStack X G` and the fibre product statement."
+
+### Unit 531: T531
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Quotient.lean, LeanCategories/AlgebraicGeometry/Stacks/QuotientTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T531 id = "T531"
+    order = 41
+    prerequisites = ["T530"]
+    requirements = ["FR-007"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Define the coarse orbit sheaf |X/G| as the fppf sheafification of T ↦ X(T)/G(T) and the morphism [X/G] → |X/G|. Prove that it is an equivalence onto the stack of that sheaf when G acts freely, that is when X × G → X × X is a monomorphism. For a nonfree action it is not an equivalence: it forgets the stabilizers. Test: for a finite group G the constant group scheme over Spec k is affine and étale, [Spec k/G] is BG, and its coarse orbit sheaf is Spec k."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/QuotientTests.lean` passes with [Spec k/G] ≃ BG, the coarse orbit sheaf Spec k and, for G nontrivial, the statement that [Spec k/G] → Spec k is not an equivalence."
+
+### Unit 532: T532
+Paths: LeanCategories/AlgebraicGeometry/Stacks/TorsorTransport.lean, LeanCategories/AlgebraicGeometry/Stacks/TorsorTransportTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T532 id = "T532"
+    order = 42
+    prerequisites = ["T531"]
+    requirements = ["FR-007"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/TorsorTransport.lean`: transport and inverse comparisons of torsors. For a homomorphism u : G → H of affine flat group schemes of finite presentation define the contracted product P ×^G H = [(P × H)/G] as an H-torsor (the action is free, and the quotient is a scheme by descent from the trivialization of P), its functoriality in P and the composition isomorphism for G → H → K. Define the inverse comparison from right torsors to left torsors by the inverse of G, P ↦ P^op, with P^op^op ≅ P, and for two G-torsors P, Q the isomorphism of Isom_G(P,Q) with Isom_G(Q,P) by inversion. All statements are natural in T."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/TorsorTransportTests.lean` passes: the transport along G → 1 is the trivial torsor, and along the identity it is isomorphic to P."
+
+### Unit 011: T011
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Moduli.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T011 id = "T011"
+    order = 43
+    prerequisites = ["T526", "T531"]
+    requirements = ["FR-008"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/Moduli.lean`. A moduli problem over S is an object ℳ of `FibredInGroupoids S`. Define a fine moduli scheme: a scheme X over S with an equivalence X ≃ ℳ, that is an object u in ℳ(X) such that each object x in ℳ(T) is isomorphic to f^*u for a unique pair of f : T → X and isomorphism. Prove that a moduli problem with a fine moduli scheme has only trivial automorphisms, and that the fine moduli scheme is unique up to a unique isomorphism compatible with u."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/Moduli.lean` passes with `FineModuli` and `FineModuli.aut_trivial`."
+
+### Unit 533: T533
+Paths: LeanCategories/AlgebraicGeometry/Stacks/Moduli.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T533 id = "T533"
+    order = 44
+    prerequisites = ["T011"]
+    requirements = ["FR-008"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Define a coarse moduli space of a stack ℳ: an algebraic space M over S with a morphism ℳ → M that is initial among morphisms from ℳ to algebraic spaces and is bijective from isomorphism classes of ℳ(Spec K) to M(Spec K) for each algebraically closed field K over S. Prove uniqueness up to a unique isomorphism. The type of M is `AlgebraicSpaceCat S`; no instance or coercion makes M a scheme or a variety, and the existence of M is not claimed."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/Moduli.lean` passes with `CoarseModuli` and its uniqueness."
+
+### Unit 534: T534
+Paths: LeanCategories/AlgebraicGeometry/Stacks/ModuliTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T534 id = "T534"
+    order = 45
+    prerequisites = ["T533"]
+    requirements = ["FR-008"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Test with the moduli problem of G-torsors over Spec k for a finite group G. Prove that it is the stack BG; that for G ≠ 1 it has no fine moduli scheme, because the trivial torsor over Spec k has the automorphism group G; and that Spec k is a coarse moduli space of BG: a morphism BG → M to an algebraic space composed with Spec k → BG is a point that determines the morphism by descent, and over an algebraically closed field each G-torsor is trivial."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/ModuliTests.lean` passes with the three statements."
+
+## Milestone v3.101: Square-zero extensions and the cotangent complex of a ring map
+Deliverable: square-zero extensions with their classification, the cotangent complex of a ring map, its comparison with Mathlib and its transitivity triangle
+Inspect: open LeanCategories/AlgebraicGeometry/Deformation/CotangentComplexTests.lean
+Acceptance: just test-push
+
+### Unit 012: T012
+Paths: LeanCategories/AlgebraicGeometry/Deformation/SquareZero.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T012 id = "T012"
+    order = 46
+    prerequisites = ["T001"]
+    requirements = ["FR-009"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Deformation/SquareZero.lean`. For a ring map R → A of commutative rings and an A-module M define a square-zero extension of A by M over R: an R-algebra A', a surjective R-algebra map A' → A and an isomorphism of its kernel I with M as A-modules, where I² = 0. Define the category with fixed A and M, prove that it is a groupoid (five lemma), and define the set Exal_R(A,M) of isomorphism classes with its A-module structure by Baer sum, functorial in M by pushout and in A by pullback. The file `CategoryTheory/Deformation.lean` concerns deformations of functors in homotopical categories and is not used here."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Deformation/SquareZero.lean` passes with `SquareZeroExtension`, the groupoid instance and `Exal`."
+
+### Unit 535: T535
+Paths: LeanCategories/AlgebraicGeometry/Deformation/SquareZeroTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 2h
+- [ ] T535 id = "T535"
+    order = 47
+    prerequisites = ["T012"]
+    requirements = ["FR-009"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Test square-zero extensions. The trivial extension is Mathlib's `TrivSqZeroExt A M` and its class is 0. For R = ℤ, A = ℤ/2 and M = ℤ/2 the extension ℤ/4 → ℤ/2 is not isomorphic to the trivial extension, because 2 ≠ 0 in ℤ/4 while 2 = 0 in the trivial extension."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Deformation/SquareZeroTests.lean` passes with both statements."
+
+### Unit 536: T536
+Paths: LeanCategories/AlgebraicGeometry/Deformation/SquareZero.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T536 id = "T536"
+    order = 48
+    prerequisites = ["T012"]
+    requirements = ["FR-009"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove the lifting statement for rings. Let A' → A be a square-zero extension with kernel M over R and x : B → A an R-algebra map. The set of R-algebra lifts B → A' is empty or a torsor under Der_R(B, M), by Mathlib's `derivationToSquareZeroEquivLift`; and a lift exists exactly when the pullback extension x^*A' of B is split. The action of a derivation is addition."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Deformation/SquareZero.lean` passes with `lifts_torsor` and `lift_iff_pullback_split`."
+
+### Unit 537: T537
+Paths: LeanCategories/AlgebraicGeometry/Deformation/StandardResolution.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T537 id = "T537"
+    order = 49
+    prerequisites = ["T012"]
+    requirements = ["FR-009"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Deformation/StandardResolution.lean`. For R → A define the standard simplicial resolution P_•: P_0 = R[A], P_{n+1} = R[P_n], the simplicial R-algebra of the comonad of the adjunction between commutative R-algebras and sets, with its augmentation P_• → A. Prove that the augmentation is a homotopy equivalence of simplicial sets by the extra degeneracy (Mathlib `AlgebraicTopology/ExtraDegeneracy.lean`) and that each P_n is a polynomial algebra."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Deformation/StandardResolution.lean` passes with the extra degeneracy."
+
+### Unit 538: T538
+Paths: LeanCategories/AlgebraicGeometry/Deformation/CotangentComplex.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T538 id = "T538"
+    order = 50
+    prerequisites = ["T537"]
+    requirements = ["FR-009"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Deformation/CotangentComplex.lean`. Define L_{A/R} as the chain complex of A-modules associated to the simplicial module Ω_{P_n/R} ⊗_{P_n} A of the standard resolution, as an object of the derived category of A-modules with functoriality in the square of ring maps. Prove H₀(L_{A/R}) ≅ Ω_{A/R}, that L_{A/R} → Ω_{A/R}[0] is a quasi-isomorphism when A is a polynomial algebra over R, and the natural isomorphism Hom_{D(A)}(L_{A/R}, M) ≅ Der_R(A, M)."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Deformation/CotangentComplex.lean` passes with the three statements."
+
+### Unit 539: T539
+Paths: LeanCategories/AlgebraicGeometry/Deformation/CotangentComplex.lean, LeanCategories/AlgebraicGeometry/Deformation/CotangentComplexTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T539 id = "T539"
+    order = 51
+    prerequisites = ["T538"]
+    requirements = ["FR-009"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Compare with Mathlib's ring-level model. For an extension A = P/I with P polynomial over R prove that the truncation of L_{A/R} in homological degrees 0 and 1 is quasi-isomorphic to [I/I² → Ω_{P/R} ⊗_P A], hence H₁(L_{A/R}) ≅ `Algebra.H1Cotangent R A`. H1Cotangent is a homology module and not an Ext group; the module text says so. Deduce Ext¹_A(L_{A/R}, M) ≅ Exal_R(A, M)."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Deformation/CotangentComplexTests.lean` passes: for A = k[x]/(x²) over k with char k ≠ 2 the complex is [A·x² → A·dx] with differential x² ↦ 2x dx, H₀ = A dx/(2x dx) has dimension 1 and H₁ = x·A·x² has dimension 1 over k."
+
+### Unit 540: T540
+Paths: LeanCategories/AlgebraicGeometry/Deformation/Transitivity.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T540 id = "T540"
+    order = 52
+    prerequisites = ["T539"]
+    requirements = ["FR-009"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Deformation/Transitivity.lean`. For R → A → B construct the distinguished triangle L_{A/R} ⊗^L_A B → L_{B/R} → L_{B/A} → in the derived category of B-modules: use a simplicial polynomial resolution P_• of A over R and a resolution of B over P_•, for which the sequence of Kähler differentials is split exact in each degree. Prove independence of the resolutions up to isomorphism."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Deformation/Transitivity.lean` passes with `transitivityTriangle` and the theorem that it is distinguished."
+
+### Unit 541: T541
+Paths: LeanCategories/AlgebraicGeometry/Deformation/Transitivity.lean, LeanCategories/AlgebraicGeometry/Deformation/TransitivityTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T541 id = "T541"
+    order = 53
+    prerequisites = ["T540"]
+    requirements = ["FR-009"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Derive the long exact sequences of Ext_B(−, N) of the transitivity triangle in the degrees 0, 1 and 2, name the connecting maps, and prove that the beginning is the classical exact sequence 0 → Der_A(B,N) → Der_R(B,N) → Der_R(A,N) → Exal_A(B,N) → Exal_R(B,N) → Exal_R(A,N)."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Deformation/TransitivityTests.lean` passes: for R = A the sequence gives L_{A/A} = 0."
+
+## Milestone v3.102: The two deformation problems
+Deliverable: the groups that control lifting a point and the groups that control deforming a flat algebra, with their shift by one degree
+Inspect: open LeanCategories/AlgebraicGeometry/Deformation/DeformationTests.lean
+Acceptance: just test-push
+
+### Unit 542: T542
+Paths: LeanCategories/AlgebraicGeometry/Deformation/Lifting.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T542 id = "T542"
+    order = 54
+    prerequisites = ["T541", "T536"]
+    requirements = ["FR-009"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Deformation/Lifting.lean`: lifting a point. For a ring map x : B → A over R and a square-zero extension A' of A by M prove: the obstruction is the image in Ext¹_A(L_{B/R} ⊗^L_B A, M) of the class of A' in Ext¹_A(L_{A/R}, M); a lift exists exactly when it vanishes; the lifts form a torsor under Ext⁰_A(L_{B/R} ⊗^L_B A, M); the automorphisms of a lift are trivial, in agreement with Ext^{−1} = 0 for a scheme."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Deformation/Lifting.lean` passes with the obstruction theorem."
+
+### Unit 543: T543
+Paths: LeanCategories/AlgebraicGeometry/Deformation/Lifting.lean, LeanCategories/AlgebraicGeometry/Deformation/LiftingTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T543 id = "T543"
+    order = 55
+    prerequisites = ["T542", "T528"]
+    requirements = ["FR-009"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Show the degree −1 at a stack. Let G be a smooth affine group scheme over a ring R with Lie algebra 𝔤, T = Spec A and T' = Spec A' a square-zero extension with kernel M. For the point of BG given by the trivial torsor over T prove that every lift to T' is isomorphic to the trivial torsor and that the group of automorphisms of the trivial torsor over T' that restrict to the identity over T is 𝔤 ⊗_R M. This is Ext^{−1}(x^*L_{BG}, M), since x^*L_{BG} is the dual of 𝔤 placed in cohomological degree 1. Smoothness is needed to lift sections."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Deformation/LiftingTests.lean` passes: for G = GL₁ the group is M with addition."
+
+### Unit 544: T544
+Paths: LeanCategories/AlgebraicGeometry/Deformation/DeformAlgebra.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T544 id = "T544"
+    order = 56
+    prerequisites = ["T541"]
+    requirements = ["FR-009"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Deformation/DeformAlgebra.lean`: deforming an object. Let A' → A be a square-zero extension with kernel M and B a flat A-algebra. Define the groupoid Def(B, A') of flat A'-algebras B' with an isomorphism B' ⊗_{A'} A ≅ B, and for a flat scheme X over A the groupoid of flat schemes X' over A' with X' ⊗_{A'} A ≅ X. Prove for algebras that the kernel of B' → B is M ⊗_A B, that the automorphism group of an object is Ext⁰_B(L_{B/A}, M ⊗_A B) and that the set of isomorphism classes is empty or a torsor under Ext¹_B(L_{B/A}, M ⊗_A B). Flatness of B over A is needed for the identification of the kernel."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Deformation/DeformAlgebra.lean` passes with both statements."
+
+### Unit 545: T545
+Paths: LeanCategories/AlgebraicGeometry/Deformation/DeformAlgebra.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T545 id = "T545"
+    order = 57
+    prerequisites = ["T544"]
+    requirements = ["FR-009"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove the obstruction statement: the class of A' in Exal(A, M) maps to Ext¹_B(L_A ⊗^L_A B, M ⊗_A B) and by the connecting map of the transitivity triangle of ℤ → A → B to a class in Ext²_B(L_{B/A}, M ⊗_A B); a flat deformation B' exists exactly when this class is 0. Source: Illusie, Complexe cotangent et déformations I, Théorème III.2.1.7. State in the module text that this problem uses Ext⁰, Ext¹, Ext² while the lifting problem of T542 uses Ext^{−1}, Ext⁰, Ext¹, and that a deformation of X is a lift of a point of the moduli problem, which explains the shift."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Deformation/DeformAlgebra.lean` passes with `deformation_exists_iff`."
+
+### Unit 546: T546
+Paths: LeanCategories/AlgebraicGeometry/Deformation/DeformationTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T546 id = "T546"
+    order = 58
+    prerequisites = ["T545", "T543"]
+    requirements = ["FR-009"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Tests. (a) The tangent space of Spec k[x] at the origin, the lifts of k[x] → k, x ↦ 0, to k[ε], is one-dimensional over k; the lift x ↦ cε corresponds to c. (b) For the node B = k[x,y]/(xy) over k and M = k the module Ext¹_B(L_{B/k}, B) is B/(x,y) = k and the deformation k[ε][x,y]/(xy − ε) is not trivial. (c) For smooth B over k every deformation of B is trivial."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Deformation/DeformationTests.lean` passes with (a), (b) and (c)."
+
+## Milestone v3.103: Log pairs, discrepancies and classes of singularities
+Deliverable: log pairs over a field of characteristic 0, their discrepancies and the classes terminal, canonical, klt, plt, lc, dlt and slc
+Inspect: open LeanCategories/AlgebraicGeometry/Pairs/SingularitiesTests.lean: the A₁ point is canonical, the ¼(1,1) point has discrepancy −1/2 and index 2
+Acceptance: just test-push
+
+### Unit 013: T013
+Paths: LeanCategories/AlgebraicGeometry/Pairs/LogPair.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T013 id = "T013"
+    order = 59
+    prerequisites = ["T505", "T506"]
+    requirements = ["FR-010"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Pairs/LogPair.lean`. Over a field k of characteristic 0 define `LogPair k`: a normal variety X, an effective ℚ-divisor Δ = Σ aᵢDᵢ and a proof that K_X + Δ is ℚ-Cartier (T505). The proof is a field of the structure, because discrepancies need the pullback of K_X + Δ; a pair without it is not an object. Isomorphisms of pairs are isomorphisms of varieties that carry Δ to Δ'. Define the index as the Cartier index of K_X + Δ, and prove that for Δ = 0 it is the least m ≥ 1 with ω_X^{[m]} invertible."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/LogPair.lean` passes with `LogPair` and `LogPair.index`."
+
+### Unit 547: T547
+Paths: LeanCategories/AlgebraicGeometry/Pairs/LogPairTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T547 id = "T547"
+    order = 60
+    prerequisites = ["T013"]
+    requirements = ["FR-010"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Refusal test. Let X = Spec k[x,y,z,w]/(xy − zw) and Δ the plane x = z = 0. Prove that K_X is Cartier, that Cl(X) ≅ ℤ is generated by the class of Δ, that no positive multiple of Δ is Cartier, and hence that there is no log pair with underlying data (X, Δ)."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/LogPairTests.lean` passes with the refusal."
+
+### Unit 548: T548
+Paths: LeanCategories/AlgebraicGeometry/Pairs/Discrepancy.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T548 id = "T548"
+    order = 61
+    prerequisites = ["T013"]
+    requirements = ["FR-010"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Pairs/Discrepancy.lean`. A divisorial valuation of X is the valuation of k(X) given by a prime divisor E on a normal variety Y with a proper birational morphism f : Y → X. For a log pair define a(E, X, Δ) as the coefficient of E in K_Y − f^*(K_X + Δ), where K_Y and K_X are given by the same rational differential form and pullback is that of ℚ-Cartier divisors. For a prime divisor D on X this gives −coeff_D(Δ)."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/Discrepancy.lean` passes with the definition and `discrepancy_of_divisor`."
+
+### Unit 549: T549
+Paths: LeanCategories/AlgebraicGeometry/Pairs/Discrepancy.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T549 id = "T549"
+    order = 62
+    prerequisites = ["T548"]
+    requirements = ["FR-010"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove that a(E, X, Δ) depends only on the valuation of E and not on the model Y: two models are dominated by the normalization of the closure of the graph, and the coefficient at the strict transform does not change. Prove the log pullback relation K_Y + Δ_Y = f^*(K_X + Δ) with Δ_Y = −Σ a(E) E, and a(E, X, Δ) = a(E, Y, Δ_Y) for every divisorial valuation E, where Δ_Y may have negative coefficients; use a variant of the pair without effectivity for this statement."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/Discrepancy.lean` passes with `discrepancy_eq_of_valuation_eq` and `discrepancy_crepant`."
+
+### Unit 550: T550
+Paths: LeanCategories/AlgebraicGeometry/Pairs/Singularities.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T550 id = "T550"
+    order = 63
+    prerequisites = ["T549"]
+    requirements = ["FR-010"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Pairs/Singularities.lean`. Define the predicates by the discrepancies of all divisorial valuations E: terminal: a > 0 for E exceptional over X; canonical: a ≥ 0 for E exceptional; klt: a > −1 for all E, including the divisors on X, so all coefficients of Δ are below 1; plt: a > −1 for E exceptional; lc: a ≥ −1 for all E. Prove klt ⇒ plt, and plt ⇒ lc for pairs whose coefficients are at most 1. The coefficient hypothesis is needed: on a curve there are no exceptional divisors, so every pair on a curve is plt, and (ℙ¹, 2P) is not lc."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/Singularities.lean` passes with the five predicates and the two implications."
+
+### Unit 551: T551
+Paths: LeanCategories/AlgebraicGeometry/Pairs/Singularities.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T551 id = "T551"
+    order = 64
+    prerequisites = ["T550"]
+    requirements = ["FR-010"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Define dlt by Kollár–Mori Def. 2.37: Δ = Σ aᵢDᵢ with 0 ≤ aᵢ ≤ 1, and there is a closed subset Z of X such that X∖Z is smooth, the support of Δ restricted to X∖Z has simple normal crossings, and a(E, X, Δ) > −1 for each divisorial valuation E whose centre lies in Z. Prove that a plt pair with coefficients at most 1 is dlt: take for Z the complement of the open set where X is smooth and the support has simple normal crossings; it has codimension at least 2."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/Singularities.lean` passes with `IsDlt` and `IsPlt.isDlt`."
+
+### Unit 552: T552
+Paths: LeanCategories/AlgebraicGeometry/Pairs/SemiLogCanonical.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T552 id = "T552"
+    order = 65
+    prerequisites = ["T551", "T508"]
+    requirements = ["FR-010"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Pairs/SemiLogCanonical.lean`. Define demi-normal pairs: X demi-normal, separated, of finite type and pure dimension n over k, Δ an effective ℚ-divisor none of whose components lies in the conductor D, and ω_X^{[m]}(mΔ) invertible for some m ≥ 1; the least such m is the index. Define slc: the pair (X^ν, Δ^ν + D^ν) on the normalization is lc on each component. Prove that for normal X this is the lc condition and that K_{X^ν} + Δ^ν + D^ν is the pullback of K_X + Δ, by T508."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/SemiLogCanonical.lean` passes with `DemiNormalPair`, `IsSlc` and `isSlc_iff_isLc_of_normal`."
+
+### Unit 553: T553
+Paths: LeanCategories/AlgebraicGeometry/Pairs/Singularities.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T553 id = "T553"
+    order = 66
+    prerequisites = ["T550"]
+    requirements = ["FR-010"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove the criterion on one resolution without boundary: a regular variety Y is terminal, because an exceptional prime divisor over a regular point of codimension c ≥ 2 has discrepancy at least 1; compute it by the Jacobian of f^*(dx₁∧…∧dx_c). Deduce: if f : Y → X is a resolution with K_Y = f^*K_X + Σ aᵢEᵢ and all aᵢ ≥ 0, then X is canonical, by T549 for effective −Δ_Y."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/Singularities.lean` passes with `isTerminal_of_regular` and `isCanonical_of_resolution`."
+
+### Unit 554: T554
+Paths: LeanCategories/AlgebraicGeometry/Pairs/SingularitiesTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T554 id = "T554"
+    order = 67
+    prerequisites = ["T553", "T516", "T514"]
+    requirements = ["FR-010"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Tests on surfaces, k algebraically closed of characteristic 0. (a) The A₁ singularity xz = y² is canonical and not terminal: a(C) = 0 by T516. (b) The ¼(1,1) singularity X = 𝔸²/μ₄, action (x,y) ↦ (ix, iy): the resolution Y is the total space of 𝒪(−4) on ℙ¹, C² = −4, a(C) = −1/2, X is klt at the point, and the index is 2. The number follows from K_Y·C = 2 and K_Y = f^*K_X + aC: 2 = −4a. (c) (𝔸², xy = 0) is dlt and is not plt: the blowup of the origin has discrepancy 1 − 2 = −1."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/SingularitiesTests.lean` passes with (a), (b) and (c)."
+
+## Milestone v3.104: Stable pairs, the KSBA moduli stack and the Coble pair
+Deliverable: stable pairs and their families over an arbitrary base of characteristic 0, the moduli stack with fixed dimension, coefficient vector and volume, and the Coble predicate
+Inspect: open LeanCategories/AlgebraicGeometry/Pairs/StableTests.lean and LeanCategories/AlgebraicGeometry/Pairs/CobleTests.lean
+Acceptance: just test-push
+
+### Unit 014: T014
+Paths: LeanCategories/AlgebraicGeometry/Pairs/Stable.lean, LeanCategories/AlgebraicGeometry/Pairs/StableTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T014 id = "T014"
+    order = 68
+    prerequisites = ["T552"]
+    requirements = ["FR-011"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Pairs/Stable.lean`. Over k of characteristic 0 define `IsStablePair (X, Δ)`: X projective and geometrically connected over k, (X, Δ) slc over an algebraic closure of k, and K_X + Δ ample, meaning that an invertible sheaf ω_X^{[m]}(mΔ), m ≥ 1, is ample (`IsAmpleInvertibleSheaf` of `AlgebraicGeometry/AmpleSheaf.lean`). Define the volume (K_X + Δ)ⁿ = (1/mⁿ)·(ω^{[m]}(mΔ))ⁿ in ℚ and prove that it does not depend on m."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/StableTests.lean` passes: a smooth projective geometrically connected curve of genus 2 with Δ = 0 is stable of volume 2; ℙ¹ with Δ = 0 is not stable, since K has degree −2; a pair that is not slc is not stable."
+
+### Unit 555: T555
+Paths: LeanCategories/AlgebraicGeometry/Pairs/RelativeDivisor.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T555 id = "T555"
+    order = 69
+    prerequisites = ["T507"]
+    requirements = ["FR-011"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Pairs/RelativeDivisor.lean`. Let f : X → T be flat with S₂ fibres of pure dimension n. Define a relative Mumford divisor (arXiv:1910.00937, Def. 1): a closed subscheme D of X for which there is an open U ⊂ X such that X_t∖U_t has codimension at least 2 in X_t for each t, D restricted to U is a relative effective Cartier divisor, D is the closure of D∩U, and each fibre X_t is smooth at the generic points of D_t. Define the pullback D_{T'} along T' → T as the closure of the pullback of D∩U and prove that it does not depend on U. For non-reduced T the scheme-theoretic fibre product need not equal this pullback."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/RelativeDivisor.lean` passes with `RelativeMumfordDivisor` and its base change."
+
+### Unit 556: T556
+Paths: LeanCategories/AlgebraicGeometry/Pairs/KFlat.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T556 id = "T556"
+    order = 70
+    prerequisites = ["T555"]
+    requirements = ["FR-011"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Pairs/KFlat.lean`. For f : X → T flat and projective with S₂ fibres of pure dimension n define K-flatness of a relative Mumford divisor D (arXiv:1910.00937, Def. 2): for T local with infinite residue field, for each finite morphism π : X → ℙⁿ_T the image divisor π_*D is a relative Cartier divisor on ℙⁿ_T; for T local, D becomes K-flat after a flat local extension with infinite residue field; for general T, D is K-flat over each localization. Define π_*D by the norm of the local equation of D over the open set where X → ℙⁿ_T is flat, and by closure. Prove that a relative Cartier divisor is K-flat and that K-flatness is preserved by base change. That each relative Mumford divisor over a reduced T is K-flat is a theorem of the source and is not used."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/KFlat.lean` passes with `IsKFlat`, `IsKFlat.of_isCartier` and `IsKFlat.baseChange`."
+
+### Unit 557: T557
+Paths: LeanCategories/AlgebraicGeometry/Pairs/RelativeCanonical.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T557 id = "T557"
+    order = 71
+    prerequisites = ["T555", "T508"]
+    requirements = ["FR-011"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Pairs/RelativeCanonical.lean`. For f : X → T flat, projective, with demi-normal fibres of pure dimension n, define ω_{X/T} on the open set U where f has regular or nodal fibres (there f is Gorenstein and ω_{U/T} is invertible and commutes with base change). For divisors D₁,…,D_r with rational coefficients b and m ≥ 1 with all mbᵢ integral define ω_{X/T}^{[m]}(mΔ) as j_* of ω_{U/T}^{⊗m}(Σ mbᵢDᵢ), j : U → X. Define Kollár's condition at m: this sheaf is flat over T and for each T' → T the natural map from its pullback to ω_{X'/T'}^{[m]}(mΔ') is an isomorphism."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/RelativeCanonical.lean` passes with `relativeReflexivePower` and `KollarCondition`, and with the theorem that the condition holds for smooth f and Δ = 0."
+
+### Unit 558: T558
+Paths: LeanCategories/AlgebraicGeometry/Pairs/StableFamily.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T558 id = "T558"
+    order = 72
+    prerequisites = ["T014", "T556", "T557"]
+    requirements = ["FR-011"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Pairs/StableFamily.lean`. For a scheme T over k define a family of stable pairs with coefficient vector b = (b₁,…,b_r), 0 < bᵢ ≤ 1 rational: f : X → T flat and projective, relative Mumford divisors D₁,…,D_r that are K-flat, Kollár's condition for every m with all mbᵢ integral, some such m for which ω_{X/T}^{[m]}(mΔ) is invertible and relatively ample, and geometric fibres that are stable pairs (X_t, Σ bᵢD_{i,t}). Prove that base change along T' → T gives a family over T', with the canonical isomorphisms for composites. Flatness of X alone is not enough: the cone over the rational normal quartic, ℙ(1,1,4) with K² = 9, has flat deformations to ℙ² with K² = 9 and to a quartic scroll with K² = 8, and only the first satisfies Kollár's condition."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/StableFamily.lean` passes with `StableFamily` and `StableFamily.baseChange`."
+
+### Unit 559: T559
+Paths: LeanCategories/AlgebraicGeometry/Stacks/PolarizedDescent.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T559 id = "T559"
+    order = 73
+    prerequisites = ["T522"]
+    requirements = ["FR-012", "FR-014"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/PolarizedDescent.lean`. Prove effective fppf descent for polarized schemes: the fibred category of pairs (f : X → T, L), f proper, flat and of finite presentation and L a relatively ample invertible sheaf, with isomorphisms of X together with an isomorphism of L, is an fppf stack. Morphisms glue. For objects, for large d the graded algebra ⊕_m f_*L^{dm} commutes with flat base change and descends by T522, and X is the relative Proj of it. Without L descent of schemes is not effective in general, so the statement keeps L in the data."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/PolarizedDescent.lean` passes with the stack instance for polarized schemes."
+
+### Unit 015: T015
+Paths: LeanCategories/AlgebraicGeometry/Pairs/KSBA.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T015 id = "T015"
+    order = 74
+    prerequisites = ["T558"]
+    requirements = ["FR-012"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Pairs/KSBA.lean`. For k of characteristic 0, n ≥ 1, a coefficient vector b = (b₁,…,b_r) and v ∈ ℚ, v > 0, define the object `ksba n b v` of `FibredInGroupoids (Spec k)`: T goes to the groupoid of families of stable pairs over T with coefficient vector b whose geometric fibres have dimension n and volume v, with isomorphisms of X over T that carry each Dᵢ to Dᵢ'. The parameters are fixed because they are constant in connected families; the divisors are marked, so permutations of equal coefficients are not isomorphisms."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/KSBA.lean` passes with `ksba` and its pullback functors."
+
+### Unit 560: T560
+Paths: LeanCategories/AlgebraicGeometry/Pairs/KSBA.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T560 id = "T560"
+    order = 75
+    prerequisites = ["T015", "T559"]
+    requirements = ["FR-012"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Descent of the conditions. Prove that the following are fppf local on T: being a relative Mumford divisor, K-flatness, Kollár's condition at m, invertibility and relative ampleness of ω^{[m]}_{X/T}(mΔ), and the conditions on geometric fibres. Prove that closed subschemes Dᵢ descend along an fppf covering of X. Choose m from the data on the covering: a common multiple works on a finite affine covering."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/KSBA.lean` passes with one locality theorem for each condition."
+
+### Unit 561: T561
+Paths: LeanCategories/AlgebraicGeometry/Pairs/KSBA.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T561 id = "T561"
+    order = 76
+    prerequisites = ["T560"]
+    requirements = ["FR-012"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove `ksba_isStack : (ksba n b v).IsStack (fppfOver (Spec k))`. The sheaf L = ω^{[m]}_{X/T}(mΔ) is determined by the family and commutes with base change, so a descent datum of families is a descent datum of polarized schemes; apply T559 and T560. State in the module text that algebraicity, separatedness and properness of the stack are not claimed."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/KSBA.lean` passes with `ksba_isStack`."
+
+### Unit 016: T016
+Paths: LeanCategories/AlgebraicGeometry/Pairs/Coble.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T016 id = "T016"
+    order = 77
+    prerequisites = ["T014", "T554"]
+    requirements = ["FR-013"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Pairs/Coble.lean`. Over an algebraically closed field of characteristic 0 define the predicate `IsCoblePair (S̄, Δ)` on stable pairs of dimension 2: S̄ is a normal projective surface with one singular point p of type ¼(1,1) and otherwise regular or ADE points; 2K_S̄ ~ 0 and K_S̄ is not Cartier at p; Δ = εR with R an ample effective divisor and ε a positive rational number; and on the minimal resolution π : S → S̄ of p the exceptional curve C is a smooth rational curve with C² = −4 and 2K_S + C ~ 0. C is a curve on S; on S̄ it is the point p, and no equation on S̄ mentions C. The pair (S̄, 0) is not stable, because K_S̄ is numerically trivial."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/Coble.lean` passes with `IsCoblePair`."
+
+### Unit 562: T562
+Paths: LeanCategories/AlgebraicGeometry/Pairs/CobleTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T562 id = "T562"
+    order = 78
+    prerequisites = ["T016"]
+    requirements = ["FR-013"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove the numbers of research D8 from the predicate: K_S = π^*K_S̄ − ½C, K_S·C = 2, K_S² = −1, H⁰(S, −K_S) = 0 because 2K_S + C ~ 0 with C irreducible, and the discrepancy a(C) = −1/2. For the pairs of arXiv:2312.03638, where R lies in |L^{⊗2}| with L² = 2, prove R² = 8 and the volume (K_S̄ + εR)² = 8ε². The definitions of that paper are in its §2.4, the divisor of Coble surfaces in its §2.3 and the compactification in its §5.2."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Pairs/CobleTests.lean` passes with K_S·C = 2, K_S² = −1 and (K + εR)² = 8ε²."
+
+## Milestone v3.105: Stable graphs and the moduli stack of stable curves
+Deliverable: stable marked graphs with their specialization poset and the stack of stable pointed curves with its dual graphs
+Inspect: open LeanCategories/Combinatorics/StableGraphTests.lean, which lists the four stable graphs of type (0,4), and LeanCategories/AlgebraicGeometry/Stacks/StableCurvesTests.lean
+Acceptance: just test-push
+
+### Unit 017: T017
+Paths: LeanCategories/Combinatorics/StableGraph.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T017 id = "T017"
+    order = 79
+    prerequisites = []
+    requirements = ["FR-014"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `Combinatorics/StableGraph.lean`, namespace `LeanCategories.Combinatorics`. For g, n : ℕ define `StableGraph g n`: finite sets V of vertices and H of half-edges, a map H → V, an involution on H, a bijection of Fin n with the fixed points (the legs), a function V → ℕ (the genus of a vertex), connectedness, the condition 2g_v − 2 + val(v) > 0 for each v, where val(v) counts the half-edges at v, and b₁ + Σ g_v = g with b₁ = |E| − |V| + 1. Edges are the two-element orbits. Mathlib's `Graph` has edges with unordered ends and does not record the two half-edges of a loop, so it is used only for connectedness. Define isomorphisms, which fix the legs."
+    acceptance = "`just test-file LeanCategories/Combinatorics/StableGraph.lean` passes with `StableGraph` and the groupoid of isomorphisms."
+
+### Unit 563: T563
+Paths: LeanCategories/Combinatorics/StableGraph.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T563 id = "T563"
+    order = 80
+    prerequisites = ["T017"]
+    requirements = ["FR-014"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Define the contraction of a set of edges: a loop at v is removed and g_v grows by 1; an edge between v ≠ w merges them to a vertex of genus g_v + g_w. Prove that the result is a stable graph of the same type (g,n) and that contractions compose. On isomorphism classes define Γ ≤ Γ' when Γ' is isomorphic to a contraction of Γ and prove that it is a partial order; antisymmetry follows from the number of edges. The top element is the graph with one vertex of genus g. Prove finiteness of the set of classes: |E| ≤ 3g − 3 + n."
+    acceptance = "`just test-file LeanCategories/Combinatorics/StableGraph.lean` passes with the partial order and `Fintype` of the classes."
+
+### Unit 564: T564
+Paths: LeanCategories/Combinatorics/StableGraphTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T564 id = "T564"
+    order = 81
+    prerequisites = ["T563"]
+    requirements = ["FR-014"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Compute the small cases. Type (0,4): four classes, the graph with one vertex and the three graphs with one edge that split the legs as 12|34, 13|24 and 14|23; the three are pairwise incomparable and lie below the first. Type (1,1): two classes, one vertex of genus 1, and one vertex of genus 0 with a loop. Type (0,3): one class. Type (0,2): none, since 2g − 2 + n > 0 fails."
+    acceptance = "`just test-file LeanCategories/Combinatorics/StableGraphTests.lean` passes with the cardinalities 4, 2, 1 and 0 and with the order relation of type (0,4)."
+
+### Unit 018: T018
+Paths: LeanCategories/AlgebraicGeometry/Stacks/StableCurves.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T018 id = "T018"
+    order = 82
+    prerequisites = ["T507", "T500"]
+    requirements = ["FR-014"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/StableCurves.lean`. For 2g − 2 + n > 0 define a stable n-pointed curve of genus g over T: f : C → T proper, flat and of finite presentation, whose geometric fibres are connected of dimension 1 with only nodes as singularities and arithmetic genus g, with n pairwise disjoint sections σᵢ in the smooth locus of f, such that on each geometric fibre each component of geometric genus 0 has at least three special points and each component of geometric genus 1 has at least one, where special points are the marked points and the preimages of the nodes on the normalization. Define the fibred category with base change."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/StableCurves.lean` passes with `StableCurve g n T` and its pullback."
+
+### Unit 565: T565
+Paths: LeanCategories/AlgebraicGeometry/Stacks/StableCurves.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T565 id = "T565"
+    order = 83
+    prerequisites = ["T018", "T557"]
+    requirements = ["FR-014"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove that ω_{C/T}(Σσᵢ) is an invertible sheaf on C that commutes with base change (the fibres are nodal, so f is Gorenstein), that its degree on a component of a geometric fibre is 2h − 2 + s, where h is the geometric genus and s the number of special points, and that it is relatively ample exactly when the condition on special points in T018 holds."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/StableCurves.lean` passes with the degree formula and the ampleness criterion."
+
+### Unit 566: T566
+Paths: LeanCategories/AlgebraicGeometry/Stacks/StableCurves.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T566 id = "T566"
+    order = 84
+    prerequisites = ["T565", "T559"]
+    requirements = ["FR-014"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove that the fibred category M̄_{g,n} over Spec ℤ is an fppf stack: a descent datum of stable curves is a descent datum of polarized schemes with L = ω_{C/T}(Σσᵢ), which is effective by T559; the sections descend as morphisms and the conditions on geometric fibres are fppf local. That the stack is a smooth proper Deligne–Mumford stack is not claimed."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/StableCurves.lean` passes with the stack instance."
+
+### Unit 567: T567
+Paths: LeanCategories/AlgebraicGeometry/Stacks/DualGraph.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T567 id = "T567"
+    order = 85
+    prerequisites = ["T018", "T563"]
+    requirements = ["FR-014"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New file `AlgebraicGeometry/Stacks/DualGraph.lean`. For a stable curve over an algebraically closed field define its dual graph: vertices are the components with the geometric genus of their normalizations, half-edges are the preimages of the nodes on the normalization and the marked points, and the involution exchanges the two preimages of a node. Prove that it is a `StableGraph g n`: the genus formula p_a(C) = b₁ + Σ g_v follows from the exact sequence 0 → 𝒪_C → ν_*𝒪_{C^ν} → ⊕_{nodes} k → 0."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/DualGraph.lean` passes with `dualGraph : StableCurve g n (Spec K) → StableGraph g n`."
+
+### Unit 568: T568
+Paths: LeanCategories/AlgebraicGeometry/Stacks/StableCurvesTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T568 id = "T568"
+    order = 86
+    prerequisites = ["T566", "T567", "T564"]
+    requirements = ["FR-014"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Define the map from the isomorphism classes of geometric points of M̄_{g,n} to the poset of T563 by the dual graph; it is constant on isomorphism classes and forgets the curve. Tests: ℙ¹ with four distinct points 0, 1, ∞, λ has the graph with one vertex; two copies of ℙ¹ glued at one point with two marked points on each have a graph with one edge; the nodal cubic with one marked smooth point has the graph with a loop."
+    acceptance = "`just test-file LeanCategories/AlgebraicGeometry/Stacks/StableCurvesTests.lean` passes with the three graphs."
+
+## Milestone v3.106: Catalogue rows and complete checks of the scheme categories
+Deliverable: registry rows for every category of this feature, the scheme categories checked statement by statement, and the measured success criteria
+Inspect: open LeanCategories/Catalogue/Semantics/Algebra/Stacks.lean for the rows and specs/007-scheme-and-stack-geometry/spec.md for the measured table
+Acceptance: just test-push
+
+The checks T021 to T032 run on the declarations that `v3.86–v3.94` delivered. The statements 036-A01 to 036-A04 and 037-A01 to 037-A05 are the ones of [the fixed interface statements](../010-public-api-functorial-transport/api-obligations.md) of feature 010; each check file applies the public declarations at the full parameter domain of its statements, and a statement that has no declaration yet is proved in the file of the owner of its category. The files are below `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/`.
+
+### Unit 019: T019
+Paths: LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/Catalogue/Registry/SnapshotTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 3h
+- [ ] T019 id = "T019"
+    order = 87
+    prerequisites = ["T502", "T517", "T507"]
+    requirements = ["FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Add the registry rows of the scheme-side categories to `Catalogue/Semantics/Algebra/Schemes.lean`: varieties over k, proper varieties of dimension d with curves and surfaces as its values at 1 and 2, demi-normal schemes, covers and families as subcategories of arrows, each with its structural functor to schemes over k, to schemes or to arrows of schemes. Property categories are full subcategories and their functors are fully faithful; the rows of covers with a root datum and of quotients with an action are separate categories whose functors forget chosen data."
+    acceptance = "`just test-file LeanCategories/Catalogue/Registry/SnapshotTests.lean` passes and lists the new rows."
+
+### Unit 569: T569
+Paths: LeanCategories/Catalogue/Semantics/Algebra/Stacks.lean, LeanCategories/Catalogue/Semantics/Algebra/Pairs.lean, LeanCategories/Catalogue/Registry/SnapshotTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 4h
+- [ ] T569 id = "T569"
+    order = 88
+    prerequisites = ["T019", "T526", "T531", "T561", "T566", "T016"]
+    requirements = ["FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "New files `Catalogue/Semantics/Algebra/Stacks.lean` and `Catalogue/Semantics/Algebra/Pairs.lean` with the rows: categories fibred in groupoids over S, fppf stacks, algebraic spaces, Deligne–Mumford stacks and algebraic stacks with the chain of T526; torsors under G; log pairs with the functor to varieties; stable pairs; families of stable pairs; Coble pairs as a full subgroupoid of stable pairs; stable graphs of type (g,n). Rows of 2-categories record the category of 1-morphisms up to 2-isomorphism and name the 2-categorical declaration."
+    acceptance = "`just test-file LeanCategories/Catalogue/Registry/SnapshotTests.lean` passes and lists the new rows; no category declared by this feature lacks a row."
+
+### Unit 570: T570
+Paths: FOUNDATIONS.md, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 2h
+- [ ] T570 id = "T570"
+    order = 89
+    prerequisites = ["T569"]
+    requirements = ["FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Update the paragraphs \"Lean realization status\" of FOUNDATIONS.md Part VII and of Definitions 62.3 and 62.4: name for each definition 31.1 to 38.3, 62.3 to 62.3d and 62.4 the Lean declaration and file of this feature, or state that no declaration exists. Existence of dlt models, stackification and derived stacks have no declaration here."
+    acceptance = "Each declaration name written in the changed paragraphs occurs in `LeanCategories/` (checked with grep), and `just test-commit` passes."
 
 ### Unit 021: T021
-
-Paths: LeanCategories/AlgebraicGeometry/**, LeanCategories/Schemes/**, LeanCategories/Schemes.lean, LeanCategories/Geometry/**, LeanCategories/CategoryTheory/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/007-scheme-and-stack-geometry/**, :(glob)records/timing/**
-
-**Binding scope:** [036-schemes version0, every original domain clause](../010-public-api-functorial-transport/downstream-owners.md#036-schemes-version-0) and [fixed A01–A02 statements](../010-public-api-functorial-transport/api-obligations.md#036-schemes-a01). Target `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Constructors.lean`; exact namespace `CasCatalogue.CategoryVersionChecks.Schemes.V0`. These are required future statement/proof targets, not claimed current implementations.
-
-Actual prerequisite tasks: [cas-dsl001 T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md). The pinned source inputs and complete shared producers are listed with this version in downstream-owners.md.
-
-- [ ] T021 Deliver every fixed public input/object/constructor result of `036-schemes@0`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row’s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.Schemes.V0.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.
-  Focused verification: `lake lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Constructors.lean` imports statement-only `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Statements.lean` and completed inputs; checks every `Axx.values : Axx.Values` and the fixed `publicInputTelescopes` product, including all inseparable lawful structure. It imports no later action/release check. Private unit check: `just test-commit`.
+Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Constructors.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1.5h
+- [ ] T021 id = "T021"
+    order = 90
+    prerequisites = ["T502"]
+    requirements = ["FR-001", "FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Write `CategoryVersionChecks/Schemes/V0/Constructors.lean`, namespace `CasCatalogue.CategoryVersionChecks.Schemes.V0`: the objects and inputs of the statements 036-A01 and 036-A02. Inputs: Spec R for a commutative ring R as an object of schemes, and the points and global sections of Spec R that are given by supplied maps. Collect them in the product `publicInputTelescopes`."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Constructors.lean` passes and `publicInputTelescopes` has one component for each of 036-A01 and 036-A02."
 
 ### Unit 022: T022
-
-Paths: LeanCategories/AlgebraicGeometry/**, LeanCategories/Schemes/**, LeanCategories/Schemes.lean, LeanCategories/Geometry/**, LeanCategories/CategoryTheory/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/007-scheme-and-stack-geometry/**, :(glob)records/timing/**
-
-**Binding scope:** [036-schemes version0, every original domain clause](../010-public-api-functorial-transport/downstream-owners.md#036-schemes-version-0) and [fixed A01–A02 statements](../010-public-api-functorial-transport/api-obligations.md#036-schemes-a01). Target `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Actions.lean`; exact namespace `CasCatalogue.CategoryVersionChecks.Schemes.V0`. These are required future statement/proof targets, not claimed current implementations.
-
-Actual prerequisite tasks: [007 T021](../007-scheme-and-stack-geometry/tasks.md). The pinned source inputs and complete shared producers are listed with this version in downstream-owners.md.
-
-- [ ] T022 Deliver every fixed action/map/mediator/component of `036-schemes@0`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.Schemes.V0.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.
-  Focused verification: `lake lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Actions.lean` imports `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Constructors.lean`; checks every `Axx.actions : Axx.Actions Axx.values` and the complete fixed `lawfulPublicBodies` product/checked publications. It imports no later release check. Private unit check: `just test-commit`.
+Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Actions.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1.5h
+- [ ] T022 id = "T022"
+    order = 91
+    prerequisites = ["T021"]
+    requirements = ["FR-001", "FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Write `CategoryVersionChecks/Schemes/V0/Actions.lean`: the maps, functors and mediators of the statements 036-A01 and 036-A02. Maps: Spec.map φ : Spec B → Spec A for φ : A → B, the isomorphism R ≅ Γ(Spec R) and the point of Spec R given by a ring map R → K to a field. Collect them in the product `lawfulPublicBodies`."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Actions.lean` passes and `lawfulPublicBodies` has one component for each of 036-A01 and 036-A02."
 
 ### Unit 023: T023
-
-Paths: LeanCategories/AlgebraicGeometry/**, LeanCategories/Schemes/**, LeanCategories/Schemes.lean, LeanCategories/Geometry/**, LeanCategories/CategoryTheory/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/007-scheme-and-stack-geometry/**, :(glob)records/timing/**
-
-**Binding scope:** [036-schemes version0, every original domain clause](../010-public-api-functorial-transport/downstream-owners.md#036-schemes-version-0) and [fixed A01–A02 statements](../010-public-api-functorial-transport/api-obligations.md#036-schemes-a01). Target `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Release.lean`; exact namespace `CasCatalogue.CategoryVersionChecks.Schemes.V0`. These are required future statement/proof targets, not claimed current implementations.
-
-Actual prerequisite tasks: [007 T022](../007-scheme-and-stack-geometry/tasks.md). The pinned source inputs and complete shared producers are listed with this version in downstream-owners.md.
-
-- [ ] T023 Prove every fixed remaining law/comparison/admission and publish the whole `036-schemes@0` interface. Require the first two children and every previous version’s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.Schemes.V0.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.
-  Focused verification: `lake lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Release.lean` imports `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Actions.lean`; checks every `Axx.laws : Axx.Laws Axx.values Axx.actions` plus the full `fullDomainPublication` conjunction and fresh public application. Private unit check: `just test-commit`.
-
-Full-version consumers: cas-dsl001 T046; native `036-schemes` T001, T002, T003. Milestone requires T021, T022, T023 in full; private outgoing-ref check `just test-push`. Record accepted statements, exact published pin and results in the native run.
+Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Release.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1.5h
+- [ ] T023 id = "T023"
+    order = 92
+    prerequisites = ["T022"]
+    requirements = ["FR-001", "FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Write `CategoryVersionChecks/Schemes/V0/Release.lean`: the laws, universal properties, comparisons and refusals of the statements 036-A01 and 036-A02. Laws: Spec.map reverses composition and preserves identities, R ≅ Γ(Spec R) is natural in R, and Spec is fully faithful from the opposite category of commutative rings. Include a nilpotent ring, k[x]/(x²), whose nilpotent element is retained, and a selected prime, (5) in ℤ. Collect them in the product `fullDomainPublication` with the two earlier products."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Release.lean` passes and `fullDomainPublication` has one component for each of 036-A01 and 036-A02."
 
 ### Unit 024: T024
-
-Paths: LeanCategories/AlgebraicGeometry/**, LeanCategories/Schemes/**, LeanCategories/Schemes.lean, LeanCategories/Geometry/**, LeanCategories/CategoryTheory/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/007-scheme-and-stack-geometry/**, :(glob)records/timing/**
-
-**Binding scope:** [036-schemes version1, every original domain clause](../010-public-api-functorial-transport/downstream-owners.md#036-schemes-version-1) and [fixed A01–A04 statements](../010-public-api-functorial-transport/api-obligations.md#036-schemes-a01). Target `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Constructors.lean`; exact namespace `CasCatalogue.CategoryVersionChecks.Schemes.V1`. These are required future statement/proof targets, not claimed current implementations.
-
-Actual prerequisite tasks: [cas-dsl001 T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md); [007 T021](../007-scheme-and-stack-geometry/tasks.md). The pinned source inputs and complete shared producers are listed with this version in downstream-owners.md.
-
-- [ ] T024 Deliver every fixed public input/object/constructor result of `036-schemes@1`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row’s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.Schemes.V1.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.
-  Focused verification: `lake lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Constructors.lean` imports statement-only `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Statements.lean` and completed inputs; checks every `Axx.values : Axx.Values` and the fixed `publicInputTelescopes` product, including all inseparable lawful structure. It imports no later action/release check. Private unit check: `just test-commit`.
+Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Constructors.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1.5h
+- [ ] T024 id = "T024"
+    order = 93
+    prerequisites = ["T517", "T021"]
+    requirements = ["FR-001", "FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Write `CategoryVersionChecks/Schemes/V1/Constructors.lean`, namespace `CasCatalogue.CategoryVersionChecks.Schemes.V1`: the objects and inputs of the statements 036-A01 to 036-A04. Inputs: an affine scheme embedded in 𝔸ⁿ by finitely many equations with its defining ideal, principal opens, a pair of ring maps R → A, R → B, and the hypotheses under which the Jacobian describes the singular locus: a field of characteristic 0 and a complete intersection of known dimension. Collect them in the product `publicInputTelescopes`."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Constructors.lean` passes and `publicInputTelescopes` has one component for each of 036-A01 to 036-A04."
 
 ### Unit 025: T025
-
-Paths: LeanCategories/AlgebraicGeometry/**, LeanCategories/Schemes/**, LeanCategories/Schemes.lean, LeanCategories/Geometry/**, LeanCategories/CategoryTheory/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/007-scheme-and-stack-geometry/**, :(glob)records/timing/**
-
-**Binding scope:** [036-schemes version1, every original domain clause](../010-public-api-functorial-transport/downstream-owners.md#036-schemes-version-1) and [fixed A01–A04 statements](../010-public-api-functorial-transport/api-obligations.md#036-schemes-a01). Target `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Actions.lean`; exact namespace `CasCatalogue.CategoryVersionChecks.Schemes.V1`. These are required future statement/proof targets, not claimed current implementations.
-
-Actual prerequisite tasks: [007 T024](../007-scheme-and-stack-geometry/tasks.md); [007 T022](../007-scheme-and-stack-geometry/tasks.md). The pinned source inputs and complete shared producers are listed with this version in downstream-owners.md.
-
-- [ ] T025 Deliver every fixed action/map/mediator/component of `036-schemes@1`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.Schemes.V1.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.
-  Focused verification: `lake lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Actions.lean` imports `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Constructors.lean`; checks every `Axx.actions : Axx.Actions Axx.values` and the complete fixed `lawfulPublicBodies` product/checked publications. It imports no later release check. Private unit check: `just test-commit`.
+Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Actions.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1.5h
+- [ ] T025 id = "T025"
+    order = 94
+    prerequisites = ["T024", "T022"]
+    requirements = ["FR-001", "FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Write `CategoryVersionChecks/Schemes/V1/Actions.lean`: the maps, functors and mediators of the statements 036-A01 to 036-A04. Maps: the closed immersion and coordinate ring map, membership of a point given by coordinates, the fibre product Spec(A ⊗_R B) with its two projections and the mediator of a compatible pair. Collect them in the product `lawfulPublicBodies`."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Actions.lean` passes and `lawfulPublicBodies` has one component for each of 036-A01 to 036-A04."
 
 ### Unit 026: T026
-
-Paths: LeanCategories/AlgebraicGeometry/**, LeanCategories/Schemes/**, LeanCategories/Schemes.lean, LeanCategories/Geometry/**, LeanCategories/CategoryTheory/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/007-scheme-and-stack-geometry/**, :(glob)records/timing/**
-
-**Binding scope:** [036-schemes version1, every original domain clause](../010-public-api-functorial-transport/downstream-owners.md#036-schemes-version-1) and [fixed A01–A04 statements](../010-public-api-functorial-transport/api-obligations.md#036-schemes-a01). Target `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Release.lean`; exact namespace `CasCatalogue.CategoryVersionChecks.Schemes.V1`. These are required future statement/proof targets, not claimed current implementations.
-
-Actual prerequisite tasks: [007 T025](../007-scheme-and-stack-geometry/tasks.md); [007 T023](../007-scheme-and-stack-geometry/tasks.md). The pinned source inputs and complete shared producers are listed with this version in downstream-owners.md.
-
-- [ ] T026 Prove every fixed remaining law/comparison/admission and publish the whole `036-schemes@1` interface. Require the first two children and every previous version’s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.Schemes.V1.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.
-  Focused verification: `lake lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Release.lean` imports `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Actions.lean`; checks every `Axx.laws : Axx.Laws Axx.values Axx.actions` plus the full `fullDomainPublication` conjunction and fresh public application. Private unit check: `just test-commit`.
-
-Full-version consumers: cas-dsl001 T113; native `036-schemes` T004, T005, T006. Milestone requires T024, T025, T026 in full; private outgoing-ref check `just test-push`. Record accepted statements, exact published pin and results in the native run.
+Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Release.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1.5h
+- [ ] T026 id = "T026"
+    order = 95
+    prerequisites = ["T025", "T023"]
+    requirements = ["FR-001", "FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Write `CategoryVersionChecks/Schemes/V1/Release.lean`: the laws, universal properties, comparisons and refusals of the statements 036-A01 to 036-A04. Laws: the closed subscheme of I is empty exactly when I = (1); the mediator is unique; the scheme structure is kept, so V(x²) ≠ V(x); the singular locus of y² = x³ in characteristic 0 is the origin. A rank condition on the Jacobian matrix alone is not a criterion of smoothness: for the non-complete intersection (x², xy) in k[x,y] the test shows the failure. Collect them in the product `fullDomainPublication` with the two earlier products."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Release.lean` passes and `fullDomainPublication` has one component for each of 036-A01 to 036-A04."
 
 ### Unit 027: T027
-
-Paths: LeanCategories/AlgebraicGeometry/**, LeanCategories/Schemes/**, LeanCategories/Schemes.lean, LeanCategories/Geometry/**, LeanCategories/CategoryTheory/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/007-scheme-and-stack-geometry/**, :(glob)records/timing/**
-
-**Binding scope:** [037-schemes-over-ring version0, every original domain clause](../010-public-api-functorial-transport/downstream-owners.md#037-schemes-over-ring-version-0) and [fixed A01–A03 statements](../010-public-api-functorial-transport/api-obligations.md#037-schemes-over-ring-a01). Target `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Constructors.lean`; exact namespace `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V0`. These are required future statement/proof targets, not claimed current implementations.
-
-Actual prerequisite tasks: [cas-dsl001 T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md). The pinned source inputs and complete shared producers are listed with this version in downstream-owners.md.
-
-- [ ] T027 Deliver every fixed public input/object/constructor result of `037-schemes-over-ring@0`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row’s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V0.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.
-  Focused verification: `lake lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Constructors.lean` imports statement-only `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Statements.lean` and completed inputs; checks every `Axx.values : Axx.Values` and the fixed `publicInputTelescopes` product, including all inseparable lawful structure. It imports no later action/release check. Private unit check: `just test-commit`.
+Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Constructors.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1.5h
+- [ ] T027 id = "T027"
+    order = 96
+    prerequisites = ["T500"]
+    requirements = ["FR-001", "FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Write `CategoryVersionChecks/SchemesOverRing/V0/Constructors.lean`, namespace `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V0`: the objects and inputs of the statements 037-A01 to 037-A03. Inputs: Spec R[x] and Spec R[x₀,…,xₙ₋₁] over Spec R (`specPolynomials`, `specMvPolynomials`), and Spec A over Spec R for an R-algebra A. Collect them in the product `publicInputTelescopes`."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Constructors.lean` passes and `publicInputTelescopes` has one component for each of 037-A01 to 037-A03."
 
 ### Unit 028: T028
-
-Paths: LeanCategories/AlgebraicGeometry/**, LeanCategories/Schemes/**, LeanCategories/Schemes.lean, LeanCategories/Geometry/**, LeanCategories/CategoryTheory/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/007-scheme-and-stack-geometry/**, :(glob)records/timing/**
-
-**Binding scope:** [037-schemes-over-ring version0, every original domain clause](../010-public-api-functorial-transport/downstream-owners.md#037-schemes-over-ring-version-0) and [fixed A01–A03 statements](../010-public-api-functorial-transport/api-obligations.md#037-schemes-over-ring-a01). Target `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Actions.lean`; exact namespace `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V0`. These are required future statement/proof targets, not claimed current implementations.
-
-Actual prerequisite tasks: [007 T027](../007-scheme-and-stack-geometry/tasks.md). The pinned source inputs and complete shared producers are listed with this version in downstream-owners.md.
-
-- [ ] T028 Deliver every fixed action/map/mediator/component of `037-schemes-over-ring@0`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V0.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.
-  Focused verification: `lake lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Actions.lean` imports `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Constructors.lean`; checks every `Axx.actions : Axx.Actions Axx.values` and the complete fixed `lawfulPublicBodies` product/checked publications. It imports no later release check. Private unit check: `just test-commit`.
+Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Actions.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1.5h
+- [ ] T028 id = "T028"
+    order = 97
+    prerequisites = ["T027"]
+    requirements = ["FR-001", "FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Write `CategoryVersionChecks/SchemesOverRing/V0/Actions.lean`: the maps, functors and mediators of the statements 037-A01 to 037-A03. Maps: Spec φ over Spec R for an R-algebra map φ, with the reversed direction and the commuting triangle; the coordinate map 𝔸ⁿ_R(T) ≅ Γ(T)ⁿ. Collect them in the product `lawfulPublicBodies`."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Actions.lean` passes and `lawfulPublicBodies` has one component for each of 037-A01 to 037-A03."
 
 ### Unit 029: T029
-
-Paths: LeanCategories/AlgebraicGeometry/**, LeanCategories/Schemes/**, LeanCategories/Schemes.lean, LeanCategories/Geometry/**, LeanCategories/CategoryTheory/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/007-scheme-and-stack-geometry/**, :(glob)records/timing/**
-
-**Binding scope:** [037-schemes-over-ring version0, every original domain clause](../010-public-api-functorial-transport/downstream-owners.md#037-schemes-over-ring-version-0) and [fixed A01–A03 statements](../010-public-api-functorial-transport/api-obligations.md#037-schemes-over-ring-a01). Target `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Release.lean`; exact namespace `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V0`. These are required future statement/proof targets, not claimed current implementations.
-
-Actual prerequisite tasks: [007 T028](../007-scheme-and-stack-geometry/tasks.md). The pinned source inputs and complete shared producers are listed with this version in downstream-owners.md.
-
-- [ ] T029 Prove every fixed remaining law/comparison/admission and publish the whole `037-schemes-over-ring@0` interface. Require the first two children and every previous version’s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V0.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.
-  Focused verification: `lake lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Release.lean` imports `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Actions.lean`; checks every `Axx.laws : Axx.Laws Axx.values Axx.actions` plus the full `fullDomainPublication` conjunction and fresh public application. Private unit check: `just test-commit`.
-
-Full-version consumers: cas-dsl001 T047; native `037-schemes-over-ring` T001, T002, T003. Milestone requires T027, T028, T029 in full; private outgoing-ref check `just test-push`. Record accepted statements, exact published pin and results in the native run.
+Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Release.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1.5h
+- [ ] T029 id = "T029"
+    order = 98
+    prerequisites = ["T028"]
+    requirements = ["FR-001", "FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Write `CategoryVersionChecks/SchemesOverRing/V0/Release.lean`: the laws, universal properties, comparisons and refusals of the statements 037-A01 to 037-A03. Laws: affine schemes over Spec R are anti-equivalent to commutative R-algebras; a morphism of schemes that does not commute with the structure morphisms is refused, for instance Spec ℂ → Spec ℂ of complex conjugation over Spec ℂ. Collect them in the product `fullDomainPublication` with the two earlier products."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Release.lean` passes and `fullDomainPublication` has one component for each of 037-A01 to 037-A03."
 
 ### Unit 030: T030
-
-Paths: LeanCategories/AlgebraicGeometry/**, LeanCategories/Schemes/**, LeanCategories/Schemes.lean, LeanCategories/Geometry/**, LeanCategories/CategoryTheory/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/007-scheme-and-stack-geometry/**, :(glob)records/timing/**
-
-**Binding scope:** [037-schemes-over-ring version1, every original domain clause](../010-public-api-functorial-transport/downstream-owners.md#037-schemes-over-ring-version-1) and [fixed A01–A05 statements](../010-public-api-functorial-transport/api-obligations.md#037-schemes-over-ring-a01). Target `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Constructors.lean`; exact namespace `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V1`. These are required future statement/proof targets, not claimed current implementations.
-
-Actual prerequisite tasks: [cas-dsl001 T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md); [007 T027](../007-scheme-and-stack-geometry/tasks.md). The pinned source inputs and complete shared producers are listed with this version in downstream-owners.md.
-
-- [ ] T030 Deliver every fixed public input/object/constructor result of `037-schemes-over-ring@1`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row’s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V1.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.
-  Focused verification: `lake lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Constructors.lean` imports statement-only `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Statements.lean` and completed inputs; checks every `Axx.values : Axx.Values` and the fixed `publicInputTelescopes` product, including all inseparable lawful structure. It imports no later action/release check. Private unit check: `just test-commit`.
+Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Constructors.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1.5h
+- [ ] T030 id = "T030"
+    order = 99
+    prerequisites = ["T500", "T027"]
+    requirements = ["FR-001", "FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Write `CategoryVersionChecks/SchemesOverRing/V1/Constructors.lean`, namespace `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V1`: the objects and inputs of the statements 037-A01 to 037-A05. Inputs: a ring map R → S, a prime p of R with residue field κ(p), and sections of Spec A → Spec R given by retractions of the coefficient map. Collect them in the product `publicInputTelescopes`."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Constructors.lean` passes and `publicInputTelescopes` has one component for each of 037-A01 to 037-A05."
 
 ### Unit 031: T031
-
-Paths: LeanCategories/AlgebraicGeometry/**, LeanCategories/Schemes/**, LeanCategories/Schemes.lean, LeanCategories/Geometry/**, LeanCategories/CategoryTheory/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/007-scheme-and-stack-geometry/**, :(glob)records/timing/**
-
-**Binding scope:** [037-schemes-over-ring version1, every original domain clause](../010-public-api-functorial-transport/downstream-owners.md#037-schemes-over-ring-version-1) and [fixed A01–A05 statements](../010-public-api-functorial-transport/api-obligations.md#037-schemes-over-ring-a01). Target `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Actions.lean`; exact namespace `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V1`. These are required future statement/proof targets, not claimed current implementations.
-
-Actual prerequisite tasks: [007 T030](../007-scheme-and-stack-geometry/tasks.md); [007 T028](../007-scheme-and-stack-geometry/tasks.md). The pinned source inputs and complete shared producers are listed with this version in downstream-owners.md.
-
-- [ ] T031 Deliver every fixed action/map/mediator/component of `037-schemes-over-ring@1`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V1.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.
-  Focused verification: `lake lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Actions.lean` imports `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Constructors.lean`; checks every `Axx.actions : Axx.Actions Axx.values` and the complete fixed `lawfulPublicBodies` product/checked publications. It imports no later release check. Private unit check: `just test-commit`.
+Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Actions.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1.5h
+- [ ] T031 id = "T031"
+    order = 100
+    prerequisites = ["T030", "T028"]
+    requirements = ["FR-001", "FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Write `CategoryVersionChecks/SchemesOverRing/V1/Actions.lean`: the maps, functors and mediators of the statements 037-A01 to 037-A05. Maps: the base change functor Spec A ↦ Spec(S ⊗_R A), the cartesian square, the fibre Spec(κ(p) ⊗_R A) and the section as an arrow over Spec R. Collect them in the product `lawfulPublicBodies`."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Actions.lean` passes and `lawfulPublicBodies` has one component for each of 037-A01 to 037-A05."
 
 ### Unit 032: T032
+Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Release.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1.5h
+- [ ] T032 id = "T032"
+    order = 101
+    prerequisites = ["T031", "T029"]
+    requirements = ["FR-001", "FR-015"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Write `CategoryVersionChecks/SchemesOverRing/V1/Release.lean`: the laws, universal properties, comparisons and refusals of the statements 037-A01 to 037-A05. Laws: the square is cartesian with a unique mediator, base change composes up to the canonical isomorphism, a section composed with the structure morphism is the identity. Example: the fibre of Spec ℤ[x]/(x² + 1) over (5) is two reduced points, over (3) one point with residue field 𝔽₉, and over (2) one point with a nonreduced structure. Collect them in the product `fullDomainPublication` with the two earlier products."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Release.lean` passes and `fullDomainPublication` has one component for each of 037-A01 to 037-A05."
 
-Paths: LeanCategories/AlgebraicGeometry/**, LeanCategories/Schemes/**, LeanCategories/Schemes.lean, LeanCategories/Geometry/**, LeanCategories/CategoryTheory/**, LeanCategories/ForMathlib/**, LeanCategories/Catalogue/**, LeanCategories/All.lean, Integration/**, FOUNDATIONAL_DEFINITIONS.tsv, :(glob)corpus/foundational-corpus-mapping-*.md, specs/007-scheme-and-stack-geometry/**, :(glob)records/timing/**
+### Unit 571: T571
+Paths: LeanCategories/Catalogue/Semantics/Algebra/SchemesTests.lean, LeanCategories/AlgebraicGeometry/Modules/ReflexiveTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 2h
+- [ ] T571 id = "T571"
+    order = 102
+    prerequisites = ["T023", "T026", "T029", "T032", "T504"]
+    requirements = ["FR-001", "FR-002", "FR-003"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Close the three groups of statements that the interfaces of schemes, varieties and sheaves share. (a) For Spec, base change and fibre products: variance, commuting triangles and universal equations hold for the ring k[x]/(x²) and at the selected prime (5) of ℤ. (b) For varieties: the reduction of a scheme is a different object with a closed immersion to it, and no declaration replaces a scheme by its reduction. (c) For coherent sheaves: base change and stalks of a sheaf given by a finite presentation are given by the same matrix over the new ring, and M is locally free of rank r exactly when its Fitting ideals satisfy Fitt_{r−1}(M) = 0 and Fitt_r(M) = (1)."
+    acceptance = "`just test-file LeanCategories/Catalogue/Semantics/Algebra/SchemesTests.lean` and `just test-file LeanCategories/AlgebraicGeometry/Modules/ReflexiveTests.lean` pass with (a), (b) and (c)."
 
-**Binding scope:** [037-schemes-over-ring version1, every original domain clause](../010-public-api-functorial-transport/downstream-owners.md#037-schemes-over-ring-version-1) and [fixed A01–A05 statements](../010-public-api-functorial-transport/api-obligations.md#037-schemes-over-ring-a01). Target `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Release.lean`; exact namespace `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V1`. These are required future statement/proof targets, not claimed current implementations.
-
-Actual prerequisite tasks: [007 T031](../007-scheme-and-stack-geometry/tasks.md); [007 T029](../007-scheme-and-stack-geometry/tasks.md). The pinned source inputs and complete shared producers are listed with this version in downstream-owners.md.
-
-- [ ] T032 Prove every fixed remaining law/comparison/admission and publish the whole `037-schemes-over-ring@1` interface. Require the first two children and every previous version’s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.SchemesOverRing.V1.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.
-  Focused verification: `lake lean LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Release.lean` imports `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Actions.lean`; checks every `Axx.laws : Axx.Laws Axx.values Axx.actions` plus the full `fullDomainPublication` conjunction and fresh public application. Private unit check: `just test-commit`.
-
-Full-version consumers: cas-dsl001 T114; native `037-schemes-over-ring` T004, T005, T006. Milestone requires T030, T031, T032 in full; private outgoing-ref check `just test-push`. Record accepted statements, exact published pin and results in the native run.
-
-### Parent completion and domain children
-
-The named parent retains all its original requirements and depends on the
-relevant mathematical output of these children before its full checkbox closes.
-A child may finish first; that does not claim the broader parent is complete.
-Previously checked parent evidence is reused only as recorded and gains no new
-acceptance requirement or implied completion.
-
-| Original unchecked parent | Exact domain deliveries contributing to its scope |
-| --- | --- |
-| T002 | [009 T042, T043, T044](../009-algebraic-category-catalogue/tasks.md); [009 T111, T112, T113](../009-algebraic-category-catalogue/tasks.md); [007 T021, T022, T023](../007-scheme-and-stack-geometry/tasks.md); [007 T024, T025, T026](../007-scheme-and-stack-geometry/tasks.md); [007 T027, T028, T029](../007-scheme-and-stack-geometry/tasks.md); [007 T030, T031, T032](../007-scheme-and-stack-geometry/tasks.md); [009 T129, T130, T131](../009-algebraic-category-catalogue/tasks.md) |
-| T003 | [009 T042, T043, T044](../009-algebraic-category-catalogue/tasks.md); [007 T021, T022, T023](../007-scheme-and-stack-geometry/tasks.md); [007 T024, T025, T026](../007-scheme-and-stack-geometry/tasks.md) |
-| T004 | [009 T105, T106, T107](../009-algebraic-category-catalogue/tasks.md); [007 T024, T025, T026](../007-scheme-and-stack-geometry/tasks.md); [009 T129, T130, T131](../009-algebraic-category-catalogue/tasks.md) |
+### Unit 020: T020
+Paths: specs/007-scheme-and-stack-geometry/spec.md, specs/007-scheme-and-stack-geometry/quickstart.md, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 2h
+- [ ] T020 id = "T020"
+    order = 103
+    prerequisites = ["T570", "T571", "T568", "T562", "T546", "T534", "T532"]
+    requirements = ["FR-016"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Close the feature. Run each command of quickstart.md, write the measured value beside each row SC-001 to SC-005 of spec.md, and check that `#print axioms` for `blowup_universal`, `ksba_isStack`, the stack instances of BG, [X/G] and M̄_{g,n}, and `deformation_exists_iff` lists only `propext`, `Classical.choice` and `Quot.sound`. This task changes no Lean file."
+    acceptance = "`just test-push` and `just test-ci` pass at the revision of this commit, and every row of the table in spec.md has a measured value equal to its required value."
+<!-- itree-task-document:v1:end -->

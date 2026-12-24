@@ -1,5 +1,7 @@
 # Implementation Plan: Classifier foundation, proof-carrying registry and catalogue release
 
+> **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The order and the number of the tasks are those of [tasks.md](tasks.md) and not those of this document.
+
 **Branch**: `005-catalogue-foundation-and-release` (work lands on `main`) | **Date**: 2026-11-25 | **Spec**: [spec.md](spec.md)
 **Input**: Feature specification from `specs/005-catalogue-foundation-and-release/spec.md`
 
@@ -28,7 +30,7 @@ generated from `RegistrySnapshot`
 **Project Type**: Lean library (formal mathematics and its registry)
 **Performance Goals**: tier-1 loop of each task under 300 s (constitution E1, E4)
 **Constraints**: one Lean process through the machine-wide admission mechanism (see E10); no `sorry`, no project axiom (M3)
-**Scale/Scope**: 10 issues; 24 requirements; 26 tasks
+**Scale/Scope**: 10 issues; 24 requirements; the tasks and their budgets are in [tasks.md](tasks.md)
 
 ## Constitution Check
 
@@ -156,7 +158,7 @@ The actual declaration graph is [declaration-dependencies.dot](../010-public-api
 
 ## Original full independent mathematical contributions
 
-Tasks T373–T391 receive the full post-core independently chosen extension work from CAS FR-012/015/023/024/031/032, original T078–T082 and final T108. Their exact original sources, author-input separation, fixed whole-family obligations and future Lean check targets are in [the task section](tasks.md#complete-original-independent-mathematical-contributions-after-the-v1-freeze). The existing finite feature010 trials and149 category-version comparisons remain complete separate obligations.
+Tasks T373–T391 receive the full post-core independently chosen extension work from CAS FR-012/015/023/024/031/032, original T078–T082 and final T108. Their exact original sources, author-input separation, fixed whole-family obligations and future Lean check targets are in [the task section](tasks.md). The existing finite feature010 trials and149 category-version comparisons remain complete separate obligations.
 
 CAS T178 first delivers and qualifies the entire applicable pre-extension V1 baseline B from the actual compatible tuple, T052/T053/T054 corpus/results and Notebook002 T006's installed17 assertions, at least four real-engine workflows across three mathematical areas and complete lifecycle. It owns any remaining required generic baseline reading/dispatch/retention/meaning work before freezing; no unnamed partially completed T003 or all149-release prerequisite is introduced. It does not claim the yet-unchosen independent E trials passed. Each formal definition child begins only after this completed freeze. Native090 consumes the paired fully proved/public mathematical API. Full formal T391 and complete native090 contributions then feed CAS T177's actual original trials, Notebook002 T007, and final CAS T055/T056 assessment. Producers never wait for their own assessment.
 

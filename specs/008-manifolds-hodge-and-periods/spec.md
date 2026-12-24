@@ -17,7 +17,7 @@ structure; period maps as morphisms of stacks; Heegner divisors; Baily–Borel, 
 semitoroidal compactifications; Kulikov degenerations and their integral-affine dual complexes;
 the integral lattices of a surface (cohomology, Néron–Severi, transcendental and Mordell–Weil
 lattices) with their Hodge data. The categories of manifolds (002 T124), complex analytic spaces
-(002 T125), Hodge structures (003 T036) and the set-level Type-IV domains (003 T037) are owned by
+(002 T125), Hodge structures (003 T036 and T526) and the set-level Type-IV domains (003 T037) are owned by
 those tasks; this feature consumes them.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -111,10 +111,12 @@ gives the odd lattice $I_{1,k}$.
   $\{(\omega, \omega) = 0\} \subset \mathbb P(T_{\mathbb C})$, with its two components, the
   holomorphic action of $O(T_{\mathbb R})$ and the subgroup $O^+(T)$ preserving a component
   ([FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 61.3; research D2).
-- **FR-002**: For an arithmetic subgroup $\Gamma \subseteq O^+(T)$, the quotient stack
+- **FR-002**: For an arithmetic subgroup $\Gamma \subseteq O(T)$, the quotient stack
   $[\Omega_T/\Gamma]$ over complex analytic spaces MUST be declared as the primary quotient, and
   the coarse quotient $\Gamma\backslash\Omega_T$ as the locally ringed space of $\Gamma$-invariant
-  holomorphic functions ([FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 61.4; research D3).
+  holomorphic functions ([FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 61.4; research D3). When
+  $\Gamma$ exchanges the two components, the equivalence
+  $[\Omega_T/\Gamma] \simeq [\Omega^+/(\Gamma \cap O^+(T))]$ MUST be proved.
 - **FR-003**: Heegner divisors MUST be declared with their norm, divisibility and orbit labels
   ([FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 61.6).
 
@@ -129,7 +131,8 @@ gives the odd lattice $I_{1,k}$.
   family to $[\Omega_T/\Gamma]$ induced by the Hodge filtration, with $\Omega_T$ as target for a
   marked family, functorial under base change ([FOUNDATIONS.md](../../FOUNDATIONS.md) Def. 61.5;
   research D5).
-- **FR-007**: The lattice $T_{\mathrm{Co}}$, the monodromy group $\Gamma_{\mathrm{Co}}$ and
+- **FR-007**: The lattice $T_{\mathrm{Co}} = \langle 2\rangle \perp U(2) \perp E_8(2)$, the group
+  $\Gamma_{\mathrm{Co}} = O(T_{\mathrm{Co}})$ and
   $[\Omega_{T_{\mathrm{Co}}}/\Gamma_{\mathrm{Co}}]$ as the target of the period map of the Coble
   family MUST be declared from their source (research D6).
 
@@ -157,8 +160,11 @@ gives the odd lattice $I_{1,k}$.
 - **FR-013**: For a smooth projective complex surface: $H^2(X, \mathbb Z)/\mathrm{torsion}$ with
   the cup form, $\operatorname{NS}(X)$ and $\operatorname{Pic}(X)$ with the intersection form and
   the cycle class map, the transcendental lattice $\operatorname{NS}(X)^\perp$, the Hodge
-  decomposition of $H^2(X, \mathbb C)$ as a polarized Hodge structure of weight $2$, and the
-  Hodge isometry induced by an automorphism MUST be declared, with the examples of research D9.
+  decomposition of $H^2(X, \mathbb C)$ as a Hodge structure of weight $2$, its polarization by minus
+  the cup form on the primitive part $h^\perp$ of an ample class $h$ and on the transcendental
+  lattice, and the action $g \mapsto (g^{-1})^*$ of automorphisms by Hodge isometries MUST be
+  declared, with the examples of research D9. The cup form on the whole of $H^2$ is not a
+  polarization. Cohomology is that of $X(\mathbb C)$ with the analytic topology.
 - **FR-014**: The Mordell–Weil lattice of an elliptic surface with a section MUST be declared by
   Shioda's height pairing, with the example of research D9.
 
@@ -192,7 +198,7 @@ gives the odd lattice $I_{1,k}$.
 
 - Feature 002 T124 (manifold categories, integral-affine atlases), T125 (complex analytic spaces),
   T043 (FC11-C19-U030, variation of Hodge structure over $D(\Lambda)$), T044 (FC11-B-U016, the
-  class of a divisor) and T049 (FC12-C01-U008, intersection product), feature 003 T036 and T037
+  class of a divisor) and T049 (FC12-C01-U008, intersection product), feature 003 T036, T526 and T037
   and features 006 and 007 supply the inputs that the tasks name.
 - The requirement is definitional (research D1); Torelli, surjectivity of the period map,
   finite generation of the ring of modular forms, extension of period maps and the comparison of

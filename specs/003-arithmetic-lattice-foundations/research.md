@@ -123,13 +123,13 @@ torsion and torsion-free it is zero, so the pairing is perfect.
 
 **Decision**: `DeterminantLine.lean` owns the determinant line and the Steinitz class (the Picard
 class of the determinant line, isometry-invariant); `FittingIdeal.lean` owns the zeroth Fitting
-ideal of the discriminant module as the ideal of the determinant of the adjoint. The remaining
-work is the comparison $\operatorname{Cl}(R) \cong \operatorname{Pic}(R)$ for a Dedekind domain,
-invertibility of $\bigwedge^n P$ for $P$ projective of constant rank $n$, the Steinitz
+ideal of the discriminant module as the ideal of the determinant of the adjoint. The comparison
+$\operatorname{Cl}(R) \cong \operatorname{Pic}(R)$ is Mathlib's `ClassGroup.equivPic`. The remaining
+work is invertibility of $\bigwedge^n P$ for $P$ projective of constant rank $n$, the Steinitz
 classification theorem, localization and orthogonal-sum behaviour, and recovery of the Gram ideal.
 
 **Source**: TASK-DETERMINANT-STEINITZ-DISCRIMINANT-IDEAL (upstream gaps verified 2026-08-14: no
-Fitting ideals, no Steinitz class, no `ClassGroup`–`Pic` comparison in Mathlib); the two source files
+Fitting ideals, no Steinitz class in Mathlib; the `ClassGroup`–`Pic` comparison is `ClassGroup.equivPic`); the two source files
 at `533e9259`.
 
 ## D11. Ring adeles over an arithmetic base
@@ -224,7 +224,10 @@ weight, level and character, and its analytic form is compared with the formal $
 **Decision**: `Mass.lean` defines the mass of an explicit finite family and proves finiteness of
 the orthogonal group of a definite lattice; finiteness of a definite genus is not proved at
 `533e9259` and is task T040 (the Hermite bound of `ClassFiniteness.lean` is its input). The mass of a genus is defined
-after that theorem. `DensityProduct.lean` supplies the finite adelic Haar factorization; the
+after that theorem. `localDensity` is a Haar volume of a stabilizer; Siegel's counting density
+$\alpha_p = \tfrac12 \lim_k p^{-kn(n-1)/2}\,\#\{X \bmod p^k : X^{T} G X \equiv G\}$ is defined in T047 and
+compared with it, and the mass formula for a positive definite lattice of rank $n \ge 2$ is
+$2\,|\det G|^{(n+1)/2} \prod_{j=1}^{n} \pi^{-j/2}\Gamma(j/2) \prod_p \alpha_p^{-1}$. `DensityProduct.lean` supplies the finite adelic Haar factorization; the
 Siegel formula needs the real-place factor, a measurable fundamental domain for the rational
 orthogonal quotient and the global volume comparison.
 
@@ -239,10 +242,10 @@ correct lattice class and rank and signature hypotheses. Both statements are rea
 source before they are written (constitution M2); [@Cas08a, ch. 10] is the first source to open,
 and a source that the library does not hold is added to it first (002 research D16). The rank-two
 converse of #87 ($O(L)$ infinite for indefinite binary $L$ with $-\det G$ not a square) follows
-from Pell existence (O'Sullivan, arXiv:2408.14405v3, §8.1). The rank-at-least-three infinitude
-statement is stated only from a statement read in a library source (constitution M2); the task
-records the search that finds the source, and adds the source to the library first when the
-library lacks it (FR-033).
+from Pell existence (O'Sullivan, arXiv:2408.14405v3, §8.1). In rank at least
+three infinitude has a direct proof (FR-033): an isotropic lattice has infinitely many Siegel
+transformations, and an anisotropic one contains an indefinite binary sublattice whose Pell
+automorphisms, in a congruence subgroup, extend by the identity.
 
 **Source**: PLAN-INDEFINITE-LATTICE-CLASSIFICATION; TASK-INDEFINITE-ISOTROPIC-APPROXIMATION;
 COMPLAINTS.md, "The Pell converse for a split binary lattice is not formalized".
@@ -359,7 +362,9 @@ common CAS-DSL constitution II, IV.
 
 ## D31. The subgroup tower of $O(L)$
 
-**Decision**: $O^+(L)$ is the kernel of the real spinor norm (D14); for a Lorentzian lattice it
+**Decision**: $O^+(L)$ is the kernel of the real spinor norm of $-q$, not of $q$ (D14): with the norm
+of $q$ a reflection in a vector of negative square would be excluded, although it preserves the
+positive cone; for a Lorentzian lattice it
 equals the subgroup preserving the positive cone (#36) by a theorem; $\widetilde O(L)$ is the kernel of
 the discriminant action (N10). Finite generation of $O(L)$ for indefinite $L$ (Borel–Harish-Chandra)
 is not a requirement; finiteness for definite $L$ is in `Mass.lean`.

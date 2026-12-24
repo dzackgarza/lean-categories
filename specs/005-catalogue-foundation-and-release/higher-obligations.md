@@ -1,10 +1,9 @@
-# Higher interfaces and realization adequacy for the retained CAS requirement
+# Higher interfaces and realization adequacy
 
-This is the fixed mathematical acceptance for [005 T204–T209 and T213–T372](tasks.md),
-the receiving decomposition of cas-dsl001 T001/T056 and FR-012. All these tasks
-follow cas-dsl001 T172. They preserve the original higher mathematical scope;
-the finite core neither waits for them nor establishes them. The actual
-implementation/proofs belong to a separately assigned lean-categories worker.
+This is the fixed mathematical acceptance for [T204–T209 and T213–T372](tasks.md)
+of this feature and for the tasks T618 and later into which they are divided.
+They are the milestones v5.498 to v5.514. The ordinary API of a category
+does not wait for them and does not establish them.
 
 These are future statements and proof obligations. No new theorem, model,
 dependency compatibility or runtime implementation is claimed by this plan.
@@ -20,7 +19,7 @@ The source authority is [FOUNDATIONS.md at a1cee9e](https://github.com/dzackgarz
 Definitions 1.1–1.4, 2.1–2.6, 3.1–3.3, 4.1–4.7, 5.1–5.5, 7.1–7.3,
 6.1–6.6, 8.1/8.5, 9.1–9.4, 10.1–10.3, 79.1–80.1 and
 Conventions 64.1–64.5/Remark 65.1.
-The existing checked ordinary classifier tasks 005 T001–T004 remain checked;
+The existing checked ordinary classifier tasks T001–T004 remain checked;
 they are reused as ordinary realizations, not relabeled full higher models.
 
 The selected formal substrate is the actual simplicial-set/quasicategory
@@ -211,7 +210,7 @@ specified presentations and the induced algebra functors of the admitted
 strong symmetric monoidal functors, with their actual parameter maps, and
 respect restriction/substitution. No extra preservation of arbitrary ambient
 limits is inferred. Reuse the existing \(A_\infty\)
-associativity/pentagon instance of 005 T003 and its ordinary comparison;
+associativity/pentagon instance of T003 and its ordinary comparison;
 that single instance does not replace the quantified matching statement.
 
 Fixed child check: CasCatalogue.HigherChecks.H216.operads in LeanCategories/Catalogue/Higher/Checks/Operads.lean.
@@ -279,7 +278,7 @@ The entire general comparison and its controls are required.
 ## H207 — compositional adequacy of declared reductions
 
 Extend the existing `Catalogue/Syntax.lean`/`Interpretation.lean` and
-realization declarations of 005 T006/T008/T009/T010. There is no second
+realization declarations of T006, T008, T009 and T010. There is no second
 expression grammar or evaluator. The exact fragments are the existing
 well-typed category/object/map, application, composition, public-constructor,
 projection, substitution, cell, diagram, filler and operadic expressions,
@@ -361,7 +360,7 @@ Every literal A-row has its own named NerveValues/NerveActions/NerveObservations
 
 ### H207 — complete concrete instance publication
 
-The version-instance tasks are 005 T220–T368, one independently assignable complete proof per original category/version. Each consumes only its actual ordinary release, the concrete nerve/comparison prerequisites and specifically listed stable fields. The ordinary API release never waits for these later higher comparisons. H207's fixed statement is the conjunction of H217, all 149 concrete instance propositions, H205's full classifier/operadic comparison and the stated separating controls. Its target remains CasCatalogue.HigherChecks.H207.compositionalAdequacy in LeanCategories/Catalogue/Higher/Checks/ReductionAdequacy.lean; T207 publishes that completed conjunction and does not hide an earlier generic proof or unfinished instance inside an indivisible allocation.
+The version-instance tasks are T220–T368, one complete proof for each version of a category; a version with more than eight new rows has further tasks for the first rows. Each consumes only its actual ordinary release, the concrete nerve/comparison prerequisites and specifically listed stable fields. The ordinary API release never waits for these later higher comparisons. H207's fixed statement is the conjunction of H217, all 149 concrete instance propositions, H205's full classifier/operadic comparison and the stated separating controls. Its target remains CasCatalogue.HigherChecks.H207.compositionalAdequacy in LeanCategories/Catalogue/Higher/Checks/ReductionAdequacy.lean; T207 publishes that completed conjunction and does not hide an earlier generic proof or unfinished instance inside an indivisible allocation.
 
 
 ## H369 — the actual stable model before selected catalogue comparisons
@@ -377,10 +376,10 @@ equivalence with \(\operatorname{Mod}_R\); construct the homology observations
 data and every original ring/universe domain.
 
 This is a concrete model theorem over the existing ordinary complex definitions
-and constructor publication009 T159. It does not assume the selected
+and the constructors of the items `081.*` of the [category catalogue](../012-category-interfaces/spec.md) (milestones v3.63–v3.74). It does not assume the selected
 kernel/image/quotient, tensor/Hom or scalar-extension comparisons as parameters.
 Those conclusions belong to H370–H372 at their actual registered families.
-It imports neither their proof checks nor the final complex release009 T161.
+It imports neither their proof checks nor H208.
 
 The statement-only module
 `LeanCategories/Catalogue/Higher/Checks/StableModelStatements.lean`
@@ -388,11 +387,11 @@ defines `CasCatalogue.HigherChecks.H369.StableModel`, the entire displayed
 conjunction without an assumed model-law inhabitant. The proof
 `CasCatalogue.HigherChecks.H369.stableModel` in
 `LeanCategories/Catalogue/Higher/Checks/StableModel.lean` inhabits it using
-the accepted statement and completed005 T204/T206 and009 T159.
+the accepted statement, the completed T204 and T206 and these constructors.
 
 ## H370 — selected homology, quotient and cone comparisons
 
-Use H369 and the actual ordinary action publications009 T082/T160, including
+Use H369 and the ordinary actions of the items `027.*` (v2.78–v2.85, v2.93–v2.104) and `081.*` (v3.63–v3.74), including
 their constructor/earlier-action inputs. Prove every field of the sections
 "081A01 and ordinary primitive realization", "081A02 and027A08–A13: cycles,
 boundaries and quotient" and "081A03: signed cones, augmentation and cofiber
@@ -420,11 +419,11 @@ imports H369 and the actual
 `CategoryVersionChecks/ArrowsModulesR/V2/Actions.lean` and
 `CategoryVersionChecks/ComplexesModules/V0/Actions.lean` checks.
 It does not replace them with arbitrary assumed morphism families or import
-the later H208/009 T161 conjunction.
+the later H208 conjunction.
 
 ## H371 — selected scalar extension before homology
 
-Use H369/H370 and the actual009 T067/T073/T160 action publications.
+Use H369/H370 and the ordinary actions of the items `025.*`, `026.*`, `071.*` (v2.78–v2.85, v2.93–v2.104) and `081.*` (v3.63–v3.74).
 For every original admitted \(q:R\to S\), construct derived extension from
 actual adequate K-flat/projective replacement data and prove every field of
 "026A06–A07 and081A02–A03: scalar change before homology" below.
@@ -451,11 +450,11 @@ H369/H370 and the actual `CategoryVersionChecks/ModulesR/V2/Actions.lean`,
 `CategoryVersionChecks/ModulesTotal/V1/Actions.lean` and
 `CategoryVersionChecks/ComplexesModules/V0/Actions.lean`.
 The complete result is not conditional on unproved selected primitive
-comparisons and imports neither009 T161 nor H208.
+comparisons and does not import H208.
 
 ## H372 — selected tensor, Hom and derived observations
 
-Use H369–H371 and the actual009 T067/T073/T082/T160 actions. Prove every field
+Use H369–H371 and the ordinary actions of the items `025.*`, `026.*`, `027.*`, `071.*` (v2.78–v2.85, v2.93–v2.104) and `081.*` (v3.63–v3.74). Prove every field
 of "025A13,025A27–A29 and081A03: ordinary versus derived tensor/Hom" and
 "Fixed separating control with all actual maps" below.
 Construct the requisite derived tensor/Hom operations and actual
@@ -485,7 +484,7 @@ The proof `CasCatalogue.HigherChecks.H372.selectedTensorAndDerivedObservations`
 in `LeanCategories/Catalogue/Higher/Checks/SelectedTensorDerived.lean`
 imports H369–H371 and those four actual action checks. It includes every
 original admissible continuation, not only finite examples, and does not
-import the final H208/009 T161 publication.
+import H208.
 
 ## H208 — stable/derived comparison and the existing complexes
 
@@ -503,16 +502,14 @@ Retain higher mapping data. Prove that its homotopy category agrees with
 the existing ordinary derived category; equality of those homotopy
 categories alone does not establish the higher realization.
 
-The ordinary selected complexes/maps remain the exact work of
-[009 T159–T161](../009-algebraic-category-catalogue/tasks.md).
-H369 realizes the model after their constructor child T159. H370–H372
-consume the actual constructor/action children T159/T160 and the selected
-ordinary action publications009 T067 (Modules(R) version2), T073 (total modules
-version1) and T082 (arrow modules version2), at the exact boundaries above.
-H208 requires all four completed proofs, with no assumed selected comparison
-premise. The full T161 release consumes the unchanged complete H208 conjunction
-for its remaining higher/cofiber adequacy comparison; none of those producer
-actions waits for T161 or H208. The fixed rows are
+The ordinary complexes and maps are the items `081.*` of the category catalogue
+(v3.63–v3.74); their former tasks are in the
+[replaced tasks of feature 009](../009-algebraic-category-catalogue/replaced-tasks.md).
+H369 uses the constructors of these items. H370–H372 use their constructors and
+actions and the actions of the modules over a ring, of the total category of
+modules and of the arrow category of modules (v2.78–v2.85, v2.93–v2.104).
+H208 requires all four completed proofs, with no assumed comparison as premise.
+None of the ordinary items waits for H208. The fixed rows are
 [081 A01–A03](../010-public-api-functorial-transport/api-obligations.md#081-complexes-modules-a01).
 For every such complex, cochain map and supplied homotopy, provide the
 actual localization maps and their coherent comparisons. Homology of the
@@ -540,9 +537,7 @@ homology in degrees 0 and 1, while the ordinary tensor is concentrated in
 degree 0; the acyclic nonsplit complex
 \(0\to\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2\to0\)
 has no contracting homotopy although its image in the derived category is
-zero. Preserve the original `complexes-v0.cas`/`complex-cones-v0.cas`
-questions and all original negative admissions without replacing them by
-these controls. Conventions are translated explicitly when the actual
+zero. These examples are additional to the examples of the ordinary items. Conventions are translated explicitly when the actual
 cochain library uses cohomological indices.
 
 The statement-only target
@@ -698,9 +693,8 @@ Keep H208's acyclic nonsplit complex0→Z--2→Z→Z/2→0. A contraction would 
 Publish the actual H204–H208 declarations, their whole dependent types,
 laws and all required comparison/component families through the existing
 registry and the existing proof/executable-body distinction. Incorporate
-the full 005 T008 cell/diagram/filler interface; it remains an independent
-unchecked task until its complete original acceptance holds.
-Use already proved 005 T001–T004 without changing their statuses.
+the full cell/diagram/filler interface of T008.
+Use the proved T001–T004 without a change.
 
 The fresh `Integration/RegistryConsumer/` check must reconstruct the actual
 higher interface, select an ordinary comparison and a stable comparison,
@@ -711,12 +705,9 @@ tuple; assumed model laws and an ordinary bicategory-only tuple fail.
 
 Fixed check: `CasCatalogue.HigherChecks.fullFR012Publication` in
 `LeanCategories/Catalogue/Higher/Checks/Release.lean` contains H204–H208,
-every exact CAS FR-012 clause, the original higher/classifier/operadic
-scope, the existing ordinary complex release and the fresh consumer
-checks. The exact receiving tuple is 005 T204–T209 and their complete T213–T372
-children together with 005 T008 and 009 T159–T161. CAS T001 consumes the full mathematical interface;
-CAS T056 independently checks the complete realization/adequacy and
-product claims. Neither parent is completed merely by this planning text.
+the higher/classifier/operadic scope, the ordinary complexes and the checks of
+the separate package. The tasks are T204–T209, their children T213–T372, T008 of
+this feature and the later tasks into which these are divided.
 
 ## Complete version comparison instances
 

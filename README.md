@@ -1,15 +1,38 @@
 # lean-categories
 
-## CAS core and functorial transport
+## Place in the ecosystem
 
-The first cas-dsl prerequisite is the [public API transport specification](specs/010-public-api-functorial-transport/spec.md),
-with [ordered formal tasks](specs/010-public-api-functorial-transport/tasks.md).
-The required witness tests composition from guaranteed source APIs into target constructors using finite
-sets, free pointing, forgetting, products, actual arrow actions, and compositional
-extensions. The [later owner map](specs/010-public-api-functorial-transport/downstream-owners.md)
-retains every category-version request and its separate formal implementation
-tasks. Substantial cas-dsl-directed mathematics follows the kernel's core gate.
+This repository states the mathematics. The other parts of the project use what it states and add none of their own.
 
+| Repository | Content | Role that writes it |
+| --- | --- | --- |
+| lean-categories (this repository) | the interface catalogue, definitions, proofs, the registry of categories, functors, obligations and comparisons | formalization |
+| [lean-cas-dsl-leaf-contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts) | the published interface that a leaf implements, generated from the registry, and the conformance tool | contract |
+| [lean-cas-dsl-leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves) | implementations that call existing computer algebra systems, with claims that say what they cover | leaf |
+| [cas-dsl](https://github.com/dzackgarza/cas-dsl) | the language, the kernel that evaluates it, and the sealed test suite | core, test |
+
+A sixth role, integration, updates pins and publishes releases.
+
+What passes to the other repositories is a pushed revision with its registry rows. Each row names an item of the [interface catalogue](specs/012-category-interfaces/README.md), the full category on which the operation is defined, the class of maps on which it is natural, and its laws. Named regions of a category are registered here so that an implementation can claim a part of an obligation. A region is a property of objects together with a class of maps, for example finite sets with all maps, or finite sets with injective maps. The obligation itself is always stated on the full category. The files in `LeanCategories/Demo/` print the objects, maps and values that each milestone adds, for readers who do not read Lean. The formalization role does not read the kernel, the tests or a leaf, and trust in a leaf comes only from the sealed test suite of cas-dsl.
+
+## Version plan
+
+The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) of cas-dsl orders the work of all repositories. The features of this repository take part in it as follows.
+
+| Version | Feature directories in this repository | Milestones |
+| --- | --- | --- |
+| 1 | [010-public-api-functorial-transport](specs/010-public-api-functorial-transport/): finite sets, pointed sets, sums, products, the fixed extensions | v1.1, v1.3, v1.15, v1.17, v1.18 |
+| 1 | [011-rankings-and-frames](specs/011-rankings-and-frames/): enumerated sets, the traversal of products, modules with a basis | v1.6, v1.8, v1.14, v1.17 |
+| 1 | [013-obligations-and-routes](specs/013-obligations-and-routes/): obligation rows, regions with classes of maps, extensions, the report of parallel routes and its open questions | v1.10, v1.12, v1.14 |
+| 1 | [014-closing-category](specs/014-closing-category/): sets with injective maps, the closing audit | v1.19 |
+| 2 | [015-version-2](specs/015-version-2/): sets, orders, magmas to groups, rings, modules, and the corrections to declarations that are published already | v2.1 and later |
+| 3, 4, 5 | one directory for each version: algebras, presented groups, commutative algebra, topology, geometry; then forms and lattices; then the remaining families | v3.1 and later |
+
+The [interface catalogue](specs/012-category-interfaces/README.md) serves all versions. Features 001 to 009 keep their requirements and tasks; the milestones above say when the parts that cas-dsl needs are done.
+
+[AGENTS.md](AGENTS.md#role-inputs-and-order-of-work) states the role, its inputs and the rules for a formalization. The [map of owners](specs/010-public-api-functorial-transport/downstream-owners.md) records which earlier task owns each part of each category version.
+
+## About this repository
 
 The centralized Lean baseline of categorical constructions. Downstream projects require
 this package and import the trees they need; no construction is duplicated downstream.
@@ -91,7 +114,8 @@ DOT file or research branch artifact is an input to that resolution.
 The consumers of this contract are the tasks of the
 [cas-dsl task list](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md).
 [downstream-owners.md](specs/010-public-api-functorial-transport/downstream-owners.md#exact-receiving-tasks)
-names the formal version that each task consumes.
+names the formal version that each task consumes, and the
+[roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) names the milestone.
 
 The support directories describe the same mathematical library. They do not define a
 second category system. `Core` and `Model` define the common language. `Realization`
@@ -177,8 +201,9 @@ formalization. The broader programme has three coupled outputs with explicit own
 1. **A mathematical foundation in this repository, assembled in Lean from existing formalizations,** in which categories,
    higher categories, classifiers, functors, higher cells, limits, operations, and
    categories of structured objects have principled definitions.
-2. **Leaves, registered against the typed contract of `lean-cas-dsl-leaf-contracts`,** each supplying an opaque
-   computation (Sage's among them) for an operation declared here, at its declared types.
+2. **Leaves, written against the typed contract of `lean-cas-dsl-leaf-contracts`,** each supplying opaque
+   computations (Sage's among them) for operations declared here, at their declared types and on the
+   regions that it claims.
    Nothing a leaf states is believed: Sage's labels, parent graph, Python ownership and
    implementation accidents carry no authority, and a leaf's answers are judged only by the
    `cas-dsl` acceptance suite, which never sees the leaf.
