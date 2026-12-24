@@ -105,8 +105,11 @@ object has a property is proposition/theorem content unless that property is lit
 part of the source definition of the structure or predicate. Phrases such as “this
 makes ... a complex”, “hence ...”, “is independent”, “is exact”, or “is an
 isomorphism” do not become definition obligations merely because they occur in the same
-paragraph. Descent, closure, representative-independence, and analogous assertions are propositions;
-they are not definition work.
+paragraph. Descent to a quotient, closure, independence of the chosen representatives, and
+analogous assertions belong to the definitional unit when the constructed value does not exist
+without them, also when the source states them after the definition: a function on a quotient
+exists only with the proof that it respects the relation. The same assertion about an object
+that is constructed already is proposition/theorem content.
 
 Respect the admitted source scope at the clause level. Excluded exercises do not become
 additional corpus units. When adjacent source prose leaves a fact as an exercise, retain that fact's theorem role;
