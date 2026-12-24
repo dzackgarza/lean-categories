@@ -28,7 +28,7 @@ Acceptance: just test-file LeanCategories/Catalogue/Registry/TransportNameProbes
 ### Unit 2: T042
 Paths: justfile, tests/focused_build/test_focused_build_recipes.py, archives/**, docs/evidence/**, docs/beam-feedback.md, results/**, .tmp/*.lean, FC05U045Probe.lean, FC05U077Bridge.lean, FC05U077Probe.lean, scripts/reference_graph.lean, specs/010-public-api-functorial-transport/**
 Budget: 1.5h
-- [ ] T042 id = "T042"
+- [x] T042 id = "T042"
     order = 1
     prerequisites = ["T041", "dzackgarza/ai-review-ci#589:T010"]
     requirements = ["FR-011"]

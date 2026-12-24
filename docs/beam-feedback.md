@@ -162,7 +162,7 @@ changed module and checks the registered cardinality functor (`downstream-contra
 The consumer checkout is not vendored and is not an input to `just test-ci`.
 
 A separate compatible Lake package is also exercised at the delivery pin:
-[`consumer-workspace/`](evidence/issue-248-fast-rich-feedback/consumer-workspace/) has its own
+[`consumer-workspace/`](../archives/docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/) has its own
 `lakefile.toml` with a `path` dependency on this repository, its own `lean-toolchain` at
 `v4.37.0-rc2`, and the same package store. `lake env lean Consumer.lean` from that directory
 prints both changed signatures and elaborates the positive and two separating examples, exit 0 (4.1 s first run, 1.09 s warm; `consumer-workspace-run.log` and `lake-manifest.json` are

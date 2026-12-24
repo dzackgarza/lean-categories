@@ -178,7 +178,7 @@ the delivered sources.
 The current declaration name is `operationClassifierSquare` (formerly `operationClassifier_square`).
 The probe uses the current name; the retained raw report below records the original revision and spelling.
 
-`logs/axioms.txt`, from `logs/axioms-probe.lean` (`lake env lean -DrelaxedAutoImplicit=false`,
+`logs/axioms.txt`, from `archives/docs/evidence/feature-005-t003/logs/axioms-probe.lean` (`lake env lean -DrelaxedAutoImplicit=false`,
 exit 0). Twenty-two declarations report exactly
 
 ```
@@ -191,7 +191,7 @@ exit 0). Twenty-two declarations report exactly
 `Filler.ofTotal_toTotal`, `OperadicMatchingHook.cell`, `.matchingClassifier`, `prodPair_eta`,
 `prod_lift_apply`, `prod_map_apply`, `prodAssoc_apply`, `parallelNatTrans`, `opTwoMul`,
 `opTwoMul_natural`), and `collapseInclusion` reports `[propext, Classical.choice]` — a subset, with
-no axiom added anywhere. `logs/axioms-tests.txt` (from `logs/axioms-tests-probe.lean`, exit 0)
+no axiom added anywhere. `logs/axioms-tests.txt` (from `archives/docs/evidence/feature-005-t003/logs/axioms-tests-probe.lean`, exit 0)
 reports the same three axioms for 16 acceptance declarations, now including `mapsEqL`,
 `intervalLift`, `restrict_intervalLift`, `assocToSemigrp_full`, `assocBase_ext`,
 `assocToSemigrp_faithful` and `assocEquivSemigrp`:: `opTwoToMagma`, its `faithful`,
