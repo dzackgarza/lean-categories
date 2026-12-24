@@ -1391,7 +1391,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/Category.lean`
 Budget: 1h
 
-- [ ] T916 id = "T916"
+- [x] T916 id = "T916"
     order = 92
     prerequisites = []
     requirements = ["FR-019"]
