@@ -2311,7 +2311,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Modules/CyclicModules.lean`
 Budget: 1h
 
-- [ ] T662 id = "T662"
+- [x] T662 id = "T662"
     order = 156
     prerequisites = []
     requirements = ["FR-043"]
