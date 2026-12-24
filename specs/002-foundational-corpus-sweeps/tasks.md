@@ -432,7 +432,7 @@ Acceptance: just test-file tests/test_corpus_check.py
 ### Unit 0029: T126
 Paths: CONTRIBUTING.md, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T126 id = "T126"
+- [x] T126 id = "T126"
     order = 28
     prerequisites = []
     requirements = ["FR-021"]
