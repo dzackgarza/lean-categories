@@ -20,9 +20,7 @@ quadratic-form laws, and nonsingularity are result-layer obligations.
 
 namespace LeanCategories.Modules.Quadratic.Valued
 
-universe u
-
-variable {W : Type u} [AddCommGroup W] [Module ℤ W]
+variable {W : Type} [AddCommGroup W] [Module ℤ W]
 
 /-- The `p^k`-torsion layer used for the quadratic residue construction (FC11-C09-U021). -/
 def quadraticResidueTorsionLayerData (Q : QuadModuleCat ℤ W) (p k : ℕ) :
