@@ -1681,7 +1681,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/Definitions.lean`
 Budget: 1h
 
-- [ ] T708 id = "T708"
+- [x] T708 id = "T708"
     order = 112
     prerequisites = []
     requirements = ["FR-019"]
