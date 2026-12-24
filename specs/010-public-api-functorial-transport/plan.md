@@ -20,6 +20,12 @@ surface name and the published body of every declaration of the initial interfac
 The complete task texts, with budgets and acceptance commands, are the files
 `records/v1.N.md` for version 1 and `records/later.md` for the later versions.
 
+The tasks write their results outside this directory: the baselines, the list of
+published declarations and the document of the independent choices are in
+`docs/transport/`. The workflow compares this directory with the revision that the
+planning review accepted, so a result written here would count as a changed plan
+and stop the next task.
+
 ## Technical context
 
 | Field | Bound context |

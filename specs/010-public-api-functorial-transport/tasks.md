@@ -188,11 +188,11 @@ Budget: 2h
 
 ## Milestone v1.15: The published formal baseline is recorded
 Deliverable: A tracked snapshot of every registry row of the published revision, and a script that shows whether a later revision only adds rows.
-Inspect: `python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-A.snapshot.json <(lake exe cas-catalogue-snapshot)` prints a line that starts with `additive:` and ends with `0 rows added`.
+Inspect: `python3 tests/Registry/check_additive.py docs/transport/base-A.snapshot.json <(lake exe cas-catalogue-snapshot)` prints a line that starts with `additive:` and ends with `0 rows added`.
 Acceptance: just test-push
 
 ### Unit 15: T020
-Paths: specs/010-public-api-functorial-transport/base-A.toml, specs/010-public-api-functorial-transport/base-A.snapshot.json, tests/Registry/check_additive.py
+Paths: docs/transport/base-A.toml, docs/transport/base-A.snapshot.json, tests/Registry/check_additive.py
 Budget: 1h
 - [ ] T020 id = "T020"
     order = 14
@@ -201,7 +201,7 @@ Budget: 1h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Record the formal baseline and write the additivity check. Role: formalization. Agent: weaker. Proves: later mathematics is compared with a fixed baseline by a script. Full text: [records/v1.15.md](records/v1.15.md), section T020."
-    acceptance = "- `python3 tests/Registry/check_additive.py --self-test` prints `additive self-test: 3 cases ok`.\n- The command of the field Inspect prints a line that starts with `additive:` and ends with `, 0 rows added`.\n- `grep -cE '\"(mor\\.pointed_sets\\.diagonal|cat\\.arrows_pointed_sets|obj\\.enumerated_sets\\.ranked_rationals)\"' specs/010-public-api-functorial-transport/base-A.snapshot.json` prints `0`.\n- `just test-push` exits 0."
+    acceptance = "- `python3 tests/Registry/check_additive.py --self-test` prints `additive self-test: 3 cases ok`.\n- The command of the field Inspect prints a line that starts with `additive:` and ends with `, 0 rows added`.\n- `grep -cE '\"(mor\\.pointed_sets\\.diagonal|cat\\.arrows_pointed_sets|obj\\.enumerated_sets\\.ranked_rationals)\"' docs/transport/base-A.snapshot.json` prints `0`.\n- `just test-push` exits 0."
 
 ## Milestone v1.17a: The diagonal of a pointed set
 Deliverable: A published operation that sends a pointed set P to the pointed map P → P × P, with both projection equations and naturality proved.
@@ -230,7 +230,7 @@ Budget: 1h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Publish the diagonal and show that the publication is additive. Role: formalization. Items: `001.diagonal`. Agent: weaker. Proves: the published baseline is unchanged by a new operation. Full text: [records/v1.17.md](records/v1.17.md), section T021."
-    acceptance = "- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`; the number of rows added is the number of lines in the section `## Added`.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `just test-push` exits 0."
+    acceptance = "- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py docs/transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`; the number of rows added is the number of lines in the section `## Added`.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `just test-push` exits 0."
 
 ## Milestone v1.17b: The category of arrows of pointed sets
 Deliverable: A published category whose objects are the pointed maps and whose morphisms are commuting squares, with its domain, codomain and diagonal functors.
@@ -259,15 +259,15 @@ Budget: 1h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Publish the arrow category and show that the publication is additive. Role: formalization. Items: `041.arrow`, `041.square`, `041.domain`, `041.codomain`. Agent: weaker. Proves: the published baseline is unchanged by a new source category. Full text: [records/v1.17.md](records/v1.17.md), section T022."
-    acceptance = "- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`; the number of rows added is the number of lines in the section `## Added`.\n- `just test-push` exits 0."
+    acceptance = "- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py docs/transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`; the number of rows added is the number of lines in the section `## Added`.\n- `just test-push` exits 0."
 
 ## Milestone v1.18a: Complete publication of the transport mathematics
 Deliverable: One published revision whose fixed check proves all public transport interfaces, laws and both fixed extensions, and which a separate project can import.
-Inspect: `specs/010-public-api-functorial-transport/release.md` lists every published declaration with its laws; `lake env lean LeanCategories/Demo/Arrows.lean` and the same command for `Diagonal.lean` and `PointedSets.lean` print the values that they printed when they were first published.
+Inspect: `docs/transport/release.md` lists every published declaration with its laws; `lake env lean LeanCategories/Demo/Arrows.lean` and the same command for `Diagonal.lean` and `PointedSets.lean` print the values that they printed when they were first published.
 Acceptance: just test-push
 
 ### Unit 20: T012
-Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean, LeanCategories/All.lean, specs/010-public-api-functorial-transport/release.md
+Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean, LeanCategories/All.lean, docs/transport/release.md
 Budget: 1.5h
 - [ ] T012 id = "T012"
     order = 19
@@ -276,11 +276,11 @@ Budget: 1.5h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Check and publish the complete transport mathematics. Role: formalization. Items: `001.finite-set`, `001.map`, `001.compose`, `001.product`, `001.coproduct`, `001.diagonal`, `002.cardinality`, `062.point`. Agent: frontier. Proves: the formal part of functorial transport is complete at one importable revision. Full text: [records/v1.18.md](records/v1.18.md), section T012."
-    acceptance = "- `lake lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean` exits 0 with no output.\n- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`.\n- `just test-commit` exits 0 on the staged files; `just test-push` exits 0.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`."
+    acceptance = "- `lake lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean` exits 0 with no output.\n- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py docs/transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`.\n- `just test-commit` exits 0 on the staged files; `just test-push` exits 0.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`."
 
 ## Milestone v1.18b: Mathematics chosen after the freeze
 Deliverable: The definitions and theorem statements of one new derived construction (named C16) and one new source category (named C17), chosen after the baseline was frozen by a rule that nobody could apply earlier.
-Inspect: open `specs/010-public-api-functorial-transport/independent-choices.md`; it shows the baseline commit, the two candidate lists, the arithmetic that selected one entry of each and the statements.
+Inspect: open `docs/transport/independent-choices.md`; it shows the baseline commit, the two candidate lists, the arithmetic that selected one entry of each and the statements.
 Acceptance: just test-push
 
 ### Unit 21: T605
@@ -296,7 +296,7 @@ Budget: 0.5h
     acceptance = "- `just test-registry-consumer` exits 0; in `Integration/RegistryConsumer`, `lake lean RegistryConsumer.lean` exits 0.\n- `git merge-base --is-ancestor \"$(jq -r '.packages[] | select(.name == \"lean_categories\").rev' Integration/RegistryConsumer/lake-manifest.json)\" origin/main` exits 0: the revision is pushed.\n- `just test-commit` exits 0 on the staged files."
 
 ### Unit 22: T023
-Paths: specs/010-public-api-functorial-transport/base-B.toml, specs/010-public-api-functorial-transport/base-B.snapshot.json
+Paths: docs/transport/base-B.toml, docs/transport/base-B.snapshot.json
 Budget: 0.5h
 - [ ] T023 id = "T023"
     order = 21
@@ -305,10 +305,10 @@ Budget: 0.5h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Record the frozen baseline. Role: formalization. Agent: weaker. Proves: later publications are compared with a fixed baseline by a script. Full text: [records/v1.18.md](records/v1.18.md), section T023."
-    acceptance = "- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-B.snapshot.json /tmp/new.json` prints a line that starts with `additive:` and ends with `0 rows added`."
+    acceptance = "- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py docs/transport/base-B.snapshot.json /tmp/new.json` prints a line that starts with `additive:` and ends with `0 rows added`."
 
 ### Unit 23: T016
-Paths: LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md, tests/Registry/selected_choice.py, specs/010-public-api-functorial-transport/independent-choices.md
+Paths: LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md, tests/Registry/selected_choice.py, docs/transport/independent-choices.md
 Budget: 2h
 - [ ] T016 id = "T016"
     order = 22
@@ -320,7 +320,7 @@ Budget: 2h
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean` exits 0.\n- `python3 tests/Registry/selected_choice.py C16` prints the number and the title that `independent-choices.md` names as selected.\n- `git diff --name-only HEAD~1 -- LeanCategories` prints `LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean` and nothing else.\n- `just test-commit` exits 0 on the staged files."
 
 ### Unit 24: T606
-Paths: LeanCategories/Catalogue/Semantics/Foundation/IndependentSource.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md, specs/010-public-api-functorial-transport/independent-choices.md
+Paths: LeanCategories/Catalogue/Semantics/Foundation/IndependentSource.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md, docs/transport/independent-choices.md
 Budget: 2h
 - [ ] T606 id = "T606"
     order = 23
@@ -333,11 +333,11 @@ Budget: 2h
 
 ## Milestone v1.18c: Proofs and publication of the independent mathematics
 Deliverable: A published revision in which every statement fixed for C16 and C17 is a theorem and both constructions are registered, with every baseline row unchanged.
-Inspect: `lake env lean LeanCategories/Demo/Independent.lean` prints both new constructions on their finite examples; `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-B.snapshot.json /tmp/new.json` prints `additive: <n> base rows unchanged, <m> rows added` with m at least 1.
+Inspect: `lake env lean LeanCategories/Demo/Independent.lean` prints both new constructions on their finite examples; `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py docs/transport/base-B.snapshot.json /tmp/new.json` prints `additive: <n> base rows unchanged, <m> rows added` with m at least 1.
 Acceptance: just test-push
 
 ### Unit 25: T017
-Paths: LeanCategories/Demo/Independent.lean, LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean, LeanCategories/Catalogue/Semantics/Foundation/IndependentSource.lean, LeanCategories/All.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md, tests/Registry/IndependentPublication.lean, specs/010-public-api-functorial-transport/release.md, specs/010-public-api-functorial-transport/independent-choices.md
+Paths: LeanCategories/Demo/Independent.lean, LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean, LeanCategories/Catalogue/Semantics/Foundation/IndependentSource.lean, LeanCategories/All.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md, tests/Registry/IndependentPublication.lean, docs/transport/release.md, docs/transport/independent-choices.md
 Budget: 3.5h
 - [ ] T017 id = "T017"
     order = 24
@@ -346,7 +346,7 @@ Budget: 3.5h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Prove, register and publish C16 and C17. Role: formalization. Agent: weaker. Proves: mathematics published after the freeze is complete and additive. Full text: [records/v1.18.md](records/v1.18.md), section T017."
-    acceptance = "- `just test-file tests/Registry/IndependentPublication.lean` exits 0, and `lake env lean LeanCategories/Demo/Independent.lean` prints the values that `independent-choices.md` states for the finite examples.\n- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-B.snapshot.json /tmp/new.json` prints a line starting with `additive:` and exits 0.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `grep -c 'Statement : Prop' LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean` equals the number of theorems of the form `: <name>.Statement` in that file, and likewise for `IndependentSource.lean`.\n- `just test-push` exits 0."
+    acceptance = "- `just test-file tests/Registry/IndependentPublication.lean` exits 0, and `lake env lean LeanCategories/Demo/Independent.lean` prints the values that `independent-choices.md` states for the finite examples.\n- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py docs/transport/base-B.snapshot.json /tmp/new.json` prints a line starting with `additive:` and exits 0.\n- `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.\n- `grep -c 'Statement : Prop' LeanCategories/Catalogue/Semantics/Foundation/IndependentDerived.lean` equals the number of theorems of the form `: <name>.Statement` in that file, and likewise for `IndependentSource.lean`.\n- `just test-push` exits 0."
 
 ## Milestone v1.18d: The independent mathematics used from the separate package
 Deliverable: The separate package pins the revision of v1.18c, resolves the rows of C16 and C17 and applies both constructions.

@@ -333,6 +333,6 @@ Budget: 1h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Publish the ranked rationals. Role: formalization. Items: `046.rationals-traversal`. Agent: weaker. Proves: the ranked rationals can be used by other repositories and change no earlier row. Full text: [records/v1.17.md](records/v1.17.md), section T019."
-    acceptance = "- `lake env lean LeanCategories/Demo/Rationals.lean` prints the text above.\n- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py specs/010-public-api-functorial-transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`.\n- `lake exe cas-catalogue-snapshot | grep -c 'obj.enumerated_sets.ranked_rationals'` prints a positive number.\n- `just test-push` exits 0."
+    acceptance = "- `lake env lean LeanCategories/Demo/Rationals.lean` prints the text above.\n- `lake exe cas-catalogue-snapshot > /tmp/new.json && python3 tests/Registry/check_additive.py docs/transport/base-A.snapshot.json /tmp/new.json` exits 0 and prints a line that starts with `additive:`.\n- `lake exe cas-catalogue-snapshot | grep -c 'obj.enumerated_sets.ranked_rationals'` prints a positive number.\n- `just test-push` exits 0."
 
 <!-- itree-task-document:v1:end -->
