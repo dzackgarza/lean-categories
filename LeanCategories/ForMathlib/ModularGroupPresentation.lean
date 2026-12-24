@@ -190,7 +190,7 @@ lemma range_sl2zGenVal : Set.range sl2zGenVal = {S, T} := by
   constructor
   · rintro ⟨i, rfl⟩
     fin_cases i
-    · exact Set.mem_insert _ _
+    · exact Set.mem_insert_self _ _
     · exact Set.mem_insert_of_mem _ rfl
   · rintro (rfl | rfl)
     · exact ⟨0, rfl⟩
@@ -4092,10 +4092,10 @@ def pairSubgroup : Subgroup (GL (Fin 2) ℤ) where
   carrier := {1, eGL}
   mul_mem' := by
     rintro a b (rfl | rfl) (rfl | rfl) <;> simp [eGL_mul_self]
-  one_mem' := Set.mem_insert _ _
+  one_mem' := Set.mem_insert_self _ _
   inv_mem' := by
     rintro a (rfl | rfl)
-    · exact Set.mem_insert _ _
+    · exact Set.mem_insert_self _ _
     · rw [inv_eq_of_mul_eq_one_right eGL_mul_self]
       exact Set.mem_insert_of_mem _ rfl
 
@@ -4210,8 +4210,8 @@ def gl2zGenerators : Group.Generators (GL (Fin 2) ℤ) (Fin 3) where
       constructor
       · rintro ⟨i, rfl⟩
         fin_cases i
-        · exact Set.mem_insert _ _
-        · exact Set.mem_insert_of_mem _ (Set.mem_insert _ _)
+        · exact Set.mem_insert_self _ _
+        · exact Set.mem_insert_of_mem _ (Set.mem_insert_self _ _)
         · exact Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton eGL))
       · rintro (rfl | rfl | rfl)
         · exact ⟨0, rfl⟩

@@ -105,7 +105,7 @@ theorem splitQ_associated (u w : W) :
 /-- The rational isotropic plane `⟨e₀, e₂⟩`. -/
 def J : Submodule ℚ W := Submodule.span ℚ ({v0, v2} : Set W)
 
-theorem v0_mem_J : v0 ∈ J := Submodule.subset_span (Set.mem_insert _ _)
+theorem v0_mem_J : v0 ∈ J := Submodule.subset_span (Set.mem_insert_self _ _)
 
 theorem v2_mem_J : v2 ∈ J :=
   Submodule.subset_span (Set.mem_insert_of_mem _ (Set.mem_singleton _))

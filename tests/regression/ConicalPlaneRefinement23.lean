@@ -97,7 +97,7 @@ theorem uvec_orth_v0 : splitForm v0 uvec = 0 := by
 /-- The `ℚ`-isotropic plane `J = ⟨e₀, u⟩`. -/
 def J : Submodule ℚ W := Submodule.span ℚ ({v0, uvec} : Set W)
 
-theorem v0_mem_J : v0 ∈ J := Submodule.subset_span (Set.mem_insert _ _)
+theorem v0_mem_J : v0 ∈ J := Submodule.subset_span (Set.mem_insert_self _ _)
 theorem uvec_mem_J : uvec ∈ J :=
   Submodule.subset_span (Set.mem_insert_of_mem _ (Set.mem_singleton _))
 

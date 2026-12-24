@@ -1,4 +1,4 @@
 {
-  "mathlib": "b9095a9f31018f31a400966fcb15703a24e3623b",
-  "image": "ghcr.io/dzackgarza/sage@sha256:758c980c797d156f434d54003888346cace186f781b124a197804b90a3984753"
+  "mathlib": "61e98f632101feebd747533ec2eaa116c1c7bd25",
+  "image": "ghcr.io/dzackgarza/sage@sha256:7e6bb98443afd485d20ad425bf4af05088fb27ab85535a5d4ab15e4a0f637a54"
 }
