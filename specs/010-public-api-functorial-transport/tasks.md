@@ -76,7 +76,7 @@ Budget: 2h
 ### Unit 6: T004
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 3h
-- [ ] T004 id = "T004"
+- [x] T004 id = "T004"
     order = 5
     prerequisites = ["T002", "T003"]
     requirements = ["FR-001", "FR-003", "FR-004", "FR-005", "FR-010"]
