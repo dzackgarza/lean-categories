@@ -421,6 +421,108 @@ noncomputable def freePointingCarrierRealization :
   { sourceRealization := CasCatalogue.Foundation.CatalogueRegistration.setsRealization
     targetRealization := CasCatalogue.Foundation.CatalogueRegistration.setsRealization }
 
+/-! ## 7. The chosen product and the product of pointed sets (T006) -/
+
+section Product
+
+variable {X X' X'' Y Y' Y'' Z : Sets.{u}}
+
+/-- The chosen product `P(X,Y)`: the apex of the present chosen cone `lim.sets.product`. -/
+def prodObj (X Y : Sets.{u}) : Sets.{u} := (setsProduct X Y).cone.pt
+
+/-- The first projection `p₁ : P(X,Y) ⟶ X`. -/
+def prodFst (X Y : Sets.{u}) : prodObj X Y ⟶ X := (setsProduct X Y).cone.π.app ⟨.left⟩
+
+/-- The second projection `p₂ : P(X,Y) ⟶ Y`. -/
+def prodSnd (X Y : Sets.{u}) : prodObj X Y ⟶ Y := (setsProduct X Y).cone.π.app ⟨.right⟩
+
+/-- The pairing `⟨f, g⟩ : Z ⟶ P(X,Y)`. -/
+def pair {X Y Z : Sets.{u}} (f : Z ⟶ X) (g : Z ⟶ Y) : Z ⟶ prodObj X Y :=
+  (setsProduct X Y).isLimit.lift (BinaryFan.mk f g)
+
+theorem pair_fst (f : Z ⟶ X) (g : Z ⟶ Y) : pair f g ≫ prodFst X Y = f := rfl
+
+theorem pair_snd (f : Z ⟶ X) (g : Z ⟶ Y) : pair f g ≫ prodSnd X Y = g := rfl
+
+theorem pair_unique (f : Z ⟶ X) (g : Z ⟶ Y) (h : Z ⟶ prodObj X Y)
+    (h₁ : h ≫ prodFst X Y = f) (h₂ : h ≫ prodSnd X Y = g) : h = pair f g := by
+  subst h₁ h₂; rfl
+
+/-- The action of the product on maps, `P(f,g) = ⟨f ∘ p₁, g ∘ p₂⟩`. -/
+def prodMap (f : X ⟶ X') (g : Y ⟶ Y') : prodObj X Y ⟶ prodObj X' Y' :=
+  pair (prodFst X Y ≫ f) (prodSnd X Y ≫ g)
+
+theorem prodMap_id (X Y : Sets.{u}) : prodMap (𝟙 X) (𝟙 Y) = 𝟙 (prodObj X Y) := rfl
+
+theorem prodMap_comp (f : X ⟶ X') (f' : X' ⟶ X'') (g : Y ⟶ Y') (g' : Y' ⟶ Y'') :
+    prodMap (f ≫ f') (g ≫ g') = prodMap f g ≫ prodMap f' g' := rfl
+
+theorem prodObj_finite (X Y : Sets.{u}) [Finite X] [Finite Y] : Finite (prodObj X Y) :=
+  inferInstanceAs (Finite (X × Y))
+
+/-- The body of `mor.sets.product_map`. -/
+def prodMapPlan (fst : ∀ X Y : Sets.{u}, prodObj X Y ⟶ X)
+    (snd : ∀ X Y : Sets.{u}, prodObj X Y ⟶ Y)
+    (pr : ∀ {X Y Z : Sets.{u}}, (Z ⟶ X) → (Z ⟶ Y) → (Z ⟶ prodObj X Y))
+    (comp : ∀ {X Y Z : Sets.{u}}, (X ⟶ Y) → (Y ⟶ Z) → (X ⟶ Z))
+    {X X' Y Y' : Sets.{u}} (f : X ⟶ X') (g : Y ⟶ Y') : prodObj X Y ⟶ prodObj X' Y' :=
+  pr (comp (fst X Y) f) (comp (snd X Y) g)
+
+theorem prodMapPlan_correct :
+    @prodMapPlan.{u} prodFst prodSnd pair compose = @prodMap.{u} := rfl
+
+end Product
+
+/-- The product of pointed sets, `(X,x) × (Y,y) = (P(X,Y), ⟨x,y⟩)`. -/
+def pointedProduct (P Q : pointedSetsCategory.{0}) : pointedSetsCategory.{0} :=
+  pointed (prodObj P.obj Q.obj) (pair (selectedPoint P) (selectedPoint Q))
+
+/-- The first pointed projection. -/
+def pointedFst (P Q : pointedSetsCategory.{0}) : pointedProduct P Q ⟶ P :=
+  pointedMap _ _ (prodFst P.obj Q.obj) rfl
+
+/-- The second pointed projection. -/
+def pointedSnd (P Q : pointedSetsCategory.{0}) : pointedProduct P Q ⟶ Q :=
+  pointedMap _ _ (prodSnd P.obj Q.obj) rfl
+
+/-- The pointed pairing. -/
+def pointedPair {R P Q : pointedSetsCategory.{0}} (f : R ⟶ P) (g : R ⟶ Q) :
+    R ⟶ pointedProduct P Q :=
+  pointedMap _ _ (pair f.hom g.hom) (by ext i; exact Prod.ext f.map_val g.map_val)
+
+/-- The action of the pointed product on pointed maps. -/
+def pointedProductMap {P P' Q Q' : pointedSetsCategory.{0}} (f : P ⟶ P') (g : Q ⟶ Q') :
+    pointedProduct P Q ⟶ pointedProduct P' Q' :=
+  pointedMap _ _ (prodMap f.hom g.hom) (by ext i; exact Prod.ext f.map_val g.map_val)
+
+/-- The pointed product is a product in `cat.pointed_sets`. -/
+noncomputable def pointedProductLimit (P Q : pointedSetsCategory.{0}) :
+    LimitCone (Limits.pair P Q) where
+  cone := BinaryFan.mk (pointedFst P Q) (pointedSnd P Q)
+  isLimit := BinaryFan.isLimitMk (fun s => pointedPair s.fst s.snd) (fun _ => rfl) (fun _ => rfl)
+    (fun _ m h₁ h₂ => Functor.Elements.Hom.ext
+      (pair_unique _ _ m.hom (congrArg (·.hom) h₁) (congrArg (·.hom) h₂)))
+
+/-- The body of `obj.pointed_sets.product`. -/
+def pointedProductPlan (pr : ∀ {X Y Z : Sets.{0}}, (Z ⟶ X) → (Z ⟶ Y) → (Z ⟶ prodObj X Y))
+    (point : ∀ P : pointedSetsCategory.{0}, fin 1 ⟶ P.obj) (P Q : pointedSetsCategory.{0}) :
+    pointedSetsCategory.{0} :=
+  pointed
+    (prodObj (pointedSetsProjectionDeclaration.obj P) (pointedSetsProjectionDeclaration.obj Q))
+    (pr (point P) (point Q))
+
+theorem pointedProductPlan_correct : pointedProductPlan pair selectedPoint = pointedProduct := rfl
+
+/-- The body of `mor.pointed_sets.product_map`. -/
+noncomputable def pointedProductMapPlan {P P' Q Q' : pointedSetsCategory.{0}}
+    (f : P ⟶ P') (g : Q ⟶ Q') : pointedProduct P Q ⟶ pointedProduct P' Q' :=
+  pointedMap _ _
+    (prodMap (pointedSetsProjectionDeclaration.map f) (pointedSetsProjectionDeclaration.map g))
+    (by ext i; exact Prod.ext f.map_val g.map_val)
+
+theorem pointedProductMapPlan_correct :
+    @pointedProductMapPlan = @pointedProductMap := rfl
+
 end CasCatalogue.Foundation.PublicTransport
 
 namespace CasCatalogue
@@ -568,5 +670,69 @@ normalized_computation_derivation
       .functor FunctorId.pointedSetsProjection]
     plan := `CasCatalogue.Foundation.PublicTransport.freePointingCarrierPlan
     correctness := `CasCatalogue.Foundation.PublicTransport.freePointingCarrierPlan_correct }
+
+/-! ## Registry rows and bodies (T006) -/
+
+normalized_registry .object
+  { id := ⟨"obj.sets.product"⟩, category := CategoryId.sets, name := "product_object"
+    declaration := `CasCatalogue.Foundation.PublicTransport.prodObj }
+
+normalized_registry .object
+  { id := ⟨"obj.pointed_sets.product"⟩, category := CategoryId.pointedSets
+    name := "pointed_product"
+    declaration := `CasCatalogue.Foundation.PublicTransport.pointedProduct }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.product_left"⟩, category := CategoryId.sets, name := "product_left"
+    declaration := `CasCatalogue.Foundation.PublicTransport.prodFst }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.product_right"⟩, category := CategoryId.sets, name := "product_right"
+    declaration := `CasCatalogue.Foundation.PublicTransport.prodSnd }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.pair"⟩, category := CategoryId.sets, name := "pair"
+    declaration := `CasCatalogue.Foundation.PublicTransport.pair }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.product_map"⟩, category := CategoryId.sets, name := "product_map"
+    declaration := `CasCatalogue.Foundation.PublicTransport.prodMap }
+
+normalized_registry .morphism
+  { id := ⟨"mor.pointed_sets.product_map"⟩, category := CategoryId.pointedSets
+    name := "pointed_product_map"
+    declaration := `CasCatalogue.Foundation.PublicTransport.pointedProductMap }
+
+normalized_registry .limit
+  { id := ⟨"lim.pointed_sets.product"⟩, category := CategoryId.pointedSets, shape := "product"
+    declaration := `CasCatalogue.Foundation.PublicTransport.pointedProductLimit
+    objectNames := #[
+      ("left", `CategoryTheory.Limits.WalkingPair.left),
+      ("right", `CategoryTheory.Limits.WalkingPair.right)]
+    standardization := some `CategoryTheory.Limits.diagramIsoPair
+    dataConstructor := some `CategoryTheory.Limits.BinaryFan.mk }
+
+normalized_computation_derivation
+  { id := ⟨"derive.sets.product_map"⟩
+    target := .morphism ⟨"mor.sets.product_map"⟩
+    prerequisites := #[.morphism ⟨"mor.sets.product_left"⟩,
+      .morphism ⟨"mor.sets.product_right"⟩, .morphism ⟨"mor.sets.pair"⟩,
+      .morphism ⟨"mor.sets.compose"⟩]
+    plan := `CasCatalogue.Foundation.PublicTransport.prodMapPlan
+    correctness := `CasCatalogue.Foundation.PublicTransport.prodMapPlan_correct }
+
+normalized_computation_derivation
+  { id := ⟨"derive.pointed_sets.product"⟩
+    target := .object ⟨"obj.pointed_sets.product"⟩
+    prerequisites := #[.morphism ⟨"mor.sets.pair"⟩, .morphism ⟨"mor.sets.selected_point"⟩]
+    plan := `CasCatalogue.Foundation.PublicTransport.pointedProductPlan
+    correctness := `CasCatalogue.Foundation.PublicTransport.pointedProductPlan_correct }
+
+normalized_computation_derivation
+  { id := ⟨"derive.pointed_sets.product_map"⟩
+    target := .morphism ⟨"mor.pointed_sets.product_map"⟩
+    prerequisites := #[]
+    plan := `CasCatalogue.Foundation.PublicTransport.pointedProductMapPlan
+    correctness := `CasCatalogue.Foundation.PublicTransport.pointedProductMapPlan_correct }
 
 end CasCatalogue

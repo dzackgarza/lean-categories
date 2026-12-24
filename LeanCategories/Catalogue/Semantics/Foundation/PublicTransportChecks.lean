@@ -284,4 +284,81 @@ theorem forgettingCompositeLaws : ForgettingCompositeLaws where
   composite_empty := freePointingLaws.empty
   plan := freePointingCarrierPlan_correct
 
+/-! ## T006 -/
+
+/-- The chosen product, the product of pointed sets and their bodies (T006). -/
+structure ChosenProductLaws : Prop where
+  pair_fst : ∀ {X Y Z : Sets.{u}} (f : Z ⟶ X) (g : Z ⟶ Y), pair f g ≫ prodFst X Y = f
+  pair_snd : ∀ {X Y Z : Sets.{u}} (f : Z ⟶ X) (g : Z ⟶ Y), pair f g ≫ prodSnd X Y = g
+  pair_unique : ∀ {X Y Z : Sets.{u}} (f : Z ⟶ X) (g : Z ⟶ Y) (h : Z ⟶ prodObj X Y),
+    h ≫ prodFst X Y = f → h ≫ prodSnd X Y = g → h = pair f g
+  map_fst : ∀ {X X' Y Y' : Sets.{u}} (f : X ⟶ X') (g : Y ⟶ Y'),
+    prodMap f g ≫ prodFst X' Y' = prodFst X Y ≫ f
+  map_snd : ∀ {X X' Y Y' : Sets.{u}} (f : X ⟶ X') (g : Y ⟶ Y'),
+    prodMap f g ≫ prodSnd X' Y' = prodSnd X Y ≫ g
+  map_id : ∀ X Y : Sets.{u}, prodMap (𝟙 X) (𝟙 Y) = 𝟙 (prodObj X Y)
+  map_comp : ∀ {X X' X'' Y Y' Y'' : Sets.{u}} (f : X ⟶ X') (f' : X' ⟶ X'') (g : Y ⟶ Y')
+    (g' : Y' ⟶ Y''), prodMap (f ≫ f') (g ≫ g') = prodMap f g ≫ prodMap f' g'
+  finite : ∀ (X Y : Sets.{u}) [Finite X] [Finite Y], Finite (prodObj X Y)
+  point_fst : ∀ P Q : pointedSetsCategory.{0},
+    selectedPoint (pointedProduct P Q) ≫ prodFst P.obj Q.obj = selectedPoint P
+  point_snd : ∀ P Q : pointedSetsCategory.{0},
+    selectedPoint (pointedProduct P Q) ≫ prodSnd P.obj Q.obj = selectedPoint Q
+  pointed_fst : ∀ P Q : pointedSetsCategory.{0}, (pointedFst P Q).hom = prodFst P.obj Q.obj
+  pointed_snd : ∀ P Q : pointedSetsCategory.{0}, (pointedSnd P Q).hom = prodSnd P.obj Q.obj
+  pointed_pair : ∀ {R P Q : pointedSetsCategory.{0}} (f : R ⟶ P) (g : R ⟶ Q),
+    (pointedPair f g).hom = pair f.hom g.hom
+  pointed_pair_fst : ∀ {R P Q : pointedSetsCategory.{0}} (f : R ⟶ P) (g : R ⟶ Q),
+    pointedPair f g ≫ pointedFst P Q = f
+  pointed_pair_snd : ∀ {R P Q : pointedSetsCategory.{0}} (f : R ⟶ P) (g : R ⟶ Q),
+    pointedPair f g ≫ pointedSnd P Q = g
+  pointed_pair_unique : ∀ {R P Q : pointedSetsCategory.{0}} (f : R ⟶ P) (g : R ⟶ Q)
+    (h : R ⟶ pointedProduct P Q), h ≫ pointedFst P Q = f → h ≫ pointedSnd P Q = g →
+      h = pointedPair f g
+  pointed_map : ∀ {P P' Q Q' : pointedSetsCategory.{0}} (f : P ⟶ P') (g : Q ⟶ Q'),
+    (pointedProductMap f g).hom = prodMap f.hom g.hom
+  pointed_map_id : ∀ P Q : pointedSetsCategory.{0},
+    pointedProductMap (𝟙 P) (𝟙 Q) = 𝟙 (pointedProduct P Q)
+  pointed_map_comp : ∀ {P P' P'' Q Q' Q'' : pointedSetsCategory.{0}} (f : P ⟶ P')
+    (f' : P' ⟶ P'') (g : Q ⟶ Q') (g' : Q' ⟶ Q''),
+    pointedProductMap (f ≫ f') (g ≫ g') = pointedProductMap f g ≫ pointedProductMap f' g'
+  separate_carrier :
+    (pointedProduct (pointed (fin 2) (constantPoint 0)) (pointed (fin 2) (constantPoint 0))).obj =
+      (pointedProduct (pointed (fin 2) (constantPoint 0)) (pointed (fin 2) (constantPoint 1))).obj
+  separate_point :
+    (pointedProduct (pointed (fin 2) (constantPoint 0)) (pointed (fin 2) (constantPoint 0))).val ≠
+      (pointedProduct (pointed (fin 2) (constantPoint 0)) (pointed (fin 2) (constantPoint 1))).val
+  plan_map : @prodMapPlan.{u} prodFst prodSnd pair compose = @prodMap.{u}
+  plan_pointed : pointedProductPlan pair selectedPoint = pointedProduct
+  plan_pointed_map : @pointedProductMapPlan = @pointedProductMap
+
+theorem chosenProductLaws : ChosenProductLaws.{u} where
+  pair_fst := pair_fst
+  pair_snd := pair_snd
+  pair_unique := pair_unique
+  map_fst _ _ := rfl
+  map_snd _ _ := rfl
+  map_id := prodMap_id
+  map_comp := prodMap_comp
+  finite := prodObj_finite
+  point_fst _ _ := rfl
+  point_snd _ _ := rfl
+  pointed_fst _ _ := rfl
+  pointed_snd _ _ := rfl
+  pointed_pair _ _ := rfl
+  pointed_pair_fst _ _ := rfl
+  pointed_pair_snd _ _ := rfl
+  pointed_pair_unique f g h h₁ h₂ := Functor.Elements.Hom.ext
+    (pair_unique f.hom g.hom h.hom (congrArg (·.hom) h₁) (congrArg (·.hom) h₂))
+  pointed_map _ _ := rfl
+  pointed_map_id _ _ := rfl
+  pointed_map_comp _ _ _ _ := rfl
+  separate_carrier := rfl
+  separate_point h := by
+    have h₂ := congrArg Prod.snd h
+    exact absurd h₂ (by change ¬ (0 : Fin 2) = 1; decide)
+  plan_map := prodMapPlan_correct
+  plan_pointed := pointedProductPlan_correct
+  plan_pointed_map := pointedProductMapPlan_correct
+
 end CasCatalogue.Foundation.PublicTransportChecks
