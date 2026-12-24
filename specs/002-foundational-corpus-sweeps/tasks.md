@@ -677,7 +677,7 @@ Budget: 0.5h
 ### Unit 0049: T4409
 Paths: LeanCategories/Topology/BarySubdiv.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T4409 id = "T4409"
+- [x] T4409 id = "T4409"
     order = 48
     prerequisites = ["T4408"]
     requirements = ["FR-023"]
