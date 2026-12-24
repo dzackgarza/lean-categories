@@ -547,7 +547,7 @@ Budget: 4h
 ### Unit 44: T553
 Paths: LeanCategories/Modules/Bilinear/Valued/CokernelExample.lean
 Budget: 1h
-- [ ] T553 id = "T553"
+- [x] T553 id = "T553"
     order = 43
     prerequisites = []
     requirements = ["FR-031"]
