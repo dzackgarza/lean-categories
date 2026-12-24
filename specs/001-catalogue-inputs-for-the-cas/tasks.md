@@ -1621,7 +1621,7 @@ Budget: 2h
 Paths: `LeanCategories/Foundation/FiniteDiagramMaps.lean`
 Budget: 1h
 
-- [ ] T722 id = "T722"
+- [x] T722 id = "T722"
     order = 109
     prerequisites = ["T718"]
     requirements = ["FR-005", "FR-014"]
