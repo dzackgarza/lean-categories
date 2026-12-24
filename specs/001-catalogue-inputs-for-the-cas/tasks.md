@@ -1255,7 +1255,7 @@ Budget: 1h
 Paths: `LeanCategories/Algebra/GroupStructureClassifier.lean`
 Budget: 1h
 
-- [ ] T726 id = "T726"
+- [x] T726 id = "T726"
     order = 84
     prerequisites = []
     requirements = ["FR-015"]
