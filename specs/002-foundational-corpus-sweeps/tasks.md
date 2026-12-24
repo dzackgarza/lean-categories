@@ -247,7 +247,7 @@ Budget: 2h
 ### Unit 0014: T4422
 Paths: LeanCategories/Homological/ContinuousProfiniteCochains.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 1h
-- [ ] T4422 id = "T4422"
+- [x] T4422 id = "T4422"
     order = 13
     prerequisites = []
     requirements = ["FR-021"]
