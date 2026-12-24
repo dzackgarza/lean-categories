@@ -26,23 +26,59 @@ Deliverable: the category of certified modules over an integral domain and the c
 Inspect: open LeanCategories/Modules/FreeTorsionSplittingTests.lean: ℤ² ⊕ ℤ/6 is certified, the ideal (2, 1+√−5) of ℤ[√−5] is not, and each of the seven operations has its theorem
 Acceptance: just test-push
 
-### Unit 004: T004
-Paths: LeanCategories/Modules/FreeTorsionSplitting.lean, LeanCategories/Modules/FreeTorsionSplittingTests.lean, LeanCategories/All.lean, specs/009-algebraic-category-catalogue/tasks.md
-Budget: 4h
-- [ ] T004 id = "T004"
+### Unit 509: T509
+Paths: LeanCategories/Modules/FreeTorsionSplitting.lean, specs/009-algebraic-category-catalogue/tasks.md
+Budget: 0.5h
+- [ ] T509 id = "T509"
     order = 0
     prerequisites = []
     requirements = ["FR-002"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "New file `Modules/FreeTorsionSplitting.lean`. For an integral domain R define the structure `CertifiedModule R` with the fields M, F, T : ModuleCat R, `Module.Free R F`, `Module.Finite R F`, torsion of T in the form `Module.IsTorsion R T` and φ : (F × T) ≃ₗ[R] M. Define its category as Mathlib's `InducedCategory` along M, so morphisms are the linear maps of the underlying modules, and the forgetful functor `CertifiedModule.forget : CertifiedModule R ⥤ ModuleCat R`, which is fully faithful. Define the property `HasFreeTorsionSplitting M` as the essential image of `forget` and prove `hasFreeTorsionSplitting_iff`: M / torsion M is free of finite rank. The direction from right to left splits the projection M → M / torsion M because its target is projective."
+    description = "Define modules with a chosen free and torsion part. Agent: open-standard. Let `R` be an integral domain. A certified module is an `R`-module `M` with a free module `F` of finite rank, a torsion module `T` and an isomorphism `φ : F × T ≃ M`. A morphism is a linear map of the underlying modules. The functor that forgets the splitting is fully faithful, and `HasFreeTorsionSplitting` is its essential image. The category is the domain of the algorithms that return a splitting, for example the Smith normal form. The record gives the text of the file, the hints and the check. Full text: [records/units/T509.md](records/units/T509.md)."
+    acceptance = "`just test-file LeanCategories/Modules/FreeTorsionSplitting.lean` and the check file of the record, `just test-file .tmp/T509Check.lean`, exit with status 0; `just test-commit` passes."
+
+### Unit 510: T510
+Paths: LeanCategories/Modules/TorsionComplement.lean, specs/009-algebraic-category-catalogue/tasks.md
+Budget: 1h
+- [ ] T510 id = "T510"
+    order = 1
+    prerequisites = []
+    requirements = ["FR-002"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Identify the torsion submodule of a product. Agent: open-high. Let `M` be an `R`-module with torsion submodule `t(M)`. (1) If `M / t(M)` is projective, then `M ≃ M / t(M) × t(M)`; `R` is any commutative ring. (2) Let `R` be an integral domain, `F` torsion-free, `T` torsion and `e : F × T ≃ M`. Then `t(M)` is the image of `T`, and `M / t(M) ≃ F`. The statements hold for modules that are not finitely generated and are independent of the category of T509. The record gives the text of the file, the hints and the check. Full text: [records/units/T510.md](records/units/T510.md)."
+    acceptance = "`just test-file LeanCategories/Modules/TorsionComplement.lean` and the check file of the record, `just test-file .tmp/T510Check.lean`, exit with status 0; `just test-commit` passes."
+
+### Unit 511: T511
+Paths: LeanCategories/Modules/FreeTorsionSplittingCriterion.lean, specs/009-algebraic-category-catalogue/tasks.md
+Budget: 0.5h
+- [ ] T511 id = "T511"
+    order = 2
+    prerequisites = ["T509", "T510"]
+    requirements = ["FR-002"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Prove the criterion for a free torsion splitting. Agent: open-high. Let `R` be an integral domain. An `R`-module `M` has a splitting `M ≃ F × T` with `F` free of finite rank and `T` torsion exactly when `M` modulo its torsion submodule is free of finite rank. The criterion does not mention a choice, so it decides whether a module has a splitting. T004 uses it for `ℤ`, `ℤ/6` and `ℚ`. The record gives the text of the file, the hints and the check. Full text: [records/units/T511.md](records/units/T511.md)."
+    acceptance = "`just test-file LeanCategories/Modules/FreeTorsionSplittingCriterion.lean` and the check file of the record, `just test-file .tmp/T511Check.lean`, exit with status 0; `just test-commit` passes."
+
+### Unit 004: T004
+Paths: LeanCategories/Modules/FreeTorsionSplittingTests.lean, LeanCategories/All.lean, specs/009-algebraic-category-catalogue/tasks.md
+Budget: 2h
+- [ ] T004 id = "T004"
+    order = 3
+    prerequisites = ["T509", "T510", "T511"]
+    requirements = ["FR-002"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Test the free torsion splitting on ℤ, ℤ/6 and ℚ. T509 defines the category `CertifiedModule R` with its forgetful functor and the property `HasFreeTorsionSplitting`, T510 identifies the torsion submodule of a product, and T511 proves `hasFreeTorsionSplitting_iff`: M has a splitting exactly when M / torsion M is free of finite rank. New file `Modules/FreeTorsionSplittingTests.lean`: ℤ is the module of a certified module with T = 0, ℤ/6 is one with F = 0, and ℚ over ℤ has no splitting. For ℚ use T511: ℚ is torsion-free, so ℚ / torsion ℚ ≅ ℚ, and ℚ is not finite over ℤ, because each element of a finite ℤ-algebra is integral (`Algebra.IsIntegral`) and the integers are integrally closed in ℚ (`IsIntegrallyClosed.isIntegral_iff`), while 1/2 is not an integer. Import the four modules in `LeanCategories/All.lean`."
     acceptance = "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: ℤ is certified with T = 0, ℤ/6 with F = 0, and ℚ over ℤ has no splitting because ℚ is torsion-free and is not free of finite rank."
 
 ### Unit 500: T500
 Paths: LeanCategories/Modules/FreeTorsionSplitting.lean, LeanCategories/Modules/FreeTorsionSplittingTests.lean, LeanCategories/All.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 2h
 - [ ] T500 id = "T500"
-    order = 1
+    order = 4
     prerequisites = ["T004"]
     requirements = ["FR-002"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -54,7 +90,7 @@ Budget: 2h
 Paths: LeanCategories/Modules/FreeTorsionSplittingTests.lean, LeanCategories/All.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 4h
 - [ ] T501 id = "T501"
-    order = 2
+    order = 5
     prerequisites = ["T004"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -66,7 +102,7 @@ Budget: 4h
 Paths: LeanCategories/Modules/FreeTorsionSplitting.lean, LeanCategories/Modules/FreeTorsionSplittingTests.lean, LeanCategories/All.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 4h
 - [ ] T005 id = "T005"
-    order = 3
+    order = 6
     prerequisites = ["T500"]
     requirements = ["FR-003"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -78,7 +114,7 @@ Budget: 4h
 Paths: LeanCategories/Modules/FreeTorsionSplitting.lean, LeanCategories/Modules/FreeTorsionSplittingTests.lean, LeanCategories/All.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 3h
 - [ ] T502 id = "T502"
-    order = 4
+    order = 7
     prerequisites = ["T005"]
     requirements = ["FR-003"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -90,7 +126,7 @@ Budget: 3h
 Paths: LeanCategories/Modules/FreeTorsionSplitting.lean, LeanCategories/Modules/FreeTorsionSplittingTests.lean, LeanCategories/All.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 2h
 - [ ] T503 id = "T503"
-    order = 5
+    order = 8
     prerequisites = ["T500"]
     requirements = ["FR-003"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -102,7 +138,7 @@ Budget: 2h
 Paths: LeanCategories/Modules/FreeTorsionSplitting.lean, LeanCategories/Modules/FreeTorsionSplittingTests.lean, LeanCategories/All.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 4h
 - [ ] T504 id = "T504"
-    order = 6
+    order = 9
     prerequisites = ["T500"]
     requirements = ["FR-003"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -114,7 +150,7 @@ Budget: 4h
 Paths: LeanCategories/Modules/FreeTorsionSplitting.lean, LeanCategories/Modules/FreeTorsionSplittingTests.lean, LeanCategories/All.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 2h
 - [ ] T505 id = "T505"
-    order = 7
+    order = 10
     prerequisites = ["T500"]
     requirements = ["FR-003"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -126,7 +162,7 @@ Budget: 2h
 Paths: LeanCategories/Modules/FreeTorsionSplitting.lean, LeanCategories/Modules/FreeTorsionSplittingTests.lean, LeanCategories/All.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 3h
 - [ ] T506 id = "T506"
-    order = 8
+    order = 11
     prerequisites = ["T501", "T503"]
     requirements = ["FR-003"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -138,7 +174,7 @@ Budget: 3h
 Paths: LeanCategories/Modules/FreeTorsionSplittingTests.lean, LeanCategories/All.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 4h
 - [ ] T507 id = "T507"
-    order = 9
+    order = 12
     prerequisites = ["T501", "T005", "T502"]
     requirements = ["FR-003"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -150,7 +186,7 @@ Budget: 4h
 Paths: LeanCategories/Catalogue/Semantics/Modules/FreeTorsionSplitting.lean, LeanCategories/Catalogue/Registry/SnapshotTests.lean, LeanCategories/All.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 3h
 - [ ] T508 id = "T508"
-    order = 10
+    order = 13
     prerequisites = ["T502", "T504", "T505", "T506", "T507"]
     requirements = ["FR-002", "FR-010"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -167,7 +203,7 @@ Acceptance: just test-push
 Paths: LeanCategories/Catalogue/Registry/SnapshotTests.lean, FOUNDATIONS.md, LeanCategories/All.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 4h
 - [ ] T013 id = "T013"
-    order = 11
+    order = 14
     prerequisites = ["T508"]
     requirements = ["FR-010"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -179,7 +215,7 @@ Budget: 4h
 Paths: specs/009-algebraic-category-catalogue/spec.md, specs/009-algebraic-category-catalogue/quickstart.md, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 2h
 - [ ] T014 id = "T014"
-    order = 12
+    order = 15
     prerequisites = ["T013"]
     requirements = ["FR-011"]
     evidence = {"pending": "the commit that passes the acceptance command"}

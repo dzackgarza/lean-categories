@@ -1020,23 +1020,59 @@ Deliverable: stable marked graphs with their specialization poset and the stack 
 Inspect: open LeanCategories/Combinatorics/StableGraphTests.lean, which lists the four stable graphs of type (0,4), and LeanCategories/AlgebraicGeometry/Stacks/StableCurvesTests.lean
 Acceptance: just test-push
 
-### Unit 017: T017
-Paths: LeanCategories/Combinatorics/StableGraph.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
-Budget: 3h
-- [ ] T017 id = "T017"
+### Unit 572: T572
+Paths: LeanCategories/Combinatorics/StableGraph.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 0.5h
+- [ ] T572 id = "T572"
     order = 79
     prerequisites = []
     requirements = ["FR-014"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "New file `Combinatorics/StableGraph.lean`, namespace `LeanCategories.Combinatorics`. For g, n : ℕ define `StableGraph g n`: finite sets V of vertices and H of half-edges, a map H → V, an involution on H, a bijection of Fin n with the fixed points (the legs), a function V → ℕ (the genus of a vertex), connectedness, the condition 2g_v − 2 + val(v) > 0 for each v, where val(v) counts the half-edges at v, and b₁ + Σ g_v = g with b₁ = |E| − |V| + 1. Edges are the two-element orbits. Mathlib's `Graph` has edges with unordered ends and does not record the two half-edges of a loop, so it is used only for connectedness. Define isomorphisms, which fix the legs."
-    acceptance = "`just test-file LeanCategories/Combinatorics/StableGraph.lean` passes with `StableGraph` and the groupoid of isomorphisms."
+    description = "Define stable graphs with half-edges. Agent: open-high. A stable graph of genus `g` with `n` legs consists of finite sets `V` of vertices and `H` of half-edges, a map `H → V`, an involution of `H`, a bijection from `Fin n` to its fixed points (the legs) and a genus `g(v)` for each vertex. It is connected, `2 g(v) - 2 + val(v) > 0` at each vertex, and `|E| - |V| + 1 + ∑ g(v) = g`, where the edges `E` are the two-element orbits of the involution. The unit also gives the graph with one vertex of genus `0`, one loop and one leg, of genus `1`. The strata of the moduli space of stable curves are indexed by these graphs; T573 and T574 use the definition. The record gives the text of the file, the hints and the check. Full text: [records/units/T572.md](records/units/T572.md)."
+    acceptance = "`just test-file LeanCategories/Combinatorics/StableGraph.lean` and the check file of the record, `just test-file .tmp/T572Check.lean`, exit with status 0; `just test-commit` passes."
+
+### Unit 573: T573
+Paths: LeanCategories/Combinatorics/StableGraphCount.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1h
+- [ ] T573 id = "T573"
+    order = 80
+    prerequisites = ["T572"]
+    requirements = ["FR-014"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Count the half-edges of a graph. Agent: open-high. For a graph with half-edges, `n` legs and the edge set `E`: `|H| = 2 |E| + n` and `∑ v, val(v) = |H|`. Hence `∑ v, val(v) = 2 |E| + n`. The formula gives the bound on the number of edges of a stable graph, and so the finiteness of the set of types for given `g` and `n`. The record gives the text of the file, the hints and the check. Full text: [records/units/T573.md](records/units/T573.md)."
+    acceptance = "`just test-file LeanCategories/Combinatorics/StableGraphCount.lean` and the check file of the record, `just test-file .tmp/T573Check.lean`, exit with status 0; `just test-commit` passes."
+
+### Unit 574: T574
+Paths: LeanCategories/Combinatorics/StableGraphIso.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 1h
+- [ ] T574 id = "T574"
+    order = 81
+    prerequisites = ["T572"]
+    requirements = ["FR-014"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Form the groupoid of stable graphs. Agent: open-high. An isomorphism of stable graphs is a bijection of the vertices and a bijection of the half-edges that respect the map `H → V`, the involution, the genera and the numbers of the legs. These isomorphisms form a groupoid, and they preserve the valence of a vertex. The graph with one loop has an automorphism that exchanges the two half-edges of the loop and is not the identity. The last statement shows why the half-edges belong to the definition: on vertices and edges this automorphism is the identity. The record gives the text of the file, the hints and the check. Full text: [records/units/T574.md](records/units/T574.md)."
+    acceptance = "`just test-file LeanCategories/Combinatorics/StableGraphIso.lean` and the check file of the record, `just test-file .tmp/T574Check.lean`, exit with status 0; `just test-commit` passes."
+
+### Unit 017: T017
+Paths: LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
+Budget: 0.5h
+- [ ] T017 id = "T017"
+    order = 82
+    prerequisites = ["T572", "T573", "T574"]
+    requirements = ["FR-014"]
+    evidence = {"pending": "the commit that passes the acceptance command"}
+    goals = []
+    description = "Publish the stable graphs. T572 defines graphs with half-edges and `StableGraph g n` in `Combinatorics/StableGraph.lean`, T573 counts the half-edges in `Combinatorics/StableGraphCount.lean`, and T574 defines the isomorphisms, which fix the numbers of the legs, and their groupoid in `Combinatorics/StableGraphIso.lean`. Import the three modules in `LeanCategories/All.lean`. Mathlib's `Graph` has edges with unordered ends and does not record the two half-edges of a loop; for connectedness T572 uses `SimpleGraph`."
+    acceptance = "`just test-file LeanCategories/All.lean` passes, and `git grep -c 'Combinatorics.StableGraph' -- LeanCategories/All.lean` prints a count of at least 3."
 
 ### Unit 563: T563
 Paths: LeanCategories/Combinatorics/StableGraph.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 4h
 - [ ] T563 id = "T563"
-    order = 80
+    order = 83
     prerequisites = ["T017"]
     requirements = ["FR-014"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1048,7 +1084,7 @@ Budget: 4h
 Paths: LeanCategories/Combinatorics/StableGraphTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 3h
 - [ ] T564 id = "T564"
-    order = 81
+    order = 84
     prerequisites = ["T563"]
     requirements = ["FR-014"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1060,7 +1096,7 @@ Budget: 3h
 Paths: LeanCategories/AlgebraicGeometry/Stacks/StableCurves.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 4h
 - [ ] T018 id = "T018"
-    order = 82
+    order = 85
     prerequisites = ["T507", "T500"]
     requirements = ["FR-014"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1072,7 +1108,7 @@ Budget: 4h
 Paths: LeanCategories/AlgebraicGeometry/Stacks/StableCurves.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 4h
 - [ ] T565 id = "T565"
-    order = 83
+    order = 86
     prerequisites = ["T018", "T557"]
     requirements = ["FR-014"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1084,7 +1120,7 @@ Budget: 4h
 Paths: LeanCategories/AlgebraicGeometry/Stacks/StableCurves.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 3h
 - [ ] T566 id = "T566"
-    order = 84
+    order = 87
     prerequisites = ["T565", "T559"]
     requirements = ["FR-014"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1096,7 +1132,7 @@ Budget: 3h
 Paths: LeanCategories/AlgebraicGeometry/Stacks/DualGraph.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 4h
 - [ ] T567 id = "T567"
-    order = 85
+    order = 88
     prerequisites = ["T018", "T563"]
     requirements = ["FR-014"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1108,7 +1144,7 @@ Budget: 4h
 Paths: LeanCategories/AlgebraicGeometry/Stacks/StableCurvesTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 4h
 - [ ] T568 id = "T568"
-    order = 86
+    order = 89
     prerequisites = ["T566", "T567", "T564"]
     requirements = ["FR-014"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1127,7 +1163,7 @@ The checks T021 to T032 run on the declarations that `v3.86–v3.94` delivered. 
 Paths: LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/Catalogue/Registry/SnapshotTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 3h
 - [ ] T019 id = "T019"
-    order = 87
+    order = 90
     prerequisites = ["T502", "T517", "T507"]
     requirements = ["FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1139,7 +1175,7 @@ Budget: 3h
 Paths: LeanCategories/Catalogue/Semantics/Algebra/Stacks.lean, LeanCategories/Catalogue/Semantics/Algebra/Pairs.lean, LeanCategories/Catalogue/Registry/SnapshotTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 4h
 - [ ] T569 id = "T569"
-    order = 88
+    order = 91
     prerequisites = ["T019", "T526", "T531", "T561", "T566", "T016"]
     requirements = ["FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1151,7 +1187,7 @@ Budget: 4h
 Paths: FOUNDATIONS.md, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 2h
 - [ ] T570 id = "T570"
-    order = 89
+    order = 92
     prerequisites = ["T569"]
     requirements = ["FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1163,7 +1199,7 @@ Budget: 2h
 Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Constructors.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1.5h
 - [ ] T021 id = "T021"
-    order = 90
+    order = 93
     prerequisites = ["T502"]
     requirements = ["FR-001", "FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1175,7 +1211,7 @@ Budget: 1.5h
 Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Actions.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1.5h
 - [ ] T022 id = "T022"
-    order = 91
+    order = 94
     prerequisites = ["T021"]
     requirements = ["FR-001", "FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1187,7 +1223,7 @@ Budget: 1.5h
 Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V0/Release.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1.5h
 - [ ] T023 id = "T023"
-    order = 92
+    order = 95
     prerequisites = ["T022"]
     requirements = ["FR-001", "FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1199,7 +1235,7 @@ Budget: 1.5h
 Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Constructors.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1.5h
 - [ ] T024 id = "T024"
-    order = 93
+    order = 96
     prerequisites = ["T517", "T021"]
     requirements = ["FR-001", "FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1211,7 +1247,7 @@ Budget: 1.5h
 Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Actions.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1.5h
 - [ ] T025 id = "T025"
-    order = 94
+    order = 97
     prerequisites = ["T024", "T022"]
     requirements = ["FR-001", "FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1223,7 +1259,7 @@ Budget: 1.5h
 Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/Schemes/V1/Release.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1.5h
 - [ ] T026 id = "T026"
-    order = 95
+    order = 98
     prerequisites = ["T025", "T023"]
     requirements = ["FR-001", "FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1235,7 +1271,7 @@ Budget: 1.5h
 Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Constructors.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1.5h
 - [ ] T027 id = "T027"
-    order = 96
+    order = 99
     prerequisites = ["T500"]
     requirements = ["FR-001", "FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1247,7 +1283,7 @@ Budget: 1.5h
 Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Actions.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1.5h
 - [ ] T028 id = "T028"
-    order = 97
+    order = 100
     prerequisites = ["T027"]
     requirements = ["FR-001", "FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1259,7 +1295,7 @@ Budget: 1.5h
 Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V0/Release.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1.5h
 - [ ] T029 id = "T029"
-    order = 98
+    order = 101
     prerequisites = ["T028"]
     requirements = ["FR-001", "FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1271,7 +1307,7 @@ Budget: 1.5h
 Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Constructors.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1.5h
 - [ ] T030 id = "T030"
-    order = 99
+    order = 102
     prerequisites = ["T500", "T027"]
     requirements = ["FR-001", "FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1283,7 +1319,7 @@ Budget: 1.5h
 Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Actions.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1.5h
 - [ ] T031 id = "T031"
-    order = 100
+    order = 103
     prerequisites = ["T030", "T028"]
     requirements = ["FR-001", "FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1295,7 +1331,7 @@ Budget: 1.5h
 Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SchemesOverRing/V1/Release.lean, LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1.5h
 - [ ] T032 id = "T032"
-    order = 101
+    order = 104
     prerequisites = ["T031", "T029"]
     requirements = ["FR-001", "FR-015"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1307,7 +1343,7 @@ Budget: 1.5h
 Paths: LeanCategories/Catalogue/Semantics/Algebra/SchemesTests.lean, LeanCategories/AlgebraicGeometry/Modules/ReflexiveTests.lean, LeanCategories/All.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 2h
 - [ ] T571 id = "T571"
-    order = 102
+    order = 105
     prerequisites = ["T023", "T026", "T029", "T032", "T504"]
     requirements = ["FR-001", "FR-002", "FR-003"]
     evidence = {"pending": "the commit that passes the acceptance command"}
@@ -1319,7 +1355,7 @@ Budget: 2h
 Paths: specs/007-scheme-and-stack-geometry/spec.md, specs/007-scheme-and-stack-geometry/quickstart.md, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 2h
 - [ ] T020 id = "T020"
-    order = 103
+    order = 106
     prerequisites = ["T570", "T571", "T568", "T562", "T546", "T534", "T532"]
     requirements = ["FR-016"]
     evidence = {"pending": "the commit that passes the acceptance command"}

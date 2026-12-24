@@ -160,21 +160,21 @@ The prerequisites of the present tasks are in the `tasks.md` files; [declaration
 
 Tasks T373–T391 receive the full post-core independently chosen extension work from CAS FR-012/015/023/024/031/032, original T078–T082 and final T108. Their exact original sources, author-input separation, fixed whole-family obligations and future Lean check targets are in [the task section](tasks.md). The existing finite feature010 trials and149 category-version comparisons remain complete separate obligations.
 
-CAS T178 first delivers and qualifies the entire applicable pre-extension V1 baseline B from the actual compatible tuple, T052/T053/T054 corpus/results and Notebook002 T006's installed17 assertions, at least four real-engine workflows across three mathematical areas and complete lifecycle. It owns any remaining required generic baseline reading/dispatch/retention/meaning work before freezing; no unnamed partially completed T003 or all149-release prerequisite is introduced. It does not claim the yet-unchosen independent E trials passed. Each formal definition child begins only after this completed freeze. Native090 consumes the paired fully proved/public mathematical API. Full formal T391 and complete native090 contributions then feed CAS T177's actual original trials, Notebook002 T007, and final CAS T055/T056 assessment. Producers never wait for their own assessment.
+CAS T178 first delivers and qualifies the entire applicable pre-extension V1 baseline B from the actual compatible tuple, T052/T053/T054 corpus/results and Notebook002 T006's installed17 assertions, at least four real-engine workflows across three mathematical areas and complete lifecycle. It owns any remaining required generic baseline reading/dispatch/retention/meaning work before freezing; no unnamed partially completed T003 or all149-release prerequisite is introduced. It does not claim the yet-unchosen independent E trials passed. Each of the tasks T373 to T390 begins only after this completed freeze. The units T693 to T717 do not wait for it: each is one new file over Mathlib alone, with its statements given in [records/units](records/units/), and adds no row to the registry and no import to `LeanCategories/All.lean`; so the baseline does not change by them. Native090 consumes the paired fully proved/public mathematical API. Full formal T391 and complete native090 contributions then feed CAS T177's actual original trials, Notebook002 T007, and final CAS T055/T056 assessment. Producers never wait for their own assessment.
 
-| Mathematical contribution | Definitions and precise statement | Complete proof/public API |
-| --- | --- | --- |
-| New constructions with all applicable old operations | T373 | T374 |
-| A new generic operation on existing objects | T375 | T376 |
-| Complete group-valued constructions | T377 | T378 |
-| Classifiers and evidence-based refinements | T379 | T380 |
-| Competing routes and selected comparison data | T381 | T382 |
-| Reindexing with its original variance and coherence | T383 | T384 |
-| Independently supplied nonidentity presentations | T385 | T386 |
-| Dependent binders and admission | T387 | T388 |
-| Complete structured results and lift continuations | T389 | T390 |
-| Whole formal release and fresh RegistryConsumer | All nine complete paired releases | T391 |
+| Mathematical contribution | Units over Mathlib | Definitions and precise statement | Complete proof/public API |
+| --- | --- | --- | --- |
+| New constructions with all applicable old operations | T693, T694, T695 | T373 | T374 |
+| A new generic operation on existing objects | T696, T697, T698 | T375 | T376 |
+| Complete group-valued constructions | T699, T700, T701, T702 | T377 | T378 |
+| Classifiers and evidence-based refinements | T703, T704, T705 | T379 | T380 |
+| Competing routes and selected comparison data | T706, T707 | T381 | T382 |
+| Reindexing with its original variance and coherence | T716, T717 | T383 | T384 |
+| Independently supplied nonidentity presentations | T708, T709, T710 | T385 | T386 |
+| Dependent binders and admission | T711, T712, T713 | T387 | T388 |
+| Complete structured results and lift continuations | T714, T715 | T389 | T390 |
+| Whole formal release and fresh RegistryConsumer | | All nine complete paired releases | T391 |
 
-The actual fresh construction and generic-operation authors are distinct; the selected definitions and identifiers are not chosen by this plan. They fix real source-backed dependent signatures and whole-domain statements after B, before proof/native implementation. Definitions stay at the generating mathematical owners. The named FullExtensionTrials statement/proof modules import those owners and the existing exact typed registry, with ordinary checked Lean computation bodies and all object/map/continuation laws. They create no execution language, secondary operation registry or optional law field.
+The actual fresh construction and generic-operation authors are distinct. The mathematics of the nine examples is fixed in the tasks, and the definitions and names of the parts over Mathlib are fixed in the records of the units. The authors of T373 to T390 fix the categories, functors, dependent signatures and whole-domain statements after B, before proof/native implementation. Definitions stay at the generating mathematical owners. The named FullExtensionTrials statement/proof modules import those owners and the existing exact typed registry, with ordinary checked Lean computation bodies and all object/map/continuation laws. They create no execution language, secondary operation registry or optional law field.
 
 CAS's future tests/checked/FullExtensionAcceptance.lean owns the complete baseline/trial execution. Existing scripts/ci_kernel_candidate.py retains its real tuple/API/profile preparation role. Only the independently authorized additive/replacement delta E changes during a frozen trial; the released baseline and old consumer remain unchanged. All original positive/negative/ambiguity and subsequent-use requirements remain. Final T108 may reuse earlier trial evidence only with every relevant source/hypothesis and independence unchanged; an affected generic repair fails the old candidate and requires the original forward repair/refreeze/fresh-choice/rerun. This preserves both original trial delivery and final assessment without an unconditional duplicate case inventory.

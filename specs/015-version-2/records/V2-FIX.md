@@ -12,55 +12,100 @@ These tasks correct declarations that are already public. The rules are the same
 
 Two further defects were corrected in version 1 and need no correction here. Modules with chosen generators, bases or coordinates were declared over commutative rings only; [feature 011 T023](../../011-rankings-and-frames/tasks.md) declares them over every ring, and T19007 adds examples. The second is in the enumerated sets: `EnumeratedSetCat.realizedPositions` and `EnumeratedSetCat.nthMap` in `LeanCategories/Foundation/Sets.lean` used `Encodable.decode`, which can return a value at a number that is not the code of that value. [Feature 011 T001](../../011-rankings-and-frames/tasks.md) replaces it by `Encodable.decode₂` and proves both inverse laws.
 
-## T19001: State the monotonicity of ordinal arithmetic
+## T19014: Define addition and multiplication of ordinals as functors
+Role: formalization
+Agent: open-high
+Budget: 0.5h
+Prerequisites: none
+Paths: LeanCategories/Foundation/OrdinalArithmeticFunctors.lean
+Requirements: none
+Catalogue items: 068.addition, 068.multiplication
+Proves: addition and multiplication of ordinals are functors of two variables
+
+### Write
+If `α ≤ α'` and `β ≤ β'` are ordinals, then `α + β ≤ α' + β'` and `α * β ≤ α' * β'`. So addition and multiplication are functors of two variables on the category of ordinals with the relations `≤` as arrows. They are not strictly monotone in the left variable: `0 + ω = 1 + ω` and `1 * ω = 2 * ω`.
+
+The published comment on ordinals denies these functors; T19001 corrects it and refers to this file.
+
+The text of the file, the hints and the check are in [units/T19014.md](units/T19014.md). `LeanCategories/All.lean` does not change.
+
+### Accept
+- `just test-file LeanCategories/Foundation/OrdinalArithmeticFunctors.lean`: first line `test-file: LeanCategories.Foundation.OrdinalArithmeticFunctors (LEAN_TEST_TIMEOUT=60s)`, last line starts with `Build completed successfully`.
+- `just test-file .tmp/T19014Check.lean` with the check file of the record exits with status 0 and prints no line with the word `error`.
+- `just test-commit` exits with status 0.
+
+## T19015: Define the power of ordinals as a functor
+Role: formalization
+Agent: open-high
+Budget: 0.5h
+Prerequisites: none
+Paths: LeanCategories/Foundation/OrdinalPowerFunctors.lean
+Requirements: none
+Catalogue items: 068.exponentiation
+Proves: the power of ordinals is a functor of the base, and of both variables for a base of at least 1
+
+### Write
+For a fixed exponent the power `α ^ β` is monotone in `α`. For `1 ≤ α` it is monotone in `β`, so it is a functor of two variables on the pairs with `1 ≤ α`. For `α = 0` it is not monotone in `β`, because `0 ^ 0 = 1` and `0 ^ 1 = 0`.
+
+The last theorem shows that the hypothesis `1 ≤ α` cannot be removed.
+
+The text of the file, the hints and the check are in [units/T19015.md](units/T19015.md). `LeanCategories/All.lean` does not change.
+
+### Accept
+- `just test-file LeanCategories/Foundation/OrdinalPowerFunctors.lean`: first line `test-file: LeanCategories.Foundation.OrdinalPowerFunctors (LEAN_TEST_TIMEOUT=60s)`, last line starts with `Build completed successfully`.
+- `just test-file .tmp/T19015Check.lean` with the check file of the record exits with status 0 and prints no line with the word `error`.
+- `just test-commit` exits with status 0.
+
+## T19001: Correct the comment on the arithmetic of ordinals
 Role: formalization
 Agent: weaker
-Budget: 3h
-Prerequisites: none
-Paths: LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean, LeanCategories/Foundation/OrdinalArithmeticFunctors.lean, LeanCategories/Foundation/OrdinalArithmeticFunctorsTests.lean
+Budget: 1h
+Prerequisites: T19014, T19015
+Paths: LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean, LeanCategories/Foundation/OrdinalArithmeticFunctorsTests.lean, LeanCategories/All.lean
 Requirements: none
 Catalogue items: 068.addition, 068.multiplication, 068.exponentiation
 Proves: addition and multiplication of ordinals are functors in both variables
 
 ### Write
-The module comment of `LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean` (lines 22–23) says that ordinal arithmetic "does not preserve both order variables as a bifunctor". This is false for addition and multiplication. For ordinals `α ≤ α'` and `β ≤ β'` one has `α + β ≤ α' + β'` and `α * β ≤ α' * β'`. What fails is strict monotonicity in the left variable (`0 + ω = 1 + ω`, `1 * ω = 2 * ω`), and this does not matter for a category whose arrows are the relations `≤`. The power `α ^ β` is monotone in `α` for every `β`, and monotone in `β` for `α ≥ 1`. It is not monotone in `β` for `α = 0`, because `0 ^ 0 = 1` and `0 ^ 1 = 0`.
+The module comment of `LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean` (lines 22 and 23) says that ordinal arithmetic "does not preserve both order variables as a bifunctor". This is false for addition and multiplication: T19014 defines the two functors `addFunctor` and `mulFunctor`. What fails is strict monotonicity in the left variable (`0 + ω = 1 + ω`, `1 * ω = 2 * ω`), and this does not matter for a category whose arrows are the relations `≤`. T19015 defines the functors of the power and proves that `0 ^ β` is not monotone in `β`.
 
-1. Replace the sentence in the module comment by: "Addition and multiplication are monotone in both variables, hence functors of two variables on this category. The power `α ^ β` is monotone in `α`, and in `β` when `1 ≤ α`; it is not monotone in `β` at `α = 0`, since `0 ^ 0 = 1` and `0 ^ 1 = 0`. See `LeanCategories/Foundation/OrdinalArithmeticFunctors.lean`."
-2. Create `LeanCategories/Foundation/OrdinalArithmeticFunctors.lean` with imports `Mathlib.SetTheory.Ordinal.Arithmetic`, `Mathlib.SetTheory.Ordinal.Exponential`, `Mathlib.CategoryTheory.Category.Preorder`, `Mathlib.CategoryTheory.Functor.Category`, in the namespace `LeanCategories.Foundation.OrdinalArithmetic`. The functors are written in curried form, so that no choice between the product category and the category of the product order arises. All equations between arrows hold by `Subsingleton.elim`.
-
-```lean
-/-- `(α, β) ↦ α + β`. -/
-def addFunctor : Ordinal.{u} ⥤ Ordinal.{u} ⥤ Ordinal.{u}
-/-- `(α, β) ↦ α * β`. -/
-def mulFunctor : Ordinal.{u} ⥤ Ordinal.{u} ⥤ Ordinal.{u}
-/-- `α ↦ α ^ β` for a fixed exponent. -/
-noncomputable def powBaseFunctor (β : Ordinal.{u}) : Ordinal.{u} ⥤ Ordinal.{u}
-/-- `(α, β) ↦ α ^ β` for `1 ≤ α`. -/
-noncomputable def powFunctor : Set.Ici (1 : Ordinal.{u}) ⥤ Ordinal.{u} ⥤ Ordinal.{u}
-
-theorem addFunctor_obj_obj (α β : Ordinal.{u}) : (addFunctor.obj α).obj β = α + β
-theorem mulFunctor_obj_obj (α β : Ordinal.{u}) : (mulFunctor.obj α).obj β = α * β
-theorem powFunctor_obj_obj (α : Set.Ici (1 : Ordinal.{u})) (β : Ordinal.{u}) :
-    (powFunctor.obj α).obj β = (α : Ordinal.{u}) ^ β
-
-/-- The hypothesis `1 ≤ α` cannot be removed. -/
-theorem not_monotone_zero_opow : ¬ Monotone fun β : Ordinal.{u} => (0 : Ordinal.{u}) ^ β
-```
-
-The inequalities come from the Mathlib instances `Ordinal.instAddLeftMono`, `Ordinal.instAddRightMono`, `Ordinal.mulLeftMono`, `Ordinal.mulRightMono` and the theorems `Ordinal.opow_le_opow_left`, `Ordinal.opow_le_opow_right`. The two functors of powers are `noncomputable`, because the power of ordinals in Mathlib is. The last theorem evaluates at `0 ≤ 1` with `Ordinal.opow_zero` and `Ordinal.zero_opow`.
-3. Create `LeanCategories/Foundation/OrdinalArithmeticFunctorsTests.lean` with the examples `(addFunctor.obj 2).obj 3 = 5`, `(mulFunctor.obj 2).obj 3 = 6`, `(0 : Ordinal) + Ordinal.omega0 = 1 + Ordinal.omega0`, and `¬ (0 : Ordinal) ^ (0 : Ordinal) ≤ 0 ^ (1 : Ordinal)`.
+1. Replace the sentence in the module comment by: "Addition and multiplication are monotone in both variables, hence functors of two variables on this category (`LeanCategories/Foundation/OrdinalArithmeticFunctors.lean`). The power `α ^ β` is monotone in `α`, and in `β` when `1 ≤ α`; it is not monotone in `β` at `α = 0`, since `0 ^ 0 = 1` and `0 ^ 1 = 0` (`LeanCategories/Foundation/OrdinalPowerFunctors.lean`)."
+2. Create `LeanCategories/Foundation/OrdinalArithmeticFunctorsTests.lean`, which imports both files, with the examples `(addFunctor.obj 2).obj 3 = 5`, `(mulFunctor.obj 2).obj 3 = 6`, `(powBaseFunctor 2).obj 3 = 9`, `(0 : Ordinal) + Ordinal.omega0 = 1 + Ordinal.omega0`, and `¬ (0 : Ordinal) ^ (0 : Ordinal) ≤ 0 ^ (1 : Ordinal)`.
+3. Import the two files and the tests in `LeanCategories/All.lean`.
 
 ### Accept
 - `git grep -n "does not preserve both order variables" -- '*.lean'` prints nothing.
 - `just test-file LeanCategories/Foundation/OrdinalArithmeticFunctorsTests.lean`: first line `test-file: LeanCategories.Foundation.OrdinalArithmeticFunctorsTests (LEAN_TEST_TIMEOUT=60s)`, last line starts with `Build completed successfully`.
 - `just test-commit` exits with status 0.
 
+## T19016: Define the annihilator of a module as a two-sided ideal
+Role: formalization
+Agent: open-high
+Budget: 0.5h
+Prerequisites: none
+Paths: LeanCategories/Modules/Annihilator.lean
+Requirements: none
+Catalogue items: 025.annihilator, 047.annihilator
+Proves: a module over any ring has a two-sided annihilator, invariant under isomorphism
+
+### Write
+Let `R` be a ring and `M` a left `R`-module. The elements of `R` that kill `M` form a two-sided ideal: if `r` kills `M`, then `s * r` and `r * s` kill `M`. Isomorphic modules have the same ideal, so it is a functor from the modules and their isomorphisms to the discrete category of two-sided ideals. Forgetting that the ideal is two-sided gives the present `annihilatorFunctor`.
+
+For a ring that is not commutative the present functor returns a left ideal only.
+
+The text of the file, the hints and the check are in [units/T19016.md](units/T19016.md). `LeanCategories/All.lean` does not change.
+
+### Accept
+- `just test-file LeanCategories/Modules/Annihilator.lean`: first line `test-file: LeanCategories.Modules.Annihilator (LEAN_TEST_TIMEOUT=60s)`, last line starts with `Build completed successfully`.
+- `just test-file .tmp/T19016Check.lean` with the check file of the record exits with status 0 and prints no line with the word `error`.
+- `just test-commit` exits with status 0.
+
 ## T19002: Publish the annihilator as a two-sided ideal
 Role: formalization
 Agent: weaker
-Budget: 3h
-Prerequisites: none
-Paths: LeanCategories/Modules/Annihilator.lean, LeanCategories/Catalogue/Semantics/Modules/Operations.lean, LeanCategories/Modules/PublishedCorrectionsTests.lean
+Budget: 2h
+Prerequisites: T19016
+Paths: LeanCategories/Catalogue/Semantics/Modules/Operations.lean, LeanCategories/Modules/PublishedCorrectionsTests.lean
 Requirements: none
 Catalogue items: 025.annihilator, 047.annihilator
 Proves: a module over any ring has a two-sided annihilator, invariant under isomorphism
@@ -68,29 +113,10 @@ Proves: a module over any ring has a two-sided annihilator, invariant under isom
 ### Write
 `annihilatorFunctor` in `LeanCategories/Modules/Annihilator.lean` (line 28) has the target `Discrete (Ideal R)` for an arbitrary ring `R`. In Mathlib `Ideal R` is the type of left ideals. The annihilator of a left module is a two-sided ideal: if `r` kills `M`, then `s * r` and `r * s` kill `M`. For a noncommutative ring the present target loses this fact.
 
-1. Add to `LeanCategories/Modules/Annihilator.lean` (new import `Mathlib.RingTheory.TwoSidedIdeal.Operations`):
+T19016 defines `twoSidedAnnihilatorFunctor (R) : Core (ModuleCat R) ⥤ Discrete (TwoSidedIdeal R)` in `LeanCategories/Modules/Annihilator.lean`, with the membership theorem `mem_twoSidedAnnihilatorFunctor` and the comparison `twoSidedAnnihilatorCompAsIdeal` with `annihilatorFunctor`. This task publishes it in the catalogue.
 
-```lean
-/-- The annihilator of a left module over any ring, as a two-sided ideal. It is a functor on
-isomorphisms only: a general linear map gives no inclusion between annihilators, for example
-`0 : ℤ/2 → ℤ/3`. -/
-def twoSidedAnnihilatorFunctor (R : Type u) [Ring R] :
-    Core (ModuleCat.{w} R) ⥤ Discrete (TwoSidedIdeal R)
-
-theorem mem_twoSidedAnnihilatorFunctor (R : Type u) [Ring R] (M : Core (ModuleCat.{w} R)) (r : R) :
-    r ∈ ((twoSidedAnnihilatorFunctor R).obj M).as ↔ ∀ m : M.of, r • m = 0
-
-/-- Forgetting two-sidedness gives the annihilator as a left ideal. -/
-def twoSidedAnnihilatorCompAsIdeal (R : Type u) [Ring R] :
-    twoSidedAnnihilatorFunctor.{w} R ⋙
-        Discrete.functor (fun I => Discrete.mk (TwoSidedIdeal.asIdeal I)) ≅
-      annihilatorFunctor.{w} R
-```
-
-The object part is `(Module.annihilator R M.of).toTwoSided` (Mathlib `Ideal.toTwoSided`; the instance that `Module.annihilator R M` is two-sided is in `Mathlib/RingTheory/Ideal/Maps.lean`). The arrow part is `eqToHom` of the equality obtained from `LinearEquiv.annihilator_eq`. The membership theorem uses `Ideal.mem_toTwoSided` and `Module.mem_annihilator`.
-2. Change the documentation of `annihilatorFunctor` to: "The annihilator as a left ideal, on the core of left `R`-modules. The two-sided ideal is `twoSidedAnnihilatorFunctor`; for commutative `R` the two agree."
-3. In `LeanCategories/Catalogue/Semantics/Modules/Operations.lean` add the category identifier `cat.two_sided_ideals_r` (Lean name `twoSidedIdeals`), the functor identifier `fun.modules.two_sided_annihilator` (Lean name `modulesTwoSidedAnnihilator`), the category `twoSidedIdealsCategory (R : RingCat.{u}) : ObjCat.{u, u} := Cat.of (Discrete (TwoSidedIdeal R))`, and their realizations and registry entries, written in the same way as `ideals`, `idealsCategory`, `modulesAnnihilator` and `annihilatorDeclaration` in that file. Existing identifiers do not change.
-4. Create `LeanCategories/Modules/PublishedCorrectionsTests.lean` with a section `Annihilator`: for `R = Matrix (Fin 2) (Fin 2) ℤ` and `M = ModuleCat.of R R`, the element `0` is in the annihilator and `1` is not; and for `R = ℤ`, `M = ModuleCat.of ℤ (ZMod 4)`, the element `4` is in the annihilator and `2` is not.
+1. In `LeanCategories/Catalogue/Semantics/Modules/Operations.lean` add the category identifier `cat.two_sided_ideals_r` (Lean name `twoSidedIdeals`), the functor identifier `fun.modules.two_sided_annihilator` (Lean name `modulesTwoSidedAnnihilator`), the category `twoSidedIdealsCategory (R : RingCat.{u}) : ObjCat.{u, u} := Cat.of (Discrete (TwoSidedIdeal R))`, and their realizations and registry entries, written in the same way as `ideals`, `idealsCategory`, `modulesAnnihilator` and `annihilatorDeclaration` in that file. Existing identifiers do not change.
+2. Create `LeanCategories/Modules/PublishedCorrectionsTests.lean` with a section `Annihilator`: for `R = Matrix (Fin 2) (Fin 2) ℤ` and `M = ModuleCat.of R R`, the element `0` is in the annihilator and `1` is not; and for `R = ℤ`, `M = ModuleCat.of ℤ (ZMod 4)`, the element `4` is in the annihilator and `2` is not.
 
 ### Accept
 - `just test-file LeanCategories/Modules/PublishedCorrectionsTests.lean`: first line `test-file: LeanCategories.Modules.PublishedCorrectionsTests (LEAN_TEST_TIMEOUT=60s)`, last line starts with `Build completed successfully`.

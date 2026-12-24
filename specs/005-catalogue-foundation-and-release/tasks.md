@@ -724,27 +724,55 @@ Acceptance: just test-ci
 
 Role: formalization. Agent: weaker. The namespace is `CasCatalogue.CategoryVersionChecks.SelectedRealOrderInputs`; `Statements.lean` holds the propositions as definitions. Isolates(p, a, b) means: p ∈ ℚ[X] is not 0, a < b are rational, and p has exactly one real root ρ in the open interval (a, b). Multiple roots and roots at the endpoints are allowed.
 
-### Unit 47: T210
+### Unit 47: T900
 
-Paths: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedRealOrderInputs/Statements.lean`, `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedRealOrderInputs/Constructors.lean`
-Budget: 4h
+Paths: `LeanCategories/Algebra/IsolatedRealRoots.lean`
+Budget: 0.5h
 
-- [ ] T210 id = "T210"
+- [ ] T900 id = "T900"
     order = 46
     prerequisites = []
     requirements = ["FR-014"]
+    evidence = {"pending": "the commit that implements T900 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Define a real root by a polynomial and an interval. Agent: open-standard. A triple `(p, a, b)` with `p ∈ ℚ[X]` and `a, b ∈ ℚ` isolates a root when `p ≠ 0`, `a < b` and `p` has exactly one real root in the open interval `(a, b)`. Its value is this root. The value lies in `(a, b)`, it is a root of `p`, and it is the only number with both properties. If the conditions of two triples hold at one number, the two values are equal. The zero polynomial and bounds with `b ≤ a` are refused. The triples are the input form of the selected real numbers of feature 010. The record gives the text of the file, the hints and the check. Full text: [records/units/T900.md](records/units/T900.md)."
+    acceptance = "`just test-file LeanCategories/Algebra/IsolatedRealRoots.lean` and the check file of the record, `just test-file .tmp/T900Check.lean`, exit with status 0; `just test-commit` passes."
+
+### Unit 48: T901
+
+Paths: `LeanCategories/Algebra/IsolatedRealRootsExamples.lean`
+Budget: 1h
+
+- [ ] T901 id = "T901"
+    order = 47
+    prerequisites = ["T900"]
+    requirements = ["FR-014"]
+    evidence = {"pending": "the commit that implements T901 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Test isolated real roots on six triples. Agent: open-high. `(X² - 2, 1, 2)` and `((X² - 2)², 1, 2)` isolate the root `√2` and have the same value. `(X (X - 1) (X - 2), 0, 2)` isolates the root `1`. The triples `(X² - 2, -2, 2)`, `(X, 0, 1)` and `(X - 1, 0, 1)` isolate no root: the first has two roots in the interval, and the only root of the others is a bound. The examples show that a root may be multiple, that a bound may be a root, and that the interval is open. The record gives the text of the file, the hints and the check. Full text: [records/units/T901.md](records/units/T901.md)."
+    acceptance = "`just test-file LeanCategories/Algebra/IsolatedRealRootsExamples.lean` and the check file of the record, `just test-file .tmp/T901Check.lean`, exit with status 0; `just test-commit` passes."
+
+### Unit 49: T210
+
+Paths: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedRealOrderInputs/Statements.lean`, `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedRealOrderInputs/Constructors.lean`, `LeanCategories/All.lean`
+Budget: 2.5h
+
+- [ ] T210 id = "T210"
+    order = 48
+    prerequisites = ["T900", "T901"]
+    requirements = ["FR-014"]
     evidence = {"pending": "the commit that implements T210 and the passing recipes of its acceptance"}
     goals = []
-    description = "Give the set I of triples with a proof of Isolates and the map ρ : I → ℝ. Prove: ρ(t) is in (a, b), p(ρ(t)) = 0, and it is the only number with both properties; two triples whose conditions hold at one x have the same value x. Give the nonnegative reals with the inclusion i and the admission, which succeeds exactly for x ≥ 0 and returns the unique x⁺ with i(x⁺) = x. Prove `inputValues`."
-    acceptance = "just test-file on Constructors.lean passes. (x² − 2, 1, 2) and ((x² − 2)², 1, 2) have the same value s > 0 with s² = 2; (x(x − 1)(x − 2), 0, 2) has the value 1; the zero polynomial, (x² − 2, 2, 1), (x² − 2, −2, 2), (x, 0, 1) and (x − 1, 0, 1) are refused."
+    description = "Give the inputs of the real order. T900 defines the set I of triples (p, a, b) with a proof that they isolate a root, as `LeanCategories.Algebra.IsolatedRealRoot`, and the map ρ : I → ℝ, as `IsolatedRealRoot.value`; it proves that ρ(t) is in (a, b), that p(ρ(t)) = 0, that ρ(t) is the only number with both properties, and that two triples whose conditions hold at one x have the same value x. T901 proves the examples. Use these declarations and do not define them again. Give the nonnegative reals with the inclusion i and the admission, which succeeds exactly for x ≥ 0 and returns the unique x⁺ with i(x⁺) = x. Write the proposition of `Statements.lean` for the inputs and prove it as `inputValues` in `Constructors.lean`, in the form of the section `selected-real-order-inputs` of [declaration-producers.md](../010-public-api-functorial-transport/declaration-producers.md). Import `LeanCategories/Algebra/IsolatedRealRootsExamples.lean` in `LeanCategories/All.lean`."
+    acceptance = "just test-file on Constructors.lean passes. (x² − 2, 1, 2) and ((x² − 2)², 1, 2) have the same value s > 0 with s² = 2; (x(x − 1)(x − 2), 0, 2) has the value 1; the zero polynomial, (x² − 2, 2, 1), (x² − 2, −2, 2), (x, 0, 1) and (x − 1, 0, 1) are refused. The admission of the nonnegative reals returns 0 for 0 and refuses −1."
 
-### Unit 48: T615
+### Unit 50: T615
 
 Paths: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedRealOrderInputs/Statements.lean`, `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedRealOrderInputs/Constructors.lean`
 Budget: 3h
 
 - [ ] T615 id = "T615"
-    order = 47
+    order = 49
     prerequisites = ["T210"]
     requirements = ["FR-014"]
     evidence = {"pending": "the commit that implements T615 and the passing recipes of its acceptance"}
@@ -752,13 +780,13 @@ Budget: 3h
     description = "Prove that the values of ρ are exactly the real algebraic numbers. For x algebraic choose p ≠ 0 in ℚ[X] with p(x) = 0; its real roots are finitely many; choose rational a and b with a < x < b such that (a, b) contains no other root. The converse is the definition of algebraic. Sources: Mathlib `Polynomial.rootSet`, `exists_rat_btwn`, `IsAlgebraic`."
     acceptance = "just test-file on Constructors.lean passes. The statement is one theorem: for every x ∈ ℝ, x is algebraic over ℚ exactly when x = ρ(t) for some t ∈ I."
 
-### Unit 49: T211
+### Unit 51: T211
 
 Paths: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedRealOrderInputs/Statements.lean`, `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedRealOrderInputs/Actions.lean`
 Budget: 3h
 
 - [ ] T211 id = "T211"
-    order = 48
+    order = 50
     prerequisites = ["T210"]
     requirements = ["FR-014"]
     evidence = {"pending": "the commit that implements T211 and the passing recipes of its acceptance"}
@@ -766,13 +794,13 @@ Budget: 3h
     description = "For h : Z → ℝ with h ≥ 0 give the unique h⁺ into the nonnegative reals with i ∘ h⁺ = h, natural in Z. Give 0, addition and maximum of nonnegative reals with i(0) = 0, i(x + y) = i(x) + i(y), i(max(x, y)) = max(i(x), i(y)); i preserves and reflects ≤, < and equality. The inclusion ℚ → ℝ preserves 0, 1, +, · and both order relations. Prove `lawfulActions`."
     acceptance = "just test-file on Actions.lean passes. The factor of x ↦ x² composed with i is x ↦ x²; the map x ↦ x is refused, because it has the value −1; the maximum of √2 and 1 is √2."
 
-### Unit 50: T212
+### Unit 52: T212
 
 Paths: `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedRealOrderInputs/Statements.lean`, `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedRealOrderInputs/Release.lean`, `Integration/RegistryConsumer/**`
 Budget: 3h
 
 - [ ] T212 id = "T212"
-    order = 49
+    order = 51
     prerequisites = ["T211", "T615"]
     requirements = ["FR-014"]
     evidence = {"pending": "the commit that implements T212 and the passing recipes of its acceptance"}
@@ -788,13 +816,13 @@ Acceptance: just test-ci
 
 Role: formalization (tooling of this repository). Agent: frontier for T022, T023 and T025, weaker otherwise. The decisions are D10 to D15 of [research.md](research.md).
 
-### Unit 51: T020
+### Unit 53: T020
 
 Paths: `Tools/RegistryExport.lean`, `justfile`
 Budget: 4h
 
 - [ ] T020 id = "T020"
-    order = 50
+    order = 52
     prerequisites = ["T014"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T020 and the passing recipes of its acceptance"}
@@ -802,13 +830,13 @@ Budget: 4h
     description = "Write the export of `RegistrySnapshot.snapshot` as one JSON document: schema version, release tag, revision and every row in canonical order, by kind and then by identifier (fields of `ReleaseManifest` in `data-model.md`). Add the recipe `just registry-export`, which writes it from a clean checkout."
     acceptance = "Two runs of just registry-export at one revision give identical files; the number of rows of each kind equals the number in the snapshot; the file is read back into rows equal to the snapshot."
 
-### Unit 52: T617
+### Unit 54: T617
 
 Paths: `Tools/RegistryExport.lean`, `justfile`, `README.md`
 Budget: 3h
 
 - [ ] T617 id = "T617"
-    order = 51
+    order = 53
     prerequisites = ["T020"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T617 and the passing recipes of its acceptance"}
@@ -816,13 +844,13 @@ Budget: 3h
     description = "Add the export of the diagram of categories as one DOT file. Each edge has one of the kinds structural, classifier_leg, composite, cell, equivalence, construction, parameter. State in `README.md` that an identifier names one meaning for ever: a changed meaning gets a new identifier, the old one is deleted in the same release and the release notes name it."
     acceptance = "Two runs give identical files; every edge has a kind of the list; the edge from groups to sets is structural or a composite of structural edges."
 
-### Unit 53: T021
+### Unit 55: T021
 
 Paths: `README.md`, `COMPLAINTS.md`
 Budget: 2h
 
 - [ ] T021 id = "T021"
-    order = 52
+    order = 54
     prerequisites = []
     requirements = ["FR-020"]
     evidence = {"pending": "the commit that implements T021 and the passing recipes of its acceptance"}
@@ -830,13 +858,13 @@ Budget: 2h
     description = "Replace the source tree in `README.md` by the present one. Name `Catalogue/Syntax.lean`, `Registry/Entry.lean`, `Registry/Computation.lean`, `Catalogue/Interpretation.lean`, `Catalogue/Realization.lean`, `Registry/Semantic.lean` and `Registry/RouteDiscovery.lean` with one sentence each. Name the task lists below `specs/` as the order of work. The body of issue #53 gets the same paths."
     acceptance = "Every path in README.md exists; the entry on registry paths that no longer exist is removed from COMPLAINTS.md with the commit as evidence."
 
-### Unit 54: T022
+### Unit 56: T022
 
 Paths: `docs/releases/foundation-0.1.md`, `Integration/RegistryConsumer/**`
 Budget: 3h
 
 - [ ] T022 id = "T022"
-    order = 53
+    order = 55
     prerequisites = ["T617", "T021", "T019", "T604", "T603", "T608", "T609", "T610", "T611", "T612", "T613"]
     requirements = ["FR-021"]
     evidence = {"pending": "the commit that implements T022 and the passing recipes of its acceptance"}
@@ -844,13 +872,13 @@ Budget: 3h
     description = "Make the release Foundation 0.1: the classifiers, the registry with denotations, the constructors and families, the operations and methods, the vocabulary and the milestones v2.22 to v2.24 of [feature 001](../001-catalogue-inputs-for-the-cas/tasks.md). Write the release notes with the export of T020 and set the tag `foundation-0.1` on `main` (decision D13)."
     acceptance = "just test-ci passes at the tag; Integration/RegistryConsumer builds with the tag as revision; the notes list the added, changed and deleted identifiers."
 
-### Unit 55: T023
+### Unit 57: T023
 
 Paths: `docs/releases/lattice-arithmetic-0.2.md`, `Integration/RegistryConsumer/**`
 Budget: 3h
 
 - [ ] T023 id = "T023"
-    order = 54
+    order = 56
     prerequisites = ["T022"]
     requirements = ["FR-021"]
     evidence = {"pending": "the commit that implements T023 and the passing recipes of its acceptance"}
@@ -858,13 +886,13 @@ Budget: 3h
     description = "Make the release Lattice arithmetic 0.2: dual lattices, discriminant forms with their functors, overlattices and gluing, and the named lattices of [feature 003](../003-arithmetic-lattice-foundations/spec.md), rows N04, N05, N09 and N21. Write the release notes with the export and set the tag `lattice-arithmetic-0.2` on `main` (decision D13)."
     acceptance = "just test-ci passes at the tag; the export contains the rows N04, N05, N09 and N21; from Integration/RegistryConsumer at the tag the discriminant group of A₂ has 3 elements."
 
-### Unit 56: T024
+### Unit 58: T024
 
 Paths: `Tools/Coverage.lean`, `justfile`, `docs/coverage.md`
 Budget: 4h
 
 - [ ] T024 id = "T024"
-    order = 55
+    order = 57
     prerequisites = ["T020"]
     requirements = ["FR-022"]
     evidence = {"pending": "the commit that implements T024 and the passing recipes of its acceptance"}
@@ -872,13 +900,13 @@ Budget: 4h
     description = "Compute the generating diagram of the registry and its closure under domains, codomains, totals and legs of classifiers, pullbacks, parameter categories and induced functors. Compare it with the list of categories of [feature 012](../012-category-interfaces/README.md), one file in `items/` for each. Add the recipe `just coverage`, which writes `docs/coverage.md` with the row or the milestone of each category (decision D14)."
     acceptance = "docs/coverage.md has one line for each file in items/; every category without a row names the milestone whose generated tasks register it; no generator can be removed without loss of a category of the closure; the report states that it counts categories and does not judge statements."
 
-### Unit 57: T025
+### Unit 59: T025
 
 Paths: `scripts/publish_prove2me.py`, `justfile`, `docs/prove2me.md`
 Budget: 4h
 
 - [ ] T025 id = "T025"
-    order = 56
+    order = 58
     prerequisites = ["T022"]
     requirements = ["FR-023"]
     evidence = {"pending": "the commit that implements T025 and the passing recipes of its acceptance"}
@@ -892,146 +920,358 @@ Deliverable: quandles, commuting pairs, Heisenberg groups, central involutions a
 Inspect: open LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ and read the five files Proofs.lean
 Acceptance: just test-push
 
-Role: formalization. Agent: weaker; the author has not worked on the registry. The contributions of this milestone show that a new category, operation, classifier, comparison or family is added without a change of an old declaration. Each contribution has a directory below `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/`; the definitions import only released modules. The mathematics is fixed in the records. No file outside the paths of a record changes.
+Role: formalization. Agent: open-high and open-standard for the units, frontier for the other tasks; the author has not worked on the registry. The contributions of this milestone show that a new category, operation, classifier, comparison or family is added without a change of an old declaration. Each contribution has a directory below `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/`; the definitions import only released modules. The mathematics is fixed in the records. No file outside the paths of a record changes.
 
-### Unit 58: T373
+The tasks T693 to T707 are units: each is one new file, given in full in its record in `records/units/`, with open proofs. They use Mathlib and files of the same directory only, so they need neither the registry nor the fixed baseline of version 3. A unit adds no import to `LeanCategories/All.lean`; T391 adds the import of `Release.lean`, through which all files of the nine directories are imported. The categories, functors, conjunctions and registry rows are in the tasks T373 to T390.
+
+### Unit 60: T693
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/Dihedral.lean`
+Budget: 1h
+
+- [ ] T693 id = "T693"
+    order = 59
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T693 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The affine maps are all endomorphisms of the dihedral quandle of ℤ/3. Agent: open-high. For every n the map x ↦ ax + b is an endomorphism of the dihedral quandle of ℤ/n, where x ◃ y = 2x − y. For n = 3 every endomorphism is of this form for exactly one pair (a, b), so there are 9. The number 9 is the first acceptance value of the quandle example, and `affine` gives the maps on which the later functor equations are tested. The file, its statements, hints and check are given in full. Full text: [records/units/T693.md](records/units/T693.md)."
+    acceptance = "just test-file on Dihedral.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the affine maps and the 9 endomorphisms."
+
+### Unit 61: T694
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/DihedralImages.lean`
+Budget: 0.5h
+
+- [ ] T694 id = "T694"
+    order = 60
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T694 and the passing recipes of its acceptance"}
+    goals = []
+    description = "A direct image and a refused map for dihedral quandles. Agent: open-standard. The map x ↦ 2x of the dihedral quandle of ℤ/3 sends the subset {0, 1} to {0, 2}. On ℤ/4 the permutation that exchanges 0 and 1 and fixes 2 and 3 is not a morphism, because 0 ◃ 2 = 2 and 1 ◃ 2 = 0. These are the positive and the negative example of the acceptance of the quandle example. The file, its statements, hints and check are given in full. Full text: [records/units/T694.md](records/units/T694.md)."
+    acceptance = "just test-file on DihedralImages.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the direct image {0, 2} and the refused map on ℤ/4."
+
+### Unit 62: T695
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/RangeClosed.lean`
+Budget: 0.5h
+
+- [ ] T695 id = "T695"
+    order = 61
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T695 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The image of a morphism of quandles is closed under both operations. Agent: open-standard. For a morphism f of racks (in particular of quandles) f(x ◃⁻¹ y) = f(x) ◃⁻¹ f(y), and the image of f is closed under ◃ and under ◃⁻¹. The statement is one of the equations of T374 and holds for all three constructors at once. The file, its statements, hints and check are given in full. Full text: [records/units/T695.md](records/units/T695.md)."
+    acceptance = "just test-file on RangeClosed.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the image, which is closed under ◃ and ◃⁻¹."
+
+### Unit 63: T373
 
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/Definitions.lean`
 Budget: 3h
 
 - [ ] T373 id = "T373"
-    order = 57
-    prerequisites = []
+    order = 62
+    prerequisites = ["T693", "T694", "T695"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T373 and the passing recipes of its acceptance"}
     goals = []
-    description = "New category with functors to the baseline: quandles. A quandle is a set with x ◃ y such that x ◃ −  is a bijection, x ◃ (y ◃ z) = (x ◃ y) ◃ (x ◃ z) and x ◃ x = x. Define the category of quandles with maps f(x ◃ y) = f(x) ◃ f(y), its structural functor U to sets, and three constructors: the trivial quandle of a set (x ◃ y = y), the dihedral quandle on ℤ/n (x ◃ y = 2x − y) and the conjugation quandle of a group (x ◃ y = xyx⁻¹), each a functor on its admitted maps. Sources: Mathlib `Quandle`, `ShelfHom`, `Quandle.Conj`, `Quandle.Dihedral`. The baseline operations are the power set with direct image, the product with a fixed set and the maps from a fixed set. The proposition `Construction.completeInterface` in `Statements.lean` is the conjunction of the equations of T374."
-    acceptance = "just test-file on Statements.lean passes. The dihedral quandle on ℤ/3 has 9 endomorphisms, x ↦ ax + b."
+    description = "New category with functors to the baseline: quandles. Agent: frontier. A quandle is a set with x ◃ y such that x ◃ −  is a bijection, x ◃ (y ◃ z) = (x ◃ y) ◃ (x ◃ z) and x ◃ x = x. Delivered by units: the affine maps of the dihedral quandle and its 9 endomorphisms on ℤ/3 (T693), a direct image and a refused map (T694), the image of a morphism (T695). Define here the category of quandles with maps f(x ◃ y) = f(x) ◃ f(y), its structural functor U to sets, and three constructors: the trivial quandle of a set (x ◃ y = y), the dihedral quandle on ℤ/n (x ◃ y = 2x − y) and the conjugation quandle of a group (x ◃ y = xyx⁻¹), each a functor on its admitted maps; the maps of the dihedral quandle are those of T693. Sources: Mathlib `Quandle`, `ShelfHom`, `Quandle.Conj`, `Quandle.Dihedral`. The baseline operations are the power set with direct image, the product with a fixed set and the maps from a fixed set. The proposition `Construction.completeInterface` in `Statements.lean` is the conjunction of the equations of T374 and of the statements of the three units."
+    acceptance = "just test-file on Statements.lean passes. The conjunction names the 9 endomorphisms x ↦ ax + b of the dihedral quandle on ℤ/3."
 
-### Unit 59: T374
+### Unit 64: T374
 
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/Proofs.lean`
-Budget: 4h
+Budget: 3h
 
 - [ ] T374 id = "T374"
-    order = 58
+    order = 63
     prerequisites = ["T373"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T374 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove for each of the three constructors and each baseline operation O the equations (O ∘ U)(X) = O(U X) and (O ∘ U)(f) = O(U f), with identities and composites, and that the image of a morphism of quandles is closed under ◃. Prove `Construction.completeInterface_proved` and register the declarations with the bodies of the derived operations."
-    acceptance = "just test-file on Proofs.lean passes. For f(x) = 2x on the dihedral quandle of ℤ/3 the direct image of {0, 1} is {0, 2}; on ℤ/4 the map that exchanges 0 and 1 and fixes 2 and 3 is refused as a morphism, because 0 ◃ 2 = 2 and 1 ◃ 2 = 0."
+    description = "Prove for each of the three constructors and each baseline operation O the equations (O ∘ U)(X) = O(U X) and (O ∘ U)(f) = O(U f), with identities and composites. Agent: frontier. That the image of a morphism of quandles is closed under ◃ is T695. Prove `Construction.completeInterface_proved` from these equations and the theorems of the units, and register the declarations with the bodies of the derived operations."
+    acceptance = "just test-file on Proofs.lean passes. The released direct image of {0, 1} under f(x) = 2x on the dihedral quandle of ℤ/3 is {0, 2}; the registry refuses as a morphism on ℤ/4 the map that exchanges 0 and 1 and fixes 2 and 3, because 0 ◃ 2 = 2 and 1 ◃ 2 = 0."
 
-### Unit 60: T375
+### Unit 65: T696
 
-Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/Definitions.lean`
-Budget: 3h
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/SymmetricThree.lean`
+Budget: 0.5h
+
+- [ ] T696 id = "T696"
+    order = 64
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T696 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The symmetric group on 3 points has 18 commuting pairs. Agent: open-standard. The set {(g, h) : gh = hg} of the symmetric group on 3 points has 18 elements. The 3-cycle 0 ↦ 1 ↦ 2 ↦ 0 and the exchange of 0 and 1 are not in it. The number 18 = 6 · 3 is the acceptance value of the operation of commuting pairs, and the refused pair shows that the condition is not empty. The file, its statements, hints and check are given in full. Full text: [records/units/T696.md](records/units/T696.md)."
+    acceptance = "just test-file on SymmetricThree.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the number 18."
+
+### Unit 66: T697
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/Definitions.lean`
+Budget: 0.5h
+
+- [ ] T697 id = "T697"
+    order = 65
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T697 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The set of commuting pairs of a group and its maps. Agent: open-standard. C(G) = {(g, h) ∈ G × G : gh = hg}. A homomorphism f acts by (g, h) ↦ (f g, f h); identities and composites are preserved; an injective f acts by an injection; for a subgroup H the image of C(H) in C(G) is C(G) ∩ (H × H). All later statements of the example use this definition; the functor from groups to sets is built from it without a new proof. The file, its statements, hints and check are given in full. Full text: [records/units/T697.md](records/units/T697.md)."
+    acceptance = "just test-file on Definitions.lean passes, and the check command of the record prints `accepted`. It repeats the statements on identities, composites and the image C(G) ∩ (H × H) of C(H)."
+
+### Unit 67: T698
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/HomsFromSquare.lean`
+Budget: 1h
+
+- [ ] T698 id = "T698"
+    order = 66
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T698 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Homomorphisms from ℤ² to a group are the commuting pairs. Agent: open-high. For every group G the map f ↦ (f(1, 0), f(0, 1)) is a bijection from the homomorphisms ℤ² → G to the pairs (g, h) with gh = hg. The inverse sends (g, h) to (m, n) ↦ gᵐhⁿ. This is one of the four theorems of T376 and needs no other file of the example. The file, its statements, hints and check are given in full. Full text: [records/units/T698.md](records/units/T698.md)."
+    acceptance = "just test-file on HomsFromSquare.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the bijection."
+
+### Unit 68: T375
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/Functor.lean`
+Budget: 2h
 
 - [ ] T375 id = "T375"
-    order = 59
-    prerequisites = []
+    order = 67
+    prerequisites = ["T696", "T697", "T698"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T375 and the passing recipes of its acceptance"}
     goals = []
-    description = "New operation on a baseline category: commuting pairs. For a group G let C(G) = {(g, h) ∈ G × G : gh = hg}, written with the released equalizer of the two maps (g, h) ↦ gh and (g, h) ↦ hg; a homomorphism f acts by (g, h) ↦ (f g, f h). The old constructors to which it is applied are the automorphism groups of finite forms, the subgroups with their inclusions and the stabilizers of vectors. The proposition `GenericOperation.completeInterface` in `Statements.lean` is the conjunction of the equations of T376."
-    acceptance = "just test-file on Statements.lean passes. C of the symmetric group on 3 points has 18 elements."
+    description = "New operation on a baseline category: commuting pairs. Agent: frontier. Delivered by units: for a group G the set C(G) = {(g, h) ∈ G × G : gh = hg} with the action of the homomorphisms and of the subgroups (T697), the 18 pairs of the symmetric group on 3 points (T696), and the bijection with the homomorphisms from ℤ² (T698). Define here in `Functor.lean` the functor C from groups to sets with these values and compare it with the released equalizer of the two maps (g, h) ↦ gh and (g, h) ↦ hg by a natural isomorphism. The old constructors to which it is applied are the automorphism groups of finite forms, the subgroups with their inclusions and the stabilizers of vectors. The proposition `GenericOperation.completeInterface` in `Statements.lean` is the conjunction of the equations of T376 and of the statements of the three units."
+    acceptance = "just test-file on Statements.lean passes. The functor at the symmetric group on 3 points has 18 elements."
 
-### Unit 61: T376
+### Unit 69: T376
 
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/Proofs.lean`
-Budget: 4h
+Budget: 3h
 
 - [ ] T376 id = "T376"
-    order = 60
+    order = 68
     prerequisites = ["T375"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T376 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that C is a functor from groups to sets, that an inclusion of a subgroup H → G gives an injection C(H) → C(G) with image C(G) ∩ (H × H), that conjugation acts on C(G), and that C(G) is the set of homomorphisms from ℤ² to G. No declaration of an old constructor changes. For G finite the number of elements of C(G) is |G| times the number of conjugacy classes, by Mathlib `card_comm_eq_card_conjClasses_mul_card`. Prove `GenericOperation.completeInterface_proved` and register the declarations with the bodies of the derived operations."
+    description = "Prove that the inclusion of a subgroup H → G acts through the functor as the injection of T697 with image C(G) ∩ (H × H), that conjugation acts on C(G), and that the bijection of T698 is natural in G. Agent: frontier. No declaration of an old constructor changes. For G finite the number of elements of C(G) is |G| times the number of conjugacy classes, by Mathlib `card_comm_eq_card_conjClasses_mul_card`. Prove `GenericOperation.completeInterface_proved` and register the declarations with the bodies of the derived operations."
     acceptance = "just test-file on Proofs.lean passes. For the group O of the form x² + y² on ℤ² (8 elements), its subgroup of determinant 1 (4 elements) and the stabilizer of (1, 0) (2 elements) the numbers are 40, 16 and 4; for an inclusion of these subgroups the map on pairs is the restriction of the identity."
 
-### Unit 62: T377
+### Unit 70: T699
 
-Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Definitions.lean`
-Budget: 3h
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Definitions.lean`
+Budget: 0.5h
+
+- [ ] T699 id = "T699"
+    order = 69
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T699 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The Heisenberg group of a bilinear map. Agent: open-high. For abelian groups A, B, C and β : A × B → C bilinear the set A × B × C is a group with (a, b, c)(a′, b′, c′) = (a + a′, b + b′, c + c′ + β(a, b′)), unit (0, 0, 0) and inverse (−a, −b, −c + β(a, b)). The maps c ↦ (0, 0, c) and (a, b, c) ↦ (a, b) are homomorphisms. The next three units and the functor of T377 stand on this file. The file, its statements, hints and check are given in full. Full text: [records/units/T699.md](records/units/T699.md)."
+    acceptance = "just test-file on Definitions.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the group laws."
+
+### Unit 71: T700
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Commutator.lean`
+Budget: 0.5h
+
+- [ ] T700 id = "T700"
+    order = 70
+    prerequisites = ["T699"]
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T700 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Commutators in the Heisenberg group. Agent: open-high. The commutator of (a, b, c) and (a′, b′, c′) is (0, 0, β(a, b′) − β(a′, b)). The two elements commute if and only if β(a, b′) = β(a′, b). For β = 0 the group is abelian. The formula is one of the statements of T378; the later use of the example is the image of a commutator under a morphism. The file, its statements, hints and check are given in full. Full text: [records/units/T700.md](records/units/T700.md)."
+    acceptance = "just test-file on Commutator.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the commutator formula."
+
+### Unit 72: T701
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Exactness.lean`
+Budget: 0.5h
+
+- [ ] T701 id = "T701"
+    order = 71
+    prerequisites = ["T699"]
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T701 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The Heisenberg group is a central extension. Agent: open-high. In C → H(β) → A × B the first map is injective, the second is surjective, the image of the first is the kernel of the second, and this image lies in the centre of H(β). These are the exactness statements of T378. The file, its statements, hints and check are given in full. Full text: [records/units/T701.md](records/units/T701.md)."
+    acceptance = "just test-file on Exactness.lean passes, and the check command of the record prints `accepted`. It repeats the statements on exactness and centrality."
+
+### Unit 73: T702
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/ResidueTwo.lean`
+Budget: 1h
+
+- [ ] T702 id = "T702"
+    order = 72
+    prerequisites = ["T699"]
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T702 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The Heisenberg group of the product of ℤ/2. Agent: open-high. For the multiplication ℤ/2 × ℤ/2 → ℤ/2 the Heisenberg group has 8 elements, its centre is {(0, 0, 0), (0, 0, 1)} and the commutator of (1, 0, 0) and (0, 1, 0) is (0, 0, 1). These are the acceptance values of T377 and T378. The file, its statements, hints and check are given in full. Full text: [records/units/T702.md](records/units/T702.md)."
+    acceptance = "just test-file on ResidueTwo.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the 8 elements, the centre and one commutator."
+
+### Unit 74: T377
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Functor.lean`
+Budget: 2h
 
 - [ ] T377 id = "T377"
-    order = 61
-    prerequisites = []
+    order = 73
+    prerequisites = ["T699", "T700", "T701", "T702"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T377 and the passing recipes of its acceptance"}
     goals = []
-    description = "New construction with values in groups: the Heisenberg group of a bilinear map. The source category has the bilinear maps β : A × B → C of abelian groups as objects and the triples (f, g, h) with h(β(a, b)) = β′(f a, g b) as morphisms. H(β) is A × B × C with (a, b, c)(a′, b′, c′) = (a + a′, b + b′, c + c′ + β(a, b′)), unit (0, 0, 0) and inverse (−a, −b, −c + β(a, b)); (f, g, h) acts by components. The construction has the inclusion C → H(β) and the projection H(β) → A × B. The proposition `GroupValued.completeInterface` in `Statements.lean` is the conjunction of the equations of T378."
-    acceptance = "just test-file on Statements.lean passes. For the product ℤ/2 × ℤ/2 → ℤ/2 the group has 8 elements."
+    description = "New construction with values in groups: the Heisenberg group of a bilinear map. Agent: frontier. Delivered by units: the group H(β) = A × B × C with (a, b, c)(a′, b′, c′) = (a + a′, b + b′, c + c′ + β(a, b′)), unit (0, 0, 0) and inverse (−a, −b, −c + β(a, b)), the inclusion C → H(β) and the projection H(β) → A × B (T699), the commutators (T700), exactness and centrality (T701) and the group of the product of ℤ/2 (T702). Define here in `Functor.lean` the source category, which has the bilinear maps β : A × B → C of abelian groups as objects and the triples (f, g, h) with h(β(a, b)) = β′(f a, g b) as morphisms, and the functor H to groups on which (f, g, h) acts by components. The proposition `GroupValued.completeInterface` in `Statements.lean` is the conjunction of the equations of T378 and of the statements of the four units."
+    acceptance = "just test-file on Statements.lean passes. The functor at the product ℤ/2 × ℤ/2 → ℤ/2 has 8 elements."
 
-### Unit 63: T378
+### Unit 75: T378
 
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Proofs.lean`
-Budget: 4h
+Budget: 3h
 
 - [ ] T378 id = "T378"
-    order = 62
+    order = 74
     prerequisites = ["T377"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T378 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove the group laws, that H is a functor, that C → H(β) → A × B is exact with C central, and that the commutator of (a, b, c) and (a′, b′, c′) is (0, 0, β(a, b′) − β(a′, b)). The later use is the image of a commutator under H(f, g, h). Prove `GroupValued.completeInterface_proved` and register the declarations with the bodies of the derived operations."
-    acceptance = "just test-file on Proofs.lean passes. For the product on ℤ/2 the centre is {(0, 0, 0), (0, 0, 1)} and the commutator of (1, 0, 0) and (0, 1, 0) is (0, 0, 1); for β = 0 the group is abelian; for A = B = C = ℤ, f = g = 2 and h = 4 is a morphism of the product and f = g = h = 2 is refused."
+    description = "Prove that H is a functor and that inclusion and projection are natural in β. Agent: frontier. The group laws, exactness with C central and the commutator (0, 0, β(a, b′) − β(a′, b)) are the theorems of T699, T701 and T700. The later use is the image of a commutator under H(f, g, h). Prove `GroupValued.completeInterface_proved` and register the declarations with the bodies of the derived operations."
+    acceptance = "just test-file on Proofs.lean passes. For A = B = C = ℤ, f = g = 2 and h = 4 is a morphism of the product and f = g = h = 2 is refused; the image of a commutator under this morphism is the commutator of the images. The conjunction contains the centre {(0, 0, 0), (0, 0, 1)} and the commutator (0, 0, 1) for the product on ℤ/2, and that the group is abelian for β = 0."
 
-### Unit 64: T379
+### Unit 76: T703
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/FibreCounts.lean`
+Budget: 0.5h
+
+- [ ] T703 id = "T703"
+    order = 75
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T703 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Central elements of order at most two in four finite groups. Agent: open-standard. Z(G)[2] = {z ∈ Z(G) : z² = 1} has 2 elements for the quaternion group with 8 elements, 2 for the dihedral group with 8 elements, 4 for (ℤ/2)² and 1 for the symmetric group on 3 points. These four numbers are the acceptance values of the fibres of the classifier of T379. The file, its statements, hints and check are given in full. Full text: [records/units/T703.md](records/units/T703.md)."
+    acceptance = "just test-file on FibreCounts.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the numbers 2, 2, 4 and 1."
+
+### Unit 77: T704
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/Transport.lean`
+Budget: 0.5h
+
+- [ ] T704 id = "T704"
+    order = 76
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T704 and the passing recipes of its acceptance"}
+    goals = []
+    description = "An isomorphism of groups transports central elements of order at most two. Agent: open-high. An isomorphism e : G ≅ H restricts to a bijection Z(G)[2] ≅ Z(H)[2] with Z(G)[2] = {z ∈ Z(G) : z² = 1}. Identities and composites are preserved. This is the transport of refinements that T380 asks for. The file, its statements, hints and check are given in full. Full text: [records/units/T704.md](records/units/T704.md)."
+    acceptance = "just test-file on Transport.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the bijection with identities and composites."
+
+### Unit 78: T705
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/Refusals.lean`
+Budget: 0.5h
+
+- [ ] T705 id = "T705"
+    order = 77
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T705 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Refused central elements and a refused homomorphism. Agent: open-standard. No transposition of 3 points is central. The double of 1 in ℤ/4 is not 0. The trivial endomorphism of ℤ/2 does not send 1 to 1. These are the three negative examples of T380; the last shows that the functor (G, z) ↦ G is not full. The file, its statements, hints and check are given in full. Full text: [records/units/T705.md](records/units/T705.md)."
+    acceptance = "just test-file on Refusals.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the three refusals."
+
+### Unit 79: T379
 
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/Definitions.lean`
 Budget: 3h
 
 - [ ] T379 id = "T379"
-    order = 63
-    prerequisites = []
+    order = 78
+    prerequisites = ["T703", "T704", "T705"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T379 and the passing recipes of its acceptance"}
     goals = []
-    description = "New classifier: a central element of order at most two. The objects of E are the pairs (G, z) of a group and z ∈ Z(G) with z² = 1; the morphisms are the homomorphisms that send z to z′. The functor p : E → groups forgets z. Its strict fibre over G is the discrete category on Z(G)[2] = {z ∈ Z(G) : z² = 1}. The admission takes G, z and proofs of centrality and of z² = 1. The proposition `ClassifierRefinement.completeInterface` in `Statements.lean` is the conjunction of the equations of T380."
+    description = "New classifier: a central element of order at most two. Agent: frontier. Delivered by units: the number of the elements of Z(G)[2] = {z ∈ Z(G) : z² = 1} for four groups (T703), the transport by isomorphisms (T704) and three refusals (T705). The objects of E are the pairs (G, z) of a group and z ∈ Z(G) with z² = 1; the morphisms are the homomorphisms that send z to z′. The functor p : E → groups forgets z. Its strict fibre over G is the discrete category on Z(G)[2]. The admission takes G, z and proofs of centrality and of z² = 1. The proposition `ClassifierRefinement.completeInterface` in `Statements.lean` is the conjunction of the equations of T380 and of the statements of the three units."
     acceptance = "just test-file on Statements.lean passes. The fibre over the quaternion group with 8 elements has 2 objects, over the dihedral group with 8 elements 2, over (ℤ/2)² 4 and over the symmetric group on 3 points 1."
 
-### Unit 65: T380
+### Unit 80: T380
 
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/Proofs.lean`
-Budget: 4h
+Budget: 3h
 
 - [ ] T380 id = "T380"
-    order = 64
+    order = 79
     prerequisites = ["T379"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T380 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove the universal property: for T : D → groups the functors S : D → E with p ∘ S = T correspond to the families z_d ∈ Z(T d)[2] with T(u)(z_d) = z_{d′} for every u : d → d′. Prove that p is faithful, that p(refine(G, z)) = G, and that an isomorphism G ≅ G′ transports refinements. Prove `ClassifierRefinement.completeInterface_proved` and register the declarations with the bodies of the derived operations."
+    description = "Prove the universal property: for T : D → groups the functors S : D → E with p ∘ S = T correspond to the families z_d ∈ Z(T d)[2] with T(u)(z_d) = z_{d′} for every u : d → d′. Agent: frontier. Prove that p is faithful, that p(refine(G, z)) = G, and that the bijection of T704 for an isomorphism G ≅ G′ gives an isomorphism of the refinements in E. Prove `ClassifierRefinement.completeInterface_proved` and register the declarations with the bodies of the derived operations."
     acceptance = "just test-file on Proofs.lean passes. A transposition in the symmetric group on 3 points is refused, because it is not central; the element 1 of ℤ/4 is refused, because its double is 2; p is not full: the trivial endomorphism of ℤ/2 does not send 1 to 1."
 
-### Unit 66: T381
+### Unit 81: T706
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/RouteComparisons/Component.lean`
+Budget: 0.5h
+
+- [ ] T706 id = "T706"
+    order = 80
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T706 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The map of pairs that is given by an integral 2 × 2 matrix. Agent: open-high. For an abelian group A and M = (m, n; k, l) over ℤ the map (a, b) ↦ (ma + nb, ka + lb) of A × A is natural in A; the unit matrix gives the identity, MN gives the composite, and a matrix with an inverse gives a bijection. The natural transformations α_M of T381 have these maps as components, so that T382 has no computation left. The file, its statements, hints and check are given in full. Full text: [records/units/T706.md](records/units/T706.md)."
+    acceptance = "just test-file on Component.lean passes, and the check command of the record prints `accepted`. It repeats the statements on naturality, identity, composite and inverse."
+
+### Unit 82: T707
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/RouteComparisons/ResidueTwo.lean`
+Budget: 0.5h
+
+- [ ] T707 id = "T707"
+    order = 81
+    prerequisites = ["T706"]
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T707 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Three different comparisons at ℤ/2. Agent: open-standard. With s = (0, 1; 1, 0) and t = (1, 1; 0, 1) the element (0, 1) of ℤ/2 × ℤ/2 goes to (0, 1), (1, 0) and (1, 1) under α_1, α_s and α_t. The composites α_s ∘ α_t and α_t ∘ α_s send it to (1, 1) and (1, 0). For (1, 1; 0, 0) the map is not injective. These are the acceptance values of T381 and T382. The file, its statements, hints and check are given in full. Full text: [records/units/T707.md](records/units/T707.md)."
+    acceptance = "just test-file on ResidueTwo.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the six values."
+
+### Unit 83: T381
 
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/RouteComparisons/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/RouteComparisons/Definitions.lean`
-Budget: 2h
+Budget: 1.5h
 
 - [ ] T381 id = "T381"
-    order = 65
-    prerequisites = []
+    order = 82
+    prerequisites = ["T706", "T707"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T381 and the passing recipes of its acceptance"}
     goals = []
-    description = "New comparisons between two composites: products and underlying sets. F, G : abelian groups → sets are F(A) = U(A × A) and G(A) = U(A) × U(A). For a 2 × 2 matrix M = (m, n; k, l) over ℤ the comparison α_M : F → G sends (a, b) to (ma + nb, ka + lb). The preferred comparison is α_1; the choice of a comparison is an argument, and the equality of source and target does not identify two of them. The proposition `RouteComparisons.completeInterface` in `Statements.lean` is the conjunction of the equations of T382."
+    description = "New comparisons between two composites: products and underlying sets. Agent: frontier. Delivered by units: the map (a, b) ↦ (ma + nb, ka + lb) of A × A for a 2 × 2 matrix M = (m, n; k, l) over ℤ with its laws (T706), and its values at ℤ/2 (T707). F, G : abelian groups → sets are F(A) = U(A × A) and G(A) = U(A) × U(A). Define here the comparison α_M : F → G with these maps as components. The preferred comparison is α_1; the choice of a comparison is an argument, and the equality of source and target does not identify two of them. The proposition `RouteComparisons.completeInterface` in `Statements.lean` is the conjunction of the equations of T382 and of the statements of the two units."
     acceptance = "just test-file on Statements.lean passes. α_1, the exchange α_s with s = (0, 1; 1, 0) and the shear α_t with t = (1, 1; 0, 1) are three different comparisons at A = ℤ/2."
 
-### Unit 67: T382
+### Unit 84: T382
 
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/RouteComparisons/Proofs.lean`
-Budget: 3h
+Budget: 2h
 
 - [ ] T382 id = "T382"
-    order = 66
+    order = 83
     prerequisites = ["T381"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T382 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove naturality G(f) ∘ α_M = α_M ∘ F(f); with the identification of F(A) and G(A) by α_1 prove α_M ∘ α_N = α_{MN}; α_M is an isomorphism when M is invertible over ℤ. Prove `RouteComparisons.completeInterface_proved` and register the declarations with the bodies of the derived operations."
+    description = "Prove from T706 the naturality G(f) ∘ α_M = α_M ∘ F(f); with the identification of F(A) and G(A) by α_1 prove α_M ∘ α_N = α_{MN}; α_M is an isomorphism when M is invertible over ℤ. Agent: frontier. Prove `RouteComparisons.completeInterface_proved` and register the declarations with the bodies of the derived operations."
     acceptance = "just test-file on Proofs.lean passes. At A = ℤ/2 the element (0, 1) goes to (0, 1), (1, 0) and (1, 1) under α_1, α_s and α_t; α_s ∘ α_t and α_t ∘ α_s differ at (0, 1): (1, 1) and (1, 0); for M = (1, 1; 0, 0) the component at ℤ/2 is not injective; a call with two comparisons and no choice is refused."
 
 ## Milestone v3.111: Four independent families and the joint release
@@ -1040,141 +1280,283 @@ Deliverable: double covers, two presentations of one ring, disjoint families and
 Inspect: open LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Release.lean and run Integration/RegistryConsumer/FullExtensionTrials.lean
 Acceptance: just test-ci
 
-Role: formalization. Agent: weaker; the author has not worked on the registry. The contributions of this milestone show that a new category, operation, classifier, comparison or family is added without a change of an old declaration. Each contribution has a directory below `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/`; the definitions import only released modules. The mathematics is fixed in the records. No file outside the paths of a record changes.
+Role: formalization. Agent: open-high and open-standard for the units, frontier for the other tasks; the author has not worked on the registry. The contributions of this milestone show that a new category, operation, classifier, comparison or family is added without a change of an old declaration. Each contribution has a directory below `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/`; the definitions import only released modules. The mathematics is fixed in the records. No file outside the paths of a record changes.
 
-### Unit 68: T383
+The tasks T708 to T717 are units: each is one new file, given in full in its record in `records/units/`, with open proofs. They use Mathlib and files of the same directory only, so they need neither the registry nor the fixed baseline of version 3. A unit adds no import to `LeanCategories/All.lean`; T391 adds the import of `Release.lean`, through which all files of the nine directories are imported. The categories, functors, conjunctions and registry rows are in the tasks T373 to T390.
 
-Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/Definitions.lean`
-Budget: 4h
+### Unit 85: T716
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/Definitions.lean`
+Budget: 1h
+
+- [ ] T716 id = "T716"
+    order = 84
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T716 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Double covers of a set and their pullbacks. Agent: open-high. A double cover of a set B is a map p : E → B with an involution τ without fixed point such that p ∘ τ = p and each fibre is one orbit. B × {0, 1} is one. For f : B′ → B the set {(b′, e) : f(b′) = p(e)} with τ(b′, e) = (b′, τ e) is a double cover of B′, and a section s of E gives the section b′ ↦ (b′, s(f b′)). All later statements of the example use this definition and this chosen pullback. The file, its statements, hints and check are given in full. Full text: [records/units/T716.md](records/units/T716.md)."
+    acceptance = "just test-file on Definitions.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the pullback, its involution and the section that it receives."
+
+### Unit 86: T717
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/SectionCount.lean`
+Budget: 1h
+
+- [ ] T717 id = "T717"
+    order = 85
+    prerequisites = ["T716"]
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T717 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The number of sections of a double cover of a finite set. Agent: open-high. Each fibre of a double cover has 2 elements, and a double cover of a finite set B has 2^|B| sections: 4 over a set with 2 elements, and 8 for the pullback along a map from a set with 3 elements. The numbers 4 and 8 are the acceptance values of T383 and T384; here they are proved for every double cover. The file, its statements, hints and check are given in full. Full text: [records/units/T717.md](records/units/T717.md)."
+    acceptance = "just test-file on SectionCount.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the numbers 4 and 8."
+
+### Unit 87: T383
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/Functor.lean`
+Budget: 3h
 
 - [ ] T383 id = "T383"
-    order = 67
-    prerequisites = []
+    order = 86
+    prerequisites = ["T716", "T717"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T383 and the passing recipes of its acceptance"}
     goals = []
-    description = "New family with reindexing: double covers of sets. A double cover of a set B is a set E with p : E → B and an involution τ without fixed point such that p ∘ τ = p and each fibre is one orbit. P(B) is the groupoid of double covers with the isomorphisms over B that commute with τ. For f : B′ → B the functor f* : P(B) → P(B′) takes the chosen pullback {(b′, e) : f(b′) = p(e)} with τ(b′, e) = (b′, τ e). The unit is (b, e) ↦ e and the comparison (g ∘ f)* E → f* g* E is (b″, e) ↦ (b″, (f b″, e)). The observation is the set Γ(B, E) of sections. The proposition `Reindexing.completeInterface` in `Statements.lean` is the conjunction of the equations of T384."
+    description = "New family with reindexing: double covers of sets. Agent: frontier. Delivered by units: double covers p : E → B with their involution τ, the chosen pullback {(b′, e) : f(b′) = p(e)} with τ(b′, e) = (b′, τ e) and the map of sections (T716), and the number of sections (T717). Define here in `Functor.lean` the groupoid P(B) of double covers with the isomorphisms over B that commute with τ and for f : B′ → B the functor f* : P(B) → P(B′) that takes the chosen pullback. The unit is (b, e) ↦ e and the comparison (g ∘ f)* E → f* g* E is (b″, e) ↦ (b″, (f b″, e)). The observation is the set Γ(B, E) of sections. The proposition `Reindexing.completeInterface` in `Statements.lean` is the conjunction of the equations of T384 and of the statements of the two units."
     acceptance = "just test-file on Statements.lean passes. Over a set with 2 elements a double cover has 4 sections."
 
-### Unit 69: T384
+### Unit 88: T384
 
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/Proofs.lean`
 Budget: 4h
 
 - [ ] T384 id = "T384"
-    order = 68
+    order = 87
     prerequisites = ["T383"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T384 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that unit and comparison are natural isomorphisms and satisfy the two triangle equations and the equation for three composable maps; prove that s ↦ (b′ ↦ (b′, s(f b′))) is natural and compatible with both. Prove `Reindexing.completeInterface_proved` and register the declarations with the bodies of the derived operations."
+    description = "Prove that unit and comparison are natural isomorphisms and satisfy the two triangle equations and the equation for three composable maps; prove that s ↦ (b′ ↦ (b′, s(f b′))) is natural and compatible with both. Agent: frontier. Prove `Reindexing.completeInterface_proved` and register the declarations with the bodies of the derived operations."
     acceptance = "just test-file on Proofs.lean passes. For f : Fin 3 → Fin 2 with values 0, 1, 1 the pullback has 8 sections and the map of sections is injective from 4 elements; for the inclusion Fin 1 → Fin 2 the map from 4 to 2 sections has fibres with 2 elements; the projection Fin 2 × Fin 1 → Fin 1 without an involution is refused; f* E and E are not identified for f = id: the unit is applied."
 
-### Unit 70: T385
+### Unit 89: T708
 
-Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/Definitions.lean`
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/Definitions.lean`
+Budget: 1h
+
+- [ ] T708 id = "T708"
+    order = 88
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T708 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Three quotients of ℤ[X] and three maps between them. Agent: open-high. The rings are ℤ[x]/(x² − 2), ℤ[y]/(y² − 2y − 1) and ℤ[u]/(u² − 8). The assignments x ↦ y − 1, y ↦ x + 1 and u ↦ 2x respect the relations and define homomorphisms of rings. The comparison of the two presentations (the next unit) and the directed comparison of T385 use these maps. The file, its statements, hints and check are given in full. Full text: [records/units/T708.md](records/units/T708.md)."
+    acceptance = "just test-file on Definitions.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the three maps."
+
+### Unit 90: T709
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/Isomorphism.lean`
+Budget: 0.5h
+
+- [ ] T709 id = "T709"
+    order = 89
+    prerequisites = ["T708"]
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T709 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The two presentations give isomorphic rings. Agent: open-high. The maps x ↦ y − 1 and y ↦ x + 1 are inverse to each other. The isomorphism sends a + bx to (a − b) + by; in particular 1 + x goes to y. These are the two inverse laws of T386 and the matrix (1, −1; 0, 1) of T385 in the bases (1, x) and (1, y). The file, its statements, hints and check are given in full. Full text: [records/units/T709.md](records/units/T709.md)."
+    acceptance = "just test-file on Isomorphism.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the two inverse laws."
+
+### Unit 91: T710
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/ResiduesSeven.lean`
+Budget: 0.5h
+
+- [ ] T710 id = "T710"
+    order = 90
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T710 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The two polynomials modulo 7 and the two norm forms. Agent: open-standard. Modulo 7 the roots of x² − 2 are 3 and 4 and the roots of y² − 2y − 1 are 4 and 5. In every commutative ring r is a root of the first if and only if r + 1 is a root of the second. The forms c² + 2cd − d² at c = a − b, d = b and a² − 2b² agree; both have the value −1 at 1 + x and y. These are the numbers of the acceptance of T385 and T386. The file, its statements, hints and check are given in full. Full text: [records/units/T710.md](records/units/T710.md)."
+    acceptance = "just test-file on ResiduesSeven.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the roots modulo 7 and the two forms."
+
+### Unit 92: T385
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/Operations.lean`
 Budget: 2h
 
 - [ ] T385 id = "T385"
-    order = 69
-    prerequisites = []
+    order = 91
+    prerequisites = ["T708", "T709", "T710"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T385 and the passing recipes of its acceptance"}
     goals = []
-    description = "New comparison of two presentations: ℤ[x]/(x² − 2) and ℤ[y]/(y² − 2y − 1). The isomorphism i sends x to y − 1 and its inverse sends y to x + 1. In the bases (1, x) and (1, y) its matrix is (1, −1; 0, 1), which is not the identity. The operations are the norm, the reduction modulo 7 and the group of units. A second comparison is directed: ℤ[u]/(u² − 8) → ℤ[x]/(x² − 2), u ↦ 2x. Source: Mathlib `AdjoinRoot`. The proposition `Presentations.completeInterface` in `Statements.lean` is the conjunction of the equations of T386."
+    description = "New comparison of two presentations: ℤ[x]/(x² − 2) and ℤ[y]/(y² − 2y − 1). Agent: frontier. Delivered by units: the isomorphism i that sends x to y − 1, its inverse, which sends y to x + 1, and the directed comparison ℤ[u]/(u² − 8) → ℤ[x]/(x² − 2), u ↦ 2x (T708, T709); the roots modulo 7 and the two norm forms (T710). In the bases (1, x) and (1, y) the matrix of i is (1, −1; 0, 1), which is not the identity. Define here in `Operations.lean` the operations: the norm, the reduction modulo 7 and the group of units. Source: Mathlib `AdjoinRoot`, `Algebra.norm`. The proposition `Presentations.completeInterface` in `Statements.lean` is the conjunction of the equations of T386 and of the statements of the three units."
     acceptance = "just test-file on Statements.lean passes. The norms are a² − 2b² for a + bx and c² + 2cd − d² for c + dy."
 
-### Unit 71: T386
+### Unit 93: T386
 
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/Proofs.lean`
-Budget: 3h
+Budget: 2.5h
 
 - [ ] T386 id = "T386"
-    order = 70
+    order = 92
     prerequisites = ["T385"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T386 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove i⁻¹ ∘ i = id, i ∘ i⁻¹ = id, N(i(z)) = N(z), and that i commutes with the reduction modulo 7 and with the inclusion of the units. The directed comparison is injective and its image has index 2; it has no inverse in the interface. Prove `Presentations.completeInterface_proved` and register the declarations with the bodies of the derived operations."
+    description = "Prove N(i(z)) = N(z), and that i commutes with the reduction modulo 7 and with the inclusion of the units. Agent: frontier. The equations i⁻¹ ∘ i = id and i ∘ i⁻¹ = id are in T709. The directed comparison is injective and its image has index 2; it has no inverse in the interface. Prove `Presentations.completeInterface_proved` and register the declarations with the bodies of the derived operations."
     acceptance = "just test-file on Proofs.lean passes. i(1 + x) = y, and both have norm −1; the roots 3 and 4 of x² − 2 modulo 7 go to the roots 4 and 5 of y² − 2y − 1; x is not in the image of the directed comparison."
 
-### Unit 72: T387
+### Unit 94: T711
 
-Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/Definitions.lean`
-Budget: 2h
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/Definitions.lean`
+Budget: 0.5h
+
+- [ ] T711 id = "T711"
+    order = 93
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T711 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The index of an element in a disjoint family of sets. Agent: open-high. For a family A : I → P(X) with A_i ∩ A_j = ∅ for i ≠ j the map ind from the union to I has x ∈ A_{ind(x)}, and x ∈ A_i implies ind(x) = i. An injective map e : J → I gives the disjoint family A ∘ e, and a map g : Y → X gives the disjoint family g⁻¹(A_i). This is the operation of the example, with the first two laws of T388. The file, its statements, hints and check are given in full. Full text: [records/units/T711.md](records/units/T711.md)."
+    acceptance = "just test-file on Definitions.lean passes, and the check command of the record prints `accepted`. It repeats the statements on membership and uniqueness."
+
+### Unit 95: T712
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/TwoAdicFamily.lean`
+Budget: 0.5h
+
+- [ ] T712 id = "T712"
+    order = 94
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T712 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The positive integers by the exact power of 2. Agent: open-high. The sets A_i = {n ≥ 1 : 2^i divides n and 2^(i+1) does not} for i ∈ ℕ are disjoint in pairs and their union is the set of the positive integers. The number 12 lies in A_2 and 7 lies in A_0. This is the infinite family of the acceptance of T387 and T388, admitted by a proof and not by a decision. The file, its statements, hints and check are given in full. Full text: [records/units/T712.md](records/units/T712.md)."
+    acceptance = "just test-file on TwoAdicFamily.lean passes, and the check command of the record prints `accepted`. It repeats the statements on disjointness and the union."
+
+### Unit 96: T713
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/Refusals.lean`
+Budget: 0.5h
+
+- [ ] T713 id = "T713"
+    order = 95
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T713 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Refused families and a finite family that is decided. Agent: open-standard. The multiples of 2 and the multiples of 3 are not disjoint, because both contain 6. The subsets {0, 1} and {2} of Fin 4 are disjoint. If e(i) = e(j) for i ≠ j and A_{e(i)} is not empty, then A ∘ e is not disjoint in pairs. These are the negative examples of T388 and its finite example. The file, its statements, hints and check are given in full. Full text: [records/units/T713.md](records/units/T713.md)."
+    acceptance = "just test-file on Refusals.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the witness 6 and the finite family."
+
+### Unit 97: T387
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/Decision.lean`
+Budget: 1.5h
 
 - [ ] T387 id = "T387"
-    order = 71
-    prerequisites = []
+    order = 96
+    prerequisites = ["T711", "T712", "T713"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T387 and the passing recipes of its acceptance"}
     goals = []
-    description = "New operation with a condition on a family: the index of a disjoint family. The input is a set I, a family A : I → P(X) and a proof h that A_i ∩ A_j = ∅ for i ≠ j. The result is the map ind : ⋃ A_i → I that sends x to the unique i with x ∈ A_i. The index set can be infinite; a decision of h is given only for finite I and finite decidable A_i. An injective map e : J → I gives the family A ∘ e. The proposition `BindersAdmission.completeInterface` in `Statements.lean` is the conjunction of the equations of T388."
+    description = "New operation with a condition on a family: the index of a disjoint family. Agent: frontier. Delivered by units: for a set I, a family A : I → P(X) and a proof h that A_i ∩ A_j = ∅ for i ≠ j the map ind : ⋃ A_i → I that sends x to the unique i with x ∈ A_i, the family A ∘ e for an injective map e : J → I and the family g⁻¹(A_i) (T711); an infinite family (T712); two refused families and a finite one (T713). The index set can be infinite. Give here in `Decision.lean` the decision of h, only for finite I and finite decidable A_i, with a common element as the witness of a refusal. The proposition `BindersAdmission.completeInterface` in `Statements.lean` is the conjunction of the equations of T388 and of the statements of the three units."
     acceptance = "just test-file on Statements.lean passes. The family A_i = {n ≥ 1 : 2^i divides n and 2^(i+1) does not} on ℕ is admitted by a proof."
 
-### Unit 73: T388
+### Unit 98: T388
 
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/Proofs.lean`
-Budget: 3h
+Budget: 2h
 
 - [ ] T388 id = "T388"
-    order = 72
+    order = 97
     prerequisites = ["T387"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T388 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove x ∈ A_{ind(x)}, uniqueness, ind_A(x) = e(ind_{A∘e}(x)) for x in the union over J, and naturality for a map of sets g : Y → X with the family g⁻¹(A_i). The result is used in the partition of the union by the fibres of ind. Prove `BindersAdmission.completeInterface_proved` and register the declarations with the bodies of the derived operations."
+    description = "Prove ind_A(x) = e(ind_{A∘e}(x)) for x in the union over J, and naturality for a map of sets g : Y → X with the family g⁻¹(A_i); both follow from the uniqueness in T711, where x ∈ A_{ind(x)} is proved too. Agent: frontier. The result is used in the partition of the union by the fibres of ind. Prove `BindersAdmission.completeInterface_proved` and register the declarations with the bodies of the derived operations."
     acceptance = "just test-file on Proofs.lean passes. In the family of T387 the index of 12 is 2 and of 7 is 0; the family of the multiples of 2 and the multiples of 3 is refused with the witness 6; the finite family {0, 1}, {2} in Fin 4 is decided; e that is not injective is refused."
 
-### Unit 74: T389
+### Unit 99: T714
 
-Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/Definitions.lean`
-Budget: 3h
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/Definitions.lean`
+Budget: 1h
+
+- [ ] T714 id = "T714"
+    order = 98
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T714 and the passing recipes of its acceptance"}
+    goals = []
+    description = "The lifts of a homomorphism and the action of the homomorphisms to the kernel. Agent: open-high. For q : E → B and h : X → B homomorphisms of abelian groups let Lift(q, h) = {k : X → E : q ∘ k = h}. The group Hom(X, ker q) acts by (t + k)(x) = t(x) + k(x). Two lifts k, l have the difference k − l in Hom(X, ker q), and k = (k − l) + l and (t + k) − k = t. The four laws say that Lift(q, h) is empty or a torsor, the first theorem of T390. The file, its statements, hints and check are given in full. Full text: [records/units/T714.md](records/units/T714.md)."
+    acceptance = "just test-file on Definitions.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the four laws of the torsor."
+
+### Unit 100: T715
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/ResidueFour.lean`
+Budget: 0.5h
+
+- [ ] T715 id = "T715"
+    order = 99
+    prerequisites = []
+    requirements = ["FR-019"]
+    evidence = {"pending": "the commit that implements T715 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Lifts through the reduction ℤ/4 → ℤ/2. Agent: open-high. Let q : ℤ/4 → ℤ/2 be the reduction. The endomorphisms k of ℤ/4 with q ∘ k = q are those with k(1) = 1 or k(1) = 3. No homomorphism k : ℤ/2 → ℤ/4 has q ∘ k = id. The pullback of q along q has 8 elements. Multiplication by 3 exchanges 1 and 3 and respects q. These are the acceptance values of T389 and T390. The file, its statements, hints and check are given in full. Full text: [records/units/T715.md](records/units/T715.md)."
+    acceptance = "just test-file on ResidueFour.lean passes, and the check command of the record prints `accepted`. It repeats the statements on the two lifts, the refused lift and the number 8."
+
+### Unit 101: T389
+
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/Statements.lean`, `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/Pullback.lean`
+Budget: 2h
 
 - [ ] T389 id = "T389"
-    order = 73
-    prerequisites = []
+    order = 100
+    prerequisites = ["T714", "T715"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T389 and the passing recipes of its acceptance"}
     goals = []
-    description = "New family of lifts: homomorphisms of abelian groups through a surjection. For a surjection q : E → B and h : X → B of abelian groups let Lift(q, h) = {k : X → E : q ∘ k = h}. It has an action of Hom(X, ker q) by addition. The pullback P = X ×_B E has its two projections and, for every (s, t) with h ∘ s = q ∘ t, the mediator (s, t). A lift is an argument of the later operations; none is chosen by the interface. The proposition `StructuredLifts.completeInterface` in `Statements.lean` is the conjunction of the equations of T390."
+    description = "New family of lifts: homomorphisms of abelian groups through a surjection. Agent: frontier. Delivered by units: for q : E → B and h : X → B of abelian groups the set Lift(q, h) = {k : X → E : q ∘ k = h} with the action of Hom(X, ker q) by addition and the difference of two lifts (T714), and the lifts through ℤ/4 → ℤ/2 (T715). In the interface q is a surjection; the units do not need this. Define here in `Pullback.lean` the pullback P = X ×_B E with its two projections and, for every (s, t) with h ∘ s = q ∘ t, the mediator (s, t). A lift is an argument of the later operations; none is chosen by the interface. The proposition `StructuredLifts.completeInterface` in `Statements.lean` is the conjunction of the equations of T390 and of the statements of the two units."
     acceptance = "just test-file on Statements.lean passes. For q : ℤ/4 → ℤ/2 and h = q there are the lifts k(1) = 1 and k(1) = 3."
 
-### Unit 75: T390
+### Unit 102: T390
 
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/Proofs.lean`
-Budget: 4h
+Budget: 3h
 
 - [ ] T390 id = "T390"
-    order = 74
+    order = 101
     prerequisites = ["T389"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T390 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that Lift(q, h) is empty or a torsor under Hom(X, ker q); that the lifts correspond to the sections of P → X; that the mediator is the unique map with the two equations; and that a homomorphism g : E → E′ over B and a map X′ → X act on the lifts. Prove `StructuredLifts.completeInterface_proved` and register the declarations with the bodies of the derived operations."
+    description = "Prove that the lifts correspond to the sections of P → X; that the mediator is the unique map with the two equations; and that a homomorphism g : E → E′ over B and a map X′ → X act on the lifts. Agent: frontier. That Lift(q, h) is empty or a torsor under Hom(X, ker q) is given by the four laws of T714. Prove `StructuredLifts.completeInterface_proved` and register the declarations with the bodies of the derived operations."
     acceptance = "just test-file on Proofs.lean passes. For q : ℤ/4 → ℤ/2 and h = id of ℤ/2 there is no lift; for h = q the pullback has 8 elements, the group Hom(ℤ/4, {0, 2}) has 2 elements, and multiplication by 3 on ℤ/4 exchanges the two lifts; an operation without a chosen lift is refused."
 
-### Unit 76: T391
+### Unit 103: T391
 
-Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Release.lean`
+Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Release.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T391 id = "T391"
-    order = 75
+    order = 102
     prerequisites = ["T374", "T376", "T378", "T380", "T382", "T384", "T386", "T388", "T390", "T617"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T391 and the passing recipes of its acceptance"}
     goals = []
-    description = "State and prove `CasCatalogue.Independent.FullExtensionTrials.completeRelease`, the conjunction of the nine propositions `completeInterface` with the registered row of each declaration. Write the export of T020 for this revision."
+    description = "State and prove `CasCatalogue.Independent.FullExtensionTrials.completeRelease`, the conjunction of the nine propositions `completeInterface` with the registered row of each declaration. `Release.lean` imports every file of the nine directories, and `LeanCategories/All.lean` imports `Release.lean`. Write the export of T020 for this revision."
     acceptance = "just test-file on Release.lean passes; the comparison of the export with the export of the previous revision has only added rows; no file outside the nine directories, the export and the import list differs."
 
-### Unit 77: T616
+### Unit 104: T616
 
 Paths: `Integration/RegistryConsumer/FullExtensionTrials.lean`, `Integration/RegistryConsumer/lakefile.toml`, `Integration/RegistryConsumer/lake-manifest.json`
 Budget: 3h
 
 - [ ] T616 id = "T616"
-    order = 76
+    order = 103
     prerequisites = ["T391"]
     requirements = ["FR-019"]
     evidence = {"pending": "the commit that implements T616 and the passing recipes of its acceptance"}
@@ -1190,13 +1572,13 @@ Acceptance: just test-ci
 
 Role: formalization. Agent: frontier. The mathematical statements are in [higher-obligations.md](higher-obligations.md); each record names its section, and the formulas of that section are part of the record. New definitions extend the simplicial sets and quasi-categories of the pinned Mathlib in `LeanCategories/CategoryTheory/Higher/`. A statement is not assumed as a field of a structure. Q denotes the full subcategory of small simplicial sets that are quasi-categories.
 
-### Unit 78: T618
+### Unit 105: T618
 
 Paths: `LeanCategories/CategoryTheory/Higher/InnerAnodyne.lean`, `LeanCategories/Catalogue/Higher/Checks/Model.lean`
 Budget: 4h
 
 - [ ] T618 id = "T618"
-    order = 77
+    order = 104
     prerequisites = []
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T618 and the passing recipes of its acceptance"}
@@ -1204,13 +1586,13 @@ Budget: 4h
     description = "Prove that the pushout product of an inner horn inclusion and a boundary inclusion is inner anodyne. Start from `SSet.innerAnodyneExtensions` and `SSet.prodStdSimplex.innerAnodyneExtensions_unionProd_ι` of Mathlib. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. The case Λ²₁ × Δ¹ ∪ Δ² × ∂Δ¹ → Δ² × Δ¹ is an instance; for the outer horn Λ²₀ no such instance is derivable from the statement."
 
-### Unit 79: T619
+### Unit 106: T619
 
 Paths: `LeanCategories/CategoryTheory/Higher/InnerAnodyne.lean`, `LeanCategories/Catalogue/Higher/Checks/Model.lean`
 Budget: 3h
 
 - [ ] T619 id = "T619"
-    order = 78
+    order = 105
     prerequisites = ["T618"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T619 and the passing recipes of its acceptance"}
@@ -1218,13 +1600,13 @@ Budget: 3h
     description = "Prove that the pushout product of an inner anodyne map with any monomorphism of simplicial sets is inner anodyne, by closure under pushout, transfinite composition and retract. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. The statement quantifies over all monomorphisms of small simplicial sets; ∅ → K gives that A × K → B × K is inner anodyne."
 
-### Unit 80: T620
+### Unit 107: T620
 
 Paths: `LeanCategories/CategoryTheory/Higher/FunctorQuasicategory.lean`, `LeanCategories/Catalogue/Higher/Checks/Model.lean`
 Budget: 4h
 
 - [ ] T620 id = "T620"
-    order = 79
+    order = 106
     prerequisites = ["T619"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T620 and the passing recipes of its acceptance"}
@@ -1232,13 +1614,13 @@ Budget: 4h
     description = "Prove that B^K is a quasi-category for every small simplicial set K and every quasi-category B, and give the adjunction Hom(K, B^A) ≅ Hom(K × A, B), natural in K, A and B, with the simplicial evaluation B^A × A → B. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. For K = Δ⁰ the map B → B^K is an isomorphism; the 0-simplices of B^A are the maps A → B and its 1-simplices the maps Δ¹ × A → B."
 
-### Unit 81: T621
+### Unit 108: T621
 
 Paths: `LeanCategories/CategoryTheory/Higher/FunctorQuasicategory.lean`, `LeanCategories/Catalogue/Higher/Checks/Model.lean`
 Budget: 3h
 
 - [ ] T621 id = "T621"
-    order = 80
+    order = 107
     prerequisites = ["T620"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T621 and the passing recipes of its acceptance"}
@@ -1246,13 +1628,13 @@ Budget: 3h
     description = "Give the enrichment of Q in quasi-categories: composition C^B × B^A → C^A, identities, associativity and unit laws as equations of simplicial maps, with the compatibility with all faces and degeneracies. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. The equations are equalities of maps of simplicial sets, not of homotopy classes; on 0-simplices composition is the composition of maps."
 
-### Unit 82: T622
+### Unit 109: T622
 
 Paths: `LeanCategories/CategoryTheory/Higher/Isofibrations.lean`, `LeanCategories/Catalogue/Higher/Checks/Model.lean`
 Budget: 4h
 
 - [ ] T622 id = "T622"
-    order = 81
+    order = 108
     prerequisites = ["T621"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T622 and the passing recipes of its acceptance"}
@@ -1260,13 +1642,13 @@ Budget: 4h
     description = "Define categorical equivalences and isofibrations of quasi-categories. Give the terminal object, small products and cotensors B^K with their enriched universal properties. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. The map from the nerve of the groupoid with two isomorphic objects to Δ⁰ is an equivalence and an isofibration; the inclusion of one object into this nerve is an equivalence and no isofibration."
 
-### Unit 83: T623
+### Unit 110: T623
 
 Paths: `LeanCategories/CategoryTheory/Higher/Isofibrations.lean`, `LeanCategories/Catalogue/Higher/Checks/Model.lean`
 Budget: 4h
 
 - [ ] T623 id = "T623"
-    order = 82
+    order = 109
     prerequisites = ["T622"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T623 and the passing recipes of its acceptance"}
@@ -1274,13 +1656,13 @@ Budget: 4h
     description = "Prove that pullbacks of isofibrations and limits of countable towers of isofibrations exist in Q with their enriched universal properties, and that isofibrations are closed under composition, products, pullbacks and limits of towers. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. For an isofibration E → B and an equivalence B′ → B the projection of the pullback to E is an equivalence; a strict pullback along the inclusion of an object into the groupoid of the previous record, which is no isofibration, need not be equivalent to the homotopy pullback: over the other object it is empty."
 
-### Unit 84: T624
+### Unit 111: T624
 
 Paths: `LeanCategories/CategoryTheory/Higher/Isofibrations.lean`, `LeanCategories/Catalogue/Higher/Checks/Model.lean`
 Budget: 4h
 
 - [ ] T624 id = "T624"
-    order = 83
+    order = 110
     prerequisites = ["T623"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T624 and the passing recipes of its acceptance"}
@@ -1288,13 +1670,13 @@ Budget: 4h
     description = "Prove the Leibniz cotensor laws: for a monomorphism K → L and an isofibration E → B the map E^L → E^K ×_{B^K} B^L is an isofibration, and it is a trivial one if the monomorphism is inner anodyne or E → B is trivial. All objects are cofibrant. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. For ∂Δ¹ → Δ¹ and E → Δ⁰ the map is E^{Δ¹} → E × E."
 
-### Unit 85: T625
+### Unit 112: T625
 
 Paths: `LeanCategories/CategoryTheory/Higher/UniverseLift.lean`, `LeanCategories/Catalogue/Higher/Checks/Model.lean`
 Budget: 4h
 
 - [ ] T625 id = "T625"
-    order = 84
+    order = 111
     prerequisites = ["T624"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T625 and the passing recipes of its acceptance"}
@@ -1302,13 +1684,13 @@ Budget: 4h
     description = "For universes u < v give the degreewise lift from u-small to v-small simplicial sets and the natural isomorphisms for points, mapping objects, composition, cotensors and small diagrams. Both universe parameters stay in the types. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. The lift of B^A is isomorphic to the power of the lifts, naturally in A and B; the lift of a quasi-category is a quasi-category."
 
-### Unit 86: T626
+### Unit 113: T626
 
 Paths: `LeanCategories/CategoryTheory/Higher/MappingSpaces.lean`, `LeanCategories/Catalogue/Higher/Checks/Model.lean`
 Budget: 3h
 
 - [ ] T626 id = "T626"
-    order = 85
+    order = 112
     prerequisites = ["T624"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T626 and the passing recipes of its acceptance"}
@@ -1316,13 +1698,13 @@ Budget: 3h
     description = "Give the core of a quasi-category and the mapping space of two objects with their endpoint equations. Recover `QCat.strictBicategory` of Mathlib as the image of the enrichment under the homotopy category functor on mapping objects. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. For the nerve of a category the core is the nerve of its core and the mapping space is the discrete set of arrows; the projection to the homotopy category forgets 2-simplices."
 
-### Unit 87: T204
+### Unit 114: T204
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Model.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T204 id = "T204"
-    order = 86
+    order = 113
     prerequisites = ["T625", "T626"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T204 and the passing recipes of its acceptance"}
@@ -1338,13 +1720,13 @@ Acceptance: just test-ci
 
 Role: formalization. Agent: frontier. The mathematical statements are in [higher-obligations.md](higher-obligations.md); each record names its section, and the formulas of that section are part of the record. New definitions extend the simplicial sets and quasi-categories of the pinned Mathlib in `LeanCategories/CategoryTheory/Higher/`. A statement is not assumed as a field of a structure. N denotes the nerve.
 
-### Unit 88: T627
+### Unit 115: T627
 
 Paths: `LeanCategories/CategoryTheory/Higher/NerveComparison.lean`, `LeanCategories/Catalogue/Higher/Checks/Nerve.lean`
 Budget: 4h
 
 - [ ] T627 id = "T627"
-    order = 87
+    order = 114
     prerequisites = ["T204"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T627 and the passing recipes of its acceptance"}
@@ -1352,13 +1734,13 @@ Budget: 4h
     description = "Prove the isomorphism N(Fun(C, D)) ≅ Fun(N C, N D) for all categories at their universes. An n-simplex [n] → Fun(C, D) corresponds to the functor [n] × C → D. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218)."
     acceptance = "just test-file on the check module of the record passes. On vertices it is the identity on functors, on edges it sends a natural transformation η to the functor [1] × C → D with value η_Y ∘ F(f) on (0 → 1, f : X → Y)."
 
-### Unit 89: T628
+### Unit 116: T628
 
 Paths: `LeanCategories/CategoryTheory/Higher/NerveComparison.lean`, `LeanCategories/Catalogue/Higher/Checks/Nerve.lean`
 Budget: 3h
 
 - [ ] T628 id = "T628"
-    order = 88
+    order = 115
     prerequisites = ["T627"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T628 and the passing recipes of its acceptance"}
@@ -1366,13 +1748,13 @@ Budget: 3h
     description = "Prove that this isomorphism is compatible with evaluation, identities, composition and whiskering, and is natural in C and D. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218)."
     acceptance = "just test-file on the check module of the record passes. The whiskering K ∘ η corresponds to the composite with N(K); the equations hold in every simplicial degree."
 
-### Unit 90: T629
+### Unit 117: T629
 
 Paths: `LeanCategories/CategoryTheory/Higher/NerveComparison.lean`, `LeanCategories/Catalogue/Higher/Checks/Nerve.lean`
 Budget: 3h
 
 - [ ] T629 id = "T629"
-    order = 89
+    order = 116
     prerequisites = ["T628"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T629 and the passing recipes of its acceptance"}
@@ -1380,13 +1762,13 @@ Budget: 3h
     description = "Prove that the mapping space of X and Y in N C is the discrete set C(X, Y), and that the core of N C is the nerve of the core of C, with the inverse maps. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218)."
     acceptance = "just test-file on the check module of the record passes. The edge of f : X → Y corresponds to f; an edge is in the core exactly when f is an isomorphism."
 
-### Unit 91: T630
+### Unit 118: T630
 
 Paths: `LeanCategories/CategoryTheory/Higher/NerveLimits.lean`, `LeanCategories/Catalogue/Higher/Checks/Nerve.lean`
 Budget: 4h
 
 - [ ] T630 id = "T630"
-    order = 90
+    order = 117
     prerequisites = ["T629"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T630 and the passing recipes of its acceptance"}
@@ -1394,13 +1776,13 @@ Budget: 4h
     description = "Prove for a diagram d : J → C that a cone is a limit cone in C exactly when its nerve is a limit cone of N(d) in N C, with legs, mediators and uniqueness, and the dual statement for colimits. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218)."
     acceptance = "just test-file on the check module of the record passes. The statement is about constructions inside N C; the acceptance contains the product of two sets and the coequalizer of two maps. No statement on an inclusion of N C into another quasi-category is made."
 
-### Unit 92: T631
+### Unit 119: T631
 
 Paths: `LeanCategories/CategoryTheory/Higher/NerveConstructors.lean`, `LeanCategories/Catalogue/Higher/Checks/Nerve.lean`
 Budget: 4h
 
 - [ ] T631 id = "T631"
-    order = 91
+    order = 118
     prerequisites = ["T629"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T631 and the passing recipes of its acceptance"}
@@ -1408,13 +1790,13 @@ Budget: 4h
     description = "Prove the comparisons of N with products, arrow categories, opposites, cores, slices and coslices with both directions, the projections and naturality. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors)."
     acceptance = "just test-file on the check module of the record passes. An n-simplex of N(C/c) is a chain x₀ → … → xₙ → c; the opposite reverses the order of the vertices."
 
-### Unit 93: T632
+### Unit 120: T632
 
 Paths: `LeanCategories/CategoryTheory/Higher/NerveConstructors.lean`, `LeanCategories/Catalogue/Higher/Checks/Nerve.lean`
 Budget: 3h
 
 - [ ] T632 id = "T632"
-    order = 92
+    order = 119
     prerequisites = ["T631"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T632 and the passing recipes of its acceptance"}
@@ -1422,13 +1804,13 @@ Budget: 3h
     description = "For F : C → Sets prove that the nerve of the category of elements is the left fibration over N C whose n-simplices are pairs of a chain c₀ → … → cₙ and x₀ ∈ F(c₀). Prove its fibres and its transport. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors)."
     acceptance = "just test-file on the check module of the record passes. The fibre over c is the discrete set F(c) and the transport along f : c → c′ is F(f)."
 
-### Unit 94: T633
+### Unit 121: T633
 
 Paths: `LeanCategories/CategoryTheory/Higher/NerveConstructors.lean`, `LeanCategories/Catalogue/Higher/Checks/Nerve.lean`
 Budget: 2h
 
 - [ ] T633 id = "T633"
-    order = 93
+    order = 120
     prerequisites = ["T631"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T633 and the passing recipes of its acceptance"}
@@ -1436,13 +1818,13 @@ Budget: 2h
     description = "Prove the comparison for full subcategories and for the category of monomorphisms of sets: the n-simplices are the chains of the ambient category whose objects satisfy the condition. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors)."
     acceptance = "just test-file on the check module of the record passes. For subsets of a set X the total category of monomorphisms is used, not the set of isomorphism classes."
 
-### Unit 95: T218
+### Unit 122: T218
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Nerve.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T218 id = "T218"
-    order = 94
+    order = 121
     prerequisites = ["T630", "T632", "T633"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T218 and the passing recipes of its acceptance"}
@@ -1450,13 +1832,13 @@ Budget: 2h
     description = "State and prove `CasCatalogue.HigherChecks.H218.nerve`, the conjunction of the statements on nerves, and register the declarations. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218)."
     acceptance = "just test-file on the check module of the record passes. The theorem has no hypothesis other than the universes."
 
-### Unit 96: T634
+### Unit 123: T634
 
 Paths: `LeanCategories/CategoryTheory/Higher/HomotopyFibres.lean`, `LeanCategories/Catalogue/Higher/Checks/Fibres.lean`
 Budget: 4h
 
 - [ ] T634 id = "T634"
-    order = 95
+    order = 122
     prerequisites = ["T204"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T634 and the passing recipes of its acceptance"}
@@ -1464,13 +1846,13 @@ Budget: 4h
     description = "For p : E → C and x : Δ⁰ → C construct the homotopy fibre from E, the paths of isomorphisms in C and x, with its projections, the comparison cell and the universal property for full mapping quasi-categories. For F : D → C construct F*E in the same way. Section [higher-obligations.md](higher-obligations.md#h213--homotopy-fibres-and-coherent-reindexing) (H213)."
     acceptance = "just test-file on the check module of the record passes. An object of the fibre is e ∈ E with an equivalence p(e) ≃ x; the fibre is a quasi-category whose edges need not be invertible."
 
-### Unit 97: T635
+### Unit 124: T635
 
 Paths: `LeanCategories/CategoryTheory/Higher/HomotopyFibres.lean`, `LeanCategories/Catalogue/Higher/Checks/Fibres.lean`
 Budget: 4h
 
 - [ ] T635 id = "T635"
-    order = 96
+    order = 123
     prerequisites = ["T634"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T635 and the passing recipes of its acceptance"}
@@ -1478,13 +1860,13 @@ Budget: 4h
     description = "Prove (F*E)_d ≃ E_{F(d)} naturally, id*E ≃ E, G*F*E ≃ (F ∘ G)*E, and the coherence of these equivalences for units and for three composable functors. Section [higher-obligations.md](higher-obligations.md#h213--homotopy-fibres-and-coherent-reindexing) (H213)."
     acceptance = "just test-file on the check module of the record passes. The equivalences are maps with inverse and homotopies; for an isofibration p the strict pullback is equivalent to F*E."
 
-### Unit 98: T636
+### Unit 125: T636
 
 Paths: `LeanCategories/CategoryTheory/Higher/Truncation.lean`, `LeanCategories/Catalogue/Higher/Checks/Fibres.lean`
 Budget: 4h
 
 - [ ] T636 id = "T636"
-    order = 97
+    order = 124
     prerequisites = ["T635"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T636 and the passing recipes of its acceptance"}
@@ -1492,13 +1874,13 @@ Budget: 4h
     description = "Define n-truncated functors p for n ≥ −1 by the condition on Map(K, E) → Map(K, C) for every test quasi-category K. Prove stability under base change and finite intersections. Section [higher-obligations.md](higher-obligations.md#h213--homotopy-fibres-and-coherent-reindexing) (H213)."
     acceptance = "just test-file on the check module of the record passes. For n = −1 the fibres of the maps of mapping spaces are empty or contractible; a replete fully faithful inclusion of categories gives a (−1)-truncated functor of nerves."
 
-### Unit 99: T637
+### Unit 126: T637
 
 Paths: `LeanCategories/CategoryTheory/Higher/HomotopyFibres.lean`, `LeanCategories/Catalogue/Higher/Checks/Fibres.lean`
 Budget: 2h
 
 - [ ] T637 id = "T637"
-    order = 98
+    order = 125
     prerequisites = ["T635"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T637 and the passing recipes of its acceptance"}
@@ -1506,13 +1888,13 @@ Budget: 2h
     description = "Prove the control: in the groupoid with two objects 0 and 1 and one arrow between each pair, the homotopy fibre of the inclusion of {0} over 1 is contractible and the strict fibre is empty. Section [higher-obligations.md](higher-obligations.md#h213--homotopy-fibres-and-coherent-reindexing) (H213)."
     acceptance = "just test-file on the check module of the record passes. Both statements are theorems on the same functor."
 
-### Unit 100: T213
+### Unit 127: T213
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Fibres.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T213 id = "T213"
-    order = 99
+    order = 126
     prerequisites = ["T636", "T637"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T213 and the passing recipes of its acceptance"}
@@ -1528,13 +1910,13 @@ Acceptance: just test-ci
 
 Role: formalization. Agent: frontier. The mathematical statements are in [higher-obligations.md](higher-obligations.md); each record names its section, and the formulas of that section are part of the record. New definitions extend the simplicial sets and quasi-categories of the pinned Mathlib in `LeanCategories/CategoryTheory/Higher/`. A statement is not assumed as a field of a structure.
 
-### Unit 101: T638
+### Unit 128: T638
 
 Paths: `LeanCategories/CategoryTheory/Higher/OrdinaryClassifiers.lean`, `LeanCategories/Catalogue/Higher/Checks/OrdinaryClassifiers.lean`
 Budget: 4h
 
 - [ ] T638 id = "T638"
-    order = 100
+    order = 127
     prerequisites = ["T213", "T218"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T638 and the passing recipes of its acceptance"}
@@ -1542,13 +1924,13 @@ Budget: 4h
     description = "Prove that the ordinary classifier with objects (e, α : p(e) ≅ x) is the homotopy fibre of N(p) by (e, α) ↦ (e, N α); an arrow u goes to its edge with α′ ∘ p(u) = α. Give the inverse and the compatibility with reindexing. Section [higher-obligations.md](higher-obligations.md#h219--ordinary-classifiers-and-truncation-observations) (H219)."
     acceptance = "just test-file on the check module of the record passes. For the forgetful functor from groups to sets the fibre over a set X with 2 elements has objects (G, bijection G ≅ X) and only identities as automorphisms."
 
-### Unit 102: T639
+### Unit 129: T639
 
 Paths: `LeanCategories/CategoryTheory/Higher/Truncation.lean`, `LeanCategories/Catalogue/Higher/Checks/OrdinaryClassifiers.lean`
 Budget: 4h
 
 - [ ] T639 id = "T639"
-    order = 101
+    order = 128
     prerequisites = ["T213"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T639 and the passing recipes of its acceptance"}
@@ -1556,13 +1938,13 @@ Budget: 4h
     description = "Give the 0-truncation of spaces with its unit and prove Map(τ₀X, S) ≃ Map(X, S) for every space X and every 0-truncated S, naturally. Section [higher-obligations.md](higher-obligations.md#h219--ordinary-classifiers-and-truncation-observations) (H219)."
     acceptance = "just test-file on the check module of the record passes. For X = N of a groupoid, τ₀X is its set of isomorphism classes."
 
-### Unit 103: T640
+### Unit 130: T640
 
 Paths: `LeanCategories/CategoryTheory/Higher/Truncation.lean`, `LeanCategories/Catalogue/Higher/Checks/OrdinaryClassifiers.lean`
 Budget: 4h
 
 - [ ] T640 id = "T640"
-    order = 102
+    order = 129
     prerequisites = ["T639"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T640 and the passing recipes of its acceptance"}
@@ -1570,13 +1952,13 @@ Budget: 4h
     description = "Prove the control: the homotopy pushout of Δ⁰ ← {0, 1} → Δ⁰ in spaces has fundamental group ℤ, and the pushout of sets has one element. Section [higher-obligations.md](higher-obligations.md#h219--ordinary-classifiers-and-truncation-observations) (H219)."
     acceptance = "just test-file on the check module of the record passes. The comparison map from the homotopy pushout to the set pushout is no equivalence; the statements on colimits of sets do not change."
 
-### Unit 104: T219
+### Unit 131: T219
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/OrdinaryClassifiers.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T219 id = "T219"
-    order = 103
+    order = 130
     prerequisites = ["T638", "T640"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T219 and the passing recipes of its acceptance"}
@@ -1584,13 +1966,13 @@ Budget: 2h
     description = "State and prove `CasCatalogue.HigherChecks.H219.ordinaryClassifiers`, the conjunction of the statements on ordinary classifiers and truncation, and register the declarations. Section [higher-obligations.md](higher-obligations.md#h219--ordinary-classifiers-and-truncation-observations) (H219)."
     acceptance = "just test-file on the check module of the record passes. The theorem has no hypothesis other than the universes."
 
-### Unit 105: T206
+### Unit 132: T206
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/OrdinaryRealization.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T206 id = "T206"
-    order = 104
+    order = 131
     prerequisites = ["T218", "T219"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T206 and the passing recipes of its acceptance"}
@@ -1598,13 +1980,13 @@ Budget: 2h
     description = "State and prove `CasCatalogue.HigherChecks.H206.ordinaryRealization`, the conjunction of T218 and T219 with all endpoints, inverse maps and mediators, and register it. Section [higher-obligations.md](higher-obligations.md#h206--the-exact-ordinary-realization) (H206)."
     acceptance = "just test-file on the check module of the record passes. The interpretation of the expressions of T006 in nerves elaborates for every category row of the snapshot."
 
-### Unit 106: T641
+### Unit 133: T641
 
 Paths: `LeanCategories/Catalogue/Higher/Adequacy.lean`, `LeanCategories/Catalogue/Higher/Checks/GenericAdequacy.lean`
 Budget: 4h
 
 - [ ] T641 id = "T641"
-    order = 105
+    order = 132
     prerequisites = ["T008", "T603"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T641 and the passing recipes of its acceptance"}
@@ -1612,13 +1994,13 @@ Budget: 4h
     description = "Let M and H be two realizations of the expression language with comparisons on contexts and results and for every primitive. Construct the comparison I_T ∘ ⟦e⟧_M ≃ ⟦e⟧_H ∘ I_Γ by recursion on e for application, projection, identity and composition. Section [higher-obligations.md](higher-obligations.md#h217--independently-assignable-compositional-theorem) (H217)."
     acceptance = "just test-file on the check module of the record passes. The hypotheses are the typed comparisons of the primitives and are arguments of the theorem; the case of a composite is the pasting of the two squares."
 
-### Unit 107: T642
+### Unit 134: T642
 
 Paths: `LeanCategories/Catalogue/Higher/Adequacy.lean`, `LeanCategories/Catalogue/Higher/Checks/GenericAdequacy.lean`
 Budget: 4h
 
 - [ ] T642 id = "T642"
-    order = 106
+    order = 133
     prerequisites = ["T641"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T642 and the passing recipes of its acceptance"}
@@ -1626,13 +2008,13 @@ Budget: 4h
     description = "Extend the comparison to public constructors and prove its compatibility with dependent substitution: c_{e[σ]} = c_e[σ] for every σ : Δ → Γ. Section [higher-obligations.md](higher-obligations.md#h217--independently-assignable-compositional-theorem) (H217)."
     acceptance = "just test-file on the check module of the record passes. The equation contains the transport of the parameters; it is proved for composites of two substitutions."
 
-### Unit 108: T643
+### Unit 135: T643
 
 Paths: `LeanCategories/Catalogue/Higher/Adequacy.lean`, `LeanCategories/Catalogue/Higher/Checks/GenericAdequacy.lean`
 Budget: 4h
 
 - [ ] T643 id = "T643"
-    order = 107
+    order = 134
     prerequisites = ["T642"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T643 and the passing recipes of its acceptance"}
@@ -1640,13 +2022,13 @@ Budget: 4h
     description = "Extend the comparison to cells, diagrams and fillers, with the boundary equations. Section [higher-obligations.md](higher-obligations.md#h217--independently-assignable-compositional-theorem) (H217)."
     acceptance = "just test-file on the check module of the record passes. The pentagon of T003 is compared in the two realizations through its five edges and its 2-cell."
 
-### Unit 109: T644
+### Unit 136: T644
 
 Paths: `LeanCategories/Catalogue/Higher/Adequacy.lean`, `LeanCategories/Catalogue/Higher/Checks/GenericAdequacy.lean`
 Budget: 3h
 
 - [ ] T644 id = "T644"
-    order = 108
+    order = 135
     prerequisites = ["T643"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T644 and the passing recipes of its acceptance"}
@@ -1654,13 +2036,13 @@ Budget: 3h
     description = "Extend the comparison to operadic expressions. Section [higher-obligations.md](higher-obligations.md#h217--independently-assignable-compositional-theorem) (H217)."
     acceptance = "just test-file on the check module of the record passes. The associative operad gives the comparison of the categories of monoids of the two realizations."
 
-### Unit 110: T645
+### Unit 137: T645
 
 Paths: `LeanCategories/Catalogue/Higher/Adequacy.lean`, `LeanCategories/Catalogue/Higher/Checks/GenericAdequacy.lean`
 Budget: 3h
 
 - [ ] T645 id = "T645"
-    order = 109
+    order = 136
     prerequisites = ["T643"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T645 and the passing recipes of its acceptance"}
@@ -1668,13 +2050,13 @@ Budget: 3h
     description = "Prove the laws of continuations: for K : C → D the comparison of K(d) is (η_K) ∘ H(K)(c_d) = N(K)(c_d) ∘ (η_K), and two composable continuations paste. Section [higher-obligations.md](higher-obligations.md#h217--independently-assignable-compositional-theorem) (H217)."
     acceptance = "just test-file on the check module of the record passes. The two formulas for the comparison of K(d) are proved equal by naturality of η_K."
 
-### Unit 111: T217
+### Unit 138: T217
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/GenericAdequacy.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T217 id = "T217"
-    order = 110
+    order = 137
     prerequisites = ["T644", "T645"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T217 and the passing recipes of its acceptance"}
@@ -1690,13 +2072,13 @@ Acceptance: just test-ci
 
 Role: formalization. Agent: frontier. The mathematical statements are in [higher-obligations.md](higher-obligations.md); each record names its section, and the formulas of that section are part of the record. New definitions extend the simplicial sets and quasi-categories of the pinned Mathlib in `LeanCategories/CategoryTheory/Higher/`. A statement is not assumed as a field of a structure.
 
-### Unit 112: T647
+### Unit 139: T647
 
 Paths: `LeanCategories/CategoryTheory/Higher/OperationClassifiers.lean`, `LeanCategories/Catalogue/Higher/Checks/Operations.lean`
 Budget: 4h
 
 - [ ] T647 id = "T647"
-    order = 111
+    order = 138
     prerequisites = ["T213"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T647 and the passing recipes of its acceptance"}
@@ -1704,13 +2086,13 @@ Budget: 4h
     description = "For a quasi-category C with finite products and n ≥ 0 construct Op_n(C) as the homotopy pullback of Fun(Δ¹, C) → C × C along X ↦ (Xⁿ, X). Prove that its fibre over X is Map_C(Xⁿ, X). Section [higher-obligations.md](higher-obligations.md#h214--operation-classifiers) (H214)."
     acceptance = "just test-file on the check module of the record passes. For n = 0 the fibre is Map(1, X), for n = 2 the binary operations; X ↦ Map(Xⁿ, X) is not stated to be a functor for all maps."
 
-### Unit 113: T648
+### Unit 140: T648
 
 Paths: `LeanCategories/CategoryTheory/Higher/OperationClassifiers.lean`, `LeanCategories/Catalogue/Higher/Checks/Operations.lean`
 Budget: 4h
 
 - [ ] T648 id = "T648"
-    order = 112
+    order = 139
     prerequisites = ["T647"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T648 and the passing recipes of its acceptance"}
@@ -1718,13 +2100,13 @@ Budget: 4h
     description = "Prove the universal property of Op_n(C) for full mapping quasi-categories. A morphism from (X, m) to (Y, m′) is f with a homotopy f ∘ m ≃ m′ ∘ fⁿ. Section [higher-obligations.md](higher-obligations.md#h214--operation-classifiers) (H214)."
     acceptance = "just test-file on the check module of the record passes. For C = N(Sets) and n = 2 the comparison of T003 with magmas is recovered."
 
-### Unit 114: T649
+### Unit 141: T649
 
 Paths: `LeanCategories/CategoryTheory/Higher/OperationClassifiers.lean`, `LeanCategories/Catalogue/Higher/Checks/Operations.lean`
 Budget: 3h
 
 - [ ] T649 id = "T649"
-    order = 113
+    order = 140
     prerequisites = ["T648"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T649 and the passing recipes of its acceptance"}
@@ -1732,13 +2114,13 @@ Budget: 3h
     description = "Construct the homotopy limit of a finite diagram of classifiers with all its structure maps and prove its universal property for cones. Section [higher-obligations.md](higher-obligations.md#h214--operation-classifiers) (H214)."
     acceptance = "just test-file on the check module of the record passes. Two operations on one object with a common carrier are the pullback over C; a diagram with a third compatibility map gives another limit than its cospan."
 
-### Unit 115: T214
+### Unit 142: T214
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Operations.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T214 id = "T214"
-    order = 114
+    order = 141
     prerequisites = ["T649"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T214 and the passing recipes of its acceptance"}
@@ -1746,13 +2128,13 @@ Budget: 1h
     description = "State and prove `CasCatalogue.HigherChecks.H214.operations`, the conjunction of the statements on operation classifiers, and register it. Section [higher-obligations.md](higher-obligations.md#h214--operation-classifiers) (H214)."
     acceptance = "just test-file on the check module of the record passes. The theorem has no hypothesis other than finite products."
 
-### Unit 116: T650
+### Unit 143: T650
 
 Paths: `LeanCategories/CategoryTheory/Higher/ExtensionClassifiers.lean`, `LeanCategories/Catalogue/Higher/Checks/Boundaries.lean`
 Budget: 4h
 
 - [ ] T650 id = "T650"
-    order = 115
+    order = 142
     prerequisites = ["T213"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T650 and the passing recipes of its acceptance"}
@@ -1760,13 +2142,13 @@ Budget: 4h
     description = "For a monomorphism i : K₀ → K, a quasi-category A and b : B → Fun(K₀, A) construct Ext_i(b) as the homotopy pullback of Fun(K, A) → Fun(K₀, A) along b. Prove the universal property and the restriction equation. Section [higher-obligations.md](higher-obligations.md#h215--boundary-extension-classifiers) (H215)."
     acceptance = "just test-file on the check module of the record passes. For ∂Δ¹ → Δ¹ and b = (x, y) the fibre is the mapping space of x and y; for the boundary of the pentagon the fibre is the space of fillers."
 
-### Unit 117: T651
+### Unit 144: T651
 
 Paths: `LeanCategories/CategoryTheory/Higher/ExtensionClassifiers.lean`, `LeanCategories/Catalogue/Higher/Checks/Boundaries.lean`
 Budget: 3h
 
 - [ ] T651 id = "T651"
-    order = 116
+    order = 143
     prerequisites = ["T650"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T651 and the passing recipes of its acceptance"}
@@ -1774,13 +2156,13 @@ Budget: 3h
     description = "Prove that Ext is natural for maps of the data (i, b) and that extensions along K₀ → K₁ → K₂ paste, with the coherence for three steps. Section [higher-obligations.md](higher-obligations.md#h215--boundary-extension-classifiers) (H215)."
     acceptance = "just test-file on the check module of the record passes. The data of an extension contain the filler; the two composites of a square alone do not determine it."
 
-### Unit 118: T215
+### Unit 145: T215
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Boundaries.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T215 id = "T215"
-    order = 117
+    order = 144
     prerequisites = ["T651"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T215 and the passing recipes of its acceptance"}
@@ -1788,13 +2170,13 @@ Budget: 1h
     description = "State and prove `CasCatalogue.HigherChecks.H215.boundaries`, the conjunction of the statements on extension classifiers, and register it. Section [higher-obligations.md](higher-obligations.md#h215--boundary-extension-classifiers) (H215)."
     acceptance = "just test-file on the check module of the record passes. The theorem has no hypothesis other than the universes."
 
-### Unit 119: T653
+### Unit 146: T653
 
 Paths: `LeanCategories/CategoryTheory/Higher/CellularOperads.lean`, `LeanCategories/Catalogue/Higher/Checks/Operads.lean`
 Budget: 4h
 
 - [ ] T653 id = "T653"
-    order = 118
+    order = 145
     prerequisites = ["T214", "T215"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T653 and the passing recipes of its acceptance"}
@@ -1802,13 +2184,13 @@ Budget: 4h
     description = "Define the presentation of an ∞-operad O by cells: stages O_r, each obtained from the previous one by attaching free cells along given maps, with colours, and an equivalence of O with the homotopy colimit of the stages. Section [higher-obligations.md](higher-obligations.md#h216--complete-cellular-operad-matching) (H216)."
     acceptance = "just test-file on the check module of the record passes. The associative operad has the presentation by associahedra: one cell for each arity n ≥ 2, attached along its boundary; the pentagon is the cell of arity 4."
 
-### Unit 120: T654
+### Unit 147: T654
 
 Paths: `LeanCategories/CategoryTheory/Higher/CellularOperads.lean`, `LeanCategories/Catalogue/Higher/Checks/Operads.lean`
 Budget: 4h
 
 - [ ] T654 id = "T654"
-    order = 119
+    order = 146
     prerequisites = ["T653"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T654 and the passing recipes of its acceptance"}
@@ -1816,13 +2198,13 @@ Budget: 4h
     description = "For a symmetric monoidal ∞-category 𝓜 prove that Alg_{O_{r+1}}(𝓜) is the homotopy pullback of Alg_{O_r}(𝓜) along the restriction from the cells to their boundaries. Section [higher-obligations.md](higher-obligations.md#h216--complete-cellular-operad-matching) (H216)."
     acceptance = "just test-file on the check module of the record passes. For arity 3 the new datum is a homotopy between m(m × 1) and m(1 × m); no completeness of 𝓜 is assumed."
 
-### Unit 121: T655
+### Unit 148: T655
 
 Paths: `LeanCategories/CategoryTheory/Higher/CellularOperads.lean`, `LeanCategories/Catalogue/Higher/Checks/Operads.lean`
 Budget: 4h
 
 - [ ] T655 id = "T655"
-    order = 120
+    order = 147
     prerequisites = ["T654"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T655 and the passing recipes of its acceptance"}
@@ -1830,13 +2212,13 @@ Budget: 4h
     description = "Prove Alg_O(𝓜) ≃ holim_r Alg_{O_r}(𝓜) and Map(O, End(X)) ≃ holim_r Map(O_r, End(X)) for a family X of objects indexed by the colours. Section [higher-obligations.md](higher-obligations.md#h216--complete-cellular-operad-matching) (H216)."
     acceptance = "just test-file on the check module of the record passes. The projections of the limits are the restrictions to the stages; for one colour X is one object."
 
-### Unit 122: T656
+### Unit 149: T656
 
 Paths: `LeanCategories/CategoryTheory/Higher/CellularOperads.lean`, `LeanCategories/Catalogue/Higher/Checks/Operads.lean`
 Budget: 4h
 
 - [ ] T656 id = "T656"
-    order = 121
+    order = 148
     prerequisites = ["T655"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T656 and the passing recipes of its acceptance"}
@@ -1844,13 +2226,13 @@ Budget: 4h
     description = "Prove naturality of both equivalences for maps of presentations and for strong symmetric monoidal functors, with restriction and substitution of parameters. Section [higher-obligations.md](higher-obligations.md#h216--complete-cellular-operad-matching) (H216)."
     acceptance = "just test-file on the check module of the record passes. No preservation of limits by the functor is assumed or stated."
 
-### Unit 123: T657
+### Unit 150: T657
 
 Paths: `LeanCategories/CategoryTheory/Higher/CellularOperads.lean`, `LeanCategories/Catalogue/Higher/Checks/Operads.lean`
 Budget: 3h
 
 - [ ] T657 id = "T657"
-    order = 122
+    order = 149
     prerequisites = ["T656"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T657 and the passing recipes of its acceptance"}
@@ -1858,13 +2240,13 @@ Budget: 3h
     description = "Compare the result at 𝓜 = N(Sets) and the associative operad with the monoids and with the pentagon classifier of T003. Section [higher-obligations.md](higher-obligations.md#h216--complete-cellular-operad-matching) (H216)."
     acceptance = "just test-file on the check module of the record passes. The A∞-algebras in sets are the monoids; the fillers of the pentagon are unique there."
 
-### Unit 124: T216
+### Unit 151: T216
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Operads.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T216 id = "T216"
-    order = 123
+    order = 150
     prerequisites = ["T657"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T216 and the passing recipes of its acceptance"}
@@ -1872,13 +2254,13 @@ Budget: 1h
     description = "State and prove `CasCatalogue.HigherChecks.H216.operads` for every presentation and every symmetric monoidal ∞-category of the stated universes, and register it. Section [higher-obligations.md](higher-obligations.md#h216--complete-cellular-operad-matching) (H216)."
     acceptance = "just test-file on the check module of the record passes. The theorem quantifies over the presentation; the associative operad is an instance."
 
-### Unit 125: T205
+### Unit 152: T205
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Classifiers.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T205 id = "T205"
-    order = 124
+    order = 151
     prerequisites = ["T213", "T214", "T215", "T216"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T205 and the passing recipes of its acceptance"}
@@ -1894,13 +2276,13 @@ Acceptance: just test-ci
 
 Role: formalization. Agent: frontier. The mathematical statements are in [higher-obligations.md](higher-obligations.md); each record names its section, and the formulas of that section are part of the record. New definitions extend the simplicial sets and quasi-categories of the pinned Mathlib in `LeanCategories/CategoryTheory/Higher/`. A statement is not assumed as a field of a structure. R is a ring, Ch(R) the category of complexes of left R-modules, W the class of quasi-isomorphisms, 𝓓(R) = N(Ch(R))[W⁻¹] and L the localization functor. C(f) is the cone of f.
 
-### Unit 126: T658
+### Unit 153: T658
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedInfinityCategory.lean`, `LeanCategories/Catalogue/Higher/Checks/StableModelStatements.lean`, `LeanCategories/Catalogue/Higher/Checks/StableModel.lean`
 Budget: 4h
 
 - [ ] T658 id = "T658"
-    order = 125
+    order = 152
     prerequisites = ["T204", "T206"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T658 and the passing recipes of its acceptance"}
@@ -1908,13 +2290,13 @@ Budget: 4h
     description = "Construct 𝓓(R) and L : N(Ch(R)) → 𝓓(R) and prove Fun(𝓓(R), E) ≃ Fun_W(N Ch(R), E) for every ∞-category E, naturally in E. The ordinary complexes, kernels, images and homology are those of the items `081.*` and `027.*` of the category catalogue (labels v2.85 and v3.74). Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
     acceptance = "just test-file on the check module of the record passes. The equivalence is one of quasi-categories of functors; a functor that sends quasi-isomorphisms to equivalences factors, with a contractible space of factorizations."
 
-### Unit 127: T659
+### Unit 154: T659
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedInfinityCategory.lean`, `LeanCategories/Catalogue/Higher/Checks/StableModel.lean`
 Budget: 4h
 
 - [ ] T659 id = "T659"
-    order = 126
+    order = 153
     prerequisites = ["T658"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T659 and the passing recipes of its acceptance"}
@@ -1922,13 +2304,13 @@ Budget: 4h
     description = "Prove that 𝓓(R) has a zero object, finite limits and colimits, and that a square is a pushout exactly when it is a pullback. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
     acceptance = "just test-file on the check module of the record passes. The loops of the suspension of an object are the object, by the unit of the adjunction."
 
-### Unit 128: T660
+### Unit 155: T660
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedInfinityCategory.lean`, `LeanCategories/Catalogue/Higher/Checks/StableModel.lean`
 Budget: 4h
 
 - [ ] T660 id = "T660"
-    order = 127
+    order = 154
     prerequisites = ["T659"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T660 and the passing recipes of its acceptance"}
@@ -1936,13 +2318,13 @@ Budget: 4h
     description = "Prove that L sends the zero complex to the zero object, the shift C[1] to the suspension and the cone sequence of a chain map to a cofibre sequence. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
     acceptance = "just test-file on the check module of the record passes. The signs are those of the differential of the shifted complex, −d."
 
-### Unit 129: T661
+### Unit 156: T661
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedInfinityCategory.lean`, `LeanCategories/Catalogue/Higher/Checks/StableModel.lean`
 Budget: 4h
 
 - [ ] T661 id = "T661"
-    order = 128
+    order = 155
     prerequisites = ["T660"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T661 and the passing recipes of its acceptance"}
@@ -1950,13 +2332,13 @@ Budget: 4h
     description = "Prove that the homotopy category of 𝓓(R) is `DerivedCategory` of Mathlib for left R-modules, by an equivalence that commutes with L and `DerivedCategory.Q` and with the triangles. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
     acceptance = "just test-file on the check module of the record passes. The statement is about the homotopy category; the higher mapping spaces of 𝓓(R) stay part of the interface."
 
-### Unit 130: T662
+### Unit 157: T662
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedHeart.lean`, `LeanCategories/Catalogue/Higher/Checks/StableModel.lean`
 Budget: 4h
 
 - [ ] T662 id = "T662"
-    order = 129
+    order = 156
     prerequisites = ["T661"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T662 and the passing recipes of its acceptance"}
@@ -1964,13 +2346,13 @@ Budget: 4h
     description = "Prove that the heart of the standard t-structure is the category of left R-modules and define H_n : 𝓓(R) → N(Mod_R), with H_n = H^{−n} in cohomological notation. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
     acceptance = "just test-file on the check module of the record passes. A module in degree 0 has H₀ equal to itself and H_n = 0 for n ≠ 0; H_n(X[1]) = H_{n−1}(X)."
 
-### Unit 131: T369
+### Unit 158: T369
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/StableModelStatements.lean`, `LeanCategories/Catalogue/Higher/Checks/StableModel.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T369 id = "T369"
-    order = 130
+    order = 157
     prerequisites = ["T662"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T369 and the passing recipes of its acceptance"}
@@ -1978,13 +2360,13 @@ Budget: 1h
     description = "State and prove `CasCatalogue.HigherChecks.H369.stableModel`, the conjunction of the statements on 𝓓(R) for every ring and universe, and register it. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
     acceptance = "just test-file on the check module of the record passes. The theorem has no hypothesis on R other than being a ring."
 
-### Unit 132: T664
+### Unit 159: T664
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedHomology.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedHomologyConeStatements.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedHomologyCone.lean`
 Budget: 4h
 
 - [ ] T664 id = "T664"
-    order = 131
+    order = 158
     prerequisites = ["T369"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T664 and the passing recipes of its acceptance"}
@@ -1992,13 +2374,13 @@ Budget: 4h
     description = "For a complex C and n ∈ ℤ give Z_n → C_n (kernel of d_n), C_{n+1} → B_n → C_n (image of d_{n+1}), B_n → Z_n → H_n (cokernel) and, for a chain map, the unique induced maps with their four squares. Compare them with the homology of Mathlib, defined as cokernel of C_{n+1} → Z_n, by maps in both directions. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
     acceptance = "just test-file on the check module of the record passes. For ℤ → ℤ, multiplication by 2, H₀ = ℤ/2; homotopic maps induce the same map on H_n; exactness is equality of subobjects."
 
-### Unit 133: T665
+### Unit 160: T665
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedHomology.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedHomologyCone.lean`
 Budget: 4h
 
 - [ ] T665 id = "T665"
-    order = 132
+    order = 159
     prerequisites = ["T664"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T665 and the passing recipes of its acceptance"}
@@ -2006,13 +2388,13 @@ Budget: 4h
     description = "Construct the equivalence χ : H_n → H_n ∘ L, natural in the complex, and the map Z_n(C) → H_n(L C) with its equation on boundaries and its universal property as cokernel. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
     acceptance = "just test-file on the check module of the record passes. For f : C → D: H_n(L f) ∘ χ_C = χ_D ∘ H_n(f); the class of a cycle z goes to the class of f(z)."
 
-### Unit 134: T666
+### Unit 161: T666
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedCones.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedHomologyCone.lean`
 Budget: 4h
 
 - [ ] T666 id = "T666"
-    order = 133
+    order = 160
     prerequisites = ["T369"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T666 and the passing recipes of its acceptance"}
@@ -2020,13 +2402,13 @@ Budget: 4h
     description = "For a chain map f : C → D let C(f)ⁿ = Dⁿ ⊕ Cⁿ⁺¹ with d(y, x) = (dy + f x, −dx). Construct κ_f : L C(f) ≃ cofib(L f), compatible with the inclusion of D and the projection to C[1], and prove the universal property for mapping spaces. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
     acceptance = "just test-file on the check module of the record passes. For f = id the cone is contractible; for f : 0 → D it is D."
 
-### Unit 135: T667
+### Unit 162: T667
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedCones.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedHomologyCone.lean`
 Budget: 4h
 
 - [ ] T667 id = "T667"
-    order = 134
+    order = 161
     prerequisites = ["T666"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T667 and the passing recipes of its acceptance"}
@@ -2034,13 +2416,13 @@ Budget: 4h
     description = "For maps a : C → C′, b : D → D′ and a homotopy h with b f − f′ a = dh + hd give the map of cones (y, x) ↦ (by + hx, ax) and prove that κ is natural for it. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
     acceptance = "just test-file on the check module of the record passes. The equation of a chain map is verified for the displayed formula; without the term hx it fails for a square that commutes only up to homotopy."
 
-### Unit 136: T668
+### Unit 163: T668
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedCones.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedHomologyCone.lean`
 Budget: 3h
 
 - [ ] T668 id = "T668"
-    order = 135
+    order = 162
     prerequisites = ["T667"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T668 and the passing recipes of its acceptance"}
@@ -2048,13 +2430,13 @@ Budget: 3h
     description = "For an augmentation ε : P → M[0] that is a quasi-isomorphism prove that L ε is an equivalence and that κ_ε identifies its cone with 0. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
     acceptance = "just test-file on the check module of the record passes. For ℤ → ℤ → ℤ/2 with the first map 2 the cone of ε is acyclic and has no contracting homotopy, because every homomorphism ℤ/2 → ℤ is 0."
 
-### Unit 137: T669
+### Unit 164: T669
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedHomology.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedHomologyCone.lean`
 Budget: 2h
 
 - [ ] T669 id = "T669"
-    order = 136
+    order = 163
     prerequisites = ["T665"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T669 and the passing recipes of its acceptance"}
@@ -2062,13 +2444,13 @@ Budget: 2h
     description = "Prove that cycles and boundaries do not factor through 𝓓(R): the complex id : ℤ → ℤ in degrees 1 and 0 is acyclic and has Z₀ = B₀ = ℤ, and the zero complex has Z₀ = B₀ = 0. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
     acceptance = "just test-file on the check module of the record passes. The statement: no functor Φ on 𝓓(ℤ) with Φ ∘ L ≅ Z₀ exists."
 
-### Unit 138: T370
+### Unit 165: T370
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/SelectedHomologyConeStatements.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedHomologyCone.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T370 id = "T370"
-    order = 137
+    order = 164
     prerequisites = ["T668", "T669"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T370 and the passing recipes of its acceptance"}
@@ -2084,13 +2466,13 @@ Acceptance: just test-ci
 
 Role: formalization. Agent: frontier. The mathematical statements are in [higher-obligations.md](higher-obligations.md); each record names its section, and the formulas of that section are part of the record. New definitions extend the simplicial sets and quasi-categories of the pinned Mathlib in `LeanCategories/CategoryTheory/Higher/`. A statement is not assumed as a field of a structure. q : R → S is a ring map, S ⊗_R C the termwise ordinary extension, S ⊗^𝐋_R − the derived one, ι(M) the module M in degree 0.
 
-### Unit 139: T671
+### Unit 166: T671
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedScalarChange.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedScalarChangeStatements.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedScalarChange.lean`
 Budget: 4h
 
 - [ ] T671 id = "T671"
-    order = 138
+    order = 165
     prerequisites = ["T370"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T671 and the passing recipes of its acceptance"}
@@ -2098,13 +2480,13 @@ Budget: 4h
     description = "Construct S ⊗^𝐋_R − : 𝓓(R) → 𝓓(S) from K-flat or K-projective replacements and the equivalence α : L(S ⊗_R P) ≃ S ⊗^𝐋_R L(C) for a replacement ε : P → C, natural in maps of replacements and homotopies. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371)."
     acceptance = "just test-file on the check module of the record passes. The ordinary functor S ⊗_R − stays defined on all complexes; α has the replacement as an argument."
 
-### Unit 140: T672
+### Unit 167: T672
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedScalarChange.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedScalarChange.lean`
 Budget: 3h
 
 - [ ] T672 id = "T672"
-    order = 139
+    order = 166
     prerequisites = ["T671"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T672 and the passing recipes of its acceptance"}
@@ -2112,13 +2494,13 @@ Budget: 3h
     description = "Define γ = H_n(α) ∘ χ : H_n(S ⊗_R P) ≅ H_n(S ⊗^𝐋_R L C) and prove its equation on classes of cycles and its naturality. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371)."
     acceptance = "just test-file on the check module of the record passes. H_n(S ⊗^𝐋 L f) ∘ γ_P = γ_Q ∘ H_n(S ⊗ u) for a map u of replacements over f."
 
-### Unit 141: T673
+### Unit 168: T673
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedScalarChange.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedScalarChange.lean`
 Budget: 4h
 
 - [ ] T673 id = "T673"
-    order = 140
+    order = 167
     prerequisites = ["T672"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T673 and the passing recipes of its acceptance"}
@@ -2126,13 +2508,13 @@ Budget: 4h
     description = "For R → S → T prove that T ⊗_S (S ⊗_R P) → T ⊗_R P, t ⊗ (s ⊗ x) ↦ t·p(s) ⊗ x, with inverse t ⊗ x ↦ t ⊗ (1 ⊗ x), induces the comparison of composites, with units, associativity and compatibility with γ. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371)."
     acceptance = "just test-file on the check module of the record passes. For R = S = T the comparison is the multiplication isomorphism."
 
-### Unit 142: T674
+### Unit 169: T674
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedScalarChange.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedScalarChange.lean`
 Budget: 3h
 
 - [ ] T674 id = "T674"
-    order = 141
+    order = 168
     prerequisites = ["T671"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T674 and the passing recipes of its acceptance"}
@@ -2140,13 +2522,13 @@ Budget: 3h
     description = "Prove that a bounded complex of finite free modules is K-flat, so that ε = id is a replacement. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371)."
     acceptance = "just test-file on the check module of the record passes. The statement holds for bounded above complexes of flat modules; a module that is not flat, ℤ/2 over ℤ, is refused as its own replacement."
 
-### Unit 143: T675
+### Unit 170: T675
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedScalarChange.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedScalarChange.lean`
 Budget: 3h
 
 - [ ] T675 id = "T675"
-    order = 142
+    order = 169
     prerequisites = ["T672", "T674"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T675 and the passing recipes of its acceptance"}
@@ -2154,13 +2536,13 @@ Budget: 3h
     description = "Compute the example ℤ → ℤ/2 with P = (2 : ℤ → ℤ): ℤ/2 ⊗ P has ℤ/2 in degrees 1 and 0 and differential 0. Section [higher-obligations.md](higher-obligations.md#fixed-separating-control-with-all-actual-maps) (the example)."
     acceptance = "just test-file on the check module of the record passes. H₁(ℤ/2 ⊗ P) = ℤ/2 and ℤ/2 ⊗ H₁(P) = 0, so change of rings and homology do not commute."
 
-### Unit 144: T371
+### Unit 171: T371
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/SelectedScalarChangeStatements.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedScalarChange.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T371 id = "T371"
-    order = 143
+    order = 170
     prerequisites = ["T673", "T675"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T371 and the passing recipes of its acceptance"}
@@ -2168,13 +2550,13 @@ Budget: 1h
     description = "State and prove `CasCatalogue.HigherChecks.H371.selectedScalarChange`, the conjunction of the statements on change of rings, and register it. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371)."
     acceptance = "just test-file on the check module of the record passes. No statement asserts that change of rings commutes with homology in general."
 
-### Unit 145: T676
+### Unit 172: T676
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedTensor.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedTensorDerivedStatements.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedTensorDerived.lean`
 Budget: 4h
 
 - [ ] T676 id = "T676"
-    order = 144
+    order = 171
     prerequisites = ["T371"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T676 and the passing recipes of its acceptance"}
@@ -2182,13 +2564,13 @@ Budget: 4h
     description = "For commutative R construct ⊗^𝐋 on 𝓓(R) with unit, symmetry and associativity, and derived Hom from K-projective replacements, with the adjunction between them. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
     acceptance = "just test-file on the check module of the record passes. For free modules in degree 0 the derived tensor product is the ordinary one."
 
-### Unit 146: T677
+### Unit 173: T677
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedTensor.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedTensorDerived.lean`
 Budget: 4h
 
 - [ ] T677 id = "T677"
-    order = 145
+    order = 172
     prerequisites = ["T676"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T677 and the passing recipes of its acceptance"}
@@ -2196,13 +2578,13 @@ Budget: 4h
     description = "Construct the natural map θ : ι(M) ⊗^𝐋 ι(N) → ι(M ⊗_R N) from the augmentations. Prove θ(ι(m) ⊗ ι(n)) = ι(m ⊗ n), that H₀(θ) is an isomorphism, and that θ is an equivalence exactly when Tor_i(M, N) = 0 for all i > 0. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
     acceptance = "just test-file on the check module of the record passes. θ commutes with tensor products of maps, unit, symmetry and associativity."
 
-### Unit 147: T678
+### Unit 174: T678
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedTensor.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedTensorDerived.lean`
 Budget: 4h
 
 - [ ] T678 id = "T678"
-    order = 146
+    order = 173
     prerequisites = ["T676"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T678 and the passing recipes of its acceptance"}
@@ -2210,13 +2592,13 @@ Budget: 4h
     description = "For bounded complexes of finite free modules prove β : L Tot(C ⊗ D) ≃ L C ⊗^𝐋 L D with the total differential d ⊗ id + (−1)^i id ⊗ d, natural for chain maps and homotopies. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
     acceptance = "just test-file on the check module of the record passes. The square of the total differential is 0; H_n(β) ∘ χ is compatible with the classes of cycles."
 
-### Unit 148: T679
+### Unit 175: T679
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedTensor.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedTensorDerived.lean`
 Budget: 4h
 
 - [ ] T679 id = "T679"
-    order = 147
+    order = 174
     prerequisites = ["T677", "T678"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T679 and the passing recipes of its acceptance"}
@@ -2224,13 +2606,13 @@ Budget: 4h
     description = "Compare Tor_i(M, N) with H_i(ι(M) ⊗^𝐋 ι(N)) and Ext^i(M, N) with π₀ Map(ι(M), ι(N)[i]), for a chosen resolution and naturally in the lifted maps. The fibre M ⊗_R k at a residue field k is H₀ of the derived change of rings. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
     acceptance = "just test-file on the check module of the record passes. Tor₁(ℤ/2, ℤ/2) = ℤ/2 and Ext¹(ℤ/2, ℤ) = ℤ/2 over ℤ; the mapping space keeps its higher homotopy."
 
-### Unit 149: T680
+### Unit 176: T680
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedTensor.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedTensorDerived.lean`
 Budget: 2h
 
 - [ ] T680 id = "T680"
-    order = 148
+    order = 175
     prerequisites = ["T677"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T680 and the passing recipes of its acceptance"}
@@ -2238,13 +2620,13 @@ Budget: 2h
     description = "Compute θ for M = N = ℤ/2 over ℤ: the derived tensor product has homology ℤ/2 in degrees 0 and 1, the ordinary one only in degree 0; θ is the identity on H₀ and 0 on H₁. Section [higher-obligations.md](higher-obligations.md#fixed-separating-control-with-all-actual-maps) (the example)."
     acceptance = "just test-file on the check module of the record passes. θ is not an equivalence, by H₁."
 
-### Unit 150: T681
+### Unit 177: T681
 
 Paths: `LeanCategories/CategoryTheory/Higher/DerivedTensor.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedTensorDerived.lean`
 Budget: 2h
 
 - [ ] T681 id = "T681"
-    order = 149
+    order = 176
     prerequisites = ["T676"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T681 and the passing recipes of its acceptance"}
@@ -2252,13 +2634,13 @@ Budget: 2h
     description = "Prove for a finitely generated projective module M that evaluation and coevaluation satisfy the triangle equations in 𝓓(R), and that tensor, symmetric, exterior and divided powers of modules are compared through N only. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
     acceptance = "just test-file on the check module of the record passes. For M = ℤ/2 over ℤ no coevaluation is stated; no derived power functor is stated."
 
-### Unit 151: T372
+### Unit 178: T372
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/SelectedTensorDerivedStatements.lean`, `LeanCategories/Catalogue/Higher/Checks/SelectedTensorDerived.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T372 id = "T372"
-    order = 150
+    order = 177
     prerequisites = ["T679", "T680", "T681"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T372 and the passing recipes of its acceptance"}
@@ -2266,13 +2648,13 @@ Budget: 1h
     description = "State and prove `CasCatalogue.HigherChecks.H372.selectedTensorAndDerivedObservations`, the conjunction of the statements on tensor products, and register it. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
     acceptance = "just test-file on the check module of the record passes. The hypotheses commutative, flat, projective and bounded stand at the statements that need them."
 
-### Unit 152: T208
+### Unit 179: T208
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/DerivedRealizationStatements.lean`, `LeanCategories/Catalogue/Higher/Checks/DerivedRealization.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T208 id = "T208"
-    order = 151
+    order = 178
     prerequisites = ["T369", "T370", "T371", "T372"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T208 and the passing recipes of its acceptance"}
@@ -2288,13 +2670,13 @@ Acceptance: just test-push
 
 Role: formalization. Agent: frontier for the first version of a category, weaker for the later ones. The ordinary functor or map of a row is the declaration that the generated tasks of the category catalogue deliver. For each row the record states: the comparison on vertices, edges and functors of nerves with the maps of T218 (products, arrows, opposites, cores, slices, elements, full subcategories); for each action f of the row the equation c_out ∘ H(f) = N(f) ∘ c_in; preservation, mediators, inverses, quotients and conditions of the row; the squares with a later arrow and a later functor; substitution of dependent parameters; and the projections of points and lifts. The target is the nerve of the category of the row. No derived equivalence and no statement on colimits in another quasi-category is added. The fixed form is in [higher-obligations.md](higher-obligations.md#complete-version-comparison-instances) and in the sections of T204 to T217 there. The statements stand in the file with the ending `Statements.lean`, without a proof; the proof module imports it. The rows of the first record of a version are proved before the conjunction. The API of the category does not depend on these proofs. The items of these categories have the labels v1.14, v1.17, v1.19, v1.2, v1.4, v2.63, v2.85, v2.92, v2.76, v2.77, v2.32, v2.38, v2.41, v2.45, v3.77, v3.42, v3.85, v5.497.
 
-### Unit 153: T682
+### Unit 180: T682
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V0Part1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V0Part1.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T682 id = "T682"
-    order = 152
+    order = 179
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T682 and the passing recipes of its acceptance"}
@@ -2302,13 +2684,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#001-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#001-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#001-sets-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#001-sets-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#001-sets-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#001-sets-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#001-sets-a07) of 001-sets at all parameters of the [domain of version 0 of 001-sets](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V0Part1.lean passes. It contains the conjunction for the 7 rows of the record, without a hypothesis on them."
 
-### Unit 154: T220
+### Unit 181: T220
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V0.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T220 id = "T220"
-    order = 153
+    order = 180
     prerequisites = ["T206", "T217", "T682"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T220 and the passing recipes of its acceptance"}
@@ -2316,13 +2698,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A08](../010-public-api-functorial-transport/api-obligations.md#001-sets-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#001-sets-a09), [A10](../010-public-api-functorial-transport/api-obligations.md#001-sets-a10), [A11](../010-public-api-functorial-transport/api-obligations.md#001-sets-a11), [A12](../010-public-api-functorial-transport/api-obligations.md#001-sets-a12), [A13](../010-public-api-functorial-transport/api-obligations.md#001-sets-a13), [A14](../010-public-api-functorial-transport/api-obligations.md#001-sets-a14) of 001-sets at all parameters of the [domain of version 0 of 001-sets](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Sets.V0.completeReduction`, the conjunction for all 14 rows of the version."
 
-### Unit 155: T683
+### Unit 182: T683
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V1Part1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V1Part1.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T683 id = "T683"
-    order = 154
+    order = 181
     prerequisites = ["T206", "T217", "T220"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T683 and the passing recipes of its acceptance"}
@@ -2330,13 +2712,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A15](../010-public-api-functorial-transport/api-obligations.md#001-sets-a15), [A16](../010-public-api-functorial-transport/api-obligations.md#001-sets-a16), [A17](../010-public-api-functorial-transport/api-obligations.md#001-sets-a17), [A18](../010-public-api-functorial-transport/api-obligations.md#001-sets-a18), [A19](../010-public-api-functorial-transport/api-obligations.md#001-sets-a19), [A20](../010-public-api-functorial-transport/api-obligations.md#001-sets-a20), [A21](../010-public-api-functorial-transport/api-obligations.md#001-sets-a21) of 001-sets at all parameters of the [domain of version 1 of 001-sets](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-1)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V1Part1.lean passes. It contains the conjunction for the 7 rows of the record, without a hypothesis on them."
 
-### Unit 156: T221
+### Unit 183: T221
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V1.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T221 id = "T221"
-    order = 155
+    order = 182
     prerequisites = ["T206", "T217", "T220", "T683"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T221 and the passing recipes of its acceptance"}
@@ -2344,13 +2726,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A22](../010-public-api-functorial-transport/api-obligations.md#001-sets-a22), [A23](../010-public-api-functorial-transport/api-obligations.md#001-sets-a23), [A24](../010-public-api-functorial-transport/api-obligations.md#001-sets-a24), [A25](../010-public-api-functorial-transport/api-obligations.md#001-sets-a25), [A26](../010-public-api-functorial-transport/api-obligations.md#001-sets-a26), [A27](../010-public-api-functorial-transport/api-obligations.md#001-sets-a27), [A29](../010-public-api-functorial-transport/api-obligations.md#001-sets-a29) of 001-sets at all parameters of the [domain of version 1 of 001-sets](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-1). For the rows A01–A14 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T220."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Sets.V1.completeReduction`, the conjunction for all 28 rows of the version."
 
-### Unit 157: T222
+### Unit 184: T222
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V2.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T222 id = "T222"
-    order = 156
+    order = 183
     prerequisites = ["T206", "T217", "T221"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T222 and the passing recipes of its acceptance"}
@@ -2358,13 +2740,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A28](../010-public-api-functorial-transport/api-obligations.md#001-sets-a28), [A30](../010-public-api-functorial-transport/api-obligations.md#001-sets-a30), [A31](../010-public-api-functorial-transport/api-obligations.md#001-sets-a31), [A32](../010-public-api-functorial-transport/api-obligations.md#001-sets-a32), [A33](../010-public-api-functorial-transport/api-obligations.md#001-sets-a33), [A34](../010-public-api-functorial-transport/api-obligations.md#001-sets-a34), [A35](../010-public-api-functorial-transport/api-obligations.md#001-sets-a35), [A36](../010-public-api-functorial-transport/api-obligations.md#001-sets-a36) of 001-sets at all parameters of the [domain of version 2 of 001-sets](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-2). For the rows A01–A29 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T221."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Sets.V2.completeReduction`, the conjunction for all 36 rows of the version."
 
-### Unit 158: T684
+### Unit 185: T684
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V3Part1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V3Part1.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T684 id = "T684"
-    order = 157
+    order = 184
     prerequisites = ["T206", "T217", "T222"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T684 and the passing recipes of its acceptance"}
@@ -2372,13 +2754,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A37](../010-public-api-functorial-transport/api-obligations.md#001-sets-a37), [A38](../010-public-api-functorial-transport/api-obligations.md#001-sets-a38), [A39](../010-public-api-functorial-transport/api-obligations.md#001-sets-a39), [A40](../010-public-api-functorial-transport/api-obligations.md#001-sets-a40), [A41](../010-public-api-functorial-transport/api-obligations.md#001-sets-a41), [A42](../010-public-api-functorial-transport/api-obligations.md#001-sets-a42), [A43](../010-public-api-functorial-transport/api-obligations.md#001-sets-a43) of 001-sets at all parameters of the [domain of version 3 of 001-sets](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-3)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V3Part1.lean passes. It contains the conjunction for the 7 rows of the record, without a hypothesis on them."
 
-### Unit 159: T685
+### Unit 186: T685
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V3Part2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V3Part2.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T685 id = "T685"
-    order = 158
+    order = 185
     prerequisites = ["T206", "T217", "T222", "T684"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T685 and the passing recipes of its acceptance"}
@@ -2386,13 +2768,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A44](../010-public-api-functorial-transport/api-obligations.md#001-sets-a44), [A45](../010-public-api-functorial-transport/api-obligations.md#001-sets-a45), [A46](../010-public-api-functorial-transport/api-obligations.md#001-sets-a46), [A47](../010-public-api-functorial-transport/api-obligations.md#001-sets-a47), [A48](../010-public-api-functorial-transport/api-obligations.md#001-sets-a48), [A49](../010-public-api-functorial-transport/api-obligations.md#001-sets-a49), [A50](../010-public-api-functorial-transport/api-obligations.md#001-sets-a50) of 001-sets at all parameters of the [domain of version 3 of 001-sets](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-3)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V3Part2.lean passes. It contains the conjunction for the 7 rows of the record, without a hypothesis on them."
 
-### Unit 160: T223
+### Unit 187: T223
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V3Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V3.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T223 id = "T223"
-    order = 159
+    order = 186
     prerequisites = ["T206", "T217", "T222", "T684", "T685"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T223 and the passing recipes of its acceptance"}
@@ -2400,13 +2782,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A51](../010-public-api-functorial-transport/api-obligations.md#001-sets-a51), [A52](../010-public-api-functorial-transport/api-obligations.md#001-sets-a52), [A53](../010-public-api-functorial-transport/api-obligations.md#001-sets-a53), [A54](../010-public-api-functorial-transport/api-obligations.md#001-sets-a54), [A55](../010-public-api-functorial-transport/api-obligations.md#001-sets-a55), [A56](../010-public-api-functorial-transport/api-obligations.md#001-sets-a56) of 001-sets at all parameters of the [domain of version 3 of 001-sets](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-3). For the rows A01–A36 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T222."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V3.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Sets.V3.completeReduction`, the conjunction for all 56 rows of the version."
 
-### Unit 161: T686
+### Unit 188: T686
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V4Part1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V4Part1.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T686 id = "T686"
-    order = 160
+    order = 187
     prerequisites = ["T206", "T217", "T223"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T686 and the passing recipes of its acceptance"}
@@ -2414,13 +2796,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A57](../010-public-api-functorial-transport/api-obligations.md#001-sets-a57), [A58](../010-public-api-functorial-transport/api-obligations.md#001-sets-a58), [A59](../010-public-api-functorial-transport/api-obligations.md#001-sets-a59), [A60](../010-public-api-functorial-transport/api-obligations.md#001-sets-a60), [A61](../010-public-api-functorial-transport/api-obligations.md#001-sets-a61), [A62](../010-public-api-functorial-transport/api-obligations.md#001-sets-a62) of 001-sets at all parameters of the [domain of version 4 of 001-sets](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-4)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V4Part1.lean passes. It contains the conjunction for the 6 rows of the record, without a hypothesis on them."
 
-### Unit 162: T224
+### Unit 189: T224
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V4Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V4.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T224 id = "T224"
-    order = 161
+    order = 188
     prerequisites = ["T206", "T217", "T223", "T686"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T224 and the passing recipes of its acceptance"}
@@ -2428,13 +2810,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A63](../010-public-api-functorial-transport/api-obligations.md#001-sets-a63), [A64](../010-public-api-functorial-transport/api-obligations.md#001-sets-a64), [A65](../010-public-api-functorial-transport/api-obligations.md#001-sets-a65), [A66](../010-public-api-functorial-transport/api-obligations.md#001-sets-a66), [A67](../010-public-api-functorial-transport/api-obligations.md#001-sets-a67) of 001-sets at all parameters of the [domain of version 4 of 001-sets](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-4). For the rows A01–A56 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T223."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V4.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Sets.V4.completeReduction`, the conjunction for all 67 rows of the version."
 
-### Unit 163: T225
+### Unit 190: T225
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V5Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V5.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T225 id = "T225"
-    order = 162
+    order = 189
     prerequisites = ["T206", "T217", "T224"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T225 and the passing recipes of its acceptance"}
@@ -2442,13 +2824,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A68](../010-public-api-functorial-transport/api-obligations.md#001-sets-a68), [A69](../010-public-api-functorial-transport/api-obligations.md#001-sets-a69), [A70](../010-public-api-functorial-transport/api-obligations.md#001-sets-a70), [A71](../010-public-api-functorial-transport/api-obligations.md#001-sets-a71), [A72](../010-public-api-functorial-transport/api-obligations.md#001-sets-a72), [A73](../010-public-api-functorial-transport/api-obligations.md#001-sets-a73), [A74](../010-public-api-functorial-transport/api-obligations.md#001-sets-a74) of 001-sets at all parameters of the [domain of version 5 of 001-sets](../010-public-api-functorial-transport/downstream-owners.md#001-sets-version-5). For the rows A01–A67 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T224."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V5.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Sets.V5.completeReduction`, the conjunction for all 74 rows of the version."
 
-### Unit 164: T226
+### Unit 191: T226
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V6Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Sets/V6.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T226 id = "T226"
-    order = 163
+    order = 190
     prerequisites = ["T206", "T217", "T225"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T226 and the passing recipes of its acceptance"}
@@ -2464,13 +2846,13 @@ Acceptance: just test-push
 
 Role: formalization. Agent: frontier for the first version of a category, weaker for the later ones. The ordinary functor or map of a row is the declaration that the generated tasks of the category catalogue deliver. For each row the record states: the comparison on vertices, edges and functors of nerves with the maps of T218 (products, arrows, opposites, cores, slices, elements, full subcategories); for each action f of the row the equation c_out ∘ H(f) = N(f) ∘ c_in; preservation, mediators, inverses, quotients and conditions of the row; the squares with a later arrow and a later functor; substitution of dependent parameters; and the projections of points and lifts. The target is the nerve of the category of the row. No derived equivalence and no statement on colimits in another quasi-category is added. The fixed form is in [higher-obligations.md](higher-obligations.md#complete-version-comparison-instances) and in the sections of T204 to T217 there. The statements stand in the file with the ending `Statements.lean`, without a proof; the proof module imports it. The rows of the first record of a version are proved before the conjunction. The API of the category does not depend on these proofs. The items of these categories have the labels v1.11, v1.2, v2.63, v2.56, v2.38, v2.45.
 
-### Unit 165: T227
+### Unit 192: T227
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T227 id = "T227"
-    order = 164
+    order = 191
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T227 and the passing recipes of its acceptance"}
@@ -2478,13 +2860,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#002-core-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#002-core-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#002-core-sets-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#002-core-sets-a04) of 002-core-sets at all parameters of the [domain of version 0 of 002-core-sets](../010-public-api-functorial-transport/downstream-owners.md#002-core-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoreSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoreSets.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 166: T228
+### Unit 193: T228
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSets/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSets/V1.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T228 id = "T228"
-    order = 165
+    order = 192
     prerequisites = ["T206", "T217", "T227"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T228 and the passing recipes of its acceptance"}
@@ -2492,13 +2874,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A05](../010-public-api-functorial-transport/api-obligations.md#002-core-sets-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#002-core-sets-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#002-core-sets-a07) of 002-core-sets at all parameters of the [domain of version 1 of 002-core-sets](../010-public-api-functorial-transport/downstream-owners.md#002-core-sets-version-1). For the rows A01–A04 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T227."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoreSets/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoreSets.V1.completeReduction`, the conjunction for all 7 rows of the version."
 
-### Unit 167: T229
+### Unit 194: T229
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSets/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSets/V2.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T229 id = "T229"
-    order = 166
+    order = 193
     prerequisites = ["T206", "T217", "T228"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T229 and the passing recipes of its acceptance"}
@@ -2506,13 +2888,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A08](../010-public-api-functorial-transport/api-obligations.md#002-core-sets-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#002-core-sets-a09) of 002-core-sets at all parameters of the [domain of version 2 of 002-core-sets](../010-public-api-functorial-transport/downstream-owners.md#002-core-sets-version-2). For the rows A01–A07 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T228."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoreSets/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoreSets.V2.completeReduction`, the conjunction for all 9 rows of the version."
 
-### Unit 168: T230
+### Unit 195: T230
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Cardinals/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Cardinals/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T230 id = "T230"
-    order = 167
+    order = 194
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T230 and the passing recipes of its acceptance"}
@@ -2520,13 +2902,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#003-cardinals-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#003-cardinals-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#003-cardinals-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#003-cardinals-a04) of 003-cardinals at all parameters of the [domain of version 0 of 003-cardinals](../010-public-api-functorial-transport/downstream-owners.md#003-cardinals-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Cardinals/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Cardinals.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 169: T231
+### Unit 196: T231
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Cardinals/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Cardinals/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T231 id = "T231"
-    order = 168
+    order = 195
     prerequisites = ["T206", "T217", "T230"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T231 and the passing recipes of its acceptance"}
@@ -2534,13 +2916,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A05](../010-public-api-functorial-transport/api-obligations.md#003-cardinals-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#003-cardinals-a06) of 003-cardinals at all parameters of the [domain of version 1 of 003-cardinals](../010-public-api-functorial-transport/downstream-owners.md#003-cardinals-version-1). For the rows A01–A04 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T230."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Cardinals/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Cardinals.V1.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 170: T232
+### Unit 197: T232
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Cardinalities/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Cardinalities/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T232 id = "T232"
-    order = 169
+    order = 196
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T232 and the passing recipes of its acceptance"}
@@ -2548,13 +2930,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#004-cardinalities-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#004-cardinalities-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#004-cardinalities-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#004-cardinalities-a04) of 004-cardinalities at all parameters of the [domain of version 0 of 004-cardinalities](../010-public-api-functorial-transport/downstream-owners.md#004-cardinalities-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Cardinalities/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Cardinalities.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 171: T233
+### Unit 198: T233
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/FiniteSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/FiniteSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T233 id = "T233"
-    order = 170
+    order = 197
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T233 and the passing recipes of its acceptance"}
@@ -2562,13 +2944,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#005-finite-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#005-finite-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#005-finite-sets-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#005-finite-sets-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#005-finite-sets-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#005-finite-sets-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#005-finite-sets-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#005-finite-sets-a08) of 005-finite-sets at all parameters of the [domain of version 0 of 005-finite-sets](../010-public-api-functorial-transport/downstream-owners.md#005-finite-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/FiniteSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.FiniteSets.V0.completeReduction`, the conjunction for all 8 rows of the version."
 
-### Unit 172: T234
+### Unit 199: T234
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/FiniteSets/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/FiniteSets/V1.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T234 id = "T234"
-    order = 171
+    order = 198
     prerequisites = ["T206", "T217", "T233"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T234 and the passing recipes of its acceptance"}
@@ -2576,13 +2958,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A09](../010-public-api-functorial-transport/api-obligations.md#005-finite-sets-a09), [A10](../010-public-api-functorial-transport/api-obligations.md#005-finite-sets-a10), [A11](../010-public-api-functorial-transport/api-obligations.md#005-finite-sets-a11) of 005-finite-sets at all parameters of the [domain of version 1 of 005-finite-sets](../010-public-api-functorial-transport/downstream-owners.md#005-finite-sets-version-1). For the rows A01–A08 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T233."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/FiniteSets/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.FiniteSets.V1.completeReduction`, the conjunction for all 11 rows of the version."
 
-### Unit 173: T235
+### Unit 200: T235
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T235 id = "T235"
-    order = 172
+    order = 199
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T235 and the passing recipes of its acceptance"}
@@ -2590,13 +2972,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#006-subobjects-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#006-subobjects-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#006-subobjects-sets-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#006-subobjects-sets-a04), [A06](../010-public-api-functorial-transport/api-obligations.md#006-subobjects-sets-a06) of 006-subobjects-sets at all parameters of the [domain of version 0 of 006-subobjects-sets](../010-public-api-functorial-transport/downstream-owners.md#006-subobjects-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubobjectsSets.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 174: T236
+### Unit 201: T236
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsSets/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsSets/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T236 id = "T236"
-    order = 173
+    order = 200
     prerequisites = ["T206", "T217", "T235"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T236 and the passing recipes of its acceptance"}
@@ -2604,13 +2986,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A05](../010-public-api-functorial-transport/api-obligations.md#006-subobjects-sets-a05) of 006-subobjects-sets at all parameters of the [domain of version 1 of 006-subobjects-sets](../010-public-api-functorial-transport/downstream-owners.md#006-subobjects-sets-version-1). For the rows A01–A06 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T235."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsSets/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubobjectsSets.V1.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 175: T237
+### Unit 202: T237
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsSets/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsSets/V2.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T237 id = "T237"
-    order = 174
+    order = 201
     prerequisites = ["T206", "T217", "T236"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T237 and the passing recipes of its acceptance"}
@@ -2618,13 +3000,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A07](../010-public-api-functorial-transport/api-obligations.md#006-subobjects-sets-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#006-subobjects-sets-a08) of 006-subobjects-sets at all parameters of the [domain of version 2 of 006-subobjects-sets](../010-public-api-functorial-transport/downstream-owners.md#006-subobjects-sets-version-2). For the rows A01–A06 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T236."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsSets/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubobjectsSets.V2.completeReduction`, the conjunction for all 8 rows of the version."
 
-### Unit 176: T238
+### Unit 203: T238
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/BooleanAlgebras/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/BooleanAlgebras/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T238 id = "T238"
-    order = 175
+    order = 202
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T238 and the passing recipes of its acceptance"}
@@ -2632,13 +3014,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#007-boolean-algebras-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#007-boolean-algebras-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#007-boolean-algebras-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#007-boolean-algebras-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#007-boolean-algebras-a05) of 007-boolean-algebras at all parameters of the [domain of version 0 of 007-boolean-algebras](../010-public-api-functorial-transport/downstream-owners.md#007-boolean-algebras-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/BooleanAlgebras/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.BooleanAlgebras.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 177: T239
+### Unit 204: T239
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/BooleanAlgebras/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/BooleanAlgebras/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T239 id = "T239"
-    order = 176
+    order = 203
     prerequisites = ["T206", "T217", "T238"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T239 and the passing recipes of its acceptance"}
@@ -2646,13 +3028,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A06](../010-public-api-functorial-transport/api-obligations.md#007-boolean-algebras-a06) of 007-boolean-algebras at all parameters of the [domain of version 1 of 007-boolean-algebras](../010-public-api-functorial-transport/downstream-owners.md#007-boolean-algebras-version-1). For the rows A01–A05 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T238."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/BooleanAlgebras/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.BooleanAlgebras.V1.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 178: T240
+### Unit 205: T240
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/PartialOrders/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/PartialOrders/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T240 id = "T240"
-    order = 177
+    order = 204
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T240 and the passing recipes of its acceptance"}
@@ -2660,13 +3042,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#008-partial-orders-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#008-partial-orders-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#008-partial-orders-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#008-partial-orders-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#008-partial-orders-a05) of 008-partial-orders at all parameters of the [domain of version 0 of 008-partial-orders](../010-public-api-functorial-transport/downstream-owners.md#008-partial-orders-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/PartialOrders/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.PartialOrders.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 179: T241
+### Unit 206: T241
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/PartialOrders/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/PartialOrders/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T241 id = "T241"
-    order = 178
+    order = 205
     prerequisites = ["T206", "T217", "T240"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T241 and the passing recipes of its acceptance"}
@@ -2674,13 +3056,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A06](../010-public-api-functorial-transport/api-obligations.md#008-partial-orders-a06) of 008-partial-orders at all parameters of the [domain of version 1 of 008-partial-orders](../010-public-api-functorial-transport/downstream-owners.md#008-partial-orders-version-1). For the rows A01–A05 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T240."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/PartialOrders/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.PartialOrders.V1.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 180: T242
+### Unit 207: T242
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/LinearOrders/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/LinearOrders/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T242 id = "T242"
-    order = 179
+    order = 206
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T242 and the passing recipes of its acceptance"}
@@ -2688,13 +3070,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a04) of 009-linear-orders at all parameters of the [domain of version 0 of 009-linear-orders](../010-public-api-functorial-transport/downstream-owners.md#009-linear-orders-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/LinearOrders/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.LinearOrders.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 181: T243
+### Unit 208: T243
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/LinearOrders/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/LinearOrders/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T243 id = "T243"
-    order = 180
+    order = 207
     prerequisites = ["T206", "T217", "T242"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T243 and the passing recipes of its acceptance"}
@@ -2702,13 +3084,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A05](../010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a05) of 009-linear-orders at all parameters of the [domain of version 1 of 009-linear-orders](../010-public-api-functorial-transport/downstream-owners.md#009-linear-orders-version-1). For the rows A01–A04 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T242."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/LinearOrders/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.LinearOrders.V1.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 182: T244
+### Unit 209: T244
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Magmas/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Magmas/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T244 id = "T244"
-    order = 181
+    order = 208
     prerequisites = ["T206", "T217", "T214"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T244 and the passing recipes of its acceptance"}
@@ -2716,13 +3098,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#010-magmas-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#010-magmas-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#010-magmas-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#010-magmas-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#010-magmas-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#010-magmas-a06) of 010-magmas at all parameters of the [domain of version 0 of 010-magmas](../010-public-api-functorial-transport/downstream-owners.md#010-magmas-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Magmas/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Magmas.V0.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 183: T245
+### Unit 210: T245
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Semigroups/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Semigroups/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T245 id = "T245"
-    order = 182
+    order = 209
     prerequisites = ["T206", "T217", "T214", "T215"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T245 and the passing recipes of its acceptance"}
@@ -2730,13 +3112,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#011-semigroups-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#011-semigroups-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#011-semigroups-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#011-semigroups-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#011-semigroups-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#011-semigroups-a06) of 011-semigroups at all parameters of the [domain of version 0 of 011-semigroups](../010-public-api-functorial-transport/downstream-owners.md#011-semigroups-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Semigroups/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Semigroups.V0.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 184: T246
+### Unit 211: T246
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Monoids/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Monoids/V0.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T246 id = "T246"
-    order = 183
+    order = 210
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T246 and the passing recipes of its acceptance"}
@@ -2752,13 +3134,13 @@ Acceptance: just test-push
 
 Role: formalization. Agent: frontier for the first version of a category, weaker for the later ones. The ordinary functor or map of a row is the declaration that the generated tasks of the category catalogue deliver. For each row the record states: the comparison on vertices, edges and functors of nerves with the maps of T218 (products, arrows, opposites, cores, slices, elements, full subcategories); for each action f of the row the equation c_out ∘ H(f) = N(f) ∘ c_in; preservation, mediators, inverses, quotients and conditions of the row; the squares with a later arrow and a later functor; substitution of dependent parameters; and the projections of points and lifts. The target is the nerve of the category of the row. No derived equivalence and no statement on colimits in another quasi-category is added. The fixed form is in [higher-obligations.md](higher-obligations.md#complete-version-comparison-instances) and in the sections of T204 to T217 there. The statements stand in the file with the ending `Statements.lean`, without a proof; the proof module imports it. The rows of the first record of a version are proved before the conjunction. The API of the category does not depend on these proofs. The items of these categories have the labels v1.12, v1.14, v2.63, v2.70, v2.76, v2.77, v3.22, v3.42.
 
-### Unit 185: T687
+### Unit 212: T687
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Groups/V0Part1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Groups/V0Part1.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T687 id = "T687"
-    order = 184
+    order = 211
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T687 and the passing recipes of its acceptance"}
@@ -2766,13 +3148,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#013-groups-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#013-groups-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#013-groups-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#013-groups-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#013-groups-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#013-groups-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#013-groups-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#013-groups-a08) of 013-groups at all parameters of the [domain of version 0 of 013-groups](../010-public-api-functorial-transport/downstream-owners.md#013-groups-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Groups/V0Part1.lean passes. It contains the conjunction for the 8 rows of the record, without a hypothesis on them."
 
-### Unit 186: T247
+### Unit 213: T247
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Groups/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Groups/V0.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T247 id = "T247"
-    order = 185
+    order = 212
     prerequisites = ["T206", "T217", "T687"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T247 and the passing recipes of its acceptance"}
@@ -2780,13 +3162,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A09](../010-public-api-functorial-transport/api-obligations.md#013-groups-a09), [A10](../010-public-api-functorial-transport/api-obligations.md#013-groups-a10), [A11](../010-public-api-functorial-transport/api-obligations.md#013-groups-a11), [A12](../010-public-api-functorial-transport/api-obligations.md#013-groups-a12), [A13](../010-public-api-functorial-transport/api-obligations.md#013-groups-a13), [A14](../010-public-api-functorial-transport/api-obligations.md#013-groups-a14), [A15](../010-public-api-functorial-transport/api-obligations.md#013-groups-a15) of 013-groups at all parameters of the [domain of version 0 of 013-groups](../010-public-api-functorial-transport/downstream-owners.md#013-groups-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Groups/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Groups.V0.completeReduction`, the conjunction for all 15 rows of the version."
 
-### Unit 187: T248
+### Unit 214: T248
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Groups/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Groups/V1.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T248 id = "T248"
-    order = 186
+    order = 213
     prerequisites = ["T206", "T217", "T247"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T248 and the passing recipes of its acceptance"}
@@ -2794,13 +3176,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A16](../010-public-api-functorial-transport/api-obligations.md#013-groups-a16), [A17](../010-public-api-functorial-transport/api-obligations.md#013-groups-a17), [A18](../010-public-api-functorial-transport/api-obligations.md#013-groups-a18) of 013-groups at all parameters of the [domain of version 1 of 013-groups](../010-public-api-functorial-transport/downstream-owners.md#013-groups-version-1). For the rows A01–A15 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T247."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Groups/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Groups.V1.completeReduction`, the conjunction for all 18 rows of the version."
 
-### Unit 188: T249
+### Unit 215: T249
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveMagmas/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveMagmas/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T249 id = "T249"
-    order = 187
+    order = 214
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T249 and the passing recipes of its acceptance"}
@@ -2808,13 +3190,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#014-additive-magmas-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#014-additive-magmas-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#014-additive-magmas-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#014-additive-magmas-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#014-additive-magmas-a05) of 014-additive-magmas at all parameters of the [domain of version 0 of 014-additive-magmas](../010-public-api-functorial-transport/downstream-owners.md#014-additive-magmas-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveMagmas/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.AdditiveMagmas.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 189: T250
+### Unit 216: T250
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveSemigroups/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveSemigroups/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T250 id = "T250"
-    order = 188
+    order = 215
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T250 and the passing recipes of its acceptance"}
@@ -2822,13 +3204,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#015-additive-semigroups-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#015-additive-semigroups-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#015-additive-semigroups-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#015-additive-semigroups-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#015-additive-semigroups-a05) of 015-additive-semigroups at all parameters of the [domain of version 0 of 015-additive-semigroups](../010-public-api-functorial-transport/downstream-owners.md#015-additive-semigroups-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveSemigroups/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.AdditiveSemigroups.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 190: T251
+### Unit 217: T251
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveMonoids/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveMonoids/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T251 id = "T251"
-    order = 189
+    order = 216
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T251 and the passing recipes of its acceptance"}
@@ -2836,13 +3218,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#016-additive-monoids-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#016-additive-monoids-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#016-additive-monoids-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#016-additive-monoids-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#016-additive-monoids-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#016-additive-monoids-a06) of 016-additive-monoids at all parameters of the [domain of version 0 of 016-additive-monoids](../010-public-api-functorial-transport/downstream-owners.md#016-additive-monoids-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveMonoids/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.AdditiveMonoids.V0.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 191: T252
+### Unit 218: T252
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveGroups/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveGroups/V0.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T252 id = "T252"
-    order = 190
+    order = 217
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T252 and the passing recipes of its acceptance"}
@@ -2850,13 +3232,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#017-additive-groups-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#017-additive-groups-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#017-additive-groups-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#017-additive-groups-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#017-additive-groups-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#017-additive-groups-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#017-additive-groups-a07) of 017-additive-groups at all parameters of the [domain of version 0 of 017-additive-groups](../010-public-api-functorial-transport/downstream-owners.md#017-additive-groups-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveGroups/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.AdditiveGroups.V0.completeReduction`, the conjunction for all 7 rows of the version."
 
-### Unit 192: T253
+### Unit 219: T253
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveCommutativeMonoids/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveCommutativeMonoids/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T253 id = "T253"
-    order = 191
+    order = 218
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T253 and the passing recipes of its acceptance"}
@@ -2864,13 +3246,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#018-additive-commutative-monoids-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#018-additive-commutative-monoids-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#018-additive-commutative-monoids-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#018-additive-commutative-monoids-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#018-additive-commutative-monoids-a05) of 018-additive-commutative-monoids at all parameters of the [domain of version 0 of 018-additive-commutative-monoids](../010-public-api-functorial-transport/downstream-owners.md#018-additive-commutative-monoids-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/AdditiveCommutativeMonoids/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.AdditiveCommutativeMonoids.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 193: T254
+### Unit 220: T254
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Semirings/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Semirings/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T254 id = "T254"
-    order = 192
+    order = 219
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T254 and the passing recipes of its acceptance"}
@@ -2878,13 +3260,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#019-semirings-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#019-semirings-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#019-semirings-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#019-semirings-a04) of 019-semirings at all parameters of the [domain of version 0 of 019-semirings](../010-public-api-functorial-transport/downstream-owners.md#019-semirings-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Semirings/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Semirings.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 194: T255
+### Unit 221: T255
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Rings/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Rings/V0.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T255 id = "T255"
-    order = 193
+    order = 220
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T255 and the passing recipes of its acceptance"}
@@ -2892,13 +3274,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#020-rings-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#020-rings-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#020-rings-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#020-rings-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#020-rings-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#020-rings-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#020-rings-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#020-rings-a08) of 020-rings at all parameters of the [domain of version 0 of 020-rings](../010-public-api-functorial-transport/downstream-owners.md#020-rings-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Rings/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Rings.V0.completeReduction`, the conjunction for all 8 rows of the version."
 
-### Unit 195: T256
+### Unit 222: T256
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Rings/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Rings/V1.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T256 id = "T256"
-    order = 194
+    order = 221
     prerequisites = ["T206", "T217", "T255"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T256 and the passing recipes of its acceptance"}
@@ -2906,13 +3288,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A09](../010-public-api-functorial-transport/api-obligations.md#020-rings-a09), [A10](../010-public-api-functorial-transport/api-obligations.md#020-rings-a10), [A11](../010-public-api-functorial-transport/api-obligations.md#020-rings-a11), [A12](../010-public-api-functorial-transport/api-obligations.md#020-rings-a12) of 020-rings at all parameters of the [domain of version 1 of 020-rings](../010-public-api-functorial-transport/downstream-owners.md#020-rings-version-1). For the rows A01–A08 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T255."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Rings/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Rings.V1.completeReduction`, the conjunction for all 12 rows of the version."
 
-### Unit 196: T257
+### Unit 223: T257
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Rings/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Rings/V2.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T257 id = "T257"
-    order = 195
+    order = 222
     prerequisites = ["T206", "T217", "T256"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T257 and the passing recipes of its acceptance"}
@@ -2920,13 +3302,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A13](../010-public-api-functorial-transport/api-obligations.md#020-rings-a13), [A14](../010-public-api-functorial-transport/api-obligations.md#020-rings-a14) of 020-rings at all parameters of the [domain of version 2 of 020-rings](../010-public-api-functorial-transport/downstream-owners.md#020-rings-version-2). For the rows A01–A12 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T256."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Rings/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Rings.V2.completeReduction`, the conjunction for all 14 rows of the version."
 
-### Unit 197: T258
+### Unit 224: T258
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Rings/V3Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Rings/V3.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T258 id = "T258"
-    order = 196
+    order = 223
     prerequisites = ["T206", "T217", "T257"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T258 and the passing recipes of its acceptance"}
@@ -2934,13 +3316,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A15](../010-public-api-functorial-transport/api-obligations.md#020-rings-a15), [A16](../010-public-api-functorial-transport/api-obligations.md#020-rings-a16), [A17](../010-public-api-functorial-transport/api-obligations.md#020-rings-a17) of 020-rings at all parameters of the [domain of version 3 of 020-rings](../010-public-api-functorial-transport/downstream-owners.md#020-rings-version-3). For the rows A01–A14 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T257."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Rings/V3.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Rings.V3.completeReduction`, the conjunction for all 17 rows of the version."
 
-### Unit 198: T259
+### Unit 225: T259
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeMonoids/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeMonoids/V0.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T259 id = "T259"
-    order = 197
+    order = 224
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T259 and the passing recipes of its acceptance"}
@@ -2956,13 +3338,13 @@ Acceptance: just test-push
 
 Role: formalization. Agent: frontier for the first version of a category, weaker for the later ones. The ordinary functor or map of a row is the declaration that the generated tasks of the category catalogue deliver. For each row the record states: the comparison on vertices, edges and functors of nerves with the maps of T218 (products, arrows, opposites, cores, slices, elements, full subcategories); for each action f of the row the equation c_out ∘ H(f) = N(f) ∘ c_in; preservation, mediators, inverses, quotients and conditions of the row; the squares with a later arrow and a later functor; substitution of dependent parameters; and the projections of points and lifts. The target is the nerve of the category of the row. No derived equivalence and no statement on colimits in another quasi-category is added. The fixed form is in [higher-obligations.md](higher-obligations.md#complete-version-comparison-instances) and in the sections of T204 to T217 there. The statements stand in the file with the ending `Statements.lean`, without a proof; the proof module imports it. The rows of the first record of a version are proved before the conjunction. The API of the category does not depend on these proofs. The items of these categories have the labels v1.14, v2.70, v2.85, v2.92, v2.105, v2.76, v2.77, v3.22, v3.42.
 
-### Unit 199: T260
+### Unit 226: T260
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeRings/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeRings/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T260 id = "T260"
-    order = 198
+    order = 225
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T260 and the passing recipes of its acceptance"}
@@ -2970,13 +3352,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a04) of 022-commutative-rings at all parameters of the [domain of version 0 of 022-commutative-rings](../010-public-api-functorial-transport/downstream-owners.md#022-commutative-rings-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeRings/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CommutativeRings.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 200: T261
+### Unit 227: T261
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeRings/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeRings/V1.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T261 id = "T261"
-    order = 199
+    order = 226
     prerequisites = ["T206", "T217", "T260"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T261 and the passing recipes of its acceptance"}
@@ -2984,13 +3366,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A05](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a09), [A10](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a10) of 022-commutative-rings at all parameters of the [domain of version 1 of 022-commutative-rings](../010-public-api-functorial-transport/downstream-owners.md#022-commutative-rings-version-1). For the rows A01–A04 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T260."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeRings/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CommutativeRings.V1.completeReduction`, the conjunction for all 10 rows of the version."
 
-### Unit 201: T262
+### Unit 228: T262
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeRings/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeRings/V2.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T262 id = "T262"
-    order = 200
+    order = 227
     prerequisites = ["T206", "T217", "T261"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T262 and the passing recipes of its acceptance"}
@@ -2998,13 +3380,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A11](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a11), [A12](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a12), [A13](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a13), [A14](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a14) of 022-commutative-rings at all parameters of the [domain of version 2 of 022-commutative-rings](../010-public-api-functorial-transport/downstream-owners.md#022-commutative-rings-version-2). For the rows A01–A10 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T261."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeRings/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CommutativeRings.V2.completeReduction`, the conjunction for all 14 rows of the version."
 
-### Unit 202: T263
+### Unit 229: T263
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeRings/V3Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeRings/V3.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T263 id = "T263"
-    order = 201
+    order = 228
     prerequisites = ["T206", "T217", "T262"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T263 and the passing recipes of its acceptance"}
@@ -3012,13 +3394,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A15](../010-public-api-functorial-transport/api-obligations.md#022-commutative-rings-a15) of 022-commutative-rings at all parameters of the [domain of version 3 of 022-commutative-rings](../010-public-api-functorial-transport/downstream-owners.md#022-commutative-rings-version-3). For the rows A01–A14 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T262."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CommutativeRings/V3.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CommutativeRings.V3.completeReduction`, the conjunction for all 15 rows of the version."
 
-### Unit 203: T264
+### Unit 230: T264
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Fields/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Fields/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T264 id = "T264"
-    order = 202
+    order = 229
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T264 and the passing recipes of its acceptance"}
@@ -3026,13 +3408,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#023-fields-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#023-fields-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#023-fields-a03) of 023-fields at all parameters of the [domain of version 0 of 023-fields](../010-public-api-functorial-transport/downstream-owners.md#023-fields-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Fields/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Fields.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 204: T265
+### Unit 231: T265
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Fields/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Fields/V1.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T265 id = "T265"
-    order = 203
+    order = 230
     prerequisites = ["T206", "T217", "T264"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T265 and the passing recipes of its acceptance"}
@@ -3040,13 +3422,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A04](../010-public-api-functorial-transport/api-obligations.md#023-fields-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#023-fields-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#023-fields-a06) of 023-fields at all parameters of the [domain of version 1 of 023-fields](../010-public-api-functorial-transport/downstream-owners.md#023-fields-version-1). For the rows A01–A03 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T264."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Fields/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Fields.V1.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 205: T266
+### Unit 232: T266
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Fields/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Fields/V2.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T266 id = "T266"
-    order = 204
+    order = 231
     prerequisites = ["T206", "T217", "T265"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T266 and the passing recipes of its acceptance"}
@@ -3054,13 +3436,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A07](../010-public-api-functorial-transport/api-obligations.md#023-fields-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#023-fields-a08) of 023-fields at all parameters of the [domain of version 2 of 023-fields](../010-public-api-functorial-transport/downstream-owners.md#023-fields-version-2). For the rows A01–A06 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T265."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Fields/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Fields.V2.completeReduction`, the conjunction for all 8 rows of the version."
 
-### Unit 206: T267
+### Unit 233: T267
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoreGroups/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoreGroups/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T267 id = "T267"
-    order = 205
+    order = 232
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T267 and the passing recipes of its acceptance"}
@@ -3068,13 +3450,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#024-core-groups-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#024-core-groups-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#024-core-groups-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#024-core-groups-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#024-core-groups-a05) of 024-core-groups at all parameters of the [domain of version 0 of 024-core-groups](../010-public-api-functorial-transport/downstream-owners.md#024-core-groups-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoreGroups/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoreGroups.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 207: T268
+### Unit 234: T268
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoreGroups/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoreGroups/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T268 id = "T268"
-    order = 206
+    order = 233
     prerequisites = ["T206", "T217", "T267"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T268 and the passing recipes of its acceptance"}
@@ -3082,13 +3464,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A06](../010-public-api-functorial-transport/api-obligations.md#024-core-groups-a06) of 024-core-groups at all parameters of the [domain of version 1 of 024-core-groups](../010-public-api-functorial-transport/downstream-owners.md#024-core-groups-version-1). For the rows A01–A05 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T267."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoreGroups/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoreGroups.V1.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 208: T688
+### Unit 235: T688
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V0Part1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V0Part1.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T688 id = "T688"
-    order = 207
+    order = 234
     prerequisites = ["T206", "T217", "T208"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T688 and the passing recipes of its acceptance"}
@@ -3096,13 +3478,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a07) of 025-modules-r at all parameters of the [domain of version 0 of 025-modules-r](../010-public-api-functorial-transport/downstream-owners.md#025-modules-r-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V0Part1.lean passes. It contains the conjunction for the 7 rows of the record, without a hypothesis on them."
 
-### Unit 209: T689
+### Unit 236: T689
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V0Part2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V0Part2.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T689 id = "T689"
-    order = 208
+    order = 235
     prerequisites = ["T206", "T217", "T208", "T688"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T689 and the passing recipes of its acceptance"}
@@ -3110,13 +3492,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A08](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a09), [A10](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a10), [A11](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a11), [A12](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a12), [A13](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a13), [A14](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a14) of 025-modules-r at all parameters of the [domain of version 0 of 025-modules-r](../010-public-api-functorial-transport/downstream-owners.md#025-modules-r-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V0Part2.lean passes. It contains the conjunction for the 7 rows of the record, without a hypothesis on them."
 
-### Unit 210: T269
+### Unit 237: T269
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V0.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T269 id = "T269"
-    order = 209
+    order = 236
     prerequisites = ["T206", "T217", "T208", "T688", "T689"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T269 and the passing recipes of its acceptance"}
@@ -3124,13 +3506,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A15](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a15), [A16](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a16), [A17](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a17), [A18](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a18), [A19](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a19) of 025-modules-r at all parameters of the [domain of version 0 of 025-modules-r](../010-public-api-functorial-transport/downstream-owners.md#025-modules-r-version-0). Additional comparisons: A13: the map θ of T372 from the derived to the ordinary tensor product, the isomorphism on H₀ and the condition for an equivalence."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ModulesR.V0.completeReduction`, the conjunction for all 19 rows of the version."
 
-### Unit 211: T270
+### Unit 238: T270
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V1.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T270 id = "T270"
-    order = 210
+    order = 237
     prerequisites = ["T206", "T217", "T208", "T269"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T270 and the passing recipes of its acceptance"}
@@ -3138,13 +3520,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A20](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a20), [A21](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a21), [A22](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a22), [A23](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a23), [A24](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a24), [A25](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a25), [A26](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a26), [A27](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a27) of 025-modules-r at all parameters of the [domain of version 1 of 025-modules-r](../010-public-api-functorial-transport/downstream-owners.md#025-modules-r-version-1). For the rows A01–A19 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T269. Additional comparisons: A13: the map θ of T372 from the derived to the ordinary tensor product, the isomorphism on H₀ and the condition for an equivalence; A27: the powers of modules are compared as functors between nerves; no derived power is stated."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ModulesR.V1.completeReduction`, the conjunction for all 27 rows of the version."
 
-### Unit 212: T271
+### Unit 239: T271
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V2.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T271 id = "T271"
-    order = 211
+    order = 238
     prerequisites = ["T206", "T217", "T208", "T270"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T271 and the passing recipes of its acceptance"}
@@ -3152,13 +3534,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A28](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a28), [A29](../010-public-api-functorial-transport/api-obligations.md#025-modules-r-a29) of 025-modules-r at all parameters of the [domain of version 2 of 025-modules-r](../010-public-api-functorial-transport/downstream-owners.md#025-modules-r-version-2). For the rows A01–A27 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T270. Additional comparisons: A13: the map θ of T372 from the derived to the ordinary tensor product, the isomorphism on H₀ and the condition for an equivalence; A27: the powers of modules are compared as functors between nerves; no derived power is stated; A28: Tor and Ext through the chosen resolution, Ext as π₀ of the mapping space (T372); A29: the fibre at a residue field as H₀ of the derived change of rings (T372)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ModulesR/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ModulesR.V2.completeReduction`, the conjunction for all 29 rows of the version."
 
-### Unit 213: T272
+### Unit 240: T272
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesTotal/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesTotal/V0.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T272 id = "T272"
-    order = 212
+    order = 239
     prerequisites = ["T206", "T217", "T208"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T272 and the passing recipes of its acceptance"}
@@ -3166,13 +3548,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#026-modules-total-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#026-modules-total-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#026-modules-total-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#026-modules-total-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#026-modules-total-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#026-modules-total-a06) of 026-modules-total at all parameters of the [domain of version 0 of 026-modules-total](../010-public-api-functorial-transport/downstream-owners.md#026-modules-total-version-0). Additional comparisons: A06: the equivalences α and γ of T371 for the termwise extension and a replacement."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ModulesTotal/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ModulesTotal.V0.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 214: T273
+### Unit 241: T273
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesTotal/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesTotal/V1.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T273 id = "T273"
-    order = 213
+    order = 240
     prerequisites = ["T206", "T217", "T208", "T272"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T273 and the passing recipes of its acceptance"}
@@ -3188,13 +3570,13 @@ Acceptance: just test-push
 
 Role: formalization. Agent: frontier for the first version of a category, weaker for the later ones. The ordinary functor or map of a row is the declaration that the generated tasks of the category catalogue deliver. For each row the record states: the comparison on vertices, edges and functors of nerves with the maps of T218 (products, arrows, opposites, cores, slices, elements, full subcategories); for each action f of the row the equation c_out ∘ H(f) = N(f) ∘ c_in; preservation, mediators, inverses, quotients and conditions of the row; the squares with a later arrow and a later functor; substitution of dependent parameters; and the projections of points and lifts. The target is the nerve of the category of the row. No derived equivalence and no statement on colimits in another quasi-category is added. The fixed form is in [higher-obligations.md](higher-obligations.md#complete-version-comparison-instances) and in the sections of T204 to T217 there. The statements stand in the file with the ending `Statements.lean`, without a proof; the proof module imports it. The rows of the first record of a version are proved before the conjunction. The API of the category does not depend on these proofs. The items of these categories have the labels v2.85, v2.105, v4.10, v4.45.
 
-### Unit 215: T690
+### Unit 242: T690
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsModulesR/V0Part1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsModulesR/V0Part1.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T690 id = "T690"
-    order = 214
+    order = 241
     prerequisites = ["T206", "T217", "T208"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T690 and the passing recipes of its acceptance"}
@@ -3202,13 +3584,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#027-arrows-modules-r-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#027-arrows-modules-r-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#027-arrows-modules-r-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#027-arrows-modules-r-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#027-arrows-modules-r-a05) of 027-arrows-modules-r at all parameters of the [domain of version 0 of 027-arrows-modules-r](../010-public-api-functorial-transport/downstream-owners.md#027-arrows-modules-r-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsModulesR/V0Part1.lean passes. It contains the conjunction for the 5 rows of the record, without a hypothesis on them."
 
-### Unit 216: T274
+### Unit 243: T274
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsModulesR/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsModulesR/V0.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T274 id = "T274"
-    order = 215
+    order = 242
     prerequisites = ["T206", "T217", "T208", "T690"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T274 and the passing recipes of its acceptance"}
@@ -3216,13 +3598,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A06](../010-public-api-functorial-transport/api-obligations.md#027-arrows-modules-r-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#027-arrows-modules-r-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#027-arrows-modules-r-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#027-arrows-modules-r-a09) of 027-arrows-modules-r at all parameters of the [domain of version 0 of 027-arrows-modules-r](../010-public-api-functorial-transport/downstream-owners.md#027-arrows-modules-r-version-0). Additional comparisons: A08, A09: inclusions of cycles and boundaries, the quotient map to homology and naturality of χ (T370)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsModulesR/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ArrowsModulesR.V0.completeReduction`, the conjunction for all 9 rows of the version."
 
-### Unit 217: T275
+### Unit 244: T275
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsModulesR/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsModulesR/V1.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T275 id = "T275"
-    order = 216
+    order = 243
     prerequisites = ["T206", "T217", "T208", "T274"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T275 and the passing recipes of its acceptance"}
@@ -3230,13 +3612,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A10](../010-public-api-functorial-transport/api-obligations.md#027-arrows-modules-r-a10), [A11](../010-public-api-functorial-transport/api-obligations.md#027-arrows-modules-r-a11), [A12](../010-public-api-functorial-transport/api-obligations.md#027-arrows-modules-r-a12) of 027-arrows-modules-r at all parameters of the [domain of version 1 of 027-arrows-modules-r](../010-public-api-functorial-transport/downstream-owners.md#027-arrows-modules-r-version-1). For the rows A01–A09 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T274. Additional comparisons: A08, A09, A10, A11, A12: inclusions of cycles and boundaries, the quotient map to homology and naturality of χ (T370)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsModulesR/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ArrowsModulesR.V1.completeReduction`, the conjunction for all 12 rows of the version."
 
-### Unit 218: T276
+### Unit 245: T276
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsModulesR/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsModulesR/V2.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T276 id = "T276"
-    order = 217
+    order = 244
     prerequisites = ["T206", "T217", "T208", "T275"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T276 and the passing recipes of its acceptance"}
@@ -3244,13 +3626,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A13](../010-public-api-functorial-transport/api-obligations.md#027-arrows-modules-r-a13) of 027-arrows-modules-r at all parameters of the [domain of version 2 of 027-arrows-modules-r](../010-public-api-functorial-transport/downstream-owners.md#027-arrows-modules-r-version-2). For the rows A01–A12 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T275. Additional comparisons: A08, A09, A10, A11, A12, A13: inclusions of cycles and boundaries, the quotient map to homology and naturality of χ (T370)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsModulesR/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ArrowsModulesR.V2.completeReduction`, the conjunction for all 13 rows of the version."
 
-### Unit 219: T277
+### Unit 246: T277
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsModulesR/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsModulesR/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T277 id = "T277"
-    order = 218
+    order = 245
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T277 and the passing recipes of its acceptance"}
@@ -3258,13 +3640,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#028-subobjects-modules-r-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#028-subobjects-modules-r-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#028-subobjects-modules-r-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#028-subobjects-modules-r-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#028-subobjects-modules-r-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#028-subobjects-modules-r-a06) of 028-subobjects-modules-r at all parameters of the [domain of version 0 of 028-subobjects-modules-r](../010-public-api-functorial-transport/downstream-owners.md#028-subobjects-modules-r-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsModulesR/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubobjectsModulesR.V0.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 220: T278
+### Unit 247: T278
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsModulesR/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsModulesR/V1.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T278 id = "T278"
-    order = 219
+    order = 246
     prerequisites = ["T206", "T217", "T277"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T278 and the passing recipes of its acceptance"}
@@ -3272,13 +3654,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A07](../010-public-api-functorial-transport/api-obligations.md#028-subobjects-modules-r-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#028-subobjects-modules-r-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#028-subobjects-modules-r-a09) of 028-subobjects-modules-r at all parameters of the [domain of version 1 of 028-subobjects-modules-r](../010-public-api-functorial-transport/downstream-owners.md#028-subobjects-modules-r-version-1). For the rows A01–A06 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T277."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsModulesR/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubobjectsModulesR.V1.completeReduction`, the conjunction for all 9 rows of the version."
 
-### Unit 221: T279
+### Unit 248: T279
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsModulesR/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsModulesR/V2.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T279 id = "T279"
-    order = 220
+    order = 247
     prerequisites = ["T206", "T217", "T278"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T279 and the passing recipes of its acceptance"}
@@ -3286,13 +3668,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A10](../010-public-api-functorial-transport/api-obligations.md#028-subobjects-modules-r-a10) of 028-subobjects-modules-r at all parameters of the [domain of version 2 of 028-subobjects-modules-r](../010-public-api-functorial-transport/downstream-owners.md#028-subobjects-modules-r-version-2). For the rows A01–A09 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T278."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsModulesR/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubobjectsModulesR.V2.completeReduction`, the conjunction for all 10 rows of the version."
 
-### Unit 222: T280
+### Unit 249: T280
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSubobjectsModulesR/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSubobjectsModulesR/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T280 id = "T280"
-    order = 221
+    order = 248
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T280 and the passing recipes of its acceptance"}
@@ -3300,13 +3682,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#029-core-subobjects-modules-r-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#029-core-subobjects-modules-r-a02) of 029-core-subobjects-modules-r at all parameters of the [domain of version 0 of 029-core-subobjects-modules-r](../010-public-api-functorial-transport/downstream-owners.md#029-core-subobjects-modules-r-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoreSubobjectsModulesR/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoreSubobjectsModulesR.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 223: T281
+### Unit 250: T281
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSubobjectsModulesR/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSubobjectsModulesR/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T281 id = "T281"
-    order = 222
+    order = 249
     prerequisites = ["T206", "T217", "T280"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T281 and the passing recipes of its acceptance"}
@@ -3314,13 +3696,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A03](../010-public-api-functorial-transport/api-obligations.md#029-core-subobjects-modules-r-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#029-core-subobjects-modules-r-a04) of 029-core-subobjects-modules-r at all parameters of the [domain of version 1 of 029-core-subobjects-modules-r](../010-public-api-functorial-transport/downstream-owners.md#029-core-subobjects-modules-r-version-1). For the rows A01–A02 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T280."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoreSubobjectsModulesR/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoreSubobjectsModulesR.V1.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 224: T282
+### Unit 251: T282
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoreModulesR/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoreModulesR/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T282 id = "T282"
-    order = 223
+    order = 250
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T282 and the passing recipes of its acceptance"}
@@ -3328,13 +3710,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#030-core-modules-r-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#030-core-modules-r-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#030-core-modules-r-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#030-core-modules-r-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#030-core-modules-r-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#030-core-modules-r-a06) of 030-core-modules-r at all parameters of the [domain of version 0 of 030-core-modules-r](../010-public-api-functorial-transport/downstream-owners.md#030-core-modules-r-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoreModulesR/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoreModulesR.V0.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 225: T283
+### Unit 252: T283
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoreModulesR/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoreModulesR/V1.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T283 id = "T283"
-    order = 224
+    order = 251
     prerequisites = ["T206", "T217", "T282"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T283 and the passing recipes of its acceptance"}
@@ -3342,13 +3724,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A07](../010-public-api-functorial-transport/api-obligations.md#030-core-modules-r-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#030-core-modules-r-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#030-core-modules-r-a09), [A10](../010-public-api-functorial-transport/api-obligations.md#030-core-modules-r-a10) of 030-core-modules-r at all parameters of the [domain of version 1 of 030-core-modules-r](../010-public-api-functorial-transport/downstream-owners.md#030-core-modules-r-version-1). For the rows A01–A06 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T282."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoreModulesR/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoreModulesR.V1.completeReduction`, the conjunction for all 10 rows of the version."
 
-### Unit 226: T284
+### Unit 253: T284
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoreModulesR/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoreModulesR/V2.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T284 id = "T284"
-    order = 225
+    order = 252
     prerequisites = ["T206", "T217", "T283"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T284 and the passing recipes of its acceptance"}
@@ -3356,13 +3738,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A11](../010-public-api-functorial-transport/api-obligations.md#030-core-modules-r-a11), [A12](../010-public-api-functorial-transport/api-obligations.md#030-core-modules-r-a12) of 030-core-modules-r at all parameters of the [domain of version 2 of 030-core-modules-r](../010-public-api-functorial-transport/downstream-owners.md#030-core-modules-r-version-2). For the rows A01–A10 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T283."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoreModulesR/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoreModulesR.V2.completeReduction`, the conjunction for all 12 rows of the version."
 
-### Unit 227: T285
+### Unit 254: T285
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/BilWform/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/BilWform/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T285 id = "T285"
-    order = 226
+    order = 253
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T285 and the passing recipes of its acceptance"}
@@ -3370,13 +3752,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#031-bil-wform-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#031-bil-wform-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#031-bil-wform-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#031-bil-wform-a04) of 031-bil-wform at all parameters of the [domain of version 0 of 031-bil-wform](../010-public-api-functorial-transport/downstream-owners.md#031-bil-wform-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/BilWform/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.BilWform.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 228: T286
+### Unit 255: T286
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/BilWform/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/BilWform/V1.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T286 id = "T286"
-    order = 227
+    order = 254
     prerequisites = ["T206", "T217", "T285"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T286 and the passing recipes of its acceptance"}
@@ -3384,13 +3766,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A05](../010-public-api-functorial-transport/api-obligations.md#031-bil-wform-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#031-bil-wform-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#031-bil-wform-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#031-bil-wform-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#031-bil-wform-a09), [A10](../010-public-api-functorial-transport/api-obligations.md#031-bil-wform-a10) of 031-bil-wform at all parameters of the [domain of version 1 of 031-bil-wform](../010-public-api-functorial-transport/downstream-owners.md#031-bil-wform-version-1). For the rows A01–A04 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T285."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/BilWform/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.BilWform.V1.completeReduction`, the conjunction for all 10 rows of the version."
 
-### Unit 229: T691
+### Unit 256: T691
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/BilinModule/V0Part1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/BilinModule/V0Part1.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T691 id = "T691"
-    order = 228
+    order = 255
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T691 and the passing recipes of its acceptance"}
@@ -3398,13 +3780,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#032-bilin-module-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#032-bilin-module-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#032-bilin-module-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#032-bilin-module-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#032-bilin-module-a05) of 032-bilin-module at all parameters of the [domain of version 0 of 032-bilin-module](../010-public-api-functorial-transport/downstream-owners.md#032-bilin-module-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/BilinModule/V0Part1.lean passes. It contains the conjunction for the 5 rows of the record, without a hypothesis on them."
 
-### Unit 230: T287
+### Unit 257: T287
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/BilinModule/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/BilinModule/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T287 id = "T287"
-    order = 229
+    order = 256
     prerequisites = ["T206", "T217", "T691"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T287 and the passing recipes of its acceptance"}
@@ -3412,13 +3794,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A06](../010-public-api-functorial-transport/api-obligations.md#032-bilin-module-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#032-bilin-module-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#032-bilin-module-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#032-bilin-module-a09) of 032-bilin-module at all parameters of the [domain of version 0 of 032-bilin-module](../010-public-api-functorial-transport/downstream-owners.md#032-bilin-module-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/BilinModule/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.BilinModule.V0.completeReduction`, the conjunction for all 9 rows of the version."
 
-### Unit 231: T288
+### Unit 258: T288
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/BilinModule/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/BilinModule/V1.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T288 id = "T288"
-    order = 230
+    order = 257
     prerequisites = ["T206", "T217", "T287"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T288 and the passing recipes of its acceptance"}
@@ -3426,13 +3808,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A10](../010-public-api-functorial-transport/api-obligations.md#032-bilin-module-a10), [A11](../010-public-api-functorial-transport/api-obligations.md#032-bilin-module-a11), [A12](../010-public-api-functorial-transport/api-obligations.md#032-bilin-module-a12), [A13](../010-public-api-functorial-transport/api-obligations.md#032-bilin-module-a13) of 032-bilin-module at all parameters of the [domain of version 1 of 032-bilin-module](../010-public-api-functorial-transport/downstream-owners.md#032-bilin-module-version-1). For the rows A01–A09 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T287."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/BilinModule/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.BilinModule.V1.completeReduction`, the conjunction for all 13 rows of the version."
 
-### Unit 232: T289
+### Unit 259: T289
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/BilinModule/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/BilinModule/V2.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T289 id = "T289"
-    order = 231
+    order = 258
     prerequisites = ["T206", "T217", "T288"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T289 and the passing recipes of its acceptance"}
@@ -3448,13 +3830,13 @@ Acceptance: just test-push
 
 Role: formalization. Agent: frontier for the first version of a category, weaker for the later ones. The ordinary functor or map of a row is the declaration that the generated tasks of the category catalogue deliver. For each row the record states: the comparison on vertices, edges and functors of nerves with the maps of T218 (products, arrows, opposites, cores, slices, elements, full subcategories); for each action f of the row the equation c_out ∘ H(f) = N(f) ∘ c_in; preservation, mediators, inverses, quotients and conditions of the row; the squares with a later arrow and a later functor; substitution of dependent parameters; and the projections of points and lifts. The target is the nerve of the category of the row. No derived equivalence and no statement on colimits in another quasi-category is added. The fixed form is in [higher-obligations.md](higher-obligations.md#complete-version-comparison-instances) and in the sections of T204 to T217 there. The statements stand in the file with the ending `Statements.lean`, without a proof; the proof module imports it. The rows of the first record of a version are proved before the conjunction. The API of the category does not depend on these proofs. The items of these categories have the labels v2.70, v2.32, v2.38, v3.62, v3.94, v3.22, v3.85, v4.10, v4.45, v5.10.
 
-### Unit 233: T290
+### Unit 260: T290
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsBilinModule/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsBilinModule/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T290 id = "T290"
-    order = 232
+    order = 259
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T290 and the passing recipes of its acceptance"}
@@ -3462,13 +3844,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a05) of 033-arrows-bilin-module at all parameters of the [domain of version 0 of 033-arrows-bilin-module](../010-public-api-functorial-transport/downstream-owners.md#033-arrows-bilin-module-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsBilinModule/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ArrowsBilinModule.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 234: T291
+### Unit 261: T291
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsBilinModule/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsBilinModule/V1.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T291 id = "T291"
-    order = 233
+    order = 260
     prerequisites = ["T206", "T217", "T290"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T291 and the passing recipes of its acceptance"}
@@ -3476,13 +3858,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A06](../010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a09), [A10](../010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a10) of 033-arrows-bilin-module at all parameters of the [domain of version 1 of 033-arrows-bilin-module](../010-public-api-functorial-transport/downstream-owners.md#033-arrows-bilin-module-version-1). For the rows A01–A05 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T290."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsBilinModule/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ArrowsBilinModule.V1.completeReduction`, the conjunction for all 10 rows of the version."
 
-### Unit 235: T292
+### Unit 262: T292
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsBilinModule/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsBilinModule/V2.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T292 id = "T292"
-    order = 234
+    order = 261
     prerequisites = ["T206", "T217", "T291"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T292 and the passing recipes of its acceptance"}
@@ -3490,13 +3872,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A11](../010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a11) of 033-arrows-bilin-module at all parameters of the [domain of version 2 of 033-arrows-bilin-module](../010-public-api-functorial-transport/downstream-owners.md#033-arrows-bilin-module-version-2). For the rows A01–A10 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T291."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsBilinModule/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ArrowsBilinModule.V2.completeReduction`, the conjunction for all 11 rows of the version."
 
-### Unit 236: T293
+### Unit 263: T293
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/IntegralLattice/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/IntegralLattice/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T293 id = "T293"
-    order = 235
+    order = 262
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T293 and the passing recipes of its acceptance"}
@@ -3504,13 +3886,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#034-integral-lattice-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#034-integral-lattice-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#034-integral-lattice-a03) of 034-integral-lattice at all parameters of the [domain of version 0 of 034-integral-lattice](../010-public-api-functorial-transport/downstream-owners.md#034-integral-lattice-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/IntegralLattice/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.IntegralLattice.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 237: T294
+### Unit 264: T294
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/IntegralLattice/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/IntegralLattice/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T294 id = "T294"
-    order = 236
+    order = 263
     prerequisites = ["T206", "T217", "T293"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T294 and the passing recipes of its acceptance"}
@@ -3518,13 +3900,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A04](../010-public-api-functorial-transport/api-obligations.md#034-integral-lattice-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#034-integral-lattice-a05) of 034-integral-lattice at all parameters of the [domain of version 1 of 034-integral-lattice](../010-public-api-functorial-transport/downstream-owners.md#034-integral-lattice-version-1). For the rows A01–A03 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T293."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/IntegralLattice/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.IntegralLattice.V1.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 238: T295
+### Unit 265: T295
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/IntegralLattice/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/IntegralLattice/V2.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T295 id = "T295"
-    order = 237
+    order = 264
     prerequisites = ["T206", "T217", "T294"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T295 and the passing recipes of its acceptance"}
@@ -3532,13 +3914,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A06](../010-public-api-functorial-transport/api-obligations.md#034-integral-lattice-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#034-integral-lattice-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#034-integral-lattice-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#034-integral-lattice-a09), [A10](../010-public-api-functorial-transport/api-obligations.md#034-integral-lattice-a10) of 034-integral-lattice at all parameters of the [domain of version 2 of 034-integral-lattice](../010-public-api-functorial-transport/downstream-owners.md#034-integral-lattice-version-2). For the rows A01–A05 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T294."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/IntegralLattice/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.IntegralLattice.V2.completeReduction`, the conjunction for all 10 rows of the version."
 
-### Unit 239: T296
+### Unit 266: T296
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Algebras/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Algebras/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T296 id = "T296"
-    order = 238
+    order = 265
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T296 and the passing recipes of its acceptance"}
@@ -3546,13 +3928,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#035-algebras-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#035-algebras-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#035-algebras-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#035-algebras-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#035-algebras-a05) of 035-algebras at all parameters of the [domain of version 0 of 035-algebras](../010-public-api-functorial-transport/downstream-owners.md#035-algebras-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Algebras/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Algebras.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 240: T297
+### Unit 267: T297
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Algebras/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Algebras/V1.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T297 id = "T297"
-    order = 239
+    order = 266
     prerequisites = ["T206", "T217", "T296"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T297 and the passing recipes of its acceptance"}
@@ -3560,13 +3942,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A06](../010-public-api-functorial-transport/api-obligations.md#035-algebras-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#035-algebras-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#035-algebras-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#035-algebras-a09) of 035-algebras at all parameters of the [domain of version 1 of 035-algebras](../010-public-api-functorial-transport/downstream-owners.md#035-algebras-version-1). For the rows A01–A05 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T296."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Algebras/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Algebras.V1.completeReduction`, the conjunction for all 9 rows of the version."
 
-### Unit 241: T298
+### Unit 268: T298
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Schemes/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Schemes/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T298 id = "T298"
-    order = 240
+    order = 267
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T298 and the passing recipes of its acceptance"}
@@ -3574,13 +3956,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#036-schemes-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#036-schemes-a02) of 036-schemes at all parameters of the [domain of version 0 of 036-schemes](../010-public-api-functorial-transport/downstream-owners.md#036-schemes-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Schemes/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Schemes.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 242: T299
+### Unit 269: T299
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Schemes/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Schemes/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T299 id = "T299"
-    order = 241
+    order = 268
     prerequisites = ["T206", "T217", "T298"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T299 and the passing recipes of its acceptance"}
@@ -3588,13 +3970,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A03](../010-public-api-functorial-transport/api-obligations.md#036-schemes-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#036-schemes-a04) of 036-schemes at all parameters of the [domain of version 1 of 036-schemes](../010-public-api-functorial-transport/downstream-owners.md#036-schemes-version-1). For the rows A01–A02 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T298."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Schemes/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Schemes.V1.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 243: T300
+### Unit 270: T300
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SchemesOverRing/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SchemesOverRing/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T300 id = "T300"
-    order = 242
+    order = 269
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T300 and the passing recipes of its acceptance"}
@@ -3602,13 +3984,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#037-schemes-over-ring-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#037-schemes-over-ring-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#037-schemes-over-ring-a03) of 037-schemes-over-ring at all parameters of the [domain of version 0 of 037-schemes-over-ring](../010-public-api-functorial-transport/downstream-owners.md#037-schemes-over-ring-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SchemesOverRing/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SchemesOverRing.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 244: T301
+### Unit 271: T301
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SchemesOverRing/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SchemesOverRing/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T301 id = "T301"
-    order = 243
+    order = 270
     prerequisites = ["T206", "T217", "T300"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T301 and the passing recipes of its acceptance"}
@@ -3616,13 +3998,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A04](../010-public-api-functorial-transport/api-obligations.md#037-schemes-over-ring-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#037-schemes-over-ring-a05) of 037-schemes-over-ring at all parameters of the [domain of version 1 of 037-schemes-over-ring](../010-public-api-functorial-transport/downstream-owners.md#037-schemes-over-ring-version-1). For the rows A01–A03 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T300."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SchemesOverRing/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SchemesOverRing.V1.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 245: T302
+### Unit 272: T302
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/HausdorffTopologicalCommutativeMonoids/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/HausdorffTopologicalCommutativeMonoids/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T302 id = "T302"
-    order = 244
+    order = 271
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T302 and the passing recipes of its acceptance"}
@@ -3630,13 +4012,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#038-hausdorff-topological-commutative-monoids-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#038-hausdorff-topological-commutative-monoids-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#038-hausdorff-topological-commutative-monoids-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#038-hausdorff-topological-commutative-monoids-a04) of 038-hausdorff-topological-commutative-monoids at all parameters of the [domain of version 0 of 038-hausdorff-topological-commutative-monoids](../010-public-api-functorial-transport/downstream-owners.md#038-hausdorff-topological-commutative-monoids-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/HausdorffTopologicalCommutativeMonoids/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.HausdorffTopologicalCommutativeMonoids.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 246: T303
+### Unit 273: T303
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsGroups/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsGroups/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T303 id = "T303"
-    order = 245
+    order = 272
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T303 and the passing recipes of its acceptance"}
@@ -3644,13 +4026,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#039-arrows-groups-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#039-arrows-groups-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#039-arrows-groups-a03) of 039-arrows-groups at all parameters of the [domain of version 0 of 039-arrows-groups](../010-public-api-functorial-transport/downstream-owners.md#039-arrows-groups-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsGroups/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ArrowsGroups.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 247: T304
+### Unit 274: T304
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsGroups/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsGroups/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T304 id = "T304"
-    order = 246
+    order = 273
     prerequisites = ["T206", "T217", "T303"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T304 and the passing recipes of its acceptance"}
@@ -3658,13 +4040,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A04](../010-public-api-functorial-transport/api-obligations.md#039-arrows-groups-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#039-arrows-groups-a05) of 039-arrows-groups at all parameters of the [domain of version 1 of 039-arrows-groups](../010-public-api-functorial-transport/downstream-owners.md#039-arrows-groups-version-1). For the rows A01–A03 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T303."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsGroups/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ArrowsGroups.V1.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 248: T305
+### Unit 275: T305
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsGroups/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsGroups/V0.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T305 id = "T305"
-    order = 247
+    order = 274
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T305 and the passing recipes of its acceptance"}
@@ -3672,13 +4054,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a07) of 040-subobjects-groups at all parameters of the [domain of version 0 of 040-subobjects-groups](../010-public-api-functorial-transport/downstream-owners.md#040-subobjects-groups-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsGroups/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubobjectsGroups.V0.completeReduction`, the conjunction for all 7 rows of the version."
 
-### Unit 249: T306
+### Unit 276: T306
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsGroups/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsGroups/V1.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T306 id = "T306"
-    order = 248
+    order = 275
     prerequisites = ["T206", "T217", "T305"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T306 and the passing recipes of its acceptance"}
@@ -3686,13 +4068,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A08](../010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a09), [A10](../010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a10), [A11](../010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a11) of 040-subobjects-groups at all parameters of the [domain of version 1 of 040-subobjects-groups](../010-public-api-functorial-transport/downstream-owners.md#040-subobjects-groups-version-1). For the rows A01–A07 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T305."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsGroups/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubobjectsGroups.V1.completeReduction`, the conjunction for all 11 rows of the version."
 
-### Unit 250: T307
+### Unit 277: T307
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T307 id = "T307"
-    order = 249
+    order = 276
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T307 and the passing recipes of its acceptance"}
@@ -3700,13 +4082,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#041-arrows-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#041-arrows-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#041-arrows-sets-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#041-arrows-sets-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#041-arrows-sets-a05) of 041-arrows-sets at all parameters of the [domain of version 0 of 041-arrows-sets](../010-public-api-functorial-transport/downstream-owners.md#041-arrows-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ArrowsSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ArrowsSets.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 251: T308
+### Unit 278: T308
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSubobjectsSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSubobjectsSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T308 id = "T308"
-    order = 250
+    order = 277
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T308 and the passing recipes of its acceptance"}
@@ -3714,13 +4096,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#042-core-subobjects-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#042-core-subobjects-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#042-core-subobjects-sets-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#042-core-subobjects-sets-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#042-core-subobjects-sets-a05) of 042-core-subobjects-sets at all parameters of the [domain of version 0 of 042-core-subobjects-sets](../010-public-api-functorial-transport/downstream-owners.md#042-core-subobjects-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoreSubobjectsSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoreSubobjectsSets.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 252: T309
+### Unit 279: T309
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSubobjectsSets/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoreSubobjectsSets/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T309 id = "T309"
-    order = 251
+    order = 278
     prerequisites = ["T206", "T217", "T308"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T309 and the passing recipes of its acceptance"}
@@ -3728,13 +4110,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A06](../010-public-api-functorial-transport/api-obligations.md#042-core-subobjects-sets-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#042-core-subobjects-sets-a07) of 042-core-subobjects-sets at all parameters of the [domain of version 1 of 042-core-subobjects-sets](../010-public-api-functorial-transport/downstream-owners.md#042-core-subobjects-sets-version-1). For the rows A01–A05 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T308."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoreSubobjectsSets/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoreSubobjectsSets.V1.completeReduction`, the conjunction for all 7 rows of the version."
 
-### Unit 253: T310
+### Unit 280: T310
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubsetsPointPredicates/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubsetsPointPredicates/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T310 id = "T310"
-    order = 252
+    order = 279
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T310 and the passing recipes of its acceptance"}
@@ -3742,13 +4124,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#043-subsets-point-predicates-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#043-subsets-point-predicates-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#043-subsets-point-predicates-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#043-subsets-point-predicates-a04) of 043-subsets-point-predicates at all parameters of the [domain of version 0 of 043-subsets-point-predicates](../010-public-api-functorial-transport/downstream-owners.md#043-subsets-point-predicates-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubsetsPointPredicates/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubsetsPointPredicates.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 254: T311
+### Unit 281: T311
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubsetsPointPredicates/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubsetsPointPredicates/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T311 id = "T311"
-    order = 253
+    order = 280
     prerequisites = ["T206", "T217", "T310"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T311 and the passing recipes of its acceptance"}
@@ -3764,13 +4146,13 @@ Acceptance: just test-push
 
 Role: formalization. Agent: frontier for the first version of a category, weaker for the later ones. The ordinary functor or map of a row is the declaration that the generated tasks of the category catalogue deliver. For each row the record states: the comparison on vertices, edges and functors of nerves with the maps of T218 (products, arrows, opposites, cores, slices, elements, full subcategories); for each action f of the row the equation c_out ∘ H(f) = N(f) ∘ c_in; preservation, mediators, inverses, quotients and conditions of the row; the squares with a later arrow and a later functor; substitution of dependent parameters; and the projections of points and lifts. The target is the nerve of the category of the row. No derived equivalence and no statement on colimits in another quasi-category is added. The fixed form is in [higher-obligations.md](higher-obligations.md#complete-version-comparison-instances) and in the sections of T204 to T217 there. The statements stand in the file with the ending `Statements.lean`, without a proof; the proof module imports it. The rows of the first record of a version are proved before the conjunction. The API of the category does not depend on these proofs. The items of these categories have the labels v1.11, v1.14, v1.17, v1.7, v1.9, v2.85, v2.92, v2.105, v2.76, v2.77, v2.38, v2.45, v3.42, v4.45.
 
-### Unit 255: T312
+### Unit 282: T312
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubsetsSubsetPredicates/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubsetsSubsetPredicates/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T312 id = "T312"
-    order = 254
+    order = 281
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T312 and the passing recipes of its acceptance"}
@@ -3778,13 +4160,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#044-subsets-subset-predicates-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#044-subsets-subset-predicates-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#044-subsets-subset-predicates-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#044-subsets-subset-predicates-a04) of 044-subsets-subset-predicates at all parameters of the [domain of version 0 of 044-subsets-subset-predicates](../010-public-api-functorial-transport/downstream-owners.md#044-subsets-subset-predicates-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubsetsSubsetPredicates/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubsetsSubsetPredicates.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 256: T313
+### Unit 283: T313
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubsetsSubsetPredicates/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubsetsSubsetPredicates/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T313 id = "T313"
-    order = 255
+    order = 282
     prerequisites = ["T206", "T217", "T312"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T313 and the passing recipes of its acceptance"}
@@ -3792,13 +4174,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A05](../010-public-api-functorial-transport/api-obligations.md#044-subsets-subset-predicates-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#044-subsets-subset-predicates-a06) of 044-subsets-subset-predicates at all parameters of the [domain of version 1 of 044-subsets-subset-predicates](../010-public-api-functorial-transport/downstream-owners.md#044-subsets-subset-predicates-version-1). For the rows A01–A04 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T312."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubsetsSubsetPredicates/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubsetsSubsetPredicates.V1.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 257: T314
+### Unit 284: T314
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CountableSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CountableSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T314 id = "T314"
-    order = 256
+    order = 283
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T314 and the passing recipes of its acceptance"}
@@ -3806,13 +4188,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#045-countable-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#045-countable-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#045-countable-sets-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#045-countable-sets-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#045-countable-sets-a05) of 045-countable-sets at all parameters of the [domain of version 0 of 045-countable-sets](../010-public-api-functorial-transport/downstream-owners.md#045-countable-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CountableSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CountableSets.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 258: T315
+### Unit 285: T315
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CountableSets/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CountableSets/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T315 id = "T315"
-    order = 257
+    order = 284
     prerequisites = ["T206", "T217", "T314"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T315 and the passing recipes of its acceptance"}
@@ -3820,13 +4202,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A06](../010-public-api-functorial-transport/api-obligations.md#045-countable-sets-a06) of 045-countable-sets at all parameters of the [domain of version 1 of 045-countable-sets](../010-public-api-functorial-transport/downstream-owners.md#045-countable-sets-version-1). For the rows A01–A05 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T314."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CountableSets/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CountableSets.V1.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 259: T316
+### Unit 286: T316
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/EnumeratedSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/EnumeratedSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T316 id = "T316"
-    order = 258
+    order = 285
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T316 and the passing recipes of its acceptance"}
@@ -3834,13 +4216,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#046-enumerated-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#046-enumerated-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#046-enumerated-sets-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#046-enumerated-sets-a04) of 046-enumerated-sets at all parameters of the [domain of version 0 of 046-enumerated-sets](../010-public-api-functorial-transport/downstream-owners.md#046-enumerated-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/EnumeratedSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.EnumeratedSets.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 260: T317
+### Unit 287: T317
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/EnumeratedSets/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/EnumeratedSets/V1.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T317 id = "T317"
-    order = 259
+    order = 286
     prerequisites = ["T206", "T217", "T316"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T317 and the passing recipes of its acceptance"}
@@ -3848,13 +4230,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A05](../010-public-api-functorial-transport/api-obligations.md#046-enumerated-sets-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#046-enumerated-sets-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#046-enumerated-sets-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#046-enumerated-sets-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#046-enumerated-sets-a09) of 046-enumerated-sets at all parameters of the [domain of version 1 of 046-enumerated-sets](../010-public-api-functorial-transport/downstream-owners.md#046-enumerated-sets-version-1). For the rows A01–A04 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T316."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/EnumeratedSets/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.EnumeratedSets.V1.completeReduction`, the conjunction for all 9 rows of the version."
 
-### Unit 261: T692
+### Unit 288: T692
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/IdealsR/V0Part1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/IdealsR/V0Part1.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T692 id = "T692"
-    order = 260
+    order = 287
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T692 and the passing recipes of its acceptance"}
@@ -3862,13 +4244,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a07) of 047-ideals-r at all parameters of the [domain of version 0 of 047-ideals-r](../010-public-api-functorial-transport/downstream-owners.md#047-ideals-r-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/IdealsR/V0Part1.lean passes. It contains the conjunction for the 7 rows of the record, without a hypothesis on them."
 
-### Unit 262: T318
+### Unit 289: T318
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/IdealsR/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/IdealsR/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T318 id = "T318"
-    order = 261
+    order = 288
     prerequisites = ["T206", "T217", "T692"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T318 and the passing recipes of its acceptance"}
@@ -3876,13 +4258,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A08](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a08), [A09](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a09), [A10](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a10), [A11](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a11), [A12](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a12), [A13](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a13) of 047-ideals-r at all parameters of the [domain of version 0 of 047-ideals-r](../010-public-api-functorial-transport/downstream-owners.md#047-ideals-r-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/IdealsR/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.IdealsR.V0.completeReduction`, the conjunction for all 13 rows of the version."
 
-### Unit 263: T319
+### Unit 290: T319
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/IdealsR/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/IdealsR/V1.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T319 id = "T319"
-    order = 262
+    order = 289
     prerequisites = ["T206", "T217", "T318"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T319 and the passing recipes of its acceptance"}
@@ -3890,13 +4272,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A14](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a14), [A15](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a15), [A16](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a16), [A17](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a17), [A18](../010-public-api-functorial-transport/api-obligations.md#047-ideals-r-a18) of 047-ideals-r at all parameters of the [domain of version 1 of 047-ideals-r](../010-public-api-functorial-transport/downstream-owners.md#047-ideals-r-version-1). For the rows A01–A13 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T318."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/IdealsR/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.IdealsR.V1.completeReduction`, the conjunction for all 18 rows of the version."
 
-### Unit 264: T320
+### Unit 291: T320
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/QuotientsModulesR/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/QuotientsModulesR/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T320 id = "T320"
-    order = 263
+    order = 290
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T320 and the passing recipes of its acceptance"}
@@ -3904,13 +4286,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#048-quotients-modules-r-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#048-quotients-modules-r-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#048-quotients-modules-r-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#048-quotients-modules-r-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#048-quotients-modules-r-a05) of 048-quotients-modules-r at all parameters of the [domain of version 0 of 048-quotients-modules-r](../010-public-api-functorial-transport/downstream-owners.md#048-quotients-modules-r-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/QuotientsModulesR/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.QuotientsModulesR.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 265: T321
+### Unit 292: T321
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/QuotientsModulesR/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/QuotientsModulesR/V1.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T321 id = "T321"
-    order = 264
+    order = 291
     prerequisites = ["T206", "T217", "T320"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T321 and the passing recipes of its acceptance"}
@@ -3918,13 +4300,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A06](../010-public-api-functorial-transport/api-obligations.md#048-quotients-modules-r-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#048-quotients-modules-r-a07), [A08](../010-public-api-functorial-transport/api-obligations.md#048-quotients-modules-r-a08) of 048-quotients-modules-r at all parameters of the [domain of version 1 of 048-quotients-modules-r](../010-public-api-functorial-transport/downstream-owners.md#048-quotients-modules-r-version-1). For the rows A01–A05 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T320."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/QuotientsModulesR/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.QuotientsModulesR.V1.completeReduction`, the conjunction for all 8 rows of the version."
 
-### Unit 266: T322
+### Unit 293: T322
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/QuotientsModulesR/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/QuotientsModulesR/V2.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T322 id = "T322"
-    order = 265
+    order = 292
     prerequisites = ["T206", "T217", "T321"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T322 and the passing recipes of its acceptance"}
@@ -3932,13 +4314,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A09](../010-public-api-functorial-transport/api-obligations.md#048-quotients-modules-r-a09) of 048-quotients-modules-r at all parameters of the [domain of version 2 of 048-quotients-modules-r](../010-public-api-functorial-transport/downstream-owners.md#048-quotients-modules-r-version-2). For the rows A01–A08 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T321."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/QuotientsModulesR/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.QuotientsModulesR.V2.completeReduction`, the conjunction for all 9 rows of the version."
 
-### Unit 267: T323
+### Unit 294: T323
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ModulePoints/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ModulePoints/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T323 id = "T323"
-    order = 266
+    order = 293
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T323 and the passing recipes of its acceptance"}
@@ -3946,13 +4328,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#049-module-points-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#049-module-points-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#049-module-points-a03) of 049-module-points at all parameters of the [domain of version 0 of 049-module-points](../010-public-api-functorial-transport/downstream-owners.md#049-module-points-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ModulePoints/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ModulePoints.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 268: T324
+### Unit 295: T324
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ModulePoints/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ModulePoints/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T324 id = "T324"
-    order = 267
+    order = 294
     prerequisites = ["T206", "T217", "T323"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T324 and the passing recipes of its acceptance"}
@@ -3968,13 +4350,13 @@ Acceptance: just test-push
 
 Role: formalization. Agent: frontier for the first version of a category, weaker for the later ones. The ordinary functor or map of a row is the declaration that the generated tasks of the category catalogue deliver. For each row the record states: the comparison on vertices, edges and functors of nerves with the maps of T218 (products, arrows, opposites, cores, slices, elements, full subcategories); for each action f of the row the equation c_out ∘ H(f) = N(f) ∘ c_in; preservation, mediators, inverses, quotients and conditions of the row; the squares with a later arrow and a later functor; substitution of dependent parameters; and the projections of points and lifts. The target is the nerve of the category of the row. No derived equivalence and no statement on colimits in another quasi-category is added. The fixed form is in [higher-obligations.md](higher-obligations.md#complete-version-comparison-instances) and in the sections of T204 to T217 there. The statements stand in the file with the ending `Statements.lean`, without a proof; the proof module imports it. The rows of the first record of a version are proved before the conjunction. The API of the category does not depend on these proofs. The items of these categories have the labels v1.11, v1.14, v1.17, v1.7, v1.9, v2.85, v2.92, v2.105, v2.76, v2.77, v2.38, v2.45, v3.42, v4.45.
 
-### Unit 269: T325
+### Unit 296: T325
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsBilinModule/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsBilinModule/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T325 id = "T325"
-    order = 268
+    order = 295
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T325 and the passing recipes of its acceptance"}
@@ -3982,13 +4364,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#050-subobjects-bilin-module-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#050-subobjects-bilin-module-a02) of 050-subobjects-bilin-module at all parameters of the [domain of version 0 of 050-subobjects-bilin-module](../010-public-api-functorial-transport/downstream-owners.md#050-subobjects-bilin-module-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsBilinModule/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubobjectsBilinModule.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 270: T326
+### Unit 297: T326
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsBilinModule/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsBilinModule/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T326 id = "T326"
-    order = 269
+    order = 296
     prerequisites = ["T206", "T217", "T325"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T326 and the passing recipes of its acceptance"}
@@ -3996,13 +4378,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A03](../010-public-api-functorial-transport/api-obligations.md#050-subobjects-bilin-module-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#050-subobjects-bilin-module-a04) of 050-subobjects-bilin-module at all parameters of the [domain of version 1 of 050-subobjects-bilin-module](../010-public-api-functorial-transport/downstream-owners.md#050-subobjects-bilin-module-version-1). For the rows A01–A02 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T325."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsBilinModule/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubobjectsBilinModule.V1.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 271: T327
+### Unit 298: T327
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsBilinModule/V2Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsBilinModule/V2.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T327 id = "T327"
-    order = 270
+    order = 297
     prerequisites = ["T206", "T217", "T326"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T327 and the passing recipes of its acceptance"}
@@ -4010,13 +4392,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A05](../010-public-api-functorial-transport/api-obligations.md#050-subobjects-bilin-module-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#050-subobjects-bilin-module-a06) of 050-subobjects-bilin-module at all parameters of the [domain of version 2 of 050-subobjects-bilin-module](../010-public-api-functorial-transport/downstream-owners.md#050-subobjects-bilin-module-version-2). For the rows A01–A04 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T326."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SubobjectsBilinModule/V2.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SubobjectsBilinModule.V2.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 272: T328
+### Unit 299: T328
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/FreeCoverIndexed/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/FreeCoverIndexed/V0.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T328 id = "T328"
-    order = 271
+    order = 298
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T328 and the passing recipes of its acceptance"}
@@ -4024,13 +4406,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#051-free-cover-indexed-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#051-free-cover-indexed-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#051-free-cover-indexed-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#051-free-cover-indexed-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#051-free-cover-indexed-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#051-free-cover-indexed-a06), [A07](../010-public-api-functorial-transport/api-obligations.md#051-free-cover-indexed-a07) of 051-free-cover-indexed at all parameters of the [domain of version 0 of 051-free-cover-indexed](../010-public-api-functorial-transport/downstream-owners.md#051-free-cover-indexed-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/FreeCoverIndexed/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.FreeCoverIndexed.V0.completeReduction`, the conjunction for all 7 rows of the version."
 
-### Unit 273: T329
+### Unit 300: T329
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/FreeCoverIndexed/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/FreeCoverIndexed/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T329 id = "T329"
-    order = 272
+    order = 299
     prerequisites = ["T206", "T217", "T328"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T329 and the passing recipes of its acceptance"}
@@ -4038,13 +4420,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A08](../010-public-api-functorial-transport/api-obligations.md#051-free-cover-indexed-a08) of 051-free-cover-indexed at all parameters of the [domain of version 1 of 051-free-cover-indexed](../010-public-api-functorial-transport/downstream-owners.md#051-free-cover-indexed-version-1). For the rows A01–A07 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T328."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/FreeCoverIndexed/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.FreeCoverIndexed.V1.completeReduction`, the conjunction for all 8 rows of the version."
 
-### Unit 274: T330
+### Unit 301: T330
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/FreeCover/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/FreeCover/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T330 id = "T330"
-    order = 273
+    order = 300
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T330 and the passing recipes of its acceptance"}
@@ -4052,13 +4434,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#052-free-cover-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#052-free-cover-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#052-free-cover-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#052-free-cover-a04) of 052-free-cover at all parameters of the [domain of version 0 of 052-free-cover](../010-public-api-functorial-transport/downstream-owners.md#052-free-cover-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/FreeCover/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.FreeCover.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 275: T331
+### Unit 302: T331
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/FreeCover/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/FreeCover/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T331 id = "T331"
-    order = 274
+    order = 301
     prerequisites = ["T206", "T217", "T330"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T331 and the passing recipes of its acceptance"}
@@ -4066,13 +4448,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A05](../010-public-api-functorial-transport/api-obligations.md#052-free-cover-a05) of 052-free-cover at all parameters of the [domain of version 1 of 052-free-cover](../010-public-api-functorial-transport/downstream-owners.md#052-free-cover-version-1). For the rows A01–A04 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T330."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/FreeCover/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.FreeCover.V1.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 276: T332
+### Unit 303: T332
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/BasedModuleIndexed/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/BasedModuleIndexed/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T332 id = "T332"
-    order = 275
+    order = 302
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T332 and the passing recipes of its acceptance"}
@@ -4080,13 +4462,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#053-based-module-indexed-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#053-based-module-indexed-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#053-based-module-indexed-a03) of 053-based-module-indexed at all parameters of the [domain of version 0 of 053-based-module-indexed](../010-public-api-functorial-transport/downstream-owners.md#053-based-module-indexed-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/BasedModuleIndexed/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.BasedModuleIndexed.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 277: T333
+### Unit 304: T333
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/BasedModule/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/BasedModule/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T333 id = "T333"
-    order = 276
+    order = 303
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T333 and the passing recipes of its acceptance"}
@@ -4102,13 +4484,13 @@ Acceptance: just test-push
 
 Role: formalization. Agent: frontier for the first version of a category, weaker for the later ones. The ordinary functor or map of a row is the declaration that the generated tasks of the category catalogue deliver. For each row the record states: the comparison on vertices, edges and functors of nerves with the maps of T218 (products, arrows, opposites, cores, slices, elements, full subcategories); for each action f of the row the equation c_out ∘ H(f) = N(f) ∘ c_in; preservation, mediators, inverses, quotients and conditions of the row; the squares with a later arrow and a later functor; substitution of dependent parameters; and the projections of points and lifts. The target is the nerve of the category of the row. No derived equivalence and no statement on colimits in another quasi-category is added. The fixed form is in [higher-obligations.md](higher-obligations.md#complete-version-comparison-instances) and in the sections of T204 to T217 there. The statements stand in the file with the ending `Statements.lean`, without a proof; the proof module imports it. The rows of the first record of a version are proved before the conjunction. The API of the category does not depend on these proofs. The items of these categories have the labels v1.12, v1.5, v2.70, v2.85, v2.92, v2.105, v2.56, v2.76, v2.41, v2.45, v2.48, v3.62, v3.74, v5.26.
 
-### Unit 278: T334
+### Unit 305: T334
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoordIndexed/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoordIndexed/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T334 id = "T334"
-    order = 277
+    order = 304
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T334 and the passing recipes of its acceptance"}
@@ -4116,13 +4498,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#055-coord-indexed-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#055-coord-indexed-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#055-coord-indexed-a03) of 055-coord-indexed at all parameters of the [domain of version 0 of 055-coord-indexed](../010-public-api-functorial-transport/downstream-owners.md#055-coord-indexed-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoordIndexed/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoordIndexed.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 279: T335
+### Unit 306: T335
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Coord/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Coord/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T335 id = "T335"
-    order = 278
+    order = 305
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T335 and the passing recipes of its acceptance"}
@@ -4130,13 +4512,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#056-coord-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#056-coord-a02) of 056-coord at all parameters of the [domain of version 0 of 056-coord](../010-public-api-functorial-transport/downstream-owners.md#056-coord-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Coord/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Coord.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 280: T336
+### Unit 307: T336
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/FreeModules/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/FreeModules/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T336 id = "T336"
-    order = 279
+    order = 306
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T336 and the passing recipes of its acceptance"}
@@ -4144,13 +4526,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#057-free-modules-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#057-free-modules-a02) of 057-free-modules at all parameters of the [domain of version 0 of 057-free-modules](../010-public-api-functorial-transport/downstream-owners.md#057-free-modules-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/FreeModules/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.FreeModules.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 281: T337
+### Unit 308: T337
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/FinitelyGeneratedModules/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/FinitelyGeneratedModules/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T337 id = "T337"
-    order = 280
+    order = 307
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T337 and the passing recipes of its acceptance"}
@@ -4158,13 +4540,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#058-finitely-generated-modules-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#058-finitely-generated-modules-a02) of 058-finitely-generated-modules at all parameters of the [domain of version 0 of 058-finitely-generated-modules](../010-public-api-functorial-transport/downstream-owners.md#058-finitely-generated-modules-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/FinitelyGeneratedModules/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.FinitelyGeneratedModules.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 282: T338
+### Unit 309: T338
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/FiniteRankModules/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/FiniteRankModules/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T338 id = "T338"
-    order = 281
+    order = 308
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T338 and the passing recipes of its acceptance"}
@@ -4172,13 +4554,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#059-finite-rank-modules-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#059-finite-rank-modules-a02) of 059-finite-rank-modules at all parameters of the [domain of version 0 of 059-finite-rank-modules](../010-public-api-functorial-transport/downstream-owners.md#059-finite-rank-modules-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/FiniteRankModules/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.FiniteRankModules.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 283: T339
+### Unit 310: T339
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SliceSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SliceSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T339 id = "T339"
-    order = 282
+    order = 309
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T339 and the passing recipes of its acceptance"}
@@ -4186,13 +4568,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#060-slice-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#060-slice-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#060-slice-sets-a03) of 060-slice-sets at all parameters of the [domain of version 0 of 060-slice-sets](../010-public-api-functorial-transport/downstream-owners.md#060-slice-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/SliceSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.SliceSets.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 284: T340
+### Unit 311: T340
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CosliceSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CosliceSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T340 id = "T340"
-    order = 283
+    order = 310
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T340 and the passing recipes of its acceptance"}
@@ -4200,13 +4582,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#061-coslice-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#061-coslice-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#061-coslice-sets-a03) of 061-coslice-sets at all parameters of the [domain of version 0 of 061-coslice-sets](../010-public-api-functorial-transport/downstream-owners.md#061-coslice-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CosliceSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CosliceSets.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 285: T341
+### Unit 312: T341
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/PointedSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/PointedSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T341 id = "T341"
-    order = 284
+    order = 311
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T341 and the passing recipes of its acceptance"}
@@ -4214,13 +4596,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#062-pointed-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#062-pointed-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#062-pointed-sets-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#062-pointed-sets-a04) of 062-pointed-sets at all parameters of the [domain of version 0 of 062-pointed-sets](../010-public-api-functorial-transport/downstream-owners.md#062-pointed-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/PointedSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.PointedSets.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 286: T342
+### Unit 313: T342
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CorePointedSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CorePointedSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T342 id = "T342"
-    order = 285
+    order = 312
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T342 and the passing recipes of its acceptance"}
@@ -4228,13 +4610,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#063-core-pointed-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#063-core-pointed-sets-a02) of 063-core-pointed-sets at all parameters of the [domain of version 0 of 063-core-pointed-sets](../010-public-api-functorial-transport/downstream-owners.md#063-core-pointed-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CorePointedSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CorePointedSets.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 287: T343
+### Unit 314: T343
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/EndofunctorsSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/EndofunctorsSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T343 id = "T343"
-    order = 286
+    order = 313
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T343 and the passing recipes of its acceptance"}
@@ -4242,13 +4624,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#064-endofunctors-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#064-endofunctors-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#064-endofunctors-sets-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#064-endofunctors-sets-a04) of 064-endofunctors-sets at all parameters of the [domain of version 0 of 064-endofunctors-sets](../010-public-api-functorial-transport/downstream-owners.md#064-endofunctors-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/EndofunctorsSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.EndofunctorsSets.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 288: T344
+### Unit 315: T344
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/EndofunctorsSets/V1Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/EndofunctorsSets/V1.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T344 id = "T344"
-    order = 287
+    order = 314
     prerequisites = ["T206", "T217", "T343"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T344 and the passing recipes of its acceptance"}
@@ -4256,13 +4638,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A05](../010-public-api-functorial-transport/api-obligations.md#064-endofunctors-sets-a05) of 064-endofunctors-sets at all parameters of the [domain of version 1 of 064-endofunctors-sets](../010-public-api-functorial-transport/downstream-owners.md#064-endofunctors-sets-version-1). For the rows A01–A04 of the earlier versions prove the statement on the part of the domain that this version adds; on the old part use T343."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/EndofunctorsSets/V1.lean passes; it contains `CasCatalogue.HigherChecks.Instances.EndofunctorsSets.V1.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 289: T345
+### Unit 316: T345
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/WellOrderedSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/WellOrderedSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T345 id = "T345"
-    order = 288
+    order = 315
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T345 and the passing recipes of its acceptance"}
@@ -4270,13 +4652,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#065-well-ordered-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#065-well-ordered-sets-a02) of 065-well-ordered-sets at all parameters of the [domain of version 0 of 065-well-ordered-sets](../010-public-api-functorial-transport/downstream-owners.md#065-well-ordered-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/WellOrderedSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.WellOrderedSets.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 290: T346
+### Unit 317: T346
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CoreWellOrderedSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CoreWellOrderedSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T346 id = "T346"
-    order = 289
+    order = 316
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T346 and the passing recipes of its acceptance"}
@@ -4284,13 +4666,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#066-core-well-ordered-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#066-core-well-ordered-sets-a02) of 066-core-well-ordered-sets at all parameters of the [domain of version 0 of 066-core-well-ordered-sets](../010-public-api-functorial-transport/downstream-owners.md#066-core-well-ordered-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CoreWellOrderedSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CoreWellOrderedSets.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 291: T347
+### Unit 318: T347
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/EnumeratedMonotoneSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/EnumeratedMonotoneSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T347 id = "T347"
-    order = 290
+    order = 317
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T347 and the passing recipes of its acceptance"}
@@ -4298,13 +4680,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#067-enumerated-monotone-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#067-enumerated-monotone-sets-a02) of 067-enumerated-monotone-sets at all parameters of the [domain of version 0 of 067-enumerated-monotone-sets](../010-public-api-functorial-transport/downstream-owners.md#067-enumerated-monotone-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/EnumeratedMonotoneSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.EnumeratedMonotoneSets.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 292: T348
+### Unit 319: T348
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Ordinals/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Ordinals/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T348 id = "T348"
-    order = 291
+    order = 318
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T348 and the passing recipes of its acceptance"}
@@ -4312,13 +4694,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#068-ordinals-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#068-ordinals-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#068-ordinals-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#068-ordinals-a04) of 068-ordinals at all parameters of the [domain of version 0 of 068-ordinals](../010-public-api-functorial-transport/downstream-owners.md#068-ordinals-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Ordinals/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Ordinals.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 293: T349
+### Unit 320: T349
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/MagmasWithTwoOperations/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/MagmasWithTwoOperations/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T349 id = "T349"
-    order = 292
+    order = 319
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T349 and the passing recipes of its acceptance"}
@@ -4326,13 +4708,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#069-magmas-with-two-operations-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#069-magmas-with-two-operations-a02) of 069-magmas-with-two-operations at all parameters of the [domain of version 0 of 069-magmas-with-two-operations](../010-public-api-functorial-transport/downstream-owners.md#069-magmas-with-two-operations-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/MagmasWithTwoOperations/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.MagmasWithTwoOperations.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 294: T350
+### Unit 321: T350
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/DivisionRings/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/DivisionRings/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T350 id = "T350"
-    order = 293
+    order = 320
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T350 and the passing recipes of its acceptance"}
@@ -4340,13 +4722,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#070-division-rings-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#070-division-rings-a02) of 070-division-rings at all parameters of the [domain of version 0 of 070-division-rings](../010-public-api-functorial-transport/downstream-owners.md#070-division-rings-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/DivisionRings/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.DivisionRings.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 295: T351
+### Unit 322: T351
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesOverRingsExt/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ModulesOverRingsExt/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T351 id = "T351"
-    order = 294
+    order = 321
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T351 and the passing recipes of its acceptance"}
@@ -4354,13 +4736,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#071-modules-over-rings-ext-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#071-modules-over-rings-ext-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#071-modules-over-rings-ext-a03) of 071-modules-over-rings-ext at all parameters of the [domain of version 0 of 071-modules-over-rings-ext](../010-public-api-functorial-transport/downstream-owners.md#071-modules-over-rings-ext-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ModulesOverRingsExt/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ModulesOverRingsExt.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 296: T352
+### Unit 323: T352
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/TorsionFreeModules/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/TorsionFreeModules/V0.lean`, `LeanCategories/All.lean`
 Budget: 1h
 
 - [ ] T352 id = "T352"
-    order = 295
+    order = 322
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T352 and the passing recipes of its acceptance"}
@@ -4368,13 +4750,13 @@ Budget: 1h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#072-torsion-free-modules-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#072-torsion-free-modules-a02) of 072-torsion-free-modules at all parameters of the [domain of version 0 of 072-torsion-free-modules](../010-public-api-functorial-transport/downstream-owners.md#072-torsion-free-modules-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/TorsionFreeModules/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.TorsionFreeModules.V0.completeReduction`, the conjunction for all 2 rows of the version."
 
-### Unit 297: T353
+### Unit 324: T353
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/QuotientsSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/QuotientsSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T353 id = "T353"
-    order = 296
+    order = 323
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T353 and the passing recipes of its acceptance"}
@@ -4382,13 +4764,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#073-quotients-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#073-quotients-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#073-quotients-sets-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#073-quotients-sets-a04) of 073-quotients-sets at all parameters of the [domain of version 0 of 073-quotients-sets](../010-public-api-functorial-transport/downstream-owners.md#073-quotients-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/QuotientsSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.QuotientsSets.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 298: T354
+### Unit 325: T354
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/GroupActionsSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/GroupActionsSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T354 id = "T354"
-    order = 297
+    order = 324
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T354 and the passing recipes of its acceptance"}
@@ -4396,13 +4778,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#074-group-actions-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#074-group-actions-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#074-group-actions-sets-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#074-group-actions-sets-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#074-group-actions-sets-a05) of 074-group-actions-sets at all parameters of the [domain of version 0 of 074-group-actions-sets](../010-public-api-functorial-transport/downstream-owners.md#074-group-actions-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/GroupActionsSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.GroupActionsSets.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 299: T355
+### Unit 326: T355
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/AssociativeUnitalAlgebras/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/AssociativeUnitalAlgebras/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T355 id = "T355"
-    order = 298
+    order = 325
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T355 and the passing recipes of its acceptance"}
@@ -4410,13 +4792,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#075-associative-unital-algebras-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#075-associative-unital-algebras-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#075-associative-unital-algebras-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#075-associative-unital-algebras-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#075-associative-unital-algebras-a05) of 075-associative-unital-algebras at all parameters of the [domain of version 0 of 075-associative-unital-algebras](../010-public-api-functorial-transport/downstream-owners.md#075-associative-unital-algebras-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/AssociativeUnitalAlgebras/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.AssociativeUnitalAlgebras.V0.completeReduction`, the conjunction for all 5 rows of the version."
 
-### Unit 300: T356
+### Unit 327: T356
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/BialgebrasAndHopfAlgebras/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/BialgebrasAndHopfAlgebras/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T356 id = "T356"
-    order = 299
+    order = 326
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T356 and the passing recipes of its acceptance"}
@@ -4424,13 +4806,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#076-bialgebras-and-hopf-algebras-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#076-bialgebras-and-hopf-algebras-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#076-bialgebras-and-hopf-algebras-a03) of 076-bialgebras-and-hopf-algebras at all parameters of the [domain of version 0 of 076-bialgebras-and-hopf-algebras](../010-public-api-functorial-transport/downstream-owners.md#076-bialgebras-and-hopf-algebras-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/BialgebrasAndHopfAlgebras/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.BialgebrasAndHopfAlgebras.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 301: T357
+### Unit 328: T357
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Bimodules/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Bimodules/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T357 id = "T357"
-    order = 300
+    order = 327
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T357 and the passing recipes of its acceptance"}
@@ -4438,13 +4820,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#077-bimodules-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#077-bimodules-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#077-bimodules-a03) of 077-bimodules at all parameters of the [domain of version 0 of 077-bimodules](../010-public-api-functorial-transport/downstream-owners.md#077-bimodules-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Bimodules/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Bimodules.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 302: T358
+### Unit 329: T358
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/GradedModules/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/GradedModules/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T358 id = "T358"
-    order = 301
+    order = 328
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T358 and the passing recipes of its acceptance"}
@@ -4452,13 +4834,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#078-graded-modules-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#078-graded-modules-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#078-graded-modules-a03) of 078-graded-modules at all parameters of the [domain of version 0 of 078-graded-modules](../010-public-api-functorial-transport/downstream-owners.md#078-graded-modules-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/GradedModules/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.GradedModules.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 303: T359
+### Unit 330: T359
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/FilteredModules/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/FilteredModules/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T359 id = "T359"
-    order = 302
+    order = 329
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T359 and the passing recipes of its acceptance"}
@@ -4466,13 +4848,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#079-filtered-modules-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#079-filtered-modules-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#079-filtered-modules-a03) of 079-filtered-modules at all parameters of the [domain of version 0 of 079-filtered-modules](../010-public-api-functorial-transport/downstream-owners.md#079-filtered-modules-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/FilteredModules/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.FilteredModules.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 304: T360
+### Unit 331: T360
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/SuperModules/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/SuperModules/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T360 id = "T360"
-    order = 303
+    order = 330
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T360 and the passing recipes of its acceptance"}
@@ -4488,13 +4870,13 @@ Acceptance: just test-push
 
 Role: formalization. Agent: frontier for the first version of a category, weaker for the later ones. The ordinary functor or map of a row is the declaration that the generated tasks of the category catalogue deliver. For each row the record states: the comparison on vertices, edges and functors of nerves with the maps of T218 (products, arrows, opposites, cores, slices, elements, full subcategories); for each action f of the row the equation c_out ∘ H(f) = N(f) ∘ c_in; preservation, mediators, inverses, quotients and conditions of the row; the squares with a later arrow and a later functor; substitution of dependent parameters; and the projections of points and lifts. The target is the nerve of the category of the row. No derived equivalence and no statement on colimits in another quasi-category is added. The fixed form is in [higher-obligations.md](higher-obligations.md#complete-version-comparison-instances) and in the sections of T204 to T217 there. The statements stand in the file with the ending `Statements.lean`, without a proof; the proof module imports it. The rows of the first record of a version are proved before the conjunction. The API of the category does not depend on these proofs. The items of these categories have the labels v1.12, v1.19, v2.70, v2.92, v2.38, v3.74, v3.22, v3.85.
 
-### Unit 305: T361
+### Unit 332: T361
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/ComplexesModules/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/ComplexesModules/V0.lean`, `LeanCategories/All.lean`
 Budget: 4h
 
 - [ ] T361 id = "T361"
-    order = 304
+    order = 331
     prerequisites = ["T206", "T217", "T208"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T361 and the passing recipes of its acceptance"}
@@ -4502,13 +4884,13 @@ Budget: 4h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#081-complexes-modules-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#081-complexes-modules-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#081-complexes-modules-a03) of 081-complexes-modules at all parameters of the [domain of version 0 of 081-complexes-modules](../010-public-api-functorial-transport/downstream-owners.md#081-complexes-modules-version-0). Additional comparisons: A01: the comparisons of terms, differentials, shift and finite sums; A02: cycles, boundaries, homology as quotient, χ of T370, and α, γ of T371 after a change of rings; A03: β of T372 for the total complex with signs, κ of T370 for cones, the augmentation and the two examples of T208."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/ComplexesModules/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.ComplexesModules.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 306: T362
+### Unit 333: T362
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/TopologicalSpaces/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/TopologicalSpaces/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T362 id = "T362"
-    order = 305
+    order = 332
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T362 and the passing recipes of its acceptance"}
@@ -4516,13 +4898,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#082-topological-spaces-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#082-topological-spaces-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#082-topological-spaces-a03) of 082-topological-spaces at all parameters of the [domain of version 0 of 082-topological-spaces](../010-public-api-functorial-transport/downstream-owners.md#082-topological-spaces-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/TopologicalSpaces/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.TopologicalSpaces.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 307: T363
+### Unit 334: T363
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/MetricSpaces/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/MetricSpaces/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T363 id = "T363"
-    order = 306
+    order = 333
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T363 and the passing recipes of its acceptance"}
@@ -4530,13 +4912,13 @@ Budget: 3h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#083-metric-spaces-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#083-metric-spaces-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#083-metric-spaces-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#083-metric-spaces-a04), [A05](../010-public-api-functorial-transport/api-obligations.md#083-metric-spaces-a05), [A06](../010-public-api-functorial-transport/api-obligations.md#083-metric-spaces-a06) of 083-metric-spaces at all parameters of the [domain of version 0 of 083-metric-spaces](../010-public-api-functorial-transport/downstream-owners.md#083-metric-spaces-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/MetricSpaces/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.MetricSpaces.V0.completeReduction`, the conjunction for all 6 rows of the version."
 
-### Unit 308: T364
+### Unit 335: T364
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/GroupModules/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/GroupModules/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T364 id = "T364"
-    order = 307
+    order = 334
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T364 and the passing recipes of its acceptance"}
@@ -4544,13 +4926,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#084-group-modules-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#084-group-modules-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#084-group-modules-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#084-group-modules-a04) of 084-group-modules at all parameters of the [domain of version 0 of 084-group-modules](../010-public-api-functorial-transport/downstream-owners.md#084-group-modules-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/GroupModules/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.GroupModules.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 309: T365
+### Unit 336: T365
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/CyclicModules/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/CyclicModules/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T365 id = "T365"
-    order = 308
+    order = 335
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T365 and the passing recipes of its acceptance"}
@@ -4558,13 +4940,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#085-cyclic-modules-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#085-cyclic-modules-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#085-cyclic-modules-a03) of 085-cyclic-modules at all parameters of the [domain of version 0 of 085-cyclic-modules](../010-public-api-functorial-transport/downstream-owners.md#085-cyclic-modules-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/CyclicModules/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.CyclicModules.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 310: T366
+### Unit 337: T366
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/Torsors/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/Torsors/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T366 id = "T366"
-    order = 309
+    order = 336
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T366 and the passing recipes of its acceptance"}
@@ -4572,13 +4954,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#086-torsors-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#086-torsors-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#086-torsors-a03) of 086-torsors at all parameters of the [domain of version 0 of 086-torsors](../010-public-api-functorial-transport/downstream-owners.md#086-torsors-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/Torsors/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.Torsors.V0.completeReduction`, the conjunction for all 3 rows of the version."
 
-### Unit 311: T367
+### Unit 338: T367
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/MonoSets/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/MonoSets/V0.lean`, `LeanCategories/All.lean`
 Budget: 2h
 
 - [ ] T367 id = "T367"
-    order = 310
+    order = 337
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T367 and the passing recipes of its acceptance"}
@@ -4586,13 +4968,13 @@ Budget: 2h
     description = "Prove the comparison with nerves for the rows [A01](../010-public-api-functorial-transport/api-obligations.md#087-mono-sets-a01), [A02](../010-public-api-functorial-transport/api-obligations.md#087-mono-sets-a02), [A03](../010-public-api-functorial-transport/api-obligations.md#087-mono-sets-a03), [A04](../010-public-api-functorial-transport/api-obligations.md#087-mono-sets-a04) of 087-mono-sets at all parameters of the [domain of version 0 of 087-mono-sets](../010-public-api-functorial-transport/downstream-owners.md#087-mono-sets-version-0)."
     acceptance = "just test-file on LeanCategories/Catalogue/Higher/Checks/Instances/MonoSets/V0.lean passes; it contains `CasCatalogue.HigherChecks.Instances.MonoSets.V0.completeReduction`, the conjunction for all 4 rows of the version."
 
-### Unit 312: T368
+### Unit 339: T368
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Instances/AbelianGroups/V0Statements.lean`, `LeanCategories/Catalogue/Higher/Checks/Instances/AbelianGroups/V0.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T368 id = "T368"
-    order = 311
+    order = 338
     prerequisites = ["T206", "T217"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T368 and the passing recipes of its acceptance"}
@@ -4608,13 +4990,13 @@ Acceptance: just test-ci
 
 Role: formalization. Agent: frontier. The mathematical statements are in [higher-obligations.md](higher-obligations.md); each record names its section, and the formulas of that section are part of the record. New definitions extend the simplicial sets and quasi-categories of the pinned Mathlib in `LeanCategories/CategoryTheory/Higher/`. A statement is not assumed as a field of a structure.
 
-### Unit 313: T207
+### Unit 340: T207
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/ReductionAdequacy.lean`, `LeanCategories/All.lean`
 Budget: 3h
 
 - [ ] T207 id = "T207"
-    order = 312
+    order = 339
     prerequisites = ["T205", "T206", "T208", "T217", "T220", "T221", "T222", "T223", "T224", "T225", "T226", "T227", "T228", "T229", "T230", "T231", "T232", "T233", "T234", "T235", "T236", "T237", "T238", "T239", "T240", "T241", "T242", "T243", "T244", "T245", "T246", "T247", "T248", "T249", "T250", "T251", "T252", "T253", "T254", "T255", "T256", "T257", "T258", "T259", "T260", "T261", "T262", "T263", "T264", "T265", "T266", "T267", "T268", "T269", "T270", "T271", "T272", "T273", "T274", "T275", "T276", "T277", "T278", "T279", "T280", "T281", "T282", "T283", "T284", "T285", "T286", "T287", "T288", "T289", "T290", "T291", "T292", "T293", "T294", "T295", "T296", "T297", "T298", "T299", "T300", "T301", "T302", "T303", "T304", "T305", "T306", "T307", "T308", "T309", "T310", "T311", "T312", "T313", "T314", "T315", "T316", "T317", "T318", "T319", "T320", "T321", "T322", "T323", "T324", "T325", "T326", "T327", "T328", "T329", "T330", "T331", "T332", "T333", "T334", "T335", "T336", "T337", "T338", "T339", "T340", "T341", "T342", "T343", "T344", "T345", "T346", "T347", "T348", "T349", "T350", "T351", "T352", "T353", "T354", "T355", "T356", "T357", "T358", "T359", "T360", "T361", "T362", "T363", "T364", "T365", "T366", "T367", "T368"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T207 and the passing recipes of its acceptance"}
@@ -4622,13 +5004,13 @@ Budget: 3h
     description = "State and prove `CasCatalogue.HigherChecks.H207.compositionalAdequacy`: the generic theorem T217, the comparisons of the 149 versions and the classifiers of T205 give the comparison of every composed expression over the declared rows. Section [higher-obligations.md](higher-obligations.md#h207--compositional-adequacy-of-declared-reductions) (H207)."
     acceptance = "just test-file on ReductionAdequacy.lean passes; every comparison of a primitive that T217 has as a hypothesis is replaced by a theorem of T220 to T368 or T205."
 
-### Unit 314: T209
+### Unit 341: T209
 
 Paths: `LeanCategories/Catalogue/Higher/Checks/Release.lean`, `LeanCategories/All.lean`, `Integration/RegistryConsumer/HigherInterface.lean`
 Budget: 3h
 
 - [ ] T209 id = "T209"
-    order = 313
+    order = 340
     prerequisites = ["T204", "T205", "T206", "T207", "T208"]
     requirements = ["FR-009", "FR-012"]
     evidence = {"pending": "the commit that implements T209 and the passing recipes of its acceptance"}
