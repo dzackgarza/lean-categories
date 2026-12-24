@@ -1947,7 +1947,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/ResidueFour.lean`
 Budget: 0.5h
 
-- [ ] T715 id = "T715"
+- [x] T715 id = "T715"
     order = 131
     prerequisites = []
     requirements = ["FR-019"]
