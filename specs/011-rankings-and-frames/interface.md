@@ -181,8 +181,10 @@ abbrev rankedIntegers : RankedSet := ⟨ℤ, .omega, intRanking⟩
 theorem intRanking_ofNat (n : ℕ) : intRanking.rank (n : ℤ) = 2 * n
 theorem intRanking_negSucc (n : ℕ) : intRanking.rank (Int.negSucc n) = 2 * n + 1
 theorem intRanking_eq_denumerable : intRanking.rank = Denumerable.eqv ℤ
-theorem card_eq (E : RankedSet) {n : ℕ} (h : E.shape = .finite n) : Nat.card E.carrier = n   -- in `RankedSet`
-theorem infinite (E : RankedSet) (h : E.shape = .omega) : Infinite E.carrier                  -- in `RankedSet`
+namespace RankedSet
+theorem card_eq (E : RankedSet) {n : ℕ} (h : E.shape = .finite n) : Nat.card E.carrier = n
+theorem infinite (E : RankedSet) (h : E.shape = .omega) : Infinite E.carrier
+end RankedSet
 ```
 
 Values of `rankedIntegers`, all by evaluation: positions 0 to 7 hold 0, −1, 1, −2, 2, −3, 3, −4; the rank of 7 is 14, of −3 is 5, of −41 is 81, of 1000 is 2000.
