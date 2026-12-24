@@ -1,2 +1,3 @@
 {"unit": "005/T698", "at": "2026-12-24T18:53:49Z", "what": "candidate", "sha": "eec6fbb779ea5bba36b539582208a806985ada2d", "writers": ["an unrecorded agent"]}
 {"unit": "005/T698", "at": "2026-12-24T19:04:29Z", "what": "checking", "sha": "eec6fbb779ea5bba36b539582208a806985ada2d", "run": "check-1798139215072"}
+{"unit": "005/T698", "at": "2026-12-24T19:11:26Z", "what": "passed", "sha": "eec6fbb779ea5bba36b539582208a806985ada2d"}
