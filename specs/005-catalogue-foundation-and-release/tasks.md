@@ -1503,7 +1503,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/RouteComparisons/Comparison.lean`
 Budget: 1h
 
-- [ ] T920 id = "T920"
+- [x] T920 id = "T920"
     order = 100
     prerequisites = ["T706"]
     requirements = ["FR-019"]
