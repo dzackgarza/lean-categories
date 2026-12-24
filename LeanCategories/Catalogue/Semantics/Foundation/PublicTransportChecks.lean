@@ -198,4 +198,53 @@ theorem pointedConstructors : PointedConstructors where
   unit _ := rfl
   counit _ := rfl
 
+/-! ## T004 -/
+
+/-- The constant map `fin 2 ⟶ fin 1`, which is not injective. -/
+def collapse : fin 2 ⟶ fin 1 := TypeCat.ofHom fun _ => 0
+
+/-- Free pointing and its laws (T004). -/
+structure FreePointingLaws : Prop where
+  obj : ∀ X : Sets.{0}, freePointing.obj X = pointed (sumObj X (fin 1)) (sumInr X (fin 1))
+  map : ∀ {X Y : Sets.{0}} (f : X ⟶ Y), (freePointing.map f).hom = sumMap f (𝟙 (fin 1))
+  map_id : ∀ X : Sets.{0}, freePointing.map (𝟙 X) = 𝟙 (freePointing.obj X)
+  map_comp : ∀ {X Y Z : Sets.{0}} (f : X ⟶ Y) (g : Y ⟶ Z),
+    freePointing.map (f ≫ g) = freePointing.map f ≫ freePointing.map g
+  pointed_map : ∀ {X Y : Sets.{0}} (f : X ⟶ Y),
+    sumInr X (fin 1) ≫ sumMap f (𝟙 (fin 1)) = sumInr Y (fin 1)
+  option_left : ∀ (X : Sets.{0}) (x : X), (optionIso X).hom (sumInl X (fin 1) x) = some x
+  option_point : ∀ X : Sets.{0},
+    (optionIso X).hom (selectedPoint (freePointing.obj X) (0 : Fin 1)) = none
+  option_natural : ∀ {X Y : Sets.{0}} (f : X ⟶ Y),
+    (freePointing ⋙ pointedEquivalence.functor).map f ≫ freePointingIsoOption.hom.app Y =
+      freePointingIsoOption.hom.app X ≫ typeToPointed.map f
+  option_component : ∀ (X : Sets.{0}) (x : sumObj X (fin 1)),
+    (freePointingIsoOption.hom.app X).toFun x = (optionIso X).hom x
+  finite_component : ∀ X : FintypeCat.{0},
+    (finiteFreePointingIso.hom.app X).hom = 𝟙 (sumObj X.obj (fin 1))
+  empty : Nat.card (freePointing.obj (fin 0)).obj = 1
+  collapse_left : (freePointing.map collapse).hom (sumInl (fin 2) (fin 1) 0) =
+    (freePointing.map collapse).hom (sumInl (fin 2) (fin 1) 1)
+  collapse_point : (freePointing.map collapse).hom (sumInl (fin 2) (fin 1) 0) ≠
+    selectedPoint (freePointing.obj (fin 1)) (0 : Fin 1)
+  plan : freePointingPlan = freePointing
+
+theorem freePointingLaws : FreePointingLaws where
+  obj _ := rfl
+  map _ := rfl
+  map_id := freePointing.map_id
+  map_comp := freePointing.map_comp
+  pointed_map _ := sumInr_copair _ _
+  option_left _ _ := rfl
+  option_point _ := rfl
+  option_natural f := freePointingIsoOption.hom.naturality f
+  option_component _ _ := rfl
+  finite_component _ := rfl
+  empty := by
+    change Nat.card (Fin 0 ⊕ Fin 1) = 1
+    simp
+  collapse_left := rfl
+  collapse_point := Sum.inl_ne_inr
+  plan := freePointingPlan_correct
+
 end CasCatalogue.Foundation.PublicTransportChecks
