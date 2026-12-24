@@ -1975,7 +1975,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/LiftAction.lean`
 Budget: 0.5h
 
-- [ ] T935 id = "T935"
+- [x] T935 id = "T935"
     order = 133
     prerequisites = ["T714"]
     requirements = ["FR-019"]
