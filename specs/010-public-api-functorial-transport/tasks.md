@@ -52,7 +52,7 @@ Budget: 3h
 ### Unit 4: T002
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 3h
-- [ ] T002 id = "T002"
+- [x] T002 id = "T002"
     order = 3
     prerequisites = ["T001"]
     requirements = ["FR-001", "FR-002", "FR-004", "FR-005", "FR-010"]

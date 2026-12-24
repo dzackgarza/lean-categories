@@ -195,6 +195,62 @@ abbrev setsArrowLeft {a b : Arrow Sets.{u}} (s : a ⟶ b) : a.left ⟶ b.left :=
 /-- `arrowRight` at `Sets`. -/
 abbrev setsArrowRight {a b : Arrow Sets.{u}} (s : a ⟶ b) : a.right ⟶ b.right := arrowRight s
 
+/-! ## 4. The chosen sum (T002) -/
+
+section Sum
+
+variable {X X' X'' Y Y' Y'' Z : Sets.{u}}
+
+/-- `S(X,Y)`, the apex of the chosen cocone `setsCoproduct X Y`. -/
+def sumObj (X Y : Sets.{u}) : Sets.{u} := (setsCoproduct X Y).cocone.pt
+
+/-- The leg at `left`, `x ↦ Sum.inl x`. -/
+def sumInl (X Y : Sets.{u}) : X ⟶ sumObj X Y := (setsCoproduct X Y).cocone.ι.app ⟨.left⟩
+
+/-- The leg at `right`, `y ↦ Sum.inr y`. -/
+def sumInr (X Y : Sets.{u}) : Y ⟶ sumObj X Y := (setsCoproduct X Y).cocone.ι.app ⟨.right⟩
+
+/-- The copairing `[f,g]`, the mediating map of the chosen cocone. -/
+def copair {X Y Z : Sets.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) : sumObj X Y ⟶ Z :=
+  (setsCoproduct X Y).isColimit.desc (BinaryCofan.mk f g)
+
+theorem sumInl_copair (f : X ⟶ Z) (g : Y ⟶ Z) : sumInl X Y ≫ copair f g = f := rfl
+
+theorem sumInr_copair (f : X ⟶ Z) (g : Y ⟶ Z) : sumInr X Y ≫ copair f g = g := rfl
+
+theorem copair_unique (f : X ⟶ Z) (g : Y ⟶ Z) (h : sumObj X Y ⟶ Z)
+    (hl : sumInl X Y ≫ h = f) (hr : sumInr X Y ≫ h = g) : h = copair f g := by
+  subst hl hr
+  ext (x | y) <;> rfl
+
+/-- `S(f,g) = [i_L ∘ f, i_R ∘ g]`. -/
+def sumMap {X X' Y Y' : Sets.{u}} (f : X ⟶ X') (g : Y ⟶ Y') : sumObj X Y ⟶ sumObj X' Y' :=
+  copair (f ≫ sumInl X' Y') (g ≫ sumInr X' Y')
+
+theorem sumMap_id (X Y : Sets.{u}) : sumMap (𝟙 X) (𝟙 Y) = 𝟙 (sumObj X Y) := by
+  symm; apply copair_unique <;> rfl
+
+theorem sumMap_comp (f : X ⟶ X') (f' : X' ⟶ X'') (g : Y ⟶ Y') (g' : Y' ⟶ Y'') :
+    sumMap (f ≫ f') (g ≫ g') = sumMap f g ≫ sumMap f' g' := by
+  symm; apply copair_unique <;> rfl
+
+theorem sumObj_finite (X Y : Sets.{u}) [Finite X] [Finite Y] : Finite (sumObj X Y) :=
+  inferInstanceAs (Finite (X ⊕ Y))
+
+/-- The published body of `mor.sets.coproduct_map`, over the injections, the copairing and
+composition. -/
+def sumMapPlan (inl : ∀ X Y : Sets.{u}, X ⟶ sumObj X Y)
+    (inr : ∀ X Y : Sets.{u}, Y ⟶ sumObj X Y)
+    (cop : ∀ {X Y Z : Sets.{u}}, (X ⟶ Z) → (Y ⟶ Z) → (sumObj X Y ⟶ Z))
+    (comp : ∀ {X Y Z : Sets.{u}}, (X ⟶ Y) → (Y ⟶ Z) → (X ⟶ Z))
+    {X X' Y Y' : Sets.{u}} (f : X ⟶ X') (g : Y ⟶ Y') : sumObj X Y ⟶ sumObj X' Y' :=
+  cop (comp f (inl X' Y')) (comp g (inr X' Y'))
+
+theorem sumMapPlan_correct :
+    @sumMapPlan.{u} sumInl sumInr copair compose = @sumMap.{u} := rfl
+
+end Sum
+
 end CasCatalogue.Foundation.PublicTransport
 
 namespace CasCatalogue
@@ -265,5 +321,36 @@ normalized_registry .morphism
 normalized_registry .morphism
   { id := ⟨"mor.sets.core_backward"⟩, category := CategoryId.sets, name := "core_backward"
     declaration := `CasCatalogue.Foundation.PublicTransport.coreBackward }
+
+/-! ## Registry rows and body (T002) -/
+
+normalized_registry .object
+  { id := ⟨"obj.sets.coproduct"⟩, category := CategoryId.sets, name := "coproduct_object"
+    declaration := `CasCatalogue.Foundation.PublicTransport.sumObj }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.coproduct_left"⟩, category := CategoryId.sets, name := "coproduct_left"
+    declaration := `CasCatalogue.Foundation.PublicTransport.sumInl }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.coproduct_right"⟩, category := CategoryId.sets, name := "coproduct_right"
+    declaration := `CasCatalogue.Foundation.PublicTransport.sumInr }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.copair"⟩, category := CategoryId.sets, name := "copair"
+    declaration := `CasCatalogue.Foundation.PublicTransport.copair }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.coproduct_map"⟩, category := CategoryId.sets, name := "coproduct_map"
+    declaration := `CasCatalogue.Foundation.PublicTransport.sumMap }
+
+normalized_computation_derivation
+  { id := ⟨"derive.sets.coproduct_map"⟩
+    target := .morphism ⟨"mor.sets.coproduct_map"⟩
+    prerequisites := #[.morphism ⟨"mor.sets.coproduct_left"⟩,
+      .morphism ⟨"mor.sets.coproduct_right"⟩, .morphism ⟨"mor.sets.copair"⟩,
+      .morphism ⟨"mor.sets.compose"⟩]
+    plan := `CasCatalogue.Foundation.PublicTransport.sumMapPlan
+    correctness := `CasCatalogue.Foundation.PublicTransport.sumMapPlan_correct }
 
 end CasCatalogue
