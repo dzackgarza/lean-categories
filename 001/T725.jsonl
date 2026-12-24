@@ -7,3 +7,5 @@
 {"unit": "001/T725", "at": "2026-12-24T19:11:26Z", "what": "landing", "sha": "1dd9215e6e0ce267b1c7c03fb1a890b240ab8f63", "run": "land-1798139647456"}
 {"unit": "001/T725", "at": "2026-12-24T19:19:15Z", "what": "accepted", "sha": "1dd9215e6e0ce267b1c7c03fb1a890b240ab8f63"}
 {"unit": "001/T725", "at": "2026-12-24T19:19:15Z", "what": "landing", "sha": "1dd9215e6e0ce267b1c7c03fb1a890b240ab8f63", "run": "land-1798140310119"}
+{"unit": "001/T725", "at": "2026-12-24T19:40:02Z", "what": "landed", "sha": "1dd9215e6e0ce267b1c7c03fb1a890b240ab8f63"}
+{"unit": "001/T725", "at": "2026-12-24T19:40:02Z", "what": "on main"}
