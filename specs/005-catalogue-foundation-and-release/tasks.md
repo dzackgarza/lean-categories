@@ -1419,7 +1419,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/UniversalProperty.lean`
 Budget: 0.5h
 
-- [ ] T918 id = "T918"
+- [x] T918 id = "T918"
     order = 94
     prerequisites = ["T916"]
     requirements = ["FR-019"]
