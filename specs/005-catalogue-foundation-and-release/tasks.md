@@ -1279,7 +1279,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Functoriality.lean`
 Budget: 0.5h
 
-- [ ] T913 id = "T913"
+- [x] T913 id = "T913"
     order = 84
     prerequisites = ["T699"]
     requirements = ["FR-019"]
