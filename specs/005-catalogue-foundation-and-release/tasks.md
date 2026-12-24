@@ -1933,7 +1933,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/Definitions.lean`
 Budget: 1h
 
-- [ ] T714 id = "T714"
+- [x] T714 id = "T714"
     order = 130
     prerequisites = []
     requirements = ["FR-019"]
