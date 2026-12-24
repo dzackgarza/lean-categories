@@ -127,7 +127,7 @@ Budget: 3h
 ### Unit 0004: T001
 Paths: tests/test_foundational_frontier.py, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T001 id = "T001"
+- [x] T001 id = "T001"
     order = 3
     prerequisites = []
     requirements = ["FR-018", "FR-019"]
