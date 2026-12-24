@@ -44,6 +44,8 @@ namespace CasCatalogue
 namespace CategoryId
 /-- `Core(FiniteSets)`. -/
 def coreFiniteSets : CategoryId := ⟨"cat.core_finite_sets"⟩
+/-- The coslice of sets under the chosen two-element set `K = S(1,1)`. -/
+def cosliceTwo : CategoryId := ⟨"cat.coslice_two"⟩
 end CategoryId
 
 namespace FunctorId
@@ -53,6 +55,12 @@ def coreFiniteSetsCardinality : FunctorId := ⟨"fun.core_finite_sets.cardinalit
 def setsFreePointing : FunctorId := ⟨"fun.sets.free_pointing"⟩
 /-- The carrier of free pointing, `X ↦ S(X,1)`. -/
 def setsFreePointingCarrier : FunctorId := ⟨"fun.sets.free_pointing_carrier"⟩
+/-- The forgetful functor of the coslice under `K = S(1,1)`. -/
+def cosliceTwoForget : FunctorId := ⟨"fun.coslice_two.forget"⟩
+/-- The pointed set `(X, q ∘ k₀)` of `q : K ⟶ X`. -/
+def cosliceTwoSelectPoint0 : FunctorId := ⟨"fun.coslice_two.select_point_0"⟩
+/-- The pointed set `(X, q ∘ k₁)` of `q : K ⟶ X`. -/
+def cosliceTwoSelectPoint1 : FunctorId := ⟨"fun.coslice_two.select_point_1"⟩
 end FunctorId
 
 end CasCatalogue
@@ -527,6 +535,217 @@ noncomputable def pointedProductMapPlan {P P' Q Q' : pointedSetsCategory.{0}}
 theorem pointedProductMapPlan_correct :
     @pointedProductMapPlan = @pointedProductMap := rfl
 
+/-! ## 8. The coslice under the chosen two-element set (T007) -/
+
+/-- The chosen two-element set `K = S(1,1)`. -/
+def two : Sets.{0} := sumObj (fin 1) (fin 1)
+
+/-- The two points `k₀ = i_L` and `k₁ = i_R` of `K`. -/
+def twoPoint (j : Fin 2) : fin 1 ⟶ two :=
+  if j = 0 then sumInl (fin 1) (fin 1) else sumInr (fin 1) (fin 1)
+
+/-- The category of maps out of `K`. -/
+def cosliceTwo := cosliceSetsCategory.{0} two
+
+/-- The object `q : K ⟶ X` of the coslice. -/
+def cosliceMk {X : Sets.{0}} (q : two ⟶ X) : cosliceTwo := Under.mk q
+
+/-- The morphism of the coslice given by `u` with `u ∘ q = q'`. -/
+def cosliceMap (c c' : cosliceTwo) (u : c.right ⟶ c'.right) (triangle : c.hom ≫ u = c'.hom) :
+    c ⟶ c' := Under.homMk u triangle
+
+/-- The structure map `q : K ⟶ X` of an object of the coslice. -/
+def cosliceStructure (c : cosliceTwo) : two ⟶ c.right := c.hom
+
+/-- `H(q) = X`, `H(u) = u`. -/
+def cosliceForget : cosliceTwo ⥤ Sets.{0} := Under.forget two
+
+/-- `E_j(q) = (X, q ∘ k_j)`, `E_j(u) = u`. -/
+def selectPoint (j : Fin 2) : cosliceTwo ⥤ pointedSetsCategory.{0} where
+  obj c := pointed c.right (twoPoint j ≫ c.hom)
+  map u := pointedMap _ _ u.right (by
+    rw [selectedPoint_pointed, selectedPoint_pointed]
+    exact congrArg (twoPoint j ≫ ·) (Under.w u))
+  map_id _ := rfl
+  map_comp _ _ := rfl
+
+/-- `E₀`. -/
+def selectPoint0 := selectPoint 0
+
+/-- `E₁`. -/
+def selectPoint1 := selectPoint 1
+
+theorem selectPoint_forget (j : Fin 2) :
+    selectPoint j ⋙ pointedSetsProjectionDeclaration = cosliceForget := rfl
+
+/-- The comparison of `H` with `U ∘ E₀`; its component at `q : K ⟶ X` is the identity of `X`. -/
+noncomputable def cosliceCell0 :
+    cosliceForget ≅ selectPoint0 ⋙ pointedSetsProjectionDeclaration :=
+  Iso.refl _
+
+/-- The comparison of `H` with `U ∘ E₁`; its component at `q : K ⟶ X` is the identity of `X`. -/
+noncomputable def cosliceCell1 :
+    cosliceForget ≅ selectPoint1 ⋙ pointedSetsProjectionDeclaration :=
+  Iso.refl _
+
+/-- The comparison of `U ∘ E₀` with `U ∘ E₁`; its component at `q : K ⟶ X` is the identity of
+`X`. -/
+noncomputable def cosliceCell01 : selectPoint0 ⋙ pointedSetsProjectionDeclaration ≅
+    selectPoint1 ⋙ pointedSetsProjectionDeclaration := Iso.refl _
+
+theorem cosliceCell_coherent : cosliceCell0 ≪≫ cosliceCell01 = cosliceCell1 := rfl
+
+/-- The components of the cell `cell.coslice_two.forget_point_0`. -/
+noncomputable def cosliceComponent0 (c : cosliceTwo) :
+    cosliceForget.obj c ⟶ (selectPoint0 ⋙ pointedSetsProjectionDeclaration).obj c :=
+  cosliceCell0.hom.app c
+
+/-- The components of the cell `cell.coslice_two.forget_point_1`. -/
+noncomputable def cosliceComponent1 (c : cosliceTwo) :
+    cosliceForget.obj c ⟶ (selectPoint1 ⋙ pointedSetsProjectionDeclaration).obj c :=
+  cosliceCell1.hom.app c
+
+/-- The components of the cell `cell.coslice_two.point_0_point_1`. -/
+noncomputable def cosliceComponent01 (c : cosliceTwo) :
+    (selectPoint0 ⋙ pointedSetsProjectionDeclaration).obj c ⟶
+      (selectPoint1 ⋙ pointedSetsProjectionDeclaration).obj c := cosliceCell01.hom.app c
+
+/-- The coslice objects with a finite target. -/
+abbrev FiniteCosliceTwo := ObjectProperty.FullSubcategory (fun c : cosliceTwo => Finite c.right)
+
+theorem pointed_hom_congr {P Q : pointedSetsCategory.{0}} {f g : P ⟶ Q} (h : f = g)
+    (x : P.obj) : f.hom x = g.hom x := h ▸ rfl
+
+/-- No natural isomorphism `E₀ ≅ E₁` exists on the finite coslice. With `X = S(K,1)`,
+`q = i_L`, `z = i_R` and `e = [q, q ∘ k₀]`: naturality along `1_K ⟶ q` makes the component at
+`q` exchange `q(k₀)` and `q(k₁)`, so it fixes `z`; naturality along `e` then gives
+`q(k₀) = q(k₁)`. -/
+theorem finiteSelectPoint_not_iso :
+    IsEmpty (ObjectProperty.ι _ ⋙ selectPoint0 ≅
+      (ObjectProperty.ι _ : FiniteCosliceTwo ⥤ cosliceTwo) ⋙ selectPoint1) := by
+  refine ⟨fun e => ?_⟩
+  let q : two ⟶ sumObj two (fin 1) := sumInl two (fin 1)
+  let a : FiniteCosliceTwo := ⟨cosliceMk (𝟙 two), inferInstanceAs (Finite (Fin 1 ⊕ Fin 1))⟩
+  let b : FiniteCosliceTwo := ⟨cosliceMk q, inferInstanceAs (Finite ((Fin 1 ⊕ Fin 1) ⊕ Fin 1))⟩
+  let u : a ⟶ b := ObjectProperty.homMk (cosliceMap a.obj b.obj q rfl)
+  let r : sumObj two (fin 1) ⟶ sumObj two (fin 1) :=
+    copair q (constantPoint (q (Sum.inl (0 : Fin 1))))
+  let w : b ⟶ b := ObjectProperty.homMk (cosliceMap b.obj b.obj r rfl)
+  let φa : Fin 1 ⊕ Fin 1 → Fin 1 ⊕ Fin 1 := fun x => (e.hom.app a).hom x
+  let φb : (Fin 1 ⊕ Fin 1) ⊕ Fin 1 → (Fin 1 ⊕ Fin 1) ⊕ Fin 1 := fun x => (e.hom.app b).hom x
+  have inj : Function.Injective φb := by
+    apply Function.LeftInverse.injective (g := fun x => (e.inv.app b).hom x)
+    intro x
+    exact pointed_hom_congr (e.hom_inv_id_app b) x
+  have nu : ∀ k, φb (.inl k) = .inl (φa k) := fun k =>
+    pointed_hom_congr (e.hom.naturality u) k
+  have nw : ∀ x, φb (r x) = r (φb x) := fun x =>
+    pointed_hom_congr (e.hom.naturality w) x
+  have p0 : φb (.inl (.inl 0)) = .inl (.inr 0) := (e.hom.app b).map_val
+  have p1 : φb (.inl (.inr 0)) = .inl (.inl 0) := by
+    rw [nu]
+    rcases h : φa (.inr 0) with i | i
+    · rw [Subsingleton.elim i 0]
+    · rw [Subsingleton.elim i 0] at h
+      have := inj ((nu (.inr 0)).trans ((congrArg Sum.inl h).trans p0.symm))
+      simp at this
+  have pz : φb (.inr 0) = .inr 0 := by
+    rcases h : φb (.inr 0) with (i | i) | i
+    · rw [Subsingleton.elim i 0] at h
+      have := inj (h.trans p1.symm); simp at this
+    · rw [Subsingleton.elim i 0] at h
+      have := inj (h.trans p0.symm); simp at this
+    · rw [Subsingleton.elim i 0]
+  have := (nw (.inr 0)).trans (congrArg (fun x => r x) pz)
+  exact absurd (p0.symm.trans this) (by
+    change ¬ ((Sum.inl (Sum.inr 0) : (Fin 1 ⊕ Fin 1) ⊕ Fin 1) = Sum.inl (Sum.inl 0)); simp)
+
+/-- No natural isomorphism `E₀ ≅ E₁` exists; it would restrict to the finite coslice. -/
+theorem selectPoint_not_iso : IsEmpty (selectPoint0 ≅ selectPoint1) :=
+  ⟨fun e => finiteSelectPoint_not_iso.false (Functor.isoWhiskerLeft _ e)⟩
+
+theorem selectPoint_ne : selectPoint0 ≠ selectPoint1 :=
+  fun h => selectPoint_not_iso.false (eqToIso h)
+
+/-- The body of `fun.coslice_two.select_point_0`. -/
+def selectPoint0Plan : cosliceTwo ⥤ pointedSetsCategory.{0} where
+  obj c := pointed (cosliceForget.obj c) (compose (sumInl (fin 1) (fin 1)) (cosliceStructure c))
+  map u := pointedMap _ _ (cosliceForget.map u) (by
+    rw [selectedPoint_pointed, selectedPoint_pointed]
+    exact congrArg (twoPoint 0 ≫ ·) (Under.w u))
+  map_id _ := rfl
+  map_comp _ _ := rfl
+
+theorem selectPoint0Plan_correct : selectPoint0Plan = selectPoint0 := rfl
+
+/-- The body of `fun.coslice_two.select_point_1`. -/
+def selectPoint1Plan : cosliceTwo ⥤ pointedSetsCategory.{0} where
+  obj c := pointed (cosliceForget.obj c) (compose (sumInr (fin 1) (fin 1)) (cosliceStructure c))
+  map u := pointedMap _ _ (cosliceForget.map u) (by
+    rw [selectedPoint_pointed, selectedPoint_pointed]
+    exact congrArg (twoPoint 1 ≫ ·) (Under.w u))
+  map_id _ := rfl
+  map_comp _ _ := rfl
+
+theorem selectPoint1Plan_correct : selectPoint1Plan = selectPoint1 := rfl
+
+/-- The body of `mor.sets.coslice_two_component_0`. -/
+noncomputable def cosliceComponent0Plan (i : ∀ X : Sets.{0}, X ⟶ X) (c : cosliceTwo) :
+    cosliceForget.obj c ⟶ (selectPoint0 ⋙ pointedSetsProjectionDeclaration).obj c :=
+  i (cosliceForget.obj c)
+
+theorem cosliceComponent0Plan_correct :
+    cosliceComponent0Plan identity = cosliceComponent0 := rfl
+
+/-- The body of `mor.sets.coslice_two_component_1`. -/
+noncomputable def cosliceComponent1Plan (i : ∀ X : Sets.{0}, X ⟶ X) (c : cosliceTwo) :
+    cosliceForget.obj c ⟶ (selectPoint1 ⋙ pointedSetsProjectionDeclaration).obj c :=
+  i (cosliceForget.obj c)
+
+theorem cosliceComponent1Plan_correct :
+    cosliceComponent1Plan identity = cosliceComponent1 := rfl
+
+/-- The body of `mor.sets.coslice_two_component_01`. -/
+noncomputable def cosliceComponent01Plan (i : ∀ X : Sets.{0}, X ⟶ X) (c : cosliceTwo) :
+    (selectPoint0 ⋙ pointedSetsProjectionDeclaration).obj c ⟶
+      (selectPoint1 ⋙ pointedSetsProjectionDeclaration).obj c :=
+  i (cosliceForget.obj c)
+
+theorem cosliceComponent01Plan_correct :
+    cosliceComponent01Plan identity = cosliceComponent01 := rfl
+
+/-- `cat.coslice_two`: the coslice constructor at sets and the parameter `K`. -/
+def CosliceTwoExpr : CategoryExpr :=
+  .construct ConstructorId.coslice #[.category Foundation.Sets, .object ParameterId.k]
+
+def cosliceTwoRealization : CategoryRealization CosliceTwoExpr cosliceTwo := {}
+
+def CosliceForgetExpr : FunctorExpr CosliceTwoExpr Foundation.Sets :=
+  .atomic FunctorId.cosliceTwoForget
+
+def SelectPoint0Expr :
+    FunctorExpr CosliceTwoExpr CasCatalogue.Algebra.Automorphisms.Registration.PointedSets :=
+  .atomic FunctorId.cosliceTwoSelectPoint0
+
+def SelectPoint1Expr :
+    FunctorExpr CosliceTwoExpr CasCatalogue.Algebra.Automorphisms.Registration.PointedSets :=
+  .atomic FunctorId.cosliceTwoSelectPoint1
+
+noncomputable def cosliceForgetRealization :
+    FunctorRealization CosliceForgetExpr cosliceTwo Sets.{0} cosliceForget :=
+  { sourceRealization := cosliceTwoRealization
+    targetRealization := CasCatalogue.Foundation.CatalogueRegistration.setsRealization }
+
+noncomputable def selectPoint0Realization :
+    FunctorRealization SelectPoint0Expr cosliceTwo pointedSetsCategory.{0} selectPoint0 :=
+  { sourceRealization := cosliceTwoRealization
+    targetRealization := CasCatalogue.Algebra.Automorphisms.Registration.pointedSetsRealization }
+
+noncomputable def selectPoint1Realization :
+    FunctorRealization SelectPoint1Expr cosliceTwo pointedSetsCategory.{0} selectPoint1 :=
+  { sourceRealization := cosliceTwoRealization
+    targetRealization := CasCatalogue.Algebra.Automorphisms.Registration.pointedSetsRealization }
+
 end CasCatalogue.Foundation.PublicTransport
 
 namespace CasCatalogue
@@ -738,5 +957,128 @@ normalized_computation_derivation
     prerequisites := #[]
     plan := `CasCatalogue.Foundation.PublicTransport.pointedProductMapPlan
     correctness := `CasCatalogue.Foundation.PublicTransport.pointedProductMapPlan_correct }
+
+/-! ## Registry rows and bodies (T007) -/
+
+normalized_registry .category
+  { id := CategoryId.cosliceTwo
+    declaration := `CasCatalogue.Foundation.PublicTransport.cosliceTwo
+    expression := Foundation.PublicTransport.CosliceTwoExpr
+    realization := `CasCatalogue.Foundation.PublicTransport.cosliceTwoRealization }
+
+normalized_registry .object
+  { id := ⟨"obj.coslice_two.make"⟩, category := CategoryId.cosliceTwo, name := "CosliceOb"
+    declaration := `CasCatalogue.Foundation.PublicTransport.cosliceMk }
+
+normalized_registry .morphism
+  { id := ⟨"mor.coslice_two.make"⟩, category := CategoryId.cosliceTwo, name := "CosliceMap"
+    declaration := `CasCatalogue.Foundation.PublicTransport.cosliceMap }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.coslice_two_structure"⟩, category := CategoryId.sets
+    name := "coslice_structure"
+    declaration := `CasCatalogue.Foundation.PublicTransport.cosliceStructure }
+
+normalized_registry .functor
+  { id := FunctorId.cosliceTwoForget, source := Foundation.PublicTransport.CosliceTwoExpr
+    target := Foundation.Sets
+    declaration := `CasCatalogue.Foundation.PublicTransport.cosliceForget
+    realization := `CasCatalogue.Foundation.PublicTransport.cosliceForgetRealization
+    expression := Foundation.PublicTransport.CosliceForgetExpr
+    structural := true }
+
+normalized_registry .functor
+  { id := FunctorId.cosliceTwoSelectPoint0, source := Foundation.PublicTransport.CosliceTwoExpr
+    target := CasCatalogue.Algebra.Automorphisms.Registration.PointedSets
+    declaration := `CasCatalogue.Foundation.PublicTransport.selectPoint0
+    realization := `CasCatalogue.Foundation.PublicTransport.selectPoint0Realization
+    expression := Foundation.PublicTransport.SelectPoint0Expr
+    structural := true }
+
+normalized_registry .functor
+  { id := FunctorId.cosliceTwoSelectPoint1, source := Foundation.PublicTransport.CosliceTwoExpr
+    target := CasCatalogue.Algebra.Automorphisms.Registration.PointedSets
+    declaration := `CasCatalogue.Foundation.PublicTransport.selectPoint1
+    realization := `CasCatalogue.Foundation.PublicTransport.selectPoint1Realization
+    expression := Foundation.PublicTransport.SelectPoint1Expr
+    structural := true }
+
+normalized_registry .cell
+  { id := ⟨"cell.coslice_two.forget_point_0"⟩
+    source := Foundation.PublicTransport.CosliceTwoExpr, target := Foundation.Sets
+    left := #[.functor FunctorId.cosliceTwoForget]
+    right := #[.functor FunctorId.cosliceTwoSelectPoint0,
+      .functor FunctorId.pointedSetsProjection]
+    declaration := `CasCatalogue.Foundation.PublicTransport.cosliceCell0
+    invertible := true }
+
+normalized_registry .cell
+  { id := ⟨"cell.coslice_two.forget_point_1"⟩
+    source := Foundation.PublicTransport.CosliceTwoExpr, target := Foundation.Sets
+    left := #[.functor FunctorId.cosliceTwoForget]
+    right := #[.functor FunctorId.cosliceTwoSelectPoint1,
+      .functor FunctorId.pointedSetsProjection]
+    declaration := `CasCatalogue.Foundation.PublicTransport.cosliceCell1
+    invertible := true }
+
+normalized_registry .cell
+  { id := ⟨"cell.coslice_two.point_0_point_1"⟩
+    source := Foundation.PublicTransport.CosliceTwoExpr, target := Foundation.Sets
+    left := #[.functor FunctorId.cosliceTwoSelectPoint0,
+      .functor FunctorId.pointedSetsProjection]
+    right := #[.functor FunctorId.cosliceTwoSelectPoint1,
+      .functor FunctorId.pointedSetsProjection]
+    declaration := `CasCatalogue.Foundation.PublicTransport.cosliceCell01
+    invertible := true }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.coslice_two_component_0"⟩, category := CategoryId.sets
+    name := "coslice_component_0"
+    declaration := `CasCatalogue.Foundation.PublicTransport.cosliceComponent0 }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.coslice_two_component_1"⟩, category := CategoryId.sets
+    name := "coslice_component_1"
+    declaration := `CasCatalogue.Foundation.PublicTransport.cosliceComponent1 }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.coslice_two_component_01"⟩, category := CategoryId.sets
+    name := "coslice_component_01"
+    declaration := `CasCatalogue.Foundation.PublicTransport.cosliceComponent01 }
+
+normalized_computation_derivation
+  { id := ⟨"derive.coslice_two.select_point_0"⟩
+    target := .functor FunctorId.cosliceTwoSelectPoint0
+    prerequisites := #[]
+    plan := `CasCatalogue.Foundation.PublicTransport.selectPoint0Plan
+    correctness := `CasCatalogue.Foundation.PublicTransport.selectPoint0Plan_correct }
+
+normalized_computation_derivation
+  { id := ⟨"derive.coslice_two.select_point_1"⟩
+    target := .functor FunctorId.cosliceTwoSelectPoint1
+    prerequisites := #[]
+    plan := `CasCatalogue.Foundation.PublicTransport.selectPoint1Plan
+    correctness := `CasCatalogue.Foundation.PublicTransport.selectPoint1Plan_correct }
+
+normalized_computation_derivation
+  { id := ⟨"derive.coslice_two.component_0"⟩
+    target := .morphism ⟨"mor.sets.coslice_two_component_0"⟩
+    prerequisites := #[.morphism ⟨"mor.sets.id"⟩]
+    plan := `CasCatalogue.Foundation.PublicTransport.cosliceComponent0Plan
+    correctness := `CasCatalogue.Foundation.PublicTransport.cosliceComponent0Plan_correct }
+
+normalized_computation_derivation
+  { id := ⟨"derive.coslice_two.component_1"⟩
+    target := .morphism ⟨"mor.sets.coslice_two_component_1"⟩
+    prerequisites := #[.morphism ⟨"mor.sets.id"⟩]
+    plan := `CasCatalogue.Foundation.PublicTransport.cosliceComponent1Plan
+    correctness := `CasCatalogue.Foundation.PublicTransport.cosliceComponent1Plan_correct }
+
+normalized_computation_derivation
+  { id := ⟨"derive.coslice_two.component_01"⟩
+    target := .morphism ⟨"mor.sets.coslice_two_component_01"⟩
+    prerequisites := #[.morphism ⟨"mor.sets.id"⟩]
+    plan := `CasCatalogue.Foundation.PublicTransport.cosliceComponent01Plan
+    correctness := `CasCatalogue.Foundation.PublicTransport.cosliceComponent01Plan_correct }
 
 end CasCatalogue

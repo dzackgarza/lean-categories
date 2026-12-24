@@ -178,6 +178,8 @@ def wPrime : ParameterId := ⟨"W'"⟩
 def n : ParameterId := ⟨"n"⟩
 def i : ParameterId := ⟨"I"⟩
 def domain : ParameterId := ⟨"domain"⟩
+/-- The base `K = S(1,1)` of the coslice `cat.coslice_two`. -/
+def k : ParameterId := ⟨"K"⟩
 end ParameterId
 
 namespace ParameterMorphismId

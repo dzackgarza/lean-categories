@@ -121,6 +121,34 @@ the consumer. Mathematical operation resolution and ambiguity are completed
 independently of installed primitives. Adding or removing a primitive must not
 change which operation was asked for.
 
+## Operations inherited along structural functors
+
+A structured object inherits an operation only along structural functors. For a
+request with an operation name and arguments, a consumer searches each path of
+structural functors out of the object's category separately. On each path it takes
+the first category with an explicit operation of the requested name. If the
+arguments of that operation do not match the request, the path has no candidate,
+and the search does not continue further along that path. The candidates of all
+paths are then compared by the published cells between the paths: candidates
+joined by an invertible cell are one operation, and candidates that no published
+cell joins make the request ambiguous. Whether an implementation of a candidate is
+installed plays no part in this resolution.
+
+A functor that is not structural is not a path of inheritance. Free pointing
+`fun.sets.free_pointing` is a construction, so the free pointing of a set does not
+inherit the operations of the set. A general functor has no inverse on objects or on
+maps unless a registry row states one.
+
+The coslice `cat.coslice_two` under `K = S(1,1)` has three structural routes to
+sets: `fun.coslice_two.forget`, and each of `fun.coslice_two.select_point_0` and
+`fun.coslice_two.select_point_1` followed by `fun.pointed_sets.projection`. The
+cells `cell.coslice_two.forget_point_0`, `cell.coslice_two.forget_point_1` and
+`cell.coslice_two.point_0_point_1` join the three routes, so an operation of sets
+reached along any of them is one operation. There is no cell between the two point
+functors to pointed sets, because no natural isomorphism between them exists
+(`selectPoint_not_iso`); an operation of pointed sets requested of a coslice object
+without naming one of the two is ambiguous.
+
 ## Existing multiplication supplies the concrete chain
 
 `Semantics/Algebra/ComputationDerivations.lean` reuses the two Mathlib forgetful

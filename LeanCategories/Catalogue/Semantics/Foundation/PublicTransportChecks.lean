@@ -365,4 +365,103 @@ theorem chosenProductLaws : ChosenProductLaws.{u} where
   plan_pointed := pointedProductPlan_correct
   plan_pointed_map := pointedProductMapPlan_correct
 
+/-! ## T007 -/
+
+/-- The three routes from the coslice under `K` to sets (T007). -/
+structure ParallelRouteComparisons : Prop where
+  mk_structure : ∀ {X : Sets.{0}} (q : two ⟶ X), cosliceStructure (cosliceMk q) = q
+  mk_right : ∀ {X : Sets.{0}} (q : two ⟶ X), (cosliceMk q).right = X
+  map_right : ∀ (c c' : cosliceTwo) (u : c.right ⟶ c'.right) (t : c.hom ≫ u = c'.hom),
+    (cosliceMap c c' u t).right = u
+  triangle : ∀ {c c' : cosliceTwo} (u : c ⟶ c'),
+    cosliceStructure c ≫ u.right = cosliceStructure c'
+  forget_obj : ∀ c : cosliceTwo, cosliceForget.obj c = c.right
+  forget_map : ∀ {c c' : cosliceTwo} (u : c ⟶ c'), cosliceForget.map u = u.right
+  forget_id : ∀ c : cosliceTwo, cosliceForget.map (𝟙 c) = 𝟙 c.right
+  forget_comp : ∀ {c c' c'' : cosliceTwo} (u : c ⟶ c') (v : c' ⟶ c''),
+    cosliceForget.map (u ≫ v) = cosliceForget.map u ≫ cosliceForget.map v
+  select_obj : ∀ (j : Fin 2) (c : cosliceTwo),
+    (selectPoint j).obj c = pointed c.right (twoPoint j ≫ cosliceStructure c)
+  select_map : ∀ (j : Fin 2) {c c' : cosliceTwo} (u : c ⟶ c'), ((selectPoint j).map u).hom = u.right
+  select_id : ∀ (j : Fin 2) (c : cosliceTwo), (selectPoint j).map (𝟙 c) = 𝟙 _
+  select_comp : ∀ (j : Fin 2) {c c' c'' : cosliceTwo} (u : c ⟶ c') (v : c' ⟶ c''),
+    (selectPoint j).map (u ≫ v) = (selectPoint j).map u ≫ (selectPoint j).map v
+  point_zero : twoPoint 0 = sumInl (fin 1) (fin 1)
+  point_one : twoPoint 1 = sumInr (fin 1) (fin 1)
+  routes : ∀ j : Fin 2, selectPoint j ⋙ pointedSetsProjectionDeclaration = cosliceForget
+  cell0_app : ∀ c : cosliceTwo, cosliceCell0.hom.app c = 𝟙 c.right
+  cell1_app : ∀ c : cosliceTwo, cosliceCell1.hom.app c = 𝟙 c.right
+  cell01_app : ∀ c : cosliceTwo, cosliceCell01.hom.app c = 𝟙 c.right
+  cell0_natural : ∀ {c c' : cosliceTwo} (u : c ⟶ c'),
+    cosliceForget.map u ≫ cosliceCell0.hom.app c' =
+      cosliceCell0.hom.app c ≫ (selectPoint0 ⋙ pointedSetsProjectionDeclaration).map u
+  cell1_natural : ∀ {c c' : cosliceTwo} (u : c ⟶ c'),
+    cosliceForget.map u ≫ cosliceCell1.hom.app c' =
+      cosliceCell1.hom.app c ≫ (selectPoint1 ⋙ pointedSetsProjectionDeclaration).map u
+  cell01_natural : ∀ {c c' : cosliceTwo} (u : c ⟶ c'),
+    (selectPoint0 ⋙ pointedSetsProjectionDeclaration).map u ≫ cosliceCell01.hom.app c' =
+      cosliceCell01.hom.app c ≫ (selectPoint1 ⋙ pointedSetsProjectionDeclaration).map u
+  cell0_invertible : cosliceCell0.hom ≫ cosliceCell0.inv = 𝟙 _ ∧
+    cosliceCell0.inv ≫ cosliceCell0.hom = 𝟙 _
+  cell1_invertible : cosliceCell1.hom ≫ cosliceCell1.inv = 𝟙 _ ∧
+    cosliceCell1.inv ≫ cosliceCell1.hom = 𝟙 _
+  cell01_invertible : cosliceCell01.hom ≫ cosliceCell01.inv = 𝟙 _ ∧
+    cosliceCell01.inv ≫ cosliceCell01.hom = 𝟙 _
+  coherent : cosliceCell0 ≪≫ cosliceCell01 = cosliceCell1
+  points_differ :
+    selectedPoint (selectPoint0.obj (cosliceMk (𝟙 two))) ≠
+      selectedPoint (selectPoint1.obj (cosliceMk (𝟙 two)))
+  select_ne : selectPoint0 ≠ selectPoint1
+  selectPoint_not_iso : IsEmpty (selectPoint0 ≅ selectPoint1)
+  finite_selectPoint_not_iso :
+    IsEmpty (ObjectProperty.ι _ ⋙ selectPoint0 ≅
+      (ObjectProperty.ι _ : FiniteCosliceTwo ⥤ cosliceTwo) ⋙ selectPoint1)
+  components : (∀ c, cosliceComponent0 c = 𝟙 c.right) ∧ (∀ c, cosliceComponent1 c = 𝟙 c.right) ∧
+    ∀ c, cosliceComponent01 c = 𝟙 c.right
+  plan_point_0 : selectPoint0Plan = selectPoint0
+  plan_point_1 : selectPoint1Plan = selectPoint1
+  plan_component_0 : cosliceComponent0Plan identity = cosliceComponent0
+  plan_component_1 : cosliceComponent1Plan identity = cosliceComponent1
+  plan_component_01 : cosliceComponent01Plan identity = cosliceComponent01
+
+theorem parallelRouteComparisons : ParallelRouteComparisons where
+  mk_structure _ := rfl
+  mk_right _ := rfl
+  map_right _ _ _ _ := rfl
+  triangle u := Under.w u
+  forget_obj _ := rfl
+  forget_map _ := rfl
+  forget_id c := cosliceForget.map_id c
+  forget_comp u v := cosliceForget.map_comp u v
+  select_obj _ _ := rfl
+  select_map _ _ _ _ := rfl
+  select_id j c := (selectPoint j).map_id c
+  select_comp j _ _ _ u v := (selectPoint j).map_comp u v
+  point_zero := rfl
+  point_one := rfl
+  routes := selectPoint_forget
+  cell0_app _ := rfl
+  cell1_app _ := rfl
+  cell01_app _ := rfl
+  cell0_natural u := cosliceCell0.hom.naturality u
+  cell1_natural u := cosliceCell1.hom.naturality u
+  cell01_natural u := cosliceCell01.hom.naturality u
+  cell0_invertible := ⟨cosliceCell0.hom_inv_id, cosliceCell0.inv_hom_id⟩
+  cell1_invertible := ⟨cosliceCell1.hom_inv_id, cosliceCell1.inv_hom_id⟩
+  cell01_invertible := ⟨cosliceCell01.hom_inv_id, cosliceCell01.inv_hom_id⟩
+  coherent := cosliceCell_coherent
+  points_differ h := by
+    have h₂ := congrArg (fun f => f (0 : Fin 1)) h
+    change (Sum.inl 0 : Fin 1 ⊕ Fin 1) = Sum.inr 0 at h₂
+    exact Sum.inl_ne_inr h₂
+  select_ne := selectPoint_ne
+  selectPoint_not_iso := selectPoint_not_iso
+  finite_selectPoint_not_iso := finiteSelectPoint_not_iso
+  components := ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+  plan_point_0 := selectPoint0Plan_correct
+  plan_point_1 := selectPoint1Plan_correct
+  plan_component_0 := cosliceComponent0Plan_correct
+  plan_component_1 := cosliceComponent1Plan_correct
+  plan_component_01 := cosliceComponent01Plan_correct
+
 end CasCatalogue.Foundation.PublicTransportChecks
