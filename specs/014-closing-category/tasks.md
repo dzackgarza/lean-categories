@@ -179,7 +179,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/ToCardinalitiesSurjective.lean`
 Budget: 1h
 
-- [ ] T019 id = "T019"
+- [x] T019 id = "T019"
     order = 12
     prerequisites = ["T008"]
     requirements = ["FR-002", "FR-003", "FR-005"]
