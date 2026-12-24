@@ -2649,7 +2649,7 @@ Budget: 1h
 Paths: `LeanCategories/Lattices/Valued/DefiniteExamples.lean`
 Budget: 1h
 
-- [ ] T708 id = "T708"
+- [x] T708 id = "T708"
     order = 179
     prerequisites = []
     requirements = ["FR-030"]
