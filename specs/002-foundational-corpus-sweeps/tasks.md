@@ -516,7 +516,7 @@ Budget: 0.5h
 ### Unit 0036: T003
 Paths: CONTRIBUTING.md, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T003 id = "T003"
+- [x] T003 id = "T003"
     order = 35
     prerequisites = ["T126", "T4411", "T4412", "T4413"]
     requirements = ["FR-008"]

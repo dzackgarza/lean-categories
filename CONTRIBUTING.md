@@ -24,12 +24,15 @@ does not construct the required object.
 Apply [definition acceptance](docs/agents/corpus-acceptance.md#establish-the-definition-before-dependent-use).
 Compare all defining clauses with the source and preserve the source's actual
 declaration/construction data before export or downstream use. Source examples may
-be used as semantic checks. Sweep III contains no proof work: if a proposed Lean
-representation requires a law, identity, well-definedness theorem, descent proof,
-existence/uniqueness result, or other proposition in order to build the value, use a
-source-faithful data-level representation instead. All proposition/result clauses remain
-Sweep IV work. Compilation establishes formal derivability, not fidelity to the named
-concept.
+be used as semantic checks. A definitional unit of Sweep III includes the proofs that its
+construction needs: well-definedness, descent to a quotient, closure, independence of the
+chosen representatives, and the laws that the fields of a structure demand. It excludes the
+theorems that the source states about the constructed object; they remain Sweep IV work.
+Compilation establishes formal derivability, not fidelity to the named concept.
+Defective: the unit "quotient ring R/I" is realized by the additive group R/I with a note that
+the descent of the multiplication is a theorem of Sweep IV. Replacement: the ring R/I, with the
+proof that products of congruent elements are congruent; the correspondence between the ideals
+of R/I and the ideals of R that contain I remains Sweep IV.
 
 ## LC-04 — Follow the execution DAG
 
@@ -325,14 +328,16 @@ locally and the final corpus-wide `definition-source-conformance` milestone in
 [TODO.md](TODO.md#execution-dag). Re-read the original prose reference and inspect
 the actual reused/imported/ported/authored Lean realization clause-by-clause. Preserve
 all declaration data, hypotheses, quantifiers, variance, universe/generalization
-choices, quotient or representative data, and claimed generality. Well-definedness,
-identities, functoriality, existence/uniqueness, exactness, square-zero, universality,
-comparison statements, and analogous propositions remain Sweep IV work without a
-Sweep-III exception. If a proposed representation requires any such proposition to
-construct the value, use the source-faithful data-level representation required by the
-[construction boundary](docs/agents/corpus-execution.md#sweep-iii-construction-boundary). Reuse existing
-formalizations first. Build success, familiar names,
+choices, quotient or representative data, and claimed generality. The proofs that the
+construction needs are part of the realization, and the theorems about the constructed object
+are not; the [construction boundary](docs/agents/corpus-execution.md#sweep-iii-construction-boundary)
+separates the two. Reuse existing formalizations first. Build success, familiar names,
 downstream theorems, and absence of `sorry` do not establish semantic fidelity.
+Defective: the source defines the trace of an endomorphism f of a free module of finite rank by
+the matrix of f in a basis, and the row is realized by a function that takes the basis as an
+argument, with the independence of the basis left to Sweep IV. Replacement: the trace of f is a
+function of f alone, with the proof that two bases give the same value; the theorem that the
+trace of a direct sum is the sum of the traces remains Sweep IV.
 
 ## LC-21 — Keep bulk execution state repository-local
 
