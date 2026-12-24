@@ -95,7 +95,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/ToSetsObjBijective.lean`
 Budget: 1h
 
-- [ ] T013 id = "T013"
+- [x] T013 id = "T013"
     order = 6
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
