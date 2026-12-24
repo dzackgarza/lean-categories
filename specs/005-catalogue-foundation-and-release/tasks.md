@@ -1555,7 +1555,7 @@ The tasks T708 to T717 and T921 to T936 are units: each is one new file, given i
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/Definitions.lean`
 Budget: 1h
 
-- [ ] T716 id = "T716"
+- [x] T716 id = "T716"
     order = 103
     prerequisites = []
     requirements = ["FR-019"]
