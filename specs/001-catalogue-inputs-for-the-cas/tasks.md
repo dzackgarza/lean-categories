@@ -1459,7 +1459,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Orders/JoinSemilatticeExamples.lean`
 Budget: 1h
 
-- [ ] T716 id = "T716"
+- [x] T716 id = "T716"
     order = 98
     prerequisites = ["T712"]
     requirements = ["FR-019"]
