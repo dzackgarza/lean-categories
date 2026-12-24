@@ -1565,7 +1565,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/PullbacksOfSets.lean`
 Budget: 1h
 
-- [ ] T721 id = "T721"
+- [x] T721 id = "T721"
     order = 105
     prerequisites = ["T718"]
     requirements = ["FR-005", "FR-014"]
