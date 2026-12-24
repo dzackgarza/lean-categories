@@ -27,9 +27,11 @@ This table is the record of the foundational DAG, including the
 holds the durable programme purpose, phase constraints, and rationale; source clauses,
 mapping evidence, and per-unit acceptance stay under `corpus/`. Before dispatching work, apply the
 [definition execution traps](.agents/traps/wasteful-definition-execution-is-prohibited.md)
-only where they agree with this repository's current controls. In particular, any older trap
-wording that permits a proof as a definition prerequisite is superseded by the no-proof
-Sweep-III boundary in `docs/agents/corpus-execution.md` and this TODO.
+only where they agree with this repository's current controls. In particular, the
+[construction boundary](docs/agents/corpus-execution.md#sweep-iii-construction-boundary)
+decides which proofs belong to a definition: those without which the constructed value does not
+exist. Older wording that excludes these proofs, or that admits a theorem about the constructed
+object as a prerequisite of its definition, is superseded.
 
 | ID | Obligation | Needs |
 | --- | --- | --- |
@@ -439,9 +441,10 @@ four sweep plans below. Inside a task:
    its current mapping record.
 4. In Sweeps III–IV, implement the unit at its canonical owner. Before a definition is
    exported or consumed, compare it with the source and check intended and excluded examples.
-   In Sweep III, transcribe declaration/construction data only; laws, identities,
-   well-definedness, descent, existence/uniqueness, and other propositions remain Sweep IV
-   even if a convenient API bundles them into a constructor. Inspect the meaning of
+   In Sweep III, realize the declaration or construction with the proofs that it needs:
+   well-definedness, descent to a quotient, closure, independence of the chosen
+   representatives, and the laws of the structure. The theorems that the source states about
+   the constructed object remain Sweep IV. Inspect the meaning of
    project-owned premises before extending them. Repair an incorrect owner and affected uses
    before continuing that dependency chain; proceed with independent work when another agent
    owns the repair.
@@ -906,8 +909,8 @@ assertion only if the assertion demonstrably covers the same declarations.
 *Statement/proof separation does not transfer to a definitional corpus, and that is the
 phase we are in.* This tree holds 2,752 `def`/`abbrev`/`structure`/`class`/`instance`
 against 1,679 `theorem`/`lemma`, and the remaining frontier is twelve Sweep III definition
-cells before sixteen Sweep IV theorem cells. A definition has no proof to split from its
-statement, so FLT's `Theorems/` versus `P2M/Sol/` division buys little for the work
+cells before sixteen Sweep IV theorem cells. A definition is not split into a statement and
+a proof, so FLT's `Theorems/` versus `P2M/Sol/` division buys little for the work
 immediately ahead. What does transfer is the part underneath it: module granularity and
 narrow imports, so that editing one declaration recompiles its module and its dependents
 rather than a large component. Apply that now; revisit the statement/proof split when

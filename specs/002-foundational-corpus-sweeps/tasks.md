@@ -504,7 +504,7 @@ Budget: 0.5h
 ### Unit 0035: T4413
 Paths: TODO.md, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T4413 id = "T4413"
+- [x] T4413 id = "T4413"
     order = 34
     prerequisites = []
     requirements = ["FR-008"]
