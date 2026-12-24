@@ -1069,7 +1069,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/SymmetricThree.lean`
 Budget: 0.5h
 
-- [ ] T696 id = "T696"
+- [x] T696 id = "T696"
     order = 69
     prerequisites = []
     requirements = ["FR-019"]
