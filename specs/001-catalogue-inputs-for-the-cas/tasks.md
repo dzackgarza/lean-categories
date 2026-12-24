@@ -1593,7 +1593,7 @@ Budget: 2h
 Paths: `LeanCategories/Foundation/ImageFactorization.lean`
 Budget: 0.5h
 
-- [ ] T723 id = "T723"
+- [x] T723 id = "T723"
     order = 107
     prerequisites = []
     requirements = ["FR-005"]
