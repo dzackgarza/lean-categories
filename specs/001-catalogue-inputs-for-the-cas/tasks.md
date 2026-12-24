@@ -1649,7 +1649,7 @@ Budget: 2h
 Paths: `LeanCategories/Foundation/FactorsThroughMono.lean`
 Budget: 1h
 
-- [ ] T724 id = "T724"
+- [x] T724 id = "T724"
     order = 111
     prerequisites = ["T723"]
     requirements = ["FR-005"]
