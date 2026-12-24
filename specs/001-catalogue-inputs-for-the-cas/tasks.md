@@ -2339,7 +2339,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/PolynomialDerivativeMap.lean`
 Budget: 1h
 
-- [ ] T663 id = "T663"
+- [x] T663 id = "T663"
     order = 158
     prerequisites = []
     requirements = ["FR-044"]
