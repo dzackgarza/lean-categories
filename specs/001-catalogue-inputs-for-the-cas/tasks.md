@@ -2121,7 +2121,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/PowerSeriesTruncation.lean`
 Budget: 1h
 
-- [ ] T655 id = "T655"
+- [x] T655 id = "T655"
     order = 143
     prerequisites = []
     requirements = ["FR-039"]
