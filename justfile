@@ -395,6 +395,10 @@ test-push:
     ' _ "$refs"
 
 [private]
+test-registry-consumer:
+    @cd Integration/RegistryConsumer && lake build --no-ansi
+
+[private]
 site-build:
     @python3 site/build.py
 
