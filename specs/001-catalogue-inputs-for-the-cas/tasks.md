@@ -1037,7 +1037,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Lattices/Valued/ChangeValueRational.lean`
 Budget: 1h
 
-- [ ] T711 id = "T711"
+- [x] T711 id = "T711"
     order = 69
     prerequisites = []
     requirements = ["FR-013"]
