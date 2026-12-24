@@ -2227,7 +2227,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Modules/FormulaLinearMapExamples.lean`
 Budget: 1h
 
-- [ ] T659 id = "T659"
+- [x] T659 id = "T659"
     order = 150
     prerequisites = ["T658"]
     requirements = ["FR-042"]
