@@ -1737,7 +1737,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/NormValues.lean`
 Budget: 1h
 
-- [ ] T927 id = "T927"
+- [x] T927 id = "T927"
     order = 116
     prerequisites = ["T926"]
     requirements = ["FR-019"]
