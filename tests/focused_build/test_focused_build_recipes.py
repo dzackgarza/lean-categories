@@ -328,7 +328,14 @@ def test_focused_recipe_reports_the_missing_pinned_toolchain(scratch):
     home.mkdir()
     env = {key: value for key, value in os.environ.items() if key != "ELAN_HOME"}
     env["HOME"] = str(home)
-    env["PATH"] = f"{Path(just).parent}:{os.environ['PATH']}"
+    # The host of the test can have the pinned toolchain in the research image or behind launchers.
+    env["LEAN_IMAGE_ELAN_HOME"] = str(scratch / "image")
+    launchers = scratch / "launchers"
+    launchers.mkdir()
+    for name in ("lean", "lake"):
+        (launchers / name).write_text("#!/bin/sh\necho 'no research container is running' >&2\nexit 1\n")
+        (launchers / name).chmod(0o755)
+    env["PATH"] = f"{launchers}:{Path(just).parent}:{os.environ['PATH']}"
     (scratch / "tmp").mkdir()
     env["TMPDIR"] = str(scratch / "tmp")
     result = subprocess.run(
