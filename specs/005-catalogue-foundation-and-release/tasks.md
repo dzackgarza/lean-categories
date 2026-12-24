@@ -957,7 +957,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/RangeClosed.lean`
 Budget: 0.5h
 
-- [ ] T695 id = "T695"
+- [x] T695 id = "T695"
     order = 61
     prerequisites = []
     requirements = ["FR-019"]
