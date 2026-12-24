@@ -3,15 +3,17 @@
 import json
 import os
 from pathlib import Path
+import subprocess
 import unittest
-from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def fetch(url: str, **headers: str) -> bytes:
-    with urlopen(Request(url, headers=headers), timeout=15) as response:
-        return response.read()
+    """What the server holds at the address. Curl asks again after an answer such as 503, which says nothing about the pins."""
+    options = [option for name, value in headers.items() for option in ("--header", f"{name}: {value}")]
+    command = ["curl", "--fail", "--silent", "--show-error", "--location", "--retry", "5", "--max-time", "60", *options, url]
+    return subprocess.run(command, check=True, stdout=subprocess.PIPE).stdout
 
 
 class ResearchImageLockTest(unittest.TestCase):
