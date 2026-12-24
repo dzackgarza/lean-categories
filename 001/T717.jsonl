@@ -1,3 +1,4 @@
 {"unit": "001/T717", "at": "2026-12-24T18:53:49Z", "what": "candidate", "sha": "475beda26c183c7cea046e96c69b268c6485c2fa", "writer": "the author of the saved files d2bbe145", "writers": ["the author of the saved files d2bbe145"]}
 {"unit": "001/T717", "at": "2026-12-24T19:40:02Z", "what": "checking", "sha": "475beda26c183c7cea046e96c69b268c6485c2fa", "run": "check-1798141582134"}
 {"unit": "001/T717", "at": "2026-12-24T19:57:22Z", "what": "passed", "sha": "475beda26c183c7cea046e96c69b268c6485c2fa"}
+{"unit": "001/T717", "at": "2026-12-24T20:04:59Z", "what": "reviewing", "sha": "475beda26c183c7cea046e96c69b268c6485c2fa", "review": {"model": "mistralai/mistral-5-nano", "chat": "chat-69b23cfe67", "commits": {"001/T717": "475beda26c183c7cea046e96c69b268c6485c2fa", "001/T714": "7eb80f90f86b780b11cbd59859568c298a28fb71", "001/T715": "2d0c889abfffca83e7ca3516cb05ba8266710ec3", "001/T716": "171ec04d94d55a81d05fca4e1c56b3001e30505b"}}}
