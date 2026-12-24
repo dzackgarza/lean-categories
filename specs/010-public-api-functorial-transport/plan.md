@@ -53,7 +53,7 @@ mathematical and runtime completion gates remain open.
 | M12 | Concrete missing interfaces are recorded in these owner tasks with their sources and dependents. The plan introduces no workaround or substitute mathematical claim; any new implementation defect uses the existing owner record process. |
 | E1, E2 | Each unit names focused public-interface acceptance at its true types. Fresh registry reads, actual maps and separating cases are required; no mock or declaration-only success replaces them. |
 | E3 | Existing contribution lessons remain binding; no new engineering policy is created. |
-| E4, E8 | The focused, commit and push checks have fixed time limits, and T027 makes a linter warning in a changed file fail them. The measured feedback on an edit of the finite core is T013 in version 2, with its original bounds. |
+| E4, E8 | The focused, commit and push checks have fixed time limits, and the shared checks refuse an introduced linter warning and, from ai-review-ci 005 T009 on, a finding of the declaration linters in a changed module. The measured feedback on an edit of the finite core is T013 in version 2, with its original bounds. |
 | E5 | All implementation remains on the existing supported platform and exact toolchain tuple. |
 | E6, E7 | The result of a task is the exit status of the commands of its record on its commit. The recorder of timings (T014, T015, T018, T019) is version 2 and no task of version 1 waits for it. |
 | E10 | Implementation uses the shared admitted producer and preserves unrelated work. Delivery is by forward commits at the actual owner; the exact task assignment does not bypass resource admission or another task's prerequisites. |
@@ -76,7 +76,6 @@ The number of a milestone in the first column is the same in all repositories.
 | Milestone | Tasks | Exit |
 | --- | --- | --- |
 | v1.1, toolchain | T040 | One toolchain and one Mathlib revision are stated for all repositories. |
-| v1.3a, check of changed files | T027 | A linter warning in a changed file fails the commit. |
 | v1.3a, public interface | T001–T003 | Finite set/map, coproduct and pointed constructors expose their full guaranteed APIs. |
 | v1.3a, functorial transport | T004–T008 | $F$, $U$, products, composites and separating domains have checked definitions and laws. |
 | v1.3a, names and isomorphisms | T024, T025 | Every row that the language spells has its unique name, the snapshot command prints all rows, and an isomorphism of sets is given by two maps with both inverse laws. |
@@ -258,7 +257,7 @@ ordered task IDs and accepted planning revision. Allocate only after checking
 the actual prerequisite declarations and the core dependency graph. Mathematical
 interface work uses the mathematical statement route of `research-plan`, followed
 by its bound `research-task` proof workflow; the proposition, definitions and
-laws are reviewed at their full intended generality. T040 and T027 change tooling and documents, not mathematics. T016 is allocated only after the
+laws are reviewed at their full intended generality. T040 changes tooling and documents, not mathematics. T016 is allocated only after the
 CAS-DSL owner freezes the qualified final compatible base; its choice
 authorities are separate from the base formal, native, contract and
 protected-source authors. T017 proves and publishes those chosen definitions

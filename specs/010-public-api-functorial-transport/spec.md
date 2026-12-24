@@ -180,7 +180,9 @@ history, and stale/failing feedback. All remain required.
 - **FR-011:** This repository, its package `Integration/RegistryConsumer`,
   lean-cas-dsl-leaf-contracts and cas-dsl use one Lean toolchain and one Mathlib
   revision, both named in `docs/toolchain.md`. A linter warning in a changed Lean
-  file fails the commit check and the push check.
+  file, and a finding of the declaration linters (the normal form of `simp` lemmas
+  among them) in a changed module, fail the commit check and the push check. The
+  complete declaration audit of the library runs at the push.
 - **FR-012:** Every published row that the language spells has its surface name in
   the row itself, and the name belongs to one row only. The command
   `lake exe cas-catalogue-snapshot` prints every registry row with its identifier,
@@ -557,7 +559,7 @@ after the number marks the parts that this repository pushes separately.
 | Milestone | Tasks | Content |
 | --- | --- | --- |
 | v1.1 | T040 | One Lean toolchain and one Mathlib revision for all repositories. |
-| v1.3a | T001 to T008, T027, T024, T025 | The initial interface: finite sets, isomorphisms, cardinality, arrows, sums, products, pointed sets, free pointing, the fixed coslice, their bodies, laws and names. |
+| v1.3a | T001 to T008, T024, T025 | The initial interface: finite sets, isomorphisms, cardinality, arrows, sums, products, pointed sets, free pointing, the fixed coslice, their bodies, laws and names. |
 | v1.3b | T011 | The separate package reads the pushed interface. |
 | v1.15 | T020 | The snapshot of the published rows with which later mathematics is compared. |
 | v1.17a | T009, T021 | The diagonal of a pointed set, for the frozen consumer. |
@@ -579,5 +581,4 @@ of its constructions in mathematical notation: `PointedSets.lean` (v1.3a),
 `Diagonal.lean` (v1.17a), `Arrows.lean` (v1.17b) and `Independent.lean` (v1.18c). It is
 run with `lake env lean`.
 
-T001 to T023 keep their meaning and their grouping: the first unit is T001 to T003,
-the second is T004 to T008.
+T001 to T023 keep their meaning. Each task is one unit and one commit. The number T027 is not used again: the shared commit check, to which `just test-commit` delegates, already refuses an introduced linter warning, and ai-review-ci 005 T009 adds the declaration linters to it.

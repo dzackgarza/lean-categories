@@ -67,7 +67,7 @@ The table describes the tools as they are at the end of version 1. A command tha
 | `just test-commit` | exit status 0 within 60 seconds. `No result` means that the time ran out. It does not stop the commit and it is not a pass. |
 | `just test-push` | exit status 0, before the last commit of a milestone |
 
-Run `just test-file` after every declaration, not at the end. Errors, `sorry`, deprecated names and linter warnings stop a commit and a push.
+Run `just test-file` after every declaration, not at the end. Errors, `sorry`, deprecated names, linter warnings and findings of the declaration linters (a `simp` lemma that is not in normal form, a statement that is true by syntax) stop a commit and a push. The complete audit of the library runs at the push.
 
 You do not commit by hand. Stage the paths, write the message where the workflow asks for it, and record the result; the workflow commits, checks the box of the task and pushes after the last task of the milestone.
 
