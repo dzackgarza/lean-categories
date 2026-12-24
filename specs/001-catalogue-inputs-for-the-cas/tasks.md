@@ -1551,7 +1551,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EqualizersOfSets.lean`
 Budget: 1h
 
-- [ ] T720 id = "T720"
+- [x] T720 id = "T720"
     order = 104
     prerequisites = ["T718"]
     requirements = ["FR-005", "FR-014"]
