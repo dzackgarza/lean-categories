@@ -1779,7 +1779,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/DirectedImage.lean`
 Budget: 1h
 
-- [ ] T930 id = "T930"
+- [x] T930 id = "T930"
     order = 119
     prerequisites = ["T926"]
     requirements = ["FR-019"]
