@@ -1967,7 +1967,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/IrreducibleElements.lean`
 Budget: 1h
 
-- [ ] T648 id = "T648"
+- [x] T648 id = "T648"
     order = 132
     prerequisites = []
     requirements = ["FR-037"]
