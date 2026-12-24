@@ -120,7 +120,7 @@ Budget: 3h
 ### Unit 7: T554
 Paths: LeanCategories/Modules/Quadratic/Valued/DiagonalPolarization.lean
 Budget: 1h
-- [ ] T554 id = "T554"
+- [x] T554 id = "T554"
     order = 6
     prerequisites = []
     requirements = ["FR-035"]
