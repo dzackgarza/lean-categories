@@ -199,7 +199,7 @@ Budget: 2h
 ### Unit 0010: T4419
 Paths: LeanCategories/Catalogue/Semantics/Algebra/PolynomialEvidence.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 3h
-- [ ] T4419 id = "T4419"
+- [x] T4419 id = "T4419"
     order = 9
     prerequisites = []
     requirements = ["FR-021"]

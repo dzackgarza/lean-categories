@@ -129,6 +129,73 @@ meta partial def injectiveRingHomEvidence : TacticM Unit :=
         setGoals [goal]
         injectiveRingHomEvidence]
 
+open Lean Meta Elab Tactic in
+/-- Replace the main goal `p ≠ 0` over the carrier `AddMonoidAlgebra R ℕ` by the same statement over
+`Polynomial R` with the ring structure that instance search finds for `R`. The goal stays as it is
+when `p` holds a term of another form. The kernel checks that both statements are equal by
+definition. -/
+meta def restateOverPolynomial : TacticM Unit := do
+  let goal ← getMainGoal
+  let target := (← instantiateMVars (← goal.getType)).consumeMData
+  unless target.isAppOfArity ``Ne 3 do return
+  let carrier := (← instantiateMVars (target.getArg! 0)).consumeMData
+  unless carrier.isAppOfArity ``AddMonoidAlgebra 3 &&
+      (carrier.getArg! 1).isConstOf ``Nat do
+    return
+  let R := carrier.getArg! 0
+  unless (← synthInstance? (← mkAppM ``CommRing #[R])).isSome do return
+  try
+    let polynomial ← mkAppOptM ``Polynomial #[some R, none]
+    let rec rebuild (fuel : Nat) (e : Expr) : TacticM (Option Expr) := do
+      let e := (← instantiateMVars e).consumeMData
+      match fuel with
+      | 0 => return none
+      | fuel + 1 =>
+        if e.isAppOfArity ``HAdd.hAdd 6 then
+          let some a ← rebuild fuel (e.getArg! 4) | return none
+          let some b ← rebuild fuel (e.getArg! 5) | return none
+          return some (← mkAppM ``HAdd.hAdd #[a, b])
+        if e.isAppOfArity ``HMul.hMul 6 then
+          let some a ← rebuild fuel (e.getArg! 4) | return none
+          let some b ← rebuild fuel (e.getArg! 5) | return none
+          return some (← mkAppM ``HMul.hMul #[a, b])
+        if e.isAppOfArity ``HSub.hSub 6 then
+          let some a ← rebuild fuel (e.getArg! 4) | return none
+          let some b ← rebuild fuel (e.getArg! 5) | return none
+          return some (← mkAppM ``HSub.hSub #[a, b])
+        if e.isAppOfArity ``Neg.neg 3 then
+          let some a ← rebuild fuel (e.getArg! 2) | return none
+          return some (← mkAppM ``Neg.neg #[a])
+        if e.isAppOfArity ``HPow.hPow 6 then
+          unless (e.getArg! 1).isConstOf ``Nat do return none
+          let some base ← rebuild fuel (e.getArg! 4) | return none
+          return some (← mkAppM ``HPow.hPow #[base, e.getArg! 5])
+        if e.isAppOfArity ``OfNat.ofNat 3 then
+          let some n := (e.getArg! 1).rawNatLit? | return none
+          return some (← mkAppOptM ``OfNat.ofNat
+            #[some polynomial, some (mkRawNatLit n), none])
+        if e.isAppOfArity ``Polynomial.X 2 then
+          return some (← mkAppOptM ``Polynomial.X #[some R, none])
+        if e.isAppOfArity ``DFunLike.coe 6 &&
+            (e.getArg! 4).isAppOfArity ``Polynomial.C 2 then
+          let constantMap ← mkAppOptM ``Polynomial.C #[some R, none]
+          return some (← mkAppM ``DFunLike.coe #[constantMap, e.getArg! 5])
+        if e.isAppOfArity ``Nat.cast 3 && (e.getArg! 2).nat?.isSome then
+          return some (← mkAppOptM ``Nat.cast
+            #[some polynomial, none, some (e.getArg! 2)])
+        if e.isAppOfArity ``Int.cast 3 && (e.getArg! 2).int?.isSome then
+          return some (← mkAppOptM ``Int.cast
+            #[some polynomial, none, some (e.getArg! 2)])
+        return none
+    let p := target.getArg! 1
+    let some newP ← rebuild (p.sizeWithoutSharing + 1) p | return
+    let newZero ← mkAppOptM ``OfNat.ofNat
+      #[some polynomial, some (mkRawNatLit 0), none]
+    let newTarget ← mkAppM ``Ne #[newP, newZero]
+    replaceMainGoal [← goal.change newTarget]
+  catch _ =>
+    return
+
 open Lean Elab Tactic in
 /-- The evidence that a closed polynomial `p ∈ R[x]` is nonzero, by the structure of `p`:
 
@@ -144,6 +211,7 @@ It fails on the zero polynomial. -/
 meta partial def nonzeroPolynomialEvidence : TacticM Unit :=
   CasCatalogue.Evidence.establish "R[x] ∖ {0}" do
     CasCatalogue.Algebra.Units.readCatalogue
+    restateOverPolynomial
     nonzeroCases
 where
   /-- A polynomial image retains its independent injectivity obligation. Other expressions
