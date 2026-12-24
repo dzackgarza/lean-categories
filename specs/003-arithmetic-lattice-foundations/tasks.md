@@ -132,7 +132,7 @@ Budget: 1h
 ### Unit 8: T555
 Paths: LeanCategories/Modules/Bilinear/Valued/SkewSymmetric.lean
 Budget: 1h
-- [ ] T555 id = "T555"
+- [x] T555 id = "T555"
     order = 7
     prerequisites = []
     requirements = ["FR-035"]
