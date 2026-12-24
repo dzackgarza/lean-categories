@@ -109,7 +109,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/ToSetsNotFull.lean`
 Budget: 1h
 
-- [ ] T014 id = "T014"
+- [x] T014 id = "T014"
     order = 7
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
