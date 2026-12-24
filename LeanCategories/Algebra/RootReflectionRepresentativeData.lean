@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.Algebra.Lie.Weights.Chain
+public import Mathlib.RingTheory.Nilpotent.Exp
+public import Mathlib.Algebra.Algebra.Rat
 
 /-!
 # Exponential representatives of root reflections
@@ -47,6 +49,7 @@ def rootReflectionRepresentativeData
     {α : H → K} (hα : α ≠ 0) {x y : L}
     (hx : x ∈ rootSpace H α) (hy : y ∈ rootSpace H (-α)) :
     Module.End K L :=
+  let _ : Module ℚ L := Module.compHom L (algebraMap ℚ K)
   let hxNil : _root_.IsNilpotent (ad K L x) :=
     LieAlgebra.isNilpotent_ad_of_mem_rootSpace H hα hx
   let hyNeg : -y ∈ rootSpace H (-α) := (rootSpace H (-α)).neg_mem hy
