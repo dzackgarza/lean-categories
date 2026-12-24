@@ -2481,7 +2481,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Modules/IdealSubobjectMaps.lean`
 Budget: 1h
 
-- [ ] T702 id = "T702"
+- [x] T702 id = "T702"
     order = 167
     prerequisites = ["T701"]
     requirements = ["FR-024"]
