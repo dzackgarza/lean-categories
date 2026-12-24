@@ -42,19 +42,98 @@ noncomputable def map (p q : ℕ) :=
     (targetComparisonInv G H X (p + q)).hom.comp
       (sourceToResolutionMap G H X p q).hom
 
-@[reassoc (attr := simp)]
+@[simp]
 lemma map_groupCohomologyIso_hom (p q : ℕ) :
     map G H X p q ≫
         (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
           X.tensorResolution.toProjectiveResolution).hom =
       sourceComparison G H X p q ≫ resolutionMap G H X p q := by
-  change
-    (sourceComparison G H X p q ≫ resolutionMap G H X p q ≫
-      targetComparisonInv G H X (p + q)) ≫
+  have h : targetComparisonInv G H X (p + q) ≫
+      (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
+        X.tensorResolution.toProjectiveResolution).hom = 𝟙 _ := by
+    change resolutionComparisonInv (G × H)
+      X.tensorResolution.toProjectiveResolution (p + q) ≫
         (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
-          X.tensorResolution.toProjectiveResolution).hom = _
-  simp only [Category.assoc, targetComparisonInv,
-    groupCohomologyResolutionComparisonInv_comp_hom, Category.comp_id]
+          X.tensorResolution.toProjectiveResolution).hom = 𝟙 _
+    rw [resolutionComparisonInv_def]
+    exact groupCohomologyResolutionComparisonInv_comp_hom (G × H)
+      X.tensorResolution.toProjectiveResolution (p + q)
+  have hmap0 : map G H X p q =
+      ModuleCat.ofHom
+        ((targetComparisonInv G H X (p + q)).hom.comp
+          (sourceToResolutionMap G H X p q).hom) := rfl
+  have hmap1 : ModuleCat.ofHom
+        ((targetComparisonInv G H X (p + q)).hom.comp
+          (sourceToResolutionMap G H X p q).hom) =
+      ModuleCat.ofHom (sourceToResolutionMap G H X p q).hom ≫
+        ModuleCat.ofHom (targetComparisonInv G H X (p + q)).hom :=
+    ModuleCat.ofHom_comp (sourceToResolutionMap G H X p q).hom
+      (targetComparisonInv G H X (p + q)).hom
+  have hsrc : ModuleCat.ofHom (sourceToResolutionMap G H X p q).hom =
+      sourceToResolutionMap G H X p q :=
+    ModuleCat.ofHom_hom (sourceToResolutionMap G H X p q)
+  have htgt : ModuleCat.ofHom (targetComparisonInv G H X (p + q)).hom =
+      targetComparisonInv G H X (p + q) :=
+    ModuleCat.ofHom_hom (targetComparisonInv G H X (p + q))
+  have hmap2 : ModuleCat.ofHom (sourceToResolutionMap G H X p q).hom ≫
+        ModuleCat.ofHom (targetComparisonInv G H X (p + q)).hom =
+      sourceToResolutionMap G H X p q ≫
+        ModuleCat.ofHom (targetComparisonInv G H X (p + q)).hom :=
+    congrArg (fun f =>
+      f ≫ ModuleCat.ofHom (targetComparisonInv G H X (p + q)).hom) hsrc
+  have hmap3 : sourceToResolutionMap G H X p q ≫
+        ModuleCat.ofHom (targetComparisonInv G H X (p + q)).hom =
+      sourceToResolutionMap G H X p q ≫ targetComparisonInv G H X (p + q) :=
+    congrArg (fun g => sourceToResolutionMap G H X p q ≫ g) htgt
+  have hmap : map G H X p q =
+      sourceToResolutionMap G H X p q ≫ targetComparisonInv G H X (p + q) :=
+    hmap0.trans (hmap1.trans (hmap2.trans hmap3))
+  have hmain0 : map G H X p q ≫
+        (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
+          X.tensorResolution.toProjectiveResolution).hom =
+      (sourceToResolutionMap G H X p q ≫ targetComparisonInv G H X (p + q)) ≫
+        (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
+          X.tensorResolution.toProjectiveResolution).hom :=
+    congrArg (fun f => f ≫
+      (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
+        X.tensorResolution.toProjectiveResolution).hom) hmap
+  have hstep : (sourceToResolutionMap G H X p q ≫
+        targetComparisonInv G H X (p + q)) ≫
+        (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
+          X.tensorResolution.toProjectiveResolution).hom =
+      sourceToResolutionMap G H X p q :=
+    (Category.assoc (sourceToResolutionMap G H X p q)
+        (targetComparisonInv G H X (p + q))
+        (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
+          X.tensorResolution.toProjectiveResolution).hom).trans
+      ((congrArg (fun g => sourceToResolutionMap G H X p q ≫ g) h).trans
+        (Category.comp_id (sourceToResolutionMap G H X p q)))
+  have hsrc_def : sourceToResolutionMap G H X p q =
+      sourceComparison G H X p q ≫ resolutionMap G H X p q := rfl
+  exact hmain0.trans (hstep.trans hsrc_def)
+
+@[simp]
+lemma map_groupCohomologyIso_hom_assoc (p q : ℕ) {Z : ModuleCat ℤ}
+    (h : X.cochainsGH.homology (p + q) ⟶ Z) :
+    map G H X p q ≫
+        (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
+          X.tensorResolution.toProjectiveResolution).hom ≫ h =
+      sourceComparison G H X p q ≫ resolutionMap G H X p q ≫ h := by
+  have hbase : map G H X p q ≫
+        (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
+          X.tensorResolution.toProjectiveResolution).hom =
+      sourceComparison G H X p q ≫ resolutionMap G H X p q :=
+    map_groupCohomologyIso_hom G H X p q
+  have e1 : (map G H X p q ≫
+        (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
+          X.tensorResolution.toProjectiveResolution).hom) ≫ h =
+      (sourceComparison G H X p q ≫ resolutionMap G H X p q) ≫ h :=
+    congrArg (fun f => f ≫ h) hbase
+  exact (Category.assoc (map G H X p q)
+      (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
+        X.tensorResolution.toProjectiveResolution).hom h).symm.trans
+    (e1.trans (Category.assoc (sourceComparison G H X p q)
+      (resolutionMap G H X p q) h))
 
 end GroupCohomologyCrossProduct
 
