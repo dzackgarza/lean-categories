@@ -23,7 +23,7 @@ Budget: 0.5h
 ### Unit 2: T19015
 Paths: LeanCategories/Foundation/OrdinalPowerFunctors.lean
 Budget: 0.5h
-- [ ] T19015 id = "T19015"
+- [x] T19015 id = "T19015"
     order = 1
     prerequisites = []
     requirements = []
