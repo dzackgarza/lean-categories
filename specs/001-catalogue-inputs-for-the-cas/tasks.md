@@ -1523,7 +1523,7 @@ Role: formalization. Agent: weaker. The arrows of the category of monomorphisms 
 Paths: `LeanCategories/Foundation/FiniteDiagrams.lean`
 Budget: 1h
 
-- [ ] T718 id = "T718"
+- [x] T718 id = "T718"
     order = 102
     prerequisites = []
     requirements = ["FR-005", "FR-014"]
