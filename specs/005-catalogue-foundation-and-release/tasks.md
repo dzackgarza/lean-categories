@@ -1835,7 +1835,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/TwoAdicFamily.lean`
 Budget: 0.5h
 
-- [ ] T712 id = "T712"
+- [x] T712 id = "T712"
     order = 123
     prerequisites = []
     requirements = ["FR-019"]
