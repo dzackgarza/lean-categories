@@ -182,7 +182,6 @@ def expand_names(text: str) -> str:
 def references(text):
     """Read declaration lists, retaining the file context of abbreviated names."""
     text = expand_names(text)
-    token = re.compile(rf"({FILE})(?:::)?|\x60([^\x60]+)\x60")
     for item in re.split(r"[;,]", text):
         item = item.strip().strip("`").strip()
         if not item:
@@ -196,7 +195,7 @@ def references(text):
         if re.fullmatch(NAME, item):
             yield "name", item
         else:
-            for ref in re.finditer(rf"(?:^|\x60)({NAME})(?:\x60|$)", item):
+            for ref in re.finditer(rf"(?:^|\x60)({NAME})(?=\x60|$|\s+[({{\[α-ωA-Z])", item):
                 yield "name", ref[1]
             yield "description", item
 
@@ -224,7 +223,8 @@ class TargetResolver:
         if path.is_file():
             prose = "\n".join(s for s in path.read_text().splitlines() if not s.startswith("|"))
             sections = re.split(r"(?m)(?=^## )", prose)
-            section = next((s for s in sections if re.match(rf"## {chapter}\b", s)), "")
+            section = "\n".join(s for s in sections if
+                                re.match(rf"## (?:Provenance contract for (?:{source} )?)?{chapter}\b", s))
             return path.name, section or prose
         return "", ""
 
@@ -253,6 +253,9 @@ class TargetResolver:
         pin = None
         if PIN in provenance or PIN in contract or PIN in mapping.row:
             pin = PIN
+        elif source == "FC17" and re.search(r"\bP=\x60?db584cd6", provenance):
+            pin = PIN
+            details["pinEvidence"] = "Full P in the FC17 mapping at FC17-KER-U00010."
         if source == "FC01" and re.fullmatch(r"C\d+", chapter):
             if int(chapter[1:]) <= 5:
                 details["unavailableRecordedPin"] = FIRST
@@ -274,7 +277,7 @@ class TargetResolver:
             if index:
                 indexes.append(index)
         for rev, path in self.files.items():
-            if path.name.startswith("leanprover-community--mathlib4@") and rev == pin:
+            if path.name.startswith("leanprover-community--mathlib4@"):
                 continue
             if rev in targets or rev in provenance:
                 indexes.append(read_index(path))
@@ -295,11 +298,12 @@ class TargetResolver:
         if mapping is None:
             return [{"object": [], "note": "No Sweep-II comparison is recorded.",
                      "extensions": {EXT: {}}}]
-        cells = frontier.split_table_row(mapping.row)
+        cells = [s.strip() for s in re.split(r"(?<!\\)\|(?=(?:[^`]*`[^`]*`)*[^`]*$)",
+                                             mapping.row.strip().strip("|"))]
         offset = 3 if mapping.route else 2
         targets = cells[offset] if len(cells) > offset else ""
         provenance = cells[offset + 1] if len(cells) > offset + 1 else ""
-        comparison = cells[-1] if len(cells) > offset + 2 else ""
+        comparison = " | ".join(cells[offset + 2 + int(unit.unit_id.startswith("FC17-") and len(cells) > 6):])
         indexes, details, pin = self.indexes(unit.unit_id, mapping, targets, provenance)
         alternatives = re.split(r"\s*;?\s*(?:alternatively\b|alternative:|"
                                 r"reusable parallel comparison:)\s*|(?<=`)\s+or\s+(?=`)",
@@ -331,12 +335,17 @@ class TargetResolver:
                 module = value
                 active = [idx for idx in indexes if module in idx.modules]
                 if not active:
+                    suffixes = [(idx, m) for idx in indexes for m in idx.modules if m.endswith("." + module)]
+                    if len(suffixes) == 1:
+                        idx, module = suffixes[0]
+                        active = [idx]
+                if not active:
                     unresolved.append(value)
             elif kind == "description":
                 unresolved.append(value)
             else:
                 hits = [hit for idx in active if (hit := idx.find(value, module))]
-                if not hits and module and "." in value:
+                if not hits and module and "." in value and active:
                     hits = [hit for idx in indexes if (hit := idx.find(value, None))]
                 if len(hits) == 1:
                     add(hits[0])
