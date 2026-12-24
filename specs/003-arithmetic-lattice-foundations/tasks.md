@@ -469,7 +469,7 @@ Budget: 2h
 ### Unit 37: T552
 Paths: LeanCategories/Modules/Bilinear/Valued/NoFormedMap.lean
 Budget: 1h
-- [ ] T552 id = "T552"
+- [x] T552 id = "T552"
     order = 36
     prerequisites = []
     requirements = ["FR-001"]
