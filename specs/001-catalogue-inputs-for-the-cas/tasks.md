@@ -1699,7 +1699,7 @@ Role: formalization. Agent: weaker. The discrete category of cardinals and the c
 Paths: `LeanCategories/Catalogue/Semantics/Foundation/CardinalPower.lean`
 Budget: 1h
 
-- [ ] T640 id = "T640"
+- [x] T640 id = "T640"
     order = 114
     prerequisites = []
     requirements = ["FR-033"]
