@@ -1047,7 +1047,7 @@ Budget: 0.5h
 ### Unit 081: T573
 Paths: LeanCategories/Combinatorics/StableGraphCount.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1h
-- [ ] T573 id = "T573"
+- [x] T573 id = "T573"
     order = 81
     prerequisites = ["T572"]
     requirements = ["FR-014"]
