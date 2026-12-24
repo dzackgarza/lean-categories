@@ -1433,7 +1433,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/IsoLift.lean`
 Budget: 0.5h
 
-- [ ] T919 id = "T919"
+- [x] T919 id = "T919"
     order = 95
     prerequisites = ["T916", "T704"]
     requirements = ["FR-019"]
