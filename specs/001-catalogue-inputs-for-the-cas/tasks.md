@@ -1115,7 +1115,7 @@ Role: formalization. Agent: weaker, except where a record of this milestone chan
 Paths: `LeanCategories/AlgebraicGeometry/SpecContravariance.lean`
 Budget: 0.5h
 
-- [ ] T727 id = "T727"
+- [x] T727 id = "T727"
     order = 74
     prerequisites = []
     requirements = ["FR-010"]
