@@ -103,7 +103,7 @@ jobs:
                 git config --global --add safe.directory /workspace
                 node --version >&2
                 # Some records test Python files with it, and the image has only the standard library.
-                python3 -m pytest --version >&2 || python3 -m pip install --quiet --root-user-action=ignore pytest >&2
+                python3 -m pytest --version >&2 || python3 -m pip install --quiet --break-system-packages --root-user-action=ignore pytest >&2
                 # Before anything calls Lake, which clones Mathlib where it finds no packages.
                 just cache >&2
                 python3 /root/ai/scripts/open_units_check.py "$@" > /units/results.json
