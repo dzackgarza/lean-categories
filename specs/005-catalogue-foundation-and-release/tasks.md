@@ -819,7 +819,7 @@ Budget: 2h
     requirements = ["FR-020"]
     evidence = {"pending": "the commit that implements T021 and the passing recipes of its acceptance"}
     goals = []
-    description = "Replace the source tree in `README.md` by the present one. Name `Catalogue/Syntax.lean`, `Registry/Entry.lean`, `Registry/Extension.lean`, `Catalogue/Interpretation.lean`, `Catalogue/Realization.lean`, `Registry/Semantic.lean` and `Registry/RouteDiscovery.lean` with one sentence each. Name the task lists below `specs/` as the order of work. The body of issue #53 gets the same paths."
+    description = "Replace the source tree in `README.md` by the present one. Name `Catalogue/Syntax.lean`, `Registry/Entry.lean`, `Registry/Computation.lean`, `Catalogue/Interpretation.lean`, `Catalogue/Realization.lean`, `Registry/Semantic.lean` and `Registry/RouteDiscovery.lean` with one sentence each. Name the task lists below `specs/` as the order of work. The body of issue #53 gets the same paths."
     acceptance = "Every path in README.md exists; the entry on registry paths that no longer exist is removed from COMPLAINTS.md with the commit as evidence."
 
 ### Unit 54: T022

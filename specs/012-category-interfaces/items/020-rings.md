@@ -327,7 +327,7 @@ why: none
 origin: native
 compute: finite R; affine commutative algebras by primary decomposition; finite-dimensional algebras by splitting the center
 engines: GAP: Idempotents, CentralIdempotentsOfAlgebra (https://docs.gap-system.org/doc/ref/chap0.html) ; Hecke: central_primitive_idempotents (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl) ; Sage: central_orthogonal_idempotents (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/finite_dimensional_semisimple_algebras_with_basis.py)
-formal: mathlib IsIdempotentElem
+formal: mathlib IsIdempotentElem (the predicate) ; new for the Boolean algebra of central idempotents and the maps from ℤ×ℤ
 needs: 020.operations 020.centralizer
 test: ℤ/6 has the idempotents 0,1,3,4; not: ℤ/4 has an idempotent other than 0,1.
 from: Mathlib Algebra/Ring/Idempotent
@@ -340,7 +340,7 @@ why: finite: for the infinite product F2^ℕ the idempotents δ_i have no sum. D
 origin: native
 compute: from the central idempotents
 engines: Hecke: decompose (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/Decompose.jl) ; GAP: DirectSumDecomposition (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib CompleteOrthogonalIdempotents.ringEquivOfIsMulCentral
+formal: mathlib CompleteOrthogonalIdempotents.ringEquivOfIsMulCentral ; new for the uniqueness of the family
 needs: 020.idempotents 020.limit 020.quotient
 test: ℤ/12≅ℤ/3×ℤ/4 with idempotents 4 and 9; not: ℤ/9≅ℤ/3×ℤ/3.
 from: Chinese remainder decomposition
@@ -405,7 +405,7 @@ why: surjectivity: in general only (IJ)^e⊆I^eJ^e for extension; for k[x]→k�
 origin: native
 compute: on finite generating sets over computable Noetherian-like rings; generators of IJ in the noncommutative case need the middle factor: IJ=Σ R a_i R b_j R
 engines: GAP: ProductSpace, Intersection (https://docs.gap-system.org/doc/ref/chap0.html) ; Hecke: intersect (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAssAbsOrd/Ideal.jl)
-formal: mathlib TwoSidedIdeal (complete lattice instance)
+formal: mathlib TwoSidedIdeal (complete lattice instance) ; new for the product and the ordered monoid
 needs: 020.two-sided-ideal
 test: In ℤ: (4)(6)=(24), (4)∩(6)=(12), (4)+(6)=(2); not: IJ=JI for all two-sided ideals (upper triangular matrices, I=matrices with zero second row, J=with zero first column).
 from: ideal monoid of a ring
@@ -431,7 +431,7 @@ why: none
 origin: native
 compute: needs a normal form or a membership test for I; undecidable equality for general finitely presented noncommutative rings
 engines: Sage: quo, quotient_ring (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/rings.py), QuotientRing_nc (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/quotient_ring.py) ; GAP: NaturalHomomorphismByIdeal (https://docs.gap-system.org/doc/ref/chap0.html) ; AbstractAlgebra: quo (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/QuotientModule.jl)
-formal: mathlib TwoSidedIdeal ; RingCon.lift
+formal: mathlib TwoSidedIdeal.ringCon, TwoSidedIdeal.orderIsoRingCon, RingCon.Quotient, RingCon.lift
 needs: 020.two-sided-ideal 069.quotient
 test: M_2(ℤ)/M_2(2ℤ)≅M_2(F2), 16 elements; not: ℤ→ℤ/6 factors ℤ→ℤ/4.
 from: api:020-A06 leaf:020-r06 api:020-A08 leaf:020-r08 api:020-A10 leaf:020-r10 op:rings:Rings.ParentMethods.quo op:rings:Rings.ParentMethods.quotient op:rings:Rings.ParentMethods.quotient_ring m:rings:QuotientRing_nc m:rings:RingHomomorphism_cover m:rings:RingHomomorphism_from_quotient m:rings:morphism_from_cover m:rings:RingHomset_quo_ring
@@ -444,7 +444,7 @@ why: none
 origin: derived 020.quotient 020.image
 compute: both directions computable from f and a section on im f
 engines: none
-formal: mathlib RingHom.quotientKerEquivRange (commutative case)
+formal: mathlib RingHom.quotientKerEquivRange ; new for the correspondence of two-sided ideals of R/I ; DoubleQuot.quotQuotEquivQuotSup is the commutative case of the third isomorphism
 needs: 020.quotient 020.image 020.kernel
 test: ℤ[x]/(x²+1)≅ℤ[i] by x↦i; not: ℤ[x]/(x²+1)≅ℤ×ℤ.
 from: api:020-A08 leaf:020-r08
@@ -470,7 +470,7 @@ why: none
 origin: derived 020.commutator 020.quotient
 compute: presentation computable; for finite R explicit
 engines: AbstractAlgebra: quo (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/QuotientModule.jl)
-formal: mathlib RingQuot (with the relation xy ~ yx)
+formal: mathlib RingQuot, RingQuot.lift (with the relation xy ~ yx) ; new for the commutative ring structure
 needs: 020.commutator 020.quotient
 test: The abelianization of ℤ⟨x,y⟩ is ℤ[x,y]; not: the abelianization of M_2(ℤ) is nonzero.
 from: reflective subcategory

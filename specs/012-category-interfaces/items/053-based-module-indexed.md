@@ -54,7 +54,7 @@ why: R ≠ 0 for faithfulness: over the zero ring all σ give the same map.
 origin: native
 compute: projection.
 engines: none
-formal: lean-categories LeanCategories.Modules.BasedModule.forget
+formal: lean-categories LeanCategories.Modules.BasedModule.forget (R commutative) ; new for a noncommutative ring
 needs: 053.standard 025.free
 test: the swap of the basis of ℤ² is sent to the linear map (x,y) ↦ (y,x). not: the shear (x,y) ↦ (x+y,y) is the image of a map of based modules ℤ² → ℤ² with standard bases.
 from: api:053-A03 leaf:053-r03 m:based:module
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: forget the inverse of b; no algorithm.
 engines: none
-formal: lean-categories LeanCategories.Modules.basedModuleToFreeCover
+formal: lean-categories LeanCategories.Modules.basedModuleToFreeCover (R commutative) ; new for a noncommutative ring
 needs: 053.from-basis 051.from-generators 051.relations
 test: the basis (1) of ℤ is a cover with relations 0. not: the cover (2,3) of ℤ is in the image.
 from: api:053-A03 leaf:053-r03 api:051-A07 leaf:051-r07
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: projection.
 engines: none
-formal: lean-categories LeanCategories.Modules.BasedModule.toFreeModuleCat
+formal: lean-categories LeanCategories.Modules.BasedModule.toFreeModuleCat (R commutative) ; new for a noncommutative ring
 needs: 053.from-basis 057.free
 test: both bases (1) and (−1) of ℤ map to ℤ. not: there is a functor Free_ℤ → BasedModule(ℤ) splitting it (−1 on ℤ would have to permute a one-element basis).
 from: api:053-A03 leaf:053-r03
@@ -171,7 +171,7 @@ why: linear order: with a partial order max supp need not exist ({(1,0),(0,1)} i
 origin: derived 053.support 009.linear-order
 compute: one scan of the support with a decidable order on I.
 engines: Sage: leading_item (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/modules_with_basis.py#L1884) ; Sage: leading_term (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/modules_with_basis.py#L2014) ; Sage: trailing_term (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/modules_with_basis.py#L2207) ; Oscar: leading_term (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/FreeModElem-orderings.jl#L257) ; Macaulay2: leadTerm (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/doc7.m2#L6) ; Singular 4.3.2: lead, leadcoef, leadmonom (kernel commands)
-formal: mathlib Finsupp (field support) [Mathlib/Data/Finsupp/Defs.lean:87]
+formal: mathlib Finsupp (field support) [Mathlib/Data/Finsupp/Defs.lean:87], Finset.max' ; new for the leading and trailing terms of a based module
 needs: 053.support 009.linear-order
 test: for 5x+3x² in ℤ[x] with the usual order on ℕ the leading term is 3x² and the trailing term 5x. not: the leading index of x+y is the maximum of the leading indices of x and y (x²+x, −x²).
 from: op:modules_with_basis:ModulesWithBasis.ElementMethods.leading_coefficient op:modules_with_basis:ModulesWithBasis.ElementMethods.leading_item op:modules_with_basis:ModulesWithBasis.ElementMethods.leading_monomial op:modules_with_basis:ModulesWithBasis.ElementMethods.leading_support op:modules_with_basis:ModulesWithBasis.ElementMethods.leading_term op:modules_with_basis:ModulesWithBasis.ElementMethods.trailing_coefficient op:modules_with_basis:ModulesWithBasis.ElementMethods.trailing_item op:modules_with_basis:ModulesWithBasis.ElementMethods.trailing_monomial op:modules_with_basis:ModulesWithBasis.ElementMethods.trailing_support op:modules_with_basis:ModulesWithBasis.ElementMethods.trailing_term m:based:monic ; Sage's cmp or key argument is the chosen order
@@ -223,7 +223,7 @@ why: none
 origin: derived 025.extension-of-scalars 053.standard
 compute: relabel the coefficient ring.
 engines: Sage: base_extend (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_space.py#L1183) ; Oscar: base_change (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/AlgebraicGeometry/Schemes/AffineSchemeOpenSubscheme/Objects/Methods.jl#L212)
-formal: mathlib Module.Basis.baseChange [Mathlib/LinearAlgebra/TensorProduct/Basis.lean:65]
+formal: mathlib Module.Basis.baseChange (commutative rings) [Mathlib/LinearAlgebra/TensorProduct/Basis.lean:65] ; new for noncommutative rings
 needs: 053.standard 025.extension-of-scalars
 test: ℤ/2⊗ℤ² has basis 1⊗e_1, 1⊗e_2. not: every basis of ℤ/5⊗ℤ is the reduction of a basis of ℤ (2̄ is not the class of 1 or −1).
 from: m:based:base_extend m:based:change_ring
@@ -262,7 +262,7 @@ why: none
 origin: derived 053.coordinates 053.linear-combination
 compute: coordinates of the b_i in the basis b': a column-finite matrix; for finite I, J one linear solve or inversion.
 engines: Oscar: coordinates (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/Posur.jl#L455)
-formal: mathlib Module.Basis.toMatrix: matrix of b'-coordinates of a family [Mathlib/LinearAlgebra/Matrix/Basis.lean:54]
+formal: mathlib Module.Basis.toMatrix: matrix of b'-coordinates of a family (commutative R) [Mathlib/LinearAlgebra/Matrix/Basis.lean:54] ; new for a noncommutative ring
 needs: 053.coordinates 053.linear-combination
 test: from the basis (1,0),(1,1) of ℤ² to the standard basis it is the matrix with columns (1,0),(1,1). not: the coordinate change from b to b' and from b' to b are equal in general.
 from: api:053-A02 leaf:053-r02 m:based:change_of_basis m:based:user_to_echelon_matrix m:based:echelon_to_user_matrix m:based:set_change_of_basis m:based:has_user_basis
@@ -275,7 +275,7 @@ why: none
 origin: derived 001.coproduct 025.direct-sum 053.standard
 compute: tag the indices.
 engines: Oscar: direct_sum (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/DirectSum.jl#L153) ; Sage: CombinatorialFreeModule_CartesianProduct (https://github.com/sagemath/sage/blob/10.9/src/sage/combinat/free_module.py#L1738)
-formal: mathlib Module.Basis.prod [Mathlib/LinearAlgebra/Basis/Prod.lean:43]
+formal: mathlib Module.Basis.prod (two summands) [Mathlib/LinearAlgebra/Basis/Prod.lean:43] ; new for any family and the coproduct property
 needs: 053.standard 001.coproduct 025.direct-sum
 test: R[x]⊕R has basis {(1,n)} ∪ {(2,∗)}. not: for infinitely many M_k ≠ 0 over ℤ the product ∏M_k has the disjoint union as basis.
 from: m:based:CombinatorialFreeModule_CartesianProduct m:based:cartesian_embedding m:based:cartesian_projection m:based:cartesian_factors cat:modules_with_basis:ModulesWithBasis.CartesianProducts m:based:CartesianProductWithFlattening
@@ -301,7 +301,7 @@ why: division ring: over ℤ the independent set {2} does not extend to a basis 
 origin: native
 compute: finite families in R^n over a computable division ring: one row reduction, choosing pivot columns; the leftmost choice is the greedy one.
 engines: GAP: BaseSteinitzVectors (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L1484) ; Sage: complement (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module.py#L5021)
-formal: mathlib Module.Basis.extend [Mathlib/LinearAlgebra/Basis/VectorSpace.lean:55]
+formal: mathlib Module.Basis.extendLe, Module.Basis.extend [Mathlib/LinearAlgebra/Basis/VectorSpace.lean:55]
 needs: 053.from-basis
 test: over ℚ, (2,0) extends to a basis with a standard vector. not: over ℤ, (2,0) extends to a basis of ℤ².
 from: m:based:complement m:based:augment api:057-A01
@@ -353,7 +353,7 @@ why: the two cases are different numbers: for I infinite the finitely supported 
 origin: derived 005.cardinality 001.finitely-supported-functions 053.coordinates
 compute: when |R| and |I| are known.
 engines: Sage: cardinality (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_space.py#L914) ; GAP: Size (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/coll.gd#L1535)
-formal: mathlib Module.card_eq_pow_finrank (finite free case) ; Cardinal arithmetic mk_finsupp_lift_of_infinite for I infinite [Mathlib/FieldTheory/Finiteness.lean:92]
+formal: mathlib Module.card_eq_pow_finrank (finite free case) ; Cardinal arithmetic Cardinal.mk_finsupp_lift_of_infinite for I infinite [Mathlib/FieldTheory/Finiteness.lean:92]
 needs: 053.coordinates 005.cardinality 001.finitely-supported-functions
 test: (ℤ/3)² has 9 elements. not: (ℤ/2)[x] is uncountable.
 from: op:modules_with_basis:ModulesWithBasis.ParentMethods.cardinality op:modules_with_basis:ModulesWithBasis.ParentMethods.is_finite m:based:cardinality m:based:is_finite op:modules_with_basis:ModulesWithBasis.ParentMethods.dimension op:modules_with_basis:ModulesWithBasis.ParentMethods.rank

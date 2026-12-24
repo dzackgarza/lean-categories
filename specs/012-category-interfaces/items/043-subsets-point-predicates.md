@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: total from b^{-1}.
 engines: none
-formal: mathlib CategoryTheory.NatTrans.mapElements, CategoryTheory.Functor.Elements
+formal: new
 needs: 043.object 042.point-predicates
 test: b(n)=n+1 sends "n even" to "n odd". not: it sends it to "n even".
 from: api:043-A02 leaf:043-r02 api:043-A05 leaf:043-r05 ; Mathlib.CategoryTheory.Elements
@@ -67,7 +67,7 @@ why: none
 origin: derived 006.from-predicate 043.object
 compute: predicate form total; listing by search in X.
 engines: Sage: ConditionSet (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/condition_set.py)
-formal: mathlib Set, CategoryTheory.Subobject.Classifier
+formal: new
 needs: 043.object 006.from-predicate
 test: extent(S⊆X, x∈S)=S. not: extent(S⊆X,p)=S for every p.
 from: api:043-A03 leaf:043-r03 api:043-A06 leaf:043-r06 ; Mathlib.CategoryTheory.Subobject.Classifier.Defs

@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: identity on data; centrality on finite generators is a finite check
 engines: Hecke: associative_algebra, matrix_algebra (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/StructureConstantAlgebra.jl)
-formal: mathlib Algebra.ofModule, ModuleCat.monModuleEquivalenceAlgebra
+formal: mathlib RingHom.toAlgebra', Algebra.ofModule, ModuleCat.monModuleEquivalenceAlgebra
 needs: 020.hom 025.tensor
 test: The quaternions ℍ are an ℝ-algebra ; not: ℍ is a ℂ-algebra through ℂ=ℝ⊕ℝi (ij≠ji)
 from: api:075-A01 leaf:075-r01 cat:algebras:Algebras; Mathlib/CategoryTheory/Monoidal/Internal/Module.lean
@@ -67,7 +67,7 @@ why: none
 origin: derived 075.forget-to-modules 025.forget-to-sets
 compute: identity on data
 engines: none
-formal: mathlib AlgCat (its ConcreteCategory instance)
+formal: mathlib AlgCat (its CategoryTheory.ConcreteCategory instance)
 needs: 075.forget-to-modules 025.forget-to-sets
 test: a matrix a∈M₂(ℚ) is the algebra map ℚ[t]→M₂(ℚ), t↦a ; not: |−| is represented by R⟨x,y⟩ (this represents pairs)
 from: survey; one-generator free algebra
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: identity
 engines: none
-formal: new from the ConcreteCategory instances of AlgCat, ModuleCat and RingCat
+formal: new from the CategoryTheory.ConcreteCategory instances of AlgCat, ModuleCat and RingCat
 needs: 075.additive-group-cell 075.additive-magma 075.multiplicative-magma 075.forget-to-sets
 test: counting |M₂(𝔽₂)|=16 is the same through Mod_𝔽₂ and through the multiplicative monoid ; not: a↦−a is the declared cell
 from: survey; coherence of routes
@@ -483,7 +483,7 @@ why: none
 origin: native
 compute: add relations to a presentation
 engines: none
-formal: mathlib AlgCat.isColimitCoconeOfIsFiltered (filtered part); RingQuot (coequalizers)
+formal: mathlib RingQuot (coequalizers), CategoryTheory.Limits.PreservesFilteredColimits (unnamed instances for the forgetful functors of AlgCat) [Mathlib/Algebra/Category/AlgCat/FilteredColimits.lean:87]
 needs: 075.quotient 075.coproduct
 test: the coequalizer of the two maps R[t]→R⟨x,y⟩, t↦x and t↦0, is R[y] ; not: coequalizers are computed on underlying modules
 from: survey; cocompleteness
@@ -548,7 +548,7 @@ why: none
 origin: native
 compute: span of e·b·e over a spanning set
 engines: none
-formal: mathlib IsIdempotentElem.Corner
+formal: mathlib IsIdempotentElem.Corner ; new for the endomorphism ring and the Morita equivalence
 needs: 075.hom 075.modules-over
 test: e=E₁₁ in M_n(R): eAe≅R ; not: eAe is a unital subalgebra of A when e≠1
 from: survey; Mathlib/RingTheory/Idempotents.lean

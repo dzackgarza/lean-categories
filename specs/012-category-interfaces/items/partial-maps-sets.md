@@ -132,7 +132,7 @@ why: none
 origin: derived partial-maps-sets.to-pointed 062.limits 062.colimits
 compute: total with decidable domains.
 engines: none
-formal: new HasLimits and HasColimits for PartialFun, transported along partialFunEquivPointed
+formal: new CategoryTheory.Limits.HasLimits and CategoryTheory.Limits.HasColimits for PartialFun, transported along partialFunEquivPointed
 needs: partial-maps-sets.to-pointed 062.limits 062.colimits
 test: the product of 1 and 1 has 3 points. not: X×Y is the product in SetsPart.
 from: none ; survey 1.6

@@ -106,7 +106,7 @@ why: L=ℝ: in ℚ the interval [0,1]∩ℚ is closed and bounded and not compac
 origin: derived interval-unions.normal-form interval-unions.interior-closure-boundary
 compute: read the flags and the ends of the normal form
 engines: Sage: is_closed, inf, sup (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/real_set.py)
-formal: mathlib Metric.isCompact_iff_isClosed_bounded
+formal: mathlib Metric.isCompact_iff_isClosed_bounded ; new for the normal form
 needs: interval-unions.normal-form interval-unions.interior-closure-boundary 082.is-compact
 test: [0,1]∪{2} and ∅ are compact. not: (0,1] is compact.
 from: ; lean-categories #230

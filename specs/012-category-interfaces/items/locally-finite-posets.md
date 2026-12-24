@@ -80,7 +80,7 @@ why: finiteness of ↓x: truth, the sums are infinite otherwise; local finitenes
 origin: derived 025.integer-modules algebras-with-basis.zeta-moebius
 compute: finite sums.
 engines: none
-formal: mathlib IncidenceAlgebra.moebius_inversion_top, IncidenceAlgebra.moebius_inversion_bot
+formal: mathlib IncidenceAlgebra.moebius_inversion_top, IncidenceAlgebra.moebius_inversion_bot (with a greatest or least element, values in a ring) ; new without them and for abelian groups
 needs: locally-finite-posets.moebius algebras-with-basis.zeta-moebius 025.integer-modules
 test: Σ_{d∣n} φ(d) = n gives φ(6) = 6−3−2+1 = 2. not: φ(4) = 4−2+1 = 3.
 from: ; Mathlib Combinatorics/Enumerative/IncidenceAlgebra.lean

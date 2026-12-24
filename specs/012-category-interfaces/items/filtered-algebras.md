@@ -67,7 +67,7 @@ why: exhaustive and ∩F_i=0 for the transfer of domains: nonzero elements need 
 origin: native
 compute: leading terms of a normal form
 engines: Sage: AssociatedGradedAlgebra, graded_algebra (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/associated_graded.py)
-formal: lean-categories LeanCategories/Algebra/AssociatedGraded.lean
+formal: new from Submodule.mapQ and GradedAlgebra ; lean-categories Ideal.AssociatedGradedRing (the filtration by powers of an ideal of a commutative ring)
 needs: filtered-algebras.object 079.associated-graded graded-algebras.object
 test: gr(Weyl)=k[x,ξ] ; not: σ(a)σ(b)=σ(ab) always (A=k[x]/(x²−1), F_0=k, F_1=A: σ(x)²=0 in degree 2, σ(x²)=σ(1)=1)
 from: cap:algebras.associated-graded op:filtered_algebras:FilteredAlgebras.ParentMethods.graded_algebra op:filtered_algebras_with_basis:FilteredAlgebrasWithBasis.ParentMethods.graded_algebra op:graded_algebras:GradedAlgebras.ParentMethods.graded_algebra op:graded_algebras_with_basis:GradedAlgebrasWithBasis.ParentMethods.graded_algebra

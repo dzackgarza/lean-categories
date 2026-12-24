@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: any computable ambient semigroup and enumerable X
 engines: GAP: SemigroupByGenerators (https://github.com/gap-system/gap/blob/v4.14.0/lib/semigrp.gd) ; Sage: AutomaticSemigroup (https://github.com/sagemath/sage/blob/10.9/src/sage/monoids/automatic_semigroup.py) ; GAP Semigroups: GeneratorsOfSemigroup (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/attributes/rms-translat.gi)
-formal: mathlib FreeSemigroup.lift
+formal: mathlib FreeSemigroup.lift (the evaluation) ; new for the structure
 needs: 011.free-adjunction 011.subsemigroup
 test: ((ℤ/5∖0,·),{2}) is an object. not: ((ℤ/7∖0,·),{2}) is.
 from: cat:finitely_generated_semigroups:FinitelyGeneratedSemigroups op:finitely_generated_semigroups:FinitelyGeneratedSemigroups.ParentMethods.semigroup_generators op:semigroups:Semigroups.ParentMethods.semigroup_generators op:semigroups:Semigroups.ParentMethods.magma_generators cap:monoids.automatic-semigroup-closure

@@ -80,7 +80,7 @@ why: exactly one pair: {(0,0),(0,1)}⊆{0}×{0,1} is not the graph of a map, nor
 origin: native
 compute: (a) for any computable program; (b) from a finite list when X is finite with an equality test, checking totality and single-valuedness.
 engines: Sage: FiniteSetMaps from_dict (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/finite_set_maps.py) ; CAP: MapOfFinSets (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gd) ; GAP: GeneralMappingByElements MappingByFunction (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/mapping.gd)
-formal: mathlib Quiver.Hom, SetRel
+formal: mathlib CategoryTheory.types, Function.graph (a map as its graph; single-valued and total relations are Function.graph values by Function.graph_injective and choice)
 needs: none
 test: the graph {(0,1),(1,1)} defines a map {0,1}→{1,2}. not: {(0,1),(0,2)} defines a map {0}→{1,2}.
 from: api:001-A06 leaf:001-r06 cap:sets.finite-function-spaces m:sets:FiniteSetMap_MN m:sets:FiniteSetMap_Set m:sets:FiniteSetMap_Set_from_dict m:sets:FiniteSetMap_Set_from_list m:sets:FiniteSetEndoMap_N m:sets:FiniteSetEndoMap_Set m:sets:from_dict m:sets:check m:sets:setimage op:homset:hom op:homset:end cat:sets_cat:Sets ; survey 1.1
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: whenever f is given by a program or a finite graph.
 engines: Sage: getimage (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/finite_set_map_cy.pyx) ; CAP: CartesianLeftEvaluationMorphism (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gi) ; GAP: ImageElm (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/mapping.gd)
-formal: mathlib CategoryTheory.Functor.hom (values are function applications)
+formal: mathlib Function.eval ; new for the joint map as an arrow Hom(X,Y)×X→Y of sets
 needs: 001.map 001.hom-set
 test: for f:ℤ→ℤ, f(n)=n², ev(f,−3)=9. not: f(x)=f(y) implies x=y for every map.
 from: api:001-A07 leaf:001-r07 m:sets:getimage
@@ -600,7 +600,7 @@ why: none
 origin: derived 001.subobject-classifier 001.pullback
 compute: membership when p is computable; a list for finite X; for infinite listed X a listing (046.subset-traversal) whose next element may not be found in bounded time.
 engines: Sage: ConditionSet (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/condition_set.py) ; SymPy: ConditionSet (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/sets/conditionset.py) ; CAP: FilteredOp (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gd)
-formal: mathlib setOf, Set.inclusion
+formal: mathlib Set.ofPred, Set.inclusion
 needs: 001.subobject-classifier 001.pullback
 test: {n∈ℤ:n²≤9}={−3,…,3}. not: {n∈ℕ: p(n)} is nonempty is decidable for every computable p.
 from: api:001-A04 leaf:001-r04 api:001-A35 leaf:001-r35 api:001-A62 leaf:001-r62 api:001-A66 leaf:001-r66 cap:sets.predicate-defined-subsets m:sets:ConditionSet ; survey 1.5
@@ -626,7 +626,7 @@ why: finite A is the definition. Equality P_fin=P fails for ℕ (truth).
 origin: native
 compute: with an equality test on X: union, membership, equality, image total; a list for finite X, an enumeration 046.finite-subsets-traversal.
 engines: Sage: Subsets (https://github.com/sagemath/sage/blob/10.9/src/sage/combinat/subset.py) ; GAP: Combinations (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd) ; Haskell containers: powerSet union (https://hackage.haskell.org/package/containers-0.7/docs/Data-Set.html)
-formal: mathlib Finset, Finset.map
+formal: mathlib Finset, Finset.image
 needs: 001.powerset
 test: P_fin(ℕ) is countably infinite. not: P_fin(f) for preimage is defined for every f (the preimage of {0} under ℕ→1 is infinite).
 from: api:001-A03 leaf:001-r03 api:001-A14 leaf:001-r14 api:001-A19 leaf:001-r19 ; Mathlib.Data.Finset.Functor
@@ -795,7 +795,7 @@ why: none
 origin: native
 compute: d(e(x))=u(x): evaluation by a preimage under e, search in listed source.
 engines: CAP: Lift (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gi)
-formal: mathlib CategoryTheory.StrongEpi
+formal: mathlib CategoryTheory.Limits.Types.monoFactorisation, CategoryTheory.Limits.Types.isImage, CategoryTheory.StrongEpi
 needs: 001.is-injective 001.is-surjective 001.image
 test: in the square with e:[2]→1, m=id_1 the diagonal is id_1. not: in rings every epimorphism has this lifting property against injections (ℤ→ℚ against itself).
 from: api:001-A22 ; Mathlib.CategoryTheory.Limits.Shapes.StrongEpi

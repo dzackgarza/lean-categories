@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Saturation by quotients.
 engines: Sage: ProjectiveSpace_ring.subscheme (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/projective/projective_space.html); Oscar: variety, projective_scheme (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/Cycles.md); Macaulay2: variety (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Varieties/html/index.html)
-formal: mathlib AlgebraicGeometry.Proj.basicOpen (Proj in the same file)
+formal: mathlib AlgebraicGeometry.Proj ; new for closed subschemes and saturation
 needs: 036.proj 036.closed-subscheme
 test: In ℙ¹: V_+(x_0²,x_0x_1) = V_+(x_0), a reduced point. not: homogeneous ideals ↔ subschemes bijectively.
 from: cap:schemes.projective-schemes
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Identity.
 engines: none
-formal: mathlib AlgebraicGeometry.Proj.basicOpen (Proj in the same file)
+formal: mathlib AlgebraicGeometry.Proj ; new for the functor
 needs: embedded-projective-schemes.subscheme
 test: ℙ¹ and the conic xz = y² have isomorphic images. not: isomorphic subschemes are projectively equivalent.
 from:  ; category structure
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Gröbner bases.
 engines: Oscar: homogeneous_coordinate_ring (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Schemes/ProjectiveSchemes.md)
-formal: mathlib HomogeneousIdeal
+formal: mathlib HomogeneousIdeal ; new for the saturation and the comparison with sections
 needs: embedded-projective-schemes.subscheme
 test: Rational quartic in ℙ³: Γ_* ≠ S(X). not: S(X) depends only on X as a scheme.
 from: cap:schemes.projective-schemes
@@ -172,7 +172,7 @@ why: positive weights: truth, properness; well-formed: truth, on ℙ(1,2,2) ≅ 
 origin: native
 compute: Normal forms of points over finite fields by orbit enumeration.
 engines: Sage: WeightedProjectiveSpace (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/weighted_projective/all.html); Oscar: weighted_projective_space (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/ToricVarieties/NormalToricVarieties.md)
-formal: mathlib AlgebraicGeometry.Proj.basicOpen (Proj in the same file)
+formal: mathlib AlgebraicGeometry.Proj ; new for the quotient description and the sheaves O(m)
 needs: 036.proj
 test: ℙ(1,1,2) ≅ quadric cone xz = y² in ℙ³. not: ℙ(1,1,2) is smooth.
 from: cap:schemes.weighted-projective-schemes
@@ -185,7 +185,7 @@ why: none
 origin: native
 compute: Plücker coordinates; Schubert calculus in the Chow ring.
 engines: Oscar: grassmann_pluecker_ideal, abstract_grassmannian (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Miscellaneous/miscellaneous.md); Macaulay2: Grassmannian (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html); Macaulay2: schubertCycle (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Schubert2/html/index.html)
-formal: mathlib Module.Grassmannian
+formal: mathlib Module.Grassmannian (over a ring) ; new for the scheme and the Plücker embedding
 needs: embedded-projective-schemes.subscheme divisors-line-bundles.chow-ring
 test: Gr(2,4) is a quadric in ℙ⁵; |Gr(2,4)(𝔽_2)| = 35. not: Gr(2,4) ≅ ℙ⁴.
 from:  ; Schubert2
@@ -211,7 +211,7 @@ why: none
 origin: native
 compute: Solve polynomial system in the entries of g; closed formula for points.
 engines: Sage: ProjectiveSpace_ring.point_transformation_matrix, ProjectiveSpace_ring.is_linearly_independent (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/projective/projective_space.html)
-formal: mathlib Projectivization
+formal: mathlib Projectivization (the space) ; new for the action on subschemes
 needs: embedded-projective-schemes.points
 test: All smooth conics over ℂ are equivalent. not: all smooth cubic curves over ℂ are.
 from: cap:schemes.projective-schemes

@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: identity on data.
 engines: none
-formal: mathlib CategoryTheory.Arrow, CategoryTheory.Over
+formal: mathlib CategoryTheory.Arrow.rightFunc, CategoryTheory.Over ; new for the bifibration
 needs: 041.square 001.pullback
 test: cod(ℤ→ℤ/5)=ℤ/5. not: the fibre of cod over [2] is Sets.
 from: op:functor:Functor.codomain op:poor_man_map:PoorManMap.codomain m:sets:codomain ; Mathlib.CategoryTheory.Comma.Arrow
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: identity.
 engines: none
-formal: mathlib CategoryTheory.Arrow.mk
+formal: mathlib CategoryTheory.Arrow.mk (on objects) ; new for the functor and the two adjunctions
 needs: 041.arrow 041.domain 041.codomain
 test: Hom(id_[2],[3]→[1]) has 9 elements. not: it has 8.
 from: api:041-A01 leaf:041-r01 ; Mathlib.CategoryTheory.Comma.Arrow
@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: total; needs fibres, by search for infinite X.
 engines: none
-formal: mathlib CategoryTheory.Grothendieck, Equiv.sigmaFiberEquiv
+formal: mathlib Equiv.sigmaFiberEquiv (the bijection on objects) ; new for the equivalence
 needs: 041.arrow 001.fibre 001.indexed-pairs 060.to-families
 test: the family (1,2,0) over [3] corresponds to a map [3]→[3]. not: the family determines X as a subset of a fixed set.
 from: api:001-A64 leaf:001-r64 ; Mathlib.Logic.Equiv.Basic

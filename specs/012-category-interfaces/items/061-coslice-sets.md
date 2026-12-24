@@ -54,7 +54,7 @@ why: none
 origin: derived 001.coproduct
 compute: total.
 engines: none
-formal: mathlib CategoryTheory.Under.mk, CategoryTheory.Adjunction
+formal: mathlib CategoryTheory.Under.costar, CategoryTheory.Under.costarAdjForget
 needs: 061.codomain 001.coproduct
 test: B=1: Z↦Z with a new point. not: it is full for B=1 (a point may go to the base point).
 from: api:061-A02 leaf:061-r02 ; Mathlib.CategoryTheory.Category.Pointed
@@ -83,7 +83,7 @@ engines: CAP: Pushout (https://github.com/homalg-project/CAP_project/blob/a6563a
 formal: mathlib CategoryTheory.Under.pushout, CategoryTheory.Under.mapPushoutAdj
 needs: 061.restriction 001.pushout
 test: along A→1 with A≠∅ the image of A is collapsed to one point: X/i(A); for A=∅ a point is added. not: h_* preserves |X| for every h.
-from: api:061-A02 leaf:061-r02 ; Mathlib.CategoryTheory.Adjunction.Over
+from: api:061-A02 leaf:061-r02 ; Mathlib.CategoryTheory.Comma.Over.Pullback
 
 ### 061.colimits
 kind: universal
@@ -93,7 +93,7 @@ why: none
 origin: derived 001.colimit 001.pushout
 compute: as 001.colimit.
 engines: CAP: Pushout (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/UniversalObjects.gd) ; Catlab: colimit (https://github.com/AlgebraicJulia/Catlab.jl/blob/d1ea121e76d39c323c60a8a8fa9da5fa813f2988/src/categorical_algebra/setcats/setcat/Colimits.jl)
-formal: mathlib CategoryTheory.Under, CategoryTheory.Limits.Types.colimitCocone
+formal: mathlib CategoryTheory.Under.liftCocone, CategoryTheory.Under.isColimitLiftCocone ; new for the coproduct and the initial object in explicit form
 needs: 061.object 001.colimit 001.pushout
 test: the coproduct of two sets with one marked point has |X|+|Y|−1 points for finite X,Y. not: it is X⊔Y.
 from: api:061-A03 leaf:061-r03 ; Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
@@ -106,7 +106,7 @@ why: none
 origin: derived 001.limit 061.codomain
 compute: as 001.limit.
 engines: CAP: DirectProduct (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/UniversalObjects.gd)
-formal: mathlib CategoryTheory.CreatesLimit, CategoryTheory.Limits.Types.limitCone
+formal: mathlib CategoryTheory.Under.createsLimitsOfSize, CategoryTheory.Limits.Types.limitCone
 needs: 061.codomain 001.limit
 test: the marked point of X×Y is (x,y) for B=1. not: the terminal object is id_B.
 from: api:061-A03 leaf:061-r03 ; Mathlib.CategoryTheory.Limits.Comma

@@ -15,7 +15,7 @@ why: generation: for S = {1} and a_1 = 2 ∈ ℤ the transpose ℤ → ℤ is no
 origin: native
 compute: any R, S with computable arithmetic: evaluation q(Σ c_s e_s) = Σ c_s a_s is a finite sum; checking that a family generates needs an algorithm for M = span a (Hermite form over ℤ or k[x], Gröbner bases over k[x_1..x_n]).
 engines: Sage: cover (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_module.py#L830) ; Oscar: sub (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/SubquoModuleElem.jl#L480) ; Macaulay2: map (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/map-doc.m2#L9)
-formal: lean-categories LeanCategories.Modules.FreeCover (R commutative; epimorphic augmentation of StandardFreeModule R I); Module.Basis is not needed, Mathlib supplies Finsupp.linearCombination
+formal: lean-categories LeanCategories.Modules.FreeCover (R commutative; epimorphic augmentation of LeanCategories.Modules.StandardFreeModule) ; mathlib Finsupp.linearCombination
 needs: 025.free 025.free-forgetful-adjunction
 test: over ℤ the family (2,3) in ℤ is an object with S = {1,2}, although ℤ has rank 1. not: the family (2,4) in ℤ defines a free cover of ℤ.
 from: api:051-A01 leaf:051-r01 m:based:cover ; lean-categories Modules/TruncatedResolutions.lean
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: projection of stored data; no algorithm.
 engines: none
-formal: lean-categories LeanCategories.Modules.FreeCover.forget
+formal: lean-categories LeanCategories.Modules.FreeCover.forget (R commutative) ; new for a noncommutative ring
 needs: 051.from-generators
 test: the cover ℤ^(2) ↠ ℤ/2, e_1 ↦ 1, e_2 ↦ 0 is sent to ℤ/2. not: the functor is faithful on the category with varying S (for a cover of 0 by two generators, id and the swap both have f = id).
 from: api:051-A02 leaf:051-r02
@@ -119,7 +119,7 @@ why: none
 origin: derived 025.free 025.image 025.quotient
 compute: finite S, T: relabelling of the family and a quotient by finitely many relations.
 engines: none
-formal: lean-categories LeanCategories.Modules.FreeAugmentation.reindex (bijections)
+formal: lean-categories LeanCategories.Modules.FreeAugmentation.reindex (R commutative, bijections) ; new for a noncommutative ring and other index maps
 needs: 051.fibre-is-poset 025.free 025.image 025.quotient
 test: transporting along the swap of {1,2} and back is the identity. not: σ^* of the cover (1,0) of ℤ along {1} → {1,2}, 1 ↦ 2, is a cover of ℤ (it covers 0).
 from: api:051-A07 leaf:051-r07 api:051-A04
@@ -210,7 +210,7 @@ why: none
 origin: derived 025.direct-sum 001.coproduct
 compute: concatenation of finite families.
 engines: none
-formal: mathlib Finsupp.sumFinsuppLEquivProdFinsupp (two summands) [Mathlib/LinearAlgebra/Finsupp/SumProd.lean:45]
+formal: mathlib Finsupp.sumFinsuppLEquivProdFinsupp (two summands) [Mathlib/LinearAlgebra/Finsupp/SumProd.lean:45] ; new for any family and the coproduct property
 needs: 051.from-generators 025.direct-sum 001.coproduct
 test: covers of ℤ/2 and ℤ/3 by one generator each give a cover of ℤ/2⊕ℤ/3 by two generators with relations 2ℤ⊕3ℤ. not: for M_i = ℤ, i ∈ ℕ, the canonical map ⊕ℤ → ∏ℤ is a cover of the product.
 from: none ; Mathlib LinearAlgebra/Finsupp
@@ -236,7 +236,7 @@ why: none
 origin: derived 025.extension-of-scalars 051.quotient-cover
 compute: apply φ to the coefficients of the relations.
 engines: Sage: change_ring (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix0.pyx#L1665) ; Oscar: base_change (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/AlgebraicGeometry/Schemes/AffineSchemeOpenSubscheme/Objects/Methods.jl#L212)
-formal: mathlib LinearMap.baseChange [Mathlib/LinearAlgebra/TensorProduct/Tower.lean:672]
+formal: mathlib LinearMap.baseChange (commutative rings) [Mathlib/LinearAlgebra/TensorProduct/Tower.lean:672] ; new for noncommutative rings and the relation module
 needs: 051.from-generators 025.extension-of-scalars
 test: base change of ℤ → ℤ/4 to ℤ/2 has relations 0 and gives ℤ/2 = R'. not: R'⊗ker q → ker(R'⊗q) is always injective (M = ℤ/2, R' = ℤ/2: 2 ↦ 0).
 from: none ; survey 5.5

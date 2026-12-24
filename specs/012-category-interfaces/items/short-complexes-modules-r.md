@@ -262,7 +262,7 @@ why: The values must lie in a group for the alternating sum (truth): infinite va
 origin: derived 030.grothendieck-group-class
 compute: as v.
 engines: none
-formal: lean-categories LeanCategories.Modules.IsAdditiveOnShortExact
+formal: lean-categories LeanCategories.Algebra.IsAdditiveOnShortExact
 needs: 030.grothendieck-group-class short-complexes-modules-r.short-exact
 test: 0->Z->Z^2->Z->0: 1-2+1=0. not: the number of generators is additive.
 from: ; standard theory

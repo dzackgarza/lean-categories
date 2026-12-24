@@ -42,7 +42,7 @@ why: none
 origin: derived lorentzian-lattices.forget-cone 034.o-plus
 compute: One sign test.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.OrthogonalGroup.discriminantRepresentation
+formal: lean-categories LeanCategories.Lattices.Valued.positiveConeStabilizer (over ℝ), LeanCategories.Lattices.Valued.reflectIn_mem_positiveConeStabilizer ; new for the subgroup of O(L)
 needs: lorentzian-lattices.light-cone 034.o-plus
 test: O⁺(U) = {1, swap}. not: −1 ∈ O⁺(U).
 from:  ; spec 003 FR-029
@@ -68,7 +68,7 @@ why: N bounded below: truth, all rational hyperplanes are dense
 origin: native
 compute: Hyperplanes separating two points a,b ∈ C⁺∩L_ℚ: finite enumeration in the definite lattice h^⊥.
 engines: Oscar: separating_hyperplanes (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Surfaces/K3Surfaces.md)
-formal: new (discreteness argument)
+formal: lean-categories LeanCategories.Lattices.Valued.IsWallRoot, LeanCategories.Lattices.Valued.IsChamberWithWalls ; new for local finiteness
 needs: lorentzian-lattices.hyperbolic-space definite-lattices.close-vectors
 test: For roots of norm −2 in U⊥E8(−1) the arrangement is locally finite. not: it is locally finite on the closure of C⁺ including cusps.
 from:  ; spec 006 local finiteness
@@ -81,7 +81,7 @@ why: none
 origin: native
 compute: Membership: move a chamber point to the fundamental chamber by finitely many reflections.
 engines: Oscar: vinberg_algorithm (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/NumberTheory/vinberg.md)
-formal: new (reflections in 034.roots)
+formal: lean-categories LeanCategories.Lattices.Valued.weylSubgroup, LeanCategories.Lattices.Valued.weylSubgroup_normal (all reflective roots of negative square) ; new for a prescribed set of norms
 needs: 034.roots lorentzian-lattices.o-plus lorentzian-lattices.walls
 test: For L = U⊥E8(−1), W^{(2)} = O⁺(L). not: W(L) has finite index in O⁺(L) for all L.
 from:  ; spec 003 FR-030 reflection subgroups, spec 006
@@ -94,7 +94,7 @@ why: locally finite walls: truth, as lorentzian-lattices.walls
 origin: native
 compute: Point location; walls from a point by linear programming when D is polyhedral.
 engines: Oscar: vinberg_algorithm (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/NumberTheory/vinberg.md); Oscar: borcherds_method (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/Surfaces/EnriquesSurfaces.md)
-formal: mathlib RootPairing.Base (finite case)
+formal: lean-categories LeanCategories.Lattices.Valued.chamberOf, LeanCategories.Lattices.Valued.existsUnique_weylSubgroup_chamberOf_eq ; new for the fundamental domain and its walls
 needs: lorentzian-lattices.weyl-group lorentzian-lattices.walls
 test: For U⊥A1(−1), D/ℝ_{>0} is the (2,3,∞) triangle. not: D always has finitely many walls.
 from:  ; spec 003 FR-030 Weyl chambers, root bases, spec 006 chamber theorem

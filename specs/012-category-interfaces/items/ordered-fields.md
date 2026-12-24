@@ -28,7 +28,7 @@ why: not full: √2↦−√2 on ℚ(√2)
 origin: native
 compute: nothing to compute
 engines: none
-formal: mathlib IsStrictOrderedRing
+formal: new
 needs: ordered-fields.ordering
 test: ℝ→ℝ has only the identity as field morphism, and it is ordered; not: every field morphism between ordered fields is monotone.
 from: survey 4.1

@@ -41,7 +41,7 @@ why: finite reduced: for an affine matrix the same Φ has further imaginary root
 origin: native
 compute: pairings of simple roots and coroots
 engines: Sage: sage.combinat.root_system.root_system RootSystem.{cartan_matrix, dynkin_diagram, cartan_type} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_system.html), sage.combinat.root_system.root_lattice_realizations RootLatticeRealizations.ParentMethods.dynkin_diagram (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_lattice_realizations.html); GAP: CartanMatrix (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd); Oscar: cartan_matrix (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebra.jl)
-formal: mathlib RootPairing.Base.cartanMatrix
+formal: mathlib RootPairing.Base.cartanMatrix ; new for the equivalence with Cartan matrices
 needs: based-root-systems.forget-base cartan-types.generalized-cartan-matrix
 test: B2 with α_1 long gives (2,-1;-2,2); not: the matrix depends on the chosen base of B2 beyond relabelling.
 from: cap:combinatorics.enumeration-and-structures
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: lookup
 engines: Sage: sage.combinat.root_system.root_lattice_realizations RootLatticeRealizations.ParentMethods.{simple_root, simple_roots, simple_coroot, simple_coroots, alpha, alphacheck, a_long_simple_root, simple_roots_tilde, fundamental_weights_from_simple_roots} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_lattice_realizations.html), sage.combinat.root_system.root_lattice_realizations RootLatticeRealizations.ElementMethods.to_simple_root; Oscar: simple_root (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/BasisLieHighestWeight/src/MainAlgorithm.jl), simple_coroot (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/LieTheory/RootSystem.jl), is_simple_root
-formal: mathlib RootPairing.Base.toWeightBasis
+formal: mathlib RootPairing.Base.toWeightBasisInt (basis of the root lattice; the coroots by RootPairing.Base.flip)
 needs: based-root-systems.cartan-matrix
 test: <α_1,α_2^∨> = -1 in A2; not: <α_i,α_i^∨> = 1.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.root_lattice_realizations * combinat.root_system.weight_lattice_realizations * combinat.root_system.root_lattice_realization_algebras * combinat.root_system.type_affine AmbientSpace.{simple_root, simple_coroot, coroot_lattice} combinat.root_system.root_space RootSpace.simple_root combinat.root_system.weight_space WeightSpace.simple_root combinat.root_system.weight_lattice_realizations WeightLatticeRealizations.ParentMethods.simple_root combinat.root_system.ambient_space AmbientSpace.{simple_coroot, coroot_lattice}
@@ -145,7 +145,7 @@ why: none
 origin: native
 compute: finite orbits by breadth-first search; stabilizer from the support
 engines: Sage: sage.combinat.root_system.root_lattice_realizations RootLatticeRealizations.ElementMethods.{weyl_action, dot_action, dot_orbit, orbit, weyl_stabilizer, simple_reflection, simple_reflections} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/root_lattice_realizations.html); Oscar: weyl_orbit (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/LieTheory/WeylGroup.jl)
-formal: mathlib RootPairing.weylGroupRootRep
+formal: mathlib RootPairing.weylGroupRootRep ; new for the dot action and the stabilizers
 needs: based-root-systems.dominance based-root-systems.weyl-vector
 test: the W-orbit of ω_1 in A3 has 4 elements; not: the dot action fixes 0.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.root_lattice_realizations RootLatticeRealizations.ParentMethods.{simple_projection, simple_projections}

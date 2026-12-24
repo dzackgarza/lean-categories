@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: check on ring generators
 engines: none
-formal: mathlib IsCentralScalar
+formal: mathlib IsCentralScalar (the condition) ; new for the embedding and its adjoints
 needs: 077.bicategory 025.tensor
 test: the twisted _1ℂ_σ is not central and _1ℂ_σ⊗_ℂ _1ℂ_σ≅ℂ ; not: every (R,R)-bimodule over commutative R is central
 from: api:077-A03 leaf:077-r03

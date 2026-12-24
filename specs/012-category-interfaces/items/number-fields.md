@@ -106,7 +106,7 @@ why: norm finite since residue fields are finite
 origin: native
 compute: factor p for all p up to the bound
 engines: Sage: primes_of_bounded_norm_iter (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/rational_field.py), primes_of_bounded_norm, ideals_of_bdd_norm (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/number_field/number_field.py) ; Hecke: prime_ideals_up_to (https://github.com/thofma/Hecke.jl/blob/master/src/NumFieldOrd/NfOrd/Ideal/Prime.jl) ; PARI: ideallist (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib Ideal.finite_setOf_absNorm_eq
+formal: mathlib Ring.HasFiniteQuotients.finite_absNorm_eq
 needs: dedekind-domains.norm-of-ideals integer-ring.primes 046.enumeration
 test: ℤ[i]: norms of primes 2,5,5,9,13,13,17,17; not: 3 has a prime of norm 3 in ℤ[i].
 from: m:rings:primes_of_bounded_norm_iter ; Mathlib RingTheory/Ideal/Norm

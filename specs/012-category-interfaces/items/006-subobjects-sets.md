@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: identity on data.
 engines: none
-formal: mathlib CategoryTheory.Functor.IsFibered
+formal: mathlib CategoryTheory.Functor.IsFibered (the class), CategoryTheory.MonoOver.map, CategoryTheory.MonoOver.pullback (the lifts) ; new for the functor on all of 006 and the instance
 needs: 006.from-mono 006.morphism
 test: ambient({0,2}⊂[3])=[3]. not: ambient is full.
 from: api:006-A05 leaf:006-r05 ; Mathlib.CategoryTheory.FiberedCategory.Fibered
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: constant.
 engines: none
-formal: mathlib CategoryTheory.MonoOver
+formal: mathlib CategoryTheory.MonoOver.instBot (the empty subobject in one fibre) ; new for the functor and the adjunction
 needs: 006.from-mono 006.ambient 001.initial
 test: Hom(empty [2], {0}⊂[2]) has 4 elements. not: empty has a left adjoint.
 from: api:006-A04 leaf:006-r04 ; Mathlib.CategoryTheory.Subobject.Lattice
@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: from any formula p; membership decidable iff p is.
 engines: Sage: ConditionSet (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/condition_set.py) ; SymPy: ConditionSet (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/sets/conditionset.py) ; GAP: Filtered (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/coll.gd) ; CAP: ClassifyingMorphismOfSubobject (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gi)
-formal: mathlib Set, CategoryTheory.Subobject.Classifier
+formal: mathlib Types.subobjectEquivSet (Sub(X)≅P(X); Set X is a structure whose one field is a predicate X→Prop)
 needs: 006.from-mono 001.subobject-classifier 001.subset-by-predicate
 test: {n∈ℤ : n²=4}={−2,2}. not: different formulas give different subsets.
 from: api:006-A07 leaf:006-r07 api:006-A08 leaf:006-r08 m:sets:arguments ; Mathlib.CategoryTheory.Subobject.Classifier.Defs
@@ -158,7 +158,7 @@ why: none
 origin: native
 compute: by the defining predicate, or by search through a listing of S (stops iff x∈S).
 engines: Sage: __contains__ (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/set.py) ; SymPy: contains (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/sets/sets.py) ; Haskell containers: member (https://hackage.haskell.org/package/containers-0.7/docs/Data-Set.html) ; GAP: in (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/coll.gd)
-formal: mathlib Set.mem_setOf_eq, CategoryTheory.Subobject.factors_iff
+formal: mathlib Set.mem_ofPred_eq, CategoryTheory.Subobject.factors_iff
 needs: 006.from-predicate
 test: 6∈3ℤ. not: 7∈3ℤ.
 from: api:006-A03 leaf:006-r03 api:001-A10 leaf:001-r10 m:sets:contains op:sets_cat:Sets.ParentMethods.is_parent_of ; Mathlib.CategoryTheory.Subobject.FactorThru
@@ -236,7 +236,7 @@ why: classical logic: x∈S or x∉S is decided only for decidable S (computabil
 origin: native
 compute: negation of a decidable predicate; the complement of a listed set need not be listed.
 engines: Sage: complement (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/real_set.py) ; SymPy: Complement complement (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/sets/sets.py) ; GAP: Difference (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/coll.gd)
-formal: mathlib Set.compl_inter, Set.preimage_compl, Set.compl_iUnion
+formal: mathlib Set.compl_inter, compl_compl, Set.compl_iUnion, Set.inter_compl_self, Set.union_compl_self
 needs: 006.meet 006.join
 test: X=[5], S={0,2}: {1,3,4}. not: f(X∖S)=Y∖f(S) for f:[2]→[1], S={0}.
 from: api:006-A08 leaf:006-r08 m:sets:complement m:sets:Set_base ; Mathlib.Order.BooleanAlgebra.Set
@@ -249,7 +249,7 @@ why: decidable T for a decidable result (computability).
 origin: derived 006.meet 006.complement
 compute: total on decidable predicates; no ambient set is needed.
 engines: Sage: difference Set_object_difference (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/set.py) ; Haskell containers: difference \\ (https://hackage.haskell.org/package/containers-0.7/docs/Data-Set.html) ; GAP: Difference (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/coll.gd)
-formal: mathlib Set.diff_eq, Set.diff_diff
+formal: mathlib Set.sdiff_eq, Set.sdiff_sdiff
 needs: 006.meet 006.complement
 test: 2ℤ∖4ℤ={n : n≡2 mod 4}. not: (S∖T)∪T=S for all S,T.
 from: m:sets:difference m:sets:Set_object_difference m:sets:Set_object_binary ; Mathlib.Order.BooleanAlgebra.Set
@@ -262,7 +262,7 @@ why: none
 origin: derived 006.difference 006.join
 compute: exclusive or of decidable predicates.
 engines: Sage: symmetric_difference Set_object_symmetric_difference (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/set.py) ; SymPy: SymmetricDifference (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/sets/sets.py)
-formal: mathlib symmDiff, Set.symmDiff_def, AsBoolRing
+formal: mathlib symmDiff, Set.symmDiff_def, AsBoolRing (the Boolean ring of P(X)) ; new for the isomorphism with the functions X→𝔽_2
 needs: 006.difference 006.join
 test: {0,1}△{1,2}={0,2}. not: S△S=S.
 from: m:sets:symmetric_difference m:sets:Set_object_symmetric_difference ; Mathlib.Order.SymmDiff
@@ -314,7 +314,7 @@ why: finite fibres, enumerable from y, for decidability; otherwise only the comp
 origin: derived 006.direct-image 006.complement
 compute: finite fibres: |f^{-1}(y)| tests.
 engines: CAP: as dependent product of monomorphisms (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gi)
-formal: mathlib Set.kernImage, CategoryTheory.Over.mapPullbackAdj
+formal: mathlib Set.kernImage, Set.preimage_kernImage, Set.kernImage_eq_compl
 needs: 006.direct-image 006.complement 001.fibre
 test: f:ℤ→ℤ, n↦n², S=ℕ: ∀_f(S)={0}∪{non-squares}. not: ∀_f(S)⊆f(S) for every f.
 from: api:006-A06 leaf:006-r06 ; Mathlib.Order.SetNotation
@@ -327,7 +327,7 @@ why: the equality cases need injectivity, surjectivity: f:[2]→[1] and [1]→[2
 origin: native
 compute: a statement; both sides decidable for finite X,Y.
 engines: none
-formal: mathlib Set.image_preimage, CategoryTheory.MonoOver.existsPullbackAdj, Set.image_subset_iff
+formal: mathlib Set.image_preimage, Set.preimage_kernImage, Set.image_subset_iff, CategoryTheory.MonoOver.existsPullbackAdj
 needs: 006.preimage 006.direct-image 006.universal-image
 test: for n↦n² on ℤ, f^{-1}f({2})={−2,2}. not: f^{-1}f(S)=S for this f.
 from: api:006-A06 leaf:006-r06 ; Mathlib.CategoryTheory.Subobject.MonoOver
@@ -366,7 +366,7 @@ why: complete and atomic: the finite and cofinite subsets of ℕ form a Boolean 
 origin: native
 compute: for finite B: atoms by minimal nonzero elements.
 engines: none
-formal: mathlib Set.instBooleanAlgebra, FinBoolAlg, CompleteAtomicBooleanAlgebra
+formal: mathlib Set.instBooleanAlgebra, CompleteAtomicBooleanAlgebra.toSetOfIsAtom (every complete atomic Boolean algebra is a power set) ; new for the category of these algebras and the equivalence
 needs: 006.preimage 006.complement 007.boolean-algebra
 test: Hom([3],[2]) corresponds to the 8 Boolean maps P([2])→P([3]). not: X↦P(X) with direct image lands in Boolean algebras.
 from: api:001-A64 leaf:001-r64 m:sets:subsets_lattice ; Mathlib.Order.Category.FinBoolAlg

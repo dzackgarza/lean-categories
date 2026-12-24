@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: lean-categories LeanCategories.Modules.ProjectiveModuleCat
+formal: lean-categories LeanCategories.Modules.Mathlib.ProjectiveModuleCat
 needs: projective-modules-r.projective-module 025.direct-sum
 test: sum of any family of projectives is projective. not: Z^N is projective over Z.
 from: ; standard theory
@@ -54,7 +54,7 @@ why: none
 origin: derived 025.split-sequence
 compute: M,P finitely presented over a commutative ELA ring: a linear system. P free: lift a basis.
 engines: CAP: ProjectiveLift (https://github.com/homalg-project/CAP_project/blob/master/CAP/gap/MethodRecord.gi) ; QPA: LiftingMorphismFromProjective (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd)
-formal: mathlib Module.projective_lifting_property
+formal: mathlib Module.projective_lifting_property ; new for the torsor of sections
 needs: 025.split-sequence projective-modules-r.projective-module
 test: Z^2->Z by a+b: s(1)=(1,0). not: s is canonical.
 from: ; Mathlib, the declaration under formal
@@ -106,7 +106,7 @@ why: Finite generation (truth): K^(N) is not reflexive.
 origin: derived 025.hom-tensor-comparison
 compute: from a finite dual basis: coev(1)=sum x_i tensor phi_i.
 engines: CAP: CoevaluationForDual (https://github.com/homalg-project/CAP_project/tree/master/MonoidalCategories/gap)
-formal: mathlib coevaluation
+formal: mathlib coevaluation (over a field) ; new for a commutative ring
 needs: 025.hom-tensor-comparison 025.double-dual projective-modules-r.dual-basis
 test: coev on R^2: e_1 tensor e_1^*+e_2 tensor e_2^*. not: every reflexive module is projective (kernel of K[x,y,z]^3->(x,y,z), a second syzygy).
 from: api:025-A17 leaf:025-r17 ; Mathlib, the declaration under formal
@@ -145,7 +145,7 @@ why: As for the determinant.
 origin: derived projective-modules-r.determinant 025.extension-of-scalars
 compute: as the determinant, over R[t].
 engines: AbstractAlgebra: charpoly of a matrix of f
-formal: mathlib LinearMap.charpoly
+formal: mathlib LinearMap.charpoly (free modules) ; new for projective modules
 needs: projective-modules-r.determinant projective-modules-r.trace 025.extension-of-scalars 022.polynomial-ring
 test: For the swap on Z^2: t^2-1. not: chi_f determines f up to conjugacy.
 from: api:025-A15 leaf:025-r15 ; Mathlib, the declaration under formal

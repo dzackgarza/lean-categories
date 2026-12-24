@@ -185,7 +185,7 @@ why: none
 origin: native
 compute: Cokernel of a map of finitely presented modules.
 engines: none
-formal: new (Mathlib cokernel of the curried map)
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.defect, LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.defectProjection (for the left adjoint) ; new for the right defect
 needs: 031.left-adjoint-map 025.cokernel
 test: For (ℤ,ℤ,3xy), Def_L ≅ ℤ/3. not: Def = 0 for every form with zero radicals.
 from: api:031-A03 leaf:031-r03 ; spec 003 FR-005
@@ -198,7 +198,7 @@ why: none
 origin: native
 compute: Joint kernel and cokernel computation (one Smith form over a PID).
 engines: none
-formal: new (kernel and cokernel exactness in Mod_R)
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.exact_leftRadical_adjoint, LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.exact_adjoint_defect, LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.exact_rightRadical_rightAdjoint ; new for the right defect
 needs: 031.left-radical 031.left-defect
 test: On (ℤ²,ℤ, diag(0,2)): rad = ℤe1, Def ≅ ℤ ⊕ ℤ/2. not: rank rad = 0 when Def is torsion-free.
 from: api:031-A03 leaf:031-r03 ; spec 003 FR-005 defect package
@@ -328,7 +328,7 @@ why: none
 origin: native
 compute: Quotients of finitely presented modules.
 engines: none
-formal: new (universal property from the two module cokernels)
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilWFormCat.cokernelCofork, LeanCategories.Modules.Bilinear.Valued.BilWFormCat.cokernelIsColimit
 needs: 031.colimit 025.cokernel
 test: For (2·,4·): (ℤ,ℤ,xy) → (ℤ,ℤ,xy), N = 4ℤ+2ℤ = 2ℤ and the cokernel is (ℤ/2,ℤ/2,xy). not: its value module is ℤ/4, on which xy is not defined for x,y mod 2.
 from: api:031-A08 leaf:031-r08 api:031-A10 leaf:031-r10

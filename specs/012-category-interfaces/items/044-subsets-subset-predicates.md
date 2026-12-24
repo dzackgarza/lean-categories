@@ -41,7 +41,7 @@ why: none
 origin: derived 001.evaluate 044.object
 compute: running Φ on a presentation of A.
 engines: none
-formal: mathlib CategoryTheory.Functor.Elements.π
+formal: new
 needs: 044.object 001.evaluate
 test: Φ(A)=(A⊆2ℤ) is true at 6ℤ. not: at 3ℤ.
 from: api:044-A01 leaf:044-r01 api:044-A05 leaf:044-r05 api:044-A06 leaf:044-r06 ; LeanCategories.Foundation.Subsets
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: total from b and Φ: b^{-1}(B) as a presentation.
 engines: none
-formal: mathlib CategoryTheory.NatTrans.mapElements
+formal: new
 needs: 044.object 042.subset-predicates
 test: b=swap of [2]: "A∋0" becomes "B∋1". not: transport changes the number of subsets satisfying the predicate.
 from: api:044-A02 leaf:044-r02 api:044-A05 leaf:044-r05 ; Mathlib.CategoryTheory.Elements
@@ -106,7 +106,7 @@ why: none
 origin: derived 001.singleton 044.object 043.object
 compute: total.
 engines: none
-formal: mathlib Set.singleton_injective
+formal: new
 needs: 044.object 043.object 001.singleton
 test: the predicate |A|=1 restricts to true. not: Φ is determined by its restriction.
 from: api:044-A04 leaf:044-r04 ; Mathlib.Data.Set.Insert

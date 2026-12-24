@@ -15,7 +15,7 @@ why: n finite is the content of the category: ℚ over ℤ has no such object fo
 origin: derived 052.to-indexed 051.from-generators 052.source-comparison
 compute: evaluation always; checking generation as in 051.from-generators.
 engines: Sage: cover (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_module.py#L830) ; CAP: CoverByFreeModule (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/ModulePresentationsForCAP/gap/ModulePresentationMorphism.gd#L141) ; Oscar: free_module (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/FreeMod.jl#L56)
-formal: lean-categories LeanCategories.Modules.FreeCover (I = Fin n)
+formal: lean-categories LeanCategories.Modules.FreeCover (I = Fin n, R commutative) ; new for a noncommutative ring
 needs: 051.from-generators 052.source-comparison
 test: (6,10,15) generates ℤ, giving ℤ³ ↠ ℤ. not: (6,10) gives a free cover of ℤ (it generates 2ℤ).
 from: api:052-A01 leaf:052-r01 api:052-A02 leaf:052-r02 m:based:cover m:based:gens_vector ; Sage's gens_vector is the coordinate row q⁻¹ of a selected lift
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: relabelling.
 engines: none
-formal: lean-categories LeanCategories.Modules.FreeCover (instance I = Fin n)
+formal: lean-categories LeanCategories.Modules.FreeCover (instance I = Fin n, R commutative) ; new for the functor and a noncommutative ring
 needs: 052.source-comparison 051.from-generators
 test: a cover with index set {a,b} is isomorphic to one with index set Fin 2, once {a,b} is ordered. not: the isomorphism is canonical without an order (the swap gives another).
 from: api:052-A02 leaf:052-r02

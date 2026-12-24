@@ -28,7 +28,7 @@ why: Finite sums only (truth): sum_N K.
 origin: native
 compute: total.
 engines: none
-formal: lean-categories LeanCategories.Modules.ArtinianModuleCat
+formal: lean-categories LeanCategories.Modules.Mathlib.ArtinianModuleCat
 needs: artinian-modules-r.artinian-module 025.is-abelian-category
 test: Z/4+Z[1/2]/Z. not: closed under infinite sums.
 from: ; standard theory
@@ -41,7 +41,7 @@ why: Finiteness of the socle is a consequence; for all quotients it is equivalen
 origin: native
 compute: as 025.socle.
 engines: none
-formal: mathlib IsArtinian.set_has_minimal
+formal: mathlib IsArtinian.set_has_minimal ; new for the socle
 needs: 025.socle 025.essential-superfluous artinian-modules-r.artinian-module
 test: soc(Z[1/p]/Z)=Z/p. not: a finitely generated essential socle implies artinian (R=K+V, V^2=0, dim V infinite, M=Hom_K(R,K)).
 from: ; Mathlib, the declaration under formal

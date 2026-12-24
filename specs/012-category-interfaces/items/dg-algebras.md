@@ -158,7 +158,7 @@ why: none
 origin: native
 compute: exterior products
 engines: Sage: ExteriorAlgebraBoundary, ExteriorAlgebraCoboundary (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/clifford_algebra.py) ; Macaulay2: koszulComplexDGA (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/DGAlgebras.m2)
-formal: lean-categories LeanCategories/ForMathlib/KoszulComplexPort.lean
+formal: lean-categories koszulComplex (the underlying complex over a commutative ring; the algebra structure and the Leibniz rule are new)
 needs: 081.koszul-complex 075.exterior-algebra dg-algebras.object
 test: H_0=R/(f) ; not: any skew bracket gives d²=0
 from: cap:algebras.exterior-algebra-groebner

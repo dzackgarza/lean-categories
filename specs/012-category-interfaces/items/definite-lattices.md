@@ -16,7 +16,7 @@ why: ℤ or totally real integers: positivity needs an ordering of K
 origin: native
 compute: Leading minors.
 engines: Magma: IsPositiveDefinite (https://magma.maths.usyd.edu.au/magma/handbook/lattices); Hecke: is_positive_definite (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: mathlib QuadraticMap.PosDef
+formal: lean-categories LeanCategories.Lattices.Valued.definiteForget ; new for the closure properties
 needs: rational-lattices.lattice quadratic-spaces.definite
 test: A2 is an object. not: U is.
 from: m:forms:is_positive_definite m:forms:is_definite
@@ -42,7 +42,7 @@ why: definite: truth, in U the set N(x) = 0 is infinite
 origin: native
 compute: Fincke–Pohst enumeration after LLL.
 engines: Sage: FreeQuadraticModule_integer_symmetric.short_vectors, FreeQuadraticModule_integer_symmetric.enumerate_short_vectors (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html); Sage: QuadraticForm.short_vector_list_up_to_length, QuadraticForm.short_primitive_vector_list_up_to_length, QuadraticForm.vectors_by_length, QuadraticForm.representation_vector_list (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html); PARI: qfminim, qfrep (https://pari.math.u-bordeaux.fr/dochtml/html/Arithmetic_functions.html); Hecke: short_vectors (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md); Magma: ShortVectors (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: new (finiteness of bounded sets in a discrete group)
+formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.representationSet, LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.representationSet_finite, LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.representationNumber ; new for the balls and the primitive vectors
 needs: definite-lattices.to-rational based-lattices.cholesky
 test: E8: 240 vectors of norm 2, 2160 of norm 4. not: A2 has 12 vectors of norm 2.
 from: m:forms:enumerate_short_vectors m:forms:short_primitive_vector_list_up_to_length m:forms:short_vector_list_up_to_length m:forms:short_vectors m:forms:vectors_by_length m:forms:representation_number_list m:forms:representation_vector_list ; spec 003 FR-030
@@ -55,7 +55,7 @@ why: none
 origin: derived definite-lattices.short-vectors
 compute: definite-lattices.short-vectors with c = smallest Gram diagonal.
 engines: Sage: FreeQuadraticModule_integer_symmetric.minimum, FreeQuadraticModule_integer_symmetric.maximum (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html); Hecke: minimum, shortest_vectors (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md); Magma: Minimum, KissingNumber, ShortestVectors, PackingRadius (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: new (well-ordering of the value set (1/d)ℕ)
+formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.IsMinimalVector, LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.exists_isMinimalVector ; new for the kissing number and the packing radius
 needs: definite-lattices.short-vectors
 test: min(E8) = 2, kissing number 240. not: min(L^#) = 1/min(L): for A2 it is 2/3.
 from: m:based:shortest_vector m:forms:minimum m:forms:maximum
@@ -185,7 +185,7 @@ why: definite: truth, O(⟨1⟩⊥⟨−2⟩) is infinite
 origin: native
 compute: Plesken–Souvignier backtracking with fingerprints.
 engines: Sage: QuadraticForm.automorphism_group, TernaryQF.automorphisms, TernaryQF.number_of_automorphisms (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html); Hecke: automorphism_group_generators, automorphism_group_order (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md); Magma: AutomorphismGroup (https://magma.maths.usyd.edu.au/magma/handbook/lattices_with_group_action); PARI: qfauto (https://pari.math.u-bordeaux.fr/dochtml/html/Arithmetic_functions.html)
-formal: new (finite permutation action on a shell)
+formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.orthogonalGroup_finite, LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.orthogonalGroupCard ; new for the action on a shell
 needs: definite-lattices.short-vectors 034.orthogonal-group
 test: |O(ℤ^n)| = 2^n n!; |O(A2)| = 12. not: O(A2) = W(A2).
 from: m:forms:automorphism_group m:forms:automorphisms m:forms:number_of_automorphisms m:forms:set_number_of_automorphisms
@@ -198,7 +198,7 @@ why: definite: finiteness of candidate sets
 origin: native
 compute: Plesken–Souvignier with invariants (theta coefficients, genus) first.
 engines: Hecke: is_isometric_with_isometry (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md); Magma: IsIsometric (https://magma.maths.usyd.edu.au/magma/handbook/lattices_with_group_action); PARI: qfisom (https://pari.math.u-bordeaux.fr/dochtml/html/Arithmetic_functions.html); Sage: QuadraticForm.is_globally_equivalent_to (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: mathlib QuadraticMap.Equivalent
+formal: mathlib QuadraticMap.Equivalent (the relation) ; new for the search
 needs: definite-lattices.short-vectors definite-lattices.automorphism-group
 test: A3 ≅ D3. not: E8² ≅ D16⁺.
 from: m:forms:is_globally_equivalent_to
@@ -211,7 +211,7 @@ why: integral: truth, for non-integral forms 2b(x,y)/b(y,y) need not be integral
 origin: derived definite-lattices.short-vectors 034.roots
 compute: Shell, simple roots by a generic functional, Dynkin components.
 engines: Hecke: root_lattice_recognition, root_lattice_recognition_fundamental (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: lean-categories LeanCategories.Lattices.Valued.rootLatticeRootPairing
+formal: lean-categories LeanCategories.Lattices.Valued.rootLatticeRootPairing (for root lattices) ; new for the type of a general lattice
 needs: definite-lattices.short-vectors 034.root-lattice 034.roots
 test: D16⁺ has root type D16. not: the Leech lattice has roots.
 from:  ; spec 003 FR-030 ADE classification
@@ -224,7 +224,7 @@ why: definite: truth, affine diagrams give semidefinite forms; norm 2: truth, �
 origin: native
 compute: definite-lattices.root-type.
 engines: Hecke: root_lattice_recognition (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: mathlib RootPairing.Base
+formal: lean-categories LeanCategories.Lattices.Valued.rootLatticeRootPairing (the root pairing of a root lattice) ; new for the classification
 needs: definite-lattices.root-type 034.root-lattice 034.orthogonal-decomposition
 test: A3 = D3 is counted once. not: D4 ≅ A2⊥A2.
 from:  ; spec 003 ADE realizations, independence and uniqueness

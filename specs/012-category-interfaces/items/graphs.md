@@ -210,7 +210,7 @@ why: the de Bruijn–Erdős theorem: a graph is k-colourable iff its finite subg
 origin: native
 compute: integer programming, exact cover, SAT
 engines: Sage: sage.graphs.graph Graph.{chromatic_number, coloring, chromatic_index, fractional_clique_number, is_overfull} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html), sage.graphs.graph_coloring {all_graph_colorings, vertex_coloring, edge_coloring, acyclic_edge_coloring, linear_arboricity, fractional_chromatic_number, fractional_chromatic_index, grundy_coloring, b_coloring, number_of_n_colorings, round_robin} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph_coloring.html); GAP Digraphs: ChromaticNumber (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/attr.gd), DigraphColouring (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/grahom.gd); Macaulay2: chromaticNumber (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Graphs.m2)
-formal: mathlib SimpleGraph.Coloring | mathlib SimpleGraph.chromaticNumber
+formal: mathlib SimpleGraph.Coloring, SimpleGraph.chromaticNumber ; new for edge colourings and the other variants
 needs: graphs.homomorphisms
 test: the Petersen graph has chromatic number 3 and chromatic index 4; not: χ(G) = ω(G) for all graphs.
 from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.graph_coloring *

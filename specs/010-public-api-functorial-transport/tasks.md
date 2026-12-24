@@ -122,7 +122,7 @@ Budget: 2h
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem domainAndIdentityControls : DomainAndIdentityControls`.\n- `just test-file LeanCategories/Catalogue/Registry/ComputationProbes.lean` exits 0.\n- `just test-commit` exits 0."
 
 ### Unit 10: T024
-Paths: LeanCategories/Catalogue/Registry/Entry.lean, LeanCategories/Catalogue/Registry/Semantic.lean, LeanCategories/Catalogue/Registry/SnapshotMain.lean, LeanCategories/Catalogue/Registry/TransportNameProbes.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean, LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean, LeanCategories/All.lean, lakefile.toml, specs/010-public-api-functorial-transport/**
+Paths: LeanCategories/Catalogue/Registry/Entry.lean, LeanCategories/Catalogue/Registry/Semantic.lean, LeanCategories/Catalogue/Registry/Snapshot.lean, LeanCategories/Catalogue/Registry/SnapshotMain.lean, LeanCategories/Catalogue/Registry/TransportNameProbes.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean, LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean, LeanCategories/All.lean, lakefile.toml, specs/010-public-api-functorial-transport/**
 Budget: 2h
 - [ ] T024 id = "T024"
     order = 9

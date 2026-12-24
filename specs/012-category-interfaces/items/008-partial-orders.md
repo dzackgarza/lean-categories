@@ -54,7 +54,7 @@ why: none
 origin: derived preorders.forget-to-sets 008.forget-to-preorders 008.forget-to-sets-comparison
 compute: immediate.
 engines: none
-formal: mathlib PartOrd (its ConcreteCategory instance)
+formal: mathlib PartOrd (its CategoryTheory.ConcreteCategory instance)
 needs: 008.forget-to-preorders preorders.forget-to-sets
 test: U({0<1}) = U({0,1} discrete). not: a monotone bijection is an isomorphism.
 from: api:008-A06 leaf:008-r06
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: identity.
 engines: none
-formal: lean-categories LeanCategories/Orders.lean (forgetful functors of posets)
+formal: new identity isomorphism, from PartOrd.hasForgetToPreord and CategoryTheory.forget₂
 needs: 008.forget-to-preorders preorders.forget-to-sets
 test: component at the 3-chain is the identity of a 3-element set. not: a component may be a nontrivial permutation of the carrier.
 from: ; the owner of parallel forgetful routes
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: decidable exactly when the presentation gives a decision; finite: table lookup.
 engines: Sage: Posets.ParentMethods.le, ge (https://doc.sagemath.org/html/en/reference/categories/sage/categories/posets.html) ; Sage: FinitePoset.compare_elements (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) ; Macaulay2: Posets::compare (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Posets/html/index.html)
-formal: elsewhere Lean core: LE.le on a PartialOrder
+formal: mathlib LE.le (class field of the Lean core, on a PartialOrder)
 needs: 008.poset 001.product
 test: in divisors of 12, 4 ≤ 12. not: 4 ≤ 6 in divisors of 12.
 from: api:008-A02 leaf:008-r02 api:008-A06 leaf:008-r06 op:posets:Posets.ParentMethods.le op:posets:Posets.ParentMethods.ge m:orders:compare_elements m:orders:is_lequal m:orders:is_gequal m:orders:lequal_matrix m:orders:number_of_relations m:orders:relations m:orders:relations_iterator
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: decidable when ≤ and equality are.
 engines: Sage: Posets.ParentMethods.lt, gt (https://doc.sagemath.org/html/en/reference/categories/sage/categories/posets.html)
-formal: elsewhere Lean core: LT.lt on a Preorder
+formal: mathlib LT.lt (class field of the Lean core, on a Preorder)
 needs: 008.le
 test: 2 < 6 in divisors of 12. not: 6 < 6.
 from: op:posets:Posets.ParentMethods.lt op:posets:Posets.ParentMethods.gt m:orders:is_less_than m:orders:is_greater_than
@@ -613,7 +613,7 @@ why: well-ordering of I: truth, a least differing index is needed; I = ℤ fails
 origin: native
 compute: finite I. Infinite I: equality is co-semidecidable, so < is semidecidable.
 engines: none
-formal: mathlib Pi.Lex
+formal: mathlib Pi.Lex, Pi.Lex.isStrictOrder
 needs: 065.is-well-ordered 008.lt
 test: in ℕ², (0,5) < (1,0) lexicographically. not: (0,5) < (1,0) in 008.product.
 from: ; Mathlib Order/PiLex.lean

@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: total.
 engines: GAP: Concatenation (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/list.gd) ; Sage: FiniteWords (https://github.com/sagemath/sage/blob/10.9/src/sage/combinat/words/words.py)
-formal: lean-categories CasCatalogue.Foundation.Lists.listFunctor ; ml CategoryTheory.ofTypeMonad
+formal: lean-categories LeanCategories.Foundation.listFunctor ; mathlib CategoryTheory.ofTypeMonad
 needs: 001.lists 064.monad
 test: μ(((0),(1,1)))=(0,1,1). not: μ is injective.
 from: api:064-A05 leaf:064-r05 ; LeanCategories.Foundation.ListFunctor
@@ -197,7 +197,7 @@ why: none
 origin: native
 compute: total.
 engines: GAP: Reversed (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/list.gd)
-formal: lean-categories CasCatalogue.Foundation.Lists.listReverseCell ; ml List.reverse
+formal: lean-categories CasCatalogue.Foundation.Lists.listReverseCell ; mathlib List.reverse
 needs: 064.list-functor 064.transformation
 test: rev(0,1,1)=(1,1,0). not: rev(uv)=rev(u)rev(v) for u=(0),v=(1).
 from: api:064-A05 leaf:064-r05 ; LeanCategories.Foundation.ListFunctor

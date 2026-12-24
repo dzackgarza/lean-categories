@@ -132,7 +132,7 @@ why: integral domain: J lies in the fraction field; for a general ring the total
 origin: derived integral-domains.fractional-ideal 022.picard-group 025.is-projective
 compute: decide J(R:J)=R by ideal arithmetic
 engines: none
-formal: mathlib Submodule.projective_of_isUnit
+formal: mathlib Submodule.projective_of_isUnit (invertible implies projective) ; new for the converse and the class map
 needs: integral-domains.fractional-ideal 022.picard-group 025.is-projective
 test: (2,1+√−5) in ℤ[√−5] is projective and not free. not: (x,y) in ℚ[x,y] is projective.
 from: ; lean-categories #102

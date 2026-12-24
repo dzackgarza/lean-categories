@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: relabelling.
 engines: none
-formal: lean-categories LeanCategories.Modules.BasedModule (I = Fin n)
+formal: lean-categories LeanCategories.Modules.BasedModule (I = Fin n, R commutative) ; new for the functor and a noncommutative ring
 needs: 053.from-basis
 test: a basis of polynomials of degree < 3 indexed by {1,x,x²} becomes one indexed by Fin 3 after ordering. not: the monomial basis of ℤ[x] is in the essential image.
 from: api:054-A01 leaf:054-r01
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: none.
 engines: none
-formal: lean-categories LeanCategories.Modules.basedModuleToFreeCover (I = Fin n)
+formal: lean-categories LeanCategories.Modules.basedModuleToFreeCover (I = Fin n, R commutative) ; new for a noncommutative ring
 needs: 054.basis 052.free-cover
 test: ((1,0),(0,1)) becomes a cover of ℤ² with relations 0. not: every cover of a free module comes from a basis ((2,3) of ℤ).
 from: api:054-A02 leaf:054-r02
@@ -145,7 +145,7 @@ why: M must have a basis of length n: Bas_2(ℤ) is empty.
 origin: native
 compute: finite R: |Bas_n(R^n)| = |GL_n(R)|; membership by invertibility.
 engines: none
-formal: mathlib Module.Basis.toMatrix_mul_toMatrix_flip [Mathlib/LinearAlgebra/Matrix/Basis.lean:257]
+formal: mathlib Module.Basis.toMatrix_mul_toMatrix_flip (commutative R) [Mathlib/LinearAlgebra/Matrix/Basis.lean:257] ; new for the two simply transitive actions and a noncommutative ring
 needs: 054.basis 054.transport
 test: ℤ has the two bases (1),(−1), a torsor under {±1}. not: two bases of ℤ² differ by a unique permutation.
 from: m:based:bases
@@ -158,7 +158,7 @@ why: n finite: for M = R^(ℕ) the functionals b_i^* do not generate M^* ≅ R^�
 origin: derived 053.coordinate-functional 025.dual
 compute: for a basis given by the columns of B the dual basis is given by the rows of B⁻¹.
 engines: none
-formal: mathlib Module.Basis.dualBasis [Mathlib/LinearAlgebra/Dual/Basis.lean:135]
+formal: mathlib Module.Basis.dualBasis (commutative R) [Mathlib/LinearAlgebra/Dual/Basis.lean:135] ; new for a noncommutative ring
 needs: 054.basis 053.coordinate-functional 025.dual
 test: for (1,0),(1,1) of ℤ² the dual basis is x−y, y. not: the assignment b_i ↦ b_i^* defines a linear isomorphism M ≅ M^* independent of the basis.
 from: m:based:dual_basis m:based:dual m:based:FreeModuleCoBasis cat:modules_with_basis:ModulesWithBasis.DualObjects m:based:FiniteRankDualFreeModule m:based:ReflexiveModule_dual

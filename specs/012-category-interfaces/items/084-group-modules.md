@@ -223,7 +223,7 @@ why: none
 origin: native
 compute: double coset representatives when finite in number
 engines: GAP: DoubleCosetRepsAndSizes (https://github.com/gap-system/gap/blob/master/lib/ctblgrp.gi) ; GAP: InducedClassFunction, RestrictedClassFunction (https://github.com/gap-system/gap/blob/master/lib/ctblfuns.gd)
-formal: new from Rep.ind and DoubleCoset
+formal: new from Rep.ind and DoubleCoset.Quotient
 needs: 084.induction 084.restriction 084.tensor
 test: K=H normal: res ind V=⊕_{G/H}c_g^*V ; not: the double coset space must be finite
 from: api:084-A03 leaf:084-r03
@@ -418,7 +418,7 @@ why: finite G, Noetherian R: Noether; characteristic 0 for the numerical series,
 origin: derived 084.hom-and-dual 084.invariants
 compute: primary/secondary invariants by Gröbner bases
 engines: Oscar: invariant_ring, primary_invariants, secondary_invariants, fundamental_invariants, molien_series (https://github.com/oscar-system/Oscar.jl/blob/master/src/InvariantTheory/invariant_rings.jl) ; GAP: MolienSeries (https://github.com/gap-system/gap/blob/master/lib/ctblmoli.gd) ; Singular: invariant_ring (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/finvar.lib)
-formal: mathlib FixedPoints.subalgebra
+formal: mathlib FixedPoints.subalgebra (the invariant subalgebra) ; new for finite generation, Molien's formula and the primary and secondary invariants
 needs: 084.hom-and-dual 084.averaging graded-algebras.poincare-series
 test: S_n on k^n: polynomial ring on elementary symmetric functions ; not: k[V]^G is Cohen–Macaulay for every field k and finite G (fails for ℤ/2 on V=𝔽₂[ℤ/2]³)
 from: survey
@@ -444,7 +444,7 @@ why: finite G for recovering G itself: ℤ is replaced by its algebraic hull
 origin: native
 compute: representation ring from the character table
 engines: none
-formal: mathlib TannakaDuality.FiniteGroup.equiv
+formal: mathlib TannakaDuality.FiniteGroup.equiv (finite groups) ; new for the pro-algebraic completion and the representation ring
 needs: 084.tensor 084.forget-to-modules 076.affine-group-schemes
 test: D₄ and Q₈ have equal fusion rules, distinct symmetric categories ; not: the ring R_ℂ(G) determines G
 from: survey; Mathlib/RepresentationTheory/Tannaka.lean

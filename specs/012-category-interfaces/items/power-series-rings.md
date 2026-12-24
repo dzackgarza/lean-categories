@@ -197,7 +197,7 @@ why: characteristic 0: y^p−y=1/x over F̄_p((x)) has no Puiseux solution
 origin: native
 compute: Newton–Puiseux algorithm with field extensions of k
 engines: Sage: LaurentSeriesRing (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/laurent_series_ring.py), PuiseuxSeriesRing (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/puiseux_series_ring.py), LazyLaurentSeriesRing (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/lazy_series_ring.py) ; AbstractAlgebra: laurent_series_ring (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/LaurentSeries.jl), puiseux_series_ring (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/PuiseuxSeries.jl) ; SymPy: rs_puiseux (https://github.com/sympy/sympy/blob/master/sympy/polys/ring_series.py)
-formal: mathlib LaurentSeries ; HahnSeries
+formal: mathlib LaurentSeries, HahnSeries ; new for Puiseux series and the algebraic closure
 needs: power-series-rings.power-series-ring 022.principal-localization valued-fields.newton-polygon
 test: y²=x³ has y=±x^{3/2}; not: Σ_{n≥0}x^{−n} is a Laurent series.
 from: cap:power-series.formal-and-lazy ; Mathlib RingTheory/LaurentSeries

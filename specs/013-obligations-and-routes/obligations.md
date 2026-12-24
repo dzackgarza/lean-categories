@@ -68,8 +68,8 @@ structure ObligationEntry where
 | Field | What to write |
 | --- | --- |
 | `statement` | the text of the line `statement` of the catalogue item, letter for letter. Readers who do not know Lean see this sentence first and the name of the declaration last. If it cannot be understood without the Lean definition, the catalogue item is corrected |
-| `source` | the registered category of the catalogue item, never a refinement of it by a classifier |
-| `declaration` | the registered functor, cell or classifier. The registry has already checked its type when it was registered, so the ends of the obligation are compared with the ends of that row |
+| `source`, `target`, `host` | the field `expression` of the row of the category, letter for letter. For most categories of version 1 this is `.atom ⟨"cat.…"⟩`. The categories built from others have other expressions: the maps of sets `cat.arrows_sets` are `.construct ⟨"ctor.arrow"⟩ #[.category Foundation.Sets]`, `cat.core_sets` and `cat.pointed_sets` are built by `ctor.core` and `ctor.elements`, `cat.finite_sets`, `cat.enumerated_sets`, `cat.semigroups` and `cat.magmas` are `.classifierTotal` of their classifier, `cat.modules_total` is `.familyTotal ⟨"fam.modules"⟩`, and `cat.modules_r` and `cat.associative_algebras` are `.familyApp` of their families at the variable `R`. An atom written in place of such an expression names no registered category. The source of an obligation is the category of the catalogue item, never a refinement of it by a classifier. For a `decision` the field `target` is `cat.sets`, whose object of truth values is meant, and for a `construction` the field `source` repeats the target |
+| `declaration` | the registered functor, cell or classifier. The registry has already checked its type when it was registered, so the ends of the obligation are compared with the ends of that row. A functor or cell without a row gets one first, also if it is used by one obligation only |
 | `onObjects` | one entry for each public call that computes a value at an object: for a product the object, the two projections and the pairing |
 | `onArrows` | the calls that compute the action on a map. Empty for a transformation, which has no action of its own, and for a functor whose action on maps is a composite of the calls of `onObjects`, as `g × h = ⟨g ∘ π₁, h ∘ π₂⟩` for the product |
 | `itemPart` | present if the row states less than the catalogue item, with the part in words, for example `two factors` for a product that the item states for every family |
@@ -123,8 +123,8 @@ structure ArrowClassEntry where
   statement   : String                  -- the condition in words
   declaration : Lean.Name               -- W : MorphismProperty C
   region      : Option ClassifierId := none   -- the same condition as a region of the category of maps of C
-  inside      : Lean.Name               -- a map of W that is not an isomorphism
-  outside     : Lean.Name               -- a map of C that is not in W
+  inside      : Lean.Name               -- a theorem W f ∧ ¬ IsIso f for a map f
+  outside     : Lean.Name               -- a theorem ¬ W f for a map f
 
 structure ArrowClassFactEntry where
   id          : ArrowClassFactId
@@ -154,7 +154,7 @@ Each law names a theorem and restates it in the surface language, so that instan
 
 A **region** of `C` is a subcategory of `C` that this repository has registered. It is a pair `(P, W)` of a property `P` of objects and a class `W` of maps. Its objects are the objects of `C` with the property `P`, and its maps are the maps of `C` between them that lie in `W`.
 
-- `P` is a classifier with host `C`: a Mathlib `ObjectProperty C`, with the inclusion `P.ι : P.FullSubcategory ⥤ C`, which is fully faithful.
+- `P` is a classifier with host `C`. Its declaration is `Classifier.ofProperty P` for a Mathlib `ObjectProperty C`, with the inclusion `P.ι : P.FullSubcategory ⥤ C`, which is fully faithful.
 - `W` is `all`, `isos` or a class registered as in section 4.2. If nothing is said, `W` is `all`, and the region is the full subcategory `P.FullSubcategory`.
 - For another class the region is `WideSubcategory (W.inverseImage P.ι)`. It has the same objects as the full one and fewer maps, and its inclusion into `C` is faithful and in general not full.
 
@@ -164,7 +164,7 @@ Examples: finite sets; finite sets with injective maps; finite sets with bijecti
 
 Rules for `P`.
 
-1. The property is invariant under isomorphism: there is an instance `P.IsClosedUnderIsomorphisms`. "Has rank function given by a table" is not a region, because an isomorphic object may lack the table. Restrictions of that sort are restrictions to constructor forms, which an implementation states separately.
+1. The property is invariant under isomorphism: there is an instance `P.IsClosedUnderIsomorphisms`, also for a property whose classifier has been registered before. "Has rank function given by a table" is not a region, because an isomorphic object may lack the table. Restrictions of that sort are restrictions to constructor forms, which an implementation states separately.
 2. Register a region if an implementation can be expected to stop at its boundary. Usual regions are finite and infinite, finitely generated, finitely presented, commutative.
 3. Register its complement too, as a region with its own name, if both parts are of interest. Then state the two facts `cover` and `disjoint`.
 4. For each region give one object inside and one outside, with a proof. A classifier without these two witnesses is not a region and cannot be named by an implementation.
@@ -202,7 +202,7 @@ structure HomEmptyEntry where
   declaration : Lean.Name       -- P X → Q Y → IsEmpty (X ⟶ Y)
 ```
 
-At most twelve classifiers have the same host, because a report enumerates the combinations of them.
+At most twelve regions have the same host, because a report enumerates the combinations of them. The classifiers that occur in a witness of the host are counted; a classifier without a witness is not a region.
 
 A fact is needed for each logical relation between regions. The report can only use registered facts. If "every object is finite or infinite" is missing, the report shows a third part, "neither finite nor infinite", as open.
 
@@ -218,6 +218,7 @@ In the language an object is given by an expression, for example `RankedProduct(
 inductive FormRef
   | object (id : ObjectId)
   | operation (id : OperationId)      -- the results of an operation, for example initial segments
+  | graph (id : LiteralId)            -- the maps that a finite graph gives
   | parts (host : CategoryExpr)       -- pairs of sets, maps, composable maps, …; the parameters are the sets that occur
 
 structure ParamCondition where
@@ -253,7 +254,7 @@ structure PreservationEntry where
   source : ClassifierId         -- P' on B
   target : ClassifierId         -- P on C
   exact : Bool                  -- true: P' = P.inverseImage G; false: only P' ≤ P.inverseImage G
-  declaration : Lean.Name
+  declaration : Lean.Name       -- for every b: P' b ↔ P (G.obj b), or P' b → P (G.obj b)
 
 structure ArrowPreservationEntry where
   id : ArrowPreservationId
@@ -261,14 +262,14 @@ structure ArrowPreservationEntry where
   source : ArrowClassId         -- W' on B
   target : ArrowClassId         -- W on C
   exact : Bool                  -- true: W' = W.inverseImage G; false: only W' ≤ W.inverseImage G
-  declaration : Lean.Name
+  declaration : Lean.Name       -- the equation or the inequality of the two classes
 
 structure FormImageEntry where
   id : FormImageId
   route : Array EdgeRef         -- a composite G : B ⥤ C of registered functors
   source : FormRef              -- a constructor of B with parameters p
   target : FormRef              -- a constructor of C
-  parameters : Lean.Name        -- p ↦ the parameters q of the image
+  parameters : Lean.Name        -- a function p ↦ the tuple q of the parameters of the image
   declaration : Lean.Name       -- an isomorphism G (b p) ≅ c (q p) in the host of the obligation
 ```
 
@@ -316,7 +317,12 @@ structure ExtensionEntry where
   needs       : Array (ObligationId × ClassifierId)
 ```
 
-`plan` and `correctness` have the form that `ComputationDerivationEntry` prescribes. The first argument of `plan` is the operation itself, and the plan calls it only at objects of `along`. Each other argument is an obligation listed in `needs`, with the region at which it is called. An extension is of use to an implementation that covers `along` and all of `needs`.
+`plan` and `correctness` are declarations. Let `T X` be the type of the value of the obligation at the object `X`: for a transformation the component `L.obj X ⟶ R.obj X`, for a functor its value on objects. Let `P` be the property `along`.
+
+- `plan` is a function. Its first argument has the type `∀ X, P X → T X`. It stands for the operation on the region, and by this type the plan cannot call it at another object. Each further argument is the whole family of one public call of an obligation in `needs`, in the order of `needs` and, within one obligation, in the order of its calls. The value is a family `∀ X, T X`.
+- `correctness` states that the plan, applied to the restriction of the operation to `P` and to the published families of the calls, is the operation.
+
+`needs` lists each obligation that the plan calls, with the region at which it is called. An extension is of use to an implementation that covers `along` and all of `needs`.
 
 The theorem speaks of all maps `Y → X` (or `X → Y`) of `C`, also if an implementation covers no maps. This is no contradiction. The plan evaluates `R(u)` for the maps `u` that it uses, and this is an obligation in `needs`, or `u` is a map on which nothing has to be computed, such as the inclusion of a subset.
 
@@ -352,10 +358,16 @@ An enumerated set is `(X, N, e)` with `N ∈ ℕ ∪ {∞}` and a bijection `e :
 The Lean declarations are in `LeanCategories/Foundation/EnumerationPreserving.lean`, and the rows in `LeanCategories/Catalogue/Semantics/Foundation/EnumerationPreserving.lean`.
 
 ```lean
+noncomputable def epFinite : Classifier (Cat.of EPSet) := .ofProperty EPSet.finite
+noncomputable def epFiniteRealization : ClassifierRealization
+    (.atom ⟨"cat.enumeration_preserving_sets"⟩) ⟨"clf.enumeration_preserving_sets.finite"⟩
+    (Cat.of EPSet) epFinite :=
+  { hostRealization := {}, totalRealization := {} }
+
 normalized_registry .classifier {
   id := ⟨"clf.enumeration_preserving_sets.finite"⟩
   host := .atom ⟨"cat.enumeration_preserving_sets"⟩
-  declaration := ``EPSet.finite
+  declaration := ``epFinite
   realization := ``epFiniteRealization }
 
 normalized_registry .regionFact {
@@ -411,7 +423,7 @@ normalized_registry .extension {
   needs := #[(⟨"046.initial-segment"⟩, ⟨"clf.enumeration_preserving_sets.infinite"⟩)] }
 ```
 
-The plan of the extension: for a position `k` of `X`, form the initial segment `X_{<k+1}`, which is finite, take its element at position `k`, and apply the inclusion into `X`. An element of a segment is stored as the element of `X` that it is, so the inclusion does nothing to the stored value.
+The plan has two arguments. The first is the operation on finite objects, and the second is the call `X.initialSegment(m)` of the obligation `046.initial-segment`. The declaration of this call is the family of the inclusions `X_{<m} → X`, so that the plan has the segment together with its map to `X`. The plan of the extension: for a position `k` of `X`, form the initial segment `X_{<k+1}`, which is finite, take its element at position `k`, and apply the inclusion into `X`. An element of a segment is stored as the element of `X` that it is, so the inclusion does nothing to the stored value.
 
 The rows say nothing about modules. The frame enumeration sends a module with a chosen basis to an enumerated set. The form image of section 8 sends `BasedVec(R, n)` to `RankedProduct(E, n)`, where `E` is the enumeration of `R`. With the form fact above, the enumeration of `(ℤ/5)ⁿ` lies in the finite region for every `n`, and that of `ℤⁿ` lies in it only for `n = 0`.
 
@@ -424,6 +436,8 @@ lake exe cas-catalogue-routes --category cat.rings
 ```
 
 The graph consists of the structural functors, the inclusions of regions into their hosts, and the functors marked `conversion := true`. A conversion rewrites a structure without a change of content, such as the one from additive groups to groups, or the one that regards a ring as a module over itself. It takes part in the comparison of routes and is never inserted silently. A route is a path in this graph that visits no category twice.
+
+The length of a route is at most the number of categories that occur as ends of edges.
 
 Every functor of the graph has the field `action : Option FunctorAction`, and the commit check requires it:
 
@@ -444,7 +458,7 @@ Prove a natural isomorphism and register it.
 ```lean
 normalized_registry .cell {
   id := ⟨"cmp.algebras.additive"⟩
-  source := .atom ⟨"cat.associative_algebras"⟩
+  source := .familyApp ⟨"fam.associative_algebras"⟩ #[.variable ⟨"R"⟩]
   target := .atom ⟨"cat.additive_groups"⟩
   left := #[.functor ⟨"fun.algebras.to_module"⟩, .functor ⟨"fun.modules.fibre_inclusion"⟩, .functor ⟨"fun.modules.additive_group"⟩]
   right := #[.functor ⟨"fun.algebras.to_ring"⟩, .functor ⟨"fun.rings.additive_group"⟩]
@@ -503,8 +517,8 @@ normalized_registry .routeChoice {
   names := #["AdditiveMonoid()", "MultiplicativeMonoid()"]
   separation := some ``rings_monoid_routes_not_iso
   inherited := #[
-    { target := .atom ⟨"cat.semigroups"⟩, names := #["AdditiveSemigroup()", "MultiplicativeSemigroup()"], separation := ``rings_semigroup_routes_not_iso },
-    { target := .atom ⟨"cat.magmas"⟩, names := #["AdditiveMagma()", "MultiplicativeMagma()"], separation := ``rings_magma_routes_not_iso }] }
+    { target := .classifierTotal ⟨"clf.magmas.associative"⟩, names := #["AdditiveSemigroup()", "MultiplicativeSemigroup()"], separation := ``rings_semigroup_routes_not_iso },
+    { target := .classifierTotal ⟨"clf.sets.binary_operation"⟩, names := #["AdditiveMagma()", "MultiplicativeMagma()"], separation := ``rings_magma_routes_not_iso }] }
 ```
 
 The proof: an isomorphism `(ℤ, ·) ≅ (ℤ, +)` of magmas would send 0, which satisfies `0 · x = 0` for all `x`, to an integer `a` with `a + y = a` for all `y`, which does not exist.
@@ -514,11 +528,12 @@ The proof: an isomorphism `(ℤ, ·) ≅ (ℤ, +)` of magmas would send 0, which
 Let `p` and `q` be routes from `A` to `T` with an answer, `u` a route to `A` and `v` a route out of `T`. Then the pair `u ⋙ p ⋙ v`, `u ⋙ q ⋙ v` is answered as follows.
 
 - If `p` and `q` are identified by a cell, the composites are identified by the whiskered cell.
+- If a cell identifies two routes `p` and `q` from `A` to `T`, it also identifies the two functors that they induce between the categories of maps, `Arrow A ⥤ Arrow T`, and between the cores, `Core A ⥤ Core T` (Mathlib `Functor.mapArrowFunctor` and `Iso.core`). No row is written for these. The answer of a choice row or an open pair is carried over in the same way.
 - If the answer is `preferred` or `distinct`, the composites take the same answer, unless a cell identifies them. The two routes from rings to monoids are distinct, and their composites to sets agree. The cell at sets is therefore registered separately.
 - If the pair is open, the composites are open with the identifier of the original pair, unless a cell identifies them. One answer settles all of them.
 - An inherited answer never identifies two routes. It can only select one or refuse.
 
-An inherited `distinct` needs names at the new target. If they are not in `inherited`, the composite is reached by naming the two functors one after the other.
+An inherited `distinct` needs names at the new target. They are listed in the order of `routes` of the row, and so is the pair of names in the report, whichever class comes first there. If they are not in `inherited`, the composite is reached by naming the two functors one after the other.
 
 ### 11.5 Loops of cells
 
@@ -528,7 +543,7 @@ If three routes are related pairwise by three cells, the composite around the tr
 structure CoherenceEntry where
   id          : CoherenceId
   cells       : Array (NaturalTransformationId × Bool)   -- in order; `true` means the inverse
-  declaration : Lean.Name                                -- the composite is the identity transformation
+  declaration : Lean.Name                                -- the composite of these cells is `Iso.refl _` or `𝟙 _`
 ```
 
 Two kinds of loops need no row. If two cells act at disjoint places of a route, the two orders of applying them agree by the interchange law. If a loop is the composite of a registered loop with further functors before or after it, its equation follows from the registered one.
@@ -575,7 +590,7 @@ structure OpenPairEntry where
   question : String                        -- what the two readings are, in words
 ```
 
-The checks: the routes have the stated ends and lie in different classes, there is one name for each route, and no published row answers the pair. A pair is left open only if both readings exist in the literature and no theorem decides between them. If the routes are isomorphic, the answer is a cell and the pair is not left open.
+The checks: the routes have the stated ends and lie in different classes, there is one name for each route, and no choice row answers the pair. If a cell connects the routes, they lie in one class. A pair is left open only if both readings exist in the literature and no theorem decides between them. If the routes are isomorphic, the answer is a cell and the pair is not left open.
 
 An implementation *offers* a category if it claims an obligation whose source is that category. It then answers in its manifest each open pair that starts there, with the entry
 
@@ -640,7 +655,7 @@ Version 1 leaves one pair open in the first publication of the route answers: `p
 
 `check_statement.py` reports a row whose `statement` differs from the line of its catalogue item, a row whose source is smaller than the category of the item, a row with a wire form for an item whose `compute` line says `not computable`, and a hypothesis without a reason. A noncomputable Lean definition may have a wire form: the definition says what the value is, and an implementation computes it.
 
-A row is refused with one of these messages.
+A row is refused with one of these messages. A category is printed with its identifier.
 
 | Message | Cause |
 | --- | --- |
@@ -651,12 +666,16 @@ A row is refused with one of these messages.
 | `class of maps <a>: region <κ> has other maps` | the field `region` does not state the same condition |
 | `obligation <id>: source is a region; register it on <C>` | the source is a refinement of a category by a classifier |
 | `obligation <id>: no law relates two evaluations` | section 5 |
+| `classifier <κ>: not the full subcategory of a property` | the declaration is not `Classifier.ofProperty P` |
 | `classifier <κ>: not closed under isomorphism` | section 6, rule 1 |
 | `host <C>: more than 12 classifiers` | section 6 |
 | `extension <id>: <kan> does not state that <F> is a pointwise <side> Kan extension along <κ>` | section 9 |
-| `extension <id>: the plan calls <id'>, which is not in needs` | section 9 |
-| `cell <id>: <declaration> has type L ⟶ R, expected L ≅ R` | an answer by a cell that is not invertible |
+| `extension <id>: the plan has arguments that are not in needs, or other values than <obligation>` | section 9 |
+| `extension <id>: argument <n> of the plan is neither the operation on <κ> nor a call of needs` | section 9 |
+| `cell <id>: an invertible cell is a natural isomorphism` | an answer by a cell that is not invertible |
 | `route choice <id>: distinct without separation` | section 11.3 |
+| `route choice <id>: there is no route <n>` | the index of `preferred`, section 11.2 |
+| `open pair <id>: not one name for each route` | section 11.8 |
 | `open pair <id>: the routes are in one class`, `open pair <id>: already answered by <row>` | section 11.8 |
 | `functor <id>: no description of its action` | section 11, the field `action` |
 

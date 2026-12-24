@@ -67,7 +67,7 @@ why: bijective: a fixed point with two preimages and a chain of length two have 
 origin: native
 compute: Finite X: canonical forms of rooted trees and least rotation of the cyclic word, linear time.
 engines: GAP: RepresentativeAction (https://docs.gap-system.org/doc/ref/chap41.html), CycleStructurePerm (https://docs.gap-system.org/doc/ref/chap42.html)
-formal: mathlib Equiv.Perm.isConj_iff_cycleType_eq
+formal: mathlib Equiv.Perm.isConj_iff_cycleType_eq (finite sets) ; new for infinite sets and the automorphism group
 needs: dynamical-systems.periodic-points
 test: a set with 3 elements has 7 self-maps up to conjugacy. not: two self-maps of a finite set with equal numbers of points of each period are conjugate.
 from: none ; Mathlib/GroupTheory/Perm/Cycle/Type.lean
@@ -80,7 +80,7 @@ why: finite N: F is evaluated from finitely many states, and without it the map 
 origin: native
 compute: finite A and a configuration that is constant outside a finite set: such configurations are preserved, each step is finite; injectivity and surjectivity are decidable for d = 1 and undecidable for d ≥ 2 (Kari)
 engines: Sage: ElementaryCellularAutomata.evolve (https://github.com/sagemath/sage/blob/10.9/src/sage/dynamics/cellular_automata/elementary.py), GraftalLaceCellularAutomata.evolve (https://github.com/sagemath/sage/blob/10.9/src/sage/dynamics/cellular_automata/glca.py)
-formal: new from Mathlib Function.iterate and the product topology
+formal: new from Mathlib Nat.iterate and the product topology
 needs: dynamical-systems.system 001.map
 test: rule 90 started from a single 1 has at time n the row binom(n,j) mod 2 at the places 2j−n. not: every elementary rule is surjective (rule 0).
 from: m:tail-misc:cellular_automata

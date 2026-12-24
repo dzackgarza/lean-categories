@@ -119,7 +119,7 @@ why: none
 origin: derived 026.projection 020.forget-to-sets
 compute: total.
 engines: none
-formal: mathlib RingHom.toFun
+formal: new composite of LeanCategories.Modules.ModulesOverRings.ring and the forgetful functor of RingCat
 needs: 026.projection 020.forget-to-sets
 test: On (Z,Z/2) it gives Z while U gives Z/2. not: the two functors TotalModules->Sets are isomorphic.
 from: ; Mathlib, the declaration under formal
@@ -132,7 +132,7 @@ why: none
 origin: derived 026.projection 020.additive-group
 compute: total.
 engines: none
-formal: lean-categories LeanCategories.Modules.ModulesOverRings.ring
+formal: new, composite of lean-categories LeanCategories.Modules.ModulesOverRings.ring with the additive group of a ring
 needs: 026.projection 020.additive-group
 test: It agrees with V on the regular section 026.regular-section. not: it agrees with V on (Z,Z/2).
 from: ; standard theory
@@ -145,7 +145,7 @@ why: none
 origin: derived 025.forget-cell
 compute: total.
 engines: none
-formal: lean-categories LeanCategories.Modules.ModulesOverRings.fibreInclusion_comp_additiveGroup
+formal: new
 needs: 026.forget-to-sets 026.forget-to-abelian-groups 025.forget-cell 088.forget-to-sets
 test: Both routes send (q,f) to the function f. not: this cell identifies U(M) with U(R).
 from: ; standard theory
@@ -158,7 +158,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: lean-categories LeanCategories.Modules.ModulesOverRings.fibreInclusion_comp_underlying
+formal: lean-categories LeanCategories.Modules.ModulesOverRings.fibreInclusion_comp_underlying, LeanCategories.Modules.ModulesOverRings.fibreInclusion_comp_additiveGroup
 needs: 026.fibre-inclusion 026.forget-to-sets 025.forget-to-sets
 test: An algorithm for U on TotalModules gives one on every Mod_R. not: i_R composed with 026.forget-ring-to-sets is the underlying set of M.
 from: api:026-A05 leaf:026-r05 ; standard theory
@@ -210,7 +210,7 @@ why: none
 origin: native
 compute: for a finite list of candidate q (for example finite R): 030.isomorphism-decision for each.
 engines: none
-formal: mathlib ModuleCat.restrictScalarsEquivalenceOfRingEquiv
+formal: mathlib ModuleCat.restrictScalarsEquivalenceOfRingEquiv (restriction along a ring isomorphism) ; new for the characterization of isomorphic pairs
 needs: 026.semilinear-map 030.isomorphism-decision
 test: Over Q x Q, the modules Q x 0 and 0 x Q are isomorphic in TotalModules through the swap, and not in Mod_R. not: isomorphic in TotalModules implies isomorphic in Mod_R.
 from: ; Mathlib, the declaration under formal
@@ -223,7 +223,7 @@ why: none
 origin: derived 025.regular 026.semilinear-map
 compute: total.
 engines: none
-formal: lean-categories LeanCategories.Modules.regularSection
+formal: lean-categories LeanCategories.Lattices.Valued.regularSection (commutative rings only) ; new for associative rings, by the same formula
 needs: 025.regular 026.semilinear-map 026.projection 020.additive-group
 test: q:Z->Z/6 gives (q,q). not: R|->(R,R) is left adjoint to P (that is R|->(R,0)).
 from: api:026-A05 leaf:026-r05 ; standard theory

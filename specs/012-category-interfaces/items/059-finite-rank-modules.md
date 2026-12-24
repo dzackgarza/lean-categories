@@ -145,7 +145,7 @@ why: finite rank: for M = k^(ℕ) the map M → M^{**} is not surjective.
 origin: derived 025.dual 054.dual-basis
 compute: transpose in dual bases.
 engines: Hecke: dual (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/GrpAb/Dual.jl#L225) ; Oscar: dual (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/Methods.jl#L453) ; Macaulay2: dual (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/Hom-doc.m2#L274)
-formal: mathlib Module.Dual.eval [Mathlib/LinearAlgebra/Dual/Defs.lean:72]
+formal: mathlib Module.evalEquiv, Module.Dual.eval [Mathlib/LinearAlgebra/Dual/Defs.lean:72], LinearMap.dualMap
 needs: 059.finite-free 025.dual 054.dual-basis
 test: (ℤ²)^* ≅ ℤ² . not: M ≅ M^* by an isomorphism natural for all automorphisms of M.
 from: m:based:dual m:based:ReflexiveModule_abstract m:based:ReflexiveModule_base m:based:ReflexiveModule_dual cat:modules_with_basis:ModulesWithBasis.DualObjects
@@ -171,7 +171,7 @@ why: R commutative.
 origin: derived 025.tensor-power 025.exterior-power 025.symmetric-power
 compute: minors for Λ^k.
 engines: AbstractAlgebra: exterior_power (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L3076) ; Macaulay2: exteriorPower (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/doc7.m2#L224) ; Macaulay2: symmetricPower (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/ToricVectorBundles.m2#L3638) ; Singular 4.3.2: exteriorPower, symmetricPower (matrix.lib)
-formal: mathlib exteriorPower.map (the modules ⋀[R]^n M) [Mathlib/LinearAlgebra/ExteriorPower/Basic.lean:260]
+formal: mathlib exteriorPower.map (the modules ⋀[R]^n M) [Mathlib/LinearAlgebra/ExteriorPower/Basic.lean:260], Module.Basis.exteriorPower ; new for the bases of the tensor and symmetric powers
 needs: 059.rank matrices-r.compound 025.tensor-power 025.exterior-power 025.symmetric-power
 test: Λ²ℤ³ has rank 3. not: Λ^4ℤ³ ≠ 0.
 from: m:based:ExtPowerFreeModule m:based:ExtPowerDualFreeModule m:based:exterior_power m:based:dual_exterior_power m:based:symmetric_power m:based:dual_symmetric_power

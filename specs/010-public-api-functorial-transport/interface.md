@@ -15,20 +15,25 @@ Status words in the tables: "present" means that the row or declaration is in th
 - Pointed sets are the objects of the registered category `cat.pointed_sets`, which is the category of elements of the identity functor of `Sets`: an object `P` has a carrier `P.obj` and an element `P.val`, and a morphism is a function that carries the element to the element. Mathlib's category `Pointed` is a different type. The equivalence between the two is a published declaration, not an equality.
 - The general definition comes first. The finite versions are restrictions of it, each with a comparison isomorphism. No statement for general sets assumes finiteness.
 - All declarations below are in the namespace `CasCatalogue.Foundation.PublicTransport` in the module `LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean` unless another owner is named. Their checks are in the namespace `CasCatalogue.Foundation.PublicTransportChecks` in `LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean`.
-- Definitions that produce a set, a function or a point are computable: `#eval` of their value at `Fin n` reduces. Statements about cardinals are not computable and are propositions or existing functors.
+- Definitions that produce a set, a function or a point are computable: `#eval` of their value at `Fin n` reduces. For the pointed sets this requires that `pointed` builds its object from `𝟭 (Type 0)`, as in section 5. The category structure of `cat.pointed_sets` is not computable. Equivalences, natural isomorphisms, limit cones and functors that are composed with `fun.pointed_sets.projection` are therefore `noncomputable`, as marked below, and a composite `f ≫ g` of pointed maps cannot be printed. A program prints the composite of the underlying maps, `f.hom ≫ g.hom`, which is equal to it by `pointedMap_comp`. Statements about cardinals are not computable and are propositions or existing functors.
 
-The signatures below assume
+The signatures below assume, inside the namespace,
 
 ```lean
 open CategoryTheory CategoryTheory.Limits
-open LeanCategories.Foundation.Mathlib (Sets)
+export LeanCategories.Foundation.Mathlib (Sets)
 open CasCatalogue.Foundation.Objects (fin)
 open CasCatalogue.Limits.Registration (setsCoproduct setsProduct)
 open CasCatalogue.Algebra.Automorphisms.Registration
   (pointedSetsCategory pointedSetsProjectionDeclaration)
 open CasCatalogue.Catalogue.ConstructorRegistration (coreSetsCategory cosliceSetsCategory)
+open CasCatalogue.Foundation.Cardinality (cardinalsCategory setsCardinality)
 universe u v
 ```
+
+`Sets` is exported into the namespace and not only opened, because `CasCatalogue.Foundation.Sets` is a present constant, the category expression of `cat.sets`. Inside every namespace below `CasCatalogue.Foundation` that constant is found before an opened name. The namespaces `PublicTransportChecks` and `PublicTransportExtensions` need the same line.
+
+The files are modules (`module`, `public import`, `@[expose] public section`). They import `Semantics/Foundation/Cardinality`, `Semantics/Foundation/FiniteObjects`, `Semantics/Foundation/CoreIsomorphisms`, `Semantics/Limits/Registration`, `Semantics/Algebra/Automorphisms`, `Mathlib.CategoryTheory.Category.Pointed` and `Mathlib.CategoryTheory.FintypeCat`.
 
 ## 1. Sets and maps (T001)
 
@@ -69,12 +74,15 @@ theorem cardinal_eq_of_coreHom {A B : Sets.{u}} (e : Core.mk A ⟶ Core.mk B) :
 The cardinality functor is the present `CasCatalogue.Foundation.Cardinality.setsCardinality : coreSetsCategory.{u} ⥤ cardinalsCategory.{u}`, whose target is the discrete category on `Cardinal.{u}`. It is defined on isomorphisms only. Its restriction and the count of a finite set are
 
 ```lean
-def finiteCardinality : Constructors.core (Cat.of FintypeCat.{u}) ⥤ cardinalsCategory.{u} :=
+def coreFiniteSetsCategory := Constructors.core LeanCategories.Foundation.Mathlib.FiniteSets.{u}
+def finiteCardinality : coreFiniteSetsCategory.{u} ⥤ cardinalsCategory.{u} :=
   Constructors.coreMap FintypeCat.incl ⋙ setsCardinality
 theorem mk_fin (n : ℕ) : Cardinal.mk (Fin n) = n                      -- Mathlib Cardinal.mk_fin
 noncomputable def finiteCardinalEquiv : {κ : Cardinal.{u} // κ < Cardinal.aleph0} ≃ ℕ
 theorem finiteCardinalEquiv_symm (n : ℕ) : (finiteCardinalEquiv.symm n : Cardinal.{u}) = n
 ```
+
+`coreFiniteSetsCategory` is a named constant for two reasons: the row `cat.core_finite_sets`, which is the source of the functor row, needs a declaration, and the universe of `Constructors.core (Cat.of FintypeCat.{u})` written in the type of `finiteCardinality` is not determined.
 
 `finiteCardinalEquiv` has the finite cardinals as source. There is no function of this kind on all cardinals in the interface.
 
@@ -93,7 +101,19 @@ def arrowLeft {C : Type u} [Category.{v} C] {a b : Arrow C} (s : a ⟶ b) : a.le
 def arrowRight {C : Type u} [Category.{v} C] {a b : Arrow C} (s : a ⟶ b) : a.right ⟶ b.right := s.right
 ```
 
-The registry rows name constants, so each of the seven definitions has its value at the category of sets as a named definition: `setsArrowMk`, `setsArrowMap`, `setsArrowSource`, `setsArrowTarget`, `setsArrowDefiningMap`, `setsArrowLeft`, `setsArrowRight`, each defined as the general one with `C := Sets.{u}` and reducible. "`arrowMk` at `Sets`" in section 9 means `setsArrowMk`, and so on.
+The registry rows name constants, so each of the seven definitions has its value at the category of sets as a named, reducible definition:
+
+```lean
+abbrev setsArrowMk {X Y : Sets.{u}} (f : X ⟶ Y) : Arrow Sets.{u} := arrowMk f
+abbrev setsArrowMap (a b : Arrow Sets.{u}) (l : a.left ⟶ b.left) (r : a.right ⟶ b.right)
+    (square : l ≫ b.hom = a.hom ≫ r) : a ⟶ b := arrowMap a b l r square
+abbrev setsArrowSource (a : Arrow Sets.{u}) : Sets.{u} := arrowSource a
+abbrev setsArrowTarget (a : Arrow Sets.{u}) : Sets.{u} := arrowTarget a
+abbrev setsArrowDefiningMap (a : Arrow Sets.{u}) : a.left ⟶ a.right := arrowDefiningMap a
+abbrev setsArrowLeft {a b : Arrow Sets.{u}} (s : a ⟶ b) : a.left ⟶ b.left := arrowLeft s
+abbrev setsArrowRight {a b : Arrow Sets.{u}} (s : a ⟶ b) : a.right ⟶ b.right := arrowRight s
+```
+ "`arrowMk` at `Sets`" in section 9 means `setsArrowMk`, and so on.
 
 Two squares with equal left and equal right components are equal. Source and target are the object maps of `Arrow.leftFunc` and `Arrow.rightFunc`.
 
@@ -102,6 +122,7 @@ Two squares with equal left and equal right components are equal. Source and tar
 `S(X,Y)` is the apex of the present chosen cocone `setsCoproduct X Y` (row `colim.sets.coproduct`), which is the disjoint union `X ⊕ Y`.
 
 ```lean
+variable {X X' X'' Y Y' Y'' Z : Sets.{u}}
 def sumObj (X Y : Sets.{u}) : Sets.{u} := (setsCoproduct X Y).cocone.pt
 def sumInl (X Y : Sets.{u}) : X ⟶ sumObj X Y          -- the leg at `left`,  x ↦ Sum.inl x
 def sumInr (X Y : Sets.{u}) : Y ⟶ sumObj X Y          -- the leg at `right`, y ↦ Sum.inr y
@@ -128,23 +149,26 @@ def pointEquiv (X : Sets.{0}) : (fin 1 ⟶ X) ≃ X          -- x ↦ x 0, inver
 theorem pointEquiv_naturality {X Y : Sets.{0}} (f : X ⟶ Y) (x : fin 1 ⟶ X) :
     pointEquiv Y (x ≫ f) = f (pointEquiv X x)
 
-def pointed (X : Sets.{0}) (x : fin 1 ⟶ X) : pointedSetsCategory.{0}    -- carrier X, element x 0
+def pointed (X : Sets.{0}) (x : fin 1 ⟶ X) : pointedSetsCategory.{0} :=  -- carrier X, element x 0
+  Functor.elementsMk (𝟭 (Type 0)) X (x (0 : Fin 1))
 def selectedPoint (P : pointedSetsCategory.{0}) : fin 1 ⟶ P.obj         -- the constant map at P.val
 theorem selectedPoint_pointed (X : Sets.{0}) (x : fin 1 ⟶ X) : selectedPoint (pointed X x) = x
 def pointedMap (P Q : pointedSetsCategory.{0}) (f : P.obj ⟶ Q.obj)
     (preserves : selectedPoint P ≫ f = selectedPoint Q) : P ⟶ Q
 def pointedHomEquiv (P Q : pointedSetsCategory.{0}) :
     (P ⟶ Q) ≃ {f : P.obj ⟶ Q.obj // selectedPoint P ≫ f = selectedPoint Q}
-theorem pointedMap_id (P : pointedSetsCategory.{0}) : pointedMap P P (𝟙 P.obj) (Category.comp_id _) = 𝟙 P
-theorem pointedMap_comp : the underlying map of a composite is the composite of the underlying maps
+theorem pointedMap_id (P : pointedSetsCategory.{0}) :
+    pointedMap P P (𝟙 P.obj) (Category.comp_id _) = 𝟙 P
+theorem pointedMap_comp {P Q R : pointedSetsCategory.{0}} (f : P ⟶ Q) (g : Q ⟶ R) :
+    (f ≫ g).hom = f.hom ≫ g.hom
 
-def pointedEquivalence : pointedSetsCategory.{0} ≌ Pointed.{0}
-def pointedEquivalence_forget :
+noncomputable def pointedEquivalence : pointedSetsCategory.{0} ≌ Pointed.{0}
+noncomputable def pointedEquivalenceForget :
     pointedEquivalence.functor ⋙ forget Pointed ≅ pointedSetsProjectionDeclaration.{0}
 
 abbrev FinitePointed := ObjectProperty.FullSubcategory
   (fun P : pointedSetsCategory.{0} => Finite P.obj)
-def finitePointedEquivalence :
+noncomputable def finitePointedEquivalence :
     FinitePointed ≌ ObjectProperty.FullSubcategory (fun P : Pointed.{0} => Finite P)
 ```
 
@@ -157,14 +181,18 @@ The form `Pointed.make(X, a)` with an element `a : X` is `pointed X (constantPoi
 ```lean
 def freePointing : Sets.{0} ⥤ pointedSetsCategory.{0} where
   obj X := pointed (sumObj X (fin 1)) (sumInr X (fin 1))
-  map f := pointedMap _ _ (sumMap f (𝟙 (fin 1))) _
+  map f := pointedMap _ _ (sumMap f (𝟙 (fin 1))) (by
+    rw [selectedPoint_pointed, selectedPoint_pointed]; exact sumInr_copair _ _)
+  map_id X := Functor.Elements.Hom.ext (sumMap_id X (fin 1))
+  map_comp f g := Functor.Elements.Hom.ext (sumMap_comp f g (𝟙 _) (𝟙 _))
 def optionIso (X : Sets.{0}) : sumObj X (fin 1) ≅ (Option X : Sets.{0})   -- inl x ↦ some x, inr 0 ↦ none
-def freePointingIsoOption : freePointing ⋙ pointedEquivalence.functor ≅ typeToPointed.{0}
-def finiteFreePointing : FintypeCat.{0} ⥤ FinitePointed
-def finiteFreePointingIso :
+noncomputable def freePointingIsoOption : freePointing ⋙ pointedEquivalence.functor ≅ typeToPointed.{0}
+noncomputable def finiteFreePointing : FintypeCat.{0} ⥤ FinitePointed
+noncomputable def finiteFreePointingIso :
     finiteFreePointing ⋙ ObjectProperty.ι _ ≅ FintypeCat.incl.{0} ⋙ freePointing
 -- T005
-def freePointingCarrier : Sets.{0} ⥤ Sets.{0} := freePointing ⋙ pointedSetsProjectionDeclaration
+noncomputable def freePointingCarrier : Sets.{0} ⥤ Sets.{0} :=
+  freePointing ⋙ pointedSetsProjectionDeclaration
 theorem freePointingCarrier_obj (X : Sets.{0}) : freePointingCarrier.obj X = sumObj X (fin 1)
 theorem freePointingCarrier_map {X Y : Sets.{0}} (f : X ⟶ Y) :
     freePointingCarrier.map f = sumMap f (𝟙 (fin 1))
@@ -177,6 +205,7 @@ theorem freePointingCarrier_map {X Y : Sets.{0}} (f : X ⟶ Y) :
 `P(X,Y)` is the apex of the present chosen cone `setsProduct X Y` (row `lim.sets.product`), which is `X × Y`.
 
 ```lean
+variable {X X' X'' Y Y' Y'' Z : Sets.{u}}
 def prodObj (X Y : Sets.{u}) : Sets.{u} := (setsProduct X Y).cone.pt
 def prodFst (X Y : Sets.{u}) : prodObj X Y ⟶ X
 def prodSnd (X Y : Sets.{u}) : prodObj X Y ⟶ Y
@@ -187,7 +216,9 @@ theorem pair_unique (f : Z ⟶ X) (g : Z ⟶ Y) (h : Z ⟶ prodObj X Y)
     (h₁ : h ≫ prodFst X Y = f) (h₂ : h ≫ prodSnd X Y = g) : h = pair f g
 def prodMap (f : X ⟶ X') (g : Y ⟶ Y') : prodObj X Y ⟶ prodObj X' Y' :=
   pair (prodFst X Y ≫ f) (prodSnd X Y ≫ g)
-theorem prodMap_id, prodMap_comp                       -- the functor laws, as for sumMap
+theorem prodMap_id (X Y : Sets.{u}) : prodMap (𝟙 X) (𝟙 Y) = 𝟙 (prodObj X Y)
+theorem prodMap_comp (f : X ⟶ X') (f' : X' ⟶ X'') (g : Y ⟶ Y') (g' : Y' ⟶ Y'') :
+    prodMap (f ≫ f') (g ≫ g') = prodMap f g ≫ prodMap f' g'
 theorem prodObj_finite (X Y : Sets.{u}) [Finite X] [Finite Y] : Finite (prodObj X Y)
 
 def pointedProduct (P Q : pointedSetsCategory.{0}) : pointedSetsCategory.{0} :=
@@ -197,7 +228,8 @@ def pointedSnd (P Q : pointedSetsCategory.{0}) : pointedProduct P Q ⟶ Q
 def pointedPair {R P Q : pointedSetsCategory.{0}} (f : R ⟶ P) (g : R ⟶ Q) : R ⟶ pointedProduct P Q
 def pointedProductMap {P P' Q Q' : pointedSetsCategory.{0}} (f : P ⟶ P') (g : Q ⟶ Q') :
     pointedProduct P Q ⟶ pointedProduct P' Q'
-def pointedProductLimit (P Q : pointedSetsCategory.{0}) : LimitCone (Limits.pair P Q)
+noncomputable def pointedProductLimit (P Q : pointedSetsCategory.{0}) :
+    LimitCone (Limits.pair P Q)
 ```
 
 The underlying maps of `pointedFst`, `pointedSnd`, `pointedPair f g` and `pointedProductMap f g` are `prodFst`, `prodSnd`, `pair` and `prodMap` of the underlying maps.
@@ -217,17 +249,30 @@ def cosliceStructure (c : cosliceTwo) : two ⟶ c.right := c.hom
 def cosliceForget : cosliceTwo ⥤ Sets.{0} := Under.forget two
 def selectPoint (j : Fin 2) : cosliceTwo ⥤ pointedSetsCategory.{0} where
   obj c := pointed c.right (twoPoint j ≫ c.hom)
-  map u := pointedMap _ _ u.right _
+  map u := pointedMap _ _ u.right (by
+    rw [selectedPoint_pointed, selectedPoint_pointed]
+    exact congrArg (twoPoint j ≫ ·) (Under.w u))
+  map_id _ := rfl
+  map_comp _ _ := rfl
 def selectPoint0 := selectPoint 0
 def selectPoint1 := selectPoint 1
 
 theorem selectPoint_forget (j : Fin 2) :
     selectPoint j ⋙ pointedSetsProjectionDeclaration = cosliceForget
-def cosliceCell0 : cosliceForget ≅ selectPoint0 ⋙ pointedSetsProjectionDeclaration
-def cosliceCell1 : cosliceForget ≅ selectPoint1 ⋙ pointedSetsProjectionDeclaration
-def cosliceCell01 : selectPoint0 ⋙ pointedSetsProjectionDeclaration ≅
+noncomputable def cosliceCell0 : cosliceForget ≅ selectPoint0 ⋙ pointedSetsProjectionDeclaration
+noncomputable def cosliceCell1 : cosliceForget ≅ selectPoint1 ⋙ pointedSetsProjectionDeclaration
+noncomputable def cosliceCell01 : selectPoint0 ⋙ pointedSetsProjectionDeclaration ≅
     selectPoint1 ⋙ pointedSetsProjectionDeclaration
 theorem cosliceCell_coherent : cosliceCell0 ≪≫ cosliceCell01 = cosliceCell1
+noncomputable def cosliceComponent0 (c : cosliceTwo) :
+    cosliceForget.obj c ⟶ (selectPoint0 ⋙ pointedSetsProjectionDeclaration).obj c :=
+  cosliceCell0.hom.app c
+noncomputable def cosliceComponent1 (c : cosliceTwo) :
+    cosliceForget.obj c ⟶ (selectPoint1 ⋙ pointedSetsProjectionDeclaration).obj c :=
+  cosliceCell1.hom.app c
+noncomputable def cosliceComponent01 (c : cosliceTwo) :
+    (selectPoint0 ⋙ pointedSetsProjectionDeclaration).obj c ⟶
+      (selectPoint1 ⋙ pointedSetsProjectionDeclaration).obj c := cosliceCell01.hom.app c
 
 abbrev FiniteCosliceTwo := ObjectProperty.FullSubcategory (fun c : cosliceTwo => Finite c.right)
 theorem finiteSelectPoint_not_iso :
@@ -245,13 +290,16 @@ The three comparison isomorphisms have the identity of `c.right` as component at
 
 ## 9. Registry rows
 
-Category rows. `cat.coslice_two` has the expression `.construct ConstructorId.coslice #[.category Foundation.Sets, .object ParameterId.k]` with the new `ParameterId.k := ⟨"K"⟩`; its parameter name keeps it apart from the present `cat.coslice_sets`, whose base is a variable `X`.
+Every category row and every functor row has the fields `expression` and `realization`, as the rows in `Semantics/Algebra/Automorphisms.lean`. The registry refuses a functor whose source or target category has no registered realization.
+
+Category rows. `cat.core_finite_sets` has the expression `.construct ConstructorId.core #[.category (.classifierTotal ClassifierId.setsFinite)]`, which is `Core` applied to the expression of `cat.finite_sets`. `cat.coslice_two` has the expression `.construct ConstructorId.coslice #[.category Foundation.Sets, .object ParameterId.k]` with the new `ParameterId.k := ⟨"K"⟩`; its parameter name keeps it apart from the present `cat.coslice_sets`, whose base is a variable `X`.
 
 | Identifier | Declaration | Surface name | Written by |
 | --- | --- | --- | --- |
 | `cat.sets` | `LeanCategories.Foundation.Mathlib.Sets` | `Sets` | present |
 | `cat.finite_sets` | `LeanCategories.Foundation.Mathlib.FiniteSets` | `FiniteSets` | present |
 | `cat.core_sets` | `coreSetsCategory` | none, written `Core(Sets)` | present |
+| `cat.core_finite_sets` | `coreFiniteSetsCategory` | none, written `Core(FiniteSets)` | T001 |
 | `cat.arrows_sets` | `arrowsSetsCategory` | none, written `Arrows(Sets)` | present |
 | `cat.cardinals` | `cardinalsCategory` | `Card` | present |
 | `cat.pointed_sets` | `pointedSetsCategory` | `PointedSets` | row present, name T024 |
@@ -302,16 +350,16 @@ Morphism rows. The category column is the category in which the declaration is a
 | `mor.pointed_sets.product_map` | `cat.pointed_sets` | `pointedProductMap` | `pointed_product_map` (internal) | T006 |
 | `mor.coslice_two.make` | `cat.coslice_two` | `cosliceMap` | `CosliceMap` | T007 |
 | `mor.sets.coslice_two_structure` | `cat.sets` | `cosliceStructure` | `coslice_structure` (language: `.structure()` of a coslice object) | T007 |
-| `mor.sets.coslice_two_component_0` | `cat.sets` | the component of `cosliceCell0` | `coslice_component_0` (internal) | T007 |
-| `mor.sets.coslice_two_component_1` | `cat.sets` | the component of `cosliceCell1` | `coslice_component_1` (internal) | T007 |
-| `mor.sets.coslice_two_component_01` | `cat.sets` | the component of `cosliceCell01` | `coslice_component_01` (internal) | T007 |
+| `mor.sets.coslice_two_component_0` | `cat.sets` | `cosliceComponent0` | `coslice_component_0` (internal) | T007 |
+| `mor.sets.coslice_two_component_1` | `cat.sets` | `cosliceComponent1` | `coslice_component_1` (internal) | T007 |
+| `mor.sets.coslice_two_component_01` | `cat.sets` | `cosliceComponent01` | `coslice_component_01` (internal) | T007 |
 
 Functor rows. A structural functor sends an object to its underlying object; the registry inherits methods along structural functors only. Free pointing is a construction and is not structural.
 
 | Identifier | Source and target | Declaration | Structural | Surface name (T024) | Written by |
 | --- | --- | --- | --- | --- | --- |
 | `fun.sets.cardinality` | `Core(Sets)` to `cat.cardinals` | `Cardinality.setsCardinality` | no | none | present |
-| `fun.core_finite_sets.cardinality` | `Core(FiniteSets)` to `cat.cardinals` | `finiteCardinality` | no | none | T001 |
+| `fun.core_finite_sets.cardinality` | `cat.core_finite_sets` to `cat.cardinals` | `finiteCardinality` | no | none | T001 |
 | `fun.pointed_sets.projection` | `cat.pointed_sets` to `cat.sets` | `pointedSetsProjectionDeclaration` | yes | `PointedProjection` | present |
 | `fun.sets.free_pointing` | `cat.sets` to `cat.pointed_sets` | `freePointing` | no | `FreePointing` | T004 |
 | `fun.sets.free_pointing_carrier` | `cat.sets` to `cat.sets` | `freePointingCarrier` | no | none | T005 |
@@ -359,7 +407,34 @@ A head stands for its row only when the row is the unique owner of that declarat
 | `derive.coslice_two.component_01` | `mor.sets.coslice_two_component_01` | `mor.sets.id` | `fun.coslice_two.forget` | T007 |
 | `derive.core_finite_sets.cardinality` | `fun.core_finite_sets.cardinality` | `.method ⟨"meth.cardinality"⟩` | `Core` applied to the inclusion of `cat.finite_sets` in `cat.sets` | T008 |
 
-The bodies with slots are, written out:
+Every body is a definition of its own, whose name is the name of the target with `Plan` appended. This holds also for a body without slots. It is written out with the heads of the table and does not name its target. `correctness` is then a theorem between two different names, proved by `rfl`; a theorem `freePointing = freePointing` is refused by the linter `synTaut`, which the library audit runs. For example:
+
+```lean
+def freePointingPlan : Sets.{0} ⥤ pointedSetsCategory.{0} where
+  obj X := pointed (sumObj X (fin 1)) (sumInr X (fin 1))
+  map f := pointedMap _ _ (sumMap f (identity (fin 1))) (by
+    rw [selectedPoint_pointed, selectedPoint_pointed]; exact sumInr_copair _ _)
+  map_id X := Functor.Elements.Hom.ext (sumMap_id X (fin 1))
+  map_comp f g := Functor.Elements.Hom.ext (sumMap_comp f g (𝟙 _) (𝟙 _))
+theorem freePointingPlan_correct : freePointingPlan = freePointing := rfl
+def selectPoint0Plan : cosliceTwo ⥤ pointedSetsCategory.{0} where
+  obj c := pointed (cosliceForget.obj c) (compose (sumInl (fin 1) (fin 1)) (cosliceStructure c))
+  map u := pointedMap _ _ (cosliceForget.map u) (by
+    rw [selectedPoint_pointed, selectedPoint_pointed]
+    exact congrArg (twoPoint 0 ≫ ·) (Under.w u))
+noncomputable def pointedProductMapPlan {P P' Q Q' : pointedSetsCategory.{0}}
+    (f : P ⟶ P') (g : Q ⟶ Q') : pointedProduct P Q ⟶ pointedProduct P' Q' :=
+  pointedMap _ _
+    (prodMap (pointedSetsProjectionDeclaration.map f) (pointedSetsProjectionDeclaration.map g))
+    (by ext i; exact Prod.ext f.map_val g.map_val)
+noncomputable def cosliceComponent0Plan (i : ∀ X : Sets.{0}, X ⟶ X) (c : cosliceTwo) :
+    cosliceForget.obj c ⟶ (selectPoint0 ⋙ pointedSetsProjectionDeclaration).obj c :=
+  i (cosliceForget.obj c)
+```
+
+A definition that mentions a noncomputable functor is `noncomputable`.
+
+The other bodies with slots are:
 
 ```lean
 def sumMapPlan (inl : ∀ X Y : Sets.{u}, X ⟶ sumObj X Y) (inr : ∀ X Y : Sets.{u}, Y ⟶ sumObj X Y)
@@ -372,14 +447,14 @@ def prodMapPlan (fst : ∀ X Y : Sets.{u}, prodObj X Y ⟶ X) (snd : ∀ X Y : S
     (comp : ∀ {X Y Z : Sets.{u}}, (X ⟶ Y) → (Y ⟶ Z) → (X ⟶ Z))
     {X X' Y Y' : Sets.{u}} (f : X ⟶ X') (g : Y ⟶ Y') : prodObj X Y ⟶ prodObj X' Y' :=
   pr (comp (fst X Y) f) (comp (snd X Y) g)
-def freePointingCarrierPlan (F : Sets.{0} ⥤ pointedSetsCategory.{0})
+noncomputable def freePointingCarrierPlan (F : Sets.{0} ⥤ pointedSetsCategory.{0})
     (U : pointedSetsCategory.{0} ⥤ Sets.{0}) : Sets.{0} ⥤ Sets.{0} := F ⋙ U
 def pointedProductPlan (pr : ∀ {X Y Z : Sets.{0}}, (Z ⟶ X) → (Z ⟶ Y) → (Z ⟶ prodObj X Y))
     (point : ∀ P : pointedSetsCategory.{0}, fin 1 ⟶ P.obj) (P Q : pointedSetsCategory.{0}) :
     pointedSetsCategory.{0} := pointed (prodObj P.obj Q.obj) (pr (point P) (point Q))
 def finiteCardinalityPlan (card : coreSetsCategory.{u} ⥤ cardinalsCategory.{u}) :
-    Constructors.core (Cat.of FintypeCat.{u}) ⥤ cardinalsCategory.{u} :=
+    coreFiniteSetsCategory.{u} ⥤ cardinalsCategory.{u} :=
   Constructors.coreMap FintypeCat.incl ⋙ card
 ```
 
-The type of a slot is the type of its declaration with all its arguments. The validator infers the universe of each prerequisite from the slot, so a body stated in universe 0 takes the polymorphic family `mor.sets.pair` at universe 0. Every slot must occur in the computational part of the body; an occurrence only in a proof or in a type is refused.
+The type of a slot is the type of its declaration with all its arguments. The validator infers the universe of each prerequisite from the slot, so a body stated in universe 0 takes the polymorphic family `mor.sets.pair` at universe 0. Every slot must occur in the computational part of the body; a slot that occurs only in a proof, or only in the type of a bound variable, is refused. The value of an object slot at the category of sets is itself a type; its occurrence as the value of the body counts.

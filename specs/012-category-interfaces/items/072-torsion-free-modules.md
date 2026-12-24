@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: lean-categories LeanCategories.Modules.TorsionFreeModuleCat
+formal: lean-categories LeanCategories.Modules.Mathlib.TorsionFreeModuleCat
 needs: 072.torsion-free-module 025.identity
 test: Z-2->Z is a map here and its cokernel in Mod_Z, Z/2, is not an object. not: the inclusion is exact.
 from: api:072-A01 leaf:072-r01 ; standard theory

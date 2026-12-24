@@ -67,7 +67,7 @@ why: No algorithm is claimed for an arbitrary computable ring; the hypotheses un
 origin: native
 compute: R a PID with computable Smith form, M,N finitely presented; finite modules; finite-dimensional modules over a finitely generated algebra over a computable field, by Hom(M,N) and a generic or MeatAxe test; Dedekind domains by rank, Steinitz class and torsion.
 engines: Hecke: is_isomorphic (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/MeatAxe.jl) ; Magma: IsIsomorphic (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations) ; GAP: MTX.Isomorphism, MTX.IsEquivalent (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; QPA: IsomorphicModules (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd) ; AbstractAlgebra: is_isomorphic over a PID (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/InvariantFactorDecomposition.jl)
-formal: mathlib Module.nonempty_linearEquiv_iff_rank_eq
+formal: mathlib Module.nonempty_linearEquiv_iff_rank_eq (free modules) ; new for the other classes of modules
 needs: 030.isomorphism
 test: Z/6=Z/2+Z/3. not: Z/4=Z/2+Z/2.
 from: api:030-A09 leaf:030-r09 ; Mathlib, the declaration under formal
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: as 030.isomorphism-decision, with output.
 engines: Hecke: is_isomorphic_with_isomorphism (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/MeatAxe.jl) ; QPA: IsomorphismOfModules (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd)
-formal: mathlib LinearEquiv.ofRankEq
+formal: mathlib LinearEquiv.ofRankEq (free modules) ; new for the other classes of modules
 needs: 030.isomorphism-decision 030.aut
 test: Z/5->Z/5 may be any of 1,2,3,4. not: finite-dimensional spaces V have isomorphisms V->V^* natural for all linear automorphisms of V.
 from: ; Mathlib, the declaration under formal
@@ -145,7 +145,7 @@ why: none
 origin: derived 030.forget-to-core-sets 002.cardinality
 compute: M finitely presented over Z with rank 0: product of invariant factors.
 engines: Sage: cardinality of FGP modules over Z (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_module.py)
-formal: mathlib Cardinal.mk
+formal: mathlib Cardinal.mk, Submodule.card_eq_card_quotient_mul_card (as natural numbers) ; new for infinite modules
 needs: 030.forget-to-core-sets 002.cardinality
 test: card(Z/2+Z/3)=6. not: card detects rank (Z and Z^2).
 from: api:030-A04 leaf:030-r04 ; Mathlib, the declaration under formal
@@ -236,7 +236,7 @@ why: Finitely generated over a PID (truth): Q is not a sum of cyclics; (x,y) ove
 origin: derived 058.invariant-factors
 compute: Smith form of a presentation matrix (matrices-r.smith-form).
 engines: AbstractAlgebra: invariant_factors, snf (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/InvariantFactorDecomposition.jl) ; Sage: invariants of FGP modules over Z (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_module.py) ; Magma: over Euclidean domains
-formal: mathlib Module.equiv_free_prod_directSum
+formal: mathlib Module.equiv_free_prod_directSum (existence, prime-power form) ; new for the divisor chain and its uniqueness
 needs: 058.invariant-factors 030.rank
 test: Z/4+Z/6 has (2),(12), r=0. not: generators d_i are invariants (only the ideals are).
 from: api:030-A08 leaf:030-r08 api:030-A09 leaf:030-r09 ; Mathlib, the declaration under formal
@@ -249,7 +249,7 @@ why: Commutativity (truth) for determinants; finitely generated M to have n. Fin
 origin: native
 compute: minors of a finite matrix over any computable commutative ring.
 engines: Oscar: fitting_ideal (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/homological-algebra.jl) ; Singular: fitting (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib) ; Macaulay2: fittingIdeal
-formal: lean-categories Lattices/Valued/FittingIdeal (valued case); in general new from matrices-r.determinantal-ideals
+formal: new from matrices-r.determinantal-ideals ; lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.fittingDiscriminantIdeal (Fitt_0 of the discriminant module of a valued lattice)
 needs: 025.from-generators-relations matrices-r.determinantal-ideals 047.ideal
 test: M=Z/2+Z/4: Fitt_0=(8), Fitt_1=(2), Fitt_2=Z. not: Fitt_0(M)=Ann(M) ((Z/2)^2: (4) and (2)).
 from: api:025-A29 leaf:025-r29 api:030-A10 leaf:030-r10 api:030-A11 leaf:030-r11 ; standard theory
@@ -288,7 +288,7 @@ why: Finite generation is needed for Fitting ideals to be defined; finite presen
 origin: derived 030.fitting-ideal
 compute: ideal operations over a commutative ELA ring.
 engines: Singular: isLocallyFree, flatLocus, flatteningStrat (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib) ; Oscar: non_flat_locus (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/homological-algebra.jl)
-formal: mathlib Module.isOpen_freeLocus
+formal: mathlib Module.isOpen_freeLocus (the free locus is open) ; new for the strata and the Fitting ideals
 needs: 030.fitting-ideal 030.fibre-dimension 025.localization 025.is-projective
 test: For M=Z: Fitt_0=0, Fitt_1=Z. not: V(Fitt_{d-1})∩D(Fitt_d) is the locus where M is free of rank d (K over K[x]/(x^2)).
 from: api:030-A12 leaf:030-r12 ; Mathlib, the declaration under formal
@@ -314,7 +314,7 @@ why: Local noetherian, finitely generated (truth), as in 025.regular-sequence-an
 origin: derived 025.regular-sequence-and-depth
 compute: Ext or Koszul homology.
 engines: Oscar: depth (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/homological-algebra.jl) ; Singular: depth, isCM (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib)
-formal: lean-categories LeanCategories.Modules.moduleDepth
+formal: lean-categories LeanCategories.Algebra.moduleDepth (the invariant) ; new for the inequality with the dimension and the Auslander-Buchsbaum formula
 needs: 025.regular-sequence-and-depth 030.krull-dimension 025.homological-dimensions
 test: depth(K)=0 over K[x]_(x), pd=1. not: every module is Cohen-Macaulay (K[x,y]/(x^2,xy) localized at the origin).
 from: ; standard theory
@@ -366,7 +366,7 @@ why: A must have a set of classes (size), for example countably generated module
 origin: derived 021.free-commutative-monoid
 compute: finite length: free abelian on simple modules; PID, finitely generated: Z by rank.
 engines: none
-formal: elsewhere mathlib-topic Mathlib/Algebra/GroupTheory/GrothendieckGroup; the class map is new
+formal: new class map ; mathlib Algebra.GrothendieckGroup (of a commutative monoid)
 needs: 025.exact-sequence 025.biproduct 021.free-commutative-monoid
 test: In G_0(finite abelian groups), [Z/4]=2[Z/2]. not: this holds in K_0^{split}.
 from: ; standard theory

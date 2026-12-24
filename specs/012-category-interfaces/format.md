@@ -147,7 +147,18 @@ The exit status is 0 exactly if there are 0 errors. An error is one of the follo
 
 A warning says that a statement contains a word such as "finite" while `why` is `none`. The author reads the item again. The word is allowed if it is part of the notion and not a hypothesis.
 
-The checker does not establish that a statement is true. This is the work of the author, and later of the formal proof.
+The checker searches for the last component of the first Mathlib name only. A second script looks up every cited name of Mathlib, lean-categories and Lean core in one Lean environment:
+
+```console
+$ lake build LeanCategories
+$ python3 specs/012-category-interfaces/check_names.py
+...
+<n> names in <m> modules: <f> found, <a> by export, 0 missing; 0 errors, <w> warnings
+```
+
+It needs a built checkout and is therefore not part of the commit tier; `--project DIR` names another checkout. Run it after an update of Mathlib and after a change of `formal` lines. An error is a name that is not a declaration, a deprecated name, or a cited source file or module that does not exist. If a module of lean-categories is not built, the message says which one to build. `--signatures FILE` writes the types, to compare them with the statements: a `formal` line states in parentheses what a citation covers if this is less than the item, and names the rest after `new for`.
+
+The checkers do not establish that a statement is true. This is the work of the author, and later of the formal proof.
 
 ## 6. Adding an item
 

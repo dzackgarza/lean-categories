@@ -158,7 +158,7 @@ why: no equalizers: they would split all idempotents, but the idempotent ≤ on 
 origin: native
 compute: total.
 engines: none
-formal: new HasBinaryBiproducts for CategoryTheory.RelCat, from CategoryTheory.Limits.BinaryBicone
+formal: new CategoryTheory.Limits.HasBinaryBiproducts for CategoryTheory.RelCat, from CategoryTheory.Limits.BinaryBicone
 needs: relations-sets.compose 001.coproduct
 test: Rel([2],[3])=Rel(1,[2]×[3]) has 64 elements. not: X×Y is the categorical product in Rel.
 from: none ; survey 1.11

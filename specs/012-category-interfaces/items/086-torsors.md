@@ -15,7 +15,7 @@ why: nonempty: ∅ satisfies the bijection too (truth).
 origin: native
 compute: X with computable transporter
 engines: GAP: IsRegular (https://github.com/gap-system/gap/blob/v4.14.0/lib/oprt.gd)
-formal: mathlib AddTorsor
+formal: mathlib Torsor
 needs: 074.g-set 074.transitivity
 test: {x∈ℤ: x≡1 mod 2} is a 2ℤ-torsor. not: S₃ acting on 3 points is.
 from: api:086-A01 leaf:086-r01

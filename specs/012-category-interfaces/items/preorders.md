@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: immediate for given data.
 engines: none
-formal: mathlib Preord (its ConcreteCategory instance)
+formal: mathlib Preord (its CategoryTheory.ConcreteCategory instance)
 needs: 001.map
 test: U(2-chain) = U(2-antichain) as sets. not: U is full (the swap of {0<1} lifts to a monotone map).
 from: ; Mathlib Order/Category/Preord.lean
@@ -93,7 +93,7 @@ why: smallness of J: truth (a product over a proper class is not a set). No fini
 origin: native
 compute: finite J and decidable relations: test every leg. Infinite J: ≤ is co-semidecidable only (a failure is found at some j).
 engines: none
-formal: new HasLimits for Preord, from Pi.preorder, Preorder.lift and CategoryTheory.Limits.IsLimit
+formal: new CategoryTheory.Limits.HasLimits for Preord, from Pi.preorder, Preorder.lift and CategoryTheory.Limits.IsLimit
 needs: 001.limit preorders.forget-to-sets
 test: in {0<1}×{0<1}, (0,1) and (1,0) are not comparable. not: (0,1) ≤ (1,0) in the product.
 from: ; survey 2.3

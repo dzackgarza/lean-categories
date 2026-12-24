@@ -301,7 +301,7 @@ why: f monic so that R[x]/(f) is free of rank n.
 origin: derived 056.matrix-of-map
 compute: copying coefficients.
 engines: Sage: companion_matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/special.py#L2302) ; PARI/GP 2.15.4: matcompanion (built-in help ?matcompanion) ; GAP: CompanionMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/upoly.gd#L228)
-formal: lean-categories LeanCategories.Algebra.CanonicalForms companionMatrix
+formal: lean-categories LeanCategories.Algebra.companionMatrix
 needs: 056.matrix-of-map 022.polynomial-ring
 test: C(x²−x−1) = [[0,1],[1,1]]. not: C(f)C(g) = C(fg).
 from: m:based:companion_matrix
@@ -314,7 +314,7 @@ why: divided derivatives instead of f^{(k)}/k!, valid in every characteristic.
 origin: derived matrices-r.companion
 compute: copying.
 engines: Sage: jordan_block (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/special.py#L2259) ; SymPy: jordan_block (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L1241)
-formal: lean-categories LeanCategories.Algebra.JordanCanonical JordanBlock
+formal: lean-categories LeanCategories.Algebra.JordanBlock
 needs: matrices-r.companion
 test: J_2(3)² = [[9,6],[0,9]]. not: J_2(3) is similar to diag(3,3).
 from: m:based:jordan_block
@@ -327,7 +327,7 @@ why: field (or UFD) for the converse: over k[a,b,c,d]/(ad−bc) the matrix [[a,b
 origin: derived matrices-r.composition
 compute: mn products.
 engines: Sage: outer_product (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module_element.pyx#L3407)
-formal: mathlib Matrix.vecMulVec [Mathlib/Data/Matrix/Mul.lean:652]
+formal: mathlib Matrix.vecMulVec [Mathlib/Data/Matrix/Mul.lean:652], Matrix.rank_vecMulVec_le ; new for the converse over a field
 needs: matrices-r.composition matrices-r.transpose
 test: (1,2)ᵀ(3,4) = [[3,4],[6,8]]. not: the identity 1_2 is an outer product over a field.
 from: m:based:outer_product m:based:column_matrix
@@ -340,7 +340,7 @@ why: square roots: no rotation with rational entries sends (1,1) to a multiple o
 origin: derived matrices-r.composition
 compute: exact over real quadratic closures; over floating point numbers an approximation.
 engines: Sage: vector_on_axis_rotation_matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/special.py#L3647) ; Sage: ith_to_zero_rotation_matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/special.py#L3720) ; SymPy: rot_givens (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/dense.py#L190)
-formal: mathlib Matrix.orthogonalGroup [Mathlib/LinearAlgebra/UnitaryGroup.lean:322]
+formal: mathlib Matrix.orthogonalGroup [Mathlib/LinearAlgebra/UnitaryGroup.lean:322] (the group) ; new for the reduction by plane rotations
 needs: matrices-r.composition matrices-r.symmetry-predicates
 test: (3,4) ↦ (5,0) by [[3/5,4/5],[−4/5,3/5]]. not: a rotation can send (1,0) to (2,0).
 from: m:based:vector_on_axis_rotation_matrix m:based:ith_to_zero_rotation_matrix
@@ -496,7 +496,7 @@ why: commutative.
 origin: derived matrices-r.minors
 compute: ideal generators always; equality of ideals needs ℤ, k[x] or Gröbner bases.
 engines: AbstractAlgebra: minors (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L2982) ; Macaulay2: minors (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/minors-doc.m2#L6) ; Sage: fitting_ideal (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L16849)
-formal: mathlib MvPolynomial.determinantalIdeal (generic matrix) [Mathlib/RingTheory/MvPolynomial/DeterminantalIdeal.lean:88]
+formal: mathlib MvPolynomial.determinantalIdeal [Mathlib/RingTheory/MvPolynomial/DeterminantalIdeal.lean:88] (generic matrix) ; new for a given matrix
 needs: matrices-r.minors 047.ideal
 test: for diag(2,6): D_1 = (2), D_2 = (12). not: D_1(A)D_1(A) = D_2(A) for all A.
 from: m:based:fitting_ideal
@@ -509,7 +509,7 @@ why: domain so that a fraction field exists; over ℤ/6 diag(2,3) has D_2 = 0, D
 origin: derived matrices-r.determinantal-ideals 023.fraction-field
 compute: elimination over exact fields; modular methods with certificate over ℤ. For floating point numbers the rank is not computable, only the number of singular values above a tolerance.
 engines: Sage: rank (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix0.pyx#L4842) ; AbstractAlgebra: rank (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L3359) ; Hecke: rank (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/GrpAb/GrpAbFinGen.jl#L531) ; PARI/GP 2.15.4: matrank (built-in help ?matrank) ; GAP: RankMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L874) ; Macaulay2: rank (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/ov_matrices.m2#L575) ; SymPy: rank (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L3457)
-formal: mathlib Matrix.rank_eq_finrank_span_cols [Mathlib/LinearAlgebra/Matrix/Rank.lean:149]
+formal: mathlib Matrix.finrank_span_range_col [Mathlib/LinearAlgebra/Matrix/Rank.lean:149]
 needs: matrices-r.determinantal-ideals 057.vector-spaces
 test: rank [[1,2],[2,4]] = 1. not: rank(A+B) = rank A+rank B.
 from: m:based:rank cap:matrices.rank m:based:nullity m:based:left_nullity m:based:right_nullity m:based:NotFullRankError
@@ -678,7 +678,7 @@ why: field: over ℤ the invariant is the Smith form.
 origin: derived matrices-r.row-echelon
 compute: row then column reduction.
 engines: GAP: DiagonalizeMat (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L1579) ; AbstractAlgebra: rref (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L2582) ; AbstractAlgebra: snf_with_transform (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L6372)
-formal: mathlib Matrix.exists_rank_normal_form [Mathlib/LinearAlgebra/Matrix/Rank.lean:447]
+formal: mathlib Matrix.exists_rank_normal_form [Mathlib/LinearAlgebra/Matrix/Rank.lean:447] (square matrices) ; new for rectangular matrices and the stabiliser
 needs: matrices-r.row-echelon matrices-r.rank
 test: (1,2) ∼ (1,0). not: matrices of equal rank and size over ℤ are equivalent.
 from: cap:matrices.rank
@@ -795,7 +795,7 @@ why: domain for cancellation d_1⋯d_k / d_1⋯d_{k−1}.
 origin: derived matrices-r.determinantal-ideals
 compute: comparison of generators up to units.
 engines: AbstractAlgebra: minors (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L2982) ; Macaulay2: minors (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/minors-doc.m2#L6)
-formal: lean-categories LeanCategories.Algebra.CanonicalForms matrixDeterminantalDivisor
+formal: lean-categories LeanCategories.Algebra.matrixDeterminantalDivisor (square matrices over F[x]) ; new for a commutative ring
 needs: matrices-r.smith-form matrices-r.determinantal-ideals
 test: for diag(4,6): D_1 = 2, D_2 = 24, so d = (2,12). not: the matrices U, V are unique.
 from: cap:matrices.smith-normal-form m:based:elementary_divisors
@@ -808,7 +808,7 @@ why: PID: over other rings Fitting ideals are invariants but not complete.
 origin: derived matrices-r.smith-form matrices-r.smith-uniqueness
 compute: two Smith forms.
 engines: AbstractAlgebra: snf_with_transform (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L6372)
-formal: lean-categories LeanCategories.Modules.TruncatedResolutions Matrix.Equivalent
+formal: lean-categories LeanCategories.Modules.Matrix.Equivalent (the relation) ; new for the criterion by invariant factors
 needs: matrices-r.smith-form matrices-r.smith-uniqueness
 test: diag(2,3) ∼ diag(1,6). not: diag(2,2) ∼ diag(1,4).
 from: m:based:is_permutation_of ; Sage's is_permutation_of is the finer relation under permutation matrices
@@ -899,7 +899,7 @@ why: field: over ℤ, similarity classes with the same f_i can differ (ideal cla
 origin: derived endomorphism-modules.rational-canonical-form matrices-r.companion
 compute: any computable field, no factorization.
 engines: Sage: rational_form (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L17816) ; Sage: frobenius_form (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_integer_dense.pyx#L2512) ; Hecke: rational_canonical_form (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/Misc/jordan.jl#L387) ; PARI/GP 2.15.4: matfrobenius (built-in help ?matfrobenius) ; GAP: RationalCanonicalFormTransform (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L2519)
-formal: lean-categories LeanCategories.Algebra.CanonicalForms rationalCanonicalMatrix
+formal: lean-categories LeanCategories.Algebra.rationalCanonicalMatrix
 needs: endomorphism-modules.rational-canonical-form matrices-r.companion matrices-r.smith-form
 test: diag(1,2) has s = 1, f_1 = x²−3x+2. not: diag(1,1) has s = 1.
 from: m:based:rational_form m:based:frobenius_form
@@ -912,7 +912,7 @@ why: splitting: [[0,−1],[1,0]] has no Jordan form over ℝ.
 origin: derived endomorphism-modules.jordan-canonical-form matrices-r.jordan-block
 compute: exact fields with root finding. Over ℝ or ℂ with inexact entries not computable: the form is discontinuous in A.
 engines: Sage: jordan_form (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L11734) ; Hecke: jordan_normal_form (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/Misc/jordan.jl#L447) ; SymPy: jordan_form (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L3766) ; Singular 4.3.2: jordan, jordannf, jordanbasis (linalg.lib)
-formal: lean-categories LeanCategories.Algebra.JordanCanonical IsJordanCanonical
+formal: lean-categories LeanCategories.Algebra.IsJordanCanonical, LeanCategories.Algebra.HasJordanCanonicalForm (the predicates) ; new for existence and uniqueness
 needs: endomorphism-modules.jordan-canonical-form matrices-r.jordan-block
 test: [[1,1],[0,1]] is its own Jordan form; [[2,1],[1,2]] has form diag(1,3) over ℚ. not: [[1,2],[0,1]] is similar to 1_2.
 from: m:based:jordan_form
@@ -938,7 +938,7 @@ why: field: over ℤ, [[0,1],[−5,0]] and [[1,2],[−3,−1]] have the same χ 
 origin: derived matrices-r.frobenius-form endomorphism-modules.similarity
 compute: any computable field; over ℤ decidable by Grunewald's theorem, with practical algorithms in the engine below.
 engines: Sage: is_similar (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L12632) ; Hecke: is_similar (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/Misc/jordan.jl#L174) ; Hecke: is_GLZ_conjugate (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/AlgAssAbsOrd/Conjugacy/Conjugacy.jl#L312)
-formal: lean-categories LeanCategories.Algebra.JordanCanonical SimilarMatrices
+formal: lean-categories LeanCategories.Algebra.SimilarMatrices (the relation) ; new for the criteria
 needs: matrices-r.frobenius-form matrices-r.unit-group endomorphism-modules.similarity
 test: A and Aᵀ are similar over every field. not: diag(1,2) and diag(1,1) are similar.
 from: m:based:is_similar
@@ -964,7 +964,7 @@ why: commuting: diag(1,−1) and [[0,1],[1,0]] over ℚ.
 origin: derived matrices-r.diagonalizable-decision
 compute: refine eigenspace decompositions one matrix at a time.
 engines: GAP: SimultaneousEigenvalues (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L2153) ; Hecke: simultaneous_diagonalization (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/Misc/jordan.jl#L737)
-formal: mathlib LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute (real or complex symmetric case) [Mathlib/Analysis/InnerProductSpace/JointEigenspace.lean:139]
+formal: mathlib LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute (real or complex symmetric case) [Mathlib/Analysis/InnerProductSpace/JointEigenspace.lean:139] ; new for diagonalizable matrices over a field
 needs: matrices-r.diagonalizable-decision matrices-r.commutator
 test: diag(1,2) and diag(3,4) are simultaneously diagonal. not: J_2(0) and 1_2 are simultaneously diagonalizable.
 from: m:based:diagonalization
@@ -1133,7 +1133,7 @@ why: ordered field so that ⟨b*,b*⟩ ≠ 0; over ℂ with the bilinear form (1
 origin: derived 056.standard-pairing
 compute: exact ordered fields; for floating point an approximation, for which modified Gram–Schmidt or Householder is used.
 engines: Sage: gram_schmidt (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L11394) ; GAP: LLLReducedBasis (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/zlattice.gd#L342) ; SymPy: GramSchmidt (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/dense.py#L810)
-formal: mathlib InnerProductSpace.gramSchmidt [Mathlib/Analysis/InnerProductSpace/GramSchmidtOrtho.lean:53]
+formal: mathlib InnerProductSpace.gramSchmidt [Mathlib/Analysis/InnerProductSpace/GramSchmidtOrtho.lean:53] (over ℝ or ℂ) ; new over an ordered field
 needs: 056.standard-pairing
 test: (1,1),(1,0) ↦ (1,1),(1/2,−1/2), μ_21 = 1/2. not: the result is independent of the order of the b_i.
 from: m:based:gram_schmidt ; matrix form of based-lattices.gram-schmidt, whose object is a lattice with form and basis
@@ -1380,7 +1380,7 @@ why: basis: f is determined by f(b_j) and the rule.
 origin: native
 compute: ring arithmetic with θ, δ.
 engines: Sage: FreeModulePseudoMorphism (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module_pseudomorphism.py#L29) ; Sage: pseudohom (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module.py#L3204)
-formal: mathlib LinearMap.toMatrix (case δ = 0, θ = id) [Mathlib/LinearAlgebra/Matrix/ToLin.lean:636]
+formal: mathlib LinearMap.toMatrix [Mathlib/LinearAlgebra/Matrix/ToLin.lean:636] (case δ = 0, θ = id) ; new for pseudolinear maps
 needs: 056.coordinates matrices-r.entry-map endomorphism-modules.pseudolinear
 test: R = ℚ(t), δ = d/dt, θ = id, f = δ on R: A = 0, and with basis b' = t·b: A' = 1/t. not: matrices of pseudolinear maps change by conjugation.
 from: m:based:FreeModulePseudoHomspace m:based:pseudoHom m:based:matrix

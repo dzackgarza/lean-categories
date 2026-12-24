@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: identity.
 engines: none
-formal: mathlib ContDiff
+formal: new
 needs: smooth-maps.map
 test: |·|:ℝ→ℝ is in C^0 and not in C^1. not: the functor is full.
 from: none ; survey 1.8
@@ -197,7 +197,7 @@ why: none
 origin: native
 compute: from the derivatives at a.
 engines: SymPy: diff (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/core/function.py) ; SymPy: series (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/series/series.py)
-formal: mathlib taylorWithinEval, taylor_mean_remainder_lagrange
+formal: mathlib taylorWithinEval, taylor_mean_remainder_lagrange ; new for the map to power series
 needs: smooth-maps.higher-derivatives
 test: T_0^3 sin=x−x³/6. not: a smooth function with zero Taylor series at 0 vanishes near 0 (exp(−1/x²)).
 from: none ; survey 1.8, Mathlib.Analysis.Calculus.Taylor

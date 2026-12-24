@@ -15,7 +15,7 @@ why: finite I: computability only
 origin: native
 compute: finite I: check entries; symmetrizer by propagation along a spanning forest and check on cycles
 engines: Sage: sage.combinat.root_system.cartan_matrix CartanMatrix (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_matrix.html), sage.combinat.root_system.cartan_matrix is_generalized_cartan_matrix, sage.combinat.root_system.cartan_matrix CartanMatrix.{cartan_matrix, relabel, row_with_indices, column_with_indices, matrix_space, symmetrizer, symmetrized_matrix}; Oscar: is_cartan_matrix (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/AbstractLieAlgebra.jl), cartan_symmetrizer (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/LieTheory/CartanMatrix.jl), cartan_bilinear_form
-formal: new integer Matrix with the three conditions; CartanMatrix.E₈ and its siblings are examples in Mathlib
+formal: new integer Matrix with the three conditions; CartanMatrix.E and its siblings are examples in Mathlib
 needs: matrices-r.matrix
 test: (2,-1;-3,2) has symmetrizer (3,1); not: (2,0;-1,2) is a generalized Cartan matrix.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.cartan_type * combinat.root_system.dynkin_diagram * combinat.root_system.cartan_type CartanType_crystallographic.{cartan_matrix, symmetrizer} combinat.root_system.cartan_type CartanTypeFactory.*
@@ -28,7 +28,7 @@ why: positive definiteness of the symmetrization is what makes the type finite
 origin: native
 compute: name → matrix by the standard numbering (Bourbaki); recognition by graph isomorphism
 engines: Sage: sage.combinat.root_system.cartan_type CartanType_abstract.{type, subtype, relabel} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_type.html), sage.combinat.root_system.type_reducible CartanType.{component_types, type} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/type_reducible.html); Oscar: cartan_matrix (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebra.jl); GAP: SimpleLieAlgebra (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib CartanMatrix.E₈
+formal: mathlib CartanMatrix.A, CartanMatrix.B, CartanMatrix.C, CartanMatrix.D, CartanMatrix.E, CartanMatrix.F₄, CartanMatrix.G₂ ; new for the characterization
 needs: cartan-types.generalized-cartan-matrix
 test: det A_n = n+1, det E8 = 1; not: B3 and C3 are the same up to relabelling.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.type_* CartanType* combinat.root_system.cartan_type {CartanType_standard, CartanType_finite, CartanType_simple, CartanType_simply_laced, CartanType_standard_affine, CartanType_standard_finite, CartanType_standard_untwisted_affine, CartanType_decorator}

@@ -120,7 +120,7 @@ why: K a field: a morphism from Spec K has one image point; for a ring R points 
 origin: native
 compute: Prime ideals; membership in opens and closed subsets by ideal membership.
 engines: Sage: AffineScheme (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/generic/spec.html); Oscar: ideal_sheaf (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/AlgebraicGeometry/ToricVarieties/ToricIdealSheaves.md)
-formal: mathlib AlgebraicGeometry.Scheme.residueField
+formal: mathlib AlgebraicGeometry.Scheme.residueField, AlgebraicGeometry.Scheme.fromSpecResidueField ; new for the description of field-valued points
 needs: 036.spec
 test: Spec ℤ at (5): κ = 𝔽_5. not: Spec ℤ has a point with residue field ℝ.
 from: api:036-A02 leaf:036-r02 api:036-A03 leaf:036-r03
@@ -289,7 +289,7 @@ why: locally Noetherian: truth, dimension theory (𝔪 = 𝔪² ≠ 0 occurs in 
 origin: native
 compute: Jacobian matrix rank over perfect fields.
 engines: Oscar: singular_locus (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/AffineSchemes/Objects/Attributes.jl)
-formal: mathlib IsRegularLocalRing
+formal: mathlib IsRegularLocalRing (of a local ring) ; new for schemes and the tangent space
 needs: 036.dimension 036.point
 test: y² = x³ is singular at 0 with dim T_0 = 2. not: regular equals smooth over imperfect fields.
 from: api:036-A04 leaf:036-r04

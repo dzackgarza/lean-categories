@@ -15,7 +15,7 @@ why: 1≠0 excludes the zero ring; ℚ×ℚ has the idempotent (1,0) without inv
 origin: native
 compute: k[x]/(f): irreducibility of f; affine algebras: maximality; orders of number fields: never fields; finite rings: search
 engines: Sage: is_field (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/fraction_field.py) ; GAP: IsField (https://docs.gap-system.org/doc/ref/chap0.html) ; Macaulay2: isField (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/)
-formal: mathlib IsField ; Ideal.bot_isMaximal
+formal: mathlib IsField ; Ring.isField_iff_isSimpleOrder_ideal ; Ideal.bot_isMaximal
 needs: 020.units 022.to-rings
 test: ℤ/5 is a field, ℤ/6 is not; not: ℤ/4 is the field with 4 elements.
 from: api:023-A01 leaf:023-r01 cat:fields:Fields m:rings:Field m:rings:is_field op:fields:Fields.ParentMethods.is_field op:rings:Rings.ParentMethods.is_field op:integral_domains:IntegralDomains.ParentMethods.is_field op:fields:Fields.extra_super_categories
@@ -41,7 +41,7 @@ why: ℂ→ℍ maps the centre ℂ into a noncentral subfield
 origin: native
 compute: nothing to compute
 engines: none
-formal: mathlib Field.toDivisionRing
+formal: mathlib Field.toDivisionRing (the structure) ; new for the functor: Mathlib has no category of division rings
 needs: 070.center 023.is-field
 test: Z(ℍ)=ℝ; not: Z is functorial on ℂ→ℍ.
 from: op:fields:Fields.extra_super_categories ; api 070 A02
@@ -54,7 +54,7 @@ why: prime: ℤ/4 is not a field
 origin: native
 compute: determine char K from 1; decidable equality in K gives a semi-decision only, so char is part of the data for infinite K
 engines: Sage: prime_subfield (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/finite_rings/finite_field_givaro.py), is_prime_field, RationalField (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/rational_field.py) ; Nemo: prime_field (https://github.com/Nemocas/Nemo.jl/blob/master/src/HeckeMoreStuff.jl) ; GAP: PrimeField (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib ZMod ; algebraRat.charP_zero
+formal: mathlib ZMod, algebraRat.charP_zero ; new for uniqueness and the least subfield
 needs: 023.is-field 020.characteristic
 test: The prime field of F_8 is F2 and of ℚ(√2) is ℚ; not: there is a morphism F2→ℚ.
 from: api:023-A01 leaf:023-r01 api:020-A13 leaf:020-r13 m:rings:is_prime_field op:rings:Rings.ParentMethods.is_prime_field op:fields:Fields.ParentMethods.prime_subfield m:rings:RationalField
@@ -145,7 +145,7 @@ why: algebraic and finitely generated: K(x)/K and Q̄/ℚ are infinite
 origin: native
 compute: product of degrees along a tower; relative to a chosen base
 engines: Sage: degree_over, relative_degree, is_finite_over (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/ring_extension.pyx), absolute_degree (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/integer_ring.pyx) ; Hecke: degree (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl), absolute_degree (https://github.com/thofma/Hecke.jl/blob/master/src/LocalField/neq.jl) ; GAP: DegreeOverPrimeField (https://docs.gap-system.org/doc/ref/chap0.html) ; PARI: poldegree (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib Module.finrank ; Module.finrank_mul_finrank
+formal: mathlib Module.rank ; rank_mul_rank ; PowerBasis.finrank ; Module.finrank (value 0 for infinite degree)
 needs: 023.to-commutative-rings 054.basis
 test: [ℚ(√2,√3):ℚ]=4; not: [ℚ(2^{1/3},ω):ℚ]=3.
 from: m:rings:degree_over m:rings:relative_degree m:rings:absolute_degree m:rings:is_finite_over m:rings:is_free_over m:rings:is_absolute
@@ -171,7 +171,7 @@ why: K a field for a monic generator
 origin: native
 compute: linear dependence of 1,a,a²,…; for finite extensions the matrix of multiplication by a
 engines: Sage: minpoly (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/algebraic_closure_finite_field.py) ; Hecke: minpoly (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/Elem.jl) ; PARI: minpoly (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: MinimalPolynomial (https://docs.gap-system.org/doc/ref/chap0.html) ; SymPy: minimal_polynomial (https://github.com/sympy/sympy/blob/master/sympy/polys/numberfields/minpoly.py)
-formal: mathlib IsAlgebraic ; minpoly ; minpoly.isIntegrallyClosed_eq_field_fractions
+formal: mathlib IsAlgebraic ; minpoly ; IntermediateField.adjoinRootEquivAdjoin ; algebraicClosure
 needs: 022.integral-element 023.extension-degree 022.polynomial-ring
 test: √2+√3 has minimal polynomial x⁴−10x²+1; not: t is algebraic over ℚ in ℚ(t).
 from: api:023-A08 leaf:023-r08 ; Mathlib FieldTheory/Minpoly
@@ -249,7 +249,7 @@ why: separable: F_p(t^{1/p}) over F_p(t) has at most one K-embedding into any M,
 origin: native
 compute: roots of the minimal polynomial in M
 engines: Sage: embeddings (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/rational_field.py) ; Hecke: hom (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AlgCyc.jl), embeddings (https://github.com/thofma/Hecke.jl/blob/master/src/NumField/InfinitePlaces.jl) ; PARI: nfisincl, nfisisom (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib AlgHom.card
+formal: mathlib AlgHom.card (L/K separable, target algebraically closed) ; new for a general target and for the inequality
 needs: 023.simple-extension 023.extension-degree
 test: Hom(ℚ(2^{1/3}),ℂ) has 3 elements and Hom(ℚ(2^{1/3}),ℝ) has 1; not: Hom_K(L,M) is a group when L≠M.
 from: api:023-A08 leaf:023-r08 op:fields:Fields.ParentMethods.an_embedding ; Mathlib FieldTheory/PrimitiveElement
@@ -431,7 +431,7 @@ why: finite: for infinite L/K the cocycles must be continuous, truth: a disconti
 origin: native
 compute: the inverse of a is a nonzero Poincaré sum Σ_g f(g)g(c), c in a K-basis of L
 engines: none
-formal: mathlib groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units ; groupCohomology.exists_div_of_norm_eq_one
+formal: mathlib groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units ; groupCohomology.exists_div_of_norm_eq_one ; new for the additive form
 needs: 023.normal-and-galois 023.units-and-inverse 022.trace-norm
 test: in ℚ(i), (3+4i)/5 has norm 1 and is σ(b)/b for b=2−i. not: every x∈L^× of trace 0 has norm 1.
 from: Mathlib RepresentationTheory/Homological/GroupCohomology/Hilbert90

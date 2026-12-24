@@ -132,7 +132,7 @@ why: none
 origin: derived 025.apply
 compute: total.
 engines: none
-formal: mathlib LinearMap.map_smul
+formal: mathlib LinearMap.comp_toSpanSingleton
 needs: 025.apply 049.projection
 test: Z->Z/6 sends 8 to 2. not: f(x)≠0 if x≠0.
 from: api:049-A05 leaf:049-r05 ; Mathlib, the declaration under formal

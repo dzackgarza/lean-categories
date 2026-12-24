@@ -145,7 +145,7 @@ why: the direction from almost equal to equal R uses that every class prime to m
 origin: native
 compute: tables mod lcm; exceptions by primality tests of the finitely many candidates.
 engines: Sage: complement_in_primes union intersection is_empty is_finite is_cofinite is_almost_equal is_subset is_disjoint (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/primes.py)
-formal: mathlib Nat.infinite_setOf_prime_and_eq_mod
+formal: mathlib Nat.infinite_setOfPred_prime_and_eq_mod
 needs: congruence-sets.prime-subset
 test: complement of {p≡1 mod 4} is {2}∪{p≡3 mod 4}. not: {p≡1 mod 4} and {p≡1 mod 8} are almost equal.
 from: m:sets:complement_in_primes m:sets:is_cofinite m:sets:is_almost_equal ; survey 1.10

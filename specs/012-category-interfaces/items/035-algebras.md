@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: identity on data; commutativity of a finitely generated algebra is a finite check on generators
 engines: Hecke: is_commutative (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/StructureConstantAlgebra.jl)
-formal: mathlib CommAlgCat.hasForgetToAlgCat
+formal: mathlib CommAlgCat.hasForgetToAlgCat ; new for the reflector
 needs: 035.hom 075.hom
 test: The coproduct of k[x] and k[y] in Alg_k is k[x,y] while in Ass_k it is k⟨x,y⟩ ; not: ι preserves coproducts
 from: survey; Mathlib/Algebra/Category/CommAlgCat/Basic.lean
@@ -93,7 +93,7 @@ why: none
 origin: derived 035.forget-to-modules 025.forget-to-sets
 compute: identity on data
 engines: none
-formal: mathlib CommAlgCat (its ConcreteCategory instance)
+formal: mathlib CommAlgCat (its CategoryTheory.ConcreteCategory instance)
 needs: 035.forget-to-modules 025.forget-to-sets
 test: The element x²∈ℚ[x] corresponds to the ℚ-algebra map ℚ[t]→ℚ[x], t↦x² ; not: |A| is represented by R itself (Hom(R,A) is a point)
 from: survey; free object of rank one
@@ -158,7 +158,7 @@ why: none
 origin: native
 compute: identity
 engines: none
-formal: new from the ConcreteCategory instances of CommAlgCat, ModuleCat and CommRingCat
+formal: new from the CategoryTheory.ConcreteCategory instances of CommAlgCat, ModuleCat and CommRingCat
 needs: 035.additive-group-cell 035.additive-magma 035.multiplicative-magma 035.forget-to-sets
 test: Enumerating |𝔽₂[x]| through Mod_𝔽₂ or through its additive monoid names the same elements ; not: x↦1−x, a natural automorphism of |−| on rings, may replace the identity cell without changing transported enumerations
 from: survey; coherence of forgetful routes
@@ -236,7 +236,7 @@ why: finite support of f is part of the definition of R[S]
 origin: derived 035.free-underlying-module 056.coordinates
 compute: exact when R has decidable equality (for the support); coefficients need none
 engines: AbstractAlgebra: coeff, exponent_vector, total_degree (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/MPoly.jl)
-formal: mathlib MvPolynomial.coeff, MvPolynomial.support, MvPolynomial.totalDegree
+formal: mathlib AddMonoidAlgebra.coeff, MvPolynomial.support, MvPolynomial.totalDegree
 needs: 035.free-underlying-module 056.coordinates
 test: coeff of xy in (x+y)² is 2 ; not: deg(fg)=deg f+deg g over every R (in ℤ/4[x], (2x+1)²=1)
 from: survey; Mathlib/Algebra/MvPolynomial/Degrees.lean
@@ -366,7 +366,7 @@ why: filtered: the underlying set of a coproduct is not the coproduct of sets
 origin: native
 compute: elements are represented at a finite stage; equality is equality at some later stage, decidable when a bound on that stage is known
 engines: none
-formal: mathlib AlgCat.isColimitCoconeOfIsFiltered
+formal: mathlib CategoryTheory.Limits.PreservesFilteredColimits (unnamed instances for the forgetful functors of AlgCat over a commutative ring) [Mathlib/Algebra/Category/AlgCat/FilteredColimits.lean:87] ; new for commutative algebras and the finitely presented statement
 needs: 035.forget-to-sets 001.colimit 035.finite-presentation
 test: ℚ=colim of ℤ[1/n!] as ℤ-algebras ; not: Hom(A,−) commutes with filtered colimits for every A (it fails for A=ℚ over ℤ: id_ℚ does not factor through a stage)
 from: survey; Mathlib/Algebra/Category/AlgCat/FilteredColimits.lean
@@ -590,7 +590,7 @@ engines: Hecke: trace_matrix (https://github.com/thofma/Hecke.jl/blob/master/src
 formal: mathlib Algebra.traceForm, Algebra.discr, Algebra.discr_def
 needs: 035.norm-and-trace 035.smooth-etale
 test: disc(ℤ[x]/(x²+bx+c))=b²−4c ; not: disc of ℤ[i] over ℤ is −1 (it is −4)
-from: survey; Mathlib/RingTheory/Discriminant/Defs.lean
+from: survey; Mathlib/RingTheory/Discriminant.lean
 
 ### 035.integral-element
 kind: decision
@@ -691,7 +691,7 @@ why: none
 origin: native
 compute: kernel of ε
 engines: none
-formal: mathlib Unitization.lift (unitization side)
+formal: mathlib Unitization.lift (unitization side) ; new for the equivalence of categories
 needs: 035.hom magmatic-algebras.unitization
 test: ε:ℤ[x]→ℤ, x↦0 has I=(x) ; not: every commutative algebra admits an augmentation (ℂ over ℝ has none)
 from: survey; Mathlib/Algebra/Algebra/Unitization.lean

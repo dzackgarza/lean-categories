@@ -68,7 +68,7 @@ why: algebraically closed: truth, twists
 origin: native
 compute: c_4³/Δ.
 engines: PARI: ellj (https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html)
-formal: mathlib WeierstrassCurve.j
+formal: mathlib WeierstrassCurve.j, WeierstrassCurve.exists_variableChange_of_j_eq ; new for the coarse space
 needs: elliptic-curves.elliptic-curve weierstrass-curves.coefficients
 test: j(y² = x³+1) = 0. not: M_{1,1} ≅ 𝔸¹ as stacks.
 from: cap:arithmetic-curves.elliptic-curve-arithmetic

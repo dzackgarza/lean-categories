@@ -106,7 +106,7 @@ why: field for the rank.
 origin: derived component-arrays.components matrices-r.rank
 compute: reindexing and elimination.
 engines: SymPy: permutedims (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/tensor/array/arrayop.py#L360)
-formal: mathlib LinearMap.toMatrix [Mathlib/LinearAlgebra/Matrix/ToLin.lean:636]
+formal: mathlib Matrix.rank (of the resulting matrix) ; new for the flattening of an array
 needs: component-arrays.components matrices-r.rank tensors-r.tensor-rank
 test: e_1⊗e_1⊗e_1+e_2⊗e_2⊗e_2 has multilinear rank (2,2,2). not: the tensor rank equals the largest flattening rank for all tensors (W = e_1⊗e_1⊗e_2+e_1⊗e_2⊗e_1+e_2⊗e_1⊗e_1).
 from: m:based:tensor_rank

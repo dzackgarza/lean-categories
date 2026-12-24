@@ -106,7 +106,7 @@ why: a≠0: for a=0 there is no such decomposition when m is a nonunit, m≠0
 origin: native
 compute: repeated gcds with m, no factorisation, when m is an element
 engines: AbstractAlgebra: ppio (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/julia/Integer.jl) ; Hecke: ppio (https://github.com/thofma/Hecke.jl/blob/master/src/Misc/OrdLocalization.jl) ; PARI: gcd (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib Nat.factoredNumbers ; Nat.factorizationLCMLeft
+formal: mathlib Nat.factoredNumbers, Nat.factorizationLCMLeft (over ℕ) ; new for a general domain
 needs: unique-factorization-domains.factorisation gcd-domains.gcd
 test: 360 at m=6: 72·5; lcm(12,18)=36=4·9; not: the 6-part of 360 is 36.
 from: cap:integers.coprime-splitting
@@ -119,7 +119,7 @@ why: R[[x]] can fail to be a UFD for a UFD R
 origin: native
 compute: F_q: Berlekamp, Cantor–Zassenhaus; ℚ: Zassenhaus with van Hoeij lattice reduction; number fields: Trager; several variables: Wang, Hensel lifting; irreducibility criteria of Eisenstein and reduction mod p
 engines: Sage: factor (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/localization.py) ; AbstractAlgebra: factor, factor (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/algorithms/GenericFunctions.jl) ; Hecke: factor (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAssAbsOrd/Ideal.jl) ; PARI: factor, polisirreducible, factormod (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Macaulay2: factor (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: factorize (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm) ; SymPy: factor_list (https://github.com/sympy/sympy/blob/master/sympy/polys/polyclasses.py) ; GAP: Factors (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib Polynomial.uniqueFactorizationMonoid
+formal: mathlib Polynomial.uniqueFactorizationMonoid, MvPolynomial.uniqueFactorizationMonoid ; new for the list of primes
 needs: gcd-domains.gcd-of-polynomials unique-factorization-domains.factorisation
 test: x⁴+1 is irreducible over ℚ and reducible modulo every prime; not: 2x+2 is irreducible in ℤ[x].
 from: api:001-A42 api:001-A43 leaf:001-r42 leaf:001-r43 cap:polynomials.univariate-factorization api:022-A09 leaf:022-r09 m:rings:factor m:rings:any_irreducible_factor

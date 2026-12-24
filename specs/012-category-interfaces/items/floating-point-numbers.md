@@ -15,7 +15,7 @@ why: finite exponent range makes the set of values finite; p is a finite number 
 origin: native
 compute: bit fields
 engines: Sage: sage.rings.real_mpfr RealField (https://github.com/sagemath/sage/tree/10.9/src/sage/rings), sage.rings.real_mpfr RealField_class.rounding_mode, sage.rings.real_double RealDoubleField, sage.rings.complex_mpfr ComplexField, sage.rings.complex_double ComplexDoubleField, sage.rings.complex_mpc MPComplexField, sage.rings.complex_mpc MPComplexField_class.{rounding_mode_real, rounding_mode_imag}
-formal: mathlib FP.Float | new formats with rounding modes
+formal: mathlib Float (double precision) | new formats with rounding modes
 needs: 009.linear-order
 test: 1/10 is not a binary floating-point number; not: the values of a format are closed under addition.
 from: cap:floating.runtime-precision-real-arithmetic cap:rings-numerical.complex-numbers cap:rings-numerical.real-numbers; Sage names of the same operation: rings.real_mpfr * rings.real_double * rings.complex_mpfr * rings.complex_double * rings.complex_mpc *
@@ -54,7 +54,7 @@ why: the chain is discrete because precision is bounded and the exponent range i
 origin: native
 compute: bit pattern arithmetic
 engines: Sage: sage.rings.real_mpfr RealNumber.{nextabove, nextbelow, nexttoward, ulp, epsilon, fp_rank, fp_rank_delta} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings), sage.rings.real_double RealDoubleElement.ulp, sage.rings.real_mpfi RealIntervalFieldElement.fp_rank_diameter
-formal: mathlib Order.succ | mathlib Order.pred
+formal: new
 needs: floating-point-numbers.format
 test: the double after 1 is 1+2^{−52}; not: the gap between neighbours is constant over the format.
 from: cap:rings-numerical.real-balls-and-intervals cap:rings-numerical.real-numbers
@@ -80,7 +80,7 @@ why: decidable by inspection of the finite data
 origin: native
 compute: bit test
 engines: Sage: sage.rings.real_mpfr RealNumber.{is_NaN, is_infinity, is_positive_infinity, is_negative_infinity, is_integer, is_square} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings), sage.rings.real_double RealDoubleElement.{NaN, is_NaN, is_infinity}
-formal: mathlib FP.Float.isFinite | mathlib EReal
+formal: elsewhere Lean core Float.isNaN, Float.isInf, Float.isFinite ; mathlib EReal
 needs: floating-point-numbers.format
 test: NaN is unordered with 1; not: the extended format with ∞ is a field.
 from: cap:rings-numerical.real-numbers

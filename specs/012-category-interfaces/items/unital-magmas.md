@@ -67,7 +67,7 @@ why: none
 origin: derived unital-magmas.forget-to-magmas 010.forget-to-sets
 compute: all
 engines: none
-formal: new Iso.refl
+formal: new CategoryTheory.Iso.refl
 needs: unital-magmas.forget-to-magmas unital-magmas.forget-to-pointed-sets
 test: both routes send (ℤ,·,1) to ℤ. not: the constant map at 1 is an admissible cell (not invertible).
 from: ; requirement on invertible 2-cells

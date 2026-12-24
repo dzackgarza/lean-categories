@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: lookup
 engines: Sage: sage.categories.triangular_kac_moody_algebras TriangularKacMoodyAlgebras.ParentMethods.{e, f} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/triangular_kac_moody_algebras.html); GAP: ChevalleyBasis (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib Matrix.ToLieAlgebra
+formal: new, for mathlib Matrix.ToLieAlgebra
 needs: triangular-kac-moody-algebras.triangular-decomposition
 test: [h_i,e_i] = 2e_i; not: [e_i,f_j] = h_i for i ≠ j.
 from: op:triangular_kac_moody_algebras:TriangularKacMoodyAlgebras.ParentMethods.e op:triangular_kac_moody_algebras:TriangularKacMoodyAlgebras.ParentMethods.f

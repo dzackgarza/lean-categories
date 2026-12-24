@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: lean-categories LeanCategories.Modules.SemisimpleModuleCat
+formal: lean-categories LeanCategories.Modules.Mathlib.SemisimpleModuleCat
 needs: 025.semisimple 025.socle
 test: Submodules of Z/6 are semisimple. not: extensions of semisimple modules are semisimple (Z/4).
 from: ; standard theory
@@ -80,7 +80,7 @@ why: none
 origin: derived semisimple-modules-r.endomorphism-ring 025.right-modules
 compute: finite-dimensional algebras over computable fields: J(R)=0, then central idempotents.
 engines: none
-formal: mathlib IsSemisimpleRing
+formal: mathlib IsSemisimpleRing, IsSemisimpleRing.isSemisimpleModule, isSemisimpleRing_iff_pi_matrix_divisionRing, IsSemisimpleRing.instMulOpposite ; new for the projective and injective criteria
 needs: semisimple-modules-r.endomorphism-ring 025.right-modules 025.product-ring 025.morita-equivalence
 test: K[x]/(f), f squarefree. not: Z is semisimple since J(Z)=0.
 from: ; Mathlib, the declaration under formal

@@ -28,7 +28,7 @@ why: none
 origin: derived finite-groups.forget-to-groups 013.forget-to-monoids
 compute: all
 engines: none
-formal: new Iso.refl
+formal: new CategoryTheory.Iso.refl
 needs: finite-groups.forget-to-groups 013.forget-to-monoids 012.forget-to-semigroups finite-semigroups.forget-to-semigroups
 test: x^{-1}=x^{o(x)-1} in both. not: finite monoids are groups.
 from: ; route comparison

@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: identity.
 engines: none
-formal: mathlib CategoryTheory.Arrow
+formal: new, restriction of mathlib CategoryTheory.Arrow.rightFunc
 needs: 073.from-surjection
 test: codomain(ℤ→ℤ/5)=ℤ/5. not: it is faithful: id and n↦n+5 induce the same g.
 from: api:073-A01 leaf:073-r01 ; Mathlib.CategoryTheory.Comma.Arrow

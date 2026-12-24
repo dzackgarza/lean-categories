@@ -15,7 +15,7 @@ why: finite Q for deciding (computability).
 origin: native
 compute: finite Q: each row and column is a permutation
 engines: GAP loops: QuasigroupByCayleyTable, LoopByCayleyTable, IsQuasigroupTable (https://github.com/gap-packages/loops/blob/cc34bd4d0cd0/gap/quasigroups.gd)
-formal: new from bijectivity of mulLeft and mulRight
+formal: new from bijectivity of the left and right translations
 needs: 010.magma 010.translations
 test: (ℤ/3,−) is a quasigroup. not: (ℤ/4, x*y=2x+y) is one.
 from: ; GAP package LOOPS
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: new ObjectProperty.ι
+formal: new CategoryTheory.ObjectProperty.ι
 needs: quasigroups.quasigroup
 test: a magma isomorphism of quasigroups preserves divisions. not: every submagma of a quasigroup is a quasigroup ((ℤ_{>0},+)⊂(ℤ,+)).
 from: ; Mathlib/CategoryTheory/ObjectProperty

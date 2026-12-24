@@ -15,7 +15,7 @@ why: R ≠ 0 for faithfulness: over the zero ring all maps are 0.
 origin: native
 compute: forget σ.
 engines: none
-formal: lean-categories LeanCategories.Modules.Coord.fromBasedModule
+formal: lean-categories LeanCategories.Modules.Coord.fromBasedModule (R commutative) ; new for a noncommutative ring
 needs: 053.from-basis
 test: the swap of e_1,e_2 comes from 053. not: e_1 ↦ e_1+e_2, e_2 ↦ e_2 comes from 053.
 from: api:055-A01 leaf:055-r01 cat:modules_with_basis:ModulesWithBasis
@@ -28,7 +28,7 @@ why: choosing a basis for every free module at once is a use of the axiom of cho
 origin: native
 compute: forget b.
 engines: none
-formal: lean-categories LeanCategories.Modules.Coord.forget (Full, Faithful)
+formal: lean-categories LeanCategories.Modules.Coord.forget (Full, Faithful; R commutative) ; new for a noncommutative ring
 needs: 053.from-basis 057.free
 test: Hom from (ℤ,1) to (ℤ,−1) is Hom_ℤ(ℤ,ℤ) = ℤ. not: (ℤ²,e) and (ℤ²,b') with b' = (1,0),(1,1) are non-isomorphic objects here.
 from: api:055-A01 leaf:055-r01 api:053-A03 leaf:053-r03
@@ -80,7 +80,7 @@ why: the middle basis must be the same for both arrays; otherwise insert the cha
 origin: derived 055.coordinate-map
 compute: finite column combinations.
 engines: none
-formal: mathlib LinearMap.toMatrix_comp [Mathlib/LinearAlgebra/Matrix/ToLin.lean:812]
+formal: mathlib LinearMap.toMatrix_comp (R commutative, finite bases) [Mathlib/LinearAlgebra/Matrix/ToLin.lean:812] ; new for infinite index sets and a noncommutative ring
 needs: 055.coordinate-map
 test: over ℤ, the arrays of d/dx and of multiplication by x satisfy DX−XD = 1. not: for R noncommutative the array of gf on left modules is Σ_j g_{kj} f_{ji} (1×1 case: x ↦ xa then x ↦ xb is x ↦ xab).
 from: api:055-A03 leaf:055-r03
@@ -93,7 +93,7 @@ why: none
 origin: derived 055.coordinate-map 053.change-of-frame
 compute: for infinite index sets: evaluate column by column.
 engines: none
-formal: mathlib basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix [Mathlib/LinearAlgebra/Matrix/Basis.lean:204]
+formal: mathlib basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix (R commutative, finite bases) [Mathlib/LinearAlgebra/Matrix/Basis.lean:204] ; new for infinite index sets and a noncommutative ring
 needs: 055.coordinate-map 053.change-of-frame
 test: x ↦ 2x on ℤ² has array 2·1 in every basis. not: changing the basis leaves the array of id : (M,b) → (M,b̃) equal to the identity matrix.
 from: api:055-A03 leaf:055-r03 m:based:FreeModuleHomset
@@ -106,7 +106,7 @@ why: finite families for the product: a map ℤ → ⊕_ℕ ℤ has finitely man
 origin: derived 053.direct-sum 025.direct-sum
 compute: concatenation of index sets.
 engines: Sage: cartesian_product (https://github.com/sagemath/sage/blob/10.9/src/sage/homology/chain_complex.py#L1816) ; Sage: block_sum (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix1.pyx#L2792)
-formal: mathlib Module.Basis.prod [Mathlib/LinearAlgebra/Basis/Prod.lean:43]
+formal: mathlib Module.Basis.prod (two summands) [Mathlib/LinearAlgebra/Basis/Prod.lean:43] ; new for any family and the universal property
 needs: 053.direct-sum 025.direct-sum
 test: the projection ℤ[x]⊕ℤ → ℤ is a morphism here. not: that projection is a morphism of based modules.
 from: m:based:cartesian_projection m:based:cartesian_embedding

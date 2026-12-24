@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: on finite cardinals and ℶ_n: compare normal forms.
 engines: none
-formal: lean-categories CasCatalogue.Foundation.Cardinality.cardinalities_hom_iff ; ml Cardinal.le_def
+formal: lean-categories CasCatalogue.Foundation.Cardinality.cardinalities_hom_iff ; mathlib Cardinal.le_def
 needs: 003.cardinal 001.schroeder-bernstein
 test: 2≤ℵ₀≤2^ℵ₀. not: ℵ₀≤5.
 from: api:004-A01 leaf:004-r01 api:004-A03 leaf:004-r03 ; Mathlib.SetTheory.Cardinal.Order
@@ -41,7 +41,7 @@ why: choice: comparability of all sets is equivalent to the axiom of choice (cho
 origin: native
 compute: comparison on normal forms only.
 engines: none
-formal: mathlib Cardinal.lt_wf
+formal: mathlib Cardinal.lt_wf, le_total (the linear order of Cardinal) ; new for the converse, comparability implies choice
 needs: 004.order
 test: of ℵ₀ and |P(P(ℕ))| the first is smaller. not: there are incomparable cardinals in ZFC.
 from: api:004-A01 leaf:004-r01 ; Mathlib.SetTheory.Cardinal.Order

@@ -106,7 +106,7 @@ why: listed complement: K={n : program n halts on n} is listed and not decidable
 origin: native
 compute: search; decision by running both listings of A and X∖A in parallel.
 engines: Haskell logict: observe (https://hackage.haskell.org/package/logict-0.8.1.0/docs/Control-Monad-Logic.html) ; Sage: __contains__ (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/recursively_enumerated_set.pyx)
-formal: mathlib REPred, ComputablePred
+formal: mathlib REPred, ComputablePred ; new for listed subsets
 needs: listed-sets.listing 001.equal-elements
 test: for A={squares}, both A and its complement in ℕ are listed, and 10∉A is found. not: every listed subset of ℕ is decidable.
 from: none ; Mathlib.Computability.Halting
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: total from f and ℓ.
 engines: Sage: ImageSubobject (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/image_set.py) ; GAP: List (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/list.gd)
-formal: mathlib Set.range, Set.Countable.image
+formal: mathlib Set.range, Set.Countable.image (existence of a listing) ; new for the listing
 needs: listed-sets.listing 001.image 001.quotient
 test: the image of n↦n² mod 5 is listed 0,1,4,4,1,0,…. not: from the listing of im f one can decide y∈im f for every computable f:ℕ→ℕ.
 from: none ; Sage sets/image_set.py, survey 1.2

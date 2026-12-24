@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.partition Partition.{contains, up, up_list, down, down_list, add_cell, remove_cell, corners, outside_corners} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/partition.html), sage.combinat.posets.poset_examples Posets.YoungsLattice (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/poset_examples.html)
-formal: mathlib YoungDiagram
+formal: mathlib YoungDiagram.instDistribLattice ; new for the covers and the up and down operators
 needs: integer-partitions.partition 008.poset
 test: (2) ∨ (1,1) = (2,1); not: each partition covers as many as cover it.
 from: cap:combinatorics.enumeration-and-structures

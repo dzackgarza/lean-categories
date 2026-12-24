@@ -67,7 +67,7 @@ why: finite I: a matrix has finite index sets in matrices-r
 origin: derived lie-algebras-with-basis.forget-basis lie-algebras.adjoint-action
 compute: finite I, computable R
 engines: Oscar: adjoint_matrix (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/LieAlgebra.jl); GAP: AdjointMatrix (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd); Sage: sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ElementMethods.adjoint_matrix (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html)
-formal: mathlib LieModule.toEnd_matrix
+formal: mathlib LieAlgebra.ad, LinearMap.toMatrix
 needs: lie-algebras.adjoint-action matrices-r.matrix
 test: in sl_2 with basis (e,h,f), ad(h) = diag(2,0,-2); not: ad(h) = diag(1,0,-1).
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ElementMethods.adjoint_matrix
@@ -132,7 +132,7 @@ why: finite n: matrix units for finite matrices
 origin: native
 compute: all cases; explicit structure constants
 engines: Sage: sage.algebras.lie_algebras.classical_lie_algebra ClassicalMatrixLieAlgebra.{e, f, h, epsilon, simple_root, highest_root_basis_elt, cartan_type} (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/classical_lie_algebra.html); Oscar: chevalley_basis (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/experimental/LieAlgebras/src/AbstractLieAlgebra.jl); GAP: ChevalleyBasis (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd)
-formal: mathlib LieAlgebra.IsKilling.rootSystem
+formal: new, for mathlib LieAlgebra.IsKilling.rootSystem in the split semisimple case
 needs: lie-algebras.classical-families lie-algebras.heisenberg lie-algebras.from-cartan-matrix
 test: the based algebra sl_3 has 8 basis elements; not: E_11, E_22, E_33 are part of the basis of sl_3.
 from: cap:algebras.lie-standard-families

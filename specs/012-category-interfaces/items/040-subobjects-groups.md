@@ -106,7 +106,7 @@ why: finite groups for the counting formula with cancellation (truth in cardinal
 origin: native
 compute: finite: intersection by backtrack; free groups: fibre product of Stallings graphs; polycyclic: Zassenhaus
 engines: GAP: Intersection (https://github.com/gap-system/gap/blob/v4.14.0/lib/coll.gd) ; GAP: ClosureSubgroup, AsSubgroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: intersection (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; Oscar: intersect (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/sub.jl)
-formal: mathlib Subgroup.mem_inf ; Subgroup.mem_sup
+formal: mathlib Subgroup.mem_iInf, Subgroup.sup_eq_closure, Subgroup.mem_sup_of_normal_left ; new for the product formula |HK||H∩K|=|H||K|
 needs: 040.generated
 test: A₄∩D₈=V₄ in S₄. not: Sub(G) is distributive for each G (V₄).
 from: api:040-A06 leaf:040-r06 m:groups:intersection
@@ -262,7 +262,7 @@ why: finite G for listing (computability).
 origin: native
 compute: finite: backtrack; Stallings graphs without base point for free groups
 engines: GAP: ConjugateSubgroup, ConjugateSubgroups (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; GAP: ConjugacyClassSubgroups (https://github.com/gap-system/gap/blob/v4.14.0/lib/grplatt.gd) ; GAP: RepresentativeAction (https://github.com/gap-system/gap/blob/v4.14.0/lib/oprt.gd) ; Sage: are_conjugate (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; Oscar: is_conjugate_subgroup (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl)
-formal: mathlib MulAut.conj
+formal: mathlib Subgroup.pointwiseMulAction, MulAut.conj ; new for the number of conjugates and the transporter
 needs: 040.subgroup 013.conjugation 074.g-set
 test: ⟨(12)⟩~⟨(13)⟩ in S₃. not: isomorphic subgroups are conjugate (⟨(12)⟩,⟨(12)(34)⟩ in S₄).
 from: m:groups:are_conjugate m:groups:has_regular_subgroup ; regular subgroups up to conjugacy
@@ -288,7 +288,7 @@ why: finite: Prüfer groups have no maximal subgroup (truth); ℤ has no minimal
 origin: native
 compute: finite: maximal subgroups by O'Nan–Scott lifting
 engines: GAP: MaximalSubgroupClassReps, MaximalNormalSubgroups, MinimalNormalSubgroups, Socle (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: maximal_normal_subgroups, minimal_normal_subgroups, socle (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; Oscar: maximal_subgroups, socle (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl)
-formal: mathlib Subgroup.isCoatom_comap
+formal: mathlib IsCoatom (maximal subgroups), IsSimpleGroup ; new for minimal normal subgroups and the socle
 needs: 040.lattice 040.normal-subgroup
 test: Soc(S₄)=V₄. not: Soc(G)≠1 for each G≠1.
 from: m:groups:maximal_normal_subgroups m:groups:minimal_normal_subgroups m:groups:socle
@@ -340,7 +340,7 @@ why: finite, polycyclic, or quotients of presentations of given class (computabi
 origin: native
 compute: these; free groups by Hall bases
 engines: GAP: LowerCentralSeriesOfGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: lower_central_series (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; SymPy: lower_central_series (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/fp_groups.py) ; Oscar: lower_central_series (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/sub.jl) ; GAP nq: NilpotentQuotient (https://github.com/gap-packages/nq/blob/c98b426de452/gap/nq.gd)
-formal: mathlib Subgroup.lowerCentralSeries
+formal: mathlib Subgroup.lowerCentralSeries ; new for the graded Lie ring
 needs: 040.derived-subgroup
 test: γ_2(S₃)=γ_3(S₃)=A₃. not: it reaches 1 for solvable groups.
 from: m:groups:lower_central_series

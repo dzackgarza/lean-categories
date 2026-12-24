@@ -16,7 +16,7 @@ why: Dedekind: truth, O_v is then a discrete valuation ring and L_v free
 origin: derived rational-lattices.localize 032.base-change
 compute: Same Gram matrix, entries exact in K.
 engines: Hecke: local_basis_matrix (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/lattices.md)
-formal: mathlib IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers
+formal: lean-categories LeanCategories.Lattices.Valued.baseChangeFiniteIntegral ; mathlib IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ; new for the rational space at a real place
 needs: rational-lattices.localize 032.base-change
 test: A2⊗ℤ_5 is unimodular. not: A2⊗ℤ_3 is.
 from: m:forms:change_ring ; spec 003 FR-015 places R → R_p → R_v
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Identity.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat
+formal: lean-categories LeanCategories.Lattices.Valued.rationalization ; new for the full inclusion
 needs: rational-lattices.lattice
 test: ⟨3⟩ over ℤ_3 has scale 3ℤ_3. not: it is essentially surjective over all R.
 from:  ; category structure
@@ -55,7 +55,7 @@ why: finitely generated L: truth, R̂⊗L → ∏L_v is not surjective for L of 
 origin: native
 compute: Elements to finite precision: finitely many places, congruences.
 engines: none
-formal: mathlib IsDedekindDomain.FiniteAdeleRing
+formal: mathlib IsDedekindDomain.FiniteAdeleRing ; lean-categories LeanCategories.Lattices.Valued.finiteIntegralAdeleBaseChange (over a number field) ; new for L = V ∩ L̂
 needs: local-lattices.completion rational-lattices.localize
 test: 1/6 ∈ 𝔸_{ℚ,f}, and 1/6 ∉ ℤ̂. not: (1/p)_p ∈ 𝔸_{ℚ,f}.
 from:  ; spec 003 FR-019 finite adeles
@@ -68,7 +68,7 @@ why: number field: truth, K_∞ uses the archimedean places
 origin: native
 compute: Finite precision representation.
 engines: none
-formal: mathlib NumberField.AdeleRing
+formal: mathlib NumberField.AdeleRing ; lean-categories LeanCategories.RingAdeleRing ; new for discreteness and compactness of the quotient
 needs: local-lattices.finite-adeles
 test: 𝔸_ℤ/ℤ ≅ solenoid, compact connected. not: 𝔸_ℤ is a field.
 from:  ; spec 003 FR-019, FR-020 ring adeles
@@ -94,7 +94,7 @@ why: 2 a unit (uniqueness): truth, over ℤ_2 ⟨1⟩⊥⟨2⟩ ≅ ⟨3⟩⊥�
 origin: native
 compute: Pivot on an entry of minimal valuation, preferring the diagonal.
 engines: Hecke: jordan_decomposition (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/lattices.md); Sage: QuadraticForm.jordan_blocks_by_scale_and_unimodular, QuadraticForm.jordan_blocks_in_unimodular_list_by_scale_power, QuadraticForm.has_equivalent_Jordan_decomposition_at_prime (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html); Magma: pAdicJordanDecomposition (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: lean-categories LeanCategories.Lattices.Valued.exists_jordanDecomposition
+formal: lean-categories LeanCategories.Lattices.Valued.exists_jordanDecomposition (2 invertible) ; new for the dyadic case and the invariants
 needs: local-lattices.unimodular-odd rational-lattices.i-modular 032.perfect-splitting
 test: A2 over ℤ_3 ≅ ⟨2⟩⊥⟨6⟩. not: over ℤ_2 every Jordan component is diagonalizable.
 from: m:forms:jordan_blocks_by_scale_and_unimodular m:forms:jordan_blocks_in_unimodular_list_by_scale_power m:forms:has_equivalent_Jordan_decomposition_at_prime ; spec 003 FR-017 Jordan decomposition
@@ -107,7 +107,7 @@ why: R = ℤ_2: other dyadic rings need O'Meara 93:28 (more norm groups and weig
 origin: native
 compute: Canonical symbol of Conway–Sloane.
 engines: Sage: QuadraticForm.local_normal_form, QuadraticForm.local_genus_symbol (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html); Hecke: genus (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md); Magma: ConwaySymbol, Oddity (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: lean-categories LeanCategories.Lattices.Valued.JordanDecomposition
+formal: lean-categories LeanCategories.Lattices.Valued.JordanDecomposition (the structure) ; new for the dyadic symbols
 needs: local-lattices.jordan
 test: U⊥⟨1⟩ ≅ ⟨1,1,−1⟩ over ℤ_2. not: U ≅ V over ℤ_2.
 from: m:forms:local_normal_form m:forms:local_genus_symbol m:forms:parity ; spec 003 FR-017 dyadic Type I, Type II, oddity
@@ -120,7 +120,7 @@ why: none
 origin: native
 compute: Gram matrix to precision v(4𝔡)+1 for integral L: a congruent matrix is isometric by Newton iteration; then compare invariants.
 engines: Sage: QuadraticForm.is_locally_equivalent_to (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html); Hecke: is_locally_isometric (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: lean-categories LeanCategories.Lattices.Valued.JordanDecomposition
+formal: lean-categories LeanCategories.Lattices.Valued.JordanDecomposition (the structure) ; new for the complete invariants
 needs: local-lattices.jordan local-lattices.dyadic-normal-form
 test: A2 ≅ ⟨2,6⟩ over ℤ_3. not: A2 ≅ ⟨2,6⟩ over ℤ_2 (determinants 3 and 12).
 from: m:forms:is_locally_equivalent_to ; spec 003 FR-021 placewise
@@ -185,7 +185,7 @@ why: rank ≥ 2: truth, for ⟨1⟩ SO is trivial
 origin: native
 compute: Kneser and Earnest–Hsia formulas from the Jordan type.
 engines: Magma: SpinorCharacters, IsSpinorNorm, AutomorphousClasses (https://magma.maths.usyd.edu.au/magma/handbook/lattices); Hecke: _spinor_generators (https://github.com/thofma/Hecke.jl/blob/master/src/QuadForm/Quad/GenusRep.jl)
-formal: lean-categories LeanCategories.Lattices.Valued.spinorNormOfNondegenerate
+formal: lean-categories LeanCategories.Lattices.Valued.spinorNormOfNondegenerate ; new for the local values
 needs: local-lattices.jordan quadratic-spaces.spinor-norm
 test: For ⟨1,3⟩ over ℤ_3: generated by 3. not: for ⟨1,1⟩ over ℤ_3 it contains 3.
 from:  ; spec 003 FR-025

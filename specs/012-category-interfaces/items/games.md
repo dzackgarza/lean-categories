@@ -28,7 +28,7 @@ why: existence uses finite strategy sets, through Brouwer or Kakutani
 origin: native
 compute: polytope vertex enumeration; polynomial systems
 engines: Sage: sage.game_theory.normal_form_game NormalFormGame.obtain_nash (https://github.com/sagemath/sage/tree/10.9/src/sage/game_theory); Macaulay2: nashEquilibriumIdeal (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/GameTheory.m2), correlatedEquilibria, spohnIdeal
-formal: mathlib stdSimplex | new Nash equilibrium
+formal: mathlib Convexity.StdSimplex | new Nash equilibrium
 needs: games.normal-form-game
 test: prisoner's dilemma has one equilibrium, in dominant strategies; not: a bimatrix game with rational payoffs has rational equilibria for three players as well.
 from: cap:recon-game-theory.documented-source-families

@@ -28,7 +28,7 @@ why: finite prefix of the quotients suffices for each convergent
 origin: native
 compute: matrix products
 engines: Sage: sage.rings.continued_fraction ContinuedFraction_base.{convergents, convergent, numerator, denominator} (https://github.com/sagemath/sage/tree/10.9/src/sage/rings), sage.rings.continued_fraction convergents; GAP: ContinuedFractionApproximationOfRoot (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/contfrac.gd)
-formal: mathlib GenContFract.convs | mathlib Real.convergent
+formal: mathlib GenContFract.convs, Real.convergent ; new for best approximation
 needs: continued-fractions.expansion
 test: 22/7 and 355/113 are convergents of π; not: every fraction with |x−p/q| < 1/q² is a convergent.
 from: cap:diophantine.approximation

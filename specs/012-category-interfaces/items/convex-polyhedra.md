@@ -42,7 +42,7 @@ why: finitely many: truth
 origin: native
 compute: Double description, reverse search.
 engines: Sage: Polyhedron_base0.Vrepresentation, Polyhedron_base0.Hrepresentation (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/polyhedron/base0.html); Oscar: facets, vertices (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/Combinatorics/simplicialcomplexes.md)
-formal: new (Mathlib has polyhedral cones DualFG)
+formal: new (Mathlib has polyhedral cones PointedCone.DualFG)
 needs: convex-polyhedra.from-points convex-polyhedra.from-inequalities rational-cones.dual
 test: Cube: 8 vertices, 6 facets. not: sizes of the two descriptions are polynomially related in the dimension.
 from: cap:discrete-geometry.polyhedra

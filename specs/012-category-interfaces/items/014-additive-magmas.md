@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: all; tables for finite X
 engines: Sage: AdditiveMagmas (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/additive_magmas.py) ; GAP declares additive magmas in lib/addmagma.gd (https://github.com/gap-system/gap/blob/v4.14.0/lib/addmagma.gd)
-formal: new (class Add; no bundled category in Mathlib)
+formal: mathlib AddMagmaCat
 needs: 010.magma
 test: (ℤ,+) and (ℤ,−). not: (ℤ,+)=(ℤ,·) as structures on ℤ.
 from: api:014-A01 leaf:014-r01 cat:additive_magmas:AdditiveMagmas
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: new
+formal: mathlib AddMagmaCat.forgetReflectsIsos (the forgetful functor of AddMagmaCat)
 needs: 014.additive-magma 010.forget-to-sets
 test: U(A×B)=U(A)×U(B). not: it is full.
 from: api:014-A01 leaf:014-r01

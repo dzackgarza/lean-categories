@@ -28,7 +28,7 @@ why: Finite sums only (truth): sum_N K is not noetherian.
 origin: native
 compute: total.
 engines: none
-formal: lean-categories LeanCategories.Modules.NoetherianModuleCat
+formal: lean-categories LeanCategories.Modules.Mathlib.NoetherianModuleCat
 needs: noetherian-modules-r.noetherian-module 025.is-abelian-category
 test: The kernel of Z^3->Z^2 is an object. not: infinite products exist (Z^N).
 from: ; standard theory
@@ -54,7 +54,7 @@ why: Noetherian (truth): well-foundedness of > on Sub(M).
 origin: native
 compute: the filtration by repeatedly choosing an associated prime.
 engines: none
-formal: mathlib IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime
+formal: mathlib IsNoetherian.induction, IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime
 needs: 025.noetherian 025.associated-primes
 test: Z/4: 0<2Z/4<Z/4 with factors Z/2. not: the primes occurring are independent of the filtration (0<2Z<Z has (0),(2)).
 from: ; Mathlib, the declaration under formal

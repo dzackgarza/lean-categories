@@ -275,7 +275,7 @@ why: zero-dimensional: (x−y)⊂ℚ[x,y] has infinitely many solutions; equalit
 origin: native
 compute: triangular sets plus root finding in L; eigenvalues of multiplication matrices for approximate points; rational univariate representation for real points
 engines: Sage: variety (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial_ideal.py) ; Oscar: rational_solutions, real_solutions (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/solving.jl) ; Singular: solve (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm) ; SymPy: solve_poly_system (https://github.com/sympy/sympy/blob/master/sympy/solvers/polysys.py) ; Macaulay2: decompose (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/)
-formal: mathlib MvPolynomial.zeroLocus
+formal: mathlib MvPolynomial.zeroLocus ; new for the bound by the dimension
 needs: groebner-ideals.triangular-decomposition 022.evaluation 047.zero-locus
 test: (x²+1,y−x): empty over ℚ, two points over ℚ(i); not: |V_K̄(I)|=dim K[S]/I for I=(x²).
 from: m:rings:variety
@@ -314,7 +314,7 @@ why: saturation: for (y−x²,z−x³) the homogenised generators cut out also a
 origin: derived groebner-ideals.groebner-basis 047.saturation
 compute: homogenise a Gröbner basis for a degree-compatible order
 engines: Sage: homogenize (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial.pyx), irrelevant_ideal (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial_ring_base.pyx) ; Macaulay2: homogenize (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: homog (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib MvPolynomial.IsHomogeneous
+formal: mathlib MvPolynomial.IsHomogeneous ; new for homogenisation and saturation
 needs: groebner-ideals.groebner-basis 047.saturation
 test: (y−x²)^h=(yw−x²); not: (f_1,f_2)^h=(f_1^h,f_2^h) always.
 from: m:rings:irrelevant_ideal m:rings:homogenize

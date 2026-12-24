@@ -12,7 +12,7 @@ The feature corrects the positions of an enumerated object, adds ranked sets wit
 |---|---|
 | Lean and Mathlib | `leanprover/lean4:v4.37.0`; Mathlib `d9b52be35d67acc443d5524b8c8766ce6c777716` |
 | Reused in this repository | `EnumeratedSetCat`, `CountableSetCat`, `RankingData`, `SelectedOrderType` (`Foundation/Sets.lean`); `rankedFin`, `rankedCountable`, `rankedOrdinal` (`Catalogue/Semantics/Foundation/Rankings.lean`); `vectors` (`Catalogue/Semantics/Algebra/LinearAlgebra.lean`); `BasedModule`, `Coord` (`Modules/TruncatedResolutions.lean`); derivation rows (`Catalogue/Registry/Computation.lean`) |
-| Reused from Mathlib | `Encodable.decode₂`, `Encodable.ofCountable`, `Equiv.intEquivNat`, `Nat.pair`, `Nat.count`, `Nat.digits`, `finFunctionFinEquiv`, `Fin.revPerm`, `List.Nat.antidiagonalTuple`, `Finsupp.linearEquivFunOnFinite`, `Finsupp.domLCongr`, `RingHom.pi`, `Module.compHom`, `AddCommGroup.uniqueIntModule`, `Nat.factorization`, `Nat.nth`, `Polynomial.toFinsuppIso`, `Polynomial.aeval`, `MvPolynomial.uniqueAlgEquiv`, `CompleteOrthogonalIdempotents` |
+| Reused from Mathlib | `Encodable.decode₂`, `Encodable.ofCountable`, `Equiv.intEquivNat`, `Nat.pair`, `Nat.count`, `Nat.digits`, `finFunctionFinEquiv`, `Fin.revPerm`, `List.Nat.antidiagonalTuple`, `Finsupp.linearEquivFunOnFinite`, `Finsupp.domLCongr`, `RingHom.pi`, `Module.compHom`, `AddCommGroup.uniqueIntModule`, `Nat.factorization`, `Nat.nth`, `Nat.find`, `Polynomial.basisMonomials`, `Polynomial.aeval`, `MvPolynomial.uniqueAlgEquiv`, `CompleteOrthogonalIdempotents` |
 | Proved here because Mathlib has no theorem for it | the length of `List.Nat.antidiagonalTuple n s` and the sum of these lengths (T004) |
 | Checks | `just test-file FILE` for one module; `just test-commit`; `just test-push` |
 

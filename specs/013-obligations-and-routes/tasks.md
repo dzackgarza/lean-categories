@@ -9,7 +9,7 @@ Inspect: `lake env lean LeanCategories/Demo/Regions.lean` prints the first ten i
 Acceptance: just test-ci
 
 ### Unit 1: T001
-Paths: LeanCategories/Catalogue/Registry/Obligation.lean, LeanCategories/Catalogue/Registry/Entry.lean, LeanCategories/Catalogue/Registry/Semantic.lean, LeanCategories/Catalogue/Registry/Snapshot.lean, LeanCategories/Catalogue/Registry/ObligationTests.lean, LeanCategories/Catalogue/Semantics/**, LeanCategories/All.lean
+Paths: LeanCategories/Catalogue/Id.lean, LeanCategories/Catalogue/Registry/Obligation.lean, LeanCategories/Catalogue/Registry/Entry.lean, LeanCategories/Catalogue/Registry/Computation.lean, LeanCategories/Catalogue/Registry/Semantic.lean, LeanCategories/Catalogue/Registry/Snapshot.lean, LeanCategories/Catalogue/Registry/SnapshotMain.lean, LeanCategories/Catalogue/Registry/ObligationTests.lean, LeanCategories/Catalogue/Semantics/**, LeanCategories/All.lean
 Budget: 4h
 - [ ] T001 id = "T001"
     order = 0
@@ -81,7 +81,7 @@ Budget: 4h
     acceptance = "`just test-file LeanCategories/Foundation/RankedResidues.lean` exits 0. `lake exe cas-catalogue-snapshot --kind formImage | grep -c '\"id\"'` prints 2. `python3 scripts/check_statement.py` prints `statements: 10 rows, 0 findings`. `grep -ciE 'ranked|enumerat' LeanCategories/Catalogue/Semantics/Modules/Obligations.lean` prints 0. `just test-commit` exits 0."
 
 ### Unit 7: T009
-Paths: LeanCategories/Foundation/SetOperations.lean, LeanCategories/Catalogue/Semantics/Foundation/SetRegions.lean, LeanCategories/Catalogue/Semantics/Foundation/SetRegionsTests.lean, LeanCategories/All.lean
+Paths: LeanCategories/Catalogue/Semantics/Foundation/SetFunctors.lean, LeanCategories/Catalogue/Semantics/Foundation/SetRegions.lean, LeanCategories/Catalogue/Semantics/Foundation/SetRegionsTests.lean, LeanCategories/All.lean
 Budget: 3h
 - [ ] T009 id = "T009"
     order = 6
@@ -93,7 +93,7 @@ Budget: 3h
     acceptance = "`just test-file LeanCategories/Catalogue/Semantics/Foundation/SetRegionsTests.lean` exits 0. `lake exe cas-catalogue-snapshot --kind witness | grep -c '\"id\"'` prints 18: two for each of the eight hosts of sets, maps and pointed sets and two for the enumerated sets. `lake exe cas-catalogue-snapshot --kind regionFact | grep -c '\"id\"'` prints 4. `just test-commit` exits 0."
 
 ### Unit 8: T013
-Paths: LeanCategories/Catalogue/Registry/Obligation.lean, LeanCategories/Catalogue/Registry/Semantic.lean, LeanCategories/Catalogue/Registry/ObligationTests.lean, LeanCategories/Foundation/MapClasses.lean, LeanCategories/Catalogue/Semantics/Foundation/MapClasses.lean, LeanCategories/Catalogue/Semantics/Foundation/MapClassesTests.lean, LeanCategories/All.lean
+Paths: LeanCategories/Catalogue/Registry/Obligation.lean, LeanCategories/Catalogue/Registry/Semantic.lean, LeanCategories/Catalogue/Registry/ObligationTests.lean, LeanCategories/Catalogue/Semantics/Foundation/MapClassProperties.lean, LeanCategories/Catalogue/Semantics/Foundation/MapClasses.lean, LeanCategories/Catalogue/Semantics/Foundation/MapClassesTests.lean, LeanCategories/All.lean
 Budget: 4h
 - [ ] T013 id = "T013"
     order = 7
@@ -134,7 +134,7 @@ Inspect: `lake env lean LeanCategories/Demo/ParallelRoutes.lean` prints the line
 Acceptance: just test-ci
 
 ### Unit 11: T007
-Paths: LeanCategories/Catalogue/Registry/Entry.lean, LeanCategories/Catalogue/Registry/Obligation.lean, LeanCategories/Catalogue/Registry/Semantic.lean, LeanCategories/Catalogue/Registry/RouteClasses.lean, LeanCategories/Catalogue/Registry/RouteReport.lean, LeanCategories/Catalogue/Registry/RouteReportTests.lean, LeanCategories/Catalogue/Semantics/Algebra/Ports.lean, lakefile.toml, LeanCategories/All.lean
+Paths: LeanCategories/Catalogue/Id.lean, LeanCategories/Catalogue/Registry/Entry.lean, LeanCategories/Catalogue/Registry/Obligation.lean, LeanCategories/Catalogue/Registry/Semantic.lean, LeanCategories/Catalogue/Registry/RouteClasses.lean, LeanCategories/Catalogue/Registry/RouteReport.lean, LeanCategories/Catalogue/Registry/RouteReportMain.lean, LeanCategories/Catalogue/Registry/RouteReportTests.lean, LeanCategories/Catalogue/Semantics/Algebra/Ports.lean, lakefile.toml, LeanCategories/All.lean
 Budget: 4h
 - [ ] T007 id = "T007"
     order = 10
@@ -146,7 +146,7 @@ Budget: 4h
     acceptance = "`just test-file LeanCategories/Catalogue/Registry/RouteReportTests.lean` exits 0. `lake exe cas-catalogue-routes --category cat.none; echo $?` prints `unknown category cat.none` and `2`. `lake exe cas-catalogue-routes --category cat.rings` prints `to cat.monoids: 3 routes, 2 classes` followed by a line `UNANSWERED  class 1 vs class 2`, and exits 1. `just test-commit` exits 0."
 
 ### Unit 12: T008
-Paths: LeanCategories/Algebra/RouteAnswers.lean, LeanCategories/Catalogue/Semantics/Algebra/RouteAnswers.lean, LeanCategories/Catalogue/Semantics/Algebra/RouteAnswerTests.lean, LeanCategories/Catalogue/Semantics/Modules/Frames.lean, scripts/check_statement.py, justfile, LeanCategories/All.lean
+Paths: LeanCategories/Algebra/RouteAnswers.lean, LeanCategories/Catalogue/Semantics/Algebra/RouteAnswers.lean, LeanCategories/Catalogue/Semantics/Algebra/RouteAnswerTests.lean, LeanCategories/Catalogue/Semantics/Foundation/RouteAnswers.lean, LeanCategories/Catalogue/Semantics/Modules/Frames.lean, scripts/check_statement.py, justfile, LeanCategories/All.lean
 Budget: 4h
 - [ ] T008 id = "T008"
     order = 11
@@ -155,7 +155,7 @@ Budget: 4h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Answer the parallel routes of rings, algebras, modules and coslices. Role: formalization. Items: `010.op`, `020.additive-group`, `020.multiplicative-monoid`, `075.forget-to-rings`, `075.additive-group-cell`, `025.forget-to-abelian-groups`. Agent: frontier. Proves: which forgetful composites agree, and that the additive and the multiplicative magma of a ring do not. Full text: [records/v1.12.md](records/v1.12.md), section T008."
-    acceptance = "`lake exe cas-catalogue-routes --category cat.rings` prints, among others, these lines and ends as shown:\n\n```text\n  to cat.magmas: 3 routes, 2 classes\n    inherited  class 1 vs class 2  from rc.rings.monoids  names AdditiveMagma(), MultiplicativeMagma()\n  to cat.sets: 10 routes, 1 classes\nresult: 0 unanswered, 0 coherence equations open\n```\n\n`lake exe cas-catalogue-routes --all | tail -1` prints the same last line. `lake exe cas-catalogue-routes --category cat.associative_algebras | grep -c UNANSWERED` prints 0. `python3 scripts/check_statement.py` prints `statements: 32 rows, 0 findings`. `just test-commit` exits 0."
+    acceptance = "`lake exe cas-catalogue-routes --category cat.rings` prints, among others, these lines and ends as shown:\n\n```text\n  to cat.magmas: 3 routes, 2 classes\n    inherited  class 1 vs class 2  from rc.rings.monoids  names AdditiveMagma(), MultiplicativeMagma()\n  to cat.sets: 10 routes, 1 classes\nresult: 0 unanswered, 0 coherence equations open\n```\n\n`lake exe cas-catalogue-routes --all | tail -1` prints the same last line. In the report the class of the multiplicative route comes first, because it is shorter; the names keep the order of the row. `lake exe cas-catalogue-routes --category cat.associative_algebras | grep -c UNANSWERED` prints 0. `python3 scripts/check_statement.py` prints `statements: 32 rows, 0 findings`. `just test-commit` exits 0."
 
 ### Unit 13: T014
 Paths: LeanCategories/Catalogue/Registry/Entry.lean, LeanCategories/Catalogue/Registry/Obligation.lean, LeanCategories/Catalogue/Registry/Semantic.lean, LeanCategories/Catalogue/Registry/RouteClasses.lean, LeanCategories/Catalogue/Registry/RouteReport.lean, LeanCategories/Catalogue/Registry/RouteReportTests.lean, LeanCategories/Catalogue/Semantics/**

@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: no computation
 engines: Sage: sage.categories.graded_lie_algebras GradedLieAlgebras (https://doc.sagemath.org/html/en/reference/categories/sage/categories/graded_lie_algebras.html), sage.categories.graded_lie_algebras_with_basis GradedLieAlgebrasWithBasis (https://doc.sagemath.org/html/en/reference/categories/sage/categories/graded_lie_algebras_with_basis.html), sage.categories.finite_dimensional_graded_lie_algebras_with_basis FiniteDimensionalGradedLieAlgebrasWithBasis (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_graded_lie_algebras_with_basis.html)
-formal: mathlib GradedLieAlgebra | mathlib DirectSum.decomposeLieEquiv
+formal: mathlib GradedLieAlgebra, DirectSum.decomposeLieEquiv ; new for the functor and its right adjoint
 needs: lie-algebras.forget-to-modules
 test: sl_2(Q) graded by e:1, h:0, f:-1 goes to sl_2(Q); not: every Lie homomorphism between graded algebras preserves degrees.
 from: cat:finite_dimensional_graded_lie_algebras_with_basis:FiniteDimensionalGradedLieAlgebrasWithBasis cat:graded_lie_algebras:GradedLieAlgebras cat:graded_lie_algebras_with_basis:GradedLieAlgebrasWithBasis

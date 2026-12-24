@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: Tot total; Fib by predicates.
 engines: none
-formal: mathlib Equiv.sigmaFiberEquiv, CategoryTheory.Discrete
+formal: mathlib Equiv.sigmaFiberEquiv (the bijection on objects) ; new for the equivalence of categories
 needs: 060.object 060.fibre 001.indexed-pairs
 test: families over [2] are pairs of sets. not: Tot is an isomorphism of categories (fibres are replaced by labelled copies).
 from: api:060-A01 leaf:060-r01 con:Graded ; Mathlib.Logic.Equiv.Basic
@@ -96,7 +96,7 @@ engines: CAP: FiberProduct (https://github.com/homalg-project/CAP_project/blob/a
 formal: mathlib CategoryTheory.Over.pullback
 needs: 060.object 001.pullback
 test: along [1]→[2], 0↦1, a pair (X_0,X_1) goes to X_1. not: h^* is full for every h.
-from: api:060-A02 leaf:060-r02 ; Mathlib.CategoryTheory.Adjunction.Over
+from: api:060-A02 leaf:060-r02 ; Mathlib.CategoryTheory.Comma.Over.Pullback
 
 ### 060.sum
 kind: functor
@@ -109,7 +109,7 @@ engines: none
 formal: mathlib CategoryTheory.Over.map, CategoryTheory.Over.mapPullbackAdj
 needs: 060.base-change 001.compose
 test: h:[2]→[1]: (X_0,X_1)↦X_0⊔X_1. not: h_! preserves the terminal object for every h.
-from: api:060-A02 leaf:060-r02 ; Mathlib.CategoryTheory.Adjunction.Over
+from: api:060-A02 leaf:060-r02 ; Mathlib.CategoryTheory.Comma.Over.Pullback
 
 ### 060.sum-domain
 kind: cell
@@ -132,7 +132,7 @@ why: fibres of h finite for enumerability: over a fibre ℕ with X_a=[2] the pro
 origin: native
 compute: finite fibres of h given as lists and enumerated X_a: 046.product-traversal.
 engines: CAP: ExponentialOnObjects case A→1 constant family (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gi) ; GAP: Cartesian (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd)
-formal: mathlib CategoryTheory.Over.sections, CategoryTheory.Over.toOverSectionsAdj
+formal: mathlib CategoryTheory.Over.sections, CategoryTheory.Over.toOverSectionsAdj (case B = 1) ; new for a general map h
 needs: 060.base-change 060.to-families 001.product
 test: h:[2]→[1]: (X_0,X_1)↦X_0×X_1. not: Π_h preserves coproducts for every h.
 from: api:060-A02 leaf:060-r02 ; Mathlib.CategoryTheory.LocallyCartesianClosed.Sections
@@ -158,7 +158,7 @@ why: none
 origin: derived 001.limit 001.pullback
 compute: as 001.limit.
 engines: CAP: FiberProduct (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/UniversalObjects.gd) ; Catlab: limit (https://github.com/AlgebraicJulia/Catlab.jl/blob/d1ea121e76d39c323c60a8a8fa9da5fa813f2988/src/categorical_algebra/setcats/setcat/Limits.jl)
-formal: mathlib CategoryTheory.Over.liftCone, CategoryTheory.Limits.Types.pullbackLimitCone
+formal: mathlib CategoryTheory.Limits.Types.pullbackLimitCone (binary products over B) ; new for the fibrewise description
 needs: 060.object 001.limit 001.pullback
 test: the product of ℤ→ℤ/2 with itself is {(m,n) : m≡n mod 2}. not: it is ℤ×ℤ.
 from: api:060-A03 leaf:060-r03 ; Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
@@ -184,7 +184,7 @@ why: fibres X_b finite for enumerability (truth: [2]^ℕ).
 origin: derived 060.dependent-product 060.base-change
 compute: finite listed X_b.
 engines: none
-formal: mathlib CategoryTheory.MonoidalClosed, CategoryTheory.Over
+formal: new for mathlib CategoryTheory.Over, by CategoryTheory.MonoidalClosed
 needs: 060.dependent-product 060.limits
 test: |(Y^X)_b|=|Y_b|^{|X_b|}. not: Σ_B(Y^X)=Hom(X,Y).
 from: api:060-A03 leaf:060-r03 ; survey 1.8
@@ -249,7 +249,7 @@ why: finite fibres: ℤ→{0} has no coefficient (truth). ℕ-grading (locally f
 origin: native
 compute: coefficientwise if each |X_n| is computable; closed form only with extra structure.
 engines: Sage: generating_series (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/sets_with_grading.py)
-formal: mathlib PowerSeries.mk, Finset.Nat.antidiagonal
+formal: mathlib PowerSeries.mk, Finset.HasAntidiagonal.antidiagonal
 needs: 060.fibre 060.monoid-graded-product 005.cardinality
 test: words on 2 letters by length: 1/(1−2t). not: the series of X×_ℕ Y is the product of the series.
 from: op:sets_with_grading:SetsWithGrading.ParentMethods.generating_series ; Sage sets_with_grading

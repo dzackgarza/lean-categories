@@ -10,12 +10,12 @@ The first part adds registry rows for operations, regions, classes of maps and e
 
 | Field | Content |
 | --- | --- |
-| Registry | `LeanCategories/Catalogue/Registry/Entry.lean` (row types), `Semantic.lean` (`SemanticEntry`, `SemanticState`, `validateCell`), `Computation.lean` (`ComputationRef`, `ComputationDerivationEntry`), `RouteDiscovery.lean` (finiteness of routes, `selectComparison`), `Snapshot.lean` with the executable `cas-catalogue-snapshot` |
+| Registry | `LeanCategories/Catalogue/Registry/Entry.lean` (row types), `Semantic.lean` (`SemanticEntry`, `SemanticState`, `validateCell`), `Computation.lean` (`ComputationRef`, `ComputationDerivationEntry` and their check), `RouteDiscovery.lean` (finiteness of routes, `selectComparison`), `Snapshot.lean` with the executable `cas-catalogue-snapshot` |
 | Mathematics reused here | `RankedSet` with `nth`, `indexOf`, `map_nth`, `power`, `transport` ([interface of 011](../011-rankings-and-frames/interface.md)); the sets, sums, products and pointed sets of [010](../010-public-api-functorial-transport/interface.md); the forgetful comparisons of 011 T013 |
 | Mathlib | `CategoryTheory.ObjectProperty` with `ι`, `FullSubcategory`, `inverseImage`, `IsClosedUnderIsomorphisms`; `CategoryTheory.CostructuredArrow`; `CategoryTheory.MorphismProperty` with `IsMultiplicative`, `RespectsIso`, `inverseImage`, `injective`, `surjective`; `CategoryTheory.WideSubcategory`; `CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtension` and `CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtension`; `CategoryTheory.Functor.homEquivOfIsLeftKanExtension` and `homEquivOfIsRightKanExtension`; `CategoryTheory.Arrow.leftToRight`; `CategoryTheory.Core` |
 | Programs | `scripts/check_statement.py` (Python 3.11, standard library), executables `cas-catalogue-snapshot`, `cas-catalogue-routes` |
 
-`LeanCategories/Foundation` does not import the catalogue.
+`LeanCategories/Foundation` and `LeanCategories/Algebra` do not import the catalogue. Definitions that use a declaration of the catalogue, such as the category of pointed sets, therefore stand below `Catalogue/Semantics/`.
 
 ## Constitution check
 
@@ -31,17 +31,17 @@ The first part adds registry rows for operations, regions, classes of maps and e
 
 | Task | File | Milestone |
 | --- | --- | --- |
-| T001 | `Catalogue/Registry/Obligation.lean`, `Entry.lean`, `Semantic.lean`, `Snapshot.lean`, `ObligationTests.lean` | v1.10 |
+| T001 | `Catalogue/Id.lean`; `Catalogue/Registry/Obligation.lean`, `Entry.lean`, `Computation.lean`, `Semantic.lean`, `Snapshot.lean`, `ObligationTests.lean` | v1.10 |
 | T002 | `scripts/check_statement.py` | v1.10 |
 | T003, T004 | `Foundation/EnumerationPreserving.lean` | v1.10 |
 | T005 | `Catalogue/Semantics/Foundation/EnumerationPreserving.lean` | v1.10 |
 | T006 | `Foundation/RankedResidues.lean`, `Catalogue/Semantics/Foundation/RankedObligations.lean`, `Catalogue/Semantics/Modules/Obligations.lean`, `Catalogue/Semantics/Enumeration/OfCoordinates.lean` | v1.10 |
-| T009 | `Foundation/SetOperations.lean`, `Catalogue/Semantics/Foundation/SetRegions.lean` | v1.10 |
-| T013 | `Foundation/MapClasses.lean`, `Catalogue/Semantics/Foundation/MapClasses.lean`, registry kinds for classes of maps | v1.10 |
+| T009 | `Catalogue/Semantics/Foundation/SetFunctors.lean`, `Catalogue/Semantics/Foundation/SetRegions.lean` | v1.10 |
+| T013 | `Catalogue/Semantics/Foundation/MapClassProperties.lean`, `Catalogue/Semantics/Foundation/MapClasses.lean`, registry kinds for classes of maps | v1.10 |
 | T012 | `Catalogue/Semantics/Foundation/Obligations.lean` | v1.10 |
 | T010 | `Demo/Regions.lean`, publication | v1.10 |
-| T007 | `Catalogue/Registry/RouteClasses.lean`, `RouteReport.lean`, `RouteReportTests.lean` | v1.12 |
-| T008 | `Algebra/RouteAnswers.lean`, `Catalogue/Semantics/Algebra/RouteAnswers.lean`, `RouteAnswerTests.lean` | v1.12 |
+| T007 | `Catalogue/Registry/Semantic.lean`, `RouteClasses.lean`, `RouteReport.lean`, `RouteReportMain.lean`, `RouteReportTests.lean` | v1.12 |
+| T008 | `Algebra/RouteAnswers.lean`, `Catalogue/Semantics/Algebra/RouteAnswers.lean`, `RouteAnswerTests.lean`, `Catalogue/Semantics/Foundation/RouteAnswers.lean` | v1.12 |
 | T014 | `Catalogue/Registry/Entry.lean`, `RouteReport.lean`: the words for each functor, open pairs, the option `--json` | v1.12 |
 | T015 | `Modules/RegularSection.lean` and its rows, `Demo/ParallelRoutes.lean` | v1.12 |
 | T011 | publication | v1.12 |
@@ -55,6 +55,8 @@ Lean paths are relative to `LeanCategories/`.
 - **Regions are invariant under isomorphism.** Only then does an isomorphism between the image of an object and a known object place the image in a region. Restrictions by the form of an expression are statements of an implementation, not of mathematics.
 - **A property and a class of maps are registered separately.** Every pair of them on one category is a region, so that no list of pairs has to be maintained. The property must be invariant under isomorphism; the class of maps need not contain all isomorphisms.
 - **`exact` form facts.** A form fact is an equivalence, so that a program can conclude both ways.
+- **The computation of route classes stands in `Semantic.lean`.** The check of an open pair uses it when the row is registered. `RouteClasses.lean` contains the loops of cells, which only the report needs.
+- **A cell also relates the functors between categories of maps and between cores.** Every functor and every natural isomorphism induces one there, so these pairs have no rows of their own.
 - **The left Kan extension is stated for the source of the transformation, the right one for its target.** These are the hypotheses that make a transformation determined by its restriction. The analogous theorem for the carrier is proved as well, because functors out of the carrier use it.
 - **The plan of an extension finds the finite object.** The theorem alone gives no program. For `nth` the segment of length `k + 1` is known from `k`; for the rank it is not, and no row is registered.
 - **One pair is left open on purpose.** The module of an algebra has two readings and no theorem decides between them. The open pair shows the way from a question through the manifest of an implementation to a published row, and that the identifier of the pair stays the same on this way.

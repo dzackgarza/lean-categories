@@ -28,7 +28,7 @@ why: class restriction: ℵ_1=2^ℵ₀ is independent of ZFC, so no decision exi
 origin: native
 compute: normal form: for infinite a,b≠0: a+b=a·b=max; k^{ℶ_n}=ℶ_{n+1} for finite k≥2; ℶ_m^{ℶ_n}=ℶ_{max(m,n+1)}; ℶ_m^k=ℶ_m for 1≤k<ℵ₀.
 engines: none
-formal: lean-categories CasCatalogue.Foundation.Cardinality.CardinalLiteral.decidableEqDenote ; ml Cardinal.beth
+formal: lean-categories CasCatalogue.Foundation.Cardinality.CardinalLiteral.decidableEqDenote ; mathlib Cardinal.beth
 needs: 003.cardinal 003.sum 003.product 003.power 003.beth
 test: ℵ₀^ℵ₀=2^ℵ₀. not: 2^ℵ₀=ℵ₀.
 from: api:003-A01 leaf:003-r01 api:003-A05 leaf:003-r05 ; Mathlib.SetTheory.Cardinal.Aleph

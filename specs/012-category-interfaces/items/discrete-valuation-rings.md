@@ -93,7 +93,7 @@ why: morphisms: ℤ_(2)→ℚ is not local
 origin: native
 compute: pairs (unit part, exponent)
 engines: AbstractAlgebra: fraction_field (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Fraction.jl) ; Sage: fraction_field (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/padics/padic_generic.py)
-formal: mathlib IsDiscreteValuationRing ; Valuation.integer
+formal: mathlib IsDiscreteValuationRing, Valuation.integer ; new for the functor
 needs: discrete-valuation-rings.is-dvr valued-fields.discrete 023.fraction-field
 test: Frac(k[[x]])=k((x)); not: Frac(ℤ_(p))=ℚ_p.
 from: cat:discrete_valuation:DiscreteValuationFields op:discrete_valuation:DiscreteValuationFields.super_categories

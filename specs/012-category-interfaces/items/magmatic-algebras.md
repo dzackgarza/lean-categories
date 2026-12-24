@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: identity on data
 engines: none
-formal: mathlib NonUnitalNonAssocSemiring
+formal: new
 needs: magmatic-algebras.from-bilinear-map 010.magma
 test: for the cross product, e₁*e₂=e₃ ; not: mul(A) is associative for every A
 from: survey
@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: finite over a field: linear algebra closing X under left and right multiplications
 engines: Sage: ideal, quotient_map, maximal_ideals (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/finite_dimensional_algebras/finite_dimensional_algebra.py) ; GAP: TwoSidedIdealByGenerators (https://github.com/gap-system/gap/blob/master/lib/ideal.gd)
-formal: new from RingCon and Submodule.Quotient
+formal: new from RingCon and Submodule.hasQuotient
 needs: magmatic-algebras.hom 025.quotient
 test: sl₂ under the bracket over ℚ has only the ideals 0 and itself ; not: every subalgebra is an ideal
 from: survey

@@ -405,7 +405,7 @@ why: equality fails for non-equidimensional rings: ℚ[x,y,z]/(xz,yz), or ℤ_(p
 origin: derived 022.krull-dimension 022.localization-at-prime
 compute: affine domains: dim R−dim R/I
 engines: Oscar: codim (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/AffineSchemes/Objects/Attributes.jl) ; Macaulay2: codim (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: codim (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib Ideal.height ; Ideal.primeHeight
+formal: mathlib Ideal.height
 needs: 022.krull-dimension 022.localization-at-prime 047.minimal-primes
 test: ht(x,y)=2 in ℚ[x,y,z]; not: ht(xz,yz)=2.
 from: m:rings:height api:022-A13 leaf:022-r13

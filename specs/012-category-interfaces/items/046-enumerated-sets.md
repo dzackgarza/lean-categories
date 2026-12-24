@@ -15,10 +15,10 @@ why: bijection: with repeats allowed "the n-th element" depends on more than X a
 origin: native
 compute: from any pair of programs e, r; the inverse laws are a proof obligation, checkable for finite N. e alone gives r by search when X has an equality test; r alone gives e only if a listing of X is available.
 engines: Sage: FiniteEnumeratedSet (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/finite_enumerated_set.py) ; Sage: TotallyOrderedFiniteSet (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/totally_ordered_finite_set.py) ; GAP: EnumeratorByFunctions (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/coll.gd)
-formal: lean-categories LeanCategories.Foundation.RankingData (rank/unrank with laws); the category there, LeanCategories.Foundation.EnumeratedSetCat, uses Mathlib Encodable instead and allows gaps
+formal: lean-categories LeanCategories.Foundation.RankingData (rank and unrank with laws ; the category LeanCategories.Foundation.EnumeratedSetCat there uses Encodable and allows gaps)
 needs: 001.map 002.iso 045.countable
 test: the list (b,a) enumerates {a,b} with e(0)=b. not: the list (a,b,a) is an enumeration of {a,b}.
-from: api:046-A01 leaf:046-r01 cat:enumerated_sets:EnumeratedSets cat:finite_enumerated_sets:FiniteEnumeratedSets cat:infinite_enumerated_sets:InfiniteEnumeratedSets cap:sets.ordered-finite-carriers op:sets_cat:Sets.SubcategoryMethods.Enumerated m:sets:FiniteEnumeratedSet ; survey 1.2, Mathlib.Logic.Denumerable
+from: api:046-A01 leaf:046-r01 cat:enumerated_sets:EnumeratedSets cat:finite_enumerated_sets:FiniteEnumeratedSets cat:infinite_enumerated_sets:InfiniteEnumeratedSets cap:sets.ordered-finite-carriers op:sets_cat:Sets.SubcategoryMethods.Enumerated m:sets:FiniteEnumeratedSet ; survey 1.2, Mathlib.Basic.Denumerable
 
 ### 046.forget-to-sets
 kind: functor
@@ -197,7 +197,7 @@ why: countable: for uncountable X the set is empty, hence not a torsor (truth).
 origin: native
 compute: for finite X the set is itself enumerated by 046.permutations-traversal.
 engines: none
-formal: mathlib Equiv.Perm, Fintype.card_perm
+formal: mathlib Equiv.Perm, Fintype.card_perm (the finite count) ; new for the torsor and the infinite count
 needs: 046.change-of-enumeration 002.automorphism-group
 test: a 3-element set has 6 enumerations. not: a 2-element set has a canonical enumeration fixed by all bijections.
 from: api:045-A02 leaf:045-r02 ; Mathlib.GroupTheory.Perm
@@ -252,7 +252,7 @@ engines: none
 formal: mathlib Unique, Encodable.ofEquiv
 needs: 046.enumeration 001.terminal
 test: the only enumeration of {5} has rank(5)=0. not: a one-point set has two enumerations.
-from: api:046-A05 leaf:046-r05 api:046-A07 leaf:046-r07 ; Mathlib.Logic.Unique
+from: api:046-A05 leaf:046-r05 api:046-A07 leaf:046-r07 ; Mathlib.Basic.Unique
 
 ### 046.integers-traversal
 kind: constructor
@@ -369,7 +369,7 @@ engines: Sage: DisjointUnionEnumeratedSets (https://github.com/sagemath/sage/blo
 formal: mathlib Denumerable.sum, Denumerable.sigma, finSumFinEquiv
 needs: 046.enumeration 001.coproduct
 test: ℕ⊔ℕ: nth(0..4)=(0,0),(0,1),(1,0),(0,2),(1,1) as (copy,point). not: concatenation enumerates ℕ⊔ℕ.
-from: m:sets:DisjointUnionEnumeratedSets api:046-A06 leaf:046-r06 ; Sage combinat, Mathlib.Logic.Denumerable
+from: m:sets:DisjointUnionEnumeratedSets api:046-A06 leaf:046-r06 ; Sage combinat, Mathlib.Basic.Denumerable
 
 ### 046.union-traversal
 kind: constructor

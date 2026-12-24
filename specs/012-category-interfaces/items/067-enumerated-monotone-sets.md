@@ -15,7 +15,7 @@ why: consecutive test uses that ranks are consecutive integers (truth).
 origin: native
 compute: given f and its proof; for finite X the condition is decided by |X|−1 comparisons, for infinite X it is undecidable from a program.
 engines: none
-formal: lean-categories LeanCategories.Foundation.EnumeratedMonotoneSetCat ; ml OrderHom, Monotone
+formal: lean-categories LeanCategories.Foundation.EnumeratedMonotoneSetCat ; mathlib OrderHom, Monotone
 needs: 046.induced-order 001.map
 test: n↦⌊n/2⌋ on ℕ is monotone. not: x↦−x on ℤ with 0,−1,1,… is monotone.
 from: api:067-A01 leaf:067-r01 ; LeanCategories.Foundation.EnumeratedMonotone
@@ -67,7 +67,7 @@ why: finite {y<x}: (ℤ,≤) and ω+1 are countable linear orders without this p
 origin: native
 compute: r(x) needs a finite list of the predecessors of x, not only a comparison program.
 engines: none
-formal: mathlib LocallyFiniteOrderBot, Nat.Subtype.orderIsoOfNat
+formal: mathlib Nat.Subtype.orderIsoOfNat (infinite sets of naturals) ; new for the equivalence of categories
 needs: 067.to-linear-orders
 test: (ℕ,≤) corresponds to the identity enumeration. not: every countable well-order arises.
 from: api:067-A01 leaf:067-r01 ; LeanCategories.Foundation.WellOrderedSets

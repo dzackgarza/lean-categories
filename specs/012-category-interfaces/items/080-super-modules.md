@@ -15,7 +15,7 @@ why: 2∈R^× for involutions: over 𝔽₂ the swap on 𝔽₂² has ker(ε−1
 origin: native
 compute: components stored; homogeneous basis when free
 engines: Sage: even_component, odd_component, is_super_homogeneous (https://github.com/sagemath/sage/blob/develop/src/sage/categories/super_modules_with_basis.py)
-formal: new from GradedObject (ZMod 2)
+formal: new from CategoryTheory.GradedObject (ZMod 2)
 needs: 078.object
 test: R^{1|1} ; not: over 𝔽₂ an involution on M is a ℤ/2-grading
 from: con:Super api:080-A01 leaf:080-r01 cat:super_modules:SuperModules cat:super_modules_with_basis:SuperModulesWithBasis op:super_modules_with_basis:SuperModulesWithBasis.ElementMethods.even_component op:super_modules_with_basis:SuperModulesWithBasis.ElementMethods.odd_component
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: sign from parities
 engines: none
-formal: mathlib CategoryTheory.GradedObject.Monoidal.braiding
+formal: mathlib CategoryTheory.GradedObject.Monoidal.tensorObj, CategoryTheory.GradedObject.Monoidal.braiding (without the sign) ; new for the sign rule
 needs: 080.object 078.tensor 078.koszul-symmetry
 test: R^{0|1}⊗R^{0|1}=R^{1|0} with τ=−1 ; not: τ is the plain swap
 from: cat:signed_tensor:SignedTensorProductFunctor op:signed_tensor:SignedTensorProductsCategory.SignedTensorProducts op:signed_tensor:SignedTensorProductsCategory.base con:SignedTensorProducts api:080-A02 leaf:080-r02 cat:super_modules:SuperModules
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: count inversions among odd elements
 engines: none
-formal: mathlib CategoryTheory.GradedObject.Monoidal.braiding
+formal: mathlib CategoryTheory.GradedObject.Monoidal.braiding (without the sign) ; new for the sign rule
 needs: 080.tensor-and-symmetry
 test: the two composites (12)(23)(12) and (23)(12)(23) agree ; not: τ and the plain swap are identified by a natural monoidal automorphism of id for 2≠0
 from: api:080-A02
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: exchange components
 engines: none
-formal: new from GradedObject shift
+formal: new from CategoryTheory.GradedObject shift
 needs: 080.tensor-and-symmetry 078.shift
 test: ΠR^{p|q}≅R^{q|p} ; not: Π is monoidal
 from: api:080-A01
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: block matrices
 engines: none
-formal: new from GradedObject and LinearMap
+formal: new from CategoryTheory.GradedObject and LinearMap
 needs: 080.tensor-and-symmetry 078.internal-hom
 test: End(R^{1|1})_1 is free of rank 2 ; not: odd maps are morphisms of SMod_R
 from: api:080-A02
@@ -171,7 +171,7 @@ why: none
 origin: native
 compute: componentwise
 engines: none
-formal: mathlib ModuleCat.extendScalars
+formal: mathlib ModuleCat.extendScalars (ungraded, commutative rings) ; new for the graded functor and its symmetry
 needs: 080.object 080.symmetry 025.extension-of-scalars
 test: 𝔽₂⊗ℤ^{1|1}=𝔽₂^{1|1} where τ is the plain swap ; not: base change reflects the parity (over 𝔽₂ the symmetry forgets it)
 from: api:080-A03 leaf:080-r03

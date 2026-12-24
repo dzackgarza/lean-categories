@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib OrderMonoidHom
+formal: new
 needs: ordered-monoids.is-compatible 012.monoid
 test: (ℤ,+) with ≤ and with = have the same image. not: the functor is full (n ↦ −n on ℤ).
 from: ; Sage PartiallyOrderedMonoids super categories
@@ -119,7 +119,7 @@ why: inverses are used: truth, for monoids the cone does not determine the order
 origin: native
 compute: membership in P.
 engines: none
-formal: mathlib GroupCone, PartialOrder.mkOfGroupCone (commutative case)
+formal: mathlib Submonoid.IsMulPointed, PartialOrder.ofSubmonoid (commutative groups; the normal cone of a noncommutative group is new)
 needs: ordered-monoids.is-compatible
 test: ℤ² with P = ℕ²: the componentwise order. not: P = ℤ is a cone of ℤ.
 from: ; survey 2.9
@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: from an algorithm for ∨ and the group operations.
 engines: none
-formal: mathlib oneLePart, leOnePart, mabs
+formal: mathlib OneLePart.oneLePart, LeOnePart.leOnePart, mabs
 needs: ordered-monoids.positive-cone order-lattices.lattice distributive-lattices.is-distributive
 test: in ℤ² componentwise (2,−3)⁺ = (2,0), (2,−3)⁻ = (0,3), |(2,−3)| = (2,3). not: every ordered group is lattice-ordered (ℤ with the trivial order).
 from: ; Mathlib Algebra/Order/Group/PosPart.lean

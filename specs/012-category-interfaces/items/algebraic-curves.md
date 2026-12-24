@@ -16,7 +16,7 @@ why: the hypothesis smooth projective: truth, an open immersion of an affine cur
 origin: native
 compute: Jacobian criterion and dimension of the ideal.
 engines: Sage: Curve (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/curves/all.html); Oscar: projective_curve (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Curves/ProjectiveCurve.jl); Macaulay2: isSmooth (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Varieties/html/index.html)
-formal: mathlib AlgebraicGeometry.SmoothOfRelativeDimension
+formal: mathlib AlgebraicGeometry.SmoothOfRelativeDimension (the condition) ; new for the category of curves
 needs: algebraic-varieties.variety 037.smooth
 test: x³+y³+z³ = 0 in char ≠ 3. not: V(x) ∪ {point off it} in ℙ² is a curve.
 from: cap:curves.plane-and-projective-curves ; spec 007 curves
@@ -146,7 +146,7 @@ why: none
 origin: derived quadratic-spaces.isotropic quadratic-spaces.parametrize-quadric quadratic-spaces.quaternion
 compute: Lattice reduction (Simon), Hilbert symbols.
 engines: Sage: ProjectiveConic_field.has_rational_point, ProjectiveConic_field.parametrization, ProjectiveConic_field.diagonalization (https://doc.sagemath.org/html/en/reference/curves/sage/schemes/plane_conics/con_field.html); PARI: qfsolve, qfparam (https://pari.math.u-bordeaux.fr/dochtml/html/Arithmetic_functions.html)
-formal: mathlib QuadraticForm
+formal: mathlib QuadraticForm (the forms) ; new for conics, similarity classes and quaternion algebras
 needs: algebraic-curves.curve quadratic-spaces.isotropic quadratic-spaces.parametrize-quadric quadratic-spaces.quaternion
 test: x²+y² = 3z² has no ℚ-point. not: some conic over ℚ has points over every ℚ_p and none over ℝ (reciprocity).
 from: cap:curves.plane-conics

@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: mathlib MulAction.toPermHom
+formal: new
 needs: permutation-groups.permutation-group 074.g-set
 test: orbits, blocks, stabilizers of 074 apply. not: quotient G-sets stay faithful.
 from: cap:groups.permutation-actions-and-structure
@@ -54,7 +54,7 @@ why: supp(G)≠∅ and finite, S ordered for largest and smallest (truth).
 origin: native
 compute: finite
 engines: GAP: MovedPoints, LargestMovedPoint, SmallestMovedPoint, NrMovedPoints (https://github.com/gap-system/gap/blob/v4.14.0/lib/permutat.g) ; GAP: DegreeAction (https://github.com/gap-system/gap/blob/v4.14.0/lib/permutat.g) ; Sage: domain, degree, largest_moved_point, smallest_moved_point, non_fixed_points (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; SymPy: degree (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/perm_groups.py) ; Oscar: degree (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/perm.jl) ; Oscar: moved_points (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/perm.jl)
-formal: mathlib Equiv.Perm.support
+formal: mathlib Equiv.Perm.supportFinset
 needs: permutation-groups.permutation-group 074.fixed-points
 test: ⟨(24)⟩ on {1,…,5}: moved {2,4}. not: degree equals the number of moved points.
 from: m:groups:domain m:groups:degree m:groups:largest_moved_point m:groups:smallest_moved_point m:groups:non_fixed_points m:groups:fixed_points

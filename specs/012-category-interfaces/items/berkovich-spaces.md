@@ -133,7 +133,7 @@ why: nontrivial absolute value: density
 origin: native
 compute: Forget the analytic functions.
 engines: Sage: Berkovich (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/berkovich/berkovich_space.html)
-formal: mathlib TopCat
+formal: new
 needs: berkovich-spaces.seminorm-space 082.topological-space
 test: ℙ¹_Berk over ℂ_p and over ℂ_ℓ are homeomorphic (both are the universal dendrite) although the fields are not isometric for p ≠ ℓ. not: X^an of an elliptic curve is always contractible (Tate curve).
 from:  ; category structure

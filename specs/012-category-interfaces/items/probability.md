@@ -54,7 +54,7 @@ why: parameter constraints such as σ > 0
 origin: native
 compute: densities by special functions
 engines: Sage: sage.probability.probability_distribution {RealDistribution, SphericalDistribution, GeneralDiscreteDistribution} (https://github.com/sagemath/sage/tree/10.9/src/sage/probability), sage.probability.probability_distribution RealDistribution.set_distribution; Macaulay2: normalDistribution (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Probability.m2), binomialDistribution, poissonDistribution
-formal: mathlib ProbabilityTheory.gaussianReal | mathlib ProbabilityTheory.poissonMeasure | mathlib ProbabilityTheory.expMeasure | mathlib ProbabilityTheory.gammaMeasure | mathlib PMF.binomial
+formal: mathlib ProbabilityTheory.gaussianReal | mathlib ProbabilityTheory.poissonMeasure | mathlib ProbabilityTheory.expMeasure | mathlib ProbabilityTheory.gammaMeasure | mathlib ProbabilityTheory.binomial
 needs: probability.random-variable
 test: the sum of independent Poisson(a), Poisson(b) is Poisson(a+b); not: a Cauchy variable has a mean.
 from: cap:probability.distributions; Sage names of the same operation: probability.probability_distribution *

@@ -132,7 +132,7 @@ why: none
 origin: native
 compute: writing down x−A.
 engines: CAP: AsLeftPresentation (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/ModulePresentationsForCAP/gap/ModulePresentationObject.gd#L47)
-formal: mathlib LinearMap.charpoly (determinant only); the exact sequence is new [Mathlib/LinearAlgebra/Charpoly/Basic.lean:44]
+formal: mathlib LinearMap.charpoly (determinant only) ; new exact sequence
 needs: endomorphism-modules.equivalence-polynomial-modules presentations-r.presentation
 test: (k,λ) ≅ k[x]/(x−λ). not: x1−A presents (k^n,A) over k.
 from: none ; survey 5.4
@@ -210,7 +210,7 @@ why: field: k[x] is a PID iff k is a field. Finite dimension means finitely gene
 origin: derived 058.structure-theorem endomorphism-modules.equivalence-polynomial-modules
 compute: Smith form of x−A, or cyclic vector methods, without factorization.
 engines: Sage: rational_form (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L17816) ; Hecke: rational_canonical_form (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/Misc/jordan.jl#L387) ; PARI/GP 2.15.4: matfrobenius (built-in help ?matfrobenius) ; GAP: RationalCanonicalFormTransform (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L2519)
-formal: lean-categories LeanCategories.Algebra.CanonicalForms InvariantFactorData
+formal: lean-categories LeanCategories.Algebra.InvariantFactorData
 needs: 058.structure-theorem endomorphism-modules.equivalence-polynomial-modules endomorphism-modules.minimal-polynomial
 test: diag(1,1,2): f_1 = x−1, f_2 = (x−1)(x−2). not: s = 1 for diag(1,1,2).
 from: m:based:rational_form m:based:frobenius_form m:based:invariants
@@ -236,7 +236,7 @@ why: split: over ℝ the rotation by 90° has no Jordan form; over a splitting f
 origin: derived endomorphism-modules.primary-canonical-form
 compute: exact arithmetic in a splitting field; not computable from approximations of f.
 engines: Sage: jordan_form (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L11734) ; Hecke: jordan_normal_form (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/Misc/jordan.jl#L447) ; SymPy: jordan_form (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/matrices/matrixbase.py#L3766) ; Singular 4.3.2: jordannf (linalg.lib)
-formal: lean-categories LeanCategories.Algebra.JordanCanonical HasJordanCanonicalForm
+formal: lean-categories LeanCategories.Algebra.HasJordanCanonicalForm
 needs: endomorphism-modules.primary-canonical-form endomorphism-modules.generalized-eigenspaces matrices-r.jordan-block
 test: x on k[x]/((x−1)²) is J_2(1). not: J_2(1) and 1_2 have different characteristic polynomials.
 from: m:based:jordan_form m:based:jordan_block
@@ -379,7 +379,7 @@ why: field: over ℤ the invariants over ℚ are not complete (matrices-r.simila
 origin: derived 058.isomorphism-decision endomorphism-modules.rational-canonical-form
 compute: canonical forms; over ℤ through ideal and order computations.
 engines: Hecke: is_similar (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/Misc/jordan.jl#L174) ; Sage: is_similar (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L12632)
-formal: lean-categories LeanCategories.Algebra.JordanCanonical SimilarMatrices
+formal: lean-categories LeanCategories.Algebra.SimilarMatrices (the relation) ; new for the criteria
 needs: 058.isomorphism-decision endomorphism-modules.rational-canonical-form
 test: x on k[x]/(x²−1), char k ≠ 2, ≅ diag(1,−1). not: J_2(0)⊕J_2(0) ≅ J_3(0)⊕J_1(0).
 from: m:based:is_similar
@@ -431,7 +431,7 @@ why: none
 origin: derived 025.kernel 025.cokernel
 compute: one kernel, one cokernel.
 engines: Sage: kernel (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_morphism.py#L298) ; Macaulay2: kernel (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/ov_modules.m2#L756)
-formal: mathlib LinearMap.eqLocus [Mathlib/Algebra/Module/Submodule/EqLocus.lean:47]
+formal: mathlib LinearMap.eqLocus [Mathlib/Algebra/Module/Submodule/EqLocus.lean:47] ; new for the coinvariants and the two adjunctions
 needs: 025.kernel 025.cokernel endomorphism-modules.from-endomorphism
 test: for the swap on ℤ²: M^f = ℤ(1,1), M_f ≅ ℤ. not: M^f → M_f is an isomorphism for the swap on ℤ² (its image has index 2).
 from: none ; invariant modules of groups belong to 084-group-modules

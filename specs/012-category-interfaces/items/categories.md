@@ -327,7 +327,7 @@ why: none
 origin: native
 compute: finite C with listed values: total. The lift formulation of an element-valued operation is a functor into ∫F over C.
 engines: none
-formal: mathlib CategoryTheory.Functor.Elements, CategoryTheory.CategoryOfElements.π, CategoryTheory.Functor.sections
+formal: mathlib CategoryTheory.Functor.Elements, CategoryTheory.Functor.Elements.π, CategoryTheory.Functor.sections
 needs: categories.comma 001.map
 test: ∫U for U=id:Sets→Sets is Sets_*. not: π is full.
 from: none ; survey 1.7, 062-pointed-sets, Mathlib.CategoryTheory.Elements
@@ -613,7 +613,7 @@ why: smallness: in the opposite of the ordered class of ordinals every arrow is 
 origin: derived categories.monomorphism-epimorphism-isomorphism
 compute: not computable: a property of the size of C; for finite sets and finite modules the sets Sub(X) are finite and are enumerated
 engines: none
-formal: mathlib CategoryTheory.WellPowered, ModuleCat.wellPowered_moduleCat, CategoryTheory.Types.subobjectEquivSet
+formal: mathlib CategoryTheory.WellPowered, ModuleCat.wellPowered_moduleCat, Types.subobjectEquivSet
 needs: categories.monomorphism-epimorphism-isomorphism 008.poset
 test: Sub(𝔽_2²) has 5 elements and is not distributive. not: every locally small category is well-powered.
 from: ; lean-categories #262

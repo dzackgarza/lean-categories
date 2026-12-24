@@ -28,7 +28,7 @@ why: none
 origin: derived matrices-r.solve 051.hom-by-images
 compute: k linear systems d'·b = (column of Ad).
 engines: CAP: PresentationMorphism (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/ModulePresentationsForCAP/gap/ModulePresentationMorphism.gd#L52) ; Oscar: is_welldefined (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/FreeModuleHom.jl#L520) ; Macaulay2: isWellDefined (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/isWellDefined-doc.m2#L7) ; AbstractAlgebra: module_homomorphism (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/ModuleHomomorphism.jl#L257)
-formal: mathlib Submodule.mapQ [Mathlib/LinearAlgebra/Quotient/Basic.lean:173]
+formal: mathlib Submodule.mapQ [Mathlib/LinearAlgebra/Quotient/Basic.lean:173] ; new for the group of matrices
 needs: presentations-r.presentation matrices-r.solve 051.hom-by-images
 test: [3] : ([2]) → ([6]) is well defined, 3·2 = 6. not: [1] : ([2]) → ([6]) is well defined.
 from: api:052-A03 m:based:FGP_Morphism m:based:im_gens
@@ -41,7 +41,7 @@ why: none
 origin: derived matrices-r.solve 051.compatible-lifts
 compute: linear systems over R.
 engines: CAP: PresentationMorphism (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/ModulePresentationsForCAP/gap/ModulePresentationMorphism.gd#L52) ; Macaulay2: map (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/map-doc.m2#L9) ; Oscar: lift (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/FreeModuleHom.jl#L643)
-formal: new: from Submodule.Quotient of Matrix spaces
+formal: new: from Submodule.hasQuotient of Matrix spaces
 needs: presentations-r.well-defined-matrix 051.compatible-lifts matrices-r.solve
 test: [3] and [9] are equal maps ([2]) → ([6]). not: [3] and [0] are equal maps ([2]) → ([6]).
 from: api:052-A03 api:051-A06
@@ -54,7 +54,7 @@ why: finite k and n for the image to be finitely presented.
 origin: native
 compute: none; elements of coker d are vectors modulo im d.
 engines: CAP: LeftPresentations (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/ModulePresentationsForCAP/gap/ModulePresentationsForCAP.gd#L35)
-formal: mathlib Module.Relations.Quotient [Mathlib/Algebra/Module/Presentation/Basic.lean:70]
+formal: mathlib Module.Relations.Quotient (on objects) [Mathlib/Algebra/Module/Presentation/Basic.lean:70] ; new for the functor and the equivalence
 needs: presentations-r.equality-of-morphisms 025.cokernel
 test: ([2]) and the presentation of ℤ/2 by d = [[2,0],[0,1]] are isomorphic here. not: isomorphic objects have matrices of equal size.
 from: api:052-A04 leaf:052-r04
@@ -184,7 +184,7 @@ why: coherent for finite generation of the relations.
 origin: derived presentations-r.kernel presentations-r.cokernel
 compute: as presentations-r.kernel.
 engines: CAP: ImageObject (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/UniversalObjects.gd#L2341) ; Oscar: image (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/SubQuoHom.jl#L523) ; Macaulay2: image (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/MultiprojectiveVarieties.m2#L3569) ; AbstractAlgebra: preimage (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/MapTypes.jl#L109) ; Sage: inverse_image (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fg_pid/fgp_morphism.py#L326)
-formal: mathlib LinearMap.range [Mathlib/Algebra/Module/Submodule/Range.lean:61]
+formal: mathlib LinearMap.range [Mathlib/Algebra/Module/Submodule/Range.lean:61] ; new for the presentations
 needs: presentations-r.kernel presentations-r.cokernel 025.image
 test: im([2] : ([4]) → ([4])) ≅ ([2]) on the generator 2̄. not: the preimage of 0 under [2] : ([4]) → ([4]) is 0.
 from: m:based:image m:based:inverse_image m:based:preimage
@@ -314,7 +314,7 @@ why: commutative for minors.
 origin: derived matrices-r.determinantal-ideals presentations-r.tietze-moves
 compute: minors; equality of ideals needs membership tests.
 engines: Oscar: fitting_ideal (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/homological-algebra.jl#L61) ; Macaulay2: fittingIdeal (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/doc7.m2#L281) ; Sage: fitting_ideal (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx#L16849) ; Singular 4.3.2: fitting (homolog.lib)
-formal: lean-categories LeanCategories.Lattices.Valued.FittingIdeal fittingDiscriminantIdeal (only Fitt_0 of the discriminant)
+formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.fittingDiscriminantIdeal (only Fitt_0 of the discriminant)
 needs: matrices-r.determinantal-ideals presentations-r.tietze-moves
 test: Fitt_0(ℤ/2⊕ℤ/6) = 12ℤ, Fitt_1 = 2ℤ. not: Fitt_0(M) = Ann(M) for M = ℤ/2⊕ℤ/6.
 from: m:based:fitting_ideal

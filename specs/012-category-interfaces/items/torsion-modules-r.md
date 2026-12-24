@@ -28,7 +28,7 @@ why: none
 origin: derived 025.torsion
 compute: total.
 engines: none
-formal: lean-categories LeanCategories.Modules.TorsionModuleCat
+formal: lean-categories LeanCategories.Modules.Mathlib.TorsionModuleCat
 needs: torsion-modules-r.torsion-module 025.localization
 test: Hom(T,M)=Hom(T,tors M). not: closed under infinite products.
 from: ; standard theory

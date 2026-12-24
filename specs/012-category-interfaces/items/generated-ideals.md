@@ -28,7 +28,7 @@ why: full needs a choice of coefficients for each s∈S: finite choice for finit
 origin: native
 compute: containment of I_a in I_b by generated-ideals.lift
 engines: none
-formal: new (Ideal.span_le_iff packaged as a functor)
+formal: new (Ideal.span_le packaged as a functor)
 needs: generated-ideals.from-family 047.generated-by
 test: (4,6) and (2) map to the same ideal; not: the functor reflects isomorphisms.
 from: api:047-A04 leaf:047-r05
@@ -106,7 +106,7 @@ why: Noetherian and I⊆rad for the converse and for independence of order: in k
 origin: native
 compute: colon ideals (a_1..a_{i−1}):a_i ; Koszul homology
 engines: Oscar: is_regular_sequence, koszul_complex (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/homological-algebra.jl) ; Macaulay2: koszul, codim (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: is_regs (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib RingTheory.Sequence.IsRegular
+formal: mathlib RingTheory.Sequence.IsRegular, koszulComplex ; new for the resolution
 needs: generated-ideals.from-family 047.colon
 test: x,y in k[x,y] is regular; not: x²,xy in k[x,y] is regular.
 from: Mathlib RingTheory/Regular/RegularSequence ; Macaulay2 koszul

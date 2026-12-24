@@ -67,7 +67,7 @@ why: Φ(w) is finite for each w because ℓ(w) is; the characterization by close
 origin: native
 compute: reduced word: s_{i_k}…s_{i_2}(α_{i_1}) etc.
 engines: Sage: sage.categories.weyl_groups WeylGroups.ElementMethods.{inversions, inversion_arrangement, reflection_to_root, reflection_to_coroot, bruhat_lower_covers_coroots, bruhat_upper_covers_coroots} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/weyl_groups.html), sage.combinat.root_system.reflection_group_real RealReflectionGroup.{reflection_to_positive_root, root_to_reflection} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/reflection_group_real.html)
-formal: mathlib RootPairing.Base.IsPos
+formal: mathlib RootPairing.Base.IsPos (positive roots) ; new for the inversion set
 needs: weyl-groups.with-simple-reflections based-root-systems.positive-roots coxeter-systems.reflections
 test: for the longest element Φ(w_0) = Φ⁺; not: {α_1, α_2} is an inversion set in A2.
 from: op:weyl_groups:WeylGroups.ElementMethods.bruhat_lower_covers_coroots op:weyl_groups:WeylGroups.ElementMethods.bruhat_upper_covers_coroots op:weyl_groups:WeylGroups.ElementMethods.inversion_arrangement op:weyl_groups:WeylGroups.ElementMethods.inversions op:weyl_groups:WeylGroups.ElementMethods.reflection_to_coroot op:weyl_groups:WeylGroups.ElementMethods.reflection_to_root cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.weyl_group * combinat.root_system.reflection_group_real RealReflectionGroup.{positive_roots, almost_positive_roots, fundamental_weight, fundamental_weights}

@@ -119,7 +119,7 @@ why: finite index sets (truth): over formal infinite sums the left side need not
 origin: native
 compute: identity, nothing to compute
 engines: none
-formal: mathlib Finset.sum_mul_sum ; Finset.prod_univ_sum (commutative S)
+formal: mathlib Finset.sum_mul_sum ; Finset.prod_univ_sum (commutative S) ; new for ordered products over noncommutative S
 needs: 019.sum-and-product 001.product
 test: (1+2)(3+4)=3+4+6+8=21; not: (1+2)(3+4)=1·3+2·4.
 from: api:019-A04 leaf:019-r04
@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: a presentation is always computable from presentations; equality in it is undecidable in general; computable for finite results
 engines: none
-formal: new (from the general theorem for models of algebraic theories; MonCat.HasColimits is the analogue for monoids)
+formal: new (from the general theorem for models of algebraic theories; MonCat.Colimits.colimitIsColimit is the analogue for monoids)
 needs: 019.congruence-quotient 019.monoid-semiring
 test: The coproduct of ℕ with S is S; not: the underlying set of a coproduct is the disjoint union of the sets.
 from: Mathlib CategoryTheory
@@ -197,7 +197,7 @@ why: finite support (truth): convolution of arbitrary functions is an infinite s
 origin: native
 compute: computable with decidable equality in M and computable S
 engines: GAP: FreeMagmaRing, GroupRing (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib MonoidAlgebra ; MonoidAlgebra.lift (adjunction over commutative coefficients)
+formal: mathlib MonoidAlgebra ; MonoidAlgebra.lift (adjunction over commutative coefficients) ; MonoidAlgebra.liftNCRingHom (arbitrary coefficients)
 needs: 019.multiplicative-monoid 001.finitely-supported-functions 012.free-monoid
 test: In ℕ[ℕ] with generator x, (1+x)²=1+2x+x²; not: ℕ[M] is commutative for M free on two generators.
 from: Mathlib Algebra/MonoidAlgebra
@@ -223,7 +223,7 @@ why: none
 origin: native
 compute: pairs (x,y) with (x,y)~(x',y') iff ∃k x+y'+k=x'+y+k; decidable when that existence is, e.g. cancellative S with decidable equality
 engines: none
-formal: mathlib Algebra.GrothendieckAddGroup
+formal: mathlib Algebra.GrothendieckAddGroup, Algebra.GrothendieckAddGroup.lift (the additive group) ; new for the induced multiplication and the universal property among rings
 needs: 019.additive-monoid 017.forget-to-additive-monoids 020.to-semirings
 test: ℕ completes to ℤ; not: the unit is injective for the tropical semiring (its completion is 0, since x+x=x).
 from: Mathlib GroupTheory/MonoidLocalization/GrothendieckGroup
@@ -262,7 +262,7 @@ why: linear order: min must be defined (truth); a lattice order would suffice wi
 origin: native
 compute: computable with decidable order and computable addition
 engines: Sage: TropicalSemiring (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/semirings/tropical_semiring.pyx) ; Oscar: tropical_semiring (https://github.com/oscar-system/Oscar.jl/blob/master/src/TropicalGeometry/semiring.jl)
-formal: mathlib Tropical (with the convention min)
+formal: mathlib MinTropical (with the convention min)
 needs: 019.hom 009.linear-order
 test: In T_min(ℤ), 3⊕5=3 and 3⊙5=8, and ∞⊙5=∞; not: 3⊕5=8.
 from: cap:semirings.tropical-construction cap:semirings.tropical-base-change
@@ -275,7 +275,7 @@ why: linear order implies Γ is torsion-free (truth): n·g=0 with g>0 is impossi
 origin: native
 compute: decidable equality with 0
 engines: Sage: multiplicative_order (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/semirings/tropical_semiring.pyx)
-formal: new (from Tropical and the order axioms)
+formal: new (from MinTropical and the order axioms)
 needs: 019.tropical 012.units
 test: In T_min(ℤ) the element 1∈ℤ has infinite multiplicative order; not: it is the multiplicative identity (that is 0∈ℤ).
 from: cap:semirings.tropical-multiplicative-order

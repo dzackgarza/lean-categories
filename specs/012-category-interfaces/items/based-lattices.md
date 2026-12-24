@@ -29,7 +29,7 @@ why: PID (surjectivity): truth, for R = ℤ[√−5] I = (2,1+√−5) with b(x,
 origin: native
 compute: Identity on data. A section is a choice of basis, 054.basis, and is not functorial.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat
+formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat (the target) ; new for the functor and its image
 needs: based-lattices.gram 034.lattice
 test: Forgetting the basis of [[2,1],[1,2]] and of [[2,−1],[−1,2]] gives isometric lattices. not: the two based objects are equal.
 from: m:forms:FreeQuadraticModule_submodule_pid
@@ -68,7 +68,7 @@ why: none
 origin: native
 compute: Evaluate b.
 engines: Magma: GramMatrix (https://magma.maths.usyd.edu.au/magma/handbook/lattices); Hecke: gram_matrix (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: mathlib LinearMap.BilinForm.toMatrix
+formal: mathlib LinearMap.BilinForm.toMatrix (on forms) ; new for the isomorphism of categories
 needs: based-lattices.gram matrices-r.matrix
 test: Hom([[4]],[[1]]) = {2,−2}. not: Hom([[2]],[[1]]) ≠ ∅.
 from: m:forms:Gram_matrix ; spec 003 FR-002 category Gram_n(R)
@@ -107,7 +107,7 @@ why: none
 origin: derived based-lattices.forget-basis 034.metric-dual
 compute: Invert G.
 engines: Magma: DualBasisLattice (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: mathlib LinearMap.BilinForm.dualBasis
+formal: mathlib LinearMap.BilinForm.dualBasis ; new for the basis of the dual lattice and its Gram matrix
 needs: 034.metric-dual based-lattices.gram
 test: For [[2,1],[1,2]] e_1^# = (2e_1 − e_2)/3. not: the dual basis lies in L.
 from:  ; spec 003 FR-005
@@ -120,7 +120,7 @@ why: PID: truth, diagonal reduction fails over ℤ[x], e.g. for (2, x)
 origin: derived based-lattices.to-gram-matrix matrices-r.smith-form
 compute: Smith form.
 engines: Magma: ElementaryDivisors (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: new (matrices-r.smith-form of G)
+formal: lean-categories LeanCategories.Lattices.Valued.defectEquivPiZMod, LeanCategories.Lattices.Valued.natCard_defect_eq_prod_smithCoefficients (over ℤ) ; new for a general principal ideal domain
 needs: matrices-r.smith-form 034.discriminant-group
 test: D4: (1,1,2,2). not: the elementary divisors determine G up to congruence.
 from:  ; Magma Lattices
@@ -133,7 +133,7 @@ why: nonzero leading minors: truth, for [[0,1],[1,0]] e*_1 is isotropic and μ_2
 origin: native
 compute: Fraction-free elimination, exact over K.
 engines: Magma: Orthogonalize (https://magma.maths.usyd.edu.au/magma/handbook/lattices); Sage: QuadraticForm.rational_diagonal_form (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: mathlib InnerProductSpace.gramSchmidt
+formal: mathlib InnerProductSpace.gramSchmidt (over ℝ or ℂ, positive definite) ; new for a form with nonzero leading minors over a field
 needs: based-lattices.gram quadratic-spaces.diagonalize
 test: For [[2,1],[1,2]]: μ_21 = ½, norms 2, 3/2. not: the e*_i form a basis of L.
 from:  ; LLL input data
@@ -263,7 +263,7 @@ why: Euclidean or local: truth, SL_2 of the ring of integers of ℚ(√−19), a
 origin: derived based-lattices.change-basis
 compute: O(n) operations.
 engines: Sage: QuadraticForm.swap_variables, QuadraticForm.add_symmetric, QuadraticForm.elementary_substitution (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: mathlib Matrix.transvection
+formal: mathlib Matrix.transvection (one kind of operation) ; new for the action on forms and generation
 needs: based-lattices.change-basis
 test: Swapping turns diag(1,2) into diag(2,1). not: e_1 ↦ 2e_1 is one of them over ℤ.
 from: m:forms:add_symmetric

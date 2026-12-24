@@ -249,7 +249,7 @@ why: none
 origin: derived 027.kernel 030.rank
 compute: as 027.rank.
 engines: none
-formal: mathlib LinearMap.ker
+formal: mathlib Module.rank, LinearMap.ker (their composite)
 needs: 027.kernel 030.rank
 test: nullity(Q[x]-d/dx->Q[x])=1. not: nullity 0 implies injective (Z/2->0 over Z).
 from: api:027-A07 leaf:027-r07 ; Mathlib, the declaration under formal
@@ -262,7 +262,7 @@ why: none
 origin: derived 027.cokernel 030.rank
 compute: as 027.rank.
 engines: none
-formal: mathlib LinearMap.range
+formal: mathlib Module.rank, LinearMap.range (rank of the quotient by the range)
 needs: 027.cokernel 030.rank
 test: corank(d/dx on Q[x])=0. not: corank 0 implies onto (2 on Z).
 from: api:027-A07 leaf:027-r07 ; Mathlib, the declaration under formal

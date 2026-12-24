@@ -28,7 +28,7 @@ why: none
 origin: derived 017.multiplicative 013.forget-to-monoids
 compute: all
 engines: none
-formal: mathlib GrpCat.hasForgetToMonCat (additive form by to_additive)
+formal: mathlib AddGrpCat.hasForgetToAddMonCat
 needs: 017.additive-group 017.multiplicative 013.forget-to-monoids 016.additive-monoid
 test: an additive monoid map between additive groups preserves −. not: it is essentially surjective.
 from: api:017-A02 leaf:017-r02
@@ -54,7 +54,7 @@ why: none
 origin: derived 017.multiplicative 013.forget-to-monoids
 compute: all
 engines: none
-formal: new Iso.refl
+formal: new CategoryTheory.Iso.refl
 needs: 017.multiplicative 017.forget-to-additive-monoids 016.multiplicative 013.forget-to-monoids
 test: units agree. not: for a ring the multiplicative monoid is this composite.
 from: api:017-A03 leaf:017-r03
@@ -119,7 +119,7 @@ why: none
 origin: derived 017.multiplicative 013.free-adjunction
 compute: as 013
 engines: Sage: additive_order (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/additive_abelian/qmodnz_element.py)
-formal: mathlib FreeGroup.lift (additive form by to_additive)
+formal: mathlib FreeAddGroup.lift, QuotientAddGroup.lift, AddMonoidHom.ker, Group.Abelianization (additive forms of the declarations cited in 013 and 040)
 needs: 017.multiplicative 013.free-adjunction 013.limit 013.quotient 040.cosets
 test: additive order of 4 in ℤ/6 is 3. not: the free additive group on 2 letters is ℤ².
 from: api:017-A06 leaf:017-r06 api:017-A07 leaf:017-r07

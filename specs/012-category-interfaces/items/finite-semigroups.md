@@ -15,7 +15,7 @@ why: finiteness is the hypothesis of the category (truth): it is used in finite-
 origin: native
 compute: all
 engines: GAP: IsFinite (https://github.com/gap-system/gap/blob/v4.14.0/lib/clas.gd) ; GAP Semigroups: IsFinite (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/attributes/properties.gd)
-formal: new ObjectProperty.ι; group analogue FiniteGrp
+formal: new CategoryTheory.ObjectProperty.ι; group analogue FiniteGrp
 needs: 011.semigroup
 test: every quotient of a finite semigroup is finite. not: the free product of two finite semigroups is an object.
 from: cat:finite_semigroups:FiniteSemigroups cat:finitely_generated_semigroups:FinitelyGeneratedSemigroups.Finite
@@ -28,7 +28,7 @@ why: none
 origin: derived finite-semigroups.forget-to-semigroups 010.forget-to-sets
 compute: all
 engines: none
-formal: new Iso.refl
+formal: new CategoryTheory.Iso.refl
 needs: finite-semigroups.forget-to-semigroups
 test: both routes give 27 elements for the transformation monoid of 3 points. not: the family of constant maps x↦x_0 is an admissible cell.
 from: ; route comparison
@@ -132,7 +132,7 @@ why: finiteness (computability): the problem is undecidable for finite presentat
 origin: derived finite-semigroups.forget-to-semigroups 010.is-isomorphic
 compute: search on tables or on Rees coordinates
 engines: GAP Semigroups: IsomorphismSemigroups, CanonicalMultiplicationTable, IsIsomorphicSemigroup (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/attributes/isomorph.gd) ; GAP Smallsemi: NrSmallSemigroups (https://github.com/gap-packages/smallsemi)
-formal: mathlib MulEquiv
+formal: new, for mathlib MulEquiv
 needs: 010.is-isomorphic finite-semigroups.rees-theorem
 test: there are 5 semigroups of order 2 up to isomorphism. not: there are 5 up to isomorphism and anti-isomorphism.
 from: ; OEIS A001423, A027851

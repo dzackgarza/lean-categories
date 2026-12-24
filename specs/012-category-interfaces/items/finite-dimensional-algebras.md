@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: central idempotents of A/J, then finite-dimensional-algebras.idempotent-lifting
 engines: Sage: orthogonal_idempotents_central_mod_radical (https://github.com/sagemath/sage/blob/develop/src/sage/categories/finite_dimensional_algebras_with_basis.py) ; Hecke: central_primitive_idempotents (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl) ; GAP: CentralIdempotentsOfAlgebra (https://github.com/gap-system/gap/blob/master/lib/algebra.gd)
-formal: mathlib CompleteOrthogonalIdempotents
+formal: mathlib CompleteOrthogonalIdempotents (the notion) ; new for lifting and uniqueness
 needs: finite-dimensional-algebras.idempotent-lifting finite-dimensional-algebras.semisimple-quotient semisimple-algebras.central-idempotents
 test: T_2(k): E_{11},E_{22} ; not: these e_i are central in A
 from: op:finite_dimensional_algebras_with_basis:FiniteDimensionalAlgebrasWithBasis.ParentMethods.orthogonal_idempotents_central_mod_radical
@@ -158,7 +158,7 @@ why: finite dimensional (or Noetherian): infinite products k^ℕ have no finest 
 origin: native
 compute: primitive idempotents of the commutative algebra Z(A)
 engines: GAP: DirectSumDecomposition (https://github.com/gap-system/gap/blob/master/lib/algebra.gd) ; Hecke: decompose (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AlgGrp.jl) ; QPA: BlocksOfAlgebra (https://github.com/gap-packages/qpa/blob/master/lib/algebra.gd)
-formal: lean-categories LeanCategories/Algebra/BlockDecomposition.lean
+formal: lean-categories LeanCategories.Algebra.blockSubmodule_isInternal (decomposition of a module by central orthogonal idempotents) ; new primitive central idempotents and the linkage graph
 needs: 075.center finite-dimensional-algebras.orthogonal-idempotents 035.idempotents-decomposition
 test: k[S₃], char k=3: one block ; not: blocks correspond to simple modules
 from: cap:algebras.finite-dimensional
@@ -236,7 +236,7 @@ why: basic split: otherwise species with bimodules replace arrows
 origin: native
 compute: powers of J
 engines: QPA: RadicalSeriesOfAlgebra (https://github.com/gap-packages/qpa/blob/master/lib/algebra.gd) ; QPA: LoewyLength (https://github.com/gap-packages/qpa/blob/master/lib/module.gd)
-formal: lean-categories LeanCategories/Algebra/AssociatedGraded.lean
+formal: new from Module.jacobson and filtered-algebras.associated-graded-algebra
 needs: finite-dimensional-algebras.radical filtered-algebras.associated-graded-algebra
 test: k[x]/(x^n): one loop ; not: gr_J(A)≅A
 from: cap:quivers.ar-and-algebra

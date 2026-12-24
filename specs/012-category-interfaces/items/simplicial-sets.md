@@ -185,7 +185,7 @@ why: none
 origin: native
 compute: Pushouts of finite presentations.
 engines: Sage: SimplicialSet_arbitrary.cone, SimplicialSet_arbitrary.suspension, SimplicialSet_arbitrary.join (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set.html); Sage: SimplicialSetMorphism.mapping_cone (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_set_morphism.html)
-formal: mathlib SSet
+formal: new
 needs: simplicial-sets.limits-colimits
 test: Δ^m * Δ^n = Δ^{m+n+1}. not: the join is commutative up to isomorphism of simplicial sets.
 from: cap:topology.remaining-constructive

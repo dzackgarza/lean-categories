@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: Relabelling.
 engines: none
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModule (its functor to BilWForm)
+formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModule (its functor to CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilWForm)
 needs: 032.hom 031.value
 test: FV(ℤ,xy) = (ℤ,ℤ,xy). not: FV is full: (id, −id) from (ℤ,ℤ,0) to itself is not (f,id).
 from: api:032-A02 leaf:032-r02
@@ -68,7 +68,7 @@ why: none
 origin: native
 compute: Identity.
 engines: none
-formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModuleForget (compared with BilWFormCarrier)
+formal: lean-categories CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilinModuleForget (compared with CasCatalogue.Modules.Bilinear.Valued.Catalogue.BilWFormCarrier)
 needs: 032.forget 032.fixed-value 031.carrier
 test: At (ℤ²,dot) the cell is id of ℤ². not: Value∘FV ≅ U.
 from: api:032-A02 leaf:032-r02
@@ -94,7 +94,7 @@ why: none
 origin: derived 032.restriction 025.kernel
 compute: Kernel, then restriction.
 engines: none
-formal: new (LinearMap.ker with BilinForm.restrict)
+formal: new (LinearMap.ker with LinearMap.BilinForm.restrict)
 needs: 032.restriction 025.kernel
 test: For the sum map ℤ³ → ℤ and the dot form the result is the root lattice A2 with matrix [[2,−1],[−1,2]]. not: the restricted form on ker f is always 0 (true when f is a form map).
 from: api:032-A06 leaf:032-r06
@@ -159,7 +159,7 @@ why: integral domain (last sentence): truth, on K×K the form that is symmetric 
 origin: native
 compute: Over a domain with M finitely generated: test b = bᵗ or b(x,x) = 0 on generators and b = −bᵗ.
 engines: none
-formal: mathlib LinearMap.BilinForm.IsRefl
+formal: mathlib LinearMap.BilinForm.IsRefl ; new for the dichotomy over a domain
 needs: 032.symmetric 032.alternating
 test: Every symmetric form is reflexive. not: [[1,1],[0,1]] over ℚ is reflexive: b(e_2,e_1) = 0 and b(e_1,e_2) = 1.
 from:  ; Mathlib LinearAlgebra/BilinearForm/Properties
@@ -198,7 +198,7 @@ why: none
 origin: derived 032.change-value 032.form
 compute: Multiply values.
 engines: Sage: QuadraticForm.scale_by_factor (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html); Hecke: rescale (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md); Magma: ScaledLattice (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: new (change of value along an endomorphism)
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.changeValue, LeanCategories.Modules.Bilinear.Valued.changeValue_comp ; new for the isometry groups and the orthogonal sum
 needs: 032.change-value
 test: A1 scaled by −1 is [[−2]]. not: id_M is a form map (M,b) → (M,2b) for b ≠ 0 without 2-torsion.
 from: api:032-A09 leaf:032-r09 m:forms:scale_by_factor
@@ -224,7 +224,7 @@ why: perfection on S: truth, S = ℤ(1,1) in ⟨1,1⟩ has form ⟨2⟩, perfect
 origin: native
 compute: Solve for the projection M → S by inverting λ on S (for S finite free and W = R, the Gram matrix of a basis).
 engines: none
-formal: mathlib LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate (field case)
+formal: mathlib LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate (field case) ; new over a commutative ring
 needs: 032.orthogonal-complement 032.orthogonal-sum 031.perfect
 test: In ⟨1⟩ ⊥ ⟨2⟩, S = ℤe_1 splits. not: S = ℤe_2 with b(e_2,e_2) = 2 splits off every ℤ-form: in [[2,1],[1,2]] it does not.
 from:  ; spec 003 unimodular splitting
@@ -406,7 +406,7 @@ why: none
 origin: native
 compute: Solve a linear system vᵀG = ℓ.
 engines: none
-formal: mathlib LinearMap.BilinForm.toDual
+formal: mathlib LinearMap.BilinForm.toDual (field case) ; new over a commutative ring and for the coset of the radical
 needs: 031.left-adjoint-map 031.left-defect
 test: For [[2,1],[1,2]] over ℚ and ℓ = e_1^*, v = (2/3,−1/3). not: v exists over ℤ for this form.
 from:  ; spec 003 Riesz comparison
@@ -419,7 +419,7 @@ why: perfect: truth, for ⟨2⟩ over ℤ the transported form has value ½
 origin: native
 compute: Inverse matrix.
 engines: none
-formal: mathlib LinearMap.BilinForm.dualBasis (bases dual to each other)
+formal: mathlib LinearMap.BilinForm.dualBasis (dual basis over a field) ; new for the form on M^* and its Gram matrix
 needs: 032.riesz-element 025.dual
 test: The dual of [[2,1],[1,2]] over ℚ has matrix ⅓[[2,−1],[−1,2]]. not: over ℤ that dual form is integral.
 from:  ; spec 003
@@ -445,7 +445,7 @@ why: 2 invertible: truth, ⟨1,−1⟩ over ℤ is metabolic by (1,1) and not �
 origin: native
 compute: Over fields by 032.isometric to a hyperbolic form.
 engines: none
-formal: new (orthogonal complement of a summand)
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.BilinModuleCat.IsMetabolic, LeanCategories.Modules.Bilinear.Valued.hyperbolicBilinModule_isMetabolic (over a field) ; new for the splitting statements
 needs: 032.hyperbolic 032.orthogonal-complement
 test: ⟨1,−1⟩ over ℤ has Lagrangian ℤ(1,1). not: ⟨1,1⟩ over ℝ is metabolic.
 from:  ; Witt group of a ring

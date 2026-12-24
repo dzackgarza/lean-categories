@@ -11,7 +11,8 @@ This directory contains the interface catalogue: for every category of the proje
 | `items/<slug>.md` | one file per category |
 | `sources.tsv`, `coverage/*.tsv` | the inventory of earlier requirements and of the operations of Sage, with the reason for each excluded row |
 | `groups.tsv` | the group of each of the 88 numbered categories; categories without a number have no row ([format.md, section 4](format.md#4-coverage)) |
-| [check_catalogue.py](check_catalogue.py) | the checker |
+| [check_catalogue.py](check_catalogue.py) | the checker of the commit tier |
+| [check_names.py](check_names.py), [check_names.lean](check_names.lean) | the check of every cited Lean name on a built checkout ([format.md, section 5](format.md#5-the-checker)) |
 
 ## Finding something
 
@@ -19,6 +20,7 @@ This directory contains the interface catalogue: for every category of the proje
 - All items that depend on an item: `grep -ln "needs:.*046.nth" items/*.md`.
 - The place of a method of Sage: search for its name in `sources.tsv`, then for the identifier of that row in `items/` and `coverage/`.
 - The number of items of each category: `python3 check_catalogue.py --stats`.
+- The type of a cited declaration: `python3 check_names.py --signatures names.tsv` writes one line per name with its kind, module, signature and the items that cite it.
 
 ## Reading an item
 

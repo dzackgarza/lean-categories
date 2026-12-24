@@ -67,7 +67,7 @@ why: none
 origin: derived 013.forget-to-monoids 012.forget-to-semigroups
 compute: all
 engines: none
-formal: new Iso.refl
+formal: new CategoryTheory.Iso.refl
 needs: 013.forget-to-monoids 012.forget-to-semigroups 013.to-inverse-semigroups inverse-semigroups.forget-to-semigroups
 test: the group inverse equals the inverse-semigroup inverse. not: the monoid (ℤ,·) lifts to both routes.
 from: ; route comparison
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: all
 engines: GAP: TrivialGroup (https://github.com/gap-system/gap/blob/v4.14.0/grp/basic.gd) ; GAP: IsTrivial (https://github.com/gap-system/gap/blob/v4.14.0/lib/coll.gd) ; Sage: is_trivial (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py)
-formal: mathlib MonoidHom.one_apply
+formal: mathlib GrpCat.isZero_of_subsingleton, MonoidHom.one_apply
 needs: 013.group 012.limit
 test: F_Grp(∅)=1. not: the empty set is a group.
 from: api:013-A04 leaf:013-r04 m:groups:is_trivial
@@ -340,7 +340,7 @@ why: finitely generated H for a finite graph: [F₂,F₂] has infinite rank (tru
 origin: native
 compute: folding; membership, intersection, index, basis, generic expression
 engines: GAP FGA: FreeGeneratorsOfGroup, RankOfFreeGroup (https://github.com/gap-packages/FGA/blob/fda8ae65b8ae/lib/FreeGrps.gd)
-formal: mathlib subgroupIsFreeOfIsFree
+formal: mathlib Subgroup.isFreeGroupOfIsFreeGroup
 needs: 013.free-group 040.subgroup
 test: index 2 in F₂ gives rank 3. not: rank H≤rank F.
 from: m:groups:rank ; Mathlib/GroupTheory/FreeGroup/NielsenSchreier.lean
@@ -366,7 +366,7 @@ why: finitely generated for a decomposition (computability).
 origin: native
 compute: presentation: relation matrix; finite groups: derived subgroup
 engines: GAP: AbelianInvariants (https://github.com/gap-system/gap/blob/v4.14.0/lib/ctbl.gd) ; GAP: MaximalAbelianQuotient (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: abelianization_map, abelian_invariants (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/finitely_presented.py) ; SymPy: abelian_invariants (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/fp_groups.py) ; Oscar: maximal_abelian_quotient (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/sub.jl)
-formal: mathlib Abelianization.lift
+formal: mathlib Group.Abelianization.lift
 needs: 013.quotient 040.derived-subgroup
 test: S_n^ab=ℤ/2 for n≥2. not: (−)^ab preserves injections (A₃→S₃).
 from: api:013-A14 leaf:013-r14 m:groups:abelianization_map m:groups:abelianization_to_algebra m:groups:abelian_invariants
@@ -444,7 +444,7 @@ why: nilpotent for the subgroup property: infinite dihedral group (truth).
 origin: native
 compute: polycyclic nilpotent groups; free groups: trivial
 engines: GAP polycyclic: TorsionSubgroup, IsTorsionFree (https://github.com/gap-packages/polycyclic/blob/44b9d075ed41/gap/pcpgrp/torsion.gd)
-formal: mathlib Monoid.IsTorsion
+formal: mathlib IsMulTorsion, IsMulTorsionFree, CommGroup.torsion ; new for the subgroup of torsion elements of a nilpotent group
 needs: 013.element-order
 test: products of torsion groups of bounded exponent are torsion. not: Tors(ℤ/2∗ℤ/2) is a subgroup.
 from: ; Mathlib/GroupTheory/Torsion.lean
@@ -522,7 +522,7 @@ why: finite, polycyclic or linear over ℚ given by generators for decision (com
 origin: native
 compute: finite: composition factors of prime order
 engines: GAP: IsSolvableGroup, DerivedLength (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd) ; Sage: is_solvable (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; SymPy: is_solvable (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/fp_groups.py) ; Oscar: is_solvable (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/GAPGroups.jl)
-formal: mathlib IsSolvable
+formal: mathlib Group.IsSolvable
 needs: 040.derived-series
 test: S₄ has derived length 3. not: A₅ is solvable.
 from: m:groups:is_solvable
@@ -626,7 +626,7 @@ why: none
 origin: native
 compute: verification of finite tables
 engines: none
-formal: mathlib Group.ofLeftAxioms
+formal: mathlib Group.ofLeftAxioms (left unit and left inverses) ; new for the axioms in terms of division
 needs: 013.group quasigroups.associative-is-group
 test: ex=x and x'x=e suffice. not: a left unit and right inverses suffice.
 from: ; Mathlib/Algebra/Group/MinimalAxioms.lean
@@ -639,7 +639,7 @@ why: finite G or a finite-type resolution (computability).
 origin: native
 compute: finite: resolutions by contracting homotopy, p-parts from Sylow; polycyclic and nilpotent
 engines: GAP: AbelianInvariantsMultiplier, SchurCover (https://github.com/gap-system/gap/blob/v4.14.0/lib/schur.gd) ; GAP hap: GroupHomology, ResolutionFiniteGroup, PrimePartDerivedFunctor (https://github.com/gap-packages/hap/blob/cdbd12785b7d/lib/hap.gd) ; Sage: homology, cohomology, homology_part, cohomology_part, poincare_series (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py)
-formal: mathlib groupHomology.H1AddEquivOfIsTrivial
+formal: mathlib groupHomology.H1AddEquivOfIsTrivial (H_1) ; new for Hopf's formula and the comparison with BG
 needs: 012.nerve 013.abelianization
 test: H_2((ℤ/2)²)=ℤ/2. not: H_2(G)=0 for every finite group.
 from: m:groups:cohomology m:groups:cohomology_part m:groups:homology m:groups:homology_part m:groups:poincare_series
@@ -678,7 +678,7 @@ why: none
 origin: derived 013.forget-to-monoids 012.delooping
 compute: all
 engines: none
-formal: mathlib CategoryTheory.SingleObj.groupoid
+formal: mathlib CategoryTheory.SingleObj.groupoid, CategoryTheory.SingleObj.mapHom ; new for the statement on connected groupoids
 needs: 012.delooping
 test: Fun(BG,Set) is 074. not: an equivalence BG≃BH gives G=H.
 from: ; Mathlib/CategoryTheory/SingleObj.lean

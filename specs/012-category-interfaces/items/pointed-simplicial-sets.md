@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Record the vertex.
 engines: Sage: SimplicialSets.ParentMethods.is_pointed, SimplicialSets.ParentMethods.set_base_point, SimplicialSets.Pointed.ParentMethods.base_point, SimplicialSets.Pointed.ParentMethods.base_point_map (https://doc.sagemath.org/html/en/reference/categories/sage/categories/simplicial_sets.html)
-formal: new (coslice under Δ⁰, mathlib CategoryTheory Under)
+formal: new (coslice under Δ⁰, CategoryTheory.Under)
 needs: simplicial-sets.simplicial-set 062.point
 test: Δ¹ has 2 base points, not isomorphic as pointed objects. not: every simplicial set can be pointed.
 from: op:simplicial_sets:SimplicialSets.ParentMethods.set_base_point op:simplicial_sets:SimplicialSets.ParentMethods.is_pointed cat:simplicial_sets:SimplicialSets.Pointed op:simplicial_sets:SimplicialSets.SubcategoryMethods.Pointed op:simplicial_sets:SimplicialSets.Pointed.ParentMethods.base_point op:simplicial_sets:SimplicialSets.Pointed.ParentMethods.base_point_map
@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Drop the vertex.
 engines: Sage: SimplicialSets.Pointed.Finite.ParentMethods.unset_base_point (https://doc.sagemath.org/html/en/reference/categories/sage/categories/simplicial_sets.html)
-formal: new (Under.forget)
+formal: new (CategoryTheory.Under.forget)
 needs: pointed-simplicial-sets.set-base-point
 test: ((S¹)_+ forgotten) has 2 components. not: preserves coproducts.
 from: op:simplicial_sets:SimplicialSets.Pointed.Finite.ParentMethods.unset_base_point

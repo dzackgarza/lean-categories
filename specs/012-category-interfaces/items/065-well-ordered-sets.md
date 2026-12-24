@@ -28,7 +28,7 @@ why: finite sums and products: truth, the sum of copies of 1 indexed by the dual
 origin: native
 compute: immediate.
 engines: none
-formal: lean-categories LeanCategories/Foundation/WellOrderedSets.lean WellOrderedSetCat.toLinearOrder
+formal: lean-categories LeanCategories.Foundation.WellOrderedSetCat.toLinearOrder
 needs: 065.is-well-ordered 009.linear-order
 test: ω ↦ ℕ with ≤. not: every countable linear order is in the image.
 from: api:065-A01 leaf:065-r01
@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: computable when the predecessors used are finitely many or f is evaluated lazily.
 engines: none
-formal: elsewhere Lean core: WellFounded.fix
+formal: mathlib WellFounded.fix (Lean core), WellFounded.fix_eq
 needs: 065.is-well-ordered 001.map
 test: f(n) = Σ_{m<n} f(m) + 1 gives 2^n on ℕ. not: such a rule determines f on ℤ.
 from: ; Mathlib Order/WellFounded.lean

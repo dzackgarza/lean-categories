@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib T2Space
+formal: new
 needs: 038.topological-commutative-monoid hausdorff-spaces.is-hausdorff
 test: addition Y×Y → Y is an arrow of Haus. not: every continuous map Y → Y is a homomorphism.
 from: ; mathematics
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: as 082.limit.
 engines: none
-formal: mathlib Pi.continuousMul
+formal: mathlib Pi.continuousMul (products, additive form by to_additive) ; new for equalizers and general limits
 needs: 082.limit 021.limit hausdorff-spaces.forget-to-topological-spaces
 test: R[[t]] = lim R[t]/t^n for discrete R. not: ⊕_ℕ ℤ is ∏_ℕ ℤ.
 from: ; mathematics
@@ -145,7 +145,7 @@ why: finitely many nonzero terms at each stage: truth, for discrete groups a sum
 origin: native
 compute: decidable stage by stage from a rule bounding the support at stage n; without such a rule only semidecidable.
 engines: none
-formal: mathlib PowerSeries.WithPiTopology.summable_of_tendsto_order_atTop_nhds_top
+formal: mathlib PowerSeries.WithPiTopology.summable_of_tendsto_order_atTop_nhds_top (power series) ; new for general inverse limits
 needs: 038.limit 038.has-sum
 test: (t^{n!})_n in R[[t]]. not: (1,1,1,…) in R[[t]] for R ≠ 0 discrete.
 from: api:038-A04 leaf:038-r04; Mathlib RingTheory/PowerSeries/PiTopology.lean

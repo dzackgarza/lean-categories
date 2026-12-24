@@ -15,7 +15,7 @@ why: automorphisms: x↦x, y↦y+x² do not preserve the set of variables
 origin: native
 compute: substitution
 engines: none
-formal: mathlib MvPolynomial.bind₁ ; MvPolynomial.bind₁_comp_bind₁
+formal: mathlib MvPolynomial.aeval, MvPolynomial.comp_aeval
 needs: 022.polynomial-ring
 test: k[x] with variable x and with x+1 are isomorphic objects with different variables; not: the ring R[S] determines |S| (R=k[x_1,x_2,…]: R[y]≅R).
 from: m:rings:Polynomial m:rings:MPolynomial m:rings:change_variable_name m:rings:variable_name m:rings:gens m:rings:ngens m:rings:gen m:rings:is_gen m:rings:polynomial_is_variable m:rings:gens_dict
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: dense for |S|=1, sparse dictionaries otherwise
 engines: Sage: coefficients (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial.pyx), monomials, exponents, constant_coefficient, monomial_coefficient, list (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; AbstractAlgebra: coeff, monomials, exponent_vectors (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/MPoly.jl) ; Macaulay2: coefficients, monomials (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; PARI: Vec, polcoef (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; Singular: coef (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm) ; SymPy: coeffs (https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py), monoms (https://github.com/sympy/sympy/blob/master/sympy/polys/polyclasses.py)
-formal: mathlib MvPolynomial.coeff ; MvPolynomial.support ; Polynomial.coeff ; MvPolynomial.constantCoeff
+formal: mathlib AddMonoidAlgebra.coeff (Polynomial and MvPolynomial are monoid algebras) ; MvPolynomial.support ; MvPolynomial.constantCoeff
 needs: 022.polynomial-ring 054.basis 001.finitely-supported-functions
 test: 3x²y−5: over ℤ support {(2,1),(0,0)}, 2 terms, constant coefficient −5; not: c_α(fg)=c_α(f)c_α(g).
 from: m:rings:coefficients m:rings:constant_coefficient m:rings:ConstantPolynomialSection m:rings:exponents m:rings:list m:rings:monomial m:rings:monomials m:rings:monomial_coefficient m:rings:monomial_coefficients m:rings:iterator_exp_coeff m:rings:number_of_terms m:rings:is_constant m:rings:is_monomial m:rings:is_term m:rings:Polynomial_generic_dense m:rings:base_ring cap:rings.core m:rings:variables
@@ -132,7 +132,7 @@ why: lc unit: x by 2x over ℤ has no such q,r; for K a field K[x] is Euclidean
 origin: native
 compute: long division; Newton inversion of the reversed divisor
 engines: Sage: quo_rem, pseudo_quo_rem (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_element.pyx) ; AbstractAlgebra: divrem (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/algorithms/GenericFunctions.jl), pseudodivrem (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Poly.jl) ; PARI: divrem (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: div (https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py), pdiv (https://github.com/sympy/sympy/blob/master/sympy/polys/polyclasses.py) ; Macaulay2: quotientRemainder (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/)
-formal: mathlib Polynomial.divModByMonicAux ; Polynomial.modByMonic_add_div
+formal: mathlib Polynomial.divByMonic, Polynomial.modByMonic, Polynomial.div_modByMonic_unique, Polynomial.modByMonic_add_div ; new for pseudo-division
 needs: polynomial-rings.leading-coefficient 022.adjoin-root
 test: x³=(x)(x²+1)+(−x); pseudo: 2²x²=(2x−1)(2x+1)+1; not: quotient and remainder exist for g=2x over ℤ.
 from: api:022-A09 leaf:022-r09 m:rings:quo_rem m:rings:pseudo_quo_rem m:rings:PolynomialRing_field
@@ -288,7 +288,7 @@ why: a_i−a_j units: over ℤ, f(0)=0,f(2)=1 has no solution with integer coeff
 origin: native
 compute: O(n²), or O(M(n)log n) by product trees
 engines: Sage: lagrange_polynomial, divided_difference (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/polynomial_ring.py), interpolation (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial_ring_base.pyx) ; AbstractAlgebra: interpolate (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/Poly.jl) ; PARI: polinterpolate (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: interpolate (https://github.com/sympy/sympy/blob/master/sympy/polys/polyfuncs.py) ; GAP: InterpolatedPolynomial (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib Lagrange.interpolate ; Lagrange.basis
+formal: mathlib Lagrange.interpolate, Lagrange.basis ; new for the Newton form and several variables
 needs: 022.evaluation principal-ideal-domains.chinese-remainder 023.is-field
 test: (0,1),(1,2),(2,5): x²+1; not: f of degree ≤n+1 is unique.
 from: m:rings:lagrange_polynomial m:rings:divided_difference m:rings:interpolation

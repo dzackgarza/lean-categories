@@ -54,7 +54,7 @@ why: none
 origin: derived 088.forget-to-groups 013.forget-to-monoids
 compute: all
 engines: none
-formal: new Iso.refl
+formal: new CategoryTheory.Iso.refl
 needs: 088.forget-to-groups 088.forget-to-commutative-monoids 013.forget-to-monoids 021.forget-to-monoids
 test: both give the same unit. not: ring multiplication gives a third route.
 from: ; route comparison
@@ -93,7 +93,7 @@ why: finitely many factors for ⊕=∏ (truth).
 origin: derived 088.forget-to-commutative-monoids 021.biproduct
 compute: all
 engines: GAP: DirectProduct (https://github.com/gap-system/gap/blob/v4.14.0/lib/gprd.gd) ; Oscar: direct_product (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/experimental/GModule/src/Cohomology.jl)
-formal: mathlib AddCommGrpCat.biprodIsoProd
+formal: mathlib AddCommGrpCat.biprodIsoProd (two summands), DirectSum.toAddMonoid (any family)
 needs: 021.biproduct 088.to-modules 088.forget-to-commutative-monoids
 test: ℤ/2⊕ℤ/3≅ℤ/6. not: it is the coproduct in Grp.
 from: api:088-A02 leaf:088-r02 api:013-A05 leaf:013-r05
@@ -145,7 +145,7 @@ why: none
 origin: derived 088.forget-to-groups 013.free-adjunction
 compute: all S with decidable equality, sparse vectors
 engines: GAP: FreeAbelianGroup (https://github.com/gap-system/gap/blob/v4.14.0/grp/basic.gd) ; Oscar: free_abelian_group (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/group_constructors.jl)
-formal: mathlib AddCommGrpCat.adj ; FreeAbelianGroup.lift
+formal: mathlib AddCommGrpCat.adj ; FreeAddCommGroup.lift
 needs: 013.free-group 013.abelianization 001.finitely-supported-functions 088.forget-to-groups
 test: ℤ^{(P)}≅(ℚ_{>0},·) for P the primes. not: ℤ^S is free for infinite S.
 from: api:088-A03 leaf:088-r03 op:groups:Groups.Commutative.free op:groups:Groups.free
@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: finitely generated: only 0
 engines: none
-formal: mathlib AddCommGrpCat.injective_of_divisible
+formal: mathlib AddCommGrpCat.injective_of_isDivisibleBy
 needs: 088.abelian-group 088.torsion-subgroup
 test: ℚ/ℤ is divisible. not: ℤ is.
 from: ; Mathlib/Algebra/Category/Grp/Injective.lean

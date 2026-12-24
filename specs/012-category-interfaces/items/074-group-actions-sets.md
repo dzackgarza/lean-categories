@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: all
 engines: GAP: RegularActionHomomorphism (https://github.com/gap-system/gap/blob/v4.14.0/lib/ghom.gd) ; GAP: OnLeftInverse, OnRight, OnPoints (https://github.com/gap-system/gap/blob/v4.14.0/lib/oprt.gd) ; Oscar: regular_action_homomorphism (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/action.jl)
-formal: mathlib MulAction.toPermHom
+formal: mathlib Action.leftRegular, ConjAct ; new for the action of G×G
 needs: 074.free 013.conjugation
 test: left translation is free and transitive. not: conjugation is transitive for G≠1.
 from: api:074-A03 leaf:074-r03 m:groups:is_regular ; action-library conventions
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: new
+formal: mathlib Action.trivial (on objects) ; new for the functor and its image
 needs: 074.g-set
 test: Hom_G(Triv S,X)=Map(S,X^G). not: Triv(G) is the regular G-set.
 from: api:074-A02 leaf:074-r02
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: test on generators; finite X or solving equations for linear actions
 engines: Sage: fixed_points (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/permgroup.py) ; GAP: Orbits (https://github.com/gap-system/gap/blob/v4.14.0/lib/oprt.gd)
-formal: mathlib MulAction.fixedPoints
+formal: mathlib MulAction.fixedPoints ; new for Hom_G(G/H,X) and the action of N_G(H)/H
 needs: 074.trivial-action 074.cosets-as-g-sets
 test: conjugation: U(G)^G=Z(G). not: X^G≠∅ for each nonempty X.
 from: api:074-A02 leaf:074-r02 m:groups:fixed_points
@@ -132,7 +132,7 @@ why: finite X,Y for listing (computability).
 origin: native
 compute: finite
 engines: none
-formal: mathlib Action.functorCategoryEquivalence
+formal: mathlib Action.functorCategoryEquivalence (reduction to a functor category) ; new for the formulas
 needs: 074.limits-colimits
 test: (Y^X)^G=Hom_G(X,Y). not: the axiom of choice holds in it (G→1 has no section for G≠1).
 from: ; presheaf topos on BG
@@ -145,7 +145,7 @@ why: finite index of q(H) for finite q_!X (truth).
 origin: native
 compute: all for q^*; induction by a transversal
 engines: GAP: RestrictedPerm (https://github.com/gap-system/gap/blob/v4.14.0/lib/memory.gi)
-formal: mathlib Action.res
+formal: mathlib Action.res ; new for the two adjoints
 needs: 074.g-set 074.orbits
 test: Ind of a point from H is G/H. not: q^*(G/H) for q: 1→G determines H.
 from: api:074-A01 leaf:074-r01 api:074-A05 leaf:074-r05
@@ -197,7 +197,7 @@ why: a total order or partition refinement on finite structures (computability).
 origin: native
 compute: least image of a set; graphs and codes; Hermite form for GL_n(ℤ) acting on matrices
 engines: Sage: canonical_relabeling (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/perm_gps/partn_ref/refinement_binary.pyx)
-formal: mathlib MulAction.orbitRel
+formal: mathlib MulAction.orbitRel, Quotient.out (a chosen section) ; new for the transporting elements
 needs: 074.orbits 074.transporter 009.linear-order
 test: the least vector for S_n on ℕ^n is the sorted one. not: c is equivariant for the given action.
 from: m:groups:canonical_form cap:groups.partition-refinement
@@ -249,7 +249,7 @@ why: none
 origin: native
 compute: as 040
 engines: GAP: FactorCosetAction (https://github.com/gap-system/gap/blob/v4.14.0/lib/factgrp.gd)
-formal: mathlib MulAction.ofQuotientStabilizer
+formal: mathlib MulAction.ofQuotientStabilizer ; new for the maps between coset spaces and the orbit category
 needs: 074.orbit-stabilizer 040.cosets 040.normalizer
 test: Aut_G(G/1)≅G. not: G/H≅G/K whenever |H|=|K|.
 from: ; tom Dieck

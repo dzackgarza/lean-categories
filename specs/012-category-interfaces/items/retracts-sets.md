@@ -41,7 +41,7 @@ why: choice for essential surjectivity (truth).
 origin: native
 compute: identity on data.
 engines: none
-formal: mathlib CategoryTheory.IsSplitEpi
+formal: new
 needs: retracts-sets.retract 073.from-surjection
 test: over [3]→[2], 0,1↦0,2↦1 there are 2 objects. not: it is full (a map of quotients need not respect the sections).
 from: none ; survey 1.9

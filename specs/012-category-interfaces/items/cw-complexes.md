@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Drop the filtration.
 engines: none
-formal: mathlib Topology.CWComplex
+formal: new, for mathlib Topology.CWComplex
 needs: cw-complexes.complex
 test: S¹ carries CW structures with n vertices and n edges for each n ≥ 1. not: full.
 from:  ; cellular approximation

@@ -197,7 +197,7 @@ why: finite dimensional: duality D; minimal presentations
 origin: native
 compute: minimal presentation, transpose, dual; sequence from a socle element of Ext^1
 engines: QPA: DTr, TrD (https://github.com/gap-packages/qpa/blob/master/lib/functors.gd) ; QPA: AlmostSplitSequence (https://github.com/gap-packages/qpa/blob/master/lib/moduleARtheory.gd) ; QPA: TransposeOfModule (https://github.com/gap-packages/qpa/blob/master/lib/functors.gd) ; Sage: AR_translate (https://github.com/sagemath/sage/blob/develop/src/sage/quivers/representation.py)
-formal: new from ProjectiveResolution and Module.Dual
+formal: new from CategoryTheory.ProjectiveResolution and Module.Dual
 needs: quiver-representations.change-of-quiver quiver-representations.radical-socle-top 081.ext-tor
 test: A₂: 0→S_2→P_1→S_1→0 ; not: τ of a projective is nonzero
 from: cap:quivers.ar-and-algebra; Auslander–Reiten–Smalø

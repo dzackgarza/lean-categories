@@ -54,7 +54,7 @@ why: finite shapes: the product of ℕ copies of [2] in Sets is uncountable, and
 origin: native
 compute: with enumerations: 046.fibre-traversal.
 engines: none
-formal: mathlib CategoryTheory.Limits.Types.limitCone, Set.Countable.mono
+formal: mathlib CategoryTheory.Limits.Types.limitCone, Set.Countable.mono (the ingredients) ; new for the category of countable sets
 needs: 045.closure 001.limit
 test: the equalizer of two maps ℤ→ℤ is countable. not: CountableSets has all countable products.
 from: api:045-A05 leaf:045-r05 ; survey 1.2
@@ -109,7 +109,7 @@ engines: none
 formal: mathlib Nat.Subtype.orderIsoOfNat, nonempty_equiv_of_countable, Denumerable.ofEncodableOfInfinite
 needs: 045.countable
 test: the primes are in bijection with ℕ. not: every infinite set is in bijection with ℕ.
-from: api:045-A04 leaf:045-r04 ; Mathlib.Logic.Denumerable
+from: api:045-A04 leaf:045-r04 ; Mathlib.Basic.Denumerable
 
 ### 045.choose-enumeration
 kind: functor

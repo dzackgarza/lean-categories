@@ -719,7 +719,7 @@ Budget: 2h
     requirements = ["FR-050"]
     evidence = {"pending": "the commit that implements T082 and the passing recipes of its acceptance"}
     goals = []
-    description = "Complete the registered row `lim.groups.product` (FR-050): `standardization := diagramIsoPair`, `dataConstructor := BinaryFan.mk`, with the cone `groupProductFan` and its proof `groupProductIsLimit`."
+    description = "Complete the registered row `lim.groups.product` (FR-050): `standardization := diagramIsoPair`, `dataConstructor := BinaryFan.mk`, with the cone `groupProductFan` and its proof `groupProductIsLimit`. The row and its two fields are already in `LeanCategories/Catalogue/Semantics/Limits/Registration.lean`; the task writes the test file named in the acceptance and corrects the row only where a test fails."
     acceptance = "In LeanCategories/Algebra/GroupProductTests.lean: the value of the row at ℤ/2 and ℤ/3 is ℤ/2 × ℤ/3 with both projections; a pair of homomorphisms from a group T gives exactly one homomorphism to it; the entry of COMPLAINTS.md closes."
 
 ### Unit 49: T085

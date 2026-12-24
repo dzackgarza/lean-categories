@@ -54,7 +54,7 @@ why: none
 origin: derived decomposed-abelian-groups.forget-decomposition 088.forget-to-groups decomposed-abelian-groups.forget-to-generated-groups generated-groups.forget-to-groups
 compute: all
 engines: none
-formal: new Iso.refl
+formal: new CategoryTheory.Iso.refl
 needs: decomposed-abelian-groups.forget-decomposition decomposed-abelian-groups.forget-to-generated-groups generated-groups.forget-to-groups 088.forget-to-groups
 test: both give A. not: the matrix category is a third route.
 from: ; route comparison
@@ -93,7 +93,7 @@ why: chosen decompositions on both sides: a homomorphism alone has no matrix (tr
 origin: native
 compute: all; kernel, image, cokernel, lift by Hermite and Smith forms
 engines: Hecke: kernel (https://github.com/thofma/Hecke.jl/blob/5b51e916e012/src/AssociativeAlgebraLattice/Map/Basics.jl) ; Hecke: image (https://github.com/thofma/Hecke.jl/blob/5b51e916e012/src/AlgAss/AlgGrp.jl) ; Hecke: cokernel (https://github.com/thofma/Hecke.jl/blob/5b51e916e012/src/GrpAb/Map.jl) ; Oscar: matrix (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/experimental/GModule/src/Cohomology.jl) ; Sage: kernel, image (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/abelian_gps/abelian_group_morphism.py)
-formal: mathlib LinearMap.toMatrix
+formal: mathlib LinearMap.toMatrix (free modules) ; new for cyclic summands and entries modulo e_j
 needs: decomposed-abelian-groups.decomposition matrices-r.matrix 088.equalizer 088.coequalizer
 test: ℤ/2→ℤ/4 is (2). not: (1) defines ℤ/2→ℤ/4.
 from: m:groups:AbelianGroupMorphism cap:groups.finitely-generated-abelian

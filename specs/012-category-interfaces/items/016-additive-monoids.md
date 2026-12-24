@@ -28,7 +28,7 @@ why: none
 origin: derived 016.multiplicative 012.forget-to-semigroups
 compute: all
 engines: none
-formal: mathlib MonCat.hasForgetToSemigroup (additive form by to_additive)
+formal: mathlib MonCat.hasForgetToSemigroup (additive version by to_additive)
 needs: 016.additive-monoid 016.multiplicative 012.forget-to-semigroups 015.additive-semigroup
 test: creates limits. not: a map preserving + between additive monoids preserves 0.
 from: api:016-A02 leaf:016-r02
@@ -54,7 +54,7 @@ why: none
 origin: derived 016.multiplicative 012.forget-to-semigroups
 compute: all
 engines: none
-formal: new Iso.refl
+formal: new CategoryTheory.Iso.refl
 needs: 016.multiplicative 016.forget-to-additive-semigroups 015.multiplicative 012.forget-to-semigroups
 test: both forget the unit. not: they differ by a sign.
 from: ; route comparison
@@ -67,7 +67,7 @@ why: none
 origin: derived 016.multiplicative 012.one
 compute: all
 engines: GAP: Zero (https://github.com/gap-system/gap/blob/v4.14.0/lib/addmagma.gd) ; Sage: zero (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/additive_magmas.py)
-formal: mathlib MonoidHom.map_one (additive form by to_additive)
+formal: mathlib AddMonoidHom.map_zero
 needs: 012.one 016.multiplicative
 test: 0 of A×B is (0,0). not: 0 is absorbing for +.
 from: api:016-A02 leaf:016-r02

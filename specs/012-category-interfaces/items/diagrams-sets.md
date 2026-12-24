@@ -67,7 +67,7 @@ why: connected: for J=∅ all transformations between constants are equal; for t
 origin: native
 compute: total.
 engines: none
-formal: mathlib CategoryTheory.Functor.const, CategoryTheory.IsConnected
+formal: mathlib CategoryTheory.Functor.const, CategoryTheory.Limits.constLimAdj, CategoryTheory.Limits.colimConstAdj ; new for the values on constant diagrams
 needs: diagrams-sets.diagram categories.connected-components
 test: J with 2 components: lim Δ[3] has 9 elements. not: colim ΔX≅X for every J.
 from: none ; Mathlib.CategoryTheory.Limits.IsConnected
@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: coequalizer of ⊔_{u:j→k}D(j)×J(k,−)⇉⊔_jD(j)×J(j,−).
 engines: none
-formal: mathlib CategoryTheory.Presheaf.colimitOfRepresentable
+formal: mathlib CategoryTheory.denseAtUliftYoneda
 needs: diagrams-sets.yoneda diagrams-sets.colimit-functor
 test: J=1: X is the coproduct of X copies of 1. not: every D is a coproduct of representables (the fixed-point set 1 with ℤ/2-action).
 from: none ; Mathlib.CategoryTheory.Limits.Presheaf

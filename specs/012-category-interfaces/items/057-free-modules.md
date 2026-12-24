@@ -67,7 +67,7 @@ why: counterexamples: (2,x) ⊆ ℤ[x] is not free; over ℤ/6 the summand 3ℤ/
 origin: derived 053.direct-sum 053.tensor 053.base-change
 compute: bases of the results from bases of the inputs.
 engines: none
-formal: mathlib Module.Free.of_equiv [Mathlib/LinearAlgebra/FreeModule/Basic.lean:126]
+formal: mathlib Module.Free.directSum, Module.Free.tensor, Module.Free.of_equiv [Mathlib/LinearAlgebra/FreeModule/Basic.lean:126] ; new for extensions and the characterization by submodules
 needs: 057.free 053.direct-sum 053.tensor 053.base-change
 test: ℤ[x]⊕ℤ² is free. not: a direct product of free ℤ-modules is free.
 from: m:based:direct_sum
@@ -93,7 +93,7 @@ why: division ring by the converse. Infinite dimension: existence needs Zorn's l
 origin: derived 053.extend-to-basis
 compute: finite-dimensional: row reduction.
 engines: GAP: BaseSteinitzVectors (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/matrix.gd#L1484) ; AbstractAlgebra: rref (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L2582)
-formal: mathlib Module.Basis.extend [Mathlib/LinearAlgebra/Basis/VectorSpace.lean:55]
+formal: mathlib Module.Free.of_divisionRing, Module.Basis.extend [Mathlib/LinearAlgebra/Basis/VectorSpace.lean:55] ; new for the converse
 needs: 057.free 053.extend-to-basis
 test: ℝ is a free ℚ-module of dimension 2^ℵ_0. not: every module over ℤ/4 is free.
 from: m:based:VectorSpace m:based:base_field m:based:matrix_over_field
@@ -106,7 +106,7 @@ why: strict: (2,1+√−5) ⊆ ℤ[√−5] is projective, not free; ℚ is flat
 origin: native
 compute: 057.free on the classes where it is decidable.
 engines: Macaulay2: isFreeModule (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/functions/isFreeModule-doc.m2#L6)
-formal: new: instance Module.Free → Module.Projective → Module.Flat in Mathlib (unnamed)
+formal: mathlib Module.Projective.of_free, Module.Flat.of_projective, Module.Flat.isTorsionFree, Module.free_of_flat_of_isLocalRing (finite modules) ; new for strictness, Kaplansky's theorem and polynomial rings
 needs: 057.free
 test: ℤ^(ℕ) is flat over ℤ. not: every finitely generated torsion-free module over k[x,y] is free.
 from: none ; survey 5.4

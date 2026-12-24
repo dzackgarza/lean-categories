@@ -107,7 +107,7 @@ why: none
 origin: native
 compute: Combine lattice isometries with preservation of the period.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.MarkedWeightTwoHodgeData
+formal: new
 needs: hodge-structures.polarization 034.orthogonal-group
 test: −1. not: every isometry of the lattice is a Hodge isometry.
 from:  ; spec 003 FR-024 Hodge isometries

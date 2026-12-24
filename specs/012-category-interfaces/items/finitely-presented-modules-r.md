@@ -41,7 +41,7 @@ why: Coherent (truth): for R=K[x_1,x_2,..]/(x_1x_i, i>=1), the kernel of x_1:R->
 origin: native
 compute: cokernels: matrices are concatenated.
 engines: none
-formal: lean-categories LeanCategories.Modules.FinitelyPresentedModuleCat
+formal: lean-categories LeanCategories.Modules.Mathlib.FinitelyPresentedModuleCat
 needs: finitely-presented-modules-r.from-presentation 025.cokernel 025.coherent
 test: Z/2->Z/4 has cokernel Z/2. not: every finitely generated module is an object.
 from: cat:modules:Modules.FinitelyPresented op:modules:Modules.SubcategoryMethods.FinitelyPresented ; standard theory

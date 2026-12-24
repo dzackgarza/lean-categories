@@ -145,7 +145,7 @@ why: none
 origin: derived 022.adjoin-root 022.evaluation
 compute: Taylor shift
 engines: none
-formal: mathlib Polynomial.taylor ; AdjoinRoot.algEquivOfEq
+formal: mathlib Polynomial.taylorEquiv (the automorphism x↦x+c) ; new for the induced isomorphism of the quotients
 needs: 022.adjoin-root 022.evaluation
 test: F3[x]/(x²+1)≅F3[y]/(y²+2y+2) by x̄↦ȳ+1; not: x̄↦ȳ defines this isomorphism.
 from: api:022-A06 leaf:022-r06 api:022-A07 leaf:022-r07 api:023-A04 leaf:023-r04 api:023-A05 leaf:023-r05
@@ -275,7 +275,7 @@ why: generating 1: the equalizer statement fails if they do not generate 1 (ℤ�
 origin: derived 022.localization 022.adjoin-root
 compute: presentation immediate
 engines: Oscar: powers_of_element (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-localizations.jl), localization (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/localization_interface.jl) ; Macaulay2: localize (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/)
-formal: mathlib Localization.Away ; IsLocalization.Away.lift
+formal: mathlib Localization.Away, IsLocalization.Away.lift ; new for the equalizer of a covering family
 needs: 022.localization 022.adjoin-root 022.limit
 test: ℚ[x,y]/(xy) localized at x is ℚ[x,1/x]; not: R→R_f is injective for every f.
 from: api:022-A15 leaf:022-r15
@@ -301,7 +301,7 @@ why: domain for a field: k[x]/(x²) is its own total ring of fractions; reduced 
 origin: derived 022.localization 020.regular-elements
 compute: affine algebras via annihilators and minimal primes
 engines: AbstractAlgebra: total_ring_of_fractions (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/TotalFraction.jl) ; Macaulay2: frac (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/)
-formal: mathlib FractionRing ; IsFractionRing
+formal: mathlib FractionRing, IsFractionRing ; new for the product over the minimal primes
 needs: 022.localization 020.regular-elements
 test: Q(ℤ×ℤ)=ℚ×ℚ; not: Q(ℤ/4) is a field (it is ℤ/4).
 from: Mathlib RingTheory/Localization/FractionRing
@@ -548,7 +548,7 @@ why: commutativity: reversal symmetry fails otherwise (ab+1 against ba+1)
 origin: native
 compute: linear recurrence
 engines: Sage: continuant (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py)
-formal: mathlib GenContFract.contsAux
+formal: mathlib GenContFract.contsAux (over a division ring) ; new for the polynomials over a commutative ring and the symmetry
 needs: 020.matrix-ring 020.operations
 test: K(1,2,3)=10; not: K(1,2,3)=9.
 from: cap:continued-fractions.continuant
@@ -613,7 +613,7 @@ why: finite free: the expansion needs finitely many coordinates; for T=R[x] base
 origin: native
 compute: substitution and expansion in a basis
 engines: Sage: weil_restriction (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/polynomial/multi_polynomial_ideal.py)
-formal: new (adjunction from Algebra.TensorProduct and Module.Free)
+formal: new (adjunction from TensorProduct and Module.Free)
 needs: 022.coproduct 022.hom-from-presentation 054.basis 056.coordinates
 test: Res_{ℂ/ℝ} of ℂ[z]/(z²+1) is ℝ[x,y]/(x²−y²+1, 2xy); not: it is ℝ[x]/(x²+1).
 from: m:rings:weil_restriction ; Mathlib RingTheory/WeilRestriction where present

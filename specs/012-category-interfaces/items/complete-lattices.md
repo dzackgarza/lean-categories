@@ -28,7 +28,7 @@ why: none
 origin: derived complete-lattices.forget-to-bounded-lattices 008.supremum
 compute: finite S or closed forms; for an infinite S given by a program not computable.
 engines: none
-formal: elsewhere Lean core/Mathlib class field SupSet.sSup in Mathlib Order/SetNotation.lean
+formal: mathlib SupSet.sSup, InfSet.sInf, isLUB_sSup
 needs: complete-lattices.is-complete
 test: ⋁ of the primes in (ℕ,∣) is 0. not: ⋁{2,4,8,…} = 8 in (ℕ,∣).
 from: ; Mathlib Order/CompleteLattice/Defs.lean

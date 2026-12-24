@@ -223,7 +223,7 @@ why: finite I: for A=R[t] the transpose of the product maps A^∨ to (A⊗A)^∨
 origin: derived 025.dual coalgebras-r.dual-of-algebra
 compute: transpose of the table
 engines: Sage: dual (https://github.com/sagemath/sage/blob/develop/src/sage/categories/algebras.py)
-formal: mathlib Module.Basis.dualBasis
+formal: mathlib Module.Basis.dualBasis ; new for the coalgebra
 needs: algebras-with-basis.from-structure-constants 025.dual coalgebras-r.dual-of-algebra
 test: (R×R)^∨ has two group-like basis elements ; not: the dual of every algebra is a coalgebra
 from: cat:algebras:Algebras.DualObjects

@@ -275,7 +275,7 @@ why: none
 origin: native
 compute: finite B.
 engines: none
-formal: mathlib CompleteAtomicBooleanAlgebra (the equivalence of categories is new)
+formal: mathlib CompleteAtomicBooleanAlgebra, CompleteAtomicBooleanAlgebra.toSetOfIsAtom (the isomorphism with the power set of the atoms) ; new for the equivalence of categories
 needs: 007.atoms 007.power-set
 test: 𝒫(ℕ) ↔ ℕ. not: every complete Boolean algebra is a power set (regular open sets of ℝ).
 from: ; mathematics
@@ -288,7 +288,7 @@ why: finiteness: truth, infinite B need not be complete or atomic.
 origin: native
 compute: both directions.
 engines: none
-formal: mathlib fintypeToFinBoolAlgOp
+formal: mathlib fintypeToFinBoolAlgOp (the functor 𝒫) ; new for its inverse At and the equivalence
 needs: 007.complete-atomic-duality
 test: divisors of 30 ↔ {2,3,5}. not: a Boolean algebra with 6 elements exists.
 from: ; Mathlib Order/Category/FinBoolAlg.lean

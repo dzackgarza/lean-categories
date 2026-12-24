@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Projection.
 engines: none
-formal: mathlib CategoryTheory.Arrow.leftFunc
+formal: mathlib CategoryTheory.Arrow.leftFunc ; new for the identity-arrow functor and the two adjunctions
 needs: 033.arrow
 test: source(⟨1⟩ → ⟨1,1⟩) = ⟨1⟩. not: source ⊣ id.
 from: api:033-A01 leaf:033-r01
@@ -42,7 +42,7 @@ why: none
 origin: native
 compute: Projection.
 engines: none
-formal: mathlib CategoryTheory.Arrow (second projection)
+formal: mathlib CategoryTheory.Arrow.rightFunc ; new for the adjunction
 needs: 033.arrow
 test: target(⟨1⟩ → ⟨1,1⟩) = ⟨1,1⟩. not: target preserves binary products of arrows (they do not exist in general).
 from: api:033-A01 leaf:033-r01

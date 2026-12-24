@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: as displayed
 engines: Sage: reduced_norm (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/quatalg/quaternion_algebra_element.pyx) ; Hecke: normred (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AlgQuat.jl) ; SymPy: norm, inverse (https://github.com/sympy/sympy/blob/master/sympy/algebras/quaternion.py)
-formal: mathlib Quaternion.normSq (case ℝ-type parameters)
+formal: mathlib Quaternion.normSq (a = c = -1, b = 0) ; new for general parameters
 needs: quaternion-algebras.conjugation semisimple-algebras.reduced-norm-trace
 test: N(1+i)=2 for a=−1,b=0 ; not: N(p+q)=N(p)+N(q)
 from: cap:quaternions.reduced-norm
@@ -145,7 +145,7 @@ why: none
 origin: native
 compute: Gram matrix: b=0: diag(2,−2a,−2c,2ac)
 engines: Sage: inner_product_matrix, pair (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/quatalg/quaternion_algebra.py)
-formal: mathlib QuadraticMap.polarBilin
+formal: mathlib QuadraticMap.polarBilin (of any quadratic form) ; new for the norm form and its determinant
 needs: quaternion-algebras.reduced-trace quaternion-algebras.reduced-norm
 test: (i,i)=2N(i) ; not: Trd(p̄q)=Trd(pq)
 from: cap:quaternions.trace-pairing
@@ -197,7 +197,7 @@ why: c∈R^×, S étale for Azumaya
 origin: native
 compute: direct
 engines: Sage: clifford_algebra (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/clifford_algebra.py) ; Sage: quaternion_algebra (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/quatalg/quaternion_algebra.py)
-formal: mathlib CliffordAlgebraQuaternion.equiv
+formal: mathlib CliffordAlgebraQuaternion.equiv (b = 0) ; new for the even algebra of a ternary form and étale S/R
 needs: quaternion-algebras.from-parameters 075.clifford-algebra 075.clifford-even-subalgebra semisimple-algebras.crossed-product
 test: Cl(−x²−y²)=ℍ ; not: every rank 4 algebra with involution is of this form
 from: survey; Mathlib/LinearAlgebra/CliffordAlgebra/Equivs.lean

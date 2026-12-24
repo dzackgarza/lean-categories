@@ -68,7 +68,7 @@ why: G finite: truth, for g a unipotent isometry fixing e ∈ L^G ∩ (L^G)^⊥ 
 origin: native
 compute: Kernel of (g_i − 1)_i.
 engines: Oscar: invariant_lattice, coinvariant_lattice, invariant_coinvariant_pair (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/NumberTheory/QuadFormAndIsom/latwithisom.md)
-formal: mathlib Representation.invariants
+formal: mathlib Representation.invariants ; new for the coinvariant lattice, primitivity and the index
 needs: equivariant-lattices.action 034.orthogonal-complement
 test: (U,swap): L^G = ⟨2⟩, L_G = ⟨−2⟩, index 2. not: L = L^G⊥L_G always.
 from: api:034-A10 leaf:034-r10 ; spec 003 FR-014 invariant and coinvariant lattices
@@ -81,7 +81,7 @@ why: none
 origin: derived equivariant-lattices.action 034.discriminant-representation
 compute: Matrices modulo the relation lattice.
 engines: Oscar: index_image_discriminant_representation_coinvariant (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/OscarDB/src/LeechPairs.jl)
-formal: lean-categories LeanCategories.Lattices.Valued.OrthogonalGroup.discriminantRepresentation
+formal: lean-categories LeanCategories.Lattices.Valued.OrthogonalGroup.discriminantRepresentation ; new for the unimodular case
 needs: equivariant-lattices.invariant 034.primitive-glue
 test: For (U,swap): both groups are ℤ/2. not: G acts trivially on A_L for every L.
 from:  ; spec 003 FR-014 discriminant action

@@ -288,7 +288,7 @@ why: Projectivity (truth): prod_p Z/p over Z does not split. Domain (truth): the
 origin: derived 025.torsion-free-quotient 025.split-sequence
 compute: lift a basis of the free quotient.
 engines: none
-formal: mathlib Submodule.exists_isInternal_prime_power_torsion_of_pid
+formal: mathlib Module.projective_lifting_property, Submodule.torsion ; new for the decomposition and the torsor of sections
 needs: 025.torsion-free-quotient 025.split-sequence 025.is-projective
 test: In Z+Z/2 the images of 1|->(1,0) and 1|->(1,1) are two choices of F. not: F is unique.
 from: api:028-A09 leaf:028-r09 api:048-A08 leaf:048-r09 ; Mathlib, the declaration under formal
@@ -314,7 +314,7 @@ why: Pairwise coprime, finitely many (truth): Z->prod_p Z/p is not onto.
 origin: derived 025.direct-sum 025.product 025.quotient
 compute: total; the inverse uses e_i with e_i=1 mod I_i and 0 mod I_j.
 engines: none
-formal: mathlib Submodule.quotientPi
+formal: mathlib Submodule.quotientPi (finite products) ; new for infinite sums and products
 needs: 025.direct-sum 025.product 025.quotient 047.coprime-and-crt
 test: Z/6=Z/2 x Z/3. not: M/(S∩T)=M/S x M/T for all S,T.
 from: ; Mathlib, the declaration under formal

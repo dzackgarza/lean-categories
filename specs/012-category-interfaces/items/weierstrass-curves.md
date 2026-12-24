@@ -107,7 +107,7 @@ why: class group: truth, obstruction over number fields; over ℤ always exists
 origin: native
 compute: Tate; Laska–Kraus–Connell.
 engines: Sage: EllipticCurve_rational_field.minimal_model, EllipticCurve_number_field.global_minimal_model (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_rational_field.html); PARI: ellminimalmodel, ellintegralmodel (https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html)
-formal: mathlib WeierstrassCurve.IsMinimal
+formal: mathlib WeierstrassCurve.IsMinimal (discrete valuation rings) ; new for the global model
 needs: weierstrass-curves.change dedekind-domains.class-group
 test: y² = x³+64 is nonminimal at 2 and isomorphic to y² = x³+1. not: v(Δ) ≥ 12 implies nonminimal (type I_12).
 from: cap:elliptic.global-minimal-model

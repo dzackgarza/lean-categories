@@ -29,7 +29,7 @@ why: none
 origin: native
 compute: Identity on data.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat
+formal: lean-categories LeanCategories.Lattices.Valued.integralLatticeForget (to modules), LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat ; new for full faithfulness
 needs: 034.lattice 032.fixed-value
 test: FF(E8) has carrier ℤ^8. not: FF is essentially surjective onto symmetric forms.
 from: api:034-A01 leaf:034-r01 api:031-A06 leaf:031-r06 ; spec 003 FR-001
@@ -81,7 +81,7 @@ why: none
 origin: derived 034.forget-form 032.base-change
 compute: Same Gram matrix over K.
 engines: Hecke: rational_span (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: lean-categories LeanCategories.Lattices.Valued.baseChangeBilWForm
+formal: lean-categories LeanCategories.Lattices.Valued.baseChangeIntegral, LeanCategories.Lattices.Valued.baseChangeIntegralCarrierEquiv ; new for nondegeneracy over the fraction field
 needs: 034.forget-form 032.base-change
 test: A1 ⊗ ℚ = ⟨2⟩. not: L ↦ V is injective on isometry classes: ⟨1⟩ and ⟨4⟩ over ℤ.
 from: m:forms:ambient_vector_space ; spec 003 FR-001
@@ -94,7 +94,7 @@ why: none
 origin: native
 compute: Identity on coordinates.
 engines: none
-formal: new (localization at the generic point)
+formal: lean-categories LeanCategories.Lattices.Valued.rationalization (the functor) ; new for the comparison
 needs: 034.rational-space 034.to-rational-lattices rational-lattices.ambient
 test: At A1 it is the identity of ⟨2⟩ over ℚ. not: it is an isometry L → V.
 from:  ; spec 003 FR-001
@@ -107,7 +107,7 @@ why: none
 origin: native
 compute: Identity on data.
 engines: Magma: IsIntegral (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat
+formal: lean-categories LeanCategories.Lattices.Valued.rationalization ; new for full faithfulness and the image
 needs: 034.rational-space rational-lattices.lattice rational-lattices.integral
 test: The image of A2 has scale ℤ. not: its essential image contains A2^#.
 from: m:forms:has_integral_Gram_matrix ; spec 003 FR-002
@@ -133,7 +133,7 @@ why: none
 origin: native
 compute: Diagonal of a Gram matrix.
 engines: Sage: GenusSymbol_global_ring.is_even, QuadraticForm.is_odd (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/genera/genus.html); Hecke: iseven (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md); Magma: IsEven (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: mathlib Even (applied to b(x,x) for all x)
+formal: lean-categories LeanCategories.Lattices.Valued.IsEven, LeanCategories.Lattices.Valued.isEven_of_basis
 needs: 034.norm
 test: A2 is even and ⟨1⟩ is odd. not: a ℤ-lattice whose Gram matrix has even diagonal can take an odd norm.
 from: m:forms:is_even m:forms:is_odd m:forms:parity
@@ -146,7 +146,7 @@ why: even: truth, ⟨1⟩ over ℤ would give q(1) = ½
 origin: native
 compute: Halve the diagonal.
 engines: Sage: FreeQuadraticModule_integer_symmetric.quadratic_form (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html)
-formal: mathlib QuadraticMap.associated (when 2 is invertible)
+formal: lean-categories LeanCategories.Lattices.Valued.EvenLatticeCat ; mathlib QuadraticMap.associated (when 2 is invertible) ; new for the isomorphism of categories
 needs: 034.even quadratic-modules.polar
 test: A2 ↦ x² − xy + y². not: ⟨1⟩ ↦ x² with polar form ⟨1⟩.
 from: m:forms:quadratic_form
@@ -198,7 +198,7 @@ why: none
 origin: native
 compute: Matrix G on coordinates.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.metricDual (comparison with the module dual)
+formal: lean-categories LeanCategories.Lattices.Valued.metricDualToValueDual, LeanCategories.Lattices.Valued.rieszToMetricDual_metricDualToValueDual, LeanCategories.Lattices.Valued.discriminantCarrierEquivDefect
 needs: 034.metric-dual 031.left-defect
 test: For ⟨n⟩ both quotients are ℤ/n. not: the comparison is an isometry for the dot form on L^*.
 from: api:034-A05 leaf:034-r05 ; spec 003 FR-005 adjoint defect comparison
@@ -211,7 +211,7 @@ why: R = ℤ (finiteness): truth, over k[t] with k infinite A_L is an infinite k
 origin: native
 compute: Smith form of G; over Dedekind domains of the relation module.
 engines: Sage: FreeQuadraticModule_integer_symmetric.discriminant_group (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html); Hecke: discriminant_group (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md); Magma: DualQuotient (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: lean-categories LeanCategories.Lattices.Valued.discriminantGroup
+formal: lean-categories LeanCategories.Lattices.Valued.discriminantGroup, LeanCategories.Lattices.Valued.natCard_defect_eq_natAbs_determinant ; new for additivity
 needs: 034.metric-dual 025.quotient
 test: A_{A2} ≅ ℤ/3, A_{D4} ≅ (ℤ/2)². not: A_L determines rk L.
 from: api:034-A05 leaf:034-r05 m:forms:discriminant_group ; spec 003 FR-005
@@ -237,7 +237,7 @@ why: even: truth, for ⟨1⟩ ⊥ ⟨1⟩ the shift x ↦ x + l changes b(x,x) b
 origin: native
 compute: Diagonal of G⁻¹ modulo 2R on generators.
 engines: Sage: FreeQuadraticModule_integer_symmetric.discriminant_group (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html); Hecke: discriminant_group (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md)
-formal: lean-categories LeanCategories.Lattices.Valued.discriminantForm
+formal: lean-categories LeanCategories.Lattices.Valued.discriminantQuadraticMap, LeanCategories.Lattices.Valued.evenDiscriminantQuadraticFormModule
 needs: 034.discriminant-bilinear-form 034.even finite-quadratic-modules.quadratic
 test: A1: q_A(generator) = ½ mod 2; E7: 3/2 mod 2. not: A1 and E7 have isometric q_A, though A1^# /A1 ≅ E7^#/E7.
 from: api:034-A05 leaf:034-r05 ; spec 003 FR-005
@@ -250,7 +250,7 @@ why: none
 origin: native
 compute: Assembly.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.discriminantBilinObject
+formal: lean-categories LeanCategories.Lattices.Valued.discriminantSymBilWFormProjection, LeanCategories.Lattices.Valued.discriminantSymBilWFormIsCokernel
 needs: 034.discriminant-bilinear-form 031.cokernel
 test: For ⟨2⟩ the last object is (ℤ/2, ℚ/ℤ, ½xy). not: the value map of the second arrow is injective.
 from: api:034-A04 leaf:034-r04 api:031-A07 leaf:031-r07 api:031-A09 leaf:031-r09
@@ -263,7 +263,7 @@ why: none
 origin: derived 034.forget-form 032.determinant-line
 compute: Determinant of G.
 engines: Sage: FreeQuadraticModule_generic.determinant, FreeQuadraticModule_generic.discriminant (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module.html); Hecke: det (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md); Magma: Determinant (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: mathlib LinearMap.BilinForm.discr
+formal: lean-categories LeanCategories.Lattices.Valued.determinant, LeanCategories.Lattices.Valued.determinantIdeal (with a basis), LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.determinantAdjoint, LeanCategories.Lattices.Valued.natCard_defect_eq_natAbs_determinant ; new for the comparison with the Fitting ideal
 needs: 032.determinant-line 034.discriminant-group
 test: det E8 = 1, det A_n = n+1, det D_n = 4. not: d(L⊥M) = d(L)+d(M).
 from: m:based:discriminant m:based:volume m:forms:disc m:forms:det m:forms:Gram_det ; spec 003 FR-010 discriminant ideal, Fitting ideal
@@ -276,7 +276,7 @@ why: none
 origin: native
 compute: det G is a unit.
 engines: Hecke: is_unimodular (https://github.com/thofma/Hecke.jl/blob/master/src/QuadForm/IntegerLattices/ZGenus.jl)
-formal: lean-categories LeanCategories.Lattices.Valued.IsFractionalIModular (at I = R)
+formal: lean-categories LeanCategories.Lattices.Valued.IsUnimodular, LeanCategories.Lattices.Valued.isUnimodular_iff_toMetricDual_surjective ; new for the criterion by the discriminant ideal
 needs: 034.metric-dual 034.determinant 031.perfect
 test: E8 and U are unimodular. not: A2 is unimodular.
 from: m:forms:is_adjoint ; spec 003 FR-005
@@ -315,7 +315,7 @@ why: none
 origin: derived 034.forget-form 032.orthogonal-sum
 compute: Block matrix.
 engines: Sage: IntegralLatticeDirectSum (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html); Magma: DirectSum (https://magma.maths.usyd.edu.au/magma/handbook/lattices); Hecke: direct_sum (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md)
-formal: mathlib QuadraticMap.prod
+formal: lean-categories LeanCategories.Lattices.Valued.orthogonalSum, LeanCategories.Lattices.Valued.finiteProjectiveOrthogonalSum ; new for the additivity of the invariants
 needs: 034.forget-form 032.orthogonal-sum
 test: U ⊥ U has signature (2,2). not: cancellation L⊥N ≅ M⊥N ⇒ L ≅ M: E8⊥⟨1⟩⊥⟨−1⟩ ≅ ⟨1⟩^{⊥8}⊥⟨1⟩⊥⟨−1⟩ over ℤ.
 from: api:034-A06 leaf:034-r06 m:forms:IntegralLatticeDirectSum m:forms:direct_sum
@@ -341,7 +341,7 @@ why: none
 origin: derived 032.scaling 034.forget-form
 compute: Multiply G.
 engines: Hecke: rescale (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md); Sage: FreeQuadraticModule_integer_symmetric.twist (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html)
-formal: new (change of value along r)
+formal: lean-categories LeanCategories.Lattices.Valued.scaleLattice, LeanCategories.Lattices.Valued.gramMatrix_scaleLattice ; new for the dual, the discriminant group and the isometry group
 needs: 032.scaling 034.orthogonal-group
 test: A1 = ⟨1⟩(2). not: A_{L(r)} ≅ A_L ⊗ R/r: for ⟨2⟩(2) it is ℤ/4.
 from: api:034-A06 leaf:034-r06 m:forms:twist ; spec 003 FR-032
@@ -354,7 +354,7 @@ why: none
 origin: native
 compute: Immediate; comparison: squares of units.
 engines: Sage: DiagonalQuadraticForm (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/all.html)
-formal: mathlib QuadraticMap.weightedSumSquares (one variable)
+formal: mathlib QuadraticMap.weightedSumSquares (one variable) ; new for invertible modules and the isometry criterion
 needs: 034.lattice
 test: ⟨2⟩ ≅ ⟨2⟩ over ℤ by ±1. not: ⟨1⟩ ≅ ⟨−1⟩ over ℤ.
 from: api:034-A06 leaf:034-r06
@@ -367,7 +367,7 @@ why: none
 origin: derived 032.hyperbolic 034.forget-form
 compute: Immediate.
 engines: Hecke: hyperbolic_plane_lattice (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: new (032.hyperbolic at P = R)
+formal: lean-categories LeanCategories.Lattices.Valued.hyperbolicPlane, LeanCategories.Lattices.Valued.hyperbolicPlane_isEven, LeanCategories.Lattices.Valued.hyperbolicPlane_isUnimodular, LeanCategories.Lattices.Valued.hyperbolicPlane_integralSignature (over ℤ) ; new for a general ring, uniqueness and splitting
 needs: 032.hyperbolic 034.orthogonal-sum
 test: In U, N(e+f) = 2. not: U ≅ ⟨1⟩⊥⟨−1⟩ over ℤ.
 from: api:034-A06 leaf:034-r06 ; spec 003 named lattice U, spec 008 hyperbolic plane
@@ -380,7 +380,7 @@ why: finite root system: truth, an affine root system spans a lattice with degen
 origin: native
 compute: Cartan matrix in simple roots.
 engines: Hecke: root_lattice (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md); Sage: IntegralLattice (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html)
-formal: lean-categories LeanCategories.Lattices.Valued.rootLatticeRootPairing
+formal: lean-categories LeanCategories.Lattices.Valued.dRootFiniteLattice, LeanCategories.Lattices.Valued.e6Lattice, LeanCategories.Lattices.Valued.e8Lattice, LeanCategories.Lattices.Integral.rootA ; new for the types that are not simply laced
 needs: 034.lattice 034.scaling
 test: E8 is even of determinant 1 with 240 vectors of norm 2. not: D3 ≇ A3.
 from: api:034-A01 leaf:034-r01 api:034-A03 leaf:034-r03 api:034-A06 leaf:034-r06 ; spec 003 ADE, simply laced root lattices, E8
@@ -406,7 +406,7 @@ why: s ≡ t mod 8: truth, Milgram's formula (finite-quadratic-modules.milgram) 
 origin: native
 compute: Block matrix.
 engines: Hecke: k3_lattice (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: new (.orthogonal-sum of .hyperbolic-plane and .root-lattice)
+formal: lean-categories LeanCategories.Lattices.Valued.k3Lattice, LeanCategories.Lattices.Valued.k3Lattice_isEven, LeanCategories.Lattices.Valued.k3Lattice_isUnimodular, LeanCategories.Lattices.Valued.k3Lattice_integralSignature (one example) ; new for existence and uniqueness
 needs: 034.hyperbolic-plane 034.root-lattice 034.orthogonal-sum
 test: Λ_K3 has signature (3,19) and determinant −1. not: an even unimodular lattice of signature (4,0) exists.
 from:  ; spec 003 FR-028 named lattices, II_{s,t}, Λ_K3
@@ -432,7 +432,7 @@ why: Dedekind (summand version): truth, over k[x,y] the quotient of R² by R(x,y
 origin: native
 compute: Smith form of the matrix of i: all invariant factors units.
 engines: Hecke: is_primitive (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md); Magma: PureLattice (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: mathlib Module.IsTorsionFree
+formal: lean-categories LeanCategories.Lattices.Valued.IsPrimitiveSubmodule, LeanCategories.Lattices.Valued.PrimitiveEmbedding, LeanCategories.Lattices.Valued.isPrimitiveSubmodule_iff_saturation_eq ; new for the direct summand over a Dedekind domain
 needs: 050.saturation 034.injective
 test: ℤ(1,1) → ℤ² is primitive. not: ℤ(2,0) → ℤ² is primitive.
 from: api:034-A07 leaf:034-r07 m:forms:is_primitive m:forms:primitive ; spec 003 FR-012
@@ -445,7 +445,7 @@ why: R Dedekind for L^⊥ projective: truth, over k[x,y,z] the complement of (x,
 origin: derived 034.forget-form 032.orthogonal-complement
 compute: Integer kernel.
 engines: Hecke: orthogonal_complement (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/basics.md); Sage: FreeQuadraticModule_integer_symmetric.orthogonal_complement (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html)
-formal: mathlib LinearMap.BilinForm.orthogonal
+formal: mathlib LinearMap.BilinForm.orthogonal (the submodule) ; new for primitivity, finite index and the rank
 needs: 032.orthogonal-complement 034.primitive
 test: A1^⊥ in E8 is E7. not: L⊥L^⊥ = M for A1 ⊂ A2 (index 2, complement ⟨6⟩).
 from: api:034-A07 leaf:034-r07 m:forms:orthogonal_complement ; spec 003 FR-012
@@ -458,7 +458,7 @@ why: R Dedekind: truth, otherwise T need not be projective (034.orthogonal-compl
 origin: native
 compute: Projections of M^# = M to L^# and T^#.
 engines: Hecke: primitive_extension (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: lean-categories LeanCategories.Lattices.Valued.overlatticeFromIsotropicSubgroup
+formal: lean-categories LeanCategories.Lattices.Valued.EvenDiscriminantAntiIsometry, LeanCategories.Lattices.Valued.EvenDiscriminantGluingData (the anti-isometry as data) ; new for its construction from a unimodular overlattice
 needs: 034.orthogonal-complement 034.discriminant-quadratic-form 034.overlattice
 test: E7 and A1 in E8: q_{E7} = 3/2 = −½ mod 2. not: E6 and A1⊥A1 are complements in E8.
 from: api:034-A07 leaf:034-r07 ; spec 003 FR-013 gluing
@@ -471,7 +471,7 @@ why: R Dedekind: truth, over k[x,y] the lattice U(x) with Gram matrix (0 x; x 0)
 origin: native
 compute: Lift generators of H; Hermite form.
 engines: Sage: FreeQuadraticModule_integer_symmetric.overlattice (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html); Hecke: overlattices (https://github.com/thofma/Hecke.jl/blob/master/src/QuadForm/IntegerLattices/ZLattices.jl)
-formal: lean-categories LeanCategories.Lattices.Valued.overlatticeFromIsotropicSubgroup
+formal: lean-categories LeanCategories.Lattices.Valued.overlatticeFromIsotropicSubgroup, LeanCategories.Lattices.Valued.Overlattice.glue ; new for the dual of the overlattice and the index formula
 needs: 034.discriminant-bilinear-form 025.pullback
 test: D8 with a spinor class s, q(s) = 2: L_H = E8. not: every subgroup of A_L gives an integral overlattice: A1 with H = A_{A1}.
 from: api:034-A08 leaf:034-r08 m:forms:overlattice m:forms:sublattice ; spec 003 FR-013
@@ -497,7 +497,7 @@ why: R Dedekind: truth, as in 034.overlattice
 origin: derived 034.orthogonal-sum 034.overlattice
 compute: As 034.overlattice.
 engines: Sage: IntegralLatticeGluing (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html)
-formal: lean-categories LeanCategories.Lattices.Valued.overlatticeFromIsotropicSubgroup
+formal: lean-categories LeanCategories.Lattices.Valued.overlatticeFromIsotropicSubgroup, LeanCategories.Lattices.Valued.finiteProjectiveIndexedOrthogonalSum ; new for primitivity of the summands
 needs: 034.orthogonal-sum 034.overlattice
 test: A2⊥E6 glued along ℤ/3 is E8. not: A2 ⊥ A2 can be glued along a diagonal ℤ/3 (there q = 2/3+2/3 = 4/3 ≠ 0 mod 2).
 from: m:forms:IntegralLatticeGluing ; spec 003 FR-013
@@ -523,7 +523,7 @@ why: none
 origin: native
 compute: Finite group membership on discriminant groups.
 engines: Hecke: primitive_extension (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: lean-categories LeanCategories.Lattices.Valued.OrthogonalGroup.discriminantRepresentation
+formal: lean-categories LeanCategories.Lattices.Valued.OrthogonalGroup.discriminantRepresentation (the action on the discriminant group) ; new for the extension criterion
 needs: 034.primitive-glue 034.discriminant-representation
 test: (−1 on A1, 1 on E7) extends to E8. not: (−1 on A2, 1 on E6) extends to E8.
 from: api:034-A07 leaf:034-r07 ; spec 003 FR-014 isometry extension criterion
@@ -549,7 +549,7 @@ why: none
 origin: native
 compute: gcd of the coordinates of xᵀG.
 engines: Hecke: divisibility (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: new (image of b(x,−))
+formal: lean-categories LeanCategories.Lattices.Valued.divisibility ; new for the element of the discriminant group
 needs: 034.metric-dual 031.left-adjoint-map
 test: In A1, div(α) = 2. not: div(x) = N(x)R always.
 from:  ; spec 003 FR-030
@@ -562,7 +562,7 @@ why: R a PID (last criterion): truth, div(v) and primitivity are used as generat
 origin: native
 compute: Rank-one update of the identity.
 engines: Hecke: reflection (https://github.com/thofma/Hecke.jl/blob/master/src/QuadForm/IntegerLattices/RootLattices.jl)
-formal: mathlib LinearMap.IsReflective
+formal: mathlib LinearMap.IsReflective ; lean-categories LeanCategories.Lattices.Valued.finiteFormReflection (over a field), LeanCategories.Lattices.Valued.latticeReflection (over ℤ) ; new for the divisibility criterion
 needs: 034.rational-space 034.divisibility
 test: In A2, s_{e_1}(e_2) = e_1+e_2. not: s_v ∈ O(L) for v = (1,1,1) in ⟨1,1,1⟩ (N = 3).
 from:  ; spec 003 FR-030, spec 006 reflections
@@ -575,7 +575,7 @@ why: definite (computability): in an indefinite lattice the set is infinite and 
 origin: native
 compute: Definite ℤ-lattices: short vectors of norm dividing 2·exponent of A_L. Indefinite: Vinberg's algorithm for orbit representatives.
 engines: Hecke: root_sublattice (https://github.com/thofma/Hecke.jl/blob/master/src/QuadForm/IntegerLattices/RootLattices.jl)
-formal: lean-categories LeanCategories.Lattices.Valued.rootLatticeRootPairing
+formal: lean-categories LeanCategories.Lattices.Valued.IsRoot, LeanCategories.Lattices.Valued.ReflectiveRoot, LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.rootSet ; new for a set of norms and the root sublattice
 needs: 034.reflection
 test: Roots(⟨1⟩^{⊥n}) has 2n vectors of norm 1 and 2n(n−1) of norm 2. not: every primitive vector of norm 4 is a root.
 from: api:034-A10 leaf:034-r10 ; spec 003 FR-030
@@ -588,7 +588,7 @@ why: R = ℤ (finiteness claims): truth, arithmetic groups are finitely generate
 origin: native
 compute: Definite: backtracking on short vectors. Indefinite: reduction theory; Vinberg in signature (n,1); generators by covering K-orbits.
 engines: Hecke: automorphism_group_generators (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md); Magma: AutomorphismGroup (https://magma.maths.usyd.edu.au/magma/handbook/lattices_with_group_action); Sage: FreeQuadraticModule_integer_symmetric.orthogonal_group (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html)
-formal: lean-categories LeanCategories.Lattices.Valued.OrthogonalGroup.discriminantRepresentation (domain of it)
+formal: lean-categories LeanCategories.Lattices.Valued.OrthogonalGroup ; new for the determinant, finite generation and finiteness
 needs: 034.lattice 032.isometry-group
 test: |O(E8)| = 696729600, O(U) ≅ (ℤ/2)². not: O(L) is finite for L = ⟨1⟩⊥⟨−2⟩ (Pell units).
 from: m:forms:automorphisms m:forms:orthogonal_group ; spec 003 FR-029 SO(L)
@@ -601,7 +601,7 @@ why: none
 origin: derived 034.discriminant-quadratic-form 034.orthogonal-group
 compute: Apply generators to generators of A_L; Õ(L) by orbit-stabilizer when O(L) is given by generators.
 engines: Sage: FreeQuadraticModule_integer_symmetric.orthogonal_group (https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html)
-formal: lean-categories LeanCategories.Lattices.Valued.OrthogonalGroup.discriminantRepresentation
+formal: lean-categories LeanCategories.Lattices.Valued.OrthogonalGroup.discriminantRepresentation, LeanCategories.Lattices.Valued.OrthogonalGroup.stableOrthogonalGroup, LeanCategories.Lattices.Valued.OrthogonalGroup.actOnEvenDiscriminantQuadraticForm, LeanCategories.Lattices.Valued.OrthogonalGroup.stableEvenOrthogonalGroup
 needs: 034.orthogonal-group 034.discriminant-quadratic-form
 test: s_v ∈ Õ(L) for N(v) = ±2. not: −1 ∈ Õ(A2).
 from: api:034-A07 leaf:034-r07 ; spec 003 FR-014, FR-029
@@ -692,7 +692,7 @@ why: injective: truth, ⟨2⟩ along ℤ → 𝔽_2 is degenerate; flat: truth, 
 origin: derived 032.base-change 034.forget-form
 compute: Same Gram matrix.
 engines: Hecke: base_change (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/elliptic_curves/basics.md)
-formal: lean-categories LeanCategories.Lattices.Valued.baseChangeBilWForm
+formal: lean-categories LeanCategories.Lattices.Valued.baseChangeIntegral ; new for the discriminant group under flat extension
 needs: 032.base-change 034.discriminant-group
 test: A2 over ℤ[1/3] is unimodular. not: A2 over ℤ[1/2] is unimodular.
 from:  ; spec 003 FR-015 base change
@@ -705,7 +705,7 @@ why: none
 origin: derived 032.tensor-product 034.forget-form
 compute: Kronecker product.
 engines: Magma: TensorProduct (https://magma.maths.usyd.edu.au/magma/handbook/lattices); Hecke: tensor_product (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/abelian/structural.md)
-formal: mathlib LinearMap.BilinForm.tmul
+formal: lean-categories LeanCategories.Lattices.Valued.tensorProductLattice, LeanCategories.Lattices.Valued.tensorProductLattice_pairing_tmul ; new for the determinant, the signature and parity
 needs: 032.tensor-product 034.determinant 034.signature
 test: U⊗L is even of signature (n,n) for rk L = n. not: A2⊗A2 is unimodular (d = 81).
 from: m:forms:tensor_product
@@ -718,7 +718,7 @@ why: R = ℤ or the integers of a number field: computability
 origin: native
 compute: Definite: Plesken–Souvignier. Indefinite rank ≥ 3: genus, spinor genus, and one-class theorem; isometry itself by search. Rank 2: reduction of binary forms.
 engines: Hecke: is_isometric_with_isometry (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md); Sage: QuadraticForm.is_globally_equivalent_to (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html); Magma: IsIsometric (https://magma.maths.usyd.edu.au/magma/handbook/lattices_with_group_action)
-formal: mathlib LinearMap.BilinForm.IsometryEquiv
+formal: mathlib LinearMap.BilinForm.IsometryEquiv ; lean-categories LeanCategories.Lattices.Valued.IsGloballyIsometric (over ℤ) ; new for the decision
 needs: 034.injective lattice-genera.same-genus lattice-genera.spinor-genus definite-lattices.isometry
 test: U⊥E8² ≅ U⊥D16⁺. not: E8² ≅ D16⁺.
 from: m:forms:is_globally_equivalent_to
@@ -731,7 +731,7 @@ why: rank ≥ rk N+3 (sufficiency): truth, spinor exceptions occur in codimensio
 origin: native
 compute: Definite L: enumeration. Indefinite: local conditions plus spinor exceptions.
 engines: Sage: QuadraticForm.is_locally_represented_number (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: new (Hom in the category)
+formal: lean-categories LeanCategories.Lattices.Valued.FiniteProjectiveLatticeCat.representationSet (integers represented) ; new for lattices and the local conditions
 needs: 034.injective local-lattices.represents lattice-genera.spinor-genus
 test: ⟨1,1,1⟩ represents 3. not: ⟨1,1,1⟩ represents 7.
 from:  ; spec 003 FR-030

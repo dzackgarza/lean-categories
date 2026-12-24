@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: mathlib Submodule.orderIsoMapComap
+formal: mathlib Submodule.map, Submodule.comap, Submodule.gc_map_comap (the fibres) ; new for the total category and its bifibration
 needs: 028.submodule 025.linear-map
 test: amb(2Z in Z)=Z. not: amb is full (id_Z is not a map from (Z in Z) to (2Z in Z)).
 from: m:modules:ambient_module ; Mathlib, the declaration under formal
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: S finitely generated and membership in T decidable.
 engines: Oscar: issubset, is_subset (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/SubquoModule.jl) ; SymPy: is_submodule (https://github.com/sympy/sympy/blob/master/sympy/polys/agca/modules.py) ; CAP: IsDominating (https://github.com/homalg-project/CAP_project/blob/master/CAP/gap/MethodRecord.gi) ; Macaulay2: isSubset (https://github.com/Macaulay2/M2/blob/master/M2/Macaulay2/packages/Macaulay2Doc/functions/isSubset-doc.m2)
-formal: mathlib Submodule.map_le_iff_le_comap
+formal: mathlib IsMemLE.le_iff_mem_imp_mem, Submodule.inclusion ; new for the uniqueness of the factorization as a statement on subobjects
 needs: 028.membership 008.poset
 test: 6Z<=2Z. not: 2Z and 3Z are comparable.
 from: api:028-A04 leaf:028-r04 ; Mathlib, the declaration under formal
@@ -145,7 +145,7 @@ why: none
 origin: native
 compute: total; S=M is decided on generators of M.
 engines: none
-formal: mathlib Submodule.mem_bot
+formal: mathlib Submodule.mem_bot, Submodule.mem_top
 needs: 028.order 025.zero-module
 test: Sub(M) has one element iff M=0. not: f(M)=N for all f:M->N.
 from: api:028-A04 leaf:028-r04 ; Mathlib, the declaration under formal
@@ -184,7 +184,7 @@ why: Finite meets with directed joins (truth): in Z, the intersection of all p^n
 origin: native
 compute: finite lattice operations as above.
 engines: Magma: SubmoduleLattice (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations) for finite modules ; GAP: MTX.BasesSubmodules (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; Hecke: submodules (https://github.com/thofma/Hecke.jl/blob/master/src/ModAlgAss/MeatAxe.jl)
-formal: mathlib Submodule.fg_iff_compact
+formal: mathlib Submodule.completeLattice, Submodule.instIsModularLattice, Submodule.fg_iff_compact
 needs: 028.intersection 028.sum 028.bottom-top
 test: Sub(Z/12) is the divisor lattice of 12. not: Sub(M) is distributive for all M (three lines in F_2^2).
 from: ; Mathlib, the declaration under formal
@@ -262,7 +262,7 @@ why: none
 origin: derived 028.map 028.comap
 compute: as the two parts.
 engines: none
-formal: mathlib Submodule.map_le_iff_le_comap
+formal: mathlib Submodule.map_le_iff_le_comap, Submodule.comap_map_eq, Submodule.map_comap_eq
 needs: 028.map 028.comap 028.order
 test: Submodules of Z/12 = submodules of Z containing 12Z. not: f(f^{-1}(T))=T for f that is not onto (2:Z->Z, T=Z).
 from: api:028-A05 leaf:028-r05 ; Mathlib, the declaration under formal
@@ -301,7 +301,7 @@ why: none
 origin: derived 025.direct-sum 025.is-injective
 compute: finite families of finitely generated submodules, ELA ring.
 engines: none
-formal: mathlib iSupIndep
+formal: mathlib iSupIndep, DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top
 needs: 025.direct-sum 025.is-injective 028.intersection
 test: 2Z/6 and 3Z/6 in Z/6. not: pairwise zero intersections suffice (three lines in K^2).
 from: ; Mathlib, the declaration under formal
@@ -327,7 +327,7 @@ why: Commutativity as in 025.torsion.
 origin: derived 025.torsion 028.comap
 compute: finitely generated over a PID by diagonalization; over a domain R with fraction field K and M free: (K S)∩M.
 engines: Hecke: saturate for integer matrices ; Oscar: saturation by an ideal (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/SubquoModule.jl)
-formal: mathlib Submodule.torsion
+formal: mathlib Submodule.torsion (torsion submodule of the quotient, commutative R) ; new for the saturation and its minimality
 needs: 025.torsion 028.comap 025.quotient
 test: sat(Z(2,4))=Z(1,2). not: sat(S+T)=sat(S)+sat(T) (Z(1,1), Z(1,-1) in Z^2).
 from: api:028-A08 leaf:028-r08 ; Mathlib, the declaration under formal
@@ -379,7 +379,7 @@ why: none
 origin: derived 025.represented-by-regular 025.image
 compute: total; membership is a linear system.
 engines: none
-formal: mathlib Submodule.span_singleton_le_iff_mem
+formal: mathlib Ideal.quotTorsionOfEquivSpanSingleton
 needs: 025.represented-by-regular 025.image 025.point-annihilator
 test: Z·2 in Z/6 has order 3. not: every submodule of a cyclic module is cyclic ((x,y) in K[x,y]).
 from: ; Mathlib, the declaration under formal
@@ -431,7 +431,7 @@ why: none
 origin: derived 025.dual 025.hom-left-exact
 compute: finitely generated over an ELA ring: kernels.
 engines: none
-formal: mathlib Submodule.dualAnnihilator
+formal: mathlib Submodule.dualAnnihilator, Submodule.dualCoannihilator, Submodule.dualAnnihilator_gc, Submodule.dualQuotEquivDualAnnihilator (commutative R) ; new for a noncommutative ring
 needs: 025.dual 025.hom-left-exact 028.intersection
 test: (Z(2,0))^perp=Z e_2^*, and its _perp is Z(1,0). not: (S^perp)_perp=S for all S and R.
 from: ; Mathlib, the declaration under formal
@@ -483,7 +483,7 @@ why: none
 origin: derived 025.from-action 028.map
 compute: E finite, M finite-dimensional: MeatAxe for the generated algebra.
 engines: GAP: MTX.BasesSubmodules (https://github.com/gap-system/gap/blob/master/lib/meataxe.gi) ; Magma: Submodules (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations)
-formal: mathlib Module.End.invtSubmodule
+formal: mathlib Module.End.invtSubmodule (one endomorphism, a sublattice) ; new for a set of endomorphisms and the ring they generate
 needs: 025.from-action 028.map 028.lattice
 test: For the swap on Q^2: 0, two lines, Q^2. not: every submodule is invariant.
 from: ; Mathlib, the declaration under formal

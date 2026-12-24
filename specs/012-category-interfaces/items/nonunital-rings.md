@@ -80,7 +80,7 @@ why: surjectivity: ℤ→ℤ×ℤ, n↦(n,0) sends the unit to a non-unit
 origin: native
 compute: finite N: search; additive group finitely generated: a linear system over ℤ
 engines: GAP: One, MultiplicativeNeutralElement (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: new (∃ e, IsMulLeft and right identity)
+formal: new (∃ e, Std.LawfulIdentity (· * ·) e)
 needs: nonunital-rings.hom
 test: 2ℤ/6ℤ has the unit 4 (4·2=2, 4·4=4); not: 2ℤ/8ℤ has a unit.
 from: separates existence of a unit from a ring

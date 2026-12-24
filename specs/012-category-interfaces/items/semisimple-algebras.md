@@ -54,7 +54,7 @@ why: finitely many factors since 1 is a finite sum
 origin: native
 compute: idempotents of Z(A) by factoring minimal polynomials of generators
 engines: Sage: central_orthogonal_idempotents (https://github.com/sagemath/sage/blob/develop/src/sage/categories/finite_dimensional_semisimple_algebras_with_basis.py) ; Hecke: central_primitive_idempotents (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl) ; GAP: CentralIdempotentsOfAlgebra (https://github.com/gap-system/gap/blob/master/lib/algebra.gd)
-formal: mathlib CompleteOrthogonalIdempotents, isotypicComponents
+formal: mathlib CompleteOrthogonalIdempotents, isotypicComponents ; new for the primitive central idempotents
 needs: semisimple-algebras.wedderburn-artin 075.center 020.idempotents
 test: ℚ[ℤ/3]=ℚ×ℚ(ω): two idempotents ; not: primitive idempotents of A are central
 from: op:finite_dimensional_semisimple_algebras_with_basis:FiniteDimensionalSemisimpleAlgebrasWithBasis.ParentMethods.central_orthogonal_idempotents cat:finite_dimensional_semisimple_algebras_with_basis:FiniteDimensionalSemisimpleAlgebrasWithBasis.Commutative op:finite_dimensional_semisimple_algebras_with_basis:FiniteDimensionalSemisimpleAlgebrasWithBasis.Commutative.ParentMethods.central_orthogonal_idempotents
@@ -67,7 +67,7 @@ why: all K: purely inseparable extensions are semisimple and not separable
 origin: native
 compute: linear system for e; trace form in characteristic 0
 engines: Hecke: maximal_separable_subalgebra (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/AbsAlgAss.jl)
-formal: mathlib Algebra.IsSeparable (commutative case)
+formal: mathlib Algebra.IsSeparable (commutative case, over a field) ; new for the separability idempotent
 needs: semisimple-algebras.object 077.enveloping-ring
 test: M_n(R): e=ΣE_{i1}⊗E_{1i} ; not: every semisimple algebra is separable
 from: survey; DeMeyer–Ingraham
@@ -119,7 +119,7 @@ why: k a field here; over rings use semisimple-algebras.azumaya
 origin: native
 compute: local invariants over number fields
 engines: Hecke: schur_index, is_split, ramified_infinite_places (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/Ramification.jl)
-formal: mathlib IsBrauerEquivalent, BrauerGroup
+formal: mathlib IsBrauerEquivalent, BrauerGroup (the set of classes) ; new for the group structure and the computed groups
 needs: semisimple-algebras.central-simple 088.abelian-group
 test: ℍ⊗ℍ≅M_4(ℝ) ; not: [A]=[B] implies A≅B without equal degrees
 from: survey; Mathlib/Algebra/BrauerGroup/Defs.lean

@@ -8,7 +8,10 @@ Conventions.
 - Everything is in `Type`, universe level 0, unless a universe is written. The registered operations `nth` and `indexOf` are stated at level 0 today.
 - `[n]` is the set `{0, …, n − 1}`, in Lean `Fin n`. A *position* is a natural number.
 - A theorem marked "by evaluation" is proved by `decide`, `decide +kernel`, `norm_num` or `simp` and never by `native_decide`, because `native_decide` adds an axiom outside the permitted set `propext`, `Classical.choice`, `Quot.sound`.
-- A definition is computable unless `noncomputable` is written. The computable ones are evaluated by `#eval`, and expected values of tests come from them.
+- A definition is computable unless `noncomputable` is written. The computable ones are evaluated by `#eval`, and expected values of tests come from them. A file that starts with `module` and evaluates a definition of another file has the line `public meta import` for that file next to the `public import`; a file without `module` needs only the `import`.
+- `universe u v` is declared where `Type u` or `Type v` occurs. A file that writes `∑` over `Fin n` imports `Mathlib.Algebra.BigOperators.Fin`.
+- The named enumerated sets and their constructions (`rankedFinStd`, `rankedIntegers`, `rankedRationals`, `RankedSet.power`, `RankedSet.finSupp`, `RankedSet.finSuppOf`) are written as `abbrev`. Then the carrier unfolds in instance search: numerals such as `(-41 : ℤ)` are elements of `rankedIntegers.carrier`, a tuple or a finitely supported function is applied to an index, and `decide` finds the decidable equality of the carrier.
+- A term whose type is a carrier (`X.carrierObj`, `(E.transport c).carrier`) and a term of the type that it unfolds to are equal in type only by unfolding. Then `rw` often does not find the pattern. The proofs use the laws as terms: `Eq.trans`, `congrArg`, `(Equiv.eq_symm_apply _).mp`, `RankedSet.indexOf_injective`.
 
 ## Rankings
 
@@ -38,8 +41,11 @@ namespace EnumeratedSetCat
 abbrev realizedPositions (X : EnumeratedSetCat.{0}) : Type :=
   {m : ℕ // (@Encodable.decode₂ X.carrier X.enumeration m).isSome}
 
-/-- The element at a realized position. Value: `(Encodable.decode₂ X.carrier p.1).get p.2`. -/
-def nthMap (X : EnumeratedSetCat.{0}) : of (realizedPositions X) ⟶ X
+/-- The element at a realized position. -/
+def nthMap (X : EnumeratedSetCat.{0}) : of (realizedPositions X) ⟶ X :=
+  homOfFun fun p => (@Encodable.decode₂ X.carrier X.enumeration p.val).get p.property
+theorem nthMap_apply (X : EnumeratedSetCat.{0}) (p : realizedPositions X) :
+    (nthMap X).hom p = (@Encodable.decode₂ X.carrier X.enumeration p.val).get p.property
 
 instance decidableRealized (X : EnumeratedSetCat.{0}) (m : ℕ) :
     Decidable (@Encodable.decode₂ X.carrier X.enumeration m).isSome
@@ -51,14 +57,14 @@ theorem nthMap_indexMap (X : EnumeratedSetCat.{0}) (x : X.carrier) :
     (nthMap X).hom ⟨X.enumeration.encode x, realized_encode X x⟩ = x
 
 theorem indexMap_nthMap (X : EnumeratedSetCat.{0}) (p : realizedPositions X) :
-    (indexMap X).hom ((nthMap X).hom p) = p.1
+    (indexMap X).hom ((nthMap X).hom p) = p.val
 
 theorem nthMap_injective (X : EnumeratedSetCat.{0}) : Function.Injective (nthMap X).hom
 
 end EnumeratedSetCat
 ```
 
-Laws. `nthMap` and `indexMap` are inverse bijections between the realized positions and the carrier. Consequently no element occurs at two positions. The proofs use Mathlib `Encodable.mem_decode₂` and `Encodable.decode₂_encode`.
+Laws. `nthMap` and `indexMap` are inverse bijections between the realized positions and the carrier. Consequently no element occurs at two positions. The proofs use Mathlib `Encodable.mem_decode₂` and `Encodable.decode₂_encode`. `nthMap` is marked `noncomputable` today; with the value above it is computable.
 
 `RankingData.toEncodableFin` and `toEncodableNat` turn a ranking into an encoding without gaps. T001 adds their `decode₂` forms:
 
@@ -131,9 +137,14 @@ The comparison with the category of enumerated sets, where the operations are re
 ```lean
 namespace RankedSet
 
-/-- The same carrier with the encoding of the ranking:
-`toEncodableFin` for `finite n`, `toEncodableNat` for `omega`. -/
-def toEnumerated (E : RankedSet) : EnumeratedSetCat.{0}
+/-- The encoding of a ranking, by cases on the shape. -/
+@[instance_reducible]
+def encodableOf {X : Type} : (s : SelectedOrderType) → RankingData X s.Index → Encodable X
+  | .finite n, r => RankingData.toEncodableFin (n := n) r
+  | .omega, r => RankingData.toEncodableNat r
+/-- The same carrier with the encoding of the ranking. -/
+def toEnumerated (E : RankedSet) : EnumeratedSetCat.{0} :=
+  @EnumeratedSetCat.mk E.carrier (encodableOf E.shape E.ranking)
 
 /-- Morphisms of ranked sets are all functions: the category structure induced by `toEnumerated`. -/
 instance : Category RankedSet
@@ -152,19 +163,21 @@ theorem nth_eq_nthMap (E : RankedSet) (k : ℕ) (h : E.realized k) :
 end RankedSet
 ```
 
+The cases on the shape are made in the encoding only. The carrier of `E.toEnumerated` is then `E.carrier` by `rfl` for a variable `E`, and `indexOf_eq_indexMap` and `nth_eq_nthMap` typecheck.
+
 Meaning. `enumeratedFunctor` identifies ranked sets with the enumerated objects whose encoding has no gap. It is fully faithful because both categories have all functions as morphisms.
 
 The two basic objects:
 
 ```lean
 /-- `Fin n` with the increasing ranking: the element `i` has rank `i`. -/
-def rankedFinStd (n : ℕ) : RankedSet := ⟨Fin n, .finite n, ⟨Equiv.refl (Fin n)⟩⟩
+abbrev rankedFinStd (n : ℕ) : RankedSet := ⟨Fin n, .finite n, ⟨Equiv.refl (Fin n)⟩⟩
 theorem rankedFinStd_indexOf (n : ℕ) (i : Fin n) : (rankedFinStd n).indexOf i = i.val
 theorem rankedFinStd_realized (n k : ℕ) : (rankedFinStd n).realized k ↔ k < n
 
 /-- The integers in the order 0, −1, 1, −2, 2, −3, …. -/
 def intRanking : RankingData ℤ ℕ := ⟨Equiv.intEquivNat⟩
-def rankedIntegers : RankedSet := ⟨ℤ, .omega, intRanking⟩
+abbrev rankedIntegers : RankedSet := ⟨ℤ, .omega, intRanking⟩
 theorem intRanking_ofNat (n : ℕ) : intRanking.rank (n : ℤ) = 2 * n
 theorem intRanking_negSucc (n : ℕ) : intRanking.rank (Int.negSucc n) = 2 * n + 1
 theorem intRanking_eq_denumerable : intRanking.rank = Denumerable.eqv ℤ
@@ -246,7 +259,7 @@ def RankedSet.toFintypeCat (E : RankedSet) {n : ℕ} (h : E.shape = .finite n) :
 
 | Row | Kind | Surface name | Declaration |
 |---|---|---|---|
-| `cat.ranked_sets` | category | `RankedSets` | `Cat.of RankedSet` |
+| `cat.ranked_sets` | category | `RankedSets` | `rankedSetsCategory : LeanCategories.ObjCat.{1, 0} := Cat.of RankedSet` |
 | `fun.sets.ranked_to_enumerated` | functor, structural | `RankedToEnumerated` | `RankedSet.enumeratedFunctor` |
 | `fun.sets.countable_to_enumerated` | functor, no computation | none | `countableToEnumerated` |
 | `fun.sets.enumerated_to_countable` | functor, existing; becomes structural | `EnumeratedToCountable` | `enumeratedToCountable` |
@@ -258,12 +271,12 @@ def RankedSet.toFintypeCat (E : RankedSet) {n : ℕ} (h : E.shape = .finite n) :
 | `obj.enumerated_sets.ranked_integers` | object | `RankedIntegers` | `integersObj := rankedIntegers.toEnumerated` |
 | `obj.enumerated_sets.ranked_power` | object, parameters `E : RankedSet`, `n` | `RankedProduct` | `powerObj E n := (E.power n).toEnumerated` |
 | `obj.enumerated_sets.ranked_transport` | object, parameters `E`, `c` | `RankedTransport` | `transportObj E c := (E.transport c).toEnumerated` |
-| `obj.enumerated_sets.realized_positions` | object, existing | `RealizedPositions` | gains `inclusion`, `admission`, `evidence` |
+| `obj.enumerated_sets.realized_positions` | object, existing | `RealizedPositions` | gains `inclusion`, `admission`, `evidence`; the row moves from `Rankings.lean` to `RankedConstructions.lean`, because it names declarations of that file |
 | `obj.sets.vectors` | object, existing | `Vec`, additional form `Tuples` | unchanged |
 
 Each new object row carries `functorPresentation := some { functor := ⟨"fun.sets.ranked_to_enumerated"⟩, argument, identification }`, where `argument` gives the ranked set (`rankedFinStd n`, `rankedIntegers`, `E.power n`, `E.transport c`) at the same parameters and `identification` is an isomorphism whose underlying function is the identity. The presentation is what allows `RankedProduct(RankedIntegers(), 2)`: the parameter `E : RankedSet` receives the `argument` of the supplied object.
 
-The three forgetful functors give one structural route from enumerated sets to sets: `enumeratedToCountable`, then the forgetful functor of the classifier `clf.sets.countable`, which the registry has as a structural edge without a functor row. `fun.sets.countable_to_sets` has the expression `.classifierForget` of this classifier and gives the edge a surface name; `fun.sets.enumerated_to_sets` names the composite. Neither is marked structural, because the registry refuses a structural functor that is an existing structural composite. `enumeratedToCountable_comp_incl` states that the composite and `EnumeratedSetCat.forget` are equal.
+Two structural routes lead from enumerated sets to sets. One is the inclusion of the classifier `clf.sets.enumerated` itself. The other is `enumeratedToCountable`, then the forgetful functor of the classifier `clf.sets.countable`, which the registry has as a structural edge without a functor row. `fun.sets.countable_to_sets` has the expression `.classifierForget` of this classifier and gives the edge a surface name; `fun.sets.enumerated_to_sets` names the composite. Neither is marked structural, because the registry refuses a structural functor that is an existing structural composite. `enumeratedToCountable_comp_incl` states that the composite and `EnumeratedSetCat.forget` are equal. Feature 013 registers this equality as the cell `cell.enumerated_sets.carrier_routes` between the two routes.
 
 The rows `ranked_ordinal`, `ranked_integers` and the existing row `obj.enumerated_sets.naturals` also have the field `refines`, with the bases `obj.sets.fin`, `obj.sets.integers` and `obj.sets.naturals`, the structural route above and identity isomorphisms. It says that the underlying set of `RankedFin(n)` is `Fin(n)`, that of `RankedIntegers()` is `ℤ`, and that a position is a natural number. The carrier of a power is `vectors E.carrier n`; its row has no `refines`, because the base would have another parameter.
 
@@ -280,25 +293,27 @@ theorem forget_map_enumeratedMap (E F : EnumeratedSetCat.{0})
 The admission of a position:
 
 ```lean
-def positionsInclusion (X : EnumeratedSetCat.{0}) : Rankings.positionsObj X ⟶ Rankings.naturalsObj
-def admitPosition (X : EnumeratedSetCat.{0}) (m : ℕ)
+noncomputable def positionsInclusion (X : EnumeratedSetCat.{0}) :
+    Rankings.positionsObj X ⟶ Rankings.naturalsObj := EnumeratedSetCat.homOfFun Subtype.val
+noncomputable def admitPosition (X : EnumeratedSetCat.{0}) (m : ℕ)
     (h : (@Encodable.decode₂ X.carrier X.enumeration m).isSome) :
-    Rankings.rankedOrdinal 1 ⟶ Rankings.positionsObj X
+    Rankings.rankedOrdinal 1 ⟶ Rankings.positionsObj X :=
+  EnumeratedSetCat.homOfFun fun _ => ⟨m, h⟩
 meta def positionEvidence : Lean.Elab.Tactic.TacticM Unit
 ```
 
-`positionEvidence` decides the hypothesis `h` for a literal `m`: it rewrites with `RankedSet.realized_iff`, `transport_realized`, `power_realized_zero`, `power_realized_finite` and `power_realized_omega` and closes the remaining comparison of numerals. It fails at a position that is not realized. For a position of the form `(EnumeratedSetCat.indexMap X).hom x` of an element `x` of the same object `X` it uses `EnumeratedSetCat.realized_encode`, so the position of an element is admitted without knowing its value.
+`positionEvidence` decides the hypothesis `h` for a literal `m`: it rewrites with `RankedSet.realized_iff`, `transport_realized`, `power_realized_zero`, `power_realized_finite` and `power_realized_omega` and closes the remaining comparison of numerals. It fails at a position that is not realized. The two laws with a shape take `rfl` for it, and `norm_num` compares the numerals; `decide` on the hypothesis exceeds the recursion limit at the position 5000. For a position of the form `(EnumeratedSetCat.indexMap X).hom x` of an element `x` of the same object `X` it uses `EnumeratedSetCat.realized_encode`, so the position of an element is admitted without knowing its value. The tactic reads the form of the position first: `realized_encode` tried on a literal number exceeds the recursion limit too.
 
 The derived operations on a transported ranking are whole-family derivations:
 
 ```lean
 def transportNth (E : RankedSet) {Y : Type} (c : Y ≃ E.carrier) :
     Rankings.positionsObj (transportObj E c) ⟶ transportObj E c := EnumeratedSetCat.nthMap _
-def transportIndexOf (E : RankedSet) {Y : Type} (c : Y ≃ E.carrier) :
+noncomputable def transportIndexOf (E : RankedSet) {Y : Type} (c : Y ≃ E.carrier) :
     transportObj E c ⟶ Rankings.naturalsObj := EnumeratedSetCat.indexMap _
 ```
 
-They are the morphism rows `mor.enumerated_sets.transport_nth` and `mor.enumerated_sets.transport_index_of`. The derivation rows `derive.enumerated_sets.transport_nth` and `derive.enumerated_sets.transport_index_of` have the single prerequisites `.operation ⟨"op.enumerated_sets.ranked.nth"⟩` and `.operation ⟨"op.enumerated_sets.ranked.index_of"⟩`. Their plans are `c⁻¹` after `nth` of `E`, and `indexOf` of `E` after `c`; correctness is `transport_nth` and `transport_indexOf`. No other primitive is needed for a transported ranking.
+They are the morphism rows `mor.enumerated_sets.transport_nth` and `mor.enumerated_sets.transport_index_of`. The derivation rows `derive.enumerated_sets.transport_nth` and `derive.enumerated_sets.transport_index_of` have the single prerequisites `.operation ⟨"op.enumerated_sets.ranked.nth"⟩` and `.operation ⟨"op.enumerated_sets.ranked.index_of"⟩`. Their plans are `c⁻¹` after `nth` of `E`, and `indexOf` of `E` after `c`; the correctness declarations are the equalities of families `transportNthPlan EnumeratedSetCat.nthMap = @transportNth` and `transportIndexOfPlan EnumeratedSetCat.indexMap = @transportIndexOf`, proved from `transport_nth`, `transport_indexOf`, `nth_eq_nthMap` and `indexOf_eq_indexMap`. No other primitive is needed for a transported ranking.
 
 The namespace `CasCatalogue.Foundation.RankedConstructions.rankingLaws` collects the laws of the sections `Rankings` and `Product traversal` under one import. For each public theorem of the two sections it has one theorem with the same last name component and the same statement, proved by the original.
 
@@ -386,8 +401,17 @@ Values, by evaluation: `diagonalRank 2 ![14, 5] = 204`, `diagonalRank 2 ![1, 1] 
 
 ```lean
 namespace RankedSet
+/-- The ranking of a power, by cases on the exponent and the shape. -/
+def powerRank {X : Type} : (s : SelectedOrderType) → (n : ℕ) → RankingData X s.Index →
+    (Fin n → X) ≃ (powerShape s n).Index
+  | _, 0, _ => (Equiv.ofUnique (Fin 0 → X) (Fin 1) :)
+  | .finite m, n + 1, r =>
+      (Equiv.arrowCongr (Equiv.refl (Fin (n + 1))) (r.rank : X ≃ Fin m)).trans (mixedRadix m (n + 1))
+  | .omega, n + 1, r =>
+      (Equiv.arrowCongr (Equiv.refl (Fin (n + 1))) (r.rank : X ≃ ℕ)).trans (diagonalRank (n + 1))
 /-- The `n`-fold power with the chosen traversal. -/
-def power (E : RankedSet) (n : ℕ) : RankedSet
+abbrev power (E : RankedSet) (n : ℕ) : RankedSet :=
+  ⟨Fin n → E.carrier, powerShape E.shape n, ⟨powerRank E.shape n E.ranking⟩⟩
 theorem power_carrier (E : RankedSet) (n : ℕ) : (E.power n).carrier = (Fin n → E.carrier)
 theorem power_shape (E : RankedSet) (n : ℕ) : (E.power n).shape = powerShape E.shape n
 theorem power_realized_zero (E : RankedSet) (k : ℕ) : (E.power 0).realized k ↔ k = 0
@@ -585,7 +609,8 @@ Meaning. `powerRing R n` with its legs is the `n`-fold product of `R` in commuta
 ```lean
 def moduleFromAction (R : Type) [Ring R] (A : Type) [AddCommGroup A] (ρ : R →+* AddMonoid.End A) :
     ModuleCat.{0} R
-  -- `@ModuleCat.of R _ A _ (Module.compHom A ρ)`
+  -- `@ModuleCat.of R _ A _ (Module.compHom A ρ)`; a `def` and no `abbrev`: the action of `R` on it
+  -- is found from `ModuleCat R`, and not on `A`
 theorem moduleFromAction_smul (R : Type) [Ring R] (A : Type) [AddCommGroup A]
     (ρ : R →+* AddMonoid.End A) (r : R) (a : A) :
     (show moduleFromAction R A ρ from r • (show moduleFromAction R A ρ from a)) = ρ r a
@@ -603,10 +628,10 @@ def actionToModule (R : Type) [Ring R] : ActionCat R ⥤ ModuleCat.{0} R
 def moduleToAction (R : Type) [Ring R] : ModuleCat.{0} R ⥤ ActionCat R
 def actionEquivalence (R : Type) [Ring R] : ActionCat R ≌ ModuleCat.{0} R
 theorem additive_map_linear_iff {R : Type} [Ring R] {M N : ModuleCat.{0} R} (f : M →+ N) :
-    (∃ g : M ⟶ N, ∀ m, g m = f m) ↔ ∀ r m, f (r • m) = r • f m
+    (∃ g : M ⟶ N, ∀ m, g m = f m) ↔ ∀ (r : R) (m : M), f (r • m) = r • f m
 
 /-- The action of ℤ[x]/(p) in which x acts by T. -/
-def generatorAction (p : Polynomial ℤ) (A : Type) [AddCommGroup A] (T : AddMonoid.End A)
+noncomputable def generatorAction (p : Polynomial ℤ) (A : Type) [AddCommGroup A] (T : AddMonoid.End A)
     (h : Polynomial.aeval T p = 0) : AdjoinRoot p →+* AddMonoid.End A
 
 /-- The module over Rⁿ on Rᵐ with r • v = ∑ rᵢ Eᵢ v. -/
@@ -659,9 +684,13 @@ Let `E` be a denumerable ranked set with rank `r`, and `z` its element of rank 0
 By unique factorization this is a bijection from the finitely supported functions to `ℕ`. The element at position `m` has at `i` the element of `E` whose rank is the exponent of `p_i` in `m + 1`.
 
 ```lean
-noncomputable def RankedSet.finSupp (E : RankedSet) (hE : E.shape = .omega)
+/-- Finitely supported functions ℕ → E.carrier, where `zero` plays the role of 0. -/
+abbrev RankedSet.FinSuppCarrier (E : RankedSet) (zero : E.carrier) : Type :=
+  letI : Zero E.carrier := ⟨zero⟩
+  ℕ →₀ E.carrier
+noncomputable abbrev RankedSet.finSupp (E : RankedSet) (hE : E.shape = .omega)
     (zero : E.carrier) (h0 : E.indexOf zero = 0) : RankedSet
-  -- carrier: `ℕ →₀ E.carrier` for the instance `Zero E.carrier := ⟨zero⟩`; shape: `.omega`
+  -- carrier: `E.FinSuppCarrier zero`; shape: `.omega`
 theorem RankedSet.finSupp_indexOf (E : RankedSet) (hE : E.shape = .omega) (zero : E.carrier)
     (h0 : E.indexOf zero = 0) (f : (E.finSupp hE zero h0).carrier) :
     letI : Zero E.carrier := ⟨zero⟩
@@ -675,7 +704,7 @@ theorem RankedSet.indexOf_finSupp_nth (E : RankedSet) (hE : E.shape = .omega) (z
 
 Both hypotheses are used. If `E` had only `b` elements, a number divisible by `p_i ^ b` would be no rank. If `zero` had positive rank, position 0 would not hold the zero function, and the support of `f` would not be the set of primes that divide `rank f + 1`.
 
-`Nat.nth` is not computable, so the definition is a specification. The value theorems for `E = rankedIntegers`, `zero = 0` are proved by `simp` with `Nat.nth_prime_zero_eq_two`, `Nat.nth_prime_one_eq_three`, `Nat.nth_prime_two_eq_five` and the factorization of the number:
+`Nat.nth` is not computable, so the definition is a specification. The value theorems for `E = rankedIntegers`, `zero = 0` are proved by rewriting with `Finsupp.prod_single_index`, `Finsupp.prod_add_index_of_disjoint`, `Nat.nth_prime_zero_eq_two`, `Nat.nth_prime_one_eq_three`, `Nat.nth_prime_two_eq_five`, `Nat.nth_prime_three_eq_seven` and then `decide`:
 
 | Position | Function | Position | Function |
 |---|---|---|---|
@@ -694,13 +723,17 @@ def RankedSet.finSuppDigitRank (E : RankedSet) (b : ℕ) (zero : E.carrier) (f :
   -- ∑ i ∈ f.support, E.indexOf (f i) * b ^ i
 def finSuppShape : SelectedOrderType → SelectedOrderType   -- .finite b ↦ .finite 1 for b ≤ 1, else .omega
 /-- Finitely supported functions ℕ → E, for a finite or a denumerable E. -/
-noncomputable def RankedSet.finSuppOf (E : RankedSet) (zero : E.carrier) (h0 : E.indexOf zero = 0) : RankedSet
-theorem RankedSet.finSuppOf_shape (E) (zero) (h0) : (E.finSuppOf zero h0).shape = finSuppShape E.shape
-theorem RankedSet.finSuppOf_omega (E) (hE : E.shape = .omega) (zero) (h0) :
-    E.finSuppOf zero h0 = E.finSupp hE zero h0
-theorem RankedSet.finSuppOf_indexOf_finite (E) {b : ℕ} (hE : E.shape = .finite b) (zero) (h0)
-    (f : E.FinSuppCarrier zero) : (E.finSuppOf zero h0).indexOf f = E.finSuppDigitRank b zero f
-theorem RankedSet.indexOf_finSuppOf_nth_finite (E) {b : ℕ} (hE : E.shape = .finite b) (zero) (h0) (m)
+noncomputable abbrev RankedSet.finSuppOf (E : RankedSet) (zero : E.carrier) (h0 : E.indexOf zero = 0) : RankedSet
+  -- `⟨E.FinSuppCarrier zero, finSuppShape E.shape, _⟩`, with cases on the shape in the ranking only
+theorem RankedSet.finSuppOf_shape (E : RankedSet) (zero : E.carrier) (h0 : E.indexOf zero = 0) :
+    (E.finSuppOf zero h0).shape = finSuppShape E.shape
+theorem RankedSet.finSuppOf_omega (E : RankedSet) (hE : E.shape = .omega) (zero : E.carrier)
+    (h0 : E.indexOf zero = 0) : E.finSuppOf zero h0 = E.finSupp hE zero h0
+theorem RankedSet.finSuppOf_indexOf_finite (E : RankedSet) {b : ℕ} (hE : E.shape = .finite b)
+    (zero : E.carrier) (h0 : E.indexOf zero = 0) (f : E.FinSuppCarrier zero) :
+    (E.finSuppOf zero h0).indexOf f = E.finSuppDigitRank b zero f
+theorem RankedSet.indexOf_finSuppOf_nth_finite (E : RankedSet) {b : ℕ} (hE : E.shape = .finite b)
+    (zero : E.carrier) (h0 : E.indexOf zero = 0) (m : ℕ)
     (h : (E.finSuppOf zero h0).realized m) (i : ℕ) :
     E.indexOf ((E.finSuppOf zero h0).nth m h i) = m / b ^ i % b
 theorem finsupp_finite_iff (I E : Type) [Zero E] :
@@ -763,7 +796,7 @@ theorem polynomial_unique (K : Type) [CommRing K] (P : Type) [CommRing P] [Algeb
     ∃! e : Polynomial K ≃ₐ[K] P, e Polynomial.X = t
 ```
 
-Meaning. The basis is infinite and no statement assumes finite generation. The underlying map of the frame is the inverse of Mathlib `Polynomial.toFinsuppIso`. Position 5 of `basedPolynomial ℤ` holds `−1 − x`, position 8 holds `x`, position 11 holds `1 − x`; position 5 of `basedPolynomial (ZMod 2)` holds `1 + x²`. The ring must be enumerated with 0 at rank 0; ℤ, ℚ and the rings ℤ/mℤ satisfy this. For a commutative ring `K` the algebra `K[x]` is the free commutative `K`-algebra on one element; the basis of monomials is a consequence, and its order is the choice that the enumeration uses. `Coord.frameEnumeration` has source `Coord R (Fin n)` and `Coord.sparseFrameEnumeration` has source `Coord R ℕ`; they are two functors with two names, and no cell relates them.
+Meaning. The basis is infinite and no statement assumes finite generation. The underlying map of the frame is the inverse of the coordinates of Mathlib `Polynomial.basisMonomials`. Position 5 of `basedPolynomial ℤ` holds `−1 − x`, position 8 holds `x`, position 11 holds `1 − x`; position 5 of `basedPolynomial (ZMod 2)` holds `1 + x²`. The ring must be enumerated with 0 at rank 0; ℤ, ℚ and the rings ℤ/mℤ satisfy this. For a commutative ring `K` the algebra `K[x]` is the free commutative `K`-algebra on one element; the basis of monomials is a consequence, and its order is the choice that the enumeration uses. `Coord.frameEnumeration` has source `Coord R (Fin n)` and `Coord.sparseFrameEnumeration` has source `Coord R ℕ`; they are two functors with two names, and no cell relates them.
 
 Rows (T022): `obj.based_module_indexed.polynomials` (`PolynomialBased`), `fun.coord_indexed.from_based_module` (`Coord.fromBasedModule R I`), `fun.coord_indexed.forget` (`Coord.forget R I`), `obj.sets.coord_indexed_carrier` (`CoordIndexedCarrier`), `cmp.coord_indexed.sparse_based_carrier` (`indexedBasedCarrier`, to the object `obj.sets.finitely_supported` of T016, whose elements are written with the map `supportGraph` of the same task), `fun.coord_indexed.sparse_frame_enumeration` (`SparseFrameEnumeration`), and the namespace `CasCatalogue.Modules.Frames.sparseFrameLaws`.
 
@@ -780,18 +813,19 @@ def IsRatCode (c : ℕ) : Prop :=
 instance : DecidablePred IsRatCode
 theorem ratCode_injective : Function.Injective ratCode
 theorem isRatCode_iff (c : ℕ) : IsRatCode c ↔ ∃ q : ℚ, ratCode q = c
-theorem infinite_isRatCode : (setOf IsRatCode).Infinite
-noncomputable def ratRanking : RankingData ℚ ℕ
-  -- q ↦ Nat.count IsRatCode (ratCode q), with the inverse n ↦ the rational with the code Nat.nth IsRatCode n
+theorem infinite_isRatCode : {c | IsRatCode c}.Infinite
+def ratRanking : RankingData ℚ ℕ
+  -- q ↦ Nat.count IsRatCode (ratCode q); the inverse finds the code at position n with `Nat.find`
+theorem ratCode_unrank (n : ℕ) : ratCode (ratRanking.unrank n) = Nat.nth IsRatCode n
 theorem ratRanking_rank (q : ℚ) : ratRanking.rank q = Nat.count IsRatCode (ratCode q)
-noncomputable def rankedRationals : RankedSet := ⟨ℚ, .omega, ratRanking⟩
+abbrev rankedRationals : RankedSet := ⟨ℚ, .omega, ratRanking⟩
 theorem encode_rat (q : ℚ) : Encodable.encode q = ratCode q
 theorem decode₂_rat_isSome (c : ℕ) : (Encodable.decode₂ ℚ c).isSome ↔ IsRatCode c
 theorem ratRanking_eq_card (q : ℚ) :
     ratRanking.rank q = Nat.card {c : ℕ // c < Encodable.encode q ∧ (Encodable.decode₂ ℚ c).isSome}
 ```
 
-Meaning. A rational `q = a/d` in lowest terms, `d > 0`, has the code `Nat.pair (r a) d`, where `r a` is the rank of `a` in the section `Rankings`. Not every number is a code. The ranking counts: the rank of `q` is the number of codes below the code of `q`. The definition by `Nat.count` can be evaluated, so the values are proved from it. The last three theorems say that the codes are those of the Mathlib instance `Encodable ℚ`.
+Meaning. A rational `q = a/d` in lowest terms, `d > 0`, has the code `Nat.pair (r a) d`, where `r a` is the rank of `a` in the section `Rankings`. Not every number is a code. The ranking counts: the rank of `q` is the number of codes below the code of `q`. The definition by `Nat.count` is computable: `#eval` gives the values in both directions, and `decide +kernel` proves them. Plain `decide` does not unfold the greatest common divisor in `IsRatCode`. `Nat.nth` is not computable, so the inverse is a search. The last three theorems say that the codes are those of the Mathlib instance `Encodable ℚ`.
 
 | Position | Rational | Code | Position | Rational | Code |
 |---|---|---|---|---|---|

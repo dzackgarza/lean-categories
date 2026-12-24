@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: lean-categories LeanCategories.Modules.FlatModuleCat (declared there for commutative rings only)
+formal: lean-categories LeanCategories.Modules.Mathlib.FlatModuleCat (declared there for commutative rings only)
 needs: flat-modules-r.flat-module 025.filtered-colimit
 test: Q=colim of copies of Z. not: products of flat modules are flat for every R (they are for all products iff R is right coherent).
 from: ; standard theory
@@ -93,7 +93,7 @@ why: none
 origin: derived 025.homological-dimensions
 compute: finitely presented over noetherian R: equals pd.
 engines: none
-formal: lean-categories Homological/FlatDimension
+formal: lean-categories LeanCategories.Homological.flatDimension, LeanCategories.Homological.HasFlatDimensionLE ; new Tor criterion and symmetry of the weak dimension
 needs: 025.homological-dimensions
 test: fd(Q)=0, fd(Z/2)=1. not: fd=pd (Q over Z).
 from: ; standard theory

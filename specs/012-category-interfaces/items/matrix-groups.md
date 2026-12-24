@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: all R; nilpotent of class n−1 and 2
 engines: Sage: HeisenbergGroup (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/matrix_gps/heisenberg.py) ; GAP: SylowSubgroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/grp.gd)
-formal: mathlib Matrix.BlockTriangular
+formal: mathlib Matrix.BlockTriangular (the condition) ; new for the groups
 needs: matrix-groups.general-linear 040.center
 test: |H_1(𝔽_p)|=p³. not: H_1(R) is abelian for R≠0.
 from: cap:groups.special-matrix-constructors

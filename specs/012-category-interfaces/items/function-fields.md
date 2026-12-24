@@ -119,7 +119,7 @@ why: a degree-1 divisor to identify Pic⁰ with J(k); k finite for finiteness
 origin: native
 compute: Riemann–Roch reduction; order from L-polynomial or p-adic point counting
 engines: Sage: jacobian (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/function_field/function_field.py) ; Hecke: class_group (https://github.com/thofma/Hecke.jl/blob/master/src/FunField/ClassUnitGroup.jl)
-formal: mathlib FunctionField.classNumber
+formal: mathlib FunctionField.classNumber (class number of the ring of integers) ; new for the group of degree zero classes
 needs: function-fields.riemann-roch function-fields.zeta-function
 test: y²=x³+x over F_5: h=4; not: Pic⁰(k(x))≠0.
 from: cap:function-fields.function-field-jacobians
@@ -145,7 +145,7 @@ why: S nonempty: O_∅=k_0
 origin: native
 compute: integral closure of k[x] in K; Hermite forms over k[x]
 engines: Sage: maximal_order (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/function_field/function_field_polymod.py), maximal_order_infinite (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/function_field/function_field_polymod.py) ; Hecke: finite_maximal_order, infinite_maximal_order (https://github.com/thofma/Hecke.jl/blob/master/src/FunField/Divisor.jl)
-formal: mathlib FunctionField.ringOfIntegers
+formal: mathlib FunctionField.ringOfIntegers (places over infinity) ; new for a general set of places
 needs: function-fields.places dedekind-domains.fractional-ideal dedekind-domains.class-group
 test: K=k(x), S={∞}: O_S=k[x]; not: O_S^×/k_0^× is infinite for |S|=1.
 from: cap:function-fields.ideals-orders-and-places
@@ -158,7 +158,7 @@ why: finite dominant morphisms: constant maps give no field map; regular: the cu
 origin: native
 compute: normalisation of a plane model
 engines: Oscar: function_field (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/FunctionField/FunctionFields.jl) ; Singular: normal (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib AlgebraicGeometry.Scheme.functionField
+formal: mathlib AlgebraicGeometry.Scheme.functionField (on objects) ; new for the equivalence
 needs: function-fields.is-function-field function-fields.places
 test: ℙ¹↔k(x); not: two birational singular curves are isomorphic.
 from: Hartshorne I.6 ; Oscar function_field

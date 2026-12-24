@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: smallest i with m∈F_i; termination needs a lower bound for ord on m
 engines: Sage: degree, maximal_degree (https://github.com/sagemath/sage/blob/develop/src/sage/categories/filtered_modules_with_basis.py)
-formal: new from sInf and IsFiltration
+formal: new from InfSet.sInf and IsFiltration
 needs: 079.filtration-step
 test: ord(x²+x)=2 ; not: ord(m+n)=max(ord m,ord n) always (x and −x+1)
 from: op:filtered_modules_with_basis:FilteredModulesWithBasis.ElementMethods.maximal_degree op:filtered_modules_with_basis:FilteredModulesWithBasis.Subobjects.ElementMethods.degree op:filtered_modules_with_basis:FilteredModulesWithBasis.Subobjects.ElementMethods.maximal_degree
@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: quotient of consecutive steps
 engines: Sage: graded (https://github.com/sagemath/sage/blob/develop/src/sage/modules/filtered_vector_space.py) ; Sage: graded_algebra, induced_graded_map (https://github.com/sagemath/sage/blob/develop/src/sage/categories/filtered_modules_with_basis.py)
-formal: lean-categories LeanCategories/ForMathlib/FiltrationGraded.lean
+formal: new from Submodule.mkQ and CategoryTheory.GradedObject ; lean-categories Ideal.Filtration.gradedSMulPowers (filtrations by powers of an ideal)
 needs: 079.filtration-step 025.quotient 078.object
 test: gr_n(R[x])=R·σ(x^n) ; not: gr is faithful (a map lowering degree has gr=0)
 from: api:079-A03 leaf:079-r03 op:filtered_modules_with_basis:FilteredModulesWithBasis.ParentMethods.graded_algebra op:filtered_modules_with_basis:FilteredModulesWithBasis.ParentMethods.induced_graded_map cap:algebras.associated-graded
@@ -93,7 +93,7 @@ why: directed I: otherwise ∪F_i need not be a submodule
 origin: native
 compute: finite filtrations: finite check; otherwise from generators with degrees
 engines: Sage: is_exhaustive, is_separating (https://github.com/sagemath/sage/blob/develop/src/sage/modules/filtered_vector_space.py)
-formal: mathlib IsHausdorff, IsAdicComplete (for the adic filtration)
+formal: mathlib IsHausdorff, IsAdicComplete (for the adic filtration) ; new for general filtrations
 needs: 079.object
 test: the p-adic filtration on ℤ_(p) is separated and not complete ; not: every filtration is exhaustive
 from: api:079-A01; Mathlib/RingTheory/AdicCompletion/Basic.lean
@@ -106,7 +106,7 @@ why: exhaustive: F_i=0 for all i has gr=0 for any M; separated: F_i=M for all i 
 origin: native
 compute: —
 engines: none
-formal: mathlib AdicCompletion (adic case)
+formal: new, for mathlib AdicCompletion in the adic case
 needs: 079.associated-graded 079.exhaustive-separated-complete
 test: an endomorphism 1−u with u lowering the filtration degree of a finite filtration is invertible ; not: gr(f) iso implies f iso with no hypothesis
 from: cap:algebras.associated-graded
@@ -223,7 +223,7 @@ why: exhaustive: the inverse construction only sees ∪F_i
 origin: native
 compute: generators m_st^{d_s}
 engines: none
-formal: mathlib reesAlgebra (adic case)
+formal: mathlib reesAlgebra (adic case) ; new for filtered modules and the specializations
 needs: 079.object 079.associated-graded 078.modules-over-graded-ring
 test: Rees(R[x])=R[t][xt] ; not: Rees(M)≅gr(M)⊗R[t] in general (F_0=2ℤ,F_1=ℤ)
 from: survey; Mathlib/RingTheory/ReesAlgebra.lean
@@ -236,7 +236,7 @@ why: none
 origin: native
 compute: elements to finite precision; equality undecidable from finite precision
 engines: none
-formal: mathlib AdicCompletion
+formal: mathlib AdicCompletion (adic filtration) ; new for general filtrations and the adjunction
 needs: 079.exhaustive-separated-complete 025.limit
 test: ℤ with 2-adic filtration gives ℤ_2 ; not: completion for the adic filtration is exact on all modules
 from: survey

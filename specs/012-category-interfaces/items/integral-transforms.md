@@ -41,7 +41,7 @@ why: n finite; existence of ω with the Vandermonde matrix invertible
 origin: native
 compute: fast algorithms Cooley–Tukey, Bluestein, number-theoretic transform; O(n log n) operations
 engines: Sage: sage.calculus.transforms.dft IndexedSequence.{dft, idft, dct, dst, fft, ifft, convolution, convolution_periodic} (https://github.com/sagemath/sage/tree/10.9/src/sage/calculus/transforms), sage.calculus.transforms.fft {FastFourierTransform, FourierTransform_real, FourierTransform_complex}
-formal: mathlib ZMod.dft | mathlib ZMod.dft_dft
+formal: mathlib ZMod.dft, ZMod.dft_dft (complex values) ; new for a general ring and the variants
 needs: 022.quotient 010.product
 test: for n = 2 the matrix is [1,1;1,−1]; not: the transform over F_p of length p is invertible.
 from: cap:calculus.documented-operations; Sage names of the same operation: calculus.transforms.dft * calculus.transforms.fft *
@@ -67,7 +67,7 @@ why: pointwise convergence fails for some continuous functions; L² convergence 
 origin: native
 compute: integrate each piece
 engines: Sage: sage.functions.piecewise PiecewiseFunction.EvaluationMethods.{fourier_series_cosine_coefficient, fourier_series_sine_coefficient, fourier_series_partial_sum} (https://github.com/sagemath/sage/tree/10.9/src/sage/functions)
-formal: mathlib fourierCoeff | mathlib fourierBasis | mathlib hasSum_fourier_series_L2
+formal: mathlib AddCircle.fourierCoeff | mathlib AddCircle.fourierBasis | mathlib AddCircle.hasSum_fourier_series_L2
 needs: integral-transforms.fourier-transform
 test: a square wave converges to its midpoint at a jump; not: the Fourier series of every continuous function converges everywhere.
 from: cap:functions.symbolic-and-special

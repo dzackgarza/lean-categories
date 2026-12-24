@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: elsewhere mathlib-namespace Unitization (Mathlib/Algebra/Algebra/Unitization.lean gives T^+; the equivalence of module categories is built from 025.from-action)
+formal: new from Unitization and 025.from-action (Mathlib has the ring Unitization and not the equivalence of module categories)
 needs: 025.from-action
 test: An abelian group with zero multiplication by T is a T-module and corresponds to Z+T -> End(A), (n,t)|->n. not: that module is unital over T when T = Z and A = Z/2.
 from: op:left_modules:LeftModules.super_categories op:right_modules:RightModules.super_categories ; Sage defines LeftModules over a rng
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: total; 1=0 in R must be decided by the ring.
 engines: none
-formal: mathlib Module.subsingleton
+formal: mathlib Module.subsingleton ; new for the equivalence with the terminal category and the converse
 needs: 025.regular 025.zero-module
 test: Over R=0 every free module is 0, so bases of 0 of every cardinality exist. not: rank of a free module is well defined over every ring.
 from: ; Mathlib
@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: total.
 engines: Oscar: hom, sub, quo for finitely generated abelian groups (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/SubQuoHom.jl)
-formal: mathlib AddCommGroup.toIntModule
+formal: mathlib AddCommGroup.uniqueIntModule, ModuleCat.forget₂AddCommGroupIsEquivalence ; new for the isomorphism of categories (Mathlib proves an equivalence)
 needs: 025.from-action 025.forget-to-abelian-groups
 test: Every homomorphism of abelian groups Q->Q is Z-linear. not: every additive map C->C is C-linear (conjugation is not).
 from: ; Mathlib Algebra/Module/NatInt.lean
@@ -119,7 +119,7 @@ why: Epimorphism is a hypothesis of truth: for R->C with R the reals, the group 
 origin: native
 compute: the test IM=0 is decidable for finitely generated M and I with decidable equality in M.
 engines: none
-formal: mathlib ModuleCat.restrictScalars
+formal: mathlib ModuleCat.restrictScalars (the functor) ; new for the statement
 needs: 025.restriction-of-scalars 022.quotient
 test: A Z-module M is a Z/6-module iff 6M=0, and then uniquely. not: Z/4 is a Z/2-module.
 from: ; Mathlib Algebra/Module/Torsion/Basic.lean (IsTorsionBySet.module)
@@ -210,7 +210,7 @@ why: none
 origin: native
 compute: total as a statement; deciding is 025.is-injective and 025.is-surjective.
 engines: none
-formal: mathlib ModuleCat.epi_iff_surjective
+formal: mathlib ModuleCat.epi_iff_surjective, ModuleCat.mono_iff_injective, LinearEquiv.ofBijective
 needs: 025.forget-to-sets 025.quotient
 test: Z->Q is mono and not epi in Mod_Z. not: Z->Q is an epimorphism in Mod_Z because it is one in Rings.
 from: ; Mathlib Algebra/Category/ModuleCat/EpiMono.lean
@@ -275,7 +275,7 @@ why: Centrality (truth): over R=M_2(K) and M=K^2, multiplication by a noncentral
 origin: native
 compute: total.
 engines: Oscar: multiplication_morphism (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/SubQuoHom.jl)
-formal: mathlib Module.toAddMonoidEnd
+formal: mathlib Module.toAddMonoidEnd ; new for the characterization of the centre
 needs: 025.scalar-action 025.identity
 test: Over Z, m_6=m_2 m_3 on every module. not: for R=M_2(Q), x|->rx is R-linear on Q^2 for every r.
 from: api:025-A26 leaf:025-r26 ; lean-categories CoordinateLinearityTests noncentral_action_not_linear
@@ -496,7 +496,7 @@ why: none
 origin: native
 compute: total: the mediators are 025.kernel and 025.quotient factorizations.
 engines: none
-formal: mathlib LinearMap.exact_lcomp_of_exact_of_surjective
+formal: mathlib CategoryTheory.preservesLimits_preadditiveYonedaObj, CategoryTheory.preservesLimits_preadditiveCoyonedaObj (any ring), LinearMap.exact_lcomp_of_exact_of_surjective (commutative ring) ; new for the converse
 needs: 025.hom-group 025.exact-sequence 025.kernel 025.cokernel
 test: Hom(Z/2,-) sends 0->Z->Z->Z/2->0 (first map 2) to 0->0->0->Z/2. not: Hom(Z/2,-) preserves surjections.
 from: ; Mathlib LinearAlgebra/LeftExact.lean
@@ -509,7 +509,7 @@ why: none
 origin: derived 025.direct-sum 025.product
 compute: the maps are restriction to summands and composition with projections, both total.
 engines: CAP: MorphismBetweenDirectSums (https://github.com/homalg-project/CAP_project/blob/master/CAP/gap/MethodRecord.gi)
-formal: mathlib DirectSum.toModule
+formal: mathlib DirectSum.toModule, LinearMap.pi
 needs: 025.direct-sum 025.product 025.hom-group
 test: Hom_Z(Z^(N),Z/2) is uncountable. not: Hom_R(M,sum_i N_i)=sum_i Hom_R(M,N_i) for all M (M=sum_i N_i infinite, identity map).
 from: ; Mathlib Algebra/DirectSum/Module.lean
@@ -743,7 +743,7 @@ why: none
 origin: derived 025.product 025.equalizer
 compute: M,N,P finitely presented over an ELA ring: kernel of (f,-g).
 engines: CAP: FiberProduct (https://github.com/homalg-project/CAP_project/blob/master/CAP/gap/MethodRecord.gi) ; QPA: PullBack (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd)
-formal: mathlib CategoryTheory.IsPullback
+formal: mathlib CategoryTheory.IsPullback (the universal property) ; new for the explicit module, the kernel and the surjectivity statement
 needs: 025.product 025.equalizer
 test: Z x_{Z/2} Z={(a,b): a=b mod 2}, of index 2 in Z^2. not: the pullback of injections is always 0.
 from: ; Mathlib LinearAlgebra/Goursat.lean
@@ -756,7 +756,7 @@ why: none
 origin: derived 025.biproduct 025.cokernel
 compute: M,N finitely presented and P finitely generated: a finite presentation, always.
 engines: CAP: Pushout (https://github.com/homalg-project/CAP_project/blob/master/CAP/gap/MethodRecord.gi) ; QPA: PushOut (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd)
-formal: mathlib CategoryTheory.IsPushout
+formal: mathlib CategoryTheory.IsPushout (the universal property) ; new for the explicit module, the injectivity statement and the cokernel
 needs: 025.biproduct 025.cokernel
 test: The pushout of Z<-2-Z-3->Z is Z. not: U sends pushouts of modules to pushouts of sets.
 from: ; Mathlib, the declaration under formal
@@ -821,7 +821,7 @@ why: Index N (truth): over larger directed sets higher lim^n can be nonzero.
 origin: native
 compute: lim^1=0 is certified by a Mittag-Leffler bound supplied as data; otherwise it is not computable from the tower.
 engines: none
-formal: elsewhere mathlib-topic Mathlib/CategoryTheory/CofilteredSystem.lean (Mittag-Leffler for sets); the module statement is built from 025.snake-lemma
+formal: new from 025.snake-lemma ; mathlib CategoryTheory.Functor.IsMittagLeffler (the condition for towers of sets)
 needs: 025.limit 025.kernel 025.cokernel 025.snake-lemma
 test: For ...-p->Z-p->Z, lim=0 and lim^1=Z_p/Z. not: lim is exact on towers.
 from: ; Mathlib
@@ -1029,7 +1029,7 @@ why: Finite support is part of the free module (025.direct-sum); X and R may be 
 origin: native
 compute: total.
 engines: none
-formal: mathlib ModuleCat.free_obj
+formal: new, from mathlib ModuleCat.free
 needs: 025.free 025.forget-to-sets 001.finitely-supported-functions
 test: An enumeration of Z and of X gives one of U(Z^(X)) through this cell, with no reference to modules. not: U(Z^(N)) is uncountable.
 from: api:025-A10 leaf:025-r10 ; enumeration of ℤⁿ
@@ -1094,7 +1094,7 @@ why: none
 origin: derived 028.lattice
 compute: see 028.
 engines: none
-formal: mathlib Submodule.orderIsoMapComap
+formal: mathlib Submodule.completeLattice, Submodule.instIsModularLattice, Submodule.gc_map_comap
 needs: 028.lattice 028.map 028.comap
 test: Sub(Z)=N ordered by reversed divisibility, with 0 for the zero submodule. not: Sub(M) is always distributive (K^2).
 from: ; Mathlib Algebra/Module/Submodule/Lattice.lean
@@ -1107,7 +1107,7 @@ why: For noncommutative R there is no useful notion of R-bilinear into a left mo
 origin: native
 compute: the axioms are checked on generators of M,N,R when these are finite; otherwise proofs are inputs.
 engines: none
-formal: mathlib LinearMap.BilinMap
+formal: mathlib LinearMap.BilinMap (commutative R) ; new for balanced maps over a noncommutative ring
 needs: 025.right-modules 025.linear-map
 test: (a,b)|->ab mod 6 from Z/12 x Z to Z/6 is bilinear. not: a bilinear map is linear on M x N (b(2x,2y)=4b(x,y)).
 from: api:001-A52 leaf:001-r52 ; Mathlib, the declaration under formal
@@ -1120,7 +1120,7 @@ why: Commutativity (truth): for R=M_2(K), M=K^2 as rows, N=K^2 as columns, M ten
 origin: native
 compute: finite presentations of both sides give one (025.tensor-presentation). Equality of tensors is then a relation membership; for infinite presentations it is semidecidable.
 engines: Oscar: tensor_product (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/Tensor.jl) ; CAP: TensorProductOnObjects (https://github.com/homalg-project/CAP_project/tree/master/MonoidalCategories/gap) ; Magma: TensorProduct (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations) ; Singular: tensorMod (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib) ; Macaulay2: ** ; GAP: TensorProductOfAlgebraModules (https://github.com/gap-system/gap/blob/master/lib/algrep.gd)
-formal: mathlib TensorProduct
+formal: mathlib TensorProduct (commutative R) ; new for a noncommutative ring and bimodules
 needs: 025.balanced-map 025.from-generators-relations
 test: Z/4 tensor Z/6=Z/2 and Q tensor Q/Z=0. not: x tensor y=0 implies x=0 or y=0.
 from: cat:tensor:TensorProductFunctor op:tensor:TensorProductsCategory.TensorProducts op:tensor:TensorProductsCategory.base con:TensorProducts cat:modules:Modules.TensorProducts op:modules:Modules.ParentMethods.tensor_square op:modules:Modules.SubcategoryMethods.TensorProducts api:025-A13 leaf:025-r13 ; Mathlib, the declaration under formal
@@ -1133,7 +1133,7 @@ why: Finite sums only, since tensors are elements of a group generated by pure t
 origin: native
 compute: the vanishing criterion is a certificate that can be checked for computable R,M,N; searching for it is semidecidable.
 engines: none
-formal: mathlib TensorProduct.vanishesTrivially_iff_sum_tmul_eq_zero
+formal: mathlib TensorProduct.vanishesTrivially_iff_sum_tmul_eq_zero (commutative R) ; new for a noncommutative ring
 needs: 025.tensor
 test: In Q tensor Z/2, 1 tensor 1=(1/2) 2 tensor 1=(1/2) tensor 2=0. not: every element of K^2 tensor K^2 is a pure tensor.
 from: cat:modules:Modules.TensorProducts.ParentMethods op:modules:Modules.TensorProducts.ParentMethods.tensor_factors ; Mathlib LinearAlgebra/TensorProduct/Vanishing.lean
@@ -1146,7 +1146,7 @@ why: none
 origin: derived 025.tensor ; the balanced map (x,y)|->f(x) tensor g(y)
 compute: total on pure tensors.
 engines: CAP: TensorProductOnMorphisms (https://github.com/homalg-project/CAP_project/tree/master/MonoidalCategories/gap)
-formal: mathlib TensorProduct.map
+formal: mathlib TensorProduct.map (commutative R) ; new for a noncommutative ring
 needs: 025.tensor
 test: (2:Z->Z) tensor Z/2=0. not: f,g injective implies f tensor g injective.
 from: api:025-A13 leaf:025-r13 ; Mathlib, the declaration under formal
@@ -1159,7 +1159,7 @@ why: none
 origin: native
 compute: total in both directions.
 engines: CAP: TensorProductToInternalHomLeftAdjunctMorphism, EvaluationMorphism (https://github.com/homalg-project/CAP_project/tree/master/MonoidalCategories/gap) ; Oscar: hom_tensor (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/HomologicalAlgebra.jl)
-formal: mathlib TensorProduct.lift
+formal: mathlib TensorProduct.lift, TensorProduct.lift.equiv (commutative R) ; new for bimodules
 needs: 025.tensor 025.hom-module 025.right-modules
 test: Hom_Z(Z/m tensor Z/n,W)=elements of W killed by m and by n. not: Hom(M,-) is left adjoint to M tensor -.
 from: api:025-A13 leaf:025-r13 api:025-A18 leaf:025-r18 ; Mathlib, the declaration under formal
@@ -1185,7 +1185,7 @@ why: none
 origin: derived 025.tensor-hom-adjunction ; left adjoints preserve colimits
 compute: total.
 engines: none
-formal: mathlib TensorProduct.directSumLeft
+formal: mathlib TensorProduct.directSumLeft (commutative R) ; new for a noncommutative ring
 needs: 025.tensor-hom-adjunction 025.direct-sum 025.free 001.product
 test: K[x] tensor_K K[y] has basis x^iy^j. not: (prod_i M_i) tensor N=prod_i(M_i tensor N) (M_i=Z/p^i, N=Q: left side nonzero).
 from: ; Mathlib, the declaration under formal
@@ -1198,7 +1198,7 @@ why: none
 origin: derived 025.tensor-hom-adjunction
 compute: total.
 engines: none
-formal: mathlib rTensor_exact
+formal: mathlib rTensor_exact (commutative R) ; new for a noncommutative ring
 needs: 025.tensor-hom-adjunction 025.exact-sequence
 test: Z/2 tensor (Z-2->Z->Z/2->0) is Z/2-0->Z/2->Z/2->0. not: (0->Z-2->Z) tensor Z/2 is exact.
 from: ; Mathlib, the declaration under formal
@@ -1211,7 +1211,7 @@ why: Commutativity for the module form of the presentation (truth), as in 025.te
 origin: derived 025.tensor-right-exact 025.tensor-direct-sum
 compute: finite presentations of sizes (|X|,|S|),(|Y|,|T|) give one of size (|X||Y|,|S||Y|+|X||T|), with no ELA hypothesis.
 engines: Oscar: tensor_product (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/Tensor.jl) ; CAP: TensorProductOnObjects (https://github.com/homalg-project/CAP_project/tree/master/ModulePresentationsForCAP/gap) ; Singular: tensorMod (https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/homolog.lib)
-formal: mathlib TensorProduct.quotTensorEquivQuotSMul
+formal: mathlib TensorProduct.quotTensorEquivQuotSMul (R/I⊗N, commutative R) ; new for the presentation and for a noncommutative ring
 needs: 025.tensor-right-exact 025.tensor-direct-sum 025.from-generators-relations
 test: R/I tensor R/J=R/(I+J) for commutative R. not: M tensor N=0 implies M=0 or N=0 (Z/2 and Z/3).
 from: api:025-A24 leaf:025-r24 ; Mathlib, the declaration under formal
@@ -1263,7 +1263,7 @@ why: none
 origin: derived 025.natural-pairing 025.dual
 compute: total.
 engines: QPA: StarOfModuleHomomorphism (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd) ; CAP: DualOnMorphisms (https://github.com/homalg-project/CAP_project/tree/master/MonoidalCategories/gap)
-formal: mathlib LinearMap.dualMap
+formal: mathlib LinearMap.dualMap (commutative R) ; new for a noncommutative ring
 needs: 025.natural-pairing 025.dual
 test: For f=n:Z->Z, f^*=n. not: f injective implies f^* onto (n:Z->Z, n>1).
 from: api:025-A13 leaf:025-r13 ; Mathlib, the declaration under formal
@@ -1276,7 +1276,7 @@ why: Commutativity (truth): phi(rx)=r phi(x) while (phi r)(x)=phi(x)r, so phi te
 origin: derived 025.apply 025.dual
 compute: total.
 engines: CAP: EvaluationForDual (https://github.com/homalg-project/CAP_project/tree/master/MonoidalCategories/gap)
-formal: mathlib contractLeft
+formal: mathlib contractLeft (commutative R) ; new for a noncommutative ring and R/[R,R]
 needs: 025.apply 025.dual 025.tensor
 test: On R^n, ev(e_i,e_j^*)=delta_ij. not: ev(x,phi)=0 for all phi implies x=0 (Z/2 over Z).
 from: api:025-A13 leaf:025-r13 ; Mathlib, the declaration under formal
@@ -1289,7 +1289,7 @@ why: none
 origin: native
 compute: M finitely presented over an ELA ring: explicit map.
 engines: Oscar: double_dual (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/Methods.jl) ; QPA: FromIdentityToDoubleStarHomomorphism (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd) ; CAP: MorphismToBidual, FunctorDoubleDualLeft (https://github.com/homalg-project/CAP_project/tree/master/MonoidalCategories/gap)
-formal: mathlib Module.Dual.eval
+formal: mathlib Module.Dual.eval (commutative R) ; new for a noncommutative ring and the splitting of M^***
 needs: 025.dual 025.evaluation-pairing
 test: eta is an isomorphism for M=R^n. not: eta is an isomorphism for K^(N) over a field K.
 from: api:025-A17 leaf:025-r17 ; Mathlib, the declaration under formal
@@ -1302,7 +1302,7 @@ why: none
 origin: derived 025.double-dual 025.is-injective 025.is-isomorphism
 compute: M finitely presented over an ELA ring: test ker and coker of eta. For finitely presented M, ker(eta) and coker(eta) are Ext^1(Tr M,R) and Ext^2(Tr M,R) for the transpose Tr M (finitely-presented-modules-r).
 engines: QPA: FromIdentityToDoubleStarHomomorphism (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd)
-formal: mathlib Module.IsReflexive
+formal: mathlib Module.IsReflexive (commutative R) ; new for torsionless modules and a noncommutative ring
 needs: 025.double-dual 025.is-injective 025.is-isomorphism
 test: The ideal (x,y) of K[x,y] is torsionless and not reflexive, its double dual is K[x,y]. not: torsion-free implies torsionless for all modules (Q over Z).
 from: ; Mathlib, the declaration under formal
@@ -1354,7 +1354,7 @@ why: Commutativity as in 025.tensor.
 origin: derived 025.tensor-power 025.quotient
 compute: a presentation M=<X|S> gives Sym^d(M)=Sym^d(R^X)/<S Sym^{d-1}(R^X)>.
 engines: Oscar: symmetric_power for modules ; Magma: SymmetricSquare (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations) ; GAP: SymmetricPowerOfAlgebraModule (https://github.com/gap-system/gap/blob/master/lib/algrep.gd)
-formal: mathlib SymmetricPower
+formal: mathlib SymmetricPower, SymmetricPower.tprod ; new for the universal property and the basis
 needs: 025.tensor-power 025.quotient
 test: Sym^2(Z/2)=Z/2 over Z. not: Sym^d preserves injections (for R=K[x,y]/(x,y)^2 and the inclusion (x,y)->R it kills xy≠0).
 from: api:025-A17 leaf:025-r17 api:025-A27 leaf:025-r27 ; Mathlib, the declaration under formal
@@ -1458,7 +1458,7 @@ why: none
 origin: derived 025.tensor 025.regular
 compute: a presentation <X|T> of M gives <X|q(T)> of q_!M, for all computable q, with no ELA hypothesis.
 engines: Magma: ChangeRing (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations) ; Oscar: change_base_ring (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/SubquoModule.jl) ; Macaulay2: M ** S ; Sage: Module.base_extend, fp_graded change_ring (https://github.com/sagemath/sage/blob/10.9/src/sage/modules/fp_graded/module.py)
-formal: mathlib ModuleCat.extendScalars
+formal: mathlib ModuleCat.extendScalars (commutative rings) ; new for noncommutative rings
 needs: 025.tensor 025.restriction-of-scalars 025.right-modules
 test: For q:Z->Z/3, q_!(Z/6)=Z/3; for q:Z->Q it is 0. not: M->q^*q_!M is injective (Z/2 and Q).
 from: m:modules:base_extend m:modules:change_ring api:026-A06 leaf:026-r06 api:026-A07 leaf:026-r07 ; Mathlib, the declaration under formal
@@ -1471,7 +1471,7 @@ why: none
 origin: derived 025.tensor-hom-adjunction 025.represented-by-regular
 compute: total both ways.
 engines: none
-formal: mathlib ModuleCat.extendRestrictScalarsAdj
+formal: mathlib ModuleCat.extendRestrictScalarsAdj (commutative rings) ; new for noncommutative rings
 needs: 025.tensor-hom-adjunction 025.extension-of-scalars 025.represented-by-regular
 test: C tensor_R C->C, s tensor y|->sy (R the reals) is onto with kernel of complex dimension 1. not: the unit is always injective.
 from: api:026-A06 leaf:026-r06 api:026-A07 leaf:026-r07 ; Mathlib, the declaration under formal
@@ -1484,7 +1484,7 @@ why: none
 origin: derived 025.extension-restriction-adjunction 025.restriction-composite-cell
 compute: total.
 engines: none
-formal: mathlib ModuleCat.extendScalarsComp
+formal: mathlib ModuleCat.extendScalarsComp (commutative rings) ; new for noncommutative rings and the values on free modules
 needs: 025.extension-restriction-adjunction 025.restriction-composite-cell 025.free
 test: Z->Q->C: both routes send Z^2 to C^2. not: q_! commutes with infinite products (Z->Q on prod Z/p).
 from: ; Mathlib, the declaration under formal
@@ -1549,7 +1549,7 @@ why: P finitely generated (truth): Hom(P,-) commutes with direct sums only for s
 origin: native
 compute: given P by an idempotent matrix over a computable ring, both functors on finitely presented modules are computable.
 engines: none
-formal: mathlib ModuleCat.matrixEquivalence
+formal: mathlib MoritaEquivalence (the relation), ModuleCat.matrixEquivalence (matrix rings) ; new for the criterion by progenerators
 needs: 025.bimodule-functor-classification 025.generator 025.is-projective 025.endomorphism-ring
 test: K^2 is the only simple M_2(K)-module since K is the only simple K-module. not: Z and Z x Z are Morita equivalent (centres differ).
 from: ; Mathlib, the declaration under formal
@@ -1679,7 +1679,7 @@ why: none
 origin: derived 025.limit 025.colimit
 compute: E finite and M finitely presented over an ELA ring: the kernel of M->M^|E|, x|->(e(x)-x)_e, and the cokernel of the sum of the maps e-1.
 engines: none
-formal: mathlib LinearMap.eqLocus
+formal: mathlib LinearMap.eqLocus (one endomorphism, taken with the identity) ; new for a set of endomorphisms and the coinvariants
 needs: 025.limit 025.colimit
 test: For the swap on Z^2, M^E=Z(1,1) and M_E=Z. not: M^E->M_E is always an isomorphism (the swap on Z^2: multiplication by 2).
 from: api:025-A26 leaf:025-r26 ; Mathlib, the declaration under formal
@@ -1770,7 +1770,7 @@ why: Condition on A (truth): in K^2 over M_2(K), the kernel of one matrix is not
 origin: derived 025.coextension-of-scalars 025.extension-of-scalars
 compute: I finitely generated, M finitely presented, ELA ring: kernel of M->M^k.
 engines: SymPy: multiply_ideal for IM (https://github.com/sympy/sympy/blob/master/sympy/polys/agca/modules.py)
-formal: mathlib Submodule.torsionBySet
+formal: mathlib Submodule.torsionBySet (commutative R) ; new for a noncommutative ring and Hom_R(R/I,M)
 needs: 025.coextension-of-scalars 025.extension-of-scalars
 test: (Z/12)[2]=6Z/12 and (Z/12)/2=Z/2. not: M[I] and M/IM are isomorphic for all M (M=Z).
 from: ; Mathlib, the declaration under formal
@@ -1965,7 +1965,7 @@ why: Finite length for the converse (truth): Z over Z, End=Z is not local.
 origin: native
 compute: finite dimensional over a computable field: search idempotents modulo the radical of End(M).
 engines: QPA: IsIndecomposableModule (https://github.com/gap-packages/qpa/blob/master/lib/moduledecomp.gd) ; Magma: IsDecomposable (https://magma.maths.usyd.edu.au/magma/handbook/modules_over_an_algebra_and_group_representations)
-formal: mathlib CategoryTheory.Indecomposable
+formal: mathlib CategoryTheory.Indecomposable ; new for the criterion by idempotents and local endomorphism rings
 needs: 025.biproduct 025.endomorphism-ring
 test: Z/4 and Q are indecomposable over Z. not: indecomposable implies simple.
 from: ; Mathlib, the declaration under formal
@@ -2004,7 +2004,7 @@ why: Finite length (truth): 2 on Z has ker=0, im=2^nZ and no such decomposition.
 origin: native
 compute: n as bound; kernels and images of powers.
 engines: none
-formal: mathlib LinearMap.eventually_isCompl_ker_pow_range_pow
+formal: mathlib LinearMap.eventually_isCompl_ker_pow_range_pow ; new for the local endomorphism ring
 needs: 025.length 025.kernel 025.image 025.biproduct
 test: f=2 on Z/12: ker f^2=3Z/12, im f^2=4Z/12. not: the statement holds with exponent 1 (2 on Z/4).
 from: ; Mathlib, the declaration under formal
@@ -2017,7 +2017,7 @@ why: none
 origin: native
 compute: finite length over a computable field: N contains soc(M); N lies in rad(M).
 engines: none
-formal: lean-categories LeanCategories.Modules.IsEssentialExtension
+formal: lean-categories LeanCategories.Algebra.IsEssentialExtension
 needs: 028.intersection 028.sum
 test: Z in Q is essential; 2Z/4 in Z/4 is both. not: 2Z in Z is superfluous (2Z+3Z=Z).
 from: ; standard theory
@@ -2030,7 +2030,7 @@ why: Existence uses Zorn's lemma (choice of a maximal essential extension); it i
 origin: native
 compute: M finite dimensional over a finite-dimensional K-algebra: dual of the projective cover of the K-dual.
 engines: QPA: InjectiveEnvelope (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd) ; Magma: InjectiveHull (https://docs.magma-maths.org/Algebras/BasicAlgebras/modules.html)
-formal: lean-categories LeanCategories.Modules.IsInjectiveHull
+formal: lean-categories LeanCategories.Algebra.IsInjectiveHull
 needs: 025.essential-superfluous 025.is-injective-module
 test: E(Z)=Q and E(Z/p)=Z[1/p]/Z. not: E is a functor with M->E(M) natural (identity of Z/2 extends to several maps of E, and no functorial choice exists for Mod_Z).
 from: ; standard theory
@@ -2043,7 +2043,7 @@ why: Conditions on R (truth): over Z, Z/2 has no projective cover since kernels 
 origin: native
 compute: finite dimensional over a finite-dimensional K-algebra: lift top(M).
 engines: QPA: ProjectiveCover (https://github.com/gap-packages/qpa/blob/master/lib/modulehom.gd) ; Magma: ProjectiveCover (https://docs.magma-maths.org/Algebras/BasicAlgebras/modules.html)
-formal: elsewhere mathlib-topic Mathlib/CategoryTheory/Preadditive/Projective; the cover notion is new from 025.essential-superfluous
+formal: new from CategoryTheory.Projective and 025.essential-superfluous
 needs: 025.essential-superfluous 025.is-projective
 test: Over Z_(p), Z_(p)->Z/p is a projective cover. not: Q over Z has a projective cover.
 from: ; standard theory
@@ -2056,7 +2056,7 @@ why: Finite systems (truth): Z_(p) in Z_p is pure, while the infinite system x-s
 origin: native
 compute: over a PID: N∩rM=rN for all r. In general, for M/N finitely presented purity is splitness.
 engines: none
-formal: lean-categories LeanCategories.Modules.IsPure
+formal: lean-categories Submodule.IsPure
 needs: 025.tensor 028.submodule 025.filtered-colimit
 test: sum_p Z/p in prod_p Z/p is pure and not a summand. not: 2Z in Z is pure.
 from: ; standard theory
@@ -2069,7 +2069,7 @@ why: Finite parts solvable is not enough for every M (truth): the system x-s_n=p
 origin: derived 025.pure-submodule 025.character-module
 compute: by theorems: R commutative and M artinian, in particular M finite; not by a search over systems.
 engines: none
-formal: new from CharacterModule and LeanCategories.Modules.IsPure
+formal: new from CharacterModule and Submodule.IsPure
 needs: 025.pure-submodule 025.character-module 025.split-sequence 025.product 025.is-injective-module
 test: ℤ/n and the p-adic integers ℤ_p are pure-injective over ℤ. not: ℤ is (ℤ is pure in the product of all ℤ_p and not a summand).
 from: ; standard theory
@@ -2264,7 +2264,7 @@ why: Decidable equality: without it repetitions cannot be removed (computability
 origin: derived 046.finite-support-traversal 025.free-underlying-cell 025.is-generating-family listed-sets.image 046.image-traversal
 compute: the listing is total and has repetitions; with decidable equality in M each new element is compared with the earlier ones.
 engines: none
-formal: mathlib Countable
+formal: new
 needs: 046.finite-support-traversal 025.free-underlying-cell 025.is-generating-family listed-sets.image 046.image-traversal 046.nth
 test: Q[x] is enumerated from Q and {1,x,x^2,..}. not: a finitely generated module is countable (the reals over themselves).
 from: ; derived-operation list, enumeration of module elements

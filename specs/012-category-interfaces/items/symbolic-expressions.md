@@ -158,7 +158,7 @@ why: limit of exp-log functions is computable given an oracle for signs of const
 origin: native
 compute: most rapidly varying subexpressions
 engines: Sage: sage.calculus.calculus {limit, mma_free_limit} (https://github.com/sagemath/sage/tree/10.9/src/sage/calculus), sage.calculus.functional {limit, taylor}, sage.symbolic.expression Expression.{limit, series, taylor, power_series, laurent_polynomial, residue, truncate, Order} (https://github.com/sagemath/sage/tree/10.9/src/sage/symbolic), sage.symbolic.expression SymbolicSeries; SymPy: series (https://github.com/sympy/sympy/blob/b3c62513209a5cee01d08b83d6877fa71794b6e2/sympy/holonomic/holonomic.py)
-formal: mathlib Filter.Tendsto | mathlib limUnder
+formal: mathlib Filter.Tendsto | mathlib Filter.limUnder
 needs: symbolic-expressions.interpretation smooth-maps.limit asymptotic-expansions.asymptotic-ring
 test: lim_{x→0} sin x / x = 1; not: lim_{x→0} sin(1/x) exists.
 from: cap:calculus.documented-operations; Sage names of the same operation: calculus.calculus at

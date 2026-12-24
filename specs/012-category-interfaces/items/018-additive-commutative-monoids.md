@@ -28,7 +28,7 @@ why: none
 origin: derived 018.multiplicative 021.forget-to-monoids
 compute: all
 engines: none
-formal: mathlib AddCommMonCat
+formal: mathlib AddCommMonCat.hasForgetToAddMonCat
 needs: 018.additive-commutative-monoid 018.multiplicative 021.forget-to-monoids
 test: + and 0 are kept. not: it preserves coproducts.
 from: api:018-A01 leaf:018-r01
@@ -54,7 +54,7 @@ why: none
 origin: derived 018.multiplicative 021.forget-to-monoids
 compute: all
 engines: none
-formal: new Iso.refl
+formal: new CategoryTheory.Iso.refl
 needs: 018.multiplicative 018.forget-to-additive-monoids 016.multiplicative 021.forget-to-monoids
 test: equal on objects and maps. not: a semiring gives one commutative monoid only.
 from: ; route comparison
@@ -67,7 +67,7 @@ why: finite support: Σ_ℕ1 has no value in ℕ (truth); commutativity for inde
 origin: derived 018.multiplicative 021.unordered-product
 compute: all
 engines: GAP: Sum (https://github.com/gap-system/gap/blob/v4.14.0/lib/coll.gd) ; Sage: sum (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/additive_monoids.py)
-formal: mathlib Finset.prod_comm (additive form by to_additive)
+formal: mathlib Finset.sum, Finset.sum_comm, map_sum, Finset.sum_fiberwise
 needs: 021.unordered-product 018.multiplicative 001.finitely-supported-functions
 test: Σ_{d|6}d=12. not: the sum over a multiset ignores multiplicity.
 from: api:018-A02 leaf:018-r02 api:018-A03 leaf:018-r03 api:016-A03 leaf:016-r03

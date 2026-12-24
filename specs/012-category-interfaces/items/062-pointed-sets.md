@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: identity on data.
 engines: none
-formal: mathlib CategoryTheory.Under, Pointed
+formal: new, between mathlib Pointed and CategoryTheory.Under
 needs: 062.pointed-set 061.object 062.point
 test: (ℤ,0) corresponds to the map ∗↦0. not: Sets_*≅Sets/1.
 from: api:062-A01 leaf:062-r01 ; Mathlib.CategoryTheory.Category.Pointed
@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: constant.
 engines: none
-formal: mathlib CategoryTheory.Limits.HasZeroObject, CategoryTheory.Limits.HasZeroMorphisms
+formal: new, for mathlib Pointed
 needs: 062.pointed-set
 test: there is exactly one map (1,∗)→(ℤ,0). not: Sets_* is additive (Hom has no compatible addition).
 from: api:062-A03 leaf:062-r03 ; Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
@@ -106,7 +106,7 @@ why: none
 origin: derived 001.limit 062.forget
 compute: as 001.limit.
 engines: CAP: DirectProduct (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/UniversalObjects.gd)
-formal: mathlib CategoryTheory.CreatesLimit, CategoryTheory.Limits.Types.limitCone
+formal: new, for mathlib Pointed
 needs: 062.forget 001.limit
 test: the product of (ℤ,0),(ℤ,1) has base point (0,1). not: an equalizer can be empty.
 from: api:062-A02 leaf:062-r02 api:062-A03 leaf:062-r03 ; Mathlib.CategoryTheory.Limits.Creates
@@ -132,7 +132,7 @@ why: connected for agreement with Sets: X⊔Y has two marked points, X∨Y one (
 origin: derived 061.colimits 062.coslice-comparison
 compute: as 001.colimit.
 engines: CAP: Pushout (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/UniversalObjects.gd)
-formal: mathlib CategoryTheory.Limits.HasColimits, CategoryTheory.Limits.Types.colimitCocone
+formal: new, for mathlib Pointed
 needs: 061.colimits 062.coslice-comparison
 test: the coequalizer of id and 0 on (X,x) is 1. not: the initial object is ∅.
 from: api:062-A02 leaf:062-r02 ; Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
@@ -145,7 +145,7 @@ why: none
 origin: derived 062.colimits
 compute: total; equality with the base point needed for normal forms.
 engines: none
-formal: mathlib CategoryTheory.Limits.Sigma.desc, Pointed
+formal: new, for mathlib Pointed
 needs: 062.colimits 062.limits
 test: |X∨Y|=|X|+|Y|−1 for finite X,Y. not: X∨Y→X×Y is surjective for |X|=|Y|=2.
 from: api:062-A03 leaf:062-r03 ; survey 1.8
@@ -158,7 +158,7 @@ why: none
 origin: derived 001.product 001.quotient
 compute: normal form needs equality tests with the base points.
 engines: none
-formal: mathlib Pointed, CategoryTheory.MonoidalCategory
+formal: new, for mathlib Pointed
 needs: 062.limits 062.wedge 001.quotient
 test: |X∧Y|=(|X|−1)(|Y|−1)+1 for finite X,Y. not: X∧Y is the product in Sets_*.
 from: api:062-A03 leaf:062-r03 ; survey 1.8
@@ -171,7 +171,7 @@ why: X finite for enumerability: Hom_*(ℕ,[2]) is uncountable (truth).
 origin: derived 001.hom-set 062.zero-object
 compute: enumeration by 046.function-traversal on X∖x.
 engines: none
-formal: mathlib Pointed.Hom, CategoryTheory.MonoidalClosed
+formal: new, for mathlib Pointed.Hom
 needs: 062.smash 062.zero-object 001.hom-set
 test: |Hom_*([3],[2])|=4. not: it is 8.
 from: api:062-A01 leaf:062-r01 api:062-A03 leaf:062-r03 ; survey 1.8
@@ -184,7 +184,7 @@ why: none
 origin: derived 062.limits 062.zero-object
 compute: predicate f(a)=y.
 engines: GAP: PreImagesSet (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/mapping.gd)
-formal: mathlib CategoryTheory.Limits.kernel, CategoryTheory.Limits.KernelFork
+formal: new, for mathlib Pointed
 needs: 062.limits 062.zero-object
 test: f:([3],0)→([2],0), 0↦0,1,2↦1 has kernel 1 and is not injective. not: ker f=1 implies f injective.
 from: api:062-A03 leaf:062-r03 ; Mathlib.CategoryTheory.Limits.Shapes.Kernels
@@ -197,7 +197,7 @@ why: none
 origin: derived 062.colimits 062.zero-object
 compute: membership in f(X) decidable for finite X with equality test on Y, else semi-decidable.
 engines: none
-formal: mathlib CategoryTheory.Limits.cokernel, CategoryTheory.Limits.CokernelCofork
+formal: new, for mathlib Pointed
 needs: 062.colimits 062.zero-object 062.kernel
 test: coker({0}→X)=X. not: f=id iff ker f=coker f=1.
 from: api:062-A03 leaf:062-r03 ; Mathlib.CategoryTheory.Limits.Shapes.Kernels

@@ -93,7 +93,7 @@ why: none
 origin: derived 030.aut
 compute: finite M: a set stabilizer; Z^n: arithmetic groups, given by generators only in favourable cases.
 engines: GAP: Stabilizer for matrix groups acting on subspaces ; Magma: Stabilizer
-formal: mathlib MulAction.stabilizer
+formal: mathlib MulAction.stabilizer ; new for the maps to Aut(S) and Aut(M/S) and the kernel
 needs: 030.aut 028.map 025.quotient-map-between 025.hom-group
 test: For Z x 0 in Z^2 it is the upper triangular integer matrices with diagonal entries ±1. not: Aut(S in M)->Aut(S) is onto (S=2Z x Z in Z^2: exchanging (2,0) and (0,1) does not extend).
 from: ; Mathlib, the declaration under formal
@@ -106,7 +106,7 @@ why: none
 origin: derived 029.domain 029.ambient 029.quotient 030.rank
 compute: as 030.rank.
 engines: none
-formal: mathlib Submodule.rank_quotient_add_rank
+formal: mathlib Module.rank (of the three modules)
 needs: 029.domain 029.ambient 029.quotient 030.rank
 test: (1,2,1) for Z(1,2) in Z^2. not: over every R the first and third add up to the second.
 from: api:029-A01 leaf:029-r01 api:029-A03 leaf:029-r03 ; Mathlib, the declaration under formal
@@ -132,7 +132,7 @@ why: The cardinal is defined for all pairs. Free of finite rank over Z is needed
 origin: derived 027.index 028.inclusion
 compute: M/S finitely generated over Z: product of invariant factors.
 engines: Hecke: index ; Magma: Index
-formal: mathlib Submodule.cardQuot
+formal: mathlib Submodule.cardQuot (a natural number, 0 when the index is infinite), Submodule.natAbs_det_equiv
 needs: 027.index 028.inclusion 029.quotient
 test: [Z^2:2Z^2]=4. not: [M:S]=[M:T] implies S=T.
 from: api:029-A04 leaf:029-r04 ; Mathlib, the declaration under formal

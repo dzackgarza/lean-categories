@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: no computation
 engines: Sage: sage.categories.coxeter_groups CoxeterGroups (https://doc.sagemath.org/html/en/reference/categories/sage/categories/coxeter_groups.html)
-formal: mathlib CoxeterSystem
+formal: new, for mathlib CoxeterSystem
 needs: coxeter-groups.inclusion
 test: (S_3,{(12),(23)}) and (S_3,{(12),(13)}) map to the same group; not: every automorphism of W comes from a permutation of S.
 from: cat:coxeter_groups:CoxeterGroups
@@ -93,7 +93,7 @@ why: finiteness of the parabolic subgroup is a conclusion: it has a longest elem
 origin: native
 compute: one length comparison per generator, or sign of a root
 engines: Sage: sage.categories.coxeter_groups CoxeterGroups.ElementMethods.{descents, first_descent, has_descent, has_left_descent, has_right_descent} (https://doc.sagemath.org/html/en/reference/categories/sage/categories/coxeter_groups.html); Chevie.jl: leftdescents (https://github.com/jmichel7/Chevie.jl/blob/dfbb4cef4f148d6c271613a22cc807833ea45f34/src/CoxGroups.jl)
-formal: mathlib CoxeterSystem.IsRightDescent
+formal: mathlib CoxeterSystem.IsRightDescent, CoxeterSystem.exists_rightDescent_of_ne_one ; new for the finite parabolic subgroup
 needs: coxeter-systems.length
 test: for the permutation 312 in one-line notation there is exactly one right descent; not: an element ≠ 1 can have no descent.
 from: op:coxeter_groups:CoxeterGroups.ElementMethods.descents op:coxeter_groups:CoxeterGroups.ElementMethods.first_descent op:coxeter_groups:CoxeterGroups.ElementMethods.has_descent op:coxeter_groups:CoxeterGroups.ElementMethods.has_left_descent op:coxeter_groups:CoxeterGroups.ElementMethods.has_right_descent cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.root_system.weyl_group WeylGroupElement.{has_descent, has_left_descent, has_right_descent} combinat.root_system.reflection_group_element RealReflectionGroupElement.{has_descent, has_left_descent}

@@ -54,7 +54,7 @@ why: choice for X×X≅X for all X (truth); for ℕ the bijection is 046.box-tra
 origin: native
 compute: total when membership in the image of s and its inverse are computable.
 engines: none
-formal: mathlib Cardinal.add_one_eq, Cardinal.mul_eq_self
+formal: mathlib Cardinal.add_one_eq, Cardinal.mul_eq_self (cardinal form) ; new for the explicit bijections
 needs: infinite-sets.embed-naturals 001.coproduct
 test: ℕ⊔1≅ℕ by ∗↦0, n↦n+1. not: [n]⊔1≅[n].
 from: none ; Mathlib.SetTheory.Cardinal.Arithmetic

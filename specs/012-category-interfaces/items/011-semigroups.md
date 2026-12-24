@@ -67,7 +67,7 @@ why: n≥1: a semigroup may have no unit (truth); associativity: x²x and xx² m
 origin: derived 011.forget-to-magmas 011.free-adjunction
 compute: O(log n) products by square-and-multiply
 engines: GAP: POW (https://github.com/gap-system/gap/blob/v4.14.0/lib/relation.gd)
-formal: mathlib npowRec
+formal: mathlib PNatPowAssoc, ppow_add, ppow_mul ; new for the instance of PNatPowAssoc on a semigroup
 needs: 011.fold
 test: 2^10=1024 in (ℤ,·). not: (xy)²=x²y² in every semigroup.
 from: ; survey 3.2
@@ -106,7 +106,7 @@ why: none
 origin: derived 011.forget-to-magmas 010.limit
 compute: as 010.limit
 engines: none
-formal: mathlib Pi.semigroup
+formal: mathlib Pi.semigroup (products) ; new for general limits in Semigrp, created from MagmaCat
 needs: 011.forget-to-magmas 010.limit
 test: the product of a left-zero and a right-zero semigroup (rectangular band) satisfies xyz=xz. not: it is commutative.
 from: api:011-A05 leaf:011-r05 cat:semigroups:Semigroups.CartesianProducts cat:additive_semigroups:AdditiveSemigroups.CartesianProducts
@@ -275,7 +275,7 @@ why: finite S for listing (computability).
 origin: native
 compute: decidable equality
 engines: GAP Semigroups: NaturalPartialOrder (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/attributes/inverse.gi) ; GAP Semigroups: PartialOrderOfDClasses (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/greens/generic.gd)
-formal: mathlib IsIdempotentElem
+formal: mathlib IsIdempotentElem, IsIdempotentElem.Corner (the local monoid eSe) ; new for the order e≤f
 needs: 010.idempotents 008.poset
 test: in (ℤ/6,·), 3·1=3 so 3≤1, and 3,4 are incomparable. not: ef∈E(S) for all e,f∈E(S).
 from: ; Howie
@@ -353,7 +353,7 @@ why: finite X only for writing elements of S^X as lists (computability).
 origin: native
 compute: computable actions; for the wreath product finite X
 engines: GAP: WreathProduct, SemidirectProduct (https://github.com/gap-system/gap/blob/v4.14.0/lib/gprd.gd) ; GAP Semigroups: WreathProduct (https://github.com/semigroups/Semigroups/blob/8e27b5007452/gap/semigroups/semitrans.gd)
-formal: mathlib SemidirectProduct (groups); the semigroup form is new
+formal: mathlib SemidirectProduct (groups) ; new semigroup form
 needs: 010.product 011.semigroup
 test: with trivial action it is the product. not: S→S⋊T, s↦(s,t_0), is a homomorphism for every t_0.
 from: ; Mathlib/GroupTheory/SemidirectProduct.lean

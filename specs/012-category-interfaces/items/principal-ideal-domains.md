@@ -93,7 +93,7 @@ why: PID; for modules not f.g.: ℚ over ℤ is not a sum of cyclic modules
 origin: native
 compute: Smith normal form of a presentation matrix
 engines: Hecke: snf (https://github.com/thofma/Hecke.jl/blob/master/src/GrpAb/GrpAbFinGen.jl) ; AbstractAlgebra: invariant_factors (https://github.com/Nemocas/AbstractAlgebra.jl/blob/master/src/InvariantFactorDecomposition.jl) ; Sage: smith_form (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix2.pyx) ; PARI: matsnf (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; GAP: SmithNormalFormIntegerMat (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib Module.equiv_free_prod_directSum ; Submodule.nonempty_basis_of_pid
+formal: mathlib Module.equiv_free_prod_directSum (existence, prime-power form), Submodule.nonempty_basis_of_pid (finite rank) ; new for the divisor chain, uniqueness and infinite rank
 needs: principal-ideal-domains.is-pid matrices-r.smith-form 058.finitely-generated 025.direct-sum
 test: ℤ²/((2,4),(4,2))≅ℤ/2⊕ℤ/6; not: ℤ/4≅ℤ/2⊕ℤ/2.
 from: Mathlib Algebra/Module/PID ; survey 4.2

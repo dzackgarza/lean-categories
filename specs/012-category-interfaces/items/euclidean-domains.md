@@ -15,7 +15,7 @@ why: not all PIDs: ℤ[(1+√−19)/2] has only the units ±1 and no b with R/b 
 origin: native
 compute: no general algorithm; for rings of integers: norm-Euclidean minimum, or infinitely many units (under GRH equivalent to PID)
 engines: Sage: is_euclidean_domain (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/euclidean_domains.py) ; GAP: IsEuclideanRing (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib EuclideanDomain
+formal: mathlib EuclideanDomain ; new for the Motzkin sets and the least Euclidean function
 needs: principal-ideal-domains.is-pid
 test: ℤ, K[x], ℤ[i], ℤ[ω] are Euclidean; not: ℤ[(1+√−19)/2] is.
 from: cat:euclidean_domains:EuclideanDomains op:euclidean_domains:EuclideanDomains.ParentMethods.is_euclidean_domain ; Motzkin 1949

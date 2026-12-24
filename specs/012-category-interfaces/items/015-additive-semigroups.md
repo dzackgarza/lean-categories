@@ -54,7 +54,7 @@ why: none
 origin: derived 015.multiplicative 011.forget-to-magmas
 compute: all
 engines: none
-formal: new Iso.refl
+formal: new CategoryTheory.Iso.refl
 needs: 015.multiplicative 015.forget-to-additive-magmas 014.multiplicative 011.forget-to-magmas
 test: both give (X,·). not: a semiring gives a third route from its product.
 from: ; route comparison
@@ -67,7 +67,7 @@ why: nonempty list: there is no zero (truth).
 origin: derived 015.multiplicative 011.fold
 compute: all
 engines: GAP: Sum (https://github.com/gap-system/gap/blob/v4.14.0/lib/coll.gd)
-formal: new
+formal: mathlib FreeAddSemigroup.lift
 needs: 011.fold 015.multiplicative
 test: 3·2=6. not: the empty sum exists in (ℤ_{>0},+).
 from: api:015-A03 leaf:015-r03

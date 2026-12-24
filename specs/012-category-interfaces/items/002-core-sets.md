@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: not computable for a set given by a membership program; computed structurally from constructors (products, sums, powers, finite lists).
 engines: Sage: cardinality (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/sets_cat.py) ; CAP: Length (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gi)
-formal: lean-categories CasCatalogue.Foundation.Cardinality.setsCardinality ; ml Cardinal.mk
+formal: lean-categories CasCatalogue.Foundation.Cardinality.setsCardinality ; mathlib Cardinal.mk
 needs: 002.iso 003.cardinal
 test: |ℤ×ℤ|=ℵ₀. not: |ℝ|=ℵ₀.
 from: api:002-A02 leaf:002-r02 api:002-A09 leaf:002-r09 m:sets:cardinality ; LeanCategories.Foundation.Cardinality
@@ -158,7 +158,7 @@ why: none
 origin: derived 087.k-subsets 087.core-inclusion
 compute: enumerated for enumerated X by 046.k-subsets-traversal.
 engines: GAP: Combinations (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd) ; Sage: Subsets_sk (https://github.com/sagemath/sage/blob/10.9/src/sage/combinat/subset.py)
-formal: lean-categories CasCatalogue.Foundation.TwoSubsets.twoSubsets ; ml Set.powersetCard
+formal: lean-categories CasCatalogue.Foundation.TwoSubsets.twoSubsets ; mathlib Set.powersetCard
 needs: 087.k-subsets
 test: [5] has 10 two-element subsets. not: a constant map induces a map on two-element subsets.
 from: api:002-A05 leaf:002-r05 api:001-A21 leaf:001-r21 api:087-A04 leaf:087-r04 ; LeanCategories.Foundation.Subsets

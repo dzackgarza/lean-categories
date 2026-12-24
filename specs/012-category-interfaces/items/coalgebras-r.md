@@ -236,7 +236,7 @@ why: none
 origin: native
 compute: degreewise
 engines: Sage: coproduct (https://github.com/sagemath/sage/blob/develop/src/sage/categories/coalgebras_with_basis.py)
-formal: new Comon of GradedObject (ModuleCat R)
+formal: new Comon of CategoryTheory.GradedObject (ModuleCat R)
 needs: coalgebras-r.object coalgebras-r.tensor-product 078.tensor 078.koszul-symmetry
 test: T(M) with deconcatenation is graded ; not: a graded module with coalgebra structure is automatically a graded coalgebra
 from: cat:graded_coalgebras:GradedCoalgebras cat:graded_coalgebras_with_basis:GradedCoalgebrasWithBasis cat:graded_coalgebras:GradedCoalgebras.SignedTensorProducts cat:graded_coalgebras_with_basis:GradedCoalgebrasWithBasis.SignedTensorProducts op:graded_coalgebras:GradedCoalgebras.SubcategoryMethods.SignedTensorProducts

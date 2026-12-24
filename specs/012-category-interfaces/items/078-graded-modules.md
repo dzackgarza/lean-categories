@@ -119,7 +119,7 @@ why: none
 origin: native
 compute: finitely generated M: finitely many matrices; M=⊕ over all degrees gives an infinite product
 engines: Oscar: hom (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/UngradedModules/Hom_and_ext.jl)
-formal: new from GradedObject families of ModuleCat homs
+formal: new from CategoryTheory.GradedObject families of ModuleCat homs
 needs: 078.tensor 078.shift 025.hom-module
 test: multiplication by x is in Hom(R[x],R[x])_1 ; not: Tot(Hom(M,N))=Hom_R(Tot M,Tot N) for M with infinitely many degrees
 from: survey
@@ -197,7 +197,7 @@ why: finite length in each degree: k[x_n:n∈ℕ] with all degrees 1 has infinit
 origin: native
 compute: finitely presented graded modules over k[x₁..x_n]: rational function Q(t)/Π(1−t^{d_i}) from a Gröbner basis
 engines: Oscar: hilbert_series, hilbert_function, hilbert_polynomial (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/mpoly-affine-algebras.jl) ; Sage: hilbert_series (https://github.com/sagemath/sage/blob/develop/src/sage/categories/filtered_modules_with_basis.py) ; Macaulay2: hilbertSeries (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Macaulay2Doc/functions/hilbertSeries-doc.m2)
-formal: lean-categories LeanCategories/Algebra/HilbertPolynomialData.lean
+formal: new from Module.length and PowerSeries.mk ; lean-categories LeanCategories.Algebra.GradedModuleHilbertPolynomialData (the eventually polynomial case over a field)
 needs: 078.object 078.shift 078.tensor
 test: H of k[x,y] is 1/(1−t)² ; not: H_M determines M up to isomorphism for modules over a graded ring (k[x]/(x²) and k⊕k[1] over k[x])
 from: op:filtered_modules_with_basis:FilteredModulesWithBasis.FiniteDimensional.ParentMethods.hilbert_series

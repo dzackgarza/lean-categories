@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: identity.
 engines: none
-formal: mathlib CategoryTheory.CategoryOfElements.π
+formal: mathlib CategoryTheory.Functor.Elements.π
 needs: 063.iso 062.forget
 test: the fibre over [3] has 3 objects, all isomorphic. not: the functor is full.
 from: api:063-A01 leaf:063-r01 ; Mathlib.CategoryTheory.Elements
@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: membership is one equality test; for finite X listed by 046.permutations-traversal of X∖{x}.
 engines: GAP: Stabilizer
-formal: lean-categories CasCatalogue.FunctorId.corePointedSetsStabilizer ; ml MulAction.stabilizer
+formal: lean-categories CasCatalogue.FunctorId.corePointedSetsStabilizer ; mathlib MulAction.stabilizer
 needs: 063.iso 002.automorphism-group 040.subgroup
 test: |Stab(0)|=6 for X=[4]. not: Stab(x) is normal in Perm(X) for |X|=3.
 from: api:063-A02 leaf:063-r02 ; Mathlib.GroupTheory.GroupAction.Defs

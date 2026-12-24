@@ -34,9 +34,9 @@ def addFunctor : Ordinal.{u} ⥤ Ordinal.{u} ⥤ Ordinal.{u}
 /-- `(α, β) ↦ α * β`. -/
 def mulFunctor : Ordinal.{u} ⥤ Ordinal.{u} ⥤ Ordinal.{u}
 /-- `α ↦ α ^ β` for a fixed exponent. -/
-def powBaseFunctor (β : Ordinal.{u}) : Ordinal.{u} ⥤ Ordinal.{u}
+noncomputable def powBaseFunctor (β : Ordinal.{u}) : Ordinal.{u} ⥤ Ordinal.{u}
 /-- `(α, β) ↦ α ^ β` for `1 ≤ α`. -/
-def powFunctor : Set.Ici (1 : Ordinal.{u}) ⥤ Ordinal.{u} ⥤ Ordinal.{u}
+noncomputable def powFunctor : Set.Ici (1 : Ordinal.{u}) ⥤ Ordinal.{u} ⥤ Ordinal.{u}
 
 theorem addFunctor_obj_obj (α β : Ordinal.{u}) : (addFunctor.obj α).obj β = α + β
 theorem mulFunctor_obj_obj (α β : Ordinal.{u}) : (mulFunctor.obj α).obj β = α * β
@@ -47,7 +47,7 @@ theorem powFunctor_obj_obj (α : Set.Ici (1 : Ordinal.{u})) (β : Ordinal.{u}) :
 theorem not_monotone_zero_opow : ¬ Monotone fun β : Ordinal.{u} => (0 : Ordinal.{u}) ^ β
 ```
 
-The inequalities come from the Mathlib instances `Ordinal.instAddLeftMono`, `Ordinal.instAddRightMono`, `Ordinal.mulLeftMono`, `Ordinal.mulRightMono` and the theorems `Ordinal.opow_le_opow_left`, `Ordinal.opow_le_opow_right`. The last theorem evaluates at `0 ≤ 1` with `Ordinal.opow_zero` and `Ordinal.zero_opow`.
+The inequalities come from the Mathlib instances `Ordinal.instAddLeftMono`, `Ordinal.instAddRightMono`, `Ordinal.mulLeftMono`, `Ordinal.mulRightMono` and the theorems `Ordinal.opow_le_opow_left`, `Ordinal.opow_le_opow_right`. The two functors of powers are `noncomputable`, because the power of ordinals in Mathlib is. The last theorem evaluates at `0 ≤ 1` with `Ordinal.opow_zero` and `Ordinal.zero_opow`.
 3. Create `LeanCategories/Foundation/OrdinalArithmeticFunctorsTests.lean` with the examples `(addFunctor.obj 2).obj 3 = 5`, `(mulFunctor.obj 2).obj 3 = 6`, `(0 : Ordinal) + Ordinal.omega0 = 1 + Ordinal.omega0`, and `¬ (0 : Ordinal) ^ (0 : Ordinal) ≤ 0 ^ (1 : Ordinal)`.
 
 ### Accept
@@ -137,7 +137,7 @@ theorem not_isFlat_zmod_two : ¬ IsFlat ℤ (ZMod 2)
 
 Proofs. `isFlat_iff_flat` is `Module.Flat.iff_forall_isTrivialRelation` after unfolding `Module.IsTrivialRelation`. For `of_linearEquiv` apply `e.symm` to the elements `x i` and `e` to the elements `y j`. For `of_free` take the basis `b = Module.Free.chooseBasis R M` and the finite union `T` of the supports of the vectors `b.repr (x i)`; number `T` by `Fin k`, let `y j` be the corresponding basis vectors and `a i j` the coordinates; then `∑ i, f i * a i j` is the coordinate of `∑ i, f i • x i = 0` at the `j`-th basis vector. For `ℤ/2` take `l = 1`, `f 0 = 2`, `x 0 = 1`: the equations `2 * a 0 j = 0` in `ℤ` force `a 0 j = 0`, so `x 0 = 0`, which is false.
 
-Append to `LeanCategories/Modules/PublishedCorrectionsTests.lean` a section `Flat` with the examples: `IsFlat (Matrix (Fin 2) (Fin 2) ℤ) (Matrix (Fin 2) (Fin 2) ℤ)`, `IsFlat ℤ ℚ` (through `isFlat_iff_flat`), and `¬ IsFlat ℤ (ZMod 2)`.
+Append to `LeanCategories/Modules/PublishedCorrectionsTests.lean` a section `Flat` with the examples: `IsFlat (Matrix (Fin 2) (Fin 2) ℤ) (Matrix (Fin 2) (Fin 2) ℤ)`, `IsFlat ℤ ℚ` (through `isFlat_iff_flat` and `IsLocalization.flat ℚ (nonZeroDivisors ℤ)`, with the test import `Mathlib.RingTheory.Flat.Localization`), and `¬ IsFlat ℤ (ZMod 2)`.
 
 ### Accept
 - `just test-file LeanCategories/Modules/Flat.lean`: last line starts with `Build completed successfully`.
@@ -157,7 +157,7 @@ Proves: the full subcategories of flat modules exist over every ring
 ### Write
 `FlatModuleCat` and `FaithfullyFlatModuleCat` in `LeanCategories/Modules/Mathlib.lean` (lines 115 and 122) and their inclusions `flatInclusion` and `faithfullyFlatInclusion` (lines 188 and 193) take a commutative ring. Every other category in that file takes `R : RingCat.{u}`.
 
-1. Add to `LeanCategories/Modules/Flat.lean`:
+1. Add to `LeanCategories/Modules/Flat.lean` (new import `Mathlib.RingTheory.Flat.FaithfullyFlat.Basic`):
 
 ```lean
 /-- A flat left module `M` is faithfully flat when `𝔪 M ≠ M` for every maximal right ideal `𝔪`.
@@ -215,7 +215,7 @@ theorem IsFiniteFree.finite_index (R : RingCat.{u}) [Nontrivial R] {M : ModuleCa
 For the first theorem from left to right, use `Module.Free.chooseBasis` and `Module.Finite.finite_basis` if `R` is nontrivial, and the empty basis if `R` is trivial. From right to left form the basis with `Module.Basis.mk` and use `Module.Free.of_basis` and `Module.Finite.of_basis`. The basis is written as a linearly independent spanning family, because the declaration audit refuses a type that contains `Nonempty`.
 2. Rename, with no alias: `FiniteRankModuleCat` to `FiniteFreeModuleCat`; `finiteRank` to `finiteFree`; `FiniteRankModules` to `FiniteFreeModules`; `Coord.toFiniteRankModuleCat` to `Coord.toFiniteFreeModuleCat`; `finiteRankRealization` to `finiteFreeRealization`; `finiteRankModulesRealization` to `finiteFreeModulesRealization`; the Lean names `modulesFiniteRank` and `finiteRankModules` of registry identifiers to `modulesFiniteFree` and `finiteFreeModules`. The identifier strings themselves, for example `cat.finiterankmodules`, are public addresses and stay as they are; the documentation of each says "finite free modules".
 3. Correct the comments in `LeanCategories/Modules/Mathlib.lean` (line 38) and `LeanCategories/Modules/TruncatedResolutions.lean` (before `toFiniteFreeModuleCat`) to "free with a finite basis" and "A coordinatized module with a finite index is finite free".
-4. Append a section `FiniteFree` to the test file: `IsFiniteFree (RingCat.of ℤ) (ModuleCat.of ℤ (Fin 2 → ℤ))`; `¬ IsFiniteFree (RingCat.of ℤ) (ModuleCat.of ℤ ℚ)`; `Module.rank ℤ ℚ = 1` (Mathlib `IsLocalization.rank_eq` compares it with `Module.rank ℚ ℚ`); `¬ IsFiniteFree (RingCat.of ℤ) (ModuleCat.of ℤ (ZMod 2))`.
+4. Append a section `FiniteFree` to the test file: `IsFiniteFree (RingCat.of ℤ) (ModuleCat.of ℤ (Fin 2 → ℤ))`; `¬ IsFiniteFree (RingCat.of ℤ) (ModuleCat.of ℤ ℚ)`; `Module.rank ℤ ℚ = 1` (Mathlib `IsLocalization.rank_eq` of `Mathlib.LinearAlgebra.Dimension.Localization` compares it with `Module.rank ℚ ℚ`, which is 1 by `Module.rank_self`); `¬ IsFiniteFree (RingCat.of ℤ) (ModuleCat.of ℤ (ZMod 2))`.
 
 ### Accept
 - `git grep -nwE "IsFiniteRank|FiniteRankModuleCat|finiteRank|FiniteRankModules|toFiniteRankModuleCat|modulesFiniteRank|finiteRankModules|finiteRankRealization|finiteRankModulesRealization" -- '*.lean'` prints nothing.
@@ -268,7 +268,7 @@ Proves: chosen generators and chosen bases do not need a commutative ring
 Append a section `ChosenBases` to the test file, with `A := Matrix (Fin 2) (Fin 2) ℤ`.
 
 1. An object of `BasedModule A (Fin 3)` whose augmentation is the identity of `StandardFreeModule A (Fin 3)`, its image under `Coord.fromBasedModule`, its image under `basedModuleToFreeCover`, and the statement that `(BasedModule.forget A (Fin 3)).obj` of it is `StandardFreeModule A (Fin 3)`, by `rfl`.
-2. Let `a := !![0, 1; 0, 0]` and `b := !![0, 0; 1, 0]` in `A`. A linear map from the left module `A` to itself is right multiplication by an element. Let `f` be right multiplication by `a` and `g` right multiplication by `b`, as morphisms of `Coord A (Fin 1)`. State that `f ≫ g` sends 1 to `a * b = !![1, 0; 0, 0]` and that `g ≫ f` sends 1 to `b * a = !![0, 0; 0, 1]`. The matrix of a composite is the product in the order in which the maps are applied, and the order matters because `A` is not commutative.
+2. Let `a := !![0, 1; 0, 0]` and `b := !![0, 0; 1, 0]` in `A`. A linear map from the left module `A` to itself is right multiplication by an element. Let `f` be right multiplication by `a` and `g` right multiplication by `b`, as morphisms of `Coord A (Fin 1)` from the object `Y` to itself. The module of `Y` is `A`, and its chosen basis is 1: `Y := Coord.ofIso A (Fin 1) e.toModuleIso` with `e := (Finsupp.linearEquivFunOnFinite A A (Fin 1)).trans (LinearEquiv.funUnique (Fin 1) A A)`. The maps are `LinearMap.toSpanSingleton A A a` and `LinearMap.toSpanSingleton A A b`. State that `f ≫ g` sends 1 to `a * b = !![1, 0; 0, 0]` and that `g ≫ f` sends 1 to `b * a = !![0, 0; 0, 1]`. The matrix of a composite is the product in the order in which the maps are applied, and the order matters because `A` is not commutative.
 
 ### Accept
 - `just test-file LeanCategories/Modules/PublishedCorrectionsTests.lean`: last line starts with `Build completed successfully`.
@@ -285,7 +285,7 @@ Catalogue items: 051.forget-to-modules, 051.forget-to-index, 053.forget-to-modul
 Proves: the index set of a chosen family is part of the object, not a parameter of the category
 
 ### Write
-`FreeCover R I`, `BasedModule R I` and `Coord R I` fix the index set `I`, so two modules with bases indexed by different sets lie in different categories, and there is no map from `ℤ²` with its basis to `ℤ³` with its basis. Create `LeanCategories/Modules/VaryingIndex.lean` (import `LeanCategories.Modules.TruncatedResolutions`, namespace `LeanCategories.Modules`), with `variable (R : Type u) [Ring R]` and index sets in `Type v`.
+`FreeCover R I`, `BasedModule R I` and `Coord R I` fix the index set `I`, so two modules with bases indexed by different sets lie in different categories, and there is no map from `ℤ²` with its basis to `ℤ³` with its basis. Create `LeanCategories/Modules/VaryingIndex.lean` (import `LeanCategories.Modules.TruncatedResolutions`, namespace `LeanCategories.Modules`), in a `noncomputable section`, with `open CategoryTheory`, `variable (R : Type u) [Ring R]` and index sets in `Type v`.
 
 ```lean
 /-- A module with a chosen generating family indexed by some set. -/
@@ -439,10 +439,10 @@ theorem isIntegralLattice_eq_isFractionFieldPerfect :
 map of ℤ with the zero form preserves the form. -/
 theorem integralLattice_hom_injective {L M : IntegralLatticeCat R} (f : L ⟶ M) :
     Function.Injective
-      (((integralLatticeToProjectiveSymmetricForm R).map f).hom : _ → _)
+      (BilinModuleCat.underlyingMap ((integralLatticeToProjectiveSymmetricForm R).map f).hom)
 ```
 
-The equality uses `isFractionFieldNondegenerate_iff_isFractionFieldPerfect` of `MetricDual.lean`. The full and faithful instances are compositions of the instances of the two inclusions. For injectivity: if `f x = 0`, then `b(x, y) = b(f x, f y) = 0` for all `y`; so `1 ⊗ x` is in the radical of the form over the fraction field and vanishes, and `x = 0` because a projective module over a domain has no torsion. The coercion in the last statement is the underlying linear map of the arrow, written with the same projection as in the file `LeanCategories/Lattices/Valued/Basic.lean`.
+The equality uses `isFractionFieldNondegenerate_iff_isFractionFieldPerfect` of `MetricDual.lean`. The full and faithful instances are compositions of the instances of the two inclusions. For injectivity: if `f x = 0`, then `b(x, y) = b(f x, f y) = 0` for all `y`; so `1 ⊗ x` is in the radical of the form over the fraction field and vanishes, and `x = 0` because a projective module over a domain has no torsion. `BilinModuleCat.underlyingMap` is the underlying linear map of an arrow, from `LeanCategories/Modules/Bilinear/Valued/Fixed.lean`; the file opens `LeanCategories.Modules.Bilinear.Valued`.
 3. Create `LeanCategories/Lattices/Valued/IntegralTests.lean` with: the hyperbolic plane over ℤ (Gram matrix `![![0, 1], ![1, 0]]` on `Fin 2 → ℤ`) as an object of `IntegralLatticeCat ℤ`; the lattice `e8Lattice` as an object of `IntegralLatticeCat ℤ`; the proof that ℤ with the zero form does not satisfy the predicate; and the proof that the zero module satisfies it.
 4. In the files changed by T19009, change the documentation comments that call an object of `ProjectiveSymmetricFormCat` an "integral lattice" to "projective module with symmetric form". `git grep -niE "integral lattice" -- LeanCategories/Lattices/Valued` lists them.
 

@@ -80,7 +80,7 @@ why: none
 origin: native
 compute: every S with decidable equality, sparse; enumeration transported by 046.finite-support-traversal
 engines: Sage: FreeAbelianMonoid (https://github.com/sagemath/sage/blob/10.9/src/sage/monoids/free_abelian_monoid.py) ; GAP: Collected (https://github.com/gap-system/gap/blob/v4.14.0/lib/list.gd)
-formal: mathlib Multiset.map
+formal: mathlib Multiset.map, Multiset.toFinsupp
 needs: 021.commutative-monoid 001.finitely-supported-functions
 test: on {a,b} there are 3 elements of degree 2. not: F_CMon(∅)=∅.
 from: api:021-A07 leaf:021-r07 api:021-A06 leaf:021-r06 op:monoids:Monoids.Commutative.free cap:monoids.free-and-indexed m:groups:IndexedFreeAbelianMonoid m:groups:IndexedFreeAbelianMonoidElement
@@ -171,7 +171,7 @@ why: decidable divisibility for computation (computability); antisymmetry holds 
 origin: native
 compute: free monoids: coordinatewise ≤; finitely generated affine monoids: integer programming; finite M
 engines: Sage: divides (https://github.com/sagemath/sage/blob/10.9/src/sage/monoids/indexed_free_monoid.py) ; GAP numericalsgps: AsNumericalSemigroup (https://github.com/gap-packages/numericalsgps/blob/de9fcc607775/gap/ideals-def.gd)
-formal: mathlib Associates.instPartialOrder
+formal: mathlib Associates.instPartialOrder, dvd_dvd_iff_associated (cancellative monoids with zero) ; new for general commutative monoids
 needs: 021.commutative-monoid 012.divisibility
 test: in ℕ^{(S)}, m|n iff m≤n. not: | is antisymmetric in (ℤ,·).
 from: m:groups:divides
@@ -197,7 +197,7 @@ why: existence is not automatic: in ⟨2,3⟩⊂ℕ, 5 and 6 have common divisor
 origin: native
 compute: free and factorial monoids: min and max of exponents
 engines: none
-formal: mathlib GCDMonoid
+formal: mathlib GCDMonoid (a class with chosen values on cancellative monoids with zero) ; new for gcd as greatest lower bound in a commutative monoid without zero
 needs: 021.divisibility 021.reduced-quotient
 test: gcd(12,18)=6 in ℕ_{>0}. not: gcds exist in every submonoid of ℕ.
 from: ; Mathlib/Algebra/GCDMonoid/Basic.lean
@@ -223,7 +223,7 @@ why: atomic M for nonempty Z(x): (ℚ_{≥0},+) has no irreducibles (truth); fin
 origin: native
 compute: affine monoids: lattice points of polytopes; factorial monoids with a given algorithm
 engines: GAP numericalsgps: Factorizations (https://github.com/gap-packages/numericalsgps/blob/de9fcc607775/gap/affine.gd) ; GAP numericalsgps: FactorizationsIntegerWRTList, LengthsOfFactorizationsIntegerWRTList (https://github.com/gap-packages/numericalsgps/blob/de9fcc607775/gap/catenary-tame.gd)
-formal: mathlib UniqueFactorizationMonoid.factors (domain-like case)
+formal: mathlib UniqueFactorizationMonoid.factors (one chosen factorization, in the factorial case) ; new for the set Z(x) and the characterization of factorial monoids
 needs: 021.irreducible-and-prime 021.reduced-quotient
 test: 6 in ⟨2,3⟩ has the two factorizations 2+2+2, 3+3. not: finitely generated cancellative monoids with trivial units are factorial.
 from: ; García-Sánchez and Rosales
@@ -288,7 +288,7 @@ why: gcd of the generators 1: ⟨4,6⟩ has infinitely many gaps (truth).
 origin: native
 compute: all, given by generators; NP-hard in the number of generators
 engines: GAP numericalsgps: NumericalSemigroup (https://github.com/gap-packages/numericalsgps/blob/de9fcc607775/gap/numsgp-def.gd) ; GAP numericalsgps: FrobeniusNumber, AperyList, MinimalGeneratingSystem, Type (https://github.com/gap-packages/numericalsgps/blob/de9fcc607775/gap/basics.gd) ; GAP numericalsgps: Gaps, Genus, PseudoFrobenius (https://github.com/gap-packages/numericalsgps/blob/de9fcc607775/gap/affine-def.gd)
-formal: mathlib FrobeniusNumber
+formal: mathlib FrobeniusNumber (the Frobenius number only) ; new for the other invariants
 needs: 021.affine-monoid
 test: ⟨3,5⟩: gaps 1,2,4,7, F=7, symmetric. not: ⟨3,4,5⟩ is symmetric.
 from: ; Rosales and García-Sánchez, Numerical Semigroups
@@ -314,7 +314,7 @@ why: commutativity: squaring is not a homomorphism of S₃ (truth).
 origin: native
 compute: all
 engines: none
-formal: mathlib powMonoidHom
+formal: mathlib powMonoidHom ; new for the module structure over ℕ
 needs: 012.power
 test: [2][3]=[6]. not: End(id_Grp) contains squaring.
 from: api:021-A02 leaf:021-r02

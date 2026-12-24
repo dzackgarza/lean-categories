@@ -58,7 +58,7 @@ The table describes the tools as they are at the end of version 1. A command tha
 
 | Command | Expected |
 |---|---|
-| `just test-file LeanCategories/Foundation/Cardinality.lean` | no output, exit status 0 |
+| `just test-file LeanCategories/Foundation/Cardinality.lean` | a line that begins with `test-file:`, the summary of the build, no warning, exit status 0 |
 | `lake exe cas-catalogue-routes --category cat.sets` | first line `routes from cat.sets`, last line `result: 0 unanswered, 0 coherence equations open` |
 | `lake exe cas-catalogue-routes --all` | the same last line |
 | `python3 scripts/check_statement.py --catalogue specs/012-category-interfaces/items` | `statements: <n> rows, 0 findings` |

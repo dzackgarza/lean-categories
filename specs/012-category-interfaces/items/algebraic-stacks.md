@@ -185,7 +185,7 @@ why: none
 origin: native
 compute: Generators and relations.
 engines: none
-formal: mathlib Algebra.Extension
+formal: mathlib TrivSqZeroExt (trivial extensions), Algebra.Extension ; new for Exal and thickenings of schemes
 needs: 022.quotient 025.forget-to-sets
 test: k[ε] → k. not: every square-zero extension splits as rings (ℤ/4 → ℤ/2).
 from:  ; spec 007 FR-009 square-zero extensions
@@ -198,7 +198,7 @@ why: none
 origin: native
 compute: Truncation by Jacobian matrix; full complex by simplicial resolution.
 engines: Macaulay2: cotangentCohomology1 (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/VersalDeformations/html/index.html)
-formal: mathlib Algebra.H1Cotangent
+formal: mathlib Algebra.H1Cotangent (the homology of the naive complex) ; new for the derived object
 needs: quasicoherent-sheaves.differentials algebraic-stacks.square-zero-extension
 test: k[x]/x²: L = [B x² → B dx]. not: L_{X/Y} = Ω_{X/Y} always.
 from:  ; spec 007 FR-009 cotangent complex, universal property, transitivity triangle

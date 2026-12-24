@@ -210,7 +210,7 @@ why: finite rank: computability only
 origin: native
 compute: L of finite rank and V finitely generated over a computable ring; sparse matrices of d in the exterior basis
 engines: Sage: sage.categories.finite_dimensional_lie_algebras_with_basis FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.chevalley_eilenberg_complex (https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_dimensional_lie_algebras_with_basis.html), sage.algebras.clifford_algebra ExteriorAlgebra* (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/clifford_algebra.html); GAP: Cochain (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/lierep.gd), LieCoboundaryOperator, CochainSpace
-formal: mathlib LieModule.Cohomology.d₁₂
+formal: mathlib LieModule.Cohomology.d₁₂, LieModule.Cohomology.d₂₃ (low degrees) ; new for all degrees and homology
 needs: lie-modules.forget-to-modules 025.tensor
 test: for L abelian and V trivial the differential is 0; not: d² can be nonzero for a non-abelian L.
 from: op:finite_dimensional_lie_algebras_with_basis:FiniteDimensionalLieAlgebrasWithBasis.ParentMethods.chevalley_eilenberg_complex cap:algebras.exterior-algebra cap:algebras.exterior-algebra-groebner cap:algebras.exterior-lie-algebra-differential

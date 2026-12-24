@@ -28,7 +28,7 @@ why: symmetrizable: Gabber-Kac proves the Serre statement only then; for general
 origin: native
 compute: degree by degree: each root space is finite dimensional; Serre relations and linear algebra in fixed weight
 engines: GAP: SimpleLieAlgebra (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/alglie.gd); Sage: sage.categories.kac_moody_algebras KacMoodyAlgebras.ParentMethods.cartan_type (https://doc.sagemath.org/html/en/reference/categories/sage/categories/kac_moody_algebras.html)
-formal: mathlib Matrix.ToLieAlgebra
+formal: mathlib Matrix.ToLieAlgebra (Serre relations, no realization) ; new for the realization and the maximal ideal
 needs: lie-algebras.from-cartan-matrix cartan-types.generalized-cartan-matrix
 test: A = (2) gives sl_2, and A = (2,-2;-2,2) gives the affine algebra of type A1^(1) with dim h = 3; not: for A = (2,-2;-2,2) h has dimension 2.
 from: op:kac_moody_algebras:KacMoodyAlgebras.ParentMethods.cartan_type
@@ -41,7 +41,7 @@ why: simple: normalization of the form uses the highest root
 origin: native
 compute: coordinates in a Chevalley basis times powers of t
 engines: Sage: sage.algebras.lie_algebras.affine_lie_algebra {AffineLieAlgebra, UntwistedAffineLieAlgebra} (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/affine_lie_algebra.html), sage.algebras.lie_algebras.affine_lie_algebra AffineLieAlgebra.{c, d, classical, e, f}, sage.algebras.lie_algebras.affine_lie_algebra UntwistedAffineLieAlgebra.derived_subalgebra, sage.algebras.lie_algebras.classical_lie_algebra ClassicalMatrixLieAlgebra.affine (https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/lie_algebras/classical_lie_algebra.html)
-formal: mathlib LieAlgebra.LoopAlgebra.twoCocycleOfBilinear
+formal: mathlib LieAlgebra.LoopAlgebra.twoCocycleOfBilinear ; new for the derivation and the comparison with g(A)
 needs: lie-algebras.loop-algebra lie-algebras.universal-central-extension
 test: [e⊗t, f⊗t^-1] = h⊗1 + c for sl_2; not: c acts by 0 in every module.
 from: cap:algebras.lie-core-and-structure-coefficients cap:algebras.lie-standard-families; Sage names of the same operation: algebras.lie_algebras.classical_lie_algebra LieAlgebraChevalleyBasis.{affine, highest_root_basis_elt} algebras.lie_algebras.lie_algebra_element UntwistedAffineLieAlgebraElement.*
@@ -67,7 +67,7 @@ why: finite size: a matrix with infinitely many rows needs a local version
 origin: native
 compute: integer matrices of any finite size; minors or graph recognition
 engines: Sage: sage.combinat.root_system.cartan_matrix CartanMatrix.{is_affine, is_indefinite, is_hyperbolic, is_lorentzian, is_indecomposable, indecomposable_blocks, is_simply_laced, is_crystallographic} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/root_system/cartan_matrix.html)
-formal: mathlib Matrix.PosDef
+formal: mathlib Matrix.PosDef (the finite condition) ; new for the classification
 needs: cartan-types.generalized-cartan-matrix
 test: (2,-1;-5,2) is indefinite; not: (2,-1;-4,2) is indefinite (it is affine).
 from: cap:combinatorics.enumeration-and-structures

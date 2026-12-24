@@ -15,7 +15,7 @@ why: R ≠ 0 for faithfulness.
 origin: native
 compute: forget σ.
 engines: none
-formal: lean-categories LeanCategories.Modules.Coord.fromBasedModule
+formal: lean-categories LeanCategories.Modules.Coord.fromBasedModule (R commutative) ; new for a noncommutative ring
 needs: 054.basis
 test: σ : Fin 2 → Fin 1 gives the matrix (1 1). not: the matrix (1 2) comes from a map of 054.
 from: none ; api:055-A01 at I = Fin n
@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: relabelling n ↦ Fin n.
 engines: none
-formal: lean-categories LeanCategories.Modules.Coord (I = Fin n)
+formal: lean-categories LeanCategories.Modules.Coord (I = Fin n, R commutative) ; new for the functor and a noncommutative ring
 needs: 054.to-indexed 055.from-based
 test: Hom(ℤ²,ℤ³) is the same group in both. not: ℤ[x] with monomials lies in the essential image.
 from: api:056-A01 leaf:056-r01
@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: forget b.
 engines: none
-formal: lean-categories LeanCategories.Modules.Coord.toFiniteRankModuleCat
+formal: lean-categories LeanCategories.Modules.Coord.toFiniteRankModuleCat (R commutative) ; new for a noncommutative ring
 needs: 054.basis 059.finite-free
 test: Hom((ℤ²,b),(ℤ²,b')) = End(ℤ²) for all b, b'. not: the functor is an isomorphism of categories (ℤ has two bases, so two objects over it).
 from: api:056-A01 leaf:056-r01
@@ -106,7 +106,7 @@ why: none
 origin: derived 055.composition 055.change-of-basis
 compute: two matrix products.
 engines: Oscar: compose (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/SubQuoHom.jl#L950)
-formal: mathlib LinearMap.toMatrix_comp [Mathlib/LinearAlgebra/Matrix/ToLin.lean:812]
+formal: mathlib LinearMap.toMatrix_comp (R commutative) [Mathlib/LinearAlgebra/Matrix/ToLin.lean:812] ; new for a noncommutative ring
 needs: 056.matrix-of-map 056.change-of-basis 055.composition
 test: with b_N = (e_0,e_1), b'_N = (e_1,e_0) the middle factor is the swap. not: [g]_{b_P,b'_N}[f]_{b_N,b_M} = [gf] for all b_N, b'_N.
 from: api:056-A02 leaf:056-r02
@@ -119,7 +119,7 @@ why: none
 origin: derived 055.change-of-basis 056.matrix-of-map
 compute: one inversion or solve over R.
 engines: none
-formal: mathlib Module.Basis.toMatrix [Mathlib/LinearAlgebra/Matrix/Basis.lean:54]
+formal: mathlib Module.Basis.toMatrix, basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix (R commutative) [Mathlib/LinearAlgebra/Matrix/Basis.lean:54, Mathlib/LinearAlgebra/Matrix/Basis.lean:204] ; new for a noncommutative ring
 needs: 056.matrix-of-map 055.change-of-basis
 test: for b = ((1,0),(1,1)) and b̃ = e, P = [[1,1],[0,1]]. not: coordinates transform by the same matrix as basis vectors, x̃ = P⁻¹x.
 from: m:based:change_of_basis m:based:set_change_of_basis m:based:common_basis m:based:isomorphism_with_fixed_basis api:055-A03
@@ -132,7 +132,7 @@ why: R commutative, else replace Mat(R) by Mat(R^op).
 origin: derived 056.matrix-of-map matrices-r.to-modules
 compute: no algorithm beyond 056.matrix-of-map.
 engines: none
-formal: mathlib LinearMap.toMatrix' [Mathlib/LinearAlgebra/Matrix/ToLin.lean:388]
+formal: mathlib LinearMap.toMatrix' (the linear equivalence on maps) [Mathlib/LinearAlgebra/Matrix/ToLin.lean:388], CategoryTheory.Mat (the category of matrices) ; new for the equivalence of categories
 needs: 056.matrix-of-map 056.composition matrices-r.to-modules
 test: over ℤ the object (ℤ²,((1,0),(1,1))) goes to 2 and is isomorphic to (ℤ²,e). not: two maps with equal matrices in some bases are equal maps.
 from: none ; api:056-A01, survey 5.3
@@ -171,7 +171,7 @@ why: finite families, so that sums equal products.
 origin: derived 054.direct-sum matrices-r.biproduct
 compute: block copy.
 engines: Sage: block_matrix (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/special.py#L1785) ; AbstractAlgebra: block_diagonal_matrix (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Matrix.jl#L588)
-formal: mathlib LinearMap.toMatrix_prodMap [Mathlib/LinearAlgebra/Matrix/ToLin.lean:1015]
+formal: mathlib LinearMap.toMatrix_prodMap (two summands, R commutative) [Mathlib/LinearAlgebra/Matrix/ToLin.lean:1015] ; new for general blocks and a noncommutative ring
 needs: 054.direct-sum matrices-r.biproduct 056.matrix-of-map
 test: the projection ℤ⊕ℤ² → ℤ is (1 0 0). not: [f⊕g] = [f]+[g].
 from: m:based:direct_sum

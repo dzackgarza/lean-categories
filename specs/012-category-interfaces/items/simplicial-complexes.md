@@ -198,7 +198,7 @@ why: none
 origin: native
 compute: Choose a vertex order; sparse signed incidence matrices.
 engines: Sage: SimplicialComplex.chain_complex (https://doc.sagemath.org/html/en/reference/topology/sage/topology/simplicial_complex.html); Oscar: chain_complex (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/CommutativeAlgebra/ModulesOverMultivariateRings/complexes.md); Macaulay2: boundaryMap (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/SimplicialComplexes/html/index.html); GAP HAP: ChainComplexOfSimplicialComplex, ChainComplexOfSimplicialPair (https://github.com/gap-packages/hap/blob/master/lib/hap.gd)
-formal: new (AlternatingFaceMapComplex of the ordered nerve)
+formal: new (AlgebraicTopology.alternatingFaceMapComplex of the ordered nerve)
 needs: simplicial-complexes.faces 025.free 081.object
 test: Edge: ∂[0,1] = [1]−[0]. not: ∂ is independent of the vertex order as a matrix.
 from: cap:topology.simplicial-chain-complex

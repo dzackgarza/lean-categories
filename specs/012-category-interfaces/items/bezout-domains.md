@@ -28,7 +28,7 @@ why: Bézout source: k[x,y]→k[t], x,y↦t changes gcd(x,y)
 origin: native
 compute: nothing to compute
 engines: none
-formal: mathlib IsBezout.toGCDDomain
+formal: mathlib IsBezout.toGCDDomain ; new for the inclusion functor
 needs: bezout-domains.is-bezout gcd-domains.gcd-preserving gcd-domains.coprimality
 test: ℤ→F_p sends gcd(p,1)=1 to 1; not: gcd is natural for k[x,y]→k[t].
 from: Mathlib RingTheory/PrincipalIdealDomain

@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: lean-categories LeanCategories.Modules.InjectiveModuleCat
+formal: lean-categories LeanCategories.Modules.Mathlib.InjectiveModuleCat
 needs: injective-modules-r.injective-module 025.product
 test: Q^N is injective over Z. not: quotients of injectives are injective for every R (R=K[x,y]).
 from: ; standard theory
@@ -80,7 +80,7 @@ why: Dedekind (truth): K(x,y)/K[x,y] is divisible and not injective.
 origin: native
 compute: divisibility of a presented abelian group: finitely generated divisible is 0.
 engines: none
-formal: mathlib AddCommGrpCat.injective_of_divisible
+formal: mathlib AddCommGrpCat.injective_of_isDivisibleBy
 needs: injective-modules-r.injective-module 025.torsion
 test: Q/Z. not: Z[1/2] is injective over Z.
 from: ; Mathlib, the declaration under formal

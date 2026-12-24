@@ -120,7 +120,7 @@ why: equidimensional over a field: truth, components of lower dimension are wron
 origin: native
 compute: Minors.
 engines: Sage: AlgebraicScheme_subscheme.Jacobian_matrix, AlgebraicScheme_subscheme.Jacobian (https://doc.sagemath.org/html/en/reference/schemes/sage/schemes/generic/algebraic_scheme.html); Oscar: singular_locus (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/Schemes/AffineSchemes/Objects/Attributes.jl); Macaulay2: jacobian, singularLocus (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/index.html)
-formal: mathlib Algebra.Presentation
+formal: mathlib Algebra.PreSubmersivePresentation.jacobiMatrix (square part) ; new for the full matrix and the singular locus
 needs: quasicoherent-sheaves.differentials embedded-affine-schemes.subscheme
 test: y² = x³: singular ideal (x²,y) (char ≠ 2,3). not: V(x²) is smooth.
 from: cap:schemes.affine-schemes

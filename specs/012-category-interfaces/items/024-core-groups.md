@@ -67,7 +67,7 @@ why: none
 origin: native
 compute: as 024.automorphism-group
 engines: GAP: InnerAutomorphismsAutomorphismGroup (https://github.com/gap-system/gap/blob/v4.14.0/lib/morpheus.gd) ; GAP: InnerAutomorphism, IsInnerAutomorphism (https://github.com/gap-system/gap/blob/v4.14.0/lib/ghom.gd) ; Oscar: inner_automorphism_group (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6cc/src/Groups/homomorphisms.jl)
-formal: mathlib MulAut.conj
+formal: mathlib MulAut.conj (with values in the automorphisms) ; new for Out(G) and the exact sequence
 needs: 024.automorphism-group 013.conjugation 040.center
 test: Out(S₃)=1. not: Out(S₆)=1.
 from: api:024-A05 leaf:024-r05

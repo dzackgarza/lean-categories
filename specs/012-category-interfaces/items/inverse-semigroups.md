@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: new ObjectProperty.ι
+formal: new CategoryTheory.ObjectProperty.ι
 needs: inverse-semigroups.inverse-semigroup
 test: f(x')=f(x)' for a semigroup homomorphism of inverse semigroups. not: every subsemigroup of an inverse semigroup is inverse ((ℤ_{>0},+)⊂ℤ).
 from: ; Howie, chapter 5

@@ -93,7 +93,7 @@ why: none
 origin: native
 compute: finitely presented A: values on generators subject to relators
 engines: GAP: OneCocycles (https://github.com/gap-system/gap/blob/v4.14.0/lib/onecohom.gd) ; GAP polycyclic: OneCocyclesEX (https://github.com/gap-packages/polycyclic/blob/44b9d075ed41/gap/cohom/cohom.gd)
-formal: mathlib groupCohomology.IsMulCocycle₁
+formal: mathlib groupCohomology.IsMulCocycle₁ (commutative N) ; new for a noncommutative N and the sections
 needs: operator-groups.semidirect
 test: trivial action: Z^1=Hom(A,N). not: Z^1 is a group for nonabelian N.
 from: ; Serre
@@ -106,7 +106,7 @@ why: fibres of the maps need twisting: exactness at the base point alone does no
 origin: native
 compute: finite A,N
 engines: none
-formal: mathlib groupCohomology.H1 (abelian case)
+formal: mathlib groupCohomology.H1 (abelian case) ; new for the pointed set and the exact sequence
 needs: operator-groups.crossed-homomorphisms 086.torsor operator-groups.fixed-points
 test: H^1(ℤ/2,S₃) trivial action has 2 classes. not: H^1(A,N) is a group for all N.
 from: ; Serre, Cohomologie galoisienne I.5

@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib TopCat (its ConcreteCategory instance)
+formal: mathlib TopCat (its CategoryTheory.ConcreteCategory instance)
 needs: 082.topological-space
 test: [0,1) and the circle have the same cardinality but are not homeomorphic. not: U is full.
 from: api:082-A03 leaf:082-r03

@@ -275,7 +275,7 @@ why: none
 origin: native
 compute: signs
 engines: none
-formal: mathlib HomologicalComplex.tensorObj, CategoryTheory.GradedObject.Monoidal.braiding
+formal: mathlib HomologicalComplex.associator, HomologicalComplex.monoidalCategory ; new for the signed symmetry
 needs: 081.tensor-complex 078.koszul-symmetry
 test: hexagon on x⊗y⊗z of odd degrees ; not: d(y⊗x)=swap(d(x⊗y)) without sign for |x| odd
 from: api:081-A03
@@ -444,7 +444,7 @@ why: exhaustive: F_p=0 for all p has E=0; bounded below: F_p=C for all p has E=0
 origin: native
 compute: stops at r larger than filtration length in degree n±1
 engines: none
-formal: mathlib CategoryTheory.Abelian.SpectralObject.spectralSequence
+formal: mathlib CategoryTheory.Abelian.SpectralObject.spectralSequence (the spectral sequence) ; new for convergence
 needs: 081.spectral-sequence 079.exhaustive-separated-complete
 test: first quadrant double complexes converge ; not: E^∞ determines H_n up to isomorphism (extension problem: ℤ/4 and ℤ/2⊕ℤ/2)
 from: api:081-A03 leaf:081-r04; Boardman
@@ -483,7 +483,7 @@ why: Noetherian local for the converse: f=(0,1) has K acyclic and 0 is not regul
 origin: native
 compute: exterior powers of matrices
 engines: Sage: KoszulComplex (https://github.com/sagemath/sage/blob/develop/src/sage/homology/koszul_complex.py) ; Oscar: koszul_complex (https://github.com/oscar-system/Oscar.jl/blob/master/src/Modules/homological-algebra.jl) ; Macaulay2: koszulComplex (https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Complexes/ChainComplex.m2)
-formal: lean-categories LeanCategories/ForMathlib/KoszulComplexPort.lean
+formal: lean-categories koszulComplex, koszulComplex.ofList (the complex; the two statements about homology are new)
 needs: 081.tensor-complex 075.exterior-algebra 075.interior-product
 test: K(x,y) over k[x,y] resolves k ; not: H_1(K(f))=0 for every f (K(0) has H_1=R)
 from: cap:resolutions.free-and-graded

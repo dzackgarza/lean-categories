@@ -94,7 +94,7 @@ why: divisibility: truth, x² has no integral division by 2 in x
 origin: derived based-quadratic-modules.evaluate matrices-r.matrix
 compute: O(n).
 engines: Sage: QuadraticForm.swap_variables, QuadraticForm.multiply_variable, QuadraticForm.divide_variable, QuadraticForm.elementary_substitution, QuadraticForm.add_symmetric, QuadraticForm.extract_variables (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: mathlib Matrix.transvection
+formal: mathlib Matrix.transvection (one kind of substitution) ; new for the operations on forms
 needs: based-quadratic-modules.evaluate
 test: x ↦ x+y in x² gives x²+2xy+y². not: scaling a variable by 2 preserves the determinant.
 from: m:forms:divide_variable m:forms:elementary_substitution m:forms:extract_variables m:forms:multiply_variable m:forms:swap_variables m:forms:add_symmetric
@@ -120,7 +120,7 @@ why: none
 origin: native
 compute: Determinant; exact division by 2 for n odd.
 engines: Sage: QuadraticForm.det, QuadraticForm.disc, QuadraticForm.Gram_det (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: mathlib QuadraticForm.discr
+formal: mathlib QuadraticForm.discr (Gram determinant, 2 invertible) ; new for the integral normalizations
 needs: based-quadratic-modules.hessian 032.determinant-line
 test: disc(x²+xy+y²) = −3; disc(x²) = 1. not: disc(q) = det H for binary forms.
 from: m:forms:disc m:forms:det m:forms:Gram_det m:forms:determinant m:forms:discriminant
@@ -185,7 +185,7 @@ why: q(v) ≠ 0: truth, for isotropic v v ∈ v^⊥
 origin: derived based-quadratic-modules.forget-basis 034.orthogonal-complement
 compute: Integer kernel.
 engines: Sage: QuadraticForm.complementary_subform_to_vector, QuadraticForm.split_local_cover (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: mathlib LinearMap.BilinForm.isCompl_span_singleton_orthogonal
+formal: mathlib LinearMap.BilinForm.isCompl_span_singleton_orthogonal (over a field) ; new over ℤ
 needs: 034.orthogonal-complement
 test: For x²+y², v = (1,1) gives 2z². not: ℤv ⊥ v^⊥ = ℤ² here.
 from: m:forms:complementary_subform_to_vector m:forms:split_local_cover

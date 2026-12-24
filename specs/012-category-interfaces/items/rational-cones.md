@@ -94,7 +94,7 @@ why: none
 origin: native
 compute: Smith form of the ray matrix.
 engines: Sage: ConvexRationalPolyhedralCone.is_simplicial, ConvexRationalPolyhedralCone.is_smooth, ConvexRationalPolyhedralCone.irreducible_factors (https://doc.sagemath.org/html/en/reference/discrete_geometry/sage/geometry/cone.html); Oscar: is_smooth, is_simplicial (https://github.com/oscar-system/Oscar.jl/blob/master/docs/src/PolyhedralGeometry/fans.md)
-formal: mathlib PointedCone.IsSimplicial
+formal: mathlib PointedCone.IsSimplicial, ConvexCone.Salient ; new for smooth cones and the multiplicity
 needs: rational-cones.extreme-rays matrices-r.smith-form
 test: cone{(1,0),(1,2)}: simplicial, multiplicity 2. not: simplicial implies smooth.
 from:  ; toric geometry

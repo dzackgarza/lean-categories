@@ -171,7 +171,7 @@ why: none
 origin: native
 compute: with S on algebra generators, by anti-multiplicativity; finite free H: linear system
 engines: Sage: antipode, antipode_on_basis (https://github.com/sagemath/sage/blob/develop/src/sage/categories/filtered_hopf_algebras_with_basis.py)
-formal: mathlib HopfAlgebra.antipode, HopfAlgebra.antipode_mul_antidistrib, eq_antipode_of_convMul_id_eq_one
+formal: mathlib HopfAlgebra.antipode, HopfAlgebra.antipode_mul_antidistrib, HopfAlgebra.eq_antipode_of_convMul_id_eq_one
 needs: 076.bialgebra 076.convolution-power
 test: S[g]=[g⁻¹] on R[G]; S(x)=−x for primitive x ; not: S²=id for every Hopf algebra (Sweedler's 4-dimensional one has S of order 4)
 from: api:076-A01 api:076-A02 leaf:076-r01 leaf:076-r02 cat:hopf_algebras:HopfAlgebras cat:hopf_algebras_with_basis:HopfAlgebrasWithBasis op:hopf_algebras:HopfAlgebras.ElementMethods.antipode op:hopf_algebras_with_basis:HopfAlgebrasWithBasis.ParentMethods.antipode op:hopf_algebras_with_basis:HopfAlgebrasWithBasis.ParentMethods.antipode_on_basis op:hopf_algebras:HopfAlgebras.Realizations.ParentMethods.antipode_by_coercion; Mathlib/RingTheory/HopfAlgebra/Convolution.lean
@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: finite free B: invertibility of the matrix of β
 engines: none
-formal: mathlib HopfAlgebra.ofConvInverse
+formal: mathlib HopfAlgebra.ofConvInverse (a convolution inverse of the identity is an antipode) ; new for the Galois map and monoid algebras
 needs: 076.antipode 012.is-unit
 test: R[{1,e}] with e²=e is not Hopf (S(e)e=1 is impossible since e is a non-unit) ; not: R[ℕ] is Hopf
 from: survey; Mathlib/RingTheory/HopfAlgebra/Basic.lean
@@ -210,7 +210,7 @@ why: no finiteness: [g]−1 is a finite combination for each g
 origin: native
 compute: coefficient sum; Fox calculus for generators
 engines: GAP: AugmentationIdeal (https://github.com/gap-system/gap/blob/master/lib/mgmring.gd) ; Hecke: augmentation (https://github.com/thofma/Hecke.jl/blob/master/src/AlgAss/Elem.jl)
-formal: lean-categories groupAugmentationIdeal
+formal: lean-categories MonoidAlgebra.groupAugmentationIdeal
 needs: 076.group-algebra 025.kernel
 test: for G=ℤ, I_G=(t−1) ; not: I_G is a finitely generated left ideal for every G
 from: op:group_algebras:GroupAlgebras.ParentMethods.counit
@@ -301,7 +301,7 @@ why: domain: over 𝔽₂×𝔽₂ the counit R[G(R[C₂])]→R[C₂] is surject
 origin: native
 compute: group-likes, then rank comparison
 engines: none
-formal: mathlib HopfAlgebra.IsDiagonalizable, isDiagonalizable_iff_span_isGroupLikeElem_eq_top
+formal: mathlib HopfAlgebra.IsDiagonalizable, HopfAlgebra.isDiagonalizable_iff_span_isGroupLikeElem_eq_top
 needs: 076.group-like-adjunction 076.group-likes-of-monoid-algebra
 test: ℂ^{C₃} is diagonalizable, ℝ^{C₃} is not ; not: every commutative cocommutative Hopf algebra over ℝ is diagonalizable
 from: survey; Mathlib/RingTheory/HopfAlgebra/Diagonalizable.lean
@@ -340,7 +340,7 @@ why: none
 origin: native
 compute: homogeneous bases
 engines: Sage: antipode_on_basis, counit_on_basis (https://github.com/sagemath/sage/blob/develop/src/sage/categories/graded_hopf_algebras_with_basis.py)
-formal: new bimonoids in GradedObject (ModuleCat R)
+formal: new bimonoids in CategoryTheory.GradedObject (ModuleCat R)
 needs: 076.antipode coalgebras-r.graded-coalgebra coalgebras-r.filtered-and-connected graded-algebras.object filtered-algebras.object
 test: for connected graded H, ε is the projection to degree 0 ; not: R[C₂] with trivial grading is connected
 from: op:graded_bialgebras:GradedBialgebras op:graded_bialgebras_with_basis:GradedBialgebrasWithBasis op:graded_hopf_algebras:GradedHopfAlgebras cat:graded_hopf_algebras_with_basis:GradedHopfAlgebrasWithBasis cat:graded_hopf_algebras_with_basis:GradedHopfAlgebrasWithBasis.Connected op:graded_hopf_algebras_with_basis:GradedHopfAlgebrasWithBasis.Connected.ParentMethods.counit_on_basis cat:filtered_hopf_algebras_with_basis:FilteredHopfAlgebrasWithBasis cat:filtered_hopf_algebras_with_basis:FilteredHopfAlgebrasWithBasis.Connected

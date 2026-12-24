@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: identity on data
 engines: none
-formal: mathlib GradedAlgebra
+formal: new, for mathlib GradedAlgebra
 needs: graded-algebras.object 075.hom
 test: k[x,y] standard graded forgets to k[x,y] ; not: this functor is full
 from: api:078-A03

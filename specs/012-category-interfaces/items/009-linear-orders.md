@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: immediate.
 engines: none
-formal: mathlib LinOrd (its forgetful functor to Lat); lean-categories has linearOrdersToPartialOrders
+formal: lean-categories LeanCategories.Foundation.linearOrdersToPartialOrders ; mathlib LinOrd.hasForgetToLat
 needs: 009.linear-order 008.poset
 test: ≤ of L and of its image are the same map. not: every poset has a universal monotone map to a linear order.
 from: api:009-A03 leaf:009-r03
@@ -67,7 +67,7 @@ why: none
 origin: derived 008.forget-to-sets 009.forget-to-partial-orders
 compute: immediate.
 engines: none
-formal: mathlib LinOrd (its ConcreteCategory instance)
+formal: mathlib LinOrd (its CategoryTheory.ConcreteCategory instance)
 needs: 009.forget-to-partial-orders 008.forget-to-sets
 test: U(3-chain) has 3 elements. not: a set of 2 elements has a free linear order on it.
 from: api:009-A03 leaf:009-r03
@@ -288,7 +288,7 @@ why: n finite: truth for graded reverse lex, whose rule uses the last variable.
 origin: native
 compute: O(n).
 engines: Sage: TermOrder.sortkey_lex, sortkey_deglex, sortkey_degrevlex, sortkey_block (https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/term_order.html)
-formal: mathlib MonomialOrder.lex, MonomialOrder.degLex
+formal: mathlib MonomialOrder.lex, MonomialOrder.degLex ; new for graded reverse lex, weighted and block orders
 needs: 009.monomial-order 009.lexicographic-product
 test: x₁x₃ vs x₂²: lex and deglex ≻, degrevlex ≺. not: lex and degrevlex agree in degree 2 for n = 3.
 from: ; survey 2.9

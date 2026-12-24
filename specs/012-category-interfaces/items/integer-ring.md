@@ -67,7 +67,7 @@ why: infinite (Euclid) for p_n to be total
 origin: native
 compute: segmented sieve; π(x) by Meissel–Lehmer in O(x^{2/3})
 engines: Sage: prime_range (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/fast_arith.pyx), primes_first_n, nth_prime, primes, prime_powers, prime_powers (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/misc.py) ; Nemo: PrimesSet (https://github.com/Nemocas/Nemo.jl/blob/master/src/Primes.jl) ; PARI: primes, prime, primepi, forprime (https://pari.math.u-bordeaux.fr/dochtml/html-stable/) ; SymPy: primerange (https://github.com/sympy/sympy/blob/master/sympy/ntheory/generate.py), prime (https://github.com/sympy/sympy/blob/master/sympy/ntheory/generate.py), primepi (https://github.com/sympy/sympy/blob/master/sympy/functions/combinatorial/numbers.py) ; GAP: Primes (https://docs.gap-system.org/doc/ref/chap0.html)
-formal: mathlib Nat.Primes ; Nat.nth ; Nat.primeCounting ; Nat.infinite_setOf_prime
+formal: mathlib Nat.Primes ; Nat.nth ; Nat.primeCounting ; Nat.infinite_setOfPred_prime
 needs: integer-ring.is-prime 046.enumeration 046.nth
 test: p_10=29, π(100)=25; not: p_n is given by a polynomial in n.
 from: cap:integers.prime-enumeration

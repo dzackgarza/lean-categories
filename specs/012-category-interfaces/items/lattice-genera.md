@@ -16,7 +16,7 @@ why: determinants: outside 2𝔡(L)𝔡(M) unimodular lattices of one rank are i
 origin: native
 compute: Local symbols at finitely many primes.
 engines: Hecke: genus (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md); Sage: Genus (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/genera/all.html); Magma: IsGenus, Genus (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: lean-categories LeanCategories.Lattices.Valued.SameAdeleGenus
+formal: lean-categories LeanCategories.Lattices.Valued.SameGenus, LeanCategories.Lattices.Valued.sameGenus_iff_sameAdeleGenus, LeanCategories.Lattices.Valued.sameGenus_iff_isClassicallyLocallyIsometric (over ℤ) ; new for the finite set of places and other fields
 needs: local-lattices.isometric 034.signature quadratic-spaces.hasse-minkowski
 test: E8² and D16⁺ are in one genus. not: ⟨1,1⟩ and ⟨2⟩⊥⟨2⟩ are.
 from: m:forms:genus cap:quadratic-forms.arithmetic-and-genera ; spec 003 FR-021 ring-adelic genus
@@ -29,7 +29,7 @@ why: finitely many p: truth, at p ∤ 2d the local class is determined by n and 
 origin: native
 compute: Jordan decompositions.
 engines: Sage: QuadraticForm.CS_genus_symbol_list, QuadraticForm.global_genus_symbol, GenusSymbol_global_ring.local_symbols (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html); Hecke: local_symbols (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/genusherm.md); Magma: ConwaySymbol (https://magma.maths.usyd.edu.au/magma/handbook/lattices)
-formal: lean-categories LeanCategories.Lattices.Valued.SameAdeleGenus
+formal: lean-categories LeanCategories.Lattices.Valued.SameGenus (the relation) ; new for the symbols
 needs: lattice-genera.same-genus local-lattices.dyadic-normal-form
 test: A2: II_{2,0}(3^{−1}). not: A1 has an even 2-adic symbol of scale 1.
 from: m:forms:CS_genus_symbol_list m:forms:global_genus_symbol ; spec 003 FR-021 placewise criterion
@@ -68,7 +68,7 @@ why: even: truth, ⟨1⟩^{⊥8} and E8 have equal signature and trivial discrim
 origin: native
 compute: Normal forms of q.
 engines: Hecke: genus (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md)
-formal: lean-categories LeanCategories.Lattices.Valued.discriminantForm
+formal: lean-categories LeanCategories.Lattices.Valued.SameGenus, LeanCategories.Lattices.Valued.discriminantQuadraticMap (the two sides) ; new for Nikulin's theorem
 needs: lattice-genera.same-genus 034.discriminant-quadratic-form finite-quadratic-modules.isometric
 test: E8⊥E8 and D16⁺ have signature (16,0) and q = 0. not: equal signature and isomorphic groups A_L suffice: x²+xy+4y² and 2x²+xy+2y² have A_L ≅ ℤ/15 and lie in different genera.
 from:  ; spec 003 FR-033 Nikulin 1.9.4
@@ -81,7 +81,7 @@ why: none
 origin: native
 compute: From the local symbols.
 engines: Sage: GenusSymbol_global_ring.discriminant_form (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/genera/genus.html)
-formal: lean-categories LeanCategories.Lattices.Valued.discriminantGroup
+formal: lean-categories LeanCategories.Lattices.Valued.discriminantGroup (of a lattice) ; new for invariance within a genus
 needs: lattice-genera.symbols 034.discriminant-bilinear-form
 test: gen(E7) ↦ q = 3/2 on ℤ/2. not: it is injective.
 from:  ; spec 003 FR-005
@@ -94,7 +94,7 @@ why: none
 origin: native
 compute: Identity on classes.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.discriminantGroup
+formal: new, for lean-categories LeanCategories.Lattices.Valued.discriminantGroup
 needs: lattice-genera.discriminant-form
 test: For A2 both give 2/3 on ℤ/3. not: the comparison of groups is canonical for two lattices of the genus.
 from:  ; category structure
@@ -133,7 +133,7 @@ why: archimedean places enter through V only: truth, V is fixed by quadratic-spa
 origin: native
 compute: By neighbour enumeration of the double cosets, lattice-genera.neighbour-graph.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.SameAdeleGenus
+formal: lean-categories LeanCategories.Lattices.Valued.SameAdeleGenus (the relation) ; new for the double coset description
 needs: lattice-genera.same-genus local-lattices.finite-adeles
 test: For E8 the double coset space is a point. not: for ⟨1⟩^{⊥9} it is a point (E8⊥⟨1⟩ is a second class).
 from:  ; spec 003 FR-021 double coset O(V)(K)\O(V)(𝔸_{K,f})/K_L
@@ -211,7 +211,7 @@ why: none
 origin: native
 compute: Idele class computation from local spinor norm groups.
 engines: Hecke: spinor_genera_in_genus (https://github.com/thofma/Hecke.jl/blob/master/src/QuadForm/Herm/GenusRep.jl); Magma: SpinorGenus, SpinorGenera, IsSpinorGenus (https://magma.maths.usyd.edu.au/magma/handbook/lattices); Sage: GenusSymbol_global_ring.spinor_generators (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/genera/genus.html)
-formal: lean-categories LeanCategories.Lattices.Valued.spinorNormOfNondegenerate
+formal: lean-categories LeanCategories.Lattices.Valued.spinorNormOfNondegenerate ; new for the spinor genus and the index formula
 needs: lattice-genera.adelic-description local-lattices.spinor-norm-group
 test: A genus with L_p having a modular component of rank ≥ 2 (≥ 3 at p = 2) for all p has one spinor genus. not: every genus of rank 3 has one.
 from:  ; spec 003 FR-025 spinor genus

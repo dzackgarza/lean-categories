@@ -41,7 +41,7 @@ why: finite code: minima exist; minimum distance is undefined for the zero code
 origin: native
 compute: Brouwer–Zimmermann; enumeration of cosets
 engines: Sage: sage.coding.linear_code AbstractLinearCode.{minimum_distance, relative_distance, covering_radius, divisor} (https://doc.sagemath.org/html/en/reference/coding/sage/coding/linear_code.html); GAP GUAVA: MinimumDistance (https://github.com/gap-packages/guava/blob/f2a40ef543dcf0af9973237ba3746376c15639a2/lib/codeops.gd), CoveringRadius (https://github.com/gap-packages/guava/blob/f2a40ef543dcf0af9973237ba3746376c15639a2/lib/codecr.gd), IsPerfectCode (https://github.com/gap-packages/guava/blob/f2a40ef543dcf0af9973237ba3746376c15639a2/lib/bounds.gd), IsMDSCode, MinimumWeightWords; Macaulay2: minimumWeight (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/CodingTheory.m2)
-formal: mathlib hammingDist | mathlib hammingNorm | mathlib Hamming
+formal: mathlib hammingDist, hammingNorm, Hamming ; new for the invariants of a code
 needs: linear-codes.linear-code
 test: the [7,4] Hamming code has distance 3; not: d ≤ k for every code.
 from: cap:recon-coding.documented-source-families; Sage names of the same operation: coding.guava * coding.databases *
@@ -184,7 +184,7 @@ why: finite alphabet
 origin: native
 compute: sampling supports
 engines: Sage: sage.coding.channel {StaticErrorRateChannel, ErrorErasureChannel, QarySymmetricChannel} (https://doc.sagemath.org/html/en/reference/coding/sage/coding/channel.html), sage.coding.channel QarySymmetricChannel.{probability_of_exactly_t_errors, probability_of_at_most_t_errors}
-formal: mathlib ProbabilityTheory.Kernel
+formal: mathlib ProbabilityTheory.Kernel ; new for the channels
 needs: linear-codes.linear-code probability.random-variable
 test: P(t errors) = C(n,t)p^t(1−p)^{n−t}; not: the static error channel is memoryless.
 from: cap:recon-coding.documented-source-families; Sage names of the same operation: coding.channel *
@@ -197,7 +197,7 @@ why: finite alphabet with at least two letters
 origin: native
 compute: merge two least weights
 engines: Sage: sage.coding.source_coding.huffman {Huffman, frequency_table} (https://doc.sagemath.org/html/en/reference/coding/sage/coding/source_coding/huffman.html), sage.coding.source_coding.huffman Huffman.{encode, decode, tree, encoding_table}
-formal: mathlib InformationTheory.kraft_mcmillan_inequality | new Huffman code
+formal: mathlib InformationTheory.IsUniquelyDecodable.finsetSum_one_div_card_pow_length_le_one | new Huffman code
 needs: none
 test: weights (1,1,2) give lengths 2,2,1; not: the Huffman tree is unique.
 from: cap:recon-coding.documented-source-families; Sage names of the same operation: coding.source_coding.huffman *

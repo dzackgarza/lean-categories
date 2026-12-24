@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: linear system
 engines: none
-formal: mathlib Subalgebra.center
+formal: new, for mathlib Subalgebra.center of the underlying algebra
 needs: super-algebras.supercommutator 075.center
 test: supercenter of Λ(R^n) is all of Λ(R^n) ; not: the center of Λ(k²), char k≠2, is all of it (contains 1,e₁e₂ only)
 from: survey
@@ -119,7 +119,7 @@ why: none
 origin: derived super-algebras.object filtered-algebras.associated-graded-algebra
 compute: leading terms with parity
 engines: Sage: graded_algebra (https://github.com/sagemath/sage/blob/develop/src/sage/categories/super_algebras.py) ; Sage: graded_algebra (https://github.com/sagemath/sage/blob/develop/src/sage/categories/super_algebras_with_basis.py)
-formal: lean-categories LeanCategories/Algebra/AssociatedGraded.lean
+formal: new from filtered-algebras.associated-graded-algebra
 needs: super-algebras.object filtered-algebras.associated-graded-algebra
 test: gr Cl(q)=Λ(M) with word parity ; not: gr Cl(q)≅Cl(q) for q≠0
 from: op:super_algebras:SuperAlgebras.ParentMethods.graded_algebra op:super_algebras_with_basis:SuperAlgebrasWithBasis.ParentMethods.graded_algebra
@@ -132,7 +132,7 @@ why: finite projective for the dual: H^∨⊗H^∨→(H⊗H)^∨ must be an isom
 origin: native
 compute: structure constants with signs
 engines: Sage: SuperHopfAlgebrasWithBasis, antipode (https://github.com/sagemath/sage/blob/develop/src/sage/categories/super_hopf_algebras_with_basis.py) ; Sage: SteenrodAlgebra (https://github.com/sagemath/sage/blob/develop/src/sage/algebras/steenrod/steenrod_algebra.py)
-formal: new Hopf_ in the super symmetric monoidal category
+formal: new CategoryTheory.Hopf in the super symmetric monoidal category
 needs: super-algebras.signed-tensor-product 080.symmetry 076.antipode coalgebras-r.super-coalgebra
 test: Λ(M) with x primitive, S(x)=−x ; not: Λ(R) with x primitive is a Hopf algebra for the unsigned tensor product when 2≠0 (Δ(x)²=2x⊗x)
 from: cat:hopf_algebras:HopfAlgebras.Super cat:bialgebras:Bialgebras.Super op:hopf_algebras:HopfAlgebras.Super.ElementMethods.antipode op:hopf_algebras:HopfAlgebras.Super.dual cat:super_hopf_algebras_with_basis:SuperHopfAlgebrasWithBasis op:super_hopf_algebras_with_basis:SuperHopfAlgebrasWithBasis.ParentMethods.antipode

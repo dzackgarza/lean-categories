@@ -15,7 +15,7 @@ why: none
 origin: native
 compute: direct
 engines: Sage: sage.combinat.binary_tree {BinaryTree, BinaryTrees, LabelledBinaryTree} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/binary_tree.html), sage.combinat.binary_tree BinaryTree.{is_full, is_complete, canopee, to_full, prune, in_order_traversal, make_node}
-formal: mathlib Tree
+formal: mathlib BinaryTree
 needs: 001.map
 test: 5 with 3 nodes; not: left and right single children are identified.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.binary_tree *

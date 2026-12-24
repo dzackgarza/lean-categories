@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: nothing to compute
 engines: none
-formal: mathlib GaloisField
+formal: mathlib GaloisField ; new for the lattice of subfields
 needs: finite-fields.existence-and-uniqueness 023.subfield-lattice
 test: F_4⊄F_8; not: F_4⊂F_8 because 4|8.
 from: op:finite_fields:FiniteFields.extra_super_categories op:finite_fields:FiniteFields.ParentMethods.is_perfect

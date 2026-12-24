@@ -106,7 +106,7 @@ why: none
 origin: native
 compute: on Cantor normal forms.
 engines: SymPy: sympy.sets.ordinals.Ordinal (https://docs.sympy.org/latest/modules/sets.html) powers
-formal: mathlib ONote.opow (the operation on Ordinal is the Pow instance in Mathlib SetTheory/Ordinal/Exponential.lean)
+formal: mathlib Ordinal.opow_zero, Ordinal.opow_add_one, Ordinal.opow_limit, Ordinal.opow_add ; new for 2^ω=ω
 needs: 068.multiplication 068.supremum
 test: 2^ω = ω. not: 2^ω is uncountable.
 from: api:068-A02 leaf:068-r02
@@ -145,7 +145,7 @@ why: none
 origin: native
 compute: on normal forms.
 engines: none
-formal: lean-categories LeanCategories/ForMathlib/OrdinalNaturalSum.lean and naturalSumFunctor in Catalogue/Semantics/Foundation/Ordinals.lean
+formal: lean-categories CasCatalogue.Foundation.Ordinals.naturalSumFunctor
 needs: 068.cantor-normal-form 068.addition
 test: 1 ♯ ω = ω+1. not: 1 ♯ ω = 1+ω.
 from: api:068-A02 leaf:068-r02 api:068-A03 leaf:068-r03
@@ -158,7 +158,7 @@ why: none
 origin: native
 compute: on normal forms.
 engines: none
-formal: lean-categories LeanCategories/ForMathlib/OrdinalNaturalSum.lean and naturalProductFunctor in Catalogue/Semantics/Foundation/Ordinals.lean
+formal: lean-categories CasCatalogue.Foundation.Ordinals.naturalProductFunctor
 needs: 068.natural-sum
 test: (ω+1) ⊗ (ω+1) = ω²+ω·2+1. not: 2 ⊗ ω = 2·ω.
 from: api:068-A02 leaf:068-r02 api:068-A03 leaf:068-r03

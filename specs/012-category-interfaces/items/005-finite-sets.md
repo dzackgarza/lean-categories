@@ -67,7 +67,7 @@ why: |X|<∞ (truth). Quasi-inverse: choice of enumerations (choice).
 origin: native
 compute: identity; a finite X with equality test and some finite listing yields an enumeration by removing repeats.
 engines: none
-formal: mathlib Fintype.truncEquivFin, Fintype.equivFin
+formal: mathlib Fintype.truncEquivFin, Fintype.equivFin (the enumerations) ; new for the functor and the equivalence
 needs: 046.enumeration 046.forget-to-countable 005.is-finite
 test: ((a,b),2) and ((b,a),2) both map to {a,b}. not: the functor is injective on objects.
 from: api:005-A05 leaf:005-r05 op:finite_enumerated_sets:FiniteEnumeratedSets.CartesianProducts.extra_super_categories ; Mathlib.Data.Fintype.EquivFin
@@ -119,7 +119,7 @@ why: finite shape: ∏_ℕ[2] is infinite and no finite set P has Hom(1,P)≅[2]
 origin: native
 compute: total: filter tuples; equality tests needed at the targets of the diagram's arrows.
 engines: CAP: DirectProduct Equalizer (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gi) ; CAP: FinSet (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/SkeletalFinSets.gd) ; Catlab: limit (https://github.com/AlgebraicJulia/Catlab.jl/blob/d1ea121e76d39c323c60a8a8fa9da5fa813f2988/src/categorical_algebra/setcats/skelfinsetcat/Limits.jl) ; GAP: Cartesian (https://github.com/gap-system/gap/blob/4947b6e6e59becf7f7cf7662087c7b9938454ab0/lib/combinat.gd)
-formal: mathlib FintypeCat, CategoryTheory.Limits.Types.pullbackLimitCone
+formal: mathlib CategoryTheory.Limits.FintypeCat.hasFiniteLimits, CategoryTheory.Limits.FintypeCat.inclusionCreatesFiniteLimits
 needs: 005.is-finite 001.limit
 test: the pullback of [6]→ℤ/2←[6] by residues has 18 points. not: |X×_Z Y|=|X||Y|/|Z| in general.
 from: api:005-A04 leaf:005-r04 api:005-A06 leaf:005-r06 api:005-A07 leaf:005-r07 api:005-A02 leaf:005-r02 ; Mathlib.CategoryTheory.Limits.FintypeCat
@@ -132,7 +132,7 @@ why: finite shape: ∐_ℕ[1] is infinite (truth).
 origin: native
 compute: total: union-find on the disjoint union, near-linear in the size of the diagram.
 engines: CAP: Coproduct Coequalizer (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gi) ; Catlab: colimit (https://github.com/AlgebraicJulia/Catlab.jl/blob/d1ea121e76d39c323c60a8a8fa9da5fa813f2988/src/categorical_algebra/setcats/skelfinsetcat/Colimits.jl)
-formal: mathlib FintypeCat, CategoryTheory.Limits.Types.colimitCocone
+formal: mathlib CategoryTheory.Limits.FintypeCat.hasFiniteColimits, CategoryTheory.Limits.FintypeCat.inclusionCreatesFiniteColimits
 needs: 005.is-finite 001.colimit 073.generated-equivalence
 test: the pushout of [2]←[1]→[3] has 4 points. not: the pushout of [1]←[2]→[1] has 2 points.
 from: api:005-A04 leaf:005-r04 api:005-A06 leaf:005-r06 ; Mathlib.CategoryTheory.Limits.FintypeCat
@@ -145,7 +145,7 @@ why: X finite: [2]^ℕ is infinite; Y finite: ℕ^[1] is infinite (truth).
 origin: native
 compute: enumeration by 046.function-traversal and 046.finite-subsets-traversal; size exponential.
 engines: CAP: ExponentialOnObjects SubobjectClassifier (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gi) ; Sage: FiniteSetMaps (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/finite_set_maps.py)
-formal: mathlib Fintype.card_fun, Fintype.card_set, Pi.instFintype
+formal: mathlib Fintype.card_fun, Fintype.card_set, Pi.instFintype (finiteness and counts) ; new for the cartesian closed structure and the classifier [2] on FintypeCat
 needs: 005.is-finite 001.hom-set 001.powerset 001.subobject-classifier
 test: |[2]^[10]|=1024. not: |[10]^[2]|=1024.
 from: api:005-A05 leaf:005-r05 cap:sets.finite-function-spaces ; Mathlib.Data.Fintype.Pi
@@ -158,7 +158,7 @@ why: X finite: for X=ℕ no finite list is total (truth).
 origin: derived 001.map 001.equal-maps
 compute: total with an equality test on X; equality of maps needs one on Y.
 engines: CAP: MapOfFinSets (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/FinSets.gd) ; CAP: FinSet (https://github.com/homalg-project/FinSetsForCAP/blob/eab50015556470da2bf0243993d4657538b4ceaf/gap/SkeletalFinSets.gd) ; Sage: FiniteSetMaps_Set (https://github.com/sagemath/sage/blob/10.9/src/sage/sets/finite_set_maps.py)
-formal: lean-categories LeanCategories.Foundation.Mathlib.FiniteSets ; ml Fintype.decidablePiFintype
+formal: lean-categories LeanCategories.Foundation.Mathlib.FiniteSets ; mathlib Fintype.decidablePiFintype
 needs: 001.map 001.equal-maps
 test: L=((1,2),(2,2)) is the constant map 2 on {1,2}. not: L=((1,2),(1,3)) defines a map on {1}.
 from: api:005-A02 leaf:005-r02 m:sets:FiniteSetMaps m:sets:FiniteSetMaps_MN m:sets:FiniteSetMaps_Set ; Mathlib.Data.Fintype.Pi
@@ -210,7 +210,7 @@ why: filtered-colimit preservation: P (direct image) agrees with Lan_i(P|)=P_fin
 origin: native
 compute: an algorithm for F on finite sets computes Lan_iF at X from a point of F(A), A⊆X finite: elements are pairs (A,a), equal iff their images agree in F(B) for some finite B⊇A∪A'; B=A∪A' suffices if F preserves injections.
 engines: none
-formal: mathlib CategoryTheory.IsFinitelyPresentable, CategoryTheory.Functor.leftKanExtension, FintypeCat.incl
+formal: mathlib CategoryTheory.IsFinitelyPresentable, CategoryTheory.Functor.leftKanExtension, FintypeCat.incl (the notions) ; new for the statement that restriction and Lan along FintypeCat.incl are inverse equivalences
 needs: 005.forget-to-sets 001.filtered-colimit diagrams-sets.left-kan-extension
 test: P_fin, X*, free commutative monoids on X, X×A are extensions of their finite restrictions. not: X↦X^ℕ is the left Kan extension of its restriction.
 from: api:005-A06 leaf:005-r06 ; Mathlib.CategoryTheory.Presentable.Finite

@@ -81,7 +81,7 @@ why: none
 origin: derived 032.determinant-line quadratic-spaces.to-forms
 compute: Determinant, then square class.
 engines: Hecke: discriminant (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/basics.md); Sage: QuadraticFormLocalRepresentationConditions.squareclass_vector (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form__local_representation_conditions.html)
-formal: mathlib LinearMap.BilinForm.discr
+formal: lean-categories LeanCategories.Lattices.Valued.finiteFormDeterminantSquareClass ; new for the signed discriminant
 needs: 032.determinant-line quadratic-spaces.squareclass
 test: d(⟨2,3⟩) = 6. not: disc(U) = −1.
 from: m:forms:squareclass_vector m:forms:discriminant
@@ -107,7 +107,7 @@ why: local: truth, over ℚ solvability is not bilinear in (a,b); char ≠ 2: Ar
 origin: native
 compute: Closed formulas at p odd, p = 2, ∞; at primes over 2 of number fields by solving mod 4𝔭.
 engines: PARI: hilbert (https://pari.math.u-bordeaux.fr/dochtml/html/Arithmetic_functions.html); Hecke: hilbert_symbol (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/number_fields/elements.md); Sage: hilbert_symbol (https://doc.sagemath.org/html/en/reference/rings_standard/sage/arith/all.html)
-formal: new (solvability of a ternary form)
+formal: lean-categories LeanCategories.Lattices.Valued.hilbertSymbol ; new for bilinearity and nondegeneracy over a local field
 needs: quadratic-spaces.squareclass
 test: (−1,−1)_2 = −1 = (−1,−1)_∞, and 1 elsewhere. not: (2,3)_3 = 1.
 from: cap:quadratic.hilbert-symbol ; spec 003 FR-026
@@ -224,7 +224,7 @@ why: per field: truth, u-invariants 2, 4 of finite and local fields
 origin: native
 compute: Global fields: quadratic-spaces.hasse-minkowski, then lattice reduction for a solution.
 engines: Hecke: is_isotropic, is_isotropic_with_vector (https://github.com/thofma/Hecke.jl/blob/master/docs/src/tutorials/quaternion.md); PARI: qfsolve (https://pari.math.u-bordeaux.fr/dochtml/html/Arithmetic_functions.html); Sage: QuadraticForm.is_isotropic, QuadraticForm.is_anisotropic, QuadraticForm.anisotropic_primes (https://doc.sagemath.org/html/en/reference/quadratic_forms/sage/quadratic_forms/quadratic_form.html)
-formal: mathlib QuadraticMap.Anisotropic
+formal: mathlib QuadraticMap.Anisotropic (the predicate) ; new for the decision
 needs: quadratic-spaces.hasse-invariant quadratic-spaces.hasse-minkowski
 test: x²+y²−3z² is anisotropic over ℚ (at 3). not: x²+y²−2z² is.
 from: m:forms:is_isotropic m:forms:is_anisotropic m:forms:anisotropic_primes ; spec 003 FR-034 isotropic vectors
@@ -250,7 +250,7 @@ why: the field: truth, over ℚ (n,d,s) at one place does not suffice
 origin: native
 compute: Compare invariants.
 engines: Hecke: is_isometric (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/integer_lattices.md)
-formal: lean-categories LeanCategories.Lattices.Valued.hasseMinkowskiInvariant
+formal: lean-categories LeanCategories.Lattices.Valued.hasseMinkowskiInvariant (the invariant) ; new for the classification
 needs: quadratic-spaces.hasse-invariant quadratic-spaces.determinant quadratic-spaces.witt-cancellation
 test: ⟨1,1⟩ ≅ ⟨3,3⟩ over ℚ_p iff (3,3)_p = 1: true at p = 5. not: they are isometric over ℚ_3.
 from: m:forms:is_locally_equivalent_to ; spec 003 FR-026
@@ -302,7 +302,7 @@ why: char ≠ 2: truth, over 𝔽_2 with q hyperbolic of dimension 4 reflections
 origin: native
 compute: Constructive elimination.
 engines: Hecke: _witts_theorem (https://github.com/thofma/Hecke.jl/blob/master/src/QuadForm/Quad/Spaces.jl)
-formal: mathlib LinearIsometryEquiv.reflections_generate (Euclidean case)
+formal: lean-categories LeanCategories.Lattices.Valued.finiteFormReflection, LeanCategories.Lattices.Valued.reflectionsGenerate ; new for the bound n on the number of factors
 needs: quadratic-spaces.space 034.reflection
 test: −1 on ⟨1,1⟩ is τ_{e_1}τ_{e_2}. not: every g ∈ SO(V) is a reflection.
 from:  ; Cartan–Dieudonné

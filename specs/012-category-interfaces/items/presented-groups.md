@@ -236,7 +236,7 @@ why: asphericity for degrees >2 (truth).
 origin: native
 compute: linear algebra for coefficients of finite rank with given action
 engines: GAP hap: ResolutionAsphericalPresentation (https://github.com/gap-packages/hap/blob/cdbd12785b7d/lib/hap.gd)
-formal: mathlib groupHomology
+formal: mathlib groupHomology ; new for the formulas from a presentation
 needs: presented-groups.alexander-matrix 013.classifying-space-invariants
 test: the torus relator [a,b] is aspherical. not: ⟨a|a²⟩ is.
 from: ; Lyndon

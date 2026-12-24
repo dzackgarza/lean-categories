@@ -54,7 +54,7 @@ why: none
 origin: native
 compute: finite W: |W|. ℕ: ω. Orders built from these by sum and product: ordinal arithmetic on notations.
 engines: none
-formal: lean-categories LeanCategories/Foundation/WellOrderedSets.lean WellOrderedSetCat.orderTypeFunctor
+formal: lean-categories LeanCategories.Foundation.WellOrderedSetCat.orderTypeFunctor
 needs: 066.at-most-one-arrow 068.ordinal
 test: type(ℕ ⊕ 1) = ω+1. not: type(1 ⊕ ℕ) = ω+1.
 from: api:066-A02 leaf:066-r02

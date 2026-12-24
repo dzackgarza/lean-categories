@@ -28,7 +28,7 @@ why: none
 origin: native
 compute: total.
 engines: none
-formal: lean-categories LeanCategories.Modules.SimpleModuleCat
+formal: lean-categories LeanCategories.Modules.Mathlib.SimpleModuleCat
 needs: 025.simple 025.identity
 test: Z/2|->Z/2. not: it creates products.
 from: ; standard theory

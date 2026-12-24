@@ -55,7 +55,7 @@ why: k = ℝ or ℂ: truth of path connectedness; over ℚ_p a nonempty positive
 origin: native
 compute: Finite atlas with connected charts: connectivity of the intersection graph.
 engines: none
-formal: mathlib ConnectedSpace
+formal: mathlib ConnectedSpace ; new for manifolds
 needs: topological-manifolds.atlas 082.is-connected
 test: S⁰ has 2 components. not: O(n) is connected.
 from: cat:manifolds:Manifolds.Connected op:manifolds:Manifolds.SubcategoryMethods.Connected

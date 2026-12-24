@@ -16,7 +16,7 @@ why: torsion, finitely generated: truth, perfection against K/R; Dedekind: 034.d
 origin: native
 compute: Check relations and the invertibility of the adjoint on each primary part.
 engines: Sage: TorsionQuadraticModule (https://doc.sagemath.org/html/en/reference/modules/sage/modules/torsion_quadratic_module.html); Hecke: torsion_quadratic_module (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md)
-formal: lean-categories LeanCategories.Lattices.Valued.discriminantBilinObject
+formal: lean-categories LeanCategories.Modules.Bilinear.Valued.NonsingularFiniteTorsionBilinModuleCat ; new for presentations
 needs: 025.quotient
 test: (ℤ/3, 2xy/3). not: (ℤ/3, xy/9) is defined.
 from:  ; spec 003 FR-023 finite quadratic modules
@@ -29,7 +29,7 @@ why: values in K/2R: truth, halving maps K/2R onto K/R
 origin: native
 compute: Table on generators and pairs.
 engines: Sage: TorsionQuadraticForm, TorsionQuadraticModule.gram_matrix_quadratic (https://doc.sagemath.org/html/en/reference/modules/sage/modules/torsion_quadratic_module.html); Hecke: torsion_quadratic_module (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md)
-formal: lean-categories LeanCategories.Lattices.Valued.discriminantForm
+formal: lean-categories LeanCategories.Modules.Quadratic.Valued.NonsingularFiniteTorsionQuadModuleCat ; new for odd order
 needs: finite-quadratic-modules.bilinear
 test: (ℤ/2, x²/2 mod 2) has b(1,1) = ½. not: b determines q on ℤ/2: q = 3x²/2 has the same b.
 from:  ; spec 003 FR-023
@@ -42,7 +42,7 @@ why: 2 invertible on A (equivalence): truth, the two forms on ℤ/2 above
 origin: native
 compute: Halve.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.discriminantBilinObject
+formal: mathlib QuadraticMap.polarBilin (on forms) ; new for the functor and the equivalence
 needs: finite-quadratic-modules.quadratic
 test: q(1) = 2/3 on ℤ/3 ↦ b(1,1) = 2/3. not: the functor is full on Core for 2-groups.
 from:  ; spec 003 FR-005
@@ -55,7 +55,7 @@ why: none
 origin: native
 compute: Identity.
 engines: none
-formal: lean-categories LeanCategories.Lattices.Valued.discriminantForm
+formal: lean-categories LeanCategories.Lattices.Valued.discriminantQuadraticMap, LeanCategories.Lattices.Valued.discriminantBilinObject ; new for the comparison
 needs: finite-quadratic-modules.bilinear-of-quadratic 034.discriminant-quadratic-form
 test: At A1: b = ½ on both sides. not: disc_q is defined on odd lattices.
 from:  ; spec 003 FR-005
@@ -81,7 +81,7 @@ why: none
 origin: native
 compute: Exponent factorization.
 engines: Sage: TorsionQuadraticModule.primary_part (https://doc.sagemath.org/html/en/reference/modules/sage/modules/torsion_quadratic_module.html); Hecke: primary_part (https://github.com/thofma/Hecke.jl/blob/master/src/GrpAb/GrpAbFinGen.jl)
-formal: mathlib Submodule.torsionBy
+formal: mathlib Submodule.isInternal_prime_power_torsion (of modules) ; new for orthogonality and localization
 needs: finite-quadratic-modules.bilinear
 test: disc(⟨6⟩) = ℤ/2 ⊥ ℤ/3. not: A_𝔭 is always cyclic.
 from:  ; spec 003 FR-023
@@ -146,7 +146,7 @@ why: finite A: the enumeration terminates
 origin: native
 compute: Subgroup enumeration up to O(A).
 engines: Sage: TorsionQuadraticModule.all_submodules (https://doc.sagemath.org/html/en/reference/modules/sage/modules/torsion_quadratic_module.html); Hecke: submodules (https://github.com/thofma/Hecke.jl/blob/master/docs/src/manual/quad_forms/discriminant_group.md)
-formal: lean-categories LeanCategories.Lattices.Valued.evenDiscriminantIsotropicSubgroupEquivEvenOverlattice
+formal: lean-categories LeanCategories.Lattices.Valued.EvenDiscriminantIsotropicSubgroup (of a discriminant form) ; new for abstract modules and the descended form
 needs: finite-quadratic-modules.orthogonal-submodule finite-quadratic-modules.quadratic
 test: u(2) has isotropic H = 0, ⟨e⟩, ⟨f⟩. not: v(2) has a nonzero isotropic subgroup.
 from:  ; spec 003 FR-013

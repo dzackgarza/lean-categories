@@ -80,7 +80,7 @@ why: k! ∈ R^×: over ℤ the symmetric tensor e_1⊗e_1 is not in the image of
 origin: derived tensors-r.permute-slots
 compute: k! terms.
 engines: none
-formal: mathlib MultilinearMap.alternatization [Mathlib/LinearAlgebra/Alternating/Basic.lean:842]
+formal: mathlib MultilinearMap.alternatization [Mathlib/LinearAlgebra/Alternating/Basic.lean:842] ; new for the symmetric sum and the projections
 needs: tensors-r.permute-slots
 test: over ℚ, S(e_1⊗e_2) = ½(e_1⊗e_2+e_2⊗e_1). not: S+A = 1 on three slots.
 from: m:based:symmetrize m:based:antisymmetrize
@@ -158,7 +158,7 @@ why: none
 origin: derived tensors-r.alternating-tensors
 compute: sums over shuffles in components.
 engines: Macaulay2: wedgeProduct (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/m2/multilin.m2#L123) ; Oscar: wedge (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/ExteriorPowers/Generic.jl#L100)
-formal: mathlib AlternatingMap.domCoprod [Mathlib/LinearAlgebra/Alternating/DomCoprod.lean:136]
+formal: mathlib AlternatingMap.domCoprod (values in the tensor product) [Mathlib/LinearAlgebra/Alternating/DomCoprod.lean:136] ; new for associativity and graded commutativity
 needs: tensors-r.alternating-tensors
 test: (e_1^*∧e_2^*)(e_1,e_2) = 1. not: α∧α = 0 for all α ∈ Λ² (e_1∧e_2+e_3∧e_4).
 from: m:based:wedge
@@ -197,7 +197,7 @@ why: nondegenerate over R means unimodular Gram matrix: for g = [2] over ℤ the
 origin: derived tensors-r.contraction 055.pairing
 compute: products with the Gram matrix and its inverse.
 engines: none
-formal: mathlib LinearMap.BilinForm.toDual [Mathlib/LinearAlgebra/BilinearForm/Properties.lean:351]
+formal: mathlib LinearMap.BilinForm.toDual [Mathlib/LinearAlgebra/BilinearForm/Properties.lean:351] (over a field) ; new for the isomorphisms of tensor modules
 needs: tensors-r.contraction 055.pairing
 test: for g = diag(1,−1), e_2 ↦ −e_2^*. not: M ≅ M^* is available without g, naturally in M.
 from: none ; survey 5.6
@@ -223,7 +223,7 @@ why: finite free for the dual slots.
 origin: derived 059.base-change tensors-r.tensor-space
 compute: φ on components.
 engines: Sage: change_ring (https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix0.pyx#L1665)
-formal: mathlib TensorProduct.AlgebraTensorModule.distribBaseChange [Mathlib/LinearAlgebra/TensorProduct/Tower.lean:454]
+formal: mathlib TensorProduct.AlgebraTensorModule.distribBaseChange (one tensor product) [Mathlib/LinearAlgebra/TensorProduct/Tower.lean:454] ; new for mixed tensors
 needs: 059.base-change tensors-r.tensor-space
 test: the class of 2e_1⊗e_1 in T^{2,0}(𝔽_2²) is 0. not: symmetrisation S extends to R = 𝔽_2.
 from: m:based:base_extend

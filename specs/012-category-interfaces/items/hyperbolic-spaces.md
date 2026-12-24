@@ -68,7 +68,7 @@ why: n ≥ 3: truth of the last clause, every diffeomorphism of S¹ is conformal
 origin: native
 compute: Isotropic vectors, exact over the field of coordinates.
 engines: Sage: HyperbolicPoint.is_boundary (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_point.html); Sage: HyperbolicModel.boundary_point_in_model, HyperbolicModel.bdry_point_test (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_model.html)
-formal: mathlib OnePoint
+formal: new
 needs: hyperbolic-spaces.hyperboloid quadratic-spaces.isotropic
 test: n = 2: x²+y² = z² with rational points ↔ ℙ¹(ℚ). not: every rational Lorentzian space has rational boundary points (n = 2, x²+y²−3z²).
 from: cap:hyperbolic-geometry.hyperbolic-models-and-points
@@ -107,7 +107,7 @@ why: none
 origin: native
 compute: Matrices over the coordinate field; Sym² of a 2×2 matrix gives the 3×3 one.
 engines: Sage: HyperbolicIsometry, HyperbolicIsometry.matrix, HyperbolicIsometry.preserves_orientation, HyperbolicIsometry.to_model (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_isometry.html); Sage: HyperbolicModel.get_isometry (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_model.html)
-formal: mathlib Matrix.SpecialLinearGroup
+formal: mathlib Matrix.SpecialLinearGroup (the groups for n = 2, 3) ; new for O(n,1) and the identifications
 needs: hyperbolic-spaces.hyperboloid hyperbolic-spaces.models matrix-groups.isometry-groups
 test: z ↦ z+1 is unipotent of index 3 in SO(2,1). not: −1 ∈ O(V) acts on H(V).
 from: cap:hyperbolic-geometry.hyperbolic-isometries
@@ -120,7 +120,7 @@ why: none
 origin: native
 compute: Exact comparison of the trace, or eigenvectors of g in V.
 engines: Sage: HyperbolicIsometry.classification (https://doc.sagemath.org/html/en/reference/hyperbolic_geometry/sage/geometry/hyperbolic_space/hyperbolic_isometry.html)
-formal: mathlib Matrix.IsParabolic Matrix.IsElliptic Matrix.IsHyperbolic
+formal: mathlib Matrix.IsParabolic, Matrix.IsElliptic, Matrix.IsHyperbolic (2×2 matrices) ; new for fixed points and higher dimension
 needs: hyperbolic-spaces.isometry-group hyperbolic-spaces.boundary
 test: S elliptic, T parabolic, [[2,1],[1,1]] hyperbolic. not: finite order isometries can be parabolic.
 from: cap:hyperbolic-geometry.hyperbolic-isometries

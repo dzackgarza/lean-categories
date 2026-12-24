@@ -328,7 +328,7 @@ why: characteristic p: truth, x ↦ x^p is not additive otherwise
 origin: native
 compute: Raise coordinates to p-th powers.
 engines: Sage: EllipticCurve_finite_field.frobenius_endomorphism (https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_finite_field.html)
-formal: mathlib frobenius
+formal: mathlib frobenius (of a ring) ; new for schemes, the relative Frobenius and its fixed points
 needs: 037.base-change
 test: On 𝔸¹: x ↦ x^p. not: F_{X/S} is an isomorphism for X smooth of positive dimension.
 from:  ; schemes over finite fields

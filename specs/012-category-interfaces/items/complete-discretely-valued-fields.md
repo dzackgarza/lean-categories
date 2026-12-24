@@ -119,7 +119,7 @@ why: n>e/(p−1): in ℚ_2, log(−1)=0
 origin: native
 compute: series to given precision; discrete logarithm in κ^×
 engines: Sage: log, exp (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/padics/padic_generic_element.pyx), unit_part (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/padics/lattice_precision.py) ; Hecke: log, exp (https://github.com/thofma/Hecke.jl/blob/master/src/LocalField/Elem.jl), unit_group (https://github.com/thofma/Hecke.jl/blob/master/src/LocalField/neq.jl) ; PARI: log, exp (https://pari.math.u-bordeaux.fr/dochtml/html-stable/)
-formal: mathlib PadicInt.unitCoeff ; new (filtration)
+formal: new
 needs: complete-discretely-valued-fields.digit-expansion 023.square-classes power-series-rings.exponential-and-logarithm
 test: ℚ_p^×/squares has 4 elements for p odd and 8 for p=2; not: log is injective on ℤ_2^×.
 from: cap:padics.arithmetic

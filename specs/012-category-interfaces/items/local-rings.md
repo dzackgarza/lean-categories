@@ -28,7 +28,7 @@ why: ℤ_(p)→ℚ is not local; Mathlib states locality for monoid maps
 origin: native
 compute: φ(m_R)⊆m_S on generators of m_R
 engines: none
-formal: mathlib IsLocalHom ; IsLocalRing.local_hom_TFAE
+formal: mathlib IsLocalHom ; IsLocalRing.local_hom_tfae
 needs: local-rings.is-local 022.to-rings
 test: ℤ_(5)→F5 is local; not: ℤ_(5)→ℚ is local.
 from: Mathlib RingTheory/LocalRing/RingHom/Basic
@@ -80,7 +80,7 @@ why: finitely generated: ℚ over ℤ_(p) has pℚ=ℚ
 origin: native
 compute: linear algebra over κ
 engines: Macaulay2: mingens (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Oscar: minimal_generating_set (https://github.com/oscar-system/Oscar.jl/blob/master/src/Rings/MPolyQuo.jl) ; Singular: minbase (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib Submodule.eq_bot_of_le_smul_of_le_jacobson_bot ; Module.free_of_flat_of_isLocalRing
+formal: mathlib Submodule.eq_bot_of_le_smul_of_le_jacobson ; Module.free_of_flat_of_isLocalRing
 needs: local-rings.is-local 058.finitely-generated 020.jacobson-radical
 test: (2,x)⊂ℤ[x]_{(2,x)} needs 2 generators; not: m=m² implies m=0 without finite generation.
 from: Mathlib RingTheory/Nakayama
@@ -93,7 +93,7 @@ why: Noetherian for finiteness of e and e≥dim
 origin: native
 compute: Jacobian matrix at the point: e=n−rank J for a rational point of an affine variety
 engines: Oscar: is_smooth (https://github.com/oscar-system/Oscar.jl/blob/master/src/AlgebraicGeometry/RationalPoint/AffineRationalPoint.jl) ; Macaulay2: singularLocus (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: slocus (https://www.singular.uni-kl.de/Manual/4-3-2/index.htm)
-formal: mathlib Ideal.IsLocalRing.CotangentSpace
+formal: mathlib IsLocalRing.CotangentSpace
 needs: local-rings.nakayama 022.krull-dimension
 test: k[x,y]_{0}/(y²−x³): e=2>1=dim, not regular; not: ℤ_(p) has e=0.
 from: Mathlib RingTheory/Ideal/Cotangent

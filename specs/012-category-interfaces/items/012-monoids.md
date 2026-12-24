@@ -41,7 +41,7 @@ why: none
 origin: native
 compute: all
 engines: none
-formal: mathlib MulOneClass
+formal: mathlib Monoid.toMulOneClass (the structure) ; new for the functor: Mathlib has no category of unital magmas
 needs: 012.monoid unital-magmas.unital-magma
 test: it preserves 1. not: it is essentially surjective (octonion units).
 from: ; Mathlib/Algebra/Group/Monoid.lean
@@ -54,7 +54,7 @@ why: none
 origin: derived 012.forget-to-semigroups 011.forget-to-magmas
 compute: all
 engines: none
-formal: new Iso.refl
+formal: new CategoryTheory.Iso.refl
 needs: 012.forget-to-semigroups 012.forget-to-unital-magmas 011.forget-to-magmas unital-magmas.forget-to-magmas
 test: both routes send (ℤ,·,1) to (ℤ,·). not: a ring gives one magma by both of its monoids.
 from: ; route comparison
@@ -171,7 +171,7 @@ why: w≠1 for leading and trailing letters: the empty word has none (truth).
 origin: native
 compute: linear in the length
 engines: Sage: support, leading_support, trailing_support (https://github.com/sagemath/sage/blob/10.9/src/sage/monoids/indexed_free_monoid.py) ; Sage: syllables (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/free_group.py)
-formal: mathlib FreeMonoid.length
+formal: mathlib FreeMonoid.toList
 needs: 012.free-monoid
 test: support(aba)={a,b} and |aba|_a=2. not: support(uv)=support(u)∩support(v).
 from: m:groups:support m:groups:leading_support m:groups:trailing_support
@@ -184,7 +184,7 @@ why: none
 origin: native
 compute: linear
 engines: none
-formal: mathlib FreeMonoid.reverse
+formal: mathlib FreeMonoid.instStarMul
 needs: 012.free-monoid 010.opposite
 test: rev(ab)=ba. not: rev is an endomorphism of S* for |S|≥2.
 from: ; Mathlib/Algebra/FreeMonoid/Basic.lean
@@ -262,7 +262,7 @@ why: finite order in the last clause: {1} generates (ℤ,+) as a group and not a
 origin: native
 compute: all
 engines: Sage: monoid_generators, semigroup_generators (https://github.com/sagemath/sage/blob/10.9/src/sage/monoids/automatic_semigroup.py) ; Sage: group_generators (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/cactus_group.py)
-formal: mathlib Group.fg_iff_monoid_fg
+formal: mathlib Group.fg_iff_monoid_fg, Subgroup.closure_toSubmonoid, Subgroup.closure_toSubmonoid_of_isOfFinOrder ; new for generating sets of finite products
 needs: 012.submonoid generated-semigroups.generated-semigroup
 test: {1} generates ℤ/5 as a semigroup. not: {(1,0),(0,1)} generates (ℕ²,+) as a semigroup.
 from: op:monoids:Monoids.ParentMethods.semigroup_generators op:finite_groups:FiniteGroups.ParentMethods.monoid_generators op:finite_groups:FiniteGroups.ParentMethods.semigroup_generators op:groups:Groups.ParentMethods.monoid_generators op:monoids:Monoids.CartesianProducts.ParentMethods.monoid_generators m:groups:monoid_generators
@@ -275,7 +275,7 @@ why: decidable equality with 1 and a bound for termination: finiteness of o(x) i
 origin: native
 compute: finite M; from a multiple N of o(x) by factoring N; from bounds by baby-step giant-step
 engines: GAP: Order (https://github.com/gap-system/gap/blob/v4.14.0/lib/arith.gd) ; Sage: multiplicative_order (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/matrix_gps/group_element_gap.pyx) ; Sage: additive_order (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/additive_abelian/qmodnz_element.py) ; Sage: order_from_multiple, order_from_bounds, has_order (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/generic.py) ; SymPy: order (https://github.com/sympy/sympy/blob/1.14.0/sympy/combinatorics/fp_groups.py)
-formal: mathlib orderOf
+formal: mathlib orderOf (value 0 for infinite order), Prod.orderOf
 needs: 012.power
 test: 2 has order 4 in (ℤ/5)^×. not: o(xy)=lcm(o(x),o(y)) in S₃.
 from: op:monoids:Monoids.CartesianProducts.ElementMethods.multiplicative_order op:commutative_additive_groups:CommutativeAdditiveGroups.CartesianProducts.ElementMethods.additive_order m:groups:multiplicative_order m:groups:order_from_bounds m:groups:order_from_multiple m:groups:has_order
@@ -288,7 +288,7 @@ why: finite ⟨x⟩ and decidable equality for termination (computability).
 origin: native
 compute: baby-step giant-step, Pollard rho and kangaroo, Pohlig–Hellman when o(x) factors
 engines: GAP: LogFFE (https://github.com/gap-system/gap/blob/v4.14.0/lib/ffe.gd) ; Sage: discrete_log (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/additive_abelian/additive_abelian_wrapper.py) ; Sage: bsgs, discrete_log_rho, discrete_log_lambda, linear_relation (https://github.com/sagemath/sage/blob/10.9/src/sage/groups/generic.py)
-formal: mathlib Submonoid.log
+formal: mathlib Submonoid.log (one exponent) ; new for the solution set and the simultaneous form
 needs: 012.order
 test: log_3(13) in (ℤ/17)^× is 4. not: log_4(3) exists in (ℤ/17)^×.
 from: m:groups:discrete_log m:groups:discrete_log_generic m:groups:discrete_log_lambda m:groups:discrete_log_rho m:groups:bsgs m:groups:linear_relation m:groups:merge_points m:groups:discrete_exp
@@ -327,7 +327,7 @@ why: decidability of equality fails already for finite presentations (computabil
 origin: native
 compute: filtered: operation always; finite: a presentation in presented-monoids
 engines: none
-formal: mathlib MonCat.Colimits.colimitCocone
+formal: mathlib MonCat.Colimits.colimitCocone, Monoid.PushoutI.of_injective (A a group) ; new for the comparison of the two pushouts
 needs: 012.coproduct 010.quotient
 test: the pushout of 1←(ℕ,+)→(ℕ,+) with 1↦2 on the right is ℤ/2. not: a pushout of monomorphisms of monoids has monic legs.
 from: ; Mathlib/Algebra/Category/MonCat/Colimits.lean
@@ -405,7 +405,7 @@ why: finite M or a division algorithm for decision (computability).
 origin: derived 012.forget-to-semigroups 011.green-preorders
 compute: free monoid: prefix and suffix tests; finite M
 engines: Sage: divides (https://github.com/sagemath/sage/blob/10.9/src/sage/monoids/indexed_free_monoid.py)
-formal: mathlib dvd_def
+formal: mathlib dvd_def (left divisibility) ; new for right divisibility
 needs: 011.green-preorders
 test: in F({a,b}), ab divides aba on the left. not: left divisibility is a partial order in every group.
 from: ; Mathlib/Algebra/Group/Basic.lean

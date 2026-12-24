@@ -16,7 +16,7 @@ why: none
 origin: native
 compute: Transition units on a cover.
 engines: Oscar: line_bundle (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/IntersectionTheory/docs/src/AbstractVarieties.md); Macaulay2: picardGroup (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/NormalToricVarieties/html/index.html)
-formal: mathlib CommRing.Pic (affine case)
+formal: mathlib CommRing.Pic (affine case) ; new for schemes and the cohomological description
 needs: quasicoherent-sheaves.locally-free
 test: Pic ℙ^n_k = ℤ. not: Pic(X×𝔸¹) = Pic X for every X (nonseminormal cusp).
 from:  ; spec 007 Pic
@@ -68,7 +68,7 @@ why: integral: truth, Kleiman's nonreduced example where Pic has a bundle not fr
 origin: native
 compute: Transition f_i/f_j.
 engines: Oscar: line_bundle (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/IntersectionTheory/docs/src/AbstractVarieties.md)
-formal: new (from CartierDivisorData)
+formal: new (from LeanCategories.Schemes.CartierDivisorData)
 needs: divisors-line-bundles.cartier divisors-line-bundles.line-bundle
 test: O(H) = O(1). not: O(D) ≅ O(E) implies D = E.
 from:  ; spec 007
@@ -159,7 +159,7 @@ why: smooth (product): truth, on the quadric cone two rulings meet with number �
 origin: native
 compute: Presented rings for toric, flag varieties, projective bundles, blow-ups.
 engines: Oscar: chow_ring (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/IntersectionTheory/docs/src/AbstractVarieties.md) ; Oscar: chern_class, chern_character, total_chern_class (https://github.com/oscar-system/Oscar.jl/blob/master/experimental/IntersectionTheory/docs/src/AbstractBundles.md) ; Macaulay2: chern, intersectionRing (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Schubert2/html/index.html)
-formal: new (cycles from AlgebraicCycle)
+formal: new (cycles from AlgebraicGeometry.AlgebraicCycle)
 needs: divisors-line-bundles.weil quasicoherent-sheaves.locally-free
 test: A^*(ℙ^n) = ℤ[h]/h^{n+1}. not: A^*(X) = H^{2*}(X,ℤ) for K3.
 from:  ; spec 008 cycle class
