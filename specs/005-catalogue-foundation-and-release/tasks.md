@@ -729,7 +729,7 @@ Role: formalization. Agent: weaker. The namespace is `CasCatalogue.CategoryVersi
 Paths: `LeanCategories/Algebra/IsolatedRealRoots.lean`
 Budget: 0.5h
 
-- [ ] T900 id = "T900"
+- [x] T900 id = "T900"
     order = 46
     prerequisites = []
     requirements = ["FR-014"]
