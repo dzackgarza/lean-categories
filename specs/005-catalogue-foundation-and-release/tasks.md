@@ -985,7 +985,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/AffineComposition.lean`
 Budget: 0.5h
 
-- [ ] T903 id = "T903"
+- [x] T903 id = "T903"
     order = 63
     prerequisites = ["T693"]
     requirements = ["FR-019"]
