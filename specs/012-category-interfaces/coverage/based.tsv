@@ -95,14 +95,12 @@ m:based:radical_basis	moved	algebras: quotient of a cell module by the radical o
 m:based:random_bistochastic_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
 m:based:random_diagonalizable_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
 m:based:random_echelonizable_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
-m:based:random_element	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
 m:based:random_fgp_module	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
 m:based:random_fgp_morphism_0	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
 m:based:random_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
 m:based:random_rref_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
 m:based:random_subspaces_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
 m:based:random_unitary_matrix	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
-m:based:random_vector	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
 m:based:randomize	excluded	not a mathematical operation: test-data sampling, the result is not a function of the input
 m:based:schur_functor	moved	algebras: 084.schur-functors
 m:based:semigroup	moved	algebras: a representation is a module over the group or monoid algebra, 084.object and 084.group-algebra-modules

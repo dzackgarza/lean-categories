@@ -186,8 +186,8 @@ compute: total.
 engines: none
 formal: lean-categories LeanCategories.Modules.ModulesOverRings.fibreInclusion_comp_underlying
 needs: 025.forget-to-sets 025.forget-to-abelian-groups 088.forget-to-sets
-test: The nth element of U(Z^2) does not depend on which of the two routes is used. not: negation x |-> -x is the identity cell (it is another natural automorphism of U, so the cell is part of the data).
-from: ; owner's two-route requirement
+test: (1,2)∈ℤ² is the same element of the set along both routes. not: negation x |-> -x is the identity cell (it is another natural automorphism of U, so the cell is part of the data).
+from: ; standard theory
 
 ### 025.forget-to-pointed-sets
 kind: functor
@@ -590,7 +590,7 @@ engines: none
 formal: mathlib ModuleCat.piIsoPi
 needs: 025.product 025.forget-to-sets 001.product
 test: Under the two routes the element (1,2) of Z x Z is the same pair. not: U(sum_i M_i)=prod_i U(M_i) for infinite I and nonzero M_i.
-from: ; owner's product path requirement
+from: ; product by two routes
 
 ### 025.direct-sum
 kind: universal
@@ -1032,7 +1032,7 @@ engines: none
 formal: mathlib ModuleCat.free_obj
 needs: 025.free 025.forget-to-sets 001.finitely-supported-functions
 test: An enumeration of Z and of X gives one of U(Z^(X)) through this cell, with no reference to modules. not: U(Z^(N)) is uncountable.
-from: api:025-A10 leaf:025-r10 ; owner's enumeration requirement
+from: api:025-A10 leaf:025-r10 ; enumeration of ℤⁿ
 
 ### 025.free-to-functions
 kind: comparison
@@ -1580,6 +1580,19 @@ needs: 025.extension-of-scalars 025.filtered-colimit
 test: (Z/6) localized at (2) is Z/2. not: M->T^{-1}M is injective (its kernel is the T-torsion).
 from: ; Mathlib, the declaration under formal
 
+### 025.generic-freeness
+kind: theorem
+statement: Let R be a noetherian domain, A a finitely generated commutative R-algebra and M a finitely generated A-module. There is f≠0 in R such that M_f is a free R_f-module.
+as-functor: Statement on 025.localization after restriction of scalars A->R.
+why: Domain (truth): for R=k[t]/(t²) and M=A=k, M_f is free over R_f only if R_f=0. Finitely generated algebra (truth): for R=ℤ and M=A=ℚ, ℚ is free over no ℤ[1/f].
+origin: native
+compute: A=R[x_1..x_n], M=A^m/N: a Groebner basis of N over the fraction field with elements in N; f is the product of its leading coefficients, and the standard monomials are a basis of M_f.
+engines: none
+formal: new from Module.FinitePresentation.exists_free_localizedModule_powers (the case A=R)
+needs: 025.localization 025.free 022.finiteness-of-morphisms noetherian-rings.is-noetherian
+test: R=ℤ, A=ℤ[x], M=ℤ[x]/(2x): M_f is free for f=2, and it is ℤ[1/2]. not: M is free (ℤ/2 over ℤ; there f=2 gives M_f=0).
+from: ; standard theory
+
 ### 025.localization-subobjects
 kind: theorem
 statement: T^{-1} commutes with kernels, images, quotients, sums and finite intersections of submodules. Submodules of T^{-1}M correspond bijectively to submodules N of M with (tx in N, t in T => x in N), by contraction.
@@ -1738,9 +1751,9 @@ from: api:025-A25 leaf:025-r25 ; Mathlib, the declaration under formal
 
 ### 025.free-torsion-splitting
 kind: decision
-statement: R commutative, R≠0. M≅F⊕T with F free and T torsion iff M/tors(M) is free; then T=tors(M) and F≅M/tors(M). The submodules F'⊆M with M=F'⊕tors(M) are a torsor under Hom(M/tors(M),tors(M)). The class of these modules is closed under direct sums. Over a principal ideal domain it contains every finitely generated module.
+statement: R commutative. M≅F⊕T with F free and T torsion iff M/tors(M) is free; then T=tors(M) and F≅M/tors(M). The submodules F'⊆M with M=F'⊕tors(M) are a torsor under Hom(M/tors(M),tors(M)). The class of these modules is closed under direct sums. Over a principal ideal domain it contains every finitely generated module.
 as-functor: the pair (tors(M),M/tors(M)) is functorial; the complement F' is a choice and is not functorial.
-why: M/tors(M) free: a torsion-free module need not be free or projective; "finitely generated" for principal ideal domains: ℚ over ℤ is torsion-free and not free.
+why: R commutative: tors(M) is a submodule. M/tors(M) free: a torsion-free module need not be free or projective; "finitely generated" for principal ideal domains: ℚ over ℤ is torsion-free and not free.
 origin: derived 025.torsion-free-quotient 025.split-sequence 025.free
 compute: for finitely presented modules over a principal ideal domain by the Smith normal form
 engines: none
@@ -1918,6 +1931,19 @@ needs: 028.lattice 028.span
 test: Z^n is noetherian. not: a submodule of a finitely generated module is finitely generated (R=K[x_1,x_2,..]).
 from: ; Mathlib, the declaration under formal
 
+### 025.coherent
+kind: decision
+statement: M is coherent iff M is finitely generated and every finitely generated submodule of M is finitely presented. R is left coherent iff _R R is coherent, iff the kernel of every map between finitely presented left modules is finitely generated. Then a left module is coherent iff it is finitely presented, and the finitely presented modules are an abelian subcategory closed under kernels, cokernels and extensions. For every ring the coherent modules have these three closure properties in Mod_R.
+as-functor: Predicate on Mod_R invariant under isomorphism; the full subcategory of coherent modules is abelian and its inclusion is exact.
+why: every finitely generated submodule: for R=k[x_1,x_2,…]/(x_i x_j) the module R is finitely presented and its submodule (x_1)≅R/(x_1,x_2,…) is not. Left and right coherence are different conditions.
+origin: native
+compute: decided by theorems on R: noetherian rings, and polynomial rings in any set of variables over a commutative noetherian ring, are coherent; it is not a search over submodules.
+engines: none
+formal: new from Module.FinitePresentation and Submodule.FG
+needs: 058.finitely-generated 028.submodule 025.kernel finitely-presented-modules-r.from-presentation
+test: k[x_1,x_2,…] is coherent and not noetherian. not: every ring is coherent (k[x_1,x_2,…]/(x_i x_j), k a field).
+from: ; standard theory
+
 ### 025.artinian
 kind: method
 statement: M is artinian if descending chains of submodules are stationary, equivalently every nonempty set of submodules has a minimal element. For 0->M'->M->M''->0 exact, M is artinian iff M' and M'' are. A left artinian ring is left noetherian (Hopkins-Levitzki).
@@ -2033,6 +2059,19 @@ engines: none
 formal: lean-categories LeanCategories.Modules.IsPure
 needs: 025.tensor 028.submodule 025.filtered-colimit
 test: sum_p Z/p in prod_p Z/p is pure and not a summand. not: 2Z in Z is pure.
+from: ; standard theory
+
+### 025.pure-injective
+kind: decision
+statement: M is pure-injective iff Hom_R(-,M) turns every pure exact sequence into an exact one, iff every pure monomorphism M->N splits, iff M->M^++ splits, iff every system of linear equations over R with constants in M, each equation with finitely many unknowns, is solvable in M when each finite part of it is. The character module A^+ of a right module A is pure-injective, and so are all products and direct summands of pure-injective modules.
+as-functor: Predicate; full subcategory of Mod_R closed under products and summands, which contains the injective modules.
+why: Finite parts solvable is not enough for every M (truth): the system x-s_n=p^n y_n of 025.pure-submodule has this property in Z_(p) and no solution there.
+origin: derived 025.pure-submodule 025.character-module
+compute: by theorems: R commutative and M artinian, in particular M finite; not by a search over systems.
+engines: none
+formal: new from CharacterModule and LeanCategories.Modules.IsPure
+needs: 025.pure-submodule 025.character-module 025.split-sequence 025.product 025.is-injective-module
+test: ℤ/n and the p-adic integers ℤ_p are pure-injective over ℤ. not: ℤ is (ℤ is pure in the product of all ℤ_p and not a summand).
 from: ; standard theory
 
 ### 025.uniform-dimension
@@ -2219,14 +2258,14 @@ from: ; Mathlib, the declaration under formal
 
 ### 025.enumeration-of-elements
 kind: functor
-statement: Given enumerations of U(R) and of a generating set X of M, U(M) is enumerated as the image of the finite-support traversal of U(R^(X)). No algorithm for modules is involved: it is 046.finite-support-traversal applied to (X,U(R),0), carried by 025.free-underlying-cell and composed with the surjection U(R^(X))->U(M). The nth element is 046.nth of the result.
-as-functor: Functor from modules with enumerated scalars and enumerated generators, to enumerated sets, over U.
-why: Countability is a hypothesis for an N-indexed list: U(Z^N) and every nonzero real vector space are uncountable.
-origin: derived 046.finite-support-traversal 025.free-underlying-cell 025.is-generating-family
-compute: repetitions are removed when equality in M is decidable; without that the list is an enumeration with repetitions (052.enumeration-with-repetition).
+statement: Let U(R) and a generating set X of M be enumerated. The finite-support traversal of U(R^(X)), which is 046.finite-support-traversal applied to (X,U(R),0) and carried by 025.free-underlying-cell, composed with the surjection U(R^(X))->U(M), lists U(M): U(M) is listed (listed-sets.image); if equality in M is decidable, it is enumerated by first occurrence (046.image-traversal). No algorithm for modules is involved. For the enumerated set the nth element is 046.nth.
+as-functor: Functor over U from modules with enumerated scalars and enumerated generators to listed sets, and to enumerated sets on those with decidable equality.
+why: Decidable equality: without it repetitions cannot be removed (computability). Countability is a hypothesis for an N-indexed list: U(Z^N) and every nonzero real vector space are uncountable.
+origin: derived 046.finite-support-traversal 025.free-underlying-cell 025.is-generating-family listed-sets.image 046.image-traversal
+compute: the listing is total and has repetitions; with decidable equality in M each new element is compared with the earlier ones.
 engines: none
 formal: mathlib Countable
-needs: 046.finite-support-traversal 025.free-underlying-cell 025.is-generating-family 046.nth
+needs: 046.finite-support-traversal 025.free-underlying-cell 025.is-generating-family listed-sets.image 046.image-traversal 046.nth
 test: Q[x] is enumerated from Q and {1,x,x^2,..}. not: a finitely generated module is countable (the reals over themselves).
 from: ; derived-operation list, enumeration of module elements
 

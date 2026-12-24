@@ -551,7 +551,7 @@ engines: Sage: Subsets (https://github.com/sagemath/sage/blob/10.9/src/sage/comb
 formal: mathlib CategoryTheory.ofTypeFunctor, Set
 needs: 001.image 001.subobject-classifier
 test: P([3]) has 8 elements; P(f)({0,1})={0} for constant f=0. not: P(f)(A∩B)=P(f)(A)∩P(f)(B) for all f (f:[2]→1, A={0}, B={1}).
-from: api:001-A14 leaf:001-r14 api:001-A19 leaf:001-r19 m:sets:subsets ; survey 1.12; owner note on Kan extension
+from: api:001-A14 leaf:001-r14 api:001-A19 leaf:001-r19 m:sets:subsets ; survey 1.12; partial claims and Kan extension
 
 ### 001.powerset-preimage
 kind: functor

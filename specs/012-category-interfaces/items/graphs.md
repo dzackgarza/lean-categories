@@ -269,16 +269,107 @@ from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.
 
 ### graphs.planarity
 kind: decision
-statement: Embedding in the sphere given by a rotation system, Kuratowski subdivision when impossible, faces, dual with respect to the embedding, outerplanar (circular planar) graphs, Schnyder woods, projective planarity, polyhedral graphs (3-connected planar), inscribable and circumscribable.
-as-functor: Category of embedded graphs; duality is an involution on connected embedded graphs.
-why: finite graph for the linear time algorithm
+statement: A finite graph is planar iff it embeds in S², iff it has no subdivision of K_5 or K_{3,3} as a subgraph. The answer is a rotation system with V−E+F=1+c or such a subdivision. Here c is the number of components and F the number of faces of the drawing; on each component the orbits of the face permutation satisfy V−E+F=2, where an isolated vertex has one face.
+as-functor: Property of isomorphism classes of finite graphs, closed under minors; the rotation system is a choice.
+why: finite graph: an infinite graph can have more than continuum many vertices and no such subdivision, for example a set without edges.
 origin: native
 compute: Boyer–Myrvold
-engines: Sage: sage.graphs.generic_graph GenericGraph.{is_planar, get_embedding, faces, planar_dual, is_circular_planar, crossing_number, layout_planar} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html), sage.graphs.graph Graph.{is_polyhedral, is_circumscribable, is_inscribable, is_projective_planar} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html), sage.graphs.schnyder minimal_schnyder_wood (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/schnyder.html); GAP Digraphs: PlanarEmbedding (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/planar.gd), KuratowskiPlanarSubdigraph, IsOuterPlanarDigraph, DualPlanarGraph
+engines: Sage: sage.graphs.generic_graph GenericGraph.{is_planar, get_embedding, layout_planar} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html); GAP Digraphs: PlanarEmbedding, KuratowskiPlanarSubdigraph (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/planar.gd)
 formal: new
 needs: graphs.minors
 test: V − E + F = 1 + c for a plane graph with c components; not: K_{3,3} is planar.
-from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.planarity * graphs.schnyder * graphs.generic_graph GenericGraph.{n_faces, set_embedding, is_drawn_free_of_edge_crossings, layout_tutte}
+from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.planarity * graphs.generic_graph GenericGraph.{set_embedding, is_drawn_free_of_edge_crossings, layout_tutte}
+
+### graphs.embedded-dual
+kind: method
+statement: For a finite graph with a rotation system, a face is an orbit of the face permutation on darts, together with one face for each isolated vertex. The dual graph has the faces as vertices, and each edge e gives an edge e* between the faces on its two sides (a loop if they are equal). For a connected graph embedded in the sphere the dual is again embedded in the sphere, V*=F, E*=E, F*=V, and the dual of the dual is the graph with its embedding.
+as-functor: Core(connected finite graphs with an embedding in the sphere)→itself, an involution up to natural isomorphism; on graphs without isolated vertices it is ribbon-graphs.duality.
+why: connected: the dual of a plane drawing is always connected, so two disjoint edges are not the dual of their dual.
+origin: derived graphs.planarity ribbon-graphs.duality
+compute: orbits of a permutation of 2E darts
+engines: Sage: sage.graphs.generic_graph GenericGraph.{faces, n_faces, planar_dual} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html); GAP Digraphs: DualPlanarGraph (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/planar.gd)
+formal: new from SimpleGraph and Equiv.Perm.cycleFactorsFinset
+needs: graphs.planarity ribbon-graphs.duality graphs.connected-components
+test: the dual of the cube graph is the octahedron graph, and the dual of one edge is a loop. not: the dual depends only on the graph and not on the embedding.
+from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.generic_graph GenericGraph.{faces, n_faces, planar_dual}
+
+### graphs.outerplanar
+kind: decision
+statement: A finite graph G is outerplanar if it has an embedding in S² with all vertices on one face; equivalently G with one new vertex joined to all vertices is planar; equivalently G has no minor K_4 or K_{2,3}. Relative form for B⊆V(G): an embedding with B on one face exists iff G with a new vertex joined to all of B is planar.
+as-functor: Property of isomorphism classes of finite graphs, closed under minors.
+why: finite graph, as in graphs.planarity.
+origin: derived graphs.planarity
+compute: one planarity test of the graph with the added vertex
+engines: Sage: sage.graphs.generic_graph GenericGraph.is_circular_planar (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html); GAP Digraphs: IsOuterPlanarDigraph (https://github.com/digraphs/Digraphs/blob/dad8b5213a7efe7ce42ae1add9785f49eb9cd906/gap/planar.gd)
+formal: new from SimpleGraph
+needs: graphs.planarity graphs.minors
+test: every cycle and every finite tree is outerplanar. not: every planar graph is outerplanar (K_4 and K_{2,3}).
+from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.generic_graph GenericGraph.is_circular_planar
+
+### graphs.schnyder-woods
+kind: constructor
+statement: Let G be a finite simple plane graph with n≥3 vertices, all faces triangles, and outer triangle (a_1,a_2,a_3) counterclockwise. A Schnyder wood is an orientation and a colouring with 1,2,3 of the interior edges such that every interior vertex has exactly one outgoing edge of each colour, the counterclockwise order around it is: out 1, in 3, out 2, in 1, out 3, in 2 (each "in" group possibly empty), and all interior edges at a_i enter a_i with colour i. One exists. The edges of colour i form a tree with root a_i that contains all interior vertices. Counting the interior triangles in the three regions of a vertex gives coordinates of sum 2n−5 and a drawing with straight edges and without crossings.
+as-functor: Core(plane triangulations with a marked outer triangle)→finite nonempty sets.
+why: triangulation: the 3(n−3) interior edges are exactly the outgoing edges of the n−3 interior vertices; a plane graph with fewer edges is completed to a triangulation first, with a choice.
+origin: native
+compute: contraction of edges at a_1 and expansion in the opposite order, linear time
+engines: Sage: sage.graphs.schnyder minimal_schnyder_wood (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/schnyder.html)
+formal: new from SimpleGraph
+needs: graphs.planarity graphs.embedded-dual graphs.orientations graphs.trees
+test: K_4 with outer triangle (a_1,a_2,a_3) has exactly one Schnyder wood: the interior vertex sends the edge of colour i to a_i. not: every plane triangulation has exactly one.
+from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.schnyder *
+
+### graphs.projective-planarity
+kind: decision
+statement: Does a finite graph G embed in the real projective plane? Equivalently G has none of the 35 minor-minimal graphs without such an embedding as a minor (Archdeacon). For an embedding of a connected graph with all faces discs V−E+F=1. Every planar graph embeds.
+as-functor: Property of isomorphism classes of finite graphs, closed under minors.
+why: finite graph: the list of 35 excluded minors is a theorem about finite graphs.
+origin: native
+compute: search for each of the 35 minors, or an embedding algorithm on signed rotation systems, which also gives the embedding
+engines: Sage: sage.graphs.graph Graph.is_projective_planar (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html)
+formal: new from SimpleGraph
+needs: graphs.minors graphs.planarity
+test: K_5, K_{3,3} and K_6 embed in the projective plane. not: K_7 does (E=21 is larger than 3V−3=18).
+from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.graph Graph.is_projective_planar
+
+### graphs.polyhedral
+kind: decision
+statement: A finite simple graph is the graph of vertices and edges of a 3-dimensional convex polytope iff it is planar and 3-connected (Steinitz); 3-connected includes at least 4 vertices. Its embedding in S² is unique up to homeomorphisms of S² (Whitney), so its faces and its dual graph are determined by the graph, and the dual graph is polyhedral.
+as-functor: Full subcategory of the core of finite simple graphs; graphs.embedded-dual restricts to it without a choice of embedding.
+why: 3-connected: a planar graph with a 2-vertex cut, such as K_{2,3} with its two vertices of degree 3 joined, is not the graph of a polytope, and in general has several embeddings.
+origin: derived graphs.planarity graphs.connectivity
+compute: a planarity test and a vertex connectivity test
+engines: Sage: sage.graphs.graph Graph.is_polyhedral (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html)
+formal: new from SimpleGraph
+needs: graphs.planarity graphs.connectivity graphs.embedded-dual convex-polyhedra.face-lattice
+test: the cube graph is polyhedral. not: every planar connected graph is polyhedral (the cycle with 4 vertices).
+from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.graph Graph.is_polyhedral
+
+### graphs.inscribable
+kind: decision
+statement: A polyhedral graph is inscribable if it is the graph of a convex 3-polytope with all vertices on a sphere, and circumscribable if it is the graph of one with all faces tangent to a sphere. G is inscribable iff there are weights w(e) of the edges with 0<w(e)<1/2, sum 1 over the edges at each vertex, and sum >1 over each cutset that is not the set of edges at one vertex (Rivin). G is circumscribable iff its dual graph is inscribable.
+as-functor: Two properties of isomorphism classes of polyhedral graphs, exchanged by graphs.embedded-dual.
+why: polyhedral: for other graphs there is no polytope.
+origin: derived graphs.polyhedral
+compute: feasibility of linear inequalities over ℚ; inequalities of cutsets are added when a solution violates them
+engines: Sage: sage.graphs.graph Graph.{is_inscribable, is_circumscribable} (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph.html)
+formal: new from SimpleGraph
+needs: graphs.polyhedral graphs.embedded-dual graphs.connectivity
+test: the cube graph is inscribable, with all weights 1/3. not: every polyhedral graph is inscribable (K_4 with a new vertex of degree 3 in each of its 4 faces: the 4 new vertices use the whole weight 8/2=4, and nothing is left for the edges of K_4).
+from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.graph Graph.{is_inscribable, is_circumscribable}
+
+### graphs.crossing-number
+kind: method
+statement: cr(G) is the least number of crossings in a drawing of the finite graph G in the plane in which no three edges cross in one point and no edge passes through a vertex. cr(G)=0 iff G is planar. For a simple graph with V≥3, cr(G)≥E−3V+6.
+as-functor: Core(finite graphs)→ℕ; monotone under subgraphs.
+why: finite graph: the minimum is taken over drawings with finitely many crossings; V≥3 and simple for the bound: one edge has E−3V+6=1 and no crossing.
+origin: derived graphs.planarity
+compute: for k=0,1,2,… replace k crossings of pairs of edges by new vertices in all ways and test planarity; the decision problem is NP-complete
+engines: Sage: sage.graphs.generic_graph GenericGraph.crossing_number (https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/generic_graph.html)
+formal: new from SimpleGraph
+needs: graphs.planarity graphs.subgraphs
+test: cr(K_5)=cr(K_{3,3})=1 and cr(K_6)=3. not: cr(G) is always reached by a drawing with straight edges (for K_8 the numbers are 18 and 19).
+from: cap:graphs.remaining-algorithms; Sage names of the same operation: graphs.generic_graph GenericGraph.crossing_number
 
 ### graphs.genus
 kind: method

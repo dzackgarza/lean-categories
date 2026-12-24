@@ -434,7 +434,7 @@ Paths: LeanCategories/Catalogue/Semantics/Lattices/QuadraticModules/Part6.lean, 
 Budget: 1.75h
 - [ ] T40034 id = "T40034"
     order = 33
-    prerequisites = ["T40033", "dzackgarza/lean-categories#279:T30305", "T40016"]
+    prerequisites = ["T40033", "dzackgarza/lean-categories#279:T30308", "T40016"]
     requirements = ["FR-001", "FR-004", "FR-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -576,7 +576,7 @@ Paths: LeanCategories/Catalogue/Semantics/Modules/MatricesR/Part16.lean, tests/E
 Budget: 3h
 - [ ] T40045 id = "T40045"
     order = 44
-    prerequisites = ["dzackgarza/lean-categories#279:T30294", "dzackgarza/lean-categories#278:T20311"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30297", "dzackgarza/lean-categories#278:T20311"]
     requirements = ["FR-001", "FR-002", "FR-004", "FR-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -588,7 +588,7 @@ Paths: LeanCategories/Catalogue/Semantics/Modules/MatricesR/Part17.lean, tests/E
 Budget: 3h
 - [ ] T40046 id = "T40046"
     order = 45
-    prerequisites = ["T40045", "dzackgarza/lean-categories#278:T20339", "dzackgarza/lean-categories#279:T30277"]
+    prerequisites = ["T40045", "dzackgarza/lean-categories#278:T20339", "dzackgarza/lean-categories#279:T30278"]
     requirements = ["FR-001", "FR-002", "FR-004", "FR-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -658,7 +658,7 @@ Paths: LeanCategories/Catalogue/Semantics/Geometry/ConvexPolyhedra/Part1.lean, t
 Budget: 1.75h
 - [ ] T40051 id = "T40051"
     order = 50
-    prerequisites = ["dzackgarza/lean-categories#278:T20254", "dzackgarza/lean-categories#279:T30484"]
+    prerequisites = ["dzackgarza/lean-categories#278:T20254", "dzackgarza/lean-categories#279:T30487"]
     requirements = ["FR-001", "FR-003", "FR-004", "FR-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -1515,7 +1515,7 @@ Paths: LeanCategories/Catalogue/Semantics/Lattices/HyperbolicSpaces/Part2.lean, 
 Budget: 3h
 - [ ] T40117 id = "T40117"
     order = 116
-    prerequisites = ["T40116", "dzackgarza/lean-categories#279:T30464", "T40075"]
+    prerequisites = ["T40116", "dzackgarza/lean-categories#279:T30467", "T40075"]
     requirements = ["FR-001", "FR-004", "FR-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -1539,7 +1539,7 @@ Paths: LeanCategories/Catalogue/Semantics/Lattices/HyperbolicSpaces/Part4.lean, 
 Budget: 3h
 - [ ] T40119 id = "T40119"
     order = 118
-    prerequisites = ["T40118", "dzackgarza/lean-categories#278:T20181", "dzackgarza/lean-categories#279:T30086", "dzackgarza/lean-categories#279:T30484", "T40003"]
+    prerequisites = ["T40118", "dzackgarza/lean-categories#278:T20181", "dzackgarza/lean-categories#279:T30086", "dzackgarza/lean-categories#279:T30487", "T40003"]
     requirements = ["FR-001", "FR-004", "FR-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -1551,7 +1551,7 @@ Paths: LeanCategories/Catalogue/Semantics/Geometry/RationalCones/Part2.lean, tes
 Budget: 1.5h
 - [ ] T40120 id = "T40120"
     order = 119
-    prerequisites = ["dzackgarza/lean-categories#279:T30484", "dzackgarza/lean-categories#278:T20028"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30487", "dzackgarza/lean-categories#278:T20028"]
     requirements = ["FR-001", "FR-004", "FR-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []

@@ -405,7 +405,7 @@ why: finiteness: truth, a uniform measure needs a finite set.
 origin: native
 compute: coupling from the past for lower sets; Markov chain with certified bound for linear extensions.
 engines: Sage: FinitePoset.random_order_ideal, random_linear_extension, random_maximal_chain, random_maximal_antichain, random_subposet (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html)
-formal: mathlib PMF.uniformOfFintype
+formal: mathlib MeasureTheory.Measure.uniformOfFinset
 needs: finite-posets.ideals-lattice 008.maximal-chains linear-extensions.linear-extensions-set
 test: each of the 3 lower sets of the 2-chain has probability 1/3. not: choosing covers uniformly step by step from below gives the uniform law on maximal chains of every poset.
 from: m:orders:random_order_ideal m:orders:random_linear_extension m:orders:random_maximal_chain m:orders:random_maximal_antichain m:orders:random_subposet

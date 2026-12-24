@@ -87,15 +87,15 @@ from: cap:combinatorics.enumeration-and-structures; Sage names of the same opera
 
 ### finite-selections.gray-codes
 kind: constructor
-statement: Orders of tuples or combinations where consecutive elements differ by one elementary move (Knuth's algorithms): product and combination Gray codes.
+statement: An order of a finite set of tuples or of k-subsets in which consecutive elements differ by one elementary move: one entry of a tuple changes, or one element of a k-subset is exchanged. Binary reflected code: G_0=(ε), G_{n+1}=0G_n followed by 1·reverse(G_n); position k, counted from 0, is k xor ⌊k/2⌋ written with n digits. A product X×Y runs through Y forwards and backwards in turn. For k-subsets of {1,…,n}: revolving-door order R(n,k)=R(n−1,k) followed by reverse(R(n−1,k−1)) with n adjoined, with R(n,0)=(∅) and R(n,n)=({1,…,n}).
 as-functor: Hamiltonian paths in the move graph; enumeration structure.
-why: none
+why: finite factors: a product X×Y with Y=ℕ has no last element of Y from which the order can go back.
 origin: native
-compute: constant time per step
+compute: the next element from the present one with constant work on average; the binary code also by position
 engines: Sage: sage.combinat.gray_codes {product, combinations} (https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/gray_codes.html)
 formal: new
 needs: finite-selections.k-subsets finite-selections.k-tuples-and-arrangements
-test: binary reflected code of length n has 2^n words; not: lexicographic order is a Gray code.
+test: G_2=00,01,11,10 and R(4,2)=12,23,13,34,24,14; not: lexicographic order is a Gray code.
 from: cap:combinatorics.enumeration-and-structures; Sage names of the same operation: combinat.gray_codes *
 
 ### finite-selections.de-bruijn-sequences

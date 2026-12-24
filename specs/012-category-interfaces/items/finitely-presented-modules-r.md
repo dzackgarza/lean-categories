@@ -35,14 +35,14 @@ from: ; standard theory
 
 ### finitely-presented-modules-r.inclusion
 kind: functor
-statement: M|->M, full, faithful; closed under finite direct sums, summands, cokernels, extensions, extension of scalars; closed under kernels iff R is left coherent, and then abelian.
+statement: M|->M, full, faithful; closed under finite direct sums, summands, cokernels, extensions, extension of scalars; closed under kernels iff R is left coherent (025.coherent), and then abelian.
 as-functor: this category->Mod_R; preserves finite colimits.
 why: Coherent (truth): for R=K[x_1,x_2,..]/(x_1x_i, i>=1), the kernel of x_1:R->R is not finitely generated.
 origin: native
 compute: cokernels: matrices are concatenated.
 engines: none
 formal: lean-categories LeanCategories.Modules.FinitelyPresentedModuleCat
-needs: finitely-presented-modules-r.from-presentation 025.cokernel
+needs: finitely-presented-modules-r.from-presentation 025.cokernel 025.coherent
 test: Z/2->Z/4 has cokernel Z/2. not: every finitely generated module is an object.
 from: cat:modules:Modules.FinitelyPresented op:modules:Modules.SubcategoryMethods.FinitelyPresented ; standard theory
 

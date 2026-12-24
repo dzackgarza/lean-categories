@@ -98,6 +98,19 @@ needs: 005.is-finite 002.cardinality 003.to-natural
 test: |P([3])×[2]|=16. not: |A∪B|=|A|+|B| for A=B=[1].
 from: api:001-A10 leaf:001-r10 api:002-A09 leaf:002-r09 cat:sets_cat:Sets.Infinite.ParentMethods ; Mathlib.Data.Fintype.Card
 
+### 005.uniform-element
+kind: map
+statement: Let X be a finite nonempty set with a chosen bijection [n]→X, i↦x_i, and b the least integer with 2^b≥n. The map u from sequences of bits to X reads blocks of b bits as numbers and returns x_i for the first block with value i<n. Its distribution is uniform: among the 2^(jb) strings of j blocks each x in X is returned by the same number of strings, and exactly (2^b−n)^j strings return nothing. Since 2^b<2n for n≥2, the part without result is less than 2^(−j), and with fair independent bits u returns each x with probability 1/n and stops with probability 1. A bijection X→Y carries u to the map for Y with the same distribution; for X×Y two calls on successive bits give the uniform distribution. For a finite module the map is applied to its underlying set, and for R^m with R finite to each coordinate.
+as-functor: On finite sets with a bijection [n]→X; the distribution is natural for all bijections of X, the map u only for those that respect the bijection from [n].
+why: finite and nonempty (truth): there is no uniform distribution on a countably infinite set, and no element of ∅. A bijection instead of a list with repetitions: repeated values would have a larger probability.
+origin: native
+compute: at most 2b bits on average; the source of bits is an argument, so the result is a function of the input.
+engines: Sage: random_element of finite enumerated sets (https://github.com/sagemath/sage/blob/10.9/src/sage/categories/finite_enumerated_sets.py) ; GAP: Random (https://docs.gap-system.org/doc/ref/chap30.html)
+formal: mathlib MeasureTheory.Measure.uniformOfFinset (the distribution; the map from bits is new)
+needs: 005.is-finite 005.cardinality 005.from-enumerated
+test: n=3, b=2: the blocks 00,01,10 return x_0,x_1,x_2, and 11 asks for the next block. not: reading 2 bits and returning x_(i mod 3) is uniform (x_0 has probability 1/2).
+from: op:enumerated_sets:EnumeratedSets.ParentMethods.random_element op:sets_cat:Sets.CartesianProducts.ParentMethods.random_element m:sets:random_element m:based:random_element m:based:random_vector ; standard theory
+
 ### 005.finite-limits
 kind: universal
 statement: The limit in Sets of a finite diagram of finite sets is finite; FiniteSets has all finite limits (terminal [1], products, equalizers, pullbacks), created by the inclusion into Sets.

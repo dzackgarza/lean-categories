@@ -57,7 +57,7 @@ engines: none
 formal: new lift of the forgetful functor to pointed sets
 needs: unital-magmas.one 062.point
 test: a morphism sends 1 to 1. not: the functor is full.
-from: ; owner requirement on element-valued operations
+from: ; element-valued operations
 
 ### unital-magmas.carrier-cell
 kind: cell

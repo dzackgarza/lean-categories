@@ -9,9 +9,9 @@ parallel-routes: to rings through commutative rings or division rings: identity 
 
 ### 023.is-field
 kind: decision
-statement: R is a field iff R≠0 and R^×=R∖{0}; for commutative R iff R has exactly two ideals, iff (0) is a maximal ideal.
+statement: A commutative ring R is a field iff R≠0 and R^×=R∖{0}, iff R has exactly two ideals, iff (0) is a maximal ideal.
 as-functor: Full subcategory of commutative rings; closed under filtered colimits; not under products, quotients other than the identity, or polynomial extension.
-why: 1≠0 excludes the zero ring; ℚ×ℚ has the idempotent (1,0) without inverse
+why: 1≠0 excludes the zero ring; ℚ×ℚ has the idempotent (1,0) without inverse; commutative: ℍ^×=ℍ∖{0} and ℍ is not a field
 origin: native
 compute: k[x]/(f): irreducibility of f; affine algebras: maximality; orders of number fields: never fields; finite rings: search
 engines: Sage: is_field (https://github.com/sagemath/sage/blob/10.9/src/sage/rings/fraction_field.py) ; GAP: IsField (https://docs.gap-system.org/doc/ref/chap0.html) ; Macaulay2: isField (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/)

@@ -226,7 +226,7 @@ compute: the tangent space from the derivative of the period map, for hypersurfa
 engines: none
 formal: new period-domains.variation
 needs: period-domains.variation hodge-structures.hodge-classes
-test: for K3 surfaces with period domain Ω_T and δ∈T, δ≠0, the locus is Ω_T∩δ^⊥, of codimension 1. not: the codimension is always h^{p−1,p+1}: quintic surfaces with a line have codimension 2 and h^{0,2}=4.
+test: for K3 surfaces with period domain Ω_T, T of signature (2,n) with n≥1, and δ∈T with (δ,δ)<0 the locus is Ω_T∩δ^⊥, of codimension 1; for δ≠0 with (δ,δ)≥0 it is empty. not: the codimension is always h^{p−1,p+1}: quintic surfaces with a line have codimension 2 and h^{0,2}=4.
 from: ; lean-categories #243
 
 ### period-domains.coble-period-target

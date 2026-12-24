@@ -165,14 +165,14 @@ from: m:based:quotient_module m:based:quotient_map m:based:quotient_abstract m:b
 
 ### presentations-r.kernel
 kind: method
-statement: Suppose syzygies over R are finitely generated and computable (R coherent). Let (X;Y) be generators of {(x,y) : Ax = d'y}; then X generates the preimage of ker[A], and ker[A] is presented by the syzygies {z : Xz ∈ im d}. The image is presented by {z : Az ∈ im d'} on n generators.
-as-functor: kernel in the category; exists for all morphisms iff R is coherent.
-why: coherent: otherwise the kernel of a map between finitely presented modules need not be finitely generated.
+statement: Suppose syzygies over R are finitely generated and computable (for finite generation: R left coherent, 025.coherent). Let (X;Y) be generators of {(x,y) : Ax = d'y}; then X generates the preimage of ker[A], and ker[A] is presented by the syzygies {z : Xz ∈ im d}. The image is presented by {z : Az ∈ im d'} on n generators.
+as-functor: kernel in the category; exists for all morphisms iff R is left coherent.
+why: left coherent (025.coherent): otherwise the kernel of a map between finitely presented modules need not be finitely generated.
 origin: derived matrices-r.kernel matrices-r.solve
 compute: ℤ, k[x]: Hermite form; k[x_1..x_n]: Gröbner bases; ℤ/n: Howell form.
 engines: CAP: KernelObject (https://github.com/homalg-project/CAP_project/blob/a6563adbd400912e4ab29ad100403e350639f9f4/CAP/gap/UniversalObjects.gd#L54) ; Macaulay2: kernel (https://github.com/Macaulay2/M2/blob/79ddd0bd62629a2357a9d6184a33ff5b87dfc2ca/M2/Macaulay2/packages/Macaulay2Doc/ov_modules.m2#L756) ; Oscar: kernel (https://github.com/oscar-system/Oscar.jl/blob/bdfb8c11e6ccfb9c3f558263aac3a5e0f0cc2e5d/src/Modules/UngradedModules/FreeModuleHom.jl#L455) ; Hecke: kernel (https://github.com/thofma/Hecke.jl/blob/5b51e916e01212948182f0ad0066ea30c3c9f230/src/GrpAb/Dual.jl#L199) ; AbstractAlgebra: kernel (https://github.com/Nemocas/AbstractAlgebra.jl/blob/b1c3da74555f4936015e3f95e90a20178d6a30e1/src/Solve.jl#L716)
 formal: new: from LinearMap.ker and Module.Presentation.ofExact
-needs: presentations-r.to-modules matrices-r.kernel matrices-r.solve 025.kernel
+needs: presentations-r.to-modules matrices-r.kernel matrices-r.solve 025.kernel 025.coherent
 test: ker([2] : ([4]) → ([4])) ≅ ([2]) with inclusion [2]. not: it is 0.
 from: m:based:kernel m:based:image m:based:inverse_image
 

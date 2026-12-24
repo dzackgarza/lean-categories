@@ -178,7 +178,7 @@ from: m:based:eigenspaces m:based:eigenspaces_left m:based:eigenspaces_right m:b
 
 ### endomorphism-modules.generalized-eigenspaces
 kind: method
-statement: M^λ = ∪_j ker(f−λ)^j. k a field, dim M = n: M^λ = ker(f−λ)^n, dim M^λ = multiplicity of λ in χ_f (algebraic multiplicity) ≥ dim E_λ (geometric) ≥ 1, and the least j with M^λ = ker(f−λ)^j is the multiplicity in μ_f. M = ⊕M^λ iff χ_f splits in k.
+statement: M^λ = ∪_j ker(f−λ)^j. k a field, dim M = n: M^λ = ker(f−λ)^n, dim M^λ = multiplicity of λ in χ_f (algebraic multiplicity) ≥ dim E_λ (geometric), and dim E_λ ≥ 1 iff λ is an eigenvalue. The least j with M^λ = ker(f−λ)^j is the multiplicity in μ_f. M = ⊕M^λ iff χ_f splits in k.
 as-functor: exact functor on finite-dimensional objects: localisation of the k[x]-module at (x−λ).
 why: finite dimension: on k[x,x⁻¹]/xk[x] with f = x and λ = 0 the chain ker f^j never becomes constant. Splitting for the full decomposition.
 origin: derived endomorphism-modules.eigenspaces endomorphism-modules.primary-decomposition

@@ -124,3 +124,28 @@ needs: flat-modules-r.tor-criterion 025.pure-submodule
 test: 0->Z->Z[1/2]->Z[1/2]/Z->0 is not pure (tensor with Z/2). not: every sequence starting in a flat module is pure.
 from: ; standard theory
 
+### flat-modules-r.products-over-coherent-rings
+kind: theorem
+statement: R is left coherent iff every product of flat right R-modules is flat, iff every power (R_R)^I is flat (Chase).
+as-functor: Statement on 025.product restricted to flat modules: the subcategory of flat right modules is closed under products in Mod-R exactly for these R.
+why: Left coherent (truth): for R=k[x_1,x_2,…]/(x_i x_j) the power R^ℕ is not flat.
+origin: native
+compute: none: a statement about all products.
+engines: none
+formal: new from Module.Flat and Module.FinitePresentation
+needs: 025.coherent 025.product flat-modules-r.flat-module
+test: ℤ^ℕ is flat over ℤ and not free. not: products of flat modules are flat over every ring.
+from: ; standard theory
+
+### flat-modules-r.flat-cover
+kind: method
+statement: A flat cover of M is a map φ:F→M with F flat such that every map F'→M with F' flat factors through φ, and every endomorphism g of F with φg=φ is an automorphism. Every module over every ring has one (Bican, El Bashir, Enochs). φ is surjective, and Ext^1(F',ker φ)=0 for every flat F'. For two flat covers of M there is an isomorphism over M, not unique in general.
+as-functor: Not a functor: an object is assigned up to non-unique isomorphism over M; maps M→N lift to F→G, not canonically.
+why: existence uses the axiom of choice; it is infinite data in general.
+origin: native
+compute: R perfect: flat modules are projective and φ is the projective cover 025.projective-cover.
+engines: none
+formal: new from Module.Flat
+needs: flat-modules-r.flat-module 025.ext 025.projective-cover
+test: ℤ_p→ℤ/p is the flat cover of ℤ/p over ℤ, with ℤ_p the p-adic integers. not: ℤ→ℤ/p is one (the map ℤ_(p)→ℤ/p from the localization does not factor through ℤ).
+from: ; standard theory

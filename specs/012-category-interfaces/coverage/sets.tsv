@@ -146,10 +146,7 @@ op:pushout:type_to_parent	excluded	not a mathematical operation: coercion plumbi
 op:sets_cat:Sets.CartesianProducts.ParentMethods.construction	excluded	not a mathematical operation: coercion plumbing (records how a parent was built)
 op:sets_cat:Sets.ParentMethods.construction	excluded	not a mathematical operation: coercion plumbing (records how a parent was built)
 m:sets:construction	excluded	not a mathematical operation: coercion plumbing (records how a parent was built)
-op:enumerated_sets:EnumeratedSets.ParentMethods.random_element	excluded	not a mathematical operation: pseudo-random choice of a point; the uniform distribution of a finite set is determined by 005.cardinality
-op:infinite_enumerated_sets:InfiniteEnumeratedSets.ParentMethods.random_element	excluded	not a mathematical operation: pseudo-random choice of a point; the uniform distribution of a finite set is determined by 005.cardinality
-op:sets_cat:Sets.CartesianProducts.ParentMethods.random_element	excluded	not a mathematical operation: pseudo-random choice of a point; the uniform distribution of a finite set is determined by 005.cardinality
-m:sets:random_element	excluded	not a mathematical operation: pseudo-random choice of a point; the uniform distribution of a finite set is determined by 005.cardinality
+op:infinite_enumerated_sets:InfiniteEnumeratedSets.ParentMethods.random_element	excluded	not a mathematical operation: pseudo-random choice of a point without a stated distribution; a countably infinite set has no uniform one, and the finite case is 005.uniform-element
 op:sets_cat:Sets.CartesianProducts.ParentMethods.an_element	excluded	not a mathematical operation: sample points for testing; the choice of a point is 001.choice
 op:sets_cat:Sets.ParentMethods.an_element	excluded	not a mathematical operation: sample points for testing; the choice of a point is 001.choice
 op:sets_cat:Sets.ParentMethods.some_elements	excluded	not a mathematical operation: sample points for testing; the choice of a point is 001.choice

@@ -21,7 +21,7 @@ The rings, groups, modules, complexes and algebras of this feature are categorie
 **Rules.** Read the [formalization rules](../../AGENTS.md) first. One task is one commit. The declarations are in the namespace `LeanCategories.Modules`. Each theorem states the splitting of its output as an existence statement or by an explicit constructor and never as a field of a structure. `just test-file FILE` ends with exit code 0 and prints no warning.
 
 <!-- itree-task-document:v1:start -->
-## Milestone v2.105: Modules with a chosen free and torsion part
+## Milestone v2.106: Modules with a chosen free and torsion part
 Deliverable: the category of certified modules over an integral domain and the classification of seven operations on it, with counterexamples
 Inspect: open LeanCategories/Modules/FreeTorsionSplittingTests.lean: ℤ² ⊕ ℤ/6 is certified, the ideal (2, 1+√−5) of ℤ[√−5] is not, and each of the seven operations has its theorem
 Acceptance: just test-push

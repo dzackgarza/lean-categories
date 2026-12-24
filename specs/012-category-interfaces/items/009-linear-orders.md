@@ -330,4 +330,4 @@ engines: none
 formal: mathlib Encodable.encode' (order pulled back along an embedding in ℕ)
 needs: 046.enumeration 009.linear-order
 test: ℤ enumerated 0,1,−1,2,… gives 1 <_e −1. not: 1 <_e −1 implies 1 < −1 in ℤ.
-from: ; owner requirement on listing order versus order
+from: ; listing order versus order

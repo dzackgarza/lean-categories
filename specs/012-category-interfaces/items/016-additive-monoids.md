@@ -87,9 +87,9 @@ from: api:016-A04 leaf:016-r04 api:016-A03 leaf:016-r03 op:additive_monoids:Addi
 
 ### 016.progression
 kind: map
-statement: For an additive monoid M and a,d∈M the progression is the sequence ℕ→M, k↦a+kd; its finite section of length n is the restriction to [n]. In an additive group the first two terms determine it, with d=x_1−x_0; there it extends to ℤ→M. For a semiring the notation with one written term a uses d=1. A homomorphism f maps the progression (a,d) to (f(a),f(d)); multiplication by an integer c≥0 in a commutative M maps (a,d) to (ca,cd). The set of values is the image of the sequence, and the sequence need not be injective.
+statement: For an additive monoid M and a,d∈M the progression is the sequence ℕ→M, k↦a+kd; its finite section of length n is the restriction to [n]. In an additive group the first two terms determine it, with d=−x_0+x_1 (equal to x_1−x_0 if M is commutative); there it extends to ℤ→M. For a semiring the notation with one written term a uses d=1. A homomorphism f maps the progression (a,d) to (f(a),f(d)); multiplication by an integer c≥0 in a commutative M maps (a,d) to (ca,cd). The set of values is the image of the sequence, and the sequence need not be injective.
 as-functor: M×M→Hom(ℕ,M), natural in M.
-why: a group for d=x_1−x_0: in a general monoid x_0+d=x_1 can have no solution or several.
+why: a group for d=−x_0+x_1: in a general monoid x_0+d=x_1 can have no solution or several.
 origin: derived 016.sum
 compute: k repeated additions or a multiple by doubling; for M=ℤ membership is a congruence and an inequality
 engines: Sage: srange (https://github.com/sagemath/sage/blob/10.9/src/sage/arith/srange.pyx)

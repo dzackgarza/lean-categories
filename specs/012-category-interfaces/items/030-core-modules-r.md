@@ -319,6 +319,19 @@ needs: 025.regular-sequence-and-depth 030.krull-dimension 025.homological-dimens
 test: depth(K)=0 over K[x]_(x), pd=1. not: every module is Cohen-Macaulay (K[x,y]/(x^2,xy) localized at the origin).
 from: ; standard theory
 
+### 030.betti-numbers
+kind: functor
+statement: Let R be a commutative noetherian local ring with residue field k and M finitely generated. β_i(M)=dim_k Tor_i(k,M) is finite and equals the rank of the ith module of a minimal free resolution; β_0(M) is the least number of generators. For M≠0, pd(M)=sup{i : β_i(M)≠0}. M is free iff β_1(M)=0.
+as-functor: Core of finitely generated modules→ℕ^ℕ; additive on direct sums.
+why: Finitely generated: for R=ℤ localized at p and M=ℚ all β_i are 0 and M≠0. M≠0: for M=0 there is no i with β_i≠0. Noetherian: the ranks are finite.
+origin: derived 025.tor
+compute: ranks of a minimal free resolution: matrices with entries in the maximal ideal.
+engines: Macaulay2: betti (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/) ; Singular: mres (https://www.singular.uni-kl.de/Manual/latest/index.htm)
+formal: new from CategoryTheory.Tor and CategoryTheory.projectiveDimension
+needs: 025.tor 025.homological-dimensions local-rings.residue-field local-rings.nakayama noetherian-rings.is-noetherian
+test: for ℤ/2 over ℤ/4 all β_i=1, so the projective dimension is infinite. not: β_i(M)=0 for large i for every M.
+from: ; standard theory
+
 ### 030.loewy-length
 kind: functor
 statement: The least n with rad^n(M)=0, for finite length M equal to the least n with soc^n(M)=M.

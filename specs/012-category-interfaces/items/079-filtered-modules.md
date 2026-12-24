@@ -189,6 +189,19 @@ needs: 079.associated-graded 078.hilbert-series
 test: R[x] over a field: ℓ(F_n)=n+1 ; not: the Hilbert series determines the filtration on a given module
 from: op:filtered_modules_with_basis:FilteredModulesWithBasis.ParentMethods.hilbert_series cat:filtered_modules_with_basis:FilteredModulesWithBasis.FiniteDimensional
 
+### 079.hilbert-samuel
+kind: method
+statement: Let R be a commutative noetherian local ring with maximal ideal 𝔪, I an 𝔪-primary ideal, M≠0 finitely generated, d=dim M. For the I-adic filtration, n↦length(M/I^nM) is finite and for n≫0 equal to a polynomial P(n) of degree d with leading coefficient e(I,M)/d!, where e(I,M) is a positive integer, the multiplicity. For d=0 it is length(M).
+as-functor: Core of finitely generated nonzero modules→ℚ[n].
+why: 𝔪-primary: for I=0 and dim M>0 the length of M/IM is infinite. M≠0: for M=0 the polynomial is 0 and has no leading coefficient. n≫0: for small n the values can differ from P.
+origin: derived 079.hilbert-function
+compute: Hilbert series of the associated graded module over gr_I(R), from a standard basis in a local order.
+engines: Singular: hilb, mult (https://www.singular.uni-kl.de/Manual/latest/index.htm) ; Macaulay2: multiplicity in package ReesAlgebra (https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/ReesAlgebra/html/)
+formal: new from Module.length, Polynomial.hilbertPoly
+needs: 079.hilbert-function 079.associated-graded 025.length 030.krull-dimension local-rings.is-local noetherian-rings.is-noetherian
+test: R=M=k[[x,y]]/(y²−x³), I=𝔪: length(R/𝔪^n)=2n−1 for n≥1, so e=2. not: e(I,M)=1 for every domain R=M and I=𝔪.
+from: ; standard theory
+
 ### 079.connected
 kind: decision
 statement: An ℕ-filtered module (or algebra) is connected if F_0≅R; for algebras F_0=R·1 with R→F_0 bijective. For a graded object: M_0≅R.

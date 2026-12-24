@@ -46,6 +46,19 @@ needs: 025.socle 025.essential-superfluous artinian-modules-r.artinian-module
 test: soc(Z[1/p]/Z)=Z/p. not: a finitely generated essential socle implies artinian (R=K+V, V^2=0, dim V infinite, M=Hom_K(R,K)).
 from: ; Mathlib, the declaration under formal
 
+### artinian-modules-r.attached-primes
+kind: method
+statement: Let R be commutative noetherian and M artinian. Att(M)={p prime : p=Ann(M/N) for a submodule N}. It is finite, and empty iff M=0. M is a finite sum of submodules S_i on which every r in R acts surjectively or nilpotently, and Att(M) is the set of the ideals rad Ann(S_i) of an irredundant such sum. r:M→M is surjective iff r lies in no p in Att(M), and nilpotent iff r lies in every one. For 0→M'→M→M''→0: Att(M'')⊆Att(M)⊆Att(M')∪Att(M'').
+as-functor: Core of artinian modules→finite subsets of Spec R; monotone for quotients.
+why: artinian: for ℤ over ℤ the set {Ann(ℤ/N)} contains every prime (p), and it is infinite. Noetherian: rad Ann(S_i) is then the annihilator of a quotient of S_i.
+origin: native
+compute: R complete local: Att(M)=Ass(M^∨) by injective-modules-r.matlis-duality, with M^∨ finitely generated.
+engines: none
+formal: new from IsArtinian and Module.annihilator
+needs: artinian-modules-r.artinian-module 025.associated-primes noetherian-rings.is-noetherian injective-modules-r.matlis-duality
+test: over ℤ, Att(ℤ/4)={(2)} and Att(ℤ[1/p]/ℤ)={(0)}. not: Att(M)=Ass(M) (Ass(ℤ[1/p]/ℤ)={(p)}).
+from: ; standard theory
+
 ### artinian-modules-r.endomorphisms
 kind: theorem
 statement: An injective endomorphism of an artinian module is bijective.
