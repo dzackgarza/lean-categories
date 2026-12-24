@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LeanCategories.Topology.BarycentricSubdivision
+public import LeanCategories.Topology.StdSimplexHomeomorph
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.AlgebraicTopology.SingularHomology.Basic
@@ -125,7 +126,9 @@ noncomputable def barycentricSubsimplexData
       (Opposite.op (SimplexCategory.mk n)) :=
   (X.toSSetObjEquiv _).symm
     ((X.toSSetObjEquiv _ σ).comp
-      (maximalBarycentricAffineMap π))
+      (((stdSimplexHomeomorph (Fin (n + 1))).toContinuousMap.comp
+        (maximalBarycentricAffineMap π)).comp
+        (stdSimplexHomeomorph (Fin (n + 1))).symm.toContinuousMap))
 
 /-- The signed barycentric subdivision chain associated to one singular
 `n`-simplex. -/
