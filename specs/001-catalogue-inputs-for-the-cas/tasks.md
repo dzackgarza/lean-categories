@@ -2093,7 +2093,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/ComplexSquareRoots.lean`
 Budget: 1h
 
-- [ ] T654 id = "T654"
+- [x] T654 id = "T654"
     order = 141
     prerequisites = []
     requirements = ["FR-035"]
