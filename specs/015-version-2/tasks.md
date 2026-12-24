@@ -47,7 +47,7 @@ Budget: 1h
 ### Unit 4: T19016
 Paths: LeanCategories/Modules/Annihilator.lean
 Budget: 0.5h
-- [ ] T19016 id = "T19016"
+- [x] T19016 id = "T19016"
     order = 3
     prerequisites = []
     requirements = []
