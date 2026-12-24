@@ -1777,7 +1777,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Modules/ScalarAction.lean`
 Budget: 0.5h
 
-- [ ] T639 id = "T639"
+- [x] T639 id = "T639"
     order = 119
     prerequisites = []
     requirements = ["FR-032"]
