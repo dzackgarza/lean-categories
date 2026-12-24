@@ -105,4 +105,46 @@ theorem publicFiniteInputs : PublicFiniteInputs.{u, v} where
   from_empty _ _ _ := (map_ext_iff _ _).2 fun x => Fin.elim0 x
   separate h := absurd ((map_ext_iff _ _).1 h (1 : Fin 2)) (by change ¬ (1 : Fin 2) = 0; decide)
 
+/-! ## T002 -/
+
+/-- The universal property of the chosen sum and its action on maps (T002). -/
+structure ChosenCoproductLaws : Prop where
+  left : ∀ {X Y Z : Sets.{u}} (f : X ⟶ Z) (g : Y ⟶ Z), sumInl X Y ≫ copair f g = f
+  right : ∀ {X Y Z : Sets.{u}} (f : X ⟶ Z) (g : Y ⟶ Z), sumInr X Y ≫ copair f g = g
+  unique : ∀ {X Y Z : Sets.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) (h : sumObj X Y ⟶ Z),
+    sumInl X Y ≫ h = f → sumInr X Y ≫ h = g → h = copair f g
+  empty_left : ∀ {Y Z : Sets.{0}} (f : fin 0 ⟶ Z) (g : Y ⟶ Z),
+    sumInl (fin 0) Y ≫ copair f g = f ∧ sumInr (fin 0) Y ≫ copair f g = g ∧
+      ∀ h : sumObj (fin 0) Y ⟶ Z, sumInl _ _ ≫ h = f → sumInr _ _ ≫ h = g → h = copair f g
+  empty_right : ∀ {X Z : Sets.{0}} (f : X ⟶ Z) (g : fin 0 ⟶ Z),
+    sumInl X (fin 0) ≫ copair f g = f ∧ sumInr X (fin 0) ≫ copair f g = g ∧
+      ∀ h : sumObj X (fin 0) ⟶ Z, sumInl _ _ ≫ h = f → sumInr _ _ ≫ h = g → h = copair f g
+  empty_both : ∀ {Z : Sets.{0}} (f g : fin 0 ⟶ Z),
+    sumInl (fin 0) (fin 0) ≫ copair f g = f ∧ sumInr (fin 0) (fin 0) ≫ copair f g = g ∧
+      ∀ h : sumObj (fin 0) (fin 0) ⟶ Z,
+        sumInl _ _ ≫ h = f → sumInr _ _ ≫ h = g → h = copair f g
+  map_left : ∀ {X X' Y Y' : Sets.{u}} (f : X ⟶ X') (g : Y ⟶ Y'),
+    sumInl X Y ≫ sumMap f g = f ≫ sumInl X' Y'
+  map_right : ∀ {X X' Y Y' : Sets.{u}} (f : X ⟶ X') (g : Y ⟶ Y'),
+    sumInr X Y ≫ sumMap f g = g ≫ sumInr X' Y'
+  map_id : ∀ X Y : Sets.{u}, sumMap (𝟙 X) (𝟙 Y) = 𝟙 (sumObj X Y)
+  map_comp : ∀ {X X' X'' Y Y' Y'' : Sets.{u}} (f : X ⟶ X') (f' : X' ⟶ X'') (g : Y ⟶ Y')
+    (g' : Y' ⟶ Y''), sumMap (f ≫ f') (g ≫ g') = sumMap f g ≫ sumMap f' g'
+  finite : ∀ (X Y : Sets.{u}) [Finite X] [Finite Y], Finite (sumObj X Y)
+  plan : @sumMapPlan.{u} sumInl sumInr copair compose = @sumMap.{u}
+
+theorem chosenCoproductLaws : ChosenCoproductLaws.{u} where
+  left := sumInl_copair
+  right := sumInr_copair
+  unique := copair_unique
+  empty_left f g := ⟨sumInl_copair f g, sumInr_copair f g, copair_unique f g⟩
+  empty_right f g := ⟨sumInl_copair f g, sumInr_copair f g, copair_unique f g⟩
+  empty_both f g := ⟨sumInl_copair f g, sumInr_copair f g, copair_unique f g⟩
+  map_left _ _ := rfl
+  map_right _ _ := rfl
+  map_id := sumMap_id
+  map_comp := sumMap_comp
+  finite X Y := sumObj_finite X Y
+  plan := sumMapPlan_correct
+
 end CasCatalogue.Foundation.PublicTransportChecks
