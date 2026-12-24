@@ -807,7 +807,7 @@ Budget: 4h
 
 - [ ] T081 id = "T081"
     order = 53
-    prerequisites = ["T608"]
+    prerequisites = ["T608", "dzackgarza/lean-categories#1:T4419"]
     requirements = ["FR-049"]
     evidence = {"pending": "the commit that implements T081 and the passing recipes of its acceptance"}
     goals = []
@@ -2243,7 +2243,7 @@ Budget: 2h
 
 - [ ] T074 id = "T074"
     order = 151
-    prerequisites = ["T658", "T659"]
+    prerequisites = ["T658", "T659", "dzackgarza/lean-categories#1:T4417"]
     requirements = ["FR-042"]
     evidence = {"pending": "the commit that implements T074 and the passing recipes of its acceptance"}
     goals = []
