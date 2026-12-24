@@ -64,10 +64,29 @@ the lemma in its owning feature, and that task done before its consumer.
 ## LC-06 — Preserve concurrent work and prove delivery
 
 Read the current target before editing and preserve other workers' changes.
-Commit only the intended files after inspecting their complete diff. Use existing
-repository checks for implementation and the prose-only commit route for prose.
+Commit only the intended files after inspecting their complete diff.
 Close a source only under the [whole-source closure rule](docs/agents/corpus-acceptance.md#close-a-source-from-its-complete-obligations),
 with actual declarations and checks in its existing handoff.
+
+The commit hook decides which checks run. If each staged file is a Markdown file, no
+check runs, because the checks compile and test code and do not read prose. In each other
+case the hook runs `just test-commit`, which runs the shared checks and compiles the staged
+Lean modules. Do not run the hook's checks by hand for prose, and do not avoid them for code.
+Defective: a change of a comment in a `.lean` file is committed with `--no-verify`, because
+it is prose. Replacement: the same change is committed with the hook; `just test-commit`
+compiles the module.
+
+`Catalogue.lean` and `COMPLAINTS.md` are changed by many units. A commit that contains the
+whole file from an older state of `main` removes the lines that others have added since then.
+So run `git fetch origin main` and rebase on `origin/main` before you commit such a file, and
+push on top of the commit that the last fetch returned. When the push is rejected, fetch and
+rebase again. Never use `--force` or `--force-with-lease` on `main`, because both can remove
+commits of others.
+Defective: `COMPLAINTS.md` is written from a tree of the day before and pushed with
+`git push --force origin HEAD:main`; three finished commits disappear from `main`.
+Replacement: `git fetch origin main`, `git rebase origin/main`, a look at
+`git diff origin/main -- COMPLAINTS.md`, which shows only the lines of this unit, and
+`git push origin HEAD:main`.
 
 ## LC-07 — Diagnose a red gate before further authoring
 
