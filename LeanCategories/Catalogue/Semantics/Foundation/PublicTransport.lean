@@ -255,6 +255,79 @@ theorem sumMapPlan_correct :
 
 end Sum
 
+/-! ## 5. Points and pointed sets (T003) -/
+
+/-- The constant point at an element. -/
+def constantPoint {X : Sets.{0}} (a : X) : fin 1 ⟶ X := TypeCat.ofHom fun _ => a
+
+/-- Points `fin 1 ⟶ X` and elements of `X`: `x ↦ x 0`, with inverse `constantPoint`. -/
+def pointEquiv (X : Sets.{0}) : (fin 1 ⟶ X) ≃ X where
+  toFun x := x (0 : Fin 1)
+  invFun := constantPoint
+  left_inv x := by ext i; exact congrArg x (Subsingleton.elim _ i)
+  right_inv _ := rfl
+
+theorem pointEquiv_naturality {X Y : Sets.{0}} (f : X ⟶ Y) (x : fin 1 ⟶ X) :
+    pointEquiv Y (x ≫ f) = f (pointEquiv X x) := rfl
+
+/-- The pointed set with carrier `X` and element `x 0`. -/
+def pointed (X : Sets.{0}) (x : fin 1 ⟶ X) : pointedSetsCategory.{0} :=
+  Functor.elementsMk (𝟭 (Type 0)) X (x (0 : Fin 1))
+
+/-- The selected point of a pointed set: the constant map at its element. -/
+def selectedPoint (P : pointedSetsCategory.{0}) : fin 1 ⟶ P.obj := constantPoint P.val
+
+theorem selectedPoint_pointed (X : Sets.{0}) (x : fin 1 ⟶ X) :
+    selectedPoint (pointed X x) = x :=
+  (pointEquiv X).left_inv x
+
+/-- The pointed map given by a map that preserves the selected points. -/
+def pointedMap (P Q : pointedSetsCategory.{0}) (f : P.obj ⟶ Q.obj)
+    (preserves : selectedPoint P ≫ f = selectedPoint Q) : P ⟶ Q :=
+  ⟨f, ConcreteCategory.congr_hom preserves (0 : Fin 1)⟩
+
+/-- Pointed maps are the maps that preserve the selected points. -/
+def pointedHomEquiv (P Q : pointedSetsCategory.{0}) :
+    (P ⟶ Q) ≃ {f : P.obj ⟶ Q.obj // selectedPoint P ≫ f = selectedPoint Q} where
+  toFun φ := ⟨φ.hom, by ext; exact φ.map_val⟩
+  invFun f := pointedMap P Q f.val f.property
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+theorem pointedMap_id (P : pointedSetsCategory.{0}) :
+    pointedMap P P (𝟙 P.obj) (Category.comp_id _) = 𝟙 P := rfl
+
+theorem pointedMap_comp {P Q R : pointedSetsCategory.{0}} (f : P ⟶ Q) (g : Q ⟶ R) :
+    (f ≫ g).hom = f.hom ≫ g.hom := rfl
+
+/-- The comparison of `cat.pointed_sets` with Mathlib's `Pointed`. -/
+noncomputable def pointedEquivalence : pointedSetsCategory.{0} ≌ Pointed.{0} where
+  functor :=
+    { obj P := ⟨P.obj, P.val⟩
+      map f := ⟨f.hom, f.map_val⟩ }
+  inverse :=
+    { obj P := Functor.elementsMk (𝟭 (Type 0)) P.X P.point
+      map f := ⟨TypeCat.ofHom f.toFun, f.map_point⟩ }
+  unitIso := NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
+  counitIso := NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
+
+/-- The comparison is compatible with the two forgetful functors. -/
+noncomputable def pointedEquivalenceForget :
+    pointedEquivalence.functor ⋙ forget Pointed ≅ pointedSetsProjectionDeclaration.{0} :=
+  NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
+
+/-- Finite pointed sets: the pointed sets with a finite carrier. -/
+abbrev FinitePointed := ObjectProperty.FullSubcategory
+  (fun P : pointedSetsCategory.{0} => Finite P.obj)
+
+/-- The comparison restricted to finite carriers. -/
+noncomputable def finitePointedEquivalence :
+    FinitePointed ≌ ObjectProperty.FullSubcategory (fun P : Pointed.{0} => Finite P) :=
+  have : ObjectProperty.IsClosedUnderIsomorphisms (fun P : Pointed.{0} => Finite P) :=
+    ⟨fun e h => by
+      have := h; exact Finite.of_equiv _ ((forget Pointed).mapIso e).toEquiv⟩
+  pointedEquivalence.congrFullSubcategory rfl
+
 end CasCatalogue.Foundation.PublicTransport
 
 namespace CasCatalogue
@@ -356,5 +429,19 @@ normalized_computation_derivation
       .morphism ⟨"mor.sets.compose"⟩]
     plan := `CasCatalogue.Foundation.PublicTransport.sumMapPlan
     correctness := `CasCatalogue.Foundation.PublicTransport.sumMapPlan_correct }
+
+/-! ## Registry rows (T003) -/
+
+normalized_registry .object
+  { id := ⟨"obj.pointed_sets.make"⟩, category := CategoryId.pointedSets, name := "PointedSet"
+    declaration := `CasCatalogue.Foundation.PublicTransport.pointed }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.selected_point"⟩, category := CategoryId.sets, name := "selected_point"
+    declaration := `CasCatalogue.Foundation.PublicTransport.selectedPoint }
+
+normalized_registry .morphism
+  { id := ⟨"mor.pointed_sets.make"⟩, category := CategoryId.pointedSets, name := "PointedMap"
+    declaration := `CasCatalogue.Foundation.PublicTransport.pointedMap }
 
 end CasCatalogue
