@@ -378,11 +378,14 @@ seed() {
 # nothing.
 worktrees() { git worktree list --porcelain | sed -n 's/^worktree //p'; }
 
-# "<package> <revision>" for every package of every worktree's manifest.
+# "<package> <revision>" for every package of every worktree's manifest. A worktree
+# whose `.lake/packages` is a link builds with the packages of another worktree, so its
+# own manifest names nothing: one that stood idle at an older head kept a Mathlib that
+# nothing read, and the new one found no place on the VM's disk.
 named_revs() {
   local w
   while IFS= read -r w; do
-    [ -f "$w/lake-manifest.json" ] || continue
+    [ -f "$w/lake-manifest.json" ] && [ ! -L "$w/.lake/packages" ] || continue
     python3 - "$w/lake-manifest.json" <<'PY' || true
 import json, sys
 try:

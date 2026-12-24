@@ -496,6 +496,34 @@ def test_seed_installs_a_verified_replacement(scratch):
     assert leftovers(fixture) == [], f"temporary names left beside the entry: {leftovers(fixture)}"
 
 
+def test_a_worktree_that_links_its_packages_keeps_no_entry(scratch):
+    """Its manifest names nothing, because it builds with the packages of another one.
+
+    Red before the repair: an idle worktree at an older head kept that head's
+    Mathlib, and the new one found no place on the disk.
+    """
+    fixture = make_workspace(scratch, complete_marker=True)
+    old = "0" * 40
+    entry = fixture["store"] / "mathlib" / f"{old}-{TOOL}"
+    (entry / "lib" / "lean").mkdir(parents=True)
+    idle = scratch / "idle"
+    git(fixture["workspace"], "worktree", "add", "-q", "--detach", str(idle))
+    manifest = {"packages": [{"name": "mathlib", "rev": old}]}
+    (idle / "lake-manifest.json").write_text(json.dumps(manifest) + "\n")
+    (idle / ".lake" / "packages").mkdir(parents=True)
+
+    result = run_cache_get(fixture, certify=(0,))
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert entry.is_dir(), "a worktree with its own packages keeps the entry that it names"
+
+    (idle / ".lake" / "packages").rmdir()
+    (idle / ".lake" / "packages").symlink_to(fixture["workspace"] / ".lake" / "packages")
+    result = run_cache_get(fixture, certify=(0,))
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert not entry.exists(), result.stdout + result.stderr
+    assert fixture["entry"].is_dir(), "the entry of the packages in use stays"
+
+
 def test_seed_first_move_failure_keeps_the_entry_at_its_path(scratch):
     """If the old entry cannot be moved aside, nothing else may happen to it."""
     fixture = make_workspace(scratch, complete_marker=True)

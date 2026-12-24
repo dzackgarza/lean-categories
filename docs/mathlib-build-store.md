@@ -105,6 +105,11 @@ every package, including ones this workspace does not resolve at all, and so is 
 `<rev>-<toolchain>.tmp.<pid>` seed whose process is gone. `MATHLIB_BUILD_STORE_KEEP` is gone with the
 rule that needed it.
 
+A worktree whose `.lake/packages` is a link builds with the packages of another worktree, so its own
+manifest keeps nothing. The workspaces of the unit cycle are made this way. One of them stood idle at
+an older head when the pins moved, and it kept a Mathlib that nothing read while the new one found no
+place on the disk.
+
 Nothing is deleted out from under a build. Two things put an entry in use, and both are read from
 `/proc` before any removal:
 
