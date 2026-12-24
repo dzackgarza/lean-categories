@@ -75,6 +75,7 @@ The number of a milestone in the first column is the same in all repositories.
 
 | Milestone | Tasks | Exit |
 | --- | --- | --- |
+| v1.1, push check | T041, T042 | The push check compiles all outgoing modules and their direct importers in one run, and it passes at the present Mathlib revision. |
 | v1.1, toolchain | T040 | One toolchain and one Mathlib revision are stated for all repositories. |
 | v1.3a, public interface | T001–T003 | Finite set/map, coproduct and pointed constructors expose their full guaranteed APIs. |
 | v1.3a, functorial transport | T004–T008 | $F$, $U$, products, composites and separating domains have checked definitions and laws. |
@@ -257,7 +258,7 @@ ordered task IDs and accepted planning revision. Allocate only after checking
 the actual prerequisite declarations and the core dependency graph. Mathematical
 interface work uses the mathematical statement route of `research-plan`, followed
 by its bound `research-task` proof workflow; the proposition, definitions and
-laws are reviewed at their full intended generality. T040 changes tooling and documents, not mathematics. T016 is allocated only after the
+laws are reviewed at their full intended generality. T040 and T042 change tooling and documents, not mathematics; T041 adapts two tests to a changed Mathlib structure. T016 is allocated only after the
 CAS-DSL owner freezes the qualified final compatible base; its choice
 authorities are separate from the base formal, native, contract and
 protected-source authors. T017 proves and publishes those chosen definitions

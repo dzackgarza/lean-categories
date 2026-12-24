@@ -182,7 +182,9 @@ history, and stale/failing feedback. All remain required.
   revision, both named in `docs/toolchain.md`. A linter warning in a changed Lean
   file, and a finding of the declaration linters (the normal form of `simp` lemmas
   among them) in a changed module, fail the commit check and the push check. The
-  complete declaration audit of the library runs at the push.
+  complete declaration audit of the library runs at the push. The push check compiles
+  every outgoing module and every module that imports one of them directly, and gives a
+  result within 600 seconds.
 - **FR-012:** Every published row that the language spells has its surface name in
   the row itself, and the name belongs to one row only. The command
   `lake exe cas-catalogue-snapshot` prints every registry row with its identifier,
@@ -558,7 +560,7 @@ after the number marks the parts that this repository pushes separately.
 
 | Milestone | Tasks | Content |
 | --- | --- | --- |
-| v1.1 | T040 | One Lean toolchain and one Mathlib revision for all repositories. |
+| v1.1 | T041, T042, T040 | A push check that compiles every outgoing module and its importers in one run, and one Lean toolchain and one Mathlib revision for all repositories. |
 | v1.3a | T001 to T008, T024, T025 | The initial interface: finite sets, isomorphisms, cardinality, arrows, sums, products, pointed sets, free pointing, the fixed coslice, their bodies, laws and names. |
 | v1.3b | T011 | The separate package reads the pushed interface. |
 | v1.15 | T020 | The snapshot of the published rows with which later mathematics is compared. |
