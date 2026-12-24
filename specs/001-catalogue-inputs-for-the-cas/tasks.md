@@ -981,7 +981,7 @@ Budget: 3h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/CommutativeMvPolynomials.lean`
 Budget: 1h
 
-- [ ] T636 id = "T636"
+- [x] T636 id = "T636"
     order = 65
     prerequisites = []
     requirements = ["FR-009"]
