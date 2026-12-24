@@ -11,7 +11,7 @@ Acceptance: just test-push
 ### Unit 1: T19014
 Paths: LeanCategories/Foundation/OrdinalArithmeticFunctors.lean
 Budget: 0.5h
-- [ ] T19014 id = "T19014"
+- [x] T19014 id = "T19014"
     order = 0
     prerequisites = []
     requirements = []
