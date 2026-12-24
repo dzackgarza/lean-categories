@@ -2149,7 +2149,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/PowerSeriesInclusions.lean`
 Budget: 0.5h
 
-- [ ] T656 id = "T656"
+- [x] T656 id = "T656"
     order = 145
     prerequisites = []
     requirements = ["FR-040"]
