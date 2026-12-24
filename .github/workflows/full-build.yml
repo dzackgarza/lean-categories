@@ -9,7 +9,7 @@ name: Full build
   workflow_dispatch:
     inputs:
       ref:
-        description: Commit to build; main when empty
+        description: Branch, tag or full commit id to build; main when empty
         type: string
         default: ''
 permissions:
