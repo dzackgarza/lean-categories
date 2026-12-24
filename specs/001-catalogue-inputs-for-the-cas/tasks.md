@@ -643,7 +643,7 @@ Budget: 4h
 Paths: `LeanCategories/Catalogue/Semantics/Foundation/CountableObjects.lean`
 Budget: 0.5h
 
-- [ ] T665 id = "T665"
+- [x] T665 id = "T665"
     order = 42
     prerequisites = []
     requirements = ["FR-054"]
