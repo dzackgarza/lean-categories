@@ -2283,7 +2283,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Modules/ResidueModuleAnnihilators.lean`
 Budget: 1h
 
-- [ ] T661 id = "T661"
+- [x] T661 id = "T661"
     order = 154
     prerequisites = []
     requirements = ["FR-043", "FR-046"]
