@@ -1,0 +1,1 @@
+The files below this directory are records of finished investigations. Each keeps its former path of the repository below `archives/`. The checks at a commit and at a push leave the directory out, so the files need not compile with the present toolchain. To run one again, check out the revision that its report names.

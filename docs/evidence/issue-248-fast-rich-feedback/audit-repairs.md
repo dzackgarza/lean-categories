@@ -33,7 +33,7 @@ top of the document. The final source is `423d9abb…` at `c9cf1384` and is not 
 
 ## M1-03 — missing dependent consumer
 
-Added `consumer-workspace/`: a separate Lake package whose `lakefile.toml` declares a `path`
+Added `consumer-workspace/` (now `archives/docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/`): a separate Lake package whose `lakefile.toml` declares a `path`
 dependency on this repository, its own `lean-toolchain` at `v4.37.0-rc2`, the same package store,
 and `Consumer.lean` with the changed declarations, one positive and two separating examples. Run
 from that directory, `lake env lean Consumer.lean` exits 0 (4.1 s first run, 1.09 s warm) and prints both signatures

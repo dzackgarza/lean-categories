@@ -142,7 +142,7 @@ the published sources.
 
 ### Axiom reports
 
-Raw elaborator output, `logs/axioms.txt`, produced by `logs/axioms-probe.lean` under the same
+Raw elaborator output, `logs/axioms.txt`, produced by `archives/docs/evidence/feature-005-t001/logs/axioms-probe.lean` under the same
 toolchain and declaration environment (`lake env lean -DrelaxedAutoImplicit=false
 -Dweak.linter.mathlibStandardSet=true`, exit 0):
 

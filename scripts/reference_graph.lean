@@ -9,7 +9,9 @@ import LeanCategories.Tools.ReferenceGraph
 /-!
 # Emit the in-repository reference graph (#59)
 
-Run with `lake lean scripts/reference_graph.lean`, or `just reference-graph`.
+Renew `LeanCategories/Tools/reference-graph.json` with `just reference-graph`, the one way to
+write it: the recipe sets `REFERENCE_GRAPH_WRITE`. Elaborated without that variable, as the push
+check does, the script only prints the number of declarations and leaves the file unchanged.
 
 Emission happens in a script elaborated with `lean`, not from a `run_cmd` inside the library build,
 for a measured reason: the environment Lean *builds* a module in does not carry theorem bodies, so
@@ -22,7 +24,8 @@ open Lean Elab Command
 
 run_cmd do
   let rows := LeanCategories.Tools.ReferenceGraph.build (← getEnv)
-  IO.FS.writeFile LeanCategories.Tools.ReferenceGraph.outputPath
-    (LeanCategories.Tools.ReferenceGraph.toJson rows).compress
+  if (← IO.getEnv "REFERENCE_GRAPH_WRITE").isSome then
+    IO.FS.writeFile LeanCategories.Tools.ReferenceGraph.outputPath
+      (LeanCategories.Tools.ReferenceGraph.toJson rows).compress
   let withRefs := rows.filter (fun r => r.refs.size > 0) |>.size
   logInfo m!"reference graph: {rows.size} declarations, {withRefs} with content references"

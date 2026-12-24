@@ -129,7 +129,7 @@ and no whole-gate run. The only warnings in the final recipe logs are pre-existi
 
 ### Axiom reports
 
-`logs/axioms-probe.lean`, with actual output `logs/axioms.txt`, elaborated with
+`archives/docs/evidence/feature-005-t004/logs/axioms-probe.lean`, with actual output `logs/axioms.txt`, elaborated with
 `lake env lean -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true`, **exit 0**.
 The probe file has exactly **75 `#print axioms` commands**, and the output has **75 genuine
 reports**, plus the seven-line import warning (82 lines total): 67 reports with a nonempty axiom
