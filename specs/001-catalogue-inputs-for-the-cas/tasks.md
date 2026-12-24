@@ -2185,7 +2185,7 @@ Role: formalization. Agent: weaker. A generated task of the category catalogue t
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/MatrixUnits.lean`
 Budget: 0.5h
 
-- [ ] T657 id = "T657"
+- [x] T657 id = "T657"
     order = 147
     prerequisites = []
     requirements = ["FR-041"]
