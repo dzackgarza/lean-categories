@@ -2114,7 +2114,6 @@ item	result	looked at	note
 088.tensor-and-ext	citation corrected	TensorProduct, CategoryTheory.Tor, CategoryTheory.Abelian.Ext; searched globalDimension with principal	TensorProduct alone is one of four operations
 088.to-modules	citation corrected	AddCommGroup.uniqueIntModule, ModuleCat.forget₂AddCommGroupIsEquivalence	uniqueIntModule is the uniqueness only; the equivalence of categories exists
 088.torsion-subgroup	citation correct	types printed and read	
-15 explicit Lean terms of items	citation correct	types printed and read	
 abelian-varieties.abelian-variety	partly exists	AbelianVariety (lean-categories), isCommMonObj_of_isProper_of_geometricallyIntegral, smooth_of_grpObj	definition and commutativity exist
 abelian-varieties.complex-torus	citation correct	types printed and read	
 abelian-varieties.dual	new confirmed	searched dual torus, Poincaré bundle, Picard; IsAbelianVariety	-
