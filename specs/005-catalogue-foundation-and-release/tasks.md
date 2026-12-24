@@ -1597,7 +1597,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/PullbackFunctor.lean`
 Budget: 1h
 
-- [ ] T922 id = "T922"
+- [x] T922 id = "T922"
     order = 106
     prerequisites = ["T921"]
     requirements = ["FR-019"]
