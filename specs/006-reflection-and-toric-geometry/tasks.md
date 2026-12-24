@@ -39,7 +39,7 @@ Acceptance: just test-push
 ### Unit 0: T514
 Paths: LeanCategories/Lattices/Valued/FoldingTheorem.lean
 Budget: 0.5h
-- [ ] T514 id = "T514"
+- [x] T514 id = "T514"
     order = 0
     prerequisites = []
     requirements = ["FR-001"]
