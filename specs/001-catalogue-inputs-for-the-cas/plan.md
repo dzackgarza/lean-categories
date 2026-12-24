@@ -1088,7 +1088,7 @@ Each row gives the files to add or change and the registry rows. New modules are
 
 ### FR-015 (#197): refinement along a classifier
 
-- `Catalogue/Holds.lean`: `refineAlong (p) (X) (h : Holds p X)`, the comparison and the
+- `Catalogue/Refinement.lean` (T725): `refineAlong (p) (X) (h : Holds p X)`, the comparison and the
   uniqueness, for property classifiers (`ObjectProperty.FullSubcategory`).
 - `Reg/Entry.lean`: `PropertyEntry.evidence : Name`.
 - `Reg/Semantic.lean`: refusal of a refinement row for a structure classifier.
@@ -1145,7 +1145,8 @@ Each row gives the files to add or change and the registry rows. New modules are
 
 - `Sem/Algebra/NamedRings.lean` (`:73-97`): `add`, `mul`, `neg`, `pow` for `R : Rings.{u}`; the
   rows of `op.rings.*` at that generality.
-- `Sem/Modules/Operations.lean` (`:99`): `scalarAction` for `R : RingCat.{u}`, `M : ModuleCat.{v} R`.
+- `Sem/Modules/Operations.lean` (`:99`): `scalarAction` for `R : RingCat.{u}`,
+  `M : ModuleCat.{max u v} R`; R × M and M must lie in one universe.
 - Tests: `Sem/Modules/LinearMapsTests.lean` and a universe case in `Reg/OperationBindingTests.lean`.
 - Consumer: lean-cas-dsl T146, before the construction classification T143.
 

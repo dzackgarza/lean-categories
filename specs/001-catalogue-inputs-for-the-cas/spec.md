@@ -758,8 +758,9 @@ missing, empty or multiple-file selection, and
   family. Source: Milnor and Husemoller, *Symmetric Bilinear Forms*, ch. I-II.
 - **FR-032 (#211)**: The ring operations `+`, `·`, negation and powers MUST be declared for
   $R : \mathbf{Rings}_u$ at every universe $u$, and the scalar action for $R : \mathbf{Ring}_u$ and
-  $M : \mathbf{Mod}_v(R)$ in independent universes; the universe-0 uses are instances. Sources:
-  Mathlib `RingCat`, `ModuleCat.{v} R`; Bourbaki, *Algèbre*, ch. I, §8, ch. II, §1.
+  $M : \mathbf{Mod}_{\max(u,v)}(R)$ at all universes $u$ and $v$, so that the source $R \times M$ and
+  the target $M$ are objects of one category of sets; the universe-0 uses are instances. Sources:
+  Mathlib `RingCat`, `ModuleCat.{max u v} R`; Bourbaki, *Algèbre*, ch. I, §8, ch. II, §1.
 - **FR-033 (#216)**: The power $\kappa^{\lambda}$ of cardinals MUST be an operation of
   `cat.cardinals`, with its value $n^m$ on finite cardinals and the theorem
   $|\mathcal{P}(A)| = 2^{|A|}$ for every set $A$. Sources: Mathlib `Cardinal.power` (the
