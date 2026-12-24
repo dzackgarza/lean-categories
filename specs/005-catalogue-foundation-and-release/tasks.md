@@ -1265,7 +1265,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/ResidueTwo.lean`
 Budget: 1h
 
-- [ ] T702 id = "T702"
+- [x] T702 id = "T702"
     order = 83
     prerequisites = ["T699"]
     requirements = ["FR-019"]
