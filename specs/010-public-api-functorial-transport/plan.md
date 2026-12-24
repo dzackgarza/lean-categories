@@ -76,7 +76,7 @@ The number of a milestone in the first column is the same in all repositories.
 | Milestone | Tasks | Exit |
 | --- | --- | --- |
 | v1.1, tests | T041 | The tests of the monoid operations compile at the present Mathlib revision, so the push check can pass. |
-| v1.3a, push check | T042 | The push check compiles all outgoing modules and all modules that import them in one run. |
+| v1.3a, push check | T042 | The push check compiles all outgoing modules and all files of the package that import them in one run, and names each importing file that it leaves out. The records of finished investigations are in `archives/`. |
 | v1.3a, public interface | T001–T003 | Finite set/map, coproduct and pointed constructors expose their full guaranteed APIs. |
 | v1.3a, functorial transport | T004–T008 | $F$, $U$, products, composites and separating domains have checked definitions and laws. |
 | v1.3a, names and isomorphisms | T024, T025 | Every row that the language spells has its unique name, the snapshot command prints all rows, and an isomorphism of sets is given by two maps with both inverse laws. |
