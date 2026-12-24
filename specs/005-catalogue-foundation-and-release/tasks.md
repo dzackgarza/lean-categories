@@ -1377,7 +1377,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/Refusals.lean`
 Budget: 0.5h
 
-- [ ] T705 id = "T705"
+- [x] T705 id = "T705"
     order = 91
     prerequisites = []
     requirements = ["FR-019"]
