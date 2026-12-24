@@ -1237,7 +1237,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Commutator.lean`
 Budget: 0.5h
 
-- [ ] T700 id = "T700"
+- [x] T700 id = "T700"
     order = 81
     prerequisites = ["T699"]
     requirements = ["FR-019"]
