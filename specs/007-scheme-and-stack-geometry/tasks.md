@@ -1059,7 +1059,7 @@ Budget: 1h
 ### Unit 082: T574
 Paths: LeanCategories/Combinatorics/StableGraphIso.lean, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 1h
-- [ ] T574 id = "T574"
+- [x] T574 id = "T574"
     order = 82
     prerequisites = ["T572"]
     requirements = ["FR-014"]
