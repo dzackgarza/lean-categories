@@ -49,6 +49,8 @@ end CategoryId
 namespace FunctorId
 /-- The cardinality of finite sets on `Core(FiniteSets)`. -/
 def coreFiniteSetsCardinality : FunctorId := ⟨"fun.core_finite_sets.cardinality"⟩
+/-- Free pointing `X ↦ (S(X,1), i_R)`. -/
+def setsFreePointing : FunctorId := ⟨"fun.sets.free_pointing"⟩
 end FunctorId
 
 end CasCatalogue
@@ -328,6 +330,69 @@ noncomputable def finitePointedEquivalence :
       have := h; exact Finite.of_equiv _ ((forget Pointed).mapIso e).toEquiv⟩
   pointedEquivalence.congrFullSubcategory rfl
 
+/-! ## 6. Free pointing (T004) -/
+
+/-- Free pointing: `F(X) = (S(X,1), i_R)` and `F(f) = S(f, 1_1)`. The action on a map takes the
+two sets from the source and target of the map. -/
+def freePointing : Sets.{0} ⥤ pointedSetsCategory.{0} where
+  obj X := pointed (sumObj X (fin 1)) (sumInr X (fin 1))
+  map f := pointedMap _ _ (sumMap f (𝟙 (fin 1))) (by
+    rw [selectedPoint_pointed, selectedPoint_pointed]; exact sumInr_copair _ _)
+  map_id X := Functor.Elements.Hom.ext (sumMap_id X (fin 1))
+  map_comp f g := Functor.Elements.Hom.ext (sumMap_comp f g (𝟙 _) (𝟙 _))
+
+/-- `S(X,1) ≅ Option X`: `i_L(x) ↦ some x` and the selected point `↦ none`. -/
+def optionIso (X : Sets.{0}) : sumObj X (fin 1) ≅ (Option X : Sets.{0}) :=
+  Equiv.toIso
+    { toFun := Sum.elim some fun _ => none
+      invFun := fun o => o.elim (.inr 0) .inl
+      left_inv := by rintro (x | i); exacts [rfl, congrArg Sum.inr (Subsingleton.elim _ _)]
+      right_inv := by rintro (_ | x) <;> rfl }
+
+/-- Free pointing followed by the comparison with `Pointed` is Mathlib's `typeToPointed`, up to
+the isomorphisms `optionIso`. -/
+noncomputable def freePointingIsoOption :
+    freePointing ⋙ pointedEquivalence.functor ≅ typeToPointed.{0} :=
+  NatIso.ofComponents
+    (fun X =>
+      { hom := ⟨(optionIso X).hom, rfl⟩
+        inv := ⟨(optionIso X).inv, rfl⟩
+        hom_inv_id := Pointed.Hom.ext
+          (funext fun x => ConcreteCategory.congr_hom (optionIso X).hom_inv_id x)
+        inv_hom_id := Pointed.Hom.ext
+          (funext fun x => ConcreteCategory.congr_hom (optionIso X).inv_hom_id x) })
+    (fun f => Pointed.Hom.ext (funext fun x => by rcases x with x | i <;> rfl))
+
+/-- Free pointing of finite sets. -/
+noncomputable def finiteFreePointing : FintypeCat.{0} ⥤ FinitePointed :=
+  ObjectProperty.lift _ (FintypeCat.incl ⋙ freePointing)
+    (fun X => inferInstanceAs (Finite (X.obj ⊕ Fin 1)))
+
+/-- The finite version agrees with free pointing on the inclusion, by identity components. -/
+noncomputable def finiteFreePointingIso :
+    finiteFreePointing ⋙ ObjectProperty.ι _ ≅ FintypeCat.incl.{0} ⋙ freePointing := Iso.refl _
+
+/-- The body of `fun.sets.free_pointing`, written with the public heads. -/
+def freePointingPlan : Sets.{0} ⥤ pointedSetsCategory.{0} where
+  obj X := pointed (sumObj X (fin 1)) (sumInr X (fin 1))
+  map f := pointedMap _ _ (sumMap f (identity (fin 1))) (by
+    rw [selectedPoint_pointed, selectedPoint_pointed]; exact sumInr_copair _ _)
+  map_id X := Functor.Elements.Hom.ext (sumMap_id X (fin 1))
+  map_comp f g := Functor.Elements.Hom.ext (sumMap_comp f g (𝟙 _) (𝟙 _))
+
+theorem freePointingPlan_correct : freePointingPlan = freePointing := rfl
+
+/-- The atomic expression of `fun.sets.free_pointing`. -/
+def FreePointingExpr :
+    FunctorExpr Foundation.Sets CasCatalogue.Algebra.Automorphisms.Registration.PointedSets :=
+  .atomic FunctorId.setsFreePointing
+
+/-- Its realization. -/
+noncomputable def freePointingRealization :
+    FunctorRealization FreePointingExpr Sets.{0} pointedSetsCategory.{0} freePointing :=
+  { sourceRealization := CasCatalogue.Foundation.CatalogueRegistration.setsRealization
+    targetRealization := CasCatalogue.Algebra.Automorphisms.Registration.pointedSetsRealization }
+
 end CasCatalogue.Foundation.PublicTransport
 
 namespace CasCatalogue
@@ -443,5 +508,21 @@ normalized_registry .morphism
 normalized_registry .morphism
   { id := ⟨"mor.pointed_sets.make"⟩, category := CategoryId.pointedSets, name := "PointedMap"
     declaration := `CasCatalogue.Foundation.PublicTransport.pointedMap }
+
+/-! ## Registry rows and body (T004) -/
+
+normalized_registry .functor
+  { id := FunctorId.setsFreePointing, source := Foundation.Sets
+    target := CasCatalogue.Algebra.Automorphisms.Registration.PointedSets
+    declaration := `CasCatalogue.Foundation.PublicTransport.freePointing
+    realization := `CasCatalogue.Foundation.PublicTransport.freePointingRealization
+    expression := Foundation.PublicTransport.FreePointingExpr }
+
+normalized_computation_derivation
+  { id := ⟨"derive.sets.free_pointing"⟩
+    target := .functor FunctorId.setsFreePointing
+    prerequisites := #[]
+    plan := `CasCatalogue.Foundation.PublicTransport.freePointingPlan
+    correctness := `CasCatalogue.Foundation.PublicTransport.freePointingPlan_correct }
 
 end CasCatalogue
