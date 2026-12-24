@@ -2381,7 +2381,7 @@ Budget: 2h
 Paths: `LeanCategories/Catalogue/Semantics/Modules/FinitelyGeneratedIdeals.lean`
 Budget: 1h
 
-- [ ] T664 id = "T664"
+- [x] T664 id = "T664"
     order = 161
     prerequisites = []
     requirements = ["FR-046", "FR-017"]
