@@ -40,6 +40,17 @@ sources.
 
 When a term has several standard meanings, the definition adopted here is stated explicitly.
 
+The following words are used in the whole report and are defined in its first addendum: adjunction
+([Definition 1.1](#def-adjunction)), free object and free presentation
+([Definitions 2.2](#def-free-object-essential-image) and [2.3](#def-chosen-free-presentation)), essential
+image ([Definition 3.1](#def-essential-image)), precomposition, corestriction and inverse image of a
+classifier ([Definitions 4.1](#def-precomposition), [4.2](#def-corestriction) and
+[4.3](#def-inverse-image-classifier-functor)), mate ([Definition 5.1](#def-mate-transformation)) and
+reflective localization ([Definition 6.1](#def-reflective-localization)). A functor is called free or
+forgetful relative to such an adjunction, or to a structural functor in the sense of
+[Definition 5.5](#def-forgetful-morphism) of the report. The word "restriction" has one of the meanings
+of [Convention 17.3](#conv-restrictions-construction) of the first addendum.
+
 ***
 
 # Part I. The higher-categorical ambient
@@ -1038,6 +1049,12 @@ These conditions are owned at the module level. They are not obtained by pulling
 The finite and finitely presented module conditions are [@The25, tag 0518]. Finite locally
 free modules and their equivalence with finite projectivity are [@The25, tags 00NW, 00NX].
 
+A free module is an object of the essential image of the free module functor
+\(F_R:\mathbf{Set}\to R\text{-}\mathbf{Mod}\), the left adjoint of the underlying-set functor, and a
+finite free module is an object of the essential image of the restriction of \(F_R\) to finite sets
+([Definition 9.1](#def-free-R-module-functor) and [Corollary 9.2](#cor-free-finite-free-essential-image)
+of the first addendum).
+
 ### Definition 13.5 (Framed generators and framed bases) {#def-module-generators-bases}
 
 > **Superseded (2026-09-28)** by Definition 13.10 (resolutions). "Frame" conflicts with its
@@ -1127,7 +1144,9 @@ be the space of finite ordered bases of \(M\). A chosen basis is a point of this
 Freeness is the propositional truncation of the assertion that \(\operatorname{Basis}(M)\)
 is inhabited. Thus freeness is a property, whereas a basis is structure. A category of
 coordinatized modules is useful for matrix calculus but should not be substituted for the
-basis-frame classifier.
+basis-frame classifier. Modules with a chosen basis form one category with all linear maps and
+another one with the maps that carry basis vectors to basis vectors (Remark 9.3 of the first
+addendum). A statement about modules with a basis says which of the two it uses.
 
 The same property-versus-structure pattern governs the whole finiteness hierarchy: finite
 generation is the truncation of the classifier of chosen generating presentations
@@ -1186,10 +1205,11 @@ is a separate property.
 The presently implemented FreeCover, BasedModule and Coord in
 LeanCategories/Modules/TruncatedResolutions.lean use separate structured
 arrow categories; the index I in those definitions indexes generators,
-**not** a truncation degree. Their registration does not supply the
-general n-truncated augmented-object/cofiber classifier or the
-specialization/forgetful functors from it. This remains the formalization
-obligation of GitHub issue dzackgarza/lean-categories#62.
+**not** a truncation degree. The general category is `AugmentedGradedObject` of
+`LeanCategories/Modules/AugmentedObjects.lean`: an object is a sequence of chosen terms and
+differentials with a chosen augmentation, as in Definition 76.1, and no exactness is required.
+Task T613 of `specs/005-catalogue-foundation-and-release/tasks.md` gives the functors into it from
+the free covers, the based modules and the coordinates.
 
 ### Definition 13.10 (Resolutions) {#def-resolution}
 
@@ -1308,6 +1328,22 @@ appropriate truncation. Write
 for the corresponding categories. Their structural functors to modules, rings, and sets are
 induced by the operadic forgetful morphisms and the algebraic spine.
 The algebra-object and operadic conventions are [@Maz21, §§10.3.2, 11.6.7].
+
+The free constructions with values in these categories are defined in the first addendum:
+
+- the tensor algebra \(T_R\), the left adjoint of the underlying-module functor
+  \(\mathbf{Alg}_R\to R\text{-}\mathbf{Mod}\) ([Definition 10.1](#def-tensor-algebra-functor));
+- the free associative \(R\)-algebra \(R\langle X\rangle=T_R(R^{(X)})\) on a set \(X\)
+  ([Definition 10.2](#def-free-associative-R-algebra-set));
+- the symmetric algebra \(\operatorname{Sym}_R\), the left adjoint of the underlying-module functor
+  \(\mathbf{CAlg}_R\to R\text{-}\mathbf{Mod}\), and the free commutative \(R\)-algebra
+  \(R[X]=\operatorname{Sym}_R(R^{(X)})\) on a set \(X\) ([Definition 10.3](#def-symmetric-algebra));
+- the free \(\mathcal O\)-algebra on an object of a monoidal \(\infty\)-category
+  ([Definition 11.1](#def-free-operadic-algebra)).
+
+The categories \(\mathbf{Alg}_R\) and \(\mathbf{CAlg}_R\) contain all algebra objects. The free algebras
+are the essential images of the free functors, and most algebras are not free (Remark 11.2 of the first
+addendum).
 
 ## 14. Structures on categories
 
@@ -2751,6 +2787,15 @@ This is standard in topos theory and higher topos theory.  Left exactness is the
 that permits finite-limit constructions to be performed before or after sheafification. The
 higher construction is [@Lur09a, §§6.2.2–6.2.3].
 
+Thus sheaves form a reflective localization of presheaves
+([Definition 6.1](#def-reflective-localization) of the first addendum), and its local objects are
+recognized by the unit: a presheaf \(F\) is a sheaf if and only if \(F\to a_JF\) is an equivalence
+([Theorem 7.1](#thm-sheafification-adjunction) there). The free abelian sheaf on a presheaf of sets
+\(F\) is the sheafification of the presheaf \(U\mapsto\mathbb Z[F(U)]\)
+([Definition 7.4](#def-free-abelian-sheaf) there). For a functor of sites, precomposition is defined on
+presheaves; whether it carries sheaves to sheaves is a theorem about the functor, and in general its
+result is sheafified ([Definition 7.5](#def-change-site-presheaf) there).
+
 ### Definition 30.5 (Yoneda embedding and representability) {#def-yoneda-representable}
 
 The Yoneda embedding is
@@ -3077,6 +3122,22 @@ This is the standard derived-algebraic-geometric extension of algebraic stacks. 
 conversations settled the need for this ambient, but did not choose one unique model of
 derived affines or one admissible topology.  Those choices are therefore parameters of the
 theory, not fixed silently here.
+
+### Definition 33.6 (Variety, curve, and surface) {#def-variety}
+
+Let \(k\) be a field.  A **variety** over \(k\) is an integral scheme \(X\) with a structure
+morphism \(X\to\operatorname{Spec}k\) that is separated and of finite type.  A morphism of
+varieties over \(k\) is a morphism of schemes over \(k\).  The **dimension** of \(X\) is the Krull
+dimension of its underlying space.  A **curve** is a proper variety of dimension \(1\), and a
+**surface** is a proper variety of dimension \(2\).
+This is the definition of the Stacks Project, chapter Varieties, Definition 33.3.1
+[@The25, tag 020D].
+
+Integrality is part of the definition and is not preserved by an extension of \(k\):
+\(\operatorname{Spec}\mathbb Q(i)\) is a variety over \(\mathbb Q\), and its base change to
+\(\mathbb Q(i)\) has two points.  Projective and quasi-projective schemes, defined by an immersion
+into a projective space, and irreducible closed subsets of \(k^n\) are other notions with their own
+names.
 
 ## 34. Group actions, torsors, and quotient stacks
 
@@ -4837,12 +4898,142 @@ A **log pair** \((X,\Delta)\) consists of a normal variety or suitable demi-norm
 
 A **KSBA-stable pair** is, in the standard form, a projective semi-log-canonical pair
 \((X,\Delta)\) for which \(K_X+\Delta\) is ample.  A family of stable pairs is required to
-satisfy the standard flatness, \(\mathbb Q\)-Gorenstein, and base-change conditions.
+satisfy the standard flatness, \(\mathbb Q\)-Gorenstein, and base-change conditions, which
+[Definition 62.3c](#def-stable-family) states.  The terms demi-normal and semi-log-canonical are defined
+in [Definitions 62.3a](#def-demi-normal) and [62.3b](#def-discrepancy).
 
 The precise coefficient set, dimension, polarization, and allowed singularities are
-parameters of the moduli category.
+parameters of the moduli category.  The coefficients of a moduli problem are a vector
+\((b_1,\dots,b_r)\) of rational numbers in \((0,1]\) that are attached to marked divisors
+\(D_1,\dots,D_r\), with \(\Delta=\sum_i b_iD_i\).
 The stable-curve part of this convention is [@The25, tag 0E7N]; the KSBA extension remains
 parameterized here.
+
+### Definition 62.3a (Node and demi-normal scheme) {#def-demi-normal}
+
+A **node** is a local ring that is isomorphic to \(S/(f)\) for a regular local ring \(S\) of
+dimension \(2\) with maximal ideal \(\mathfrak m\) and residue field \(\kappa\), where
+\(f\in\mathfrak m^2\) and the class of \(f\) in \(\mathfrak m^2/\mathfrak m^3\) is not of the form
+\(c\,\ell^2\) with \(c\in\kappa\) and \(\ell\in\mathfrak m/\mathfrak m^2\).
+
+A locally Noetherian scheme \(X\) is **demi-normal** if it satisfies Serre's condition \(S_2\), each
+local ring of \(X\) of dimension \(0\) is a field, and each local ring of \(X\) of dimension \(1\) is
+regular or a node.
+The definition follows Kollár, *Singularities of the Minimal Model Program*, §5.1.
+
+The constant \(c\) is needed because the ring determines \(f\) only up to a unit: over
+\(\kappa=\mathbb R\) the class of \(-x^2\) is not a square, and \(S/(-x^2)=S/(x^2)\) is not reduced.
+When each element of \(\kappa\) is a square, the condition says that the class of \(f\) is not a
+square.  The condition in dimension \(0\) excludes \(\operatorname{Spec}k[x]/(x^2)\), which has no
+point of codimension \(1\).  A demi-normal scheme is reduced, and a normal scheme is demi-normal.
+
+For example \(\operatorname{Spec}k[x,y]/(xy)\) is demi-normal over every field \(k\).  The cusp
+\(\operatorname{Spec}k[x,y]/(y^2-x^3)\) is not, because \(y^2-x^3\) has the class \(y^2\).  Two planes
+that meet in one point are not, because condition \(S_2\) fails at this point.
+
+### Definition 62.3b (Discrepancy and classes of singularities) {#def-discrepancy}
+
+Let \((X,\Delta)\) be a log pair with \(X\) a normal variety over a field of characteristic \(0\).  Let
+\(f:Y\to X\) be a proper birational morphism from a normal variety \(Y\), let \(K_Y\) and \(K_X\) be the
+divisors of the same rational differential form, and let \(f_*^{-1}\Delta\) be the strict transform.
+The **discrepancies** \(a(E,X,\Delta)\) of the exceptional prime divisors \(E\) of \(f\) are defined by
+\[
+K_Y+f_*^{-1}\Delta
+=
+f^*(K_X+\Delta)+\sum_E a(E,X,\Delta)\,E.
+\]
+For a prime divisor \(D\) on \(X\) put
+\[
+a(D,X,\Delta):=-\operatorname{coeff}_D(\Delta).
+\]
+The number \(a(E,X,\Delta)\) depends only on the valuation of the function field that \(E\) defines, and
+not on \(Y\).
+
+The pair \((X,\Delta)\) has one of the following properties when the condition holds for all \(f\):
+
+- **terminal**: \(a(E,X,\Delta)>0\) for each exceptional \(E\);
+- **canonical**: \(a(E,X,\Delta)\ge0\) for each exceptional \(E\);
+- **klt**: \(a(E,X,\Delta)>-1\) for each \(E\), including the prime divisors on \(X\);
+- **plt**: \(a(E,X,\Delta)>-1\) for each exceptional \(E\);
+- **lc**: \(a(E,X,\Delta)\ge-1\) for each \(E\), including the prime divisors on \(X\);
+- **dlt**: the coefficients of \(\Delta\) lie in \([0,1]\), and there is a closed subset
+  \(Z\subset X\) such that \(X\setminus Z\) is smooth, the support of \(\Delta\) has simple normal
+  crossings on \(X\setminus Z\), and \(a(E,X,\Delta)>-1\) for each \(E\) whose image in \(X\) has its
+  generic point in \(Z\).
+
+These are the definitions of Kollár and Mori, *Birational Geometry of Algebraic Varieties*, §2.3, with
+dlt from Definition 2.37.
+
+Let \(X\) be demi-normal, separated, of finite type and of pure dimension over the field, with
+normalization \(\pi:X^\nu\to X\), and let \(D\subset X\) and \(D^\nu\subset X^\nu\) be the conductor
+divisors.  Let \(\Delta\) be an effective \(\mathbb Q\)-divisor that has no component of \(D\) as a
+component, and let \(K_X+\Delta\) be \(\mathbb Q\)-Cartier.  The pair \((X,\Delta)\) is
+**slc** (semi-log-canonical) if the pair \((X^\nu,\Delta^\nu+D^\nu)\) is lc, where \(\Delta^\nu\) is the
+divisorial part of \(\pi^{-1}(\Delta)\).
+This is the definition of Kollár, *Singularities of the Minimal Model Program*, §5.2.
+
+For example the exceptional curve \(C\) of the minimal resolution of a \(\tfrac14(1,1)\) point has
+\(C^2=-4\) and \(K_Y\cdot C=2\), so \(a(C,X,0)=-\tfrac12\), and the point is klt.  The origin of
+\((\mathbb A^2,\{xy=0\})\) is dlt and not plt: the blowup of the origin has discrepancy \(1-2=-1\).
+
+### Definition 62.3c (Family of stable pairs) {#def-stable-family}
+
+Let \(f:X\to T\) be a flat projective morphism whose fibres satisfy \(S_2\) and have pure dimension
+\(n\).  A **relative Mumford divisor** on \(X\) is a closed subscheme \(D\subset X\) for which there is
+an open subset \(U\subset X\) such that
+
+1. \(X_t\setminus U_t\) has codimension at least \(2\) in \(X_t\) for each \(t\in T\);
+2. \(D\cap U\) is a relative effective Cartier divisor, and \(D\) is the closure of \(D\cap U\);
+3. \(X_t\) is smooth at the generic points of \(D_t\) for each \(t\in T\).
+
+Its pullback along \(T'\to T\) is the closure of the pullback of \(D\cap U\).
+The divisor \(D\) is **K-flat** when the following holds.  If \(T\) is local with infinite residue
+field, then for each finite morphism \(\pi:X\to\mathbb P^n_T\) the image divisor \(\pi_*D\) is a relative
+Cartier divisor on \(\mathbb P^n_T\).  If \(T\) is local, then the pullback of \(D\) along a flat local
+extension with infinite residue field is K-flat.  In general, the pullback of \(D\) to each local scheme
+of \(T\) is K-flat.
+These are Definitions 1 and 2 of Kollár, *Families of divisors*, arXiv:1910.00937.  Over a non-reduced
+base, conditions on the fibres alone do not give a good notion of a family of divisors.
+
+Let \(T\) be a scheme over a field of characteristic \(0\), and let \(b=(b_1,\dots,b_r)\) be rational
+numbers with \(0<b_i\le1\).  A **family of stable pairs** over \(T\) with coefficient vector \(b\) is a
+flat projective morphism \(f:X\to T\) with K-flat relative Mumford divisors \(D_1,\dots,D_r\) such that,
+with \(\Delta=\sum_i b_iD_i\):
+
+1. the geometric fibres \((X_t,\Delta_t)\) are KSBA-stable pairs;
+2. for each \(m\ge1\) with all \(mb_i\) integral, the sheaf \(\omega_{X/T}^{[m]}(m\Delta)\) is flat over
+   \(T\) and commutes with each base change \(T'\to T\);
+3. for some such \(m\) this sheaf is invertible and relatively ample.
+
+Here \(\omega_{X/T}^{[m]}(m\Delta)\) is \(j_*\bigl(\omega_{U/T}^{\otimes m}(\sum_i mb_iD_i)\bigr)\) for the
+inclusion \(j:U\to X\) of an open subset as above on which \(f\) has only regular and nodal fibres and the
+\(D_i\) are Cartier.  For other \(m\) it is not defined.  Condition 2 is **Kollár's condition**.
+This is Definition 10 of the same paper; see also Kollár, *Families of Varieties of General Type*,
+chapters 7 and 8.  Flatness of \(X\) alone is not enough: the cone over the rational normal quartic
+curve deforms flatly to \(\mathbb P^2\), with \(K^2=9\), and to a quartic scroll, with \(K^2=8\), and only
+the first deformation satisfies condition 2.
+
+### Definition 62.3d (Coble pair) {#def-coble-pair}
+
+A **Coble pair** over an algebraically closed field of characteristic \(0\) is a KSBA-stable pair
+\((\overline S,\varepsilon R)\), where \(\overline S\) is a normal projective surface with one singular
+point \(p\) of type \(\tfrac14(1,1)\) and otherwise only regular points and rational double points, \(R\) is
+an ample effective divisor and \(\varepsilon>0\) is rational.  Two surfaces belong to it, the stable
+object \(\overline S\) and the minimal resolution \(\pi:S\to\overline S\) of the point \(p\), with the
+exceptional curve \(C\).  The definition requires \(2K_{\overline S}\sim0\) and \(2K_S+C\sim0\).
+
+| surface | statements that hold on it |
+|---|---|
+| \(S\) | \(C\cong\mathbb P^1\), \(C^2=-4\), \(2K_S+C\sim0\), \(K_S\cdot C=2\), \(K_S^2=-1\) |
+| \(\overline S\) | one point \(p\) of type \(\tfrac14(1,1)\), \(2K_{\overline S}\sim0\), \(K_{\overline S}\) is \(\mathbb Q\)-Cartier of index \(2\) at \(p\) |
+
+They are related by \(K_S=\pi^*K_{\overline S}-\tfrac12C\).  The equation \(2K+C\sim0\) has no meaning on
+\(\overline S\), where \(C\) is a point, and \(2K\sim0\) is false on \(S\).  Since \(K_{\overline S}\) is
+numerically trivial, the pair \((\overline S,0)\) is not stable, and the volume of
+\((\overline S,\varepsilon R)\) is \(\varepsilon^2R^2\).
+The surface \(S\) is a Coble surface with one boundary curve.  The pairs of Alexeev, Engel, Garza and
+Schaffler, arXiv:2312.03638, §§2.3, 2.4 and 5, are of this kind, with \(R^2=8\) and small
+\(\varepsilon\).
 
 ### Definition 62.4 (dlt pair and dlt model) {#def-dlt-model}
 
@@ -8571,49 +8762,19 @@ means:
 
 These are theorem obligations. A displayed list of properties of construction values proves only containment in \(\mathcal D.Q\), not equality with it.
 
-***
+### Convention 17.5 (Data of a free-module construction on structured sets) {#conv-free-module-construction-data}
 
-# Part VIII. Amendments to the foundations report
-
-## 18. Required amendments
-
-### Amendment 18.1 (General categorical foundations)
-
-Insert Definitions 1.1--6.1 before the first use of free, forgetful, localization, image, restriction, or corestriction terminology. The original report currently uses adjunctions and essential images only incidentally and therefore does not support systematic reasoning about them.
-
-### Amendment 18.2 (Module section)
-
-After the total module family, add Definition 9.1 and Corollary 9.2. The statements “free module” and “finite free module” should be tied to the essential images of the free \(R\)-module functor and its restriction to finite sets.
-
-The categories of modules equipped with bases must retain the morphism distinction in Remark 9.3.
-
-### Amendment 18.3 (Algebra section)
-
-The section on \(R\)-algebras should add:
-
-- tensor algebra and its adjunction;
-- the free associative \(R\)-algebra on a set;
-- symmetric algebra and the free commutative \(R\)-algebra on a set;
-- free \(\mathcal O\)-algebras in a monoidal \(\infty\)-category;
-- the distinction between all algebra objects and free algebra objects.
-
-### Amendment 18.4 (Sheafification section)
-
-The sheafification theorem should be expanded to state that sheaves form a reflective localization of presheaves, with local objects characterized by the unit. Add the free abelian sheaf construction and the change-of-site contingency of Definition 7.5.
-
-### Amendment 18.5 (Free-module constructions on structured sets)
-
-Any undifferentiated description of “the \(R\)-algebra of an object of \(\mathcal C\)” should be replaced by:
+The phrase “the \(R\)-algebra of an object of \(\mathcal C\)” describes no construction. A construction of this kind states:
 
 1. a chosen structural functor \(U_{\mathcal C}:\mathcal C\to\mathbf{Set}\);
-2. the composite free \(R\)-module functor \(F_RU_{\mathcal C}\);
-3. the specific lift induced by the selected algebraic structure, when it exists;
-4. the codomain of that lift;
-5. optionally, the essential image and a theorem characterizing it.
+2. the composite free \(R\)-module functor \(F_RU_{\mathcal C}\) ([Definition 16.2](#def-underlying-free-module));
+3. the specific lift induced by the selected algebraic structure, when it exists ([Definition 16.3](#def-free-module-lift));
+4. the codomain of that lift ([Convention 17.1](#conv-construction-codomain-first));
+5. optionally, the essential image and a theorem characterizing it ([Convention 17.4](#conv-essential-image-characterization)).
 
-For monoids, the required objects are the monoid algebra functor, the functor of group-like elements, their adjunction, the essential-image factorization, and—under the connected-base hypothesis—the counit recognition theorem of Theorem 14.3.
+For monoids these are the monoid algebra functor ([Definition 13.1](#def-monoid-algebra-functor)), the functor of group-like elements ([Definition 13.3](#def-group-like-elements)), their adjunction ([Theorem 13.5](#thm-monoid-algebra-adjunction)), the factorization through the essential image, and, over a nonzero base ring with connected spectrum, the recognition by the counit ([Theorem 14.3](#thm-monoid-algebra-counit)).
 
-### Amendment 18.6 (Prohibited ambiguous substitutions)
+### Convention 17.6 (Invalid substitutions) {#conv-invalid-substitutions}
 
 The following substitutions are invalid:
 
