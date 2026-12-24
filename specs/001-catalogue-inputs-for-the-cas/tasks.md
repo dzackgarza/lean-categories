@@ -1023,7 +1023,7 @@ Budget: 1h
 Paths: `LeanCategories/Lattices/Valued/ValueFibers.lean`
 Budget: 0.5h
 
-- [ ] T710 id = "T710"
+- [x] T710 id = "T710"
     order = 68
     prerequisites = []
     requirements = ["FR-013"]
