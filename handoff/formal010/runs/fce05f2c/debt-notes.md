@@ -1,0 +1,8 @@
+# Debt findings of the reviews of this run, kept here until ai#209 is fixed (no row in debt.md before that)
+
+- D3 (design review 1): core-obligations.md, T008 item 3 asks for two published positive cardinality bodies; records/v1.3.md T008 item 2 publishes the one with the method address and validates the one with the functor address in a probe. Correction: core-obligations.md states the same as the record.
+- D4 (design review 1): records/v1.3.md, T025, the line `|{0,1,2}|  3` prints `Fintype.card`, which is not a published function. Correction: the record says so and names `mk_fin` in the comment.
+- S1 (specification review 1): computation-derivations.md, "occurrences only in types or proofs do not invent prerequisites", is too wide after T001. Closed by an edit in the commit of T001 (sentence and docstring of `computationUsesSlot`).
+- S2: interface.md section 10, Heads of `derive.coslice_two.select_point_0` and `_1`: add `obj.sets.fin`.
+- S3: interface.md section 10, "for the structure `Functor` only": also `Core`, `CoreHom`, `Iso` in the cardinality body. Consequence in cas-dsl: T161 item 3 and T509 (item 5 and the sentence "No published definition uses a record at this revision") have to admit these structures.
+- Analysis 1 (analysis-1.md): F2 (plan.md "Owner task dispatch" and core-obligations.md:5-7 name the research-plan route; commission e4b0e87f runs these tasks through owner-sdd), F5 (FR-011 names the exception Integration/RegistryConsumer, which `just test-registry-consumer` checks), F6 (record T042: the sentence on exit status 0 for `No result` is out of date since ai-review-ci fac7edf), F7 (T024 item 4: say whether TransportNameProbes is imported in All.lean). F1, F3 and F4 are corrected in the repair of analysis 1.

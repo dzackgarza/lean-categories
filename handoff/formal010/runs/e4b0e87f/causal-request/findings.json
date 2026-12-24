@@ -1,0 +1,36 @@
+{
+ "policies": [
+  {
+   "policy": "CAU-01",
+   "result": "pass",
+   "evidence": [
+    ".specify/workflows/runs/e4b0e87f/causal-request/causal-record.json",
+    ".specify/workflows/runs/e4b0e87f/causal-request/request.json",
+    ".specify/workflows/runs/e4b0e87f/causal-request/original-request.md",
+    ".specify/workflows/runs/e4b0e87f/evidence/state-at-f191df62.txt",
+    ".specify/workflows/runs/e4b0e87f/evidence/r1-milestone-probe-shared-tier.log",
+    ".specify/workflows/runs/e4b0e87f/evidence/counterevidence-1.md",
+    ".specify/workflows/runs/e4b0e87f/evidence/old-push-id-cold.log",
+    ".specify/workflows/runs/e4b0e87f/evidence/old-push-id-warm.log",
+    ".specify/workflows/runs/e4b0e87f/evidence/new-push-id-warm.log",
+    ".specify/workflows/runs/e4b0e87f/evidence/deliverables-at-cddca42.txt",
+    ".specify/workflows/runs/e4b0e87f/evidence/start-t041.log",
+    ".specify/workflows/runs/0145a7d1/evidence/t041-acc-file.log",
+    "specs/010-public-api-functorial-transport/records/v1.3.md@f191df62 (Order and commits; section T042 Write 1-5 and Accept; section T040; section T011 prerequisites)",
+    "specs/010-public-api-functorial-transport/tasks.md@f191df62 (Units 1-14, boxes and prerequisites)",
+    "justfile@f191df62 recipe test-push (shared tier on stdin refs, then lake build +M and lake lean per outgoing file and per direct importer, then lean-no-sorry)",
+    "Integration/RegistryConsumer/{lean-toolchain,lakefile.toml,lake-manifest.json}@f191df62 (v4.36.0, lean_categories from git rev main, packagesDir absent, no .lake)",
+    "git ls-files 'docs/evidence/**.lean' 'results/*.lean' '.tmp/*.lean' 'FC05*.lean' at f191df62: 19 files, each with an import or meta import of LeanCategories",
+    "docs/evidence/issue-248-fast-rich-feedback/consumer-workspace/lakefile.toml@f191df62 (second nested Lake package)",
+    "scripts/reference_graph.lean@f191df62 lines 22-28 (run_cmd writes LeanCategories/Tools/reference-graph.json on every elaboration)",
+    "git log --all on PublicTransport.lean, PublicTransportChecks.lean, TransportNameProbes.lean, Demo/PointedSets.lean at f191df62: no commits",
+    "git diff --stat e64a6454 f191df62: specs/010 documents only (probe O1 at e64a6454 holds for the code at f191df62)",
+    "https://github.com/dzackgarza/ai-review-ci/blob/ba88c1c/specs/005-lean-tiers-and-suite-guard/tasks.md (Unit 5 T010 open)",
+    "https://github.com/dzackgarza/ai-review-ci/blob/ba88c1c/tool-configs/qc-excludes.toml line 40 (archives)",
+    "https://github.com/dzackgarza/ai-review-ci/blob/ba88c1c/src/ai_review_ci/local_feedback.py line 71 (default local budget 60 s, explaining the No result line of O1)",
+    "https://github.com/dzackgarza/ai/blob/146fb3ac/spec-kit/workflows/README.md#systemic-investigation-and-repair-commissions",
+    ".specify/workflows/runs/e4b0e87f/workflow.yml gate isolate-root-cause"
+   ]
+  }
+ ]
+}

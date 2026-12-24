@@ -1,0 +1,50 @@
+# lean-categories state at f191df62771383ec48175d3123860ea35a7d4f14 (2026-12-24T11:25:10Z)
+## lean-toolchain
+leanprover/lean4:v4.38.0-rc2
+## mathlib rev in lake-manifest.json
+['b9095a9f31018f31a400966fcb15703a24e3623b']
+## T041 delivery
+f6dc64b6 test(algebra): state the monoid operation tests with the structure Aut (#264)
+## tasks.md v1.1/v1.3a/v1.3b boxes
+## Milestone v1.1: The monoid operation tests compile at the present Mathlib revision
+- [x] T041 id = "T041"
+## Milestone v1.3a: Finite sets, sums, products and pointed sets as a typed public interface
+- [ ] T042 id = "T042"
+- [ ] T001 id = "T001"
+- [ ] T002 id = "T002"
+- [ ] T003 id = "T003"
+- [ ] T004 id = "T004"
+- [ ] T005 id = "T005"
+- [ ] T006 id = "T006"
+- [ ] T007 id = "T007"
+- [ ] T008 id = "T008"
+- [ ] T024 id = "T024"
+- [ ] T025 id = "T025"
+## Milestone v1.3b: A separate package reads the published interface
+- [ ] T040 id = "T040"
+- [ ] T011 id = "T011"
+## T042 and T011 prerequisites (records/v1.3.md)
+31:## T042: Let the shared push tier build the outgoing modules and all their importers
+35-Prerequisites: T041, ai-review-ci 005 T010
+604:## T011: Check the published interface from the separate registry consumer
+608-Prerequisites: T001, T002, T003, T004, T005, T006, T007, T008, T024, T025
+## Integration/RegistryConsumer
+leanprover/lean4:v4.36.0
+7:name = "lean_categories"
+8:git = "https://github.com/dzackgarza/lean-categories.git"
+9:rev = "main"
+packagesDir ../../../../.local/share/lean/v4.33.0/packages
+[('lean_categories', '30c4ff73b81d9169df4ac5a726e4e6012d550e3c'), ('BrauerGroup', '54a54e35abf4c69fdef952100df57a8ec2bc1ea9'), ('mathlib', 'db584cd6d46c92f209a44c0f1c829460d327499d')]
+ls: cannot access 'Integration/RegistryConsumer/.lake': No such file or directory
+## ai-review-ci 005 T010 (origin/main ba88c1c)
+- [ ] T010 id = "T010"
+    order = 4
+    prerequisites = []
+    requirements = ["FR-011", "SC-006"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Check an importing file only where it can see the change, and name the others. Role: integration. Agent: frontier. Proves: a nested package that reads a published revision of the repository does not stop the check of the repository, and nothing is left out silently. Full text: [records/v1.2.md](records/v1.2.md), section T010."
+    acceptance = "```console\n$ just _prepare-test\n...\n$ uv run --no-project --python 3.14 --with pytest==9.1.1 python -m pytest -q tests/test_local_lean.py -m lean_boundary; echo $?\n...\n0\n$ grep -c \"Not checked\" README.md\n1\n```\nThe effect on the real repository is an acceptance item of `lean-categories` 010 T042, whose push of milestone size needs the built library."
+## shared excludes
+40:    "archives",
+## git log --all on the v1.3a deliverable paths (empty = none)

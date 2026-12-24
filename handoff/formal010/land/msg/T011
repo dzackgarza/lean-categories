@@ -1,0 +1,6 @@
+feat(catalogue): check the published interface from a separate package (#264)
+
+T011 of specs/010. `Integration/RegistryConsumer` resolves every published
+row, reads the twelve published bodies and applies the declarations.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

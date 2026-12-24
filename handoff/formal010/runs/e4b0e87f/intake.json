@@ -1,0 +1,26 @@
+{
+  "behavior": "lean-categories#264, milestones v1.1, v1.3a and v1.3b of feature 010: docs/toolchain.md records Lean v4.37.0 and Mathlib d9b52be; a push check (just test-push) that compiles all outgoing modules and their direct importers in one lake build and gives a result within 600 s; typed registry rows, checked bodies and proved laws for finite sets, sums, products, pointed sets, free pointing and the coslice under a two-element set; a separate package (Integration/RegistryConsumer) that reads that interface.",
+  "symptom": "At cddca42 none of these deliverables exists (docs/toolchain.md, PublicTransport.lean, TransportNameProbes.lean and Demo/PointedSets.lean are absent; Integration/RegistryConsumer pins v4.36.0). just test-file on MonoidOperationsTests.lean fails with 'The environment does not contain CategoryTheory.Aut.hom'. just test-push runs one lake build and one lake lean per module: 11 modules for Catalogue/Id.lean took 172 s cold and 38 s warm, against 6 s warm for one lake build of the same 11 targets.",
+  "operation": [
+    "just test-file LeanCategories/Catalogue/Semantics/Algebra/MonoidOperationsTests.lean",
+    "just test-push LeanCategories/Catalogue/Id.lean",
+    "speckit-flow start --feature specs/010-public-api-functorial-transport --tasks T041 dzackgarza/lean-categories#264"
+  ],
+  "environment": "Cloud Linux container, 4 cores; Lean leanprover/lean4:v4.37.0, Mathlib d9b52be35d67acc443d5524b8c8766ce6c777716; checkout /home/claude/lc-land at cddca42b8f434c2c38348e6705630a027a2d2f2e; speckit-flow built from dzackgarza/ai 146fb3ac.",
+  "starting_revision": "cddca42b8f434c2c38348e6705630a027a2d2f2e",
+  "ownership": "specs/010-public-api-functorial-transport/tasks.md",
+  "evidence": [
+    ".specify/workflows/runs/e4b0e87f/evidence/monoid-tests-at-cddca42.log",
+    ".specify/workflows/runs/e4b0e87f/evidence/old-push-id-cold.log",
+    ".specify/workflows/runs/e4b0e87f/evidence/old-push-id-warm.log",
+    ".specify/workflows/runs/e4b0e87f/evidence/new-push-id-warm.log",
+    ".specify/workflows/runs/e4b0e87f/evidence/candidate-147-new-recipe-all-cold.tsv",
+    "specs/010-public-api-functorial-transport/records/v1.1.md",
+    "specs/010-public-api-functorial-transport/records/v1.3.md",
+    "https://github.com/dzackgarza/lean-categories/issues/264"
+  ],
+  "reproduction": {
+    "kind": "reproduced",
+    "locator": ".specify/workflows/runs/e4b0e87f/evidence/monoid-tests-at-cddca42.log"
+  }
+}

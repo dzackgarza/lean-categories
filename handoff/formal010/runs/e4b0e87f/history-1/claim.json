@@ -1,0 +1,5 @@
+{
+  "kind": "narrative",
+  "premise": "At cddca42 the deliverables of milestones v1.1 and v1.3a of feature 010 (lean-categories#264) have never been committed, the existing Integration/RegistryConsumer package has none of the v1.3b changes of T011, MonoidOperationsTests.lean fails against the pinned Mathlib d9b52be because Aut is now a structure with field asIso, and test-push spends most of its time in one lake build and one lake lean per outgoing or importing module.",
+  "conclusion": "The missing behavior of lean-categories#264 is planned, unimplemented work, not a defect elsewhere. The push check cannot pass for two causes that its planned tasks own: T041 (the stale use of Aut in the one test file that nothing imports) and T042 (per-module Lake invocations in test-push). The owner is the task document specs/010-public-api-functorial-transport/tasks.md, executed through owner-sdd in its unit order T041, T042, T040, T001-T008, T024, T025, T011."
+}

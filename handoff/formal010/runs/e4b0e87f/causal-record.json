@@ -1,0 +1,60 @@
+{
+ "premises": [
+  "lean-toolchain pins leanprover/lean4:v4.38.0-rc2 and lake-manifest.json pins Mathlib b9095a9f31018f31a400966fcb15703a24e3623b (evidence/state-at-f191df62.txt).",
+  "T041's box is ticked and f6dc64b6 is on main; MonoidOperationsTests.lean compiles at that commit (T041 run 0145a7d1 evidence/t041-acc-file.log).",
+  "In tasks.md at f191df62 the boxes of T042, T001-T008, T024, T025 (v1.3a), T040 and T011 (v1.3b) are open; T042's prerequisites are T041 and ai-review-ci 005 T010; T011's are T001-T008, T024, T025; T040's is lean-cas-dsl-leaf-contracts 002 T023.",
+  "test-push at f191df62 (justfile) calls the shared push tier when refs are on stdin and then runs lake build +M and lake lean M.lean for every outgoing module and every direct importer, then lean-no-sorry.",
+  "Integration/RegistryConsumer has its own lean-toolchain (v4.36.0), a lakefile that requires lean_categories from git at rev main, a manifest packagesDir that does not exist here, and no .lake.",
+  "19 tracked Lean files under docs/evidence, results, .tmp and the repository root (FC05*) and the issue-248 consumer workspace import library modules (records/v1.3.md section T042, step 3).",
+  "ai-review-ci 005 T010 is open at ai-review-ci ba88c1c; ai-review-ci tool-configs/qc-excludes.toml already lists archives."
+ ],
+ "live_explanations": [
+  "E1: the push check of a milestone fails only because of per-module Lake invocations (the account of the previous commission).",
+  "E2: the shared tier refuses any push whose import closure reaches an unprepared nested Lake package.",
+  "E3: the refusal comes from the test-push wrapper of lean-categories, not from the shared tier.",
+  "E4: the v1.3a deliverables existed and were lost or reverted rather than never implemented.",
+  "E5: the commission's original operation and unit order still hold after 20a30e90 and f191df62."
+ ],
+ "predictions": [
+  "If E1: the shared tier alone, on the milestone probe, gives a Lean result or a time-budget No result, with no other refusal.",
+  "If E2: the shared tier alone, on a change of CatalogueRegistration.lean, reports check unavailable naming Integration/RegistryConsumer.",
+  "If E3: running ai-review-ci's lean.just test-push directly, without the lean-categories recipe, exits 0.",
+  "If E4: some ref has commits touching the v1.3a deliverable paths.",
+  "If E5: records/v1.3.md section T042 keeps a test-push MODULES parameter, and T040 keeps T042 as its prerequisite."
+ ],
+ "observations": [
+  "O1: clone of e64a6454 with theorem pushProbe : True := trivial appended to LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean; just -f ~/ai-review-ci/justfiles/lean.just -d . test-push < /dev/null exits 1 with 'ERROR: check unavailable: the Lean dependencies of Integration/RegistryConsumer are not prepared' after 'No result: Lean: the time budget ended before Lake compiled 1 changed and 137 importing file(s)' (evidence/r1-milestone-probe-shared-tier.log).",
+  "O2: the earlier O4 (evidence/old-push-id-cold.log, old-push-id-warm.log, new-push-id-warm.log) still holds for the per-module cost: 38 s against 6 s for the same 11 targets with every module built.",
+  "O3: at f191df62, git log --all on LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean, .../Foundation/PublicTransportChecks.lean, LeanCategories/Catalogue/Registry/TransportNameProbes.lean and LeanCategories/Demo/PointedSets.lean prints nothing (evidence/state-at-f191df62.txt); the same held at cddca42 (evidence/deliverables-at-cddca42.txt).",
+  "O4: records/v1.3.md at f191df62, section T042: the recipe has no parameter and the acceptance is just test-push plus five refusal cases and a milestone push with a Not checked line; T040 is in v1.3b with prerequisite leaf-contracts 002 T023 (evidence/state-at-f191df62.txt; evidence/counterevidence-1.md)."
+ ],
+ "eliminations": [
+  "E1 eliminated by O1: the shared tier refuses for an unprepared nested package independently of the per-module invocations.",
+  "E3 eliminated by O1: the refusal occurs with ai-review-ci's recipe called directly.",
+  "E4 eliminated by O3.",
+  "E5 eliminated by O4 (counterevidence-1.md)."
+ ],
+ "claim": {
+  "kind": "narrative",
+  "premise": "At lean-categories f191df62 (Lean v4.38.0-rc2, Mathlib b9095a9f) T041 is delivered (f6dc64b6) and the deliverables of milestones v1.3a and v1.3b of feature 010 (lean-categories#264) have never been committed. test-push calls the push tier of ai-review-ci and then runs one lake build and one lake lean per outgoing or directly importing module. The import closure of the v1.3a paths contains 19 archived Lean files and two nested Lake packages; the shared tier refuses the unprepared nested package Integration/RegistryConsumer, which takes this library from git at main, as 'check unavailable'.",
+  "conclusion": "The missing behavior of lean-categories#264 is planned, unimplemented work, not a defect elsewhere. The push check of a v1.3a milestone cannot pass for causes that planned tasks own: T042 (per-module Lake invocations in test-push; archived files and the issue-248 workspace in the push closure; a push-time write of reference-graph.json), with its prerequisite ai-review-ci 005 T010 (importing files of a nested package that takes the library from a published revision are left out and named on a Not checked line). The owner is the task document specs/010-public-api-functorial-transport/tasks.md, executed through owner-sdd in its unit order T041, T042, T001-T008, T024, T025, T011; T040 waits for lean-cas-dsl-leaf-contracts 002 T023 and is not in this assignment."
+ },
+ "owner": {
+  "kind": "product",
+  "locator": "specs/010-public-api-functorial-transport/tasks.md"
+ },
+ "evidence": [
+  ".specify/workflows/runs/e4b0e87f/evidence/state-at-f191df62.txt",
+  ".specify/workflows/runs/e4b0e87f/evidence/r1-milestone-probe-shared-tier.log",
+  ".specify/workflows/runs/e4b0e87f/evidence/counterevidence-1.md",
+  ".specify/workflows/runs/e4b0e87f/evidence/old-push-id-cold.log",
+  ".specify/workflows/runs/e4b0e87f/evidence/old-push-id-warm.log",
+  ".specify/workflows/runs/e4b0e87f/evidence/new-push-id-warm.log",
+  ".specify/workflows/runs/e4b0e87f/evidence/deliverables-at-cddca42.txt",
+  ".specify/workflows/runs/e4b0e87f/evidence/start-t041.log",
+  "specs/010-public-api-functorial-transport/records/v1.3.md",
+  "specs/010-public-api-functorial-transport/tasks.md",
+  "https://github.com/dzackgarza/ai-review-ci/blob/ba88c1c/specs/005-lean-tiers-and-suite-guard/tasks.md",
+  "https://github.com/dzackgarza/ai/blob/146fb3ac/spec-kit/workflows/README.md#systemic-investigation-and-repair-commissions"
+ ]
+}

@@ -1,0 +1,7 @@
+Push syntax: 0 file(s) checked; 0 syntax error(s); 0 file(s) not checked; 0 environment failure(s).
+No result: Lean: the time budget ended before Lake compiled 1 changed and 137 importing file(s); compiled modules are kept for the next run
+ERROR: check unavailable: the Lean dependencies of Integration/RegistryConsumer are not prepared: lean_categories is not checked out at the locked revision; BrauerGroup is not checked out at the locked revision; mathlib is not checked out at the locked revision; checkdecls is not checked out at the locked revision; plausible is not checked out at the locked revision; LeanSearchClient is not checked out at the locked revision; importGraph is not checked out at the locked revision; proofwidgets is not checked out at the locked revision; aesop is not checked out at the locked revision; Qq is not checked out at the locked revision; batteries is not checked out at the locked revision; Cli is not checked out at the locked revision. Prepare them once with the repository's own setup recipe, or with: just -f ~/ai-review-ci/justfiles/lean.just -d Integration/RegistryConsumer _lean-build
+Push feedback: 1 defect(s) that this change introduces. Full suites run in CI.
+error: recipe `_local-check` failed on line 7 with exit code 1
+error: recipe `test-push` failed on line 9 with exit code 1
+rc=1 60s

@@ -1,0 +1,33 @@
+{"workflow_id": "systemic-investigation",
+ "run_id": "e4b0e87f",
+ "phase": "causal",
+ "owner":
+ {"locator": "specs/010-public-api-functorial-transport/tasks.md",
+  "kind": "product"},
+ "files":
+ {"original-request.md":
+  "c1f4a701e0df9604d62a1f92d23dddc21f12819a182a2b9f8c06c15c2cdcea39",
+  "causal-record.json":
+  "0c8159ad4e76c99a71d8f7d1a29153447d1066702044d23bc20b82adf44807cb"},
+ "evidence":
+ [".specify/workflows/runs/e4b0e87f/evidence/state-at-f191df62.txt",
+  ".specify/workflows/runs/e4b0e87f/evidence/r1-milestone-probe-shared-tier.log",
+  ".specify/workflows/runs/e4b0e87f/evidence/counterevidence-1.md",
+  ".specify/workflows/runs/e4b0e87f/evidence/old-push-id-cold.log",
+  ".specify/workflows/runs/e4b0e87f/evidence/old-push-id-warm.log",
+  ".specify/workflows/runs/e4b0e87f/evidence/new-push-id-warm.log",
+  ".specify/workflows/runs/e4b0e87f/evidence/deliverables-at-cddca42.txt",
+  ".specify/workflows/runs/e4b0e87f/evidence/start-t041.log",
+  "specs/010-public-api-functorial-transport/records/v1.3.md",
+  "specs/010-public-api-functorial-transport/tasks.md",
+  "https://github.com/dzackgarza/ai-review-ci/blob/ba88c1c/specs/005-lean-tiers-and-suite-guard/tasks.md",
+  "https://github.com/dzackgarza/ai/blob/146fb3ac/spec-kit/workflows/README.md#systemic-investigation-and-repair-commissions"],
+ "directory":
+ "/home/claude/lc-land/.specify/workflows/runs/e4b0e87f/causal-request",
+ "claim":
+ {"premise":
+  "At lean-categories f191df62 (Lean v4.38.0-rc2, Mathlib b9095a9f) T041 is delivered (f6dc64b6) and the deliverables of milestones v1.3a and v1.3b of feature 010 (lean-categories#264) have never been committed. test-push calls the push tier of ai-review-ci and then runs one lake build and one lake lean per outgoing or directly importing module. The import closure of the v1.3a paths contains 19 archived Lean files and two nested Lake packages; the shared tier refuses the unprepared nested package Integration/RegistryConsumer, which takes this library from git at main, as 'check unavailable'.",
+  "kind": "narrative",
+  "conclusion":
+  "The missing behavior of lean-categories#264 is planned, unimplemented work, not a defect elsewhere. The push check of a v1.3a milestone cannot pass for causes that planned tasks own: T042 (per-module Lake invocations in test-push; archived files and the issue-248 workspace in the push closure; a push-time write of reference-graph.json), with its prerequisite ai-review-ci 005 T010 (importing files of a nested package that takes the library from a published revision are left out and named on a Not checked line). The owner is the task document specs/010-public-api-functorial-transport/tasks.md, executed through owner-sdd in its unit order T041, T042, T001-T008, T024, T025, T011; T040 waits for lean-cas-dsl-leaf-contracts 002 T023 and is not in this assignment."},
+ "binding": {"domain": "software"}}

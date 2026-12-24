@@ -1,0 +1,11 @@
+{
+  "inputs": {
+    "work_unit": "dzackgarza/lean-categories#264",
+    "intake_result": "",
+    "isolate_result": "",
+    "await_review_result": "",
+    "diagnosis_result": "",
+    "commission_result": "sealed",
+    "verify_result": ""
+  }
+}

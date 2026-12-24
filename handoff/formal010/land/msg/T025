@@ -1,0 +1,8 @@
+feat(catalogue): give an isomorphism of sets by two inverse maps (#264)
+
+T025 of specs/010. The constructor takes two maps with both inverse laws;
+`theorem coreMaps` states its laws and that cardinality is a functor on
+isomorphisms. `Demo/PointedSets.lean` prints the values of the
+constructions of v1.3a.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

@@ -1,0 +1,22 @@
+$ cat Integration/RegistryConsumer/lean-toolchain
+leanprover/lean4:v4.36.0
+$ grep -rc v4.36.0 Integration/RegistryConsumer/README.md Integration/RegistryConsumer/lakefile.toml
+Integration/RegistryConsumer/lakefile.toml:1
+Integration/RegistryConsumer/README.md:1
+$ grep -n 'resolvedIds' Integration/RegistryConsumer/RegistryConsumer.lean
+30:def resolvedIds : List String := ["cat.sets", "fun.sets.list", "cell.sets.list.unit"]
+40:  for id in resolvedIds do
+$ grep -c test-registry-consumer justfile
+0
+$ git log --all --oneline -- LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean docs/toolchain.md LeanCategories/Catalogue/Registry/TransportNameProbes.lean LeanCategories/Demo/PointedSets.lean | wc -l
+0
+$ git log origin/main --oneline -- Integration/RegistryConsumer
+07082c2a fix(integration): the registry consumer uses the toolchain of main
+80e1f007 fix(integration): the registry consumer takes the head of main
+be2bc4d9 Correct the release-pin documentation to Lake's `rev` field (#49)
+48f61392 Pin the consumer at the revision carrying the completed reference check (#49)
+426dcf4e Strengthen the consumer's acceptance evidence and document reproduction (#49)
+fe6901d4 Pin the downstream consumer to a remote revision (#49)
+153c3afd Ship the registry snapshot and a worked downstream consumer (#49)
+$ git rev-parse HEAD
+cddca42b8f434c2c38348e6705630a027a2d2f2e

@@ -1,0 +1,10 @@
+# Counterevidence 1 against commission c3859f59 (lean-categories#264)
+
+Recorded 2026-12-24 after lean-categories 20a30e90 (specification repair of feature 010) and the analysis of T042 run 2c793fb1.
+
+1. The original operation `just test-push LeanCategories/Catalogue/Id.lean` no longer exists. records/v1.3.md §T042 at 20a30e90 replaces the recipe `test-push` and its `MODULES` parameter by a wrapper around the push tier of ai-review-ci; its acceptance is `just test-push` at the commit, five refusal cases in a clone, and one milestone-sized push (CatalogueRegistration.lean, at least 130 importers, under 600 s). records/v1.1.md §T042 is gone.
+2. The unit order of the conclusion, "T041, T042, T040, T001-T008, T024, T025, T011", is falsified: T040 moved to milestone v1.3b with the prerequisite lean-cas-dsl-leaf-contracts 002 T023 (open) and no longer depends on T042; T001 has no prerequisite; T025 needs T024 and T042 (tasks.md at 20a30e90).
+3. The causal claim "The push check cannot pass for two causes that its planned tasks own: T041 … and T042" is incomplete. A third cause: the import closure of the v1.3a paths contains the nested Lake packages Integration/RegistryConsumer and docs/evidence/issue-248-fast-rich-feedback/consumer-workspace, which the shared tier refuses as unprepared. Reproduced on a clone of e64a6454 with `theorem pushProbe : True := trivial` appended to LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean: `just -f ~/ai-review-ci/justfiles/lean.just -d . test-push` exited 1 with "ERROR: check unavailable: the Lean dependencies of Integration/RegistryConsumer are not prepared" (2c793fb1 evidence/r1-milestone-probe-shared-tier.log; analysis 2 finding R1). No task of the assignment owns it; the specification thread is adding one.
+4. The premise's toolchain fact is stale: main pins Lean v4.38.0-rc2 and Mathlib b9095a9f (34d4f87f, #272), not d9b52be. T041 is delivered (f6dc64b6) and verified at that commit.
+
+The owner (specs/010-public-api-functorial-transport/tasks.md) is unchanged. A new commission is to be sealed from isolation with the repaired route once R1's task is on main.
