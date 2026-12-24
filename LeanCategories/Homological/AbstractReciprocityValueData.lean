@@ -47,7 +47,7 @@ def abstractReciprocityValueOfPrimeData
     (norm : ASigma → AK)
     (N : Subgroup AK)
     (π : primeElements) :
-    formationNormQuotientData AK N :=
+    AK ⧸ N :=
   QuotientGroup.mk (norm π.1)
 
 /-- Raw reciprocity map obtained after supplying a prime choice in every
@@ -65,7 +65,7 @@ def abstractReciprocityMapFromPrimeChoiceData
     (norm : (σ : Frob) → fixedFieldCoefficients σ → AK)
     (chosenPrime : (σ : Frob) → primeElements σ)
     (N : Subgroup AK) :
-    Frob → formationNormQuotientData AK N :=
+    Frob → AK ⧸ N :=
   fun σ =>
     abstractReciprocityValueOfPrimeData
       (primeElements σ) (norm σ) N (chosenPrime σ)
