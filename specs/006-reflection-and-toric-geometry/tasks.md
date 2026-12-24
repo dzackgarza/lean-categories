@@ -62,7 +62,7 @@ Budget: 2h
 ### Unit 2: T515
 Paths: LeanCategories/Lattices/Valued/FoldingNegativeIdentity.lean
 Budget: 1h
-- [ ] T515 id = "T515"
+- [x] T515 id = "T515"
     order = 2
     prerequisites = []
     requirements = ["FR-001"]
