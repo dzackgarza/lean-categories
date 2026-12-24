@@ -171,7 +171,7 @@ Proves: after a loss no second process runs beside the first one
 In both tests the record of the old owner has its final status and the time of the release, and at no moment do two owners of the workspace run.
 
 ### Accept
-- `python3 -m unittest discover -s tests -p test_lean_admission.py -k test_core_resident` ends with `OK`.
+- `python3 -m unittest discover -s tests -p test_lean_admission.py -k test_core_resident` ends with `Ran 6 tests` and `OK`.
 - `just test-push` exits 0.
 
 # Milestone v2.12a: Measured feedback on an edit of the finite core
@@ -187,7 +187,7 @@ Prerequisites: T009, T011, T015, T021, T022, T602, T603
 Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean, docs/beam-feedback.md, COMPLAINTS.md, records/timing/**
 Requirements: FR-009
 Catalogue items: 001.diagonal, 062.limits
-Proves: an edit of a definition file is checked within the time limit of an edit
+Proves: the time of an edit of a definition file is known
 
 ### Write
 The edit is a new law of the diagonal of T009. With the owner of T015 running:
@@ -203,10 +203,10 @@ The edit is a new law of the diagonal of T009. With the owner of T015 running:
 5. Run `just test-file` on both files after the owner has been released.
 6. Write the section "Measured edit of the finite core" of `docs/beam-feedback.md`: one row for each of the steps 2 to 5 with the revision, the toolchain, `cold` or `warm`, the duration from the shared record and the run identity. The time for step 5 includes the admission wait.
 
-No limit is changed. The result of this task is the measurement, whether the time is below the limit or not. A step that needs more than 60 seconds is reported in the table with this time and the result `over the limit`, and is entered in `COMPLAINTS.md` with the module that takes it.
+No limit is changed. The result of this task is the measurement, whether the time is below the limit or not. A step that needs more than 60 seconds is reported in the table with this time and the result `over the limit`, and is entered in `COMPLAINTS.md` with the module that takes it. In this case SC-007 of the [specification](../spec.md) stays open, and the section of `docs/beam-feedback.md` says so. The task that wrote the slow module owns the correction: T009, T010 or T608 for `PublicTransportExtensions.lean`, T012 for `PublicTransportExtensionChecks.lean`, and the task in the column "Written by" of the interface for a module below them. The workflow adds a task that divides this module and repeats T013.
 
 ### Accept
-- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean` exits 0. If it ends with `No result` at its limit instead, then `lake lean` of this file exits 0, the row of step 5 has the result `over the limit`, and `COMPLAINTS.md` has the entry.
+- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean` exits 0. If it ends with `No result` at its limit instead, then `LEAN_TEST_TIMEOUT=600s just test-file` with the same file exits 0, the row of step 5 has the result `over the limit`, and `COMPLAINTS.md` has the entry.
 - The section has the five recorded run identities, and `just timing-history test-file` lists the runs of step 5.
 - `just test-commit` exits 0.
 
@@ -229,7 +229,7 @@ Proves: a changed library is used at its new revision and never at an old one
 
 ### Write
 1. Before the update add to `Integration/RegistryConsumer/RegistryConsumer.lean`, at the revision before T013, an `example` that uses `diagonal_swap`. Run `just test-registry-consumer` and record that it fails with an unknown identifier: the old build does not contain the law.
-2. Update the revision of lean-categories in `lake-manifest.json` with `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update lean_categories` to the pushed revision of v2.12a, which contains the commit of T013, and run `just test-registry-consumer` again; it passes.
+2. Update the revision of lean-categories in `lake-manifest.json` with `LEAN_ADMISSION_BUDGET=300s scripts/lean-admission.sh env -C Integration/RegistryConsumer MATHLIB_NO_CACHE_ON_UPDATE=1 lake update lean_categories` to the pushed revision of v2.12a, which contains the commit of T013, and run `just test-registry-consumer` again; it passes.
 3. Add both runs to the table of T013, with the revision of the library that each of them used.
 
 The time of an answer of the language on the changed library is measured by cas-dsl 002 T288 with a limit of 2 seconds after the start of the session. It is a separate time and is not added to the times of this table.

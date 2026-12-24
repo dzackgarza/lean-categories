@@ -298,6 +298,8 @@ names/types, provider order or available implementations. The actual cardinality
 method/functor alias requires an addressed positive and an unaddressed negative
 case, rejected before native invocation, as specified in the source record.
 
+A constructor or a field of a structure whose data are objects and maps of registered
+categories is no computational leaf: the consumer keeps the data and returns a part.
 After expanding transparent helpers, any remaining private/unregistered
 computational leaf, missing whole-source API, unresolved dependent endpoint or
 unsupported expression is rejected before native invocation. Current slot-use
@@ -319,13 +321,14 @@ The required finite comparison components are actual morphism families in their
 target categories. T007 publishes those families through the existing morphism
 reference and checked-body interface, retaining the owning cell and its full
 dependent endpoints. C14 uses identity components. The FinPointed-specific
-Arrow component publication remains in T010 and T022; it assembles the supplied
-component maps using the initial generic public square interfaces. Its concrete
+Arrow component publication remains in T608 and T022; it assembles the supplied
+component maps with the constructor and the accessors that T010 registers at pointed
+sets. Its concrete
 constructor-component control is the existing `arrowIdentityComparison` at
-FinPointed: the component at f is the identity square on f. T010 publishes that
+FinPointed: the component at f is the identity square on f. T608 publishes that
 whole family with an exact morphism reference and checked body through the
-existing morphism interface; the initial generic identities and square APIs
-supply its computations. A
+existing morphism interface; the initial identities
+supply its computations, and the square only keeps them. A
 constructor path or composite cell identifier does not grant native execution;
 the common evaluator applies the checked body until genuine primitive calls
 remain. This does not assert that an arbitrary higher cell is already a public
@@ -350,7 +353,7 @@ The fixed public operations are:
 | Finite sets | Empty and singleton objects, and public parameterized choices $S(X,Y)$ of coproduct and $P(X,Y)$ of product, with their injections/projections, map actions and universal operations at those exact chosen endpoints; finiteness closure. |
 | Pointed sets | Construction from a set $X$ and a point $x:1\to X$; the underlying-set operation; the selected-point operation; construction of a pointed map from a map and its point-preservation law; the underlying-map operation. |
 | Finite core and cardinality regression | Selected finite-set isomorphisms expose forward and inverse maps and both inverse laws. The existing cardinality functor supplies its finite object observation/comparison and map action into the discrete cardinal target. Only this finite public interface is a core prerequisite; broad Core(Sets)/Cardinals versions remain later. |
-| Generic category constructions | Composition of functors; the generic parameterized arrow constructor and its public source/target/defining-map and square-component families, already available in the initial primitive/derived closure; the core construction when an operation's declared domain requires isomorphisms. The FinPointed-specific source addition and its composed operation are published only in the separate extension pin. |
+| Generic category constructions | Composition of functors; the generic parameterized arrow constructor and its source/target/defining-map and square-component families, defined for every category and registered at sets in the initial interface; the core construction when an operation's declared domain requires isomorphisms. The FinPointed-specific source with its constructors and accessors, whose bodies only make a structure or return its data, and its composed operation are published only in the separate extension pin. |
 
 ### Parameterized chosen constructions
 
@@ -578,7 +581,7 @@ after the number marks the parts that this repository pushes separately.
 | v1.3b | T040, T011 | One Lean toolchain and one Mathlib revision for all repositories, and the separate package that reads the pushed interface. |
 | v1.15 | T020 | The snapshot of the published rows with which later mathematics is compared. |
 | v1.17a | T009, T021 | The diagonal of a pointed set, for the frozen consumer. |
-| v1.17b | T010, T022 | The category of arrows of pointed sets and its composed operation. |
+| v1.17b | T010, T608, T022 | The category of arrows of pointed sets with its two functors, its composed operation and the obligations. |
 | v1.18a | T012 | The publication of both extensions. |
 | v1.18b | T605, T023, T016, T606 | The import of that publication by a separate package, the final baseline, and the choice of two further pieces of mathematics after it is fixed. |
 | v1.18c | T017 | Their proofs and additive publication. |
@@ -593,7 +596,7 @@ version 3 and T034 for bilinear modules with and without a basis in version 4, e
 the constructions that it uses. The functors of these tests pass the
 report of parallel routes of [feature 013](../013-obligations-and-routes/).
 
-Each published part has a file in `LeanCategories/Demo/` whose output shows the values
+Each published part that registers rows has a file in `LeanCategories/Demo/` whose output shows the values
 of its constructions in mathematical notation: `PointedSets.lean` (v1.3a),
 `Diagonal.lean` (v1.17a), `Arrows.lean` (v1.17b) and `Independent.lean` (v1.18c). It is
 run with `lake env lean`.

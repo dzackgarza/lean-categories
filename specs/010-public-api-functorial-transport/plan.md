@@ -93,7 +93,7 @@ The number of a milestone in the first column is the same in all repositories.
 | v1.15, runtime baseline | cas-dsl 001 T168, after T020 | The consumer implements the initial witness and records its baseline. |
 | v1.15, formal baseline | T020, after T011 and 013 T016 | The snapshot of the published rows and the script that shows that a later revision only adds rows. |
 | v1.17a, diagonal | T009, T021 | The diagonal is published after the baseline of cas-dsl 001 T168, and T021 shows with the snapshot of T020 that the registry only grew. The later tasks of cas-dsl and of the contract use this publication. Its body uses the initial interface unchanged. The fixed source text of the question is written in cas-dsl by its test role. |
-| v1.17b, arrows of pointed sets | T010, T022 | The new source category and its composed operation are published in the same way. |
+| v1.17b, arrows of pointed sets | T010, T608, T022 | T010 defines the new source category, registers its constructors, accessors and two functors with their bodies, and answers the pair of routes. T608 adds the composed operation and the obligation rows of the diagonal, the domain and the codomain, for which it needs 013 T012. T022 publishes them in the same way. |
 | v1.18a, statement of both extensions | T012 | The definitions and laws of both extensions, and the examples that separate them from other constructions, are one checked statement. cas-dsl 001 T182 fixes the final base with it. |
 | v1.18b, independent choices | T605, T023, T016, T606 | T605 reads the statement of T012 from the separate package. After cas-dsl 001 T182 has fixed the final base, T023 records its formal part, T016 chooses a new derived construction and T606 a new source category. |
 | v1.18c, independent mathematics | T017 | The proofs of both choices are published as an addition. The test role of cas-dsl fixes the questions and expected relations before the leaves implement them, and an independent task runs both trials on the unchanged base. A change of the base invalidates the two choices; the base is then fixed again and new choices are made. |
@@ -154,7 +154,10 @@ derived bodies and T011 releases them. The current validator checks complete
 types, proofs and use of the listed slots. Cas-dsl T161/T163 additionally check
 all computational public heads and slots exposed by the same term, expanding
 transparent helpers and rejecting remaining unregistered/private leaves, missing
-source APIs and unsupported expression forms. They interpret dependent ordinary
+source APIs and unsupported expression forms. The constructor and the fields of a structure
+are the one exception: T509 of cas-dsl, which is older than its freeze, keeps the data,
+so the arrows of pointed sets need no new computation. `BodyHeads.checkBodies` of T009
+checks the same rule in this repository. They interpret dependent ordinary
 Lean application and find a finite grounded tree across all alternatives. No
 second call language, signature table or category-specific interpreter is added.
 Exact tagged references survive that interpretation: a shared declaration head
@@ -177,12 +180,11 @@ types. The chosen-product comparisons obey the same distinction.
 T007 publishes the required finite comparison components as genuine morphism
 families through the existing morphism reference and checked-body interface,
 retaining their cell ownership and exact endpoints. C14 components reduce to
-identity; T010 and T022 publish the FinPointed-specific Arrow comparison using its
-supplied left/right component maps and the initial generic public square
-constructor. The concrete extension control is the component family of the
+identity; T608 and T022 publish the FinPointed-specific Arrow comparison using its
+supplied left/right component maps and the square constructor that T010 registers. The concrete extension control is the component family of the
 existing `arrowIdentityComparison` at FinPointed: the identity square on each
 arrow, with its exact morphism reference and whole-family checked body. It
-uses the initial generic identities and square APIs and introduces no primitive.
+uses the initial identities and introduces no primitive.
 No constructor path grants a native
 component operation. Ordinary checked application of lawful comparison values
 must reduce to the admitted public calls. General higher-cell domains remain
@@ -219,7 +221,7 @@ packet format, forwarding table, or memory of how an object was constructed.
 | cas-dsl 001 T161, T163, T165–T168 | The corresponding public signatures, executable derivations, laws and comparisons delivered by T011. |
 | cas-dsl 001 T168 | T011 and the snapshot of T020. T009 waits for T168, so both extensions are published after the baseline exists. |
 | cas-dsl 001 T180 | Completed T011 and T021, which publishes the diagonal of T009. |
-| cas-dsl 001 T179 | Completed T011, T021 and T022, which publishes the arrow category of T010. |
+| cas-dsl 001 T179 | Completed T011, T021 and T022, which publishes the arrow category of T010 and T608. |
 | cas-dsl 001 T171, T169 | T021 and T022, which T179 has already read. The statement of T012 follows later and is no prerequisite, and the measured feedback of T013 is version 2. |
 | cas-dsl 001 T182, final base | T012, and the acceptance of the fixed examples in cas-dsl 001 T169. No further mathematics is chosen before it. T023 records the formal part of the base, and the choices T016 and T606 follow T023. |
 | cas-dsl 001 T357, T183 | The definitions and laws of the two choices from T017. T183 states from them the questions and expected relations before affected native work. |
@@ -233,7 +235,7 @@ A separate implementer is commissioned in each owning repository. A coordinator
 cannot satisfy a missing formal prerequisite by writing a kernel or leaf
 substitute. Keep the parent task open while its owner task or publication is
 incomplete. The formal owner finishes T011 before the initial native witness.
-T009 and T010 remain absent from the initial release and unexposed to baseline
+T009, T010 and T608 remain absent from the initial release and unexposed to baseline
 development. After cas-dsl 001 T168 has recorded that baseline, T021 and T022
 publish them for the unchanged runtime. Isolated formal work may precede the
 baseline. This order prevents a cycle between the baseline and its extensions
@@ -298,16 +300,15 @@ the actual generating owners and the existing checked-derivation mechanism.
 Its fixed assertion groups and complete mathematical obligations are in
 [the task document](tasks.md).
 The initial focused target is
-`lake lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean`;
+`just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean`;
 the independent extension uses
-`lake lean LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`.
+`just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensionChecks.lean`.
 T001/T008/T011 also use the existing
-`lake lean LeanCategories/Catalogue/Registry/ComputationProbes.lean`
+`just test-file LeanCategories/Catalogue/Registry/ComputationProbes.lean`
 for the exact registry extension and addressed/ambiguous controls. None of these
 new planned source targets is claimed to exist or pass at the planning baseline.
-Execute each displayed selector through the existing admitted producer, using
-`just test-file <module>` or its already admitted equivalent. It does not
-authorize a separate Lean process outside admission. The later mathematical
+`just test-file` runs under the shared admission. No task starts a Lean process
+outside it. The later mathematical
 proof workflow retains independent kernel replay using native Lake's `--paranoid`
 option at the bound target. New declarations also update their existing
 foundational-definition or corpus-mapping row and All.lean import as M9/M11

@@ -205,7 +205,7 @@ mathematical binding/telescope facts do not depend on native availability.
    the actual kernel controls are owned by cas-dsl T161/T163, not a prerequisite
    on their later runtime execution before T011 publication.
 
-## T009, T010 and T013 — the actual new source publication
+## T009, T010, T608 and T013: the actual new source publication
 
 After the T168 working baseline is recorded, independently publish the new
 `CasCatalogue.Foundation.PublicTransportExtensions.diagonal` at
@@ -236,18 +236,22 @@ T013 measures how long this edit takes until the importing file is checked
 again. The baseline that cas-dsl T169 freezes does not contain this law. The
 time of a formal edit and the time of a warm notebook cell are two measurements.
 
-For T010 publish the new `Arrow(FinPointed)` source and the functor
+T010 publishes the new `Arrow(FinPointed)` source with its two constructors, the five
+operations that return a part, and the domain and codomain functors. T608 publishes the functor
 `D : Arrow(FinPointed) ⥤ Arrow(FinPointed)` with
 `D.obj(a:A⟶B) := Arrow.mk(δ_A : A⟶Ppt(A,A))`. For a square
 `(u:A⟶A′,v:B⟶B′)`, require
 `D.map(u,v) := (u, Ppt.map(u,u))`; its square equation is exactly
 `Ppt.map(u,u)∘δ_A=δ_A′∘u`. Require `D.map id=id` and
-`D.map(g∘f)=D.map g∘D.map f` at these exact dependent endpoints. The
-initial generic Arrow accessors supply all four object/component parameters. Also publish the component of
+`D.map(g∘f)=D.map g∘D.map f` at these exact dependent endpoints. T010
+publishes the source, the target, the defining map and the two components at this category, because the rows
+of T001 for the general definitions exist at sets only. Their bodies are the fields of the structure of an
+arrow and of a square, and those of the two constructors are its constructors. T608 also publishes the component of
 `arrowIdentityComparison` at this source as the actual identity square
 `(id_A,id_B)`, with both inverse equations and naturality in every square.
 `arrowPointedCompositeLaws` requires these actions, equations and full-family
-checked bodies. It introduces no new primitive or special native Arrow solver.
+checked bodies. It introduces no new primitive and no special native Arrow solver: a consumer keeps the parts of an arrow and of a
+square, and every computation is one of pointed maps.
 
 ## T024 — names of functors
 
@@ -289,10 +293,12 @@ to the full subcategory.
 
 T011 publishes exactly the typed initial interfaces above through existing
 registry entries and `normalized_computation_derivation`. T021 publishes the
-extension of T009, which cas-dsl T169 reads, and T022 the extension of T010,
+extension of T009, which cas-dsl T169 reads, and T022 the extension of T010 and T608,
 which lean-cas-dsl-leaf-contracts 002 T031 reads. T012 fixes one revision that
-contains both; cas-dsl T182 and lean-cas-dsl-leaf-contracts 002 T032 read it. At
-each release, the fresh
+contains both; cas-dsl T182 and lean-cas-dsl-leaf-contracts 002 T032 read it. A
+package can pin a pushed revision only. T011 therefore makes the following check for
+the initial interface, and T605 makes it for both extensions at the revision of T012;
+T021, T022 and T012 have no check of their own from outside. The fresh
 `Integration/RegistryConsumer` import at the actual compiler/source tuple must:
 resolve every enumerated exact reference; instantiate every declared parameter
 at its true type; consume all fixed statement fields; read the actual checked

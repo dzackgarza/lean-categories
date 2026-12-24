@@ -1,6 +1,6 @@
 # Interface: finite sets, sums, products, pointed sets and the fixed coslice
 
-This file lists the declarations and registry rows that tasks T001 to T008, T011, T024 and T025 publish. The signatures and bodies of the extensions, tasks T009 and T010, are in [records/v1.17.md](records/v1.17.md). The mathematical statements are in [core-obligations.md](core-obligations.md) and the purpose is in [spec.md](spec.md); this file gives each statement one Lean signature, one registry identifier and, where the language spells it, one surface name.
+This file lists the declarations and registry rows that tasks T001 to T008, T011, T024 and T025 publish. The signatures, rows and bodies of the extensions, tasks T009, T010 and T608, are in [records/v1.17.md](records/v1.17.md). The mathematical statements are in [core-obligations.md](core-obligations.md) and the purpose is in [spec.md](spec.md); this file gives each statement one Lean signature, one registry identifier and, where the language spells it, one surface name.
 
 What is binding for a consumer: the registry identifier, the surface name, the mathematical type and the equations. A consumer resolves a row by its identifier and reads the declaration from the row. The Lean names printed here are the names the tasks use; if a proof engineer has to rename a helper, the identifier, the type and the equations stay.
 
@@ -114,6 +114,8 @@ abbrev setsArrowLeft {a b : Arrow Sets.{u}} (s : a ⟶ b) : a.left ⟶ b.left :=
 abbrev setsArrowRight {a b : Arrow Sets.{u}} (s : a ⟶ b) : a.right ⟶ b.right := arrowRight s
 ```
  "`arrowMk` at `Sets`" in section 9 means `setsArrowMk`, and so on.
+
+The seven rows of T001 belong to `cat.arrows_sets`. At another category the general definitions are the declaration of no row. Pointed sets get constants and rows of their own from T010 ([records/v1.17.md](records/v1.17.md)), with bodies that make and take apart the structure `Comma` of Mathlib.
 
 Two squares with equal left and equal right components are equal. Source and target are the object maps of `Arrow.leftFunc` and `Arrow.rightFunc`.
 
@@ -389,6 +391,8 @@ A body is a transparent Lean term together with a proof, for all parameters at o
 
 - as a *slot*: a first argument of the body, listed in `prerequisites` and addressed by its registry identifier. A slot is an arbitrary value of the family's complete type inside the body. It can be used where the body needs no law of the family.
 - as a *head*: the declaration of a registered row, applied inside the term. It is used where a law of the family enters a proof in the body, which is the case for every functor (`map_id`, `map_comp`) and for every preservation proof, and where the type of a slot already names it (the type of `mor.sets.copair` names `sumObj`).
+
+A body can also use the constructor and the fields of a structure, if its data are objects and maps of registered categories. These are no rows and no requests: the consumer keeps the data that are put together and returns one of them (cas-dsl 001 T509). The bodies below use this for the structure `Functor` only; the bodies of T010 also use it for `Comma` and `CommaMorphism`. Every other constant of a body is unfolded, and a constant that remains and is not the declaration of exactly one row is an error. `BodyHeads.checkBodies` of T009 checks this.
 
 A body takes the carrier of a pointed set by the functor `fun.pointed_sets.projection`. The field `P.obj` occurs in the types of slots and in proofs, and in no computational part of a body: a provider of pointed sets supplies the functor, and it has no obligation to store a carrier as a field.
 

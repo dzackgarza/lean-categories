@@ -74,7 +74,7 @@ structure ObligationEntry where
 | `onArrows` | the calls that compute the action on a map. Empty for a transformation, which has no action of its own, and for a functor whose action on maps is a composite of the calls of `onObjects`, as `g × h = ⟨g ∘ π₁, h ∘ π₂⟩` for the product |
 | `itemPart` | present if the row states less than the catalogue item, with the part in words, for example `two factors` for a product that the item states for every family |
 
-A **derived** obligation is a composite of others. It has a registered derivation (`ComputationDerivationEntry`), and `onObjects` and `onArrows` are empty. It cannot be claimed. A report shows its coverage through the obligations from which it is composed. Register it when a statement of the language names the operation; do not register it only to name a composite.
+A **derived** obligation is a composite of others. It has a registered derivation (`ComputationDerivationEntry`), and `onObjects` and `onArrows` are empty. It cannot be claimed. A report shows its coverage through the obligations from which it is composed. Register it when a statement of the language names the operation and the operation is an item of the catalogue; do not register it only to name a composite. A functor that a statement names and that is no item, such as `ArrowDiagonal()` or `SelectPoint(0)`, is a composite of operations with rows. It has a functor row with a published body and no obligation row.
 
 The two lists are also empty for a `construction` whose object is only written into a request, such as `RankedProduct(E, n)`. Nothing is computed when the expression is formed. What is computed are the operations on the object, and the row gives the constructor its laws.
 

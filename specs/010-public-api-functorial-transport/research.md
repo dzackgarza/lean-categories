@@ -267,7 +267,7 @@ address or unsupported lawful body leaves the core gate open.
 T001 owns the exact object-reference completion and preservation of tagged
 addresses. T008 owns the actual cardinality-alias positive/negative probes;
 T002 and T004–T008 publish the required initial derived bodies; T011 exports and
-freshly imports their checked closure. T009 and T010 define the
+freshly imports their checked closure. T009, T010 and T608 define the
 extensions; T021, T022 and T012 publish them. Every later receiving task applies the same publication
 requirement wherever its public interface is derived. Computational expression
 admission and grounded execution remain cas-dsl T161/T163 obligations; the
@@ -365,11 +365,13 @@ its domain functor. Objects are actual pointed maps and morphisms are commuting
 squares. An operation available on finite pointed sets composes with domain;
 its map action uses the left component of the square. Existing constructors,
 operations, and foundational definitions do not gain knowledge of this source.
-The initial T001/T011 release already contains the generic parameterized Arrow
-constructor and its source, target, defining-map and square-component public
-families, or checked bodies grounded in initial primitives. T010 supplies the
-genuinely new FinPointed-specific source instance and composed body; it cannot
-add a late native domain/component port to the frozen baseline.
+The initial T001/T011 release contains the generic Arrow constructor and its source,
+target, defining-map and square-component definitions, with rows at sets. A row names
+one constant in one category, so T010 registers the same seven operations at pointed
+sets. Each has a body that makes the Mathlib structure `Comma` or `CommaMorphism` or
+returns one of its data. The kernel of cas-dsl keeps such data by a rule that is older
+than its freeze (cas-dsl 001 T509). T608 adds the composed operation. No native
+domain or component port is added to the frozen baseline.
 
 ### Finite parallel routes and a disagreement control
 

@@ -30,7 +30,7 @@ Budget: 2h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Compare obligation rows with the catalogue items. Role: formalization. Agent: weaker. Proves: an operation is not registered on less than its statement says. Full text: [records/v1.10.md](records/v1.10.md), section T002."
-    acceptance = "`python3 scripts/check_statement.py --self-test` prints `statement self-test: 8 cases ok`. `python3 scripts/check_statement.py; echo $?` prints `statements: 0 rows, 0 findings` and `0`, because no obligation row exists yet."
+    acceptance = "`python3 scripts/check_statement.py --self-test` prints `statement self-test: 10 cases ok`. `python3 scripts/check_statement.py; echo $?` prints `statements: 0 rows, 0 findings` and `0`, because no obligation row exists yet."
 
 ### Unit 3: T003
 Paths: LeanCategories/Foundation/EnumerationPreserving.lean, LeanCategories/All.lean
