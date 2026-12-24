@@ -1,0 +1,26 @@
+name: Full build
+# The checks of CI on a build from nothing: every module compiles again when the shared image moves to a new
+# Mathlib, which takes longer than a push may. This run does that build on main ahead of the push that moves the
+# pins, and leaves its outputs for CI. Dispatch it with a commit whose change recompiles most of the library.
+'on':
+  schedule:
+    # Saturday 05:00 in Taipei, after the weekly research image and the Lean image that follows it.
+    - cron: '0 21 * * 5'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit to build; main when empty
+        type: string
+        default: ''
+permissions:
+  contents: read
+  packages: read
+concurrency:
+  group: full-build
+  cancel-in-progress: false
+jobs:
+  build:
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ inputs.ref }}
+      follow_image: true

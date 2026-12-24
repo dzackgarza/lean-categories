@@ -33,6 +33,10 @@ The directory is outside the build tree: `lake clean` does not remove it. Record
 Git so each accepted run's `.log` and `.tsv` pair is committed and shipped with the repository.
 `BUILD_TIMING_DIR` moves it for local probes.
 
+CI restores the build outputs of its last run on the same Mathlib, so a run records times only for the modules
+that it compiles. The scheduled and dispatchable `Full build` workflow (`.github/workflows/full-build.yml`)
+starts from nothing when Mathlib has moved and then records every module.
+
 CI runs the same entry point (`just test-ci` → `just test`), so every CI run of `main` writes the
 same files, and the workflow uploads them as the `build-timings` artifact with this step
 (`.github/workflows/ci.yml`, landed at `83ff077d53` with the orchestrator's `workflows` permission;
