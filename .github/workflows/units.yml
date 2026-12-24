@@ -1,0 +1,152 @@
+name: Units
+# Test finished units of open agents, and land the reviewed ones, with no model and no developer machine:
+# the program that dispatches the agents starts this run and reads its `units` artifact. The tests and what
+# decides are in scripts/open_units_check.py of dzackgarza/ai.
+run-name: Units ${{ inputs.action }} ${{ inputs.request }}
+'on':
+  workflow_dispatch:
+    inputs:
+      action:
+        description: check tests the branches unit/NUMBER/TASK; land also puts the reviewed ones on main
+        type: choice
+        options: [check, land]
+        default: check
+      tasks:
+        description: Units such as 005/T693, separated by spaces
+        type: string
+        required: true
+      reviews:
+        description: For land, JSON with writer, reviewer and the reviewed commit of each unit
+        type: string
+        default: '{}'
+      request:
+        description: A name for this run, by which the caller finds it
+        type: string
+        default: ''
+permissions:
+  actions: write
+  contents: write
+  packages: read
+concurrency:
+  # Checks change nothing, so they run side by side; two landings would only push over each other.
+  group: units-${{ inputs.action == 'land' && 'land' || github.run_id }}
+  cancel-in-progress: false
+jobs:
+  units:
+    runs-on: ubuntu-latest
+    env:
+      ACTION: ${{ inputs.action }}
+      TASKS: ${{ inputs.tasks }}
+      REVIEWS: ${{ inputs.reviews }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          # The tests run what an agent wrote, so the right to push stays out of the checkout.
+          persist-credentials: false
+      - name: Fetch the QC infrastructure, the checker and the unit branches
+        run: |
+          git clone --quiet --depth 1 https://github.com/dzackgarza/ai-review-ci.git "$HOME/ai-review-ci"
+          git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/dzackgarza/ai.git "$HOME/ai"
+          git -C "$HOME/ai" sparse-checkout set scripts
+          git fetch --quiet --depth 2 origin '+refs/heads/unit/*:refs/remotes/origin/unit/*' || echo "no unit branch"
+      - name: Pull the image of the Mathlib that main pins
+        id: image
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          pinned="$(jq -er '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)"
+          # The moving tag is ahead of main between a new image and the commit that follows it.
+          for image in ghcr.io/dzackgarza/sage:develop-lean "$(jq -r .image .github/units-image.json)"; do
+            docker buildx imagetools inspect "$image" --format '{{json .Image}}' > /tmp/image.json
+            mathlib="$(jq -r '[.. | objects | .["dev.dzackgarza.mathlib.revision"]? // empty] | first // empty' /tmp/image.json)"
+            echo "$image has Mathlib $mathlib; main pins $pinned"
+            if [ "$mathlib" = "$pinned" ]; then
+              docker pull --quiet "$image"
+              echo "image=$image" >> "$GITHUB_OUTPUT"
+              echo "mathlib=$mathlib" >> "$GITHUB_OUTPUT"
+              echo "digest=$(docker image inspect --format '{{index .RepoDigests 0}}' "$image")" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "::error::No image has the pinned Mathlib. Put its digest in .github/units-image.json, or land the pins of the new image."
+          exit 1
+      - name: Restore the build outputs of the last run on this Mathlib
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: .lake/build
+          key: lake-build-${{ steps.image.outputs.mathlib }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: lake-build-${{ steps.image.outputs.mathlib }}-
+      - name: Test the units, and land the reviewed ones
+        env:
+          IMAGE: ${{ steps.image.outputs.image }}
+          DIGEST: ${{ steps.image.outputs.digest }}
+          MATHLIB: ${{ steps.image.outputs.mathlib }}
+          PUSH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/units"
+          printf '%s' "$REVIEWS" > "$RUNNER_TEMP/units/reviews.json"
+          read -r -a tasks <<< "${TASKS//$'\n'/ }"
+          arguments=("$ACTION")
+          if [ "$ACTION" = land ]; then arguments+=(--reviews /units/reviews.json --gate 'just test'); fi
+          for attempt in 1 2 3 4 5; do
+            git fetch --quiet --depth 1 origin main
+            git reset --quiet --hard FETCH_HEAD
+            base="$(git rev-parse HEAD)"
+            docker run --rm \
+              --mount "type=bind,source=$GITHUB_WORKSPACE,target=/workspace" \
+              --mount "type=bind,source=$HOME/ai-review-ci,target=/root/ai-review-ci,readonly" \
+              --mount "type=bind,source=$HOME/ai,target=/root/ai,readonly" \
+              --mount "type=bind,source=$RUNNER_TEMP/units,target=/units" \
+              --workdir /workspace "$IMAGE" /bin/bash -euc '
+                git config --global --add safe.directory /workspace
+                python3 /root/ai/scripts/open_units_check.py "$@" > /units/results.json
+              ' units "${arguments[@]}" "${tasks[@]}"
+            sudo chown -R "$(id -u):$(id -g)" .
+            if [ "$ACTION" = check ] || [ "$(git rev-parse HEAD)" = "$base" ]; then exit 0; fi
+            # Keeps the image of this Mathlib reachable after the moving tag goes on to the next one.
+            if [ "$(jq -r .image .github/units-image.json)" != "$DIGEST" ]; then
+              jq -n --arg mathlib "$MATHLIB" --arg image "$DIGEST" '{mathlib: $mathlib, image: $image}' > .github/units-image.json
+              git -c core.hooksPath=/dev/null -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit --quiet -m 'ci: record the image of the pinned Mathlib for the unit checks' .github/units-image.json
+            fi
+            if git -c core.hooksPath=/dev/null push \
+                "https://x-access-token:$PUSH_TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/main; then
+              jq 'map_values(if .status == "passed" then .status = "landed" else . end)' \
+                "$RUNNER_TEMP/units/results.json" > "$RUNNER_TEMP/units/landed.json"
+              mv "$RUNNER_TEMP/units/landed.json" "$RUNNER_TEMP/units/results.json"
+              echo "landed=true" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            echo "Main moved or refused the push; attempt $attempt tests again on the new main."
+          done
+          jq 'map_values(if .status == "passed" then .status = "unlanded" else . end)' \
+            "$RUNNER_TEMP/units/results.json" > "$RUNNER_TEMP/units/r.json"
+          mv "$RUNNER_TEMP/units/r.json" "$RUNNER_TEMP/units/results.json"
+          exit 1
+      - name: Publish the results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: units
+          path: ${{ runner.temp }}/units/results.json
+          if-no-files-found: ignore
+      - name: Show the results
+        if: always()
+        run: |
+          jq -r 'to_entries[] | "- \(.key): \(.value.status)"' "$RUNNER_TEMP/units/results.json" >> "$GITHUB_STEP_SUMMARY" || true
+      # A push with the token of a run starts no other run.
+      - name: Start CI on the new main
+        if: env.landed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Save the build outputs for the next run
+        if: always() && steps.image.outcome == 'success'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: .lake/build
+          key: lake-build-${{ steps.image.outputs.mathlib }}-${{ github.run_id }}-${{ github.run_attempt }}
