@@ -103,8 +103,9 @@ noncomputable def continuousProfiniteCochainDifferential
   map_zero' := by
     ext g
     simp
+    exact Finset.sum_eq_zero fun _ _ => zsmul_zero _
   map_add' f f' := by
     ext g
-    simp [Finset.sum_add_distrib, add_add_add_comm]
+    simp [Finset.sum_add_distrib, add_add_add_comm, zsmul_add]
 
 end LeanCategories.Homological
