@@ -1153,7 +1153,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/SquareForm.lean`
 Budget: 1h
 
-- [ ] T910 id = "T910"
+- [x] T910 id = "T910"
     order = 75
     prerequisites = []
     requirements = ["FR-019"]
