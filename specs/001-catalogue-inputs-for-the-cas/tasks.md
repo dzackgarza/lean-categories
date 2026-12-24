@@ -2023,7 +2023,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/PolynomialRootExamples.lean`
 Budget: 1h
 
-- [ ] T651 id = "T651"
+- [x] T651 id = "T651"
     order = 136
     prerequisites = ["T650"]
     requirements = ["FR-038"]
