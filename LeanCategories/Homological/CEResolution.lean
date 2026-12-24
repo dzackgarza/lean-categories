@@ -33,6 +33,12 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
+/-- The horizontal row `P_{*,q}` of a first-quadrant double complex. -/
+noncomputable def horizontalRowComplex
+    (P : ChainComplex (ChainComplex C ℕ) ℕ) (q : ℕ) : ChainComplex C ℕ :=
+  ((HomologicalComplex.eval C (ComplexShape.down ℕ) q).mapHomologicalComplex
+    (ComplexShape.down ℕ)).obj P
+
 /-- Source-faithful data of a left C--E resolution. -/
 structure LeftCEResolution (A : ChainComplex C ℕ) where
   /-- The resolving first-quadrant double complex. -/

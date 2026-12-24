@@ -271,7 +271,7 @@ Budget: 2h
 ### Unit 0016: T4424
 Paths: LeanCategories/Homological/CEResolution.lean, LeanCategories/Homological/AbstractReciprocityValueData.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T4424 id = "T4424"
+- [x] T4424 id = "T4424"
     order = 15
     prerequisites = []
     requirements = ["FR-021"]
