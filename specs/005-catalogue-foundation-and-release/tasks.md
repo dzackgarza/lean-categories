@@ -1709,7 +1709,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/ResiduesSeven.lean`
 Budget: 0.5h
 
-- [ ] T710 id = "T710"
+- [x] T710 id = "T710"
     order = 114
     prerequisites = []
     requirements = ["FR-019"]
