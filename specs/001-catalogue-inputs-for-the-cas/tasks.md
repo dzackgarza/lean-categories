@@ -2677,7 +2677,7 @@ Budget: 1h
 Paths: `LeanCategories/Lattices/Valued/RankOneExamples.lean`
 Budget: 1h
 
-- [ ] T709 id = "T709"
+- [x] T709 id = "T709"
     order = 181
     prerequisites = []
     requirements = ["FR-031"]
