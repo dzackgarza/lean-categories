@@ -1989,7 +1989,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/LiftsResidueFour.lean`
 Budget: 1h
 
-- [ ] T936 id = "T936"
+- [x] T936 id = "T936"
     order = 134
     prerequisites = ["T714", "T715"]
     requirements = ["FR-019"]
