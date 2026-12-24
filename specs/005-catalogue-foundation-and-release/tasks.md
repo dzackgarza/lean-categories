@@ -1349,7 +1349,7 @@ Budget: 1.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/FibreCounts.lean`
 Budget: 0.5h
 
-- [ ] T703 id = "T703"
+- [x] T703 id = "T703"
     order = 89
     prerequisites = []
     requirements = ["FR-019"]
