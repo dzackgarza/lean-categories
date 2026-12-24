@@ -9,3 +9,5 @@
 {"unit": "007/T572", "at": "2026-12-24T19:57:22Z", "what": "accepted", "sha": "1e9960d303fcf0b2f801236d29a11fda8ebce0db"}
 {"unit": "007/T572", "at": "2026-12-24T20:29:38Z", "what": "landing", "sha": "1e9960d303fcf0b2f801236d29a11fda8ebce0db", "run": "land-1798144367781"}
 {"unit": "007/T572", "at": "2026-12-24T20:29:38Z", "what": "landing", "sha": "1e9960d303fcf0b2f801236d29a11fda8ebce0db", "run": "land-1798144367781"}
+{"unit": "007/T572", "at": "2026-12-24T20:38:37Z", "what": "landed", "sha": "1e9960d303fcf0b2f801236d29a11fda8ebce0db"}
+{"unit": "007/T572", "at": "2026-12-24T20:38:37Z", "what": "on main"}
