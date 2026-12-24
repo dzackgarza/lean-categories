@@ -423,7 +423,7 @@ Acceptance: just test-push
 ### Unit 33: T550
 Paths: LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/ConstructionLaws.lean
 Budget: 1h
-- [ ] T550 id = "T550"
+- [x] T550 id = "T550"
     order = 32
     prerequisites = []
     requirements = ["FR-001"]
