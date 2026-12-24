@@ -1765,7 +1765,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/ReductionSeven.lean`
 Budget: 1h
 
-- [ ] T929 id = "T929"
+- [x] T929 id = "T929"
     order = 118
     prerequisites = ["T709", "T710"]
     requirements = ["FR-019"]
