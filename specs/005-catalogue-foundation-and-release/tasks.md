@@ -1639,7 +1639,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/SectionFibres.lean`
 Budget: 1h
 
-- [ ] T925 id = "T925"
+- [x] T925 id = "T925"
     order = 109
     prerequisites = ["T717"]
     requirements = ["FR-019"]
