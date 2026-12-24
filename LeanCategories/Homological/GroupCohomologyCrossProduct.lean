@@ -42,19 +42,27 @@ noncomputable def map (p q : ℕ) :=
     (targetComparisonInv G H X (p + q)).hom.comp
       (sourceToResolutionMap G H X p q).hom
 
+set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma map_groupCohomologyIso_hom (p q : ℕ) :
     map G H X p q ≫
         (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
           X.tensorResolution.toProjectiveResolution).hom =
       sourceComparison G H X p q ≫ resolutionMap G H X p q := by
-  change
-    (sourceComparison G H X p q ≫ resolutionMap G H X p q ≫
-      targetComparisonInv G H X (p + q)) ≫
+  have h : targetComparisonInv G H X (p + q) ≫
+      (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
+        X.tensorResolution.toProjectiveResolution).hom = 𝟙 _ := by
+    change resolutionComparisonInv (G × H)
+      X.tensorResolution.toProjectiveResolution (p + q) ≫
         (groupCohomologyIso (Rep.trivial ℤ (G × H) ℤ) (p + q)
-          X.tensorResolution.toProjectiveResolution).hom = _
-  simp only [Category.assoc, targetComparisonInv,
-    groupCohomologyResolutionComparisonInv_comp_hom, Category.comp_id]
+          X.tensorResolution.toProjectiveResolution).hom = 𝟙 _
+    rw [resolutionComparisonInv_def]
+    exact groupCohomologyResolutionComparisonInv_comp_hom (G × H)
+      X.tensorResolution.toProjectiveResolution (p + q)
+  have hmap : map G H X p q =
+      (sourceComparison G H X p q ≫ resolutionMap G H X p q) ≫
+        targetComparisonInv G H X (p + q) := rfl
+  rw [hmap, Category.assoc, h, Category.comp_id]
 
 end GroupCohomologyCrossProduct
 
