@@ -53,7 +53,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/InjectionComp.lean`
 Budget: 1h
 
-- [ ] T010 id = "T010"
+- [x] T010 id = "T010"
     order = 3
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
