@@ -1251,7 +1251,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Exactness.lean`
 Budget: 0.5h
 
-- [ ] T701 id = "T701"
+- [x] T701 id = "T701"
     order = 82
     prerequisites = ["T699"]
     requirements = ["FR-019"]
