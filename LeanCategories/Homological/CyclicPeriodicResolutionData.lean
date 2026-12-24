@@ -41,7 +41,7 @@ abbrev cyclicPeriodicGroupRingData :=
 
 /-- A selected generator `s` of the finite cyclic group. -/
 def cyclicPeriodicGeneratorData : G :=
-  Classical.choose (IsCyclic.exists_generator (α := G))
+  Classical.choose (IsCyclic.exists_zpow_surjective (G := G))
 
 /-- Serre's group-ring element `D = s - 1`. -/
 def cyclicDifferenceElementData : cyclicPeriodicGroupRingData (G := G) :=
