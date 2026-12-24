@@ -3,9 +3,9 @@
 The tasks below are the authority for the work of this feature. The first list was rendered from the records in [records/](records/), which hold the full text of each task. Boxes and evidence are changed by the workflow only; ids are never reused. The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) lists the milestones of all versions, and [plan/milestones.tsv](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/milestones.tsv) has one row for each milestone with its title, its features and its task counts. The repository is pushed after the last task of each `## Milestone` section, when `just test-push` has passed, and at no other point.
 
 <!-- itree-task-document:v1:start -->
-## Milestone v1.1: One compiler and one Mathlib for all repositories
-Deliverable: `docs/toolchain.md`, which states the Lean toolchain and the Mathlib revision that lean-categories, lean-cas-dsl-leaf-contracts and cas-dsl use together, and the order in which they change; and a push check that builds all outgoing modules and their direct importers in one run.
-Inspect: read `docs/toolchain.md`; the two versions are those of `lean-toolchain` and `lake-manifest.json` in this repository, and `git -C ../lean-cas-dsl-leaf-contracts show HEAD:lean-toolchain` prints the same toolchain. The output of `just test-push` has one line `test-push: compile` for all library modules together.
+## Milestone v1.1: The monoid operation tests compile at the present Mathlib revision
+Deliverable: The tests of the monoid operations, adapted to the structure `CategoryTheory.Aut` of the Mathlib revision that `lake-manifest.json` names.
+Inspect: `just test-file LeanCategories/Catalogue/Semantics/Algebra/MonoidOperationsTests.lean` exits 0.
 Acceptance: just test-push
 
 ### Unit 1: T041
@@ -20,52 +20,40 @@ Budget: 0.5h
     description = "Adapt the monoid operation tests to the structure `Aut`. Role: formalization. Agent: weaker. Proves: the push check can pass on the Mathlib revision that the repository uses. Full text: [records/v1.1.md](records/v1.1.md), section T041."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Algebra/MonoidOperationsTests.lean` exits 0.\n- `git diff --stat HEAD~1 -- LeanCategories` names this file only.\n- `just test-commit` exits 0."
 
+## Milestone v1.3a: Finite sets, sums, products and pointed sets as a typed public interface
+Deliverable: A push check that builds all outgoing modules and all modules that import them in one run; and registry rows, checked bodies and proved laws for finite sets, their maps, chosen sums and products, pointed sets, free pointing and the coslice under a chosen two-element set, with a snapshot command that lists them.
+Inspect: `lake env lean LeanCategories/Demo/PointedSets.lean` prints the values of the constructions on small sets: a map with an added point, a product of pointed sets with its point, the two points selected in a set under two points, and cardinalities.
+Acceptance: just test-file LeanCategories/Catalogue/Registry/TransportNameProbes.lean
+
 ### Unit 2: T042
-Paths: justfile, specs/010-public-api-functorial-transport/**
-Budget: 0.5h
+Paths: justfile, tests/focused_build/test_focused_build_recipes.py, specs/010-public-api-functorial-transport/**
+Budget: 1h
 - [ ] T042 id = "T042"
     order = 1
     prerequisites = ["T041"]
     requirements = ["FR-011"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Build all outgoing modules and their importers in one run of the push check. Role: integration. Agent: weaker. Proves: the push check of a whole milestone gives a result within its limit of 600 seconds. Full text: [records/v1.1.md](records/v1.1.md), section T042."
-    acceptance = "- `just test-push LeanCategories/Catalogue/Id.lean` exits 0 and prints exactly one line that starts with `test-push: compile `. That line names `+LeanCategories.Catalogue.Id` and its direct importers, each once.\n- In a temporary clone that shares the built packages, `just test-push FILE` exits with a status other than 0 and prints the error of the compiler for each of these commits: a library module with a type error; a changed type of a declaration such that the module itself compiles and a direct importer does not; a file outside the library with a type error. For a library module with `sorry` it exits with a status other than 0 as well.\n- `just test-commit` exits 0."
+    description = "Let the shared push tier build the outgoing modules and all their importers. Role: integration. Agent: weaker. Proves: the push check of a whole milestone gives a result within its limit of 600 seconds. Full text: [records/v1.3.md](records/v1.3.md), section T042."
+    acceptance = "- `just test-push` exits 0 at the commit of this task, and `python3 -m pytest -q tests/focused_build/test_focused_build_recipes.py -k push_gate` passes.\n- For the next two items make a clone with `git clone --shared . \"$DIR\"` and `cp -al .lake \"$DIR/.lake\"`, set its `user.name` and `user.email`, and make each change in a commit with `git commit --no-verify` on top of `origin/main`, one at a time. In the clone `just test-push` exits with a status other than 0 for each of these five cases:\n  1. a library module with `example : (1 : Nat) = 2 := rfl` at its end; the output has the error of the compiler;\n  2. a module whose changed declaration type compiles in the module itself, while a module that imports it only through a third one does not compile; the output names that module;\n  3. the file `Integration/RegistryConsumer/Broken.lean` with the line `example : (1 : Nat) = 2 := rfl`;\n  4. a library module with `theorem pushProbe : True := by sorry` at its end;\n  5. the change of the next item, run as `LEAN_PUSH_BUDGET=1s just test-push`.\n- One push of milestone size: the commit adds `theorem pushProbe : True := trivial` to the end of `LeanCategories/Catalogue/Semantics/Modules/CatalogueRegistration.lean`, a module with more than 130 modules that import it directly or through others. `just test-push` exits 0 and prints a line `Lean: Lake compiled 1 changed and <n> importing file(s) in <s> s` with `n` at least 130 and `s` less than 600.\n- `just test-commit` exits 0."
 
-### Unit 3: T040
-Paths: docs/toolchain.md, specs/010-public-api-functorial-transport/**
-Budget: 0.5h
-- [ ] T040 id = "T040"
-    order = 2
-    prerequisites = ["T042"]
-    requirements = ["FR-011"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Record the common Lean toolchain and Mathlib revision. Role: formalization. Agent: weaker. Proves: the repositories that are built together use one compiler and one Mathlib. Full text: [records/v1.1.md](records/v1.1.md), section T040."
-    acceptance = "- `grep -c 'v4.37.0' docs/toolchain.md` prints `1`.\n- `grep -oE 'leanprover/lean4:[^`]*' docs/toolchain.md | diff - lean-toolchain` prints nothing.\n- `python3 -c \"import json;print([p['rev'] for p in json.load(open('lake-manifest.json'))['packages'] if p['name']=='mathlib'])\"` prints `['d9b52be35d67acc443d5524b8c8766ce6c777716']`.\n- `just test-commit` exits 0."
-
-## Milestone v1.3a: Finite sets, sums, products and pointed sets as a typed public interface
-Deliverable: Registry rows, checked bodies and proved laws for finite sets, their maps, chosen sums and products, pointed sets, free pointing and the coslice under a chosen two-element set, with a snapshot command that lists them.
-Inspect: `lake env lean LeanCategories/Demo/PointedSets.lean` prints the values of the constructions on small sets: a map with an added point, a product of pointed sets with its point, the two points selected in a set under two points, and cardinalities.
-Acceptance: just test-file LeanCategories/Catalogue/Registry/TransportNameProbes.lean
-
-### Unit 4: T001
+### Unit 3: T001
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/Computation.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/Catalogue.lean, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 3h
 - [ ] T001 id = "T001"
-    order = 3
-    prerequisites = ["T042"]
+    order = 2
+    prerequisites = []
     requirements = ["FR-001", "FR-002", "FR-005", "FR-006"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Publish finite sets, their maps, isomorphisms, cardinality and arrows. Role: formalization. Items: `001.finite-set`, `001.map`, `001.evaluate`, `001.identity`, `001.compose`, `001.equal-maps`, `001.terminal`, `001.initial`, `001.constant-map`, `002.iso`, `002.compose`, `002.cardinality`, `005.is-finite`, `005.forget-to-sets`, `005.cardinality`, `041.arrow`, `041.square`, `041.domain`, `041.codomain`. Agent: frontier. Proves: every input of a later construction is an object or map of a declared category with a public producer. Full text: [records/v1.3.md](records/v1.3.md), section T001."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem publicFiniteInputs : PublicFiniteInputs`.\n- `just test-file LeanCategories/Catalogue/Registry/ComputationProbes.lean` exits 0.\n- `grep -c 'unregistered computation object' LeanCategories/Catalogue/Registry/Computation.lean` prints `1`.\n- `just test-commit` exits 0."
 
-### Unit 5: T002
+### Unit 4: T002
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 3h
 - [ ] T002 id = "T002"
-    order = 4
+    order = 3
     prerequisites = ["T001"]
     requirements = ["FR-001", "FR-002", "FR-004", "FR-005", "FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -73,11 +61,11 @@ Budget: 3h
     description = "Publish the chosen sum with its injections, copairing and action on maps. Role: formalization. Items: `001.coproduct`, `005.finite-colimits`. Agent: frontier. Proves: a construction with a universal property is used through its legs and mediating maps, at named endpoints. Full text: [records/v1.3.md](records/v1.3.md), section T002."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem chosenCoproductLaws : ChosenCoproductLaws`.\n- `just test-commit` exits 0."
 
-### Unit 6: T003
+### Unit 5: T003
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 2h
 - [ ] T003 id = "T003"
-    order = 5
+    order = 4
     prerequisites = ["T001"]
     requirements = ["FR-001", "FR-002", "FR-005"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -85,11 +73,11 @@ Budget: 2h
     description = "Publish pointed sets with their constructor, point and maps. Role: formalization. Items: `062.point`, `062.pointed-set`, `062.forget`. Agent: frontier. Proves: structure on an object is data of the category, returned by a public operation. Full text: [records/v1.3.md](records/v1.3.md), section T003."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem pointedConstructors : PointedConstructors`.\n- `just test-commit` exits 0."
 
-### Unit 7: T004
+### Unit 6: T004
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 3h
 - [ ] T004 id = "T004"
-    order = 6
+    order = 5
     prerequisites = ["T002", "T003"]
     requirements = ["FR-001", "FR-003", "FR-004", "FR-005", "FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -97,11 +85,11 @@ Budget: 3h
     description = "Construct free pointing from the sum and the singleton, with its functor laws. Role: formalization. Items: `062.add-point`, `001.coproduct`. Agent: frontier. Proves: a functor on a whole category is given by a body made of public operations. Full text: [records/v1.3.md](records/v1.3.md), section T004."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem freePointingLaws : FreePointingLaws`.\n- `just test-commit` exits 0."
 
-### Unit 8: T005
+### Unit 7: T005
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 3h
 - [ ] T005 id = "T005"
-    order = 7
+    order = 6
     prerequisites = ["T003", "T004"]
     requirements = ["FR-001", "FR-003", "FR-004", "FR-005", "FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -109,11 +97,11 @@ Budget: 3h
     description = "Prove the actions of the carrier functor and of its composite with free pointing. Role: formalization. Items: `062.forget`, `062.add-point`. Agent: weaker. Proves: a composite of functors acts on arrows by its two factors, on every object of the source. Full text: [records/v1.3.md](records/v1.3.md), section T005."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem forgettingCompositeLaws : ForgettingCompositeLaws`.\n- `just test-commit` exits 0."
 
-### Unit 9: T006
+### Unit 8: T006
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 3h
 - [ ] T006 id = "T006"
-    order = 8
+    order = 7
     prerequisites = ["T001", "T003"]
     requirements = ["FR-001", "FR-003", "FR-004", "FR-005", "FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -121,23 +109,23 @@ Budget: 3h
     description = "Publish the chosen product and the product of pointed sets. Role: formalization. Items: `001.product`, `005.finite-limits`, `062.limits`, `062.forget-limits`. Agent: frontier. Proves: the limit of structured objects is built from the limit of their carriers and their structure maps. Full text: [records/v1.3.md](records/v1.3.md), section T006."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem chosenProductLaws : ChosenProductLaws`.\n- `just test-commit` exits 0."
 
-### Unit 10: T007
+### Unit 9: T007
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Id.lean, LeanCategories/Catalogue/Semantics/ConstructorCatalogue.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 3h
 - [ ] T007 id = "T007"
-    order = 9
-    prerequisites = ["T004", "T005", "T006"]
+    order = 8
+    prerequisites = ["T002", "T003"]
     requirements = ["FR-001", "FR-003", "FR-004", "FR-005", "FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Compare the three routes from the coslice under two points to sets. Role: formalization. Items: `061.object`, `061.morphism`, `061.codomain`, `062.coslice-comparison`, `062.coslice-forget`. Agent: frontier. Proves: parallel composites agree by a proved natural isomorphism, or are reported as distinct. Full text: [records/v1.3.md](records/v1.3.md), section T007."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem parallelRouteComparisons : ParallelRouteComparisons`.\n- `just test-commit` exits 0."
 
-### Unit 11: T008
+### Unit 10: T008
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 2h
 - [ ] T008 id = "T008"
-    order = 10
+    order = 9
     prerequisites = ["T004", "T005", "T006", "T007"]
     requirements = ["FR-001", "FR-002", "FR-004", "FR-005", "FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -145,11 +133,11 @@ Budget: 2h
     description = "Prove the separating cases and fix the exact reference of cardinality. Role: formalization. Items: `062.point`, `062.pointed-set`, `002.cardinality`, `005.cardinality`. Agent: frontier. Proves: a missing input is a mathematical fact, and two rows with one declaration stay two rows. Full text: [records/v1.3.md](records/v1.3.md), section T008."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem domainAndIdentityControls : DomainAndIdentityControls`.\n- `just test-file LeanCategories/Catalogue/Registry/ComputationProbes.lean` exits 0.\n- `just test-commit` exits 0."
 
-### Unit 12: T024
+### Unit 11: T024
 Paths: LeanCategories/Catalogue/Registry/Entry.lean, LeanCategories/Catalogue/Registry/Semantic.lean, LeanCategories/Catalogue/Registry/Snapshot.lean, LeanCategories/Catalogue/Registry/SnapshotMain.lean, LeanCategories/Catalogue/Registry/TransportNameProbes.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean, LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean, LeanCategories/All.lean, lakefile.toml, specs/010-public-api-functorial-transport/**
 Budget: 2h
 - [ ] T024 id = "T024"
-    order = 11
+    order = 10
     prerequisites = ["T008", "dzackgarza/ai-review-ci#589:T009"]
     requirements = ["FR-002", "FR-012"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -157,12 +145,12 @@ Budget: 2h
     description = "Give the functors their surface names and print the registry snapshot. Role: formalization. Items: `062.pointed-set`, `062.forget`, `062.add-point`, `062.coslice-comparison`, `062.coslice-forget`. Agent: weaker. Proves: a new construction gets its name in the language from its registry row. Full text: [records/v1.3.md](records/v1.3.md), section T024."
     acceptance = "- `just test-file LeanCategories/Catalogue/Registry/TransportNameProbes.lean` exits 0.\n- `lake exe cas-catalogue-snapshot | python3 -c \"import json,sys;r=json.load(sys.stdin);print(sorted(x['name'] for x in r if x['kind']=='functor' and x['name']))\"` prints `['CosliceForget', 'FreePointing', 'PointedProjection', 'SelectPoint(0)', 'SelectPoint(1)']`.\n- `lake exe cas-catalogue-snapshot | grep -c 'fun.pointed'` prints a positive number.\n- The commit check refuses the two faults that a build alone lets pass. In a scratch clone with the build cache, stage each of the following texts as `LeanCategories/Tools/LintFixture.lean`; nothing of it is committed.\n\n  ```lean\n  module\n  public import Mathlib.Tactic\n  example (a b : ℕ) (h : a = b) : a + 0 = b := by\n    simp\n    exact h\n  ```\n\n  ```lean\n  module\n  public import Mathlib.Tactic\n  @[simp] public theorem lintFixture_zero_add_add (a b : ℕ) : 0 + a + b = a + b := by simp\n  ```\n\n  For the first, `just test-commit` prints a line with `linter.flexible` and exits 1; for the second, a line with `linter.declaration.simpNF` and exits 1. With `simpa using h`, and without `@[simp]`, it exits 0.\n- `just test-commit` exits 0."
 
-### Unit 13: T025
+### Unit 12: T025
 Paths: LeanCategories/Demo/PointedSets.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean, LeanCategories/Catalogue/Registry/TransportNameProbes.lean, specs/010-public-api-functorial-transport/**
 Budget: 3h
 - [ ] T025 id = "T025"
-    order = 12
-    prerequisites = ["T024"]
+    order = 11
+    prerequisites = ["T024", "T042"]
     requirements = ["FR-001", "FR-002", "FR-005", "FR-012"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -170,9 +158,21 @@ Budget: 3h
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem coreMaps : CoreMaps`.\n- `just test-file LeanCategories/Catalogue/Registry/TransportNameProbes.lean` exits 0.\n- `lake exe cas-catalogue-snapshot | grep -c '\"mor.core_sets.make\"'` prints `1`.\n- `lake env lean LeanCategories/Demo/PointedSets.lean` prints the text of item 4.\n- `just test-push` exits 0."
 
 ## Milestone v1.3b: A separate package reads the published interface
-Deliverable: The package `Integration/RegistryConsumer`, built with the common toolchain against the pushed revision of v1.3a, which resolves every published row, reads every published body and applies the declarations.
+Deliverable: `docs/toolchain.md`, which states where the Lean toolchain and the Mathlib revision of all repositories are fixed and in which order they change; and the package `Integration/RegistryConsumer`, built with that toolchain against the pushed revision of v1.3a, which resolves every published row, reads every published body and applies the declarations.
 Inspect: `just test-registry-consumer` ends with `Build completed successfully`; `Integration/RegistryConsumer/lake-manifest.json` names the pushed revision of v1.3a.
 Acceptance: just test-registry-consumer
+
+### Unit 13: T040
+Paths: docs/toolchain.md, specs/010-public-api-functorial-transport/**
+Budget: 0.5h
+- [ ] T040 id = "T040"
+    order = 12
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#16:T023"]
+    requirements = ["FR-011"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Record which files fix the Lean toolchain and the Mathlib revision. Role: formalization. Agent: weaker. Proves: the repositories that are built together use one compiler and one Mathlib. Full text: [records/v1.3.md](records/v1.3.md), section T040."
+    acceptance = "- `test -f docs/toolchain.md && ! grep -qE 'v4\\.[0-9]+|[0-9a-f]{40}' docs/toolchain.md; echo $?` prints `0`: the document names no version.\n- With a checkout of lean-cas-dsl-leaf-contracts at its `main` beside this one, `diff lean-toolchain ../lean-cas-dsl-leaf-contracts/lean-toolchain` prints nothing, and `diff <(jq -r '.packages[] | select(.name == \"mathlib\").rev' lake-manifest.json) <(jq -r '.packages[] | select(.name == \"mathlib\").rev' ../lean-cas-dsl-leaf-contracts/lake-manifest.json)` prints nothing.\n- `just test-commit` exits 0."
 
 ### Unit 14: T011
 Paths: Integration/RegistryConsumer/**, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean, justfile, README.md, specs/010-public-api-functorial-transport/**
@@ -184,7 +184,7 @@ Budget: 2h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Check the published interface from the separate registry consumer. Role: formalization. Items: `001.map`, `001.product`, `001.coproduct`, `002.cardinality`, `041.arrow`, `061.object`, `062.pointed-set`, `062.add-point`. Agent: frontier. Proves: a consumer needs only the published rows and bodies, not the source files. Full text: [records/v1.3.md](records/v1.3.md), section T011."
-    acceptance = "- `cat Integration/RegistryConsumer/lean-toolchain` prints `leanprover/lean4:v4.37.0`, and `grep -rc 'v4.36.0' Integration/RegistryConsumer/README.md Integration/RegistryConsumer/lakefile.toml` prints `0` for both files.\n- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem initialPublication : InitialPublication`.\n- `just test-file LeanCategories/Catalogue/Registry/ComputationProbes.lean` exits 0.\n- `just test-registry-consumer` exits 0. In `Integration/RegistryConsumer`, `lake lean RegistryConsumer.lean` exits 0.\n- `lake exe cas-catalogue-snapshot | grep -cE 'mor.pointed_sets.diagonal|cat.arrows_pointed_sets'` prints `0`.\n- `just test-push` exits 0."
+    acceptance = "- `diff lean-toolchain Integration/RegistryConsumer/lean-toolchain` prints nothing; `diff <(jq -r '.packages[] | select(.name == \"mathlib\").rev' lake-manifest.json) <(jq -r '.packages[] | select(.name == \"mathlib\").rev' Integration/RegistryConsumer/lake-manifest.json)` prints nothing; and `grep -cE 'v4\\.[0-9]+' Integration/RegistryConsumer/README.md Integration/RegistryConsumer/lakefile.toml` prints `0` for both files.\n- `just test-file LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean` exits 0, and the file contains `theorem initialPublication : InitialPublication`.\n- `just test-file LeanCategories/Catalogue/Registry/ComputationProbes.lean` exits 0.\n- `just test-registry-consumer` exits 0. In `Integration/RegistryConsumer`, `lake lean RegistryConsumer.lean` exits 0.\n- `lake exe cas-catalogue-snapshot | grep -cE 'mor.pointed_sets.diagonal|cat.arrows_pointed_sets'` prints `0`.\n- `just test-push` exits 0."
 
 ## Milestone v1.15: The published formal baseline is recorded
 Deliverable: A tracked snapshot of every registry row of the published revision, and a script that shows whether a later revision only adds rows.
@@ -213,7 +213,7 @@ Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.l
 Budget: 3h
 - [ ] T009 id = "T009"
     order = 15
-    prerequisites = ["T006", "T007", "T011", "T020"]
+    prerequisites = ["T006", "T011", "T020"]
     requirements = ["FR-001", "FR-002", "FR-007", "FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
@@ -242,7 +242,7 @@ Paths: LeanCategories/Catalogue/Semantics/Foundation/PublicTransportExtensions.l
 Budget: 4h
 - [ ] T010 id = "T010"
     order = 17
-    prerequisites = ["T003", "T007", "T009", "T021"]
+    prerequisites = ["T003", "T009", "T021"]
     requirements = ["FR-001", "FR-003", "FR-004", "FR-005", "FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []

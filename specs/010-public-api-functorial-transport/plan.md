@@ -3,10 +3,10 @@
 ## Sources and current implementation evidence
 
 The [research record](research.md) was made at lean-categories
-a1cee9e98fb3c5a0365d1179655783e808c33f6d. The work itself uses Lean
-`v4.37.0` and Mathlib `d9b52be35d67acc443d5524b8c8766ce6c777716`, the pair that
-`lean-toolchain` and `lake-manifest.json` contain and that `docs/toolchain.md`
-(T040) states for all repositories. The [research record](research.md)
+a1cee9e98fb3c5a0365d1179655783e808c33f6d. The work itself uses the
+pair of Lean toolchain and Mathlib revision that `lean-toolchain` and
+`lake-manifest.json` contain. `docs/toolchain.md` (T040) states that these two
+files fix the pair for all repositories. The [research record](research.md)
 lists declarations actually inspected. Existing declarations are reuse targets;
 their presence does not establish that all required public computational
 interfaces or exports are complete.
@@ -75,11 +75,12 @@ The number of a milestone in the first column is the same in all repositories.
 
 | Milestone | Tasks | Exit |
 | --- | --- | --- |
-| v1.1, push check | T041, T042 | The push check compiles all outgoing modules and their direct importers in one run, and it passes at the present Mathlib revision. |
-| v1.1, toolchain | T040 | One toolchain and one Mathlib revision are stated for all repositories. |
+| v1.1, tests | T041 | The tests of the monoid operations compile at the present Mathlib revision, so the push check can pass. |
+| v1.3a, push check | T042 | The push check compiles all outgoing modules and all modules that import them in one run. |
 | v1.3a, public interface | T001–T003 | Finite set/map, coproduct and pointed constructors expose their full guaranteed APIs. |
 | v1.3a, functorial transport | T004–T008 | $F$, $U$, products, composites and separating domains have checked definitions and laws. |
 | v1.3a, names and isomorphisms | T024, T025 | Every row that the language spells has its unique name, the snapshot command prints all rows, and an isomorphism of sets is given by two maps with both inverse laws. |
+| v1.3b, toolchain | T040 | `docs/toolchain.md` states where the toolchain and the Mathlib revision of all repositories are fixed and in which order they change. |
 | v1.3b, initial publication | T011 | The package `Integration/RegistryConsumer` resolves and applies the pushed interface of T001–T008, T024 and T025. The contract and cas-dsl 001 T160 use this publication. |
 | Working runtime baseline | cas-dsl 001, until T168 | The consumer implements the initial witness and records its baseline. |
 | v1.15, formal baseline | T020, after T011 | The snapshot of the published rows and the script that shows that a later revision only adds rows. |
@@ -362,7 +363,7 @@ and current contribution policy, publish the actual revision and declaration
 manifest, and check a clean consumer import. Reuse
 `Integration/RegistryConsumer` for that actual remote-pin import and run
 `lake lean RegistryConsumer.lean` there after the normal dependency refresh.
-T011 moves its toolchain from v4.36.0 to v4.37.0 and adds the recipe
+T011 moves it to the toolchain of this repository and adds the recipe
 `just test-registry-consumer`. A package can only pin a pushed revision, so T011 pins
 the revision pushed at the end of v1.3a.
 This consumer resolves and applies the formal owner's checked declarations; it

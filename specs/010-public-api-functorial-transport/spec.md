@@ -179,12 +179,14 @@ history, and stale/failing feedback. All remain required.
   native port does not supply its body.
 - **FR-011:** This repository, its package `Integration/RegistryConsumer`,
   lean-cas-dsl-leaf-contracts and cas-dsl use one Lean toolchain and one Mathlib
-  revision, both named in `docs/toolchain.md`. A linter warning in a changed Lean
+  revision. The files `lean-toolchain` and `lake-manifest.json` of this repository
+  fix the pair, and `docs/toolchain.md` states the order in which the repositories
+  change it. A linter warning in a changed Lean
   file, and a finding of the declaration linters (the normal form of `simp` lemmas
   among them) in a changed module, fail the commit check and the push check. The
   complete declaration audit of the library runs at the push. The push check compiles
-  every outgoing module and every module that imports one of them directly, and gives a
-  result within 600 seconds.
+  every outgoing module and every module that imports one of them, directly or through
+  other modules, and gives a result within 600 seconds.
 - **FR-012:** Every published row that the language spells has its surface name in
   the row itself, and the name belongs to one row only. The command
   `lake exe cas-catalogue-snapshot` prints every registry row with its identifier,
@@ -560,9 +562,9 @@ after the number marks the parts that this repository pushes separately.
 
 | Milestone | Tasks | Content |
 | --- | --- | --- |
-| v1.1 | T041, T042, T040 | A push check that compiles every outgoing module and its importers in one run, and one Lean toolchain and one Mathlib revision for all repositories. |
-| v1.3a | T001 to T008, T024, T025 | The initial interface: finite sets, isomorphisms, cardinality, arrows, sums, products, pointed sets, free pointing, the fixed coslice, their bodies, laws and names. |
-| v1.3b | T011 | The separate package reads the pushed interface. |
+| v1.1 | T041 | The tests of the monoid operations compile at the present Mathlib revision. |
+| v1.3a | T001 to T008, T024, T025, T042 | A push check that compiles every outgoing module and all its importers in one run, and the initial interface: finite sets, isomorphisms, cardinality, arrows, sums, products, pointed sets, free pointing, the fixed coslice, their bodies, laws and names. |
+| v1.3b | T040, T011 | One Lean toolchain and one Mathlib revision for all repositories, and the separate package that reads the pushed interface. |
 | v1.15 | T020 | The snapshot of the published rows with which later mathematics is compared. |
 | v1.17a | T009, T021 | The diagonal of a pointed set, for the frozen consumer. |
 | v1.17b | T010, T022 | The category of arrows of pointed sets and its composed operation. |
