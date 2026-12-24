@@ -29,7 +29,7 @@ Acceptance: just test-push
 ### Unit 509: T509
 Paths: LeanCategories/Modules/FreeTorsionSplitting.lean, specs/009-algebraic-category-catalogue/tasks.md
 Budget: 0.5h
-- [ ] T509 id = "T509"
+- [x] T509 id = "T509"
     order = 0
     prerequisites = []
     requirements = ["FR-002"]
