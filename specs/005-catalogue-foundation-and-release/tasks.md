@@ -1569,7 +1569,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/SectionCount.lean`
 Budget: 1h
 
-- [ ] T717 id = "T717"
+- [x] T717 id = "T717"
     order = 104
     prerequisites = ["T716"]
     requirements = ["FR-019"]
