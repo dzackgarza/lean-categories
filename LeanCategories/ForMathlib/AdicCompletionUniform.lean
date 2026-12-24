@@ -121,7 +121,7 @@ def completionAddEquiv :
   let : UniformSpace M := IsTopologicalAddGroup.rightUniformSpace M
   let : IsUniformAddGroup M := isUniformAddGroup_of_addCommGroup
   let e : UniformSpace.Completion M ≃ᵤ AdicCompletion I M :=
-    (UniformSpace.Completion.cPkg (α := M)).compareEquiv (abstractCompletion I M)
+    (UniformSpace.Completion.cPkg (X := M)).compareEquiv (abstractCompletion I M)
   exact { e.toHomeomorph with
     map_add' := ((of I M).toAddMonoidHom.extension (continuous_of I M)).map_add }
 
@@ -136,6 +136,6 @@ theorem completionAddEquiv_coe (m : M) :
   let : TopologicalSpace M := I.adicModuleTopology M
   let : UniformSpace M := IsTopologicalAddGroup.rightUniformSpace M
   let : IsUniformAddGroup M := isUniformAddGroup_of_addCommGroup
-  exact (UniformSpace.Completion.cPkg (α := M)).compare_coe (abstractCompletion I M) m
+  exact (UniformSpace.Completion.cPkg (X := M)).compare_coe (abstractCompletion I M) m
 
 end AdicCompletion

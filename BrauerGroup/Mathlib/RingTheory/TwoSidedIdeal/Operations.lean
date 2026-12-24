@@ -24,14 +24,7 @@ def orderIsoOfRingEquiv {F : Type*} [EquivLike F R S] [RingEquivClass F R S] (f 
     TwoSidedIdeal R ≃o TwoSidedIdeal S where
   toFun := comap (RingEquiv.ofClass f).symm
   invFun := comap (RingEquiv.ofClass f)
-  left_inv I := by
-    have := TwoSidedIdeal.comap_comap (R := R) (S := S) I
-        (RingEquiv.ofClass f) (RingEquiv.ofClass f).symm
-    simp at this
-    erw [TwoSidedIdeal.comap_comap _ (RingEquiv.ofClass f).toRingHom
-      (RingEquiv.ofClass f).symm.toRingHom]
-    simp only [RingEquiv.toRingHom_eq_coe, RingEquiv.symm_comp]
-    rfl
+  left_inv I := SetLike.ext fun x ↦ by simp only [mem_comap, RingEquiv.symm_apply_apply]
   right_inv I := SetLike.ext fun x ↦ by simp only [mem_comap, RingEquiv.apply_symm_apply]
   map_rel_iff' := by
     intro I J
@@ -105,21 +98,21 @@ variable {R S F : Type*} [Ring R] [Ring S] [FunLike F R S]
 lemma bot_toTwoSided : (⊥ : Ideal R).toTwoSided = ⊥ := by ext; simp
 
 lemma comap_toTwoSided (f : F) (I : Ideal S) [RingHomClass F R S] [I.IsTwoSided] :
-    (I.comap f).toTwoSided = (I.toTwoSided).comap f := by
+    (I.comap (RingHom.ofClass f)).toTwoSided = (I.toTwoSided).comap f := by
   ext; simp [mem_comap]
 
 lemma map_eq_bot_iff_le_ker {f : F} [RingHomClass F R S] (I : TwoSidedIdeal R) :
-    I.map f = ⊥ ↔ I ≤ (RingHom.ker (f : R →+* S)).toTwoSided := by
+    I.map f = ⊥ ↔ I ≤ (RingHom.ker (RingHom.ofClass f)).toTwoSided := by
   unfold RingHom.ker
   rw [comap_toTwoSided, bot_toTwoSided, ← map_le_iff_le_comap, le_bot_iff]
 
 lemma mem_map_iff_of_surjective [RingHomClass F R S] {f : F} (hf : Function.Surjective f)
-    {I : TwoSidedIdeal R} (hker : RingHom.ker (f : R →+* S) ≤ I.asIdeal) {x : R} :
+    {I : TwoSidedIdeal R} (hker : RingHom.ker (RingHom.ofClass f) ≤ I.asIdeal) {x : R} :
     f x ∈ I.map f ↔ x ∈ I := by
   refine ⟨fun h ↦ ?_, fun h ↦ TwoSidedIdeal.mem_map_of_mem h⟩
   obtain ⟨z, hz, hzx⟩ := I.mem_image_of_mem_map_of_surjective hf h
-  have hxz : x - z ∈ RingHom.ker (f : R →+* S) := by
-    rw [RingHom.mem_ker, RingHom.coe_coe, map_sub, hzx, sub_self]
+  have hxz : x - z ∈ RingHom.ker (RingHom.ofClass f) := by
+    rw [RingHom.mem_ker, RingHom.coe_ofClass, map_sub, hzx, sub_self]
   simpa using I.add_mem (mem_asIdeal.1 (hker hxz)) hz
 
 lemma map_comap_of_surjective [RingHomClass F R S] {f : F} (hf : Function.Surjective f)
@@ -157,11 +150,11 @@ lemma span_le_twoSided (s : Set R) :
   exact fun I hI ↦ by simpa using hx I.asIdeal (by simpa using hI)
 
 lemma map_le_twoSided {f : F} [RingHomClass F R S] (I : TwoSidedIdeal R) :
-    I.asIdeal.map (f : R →+* S) ≤ (I.map f).asIdeal := span_le_twoSided _
+    I.asIdeal.map (RingHom.ofClass f) ≤ (I.map f).asIdeal := span_le_twoSided _
 
 @[simp]
 lemma asIdeal_comap {f : F} [RingHomClass F R S] (I : TwoSidedIdeal S) :
-    (I.comap f).asIdeal = I.asIdeal.comap f := by
+    (I.comap f).asIdeal = I.asIdeal.comap (RingHom.ofClass f) := by
   ext
   simp [mem_comap]
 

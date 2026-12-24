@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.CategoryTheory.Groupoid
 public import Mathlib.Algebra.Group.Subgroup.Basic
-public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Standard
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!

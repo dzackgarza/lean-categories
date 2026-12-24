@@ -45,7 +45,7 @@ instance Algebra.IsCentral.baseChange (L : Type*) [Field L] [Algebra k L] [Algeb
     | tmul x y =>
       obtain ⟨r, hr⟩ := (Algebra.IsCentral.center_eq_bot k A).le y.property
       use r • x.val
-      simp only [AlgHom.toRingHom_eq_coe, toRingHom_ofId] at hr
+      replace hr : algebraMap k A r = y := hr
       simp [-TensorProduct.tmul_smul, TensorProduct.smul_tmul, ← algebraMap_eq_smul_one, hr]
     | add x y h1 h2 => rw [map_add]; exact add_mem h1 h2
 

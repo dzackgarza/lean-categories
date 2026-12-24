@@ -172,11 +172,11 @@ theorem irrelevant_le_map_baseChangeMap :
     | add y z hy hz => simpa only [map_add, Submodule.coe_add] using add_mem hy hz
     | tmul s a =>
       rw [HomogeneousIdeal.toIdeal_map]
-      have ha := Ideal.mem_map_of_mem (baseChangeMap S 𝒜 : A →+* S ⊗[R] A)
-        (mem_irrelevant_of_mem 𝒜 hn a.2)
-      simpa only [Submodule.coe_toBaseChange_tmul, RingHom.coe_coe, baseChangeMap_apply,
-        Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one] using
-        Ideal.mul_mem_left _ (s ⊗ₜ[R] (1 : A)) ha
+      have ha := Ideal.mem_map_of_mem (RingHom.ofClass (baseChangeMap S 𝒜))
+        (show (a : A) ∈ 𝒜₊.toIdeal from mem_irrelevant_of_mem 𝒜 hn a.2)
+      have hmul := Ideal.mul_mem_left _ (s ⊗ₜ[R] (1 : A)) ha
+      rwa [RingHom.coe_ofClass, baseChangeMap_apply,
+        Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one] at hmul
   change x ∈ ((irrelevant 𝒜).map (baseChangeMap S 𝒜)).toIdeal
   simpa only [hy] using hmem y
 

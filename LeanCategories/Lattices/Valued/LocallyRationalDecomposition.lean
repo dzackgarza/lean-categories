@@ -740,6 +740,7 @@ theorem IsRationalCone.sup {P Q : PointedCone ℝ (realified V)}
   refine ⟨s ∪ t, ?_⟩
   change P ⊔ Q = Submodule.span (Nonneg ℝ) (rationalPoint '' ((s ∪ t : Finset V) : Set V))
   rw [hs, ht, Finset.coe_union, Set.image_union, Submodule.span_union]
+  rfl
 
 /-- The points of a finite generating set that lie on a cone `τ` generate the intersection of
 the cone hull of the set with `τ`. -/
@@ -832,8 +833,8 @@ def halfspaceCone (φ : (realified V) →ₗ[ℝ] ℝ) : PointedCone ℝ (realif
     have hy' : 0 ≤ φ y := hy
     linarith
   smul_mem' c x hx := by
-    show 0 ≤ φ (c • x)
-    rw [← Nonneg.coe_smul, map_smul, smul_eq_mul]
+    change 0 ≤ φ ((c : ℝ) • x)
+    rw [map_smul, smul_eq_mul]
     have hx' : 0 ≤ φ x := hx
     exact mul_nonneg c.2 hx'
 
@@ -2125,8 +2126,8 @@ theorem nonneg_of_mem_hull_pair {m : (realified V) →ₗ[ℝ] ℝ} {x y z : rea
     rw [map_add]
     linarith
   | smul c u _ hu =>
-    have hcu : c • u = c.1 • u := rfl
-    rw [hcu, map_smul, smul_eq_mul]
+    change 0 ≤ m ((c : ℝ) • u)
+    rw [map_smul, smul_eq_mul]
     exact mul_nonneg c.2 hu
 
 /-- A real linear functional vanishing on `x` and taking the value `1` at `y`, when `y` is not a
@@ -2982,9 +2983,8 @@ theorem IsRationalEquiv.isRationalCone_coneMap (he : IsRationalEquiv e)
     | zero => rw [map_zero]; exact (PointedCone.hull ℝ _).zero_mem
     | add u v _ _ hu hv => rw [map_add]; exact (PointedCone.hull ℝ _).add_mem hu hv
     | smul c u _ hu =>
-      rw [show e (c • u) = c • e u by
-        change e ((c : ℝ) • u) = (c : ℝ) • e u
-        rw [map_smul]]
+      change e ((c : ℝ) • u) ∈ _
+      rw [map_smul]
       exact (PointedCone.hull ℝ _).smul_mem c.2 hu
   · intro x hx
     rw [mem_coneMap]
@@ -2999,9 +2999,8 @@ theorem IsRationalEquiv.isRationalCone_coneMap (he : IsRationalEquiv e)
     | zero => rw [map_zero]; exact (PointedCone.hull ℝ _).zero_mem
     | add u v _ _ hu hv => rw [map_add]; exact (PointedCone.hull ℝ _).add_mem hu hv
     | smul c u _ hu =>
-      rw [show e.symm (c • u) = c • e.symm u by
-        change e.symm ((c : ℝ) • u) = (c : ℝ) • e.symm u
-        rw [map_smul]]
+      change e.symm ((c : ℝ) • u) ∈ _
+      rw [map_smul]
       exact (PointedCone.hull ℝ _).smul_mem c.2 hu
 
 /-- The traces of the image of a family are the images of the traces. -/

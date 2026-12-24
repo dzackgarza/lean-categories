@@ -262,7 +262,7 @@ noncomputable def completionAddEquiv :
   let : UniformSpace G := IsTopologicalAddGroup.rightUniformSpace G
   let : IsUniformAddGroup G := isUniformAddGroup_of_addCommGroup
   let e : UniformSpace.Completion G ≃ᵤ Completion F hF :=
-    (UniformSpace.Completion.cPkg (α := G)).compareEquiv (abstractCompletion F hF)
+    (UniformSpace.Completion.cPkg (X := G)).compareEquiv (abstractCompletion F hF)
   exact { e.toHomeomorph with
     map_add' := ((of F hF).extension (continuous_of F hF)).map_add }
 
@@ -275,7 +275,7 @@ theorem completionAddEquiv_coe (x : G) :
   let : TopologicalSpace G := topologyOfAntitone F hF
   let : UniformSpace G := IsTopologicalAddGroup.rightUniformSpace G
   let : IsUniformAddGroup G := isUniformAddGroup_of_addCommGroup
-  exact (UniformSpace.Completion.cPkg (α := G)).compare_coe (abstractCompletion F hF) x
+  exact (UniformSpace.Completion.cPkg (X := G)).compare_coe (abstractCompletion F hF) x
 
 end Completion
 

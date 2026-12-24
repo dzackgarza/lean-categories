@@ -63,7 +63,7 @@ polynomial coefficients", "singular point homogeneous polynomial scaling invaria
 direct hit; nearest neighbours `TauCeti/LinearAlgebra/Matrix/Rank.lean` and
 `TNLean/Algebra/ScalarThreeCocycle.lean` import Mathlib's `Matrix.Rank` and
 `Projectivization` without adding declarations this file needs. Mathlib supplies everything
-used: `Matrix.rank_submatrix_le` and `Matrix.rank_of_isUnit` (rank 2 at a node),
+used: `Matrix.rank_submatrix_le_of_finite_width` and `Matrix.rank_of_isUnit` (rank 2 at a node),
 `hessianAt_rank_le_two_of_singular` (already in `HessianSingular.lean`),
 `IsAlgClosed.exists_pow_nat_eq` (the square root of the discriminant),
 `IsPrimitiveRoot.card_nthRootsFinset` with `Complex.isPrimitiveRoot_exp_of_coprime` (five
@@ -891,7 +891,7 @@ theorem hessianAt_rank_eq_two {F : MvPolynomial (Fin 3) ℂ} {n : ℕ} {v : Fin 
       (Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hdet)
     simpa using Matrix.rank_of_isUnit _ h
   exact le_antisymm (hessianAt_rank_le_two_of_singular hF hs hv)
-    (by rw [← hrk2]; exact Matrix.rank_submatrix_le _ _ _)
+    (by rw [← hrk2]; exact Matrix.rank_submatrix_le_of_finite_width _ _ _)
 
 /-- Every constructed node of `V(wingerFamily t)` is a singular point at which the
 Hessian has rank `2` — an ordinary node. -/

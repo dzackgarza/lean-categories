@@ -39,7 +39,8 @@ def Involution.conjugate (L : IntegralLatticeCat R)
   involutive := by
     calc
       (g * J.element * g⁻¹) * (g * J.element * g⁻¹) =
-          g * (J.element * J.element) * g⁻¹ := by group
+          g * (J.element * J.element) * g⁻¹ := by
+            simp only [mul_assoc, inv_mul_cancel_left]
       _ = 1 := by rw [J.involutive]; simp
 
 @[simp]
