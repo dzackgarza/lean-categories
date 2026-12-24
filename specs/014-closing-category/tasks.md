@@ -261,7 +261,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoLimits/InstPreservesFilteredColimitsMonoSetCatToSets.lean`
 Budget: 1h
 
-- [ ] T055 id = "T055"
+- [x] T055 id = "T055"
     order = 18
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
