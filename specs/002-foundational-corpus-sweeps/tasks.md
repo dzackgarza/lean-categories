@@ -139,7 +139,7 @@ Budget: 0.5h
 ### Unit 0005: T4414
 Paths: LeanCategories/Algebra/MetrizedK0DeterminantData.lean, LeanCategories/Algebra/RiemannSurfaceDivisorData.lean, LeanCategories/Homological/SerreH1Abelianization.lean, LeanCategories/Homological/CyclicPeriodicResolutionData.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 0.5h
-- [ ] T4414 id = "T4414"
+- [x] T4414 id = "T4414"
     order = 4
     prerequisites = []
     requirements = ["FR-021"]

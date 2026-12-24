@@ -86,15 +86,15 @@ end NonzeroCurveRationalFunctionData
 
 /-- Divisors on a smooth complex curve: finite integral formal sums of
 points. This is the exact carrier used by the pinned reference. -/
-abbrev CurveDivisorData (X : Type u) := FreeAbelianGroup X
+abbrev CurveDivisorData (X : Type u) := FreeAddCommGroup X
 
 /-- The finite support of a divisor. -/
 def curveDivisorSupportData (D : CurveDivisorData X) : Finset X :=
-  (FreeAbelianGroup.toFinsupp D).support
+  (FreeAddCommGroup.toFinsupp D).support
 
 /-- Degree of a divisor, the sum of all integer coefficients. -/
 def curveDivisorDegreeData (X : Type u) : CurveDivisorData X →+ ℤ :=
-  FreeAbelianGroup.lift (fun _ : X => (1 : ℤ))
+  FreeAddCommGroup.lift (fun _ : X => (1 : ℤ))
 
 /-- Intrinsic coefficient characterization of the principal divisor
 div(f) = Σ_p ord_p(f) p. -/
@@ -102,7 +102,7 @@ def IsCurvePrincipalDivisorData
     (f : NonzeroCurveRationalFunctionData X)
     (D : CurveDivisorData X) : Prop :=
   ∀ p : X,
-    FreeAbelianGroup.coeff p D =
+    FreeAddCommGroup.coeff p D =
       (curveOrderAtData p f.toFun).untop₀
 
 namespace CurveDivisorData
