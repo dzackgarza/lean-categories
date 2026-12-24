@@ -1,3 +1,4 @@
 {"unit": "005/T708", "at": "2026-12-24T18:53:49Z", "what": "candidate", "sha": "1f2dd5128817474028f3c305657704b16a9945d6", "writers": ["an unrecorded agent"]}
 {"unit": "005/T708", "at": "2026-12-24T19:04:29Z", "what": "checking", "sha": "1f2dd5128817474028f3c305657704b16a9945d6", "run": "check-1798139216348"}
 {"unit": "005/T708", "at": "2026-12-24T19:11:26Z", "what": "passed", "sha": "1f2dd5128817474028f3c305657704b16a9945d6"}
+{"unit": "005/T708", "at": "2026-12-24T19:11:26Z", "what": "reviewing", "sha": "1f2dd5128817474028f3c305657704b16a9945d6", "review": {"model": "z-ai/glm-5.4", "chat": "chat-108343972f", "commits": {"005/T705": "f5d321eef630679aef4114461fd50781f1b079d0", "005/T706": "ade27d4536fc129275ee410de9456864d7703fed", "005/T716": "0cc6f7052ea3246e9f3b0c8246db30b369fc702d", "005/T708": "1f2dd5128817474028f3c305657704b16a9945d6"}}}

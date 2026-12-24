@@ -1,3 +1,4 @@
 {"unit": "001/T660", "at": "2026-12-24T18:53:49Z", "what": "candidate", "sha": "6a570e8f2ef8b8f2fe7a8b9d74c0619389c2681d", "writer": "the author of the saved files d2bbe145", "writers": ["the author of the saved files d2bbe145"]}
 {"unit": "001/T660", "at": "2026-12-24T18:53:49Z", "what": "checking", "sha": "6a570e8f2ef8b8f2fe7a8b9d74c0619389c2681d", "run": "check-1798138737942"}
 {"unit": "001/T660", "at": "2026-12-24T19:04:29Z", "what": "passed", "sha": "6a570e8f2ef8b8f2fe7a8b9d74c0619389c2681d"}
+{"unit": "001/T660", "at": "2026-12-24T19:11:26Z", "what": "reviewing", "sha": "6a570e8f2ef8b8f2fe7a8b9d74c0619389c2681d", "review": {"model": "thinkingmachines/inkling-2-small", "chat": "chat-1e18c96a80", "commits": {"001/T657": "b70cd2349d017a75096329d2526602230bd17e58", "001/T658": "e537f9fa0e448312f4f715bacdf5ca028621c149", "001/T660": "6a570e8f2ef8b8f2fe7a8b9d74c0619389c2681d", "001/T661": "1f060ae26bf8310f5971ca8482e3b4611ba0698a"}}}

@@ -1,3 +1,4 @@
 {"unit": "005/T902", "at": "2026-12-24T18:53:49Z", "what": "candidate", "sha": "dceca2c67661f00de90ec5a3999fe8eb5cd07aa2", "writer": "the author of the saved files d2bbe145", "writers": ["the author of the saved files d2bbe145"]}
 {"unit": "005/T902", "at": "2026-12-24T19:04:29Z", "what": "checking", "sha": "dceca2c67661f00de90ec5a3999fe8eb5cd07aa2", "run": "check-1798139213782"}
 {"unit": "005/T902", "at": "2026-12-24T19:11:26Z", "what": "passed", "sha": "dceca2c67661f00de90ec5a3999fe8eb5cd07aa2"}
+{"unit": "005/T902", "at": "2026-12-24T19:11:26Z", "what": "reviewing", "sha": "dceca2c67661f00de90ec5a3999fe8eb5cd07aa2", "review": {"model": "thinkingmachines/inkling-2-small", "chat": "chat-d216e9d78a", "commits": {"005/T902": "dceca2c67661f00de90ec5a3999fe8eb5cd07aa2", "005/T903": "262adb505d7b99b971747cd773156a1517e81378", "005/T904": "1dee4e794874eb2e6f9b354b3055be1749511324", "005/T905": "0c20b2effd25c80e01757a50fbd45b112916b700"}}}

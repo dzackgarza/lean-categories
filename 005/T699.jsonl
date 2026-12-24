@@ -1,3 +1,4 @@
 {"unit": "005/T699", "at": "2026-12-24T18:53:49Z", "what": "candidate", "sha": "d86f5bac17f138e09df9b168ab1d6128e4d7a44f", "writers": ["an unrecorded agent"]}
 {"unit": "005/T699", "at": "2026-12-24T19:04:29Z", "what": "checking", "sha": "d86f5bac17f138e09df9b168ab1d6128e4d7a44f", "run": "check-1798139215072"}
 {"unit": "005/T699", "at": "2026-12-24T19:11:26Z", "what": "passed", "sha": "d86f5bac17f138e09df9b168ab1d6128e4d7a44f"}
+{"unit": "005/T699", "at": "2026-12-24T19:11:26Z", "what": "reviewing", "sha": "d86f5bac17f138e09df9b168ab1d6128e4d7a44f", "review": {"model": "deepseek/deepseek-v4.1-flash", "chat": "chat-b7ef23d475", "commits": {"005/T698": "eec6fbb779ea5bba36b539582208a806985ada2d", "005/T699": "d86f5bac17f138e09df9b168ab1d6128e4d7a44f", "005/T703": "e5676da3b58f1eb1b528e153dd463520d578875f", "005/T704": "58799b115481cbbc8df9dab9befc2d66803abc02"}}}

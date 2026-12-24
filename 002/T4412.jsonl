@@ -1,3 +1,4 @@
 {"unit": "002/T4412", "at": "2026-12-24T18:53:49Z", "what": "candidate", "sha": "97fa77235ad8abcebbcb847b341be5fa212fad37", "writer": "the author of the saved files d2bbe145", "writers": ["the author of the saved files d2bbe145"]}
 {"unit": "002/T4412", "at": "2026-12-24T18:53:49Z", "what": "checking", "sha": "97fa77235ad8abcebbcb847b341be5fa212fad37", "run": "check-1798138740583"}
 {"unit": "002/T4412", "at": "2026-12-24T19:04:29Z", "what": "passed", "sha": "97fa77235ad8abcebbcb847b341be5fa212fad37"}
+{"unit": "002/T4412", "at": "2026-12-24T19:11:26Z", "what": "reviewing", "sha": "97fa77235ad8abcebbcb847b341be5fa212fad37", "review": {"model": "moonshotai/kimi-k3.1-pro", "chat": "chat-7d1d28d62d", "commits": {"002/T127": "8d265b471bfecf36067d4ee6f606bf3eb9f9f505", "002/T4411": "8386c405692479aba7faa7a84b54864c3f9a4184", "002/T4412": "97fa77235ad8abcebbcb847b341be5fa212fad37", "002/T4413": "fe46885ca791e05436c726b3ca4d6af1b2d29d93"}}}

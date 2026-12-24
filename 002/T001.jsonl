@@ -13,3 +13,4 @@
 {"unit": "002/T001", "at": "2026-12-24T18:53:49Z", "what": "landing", "sha": "809caba4dc9774dd02c8a17b9998ef7a9cefa090", "run": "land-1798138748422"}
 {"unit": "002/T001", "at": "2026-12-24T19:04:29Z", "what": "passed", "sha": "809caba4dc9774dd02c8a17b9998ef7a9cefa090"}
 {"unit": "002/T001", "at": "2026-12-24T19:04:29Z", "what": "reviewing", "sha": "809caba4dc9774dd02c8a17b9998ef7a9cefa090", "review": {"model": "thinkingmachines/inkling-2-small", "chat": "chat-9126853731", "commits": {"002/T001": "809caba4dc9774dd02c8a17b9998ef7a9cefa090"}}}
+{"unit": "002/T001", "at": "2026-12-24T19:11:26Z", "what": "writing", "sha": "809caba4dc9774dd02c8a17b9998ef7a9cefa090", "slot": "lane-1", "writer": "thinkingmachines/inkling-2-small", "chat": "chat-420dd8f38f"}
