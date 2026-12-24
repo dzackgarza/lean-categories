@@ -943,7 +943,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/DihedralImages.lean`
 Budget: 0.5h
 
-- [ ] T694 id = "T694"
+- [x] T694 id = "T694"
     order = 60
     prerequisites = []
     requirements = ["FR-019"]
