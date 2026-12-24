@@ -75,7 +75,7 @@ Budget: 0.5h
 ### Unit 3: T548
 Paths: LeanCategories/Modules/Bilinear/Valued/Total.lean
 Budget: 0.5h
-- [ ] T548 id = "T548"
+- [x] T548 id = "T548"
     order = 2
     prerequisites = []
     requirements = ["FR-001", "FR-002"]
