@@ -1403,7 +1403,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Orders/Operations.lean`
 Budget: 1h
 
-- [ ] T717 id = "T717"
+- [x] T717 id = "T717"
     order = 94
     prerequisites = ["T712", "T713"]
     requirements = ["FR-019"]
