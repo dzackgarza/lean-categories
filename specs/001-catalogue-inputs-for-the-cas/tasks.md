@@ -1939,7 +1939,7 @@ Budget: 1.5h
 Paths: `LeanCategories/Catalogue/Semantics/Algebra/PrimeElements.lean`
 Budget: 0.5h
 
-- [ ] T647 id = "T647"
+- [x] T647 id = "T647"
     order = 130
     prerequisites = []
     requirements = ["FR-037"]
