@@ -1583,7 +1583,7 @@ Budget: 1h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/CoverIsomorphisms.lean`
 Budget: 1h
 
-- [ ] T921 id = "T921"
+- [x] T921 id = "T921"
     order = 105
     prerequisites = ["T716"]
     requirements = ["FR-019"]
