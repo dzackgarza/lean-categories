@@ -26,13 +26,12 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The standard Koszul tensor signs on nonnegative cochain complexes. -/
 instance tensorSignsUpNat : TensorSigns (up ℕ) where
-  ε' := MonoidHom.mk' (fun (i : ℕ) => (-1 : ℤˣ) ^ i) (pow_add (-1 : ℤˣ))
+  ε' := MonoidHom.mk' (fun i => (-1 : ℤˣ) ^ i.toAdd) (by simp [pow_add])
   rel_add p q r (hpq : p + 1 = q) := by dsimp; omega
   add_rel p q r (hpq : p + 1 = q) := by dsimp; omega
   ε'_succ := by
     rintro p _ rfl
-    dsimp
-    rw [pow_add, pow_one, mul_neg, mul_one]
+    simp [pow_add]
 
 @[simp]
 lemma ε_up_ℕ (n : ℕ) : (up ℕ).ε n = (-1 : ℤˣ) ^ n := rfl
