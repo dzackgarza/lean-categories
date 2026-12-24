@@ -1849,7 +1849,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/Refusals.lean`
 Budget: 0.5h
 
-- [ ] T713 id = "T713"
+- [x] T713 id = "T713"
     order = 124
     prerequisites = []
     requirements = ["FR-019"]
