@@ -1,0 +1,273 @@
+/-
+Copyright (c) 2026 Dzack Garza. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import LeanCategories.Catalogue.Semantics.Foundation.Cardinality
+public import LeanCategories.Catalogue.Semantics.Foundation.FiniteObjects
+public import LeanCategories.Catalogue.Semantics.Foundation.CoreIsomorphisms
+public import LeanCategories.Catalogue.Semantics.Limits.Registration
+public import LeanCategories.Catalogue.Semantics.Limits.Lifts
+public import LeanCategories.Catalogue.Semantics.Algebra.Automorphisms
+public import Mathlib.CategoryTheory.Category.Pointed
+public import Mathlib.CategoryTheory.FintypeCat
+public meta import LeanCategories.Catalogue.Registry.Semantic
+public meta import LeanCategories.Catalogue.Registry.Computation
+public meta import LeanCategories.Catalogue.Semantics.ConstructorCatalogue
+public meta import LeanCategories.Catalogue.Semantics.Algebra.Automorphisms
+
+@[expose] public section
+
+/-!
+# Public inputs of functorial transport (feature 010)
+
+The declarations of `specs/010-public-api-functorial-transport/interface.md` with their
+registry rows. Each declaration is a restriction or a named value of an existing owner:
+
+* sets and their maps are `LeanCategories.Foundation.Mathlib.Sets`; finite sets are Mathlib's
+  `FintypeCat`;
+* isomorphisms of sets are the arrows of `Core(Sets)`, and cardinality is the present functor
+  `fun.sets.cardinality`, restricted to `Core(FiniteSets)` along the inclusion;
+* arrows and squares of a category are Mathlib's `Arrow`;
+* the chosen sum `S(X,Y)` is the apex of the present chosen cocone `colim.sets.coproduct`,
+  and its action on maps is derived from its injections and copairing;
+* pointed sets are the objects of `cat.pointed_sets`, the category of elements of the identity
+  functor of sets, with the published equivalence to Mathlib's `Pointed`.
+
+A point of a set `X` is a map `fin 1 ⟶ X`; an element of `X` is a term of `X`. The two are
+related by `pointEquiv` and are not identified. `g ∘ f` of the text is `f ≫ g`.
+-/
+
+namespace CasCatalogue
+
+namespace CategoryId
+/-- `Core(FiniteSets)`. -/
+def coreFiniteSets : CategoryId := ⟨"cat.core_finite_sets"⟩
+end CategoryId
+
+namespace FunctorId
+/-- The cardinality of finite sets on `Core(FiniteSets)`. -/
+def coreFiniteSetsCardinality : FunctorId := ⟨"fun.core_finite_sets.cardinality"⟩
+end FunctorId
+
+end CasCatalogue
+
+namespace CasCatalogue.Foundation.PublicTransport
+
+open CategoryTheory CategoryTheory.Limits
+export LeanCategories.Foundation.Mathlib (Sets)
+open CasCatalogue.Foundation.Objects (fin)
+open CasCatalogue.Limits.Registration (setsCoproduct setsProduct)
+open CasCatalogue.Algebra.Automorphisms.Registration
+  (pointedSetsCategory pointedSetsProjectionDeclaration)
+open CasCatalogue.Catalogue.ConstructorRegistration (coreSetsCategory cosliceSetsCategory)
+open CasCatalogue.Foundation.Cardinality (cardinalsCategory setsCardinality)
+
+universe u v
+
+/-! ## 1. Sets and maps (T001) -/
+
+/-- The identity map of a set. -/
+def identity (X : Sets.{u}) : X ⟶ X := 𝟙 X
+
+/-- The composite `g ∘ f`, first `f`, then `g`. -/
+def compose {X Y Z : Sets.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) : X ⟶ Z := f ≫ g
+
+/-- The value `f(x)` of a map at a point `x : 1 ⟶ X`. -/
+def applyPoint {X Y : Sets.{0}} (f : X ⟶ Y) (x : fin 1 ⟶ X) : fin 1 ⟶ Y := x ≫ f
+
+theorem map_ext_iff {X Y : Sets.{u}} (f g : X ⟶ Y) : f = g ↔ ∀ x : X, f x = g x :=
+  ⟨fun h _ => h ▸ rfl, fun h => by ext x; exact h x⟩
+
+/-- Maps out of a finite set into a set with decidable equality have decidable equality. -/
+instance mapDecidableEq {X Y : Sets.{u}} [Fintype X] [DecidableEq Y] : DecidableEq (X ⟶ Y) :=
+  fun f g => decidable_of_iff (∀ x : X, f x = g x) (map_ext_iff f g).symm
+
+/-- The decision `f = g`, as a point of the booleans. -/
+def mapEqual {X Y : Sets.{0}} [Fintype X] [DecidableEq Y] (f g : X ⟶ Y) :
+    fin 1 ⟶ (Bool : Sets.{0}) := TypeCat.ofHom fun _ => decide (f = g)
+
+theorem mapEqual_eq_true_iff {X Y : Sets.{0}} [Fintype X] [DecidableEq Y] (f g : X ⟶ Y) :
+    mapEqual f g (0 : Fin 1) = true ↔ f = g := by
+  simp [mapEqual]
+
+theorem singleton_unique (x : Fin 1) : x = 0 := Subsingleton.elim _ _
+
+theorem no_element_of_empty : IsEmpty (Fin 0) := inferInstance
+
+/-! ## 2. Isomorphisms and cardinality (T001) -/
+
+/-- The forward map of an isomorphism of sets. -/
+def coreForward {X Y : coreSetsCategory.{u}} (e : X ⟶ Y) : X.of ⟶ Y.of := e.iso.hom
+
+/-- The backward map of an isomorphism of sets. -/
+def coreBackward {X Y : coreSetsCategory.{u}} (e : X ⟶ Y) : Y.of ⟶ X.of := e.iso.inv
+
+theorem coreForward_backward {X Y : coreSetsCategory.{u}} (e : X ⟶ Y) :
+    coreForward e ≫ coreBackward e = 𝟙 X.of := e.iso.hom_inv_id
+
+theorem coreBackward_forward {X Y : coreSetsCategory.{u}} (e : X ⟶ Y) :
+    coreBackward e ≫ coreForward e = 𝟙 Y.of := e.iso.inv_hom_id
+
+/-- `Core(FiniteSets)`. -/
+def coreFiniteSetsCategory := Constructors.core LeanCategories.Foundation.Mathlib.FiniteSets.{u}
+
+/-- `Core(FiniteSets)` is `Core` applied to the expression of `cat.finite_sets`. -/
+def CoreFiniteSets : CategoryExpr :=
+  .construct ConstructorId.core #[.category (.classifierTotal ClassifierId.setsFinite)]
+
+/-- Its realization. -/
+noncomputable def coreFiniteSetsRealization :
+    CategoryRealization CoreFiniteSets coreFiniteSetsCategory.{u} := {}
+
+/-- Cardinality on `Core(FiniteSets)`: the restriction of `fun.sets.cardinality` along the
+inclusion of finite sets. -/
+def finiteCardinality : coreFiniteSetsCategory.{u} ⥤ cardinalsCategory.{u} :=
+  Constructors.coreMap FintypeCat.incl ⋙ setsCardinality
+
+/-- The atomic expression of `fun.core_finite_sets.cardinality`. -/
+def FiniteCardinalityExpr : FunctorExpr CoreFiniteSets Foundation.Cardinality.Cardinals :=
+  .atomic FunctorId.coreFiniteSetsCardinality
+
+/-- Its realization. -/
+noncomputable def finiteCardinalityRealization :
+    FunctorRealization FiniteCardinalityExpr coreFiniteSetsCategory.{u} cardinalsCategory.{u}
+      finiteCardinality :=
+  { sourceRealization := coreFiniteSetsRealization
+    targetRealization := Foundation.Cardinality.cardinalsRealization }
+
+theorem mk_fin (n : ℕ) : Cardinal.mk (Fin n) = n := Cardinal.mk_fin n
+
+/-- The finite cardinals are the natural numbers. -/
+noncomputable def finiteCardinalEquiv : {κ : Cardinal.{u} // κ < Cardinal.aleph0} ≃ ℕ :=
+  (Equiv.ofBijective (fun n : ℕ => ⟨(n : Cardinal.{u}), Cardinal.natCast_lt_aleph0⟩)
+    ⟨fun _ _ h => Nat.cast_injective (congrArg Subtype.val h),
+     fun κ => by
+      obtain ⟨n, hn⟩ := Cardinal.lt_aleph0.mp κ.property
+      exact ⟨n, Subtype.ext hn.symm⟩⟩).symm
+
+theorem finiteCardinalEquiv_symm (n : ℕ) :
+    (finiteCardinalEquiv.symm n : Cardinal.{u}) = n := rfl
+
+/-! ## 3. Arrows of a category (T001) -/
+
+/-- The arrow given by a map. -/
+def arrowMk {C : Type u} [Category.{v} C] {X Y : C} (f : X ⟶ Y) : Arrow C := Arrow.mk f
+
+/-- The square given by its two components. -/
+def arrowMap {C : Type u} [Category.{v} C] (a b : Arrow C) (l : a.left ⟶ b.left)
+    (r : a.right ⟶ b.right) (square : l ≫ b.hom = a.hom ≫ r) : a ⟶ b :=
+  Arrow.homMk l r square
+
+/-- The source of an arrow. -/
+def arrowSource {C : Type u} [Category.{v} C] (a : Arrow C) : C := a.left
+
+/-- The target of an arrow. -/
+def arrowTarget {C : Type u} [Category.{v} C] (a : Arrow C) : C := a.right
+
+/-- The defining map of an arrow. -/
+def arrowDefiningMap {C : Type u} [Category.{v} C] (a : Arrow C) : a.left ⟶ a.right := a.hom
+
+/-- The left component of a square. -/
+def arrowLeft {C : Type u} [Category.{v} C] {a b : Arrow C} (s : a ⟶ b) : a.left ⟶ b.left :=
+  s.left
+
+/-- The right component of a square. -/
+def arrowRight {C : Type u} [Category.{v} C] {a b : Arrow C} (s : a ⟶ b) :
+    a.right ⟶ b.right := s.right
+
+/-- `arrowMk` at `Sets`. -/
+abbrev setsArrowMk {X Y : Sets.{u}} (f : X ⟶ Y) : Arrow Sets.{u} := arrowMk f
+
+/-- `arrowMap` at `Sets`. -/
+abbrev setsArrowMap (a b : Arrow Sets.{u}) (l : a.left ⟶ b.left) (r : a.right ⟶ b.right)
+    (square : l ≫ b.hom = a.hom ≫ r) : a ⟶ b := arrowMap a b l r square
+
+/-- `arrowSource` at `Sets`. -/
+abbrev setsArrowSource (a : Arrow Sets.{u}) : Sets.{u} := arrowSource a
+
+/-- `arrowTarget` at `Sets`. -/
+abbrev setsArrowTarget (a : Arrow Sets.{u}) : Sets.{u} := arrowTarget a
+
+/-- `arrowDefiningMap` at `Sets`. -/
+abbrev setsArrowDefiningMap (a : Arrow Sets.{u}) : a.left ⟶ a.right := arrowDefiningMap a
+
+/-- `arrowLeft` at `Sets`. -/
+abbrev setsArrowLeft {a b : Arrow Sets.{u}} (s : a ⟶ b) : a.left ⟶ b.left := arrowLeft s
+
+/-- `arrowRight` at `Sets`. -/
+abbrev setsArrowRight {a b : Arrow Sets.{u}} (s : a ⟶ b) : a.right ⟶ b.right := arrowRight s
+
+end CasCatalogue.Foundation.PublicTransport
+
+namespace CasCatalogue
+
+/-! ## Registry rows (T001) -/
+
+normalized_registry .category
+  { id := CategoryId.coreFiniteSets
+    declaration := `CasCatalogue.Foundation.PublicTransport.coreFiniteSetsCategory
+    expression := Foundation.PublicTransport.CoreFiniteSets
+    realization := `CasCatalogue.Foundation.PublicTransport.coreFiniteSetsRealization }
+
+normalized_registry .functor
+  { id := FunctorId.coreFiniteSetsCardinality, source := Foundation.PublicTransport.CoreFiniteSets
+    target := Foundation.Cardinality.Cardinals
+    declaration := `CasCatalogue.Foundation.PublicTransport.finiteCardinality
+    realization := `CasCatalogue.Foundation.PublicTransport.finiteCardinalityRealization
+    expression := Foundation.PublicTransport.FiniteCardinalityExpr }
+
+normalized_registry .object
+  { id := ⟨"obj.arrows_sets.make"⟩, category := CategoryId.arrowsSets, name := "ArrowObject"
+    declaration := `CasCatalogue.Foundation.PublicTransport.setsArrowMk }
+
+normalized_registry .object
+  { id := ⟨"obj.sets.arrow_source"⟩, category := CategoryId.sets, name := "arrow_source"
+    declaration := `CasCatalogue.Foundation.PublicTransport.setsArrowSource }
+
+normalized_registry .object
+  { id := ⟨"obj.sets.arrow_target"⟩, category := CategoryId.sets, name := "arrow_target"
+    declaration := `CasCatalogue.Foundation.PublicTransport.setsArrowTarget }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.id"⟩, category := CategoryId.sets, name := "identity"
+    declaration := `CasCatalogue.Foundation.PublicTransport.identity }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.compose"⟩, category := CategoryId.sets, name := "compose"
+    declaration := `CasCatalogue.Foundation.PublicTransport.compose }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.apply"⟩, category := CategoryId.sets, name := "apply"
+    declaration := `CasCatalogue.Foundation.PublicTransport.applyPoint }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.map_eq"⟩, category := CategoryId.sets, name := "map_equal"
+    declaration := `CasCatalogue.Foundation.PublicTransport.mapEqual }
+
+normalized_registry .morphism
+  { id := ⟨"mor.arrows_sets.make"⟩, category := CategoryId.arrowsSets, name := "ArrowMap"
+    declaration := `CasCatalogue.Foundation.PublicTransport.setsArrowMap }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.arrow_map"⟩, category := CategoryId.sets, name := "arrow_map"
+    declaration := `CasCatalogue.Foundation.PublicTransport.setsArrowDefiningMap }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.arrow_left"⟩, category := CategoryId.sets, name := "arrow_left"
+    declaration := `CasCatalogue.Foundation.PublicTransport.setsArrowLeft }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.arrow_right"⟩, category := CategoryId.sets, name := "arrow_right"
+    declaration := `CasCatalogue.Foundation.PublicTransport.setsArrowRight }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.core_forward"⟩, category := CategoryId.sets, name := "core_forward"
+    declaration := `CasCatalogue.Foundation.PublicTransport.coreForward }
+
+normalized_registry .morphism
+  { id := ⟨"mor.sets.core_backward"⟩, category := CategoryId.sets, name := "core_backward"
+    declaration := `CasCatalogue.Foundation.PublicTransport.coreBackward }
+
+end CasCatalogue

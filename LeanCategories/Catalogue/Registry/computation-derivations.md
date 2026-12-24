@@ -26,9 +26,12 @@ mathematical data here and are outside this contract.
 ## Exact published references
 
 `ComputationRef` addresses an existing operation, functor, method, construction,
-or named morphism. The reference kind and existing ID are retained. A method
+named morphism, or named object. The reference kind and existing ID are retained. A method
 resolves to its registered functor family, while its method address remains
-available to the consumer. A reference cannot be reconstructed from a carrier,
+available to the consumer. An object reference resolves through its `ObjectEntry`
+to the registered declaration with its complete dependent family type (for example
+`Fin : ℕ → Sets.{0}`, or the terminal set at every universe); a selected object of
+that family or a specialization of its universes is not the referenced family. A reference cannot be reconstructed from a carrier,
 endpoint type, surface name, computational answer, or installation order.
 
 The declaration at the referenced owner supplies its entire type. Parameters are

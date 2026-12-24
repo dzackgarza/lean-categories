@@ -29,6 +29,8 @@ open Lean Meta Elab Command
 
 /-- An existing published family, retaining the kind of its mathematical owner.
 A method denotes its registered functor family, while retaining the method address.
+An object denotes its registered object declaration, with its complete dependent
+parameters (for example `Fin : ℕ → Sets`), never one selected object of that family.
 No equality of carrier types identifies two references. -/
 inductive ComputationRef
   | operation (id : OperationId)
@@ -36,6 +38,7 @@ inductive ComputationRef
   | method (id : MethodId)
   | construction (id : ConstructionId)
   | morphism (id : MorphismId)
+  | object (id : ObjectId)
   deriving DecidableEq, Repr
 
 /-- Identity of one derivation, not an order or a preference among derivations. -/
@@ -86,6 +89,10 @@ def ComputationRef.declaration (reference : ComputationRef)
       let some entry := state.morphisms.find? (·.id == id)
         | throwError "unregistered computation morphism {id.raw}"
       return entry.declaration
+  | .object id =>
+      let some entry := state.objects.find? (·.id == id)
+        | throwError "unregistered computation object {id.raw}"
+      return entry.declaration
 
 /-- One primitive slot, including its actual universe application and complete
 dependent type. These expressions are closed; parameters are retained as binders. -/
@@ -120,13 +127,15 @@ private def requireClosedComputationExpr (id : ComputationDerivationId)
       expression.hasLevelMVar then
     throwError "computation derivation {id.raw}: {label} has unresolved or free parameters"
 
+/-- Refuse an unsafe declaration or one outside the release axiom budget of
+`Tools/AxiomAudit.lean` (`propext`, `Classical.choice`, `Quot.sound`). The budget is
+restated here because importing that audit would import the root aggregate into the
+registry that the aggregate imports. -/
 private def requireCheckedComputationDeclaration (id : ComputationDerivationId)
     (name : Name) : MetaM Unit := do
   let info ← getConstInfo name
   if info.isUnsafe then
     throwError "computation derivation {id.raw}: {name} is unsafe"
-  -- This is the existing release axiom budget (Tools/AxiomAudit.lean), without
-  -- importing the root aggregate into the registry that it imports.
   -- `collectAxioms` reads only the bodies this module loads; the audit resolves the axioms of
   -- the imported declarations that `name` depends on, for `name` as for every declaration.
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
@@ -135,11 +144,13 @@ private def requireCheckedComputationDeclaration (id : ComputationDerivationId)
       throwError "computation derivation {id.raw}: {name} depends on {assumption}"
 
 /-- Inspect term occurrences after administrative reduction. Binder types and
-proofs do not create computational prerequisites. The plan remains a Lean term;
-this traversal introduces no second expression language. -/
+proofs do not create computational prerequisites. A type-valued term is not
+excluded: an object of `Sets` is a type, and an object reference supplies exactly
+that type. Binder types are excluded structurally, since only lambda bodies are
+inspected. The plan remains a Lean term; this traversal introduces no second
+expression language. -/
 private partial def computationUsesSlot (slot : FVarId) (expression : Expr) : MetaM Bool := do
   let expression := expression.headBeta
-  if ← isType expression then return false
   if ← isProof expression then return false
   match expression with
   | .fvar id => return id == slot
@@ -157,7 +168,12 @@ universe applications are inferred; an undetermined application is rejected.
 
 No graph acyclicity condition occurs here: mutually dependent correct identities
 remain mathematics. A consumer obtains executable availability only from a finite
-derivation tree whose leaves have computations. -/
+derivation tree whose leaves have computations.
+
+Only the primitive prefix of the plan's type is opened, so the complete target
+telescope is preserved. Occurrence of each prerequisite slot is checked before the
+published families are substituted, so two equal definitions cannot obscure which
+slot supplies a call. -/
 def validateComputationDerivation (state : SemanticState)
     (entry : ComputationDerivationEntry) : MetaM CheckedComputationDerivation := do
   if entry.id.raw.isEmpty then
@@ -210,9 +226,6 @@ def validateComputationDerivation (state : SemanticState)
   for prerequisite in prerequisites do
     requireClosedComputationExpr entry.id "prerequisite" prerequisite.family
     requireClosedComputationExpr entry.id "prerequisite type" prerequisite.familyType
-  -- Opening only the primitive prefix preserves the complete target telescope.
-  -- Occurrence is checked before substituting the published families, so two
-  -- equal definitions cannot obscure which slot supplies a call.
   forallBoundedTelescope (← inferType planConstant) (some prerequisites.size)
       fun slots _ => do
     unless slots.size == prerequisites.size do
