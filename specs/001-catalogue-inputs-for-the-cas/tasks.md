@@ -2537,7 +2537,7 @@ Budget: 1h
 Paths: `LeanCategories/Lattices/Valued/ModuleAndValues.lean`
 Budget: 1h
 
-- [ ] T705 id = "T705"
+- [x] T705 id = "T705"
     order = 171
     prerequisites = ["T704"]
     requirements = ["FR-026"]
