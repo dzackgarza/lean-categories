@@ -1863,7 +1863,7 @@ Budget: 0.5h
 Paths: `LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/ReindexLaws.lean`
 Budget: 1h
 
-- [ ] T931 id = "T931"
+- [x] T931 id = "T931"
     order = 125
     prerequisites = ["T711"]
     requirements = ["FR-019"]
