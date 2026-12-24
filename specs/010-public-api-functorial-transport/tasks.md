@@ -88,7 +88,7 @@ Budget: 3h
 ### Unit 7: T005
 Paths: LeanCategories/Foundation/**, LeanCategories/Catalogue/Semantics/Foundation/**, LeanCategories/Catalogue/Constructors.lean, LeanCategories/Catalogue/Semantics/ConstructorRegistration.lean, LeanCategories/Catalogue/Registry/ComputationProbes.lean, LeanCategories/Catalogue/Registry/computation-derivations.md, LeanCategories/All.lean, specs/010-public-api-functorial-transport/**, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md
 Budget: 3h
-- [ ] T005 id = "T005"
+- [x] T005 id = "T005"
     order = 6
     prerequisites = ["T003", "T004"]
     requirements = ["FR-001", "FR-003", "FR-004", "FR-005", "FR-010"]
