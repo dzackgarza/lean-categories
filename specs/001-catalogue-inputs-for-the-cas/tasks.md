@@ -2453,7 +2453,7 @@ Role: formalization. Agent: weaker. Each functor forgets data only; none gives a
 Paths: `LeanCategories/CategoryTheory/CorePartialOrder.lean`
 Budget: 0.5h
 
-- [ ] T703 id = "T703"
+- [x] T703 id = "T703"
     order = 165
     prerequisites = []
     requirements = ["FR-024"]
