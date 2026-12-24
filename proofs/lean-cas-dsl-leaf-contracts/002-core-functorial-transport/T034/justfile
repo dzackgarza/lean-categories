@@ -1,0 +1,70 @@
+
+[private]
+default:
+    @just --list
+
+[private]
+test-commit:
+    @just -f ~/ai-review-ci/justfiles/lean.just -d . test-commit
+
+[private]
+test-push:
+    @just -f ~/ai-review-ci/justfiles/lean.just -d . test-push
+
+[private]
+test-ci:
+    @just -f ~/ai-review-ci/justfiles/lean.just -d . test-ci
+
+[doc("Regenerate the category-local version domains from the pinned source.")]
+generate-domains:
+    python3 tools/derive_domain.py
+
+[doc("Prepare the contract's focused test loop: the Python dev environment and the peer.")]
+setup:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    uv sync --frozen
+    lake build cas-peer
+
+[doc("Run the tier-1 contract tests through the real peer.")]
+test:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    uv run --frozen --no-sync pytest tests/contract
+
+[doc("Run the focused check of one file: the tests of FILE, or only CASE.")]
+test-file file case="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    file={{ quote(file) }}
+    name={{ quote(case) }}
+    if [ ! -f "$file" ] || [ ! -s "$file" ]; then
+        echo "test-file: $file is missing or empty" >&2
+        exit 2
+    fi
+    case "$file" in
+        tests/*.py) ;;
+        *) echo "test-file: no check for $file" >&2; exit 2 ;;
+    esac
+    exec uv run --locked python ~/ai-review-ci/scripts/test-focus.py \
+        --runner pytest --file "$file" ${name:+--case "$name"}
+
+[private]
+_lean-axiom-audit:
+    @lake build AxiomAudit
+
+[private]
+export-api *args:
+    @python3 tools/export_api.py {{args}}
+
+[doc("Install or refresh the OpenMath OS worker tools.")]
+[private]
+setup-openmath-os:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -e "$HOME/ai/.git" ]]; then
+        git clone --depth 1 --single-branch --branch main https://github.com/dzackgarza/ai.git "$HOME/ai"
+    else
+        git -C "$HOME/ai" pull --ff-only
+    fi
+    REPO="$HOME/ai" just -f "$HOME/ai/justfile" setup-openmath-os

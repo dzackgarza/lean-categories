@@ -1,0 +1,424 @@
+diff --git a/LeanCategories/Algebra/HigherUnits.lean b/LeanCategories/Algebra/HigherUnits.lean
+index c7341d5..14ca0c6 100644
+--- a/LeanCategories/Algebra/HigherUnits.lean
++++ b/LeanCategories/Algebra/HigherUnits.lean
+@@ -50,7 +50,7 @@ abbrev localPrincipalUnitSet [IsLocalRing R] : Set Rˣ :=
+ least `v`.  For the source's intended range `0 ≤ v`, this is exactly
+ `U^v = U^⌈v⌉`.  The definition is total on `ℝ`, avoiding a proof-valued
+ nonnegative-real index. -/
+-def realHigherUnitSet (I : Ideal R) (v : ℝ) : Set Rˣ :=
++noncomputable def realHigherUnitSet (I : Ideal R) (v : ℝ) : Set Rˣ :=
+   higherUnitSet I ⌈v⌉₊
+ 
+ end LeanCategories.Algebra
+diff --git a/LeanCategories/Algebra/MetrizedK0DeterminantData.lean b/LeanCategories/Algebra/MetrizedK0DeterminantData.lean
+index 2b11166..3fdff22 100644
+--- a/LeanCategories/Algebra/MetrizedK0DeterminantData.lean
++++ b/LeanCategories/Algebra/MetrizedK0DeterminantData.lean
+@@ -55,8 +55,8 @@ def metrizedDeterminantMetricData
+ `K₀ = F₀/R₀`, once the type `P` of isometry classes and relation subgroup
+ have been supplied by FC09-C03-U092/U093. -/
+ abbrev MetrizedKZeroCarrierData
+-    (P : Type uP) (relations : AddSubgroup (FreeAbelianGroup P)) :=
+-  FreeAbelianGroup P ⧸ relations
++    (P : Type uP) (relations : AddSubgroup (FreeAddCommGroup P)) :=
++  FreeAddCommGroup P ⧸ relations
+ 
+ /-- The determinant-class assignment on the free abelian group `F₀`.
+ 
+@@ -68,8 +68,8 @@ here. -/
+ def metrizedDeterminantFreeHomData
+     {P : Type uP} {Pic : Type uPic} [CommGroup Pic]
+     (detClass : P → Pic) :
+-    FreeAbelianGroup P →+ Additive Pic :=
+-  FreeAbelianGroup.lift fun p => Additive.ofMul (detClass p)
++    FreeAddCommGroup P →+ Additive Pic :=
++  FreeAddCommGroup.lift fun p => Additive.ofMul (detClass p)
+ 
+ /-- Representative-level characterization of Neukirch's determinant map on
+ `K₀`.
+@@ -79,12 +79,12 @@ The fact that such a function is well defined on the quotient is precisely the
+ later determinant-multiplicativity/descent theorem. -/
+ def IsMetrizedKZeroDeterminantData
+     {P : Type uP} {Pic : Type uPic} [CommGroup Pic]
+-    (relations : AddSubgroup (FreeAbelianGroup P))
++    (relations : AddSubgroup (FreeAddCommGroup P))
+     (detClass : P → Pic)
+     (det :
+       MetrizedKZeroCarrierData P relations → Additive Pic) : Prop :=
+   ∀ p : P,
+-    det (QuotientAddGroup.mk' relations (FreeAbelianGroup.of p)) =
++    det (QuotientAddGroup.mk' relations (FreeAddCommGroup.of p)) =
+       Additive.ofMul (detClass p)
+ 
+ /-- Neukirch's determinant map on the Grothendieck quotient, selected by its
+@@ -96,7 +96,7 @@ Neukirch's sense, and is induced by the free homomorphism above all depend on
+ the exact-sequence determinant isometry of FC09-C03-U091 and remain Sweep IV. -/
+ def metrizedKZeroDeterminantData
+     {P : Type uP} {Pic : Type uPic} [CommGroup Pic]
+-    (relations : AddSubgroup (FreeAbelianGroup P))
++    (relations : AddSubgroup (FreeAddCommGroup P))
+     (detClass : P → Pic) :
+     MetrizedKZeroCarrierData P relations → Additive Pic :=
+   Classical.epsilon (IsMetrizedKZeroDeterminantData relations detClass)
+diff --git a/LeanCategories/Algebra/RiemannSurfaceDivisorData.lean b/LeanCategories/Algebra/RiemannSurfaceDivisorData.lean
+index bf6405a..7428e81 100644
+--- a/LeanCategories/Algebra/RiemannSurfaceDivisorData.lean
++++ b/LeanCategories/Algebra/RiemannSurfaceDivisorData.lean
+@@ -86,15 +86,15 @@ end NonzeroCurveRationalFunctionData
+ 
+ /-- Divisors on a smooth complex curve: finite integral formal sums of
+ points. This is the exact carrier used by the pinned reference. -/
+-abbrev CurveDivisorData (X : Type u) := FreeAbelianGroup X
++abbrev CurveDivisorData (X : Type u) := FreeAddCommGroup X
+ 
+ /-- The finite support of a divisor. -/
+ def curveDivisorSupportData (D : CurveDivisorData X) : Finset X :=
+-  (FreeAbelianGroup.toFinsupp D).support
++  (FreeAddCommGroup.toFinsupp D).support
+ 
+ /-- Degree of a divisor, the sum of all integer coefficients. -/
+ def curveDivisorDegreeData (X : Type u) : CurveDivisorData X →+ ℤ :=
+-  FreeAbelianGroup.lift (fun _ : X => (1 : ℤ))
++  FreeAddCommGroup.lift (fun _ : X => (1 : ℤ))
+ 
+ /-- Intrinsic coefficient characterization of the principal divisor
+ div(f) = Σ_p ord_p(f) p. -/
+@@ -102,7 +102,7 @@ def IsCurvePrincipalDivisorData
+     (f : NonzeroCurveRationalFunctionData X)
+     (D : CurveDivisorData X) : Prop :=
+   ∀ p : X,
+-    FreeAbelianGroup.coeff p D =
++    FreeAddCommGroup.coeff p D =
+       (curveOrderAtData p f.toFun).untop₀
+ 
+ namespace CurveDivisorData
+diff --git a/LeanCategories/Algebra/RootReflectionRepresentativeData.lean b/LeanCategories/Algebra/RootReflectionRepresentativeData.lean
+index b556435..a519b7f 100644
+--- a/LeanCategories/Algebra/RootReflectionRepresentativeData.lean
++++ b/LeanCategories/Algebra/RootReflectionRepresentativeData.lean
+@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
+ module
+ 
+ public import Mathlib.Algebra.Lie.Weights.Chain
++public import Mathlib.RingTheory.Nilpotent.Exp
++public import Mathlib.Algebra.Algebra.Rat
+ 
+ /-!
+ # Exponential representatives of root reflections
+@@ -47,6 +49,7 @@ def rootReflectionRepresentativeData
+     {α : H → K} (hα : α ≠ 0) {x y : L}
+     (hx : x ∈ rootSpace H α) (hy : y ∈ rootSpace H (-α)) :
+     Module.End K L :=
++  let _ : Module ℚ L := Module.compHom L (algebraMap ℚ K)
+   let hxNil : _root_.IsNilpotent (ad K L x) :=
+     LieAlgebra.isNilpotent_ad_of_mem_rootSpace H hα hx
+   let hyNeg : -y ∈ rootSpace H (-α) := (rootSpace H (-α)).neg_mem hy
+diff --git a/LeanCategories/Algebra/UniversalSideDivisor.lean b/LeanCategories/Algebra/UniversalSideDivisor.lean
+index 124d59d..96d0d72 100644
+--- a/LeanCategories/Algebra/UniversalSideDivisor.lean
++++ b/LeanCategories/Algebra/UniversalSideDivisor.lean
+@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
+ -/
+ module
+ 
++public import Mathlib.Algebra.Group.Units.Defs
+ public import Mathlib.Algebra.Ring.Divisibility.Basic
+ 
+ /-!
+diff --git a/LeanCategories/Catalogue/Semantics/Modules/CoordinateLinearityTests.lean b/LeanCategories/Catalogue/Semantics/Modules/CoordinateLinearityTests.lean
+index b68b2ad..6f0a12f 100644
+--- a/LeanCategories/Catalogue/Semantics/Modules/CoordinateLinearityTests.lean
++++ b/LeanCategories/Catalogue/Semantics/Modules/CoordinateLinearityTests.lean
+@@ -51,14 +51,14 @@ example (R : RingCat.{u}) (M N : ModuleCat.{v} R) (f : M ⟶ N) :
+ /-- The additive-group scalar-action morphism has its exact point action. Its
+ linearity here uses the selected commutative scalar structure. -/
+ example (R : CommRingCat.{u}) (M : ModuleCat.{v} R) (a : R) :
+-    IsLinearMap R (M := M) (M₂ := M) (fun x : M => (M.smul a).hom x) := by
++    IsLinearMap R (M := M) (M₂ := M) (fun x : M => (M.smul a).asHom.hom x) := by
+   run_tac linearEvidence
+ 
+ /-- Restriction of scalars retains the actual module and selected base action. -/
+ example (R : CommRingCat.{0}) (S : RingCat.{0})
+     (q : (forget₂ CommRingCat RingCat).obj R ⟶ S) (N : ModuleCat.{0} S) (a : R) :
+     let M := (ModuleCat.restrictScalars q.hom).obj N
+-    IsLinearMap R (M := M) (M₂ := M) (fun x : M => (M.smul a).hom x) := by
++    IsLinearMap R (M := M) (M₂ := M) (fun x : M => (M.smul a).asHom.hom x) := by
+   run_tac linearEvidence
+ 
+ /-- The public uncurried scalar-action declaration is read at that same
+@@ -107,7 +107,7 @@ example : True := by
+ scalar linear over the original noncommutative scalar ring. -/
+ theorem noncentral_action_not_linear (R : RingCat.{u}) (a b : R)
+     (noncommute : a * b ≠ b * a) :
+-    ¬ IsLinearMap R (fun x : R => ((ModuleCat.of R R).smul a).hom x) := by
++    ¬ IsLinearMap R (fun x : R => ((ModuleCat.of R R).smul a).asHom.hom x) := by
+   intro h
+   have impossible := h.map_smul b 1
+   change a * (b * 1) = b * (a * 1) at impossible
+@@ -117,7 +117,7 @@ theorem noncentral_action_not_linear (R : RingCat.{u}) (a b : R)
+ example : ¬ IsLinearMap (Matrix (Fin 2) (Fin 2) ℤ)
+     (fun x : Matrix (Fin 2) (Fin 2) ℤ =>
+       ((ModuleCat.of (Matrix (Fin 2) (Fin 2) ℤ)
+-        (Matrix (Fin 2) (Fin 2) ℤ)).smul !![0, 1; 0, 0]).hom x) := by
++        (Matrix (Fin 2) (Fin 2) ℤ)).smul !![0, 1; 0, 0]).asHom.hom x) := by
+   apply noncentral_action_not_linear
+     (RingCat.of (Matrix (Fin 2) (Fin 2) ℤ)) !![0, 1; 0, 0] !![0, 0; 1, 0]
+   intro h
+@@ -128,7 +128,7 @@ example : ¬ IsLinearMap (Matrix (Fin 2) (Fin 2) ℤ)
+ /-- No unconditional scalar-action admission is introduced. -/
+ example (R : RingCat.{u}) (a b : R) (_noncommute : a * b ≠ b * a) : True := by
+   fail_if_success
+-    have : IsLinearMap R (fun x : R => ((ModuleCat.of R R).smul a).hom x) := by
++    have : IsLinearMap R (fun x : R => ((ModuleCat.of R R).smul a).asHom.hom x) := by
+       run_tac linearEvidence
+   trivial
+ 
+diff --git a/LeanCategories/Catalogue/Semantics/Modules/LinearMapsTests.lean b/LeanCategories/Catalogue/Semantics/Modules/LinearMapsTests.lean
+index d95868b..668951d 100644
+--- a/LeanCategories/Catalogue/Semantics/Modules/LinearMapsTests.lean
++++ b/LeanCategories/Catalogue/Semantics/Modules/LinearMapsTests.lean
+@@ -24,7 +24,7 @@ linearity law, at any chosen module and scalar. -/
+ example (K : CommRingCat.{u})
+     (M : ModuleCat.{v} ((forget₂ CommRingCat RingCat).obj K)) (a : K) :
+     IsLinearMap ((forget₂ CommRingCat RingCat).obj K)
+-      (M := M) (M₂ := M) (fun x : M => (M.smul a).hom x) := by
++      (M := M) (M₂ := M) (fun x : M => (M.smul a).asHom.hom x) := by
+   run_tac linearEvidence
+ 
+ /-- The published reindexing family and uncurried scalar-action map retain the
+@@ -56,7 +56,7 @@ ring, uniformly in the modulus and scalar. -/
+ example (n : ℕ) (a : ZMod n) :
+     let S := (forget₂ CommRingCat RingCat).obj (Algebra.NamedCommutativeRings.integersMod n)
+     let N := regularModule S
+-    IsLinearMap S (M := N) (M₂ := N) (fun x : N => (N.smul a).hom x) := by
++    IsLinearMap S (M := N) (M₂ := N) (fun x : N => (N.smul a).asHom.hom x) := by
+   run_tac linearEvidence
+ 
+ /-- An arbitrary reindexed morphism keeps its full laws when presented through
+diff --git a/LeanCategories/Homological/AbstractReciprocityValueData.lean b/LeanCategories/Homological/AbstractReciprocityValueData.lean
+index ffda593..1a237d0 100644
+--- a/LeanCategories/Homological/AbstractReciprocityValueData.lean
++++ b/LeanCategories/Homological/AbstractReciprocityValueData.lean
+@@ -47,7 +47,7 @@ def abstractReciprocityValueOfPrimeData
+     (norm : ASigma → AK)
+     (N : Subgroup AK)
+     (π : primeElements) :
+-    formationNormQuotientData AK N :=
++    AK ⧸ N :=
+   QuotientGroup.mk (norm π.1)
+ 
+ /-- Raw reciprocity map obtained after supplying a prime choice in every
+@@ -65,7 +65,7 @@ def abstractReciprocityMapFromPrimeChoiceData
+     (norm : (σ : Frob) → fixedFieldCoefficients σ → AK)
+     (chosenPrime : (σ : Frob) → primeElements σ)
+     (N : Subgroup AK) :
+-    Frob → formationNormQuotientData AK N :=
++    Frob → AK ⧸ N :=
+   fun σ =>
+     abstractReciprocityValueOfPrimeData
+       (primeElements σ) (norm σ) N (chosenPrime σ)
+diff --git a/LeanCategories/Homological/CEResolution.lean b/LeanCategories/Homological/CEResolution.lean
+index 95f25d5..110bcb8 100644
+--- a/LeanCategories/Homological/CEResolution.lean
++++ b/LeanCategories/Homological/CEResolution.lean
+@@ -33,6 +33,12 @@ universe v u
+ 
+ variable {C : Type u} [Category.{v} C] [Abelian C]
+ 
++/-- The horizontal row `P_{*,q}` of a first-quadrant double complex. -/
++noncomputable def horizontalRowComplex
++    (P : ChainComplex (ChainComplex C ℕ) ℕ) (q : ℕ) : ChainComplex C ℕ :=
++  ((HomologicalComplex.eval C (ComplexShape.down ℕ) q).mapHomologicalComplex
++    (ComplexShape.down ℕ)).obj P
++
+ /-- Source-faithful data of a left C--E resolution. -/
+ structure LeftCEResolution (A : ChainComplex C ℕ) where
+   /-- The resolving first-quadrant double complex. -/
+diff --git a/LeanCategories/Homological/CyclicPeriodicResolutionData.lean b/LeanCategories/Homological/CyclicPeriodicResolutionData.lean
+index 3f4ae8d..027297d 100644
+--- a/LeanCategories/Homological/CyclicPeriodicResolutionData.lean
++++ b/LeanCategories/Homological/CyclicPeriodicResolutionData.lean
+@@ -41,7 +41,7 @@ abbrev cyclicPeriodicGroupRingData :=
+ 
+ /-- A selected generator `s` of the finite cyclic group. -/
+ def cyclicPeriodicGeneratorData : G :=
+-  Classical.choose (IsCyclic.exists_generator (α := G))
++  Classical.choose (IsCyclic.exists_zpow_surjective (G := G))
+ 
+ /-- Serre's group-ring element `D = s - 1`. -/
+ def cyclicDifferenceElementData : cyclicPeriodicGroupRingData (G := G) :=
+diff --git a/LeanCategories/Homological/SerreH1Abelianization.lean b/LeanCategories/Homological/SerreH1Abelianization.lean
+index e983560..e264af9 100644
+--- a/LeanCategories/Homological/SerreH1Abelianization.lean
++++ b/LeanCategories/Homological/SerreH1Abelianization.lean
+@@ -34,8 +34,8 @@ variable (G : Type) [Group G]
+ /-- Serre's convention identifying `H₁(G, ℤ)` with the additive form of the
+ abelianization `G/G'` (FC10-C07-U021). -/
+ noncomputable def serreH1AbelianizationEquiv :
+-    groupHomology (Rep.trivial ℤ G ℤ) 1 ≃+ Additive (Abelianization G) :=
++    groupHomology (Rep.trivial ℤ G ℤ) 1 ≃+ Additive (Group.Abelianization G) :=
+   (groupHomology.H1AddEquivOfIsTrivial (Rep.trivial ℤ G ℤ)).trans
+-    (TensorProduct.rid ℤ (Additive (Abelianization G))).toAddEquiv
++    (TensorProduct.rid ℤ (Additive (Group.Abelianization G))).toAddEquiv
+ 
+ end LeanCategories.Homological
+diff --git a/LeanCategories/Modules/Quadratic/Valued/ResidueFormData.lean b/LeanCategories/Modules/Quadratic/Valued/ResidueFormData.lean
+index 0a94eba..8fa87dc 100644
+--- a/LeanCategories/Modules/Quadratic/Valued/ResidueFormData.lean
++++ b/LeanCategories/Modules/Quadratic/Valued/ResidueFormData.lean
+@@ -20,9 +20,7 @@ quadratic-form laws, and nonsingularity are result-layer obligations.
+ 
+ namespace LeanCategories.Modules.Quadratic.Valued
+ 
+-universe u
+-
+-variable {W : Type u} [AddCommGroup W] [Module ℤ W]
++variable {W : Type} [AddCommGroup W] [Module ℤ W]
+ 
+ /-- The `p^k`-torsion layer used for the quadratic residue construction (FC11-C09-U021). -/
+ def quadraticResidueTorsionLayerData (Q : QuadModuleCat ℤ W) (p k : ℕ) :
+diff --git a/LeanCategories/Schemes/RelativePicardData.lean b/LeanCategories/Schemes/RelativePicardData.lean
+index 61b2166..b7d0c4d 100644
+--- a/LeanCategories/Schemes/RelativePicardData.lean
++++ b/LeanCategories/Schemes/RelativePicardData.lean
+@@ -89,7 +89,7 @@ degree-zero invertible sheaves modulo twisting by pullbacks from the base.
+ relation, so no externally chosen carrier or class map is needed. -/
+ def RelativePicardZeroQuotientData
+     {X T product : Scheme.{u}}
+-    (D : RelativePicardFibreDegreeData X T product) : Type u :=
++    (D : RelativePicardFibreDegreeData X T product) : Type (u + 1) :=
+   Quot (fun L M : RelativePicardZeroSheafData D =>
+     RelativePicardBaseTwistData D L M)
+ 
+@@ -107,7 +107,7 @@ with the class of every fibrewise-degree-zero invertible sheaf. -/
+ structure RelativePicardZeroCandidateData
+     {X T product : Scheme.{u}}
+     (D : RelativePicardFibreDegreeData X T product) where
+-  carrier : Type u
++  carrier : Type (u + 1)
+   classOf : RelativePicardZeroSheafData D → carrier
+ 
+ /-- Exact source specification of the relative degree-zero Picard quotient.
+@@ -128,7 +128,7 @@ Source-faithfulness is recorded separately by `IsRelativePicardZeroData`. -/
+ abbrev RelativePicardZeroData
+     {X T product : Scheme.{u}}
+     {D : RelativePicardFibreDegreeData X T product}
+-    (P : RelativePicardZeroCandidateData D) : Type u :=
++    (P : RelativePicardZeroCandidateData D) : Type (u + 1) :=
+   P.carrier
+ 
+ end LeanCategories.Schemes
+diff --git a/LeanCategories/Topology/BarycentricSubdivisionChainData.lean b/LeanCategories/Topology/BarycentricSubdivisionChainData.lean
+index da3f6b6..190f9b4 100644
+--- a/LeanCategories/Topology/BarycentricSubdivisionChainData.lean
++++ b/LeanCategories/Topology/BarycentricSubdivisionChainData.lean
+@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
+ module
+ 
+ public import LeanCategories.Topology.BarycentricSubdivision
++public import LeanCategories.Topology.StdSimplexHomeomorph
+ public import Mathlib.Algebra.Category.ModuleCat.Basic
+ public import Mathlib.Algebra.Category.ModuleCat.Colimits
+ public import Mathlib.AlgebraicTopology.SingularHomology.Basic
+@@ -125,7 +126,9 @@ noncomputable def barycentricSubsimplexData
+       (Opposite.op (SimplexCategory.mk n)) :=
+   (X.toSSetObjEquiv _).symm
+     ((X.toSSetObjEquiv _ σ).comp
+-      (maximalBarycentricAffineMap π))
++      (((stdSimplexHomeomorph (Fin (n + 1))).toContinuousMap.comp
++        (maximalBarycentricAffineMap π)).comp
++        (stdSimplexHomeomorph (Fin (n + 1))).symm.toContinuousMap))
+ 
+ /-- The signed barycentric subdivision chain associated to one singular
+ `n`-simplex. -/
+diff --git a/LeanCategories/Topology/FourManifoldIntersectionData.lean b/LeanCategories/Topology/FourManifoldIntersectionData.lean
+index 400bdcc..b44cd64 100644
+--- a/LeanCategories/Topology/FourManifoldIntersectionData.lean
++++ b/LeanCategories/Topology/FourManifoldIntersectionData.lean
+@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
+ -/
+ module
+ 
++public import LeanCategories.Topology.StdSimplexHomeomorph
+ public import LeanCategories.Topology.CohomologyRingData
+ public import Mathlib.Algebra.Module.Torsion.Basic
+ public import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
+@@ -102,7 +103,8 @@ def IsFourManifoldCohomologyEvaluationData
+       ω.eval (fun σ =>
+         singularCochainEvalData ℤ (TopCat.of Y)
+           ((TopCat.toSSetObjEquiv (TopCat.of Y)
+-            (Opposite.op (SimplexCategory.mk 4))).symm σ)
++            (Opposite.op (SimplexCategory.mk 4))).symm
++              (σ.comp (stdSimplexHomeomorph (Fin 5)).symm.toContinuousMap))
+           ((K.iCycles 4).hom z))
+ 
+ /-- Source-faithful degree-four cohomology evaluation data: a candidate
+diff --git a/LeanCategories/Topology/HomologyCrossProductData.lean b/LeanCategories/Topology/HomologyCrossProductData.lean
+index 4b707d5..367c5e0 100644
+--- a/LeanCategories/Topology/HomologyCrossProductData.lean
++++ b/LeanCategories/Topology/HomologyCrossProductData.lean
+@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
+ -/
+ module
+ 
++public import LeanCategories.Topology.StdSimplexHomeomorph
+ public import LeanCategories.Topology.SingularCrossProduct
+ public import Mathlib.Algebra.Category.ModuleCat.Colimits
+ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+@@ -73,7 +74,8 @@ noncomputable def nativeSingularChainEquivRawData
+     (nativeSingularChainIsoDirectSumData R X n).toLinearEquiv |>.trans
+       (finsuppLequivDFinsupp R).symm |>.trans
+       (Finsupp.domLCongr
+-        (TopCat.toSSetObjEquiv X (Opposite.op (SimplexCategory.mk n))))
++        ((TopCat.toSSetObjEquiv X (Opposite.op (SimplexCategory.mk n))).trans
++          ((stdSimplexHomeomorph (Fin (n + 1))).symm.arrowCongr (Homeomorph.refl X)).toEquiv))
+ 
+ /-- Push a raw singular chain forward by postcomposition with a continuous
+ map.  This is only finite-support reindexing of simplex generators. -/
+diff --git a/LeanCategories/Topology/MilnorFiberData.lean b/LeanCategories/Topology/MilnorFiberData.lean
+index fc5214e..909901a 100644
+--- a/LeanCategories/Topology/MilnorFiberData.lean
++++ b/LeanCategories/Topology/MilnorFiberData.lean
+@@ -35,11 +35,11 @@ namespace LeanCategories.Topology
+ abbrev MilnorCoordinateSpaceData (n : ℕ) := EuclideanSpace ℂ (Fin (n + 1))
+ 
+ /-- The punctured open parameter disk `Δ*(r)`. -/
+-def milnorPuncturedDiskData (r : ℝ) : Set ℂ :=
++noncomputable def milnorPuncturedDiskData (r : ℝ) : Set ℂ :=
+   Metric.ball 0 r \ {0}
+ 
+ /-- The source's small tube over the punctured parameter disk. -/
+-def milnorTubeSetData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
++noncomputable def milnorTubeSetData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
+     (η r : ℝ) : Set (MilnorCoordinateSpaceData n) :=
+   {z | ‖z‖ ^ 2 < η} ∩ f ⁻¹' milnorPuncturedDiskData r
+ 
+@@ -49,13 +49,13 @@ abbrev MilnorTubeData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
+ 
+ /-- Restriction of `f` to the actual tube and punctured-disk carriers.
+ Its codomain membership is already part of each tube point. -/
+-def milnorTubeProjectionData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
++noncomputable def milnorTubeProjectionData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
+     (η r : ℝ) : MilnorTubeData f η r → milnorPuncturedDiskData r :=
+   fun z ↦ ⟨f z.1, z.2.2⟩
+ 
+ /-- The fibre over the chosen nonzero parameter, inside the source's
+ Euclidean neighbourhood. -/
+-def milnorFiberSetData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
++noncomputable def milnorFiberSetData {n : ℕ} (f : MilnorCoordinateSpaceData n → ℂ)
+     (η : ℝ) {r : ℝ} (t : milnorPuncturedDiskData r) :
+     Set (MilnorCoordinateSpaceData n) :=
+   {z | ‖z‖ ^ 2 < η ∧ f z = t.1}
+diff --git a/LeanCategories/Topology/SingularCrossProduct.lean b/LeanCategories/Topology/SingularCrossProduct.lean
+index 891e6da..9057a0c 100644
+--- a/LeanCategories/Topology/SingularCrossProduct.lean
++++ b/LeanCategories/Topology/SingularCrossProduct.lean
+@@ -6,6 +6,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
+ module
+ 
+ public import LeanCategories.Homological.AlexanderWhitney
++public import Mathlib.Analysis.Convex.StdSimplex
+ public import Mathlib.AlgebraicTopology.TopologicalSimplex
+ public import Mathlib.Data.Finsupp.Basic
+ 

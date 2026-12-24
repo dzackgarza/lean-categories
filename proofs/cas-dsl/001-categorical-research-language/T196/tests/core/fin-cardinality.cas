@@ -1,0 +1,6 @@
+test core.card.three "The standard three-element set has three elements":
+  assert |Fin(3)| = 3
+test core.card.zero "The standard empty set has no element":
+  assert |Fin(0)| = 0
+test core.card.one "The standard singleton has one element":
+  assert |Fin(1)| = 1

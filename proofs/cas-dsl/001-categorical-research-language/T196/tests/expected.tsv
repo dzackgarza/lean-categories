@@ -1,0 +1,5 @@
+# FILE	OUTCOME	LEAVES	AFTER
+tests/core/fin-cardinality.cas	pass	default	-
+tests/core/fin-cardinality-false.cas	false	default	-
+tests/session/implemented.cas	pass	default	-
+tests/core/fin-cardinality.cas	refused:noImplementation	tests/session/empty-leaves.json	-

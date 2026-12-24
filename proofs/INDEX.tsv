@@ -1,0 +1,177 @@
+repo	feature	unit	proof	new_files	changed_files	file_state_after	prerequisites_in_plan	checked
+cas-dsl	001-categorical-research-language	T196	whole	tests/sealed.sha256, tests/expected.tsv, tests/core/fin-cardinality.cas, tests/core/fin-cardinality-false.cas		001 T301	T301	hashes and register check pass; check_corpus.py needs T195
+cas-dsl	001-categorical-research-language	T301	whole	tests/SUITE, tests/README.md, tests/green.txt, tests/withdrawn.tsv, tests/sealed.sha256, tests/expected.tsv, tests/checked/Withdrawn.lean			T195	hashes and register check pass; check_corpus.py needs T195 and Withdrawn.lean needs the pinned lean-categories build
+cas-dsl	001-categorical-research-language	T557	whole		scripts/test_check_plan.py, scripts/check_plan.py			acceptance commands pass
+cas-dsl	001-categorical-research-language	T558	whole		justfile		T557	acceptance commands pass
+cas-dsl	001-categorical-research-language	T559	whole	scripts/check_frozen.py				acceptance commands pass
+cas-dsl	001-categorical-research-language	T560	whole	scripts/check_frozen.py		001 T559	T559	acceptance commands pass
+cas-dsl	001-categorical-research-language	T561	whole	scripts/audit_owner.py				acceptance commands pass
+lean-cas-dsl-leaf-contracts	002-core-functorial-transport	T034	whole		README.md, justfile		T020	acceptance commands pass
+lean-cas-dsl-leaf-contracts	002-core-functorial-transport	T035	whole		justfile	002 T034	T034	acceptance commands pass
+lean-cas-dsl-leaves	089-core-transport-witnesses	T032	whole	scripts/leaf_rules/tree.py, scripts/leaf_rules/example.py				acceptance commands pass
+lean-cas-dsl-leaves	089-core-transport-witnesses	T033	whole	scripts/leaf_rules/rule1.py			T032	acceptance commands pass
+lean-cas-dsl-leaves	089-core-transport-witnesses	T034	whole	scripts/leaf_rules/rule4.py, scripts/leaf_rules/rule2.py			T032	acceptance commands pass
+lean-cas-dsl-leaves	089-core-transport-witnesses	T035	whole	scripts/leaf_rules/rule3.py			T032	acceptance commands pass
+lean-cas-dsl-leaves	089-core-transport-witnesses	T036	whole	scripts/leaf_rules/rule5.py			T032	acceptance commands pass
+lean-categories	001-catalogue-inputs-for-the-cas	T636	whole	LeanCategories/Catalogue/Semantics/Algebra/CommutativeMvPolynomials.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T637	whole	LeanCategories/Catalogue/Semantics/Algebra/MvPolynomialDimension.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T638	whole	LeanCategories/Catalogue/Semantics/Algebra/RingOperations.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T639	whole	LeanCategories/Catalogue/Semantics/Modules/ScalarAction.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T640	whole	LeanCategories/Catalogue/Semantics/Foundation/CardinalPower.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T641	whole	LeanCategories/Catalogue/Semantics/Foundation/CardinalOrderedArithmetic.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T642	whole	LeanCategories/Catalogue/Semantics/Algebra/NonnegativeRealSqrt.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T643	whole	LeanCategories/Catalogue/Semantics/Algebra/RealApproximation.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T644	whole	LeanCategories/Catalogue/Semantics/Algebra/ComplexApproximation.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T645	whole	LeanCategories/Catalogue/Semantics/Algebra/UniqueFactorization.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T646	whole	LeanCategories/Catalogue/Semantics/Algebra/IntegerFactorization.lean			T645	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T647	whole	LeanCategories/Catalogue/Semantics/Algebra/PrimeElements.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T648	whole	LeanCategories/Catalogue/Semantics/Algebra/IrreducibleElements.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T649	whole	LeanCategories/Catalogue/Semantics/Algebra/GreatestCommonDivisor.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T650	whole	LeanCategories/Catalogue/Semantics/Algebra/PolynomialRootMultiplicity.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T651	whole	LeanCategories/Catalogue/Semantics/Algebra/PolynomialRootExamples.lean			T650	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T652	whole	LeanCategories/Catalogue/Semantics/Algebra/PolynomialRootMultisets.lean			T650	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T653	whole	LeanCategories/Catalogue/Semantics/Foundation/MultisetOccurrences.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T654	whole	LeanCategories/Catalogue/Semantics/Algebra/ComplexSquareRoots.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T655	whole	LeanCategories/Catalogue/Semantics/Algebra/PowerSeriesTruncation.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T656	whole	LeanCategories/Catalogue/Semantics/Algebra/PowerSeriesInclusions.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T657	whole	LeanCategories/Catalogue/Semantics/Algebra/MatrixUnits.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T658	whole	LeanCategories/Catalogue/Semantics/Modules/FormulaLinearMaps.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T659	whole	LeanCategories/Catalogue/Semantics/Modules/FormulaLinearMapExamples.lean			T658	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T660	whole	LeanCategories/Catalogue/Semantics/Algebra/MatrixRankNullity.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T661	whole	LeanCategories/Catalogue/Semantics/Modules/ResidueModuleAnnihilators.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T662	whole	LeanCategories/Catalogue/Semantics/Modules/CyclicModules.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T663	whole	LeanCategories/Catalogue/Semantics/Algebra/PolynomialDerivativeMap.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T664	whole	LeanCategories/Catalogue/Semantics/Modules/FinitelyGeneratedIdeals.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T665	whole	LeanCategories/Catalogue/Semantics/Foundation/CountableObjects.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T700	whole	LeanCategories/Foundation/SubsetsWholeDomain.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T701	whole	LeanCategories/Modules/IdealSubobjects.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T702	whole	LeanCategories/Modules/IdealSubobjectMaps.lean			T701	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T703	whole	LeanCategories/CategoryTheory/CorePartialOrder.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T704	whole	LeanCategories/Lattices/Valued/ModuleOverRings.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T705	whole	LeanCategories/Lattices/Valued/ModuleAndValues.lean			T704	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T706	whole	LeanCategories/Modules/Quadratic/Valued/ModuleOverRings.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T707	whole	LeanCategories/Lattices/Valued/CuspLattice.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T708	whole	LeanCategories/Lattices/Valued/DefiniteExamples.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T709	whole	LeanCategories/Lattices/Valued/RankOneExamples.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T710	whole	LeanCategories/Lattices/Valued/ValueFibers.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T711	whole	LeanCategories/Lattices/Valued/ChangeValueRational.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T712	whole	LeanCategories/ForMathlib/Order/Category/JoinSemilat.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T713	whole	LeanCategories/ForMathlib/Order/Category/MeetSemilat.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T714	whole	LeanCategories/Orders/LatticeRoutes.lean			T712 T713	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T715	whole	LeanCategories/Orders/SemilatticeDuality.lean			T712 T713	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T716	whole	LeanCategories/Orders/JoinSemilatticeExamples.lean			T712	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T717	whole	LeanCategories/Orders/Operations.lean			T712 T713	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T718	whole	LeanCategories/Foundation/FiniteDiagrams.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T719	whole	LeanCategories/Foundation/ProductsOfSets.lean			T718	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T720	whole	LeanCategories/Foundation/EqualizersOfSets.lean			T718	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T721	whole	LeanCategories/Foundation/PullbacksOfSets.lean			T718	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T722	whole	LeanCategories/Foundation/FiniteDiagramMaps.lean			T718	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T723	whole	LeanCategories/Foundation/ImageFactorization.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T724	whole	LeanCategories/Foundation/FactorsThroughMono.lean			T723	compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T725	whole	LeanCategories/Catalogue/Refinement.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T726	whole	LeanCategories/Algebra/GroupStructureClassifier.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T727	whole	LeanCategories/AlgebraicGeometry/SpecContravariance.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T728	whole	LeanCategories/AlgebraicGeometry/SpecOverBase.lean				compiles; statements equal the record
+lean-categories	001-catalogue-inputs-for-the-cas	T729	whole	LeanCategories/Algebra/NonzeroElements.lean				compiles; statements equal the record
+lean-categories	002-foundational-corpus-sweeps	T001	whole		tests/test_foundational_frontier.py			acceptance commands pass
+lean-categories	002-foundational-corpus-sweeps	T003	whole		CONTRIBUTING.md	002 T126	T126 T4411 T4412 T4413	acceptance commands pass
+lean-categories	002-foundational-corpus-sweeps	T126	whole		CONTRIBUTING.md			acceptance commands pass
+lean-categories	002-foundational-corpus-sweeps	T127	whole	tests/test_output_check.py	scripts/output_check.py			acceptance commands pass
+lean-categories	002-foundational-corpus-sweeps	T367	whole	tests/test_lean_toolchain_bin.py	scripts/lean-toolchain-bin.sh		T365	acceptance commands pass
+lean-categories	002-foundational-corpus-sweeps	T4408	whole		LeanCategories/Topology/BarycentricSubdivision.lean			compiles; statements equal the record
+lean-categories	002-foundational-corpus-sweeps	T4409	whole		LeanCategories/Topology/BarySubdiv.lean		T4408	compiles; statements equal the record
+lean-categories	002-foundational-corpus-sweeps	T4410	whole	LeanCategories/Homological/TorTorsionFree.lean				compiles; statements equal the record
+lean-categories	002-foundational-corpus-sweeps	T4411	whole		docs/agents/corpus-execution.md			acceptance commands pass
+lean-categories	002-foundational-corpus-sweeps	T4412	whole		docs/agents/corpus-acceptance.md			acceptance commands pass
+lean-categories	002-foundational-corpus-sweeps	T4413	whole		TODO.md			acceptance commands pass
+lean-categories	003-arithmetic-lattice-foundations	T547	whole	LeanCategories/Modules/Bilinear/Valued/ShiftForm.lean				compiles; statements equal the record
+lean-categories	003-arithmetic-lattice-foundations	T548	whole		LeanCategories/Modules/Bilinear/Valued/Total.lean			compiles; statements equal the record
+lean-categories	003-arithmetic-lattice-foundations	T549	whole		LeanCategories/Modules/Bilinear/Valued/Fixed.lean			compiles; statements equal the record
+lean-categories	003-arithmetic-lattice-foundations	T550	whole	LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/ConstructionLaws.lean				compiles; statements equal the record
+lean-categories	003-arithmetic-lattice-foundations	T551	whole	LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/PairingLaws.lean				compiles; statements equal the record
+lean-categories	003-arithmetic-lattice-foundations	T552	whole	LeanCategories/Modules/Bilinear/Valued/NoFormedMap.lean				compiles; statements equal the record
+lean-categories	003-arithmetic-lattice-foundations	T553	whole	LeanCategories/Modules/Bilinear/Valued/CokernelExample.lean				compiles; statements equal the record
+lean-categories	003-arithmetic-lattice-foundations	T554	whole	LeanCategories/Modules/Quadratic/Valued/DiagonalPolarization.lean				compiles; statements equal the record
+lean-categories	003-arithmetic-lattice-foundations	T555	whole	LeanCategories/Modules/Bilinear/Valued/SkewSymmetric.lean				compiles; statements equal the record
+lean-categories	003-arithmetic-lattice-foundations	T556	whole	LeanCategories/Modules/Bilinear/Valued/QuotientForm.lean				compiles; statements equal the record
+lean-categories	003-arithmetic-lattice-foundations	T557	whole	LeanCategories/Modules/Bilinear/Valued/Complements.lean				compiles; statements equal the record
+lean-categories	004-abelian-projectivity	T505	whole	LeanCategories/Geometry/TrivialBundleSections.lean				compiles; statements equal the record
+lean-categories	004-abelian-projectivity	T506	whole	LeanCategories/Geometry/PullbackSections.lean				compiles; statements equal the record
+lean-categories	004-abelian-projectivity	T507	whole	LeanCategories/Geometry/HolomorphicFunctionsCompact.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T018	whole		FOUNDATIONS.md			acceptance commands pass
+lean-categories	005-catalogue-foundation-and-release	T693	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/Dihedral.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T694	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/DihedralImages.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T695	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/RangeClosed.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T696	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/SymmetricThree.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T697	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/Definitions.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T698	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/HomsFromSquare.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T699	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Definitions.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T700	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Commutator.lean			T699	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T701	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Exactness.lean			T699	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T702	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/ResidueTwo.lean			T699	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T703	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/FibreCounts.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T704	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/Transport.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T705	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/Refusals.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T706	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/RouteComparisons/Component.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T707	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/RouteComparisons/ResidueTwo.lean			T706	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T708	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/Definitions.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T709	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/Isomorphism.lean			T708	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T710	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/ResiduesSeven.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T711	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/Definitions.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T712	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/TwoAdicFamily.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T713	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/Refusals.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T714	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/Definitions.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T715	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/ResidueFour.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T716	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/Definitions.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T717	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/SectionCount.lean			T716	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T900	whole	LeanCategories/Algebra/IsolatedRealRoots.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T901	whole	LeanCategories/Algebra/IsolatedRealRootsExamples.lean			T900	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T902	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/TrivialQuandle.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T903	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/AffineComposition.lean			T693	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T904	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/ConjugationQuandle.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T905	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/QuandleCategory.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T906	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Construction/ConstructorFunctors.lean			T902 T903 T904 T905	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T907	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/Conjugation.lean			T697	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T908	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/SquareNaturality.lean			T697 T698	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T909	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/Counting.lean			T697	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T910	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/SquareForm.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T911	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/SquarePairs.lean			T909 T910	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T912	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GenericOperation/PairsFunctor.lean			T697	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T913	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/Functoriality.lean			T699	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T914	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/IntegerScaling.lean			T700 T913	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T915	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/GroupValued/BilinearCategory.lean			T913	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T916	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/Category.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T917	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/Fibre.lean			T916 T703	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T918	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/UniversalProperty.lean			T916	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T919	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/ClassifierRefinement/IsoLift.lean			T916 T704	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T920	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/RouteComparisons/Comparison.lean			T706	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T921	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/CoverIsomorphisms.lean			T716	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T922	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/PullbackFunctor.lean			T921	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T923	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/PullbackCoherence.lean			T922	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T924	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/SectionsFunctor.lean			T922	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T925	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Reindexing/SectionFibres.lean			T717	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T926	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/Coordinates.lean			T709	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T927	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/NormValues.lean			T926	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T928	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/UnitGroups.lean			T709	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T929	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/ReductionSeven.lean			T709 T710	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T930	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/Presentations/DirectedImage.lean			T926	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T931	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/ReindexLaws.lean			T711	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T932	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/FiniteDecision.lean				compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T933	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/BindersAdmission/TwoAdicIndex.lean			T711 T712	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T934	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/PullbackSections.lean			T714	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T935	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/LiftAction.lean			T714	compiles; statements equal the record
+lean-categories	005-catalogue-foundation-and-release	T936	whole	LeanCategories/Catalogue/Semantics/Independent/FullExtensionTrials/StructuredLifts/LiftsResidueFour.lean			T714 T715	compiles; statements equal the record
+lean-categories	006-reflection-and-toric-geometry	T514	whole	LeanCategories/Lattices/Valued/FoldingTheorem.lean				compiles; statements equal the record
+lean-categories	006-reflection-and-toric-geometry	T515	whole	LeanCategories/Lattices/Valued/FoldingNegativeIdentity.lean				compiles; statements equal the record
+lean-categories	007-scheme-and-stack-geometry	T001	whole		FOUNDATIONS.md	007 T575	T575	acceptance commands pass
+lean-categories	007-scheme-and-stack-geometry	T572	whole	LeanCategories/Combinatorics/StableGraph.lean				compiles; statements equal the record
+lean-categories	007-scheme-and-stack-geometry	T573	whole	LeanCategories/Combinatorics/StableGraphCount.lean			T572	compiles; statements equal the record
+lean-categories	007-scheme-and-stack-geometry	T574	whole	LeanCategories/Combinatorics/StableGraphIso.lean			T572	compiles; statements equal the record
+lean-categories	007-scheme-and-stack-geometry	T575	whole		FOUNDATIONS.md	005 T018	30:T018	acceptance commands pass
+lean-categories	008-manifolds-hodge-and-periods	T001	whole		FOUNDATIONS.md	007 T001	39:T001	acceptance commands pass
+lean-categories	009-algebraic-category-catalogue	T509	whole	LeanCategories/Modules/FreeTorsionSplitting.lean				compiles; statements equal the record
+lean-categories	009-algebraic-category-catalogue	T510	whole	LeanCategories/Modules/TorsionComplement.lean				compiles; statements equal the record
+lean-categories	009-algebraic-category-catalogue	T511	whole	LeanCategories/Modules/FreeTorsionSplittingCriterion.lean			T509 T510	compiles; statements equal the record
+lean-categories	015-version-2	T19014	whole	LeanCategories/Foundation/OrdinalArithmeticFunctors.lean				compiles; statements equal the record
+lean-categories	015-version-2	T19015	whole	LeanCategories/Foundation/OrdinalPowerFunctors.lean				compiles; statements equal the record
+lean-categories	015-version-2	T19016	whole		LeanCategories/Modules/Annihilator.lean			compiles; statements equal the record

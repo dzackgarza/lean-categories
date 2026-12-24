@@ -1,0 +1,33 @@
+[doc("List available recipes.")]
+[private]
+default:
+    @just --list
+
+[doc("Check manifest JSON, backend compilation, and leaf-boundary hygiene.")]
+[private]
+test:
+    python3 -m json.tool leaves.json > /dev/null
+    python3 -m py_compile backends/*.py
+    python3 scripts/check_leaf_rules.py
+
+[private]
+test-commit: test
+
+[private]
+test-push: test
+
+[doc("Run CI quality gate.")]
+[private]
+test-ci: test
+
+[doc("Install or refresh the OpenMath OS worker tools.")]
+[private]
+setup-openmath-os:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -e "$HOME/ai/.git" ]]; then
+        git clone --depth 1 --single-branch --branch main https://github.com/dzackgarza/ai.git "$HOME/ai"
+    else
+        git -C "$HOME/ai" pull --ff-only
+    fi
+    REPO="$HOME/ai" just -f "$HOME/ai/justfile" setup-openmath-os

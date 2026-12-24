@@ -1,0 +1,150 @@
+set dotenv-load := true
+
+lean_qc := env_var("HOME") / "ai-review-ci/justfiles/lean.just"
+
+[doc("List available recipes.")]
+[private]
+default:
+    @just --list
+
+[doc("Enforce anti-bloat caps, Expr.mdata ban, and tracked-log ban.")]
+[private]
+check-caps: _check-caps
+
+[doc("Validate version links, dependency projection, task records, the derived task view and retained negative controls.")]
+[private]
+check-projections: _check-projections
+
+[doc("Verify the committed formal projection against the pinned lean-categories checkout.")]
+[private]
+verify-version-projection FORMAL_CHECKOUT:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    python3 scripts/check_version_links.py --formal-checkout "{{FORMAL_CHECKOUT}}"
+
+[doc("Regenerate the committed formal projection from the pinned lean-categories checkout.")]
+[private]
+refresh-version-projection FORMAL_CHECKOUT:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    python3 scripts/check_version_links.py --formal-checkout "{{FORMAL_CHECKOUT}}" --write-projection
+
+[doc("Build CasElaborator in sage-research reusing prebuilt LeanCategories oleans.")]
+[private]
+build: _build-lean
+
+[doc("Check source limits and Lean no-sorry policy; not mathematical acceptance.")]
+[private]
+test: check-caps check-projections check-sage-inventory
+    @if [ -d CasElaborator ]; then just -f {{lean_qc}} -d . lean-no-sorry; fi
+
+[doc("Check caps, projections and a staged Sage inventory change, then compile and lint the staged Lean files and their direct importers.")]
+[private]
+test-commit: check-caps check-projections
+    @git diff --cached --quiet -- data/sage-functionality 'scripts/sage_*' || just check-sage-inventory
+    @just -f {{lean_qc}} -d . test-commit
+
+[doc("Check caps, projections and the Sage inventory, then compile and lint the outgoing Lean files and all their importers.")]
+[private]
+test-push: check-caps check-projections check-sage-inventory
+    @just -f {{lean_qc}} -d . test-push
+
+[doc("Check caps, projections and the Sage inventory, then run the complete shared Lean profile once CasElaborator has source.")]
+[private]
+test-ci: check-caps check-projections check-sage-inventory
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ -d CasElaborator ]; then
+        exec just -f {{lean_qc}} -d . test-ci
+    fi
+    echo "test-ci: CasElaborator has no source; the shared Lean profile did not run"
+
+[doc("Audit the kernel axioms of CasElaborator; the shared test-ci calls this recipe.")]
+[private]
+_lean-axiom-audit:
+    @lake build AxiomAudit
+
+[doc("Check the task documents: those of this repository, or with DIR those of all repositories of the plan in DIR.")]
+check-plan dir="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    dir={{ quote(dir) }}
+    repos=(--repo cas-dsl=.)
+    if [ -n "$dir" ]; then
+        for name in lean-categories lean-cas-dsl-leaf-contracts lean-cas-dsl-leaves ai ai-review-ci; do
+            if [ ! -d "$dir/$name" ]; then
+                echo "check-plan: no checkout $dir/$name" >&2
+                exit 1
+            fi
+            repos+=(--repo "$name=$dir/$name")
+        done
+        (cd "$dir/ai/spec-kit/workflows/formal" && lake build flow) >&2
+    fi
+    exec python3 scripts/check_plan.py "${repos[@]}"
+
+[private]
+_check-projections:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    python3 scripts/check_version_links.py
+    python3 scripts/check_version_links.py --self-test
+    python3 scripts/check_core_dependencies.py --check-svg
+    python3 scripts/check_core_dependencies.py --self-test
+    python3 scripts/check_task_document.py
+    python3 scripts/check_task_document.py --self-test
+    python3 scripts/check_requirements.py
+    python3 scripts/check_requirements.py --self-test
+    if [ -n "${FORMAL_CATEGORIES_CHECKOUT:-}" ]; then
+        python3 scripts/check_version_links.py --formal-checkout "$FORMAL_CATEGORIES_CHECKOUT"
+    fi
+
+[doc("Verify the Sage inventory and its classification; both depend only on their data and scripts.")]
+[private]
+check-sage-inventory:
+    uv run --script scripts/sage_inventory_consolidate.py check
+    uv run --script scripts/sage_classification_consolidate.py check
+
+[private]
+_check-caps:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    feature=$(jq -er '.feature_directory' .specify/feature.json)
+    doc_lines=$(( $(wc -l < "$feature/spec.md") + $(wc -l < "$feature/plan.md") ))
+    if [ "$doc_lines" -gt 400 ]; then
+        echo "CAP BREACH: active spec.md + plan.md = ${doc_lines} lines (limit 400)" >&2
+        exit 1
+    fi
+    if [ -d CasElaborator ] && find CasElaborator -name '*.lean' | grep -q .; then
+        lean_lines=$(find CasElaborator -name '*.lean' -exec cat {} + | wc -l)
+        if [ "$lean_lines" -gt 6000 ]; then
+            echo "CAP BREACH: CasElaborator = ${lean_lines} lines (limit 6000)" >&2
+            exit 1
+        fi
+        if grep -rn 'Expr\.mdata\|\.mdata\b' CasElaborator --include='*.lean'; then
+            echo "HYGIENE BREACH: Expr.mdata is banned in CasElaborator" >&2
+            exit 1
+        fi
+    fi
+    if git ls-files | grep -E '\.(jsonl|log)$|^timing/|^custodian/'; then
+        echo "HYGIENE BREACH: tracked logs/timing/custodian artifacts are banned" >&2
+        exit 1
+    fi
+
+[private]
+_build-lean:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock"
+    "$HOME/bin/docker" exec sage-research bash -c 'cd /repos/cas-dsl && LEAN_NUM_THREADS=1 lake build cas-elaborator'
+
+[doc("Install or refresh the OpenMath OS worker tools.")]
+[private]
+setup-openmath-os:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -e "$HOME/ai/.git" ]]; then
+        git clone --depth 1 --single-branch --branch main https://github.com/dzackgarza/ai.git "$HOME/ai"
+    else
+        git -C "$HOME/ai" pull --ff-only
+    fi
+    REPO="$HOME/ai" just -f "$HOME/ai/justfile" setup-openmath-os
