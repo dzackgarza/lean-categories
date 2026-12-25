@@ -551,7 +551,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerCarrier.lean`
 Budget: 1h
 
-- [ ] T062 id = "T062"
+- [x] T062 id = "T062"
     order = 39
     prerequisites = ["T058"]
     requirements = ["FR-003", "FR-014"]
