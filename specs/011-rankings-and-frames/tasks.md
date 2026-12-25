@@ -1777,7 +1777,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppTwo.lean`
 Budget: 1h
 
-- [ ] T117 id = "T117"
+- [x] T117 id = "T117"
     order = 128
     prerequisites = []
     requirements = []
