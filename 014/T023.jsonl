@@ -3,3 +3,4 @@
 {"unit": "014/T023", "at": "2026-12-25T22:30:33Z", "what": "candidate", "sha": "b8adf41789dd6347f20caf9b8263ec607dd13b43"}
 {"unit": "014/T023", "at": "2026-12-25T22:30:33Z", "what": "checking", "sha": "b8adf41789dd6347f20caf9b8263ec607dd13b43", "run": "check-1798237954525"}
 {"unit": "014/T023", "at": "2026-12-25T22:45:33Z", "what": "passed", "sha": "b8adf41789dd6347f20caf9b8263ec607dd13b43"}
+{"unit": "014/T023", "at": "2026-12-25T22:45:33Z", "what": "reviewing", "sha": "b8adf41789dd6347f20caf9b8263ec607dd13b43", "review": {"model": "z-ai/glm-5.4", "chat": "chat-6e57b800a0", "commits": {"014/T023": "b8adf41789dd6347f20caf9b8263ec607dd13b43"}}}
