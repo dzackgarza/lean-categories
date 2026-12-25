@@ -51,7 +51,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationPreserving/EPSetNonemptyHomIff.lean`
 Budget: 1h
 
-- [ ] T018 id = "T018"
+- [x] T018 id = "T018"
     order = 3
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-004"]
