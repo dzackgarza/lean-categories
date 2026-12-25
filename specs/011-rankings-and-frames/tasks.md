@@ -1268,7 +1268,7 @@ Budget: 1h
 Paths: `LeanCategories/Algebra/PowerRing/PowerRingNotDomain.lean`
 Budget: 1h
 
-- [ ] T092 id = "T092"
+- [x] T092 id = "T092"
     order = 91
     prerequisites = []
     requirements = []
