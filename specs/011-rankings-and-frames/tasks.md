@@ -2262,7 +2262,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedRationals/InfiniteIsRatCode.lean`
 Budget: 1h
 
-- [ ] T137 id = "T137"
+- [x] T137 id = "T137"
     order = 163
     prerequisites = ["T133", "T134"]
     requirements = []
