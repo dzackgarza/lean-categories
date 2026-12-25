@@ -1022,7 +1022,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/BasedVectors/PermutedBasedVecFrame.lean`
 Budget: 1h
 
-- [ ] T149 id = "T149"
+- [x] T149 id = "T149"
     order = 73
     prerequisites = []
     requirements = []
