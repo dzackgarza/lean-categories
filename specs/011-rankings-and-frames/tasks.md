@@ -2248,7 +2248,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedRationals/Decode₂RatIsSome.lean`
 Budget: 1h
 
-- [ ] T136 id = "T136"
+- [x] T136 id = "T136"
     order = 162
     prerequisites = ["T135"]
     requirements = []
