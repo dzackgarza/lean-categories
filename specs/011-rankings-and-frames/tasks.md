@@ -897,7 +897,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationChoice/RankedSetEnumeratedFunctorEssSurj.lean`
 Budget: 1h
 
-- [ ] T085 id = "T085"
+- [x] T085 id = "T085"
     order = 64
     prerequisites = []
     requirements = ["FR-005"]
