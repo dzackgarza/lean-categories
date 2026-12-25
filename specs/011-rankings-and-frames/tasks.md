@@ -649,7 +649,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerIndexOfFinite.lean`
 Budget: 1h
 
-- [ ] T069 id = "T069"
+- [x] T069 id = "T069"
     order = 46
     prerequisites = ["T058"]
     requirements = ["FR-003", "FR-014"]
