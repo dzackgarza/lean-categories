@@ -469,7 +469,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedPower/DiagonalTotalSpec.lean`
 Budget: 1h
 
-- [ ] T057 id = "T057"
+- [x] T057 id = "T057"
     order = 33
     prerequisites = []
     requirements = ["FR-003", "FR-014"]
