@@ -249,7 +249,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/CardinalityTriangle.lean`
 Budget: 1h
 
-- [ ] T062 id = "T062"
+- [x] T062 id = "T062"
     order = 17
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
