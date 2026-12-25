@@ -528,7 +528,7 @@ Budget: 1h
 Paths: `LeanCategories/Algebra/RouteAnswers/AlgebraAdditiveGroupComparisonHomApp.lean`
 Budget: 1h
 
-- [ ] T044 id = "T044"
+- [x] T044 id = "T044"
     order = 38
     prerequisites = []
     requirements = ["FR-008", "FR-010", "FR-012", "FR-013"]
