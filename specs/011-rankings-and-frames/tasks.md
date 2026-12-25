@@ -2206,7 +2206,7 @@ Acceptance: just test-push
 Paths: `LeanCategories/Foundation/RankedRationals/RatCodeInjective.lean`
 Budget: 1h
 
-- [ ] T133 id = "T133"
+- [x] T133 id = "T133"
     order = 159
     prerequisites = []
     requirements = []
