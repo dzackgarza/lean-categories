@@ -1763,7 +1763,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppOne.lean`
 Budget: 1h
 
-- [ ] T116 id = "T116"
+- [x] T116 id = "T116"
     order = 127
     prerequisites = []
     requirements = []
