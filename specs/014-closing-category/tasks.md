@@ -455,7 +455,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/NotPowerSet.lean`
 Budget: 1h
 
-- [ ] T031 id = "T031"
+- [x] T031 id = "T031"
     order = 32
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
