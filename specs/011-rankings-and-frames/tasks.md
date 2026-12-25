@@ -305,7 +305,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedSet/IntRankingNegSucc.lean`
 Budget: 1h
 
-- [ ] T042 id = "T042"
+- [x] T042 id = "T042"
     order = 21
     prerequisites = []
     requirements = ["FR-002", "FR-014"]
