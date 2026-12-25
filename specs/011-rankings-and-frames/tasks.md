@@ -911,7 +911,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationChoice/DescendsOfEncodingIndependent.lean`
 Budget: 1h
 
-- [ ] T086 id = "T086"
+- [x] T086 id = "T086"
     order = 65
     prerequisites = []
     requirements = ["FR-005"]
