@@ -107,7 +107,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationPreserving/EPSetToEnumeratedNotFull.lean`
 Budget: 1h
 
-- [ ] T022 id = "T022"
+- [x] T022 id = "T022"
     order = 7
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-004"]
