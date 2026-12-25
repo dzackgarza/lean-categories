@@ -829,7 +829,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedTransport/MixedRadixAppend.lean`
 Budget: 1h
 
-- [ ] T081 id = "T081"
+- [x] T081 id = "T081"
     order = 59
     prerequisites = []
     requirements = ["FR-004"]
