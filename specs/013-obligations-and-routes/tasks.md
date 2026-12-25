@@ -287,7 +287,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationPreserving/Segments/EPSetInitialSegmentRealized.lean`
 Budget: 1h
 
-- [ ] T034 id = "T034"
+- [x] T034 id = "T034"
     order = 20
     prerequisites = ["T033"]
     requirements = ["FR-004", "FR-005"]
