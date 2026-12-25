@@ -343,7 +343,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/KSubsets.lean`
 Budget: 1h
 
-- [ ] T023 id = "T023"
+- [x] T023 id = "T023"
     order = 24
     prerequisites = ["T022"]
     requirements = ["FR-002", "FR-003", "FR-005"]
