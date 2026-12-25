@@ -235,7 +235,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/CoreMonoEquivalence.lean`
 Budget: 1h
 
-- [ ] T061 id = "T061"
+- [x] T061 id = "T061"
     order = 16
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
