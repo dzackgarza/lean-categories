@@ -1472,7 +1472,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FromAction/ModuleFromActionToAddMonoidEnd.lean`
 Budget: 1h
 
-- [ ] T099 id = "T099"
+- [x] T099 id = "T099"
     order = 106
     prerequisites = ["T098"]
     requirements = ["FR-009"]
