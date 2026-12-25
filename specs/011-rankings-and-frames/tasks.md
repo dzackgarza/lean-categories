@@ -2304,7 +2304,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingEqCard.lean`
 Budget: 1h
 
-- [ ] T140 id = "T140"
+- [x] T140 id = "T140"
     order = 166
     prerequisites = ["T133", "T134", "T137", "T138"]
     requirements = []
