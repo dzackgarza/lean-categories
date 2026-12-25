@@ -37,7 +37,7 @@ Budget: 2h
 Paths: `LeanCategories/Foundation/EnumerationPreserving/InstSubsingletonHomEPSet.lean`
 Budget: 1h
 
-- [ ] T017 id = "T017"
+- [x] T017 id = "T017"
     order = 2
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-004"]
