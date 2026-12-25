@@ -329,7 +329,7 @@ Budget: 2h
 Paths: `LeanCategories/Foundation/MonoSubsets/MapInjective.lean`
 Budget: 1h
 
-- [ ] T022 id = "T022"
+- [x] T022 id = "T022"
     order = 23
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
