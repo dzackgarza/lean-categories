@@ -343,7 +343,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationPreserving/Segments/EPSetHomExtOfFinite.lean`
 Budget: 1h
 
-- [ ] T038 id = "T038"
+- [x] T038 id = "T038"
     order = 24
     prerequisites = ["T036"]
     requirements = ["FR-004", "FR-005"]
