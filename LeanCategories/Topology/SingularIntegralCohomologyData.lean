@@ -37,8 +37,8 @@ variable (X : Type u) [TopologicalSpace X]
 /-- The coface inclusion omitting vertex `i` in the standard topological
 simplex. -/
 def singularIntegralCofaceData {n : ℕ} (i : Fin (n + 2)) :
-    C(stdSimplex ℝ (Fin (n + 1)), stdSimplex ℝ (Fin (n + 2))) :=
-  ⟨stdSimplex.map (fun j => i.succAbove j), stdSimplex.continuous_map _⟩
+    C(Convexity.StdSimplex ℝ (Fin (n + 1)), Convexity.StdSimplex ℝ (Fin (n + 2))) :=
+  ⟨Convexity.StdSimplex.map (fun j => i.succAbove j), Convexity.StdSimplex.continuous_map _ _⟩
 
 /-- The standard integral singular coboundary on raw cochains, written as the
 alternating sum over cofaces. -/

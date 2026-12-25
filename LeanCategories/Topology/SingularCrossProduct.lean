@@ -6,7 +6,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LeanCategories.Homological.AlexanderWhitney
-public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.Geometry.Convex.ConvexSpace.Topology
 public import Mathlib.AlgebraicTopology.TopologicalSimplex
 public import Mathlib.Data.Finsupp.Basic
 
@@ -39,25 +39,25 @@ universe u v w
 `R`-module coordinates on continuous singular `n`-simplices. -/
 abbrev RawSingularChain (R : Type w) [Zero R]
     (X : Type u) [TopologicalSpace X] (n : ℕ) :=
-  C(stdSimplex ℝ (Fin (n + 1)), X) →₀ R
+  C(Convexity.StdSimplex ℝ (Fin (n + 1)), X) →₀ R
 
 /-- First coordinate of the simplex indexed by an `(m,n)`-shuffle. -/
 def singularShuffleHorizontalMap (m n : ℕ) (σ : Equiv.Perm (Fin (m + n))) :
-    C(stdSimplex ℝ (Fin (m + n + 1)), stdSimplex ℝ (Fin (m + 1))) :=
+    C(Convexity.StdSimplex ℝ (Fin (m + n + 1)), Convexity.StdSimplex ℝ (Fin (m + 1))) :=
   let h := (alexanderWhitneyShuffleHorizontalMap m n σ).toOrderHom
-  ⟨stdSimplex.map h, stdSimplex.continuous_map h⟩
+  ⟨Convexity.StdSimplex.map h, Convexity.StdSimplex.continuous_map _ _⟩
 
 /-- Second coordinate of the simplex indexed by an `(m,n)`-shuffle. -/
 def singularShuffleVerticalMap (m n : ℕ) (σ : Equiv.Perm (Fin (m + n))) :
-    C(stdSimplex ℝ (Fin (m + n + 1)), stdSimplex ℝ (Fin (n + 1))) :=
+    C(Convexity.StdSimplex ℝ (Fin (m + n + 1)), Convexity.StdSimplex ℝ (Fin (n + 1))) :=
   let h := (alexanderWhitneyShuffleVerticalMap m n σ).toOrderHom
-  ⟨stdSimplex.map h, stdSimplex.continuous_map h⟩
+  ⟨Convexity.StdSimplex.map h, Convexity.StdSimplex.continuous_map _ _⟩
 
 /-- The monotone-path simplex `ℓ_σ : Δ^{m+n} → Δ^m × Δ^n` attached to a
 shuffle `σ`. -/
 def singularShufflePath (m n : ℕ) (σ : Equiv.Perm (Fin (m + n))) :
-    C(stdSimplex ℝ (Fin (m + n + 1)),
-      stdSimplex ℝ (Fin (m + 1)) × stdSimplex ℝ (Fin (n + 1))) :=
+    C(Convexity.StdSimplex ℝ (Fin (m + n + 1)),
+      Convexity.StdSimplex ℝ (Fin (m + 1)) × Convexity.StdSimplex ℝ (Fin (n + 1))) :=
   (singularShuffleHorizontalMap m n σ).prodMk
     (singularShuffleVerticalMap m n σ)
 
@@ -66,10 +66,10 @@ def singularShufflePath (m n : ℕ) (σ : Equiv.Perm (Fin (m + n))) :
 def singularShuffleSimplex {X : Type u} {Y : Type v}
     [TopologicalSpace X] [TopologicalSpace Y]
     {m n : ℕ}
-    (f : C(stdSimplex ℝ (Fin (m + 1)), X))
-    (g : C(stdSimplex ℝ (Fin (n + 1)), Y))
+    (f : C(Convexity.StdSimplex ℝ (Fin (m + 1)), X))
+    (g : C(Convexity.StdSimplex ℝ (Fin (n + 1)), Y))
     (σ : Equiv.Perm (Fin (m + n))) :
-    C(stdSimplex ℝ (Fin (m + n + 1)), X × Y) :=
+    C(Convexity.StdSimplex ℝ (Fin (m + n + 1)), X × Y) :=
   (f.prodMap g).comp (singularShufflePath m n σ)
 
 /-- Hatcher's signed shuffle formula on a pair of singular simplex generators.
@@ -80,8 +80,8 @@ noncomputable def singularCrossProductGenerator
     (R : Type w) [CommRing R]
     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
     {m n : ℕ}
-    (f : C(stdSimplex ℝ (Fin (m + 1)), X))
-    (g : C(stdSimplex ℝ (Fin (n + 1)), Y)) :
+    (f : C(Convexity.StdSimplex ℝ (Fin (m + 1)), X))
+    (g : C(Convexity.StdSimplex ℝ (Fin (n + 1)), Y)) :
     RawSingularChain R (X × Y) (m + n) := by
   classical
   exact ∑ σ : Equiv.Perm (Fin (m + n)),

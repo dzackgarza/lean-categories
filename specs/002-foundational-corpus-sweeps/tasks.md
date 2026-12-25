@@ -187,7 +187,7 @@ Budget: 0.5h
 ### Unit 0009: T4418
 Paths: LeanCategories/Topology/BarycentricSubdivisionChainData.lean, LeanCategories/Topology/SingularCrossProduct.lean, LeanCategories/Topology/SingularCupProduct.lean, LeanCategories/Topology/SingularIntegralCohomologyData.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 2h
-- [ ] T4418 id = "T4418"
+- [x] T4418 id = "T4418"
     order = 8
     prerequisites = ["T4415"]
     requirements = ["FR-021"]
