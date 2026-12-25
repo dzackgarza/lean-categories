@@ -79,7 +79,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationPreserving/EPSetNthIsoInvApp.lean`
 Budget: 1h
 
-- [ ] T020 id = "T020"
+- [x] T020 id = "T020"
     order = 5
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-004"]
