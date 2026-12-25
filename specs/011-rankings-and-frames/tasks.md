@@ -1376,7 +1376,7 @@ Budget: 3h
 Paths: `LeanCategories/Modules/FreeOnFinite/FreeFinIsoVecSingle.lean`
 Budget: 1h
 
-- [ ] T159 id = "T159"
+- [x] T159 id = "T159"
     order = 99
     prerequisites = []
     requirements = []
