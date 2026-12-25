@@ -1118,7 +1118,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FrameComparison/BasedCarrierSymmApply.lean`
 Budget: 1h
 
-- [ ] T155 id = "T155"
+- [x] T155 id = "T155"
     order = 80
     prerequisites = []
     requirements = []
