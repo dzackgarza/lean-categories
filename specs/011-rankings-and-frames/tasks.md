@@ -2220,7 +2220,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedRationals/IsRatCodeIff.lean`
 Budget: 1h
 
-- [ ] T134 id = "T134"
+- [x] T134 id = "T134"
     order = 160
     prerequisites = []
     requirements = []
