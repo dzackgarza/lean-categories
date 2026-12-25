@@ -1486,7 +1486,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FromAction/IntegerActionUnique.lean`
 Budget: 1h
 
-- [ ] T100 id = "T100"
+- [x] T100 id = "T100"
     order = 107
     prerequisites = []
     requirements = ["FR-009"]
