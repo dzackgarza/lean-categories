@@ -273,7 +273,7 @@ Budget: 4h
 Paths: `LeanCategories/Foundation/EnumerationPreserving/Segments/EPSetInitialSegmentFinite.lean`
 Budget: 1h
 
-- [ ] T033 id = "T033"
+- [x] T033 id = "T033"
     order = 19
     prerequisites = []
     requirements = ["FR-004", "FR-005"]
