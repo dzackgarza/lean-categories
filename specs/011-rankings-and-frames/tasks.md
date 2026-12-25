@@ -1721,7 +1721,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedSetFinSuppIndexOf.lean`
 Budget: 1h
 
-- [ ] T113 id = "T113"
+- [x] T113 id = "T113"
     order = 124
     prerequisites = ["T111", "T112"]
     requirements = []
