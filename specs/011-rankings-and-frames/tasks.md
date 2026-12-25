@@ -1432,7 +1432,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FreeOnFinite/SupportGraphApplyOfNe.lean`
 Budget: 1h
 
-- [ ] T163 id = "T163"
+- [x] T163 id = "T163"
     order = 103
     prerequisites = []
     requirements = []
