@@ -1308,7 +1308,7 @@ Budget: 1h
 Paths: `LeanCategories/Algebra/ForgetfulRoutes/RingToSetMultiplicative.lean`
 Budget: 1h
 
-- [ ] T094 id = "T094"
+- [x] T094 id = "T094"
     order = 94
     prerequisites = []
     requirements = []
