@@ -2149,7 +2149,7 @@ Budget: 1h
 Paths: `LeanCategories/Algebra/PolynomialFree/PolynomialUnique.lean`
 Budget: 1h
 
-- [ ] T147 id = "T147"
+- [x] T147 id = "T147"
     order = 155
     prerequisites = []
     requirements = ["FR-015"]
