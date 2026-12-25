@@ -1458,7 +1458,7 @@ Budget: 2h
 Paths: `LeanCategories/Modules/FromAction/ModuleFromActionSmul.lean`
 Budget: 1h
 
-- [ ] T098 id = "T098"
+- [x] T098 id = "T098"
     order = 105
     prerequisites = []
     requirements = ["FR-009"]
