@@ -93,7 +93,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationPreserving/InstFaithfulEPSetEnumeratedSetCatToEnumerated.lean`
 Budget: 1h
 
-- [ ] T021 id = "T021"
+- [x] T021 id = "T021"
     order = 6
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-004"]
