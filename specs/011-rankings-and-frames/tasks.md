@@ -1693,7 +1693,7 @@ Acceptance: just test-ci
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedSetFinSuppRankUnrank.lean`
 Budget: 1h
 
-- [ ] T111 id = "T111"
+- [x] T111 id = "T111"
     order = 122
     prerequisites = []
     requirements = []
