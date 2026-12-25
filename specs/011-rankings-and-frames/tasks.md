@@ -1132,7 +1132,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FrameComparison/BasedCarrierLinear.lean`
 Budget: 1h
 
-- [ ] T156 id = "T156"
+- [x] T156 id = "T156"
     order = 81
     prerequisites = []
     requirements = []
