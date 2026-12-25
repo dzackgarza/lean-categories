@@ -469,7 +469,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/IndicatorInjective.lean`
 Budget: 1h
 
-- [ ] T032 id = "T032"
+- [x] T032 id = "T032"
     order = 33
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
