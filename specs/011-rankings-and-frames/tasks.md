@@ -953,7 +953,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationChoice/NthNotNatural.lean`
 Budget: 1h
 
-- [ ] T089 id = "T089"
+- [x] T089 id = "T089"
     order = 68
     prerequisites = ["T088"]
     requirements = ["FR-005"]
