@@ -219,7 +219,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationPreserving/EPSetNoHomInfiniteFinite.lean`
 Budget: 1h
 
-- [ ] T030 id = "T030"
+- [x] T030 id = "T030"
     order = 15
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-004"]
