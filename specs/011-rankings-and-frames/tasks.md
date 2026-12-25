@@ -2290,7 +2290,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedRationals/RatCodeUnrank.lean`
 Budget: 1h
 
-- [ ] T139 id = "T139"
+- [x] T139 id = "T139"
     order = 165
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
