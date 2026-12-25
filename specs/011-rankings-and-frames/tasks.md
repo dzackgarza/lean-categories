@@ -1003,49 +1003,245 @@ Budget: 4h
     description = "State modules with a chosen basis over arbitrary rings. Role: formalization. Items: `054.basis`, `053.from-basis`, `056.from-based`. Agent: frontier. Proves: a chosen basis needs no commutativity of the coefficients. Full text: [records/v1.8.md](records/v1.8.md), section T023."
     acceptance = "`lake build LeanCategories` exits 0. `grep -n 'CommRing' LeanCategories/Modules/TruncatedResolutions.lean` prints only lines of declarations whose docstring gives the reason. `lake exe cas-catalogue-snapshot | grep -c '\"commRingIndexType\"'` prints 0. `just test-commit` exits 0."
 
-### Unit 73: T009
+### Unit 73: T148
+
+Paths: `LeanCategories/Modules/BasedVectors/BasedVecFrame.lean`
+Budget: 1h
+
+- [ ] T148 id = "T148"
+    order = 72
+    prerequisites = []
+    requirements = []
+    evidence = {"pending": "the commit that implements T148 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `basedVec_frame`. Role: formalization. Agent: open-standard. The basis vector with the number i is eᵢ. It is part of T009. Full text: [records/units/T148.md](records/units/T148.md)."
+    acceptance = "just test-file on BasedVecFrame.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 74: T149
+
+Paths: `LeanCategories/Modules/BasedVectors/PermutedBasedVecFrame.lean`
+Budget: 1h
+
+- [ ] T149 id = "T149"
+    order = 73
+    prerequisites = []
+    requirements = []
+    evidence = {"pending": "the commit that implements T149 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `permutedBasedVec_frame`. Role: formalization. Agent: open-standard. The basis vector with the number i of the permuted basis is e_{σ(i)}. It is part of T009. Full text: [records/units/T149.md](records/units/T149.md)."
+    acceptance = "just test-file on PermutedBasedVecFrame.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 75: T150
+
+Paths: `LeanCategories/Modules/BasedVectors/PermutedBasedVecOne.lean`
+Budget: 1h
+
+- [ ] T150 id = "T150"
+    order = 74
+    prerequisites = []
+    requirements = []
+    evidence = {"pending": "the commit that implements T150 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `permutedBasedVec_one`. Role: formalization. Agent: open-standard. The identity permutation gives the standard basis. It is part of T009. Full text: [records/units/T150.md](records/units/T150.md)."
+    acceptance = "just test-file on PermutedBasedVecOne.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 76: T151
+
+Paths: `LeanCategories/Modules/BasedVectors/PermutedBasedVecInj.lean`
+Budget: 1h
+
+- [ ] T151 id = "T151"
+    order = 75
+    prerequisites = ["T149"]
+    requirements = []
+    evidence = {"pending": "the commit that implements T151 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `permutedBasedVec_inj`. Role: formalization. Agent: open-standard. Two permutations give the same object only when they are equal. The zero ring is excluded, because every permuted basis is the standard one there. It is part of T009. Full text: [records/units/T151.md](records/units/T151.md)."
+    acceptance = "just test-file on PermutedBasedVecInj.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 77: T152
+
+Paths: `LeanCategories/Modules/BasedVectors/PermutedBasedVecNe.lean`
+Budget: 1h
+
+- [ ] T152 id = "T152"
+    order = 76
+    prerequisites = ["T150", "T151"]
+    requirements = []
+    evidence = {"pending": "the commit that implements T152 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `permutedBasedVec_ne`. Role: formalization. Agent: open-standard. A permutation that moves an index gives another object on the same module: the basis is data. It is part of T009. Full text: [records/units/T152.md](records/units/T152.md)."
+    acceptance = "just test-file on PermutedBasedVecNe.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 78: T009
 Paths: LeanCategories/Modules/BasedVectors.lean
 Budget: 2h
 - [ ] T009 id = "T009"
-    order = 72
-    prerequisites = ["T023"]
+    order = 77
+    prerequisites = ["T023", "T148", "T149", "T150", "T151", "T152"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Define the standard and the permuted framed module Rⁿ. Role: formalization. Items: `054.basis`, `056.from-based`. Agent: frontier. Proves: a chosen basis is data of the object. Full text: [records/v1.8.md](records/v1.8.md), section T009."
     acceptance = "`lake build LeanCategories.Modules.BasedVectors` exits 0 and `just test-commit` exits 0."
 
-### Unit 74: T010
+### Unit 79: T153
+
+Paths: `LeanCategories/Modules/FrameComparison/BasedCarrierBasedVec.lean`
+Budget: 1h
+
+- [ ] T153 id = "T153"
+    order = 78
+    prerequisites = []
+    requirements = []
+    evidence = {"pending": "the commit that implements T153 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `basedCarrier_basedVec`. Role: formalization. Agent: open-standard. In the standard basis of Rⁿ a tuple is its own coordinates. It is part of T010. Full text: [records/units/T153.md](records/units/T153.md)."
+    acceptance = "just test-file on BasedCarrierBasedVec.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 80: T154
+
+Paths: `LeanCategories/Modules/FrameComparison/BasedCarrierPermuted.lean`
+Budget: 1h
+
+- [ ] T154 id = "T154"
+    order = 79
+    prerequisites = []
+    requirements = []
+    evidence = {"pending": "the commit that implements T154 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `basedCarrier_permuted`. Role: formalization. Agent: open-standard. In the permuted basis the coordinate with the number i is the entry σ(i). It is part of T010. Full text: [records/units/T154.md](records/units/T154.md)."
+    acceptance = "just test-file on BasedCarrierPermuted.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 81: T155
+
+Paths: `LeanCategories/Modules/FrameComparison/BasedCarrierSymmApply.lean`
+Budget: 1h
+
+- [ ] T155 id = "T155"
+    order = 80
+    prerequisites = []
+    requirements = []
+    evidence = {"pending": "the commit that implements T155 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `basedCarrier_symm_apply`. Role: formalization. Agent: open-standard. The element with the coordinates a is the sum of the basis vectors with the coefficients a. It is part of T010. Full text: [records/units/T155.md](records/units/T155.md)."
+    acceptance = "just test-file on BasedCarrierSymmApply.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 82: T156
+
+Paths: `LeanCategories/Modules/FrameComparison/BasedCarrierLinear.lean`
+Budget: 1h
+
+- [ ] T156 id = "T156"
+    order = 81
+    prerequisites = []
+    requirements = []
+    evidence = {"pending": "the commit that implements T156 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `basedCarrier_linear`. Role: formalization. Agent: open-standard. The coordinates are linear. It is part of T010. Full text: [records/units/T156.md](records/units/T156.md)."
+    acceptance = "just test-file on BasedCarrierLinear.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 83: T157
+
+Paths: `LeanCategories/Modules/FrameComparison/BasedCarrierStrictNatural.lean`
+Budget: 1h
+
+- [ ] T157 id = "T157"
+    order = 82
+    prerequisites = []
+    requirements = []
+    evidence = {"pending": "the commit that implements T157 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `basedCarrier_strict_natural`. Role: formalization. Agent: open-standard. A morphism that carries basis to basis keeps the coordinates. It is part of T010. Full text: [records/units/T157.md](records/units/T157.md)."
+    acceptance = "just test-file on BasedCarrierStrictNatural.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 84: T158
+
+Paths: `LeanCategories/Modules/FrameComparison/BasedCarrierNotNatural.lean`
+Budget: 1h
+
+- [ ] T158 id = "T158"
+    order = 83
+    prerequisites = ["T153"]
+    requirements = []
+    evidence = {"pending": "the commit that implements T158 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `basedCarrier_not_natural`. Role: formalization. Agent: open-standard. A linear map changes the coordinates in general: v ↦ 2v on ℤ¹ at v = 1. It is part of T010. Full text: [records/units/T158.md](records/units/T158.md)."
+    acceptance = "just test-file on BasedCarrierNotNatural.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 85: T010
 Paths: LeanCategories/Modules/FrameComparison.lean
 Budget: 3h
 - [ ] T010 id = "T010"
-    order = 73
-    prerequisites = ["T009"]
+    order = 84
+    prerequisites = ["T009", "T153", "T154", "T155", "T156", "T157", "T158"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Prove the coordinate bijection of a framed module and its laws. Role: formalization. Items: `054.coordinates`, `056.coordinates`. Agent: frontier. Proves: the module side of the enumeration is only a coordinate bijection. Full text: [records/v1.8.md](records/v1.8.md), section T010."
     acceptance = "`lake build LeanCategories.Modules.FrameComparison` exits 0; `grep -ciE 'rank(ing|ed)|enumerat|\\bposition|traversal' LeanCategories/Modules/FrameComparison.lean` prints `0`; `just test-commit` exits 0."
 
-### Unit 75: T011
+### Unit 86: T164
+
+Paths: `LeanCategories/Foundation/Enumeration/OfCoordinates/CoordFrameEnumerationForget.lean`
+Budget: 1h
+
+- [ ] T164 id = "T164"
+    order = 85
+    prerequisites = ["T058"]
+    requirements = []
+    evidence = {"pending": "the commit that implements T164 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `Coord.frameEnumeration_forget`. Role: formalization. Agent: open-standard. Without the enumeration the result is the underlying set of the module: the two forgetful routes to sets are equal. It is part of T011. Full text: [records/units/T164.md](records/units/T164.md)."
+    acceptance = "just test-file on CoordFrameEnumerationForget.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 87: T165
+
+Paths: `LeanCategories/Foundation/Enumeration/OfCoordinates/CoordFrameEnumerationIndex.lean`
+Budget: 1h
+
+- [ ] T165 id = "T165"
+    order = 86
+    prerequisites = ["T058", "T164"]
+    requirements = []
+    evidence = {"pending": "the commit that implements T165 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `Coord.frameEnumeration_index`. Role: formalization. Agent: open-standard. The position of an element is the position of its tuple of coordinates. It is part of T011. Full text: [records/units/T165.md](records/units/T165.md)."
+    acceptance = "just test-file on CoordFrameEnumerationIndex.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 88: T166
+
+Paths: `LeanCategories/Foundation/Enumeration/OfCoordinates/CoordFrameEnumerationNth.lean`
+Budget: 1h
+
+- [ ] T166 id = "T166"
+    order = 87
+    prerequisites = ["T058", "T165"]
+    requirements = []
+    evidence = {"pending": "the commit that implements T166 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `Coord.frameEnumeration_nth`. Role: formalization. Agent: open-standard. The element at a position is the element whose coordinates are the tuple at this position. It is part of T011. Full text: [records/units/T166.md](records/units/T166.md)."
+    acceptance = "just test-file on CoordFrameEnumerationNth.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 89: T011
 Paths: LeanCategories/Foundation/Enumeration/OfCoordinates.lean, LeanCategories/All.lean
 Budget: 4h
 - [ ] T011 id = "T011"
-    order = 74
-    prerequisites = ["T010"]
+    order = 88
+    prerequisites = ["T010", "T164", "T165", "T166"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Define the frame enumeration functor and prove its forgetful equation. Role: formalization. Items: `054.enumeration`, `054.transport`, `046.transport`. Agent: frontier. Proves: ℤⁿ is enumerated by a composite of a fact on modules and a fact on sets. Full text: [records/v1.8.md](records/v1.8.md), section T011."
     acceptance = "`lake build LeanCategories.Foundation.Enumeration.OfCoordinates` exits 0 with the five examples. `grep -rlE 'RankedSet|EnumeratedSetCat' LeanCategories/Modules` prints nothing. `just test-commit` exits 0."
 
-### Unit 76: T090
+### Unit 90: T090
 
 Paths: `LeanCategories/Algebra/PowerRing/PowerRingFactorLeg.lean`
 Budget: 1h
 
 - [ ] T090 id = "T090"
-    order = 75
+    order = 89
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T090 and the passing recipes of its acceptance"}
@@ -1053,13 +1249,13 @@ Budget: 1h
     description = "Prove `powerRing.factor_leg`. Role: formalization. Agent: open-standard. The components of the map with given components are the given ones. It is part of T012. Full text: [records/units/T090.md](records/units/T090.md)."
     acceptance = "just test-file on PowerRingFactorLeg.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 77: T091
+### Unit 91: T091
 
 Paths: `LeanCategories/Algebra/PowerRing/PowerRingFactorUnique.lean`
 Budget: 1h
 
 - [ ] T091 id = "T091"
-    order = 76
+    order = 90
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T091 and the passing recipes of its acceptance"}
@@ -1067,13 +1263,13 @@ Budget: 1h
     description = "Prove `powerRing.factor_unique`. Role: formalization. Agent: open-standard. A map into the power ring is determined by its components. It is part of T012. Full text: [records/units/T091.md](records/units/T091.md)."
     acceptance = "just test-file on PowerRingFactorUnique.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 78: T092
+### Unit 92: T092
 
 Paths: `LeanCategories/Algebra/PowerRing/PowerRingNotDomain.lean`
 Budget: 1h
 
 - [ ] T092 id = "T092"
-    order = 77
+    order = 91
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T092 and the passing recipes of its acceptance"}
@@ -1081,11 +1277,11 @@ Budget: 1h
     description = "Prove `powerRing_not_domain`. Role: formalization. Agent: open-standard. The square of a nonzero commutative ring has zero divisors. It is part of T012. Full text: [records/units/T092.md](records/units/T092.md)."
     acceptance = "just test-file on PowerRingNotDomain.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 79: T012
+### Unit 93: T012
 Paths: LeanCategories/Algebra/PowerRing.lean
 Budget: 3h
 - [ ] T012 id = "T012"
-    order = 78
+    order = 92
     prerequisites = ["T011", "T090", "T091", "T092"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -1093,13 +1289,13 @@ Budget: 3h
     description = "Define the power ring and the power algebra with their projections. Role: formalization. Items: `022.limit`, `022.function-ring`, `075.product`. Agent: weaker. Proves: ring structure on ℤⁿ belongs to a product ring, not to the module. Full text: [records/v1.8.md](records/v1.8.md), section T012."
     acceptance = "`lake build LeanCategories.Algebra.PowerRing` exits 0; `just test-commit` exits 0."
 
-### Unit 80: T093
+### Unit 94: T093
 
 Paths: `LeanCategories/Algebra/ForgetfulRoutes/RingToSetAdditive.lean`
 Budget: 1h
 
 - [ ] T093 id = "T093"
-    order = 79
+    order = 93
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T093 and the passing recipes of its acceptance"}
@@ -1107,13 +1303,13 @@ Budget: 1h
     description = "Prove `ringToSet_additive`. Role: formalization. Agent: open-standard. The set of a ring is the set of its additive group. It is part of T013. Full text: [records/units/T093.md](records/units/T093.md)."
     acceptance = "just test-file on RingToSetAdditive.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 81: T094
+### Unit 95: T094
 
 Paths: `LeanCategories/Algebra/ForgetfulRoutes/RingToSetMultiplicative.lean`
 Budget: 1h
 
 - [ ] T094 id = "T094"
-    order = 80
+    order = 94
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T094 and the passing recipes of its acceptance"}
@@ -1121,13 +1317,13 @@ Budget: 1h
     description = "Prove `ringToSet_multiplicative`. Role: formalization. Agent: open-standard. The set of a ring is the set of its multiplicative monoid. It is part of T013. Full text: [records/units/T094.md](records/units/T094.md)."
     acceptance = "just test-file on RingToSetMultiplicative.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 82: T095
+### Unit 96: T095
 
 Paths: `LeanCategories/Algebra/ForgetfulRoutes/AlgToSetRing.lean`
 Budget: 1h
 
 - [ ] T095 id = "T095"
-    order = 81
+    order = 95
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T095 and the passing recipes of its acceptance"}
@@ -1135,13 +1331,13 @@ Budget: 1h
     description = "Prove `algToSet_ring`. Role: formalization. Agent: open-standard. The set of an algebra is the set of its ring. It is part of T013. Full text: [records/units/T095.md](records/units/T095.md)."
     acceptance = "just test-file on AlgToSetRing.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 83: T096
+### Unit 97: T096
 
 Paths: `LeanCategories/Algebra/ForgetfulRoutes/AlgToSetModule.lean`
 Budget: 1h
 
 - [ ] T096 id = "T096"
-    order = 82
+    order = 96
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T096 and the passing recipes of its acceptance"}
@@ -1149,13 +1345,13 @@ Budget: 1h
     description = "Prove `algToSet_module`. Role: formalization. Agent: open-standard. The set of an algebra is the set of its module. It is part of T013. Full text: [records/units/T096.md](records/units/T096.md)."
     acceptance = "just test-file on AlgToSetModule.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 84: T097
+### Unit 98: T097
 
 Paths: `LeanCategories/Algebra/ForgetfulRoutes/AlgebraRingModuleUnderlyingHomApp.lean`
 Budget: 1h
 
 - [ ] T097 id = "T097"
-    order = 83
+    order = 97
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T097 and the passing recipes of its acceptance"}
@@ -1163,11 +1359,11 @@ Budget: 1h
     description = "Prove `algebraRingModuleUnderlying_hom_app`. Role: formalization. Agent: open-standard. The components of the comparison are identities. It is part of T013. Full text: [records/units/T097.md](records/units/T097.md)."
     acceptance = "just test-file on AlgebraRingModuleUnderlyingHomApp.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 85: T013
+### Unit 99: T013
 Paths: LeanCategories/Algebra/ForgetfulRoutes.lean
 Budget: 3h
 - [ ] T013 id = "T013"
-    order = 84
+    order = 98
     prerequisites = ["T012", "T093", "T094", "T095", "T096", "T097"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -1175,25 +1371,95 @@ Budget: 3h
     description = "Prove the comparisons of ring, algebra and module routes to sets. Role: formalization. Items: `020.additive-group`, `020.multiplicative-monoid`, `020.forget-to-sets`, `020.carrier-agreement`, `075.underlying-set-cell`. Agent: frontier. Proves: one underlying set along every forgetful route. Full text: [records/v1.8.md](records/v1.8.md), section T013."
     acceptance = "`lake build LeanCategories.Algebra.ForgetfulRoutes` exits 0; `just test-commit` exits 0."
 
-### Unit 86: T014
+### Unit 100: T159
+
+Paths: `LeanCategories/Modules/FreeOnFinite/FreeFinIsoVecSingle.lean`
+Budget: 1h
+
+- [ ] T159 id = "T159"
+    order = 99
+    prerequisites = []
+    requirements = []
+    evidence = {"pending": "the commit that implements T159 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `freeFinIsoVec_single`. Role: formalization. Agent: open-standard. The isomorphism sends the generator with the number i to eᵢ. It is part of T014. Full text: [records/units/T159.md](records/units/T159.md)."
+    acceptance = "just test-file on FreeFinIsoVecSingle.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 101: T160
+
+Paths: `LeanCategories/Modules/FreeOnFinite/BasedVecEqOfIso.lean`
+Budget: 1h
+
+- [ ] T160 id = "T160"
+    order = 100
+    prerequisites = []
+    requirements = []
+    evidence = {"pending": "the commit that implements T160 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `basedVec_eq_ofIso`. Role: formalization. Agent: open-standard. The standard basis of Rⁿ is the one that the isomorphism gives. It is part of T014. Full text: [records/units/T160.md](records/units/T160.md)."
+    acceptance = "just test-file on BasedVecEqOfIso.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 102: T161
+
+Paths: `LeanCategories/Modules/FreeOnFinite/FinsuppCoeSurjectiveIff.lean`
+Budget: 1h
+
+- [ ] T161 id = "T161"
+    order = 101
+    prerequisites = []
+    requirements = []
+    evidence = {"pending": "the commit that implements T161 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `finsupp_coe_surjective_iff`. Role: formalization. Agent: open-standard. Every function has finite support exactly when the index set is finite. It is part of T014. Full text: [records/units/T161.md](records/units/T161.md)."
+    acceptance = "just test-file on FinsuppCoeSurjectiveIff.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 103: T162
+
+Paths: `LeanCategories/Modules/FreeOnFinite/SupportGraphApply.lean`
+Budget: 1h
+
+- [ ] T162 id = "T162"
+    order = 102
+    prerequisites = []
+    requirements = []
+    evidence = {"pending": "the commit that implements T162 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `supportGraph_apply`. Role: formalization. Agent: open-standard. The value at a listed index, when no index occurs twice. It is part of T014. Full text: [records/units/T162.md](records/units/T162.md)."
+    acceptance = "just test-file on SupportGraphApply.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 104: T163
+
+Paths: `LeanCategories/Modules/FreeOnFinite/SupportGraphApplyOfNe.lean`
+Budget: 1h
+
+- [ ] T163 id = "T163"
+    order = 103
+    prerequisites = []
+    requirements = []
+    evidence = {"pending": "the commit that implements T163 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `supportGraph_apply_of_ne`. Role: formalization. Agent: open-standard. The value at an index that is not listed is 0. It is part of T014. Full text: [records/units/T163.md](records/units/T163.md)."
+    acceptance = "just test-file on SupportGraphApplyOfNe.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 105: T014
 Paths: LeanCategories/Modules/FrameComparison.lean
 Budget: 2h
 - [ ] T014 id = "T014"
-    order = 85
-    prerequisites = ["T013"]
+    order = 104
+    prerequisites = ["T013", "T159", "T160", "T161", "T162", "T163"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Compare the free module on Fin n with the module of functions. Role: formalization. Items: `025.free-to-functions`. Agent: weaker. Proves: finitely supported and all functions agree only for a finite index set. Full text: [records/v1.8.md](records/v1.8.md), section T014."
     acceptance = "`lake build LeanCategories.Modules.FrameComparison` exits 0; `just test-commit` exits 0."
 
-### Unit 87: T098
+### Unit 106: T098
 
 Paths: `LeanCategories/Modules/FromAction/ModuleFromActionSmul.lean`
 Budget: 1h
 
 - [ ] T098 id = "T098"
-    order = 86
+    order = 105
     prerequisites = []
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T098 and the passing recipes of its acceptance"}
@@ -1201,13 +1467,13 @@ Budget: 1h
     description = "Prove `moduleFromAction_smul`. Role: formalization. Agent: open-standard. The scalar multiplication of the module from an action is the action. It is part of T015. Full text: [records/units/T098.md](records/units/T098.md)."
     acceptance = "just test-file on ModuleFromActionSmul.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 88: T099
+### Unit 107: T099
 
 Paths: `LeanCategories/Modules/FromAction/ModuleFromActionToAddMonoidEnd.lean`
 Budget: 1h
 
 - [ ] T099 id = "T099"
-    order = 87
+    order = 106
     prerequisites = ["T098"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T099 and the passing recipes of its acceptance"}
@@ -1215,13 +1481,13 @@ Budget: 1h
     description = "Prove `moduleFromAction_toAddMonoidEnd`. Role: formalization. Agent: open-standard. The module from the action of a module is that module. It is part of T015. Full text: [records/units/T099.md](records/units/T099.md)."
     acceptance = "just test-file on ModuleFromActionToAddMonoidEnd.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 89: T100
+### Unit 108: T100
 
 Paths: `LeanCategories/Modules/FromAction/IntegerActionUnique.lean`
 Budget: 1h
 
 - [ ] T100 id = "T100"
-    order = 88
+    order = 107
     prerequisites = []
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T100 and the passing recipes of its acceptance"}
@@ -1229,13 +1495,13 @@ Budget: 1h
     description = "Prove `integerAction_unique`. Role: formalization. Agent: open-standard. The integers act on an abelian group in exactly one way. It is part of T015. Full text: [records/units/T100.md](records/units/T100.md)."
     acceptance = "just test-file on IntegerActionUnique.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 90: T101
+### Unit 109: T101
 
 Paths: `LeanCategories/Modules/FromAction/ModuleFromActionInt.lean`
 Budget: 1h
 
 - [ ] T101 id = "T101"
-    order = 89
+    order = 108
     prerequisites = []
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T101 and the passing recipes of its acceptance"}
@@ -1243,13 +1509,13 @@ Budget: 1h
     description = "Prove `moduleFromAction_int`. Role: formalization. Agent: open-standard. The module over the integers from any action is the abelian group with its only integer module structure. It is part of T015. Full text: [records/units/T101.md](records/units/T101.md)."
     acceptance = "just test-file on ModuleFromActionInt.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 91: T102
+### Unit 110: T102
 
 Paths: `LeanCategories/Modules/FromAction/AdditiveMapLinearIff.lean`
 Budget: 1h
 
 - [ ] T102 id = "T102"
-    order = 90
+    order = 109
     prerequisites = []
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T102 and the passing recipes of its acceptance"}
@@ -1257,13 +1523,13 @@ Budget: 1h
     description = "Prove `additive_map_linear_iff`. Role: formalization. Agent: open-standard. An additive map between modules is linear exactly when it commutes with the scalars. It is part of T015. Full text: [records/units/T102.md](records/units/T102.md)."
     acceptance = "just test-file on AdditiveMapLinearIff.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 92: T103
+### Unit 111: T103
 
 Paths: `LeanCategories/Modules/FromAction/GeneratorActionRoot.lean`
 Budget: 1h
 
 - [ ] T103 id = "T103"
-    order = 91
+    order = 110
     prerequisites = []
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T103 and the passing recipes of its acceptance"}
@@ -1271,13 +1537,13 @@ Budget: 1h
     description = "Prove `generatorAction_root`. Role: formalization. Agent: open-standard. The generator acts by the given endomorphism. It is part of T015. Full text: [records/units/T103.md](records/units/T103.md)."
     acceptance = "just test-file on GeneratorActionRoot.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 93: T104
+### Unit 112: T104
 
 Paths: `LeanCategories/Modules/FromAction/GeneratorActionUnique.lean`
 Budget: 1h
 
 - [ ] T104 id = "T104"
-    order = 92
+    order = 111
     prerequisites = []
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T104 and the passing recipes of its acceptance"}
@@ -1285,13 +1551,13 @@ Budget: 1h
     description = "Prove `generatorAction_unique`. Role: formalization. Agent: open-standard. An action of ℤ[x]/(p) is determined by the endomorphism by which x acts. It is part of T015. Full text: [records/units/T104.md](records/units/T104.md)."
     acceptance = "just test-file on GeneratorActionUnique.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 94: T105
+### Unit 113: T105
 
 Paths: `LeanCategories/Modules/FromAction/NoActionOfNe.lean`
 Budget: 1h
 
 - [ ] T105 id = "T105"
-    order = 93
+    order = 112
     prerequisites = []
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T105 and the passing recipes of its acceptance"}
@@ -1299,13 +1565,13 @@ Budget: 1h
     description = "Prove `no_action_of_ne`. Role: formalization. Agent: open-standard. An endomorphism that is not a root of p gives no action of ℤ[x]/(p). It is part of T015. Full text: [records/units/T105.md](records/units/T105.md)."
     acceptance = "just test-file on NoActionOfNe.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 95: T106
+### Unit 114: T106
 
 Paths: `LeanCategories/Modules/FromAction/ExchangeNoAction.lean`
 Budget: 1h
 
 - [ ] T106 id = "T106"
-    order = 94
+    order = 113
     prerequisites = []
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T106 and the passing recipes of its acceptance"}
@@ -1313,13 +1579,13 @@ Budget: 1h
     description = "Prove `exchange_no_action`. Role: formalization. Agent: open-standard. The exchange of the coordinates gives no action of ℤ[x]/(x² + 1), because its square is 1. It is part of T015. Full text: [records/units/T106.md](records/units/T106.md)."
     acceptance = "just test-file on ExchangeNoAction.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 96: T107
+### Unit 115: T107
 
 Paths: `LeanCategories/Modules/FromAction/ZeroNotAction.lean`
 Budget: 1h
 
 - [ ] T107 id = "T107"
-    order = 95
+    order = 114
     prerequisites = []
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T107 and the passing recipes of its acceptance"}
@@ -1327,13 +1593,13 @@ Budget: 1h
     description = "Prove `zero_not_action`. Role: formalization. Agent: open-standard. The zero map on the integers is not an action, because it does not send 1 to the identity. It is part of T015. Full text: [records/units/T107.md](records/units/T107.md)."
     acceptance = "just test-file on ZeroNotAction.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 97: T108
+### Unit 116: T108
 
 Paths: `LeanCategories/Modules/FromAction/SquareNotAction.lean`
 Budget: 1h
 
 - [ ] T108 id = "T108"
-    order = 96
+    order = 115
     prerequisites = []
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T108 and the passing recipes of its acceptance"}
@@ -1341,13 +1607,13 @@ Budget: 1h
     description = "Prove `square_not_action`. Role: formalization. Agent: open-standard. Multiplication by the square is not an action, because it is not additive. It is part of T015. Full text: [records/units/T108.md](records/units/T108.md)."
     acceptance = "just test-file on SquareNotAction.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 98: T109
+### Unit 117: T109
 
 Paths: `LeanCategories/Modules/FromAction/QuarterTurnSq.lean`
 Budget: 1h
 
 - [ ] T109 id = "T109"
-    order = 97
+    order = 116
     prerequisites = []
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T109 and the passing recipes of its acceptance"}
@@ -1355,13 +1621,13 @@ Budget: 1h
     description = "Prove `quarterTurn_sq`. Role: formalization. Agent: open-standard. The square of the quarter turn is multiplication by -1. It is part of T015. Full text: [records/units/T109.md](records/units/T109.md)."
     acceptance = "just test-file on QuarterTurnSq.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 99: T110
+### Unit 118: T110
 
 Paths: `LeanCategories/Modules/FromAction/QuarterTurnNeNeg.lean`
 Budget: 1h
 
 - [ ] T110 id = "T110"
-    order = 98
+    order = 117
     prerequisites = []
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T110 and the passing recipes of its acceptance"}
@@ -1369,11 +1635,11 @@ Budget: 1h
     description = "Prove `quarterTurn_ne_neg`. Role: formalization. Agent: open-standard. The quarter turn differs from its negative, so the Gaussian integers have two actions on ℤ². It is part of T015. Full text: [records/units/T110.md](records/units/T110.md)."
     acceptance = "just test-file on QuarterTurnNeNeg.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 100: T015
+### Unit 119: T015
 Paths: LeanCategories/Modules/FromAction.lean, LeanCategories/All.lean
 Budget: 3.5h
 - [ ] T015 id = "T015"
-    order = 99
+    order = 118
     prerequisites = ["T014", "T098", "T099", "T100", "T101", "T102", "T103", "T104", "T105", "T106", "T107", "T108", "T109", "T110"]
     requirements = ["FR-009"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -1381,11 +1647,11 @@ Budget: 3.5h
     description = "Build a module from an action and prove uniqueness over the integers. Role: formalization. Items: `025.from-action`, `025.integer-modules`. Agent: frontier. Proves: a module is an abelian group with a ring homomorphism to its endomorphisms, and nothing weaker. Full text: [records/v1.8.md](records/v1.8.md), section T015."
     acceptance = "`lake build LeanCategories.Modules.FromAction` exits 0; `just test-commit` exits 0."
 
-### Unit 101: T026
+### Unit 120: T026
 Paths: LeanCategories/Modules/FromAction.lean, LeanCategories/Catalogue/Semantics/Modules/FromAction.lean, LeanCategories/Catalogue/Semantics/Modules/FromActionTests.lean, LeanCategories/All.lean
 Budget: 2.5h
 - [ ] T026 id = "T026"
-    order = 100
+    order = 119
     prerequisites = ["T015"]
     requirements = ["FR-009"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -1393,11 +1659,11 @@ Budget: 2.5h
     description = "Build modules over a power ring from matrices and register them. Role: formalization. Items: `025.from-action`. Agent: frontier. Proves: finite data define a module only when they satisfy the two equations of an action. Full text: [records/v1.8.md](records/v1.8.md), section T026."
     acceptance = "`lake build LeanCategories.Modules.FromAction` and `lake build LeanCategories.Catalogue.Semantics.Modules.FromActionTests` exit 0; `lake exe cas-catalogue-snapshot | grep -c 'obj.modules.from_power_action'` prints a number that is at least 1, and with `grep -c 'op.modules.of_action.smul'` it does so too; `just test-commit` exits 0."
 
-### Unit 102: T016
+### Unit 121: T016
 Paths: LeanCategories/Catalogue/Semantics/Modules/Frames.lean, LeanCategories/Catalogue/Semantics/Modules/FramesTests.lean, LeanCategories/Catalogue/Semantics/Enumeration/OfCoordinates.lean, LeanCategories/Catalogue/Registry/**, LeanCategories/All.lean
 Budget: 4h
 - [ ] T016 id = "T016"
-    order = 101
+    order = 120
     prerequisites = ["T026"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -1405,11 +1671,11 @@ Budget: 4h
     description = "Register frames, power objects and route comparisons with refusal tests. Role: formalization. Items: `054.enumeration`, `056.coordinates`, `075.forget-to-rings`, `075.forget-to-modules`. Agent: frontier. Proves: the comparison is owned by framed modules and the traversal by sets. Full text: [records/v1.8.md](records/v1.8.md), section T016."
     acceptance = "`lake build LeanCategories.Catalogue.Semantics.Modules.FramesTests` exits 0. `lake exe cas-catalogue-snapshot | grep -cE '(cmp\\.coord\\.based_carrier|fun\\.coord\\.frame_enumeration|obj\\.based_module\\.vectors)'` prints a number that is at least 3. `lake exe cas-catalogue-snapshot --owned-by cat.enumerated_sets | grep -cE '^(cmp\\.coord|fun\\.coord|obj\\.based_module)'` prints `0`. `just test-commit` exits 0."
 
-### Unit 103: T017
+### Unit 122: T017
 Paths: LeanCategories/Demo/Frames.lean, LeanCategories/All.lean, docs/releases/v1.8.md
 Budget: 2h
 - [ ] T017 id = "T017"
-    order = 102
+    order = 121
     prerequisites = ["T016"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -1422,13 +1688,13 @@ Deliverable: The set of finitely supported functions from ℕ to a ranked set ha
 Inspect: `lake env lean LeanCategories/Demo/Polynomials.lean` prints the polynomials at the positions 0 to 11 over ℤ and over ℤ/2ℤ, among them `-1 - x` and `1 + x^2` at position 5.
 Acceptance: just test-ci
 
-### Unit 104: T111
+### Unit 123: T111
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedSetFinSuppRankUnrank.lean`
 Budget: 1h
 
 - [ ] T111 id = "T111"
-    order = 103
+    order = 122
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T111 and the passing recipes of its acceptance"}
@@ -1436,13 +1702,13 @@ Budget: 1h
     description = "Prove `RankedSet.finSupp_rank_unrank`. Role: formalization. Agent: open-standard. The position of the function at position `m` is `m`. It is part of T020. Full text: [records/units/T111.md](records/units/T111.md)."
     acceptance = "just test-file on RankedSetFinSuppRankUnrank.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 105: T112
+### Unit 124: T112
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedSetFinSuppUnrankRank.lean`
 Budget: 1h
 
 - [ ] T112 id = "T112"
-    order = 104
+    order = 123
     prerequisites = ["T111"]
     requirements = []
     evidence = {"pending": "the commit that implements T112 and the passing recipes of its acceptance"}
@@ -1450,13 +1716,13 @@ Budget: 1h
     description = "Prove `RankedSet.finSupp_unrank_rank`. Role: formalization. Agent: open-standard. The function at the position of `f` is `f`. It is part of T020. Full text: [records/units/T112.md](records/units/T112.md)."
     acceptance = "just test-file on RankedSetFinSuppUnrankRank.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 106: T113
+### Unit 125: T113
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedSetFinSuppIndexOf.lean`
 Budget: 1h
 
 - [ ] T113 id = "T113"
-    order = 105
+    order = 124
     prerequisites = ["T111", "T112"]
     requirements = []
     evidence = {"pending": "the commit that implements T113 and the passing recipes of its acceptance"}
@@ -1464,13 +1730,13 @@ Budget: 1h
     description = "Prove `RankedSet.finSupp_indexOf`. Role: formalization. Agent: open-standard. The position plus one is a product of prime powers. It is part of T020. Full text: [records/units/T113.md](records/units/T113.md)."
     acceptance = "just test-file on RankedSetFinSuppIndexOf.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 107: T114
+### Unit 126: T114
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedSetIndexOfFinSuppNth.lean`
 Budget: 1h
 
 - [ ] T114 id = "T114"
-    order = 106
+    order = 125
     prerequisites = ["T111", "T112"]
     requirements = []
     evidence = {"pending": "the commit that implements T114 and the passing recipes of its acceptance"}
@@ -1478,13 +1744,13 @@ Budget: 1h
     description = "Prove `RankedSet.indexOf_finSupp_nth`. Role: formalization. Agent: open-standard. The position of a value of the function at position `m` is an exponent of `m + 1`. It is part of T020. Full text: [records/units/T114.md](records/units/T114.md)."
     acceptance = "just test-file on RankedSetIndexOfFinSuppNth.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 108: T115
+### Unit 127: T115
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppZero.lean`
 Budget: 1h
 
 - [ ] T115 id = "T115"
-    order = 107
+    order = 126
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T115 and the passing recipes of its acceptance"}
@@ -1492,13 +1758,13 @@ Budget: 1h
     description = "Prove `rankedIntegers_finSupp_zero`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppZero.lean` proves `rankedIntegers_finSupp_zero`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T115.md](records/units/T115.md)."
     acceptance = "just test-file on RankedIntegersFinSuppZero.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 109: T116
+### Unit 128: T116
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppOne.lean`
 Budget: 1h
 
 - [ ] T116 id = "T116"
-    order = 108
+    order = 127
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T116 and the passing recipes of its acceptance"}
@@ -1506,13 +1772,13 @@ Budget: 1h
     description = "Prove `rankedIntegers_finSupp_one`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppOne.lean` proves `rankedIntegers_finSupp_one`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T116.md](records/units/T116.md)."
     acceptance = "just test-file on RankedIntegersFinSuppOne.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 110: T117
+### Unit 129: T117
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppTwo.lean`
 Budget: 1h
 
 - [ ] T117 id = "T117"
-    order = 109
+    order = 128
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T117 and the passing recipes of its acceptance"}
@@ -1520,13 +1786,13 @@ Budget: 1h
     description = "Prove `rankedIntegers_finSupp_two`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppTwo.lean` proves `rankedIntegers_finSupp_two`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T117.md](records/units/T117.md)."
     acceptance = "just test-file on RankedIntegersFinSuppTwo.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 111: T118
+### Unit 130: T118
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppThree.lean`
 Budget: 1h
 
 - [ ] T118 id = "T118"
-    order = 110
+    order = 129
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T118 and the passing recipes of its acceptance"}
@@ -1534,13 +1800,13 @@ Budget: 1h
     description = "Prove `rankedIntegers_finSupp_three`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppThree.lean` proves `rankedIntegers_finSupp_three`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T118.md](records/units/T118.md)."
     acceptance = "just test-file on RankedIntegersFinSuppThree.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 112: T119
+### Unit 131: T119
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppFour.lean`
 Budget: 1h
 
 - [ ] T119 id = "T119"
-    order = 111
+    order = 130
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T119 and the passing recipes of its acceptance"}
@@ -1548,13 +1814,13 @@ Budget: 1h
     description = "Prove `rankedIntegers_finSupp_four`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppFour.lean` proves `rankedIntegers_finSupp_four`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T119.md](records/units/T119.md)."
     acceptance = "just test-file on RankedIntegersFinSuppFour.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 113: T120
+### Unit 132: T120
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppFive.lean`
 Budget: 1h
 
 - [ ] T120 id = "T120"
-    order = 112
+    order = 131
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T120 and the passing recipes of its acceptance"}
@@ -1562,13 +1828,13 @@ Budget: 1h
     description = "Prove `rankedIntegers_finSupp_five`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppFive.lean` proves `rankedIntegers_finSupp_five`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T120.md](records/units/T120.md)."
     acceptance = "just test-file on RankedIntegersFinSuppFive.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 114: T121
+### Unit 133: T121
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppX.lean`
 Budget: 1h
 
 - [ ] T121 id = "T121"
-    order = 113
+    order = 132
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T121 and the passing recipes of its acceptance"}
@@ -1576,13 +1842,13 @@ Budget: 1h
     description = "Prove `rankedIntegers_finSupp_x`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppX.lean` proves `rankedIntegers_finSupp_x`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T121.md](records/units/T121.md)."
     acceptance = "just test-file on RankedIntegersFinSuppX.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 115: T122
+### Unit 134: T122
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppOneSubX.lean`
 Budget: 1h
 
 - [ ] T122 id = "T122"
-    order = 114
+    order = 133
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T122 and the passing recipes of its acceptance"}
@@ -1590,13 +1856,13 @@ Budget: 1h
     description = "Prove `rankedIntegers_finSupp_one_sub_x`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppOneSubX.lean` proves `rankedIntegers_finSupp_one_sub_x`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T122.md](records/units/T122.md)."
     acceptance = "just test-file on RankedIntegersFinSuppOneSubX.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 116: T123
+### Unit 135: T123
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppCubic.lean`
 Budget: 1h
 
 - [ ] T123 id = "T123"
-    order = 115
+    order = 134
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T123 and the passing recipes of its acceptance"}
@@ -1604,11 +1870,11 @@ Budget: 1h
     description = "Prove `rankedIntegers_finSupp_cubic`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppCubic.lean` proves `rankedIntegers_finSupp_cubic`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T123.md](records/units/T123.md)."
     acceptance = "just test-file on RankedIntegersFinSuppCubic.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 117: T020
+### Unit 136: T020
 Paths: LeanCategories/Foundation/RankedFinSupp.lean
 Budget: 4h
 - [ ] T020 id = "T020"
-    order = 116
+    order = 135
     prerequisites = ["dzackgarza/lean-categories#276:T011", "T111", "T112", "T113", "T114", "T115", "T116", "T117", "T118", "T119", "T120", "T121", "T122", "T123"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -1616,13 +1882,13 @@ Budget: 4h
     description = "Rank the finitely supported functions on ℕ by prime factorization. Role: formalization. Items: `046.finite-support-traversal`, `001.finitely-supported-functions`. Agent: frontier. Proves: a set-level traversal that needs no finite index set. Full text: [records/v1.14.md](records/v1.14.md), section T020."
     acceptance = "`lake build LeanCategories.Foundation.RankedFinSupp` exits 0 with the nine value theorems; `just test-commit` exits 0."
 
-### Unit 118: T124
+### Unit 137: T124
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppDigitUnrankRank.lean`
 Budget: 1h
 
 - [ ] T124 id = "T124"
-    order = 117
+    order = 136
     prerequisites = []
     requirements = ["FR-010"]
     evidence = {"pending": "the commit that implements T124 and the passing recipes of its acceptance"}
@@ -1630,13 +1896,13 @@ Budget: 1h
     description = "Prove `RankedSet.finSuppDigit_unrank_rank`. Role: formalization. Agent: open-standard. The function at the position of `f` is `f`. It is part of T024. Full text: [records/units/T124.md](records/units/T124.md)."
     acceptance = "just test-file on RankedSetFinSuppDigitUnrankRank.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 119: T125
+### Unit 138: T125
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppDigitRankUnrank.lean`
 Budget: 1h
 
 - [ ] T125 id = "T125"
-    order = 118
+    order = 137
     prerequisites = ["T111", "T112", "T124"]
     requirements = ["FR-010"]
     evidence = {"pending": "the commit that implements T125 and the passing recipes of its acceptance"}
@@ -1644,13 +1910,13 @@ Budget: 1h
     description = "Prove `RankedSet.finSuppDigit_rank_unrank`. Role: formalization. Agent: open-standard. The position of the function at position `m` is `m`. It is part of T024. Full text: [records/units/T125.md](records/units/T125.md)."
     acceptance = "just test-file on RankedSetFinSuppDigitRankUnrank.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 120: T126
+### Unit 139: T126
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfCarrier.lean`
 Budget: 1h
 
 - [ ] T126 id = "T126"
-    order = 119
+    order = 138
     prerequisites = ["T124", "T125"]
     requirements = ["FR-010"]
     evidence = {"pending": "the commit that implements T126 and the passing recipes of its acceptance"}
@@ -1658,13 +1924,13 @@ Budget: 1h
     description = "Prove `RankedSet.finSuppOf_carrier`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfCarrier.lean` proves `RankedSet.finSuppOf_carrier`, a statement of the section T024 of records/v1.14.md. It is part of T024. Full text: [records/units/T126.md](records/units/T126.md)."
     acceptance = "just test-file on RankedSetFinSuppOfCarrier.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 121: T127
+### Unit 140: T127
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfShape.lean`
 Budget: 1h
 
 - [ ] T127 id = "T127"
-    order = 120
+    order = 139
     prerequisites = ["T124", "T125", "T126"]
     requirements = ["FR-010"]
     evidence = {"pending": "the commit that implements T127 and the passing recipes of its acceptance"}
@@ -1672,13 +1938,13 @@ Budget: 1h
     description = "Prove `RankedSet.finSuppOf_shape`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfShape.lean` proves `RankedSet.finSuppOf_shape`, a statement of the section T024 of records/v1.14.md. It is part of T024. Full text: [records/units/T127.md](records/units/T127.md)."
     acceptance = "just test-file on RankedSetFinSuppOfShape.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 122: T128
+### Unit 141: T128
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfOmega.lean`
 Budget: 1h
 
 - [ ] T128 id = "T128"
-    order = 121
+    order = 140
     prerequisites = ["T112", "T124", "T125"]
     requirements = ["FR-010"]
     evidence = {"pending": "the commit that implements T128 and the passing recipes of its acceptance"}
@@ -1686,13 +1952,13 @@ Budget: 1h
     description = "Prove `RankedSet.finSuppOf_omega`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfOmega.lean` proves `RankedSet.finSuppOf_omega`, a statement of the section T024 of records/v1.14.md. It is part of T024. Full text: [records/units/T128.md](records/units/T128.md)."
     acceptance = "just test-file on RankedSetFinSuppOfOmega.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 123: T129
+### Unit 142: T129
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfIndexOfFinite.lean`
 Budget: 1h
 
 - [ ] T129 id = "T129"
-    order = 122
+    order = 141
     prerequisites = ["T124", "T125"]
     requirements = ["FR-010"]
     evidence = {"pending": "the commit that implements T129 and the passing recipes of its acceptance"}
@@ -1700,13 +1966,13 @@ Budget: 1h
     description = "Prove `RankedSet.finSuppOf_indexOf_finite`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfIndexOfFinite.lean` proves `RankedSet.finSuppOf_indexOf_finite`, a statement of the section T024 of records/v1.14.md. It is part of T024. Full text: [records/units/T129.md](records/units/T129.md)."
     acceptance = "just test-file on RankedSetFinSuppOfIndexOfFinite.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 124: T130
+### Unit 143: T130
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetIndexOfFinSuppOfNthFinite.lean`
 Budget: 1h
 
 - [ ] T130 id = "T130"
-    order = 123
+    order = 142
     prerequisites = ["T124", "T125"]
     requirements = ["FR-010"]
     evidence = {"pending": "the commit that implements T130 and the passing recipes of its acceptance"}
@@ -1714,13 +1980,13 @@ Budget: 1h
     description = "Prove `RankedSet.indexOf_finSuppOf_nth_finite`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetIndexOfFinSuppOfNthFinite.lean` proves `RankedSet.indexOf_finSuppOf_nth_finite`, a statement of the section T024 of records/v1.14.md. It is part of T024. Full text: [records/units/T130.md](records/units/T130.md)."
     acceptance = "just test-file on RankedSetIndexOfFinSuppOfNthFinite.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 125: T131
+### Unit 144: T131
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/FinsuppFiniteIff.lean`
 Budget: 1h
 
 - [ ] T131 id = "T131"
-    order = 124
+    order = 143
     prerequisites = []
     requirements = ["FR-010"]
     evidence = {"pending": "the commit that implements T131 and the passing recipes of its acceptance"}
@@ -1728,13 +1994,13 @@ Budget: 1h
     description = "Prove `finsupp_finite_iff`. Role: formalization. Agent: open-standard. The finitely supported functions are finitely many exactly in three cases: no index, one value, or finitely many of both. It is part of T024. Full text: [records/units/T131.md](records/units/T131.md)."
     acceptance = "just test-file on FinsuppFiniteIff.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 126: T132
+### Unit 145: T132
 
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/FinsuppNatFiniteIff.lean`
 Budget: 1h
 
 - [ ] T132 id = "T132"
-    order = 125
+    order = 144
     prerequisites = []
     requirements = ["FR-010"]
     evidence = {"pending": "the commit that implements T132 and the passing recipes of its acceptance"}
@@ -1742,11 +2008,11 @@ Budget: 1h
     description = "Prove `finsupp_nat_finite_iff`. Role: formalization. Agent: open-standard. The finitely supported functions on ℕ are finitely many exactly when there is one value. It is part of T024. Full text: [records/units/T132.md](records/units/T132.md)."
     acceptance = "just test-file on FinsuppNatFiniteIff.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 127: T024
+### Unit 146: T024
 Paths: LeanCategories/Foundation/RankedFinSupp.lean, LeanCategories/Foundation/RankedFinSuppTests.lean, LeanCategories/All.lean
 Budget: 4h
 - [ ] T024 id = "T024"
-    order = 126
+    order = 145
     prerequisites = ["T020", "dzackgarza/lean-categories#276:T012", "T124", "T125", "T126", "T127", "T128", "T129", "T130", "T131", "T132"]
     requirements = ["FR-010"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -1754,25 +2020,123 @@ Budget: 4h
     description = "Rank the finitely supported functions with values in a finite set. Role: formalization. Items: `046.finite-support-traversal`, `001.finitely-supported-functions`. Agent: frontier. Proves: finite coefficients need another bijection, and exactly these cases give a finite set. Full text: [records/v1.14.md](records/v1.14.md), section T024."
     acceptance = "`lake build LeanCategories.Foundation.RankedFinSupp LeanCategories.Foundation.RankedFinSuppTests` exits 0; `just test-commit` exits 0."
 
-### Unit 128: T021
+### Unit 147: T167
+
+Paths: `LeanCategories/Modules/IndexedFrames/BasedPolynomialFrame.lean`
+Budget: 1h
+
+- [ ] T167 id = "T167"
+    order = 146
+    prerequisites = []
+    requirements = ["FR-011"]
+    evidence = {"pending": "the commit that implements T167 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `basedPolynomial_frame`. Role: formalization. Agent: open-standard. The vector of the basis with the number i is X^i. It is part of T021. Full text: [records/units/T167.md](records/units/T167.md)."
+    acceptance = "just test-file on BasedPolynomialFrame.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 148: T168
+
+Paths: `LeanCategories/Modules/IndexedFrames/IndexedBasedCarrierSymmApply.lean`
+Budget: 1h
+
+- [ ] T168 id = "T168"
+    order = 147
+    prerequisites = []
+    requirements = ["FR-011"]
+    evidence = {"pending": "the commit that implements T168 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `indexedBasedCarrier_symm_apply`. Role: formalization. Agent: open-standard. The element of a family of coefficients is the linear combination of the basis vectors with these coefficients. It is part of T021. Full text: [records/units/T168.md](records/units/T168.md)."
+    acceptance = "just test-file on IndexedBasedCarrierSymmApply.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 149: T169
+
+Paths: `LeanCategories/Modules/IndexedFrames/BasedCarrierEqIndexed.lean`
+Budget: 1h
+
+- [ ] T169 id = "T169"
+    order = 148
+    prerequisites = []
+    requirements = ["FR-011"]
+    evidence = {"pending": "the commit that implements T169 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `basedCarrier_eq_indexed`. Role: formalization. Agent: open-standard. For the index type Fin n the family of coefficients is the tuple of coefficients. It is part of T021. Full text: [records/units/T169.md](records/units/T169.md)."
+    acceptance = "just test-file on BasedCarrierEqIndexed.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 150: T170
+
+Paths: `LeanCategories/Modules/IndexedFrames/BasedPolynomialCoefficient.lean`
+Budget: 1h
+
+- [ ] T170 id = "T170"
+    order = 149
+    prerequisites = []
+    requirements = ["FR-011"]
+    evidence = {"pending": "the commit that implements T170 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `basedPolynomial_coefficient`. Role: formalization. Agent: open-standard. The coordinate of a polynomial with the number i is its coefficient of X^i. It is part of T021. Full text: [records/units/T170.md](records/units/T170.md)."
+    acceptance = "just test-file on BasedPolynomialCoefficient.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 151: T172
+
+Paths: `LeanCategories/Foundation/Enumeration/OfSparseCoordinates/CoordSparseFrameEnumerationForget.lean`
+Budget: 1h
+
+- [ ] T172 id = "T172"
+    order = 150
+    prerequisites = ["T125"]
+    requirements = ["FR-011"]
+    evidence = {"pending": "the commit that implements T172 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `Coord.sparseFrameEnumeration_forget`. Role: formalization. Agent: open-standard. Without the enumeration the result is the underlying set of the module. It is part of T021. Full text: [records/units/T172.md](records/units/T172.md)."
+    acceptance = "just test-file on CoordSparseFrameEnumerationForget.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 152: T173
+
+Paths: `LeanCategories/Foundation/Enumeration/OfSparseCoordinates/CoordSparseFrameEnumerationIndex.lean`
+Budget: 1h
+
+- [ ] T173 id = "T173"
+    order = 151
+    prerequisites = ["T172"]
+    requirements = ["FR-011"]
+    evidence = {"pending": "the commit that implements T173 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `Coord.sparseFrameEnumeration_index`. Role: formalization. Agent: open-standard. The position of an element is the position of its family of coordinates. It is part of T021. Full text: [records/units/T173.md](records/units/T173.md)."
+    acceptance = "just test-file on CoordSparseFrameEnumerationIndex.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 153: T174
+
+Paths: `LeanCategories/Foundation/Enumeration/OfSparseCoordinates/CoordSparseFrameEnumerationNth.lean`
+Budget: 1h
+
+- [ ] T174 id = "T174"
+    order = 152
+    prerequisites = ["T172"]
+    requirements = ["FR-011"]
+    evidence = {"pending": "the commit that implements T174 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `Coord.sparseFrameEnumeration_nth`. Role: formalization. Agent: open-standard. The element at a position is the element whose coordinates are the family at this position. It is part of T021. Full text: [records/units/T174.md](records/units/T174.md)."
+    acceptance = "just test-file on CoordSparseFrameEnumerationNth.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 154: T021
 Paths: LeanCategories/Modules/IndexedFrames.lean, LeanCategories/Foundation/Enumeration/OfCoordinates.lean, LeanCategories/Foundation/Enumeration/OfCoordinatesTests.lean, LeanCategories/All.lean
 Budget: 4h
 - [ ] T021 id = "T021"
-    order = 127
-    prerequisites = ["T024"]
+    order = 153
+    prerequisites = ["T024", "T167", "T168", "T169", "T170", "T172", "T173", "T174"]
     requirements = ["FR-011"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Enumerate the polynomial module through its basis of monomials. Role: formalization. Items: `053.from-basis`, `053.coordinates`, `053.enumeration`, `022.polynomial-ring`. Agent: frontier. Proves: a module that is not finitely generated has the same frame mechanism. Full text: [records/v1.14.md](records/v1.14.md), section T021."
     acceptance = "`lake build LeanCategories.Modules.IndexedFrames LeanCategories.Foundation.Enumeration.OfCoordinatesTests` exits 0. `grep -rlE 'RankedSet|EnumeratedSetCat' LeanCategories/Modules` prints nothing. `just test-commit` exits 0."
 
-### Unit 129: T146
+### Unit 155: T146
 
 Paths: `LeanCategories/Algebra/PolynomialFree/PolynomialHomEquivNatural.lean`
 Budget: 1h
 
 - [ ] T146 id = "T146"
-    order = 128
+    order = 154
     prerequisites = []
     requirements = ["FR-015"]
     evidence = {"pending": "the commit that implements T146 and the passing recipes of its acceptance"}
@@ -1780,13 +2144,13 @@ Budget: 1h
     description = "Prove `polynomialHomEquiv_natural`. Role: formalization. Agent: open-standard. The equivalence commutes with maps of algebras. It is part of T025. Full text: [records/units/T146.md](records/units/T146.md)."
     acceptance = "just test-file on PolynomialHomEquivNatural.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 130: T147
+### Unit 156: T147
 
 Paths: `LeanCategories/Algebra/PolynomialFree/PolynomialUnique.lean`
 Budget: 1h
 
 - [ ] T147 id = "T147"
-    order = 129
+    order = 155
     prerequisites = []
     requirements = ["FR-015"]
     evidence = {"pending": "the commit that implements T147 and the passing recipes of its acceptance"}
@@ -1794,23 +2158,37 @@ Budget: 1h
     description = "Prove `polynomial_unique`. Role: formalization. Agent: open-standard. A commutative algebra with an element that has this property is K[x], in one way. It is part of T025. Full text: [records/units/T147.md](records/units/T147.md)."
     acceptance = "just test-file on PolynomialUnique.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 131: T025
+### Unit 157: T171
+
+Paths: `LeanCategories/Algebra/PolynomialModule/PolynomialModuleBased.lean`
+Budget: 1h
+
+- [ ] T171 id = "T171"
+    order = 156
+    prerequisites = []
+    requirements = ["FR-015"]
+    evidence = {"pending": "the commit that implements T171 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `polynomial_module_based`. Role: formalization. Agent: open-standard. The module of the algebra K[x] is the module with the basis of monomials. It is part of T025. Full text: [records/units/T171.md](records/units/T171.md)."
+    acceptance = "just test-file on PolynomialModuleBased.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 158: T025
 Paths: LeanCategories/Algebra/PolynomialFree.lean, LeanCategories/All.lean
 Budget: 3h
 - [ ] T025 id = "T025"
-    order = 130
-    prerequisites = ["T021", "T146", "T147"]
+    order = 157
+    prerequisites = ["T021", "T146", "T147", "T171"]
     requirements = ["FR-015"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Prove that K[x] is the free commutative algebra on one element. Role: formalization. Items: `022.polynomial-ring`. Agent: frontier. Proves: the polynomial ring is determined by its maps, and its basis is a consequence. Full text: [records/v1.14.md](records/v1.14.md), section T025."
     acceptance = "`lake build LeanCategories.Algebra.PolynomialFree` exits 0 with the two values and the example of non-commuting matrices; `just test-commit` exits 0."
 
-### Unit 132: T022
+### Unit 159: T022
 Paths: LeanCategories/Catalogue/Semantics/Foundation/RankedConstructions.lean, LeanCategories/Catalogue/Semantics/Modules/Frames.lean, LeanCategories/Catalogue/Semantics/Enumeration/OfCoordinates.lean, LeanCategories/Catalogue/Semantics/Modules/FramesTests.lean, LeanCategories/Demo/Polynomials.lean, LeanCategories/All.lean, docs/releases/v1.14.md
 Budget: 3h
 - [ ] T022 id = "T022"
-    order = 131
+    order = 158
     prerequisites = ["T025"]
     requirements = ["FR-010", "FR-011", "FR-015"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -1823,13 +2201,13 @@ Deliverable: A published bijection between ℚ and ℕ given by counting codes, 
 Inspect: `lake env lean LeanCategories/Demo/Rationals.lean` prints the first eight rationals `0, -1, -1/2, 1, 1/2, -1/3, 1/3, -2` with their codes, and the numbers below 13 that are no codes.
 Acceptance: just test-push
 
-### Unit 133: T133
+### Unit 160: T133
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatCodeInjective.lean`
 Budget: 1h
 
 - [ ] T133 id = "T133"
-    order = 132
+    order = 159
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T133 and the passing recipes of its acceptance"}
@@ -1837,13 +2215,13 @@ Budget: 1h
     description = "Prove `ratCode_injective`. Role: formalization. Agent: open-standard. Two rationals with the same code are equal. It is part of T018. Full text: [records/units/T133.md](records/units/T133.md)."
     acceptance = "just test-file on RatCodeInjective.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 134: T134
+### Unit 161: T134
 
 Paths: `LeanCategories/Foundation/RankedRationals/IsRatCodeIff.lean`
 Budget: 1h
 
 - [ ] T134 id = "T134"
-    order = 133
+    order = 160
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T134 and the passing recipes of its acceptance"}
@@ -1851,13 +2229,13 @@ Budget: 1h
     description = "Prove `isRatCode_iff`. Role: formalization. Agent: open-standard. The condition `IsRatCode` describes exactly the codes. It is part of T018. Full text: [records/units/T134.md](records/units/T134.md)."
     acceptance = "just test-file on IsRatCodeIff.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 135: T135
+### Unit 162: T135
 
 Paths: `LeanCategories/Foundation/RankedRationals/EncodeRat.lean`
 Budget: 1h
 
 - [ ] T135 id = "T135"
-    order = 134
+    order = 161
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T135 and the passing recipes of its acceptance"}
@@ -1865,13 +2243,13 @@ Budget: 1h
     description = "Prove `encode_rat`. Role: formalization. Agent: open-standard. The code is the one of Mathlib. It is part of T018. Full text: [records/units/T135.md](records/units/T135.md)."
     acceptance = "just test-file on EncodeRat.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 136: T136
+### Unit 163: T136
 
 Paths: `LeanCategories/Foundation/RankedRationals/Decode₂RatIsSome.lean`
 Budget: 1h
 
 - [ ] T136 id = "T136"
-    order = 135
+    order = 162
     prerequisites = ["T135"]
     requirements = []
     evidence = {"pending": "the commit that implements T136 and the passing recipes of its acceptance"}
@@ -1879,13 +2257,13 @@ Budget: 1h
     description = "Prove `decode₂_rat_isSome`. Role: formalization. Agent: open-standard. Mathlib decodes exactly the codes. It is part of T018. Full text: [records/units/T136.md](records/units/T136.md)."
     acceptance = "just test-file on Decode₂RatIsSome.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 137: T137
+### Unit 164: T137
 
 Paths: `LeanCategories/Foundation/RankedRationals/InfiniteIsRatCode.lean`
 Budget: 1h
 
 - [ ] T137 id = "T137"
-    order = 136
+    order = 163
     prerequisites = ["T133", "T134"]
     requirements = []
     evidence = {"pending": "the commit that implements T137 and the passing recipes of its acceptance"}
@@ -1893,13 +2271,13 @@ Budget: 1h
     description = "Prove `infinite_isRatCode`. Role: formalization. Agent: open-standard. There are infinitely many codes. It is part of T018. Full text: [records/units/T137.md](records/units/T137.md)."
     acceptance = "just test-file on InfiniteIsRatCode.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 138: T138
+### Unit 165: T138
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingRank.lean`
 Budget: 1h
 
 - [ ] T138 id = "T138"
-    order = 137
+    order = 164
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T138 and the passing recipes of its acceptance"}
@@ -1907,13 +2285,13 @@ Budget: 1h
     description = "Prove `ratRanking_rank`. Role: formalization. Agent: open-standard. The position of a rational is the number of codes below its code. It is part of T018. Full text: [records/units/T138.md](records/units/T138.md)."
     acceptance = "just test-file on RatRankingRank.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 139: T139
+### Unit 166: T139
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatCodeUnrank.lean`
 Budget: 1h
 
 - [ ] T139 id = "T139"
-    order = 138
+    order = 165
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T139 and the passing recipes of its acceptance"}
@@ -1921,13 +2299,13 @@ Budget: 1h
     description = "Prove `ratCode_unrank`. Role: formalization. Agent: open-standard. The code of the rational at position n is the n-th code. It is part of T018. Full text: [records/units/T139.md](records/units/T139.md)."
     acceptance = "just test-file on RatCodeUnrank.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 140: T140
+### Unit 167: T140
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingEqCard.lean`
 Budget: 1h
 
 - [ ] T140 id = "T140"
-    order = 139
+    order = 166
     prerequisites = ["T133", "T134", "T137", "T138"]
     requirements = []
     evidence = {"pending": "the commit that implements T140 and the passing recipes of its acceptance"}
@@ -1935,13 +2313,13 @@ Budget: 1h
     description = "Prove `ratRanking_eq_card`. Role: formalization. Agent: open-standard. The position of a rational is the number of smaller numbers that Mathlib decodes. It is part of T018. Full text: [records/units/T140.md](records/units/T140.md)."
     acceptance = "just test-file on RatRankingEqCard.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 141: T141
+### Unit 168: T141
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingZero.lean`
 Budget: 1h
 
 - [ ] T141 id = "T141"
-    order = 140
+    order = 167
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T141 and the passing recipes of its acceptance"}
@@ -1949,13 +2327,13 @@ Budget: 1h
     description = "Prove `ratRanking_zero`. Role: formalization. Agent: open-standard. 0 has position 0. It is part of T018. Full text: [records/units/T141.md](records/units/T141.md)."
     acceptance = "just test-file on RatRankingZero.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 142: T142
+### Unit 169: T142
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingNegOne.lean`
 Budget: 1h
 
 - [ ] T142 id = "T142"
-    order = 141
+    order = 168
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T142 and the passing recipes of its acceptance"}
@@ -1963,13 +2341,13 @@ Budget: 1h
     description = "Prove `ratRanking_neg_one`. Role: formalization. Agent: open-standard. -1 has position 1. It is part of T018. Full text: [records/units/T142.md](records/units/T142.md)."
     acceptance = "just test-file on RatRankingNegOne.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 143: T143
+### Unit 170: T143
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingNegHalf.lean`
 Budget: 1h
 
 - [ ] T143 id = "T143"
-    order = 142
+    order = 169
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T143 and the passing recipes of its acceptance"}
@@ -1977,13 +2355,13 @@ Budget: 1h
     description = "Prove `ratRanking_neg_half`. Role: formalization. Agent: open-standard. -1/2 has position 2. It is part of T018. Full text: [records/units/T143.md](records/units/T143.md)."
     acceptance = "just test-file on RatRankingNegHalf.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 144: T144
+### Unit 171: T144
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingOne.lean`
 Budget: 1h
 
 - [ ] T144 id = "T144"
-    order = 143
+    order = 170
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T144 and the passing recipes of its acceptance"}
@@ -1991,13 +2369,13 @@ Budget: 1h
     description = "Prove `ratRanking_one`. Role: formalization. Agent: open-standard. 1 has position 3. It is part of T018. Full text: [records/units/T144.md](records/units/T144.md)."
     acceptance = "just test-file on RatRankingOne.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 145: T145
+### Unit 172: T145
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingHalf.lean`
 Budget: 1h
 
 - [ ] T145 id = "T145"
-    order = 144
+    order = 171
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T145 and the passing recipes of its acceptance"}
@@ -2005,11 +2383,11 @@ Budget: 1h
     description = "Prove `ratRanking_half`. Role: formalization. Agent: open-standard. 1/2 has position 4. It is part of T018. Full text: [records/units/T145.md](records/units/T145.md)."
     acceptance = "just test-file on RatRankingHalf.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 146: T018
+### Unit 173: T018
 Paths: LeanCategories/Foundation/RankedRationals.lean, LeanCategories/Catalogue/Semantics/Foundation/RankedConstructions.lean, LeanCategories/All.lean
 Budget: 3h
 - [ ] T018 id = "T018"
-    order = 145
+    order = 172
     prerequisites = ["T002", "T008", "dzackgarza/lean-categories#264:T022", "T133", "T134", "T135", "T136", "T137", "T138", "T139", "T140", "T141", "T142", "T143", "T144", "T145"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -2017,11 +2395,11 @@ Budget: 3h
     description = "Define the ranking of the rationals and prove its first values. Role: formalization. Items: `046.rationals-traversal`, `046.nth`, `046.rank`. Agent: frontier. Proves: a new enumerated object is added without a change to the traversal of products. Full text: [records/v1.17.md](records/v1.17.md), section T018."
     acceptance = "- `just test-file LeanCategories/Foundation/RankedRationals.lean` exits 0 without a warning.\n- `just test-commit` exits 0 on the staged files."
 
-### Unit 147: T019
+### Unit 174: T019
 Paths: LeanCategories/Demo/Rationals.lean, docs/releases/v1.17.md
 Budget: 1h
 - [ ] T019 id = "T019"
-    order = 146
+    order = 173
     prerequisites = ["T018"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}

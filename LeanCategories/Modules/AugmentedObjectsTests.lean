@@ -8,6 +8,7 @@ public import LeanCategories.Modules.AugmentedObjects
 public import LeanCategories.Modules.ChainComplexModel
 public import LeanCategories.Modules.StableEnhancement
 public import LeanCategories.Modules.TangentFraming
+public import LeanCategories.Modules.TruncatedResolutions
 
 /-!
 # Acceptance checks for dzackgarza/lean-categories#62
@@ -239,5 +240,12 @@ maps of the underlying modules: two morphisms agree on the augmentation point an
 chosen term. -/
 example : ∃ f g : intCover ⟶ intCover, Hom.point f = Hom.point g ∧ f ≠ g :=
   exists_hom_same_point_ne
+
+/-- 7. A chosen basis needs no commutative ring: left modules over the matrices with three basis
+elements. -/
+example : Type _ := BasedModule (Matrix (Fin 2) (Fin 2) ℤ) (Fin 3)
+
+/-- 7. Right modules over the matrices with three basis elements. -/
+example : Type _ := Coord (Matrix (Fin 2) (Fin 2) ℤ)ᵐᵒᵖ (Fin 3)
 
 end LeanCategories.Modules

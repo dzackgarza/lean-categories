@@ -49,7 +49,7 @@ namespace LeanCategories.Modules
 
 universe u v
 
-variable (R : Type u) [CommRing R]
+variable (R : Type u) [Ring R]
 variable (I : Type v)
 
 /-- Two matrices present isomorphic maps between finite free modules when they lie in the
@@ -238,7 +238,9 @@ def toFreeModuleCat : Coord R I ⥤
   map_id _ := rfl
   map_comp _ _ := rfl
 
-/-! A coordinatized module of finite index has finite rank. -/
+/-! A coordinatized module of finite index has a finite basis. The module does not determine the
+number of basis elements: `R ≅ R²` as left modules when `R` is the ring of endomorphisms of an
+infinite-dimensional vector space. -/
 
 def toFiniteRankModuleCat [Finite I] : Coord R I ⥤
     LeanCategories.Modules.Mathlib.FiniteRankModuleCat (RingCat.of R) where
