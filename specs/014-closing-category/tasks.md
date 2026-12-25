@@ -632,25 +632,67 @@ Budget: 1h
     description = "Prove `infinite_injections`. Role: formalization. Agent: open-standard. There are infinitely many injections from a set with one element to `ℕ`, so the count needs a finite target. It is part of T003. Full text: [records/units/T046.md](records/units/T046.md)."
     acceptance = "just test-file on InfiniteInjections.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 46: T003
+### Unit 46: T056
+
+Paths: `LeanCategories/Foundation/MonoSubsets/InjectionWords/InjectionWordsNodup.lean`
+Budget: 1h
+
+- [ ] T056 id = "T056"
+    order = 45
+    prerequisites = []
+    requirements = ["FR-002", "FR-003", "FR-005"]
+    evidence = {"pending": "the commit that implements T056 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `injectionWords_nodup`. Role: formalization. Agent: open-standard. No word occurs twice. It is part of T003. Full text: [records/units/T056.md](records/units/T056.md)."
+    acceptance = "just test-file on InjectionWordsNodup.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 47: T057
+
+Paths: `LeanCategories/Foundation/MonoSubsets/InjectionWords/MemInjectionWords.lean`
+Budget: 1h
+
+- [ ] T057 id = "T057"
+    order = 46
+    prerequisites = []
+    requirements = ["FR-002", "FR-003", "FR-005"]
+    evidence = {"pending": "the commit that implements T057 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `mem_injectionWords`. Role: formalization. Agent: open-standard. The list has exactly the injective words. It is part of T003. Full text: [records/units/T057.md](records/units/T057.md)."
+    acceptance = "just test-file on MemInjectionWords.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 48: T058
+
+Paths: `LeanCategories/Foundation/MonoSubsets/InjectionWords/LengthInjectionWords.lean`
+Budget: 1h
+
+- [ ] T058 id = "T058"
+    order = 47
+    prerequisites = []
+    requirements = ["FR-002", "FR-003", "FR-005"]
+    evidence = {"pending": "the commit that implements T058 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `length_injectionWords`. Role: formalization. Agent: open-standard. The list has `n (n - 1) ⋯ (n - k + 1)` words. It is part of T003. Full text: [records/units/T058.md](records/units/T058.md)."
+    acceptance = "just test-file on LengthInjectionWords.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 49: T003
 Paths: LeanCategories/Foundation/MonoSubsets.lean, LeanCategories/All.lean
 Budget: 4h
 - [ ] T003 id = "T003"
-    order = 45
-    prerequisites = ["T001", "T022", "T023", "T024", "T025", "T026", "T027", "T028", "T029", "T030", "T031", "T032", "T033", "T034", "T035", "T036", "T037", "T038", "T039", "T040", "T041", "T042", "T043", "T044", "T045", "T046"]
+    order = 48
+    prerequisites = ["T001", "T022", "T023", "T024", "T025", "T026", "T027", "T028", "T029", "T030", "T031", "T032", "T033", "T034", "T035", "T036", "T037", "T038", "T039", "T040", "T041", "T042", "T043", "T044", "T045", "T046", "T056", "T057", "T058"]
     requirements = ["FR-002", "FR-003", "FR-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Define subsets of fixed size, partial inverses and the list of injections. Role: formalization. Items: `087.k-subsets`, `087.k-subsets-inclusion`, `087.partial-inverse`, `087.count-injections`. Agent: weaker. Proves: an author outside the first development can define constructions with their laws and algorithms. Full text: [records/v1.19.md](records/v1.19.md), section T003."
     acceptance = "- `just test-file LeanCategories/Foundation/MonoSubsets.lean` exits 0 without a warning.\n- `grep -c \"^example\" LeanCategories/Foundation/MonoSubsets.lean` prints a number of at least 10.\n- `just test-commit` exits 0."
 
-### Unit 47: T047
+### Unit 50: T047
 
 Paths: `LeanCategories/Foundation/MonoSums/DisjointUnion.lean`
 Budget: 1h
 
 - [ ] T047 id = "T047"
-    order = 46
+    order = 49
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
     evidence = {"pending": "the commit that implements T047 and the passing recipes of its acceptance"}
@@ -658,13 +700,13 @@ Budget: 1h
     description = "Prove `disjointUnion`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoSums/DisjointUnion.lean` proves `disjointUnion`, a statement of the section T005 of records/v1.19.md. It is part of T005. Full text: [records/units/T047.md](records/units/T047.md)."
     acceptance = "just test-file on DisjointUnion.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 48: T048
+### Unit 51: T048
 
 Paths: `LeanCategories/Foundation/MonoSums/EmptyIsInitial.lean`
 Budget: 1h
 
 - [ ] T048 id = "T048"
-    order = 47
+    order = 50
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
     evidence = {"pending": "the commit that implements T048 and the passing recipes of its acceptance"}
@@ -672,13 +714,13 @@ Budget: 1h
     description = "Prove `emptyIsInitial`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoSums/EmptyIsInitial.lean` proves `emptyIsInitial`, a statement of the section T005 of records/v1.19.md. It is part of T005. Full text: [records/units/T048.md](records/units/T048.md)."
     acceptance = "just test-file on EmptyIsInitial.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 49: T049
+### Unit 52: T049
 
 Paths: `LeanCategories/Foundation/MonoSums/CopairInjectiveIff.lean`
 Budget: 1h
 
 - [ ] T049 id = "T049"
-    order = 48
+    order = 51
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
     evidence = {"pending": "the commit that implements T049 and the passing recipes of its acceptance"}
@@ -686,13 +728,13 @@ Budget: 1h
     description = "Prove `copair_injective_iff`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoSums/CopairInjectiveIff.lean` proves `copair_injective_iff`, a statement of the section T005 of records/v1.19.md. It is part of T005. Full text: [records/units/T049.md](records/units/T049.md)."
     acceptance = "just test-file on CopairInjectiveIff.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 50: T050
+### Unit 53: T050
 
 Paths: `LeanCategories/Foundation/MonoSums/DisjointUnionNotCoproduct.lean`
 Budget: 1h
 
 - [ ] T050 id = "T050"
-    order = 49
+    order = 52
     prerequisites = ["T047"]
     requirements = ["FR-002", "FR-003", "FR-005"]
     evidence = {"pending": "the commit that implements T050 and the passing recipes of its acceptance"}
@@ -700,13 +742,13 @@ Budget: 1h
     description = "Prove `disjointUnion_not_coproduct`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoSums/DisjointUnionNotCoproduct.lean` proves `disjointUnion_not_coproduct`, a statement of the section T005 of records/v1.19.md. It is part of T005. Full text: [records/units/T050.md](records/units/T050.md)."
     acceptance = "just test-file on DisjointUnionNotCoproduct.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 51: T051
+### Unit 54: T051
 
 Paths: `LeanCategories/Foundation/MonoSums/AmalgamInjective.lean`
 Budget: 1h
 
 - [ ] T051 id = "T051"
-    order = 50
+    order = 53
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
     evidence = {"pending": "the commit that implements T051 and the passing recipes of its acceptance"}
@@ -714,13 +756,13 @@ Budget: 1h
     description = "Prove `amalgam_injective`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoSums/AmalgamInjective.lean` proves `amalgam_injective`, a statement of the section T005 of records/v1.19.md. It is part of T005. Full text: [records/units/T051.md](records/units/T051.md)."
     acceptance = "just test-file on AmalgamInjective.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 52: T052
+### Unit 55: T052
 
 Paths: `LeanCategories/Foundation/MonoSums/AmalgamNotPushout.lean`
 Budget: 1h
 
 - [ ] T052 id = "T052"
-    order = 51
+    order = 54
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
     evidence = {"pending": "the commit that implements T052 and the passing recipes of its acceptance"}
@@ -728,11 +770,11 @@ Budget: 1h
     description = "Prove `amalgam_not_pushout`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoSums/AmalgamNotPushout.lean` proves `amalgam_not_pushout`, a statement of the section T005 of records/v1.19.md. It is part of T005. Full text: [records/units/T052.md](records/units/T052.md)."
     acceptance = "just test-file on AmalgamNotPushout.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 53: T005
+### Unit 56: T005
 Paths: LeanCategories/Foundation/MonoSums.lean, LeanCategories/All.lean
 Budget: 3h
 - [ ] T005 id = "T005"
-    order = 52
+    order = 55
     prerequisites = ["T001", "T047", "T048", "T049", "T050", "T051", "T052"]
     requirements = ["FR-002", "FR-003", "FR-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -740,11 +782,11 @@ Budget: 3h
     description = "Define the disjoint union of injections and prove that it is not a coproduct. Role: formalization. Items: `087.disjoint-union`. Agent: weaker. Proves: an author outside the first development can use a monoidal structure of the library. Full text: [records/v1.19.md](records/v1.19.md), section T005."
     acceptance = "- `just test-file LeanCategories/Foundation/MonoSums.lean` exits 0 without a warning.\n- `grep -c \"^example\" LeanCategories/Foundation/MonoSums.lean` prints a number of at least 2.\n- `just test-commit` exits 0."
 
-### Unit 54: T004
+### Unit 57: T004
 Paths: LeanCategories/Catalogue/Semantics/Foundation/MonoSets.lean, LeanCategories/All.lean
 Budget: 4h
 - [ ] T004 id = "T004"
-    order = 53
+    order = 56
     prerequisites = ["T001", "T003", "T005", "T007"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -752,11 +794,11 @@ Budget: 4h
     description = "Register the category, its functors, constructors and obligations. Role: formalization. Items: `087.injection`, `087.to-sets`, `087.core-inclusion`, `087.disjoint-union`, `087.core-triangle`, `087.cardinality`, `087.cardinality-triangle`, `087.k-subsets`, `087.k-subsets-inclusion`, `087.two-subsets-comparison`, `087.partial-inverse`, `087.count-injections`. Agent: weaker. Proves: a category enters the catalogue by rows alone. Full text: [records/v1.19.md](records/v1.19.md), section T004."
     acceptance = "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/MonoSets.lean` exits 0 without a warning.\n- `lake exe cas-catalogue-snapshot | grep -oE '087\\.[a-z-]+' | sort -u | wc -l` prints `9`.\n- `just test-commit` exits 0."
 
-### Unit 55: T006
+### Unit 58: T006
 Paths: LeanCategories/Catalogue/Semantics/Foundation/MonoSets.lean, LeanCategories/Demo/MonoSets.lean, tests/Registry/MonoSets.lean, LeanCategories/All.lean, docs/releases/v1.19.md
 Budget: 3h
 - [ ] T006 id = "T006"
-    order = 54
+    order = 57
     prerequisites = ["T004"]
     requirements = ["FR-001", "FR-004", "FR-005", "FR-007", "SC-001", "SC-002", "SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
