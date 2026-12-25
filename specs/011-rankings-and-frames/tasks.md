@@ -1766,23 +1766,51 @@ Budget: 4h
     description = "Enumerate the polynomial module through its basis of monomials. Role: formalization. Items: `053.from-basis`, `053.coordinates`, `053.enumeration`, `022.polynomial-ring`. Agent: frontier. Proves: a module that is not finitely generated has the same frame mechanism. Full text: [records/v1.14.md](records/v1.14.md), section T021."
     acceptance = "`lake build LeanCategories.Modules.IndexedFrames LeanCategories.Foundation.Enumeration.OfCoordinatesTests` exits 0. `grep -rlE 'RankedSet|EnumeratedSetCat' LeanCategories/Modules` prints nothing. `just test-commit` exits 0."
 
-### Unit 129: T025
+### Unit 129: T146
+
+Paths: `LeanCategories/Algebra/PolynomialFree/PolynomialHomEquivNatural.lean`
+Budget: 1h
+
+- [ ] T146 id = "T146"
+    order = 128
+    prerequisites = []
+    requirements = ["FR-015"]
+    evidence = {"pending": "the commit that implements T146 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `polynomialHomEquiv_natural`. Role: formalization. Agent: open-standard. The equivalence commutes with maps of algebras. It is part of T025. Full text: [records/units/T146.md](records/units/T146.md)."
+    acceptance = "just test-file on PolynomialHomEquivNatural.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 130: T147
+
+Paths: `LeanCategories/Algebra/PolynomialFree/PolynomialUnique.lean`
+Budget: 1h
+
+- [ ] T147 id = "T147"
+    order = 129
+    prerequisites = []
+    requirements = ["FR-015"]
+    evidence = {"pending": "the commit that implements T147 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `polynomial_unique`. Role: formalization. Agent: open-standard. A commutative algebra with an element that has this property is K[x], in one way. It is part of T025. Full text: [records/units/T147.md](records/units/T147.md)."
+    acceptance = "just test-file on PolynomialUnique.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 131: T025
 Paths: LeanCategories/Algebra/PolynomialFree.lean, LeanCategories/All.lean
 Budget: 3h
 - [ ] T025 id = "T025"
-    order = 128
-    prerequisites = ["T021"]
+    order = 130
+    prerequisites = ["T021", "T146", "T147"]
     requirements = ["FR-015"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Prove that K[x] is the free commutative algebra on one element. Role: formalization. Items: `022.polynomial-ring`. Agent: frontier. Proves: the polynomial ring is determined by its maps, and its basis is a consequence. Full text: [records/v1.14.md](records/v1.14.md), section T025."
     acceptance = "`lake build LeanCategories.Algebra.PolynomialFree` exits 0 with the two values and the example of non-commuting matrices; `just test-commit` exits 0."
 
-### Unit 130: T022
+### Unit 132: T022
 Paths: LeanCategories/Catalogue/Semantics/Foundation/RankedConstructions.lean, LeanCategories/Catalogue/Semantics/Modules/Frames.lean, LeanCategories/Catalogue/Semantics/Enumeration/OfCoordinates.lean, LeanCategories/Catalogue/Semantics/Modules/FramesTests.lean, LeanCategories/Demo/Polynomials.lean, LeanCategories/All.lean, docs/releases/v1.14.md
 Budget: 3h
 - [ ] T022 id = "T022"
-    order = 129
+    order = 131
     prerequisites = ["T025"]
     requirements = ["FR-010", "FR-011", "FR-015"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -1795,13 +1823,13 @@ Deliverable: A published bijection between ℚ and ℕ given by counting codes, 
 Inspect: `lake env lean LeanCategories/Demo/Rationals.lean` prints the first eight rationals `0, -1, -1/2, 1, 1/2, -1/3, 1/3, -2` with their codes, and the numbers below 13 that are no codes.
 Acceptance: just test-push
 
-### Unit 131: T133
+### Unit 133: T133
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatCodeInjective.lean`
 Budget: 1h
 
 - [ ] T133 id = "T133"
-    order = 130
+    order = 132
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T133 and the passing recipes of its acceptance"}
@@ -1809,13 +1837,13 @@ Budget: 1h
     description = "Prove `ratCode_injective`. Role: formalization. Agent: open-standard. Two rationals with the same code are equal. It is part of T018. Full text: [records/units/T133.md](records/units/T133.md)."
     acceptance = "just test-file on RatCodeInjective.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 132: T134
+### Unit 134: T134
 
 Paths: `LeanCategories/Foundation/RankedRationals/IsRatCodeIff.lean`
 Budget: 1h
 
 - [ ] T134 id = "T134"
-    order = 131
+    order = 133
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T134 and the passing recipes of its acceptance"}
@@ -1823,13 +1851,13 @@ Budget: 1h
     description = "Prove `isRatCode_iff`. Role: formalization. Agent: open-standard. The condition `IsRatCode` describes exactly the codes. It is part of T018. Full text: [records/units/T134.md](records/units/T134.md)."
     acceptance = "just test-file on IsRatCodeIff.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 133: T135
+### Unit 135: T135
 
 Paths: `LeanCategories/Foundation/RankedRationals/EncodeRat.lean`
 Budget: 1h
 
 - [ ] T135 id = "T135"
-    order = 132
+    order = 134
     prerequisites = []
     requirements = []
     evidence = {"pending": "the commit that implements T135 and the passing recipes of its acceptance"}
@@ -1837,13 +1865,13 @@ Budget: 1h
     description = "Prove `encode_rat`. Role: formalization. Agent: open-standard. The code is the one of Mathlib. It is part of T018. Full text: [records/units/T135.md](records/units/T135.md)."
     acceptance = "just test-file on EncodeRat.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 134: T136
+### Unit 136: T136
 
 Paths: `LeanCategories/Foundation/RankedRationals/Decode₂RatIsSome.lean`
 Budget: 1h
 
 - [ ] T136 id = "T136"
-    order = 133
+    order = 135
     prerequisites = ["T135"]
     requirements = []
     evidence = {"pending": "the commit that implements T136 and the passing recipes of its acceptance"}
@@ -1851,13 +1879,13 @@ Budget: 1h
     description = "Prove `decode₂_rat_isSome`. Role: formalization. Agent: open-standard. Mathlib decodes exactly the codes. It is part of T018. Full text: [records/units/T136.md](records/units/T136.md)."
     acceptance = "just test-file on Decode₂RatIsSome.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 135: T137
+### Unit 137: T137
 
 Paths: `LeanCategories/Foundation/RankedRationals/InfiniteIsRatCode.lean`
 Budget: 1h
 
 - [ ] T137 id = "T137"
-    order = 134
+    order = 136
     prerequisites = ["T133", "T134"]
     requirements = []
     evidence = {"pending": "the commit that implements T137 and the passing recipes of its acceptance"}
@@ -1865,13 +1893,13 @@ Budget: 1h
     description = "Prove `infinite_isRatCode`. Role: formalization. Agent: open-standard. There are infinitely many codes. It is part of T018. Full text: [records/units/T137.md](records/units/T137.md)."
     acceptance = "just test-file on InfiniteIsRatCode.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 136: T138
+### Unit 138: T138
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingRank.lean`
 Budget: 1h
 
 - [ ] T138 id = "T138"
-    order = 135
+    order = 137
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T138 and the passing recipes of its acceptance"}
@@ -1879,13 +1907,13 @@ Budget: 1h
     description = "Prove `ratRanking_rank`. Role: formalization. Agent: open-standard. The position of a rational is the number of codes below its code. It is part of T018. Full text: [records/units/T138.md](records/units/T138.md)."
     acceptance = "just test-file on RatRankingRank.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 137: T139
+### Unit 139: T139
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatCodeUnrank.lean`
 Budget: 1h
 
 - [ ] T139 id = "T139"
-    order = 136
+    order = 138
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T139 and the passing recipes of its acceptance"}
@@ -1893,13 +1921,13 @@ Budget: 1h
     description = "Prove `ratCode_unrank`. Role: formalization. Agent: open-standard. The code of the rational at position n is the n-th code. It is part of T018. Full text: [records/units/T139.md](records/units/T139.md)."
     acceptance = "just test-file on RatCodeUnrank.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 138: T140
+### Unit 140: T140
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingEqCard.lean`
 Budget: 1h
 
 - [ ] T140 id = "T140"
-    order = 137
+    order = 139
     prerequisites = ["T133", "T134", "T137", "T138"]
     requirements = []
     evidence = {"pending": "the commit that implements T140 and the passing recipes of its acceptance"}
@@ -1907,13 +1935,13 @@ Budget: 1h
     description = "Prove `ratRanking_eq_card`. Role: formalization. Agent: open-standard. The position of a rational is the number of smaller numbers that Mathlib decodes. It is part of T018. Full text: [records/units/T140.md](records/units/T140.md)."
     acceptance = "just test-file on RatRankingEqCard.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 139: T141
+### Unit 141: T141
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingZero.lean`
 Budget: 1h
 
 - [ ] T141 id = "T141"
-    order = 138
+    order = 140
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T141 and the passing recipes of its acceptance"}
@@ -1921,13 +1949,13 @@ Budget: 1h
     description = "Prove `ratRanking_zero`. Role: formalization. Agent: open-standard. 0 has position 0. It is part of T018. Full text: [records/units/T141.md](records/units/T141.md)."
     acceptance = "just test-file on RatRankingZero.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 140: T142
+### Unit 142: T142
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingNegOne.lean`
 Budget: 1h
 
 - [ ] T142 id = "T142"
-    order = 139
+    order = 141
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T142 and the passing recipes of its acceptance"}
@@ -1935,13 +1963,13 @@ Budget: 1h
     description = "Prove `ratRanking_neg_one`. Role: formalization. Agent: open-standard. -1 has position 1. It is part of T018. Full text: [records/units/T142.md](records/units/T142.md)."
     acceptance = "just test-file on RatRankingNegOne.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 141: T143
+### Unit 143: T143
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingNegHalf.lean`
 Budget: 1h
 
 - [ ] T143 id = "T143"
-    order = 140
+    order = 142
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T143 and the passing recipes of its acceptance"}
@@ -1949,13 +1977,13 @@ Budget: 1h
     description = "Prove `ratRanking_neg_half`. Role: formalization. Agent: open-standard. -1/2 has position 2. It is part of T018. Full text: [records/units/T143.md](records/units/T143.md)."
     acceptance = "just test-file on RatRankingNegHalf.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 142: T144
+### Unit 144: T144
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingOne.lean`
 Budget: 1h
 
 - [ ] T144 id = "T144"
-    order = 141
+    order = 143
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T144 and the passing recipes of its acceptance"}
@@ -1963,13 +1991,13 @@ Budget: 1h
     description = "Prove `ratRanking_one`. Role: formalization. Agent: open-standard. 1 has position 3. It is part of T018. Full text: [records/units/T144.md](records/units/T144.md)."
     acceptance = "just test-file on RatRankingOne.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 143: T145
+### Unit 145: T145
 
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingHalf.lean`
 Budget: 1h
 
 - [ ] T145 id = "T145"
-    order = 142
+    order = 144
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
     evidence = {"pending": "the commit that implements T145 and the passing recipes of its acceptance"}
@@ -1977,11 +2005,11 @@ Budget: 1h
     description = "Prove `ratRanking_half`. Role: formalization. Agent: open-standard. 1/2 has position 4. It is part of T018. Full text: [records/units/T145.md](records/units/T145.md)."
     acceptance = "just test-file on RatRankingHalf.lean passes, and the check command of the record prints `accepted`."
 
-### Unit 144: T018
+### Unit 146: T018
 Paths: LeanCategories/Foundation/RankedRationals.lean, LeanCategories/Catalogue/Semantics/Foundation/RankedConstructions.lean, LeanCategories/All.lean
 Budget: 3h
 - [ ] T018 id = "T018"
-    order = 143
+    order = 145
     prerequisites = ["T002", "T008", "dzackgarza/lean-categories#264:T022", "T133", "T134", "T135", "T136", "T137", "T138", "T139", "T140", "T141", "T142", "T143", "T144", "T145"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -1989,11 +2017,11 @@ Budget: 3h
     description = "Define the ranking of the rationals and prove its first values. Role: formalization. Items: `046.rationals-traversal`, `046.nth`, `046.rank`. Agent: frontier. Proves: a new enumerated object is added without a change to the traversal of products. Full text: [records/v1.17.md](records/v1.17.md), section T018."
     acceptance = "- `just test-file LeanCategories/Foundation/RankedRationals.lean` exits 0 without a warning.\n- `just test-commit` exits 0 on the staged files."
 
-### Unit 145: T019
+### Unit 147: T019
 Paths: LeanCategories/Demo/Rationals.lean, docs/releases/v1.17.md
 Budget: 1h
 - [ ] T019 id = "T019"
-    order = 144
+    order = 146
     prerequisites = ["T018"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
