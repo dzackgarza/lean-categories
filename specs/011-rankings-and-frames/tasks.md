@@ -137,7 +137,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedSet/RankedSetNthInjective.lean`
 Budget: 1h
 
-- [ ] T030 id = "T030"
+- [x] T030 id = "T030"
     order = 9
     prerequisites = []
     requirements = ["FR-002", "FR-014"]
