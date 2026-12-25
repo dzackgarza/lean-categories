@@ -1160,7 +1160,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FrameComparison/BasedCarrierNotNatural.lean`
 Budget: 1h
 
-- [ ] T158 id = "T158"
+- [x] T158 id = "T158"
     order = 83
     prerequisites = ["T153"]
     requirements = []
