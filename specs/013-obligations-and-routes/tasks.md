@@ -566,7 +566,7 @@ Budget: 3h
 Paths: `LeanCategories/Modules/RegularSection/RegularSectionObj.lean`
 Budget: 1h
 
-- [ ] T045 id = "T045"
+- [x] T045 id = "T045"
     order = 41
     prerequisites = []
     requirements = ["FR-008", "FR-012", "FR-016"]
