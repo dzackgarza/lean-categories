@@ -441,7 +441,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/SizeDecompositionNatural.lean`
 Budget: 1h
 
-- [ ] T030 id = "T030"
+- [x] T030 id = "T030"
     order = 31
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
