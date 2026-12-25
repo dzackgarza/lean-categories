@@ -1322,7 +1322,7 @@ Budget: 1h
 Paths: `LeanCategories/Algebra/ForgetfulRoutes/AlgToSetRing.lean`
 Budget: 1h
 
-- [ ] T095 id = "T095"
+- [x] T095 id = "T095"
     order = 95
     prerequisites = []
     requirements = []
