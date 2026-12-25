@@ -1584,7 +1584,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FromAction/ZeroNotAction.lean`
 Budget: 1h
 
-- [ ] T107 id = "T107"
+- [x] T107 id = "T107"
     order = 114
     prerequisites = []
     requirements = ["FR-009"]
