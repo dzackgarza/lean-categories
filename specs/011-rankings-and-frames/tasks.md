@@ -1999,7 +1999,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/FinsuppNatFiniteIff.lean`
 Budget: 1h
 
-- [ ] T132 id = "T132"
+- [x] T132 id = "T132"
     order = 144
     prerequisites = []
     requirements = ["FR-010"]
