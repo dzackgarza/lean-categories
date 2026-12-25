@@ -608,7 +608,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/RegularSection/AlgebraModuleRoutesNotIso.lean`
 Budget: 1h
 
-- [ ] T048 id = "T048"
+- [x] T048 id = "T048"
     order = 44
     prerequisites = []
     requirements = ["FR-008", "FR-012", "FR-016"]
