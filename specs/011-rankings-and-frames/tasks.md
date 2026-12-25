@@ -2234,7 +2234,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedRationals/EncodeRat.lean`
 Budget: 1h
 
-- [ ] T135 id = "T135"
+- [x] T135 id = "T135"
     order = 161
     prerequisites = []
     requirements = []
