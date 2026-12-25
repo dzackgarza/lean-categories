@@ -235,7 +235,7 @@ Budget: 2h
 ### Unit 0013: T4426
 Paths: LeanCategories/Homological/GroupCohomologyCrossProduct.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 2h
-- [ ] T4426 id = "T4426"
+- [x] T4426 id = "T4426"
     order = 12
     prerequisites = ["T4421"]
     requirements = ["FR-021"]
