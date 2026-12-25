@@ -373,7 +373,7 @@ Budget: 3h
 Paths: `LeanCategories/Foundation/Tuples/TuplesExt.lean`
 Budget: 1h
 
-- [ ] T051 id = "T051"
+- [x] T051 id = "T051"
     order = 26
     prerequisites = []
     requirements = ["FR-003"]
