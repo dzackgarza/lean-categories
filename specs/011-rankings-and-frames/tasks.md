@@ -1570,7 +1570,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FromAction/ExchangeNoAction.lean`
 Budget: 1h
 
-- [ ] T106 id = "T106"
+- [x] T106 id = "T106"
     order = 113
     prerequisites = []
     requirements = ["FR-009"]
