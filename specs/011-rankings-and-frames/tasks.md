@@ -347,7 +347,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedSet/RankedSetInfinite.lean`
 Budget: 1h
 
-- [ ] T045 id = "T045"
+- [x] T045 id = "T045"
     order = 24
     prerequisites = ["T044"]
     requirements = ["FR-002", "FR-014"]
