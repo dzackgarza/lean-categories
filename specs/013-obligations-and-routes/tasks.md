@@ -467,23 +467,93 @@ Budget: 4h
     description = "Compute the classes of parallel routes and print the report. Role: formalization. Agent: frontier. Proves: a pair of routes without an answer cannot be overlooked. Full text: [records/v1.12.md](records/v1.12.md), section T007."
     acceptance = "`just test-file LeanCategories/Catalogue/Registry/RouteReportTests.lean` exits 0. `lake exe cas-catalogue-routes --category cat.none; echo $?` prints `unknown category cat.none` and `2`. `lake exe cas-catalogue-routes --category cat.rings` prints `to cat.monoids: 3 routes, 2 classes` followed by a line `UNANSWERED  class 1 vs class 2`, and exits 1. `just test-commit` exits 0."
 
-### Unit 35: T008
+### Unit 35: T040
+
+Paths: `LeanCategories/Algebra/RouteAnswers/IntMulMagmaNotIsoAdd.lean`
+Budget: 1h
+
+- [ ] T040 id = "T040"
+    order = 34
+    prerequisites = []
+    requirements = ["FR-008", "FR-010", "FR-012", "FR-013"]
+    evidence = {"pending": "the commit that implements T040 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `int_mul_magma_not_iso_add`. Role: formalization. Agent: open-standard. No bijection of the integers sends products to sums. It is part of T008. Full text: [records/units/T040.md](records/units/T040.md)."
+    acceptance = "just test-file on IntMulMagmaNotIsoAdd.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 36: T041
+
+Paths: `LeanCategories/Algebra/RouteAnswers/RingsMagmaRoutesNotIso.lean`
+Budget: 1h
+
+- [ ] T041 id = "T041"
+    order = 35
+    prerequisites = []
+    requirements = ["FR-008", "FR-010", "FR-012", "FR-013"]
+    evidence = {"pending": "the commit that implements T041 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `rings_magma_routes_not_iso`. Role: formalization. Agent: open-standard. The addition and the multiplication of rings are not naturally isomorphic as magmas. It is part of T008. Full text: [records/units/T041.md](records/units/T041.md)."
+    acceptance = "just test-file on RingsMagmaRoutesNotIso.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 37: T042
+
+Paths: `LeanCategories/Algebra/RouteAnswers/RingsSemigroupRoutesNotIso.lean`
+Budget: 1h
+
+- [ ] T042 id = "T042"
+    order = 36
+    prerequisites = []
+    requirements = ["FR-008", "FR-010", "FR-012", "FR-013"]
+    evidence = {"pending": "the commit that implements T042 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `rings_semigroup_routes_not_iso`. Role: formalization. Agent: open-standard. The additive and the multiplicative semigroup of rings are not naturally isomorphic. It is part of T008. Full text: [records/units/T042.md](records/units/T042.md)."
+    acceptance = "just test-file on RingsSemigroupRoutesNotIso.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 38: T043
+
+Paths: `LeanCategories/Algebra/RouteAnswers/RingsMonoidRoutesNotIso.lean`
+Budget: 1h
+
+- [ ] T043 id = "T043"
+    order = 37
+    prerequisites = []
+    requirements = ["FR-008", "FR-010", "FR-012", "FR-013"]
+    evidence = {"pending": "the commit that implements T043 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `rings_monoid_routes_not_iso`. Role: formalization. Agent: open-standard. The additive and the multiplicative monoid of rings are not naturally isomorphic. It is part of T008. Full text: [records/units/T043.md](records/units/T043.md)."
+    acceptance = "just test-file on RingsMonoidRoutesNotIso.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 39: T044
+
+Paths: `LeanCategories/Algebra/RouteAnswers/AlgebraAdditiveGroupComparisonHomApp.lean`
+Budget: 1h
+
+- [ ] T044 id = "T044"
+    order = 38
+    prerequisites = []
+    requirements = ["FR-008", "FR-010", "FR-012", "FR-013"]
+    evidence = {"pending": "the commit that implements T044 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `algebraAdditiveGroupComparison_hom_app`. Role: formalization. Agent: open-standard. The comparison does not change an element. It is part of T008. Full text: [records/units/T044.md](records/units/T044.md)."
+    acceptance = "just test-file on AlgebraAdditiveGroupComparisonHomApp.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 40: T008
 Paths: LeanCategories/Algebra/RouteAnswers.lean, LeanCategories/Catalogue/Semantics/Algebra/RouteAnswers.lean, LeanCategories/Catalogue/Semantics/Algebra/RouteAnswerTests.lean, LeanCategories/Catalogue/Semantics/Foundation/RouteAnswers.lean, LeanCategories/Catalogue/Semantics/Modules/Frames.lean, scripts/check_statement.py, justfile, LeanCategories/All.lean
 Budget: 4h
 - [ ] T008 id = "T008"
-    order = 34
-    prerequisites = ["T007"]
+    order = 39
+    prerequisites = ["T007", "T040", "T041", "T042", "T043", "T044"]
     requirements = ["FR-008", "FR-010", "FR-012", "FR-013"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Answer the parallel routes of rings, algebras, modules and coslices. Role: formalization. Items: `010.op`, `020.additive-group`, `020.multiplicative-monoid`, `075.forget-to-rings`, `075.additive-group-cell`, `025.forget-to-abelian-groups`. Agent: frontier. Proves: which forgetful composites agree, and that the additive and the multiplicative magma of a ring do not. Full text: [records/v1.12.md](records/v1.12.md), section T008."
     acceptance = "`lake exe cas-catalogue-routes --category cat.rings` prints, among others, these lines and ends as shown:\n\n```text\n  to cat.magmas: 3 routes, 2 classes\n    inherited  class 1 vs class 2  from rc.rings.monoids  names AdditiveMagma(), MultiplicativeMagma()\n  to cat.sets: 10 routes, 1 classes\nresult: 0 unanswered, 0 coherence equations open\n```\n\n`lake exe cas-catalogue-routes --all | tail -1` prints the same last line. In the report the class of the multiplicative route comes first, because it is shorter; the names keep the order of the row. `lake exe cas-catalogue-routes --category cat.associative_algebras | grep -c UNANSWERED` prints 0. `python3 scripts/check_statement.py` prints `statements: 32 rows, 0 findings`. `just test-commit` exits 0."
 
-### Unit 36: T014
+### Unit 41: T014
 Paths: LeanCategories/Catalogue/Registry/Entry.lean, LeanCategories/Catalogue/Registry/Obligation.lean, LeanCategories/Catalogue/Registry/Semantic.lean, LeanCategories/Catalogue/Registry/RouteClasses.lean, LeanCategories/Catalogue/Registry/RouteReport.lean, LeanCategories/Catalogue/Registry/RouteReportTests.lean, LeanCategories/Catalogue/Semantics/**
 Budget: 3h
 - [ ] T014 id = "T014"
-    order = 35
+    order = 40
     prerequisites = ["T008"]
     requirements = ["FR-009", "FR-010", "FR-016", "FR-017"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -491,11 +561,11 @@ Budget: 3h
     description = "Print for each pair what its answer needs. Role: formalization. Agent: frontier. Proves: a reader who knows no Lean can decide what a pair of routes means. Full text: [records/v1.12.md](records/v1.12.md), section T014."
     acceptance = "`just test-file LeanCategories/Catalogue/Registry/RouteReportTests.lean` exits 0. `lake exe cas-catalogue-routes --category cat.rings --json | python3 -c 'import json,sys; d=json.load(sys.stdin); print(sorted({p[\"pair\"] for p in d[\"pairs\"] if p[\"answer\"] and \"distinct\" in p[\"answer\"]}))'` prints `['rc.rings.monoids']`. `lake exe cas-catalogue-routes --all | tail -2` prints `left to implementations: 0` and `result: 0 unanswered, 0 coherence equations open`. `just test-commit` exits 0."
 
-### Unit 37: T015
+### Unit 42: T015
 Paths: LeanCategories/Modules/RegularSection.lean, LeanCategories/Catalogue/Semantics/Modules/RegularSection.lean, LeanCategories/Catalogue/Semantics/Algebra/RouteAnswers.lean, LeanCategories/Catalogue/Semantics/Algebra/RouteAnswerTests.lean, LeanCategories/Demo/ParallelRoutes.lean, scripts/check_statement.py, LeanCategories/All.lean
 Budget: 3h
 - [ ] T015 id = "T015"
-    order = 36
+    order = 41
     prerequisites = ["T014"]
     requirements = ["FR-008", "FR-012", "FR-016"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -503,11 +573,11 @@ Budget: 3h
     description = "Register the module of a ring over itself and leave the module of an algebra open. Role: formalization. Items: `026.regular-section`, `025.regular`, `075.forget-to-modules`, `075.additive-group-cell`. Agent: frontier. Proves: the reading of \"the module of an algebra\" is a question with two named answers. Full text: [records/v1.12.md](records/v1.12.md), section T015."
     acceptance = "`lake env lean LeanCategories/Demo/ParallelRoutes.lean` prints the text above. `lake exe cas-catalogue-routes --category cat.rings` prints, among others, `to cat.additive_groups: 2 routes, 1 classes`, `to cat.magmas: 4 routes, 2 classes` and `to cat.sets: 13 routes, 1 classes`. `lake exe cas-catalogue-routes --category cat.associative_algebras` prints `to cat.modules_total: 2 routes, 2 classes`, the line `OPEN  class 1 vs class 2  pair.associative_algebras.modules_total`, and as its last two lines `left to implementations: 1` and `result: 0 unanswered, 0 coherence equations open`. `python3 scripts/check_statement.py` prints `statements: 33 rows, 0 findings`. `just test-commit` exits 0."
 
-### Unit 38: T011
+### Unit 43: T011
 Paths: LeanCategories/All.lean, docs/releases/v1.12.md, README.md
 Budget: 1h
 - [ ] T011 id = "T011"
-    order = 37
+    order = 42
     prerequisites = ["T015"]
     requirements = ["FR-009", "FR-012", "FR-014", "FR-016"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -520,11 +590,11 @@ Deliverable: A published choice row in place of the open pair on associative alg
 Inspect: `lake exe cas-catalogue-routes --category cat.associative_algebras` prints `preferred  class 1  rc.associative_algebras.modules_total` for the target `cat.modules_total`, and `left to implementations: 0`.
 Acceptance: just test-ci
 
-### Unit 39: T016
+### Unit 44: T016
 Paths: LeanCategories/Catalogue/Semantics/Algebra/RouteAnswers.lean, LeanCategories/Catalogue/Semantics/Algebra/RouteAnswerTests.lean, docs/releases/v1.14.md
 Budget: 1h
 - [ ] T016 id = "T016"
-    order = 38
+    order = 43
     prerequisites = ["T011", "dzackgarza/lean-categories#275:T022", "dzackgarza/lean-cas-dsl-leaves#17:T003"]
     requirements = ["FR-010", "FR-016"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
