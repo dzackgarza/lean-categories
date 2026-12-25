@@ -1943,7 +1943,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfOmega.lean`
 Budget: 1h
 
-- [ ] T128 id = "T128"
+- [x] T128 id = "T128"
     order = 140
     prerequisites = ["T112", "T124", "T125"]
     requirements = ["FR-010"]
