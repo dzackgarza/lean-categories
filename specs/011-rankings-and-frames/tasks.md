@@ -1404,7 +1404,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FreeOnFinite/FinsuppCoeSurjectiveIff.lean`
 Budget: 1h
 
-- [ ] T161 id = "T161"
+- [x] T161 id = "T161"
     order = 101
     prerequisites = []
     requirements = []
