@@ -1104,7 +1104,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FrameComparison/BasedCarrierPermuted.lean`
 Budget: 1h
 
-- [ ] T154 id = "T154"
+- [x] T154 id = "T154"
     order = 79
     prerequisites = []
     requirements = []
