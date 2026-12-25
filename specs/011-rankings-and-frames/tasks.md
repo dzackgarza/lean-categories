@@ -1200,7 +1200,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/Enumeration/OfCoordinates/CoordFrameEnumerationIndex.lean`
 Budget: 1h
 
-- [ ] T165 id = "T165"
+- [x] T165 id = "T165"
     order = 86
     prerequisites = ["T058", "T164"]
     requirements = []
