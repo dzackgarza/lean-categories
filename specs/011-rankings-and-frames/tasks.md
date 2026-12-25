@@ -1598,7 +1598,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FromAction/SquareNotAction.lean`
 Budget: 1h
 
-- [ ] T108 id = "T108"
+- [x] T108 id = "T108"
     order = 115
     prerequisites = []
     requirements = ["FR-009"]
