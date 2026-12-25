@@ -1294,7 +1294,7 @@ Budget: 3h
 Paths: `LeanCategories/Algebra/ForgetfulRoutes/RingToSetAdditive.lean`
 Budget: 1h
 
-- [ ] T093 id = "T093"
+- [x] T093 id = "T093"
     order = 93
     prerequisites = []
     requirements = []
