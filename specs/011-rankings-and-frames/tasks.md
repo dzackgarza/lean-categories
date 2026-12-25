@@ -691,7 +691,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetIndexOfPowerNthOmega.lean`
 Budget: 1h
 
-- [ ] T072 id = "T072"
+- [x] T072 id = "T072"
     order = 49
     prerequisites = ["T058"]
     requirements = ["FR-003", "FR-014"]
