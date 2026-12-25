@@ -3,3 +3,4 @@
 {"unit": "011/T057", "at": "2026-12-25T01:00:51Z", "what": "candidate", "sha": "d7273f536a6a321092a36a50723bf0ba8ccd88f3"}
 {"unit": "011/T057", "at": "2026-12-25T01:00:51Z", "what": "checking", "sha": "d7273f536a6a321092a36a50723bf0ba8ccd88f3", "run": "check-1798160535423"}
 {"unit": "011/T057", "at": "2026-12-25T01:08:24Z", "what": "passed", "sha": "d7273f536a6a321092a36a50723bf0ba8ccd88f3"}
+{"unit": "011/T057", "at": "2026-12-25T01:08:24Z", "what": "reviewing", "sha": "d7273f536a6a321092a36a50723bf0ba8ccd88f3", "review": {"model": "deepseek/deepseek-v4.1-flash", "chat": "chat-b65d443ef3", "commits": {"011/T057": "d7273f536a6a321092a36a50723bf0ba8ccd88f3"}}}
