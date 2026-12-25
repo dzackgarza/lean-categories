@@ -1390,7 +1390,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FreeOnFinite/BasedVecEqOfIso.lean`
 Budget: 1h
 
-- [ ] T160 id = "T160"
+- [x] T160 id = "T160"
     order = 100
     prerequisites = []
     requirements = []
