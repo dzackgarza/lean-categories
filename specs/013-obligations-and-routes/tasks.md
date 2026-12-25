@@ -65,7 +65,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationPreserving/EPSetNthIsoHomApp.lean`
 Budget: 1h
 
-- [ ] T019 id = "T019"
+- [x] T019 id = "T019"
     order = 4
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-004"]
