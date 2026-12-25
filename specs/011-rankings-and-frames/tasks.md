@@ -387,7 +387,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/Tuples/TupleComponentMap.lean`
 Budget: 1h
 
-- [ ] T052 id = "T052"
+- [x] T052 id = "T052"
     order = 27
     prerequisites = ["T051"]
     requirements = ["FR-003"]
