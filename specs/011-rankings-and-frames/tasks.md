@@ -2081,7 +2081,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/Enumeration/OfSparseCoordinates/CoordSparseFrameEnumerationForget.lean`
 Budget: 1h
 
-- [ ] T172 id = "T172"
+- [x] T172 id = "T172"
     order = 150
     prerequisites = ["T125"]
     requirements = ["FR-011"]
