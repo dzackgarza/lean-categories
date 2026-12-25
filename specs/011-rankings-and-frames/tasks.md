@@ -1971,7 +1971,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetIndexOfFinSuppOfNthFinite.lean`
 Budget: 1h
 
-- [ ] T130 id = "T130"
+- [x] T130 id = "T130"
     order = 142
     prerequisites = ["T124", "T125"]
     requirements = ["FR-010"]
