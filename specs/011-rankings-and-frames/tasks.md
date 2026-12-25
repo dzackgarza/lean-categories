@@ -1542,7 +1542,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FromAction/GeneratorActionUnique.lean`
 Budget: 1h
 
-- [ ] T104 id = "T104"
+- [x] T104 id = "T104"
     order = 111
     prerequisites = []
     requirements = ["FR-009"]
