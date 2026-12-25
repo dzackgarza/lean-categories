@@ -27,7 +27,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/ExactDecoding/EnumeratedSetCatRealizedEncode.lean`
 Budget: 1h
 
-- [ ] T047 id = "T047"
+- [x] T047 id = "T047"
     order = 1
     prerequisites = ["T046"]
     requirements = ["FR-001"]
