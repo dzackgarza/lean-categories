@@ -1350,7 +1350,7 @@ Budget: 1h
 Paths: `LeanCategories/Algebra/ForgetfulRoutes/AlgebraRingModuleUnderlyingHomApp.lean`
 Budget: 1h
 
-- [ ] T097 id = "T097"
+- [x] T097 id = "T097"
     order = 97
     prerequisites = []
     requirements = []
