@@ -193,7 +193,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedSet/InstFullRankedSetEnumeratedSetCatEnumeratedFunctor.lean`
 Budget: 1h
 
-- [ ] T034 id = "T034"
+- [x] T034 id = "T034"
     order = 13
     prerequisites = []
     requirements = ["FR-002", "FR-014"]
