@@ -191,7 +191,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationPreserving/EPSetNotFiniteAndInfinite.lean`
 Budget: 1h
 
-- [ ] T028 id = "T028"
+- [x] T028 id = "T028"
     order = 13
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-004"]
