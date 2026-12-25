@@ -221,7 +221,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedSet/RankedSetToEnumeratedCarrier.lean`
 Budget: 1h
 
-- [ ] T036 id = "T036"
+- [x] T036 id = "T036"
     order = 15
     prerequisites = []
     requirements = ["FR-002", "FR-014"]
