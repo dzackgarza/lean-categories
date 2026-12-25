@@ -1008,7 +1008,7 @@ Budget: 4h
 Paths: `LeanCategories/Modules/BasedVectors/BasedVecFrame.lean`
 Budget: 1h
 
-- [ ] T148 id = "T148"
+- [x] T148 id = "T148"
     order = 72
     prerequisites = []
     requirements = []
