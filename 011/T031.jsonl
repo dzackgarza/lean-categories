@@ -3,3 +3,4 @@
 {"unit": "011/T031", "at": "2026-12-24T23:55:20Z", "what": "candidate", "sha": "757f16b00496e34b1208e3be06c0d70ddb24205b"}
 {"unit": "011/T031", "at": "2026-12-24T23:55:20Z", "what": "checking", "sha": "757f16b00496e34b1208e3be06c0d70ddb24205b", "run": "check-1798156649122"}
 {"unit": "011/T031", "at": "2026-12-25T00:00:44Z", "what": "passed", "sha": "757f16b00496e34b1208e3be06c0d70ddb24205b"}
+{"unit": "011/T031", "at": "2026-12-25T00:00:44Z", "what": "reviewing", "sha": "757f16b00496e34b1208e3be06c0d70ddb24205b", "review": {"model": "thinkingmachines/inkling-2-small", "chat": "chat-a122f9bda7", "commits": {"011/T031": "757f16b00496e34b1208e3be06c0d70ddb24205b"}}}
