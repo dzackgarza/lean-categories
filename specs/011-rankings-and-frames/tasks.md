@@ -1418,7 +1418,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FreeOnFinite/SupportGraphApply.lean`
 Budget: 1h
 
-- [ ] T162 id = "T162"
+- [x] T162 id = "T162"
     order = 102
     prerequisites = []
     requirements = []
