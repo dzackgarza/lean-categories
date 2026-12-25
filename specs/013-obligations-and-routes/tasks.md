@@ -500,7 +500,7 @@ Budget: 1h
 Paths: `LeanCategories/Algebra/RouteAnswers/RingsSemigroupRoutesNotIso.lean`
 Budget: 1h
 
-- [ ] T042 id = "T042"
+- [x] T042 id = "T042"
     order = 36
     prerequisites = []
     requirements = ["FR-008", "FR-010", "FR-012", "FR-013"]
