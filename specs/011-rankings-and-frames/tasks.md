@@ -1612,7 +1612,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FromAction/QuarterTurnSq.lean`
 Budget: 1h
 
-- [ ] T109 id = "T109"
+- [x] T109 id = "T109"
     order = 116
     prerequisites = []
     requirements = ["FR-009"]
