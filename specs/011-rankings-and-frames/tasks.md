@@ -1915,7 +1915,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfCarrier.lean`
 Budget: 1h
 
-- [ ] T126 id = "T126"
+- [x] T126 id = "T126"
     order = 138
     prerequisites = ["T124", "T125"]
     requirements = ["FR-010"]
