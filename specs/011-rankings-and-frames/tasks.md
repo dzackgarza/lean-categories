@@ -607,7 +607,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerRealizedOmega.lean`
 Budget: 1h
 
-- [ ] T066 id = "T066"
+- [x] T066 id = "T066"
     order = 43
     prerequisites = ["T058"]
     requirements = ["FR-003", "FR-014"]
