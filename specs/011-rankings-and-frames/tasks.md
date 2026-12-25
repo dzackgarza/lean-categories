@@ -2039,7 +2039,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/IndexedFrames/IndexedBasedCarrierSymmApply.lean`
 Budget: 1h
 
-- [ ] T168 id = "T168"
+- [x] T168 id = "T168"
     order = 147
     prerequisites = []
     requirements = ["FR-011"]
