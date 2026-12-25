@@ -455,7 +455,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedPower/DiagonalOffsetSucc.lean`
 Budget: 1h
 
-- [ ] T056 id = "T056"
+- [x] T056 id = "T056"
     order = 32
     prerequisites = []
     requirements = ["FR-003", "FR-014"]
