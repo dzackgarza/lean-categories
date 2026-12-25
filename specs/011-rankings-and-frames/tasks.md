@@ -1929,7 +1929,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfShape.lean`
 Budget: 1h
 
-- [ ] T127 id = "T127"
+- [x] T127 id = "T127"
     order = 139
     prerequisites = ["T124", "T125", "T126"]
     requirements = ["FR-010"]
