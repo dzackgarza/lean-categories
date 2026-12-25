@@ -1626,7 +1626,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FromAction/QuarterTurnNeNeg.lean`
 Budget: 1h
 
-- [ ] T110 id = "T110"
+- [x] T110 id = "T110"
     order = 117
     prerequisites = []
     requirements = ["FR-009"]
