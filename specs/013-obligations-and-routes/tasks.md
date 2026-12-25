@@ -514,7 +514,7 @@ Budget: 1h
 Paths: `LeanCategories/Algebra/RouteAnswers/RingsMonoidRoutesNotIso.lean`
 Budget: 1h
 
-- [ ] T043 id = "T043"
+- [x] T043 id = "T043"
     order = 37
     prerequisites = []
     requirements = ["FR-008", "FR-010", "FR-012", "FR-013"]
