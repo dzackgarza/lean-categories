@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import LeanCategories.Topology.StdSimplexHomeomorph
 public import LeanCategories.Topology.SingularCrossProduct
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
@@ -73,7 +74,8 @@ noncomputable def nativeSingularChainEquivRawData
     (nativeSingularChainIsoDirectSumData R X n).toLinearEquiv |>.trans
       (finsuppLequivDFinsupp R).symm |>.trans
       (Finsupp.domLCongr
-        (TopCat.toSSetObjEquiv X (Opposite.op (SimplexCategory.mk n))))
+        ((TopCat.toSSetObjEquiv X (Opposite.op (SimplexCategory.mk n))).trans
+          ((stdSimplexHomeomorph (Fin (n + 1))).symm.arrowCongr (Homeomorph.refl X)).toEquiv))
 
 /-- Push a raw singular chain forward by postcomposition with a continuous
 map.  This is only finite-support reindexing of simplex generators. -/
