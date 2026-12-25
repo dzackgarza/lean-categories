@@ -2053,7 +2053,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/IndexedFrames/BasedCarrierEqIndexed.lean`
 Budget: 1h
 
-- [ ] T169 id = "T169"
+- [x] T169 id = "T169"
     order = 148
     prerequisites = []
     requirements = ["FR-011"]
