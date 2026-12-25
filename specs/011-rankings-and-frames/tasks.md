@@ -1050,7 +1050,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/BasedVectors/PermutedBasedVecInj.lean`
 Budget: 1h
 
-- [ ] T151 id = "T151"
+- [x] T151 id = "T151"
     order = 75
     prerequisites = ["T149"]
     requirements = []
