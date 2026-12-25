@@ -883,7 +883,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationChoice/EnumeratedToCountableCompIsoApply.lean`
 Budget: 1h
 
-- [ ] T084 id = "T084"
+- [x] T084 id = "T084"
     order = 63
     prerequisites = []
     requirements = ["FR-005"]
