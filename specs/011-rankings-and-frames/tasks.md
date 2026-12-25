@@ -1514,7 +1514,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FromAction/AdditiveMapLinearIff.lean`
 Budget: 1h
 
-- [ ] T102 id = "T102"
+- [x] T102 id = "T102"
     order = 109
     prerequisites = []
     requirements = ["FR-009"]
