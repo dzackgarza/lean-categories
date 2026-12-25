@@ -2276,7 +2276,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedRationals/RatRankingRank.lean`
 Budget: 1h
 
-- [ ] T138 id = "T138"
+- [x] T138 id = "T138"
     order = 164
     prerequisites = ["T133", "T134", "T137"]
     requirements = []
