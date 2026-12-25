@@ -2135,7 +2135,7 @@ Budget: 4h
 Paths: `LeanCategories/Algebra/PolynomialFree/PolynomialHomEquivNatural.lean`
 Budget: 1h
 
-- [ ] T146 id = "T146"
+- [x] T146 id = "T146"
     order = 154
     prerequisites = []
     requirements = ["FR-015"]
