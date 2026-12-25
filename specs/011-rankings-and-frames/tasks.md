@@ -333,7 +333,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedSet/RankedSetCardEq.lean`
 Budget: 1h
 
-- [ ] T044 id = "T044"
+- [x] T044 id = "T044"
     order = 23
     prerequisites = []
     requirements = ["FR-002", "FR-014"]
