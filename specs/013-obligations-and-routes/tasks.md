@@ -486,7 +486,7 @@ Budget: 1h
 Paths: `LeanCategories/Algebra/RouteAnswers/RingsMagmaRoutesNotIso.lean`
 Budget: 1h
 
-- [ ] T041 id = "T041"
+- [x] T041 id = "T041"
     order = 35
     prerequisites = []
     requirements = ["FR-008", "FR-010", "FR-012", "FR-013"]
