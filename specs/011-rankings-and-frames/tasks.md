@@ -939,7 +939,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationChoice/NthNotEncodingIndependent.lean`
 Budget: 1h
 
-- [ ] T088 id = "T088"
+- [x] T088 id = "T088"
     order = 67
     prerequisites = []
     requirements = ["FR-005"]
