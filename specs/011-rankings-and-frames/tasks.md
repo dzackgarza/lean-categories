@@ -523,7 +523,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedPower/Diagonal/DiagonalRankSymmApply.lean`
 Budget: 1h
 
-- [ ] T060 id = "T060"
+- [x] T060 id = "T060"
     order = 37
     prerequisites = ["T058", "T059"]
     requirements = ["FR-003", "FR-014"]
