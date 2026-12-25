@@ -561,23 +561,79 @@ Budget: 3h
     description = "Print for each pair what its answer needs. Role: formalization. Agent: frontier. Proves: a reader who knows no Lean can decide what a pair of routes means. Full text: [records/v1.12.md](records/v1.12.md), section T014."
     acceptance = "`just test-file LeanCategories/Catalogue/Registry/RouteReportTests.lean` exits 0. `lake exe cas-catalogue-routes --category cat.rings --json | python3 -c 'import json,sys; d=json.load(sys.stdin); print(sorted({p[\"pair\"] for p in d[\"pairs\"] if p[\"answer\"] and \"distinct\" in p[\"answer\"]}))'` prints `['rc.rings.monoids']`. `lake exe cas-catalogue-routes --all | tail -2` prints `left to implementations: 0` and `result: 0 unanswered, 0 coherence equations open`. `just test-commit` exits 0."
 
-### Unit 42: T015
+### Unit 42: T045
+
+Paths: `LeanCategories/Modules/RegularSection/RegularSectionObj.lean`
+Budget: 1h
+
+- [ ] T045 id = "T045"
+    order = 41
+    prerequisites = []
+    requirements = ["FR-008", "FR-012", "FR-016"]
+    evidence = {"pending": "the commit that implements T045 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `regularSection_obj`. Role: formalization. Agent: open-standard. The value at a ring is the ring as a left module over itself. It is part of T015. Full text: [records/units/T045.md](records/units/T045.md)."
+    acceptance = "just test-file on RegularSectionObj.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 43: T046
+
+Paths: `LeanCategories/Modules/RegularSection/RegularSectionRing.lean`
+Budget: 1h
+
+- [ ] T046 id = "T046"
+    order = 42
+    prerequisites = []
+    requirements = ["FR-008", "FR-012", "FR-016"]
+    evidence = {"pending": "the commit that implements T046 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `regularSection_ring`. Role: formalization. Agent: open-standard. The ring of the module `(R, R)` is `R`. It is part of T015. Full text: [records/units/T046.md](records/units/T046.md)."
+    acceptance = "just test-file on RegularSectionRing.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 44: T047
+
+Paths: `LeanCategories/Modules/RegularSection/RegularSectionAdditiveHomApp.lean`
+Budget: 1h
+
+- [ ] T047 id = "T047"
+    order = 43
+    prerequisites = []
+    requirements = ["FR-008", "FR-012", "FR-016"]
+    evidence = {"pending": "the commit that implements T047 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `regularSectionAdditive_hom_app`. Role: formalization. Agent: open-standard. The comparison does not change an element. It is part of T015. Full text: [records/units/T047.md](records/units/T047.md)."
+    acceptance = "just test-file on RegularSectionAdditiveHomApp.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 45: T048
+
+Paths: `LeanCategories/Modules/RegularSection/AlgebraModuleRoutesNotIso.lean`
+Budget: 1h
+
+- [ ] T048 id = "T048"
+    order = 44
+    prerequisites = []
+    requirements = ["FR-008", "FR-012", "FR-016"]
+    evidence = {"pending": "the commit that implements T048 and the passing recipes of its acceptance"}
+    goals = []
+    description = "Prove `algebra_module_routes_not_iso`. Role: formalization. Agent: open-standard. Over the ring with two elements, the module over the scalars and the module over the algebra itself are not naturally isomorphic. This theorem is the separation of the row that will replace the open pair. It is part of T015. Full text: [records/units/T048.md](records/units/T048.md)."
+    acceptance = "just test-file on AlgebraModuleRoutesNotIso.lean passes, and the check command of the record prints `accepted`."
+
+### Unit 46: T015
 Paths: LeanCategories/Modules/RegularSection.lean, LeanCategories/Catalogue/Semantics/Modules/RegularSection.lean, LeanCategories/Catalogue/Semantics/Algebra/RouteAnswers.lean, LeanCategories/Catalogue/Semantics/Algebra/RouteAnswerTests.lean, LeanCategories/Demo/ParallelRoutes.lean, scripts/check_statement.py, LeanCategories/All.lean
 Budget: 3h
 - [ ] T015 id = "T015"
-    order = 41
-    prerequisites = ["T014"]
+    order = 45
+    prerequisites = ["T014", "T045", "T046", "T047", "T048"]
     requirements = ["FR-008", "FR-012", "FR-016"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Register the module of a ring over itself and leave the module of an algebra open. Role: formalization. Items: `026.regular-section`, `025.regular`, `075.forget-to-modules`, `075.additive-group-cell`. Agent: frontier. Proves: the reading of \"the module of an algebra\" is a question with two named answers. Full text: [records/v1.12.md](records/v1.12.md), section T015."
     acceptance = "`lake env lean LeanCategories/Demo/ParallelRoutes.lean` prints the text above. `lake exe cas-catalogue-routes --category cat.rings` prints, among others, `to cat.additive_groups: 2 routes, 1 classes`, `to cat.magmas: 4 routes, 2 classes` and `to cat.sets: 13 routes, 1 classes`. `lake exe cas-catalogue-routes --category cat.associative_algebras` prints `to cat.modules_total: 2 routes, 2 classes`, the line `OPEN  class 1 vs class 2  pair.associative_algebras.modules_total`, and as its last two lines `left to implementations: 1` and `result: 0 unanswered, 0 coherence equations open`. `python3 scripts/check_statement.py` prints `statements: 33 rows, 0 findings`. `just test-commit` exits 0."
 
-### Unit 43: T011
+### Unit 47: T011
 Paths: LeanCategories/All.lean, docs/releases/v1.12.md, README.md
 Budget: 1h
 - [ ] T011 id = "T011"
-    order = 42
+    order = 46
     prerequisites = ["T015"]
     requirements = ["FR-009", "FR-012", "FR-014", "FR-016"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -590,11 +646,11 @@ Deliverable: A published choice row in place of the open pair on associative alg
 Inspect: `lake exe cas-catalogue-routes --category cat.associative_algebras` prints `preferred  class 1  rc.associative_algebras.modules_total` for the target `cat.modules_total`, and `left to implementations: 0`.
 Acceptance: just test-ci
 
-### Unit 44: T016
+### Unit 48: T016
 Paths: LeanCategories/Catalogue/Semantics/Algebra/RouteAnswers.lean, LeanCategories/Catalogue/Semantics/Algebra/RouteAnswerTests.lean, docs/releases/v1.14.md
 Budget: 1h
 - [ ] T016 id = "T016"
-    order = 43
+    order = 47
     prerequisites = ["T011", "dzackgarza/lean-categories#275:T022", "dzackgarza/lean-cas-dsl-leaves#17:T003"]
     requirements = ["FR-010", "FR-016"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
