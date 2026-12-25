@@ -801,7 +801,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedTransport/PowerIndexOfCastLE.lean`
 Budget: 1h
 
-- [ ] T079 id = "T079"
+- [x] T079 id = "T079"
     order = 57
     prerequisites = ["T058"]
     requirements = ["FR-004"]
