@@ -472,7 +472,7 @@ Budget: 4h
 Paths: `LeanCategories/Algebra/RouteAnswers/IntMulMagmaNotIsoAdd.lean`
 Budget: 1h
 
-- [ ] T040 id = "T040"
+- [x] T040 id = "T040"
     order = 34
     prerequisites = []
     requirements = ["FR-008", "FR-010", "FR-012", "FR-013"]
