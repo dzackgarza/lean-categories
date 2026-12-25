@@ -291,7 +291,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedSet/IntRankingOfNat.lean`
 Budget: 1h
 
-- [ ] T041 id = "T041"
+- [x] T041 id = "T041"
     order = 20
     prerequisites = []
     requirements = ["FR-002", "FR-014"]
