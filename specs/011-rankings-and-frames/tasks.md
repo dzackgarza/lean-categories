@@ -427,7 +427,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedPower/MixedRadixSymmVal.lean`
 Budget: 1h
 
-- [ ] T054 id = "T054"
+- [x] T054 id = "T054"
     order = 30
     prerequisites = []
     requirements = ["FR-003", "FR-014"]
