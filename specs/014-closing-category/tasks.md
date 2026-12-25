@@ -221,7 +221,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSets/HomEquivEmbedding.lean`
 Budget: 1h
 
-- [ ] T059 id = "T059"
+- [x] T059 id = "T059"
     order = 15
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
