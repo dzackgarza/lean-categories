@@ -1901,7 +1901,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppDigitRankUnrank.lean`
 Budget: 1h
 
-- [ ] T125 id = "T125"
+- [x] T125 id = "T125"
     order = 137
     prerequisites = ["T111", "T112", "T124"]
     requirements = ["FR-010"]
