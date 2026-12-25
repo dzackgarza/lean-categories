@@ -427,7 +427,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/NoTwoSubsetsOnMaps.lean`
 Budget: 1h
 
-- [ ] T029 id = "T029"
+- [x] T029 id = "T029"
     order = 30
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
