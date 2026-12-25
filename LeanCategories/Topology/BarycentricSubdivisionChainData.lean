@@ -46,11 +46,11 @@ barycentric face flag.  The `j`th source vertex is sent to the barycenter of
 the `j`th face. -/
 def IsAffineBarycentricFaceFlagMap {n r : ℕ}
     (F : BarycentricFaceFlag n r)
-    (f : C(stdSimplex ℝ (Fin (r + 1)), stdSimplex ℝ (Fin (n + 1)))) : Prop :=
-  ∀ (w : stdSimplex ℝ (Fin (r + 1))) (i : Fin (n + 1)),
-    f w i =
+    (f : C(Convexity.StdSimplex ℝ (Fin (r + 1)), Convexity.StdSimplex ℝ (Fin (n + 1)))) : Prop :=
+  ∀ (w : Convexity.StdSimplex ℝ (Fin (r + 1))) (i : Fin (n + 1)),
+    (f w).weights i =
       ∑ j : Fin (r + 1),
-        w j * faceBarycenterCoordinates (F j) i
+        w.weights j * faceBarycenterCoordinates (F j) i
 
 /-- Every coordinate of a face barycenter is nonnegative. -/
 lemma faceBarycenterCoordinates_nonneg {n : ℕ}
@@ -83,36 +83,45 @@ lemma maximalBarycentricFaceFlag_nonempty {n : ℕ}
 constructed directly from its barycentric-coordinate formula. -/
 noncomputable def maximalBarycentricAffineMap {n : ℕ}
     (π : Equiv.Perm (Fin (n + 1))) :
-    C(stdSimplex ℝ (Fin (n + 1)), stdSimplex ℝ (Fin (n + 1))) where
+    C(Convexity.StdSimplex ℝ (Fin (n + 1)), Convexity.StdSimplex ℝ (Fin (n + 1))) where
   toFun w :=
-    ⟨fun i => ∑ j : Fin (n + 1),
-      w j * faceBarycenterCoordinates (maximalBarycentricFaceFlag π j) i, by
-      constructor
-      · intro i
+    { weights := Finsupp.equivFunOnFinite.symm fun i => ∑ j : Fin (n + 1),
+        w.weights j * faceBarycenterCoordinates (maximalBarycentricFaceFlag π j) i
+      nonneg := by
+        intro i
+        change 0 ≤ ∑ j : Fin (n + 1),
+          w.weights j * faceBarycenterCoordinates (maximalBarycentricFaceFlag π j) i
         exact Finset.sum_nonneg fun j _ =>
-          mul_nonneg (stdSimplex.zero_le w j)
-            (faceBarycenterCoordinates_nonneg _ _)
-      · calc
+          mul_nonneg (w.nonneg j) (faceBarycenterCoordinates_nonneg _ _)
+      total := by
+        rw [Finsupp.sum_fintype _ _ fun _ => rfl]
+        change ∑ i : Fin (n + 1), ∑ j : Fin (n + 1),
+          w.weights j * faceBarycenterCoordinates (maximalBarycentricFaceFlag π j) i = 1
+        calc
           ∑ i, ∑ j : Fin (n + 1),
-              w j * faceBarycenterCoordinates (maximalBarycentricFaceFlag π j) i =
-              ∑ j, w j * ∑ i,
+              w.weights j * faceBarycenterCoordinates (maximalBarycentricFaceFlag π j) i =
+              ∑ j, w.weights j * ∑ i,
                 faceBarycenterCoordinates (maximalBarycentricFaceFlag π j) i := by
                   rw [Finset.sum_comm]
                   apply Finset.sum_congr rfl
                   intro j _
                   rw [Finset.mul_sum]
-          _ = ∑ j, w j := by
+          _ = ∑ j, w.weights j := by
                 apply Finset.sum_congr rfl
                 intro j _
                 rw [sum_faceBarycenterCoordinates_eq_one _
                   (maximalBarycentricFaceFlag_nonempty π j), mul_one]
-          _ = 1 := stdSimplex.sum_eq_one w⟩
+          _ = 1 := w.total_of_fintype
+    }
   continuous_toFun := by
-    apply Continuous.subtype_mk
+    apply (Convexity.StdSimplex.isEmbedding_toFun_comp_weights ℝ _).continuous_iff.2
     apply continuous_pi
     intro i
+    change Continuous (fun w : Convexity.StdSimplex ℝ (Fin (n + 1)) =>
+      ∑ j : Fin (n + 1), w.weights j *
+        faceBarycenterCoordinates (maximalBarycentricFaceFlag π j) i)
     exact continuous_finsetSum _ fun j _ =>
-      ((continuous_apply j).comp continuous_subtype_val).mul continuous_const
+      (Convexity.StdSimplex.continuous_weights_apply ℝ j).mul continuous_const
 
 /-- One maximal barycentric subsimplex of a singular simplex, indexed by a
 permutation of the original vertices. -/
