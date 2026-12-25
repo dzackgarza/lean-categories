@@ -1500,7 +1500,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/FromAction/ModuleFromActionInt.lean`
 Budget: 1h
 
-- [ ] T101 id = "T101"
+- [x] T101 id = "T101"
     order = 108
     prerequisites = []
     requirements = ["FR-009"]
