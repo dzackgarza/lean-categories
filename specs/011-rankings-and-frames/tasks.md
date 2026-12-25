@@ -2109,7 +2109,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/Enumeration/OfSparseCoordinates/CoordSparseFrameEnumerationNth.lean`
 Budget: 1h
 
-- [ ] T174 id = "T174"
+- [x] T174 id = "T174"
     order = 152
     prerequisites = ["T172"]
     requirements = ["FR-011"]
