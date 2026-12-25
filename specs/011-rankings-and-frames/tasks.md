@@ -925,7 +925,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationChoice/NatCardEncodingIndependent.lean`
 Budget: 1h
 
-- [ ] T087 id = "T087"
+- [x] T087 id = "T087"
     order = 66
     prerequisites = []
     requirements = ["FR-005"]
