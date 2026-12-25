@@ -69,7 +69,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/ExactDecoding/RankingDataToEncodableNatDecode₂.lean`
 Budget: 1h
 
-- [ ] T050 id = "T050"
+- [x] T050 id = "T050"
     order = 4
     prerequisites = ["T048", "T049"]
     requirements = ["FR-001"]
