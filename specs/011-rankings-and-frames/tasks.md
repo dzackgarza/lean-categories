@@ -1254,7 +1254,7 @@ Budget: 1h
 Paths: `LeanCategories/Algebra/PowerRing/PowerRingFactorUnique.lean`
 Budget: 1h
 
-- [ ] T091 id = "T091"
+- [x] T091 id = "T091"
     order = 90
     prerequisites = []
     requirements = []
