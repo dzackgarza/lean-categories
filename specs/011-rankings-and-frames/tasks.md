@@ -663,7 +663,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerIndexOfOmega.lean`
 Budget: 1h
 
-- [ ] T070 id = "T070"
+- [x] T070 id = "T070"
     order = 47
     prerequisites = ["T058"]
     requirements = ["FR-003", "FR-014"]
