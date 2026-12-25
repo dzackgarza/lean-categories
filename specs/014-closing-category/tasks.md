@@ -233,7 +233,7 @@ Budget: 4h
 Paths: `LeanCategories/Foundation/MonoLimits/InstPreservesLimitsOfShapeMonoSetCatWalkingCospanToSets.lean`
 Budget: 1h
 
-- [ ] T053 id = "T053"
+- [x] T053 id = "T053"
     order = 16
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
