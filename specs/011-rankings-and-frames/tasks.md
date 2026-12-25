@@ -319,7 +319,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedSet/IntRankingEqDenumerable.lean`
 Budget: 1h
 
-- [ ] T043 id = "T043"
+- [x] T043 id = "T043"
     order = 22
     prerequisites = []
     requirements = ["FR-002", "FR-014"]
