@@ -2067,7 +2067,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/IndexedFrames/BasedPolynomialCoefficient.lean`
 Budget: 1h
 
-- [ ] T170 id = "T170"
+- [x] T170 id = "T170"
     order = 149
     prerequisites = []
     requirements = ["FR-011"]
