@@ -135,7 +135,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/EnumerationPreserving/InstIsClosedUnderIsomorphismsEPSetInfinite.lean`
 Budget: 1h
 
-- [ ] T024 id = "T024"
+- [x] T024 id = "T024"
     order = 9
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-004"]
