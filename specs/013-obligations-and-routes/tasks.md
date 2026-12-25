@@ -594,7 +594,7 @@ Budget: 1h
 Paths: `LeanCategories/Modules/RegularSection/RegularSectionAdditiveHomApp.lean`
 Budget: 1h
 
-- [ ] T047 id = "T047"
+- [x] T047 id = "T047"
     order = 43
     prerequisites = []
     requirements = ["FR-008", "FR-012", "FR-016"]
