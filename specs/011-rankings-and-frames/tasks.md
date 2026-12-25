@@ -2163,7 +2163,7 @@ Budget: 1h
 Paths: `LeanCategories/Algebra/PolynomialModule/PolynomialModuleBased.lean`
 Budget: 1h
 
-- [ ] T171 id = "T171"
+- [x] T171 id = "T171"
     order = 156
     prerequisites = []
     requirements = ["FR-015"]
