@@ -249,7 +249,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedSet/RankedSetIndexOfEqIndexMap.lean`
 Budget: 1h
 
-- [ ] T038 id = "T038"
+- [x] T038 id = "T038"
     order = 17
     prerequisites = []
     requirements = ["FR-002", "FR-014"]
