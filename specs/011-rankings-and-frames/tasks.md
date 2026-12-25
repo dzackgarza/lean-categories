@@ -263,7 +263,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedSet/RankedFinStdIndexOf.lean`
 Budget: 1h
 
-- [ ] T039 id = "T039"
+- [x] T039 id = "T039"
     order = 18
     prerequisites = []
     requirements = ["FR-002", "FR-014"]
