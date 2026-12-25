@@ -759,7 +759,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedTransport/RankedSetTransportRefl.lean`
 Budget: 1h
 
-- [ ] T076 id = "T076"
+- [x] T076 id = "T076"
     order = 54
     prerequisites = []
     requirements = ["FR-004"]
