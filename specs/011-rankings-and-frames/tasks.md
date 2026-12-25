@@ -815,7 +815,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedTransport/DiagonalRankNotAssociative.lean`
 Budget: 1h
 
-- [ ] T080 id = "T080"
+- [x] T080 id = "T080"
     order = 58
     prerequisites = ["T058"]
     requirements = ["FR-004"]
