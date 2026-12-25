@@ -185,7 +185,7 @@ Budget: 0.5h
     acceptance = "The check commands of the record print `accepted`, `lake build` of the named modules exits 0, and `just test-commit` passes."
 
 ### Unit 0009: T4418
-Paths: LeanCategories/Topology/StdSimplexHomeomorph.lean, LeanCategories/Topology/BarycentricSubdivisionChainData.lean, LeanCategories/Topology/FourManifoldIntersectionData.lean, LeanCategories/Topology/HomologyCrossProductData.lean, specs/002-foundational-corpus-sweeps/tasks.md
+Paths: LeanCategories/Topology/BarycentricSubdivisionChainData.lean, LeanCategories/Topology/SingularCrossProduct.lean, LeanCategories/Topology/SingularCupProduct.lean, LeanCategories/Topology/SingularIntegralCohomologyData.lean, specs/002-foundational-corpus-sweeps/tasks.md
 Budget: 2h
 - [ ] T4418 id = "T4418"
     order = 8
@@ -193,7 +193,7 @@ Budget: 2h
     requirements = ["FR-021"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "Compare the two models of the standard simplex. Agent: open-high. The coordinates give a homeomorphism from the subset of ℝ^ι to the type of finitely supported weights. Three modules on singular chains use it, because the singular simplices of a space are now maps from the second model. Statements and the patch are given in full; the proofs are to be found. Full text: [records/units/T4418.md](records/units/T4418.md)."
+    description = "Use the present model of the standard simplex in the singular chains and cochains. Agent: open-standard. Four modules use the deprecated subset of ℝ^ι, and the singular simplices of a space are maps from the type of finitely supported weights. The patch is given in full; three short proofs on the barycentric map are to be found. Full text: [records/units/T4418.md](records/units/T4418.md)."
     acceptance = "The check commands of the record print `accepted`, `lake build` of the named modules exits 0, and `just test-commit` passes."
 
 ### Unit 0010: T4419
