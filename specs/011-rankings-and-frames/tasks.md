@@ -55,7 +55,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/ExactDecoding/RankingDataToEncodableFinDecode₂IsSomeIff.lean`
 Budget: 1h
 
-- [ ] T049 id = "T049"
+- [x] T049 id = "T049"
     order = 3
     prerequisites = ["T048"]
     requirements = ["FR-001"]
