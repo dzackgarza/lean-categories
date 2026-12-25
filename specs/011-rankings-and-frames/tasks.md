@@ -1833,7 +1833,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppX.lean`
 Budget: 1h
 
-- [ ] T121 id = "T121"
+- [x] T121 id = "T121"
     order = 132
     prerequisites = []
     requirements = []
