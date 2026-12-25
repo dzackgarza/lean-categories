@@ -441,7 +441,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/RankedPower/LengthAntidiagonalTuple.lean`
 Budget: 1h
 
-- [ ] T055 id = "T055"
+- [x] T055 id = "T055"
     order = 31
     prerequisites = []
     requirements = ["FR-003", "FR-014"]
