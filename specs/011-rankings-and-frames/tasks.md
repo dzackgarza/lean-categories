@@ -1336,7 +1336,7 @@ Budget: 1h
 Paths: `LeanCategories/Algebra/ForgetfulRoutes/AlgToSetModule.lean`
 Budget: 1h
 
-- [ ] T096 id = "T096"
+- [x] T096 id = "T096"
     order = 96
     prerequisites = []
     requirements = []
