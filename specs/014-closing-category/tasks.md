@@ -357,7 +357,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/ImageNatural.lean`
 Budget: 1h
 
-- [ ] T024 id = "T024"
+- [x] T024 id = "T024"
     order = 25
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
