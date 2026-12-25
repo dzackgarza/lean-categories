@@ -13,7 +13,7 @@ Acceptance: just test-push
 Paths: `LeanCategories/Foundation/ExactDecoding/EnumeratedSetCatDecidableRealized.lean`
 Budget: 1h
 
-- [ ] T046 id = "T046"
+- [x] T046 id = "T046"
     order = 0
     prerequisites = []
     requirements = ["FR-001"]
