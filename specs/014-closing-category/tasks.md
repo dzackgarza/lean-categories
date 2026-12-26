@@ -905,7 +905,7 @@ Budget: 3h
     requirements = ["FR-002", "FR-003", "FR-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Define the disjoint union of injections and prove that it is not a coproduct. Role: formalization. Items: `087.disjoint-union`. Agent: weaker. Proves: an author outside the first development can use a monoidal structure of the library. Full text: [records/v1.19.md](records/v1.19.md), section T005."
+    description = "Define the disjoint union of injections and prove the coproduct counterexample. Role: formalization. Items: `087.disjoint-union`. Agent: weaker. Proves: an author outside the first development can use a monoidal structure of the library. Full text: [records/v1.19.md](records/v1.19.md), section T005."
     acceptance = "- `just test-file LeanCategories/Foundation/MonoSums.lean` exits 0 without a warning.\n- `grep -c \"^example\" LeanCategories/Foundation/MonoSums.lean` prints a number of at least 2.\n- `just test-commit` exits 0."
 
 ### Unit 66: T004

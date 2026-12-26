@@ -48,7 +48,7 @@ from: api:087-A04 leaf:087-r04 ; Mathlib.Logic.Equiv.Embedding
 
 ### 087.disjoint-union
 kind: functor
-statement: (X,Y)↦X⊔Y, (f,g)↦f⊔g, unit ∅; ∅ is initial in 087. The inclusions X→X⊔Y←Y are morphisms, but X⊔Y is not a coproduct: the copairing of h:X→Z and k:Y→Z is injective iff h(X)∩k(Y)=∅. Every span of injections X←Z→Y has an amalgam X⊔_ZY of Sets with both legs injective, and it is the pushout in Sets, not in 087.
+statement: (X,Y)↦X⊔Y, (f,g)↦f⊔g, unit ∅; ∅ is initial in 087. The inclusions X→X⊔Y←Y are morphisms. Their cocone is a coproduct in 087 iff X=∅ or Y=∅: for injections h:X→W and k:Y→W the copairing is injective iff h(X)∩k(Y)=∅. Every span of injections f:Z→X, g:Z→Y has an amalgam X⊔_ZY in Sets with both legs injective. This Set pushout is a pushout in 087 iff f or g is surjective.
 as-functor: symmetric monoidal structure on 087 whose unit is initial; 087.to-sets is strong monoidal to (Sets,⊔).
 why: none
 origin: derived 087.to-sets 001.coproduct 001.pushout
