@@ -10,7 +10,7 @@ public import LeanCategories.Foundation.MonoSums.DisjointUnion
 @[expose] public section
 
 /-!
-# Define the disjoint union of injections and prove that it is not a coproduct
+# Define the disjoint union of injections and prove the coproduct counterexample
 
 The disjoint union of sets with injective maps goes to the disjoint union of sets, by the identity
 function at every pair.

@@ -10,7 +10,7 @@ public import LeanCategories.Foundation.MonoSums.DisjointUnion
 @[expose] public section
 
 /-!
-# Define the disjoint union of injections and prove that it is not a coproduct
+# Define the disjoint union of injections and prove the coproduct counterexample
 
 The statement `disjointUnion_not_coproduct`.
 -/

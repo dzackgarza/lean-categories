@@ -13,7 +13,7 @@ public import LeanCategories.Foundation.MonoSets.Basic
 @[expose] public section
 
 /-!
-# Define the disjoint union of injections and prove that it is not a coproduct
+# Define the disjoint union of injections and prove the coproduct counterexample
 
 The definitions, without the statements about them.
 -/

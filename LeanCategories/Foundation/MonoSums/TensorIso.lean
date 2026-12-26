@@ -11,7 +11,7 @@ public import LeanCategories.Foundation.MonoSums.MonomorphismsIsStableUnderBraid
 @[expose] public section
 
 /-!
-# Define the disjoint union of injections and prove that it is not a coproduct
+# Define the disjoint union of injections and prove the coproduct counterexample
 
 The monoidal product of sets with injective maps is their disjoint union, by Mathlib's comparison
 of the chosen coproduct with the sum type.

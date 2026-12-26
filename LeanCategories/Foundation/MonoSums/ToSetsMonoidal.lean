@@ -10,7 +10,7 @@ public import LeanCategories.Foundation.MonoSums.MonomorphismsIsStableUnderBraid
 @[expose] public section
 
 /-!
-# Define the disjoint union of injections and prove that it is not a coproduct
+# Define the disjoint union of injections and prove the coproduct counterexample
 
 The inclusion of sets with injective maps into sets is strong monoidal for the disjoint union, and
 its comparison maps are identities.
