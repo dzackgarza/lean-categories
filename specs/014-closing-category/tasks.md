@@ -887,7 +887,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSums/ToSetsMonoidal.lean`
 Budget: 1h
 
-- [ ] T068 id = "T068"
+- [x] T068 id = "T068"
     order = 63
     prerequisites = ["T064"]
     requirements = ["FR-002", "FR-003", "FR-005"]
