@@ -539,7 +539,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/DaggerCompSelf.lean`
 Budget: 1h
 
-- [ ] T037 id = "T037"
+- [x] T037 id = "T037"
     order = 38
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
