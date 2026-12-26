@@ -707,7 +707,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/InjectionWords/LengthInjectionWords.lean`
 Budget: 1h
 
-- [ ] T058 id = "T058"
+- [x] T058 id = "T058"
     order = 50
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
