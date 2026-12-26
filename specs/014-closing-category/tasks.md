@@ -733,7 +733,7 @@ Budget: 4h
 Paths: `LeanCategories/Foundation/MonoSums/DisjointUnion.lean`
 Budget: 1h
 
-- [ ] T047 id = "T047"
+- [x] T047 id = "T047"
     order = 52
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
