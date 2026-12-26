@@ -623,7 +623,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/TotalInverseCompSelf.lean`
 Budget: 1h
 
-- [ ] T043 id = "T043"
+- [x] T043 id = "T043"
     order = 44
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
