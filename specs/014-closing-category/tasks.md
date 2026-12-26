@@ -497,7 +497,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/MemDagger.lean`
 Budget: 1h
 
-- [ ] T034 id = "T034"
+- [x] T034 id = "T034"
     order = 35
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
