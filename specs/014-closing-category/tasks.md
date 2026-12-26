@@ -693,7 +693,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/InjectionWords/MemInjectionWords.lean`
 Budget: 1h
 
-- [ ] T057 id = "T057"
+- [x] T057 id = "T057"
     order = 49
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
