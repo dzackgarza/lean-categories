@@ -4805,7 +4805,20 @@ The Hodge-structure and filtration conventions are [@LZ16, §§1.3, 1.3.2].
 A **polarization** is a nondegenerate bilinear form \(Q\) of parity \((-1)^n\) satisfying
 the Hodge orthogonality and Hodge--Riemann positivity conditions.  A polarized Hodge
 structure is a Hodge structure together with such a chosen \(Q\).
-The polarization convention is [@LZ16, §1.3.2].
+Orthogonality says that \(Q(H^{p,q},H^{r,s})=0\) unless \((r,s)=(q,p)\), and positivity says that
+\[
+i^{p-q}\,Q(x,\overline x)>0
+\qquad\text{for each nonzero }x\in H^{p,q}.
+\]
+The polarization convention is [@LZ16, §1.3.2]; see also Carlson, Müller-Stach and Peters,
+*Period Mappings and Period Domains*, chapters 1 and 4.
+
+A point \([\omega]\) of the domain \(\Omega_T\) of [Definition 61.3](#def-type-iv-domain) gives a Hodge
+structure of weight \(2\) on \(T\) with \(H^{2,0}=\mathbb C\omega\),
+\(H^{0,2}=\mathbb C\overline\omega\) and \(H^{1,1}=(H^{2,0}\oplus H^{0,2})^\perp\).  It is polarized by
+\(Q=-(\,\cdot\,,\cdot\,)\): one has \(i^2=-1\) and \((\omega,\overline\omega)>0\) in type \((2,0)\), and the
+form \((\,\cdot\,,\cdot\,)\) is negative definite on the real part of \(H^{1,1}\), because \(T\) has
+signature \((2,n)\).
 
 ### Definition 61.3 (Type-IV period domain) {#def-type-iv-domain}
 
@@ -4829,13 +4842,26 @@ The Type-IV domain description is [@LZ16, §3.1.2].
 
 ### Definition 61.4 (Arithmetic quotient) {#def-arithmetic-period-quotient}
 
-Let \(\Gamma\subseteq O^+(T)\) be an arithmetic subgroup preserving the chosen component.
+Let \(\Gamma\subseteq O(T)\) be an arithmetic subgroup, that is, a subgroup of finite index.
 The natural quotient object is the quotient stack
 \[
 [\Omega_T/\Gamma].
 \]
 Its coarse analytic quotient \(\Gamma\backslash\Omega_T\), when formed, forgets stabilizer
 data and is generally an orbifold rather than a manifold.
+
+Let \(\Omega^+\) be a component of \(\Omega_T\), and let \(O^+(T)\subseteq O(T)\) be the subgroup that
+preserves it.  If \(\Gamma\) exchanges the two components, then the inclusion of \(\Omega^+\) gives an
+equivalence
+\[
+[\Omega^+/(\Gamma\cap O^+(T))]
+\xrightarrow{\ \sim\ }
+[\Omega_T/\Gamma].
+\]
+If \(\Gamma\subseteq O^+(T)\), then \([\Omega_T/\Gamma]\) is the disjoint union of the quotients of the
+two components, and a chosen component gives the connected quotient \([\Omega^+/\Gamma]\).
+For example the reflection in a vector of \(T\) of norm \(2\) exchanges the components, because it
+reverses the orientation of a positive-definite \(2\)-plane that contains the vector.
 The locally symmetric quotient convention is [@LZ16, §§2.1, 3.1].
 
 ### Definition 61.5 (Period map) {#def-period-map}
@@ -4866,6 +4892,62 @@ integrality condition, the associated **Heegner divisor** is the image in
 \]
 The norm, divisibility, and orbit are part of the label of the divisor.
 The orthogonal-modular hyperplane convention is [@Daw23, §1].
+
+### Definition 61.7 (The Coble target) {#def-coble-target}
+
+The **Coble lattice** is
+\[
+T_{\mathrm{Co}}
+:=
+\langle2\rangle\perp U(2)\perp E_8(2),
+\]
+with \(E_8\) negative definite as in Convention 64.9, and the **Coble group** is
+\(\Gamma_{\mathrm{Co}}:=O(T_{\mathrm{Co}})\).  The **Coble target** is the arithmetic quotient
+\([\Omega_{T_{\mathrm{Co}}}/\Gamma_{\mathrm{Co}}]\) of
+[Definition 61.4](#def-arithmetic-period-quotient).
+The source is Dolgachev and Kondō, *The rationality of the moduli spaces of Coble surfaces and of nodal
+Enriques surfaces*, arXiv:1201.6093, §3, equations (3.6) and (3.7).
+
+The lattice has rank \(1+2+8=11\), signature \((1,0)+(1,1)+(0,8)=(2,9)\), determinant
+\(2\cdot(-4)\cdot2^8=-2^{11}\) and discriminant group \((\mathbb Z/2)^{11}\).  The lattice with half the
+form is \(\langle1\rangle\perp U\perp E_8\), which is odd and unimodular, so
+\(T_{\mathrm{Co}}\cong I_{2,9}(2)\).  The generator of \(\langle2\rangle\) has norm \(2\), so
+\(\Gamma_{\mathrm{Co}}\) exchanges the two components, and the target is equivalent to
+\([\Omega^+/O^+(T_{\mathrm{Co}})]\), of dimension \(9\).
+
+### Definition 61.8 (Mordell--Weil lattice) {#def-mordell-weil}
+
+Let \(k\) be an algebraically closed field and let \(\pi:X\to C\) be a relatively minimal elliptic
+surface over a smooth projective curve over \(k\), with a zero section \(O\) and at least one singular
+fibre.  The **Mordell--Weil group** \(\operatorname{MW}(X)\) is the group of sections of \(\pi\), which is
+the group of rational points of the generic fibre.  The **trivial lattice**
+\(\operatorname{Triv}(X)\subseteq\operatorname{NS}(X)\) is spanned by \(O\), a fibre \(F\) and the
+components of fibres that do not meet \(O\).
+
+For a section \(P\) let \(\varphi(P)\in\operatorname{NS}(X)\otimes\mathbb Q\) be the unique class that is
+congruent to the class of \(P\) modulo \(\operatorname{Triv}(X)\otimes\mathbb Q\) and orthogonal to
+\(\operatorname{Triv}(X)\).  **Shioda's height pairing** is
+\[
+\langle P,Q\rangle
+:=
+-(\varphi(P),\varphi(Q))
+\in\mathbb Q.
+\]
+It is bilinear and positive definite on \(\operatorname{MW}(X)\) modulo torsion, and this group with this
+form is the **Mordell--Weil lattice**.  Its values are rational and in general not integral.  With
+\(\chi=\chi(\mathcal O_X)\) one has
+\[
+\langle P,Q\rangle
+=
+\chi+(P\cdot O)+(Q\cdot O)-(P\cdot Q)-(\text{local terms}),
+\]
+where the local terms vanish when all fibres are irreducible.
+The source is Shioda, *On the Mordell--Weil lattices*, Comment. Math. Univ. St. Pauli 39 (1990),
+211--240.
+
+For a rational elliptic surface with irreducible fibres \(\operatorname{NS}(X)\cong I_{1,9}\), the trivial
+lattice has the Gram matrix \(\begin{pmatrix}-1&1\\1&0\end{pmatrix}\) in the basis \(O,F\), its
+orthogonal complement is \(E_8\), negative definite, and the Mordell--Weil lattice is \(E_8(-1)\).
 
 ## 62. Compactifications and degenerations
 
@@ -5055,6 +5137,21 @@ whose general fiber is a smooth K3 surface and whose total space has trivial rel
 canonical bundle, subject to the conventional regularity hypotheses.  Its Type I, II, or III
 classification is determined by the nilpotency index of monodromy, equivalently by the
 standard combinatorial type of the central fiber.
+
+Let \(M\) be the monodromy on \(H^2(\mathcal X_t,\mathbb Z)\) and let
+\[
+N:=\log M=\sum_{k\ge1}\frac{(-1)^{k-1}}{k}(M-1)^k.
+\]
+The type is I when \(N=0\), II when \(N\ne0\) and \(N^2=0\), and III when \(N^2\ne0\) and \(N^3=0\).
+In types II and III there are a primitive isotropic vector \(e\) and a vector \(\lambda\in e^\perp\otimes\mathbb Q\)
+such that
+\[
+N(x)=(x,\lambda)\,e-(x,e)\,\lambda.
+\]
+For each map of this form \(N\) is skew for the intersection form, \(N(e)=0\),
+\(N(\lambda)=(\lambda,\lambda)e\), \(N^2(x)=-(\lambda,\lambda)(x,e)\,e\) and \(N^3=0\).  Hence the type is
+III exactly when \((\lambda,\lambda)\ne0\), and for \((\lambda,\lambda)=0\) it is II exactly when
+\(\lambda\) is not a rational multiple of \(e\).
 
 The existence of a Kulikov model after base change and modification is a theorem.  The
 category of such degenerations is defined by the displayed geometric data and morphisms over

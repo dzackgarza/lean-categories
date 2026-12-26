@@ -22,7 +22,7 @@ Acceptance: just test-push
 ### Unit 000: T001
 Paths: FOUNDATIONS.md, specs/008-manifolds-hodge-and-periods/tasks.md
 Budget: 0.5h
-- [ ] T001 id = "T001"
+- [x] T001 id = "T001"
     order = 0
     prerequisites = ["dzackgarza/lean-categories#39:T001"]
     requirements = ["FR-002", "FR-005", "FR-011", "FR-013", "FR-016"]
