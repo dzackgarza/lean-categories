@@ -761,7 +761,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSums/CopairInjectiveIff.lean`
 Budget: 1h
 
-- [ ] T049 id = "T049"
+- [x] T049 id = "T049"
     order = 54
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
