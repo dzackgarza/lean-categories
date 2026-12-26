@@ -665,7 +665,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/InfiniteInjections.lean`
 Budget: 1h
 
-- [ ] T046 id = "T046"
+- [x] T046 id = "T046"
     order = 47
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
