@@ -845,7 +845,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSums/TensorIso.lean`
 Budget: 1h
 
-- [ ] T065 id = "T065"
+- [x] T065 id = "T065"
     order = 60
     prerequisites = ["T047", "T064"]
     requirements = ["FR-002", "FR-003", "FR-005"]
