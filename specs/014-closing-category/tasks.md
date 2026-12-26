@@ -637,7 +637,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/CardInjections.lean`
 Budget: 1h
 
-- [ ] T044 id = "T044"
+- [x] T044 id = "T044"
     order = 45
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
