@@ -651,7 +651,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/InjectionsTorsor.lean`
 Budget: 1h
 
-- [ ] T045 id = "T045"
+- [x] T045 id = "T045"
     order = 46
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
