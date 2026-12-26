@@ -789,7 +789,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSums/AmalgamInjective.lean`
 Budget: 1h
 
-- [ ] T051 id = "T051"
+- [x] T051 id = "T051"
     order = 56
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
