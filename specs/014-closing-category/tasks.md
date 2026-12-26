@@ -831,7 +831,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSums/MonomorphismsIsStableUnderBraiding.lean`
 Budget: 1h
 
-- [ ] T064 id = "T064"
+- [x] T064 id = "T064"
     order = 59
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
