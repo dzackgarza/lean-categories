@@ -873,7 +873,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSums/UnitIsInitial.lean`
 Budget: 1h
 
-- [ ] T067 id = "T067"
+- [x] T067 id = "T067"
     order = 62
     prerequisites = ["T064"]
     requirements = ["FR-002", "FR-003", "FR-005"]
