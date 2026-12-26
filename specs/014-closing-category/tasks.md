@@ -747,7 +747,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSums/EmptyIsInitial.lean`
 Budget: 1h
 
-- [ ] T048 id = "T048"
+- [x] T048 id = "T048"
     order = 53
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
