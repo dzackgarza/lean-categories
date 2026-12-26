@@ -595,7 +595,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/TotalInverseEqInrIff.lean`
 Budget: 1h
 
-- [ ] T041 id = "T041"
+- [x] T041 id = "T041"
     order = 42
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
