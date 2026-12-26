@@ -3123,6 +3123,22 @@ conversations settled the need for this ambient, but did not choose one unique m
 derived affines or one admissible topology.  Those choices are therefore parameters of the
 theory, not fixed silently here.
 
+### Definition 33.6 (Variety, curve, and surface) {#def-variety}
+
+Let \(k\) be a field.  A **variety** over \(k\) is an integral scheme \(X\) with a structure
+morphism \(X\to\operatorname{Spec}k\) that is separated and of finite type.  A morphism of
+varieties over \(k\) is a morphism of schemes over \(k\).  The **dimension** of \(X\) is the Krull
+dimension of its underlying space.  A **curve** is a proper variety of dimension \(1\), and a
+**surface** is a proper variety of dimension \(2\).
+This is the definition of the Stacks Project, chapter Varieties, Definition 33.3.1
+[@The25, tag 020D].
+
+Integrality is part of the definition and is not preserved by an extension of \(k\):
+\(\operatorname{Spec}\mathbb Q(i)\) is a variety over \(\mathbb Q\), and its base change to
+\(\mathbb Q(i)\) has two points.  Projective and quasi-projective schemes, defined by an immersion
+into a projective space, and irreducible closed subsets of \(k^n\) are other notions with their own
+names.
+
 ## 34. Group actions, torsors, and quotient stacks
 
 ### Definition 34.1 (Group object and action) {#def-group-object-action}
@@ -4888,6 +4904,73 @@ The precise coefficient set, dimension, polarization, and allowed singularities 
 parameters of the moduli category.
 The stable-curve part of this convention is [@The25, tag 0E7N]; the KSBA extension remains
 parameterized here.
+
+### Definition 62.3a (Node and demi-normal scheme) {#def-demi-normal}
+
+A **node** is a local ring that is isomorphic to \(S/(f)\) for a regular local ring \(S\) of
+dimension \(2\) with maximal ideal \(\mathfrak m\) and residue field \(\kappa\), where
+\(f\in\mathfrak m^2\) and the class of \(f\) in \(\mathfrak m^2/\mathfrak m^3\) is not of the form
+\(c\,\ell^2\) with \(c\in\kappa\) and \(\ell\in\mathfrak m/\mathfrak m^2\).
+
+A locally Noetherian scheme \(X\) is **demi-normal** if it satisfies Serre's condition \(S_2\), each
+local ring of \(X\) of dimension \(0\) is a field, and each local ring of \(X\) of dimension \(1\) is
+regular or a node.
+The definition follows Kollár, *Singularities of the Minimal Model Program*, §5.1.
+
+The constant \(c\) is needed because the ring determines \(f\) only up to a unit: over
+\(\kappa=\mathbb R\) the class of \(-x^2\) is not a square, and \(S/(-x^2)=S/(x^2)\) is not reduced.
+When each element of \(\kappa\) is a square, the condition says that the class of \(f\) is not a
+square.  The condition in dimension \(0\) excludes \(\operatorname{Spec}k[x]/(x^2)\), which has no
+point of codimension \(1\).  A demi-normal scheme is reduced, and a normal scheme is demi-normal.
+
+For example \(\operatorname{Spec}k[x,y]/(xy)\) is demi-normal over every field \(k\).  The cusp
+\(\operatorname{Spec}k[x,y]/(y^2-x^3)\) is not, because \(y^2-x^3\) has the class \(y^2\).  Two planes
+that meet in one point are not, because condition \(S_2\) fails at this point.
+
+### Definition 62.3b (Discrepancy and classes of singularities) {#def-discrepancy}
+
+Let \((X,\Delta)\) be a log pair with \(X\) a normal variety over a field of characteristic \(0\).  Let
+\(f:Y\to X\) be a proper birational morphism from a normal variety \(Y\), let \(K_Y\) and \(K_X\) be the
+divisors of the same rational differential form, and let \(f_*^{-1}\Delta\) be the strict transform.
+The **discrepancies** \(a(E,X,\Delta)\) of the exceptional prime divisors \(E\) of \(f\) are defined by
+\[
+K_Y+f_*^{-1}\Delta
+=
+f^*(K_X+\Delta)+\sum_E a(E,X,\Delta)\,E.
+\]
+For a prime divisor \(D\) on \(X\) put
+\[
+a(D,X,\Delta):=-\operatorname{coeff}_D(\Delta).
+\]
+The number \(a(E,X,\Delta)\) depends only on the valuation of the function field that \(E\) defines, and
+not on \(Y\).
+
+The pair \((X,\Delta)\) has one of the following properties when the condition holds for all \(f\):
+
+- **terminal**: \(a(E,X,\Delta)>0\) for each exceptional \(E\);
+- **canonical**: \(a(E,X,\Delta)\ge0\) for each exceptional \(E\);
+- **klt**: \(a(E,X,\Delta)>-1\) for each \(E\), including the prime divisors on \(X\);
+- **plt**: \(a(E,X,\Delta)>-1\) for each exceptional \(E\);
+- **lc**: \(a(E,X,\Delta)\ge-1\) for each \(E\), including the prime divisors on \(X\);
+- **dlt**: the coefficients of \(\Delta\) lie in \([0,1]\), and there is a closed subset
+  \(Z\subset X\) such that \(X\setminus Z\) is smooth, the support of \(\Delta\) has simple normal
+  crossings on \(X\setminus Z\), and \(a(E,X,\Delta)>-1\) for each \(E\) whose image in \(X\) has its
+  generic point in \(Z\).
+
+These are the definitions of Kollár and Mori, *Birational Geometry of Algebraic Varieties*, §2.3, with
+dlt from Definition 2.37.
+
+Let \(X\) be demi-normal, separated, of finite type and of pure dimension over the field, with
+normalization \(\pi:X^\nu\to X\), and let \(D\subset X\) and \(D^\nu\subset X^\nu\) be the conductor
+divisors.  Let \(\Delta\) be an effective \(\mathbb Q\)-divisor that has no component of \(D\) as a
+component, and let \(K_X+\Delta\) be \(\mathbb Q\)-Cartier.  The pair \((X,\Delta)\) is
+**slc** (semi-log-canonical) if the pair \((X^\nu,\Delta^\nu+D^\nu)\) is lc, where \(\Delta^\nu\) is the
+divisorial part of \(\pi^{-1}(\Delta)\).
+This is the definition of Kollár, *Singularities of the Minimal Model Program*, §5.2.
+
+For example the exceptional curve \(C\) of the minimal resolution of a \(\tfrac14(1,1)\) point has
+\(C^2=-4\) and \(K_Y\cdot C=2\), so \(a(C,X,0)=-\tfrac12\), and the point is klt.  The origin of
+\((\mathbb A^2,\{xy=0\})\) is dlt and not plt: the blowup of the origin has discrepancy \(1-2=-1\).
 
 ### Definition 62.4 (dlt pair and dlt model) {#def-dlt-model}
 
