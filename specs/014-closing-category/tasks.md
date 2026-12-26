@@ -567,7 +567,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/PartialInverse.lean`
 Budget: 1h
 
-- [ ] T039 id = "T039"
+- [x] T039 id = "T039"
     order = 40
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
