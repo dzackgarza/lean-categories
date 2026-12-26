@@ -803,7 +803,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSums/AmalgamNotPushout.lean`
 Budget: 1h
 
-- [ ] T052 id = "T052"
+- [x] T052 id = "T052"
     order = 57
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
