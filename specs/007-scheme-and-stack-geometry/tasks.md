@@ -37,7 +37,7 @@ Budget: 0.5h
 ### Unit 001: T001
 Paths: FOUNDATIONS.md, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 0.5h
-- [ ] T001 id = "T001"
+- [x] T001 id = "T001"
     order = 1
     prerequisites = ["T575"]
     requirements = ["FR-002", "FR-010", "FR-011", "FR-013", "FR-016"]
