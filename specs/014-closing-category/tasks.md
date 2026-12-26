@@ -371,7 +371,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/ImagePerm.lean`
 Budget: 1h
 
-- [ ] T025 id = "T025"
+- [x] T025 id = "T025"
     order = 26
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
