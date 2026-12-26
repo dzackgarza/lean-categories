@@ -25,7 +25,7 @@ Acceptance: just test-push
 ### Unit 000: T575
 Paths: FOUNDATIONS.md, specs/007-scheme-and-stack-geometry/tasks.md
 Budget: 0.5h
-- [ ] T575 id = "T575"
+- [x] T575 id = "T575"
     order = 0
     prerequisites = ["dzackgarza/lean-categories#30:T018"]
     requirements = ["FR-002", "FR-010", "FR-011", "FR-013", "FR-016"]
