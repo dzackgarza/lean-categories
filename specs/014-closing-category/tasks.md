@@ -679,7 +679,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSubsets/InjectionWords/InjectionWordsNodup.lean`
 Budget: 1h
 
-- [ ] T056 id = "T056"
+- [x] T056 id = "T056"
     order = 48
     prerequisites = []
     requirements = ["FR-002", "FR-003", "FR-005"]
