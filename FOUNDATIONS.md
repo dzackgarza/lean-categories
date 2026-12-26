@@ -4898,10 +4898,14 @@ A **log pair** \((X,\Delta)\) consists of a normal variety or suitable demi-norm
 
 A **KSBA-stable pair** is, in the standard form, a projective semi-log-canonical pair
 \((X,\Delta)\) for which \(K_X+\Delta\) is ample.  A family of stable pairs is required to
-satisfy the standard flatness, \(\mathbb Q\)-Gorenstein, and base-change conditions.
+satisfy the standard flatness, \(\mathbb Q\)-Gorenstein, and base-change conditions, which
+[Definition 62.3c](#def-stable-family) states.  The terms demi-normal and semi-log-canonical are defined
+in [Definitions 62.3a](#def-demi-normal) and [62.3b](#def-discrepancy).
 
 The precise coefficient set, dimension, polarization, and allowed singularities are
-parameters of the moduli category.
+parameters of the moduli category.  The coefficients of a moduli problem are a vector
+\((b_1,\dots,b_r)\) of rational numbers in \((0,1]\) that are attached to marked divisors
+\(D_1,\dots,D_r\), with \(\Delta=\sum_i b_iD_i\).
 The stable-curve part of this convention is [@The25, tag 0E7N]; the KSBA extension remains
 parameterized here.
 
@@ -4971,6 +4975,65 @@ This is the definition of Kollár, *Singularities of the Minimal Model Program*,
 For example the exceptional curve \(C\) of the minimal resolution of a \(\tfrac14(1,1)\) point has
 \(C^2=-4\) and \(K_Y\cdot C=2\), so \(a(C,X,0)=-\tfrac12\), and the point is klt.  The origin of
 \((\mathbb A^2,\{xy=0\})\) is dlt and not plt: the blowup of the origin has discrepancy \(1-2=-1\).
+
+### Definition 62.3c (Family of stable pairs) {#def-stable-family}
+
+Let \(f:X\to T\) be a flat projective morphism whose fibres satisfy \(S_2\) and have pure dimension
+\(n\).  A **relative Mumford divisor** on \(X\) is a closed subscheme \(D\subset X\) for which there is
+an open subset \(U\subset X\) such that
+
+1. \(X_t\setminus U_t\) has codimension at least \(2\) in \(X_t\) for each \(t\in T\);
+2. \(D\cap U\) is a relative effective Cartier divisor, and \(D\) is the closure of \(D\cap U\);
+3. \(X_t\) is smooth at the generic points of \(D_t\) for each \(t\in T\).
+
+Its pullback along \(T'\to T\) is the closure of the pullback of \(D\cap U\).
+The divisor \(D\) is **K-flat** when the following holds.  If \(T\) is local with infinite residue
+field, then for each finite morphism \(\pi:X\to\mathbb P^n_T\) the image divisor \(\pi_*D\) is a relative
+Cartier divisor on \(\mathbb P^n_T\).  If \(T\) is local, then the pullback of \(D\) along a flat local
+extension with infinite residue field is K-flat.  In general, the pullback of \(D\) to each local scheme
+of \(T\) is K-flat.
+These are Definitions 1 and 2 of Kollár, *Families of divisors*, arXiv:1910.00937.  Over a non-reduced
+base, conditions on the fibres alone do not give a good notion of a family of divisors.
+
+Let \(T\) be a scheme over a field of characteristic \(0\), and let \(b=(b_1,\dots,b_r)\) be rational
+numbers with \(0<b_i\le1\).  A **family of stable pairs** over \(T\) with coefficient vector \(b\) is a
+flat projective morphism \(f:X\to T\) with K-flat relative Mumford divisors \(D_1,\dots,D_r\) such that,
+with \(\Delta=\sum_i b_iD_i\):
+
+1. the geometric fibres \((X_t,\Delta_t)\) are KSBA-stable pairs;
+2. for each \(m\ge1\) with all \(mb_i\) integral, the sheaf \(\omega_{X/T}^{[m]}(m\Delta)\) is flat over
+   \(T\) and commutes with each base change \(T'\to T\);
+3. for some such \(m\) this sheaf is invertible and relatively ample.
+
+Here \(\omega_{X/T}^{[m]}(m\Delta)\) is \(j_*\bigl(\omega_{U/T}^{\otimes m}(\sum_i mb_iD_i)\bigr)\) for the
+inclusion \(j:U\to X\) of an open subset as above on which \(f\) has only regular and nodal fibres and the
+\(D_i\) are Cartier.  For other \(m\) it is not defined.  Condition 2 is **Kollár's condition**.
+This is Definition 10 of the same paper; see also Kollár, *Families of Varieties of General Type*,
+chapters 7 and 8.  Flatness of \(X\) alone is not enough: the cone over the rational normal quartic
+curve deforms flatly to \(\mathbb P^2\), with \(K^2=9\), and to a quartic scroll, with \(K^2=8\), and only
+the first deformation satisfies condition 2.
+
+### Definition 62.3d (Coble pair) {#def-coble-pair}
+
+A **Coble pair** over an algebraically closed field of characteristic \(0\) is a KSBA-stable pair
+\((\overline S,\varepsilon R)\), where \(\overline S\) is a normal projective surface with one singular
+point \(p\) of type \(\tfrac14(1,1)\) and otherwise only regular points and rational double points, \(R\) is
+an ample effective divisor and \(\varepsilon>0\) is rational.  Two surfaces belong to it, the stable
+object \(\overline S\) and the minimal resolution \(\pi:S\to\overline S\) of the point \(p\), with the
+exceptional curve \(C\).  The definition requires \(2K_{\overline S}\sim0\) and \(2K_S+C\sim0\).
+
+| surface | statements that hold on it |
+|---|---|
+| \(S\) | \(C\cong\mathbb P^1\), \(C^2=-4\), \(2K_S+C\sim0\), \(K_S\cdot C=2\), \(K_S^2=-1\) |
+| \(\overline S\) | one point \(p\) of type \(\tfrac14(1,1)\), \(2K_{\overline S}\sim0\), \(K_{\overline S}\) is \(\mathbb Q\)-Cartier of index \(2\) at \(p\) |
+
+They are related by \(K_S=\pi^*K_{\overline S}-\tfrac12C\).  The equation \(2K+C\sim0\) has no meaning on
+\(\overline S\), where \(C\) is a point, and \(2K\sim0\) is false on \(S\).  Since \(K_{\overline S}\) is
+numerically trivial, the pair \((\overline S,0)\) is not stable, and the volume of
+\((\overline S,\varepsilon R)\) is \(\varepsilon^2R^2\).
+The surface \(S\) is a Coble surface with one boundary curve.  The pairs of Alexeev, Engel, Garza and
+Schaffler, arXiv:2312.03638, §§2.3, 2.4 and 5, are of this kind, with \(R^2=8\) and small
+\(\varepsilon\).
 
 ### Definition 62.4 (dlt pair and dlt model) {#def-dlt-model}
 
