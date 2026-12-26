@@ -859,7 +859,7 @@ Budget: 1h
 Paths: `LeanCategories/Foundation/MonoSums/TensorIsoNaturality.lean`
 Budget: 1h
 
-- [ ] T066 id = "T066"
+- [x] T066 id = "T066"
     order = 61
     prerequisites = ["T047", "T064", "T065"]
     requirements = ["FR-002", "FR-003", "FR-005"]
