@@ -3,3 +3,4 @@
 {"unit": "014/T049", "at": "2026-12-26T01:30:17Z", "what": "candidate", "sha": "70537b54113a5a29b2db4deb086907695a1325e8"}
 {"unit": "014/T049", "at": "2026-12-26T01:30:17Z", "what": "checking", "sha": "70537b54113a5a29b2db4deb086907695a1325e8", "run": "check-1798248851884"}
 {"unit": "014/T049", "at": "2026-12-26T01:45:33Z", "what": "passed", "sha": "70537b54113a5a29b2db4deb086907695a1325e8"}
+{"unit": "014/T049", "at": "2026-12-26T01:45:33Z", "what": "reviewing", "sha": "70537b54113a5a29b2db4deb086907695a1325e8", "review": {"model": "mistralai/mistral-5-flash", "chat": "chat-b4fd3b7501", "commits": {"014/T049": "70537b54113a5a29b2db4deb086907695a1325e8"}}}
