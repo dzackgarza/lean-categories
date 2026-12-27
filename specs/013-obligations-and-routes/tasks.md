@@ -23,6 +23,7 @@ Budget: 4h
 ### Unit 2: T002
 Paths: scripts/check_statement.py, justfile
 Budget: 2h
+Token budget: 4522
 - [ ] T002 id = "T002"
     order = 1
     prerequisites = ["T001"]
