@@ -1,0 +1,2433 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "003-arithmetic-lattice-foundations",
+  "title": "Tasks: Arithmetic lattice foundations at their natural generality",
+  "issue": null,
+  "workflow": "owner-sdd",
+  "requirements": [],
+  "milestones": [
+    {
+      "id": "v1.0",
+      "title": "Tasks: Arithmetic lattice foundations at their natural generality",
+      "deliverable": "Tasks: Arithmetic lattice foundations at their natural generality",
+      "inspect": "see plan.md",
+      "acceptance_cmd": "just test",
+      "budget_hours": 102
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T050"
+      ]
+    },
+    {
+      "id": "U04",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T051"
+      ]
+    },
+    {
+      "id": "U05",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T003"
+      ]
+    },
+    {
+      "id": "U06",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T004"
+      ]
+    },
+    {
+      "id": "U07",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T005"
+      ]
+    },
+    {
+      "id": "U08",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T006"
+      ]
+    },
+    {
+      "id": "U09",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T052"
+      ]
+    },
+    {
+      "id": "U10",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T053"
+      ]
+    },
+    {
+      "id": "U11",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T007"
+      ]
+    },
+    {
+      "id": "U12",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T008"
+      ]
+    },
+    {
+      "id": "U13",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T009"
+      ]
+    },
+    {
+      "id": "U14",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T010"
+      ]
+    },
+    {
+      "id": "U15",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T011"
+      ]
+    },
+    {
+      "id": "U16",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T012"
+      ]
+    },
+    {
+      "id": "U17",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T013"
+      ]
+    },
+    {
+      "id": "U18",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T014"
+      ]
+    },
+    {
+      "id": "U19",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T015"
+      ]
+    },
+    {
+      "id": "U20",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T016"
+      ]
+    },
+    {
+      "id": "U21",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T017"
+      ]
+    },
+    {
+      "id": "U22",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T018"
+      ]
+    },
+    {
+      "id": "U23",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T054"
+      ]
+    },
+    {
+      "id": "U24",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T019"
+      ]
+    },
+    {
+      "id": "U25",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T020"
+      ]
+    },
+    {
+      "id": "U26",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T021"
+      ]
+    },
+    {
+      "id": "U27",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T022"
+      ]
+    },
+    {
+      "id": "U28",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T023"
+      ]
+    },
+    {
+      "id": "U29",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T024"
+      ]
+    },
+    {
+      "id": "U30",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T025"
+      ]
+    },
+    {
+      "id": "U31",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T026"
+      ]
+    },
+    {
+      "id": "U32",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T027"
+      ]
+    },
+    {
+      "id": "U33",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T028"
+      ]
+    },
+    {
+      "id": "U34",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T029"
+      ]
+    },
+    {
+      "id": "U35",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T030"
+      ]
+    },
+    {
+      "id": "U36",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T031"
+      ]
+    },
+    {
+      "id": "U37",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T032"
+      ]
+    },
+    {
+      "id": "U38",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T033"
+      ]
+    },
+    {
+      "id": "U39",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T034"
+      ]
+    },
+    {
+      "id": "U40",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T035"
+      ]
+    },
+    {
+      "id": "U41",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T036"
+      ]
+    },
+    {
+      "id": "U42",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T037"
+      ]
+    },
+    {
+      "id": "U43",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T038"
+      ]
+    },
+    {
+      "id": "U44",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T039"
+      ]
+    },
+    {
+      "id": "U45",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T040"
+      ]
+    },
+    {
+      "id": "U46",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T058"
+      ]
+    },
+    {
+      "id": "U47",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T041"
+      ]
+    },
+    {
+      "id": "U48",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T042"
+      ]
+    },
+    {
+      "id": "U49",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T043"
+      ]
+    },
+    {
+      "id": "U50",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T059"
+      ]
+    },
+    {
+      "id": "U51",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T044"
+      ]
+    },
+    {
+      "id": "U52",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T045"
+      ]
+    },
+    {
+      "id": "U53",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T046"
+      ]
+    },
+    {
+      "id": "U54",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T055"
+      ]
+    },
+    {
+      "id": "U55",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T056"
+      ]
+    },
+    {
+      "id": "U56",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T047"
+      ]
+    },
+    {
+      "id": "U57",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T057"
+      ]
+    },
+    {
+      "id": "U58",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T048"
+      ]
+    },
+    {
+      "id": "U59",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T049"
+      ]
+    },
+    {
+      "id": "U60",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T060"
+      ]
+    },
+    {
+      "id": "U61",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T061"
+      ]
+    },
+    {
+      "id": "U62",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T062"
+      ]
+    },
+    {
+      "id": "U63",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T063"
+      ]
+    },
+    {
+      "id": "U64",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T064"
+      ]
+    },
+    {
+      "id": "U65",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T065"
+      ]
+    },
+    {
+      "id": "U66",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T066"
+      ]
+    },
+    {
+      "id": "U67",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T067"
+      ]
+    },
+    {
+      "id": "U68",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T068"
+      ]
+    },
+    {
+      "id": "U69",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T069"
+      ]
+    },
+    {
+      "id": "U70",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T070"
+      ]
+    },
+    {
+      "id": "U71",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T071"
+      ]
+    },
+    {
+      "id": "U72",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T072"
+      ]
+    },
+    {
+      "id": "U73",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T073"
+      ]
+    },
+    {
+      "id": "U74",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T074"
+      ]
+    },
+    {
+      "id": "U75",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T075"
+      ]
+    },
+    {
+      "id": "U76",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T076"
+      ]
+    },
+    {
+      "id": "U77",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T077"
+      ]
+    },
+    {
+      "id": "U78",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T078"
+      ]
+    },
+    {
+      "id": "U79",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T079"
+      ]
+    },
+    {
+      "id": "U80",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T080"
+      ]
+    },
+    {
+      "id": "U81",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T081"
+      ]
+    },
+    {
+      "id": "U82",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T082"
+      ]
+    },
+    {
+      "id": "U83",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T083"
+      ]
+    },
+    {
+      "id": "U84",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T084"
+      ]
+    },
+    {
+      "id": "U85",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T085"
+      ]
+    },
+    {
+      "id": "U86",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T086"
+      ]
+    },
+    {
+      "id": "U87",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T087"
+      ]
+    },
+    {
+      "id": "U88",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T088"
+      ]
+    },
+    {
+      "id": "U89",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T089"
+      ]
+    },
+    {
+      "id": "U90",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T090"
+      ]
+    },
+    {
+      "id": "U91",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T091"
+      ]
+    },
+    {
+      "id": "U92",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T092"
+      ]
+    },
+    {
+      "id": "U93",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T093"
+      ]
+    },
+    {
+      "id": "U94",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T094"
+      ]
+    },
+    {
+      "id": "U95",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T095"
+      ]
+    },
+    {
+      "id": "U96",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T096"
+      ]
+    },
+    {
+      "id": "U97",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T097"
+      ]
+    },
+    {
+      "id": "U98",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T098"
+      ]
+    },
+    {
+      "id": "U99",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T099"
+      ]
+    },
+    {
+      "id": "U100",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T100"
+      ]
+    },
+    {
+      "id": "U101",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Lattices/**",
+        "LeanCategories/Modules/**",
+        "LeanCategories/LinearAlgebra/**",
+        "LeanCategories/CategoryTheory/**",
+        "LeanCategories/ForMathlib/**",
+        "LeanCategories/Catalogue/**",
+        "LeanCategories/All.lean",
+        "Integration/**",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T101"
+      ]
+    },
+    {
+      "id": "U102",
+      "milestone_id": "v1.0",
+      "paths": [
+        "LeanCategories/Modules/Bilinear/**",
+        "LeanCategories/Catalogue/Semantics/Modules/Bilinear/**",
+        "LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedBilinearInputs/**",
+        "LeanCategories/Catalogue/Registry/ComputationProbes.lean",
+        "Integration/RegistryConsumer/**",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md",
+        "specs/003-arithmetic-lattice-foundations/**",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T102",
+        "T103",
+        "T104"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "description": "[US1] N01, N02: give the $W$-valued form both correlation maps $\\lambda_b$, $\\rho_b$, the",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T002",
+      "description": "[US1] N01\u2013N05: state each comparison among nondegeneracy, fraction-field perfection, the",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T050",
+      "description": "[US1] N28 (FR-034): the scale, norm and volume functors with their theorems, the twist",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T051",
+      "description": "[P] [US1] N29 (FR-035): $D$ and $P$ natural in the value module with $P \\circ D = 2$ on",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T003",
+      "description": "[P] [US1] N03: construct the fibre comparison between the fixed-value category",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T004",
+      "description": "[P] [US1] N08: connect Mathlib's PID structure theorem, `Basis.SmithNormalForm` and the",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T005",
+      "description": "[US1] N06, N07: prove $\\operatorname{Cl}(R) \\cong \\operatorname{Pic}(R)$ for a Dedekind",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T006",
+      "description": "[US1] N04, N05: prove that `metricDual` is `fractionalIdealDual` at $I = R$ and",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T052",
+      "description": "[US1] N30 (FR-036): $\\ell$ with $\\ell(A) = \\max_{\\mathfrak p} \\ell(A_{\\mathfrak p})$, its",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T053",
+      "description": "[US1] N31 (FR-037): $\\operatorname{disc}_b$ and $\\operatorname{disc}_q$ on isometry cores, the",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T007",
+      "description": "[US1] N09: one formed-module theory of primitive embeddings, orthogonal complements,",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T008",
+      "description": "[P] [US1] D25, forms: make orthogonal sum a symmetric monoidal structure on",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T009",
+      "description": "Phase gate: `just test` passes; rows N01\u2013N09 and N28\u2013N31 have every comparison named in",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T010",
+      "description": "[US1] N10: prove the equivalence of $G$-objects on a fixed lattice with homomorphisms",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T011",
+      "description": "[US1] N11: rational isotypic components through Mathlib's `isotypicComponent`; under",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T012",
+      "description": "Phase gate: `just test`; rows N10, N11 closed.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T013",
+      "description": "[P] [US2] N12: the place-indexed realization interface over an arithmetic base:",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T014",
+      "description": "[US2] N12: lattice scalar extension to $R_v$ and formed-space extension to $K_v$ from",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T015",
+      "description": "[P] [US2] N13: prove that the natural-prime and $\\mathbb Z_2$ statements in the source are",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T016",
+      "description": "Phase gate: `just test`; rows N12, N13 closed.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T017",
+      "description": "[P] [US3] N16: define the Hasse invariant on the isometry class of a nondegenerate",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T018",
+      "description": "[P] [US3] N17: make the canonical spinor norm the owner; prove its kernel and",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T054",
+      "description": "[US3] N32 (FR-039): $SO(L)$, $\\widetilde O(L)$ with the image of $O(L) \\to O(A_L, q_L)$,",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T019",
+      "description": "Phase gate: `just test`; rows N16, N17 (except the spinor-genus laws of T025) and the",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T020",
+      "description": "[US2] N14: construct $\\widehat R = \\prod_{v<\\infty} R_v$ and",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T021",
+      "description": "[US2] N14: $\\mathbb A_R$ for an arithmetic base, the comparison with FOUNDATIONS Def. 29.1",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T022",
+      "description": "Phase gate: `just test`; row N14 closed.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T023",
+      "description": "[US2] N15: prove the componentwise characterization of the ring-adelic genus over an",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T024",
+      "description": "[US2] N15: prove the classification of the global isometry classes in a genus by",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T025",
+      "description": "[US3] N17: functorial base change of isometries, and with it symmetry and transitivity of",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T026",
+      "description": "Phase gate: `just test`; rows N15, N17 closed.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T027",
+      "description": "[US3] N18: over a discrete valuation ring, scale and norm ideals, modularity,",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T028",
+      "description": "[US3] D25: the argument half of Milgram's formula,",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T029",
+      "description": "Phase gate: `just test`; row N18 closed.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T030",
+      "description": "[P] [US4] N19: $\\operatorname{sig}_v(L) = (r_v, s_v)$ at each real place of an arithmetic",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T031",
+      "description": "[P] [US4] D25: express the orthogonal subgroup of a scaled lattice so that the sign twist",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T032",
+      "description": "[P] [US4] D25: transport `negativeCone_two_components` along Sylvester's normal form to an",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T033",
+      "description": "[US4] N20: reflective vectors, reflections and reflection subgroups on the general",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T034",
+      "description": "[US4] N21: the hyperbolic plane from its form, $U^{\\perp n}$ by finite orthogonal powers,",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T035",
+      "description": "[P] [US4] N22: the comparison $(L, b) \\mapsto L \\hookrightarrow L_{\\mathbb R}$ with its",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T036",
+      "description": "[US4] N23: the categories $\\mathrm{Fil}^{\\mathrm{fin}}_{\\uparrow}(C)$,",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T037",
+      "description": "[US4] N23: construct $V_{\\mathbb C}/L$ only from complex or Hodge data, keep $L_K/L$ a",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T038",
+      "description": "[US4] FR-030: for each root-imported file named by D23 (genus, completion, dyadic, Hasse,",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T039",
+      "description": "Phase gate: `just test`; rows N19\u2013N23 closed.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T040",
+      "description": "[US4] N24: prove that the class set of a definite genus is finite (input: the Hermite",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T058",
+      "description": "[US4] N24: relate the class set of T040 to the finite adelic double coset of T024,",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T041",
+      "description": "[P] [US4] N25: compare $\\Theta_L$ of `Theta.lean` with Mathlib's analytic lattice, Jacobi",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T042",
+      "description": "Phase gate: `just test`; rows N24, N25 closed.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T043",
+      "description": "[US5] For each finite ADE type: the named lattice from a cited root realization (not from",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T059",
+      "description": "[US5] Prove realization independence and uniqueness up to isometry for each finite ADE",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T044",
+      "description": "[US5] N27: isotropic vectors and subspaces, hyperbolic planes, Witt index and arithmetic",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T045",
+      "description": "[US5] N27: strong approximation with its group, topology, place set and hypotheses,",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T046",
+      "description": "[US5] N27: $O(L)$ infinite for an indefinite rank-two $\\mathbb Z$-lattice with $-\\det G$",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T055",
+      "description": "[US5] N32 (FR-038): Nikulin's Cor. 1.9.4, Thm. 1.10.1 and Cor. 1.10.2, with signature and",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T056",
+      "description": "[US5] N32 (FR-038): Nikulin's Thm. 1.13.2, Cor. 1.13.3, Cor. 1.13.4 and Thm. 1.14.2.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T047",
+      "description": "[US5] N26: define the real-place factor of the Siegel mass expression at",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T057",
+      "description": "[US5] N26: compare the real-place factor of T047 with the finite adelic density",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T048",
+      "description": "[US5] N25: Poisson summation for the real realization of a $\\mathbb Z$-lattice with its",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T049",
+      "description": "Milestone: every row of data-model.md is closed, the spec's success-criteria table is",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T060",
+      "description": "Deliver every fixed public input/object/constructor result of `031-bil-wform@0`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.BilWform.V0.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T061",
+      "description": "Deliver every fixed action/map/mediator/component of `031-bil-wform@0`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.BilWform.V0.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T062",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `031-bil-wform@0` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.BilWform.V0.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T063",
+      "description": "Deliver every fixed public input/object/constructor result of `031-bil-wform@1`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.BilWform.V1.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T064",
+      "description": "Deliver every fixed action/map/mediator/component of `031-bil-wform@1`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.BilWform.V1.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T065",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `031-bil-wform@1` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.BilWform.V1.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T066",
+      "description": "Deliver every fixed public input/object/constructor result of `032-bilin-module@0`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.BilinModule.V0.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T067",
+      "description": "Deliver every fixed action/map/mediator/component of `032-bilin-module@0`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.BilinModule.V0.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T068",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `032-bilin-module@0` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.BilinModule.V0.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T069",
+      "description": "Deliver every fixed public input/object/constructor result of `032-bilin-module@1`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.BilinModule.V1.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T070",
+      "description": "Deliver every fixed action/map/mediator/component of `032-bilin-module@1`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.BilinModule.V1.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T071",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `032-bilin-module@1` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.BilinModule.V1.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T072",
+      "description": "Deliver every fixed public input/object/constructor result of `032-bilin-module@2`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.BilinModule.V2.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T073",
+      "description": "Deliver every fixed action/map/mediator/component of `032-bilin-module@2`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.BilinModule.V2.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T074",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `032-bilin-module@2` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.BilinModule.V2.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T075",
+      "description": "Deliver every fixed public input/object/constructor result of `033-arrows-bilin-module@0`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.ArrowsBilinModule.V0.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T076",
+      "description": "Deliver every fixed action/map/mediator/component of `033-arrows-bilin-module@0`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.ArrowsBilinModule.V0.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T077",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `033-arrows-bilin-module@0` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.ArrowsBilinModule.V0.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T078",
+      "description": "Deliver every fixed public input/object/constructor result of `033-arrows-bilin-module@1`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.ArrowsBilinModule.V1.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T079",
+      "description": "Deliver every fixed action/map/mediator/component of `033-arrows-bilin-module@1`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.ArrowsBilinModule.V1.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T080",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `033-arrows-bilin-module@1` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.ArrowsBilinModule.V1.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T081",
+      "description": "Deliver every fixed public input/object/constructor result of `033-arrows-bilin-module@2`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.ArrowsBilinModule.V2.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T082",
+      "description": "Deliver every fixed action/map/mediator/component of `033-arrows-bilin-module@2`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.ArrowsBilinModule.V2.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T083",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `033-arrows-bilin-module@2` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.ArrowsBilinModule.V2.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T084",
+      "description": "Deliver every fixed public input/object/constructor result of `034-integral-lattice@0`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.IntegralLattice.V0.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T085",
+      "description": "Deliver every fixed action/map/mediator/component of `034-integral-lattice@0`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.IntegralLattice.V0.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T086",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `034-integral-lattice@0` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.IntegralLattice.V0.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T087",
+      "description": "Deliver every fixed public input/object/constructor result of `034-integral-lattice@1`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.IntegralLattice.V1.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T088",
+      "description": "Deliver every fixed action/map/mediator/component of `034-integral-lattice@1`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.IntegralLattice.V1.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T089",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `034-integral-lattice@1` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.IntegralLattice.V1.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T090",
+      "description": "Deliver every fixed public input/object/constructor result of `034-integral-lattice@2`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.IntegralLattice.V2.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T091",
+      "description": "Deliver every fixed action/map/mediator/component of `034-integral-lattice@2`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.IntegralLattice.V2.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T092",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `034-integral-lattice@2` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.IntegralLattice.V2.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T093",
+      "description": "Deliver every fixed public input/object/constructor result of `050-subobjects-bilin-module@0`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.SubobjectsBilinModule.V0.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T094",
+      "description": "Deliver every fixed action/map/mediator/component of `050-subobjects-bilin-module@0`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.SubobjectsBilinModule.V0.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T095",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `050-subobjects-bilin-module@0` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.SubobjectsBilinModule.V0.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T096",
+      "description": "Deliver every fixed public input/object/constructor result of `050-subobjects-bilin-module@1`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.SubobjectsBilinModule.V1.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T097",
+      "description": "Deliver every fixed action/map/mediator/component of `050-subobjects-bilin-module@1`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.SubobjectsBilinModule.V1.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T098",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `050-subobjects-bilin-module@1` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.SubobjectsBilinModule.V1.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T099",
+      "description": "Deliver every fixed public input/object/constructor result of `050-subobjects-bilin-module@2`. For every A-row, implement or reuse its exact dependent telescope and prescribed values, including all lawful structure required by those types. Reuse the pinned actual definitions; each input is a public mathematical value from its named producer. Preserve selected endpoints, operation roles and the row\u2019s own admission hypotheses. Acceptance is the fixed product `CasCatalogue.CategoryVersionChecks.SubobjectsBilinModule.V2.publicInputTelescopes` of every `.Axx.values : .Axx.Values` specified in api-obligations, including all displayed projection/value equalities and selected-model comparisons. An abstract signature or constructor history does not meet it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T100",
+      "description": "Deliver every fixed action/map/mediator/component of `050-subobjects-bilin-module@2`. For each A-row use its explicit typed body, full-family equality or universal construction, and all laws needed to form the actual homomorphism, functor, natural transformation or selected cone. Publish derived bodies via normalized_computation_derivation, retaining exact tagged slots and public computational heads. The source comparison fixes the full parameter domain and actual chosen model; no new atomic native route descriptor supplies a composite. Acceptance is `CasCatalogue.CategoryVersionChecks.SubobjectsBilinModule.V2.lawfulPublicBodies`, the fixed product of every `.Axx.actions : .Axx.Actions .Axx.values` with the exact row equations.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T101",
+      "description": "Prove every fixed remaining law/comparison/admission and publish the whole `050-subobjects-bilin-module@2` interface. Require the first two children and every previous version\u2019s complete per-port obligations. The fixed record contains all universal quantifiers, universal properties, exact comparison maps/inverse equations, separating domains and explicitly demanded extensions, not an implementer-selected sample. Acceptance is `CasCatalogue.CategoryVersionChecks.SubobjectsBilinModule.V2.fullDomainPublication`, with all `.Axx.laws : .Axx.Laws .Axx.values .Axx.actions`, both preceding products, and actual fresh resolution/application of every required public reference and checked body through Integration/RegistryConsumer at the matching compiler/Mathlib/source tuple. Preserve all original broad parent obligations; this version completes only its own entire scope.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T102",
+      "description": "Deliver the complete lawful input/object interface: Bil_R(M,N;W):=M\u2192\u2097[R]N\u2192\u2097[R]W with its existing inclusion/application/admission/evidence. Variable-value formed object is(M,W,b); fixed-value object is(M,b) at W. Their public underlying/value projections return exactly M,W. A formed arrow is(f,\u03b1) with \u03b1(b(x,y))=b\u2032(f(x),f(y)); the fixed-value case has \u03b1=id_W. All lawful object/map types retain their actual source definitions.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T103",
+      "description": "Deliver all public actions and checked bodies: pairing_b(x,y)=b(x)(y); formMap_b:1\u2192Bil_R(M,M;W) is the constant b; quadratic_b(x)=b(x)(x). For selected submodule N\u2264M with i:N\u21aaM, restrictedPairing(x,y)=b(i x)(i y). Application and admission return the same actual bilinear map, requiring additivity/scalar linearity in each argument. Publish the actual checked body for each exact public family, with full parameter types and equality to the existing source definition.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T104",
+      "description": "Prove and publish the complete interface: For all x,x\u2032,y,y\u2032,r, pairing is additive/scalar-linear in each argument; formMap evaluates to b; quadratic is the diagonal composite; restriction commutes with the actual inclusion on both inputs. For every formed map(f,\u03b1), \u03b1(pairing_b(x,y))=pairing_b\u2032(f x,f y); identity/composition preserve this equation. The fixed-value embedding(f,id_W) and carrier comparison retain their actual natural components. Reject a supplied function failing either linearity or formed compatibility, even if its carrier dimensions agree. No lattice or full formed-category version gates these basic selectors.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    }
+  ]
+}

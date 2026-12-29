@@ -1,0 +1,328 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "008-manifolds-hodge-and-periods",
+  "title": "Tasks: Manifolds, Hodge theory and period constructions",
+  "issue": null,
+  "workflow": "owner-sdd",
+  "requirements": [],
+  "milestones": [
+    {
+      "id": "v1.0",
+      "title": "Tasks: Manifolds, Hodge theory and period constructions",
+      "deliverable": "Tasks: Manifolds, Hodge theory and period constructions",
+      "inspect": "see plan.md",
+      "acceptance_cmd": "just test",
+      "budget_hours": 17
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T003"
+      ]
+    },
+    {
+      "id": "U04",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T004"
+      ]
+    },
+    {
+      "id": "U05",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T005"
+      ]
+    },
+    {
+      "id": "U06",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T006"
+      ]
+    },
+    {
+      "id": "U07",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T007"
+      ]
+    },
+    {
+      "id": "U08",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T008"
+      ]
+    },
+    {
+      "id": "U09",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T009"
+      ]
+    },
+    {
+      "id": "U10",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T010"
+      ]
+    },
+    {
+      "id": "U11",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T011"
+      ]
+    },
+    {
+      "id": "U12",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T012"
+      ]
+    },
+    {
+      "id": "U13",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T013"
+      ]
+    },
+    {
+      "id": "U14",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T014"
+      ]
+    },
+    {
+      "id": "U15",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T015"
+      ]
+    },
+    {
+      "id": "U16",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T016"
+      ]
+    },
+    {
+      "id": "U17",
+      "milestone_id": "v1.0",
+      "paths": [],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T017"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "description": "Read through the live library the statements of research D4\u2013D9: Carlson\u2013M\u00fcller-Stach\u2013Peters",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T002",
+      "description": "[US1] FR-001: $\\Omega_T$ as a complex manifold with its two components, the holomorphic",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T003",
+      "description": "[US1] FR-002: arithmetic subgroups, the quotient stack $[\\Omega_T/\\Gamma]$ over complex",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T004",
+      "description": "[P] [US1] FR-003: Heegner divisors with their labels. Files:",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T005",
+      "description": "[US2] FR-004: local systems, the monodromy representation and markings. Files: a new",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T006",
+      "description": "[US2] FR-005: polarized variations of Hodge structure. Files: a new",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T007",
+      "description": "[US2] FR-006: the period map as a morphism of stacks, its marked form and its",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T008",
+      "description": "[US2] FR-007: $T_{\\mathrm{Co}}$, $\\Gamma_{\\mathrm{Co}}$ and the Coble period target.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T009",
+      "description": "[US3] FR-008: rational boundary components, the cusp poset and the Baily\u2013Borel",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T010",
+      "description": "[US3] FR-009: toroidal compactification data. Files: a new `Analytic/Toroidal.lean`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T011",
+      "description": "[US3] FR-010: semifans and semitoroidal compactifications from the source of D8. Files:",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T012",
+      "description": "[US4] FR-011: Kulikov degenerations, monodromy, its logarithm and the type. Files: a new",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T013",
+      "description": "[US4] FR-012: the integral-affine dual complex of a Type III degeneration. Files:",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T014",
+      "description": "[US5] FR-013: $H^2/\\mathrm{torsion}$ with the cup form, $\\operatorname{NS}$,",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T015",
+      "description": "[US5] FR-014: Mordell\u2013Weil lattices by Shioda's height pairing with the rational",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T016",
+      "description": "FR-015: registry rows for the categories of this feature; update the \"Lean realization",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T017",
+      "description": "Milestone: every requirement holds, the success-criteria table is measured at the",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    }
+  ]
+}
