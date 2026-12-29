@@ -42,6 +42,47 @@ The formal registry supplies the typed mathematics. The common contract
 retains the computational versions on the actual resolved ports and does
 not introduce new meanings of the formal declarations.
 
+## Results and checks
+
+Each row identifies the calculation or development operation that its tasks support. The [task list](tasks.md) gives the examples, negative controls and acceptance commands. The version 0 rows retain the work already demonstrated.
+
+| Milestone | Result | Tasks | Hours |
+| --- | --- | --- | ---: |
+| v0.1 | Edit a declaration and trace the feedback to the exact source | T001, T002, T003, T342, T343, T344, T345, T346, T347, T348 | 20 |
+| v0.2 | Name the objects in a finite diagram | T030, T031 | 4 |
+| v0.3 | Resolve multiplication and addition throughout the algebra tower | T004, T005 | 4 |
+| v0.4 | Compute direct and inverse images of subsets | T012, T013, T084 | 6 |
+| v2.4 | Inspect successive library edits in one resident Lean session | T364, T600, T351, T350, T601, T349, T352, T602, T360, T605 | 33 |
+| v2.5 | Reproduce the build and trust checks for a particular library revision | T353, T603, T354, T355, T358, T604, T359, T357, T356, T361, T362, T363, T088 | 39 |
+| v2.740 | Evaluate finite subsets, strings and maps from literals | T089, T606 | 8 |
+| v2.741 | Use the integers as a countable set | T665, T095 | 2.5 |
+| v2.6 | Reject an operation on objects lacking its required structure | T083, T087, T079, T607 | 16 |
+| v2.742 | Recover products, automorphism groups and stabilizers from categorical data | T082, T085, T086 | 9 |
+| v2.7 | Prove or refute primality, invertibility and polynomial identities | T080, T608, T081 | 12 |
+| v2.743 | Certify nonvanishing and regularity of real functions | T609, T610, T042 | 10 |
+| v2.22 | Read the same map or subset through its different presentations | T700, T007, T009, T011, T611, T025 | 15 |
+| v2.744 | Interpret numerals, subtraction and arithmetic progressions in their domains | T015, T017, T612, T039 | 12 |
+| v2.745 | Construct polynomial rings on several variables and compute their dimension | T636, T637, T021 | 2.5 |
+| v2.746 | Change the value module of a lattice form | T710, T711, T029 | 4.5 |
+| v2.747 | Resolve written forms and binders through their registered operations | T019, T626, T027, T615 | 14 |
+| v2.23 | Form opposite and slice categories and interpret relative Spec | T727, T023, T728, T613, T035, T617 | 14.5 |
+| v2.748 | Restrict an object or a category by evidence of a property | T729, T614, T725, T726, T033, T616 | 10.5 |
+| v2.24 | Carry a chosen generating family, basis or free cover through a calculation | T037, T618, T619 | 12 |
+| v2.749 | Forget order structure and compare the order types of well-orders | T712, T713, T717, T041, T714, T715, T716, T620, T621, T622 | 16 |
+| v2.29 | Finite limits, colimits and images of sets with their mediators | T718, T719, T720, T721, T434, T723, T623, T722, T435, T724, T624, T436 | 18.5 |
+| v2.33 | Powers of cardinals and the order by embeddings | T640, T065, T641, T625 | 7 |
+| v2.71 | Ring operations and the scalar action in every universe | T638, T639, T064 | 4 |
+| v3.1 | Approximate real and complex values by rationals at a requested precision | T643, T066, T644, T627 | 7 |
+| v3.740 | Recover a factorization and greatest common divisor up to associates | T645, T646, T068, T647, T069, T648, T649, T630 | 9.5 |
+| v3.741 | Find polynomial roots with multiplicity and select a square-root branch | T642, T067, T650, T651, T070, T652, T653, T629, T654, T628 | 14.5 |
+| v3.742 | Truncate a power series and extend its coefficients | T655, T071, T656, T072 | 4.5 |
+| v3.2 | Recover the rank and kernel of a linear map given by a formula | T657, T073, T658, T659, T074, T660, T631, T663, T076 | 11.5 |
+| v3.743 | Relate a cyclic module to its annihilator and generators | T661, T075, T662, T632, T078, T664, T633 | 12 |
+| v3.86 | Forget scheme and metric structure through topological spaces | T046, T634 | 6 |
+| v4.740 | View an ideal as a subobject of the regular module | T703, T701, T702, T048, T050 | 7 |
+| v4.1 | Recover the module and base ring of a bilinear or quadratic form | T704, T705, T052, T706, T054, T056, T635 | 12 |
+| v4.741 | Recover the integral lattice of a cusp or a lattice with additional properties | T707, T058, T708, T060, T709, T062 | 6.5 |
+
 ## Technical Context
 
 **Feedback loop (issue #248)**: The bundled tools are `lean-beam` 0.2.0 and `lean-beam-mcp` in
@@ -1199,7 +1240,7 @@ Each requirement adds a structural edge that the [computational milestones](http
 
 | Requirement | Issue | Files and rows | Consumer (lean-cas-dsl) |
 | --- | --- | --- | --- |
-| FR-022 | #201 | `Sem/Exceptional/CatalogueRegistration.lean`: `cat.crystals` with a non-opaque expression; a structural functor row to `cat.sets` declared by `crystalsToSets` (`Exceptional/Mathlib.lean:153`); delete `oport.crystals.sets` | T225, before the V3 task of `cat.crystals` |
+| FR-022 | #201 | `Sem/Exceptional/CatalogueRegistration.lean`: `cat.crystals` with a non-opaque expression; a structural functor row to `cat.sets` declared by `crystalsToSets` (`Exceptional/Mathlib.lean:153`); delete `oport.crystals.sets` | [Version 5 T044](../018-version-5/tasks.md) joins the crystal capability in v5.46, before its operations are formalized. |
 | FR-023 | #202 | `Sem/Foundation/`: `cat.topological_spaces` (Mathlib `TopCat`) with its structural forget; `Sem/Algebra/Schemes.lean`: structural `fun.schemes.space` declared by `Scheme.forgetToTop` | T226, before the V3 task of `cat.schemes` |
 | FR-024 | #203 | `Sem/Modules/Operations.lean`: structural functor from the ideal inclusion preorder `cat.ideal_inclusions_r` to `cat.subobjects_modules_r` at the regular module, with the core comparison to `cat.ideals_r` | T227, before Ideals V1 (T252) |
 | FR-025 | #204 | `Reg/Semantic.lean` `SemanticState.structuralEdges` (`:1680-1693`): derive `refine(B, c) → B`; the immediate-functor validation (`validateImmediateFunctor`) refuses a row equal to it | T228, before the V3 task of the first refined category of forms over rings |

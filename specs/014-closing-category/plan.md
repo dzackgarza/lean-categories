@@ -12,7 +12,7 @@
 | T004 | registry rows of the categories, functors, constructors and obligations | 4h |
 | T006 | regions, cells, route answers, tests of the rows, publication | 3h |
 
-T002 comes first because the document is what the author of the other tasks reads. The six tasks after it are done one after the other by the same role, each in a fresh workspace. One push, after T006. The complete task texts are in [records/v1.19.md](records/v1.19.md).
+T002 comes first because the document is what the author of the other tasks reads. The category and preservation laws (T002, T001, T007) form v1.27; subsets, inverses and counting (T003) form v1.28; disjoint union and the complete registry publication (T005, T004, T006) form v1.19. These three outcomes run in that dependency order. Each publishes after its last task and the passing push check. The complete task texts remain in [records/v1.19.md](records/v1.19.md); the task list records their milestone assignments.
 
 ## Files
 

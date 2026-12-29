@@ -576,29 +576,23 @@ after the number marks the parts that this repository pushes separately.
 
 | Milestone | Tasks | Content |
 | --- | --- | --- |
-| v1.1 | T041 | The tests of the monoid operations compile at the present Mathlib revision. |
-| v1.3a | T001 to T008, T024, T025, T042 | A push check that compiles every outgoing module and all its importers in one run, and the initial interface: finite sets, isomorphisms, cardinality, arrows, sums, products, pointed sets, free pointing, the fixed coslice, their bodies, laws and names. |
-| v1.3b | T040, T011 | One Lean toolchain and one Mathlib revision for all repositories, and the separate package that reads the pushed interface. |
-| v1.15 | T020 | The snapshot of the published rows with which later mathematics is compared. |
-| v1.17a | T009, T021 | The diagonal of a pointed set, for the frozen consumer. |
-| v1.17b | T010, T608, T022 | The category of arrows of pointed sets with its two functors, its composed operation and the obligations. |
-| v1.18a | T012 | The publication of both extensions. |
-| v1.18b | T605, T023, T016, T606 | The import of that publication by a separate package, the final baseline, and the choice of two further pieces of mathematics after it is fixed. |
-| v1.18c | T017 | Their proofs and additive publication. |
-| v1.18d | T607 | The import of the last publication by a separate package. |
+| v1.3b | T041, T042, T001 to T008, T024, T025, T040, T011 | The transport interface is applied from a clean, separate package at the exact candidate revision. |
+| [013 v1.14](../013-obligations-and-routes/tasks.md) | T016, T049 | The preferred module choice and the formal registry baseline are published together before the independent extensions. |
+| v1.17b | T009, T021, T010, T608, T022, T012, T605 | The consumer applies the diagonal and pointed-arrow operations and verifies the complete additive extension. |
+| v1.18b | T023, T016, T606, T017, T607 | The frozen extensions are consumed, two new constructions are chosen and proved, and the separate package uses both from the completed revision. |
 
 The tasks T013, T014, T015, T018 and T019, which record timings and keep a resident
 Lean process, are in version 2. No task that writes mathematics has one of them as a
 prerequisite. The tasks T026, T028, T029 and T031 to T033 test pairs of categories that
 differ by chosen data, such as finite sets with and without an order of the elements, and
-are in version 2 as well, after the mathematics that they use. T030 is the same test in
-version 3 and T034 for bilinear modules with and without a basis in version 4, each with
-the constructions that it uses. The functors of these tests pass the
+are in version 2 as well, after the mathematics that they use. [T030](../016-version-3/tasks.md)
+joins the ordinal capability of v3.9, and [T034](../017-version-4/tasks.md)
+joins the based-lattice capability of v4.38. The functors of these tests pass the
 report of parallel routes of [feature 013](../013-obligations-and-routes/).
 
 Each published part that registers rows has a file in `LeanCategories/Demo/` whose output shows the values
-of its constructions in mathematical notation: `PointedSets.lean` (v1.3a),
-`Diagonal.lean` (v1.17a), `Arrows.lean` (v1.17b) and `Independent.lean` (v1.18c). It is
+of its constructions in mathematical notation: `PointedSets.lean` (v1.3b),
+`Diagonal.lean` (v1.17b), `Arrows.lean` (v1.17b) and `Independent.lean` (v1.18b). It is
 run with `lake env lean`.
 
-T001 to T023 keep their meaning. Each task is one unit and one commit. A package can import only a pushed revision; T605, T604 and T607 therefore stand in the milestone after the publication that they import (T012, T013 and T017). The number T027 is not used again: the shared commit check, to which `just test-commit` delegates, already refuses an introduced linter warning, and ai-review-ci 005 T009 adds the declaration linters to it.
+T001 to T023 keep their meaning except that the formal baseline task T020 is now [013 T049](../013-obligations-and-routes/tasks.md), after the preferred module choice. Each task is one unit and one commit. The published transport interface containing T012 precedes T605. T604 and T607 consume the exact completed commits of T013 and T017 from the local repository or its held-unit branch. Their consumer checks occur before publication of the milestones that contain those commits. The number T027 is not used again: the shared commit check, to which `just test-commit` delegates, already refuses an introduced linter warning, and ai-review-ci 005 T009 adds the declaration linters to it.

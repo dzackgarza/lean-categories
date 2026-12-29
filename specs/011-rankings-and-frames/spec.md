@@ -1,6 +1,6 @@
 # Rankings, product traversal and frames
 
-**Status:** required in version 1, milestones v1.6, v1.8, v1.14 and v1.17. **Depends on:** `010-public-api-functorial-transport` v1.3 (T011); from T020 on also `013-obligations-and-routes` T011.
+**Status:** required in version 1, milestones v1.6, v1.20, v1.21, v1.8, v1.22, v1.23, v1.14, v1.26 and v1.17 in dependency order. **Depends on:** `010-public-api-functorial-transport` v1.3b (T011); from T020 on also `013-obligations-and-routes` T011.
 
 This feature supplies the mathematics of enumerated sets, of their finite powers, and of the enumeration of a module through a chosen basis. All signatures and laws are in [interface.md](interface.md). The items it formalizes are those of the catalogue files `046-enumerated-sets`, `045-countable-sets`, `001-sets`, `054-based-module`, `056-coord` and `053-based-module-indexed` in `specs/012-category-interfaces/items/`.
 

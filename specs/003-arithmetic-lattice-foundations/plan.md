@@ -34,7 +34,7 @@ owner; `just test-push` at the end of each milestone; CI `just test-ci`
 **Performance Goals**: tier-1 loop of each change under 300 s (constitution E1, E4)
 **Constraints**: one Lean process through the machine-wide admission mechanism (see E10); no `sorry`, no project axiom
 (M3); source statements read from the live library (002 research D16)
-**Scale/Scope**: 32 owner rows; 9 foundation phases and 4 theorem programmes
+**Scale/Scope**: 32 owner rows; formed and arithmetic foundations, five category interfaces and four theorem programmes
 
 ## Constitution Check
 
@@ -42,7 +42,7 @@ owner; `just test-push` at the end of each milestone; CI `just test-ci`
 | --- | --- | --- |
 | M1 | All mathematics is declared here, from the cited sources | pass |
 | M2 | Each statement is read from its source; no easier statement replaces a requested one | Contract O; D21 |
-| M3 | No `sorry`, no project axiom | Contract O; phase gates |
+| M3 | No `sorry`, no project axiom | Contract O and the axiom audit |
 | M4 | One owner per notion at its generating category; specializations by comparison | data-model.md; Contract O |
 | M5 | Total operations; no division by 2 without invertibility | FR-006; D8 |
 | M6 | Chosen structures (bases, frames, diagonalizations, homomorphisms) are data, never owners of invariants | FR-017, FR-018; D13, D14 |
@@ -93,27 +93,45 @@ The subtraction of the vault plan from the source at `533e9259`. Evidence is the
 | named lattices | `Standard.lean`, `RootLattice.lean`, `ADERealization.lean`; $E_8$ comparison `LeanCategoriesSpherePacking/E8/Comparison.lean` | generic-construction derivations of invariants; realization independence |
 | presentations | `CoordLatticeCat`, `TruncatedResolutions.lean` | $\mathbf{SymMat}_n$, $\operatorname{Gram}_n$ and their equivalence; arbitrary-index coordinate lattices; framed lattice pullbacks |
 
-## Phases and order
+## Arithmetic results and their consumers
 
-The milestones and units of [tasks.md](tasks.md) give the execution order; the phases below group
-the requirements by owner row. New tasks T500 to T546 belong to the phase of the task they extend.
+The [owner table](data-model.md) fixes the declarations and comparison theorems for
+N01–N32. [The plan](plan.json) orders tasks by the results they use. A task numbered
+T500 or higher contributes to the same mathematical outcome as its parent task.
 
-| Phase of tasks.md | Content | Owner rows | Gate to leave |
-| --- | --- | --- | --- |
-| 1 | projective formed arithmetic | N01–N09, N28–N31 | every comparison of the rows proved; `just test` |
-| 2 | equivariant arithmetic | N10, N11 | same |
-| 3 | places and completions | N12, N13 | same |
-| 4 | canonical local invariants | N16, N17, N32 (subgroup tower) | same |
-| 5 | ring and field adeles | N14 | same |
-| 6 | genus | N15 | same |
-| 7 | local classification | N18 | same |
-| 8 | signatures, reflections, named lattices, analytic and Hodge realization, surface | N19–N23 | same |
-| 9 | definite theory | N24, N25 | same |
-| 10–13 | theorem programmes: ADE, indefinite with Nikulin theory, Siegel, theta modularity | N20, N21, N24–N27, N32 | each programme's success criteria |
+| Milestones | Result and decisive comparison |
+| --- | --- |
+| v4.11–v4.13 | Formed modules, determinant and discriminant data, primitive embeddings and equivariant gluing. Check N01–N08 and N28–N31 at T009. T508 proves the overlattice formula A_M ≅ Γ^⊥/Γ used by feature 002 T112. T012 checks N09–N11. |
+| v4.14–v4.18 | Clients can use forms with varying and fixed values, arrows, integral lattices and subobjects on their full declared domains. Each comparison includes constructors, actions, laws and use from `Integration/RegistryConsumer`. |
+| v4.19–v4.22 | Places and completions lead to adeles, rational forms and their local invariants, genera and local classification (N12–N18, N32). Compare the real and finite factors and check the dyadic cases. |
+| v4.23–v4.24 | Construct and compare signatures, reflections, named lattices, real realizations, Hodge structures and period domains (N19–N23). [Feature 005](../005-catalogue-foundation-and-release/plan.md) can package the lattice arithmetic of N04, N05, N09 and N21 once T009, T012 and T525 are available. |
+| v4.25–v4.29 | Compare definite and indefinite genera, apply Nikulin's theorems, compute masses and identify the modular form of a lattice theta series. The examples test the full conclusions of N20, N21, N24–N27 and N32. |
 
-Phase order follows the vault dependency spine (formed and projective semantics; duality; completions
-and equivariance; adeles; genus; Hasse and spinor; classification; consumers). Phases 2 and 4 need only
-Phase 1, and Phase 3 needs Phase 1 and T010; inside a phase, a task follows only the tasks whose results it uses (constitution M11).
+Use one `example` for every comparison and separating case in
+`LeanCategories/Lattices/Valued/Checks/*.lean` or `LeanCategories/Hodge/Checks.lean`.
+The library takes ADE lattices and E₈ negative definite. Thus
+Λ_K3 = U^{⊥3} ⊥ E₈^{⊥2} has signature (3,19). Comparisons with the positive
+root lattices of the catalogue must include the twist L ↦ L(−1) (research D4).
+
+The module inputs are `025.linear-map`, `025.apply`, `026.compose`, `025.kernel`,
+`025.image`, `028.span` and `028.rank`. Closed structure uses `025.hom-module`,
+`025.tensor-hom-adjunction`, `025.evaluation-pairing` and `025.multilinear-map`.
+For 031–034 and 050 use the [fixed API statements](../010-public-api-functorial-transport/api-obligations.md)
+and [version domains](../010-public-api-functorial-transport/downstream-owners.md).
+
+The approved task paths and estimates are in [plan.json](plan.json). [tasks.md](tasks.md)
+shows each outcome with its tasks, evidence and acceptance command. Check an affected
+file with `just test-file FILE`, then run `just test-commit` on the staged work.
+A missing result needs a fresh run. Each milestone requires `just test-push` and
+the CI run of `just test-ci`. Resolve errors, placeholders, deprecated names and lint
+warnings before accepting the result.
+
+Import new definitions in `LeanCategories/All.lean` and add the corresponding entries
+to `FOUNDATIONAL_DEFINITIONS.tsv` and `corpus/foundational-corpus-mapping-*.md`.
+A catalogue item names the declaration to reuse in the generated interface.
+
+For a unit specified in `records/units/` the dependent task adds the import,
+definition index and corpus mapping when it incorporates the result.
 
 ## Unit contract
 
@@ -141,7 +159,7 @@ owner or comparison:
    declaration realizes a corpus unit, add the unit's mapping row with `[realized]` and regenerate
    the definition index and the frontier in the same commit (constitution M11; 002 Contract D).
 7. Check: tier 1 on the changed modules; the row's comparisons named in the commit; the axiom
-   audit admits only the standard axioms at the phase gate.
+   audit admits only the standard axioms at each milestone.
 8. Review: a reviewer who did not write the change compares the statements with the sources
    (002 plan.md Contract R).
 

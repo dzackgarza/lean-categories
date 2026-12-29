@@ -197,7 +197,7 @@ poset elaborate; the stack condition is a theorem.
 
 ## Assumptions
 
-- The generated interface tasks of `v3.86–v3.94` deliver schemes, relative Proj, quasi-coherent and
+- The [generated scheme interfaces](../016-version-3/tasks.md) deliver schemes, relative Proj, quasi-coherent and
   dualizing sheaves, Weil and Cartier divisors and the registry rows of `cat.schemes`,
   `cat.schemes_over` and $\mathbf{Sch} \to \mathbf{Top}$; this feature consumes them.
 - This feature is a consumer intake (research D1).

@@ -31,15 +31,15 @@
       "id": "v2.106",
       "title": "Modules with a chosen free and torsion part",
       "deliverable": "the category of certified modules over an integral domain and the classification of seven operations on it, with counterexamples",
-      "inspect": "open LeanCategories/Modules/FreeTorsionSplittingTests.lean: \u2124\u00b2 \u2295 \u2124/6 is certified, the ideal (2, 1+\u221a\u22125) of \u2124[\u221a\u22125] is not, and each of the seven operations has its theorem",
+      "inspect": "open LeanCategories/Modules/FreeTorsionSplittingTests.lean: ℤ² ⊕ ℤ/6 is certified, the ideal (2, 1+√−5) of ℤ[√−5] is not, and each of the seven operations has its theorem",
       "acceptance_cmd": "just test-push",
-      "budget_hours": 36
+      "budget_hours": 35
     },
     {
       "id": "v3.107",
-      "title": "Complete registry of the algebraic categories",
-      "deliverable": "the check that each category of requirements FR-001 to FR-008 has its registry row and reaches the category of sets, with the measured success criteria",
-      "inspect": "open LeanCategories/Catalogue/Registry/SnapshotTests.lean for the list of rows and specs/009-algebraic-category-catalogue/spec.md for the measured table",
+      "title": "Trace an algebraic object to its underlying set",
+      "deliverable": "A client can look up each algebraic category in FR-001 through FR-008, recover its declarations and follow a composite of registered functors to `cat.sets`. The chosen splitting and its underlying module each have a route.",
+      "inspect": "Check each `snap.findEntry?` and `snap.declarationNames?` assertion in `LeanCategories/Catalogue/Registry/SnapshotTests.lean`. Trace the routes from modules with chosen data and from finitely generated abelian groups with and without a decomposition. Compare `FOUNDATIONS.md` with the measured table in `spec.md`.",
       "acceptance_cmd": "just test-push",
       "budget_hours": 6
     }
@@ -52,7 +52,7 @@
         "LeanCategories/Modules/FreeTorsionSplitting.lean",
         "specs/009-algebraic-category-catalogue/tasks.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "open-standard",
       "task_ids": [
         "T509"
@@ -78,7 +78,7 @@
         "LeanCategories/Modules/FreeTorsionSplittingCriterion.lean",
         "specs/009-algebraic-category-catalogue/tasks.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "open-high",
       "task_ids": [
         "T511"
@@ -279,7 +279,7 @@
   "tasks": [
     {
       "id": "T509",
-      "description": "Define modules with a chosen free and torsion part. Agent: open-standard. Let `R` be an integral domain. A certified module is an `R`-module `M` with a free module `F` of finite rank, a torsion module `T` and an isomorphism `\u03c6 : F \u00d7 T \u2243 M`. A morphism is a linear map of the underlying modules. The functor that forgets the splitting is fully faithful, and `HasFreeTorsionSplitting` is its essential image. The category is the domain of the algorithms that return a splitting, for example the Smith normal form. The record gives the text of the file, the hints and the check. Full text: [records/units/T509.md](records/units/T509.md).",
+      "description": "Define modules with a chosen free and torsion part. Agent: open-standard. Let `R` be an integral domain. A certified module is an `R`-module `M` with a free module `F` of finite rank, a torsion module `T` and an isomorphism `φ : F × T ≃ M`. A morphism is a linear map of the underlying modules. The functor that forgets the splitting is fully faithful, and `HasFreeTorsionSplitting` is its essential image. The category is the domain of the algorithms that return a splitting, for example the Smith normal form. The record gives the text of the file, the hints and the check. Full text: [records/units/T509.md](records/units/T509.md).",
       "prerequisites": [],
       "requirements": [
         "FR-002"
@@ -289,7 +289,7 @@
     },
     {
       "id": "T510",
-      "description": "Identify the torsion submodule of a product. Agent: open-high. Let `M` be an `R`-module with torsion submodule `t(M)`. (1) If `M / t(M)` is projective, then `M \u2243 M / t(M) \u00d7 t(M)`; `R` is any commutative ring. (2) Let `R` be an integral domain, `F` torsion-free, `T` torsion and `e : F \u00d7 T \u2243 M`. Then `t(M)` is the image of `T`, and `M / t(M) \u2243 F`. The statements hold for modules that are not finitely generated and are independent of the category of T509. The record gives the text of the file, the hints and the check. Full text: [records/units/T510.md](records/units/T510.md).",
+      "description": "Identify the torsion submodule of a product. Agent: open-high. Let `M` be an `R`-module with torsion submodule `t(M)`. (1) If `M / t(M)` is projective, then `M ≃ M / t(M) × t(M)`; `R` is any commutative ring. (2) Let `R` be an integral domain, `F` torsion-free, `T` torsion and `e : F × T ≃ M`. Then `t(M)` is the image of `T`, and `M / t(M) ≃ F`. The statements hold for modules that are not finitely generated and are independent of the category of T509. The record gives the text of the file, the hints and the check. Full text: [records/units/T510.md](records/units/T510.md).",
       "prerequisites": [],
       "requirements": [
         "FR-002"
@@ -299,7 +299,7 @@
     },
     {
       "id": "T511",
-      "description": "Prove the criterion for a free torsion splitting. Agent: open-high. Let `R` be an integral domain. An `R`-module `M` has a splitting `M \u2243 F \u00d7 T` with `F` free of finite rank and `T` torsion exactly when `M` modulo its torsion submodule is free of finite rank. The criterion does not mention a choice, so it decides whether a module has a splitting. T004 uses it for `\u2124`, `\u2124/6` and `\u211a`. The record gives the text of the file, the hints and the check. Full text: [records/units/T511.md](records/units/T511.md).",
+      "description": "Prove the criterion for a free torsion splitting. Agent: open-high. Let `R` be an integral domain. An `R`-module `M` has a splitting `M ≃ F × T` with `F` free of finite rank and `T` torsion exactly when `M` modulo its torsion submodule is free of finite rank. The criterion does not mention a choice, so it decides whether a module has a splitting. T004 uses it for `ℤ`, `ℤ/6` and `ℚ`. The record gives the text of the file, the hints and the check. Full text: [records/units/T511.md](records/units/T511.md).",
       "prerequisites": [
         "T509",
         "T510"
@@ -312,7 +312,7 @@
     },
     {
       "id": "T004",
-      "description": "Test the free torsion splitting on \u2124, \u2124/6 and \u211a. T509 defines the category `CertifiedModule R` with its forgetful functor and the property `HasFreeTorsionSplitting`, T510 identifies the torsion submodule of a product, and T511 proves `hasFreeTorsionSplitting_iff`: M has a splitting exactly when M / torsion M is free of finite rank. New file `Modules/FreeTorsionSplittingTests.lean`: \u2124 is the module of a certified module with T = 0, \u2124/6 is one with F = 0, and \u211a over \u2124 has no splitting. For \u211a use T511: \u211a is torsion-free, so \u211a / torsion \u211a \u2245 \u211a, and \u211a is not finite over \u2124, because each element of a finite \u2124-algebra is integral (`Algebra.IsIntegral`) and the integers are integrally closed in \u211a (`IsIntegrallyClosed.isIntegral_iff`), while 1/2 is not an integer. Import the four modules in `LeanCategories/All.lean`.",
+      "description": "Test the free torsion splitting on ℤ, ℤ/6 and ℚ. T509 defines the category `CertifiedModule R` with its forgetful functor and the property `HasFreeTorsionSplitting`, T510 identifies the torsion submodule of a product, and T511 proves `hasFreeTorsionSplitting_iff`: M has a splitting exactly when M / torsion M is free of finite rank. New file `Modules/FreeTorsionSplittingTests.lean`: ℤ is the module of a certified module with T = 0, ℤ/6 is one with F = 0, and ℚ over ℤ has no splitting. For ℚ use T511: ℚ is torsion-free, so ℚ / torsion ℚ ≅ ℚ, and ℚ is not finite over ℤ, because each element of a finite ℤ-algebra is integral (`Algebra.IsIntegral`) and the integers are integrally closed in ℚ (`IsIntegrallyClosed.isIntegral_iff`), while 1/2 is not an integer. Import the four modules in `LeanCategories/All.lean`.",
       "prerequisites": [
         "T509",
         "T510",
@@ -321,24 +321,24 @@
       "requirements": [
         "FR-002"
       ],
-      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: \u2124 is certified with T = 0, \u2124/6 with F = 0, and \u211a over \u2124 has no splitting because \u211a is torsion-free and is not free of finite rank.",
+      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: ℤ is certified with T = 0, ℤ/6 with F = 0, and ℚ over ℤ has no splitting because ℚ is torsion-free and is not free of finite rank.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T500",
-      "description": "Construct the direct sum of certified modules with F = F\u2081 \u00d7 F\u2082, T = T\u2081 \u00d7 T\u2082 and \u03c6 the direct sum of \u03c6\u2081 and \u03c6\u2082 after the exchange of the middle factors, and prove that it is the biproduct in the category, so that `forget` preserves it. Prove that finitely generated modules over a principal ideal domain have a splitting, by Mathlib `Module.equiv_free_prod_directSum`.",
+      "description": "Construct the direct sum of certified modules with F = F₁ × F₂, T = T₁ × T₂ and φ the direct sum of φ₁ and φ₂ after the exchange of the middle factors, and prove that it is the biproduct in the category, so that `forget` preserves it. Prove that finitely generated modules over a principal ideal domain have a splitting, by Mathlib `Module.equiv_free_prod_directSum`.",
       "prerequisites": [
         "T004"
       ],
       "requirements": [
         "FR-002"
       ],
-      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: \u2124\u00b2 \u2295 \u2124/6 is certified with F of rank 2 and T = \u2124/6.",
+      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: ℤ² ⊕ ℤ/6 is certified with F of rank 2 and T = ℤ/6.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T501",
-      "description": "Let R = \u2124[\u221a\u22125] (`Zsqrtd (-5)`), w = 1 + \u221a\u22125 and I = (2, w). Prove: R is an integral domain; R/I has 2 elements; a generator x + y\u221a\u22125 of I would satisfy x\u00b2 + 5y\u00b2 = 2, which has no integer solution; hence I is not principal. Prove that I is torsion-free, so that a certificate has T = 0 and I would be free of rank 1, hence principal. Conclude `\u00ac HasFreeTorsionSplitting I`, for every choice of F and T and not only for T = 0.",
+      "description": "Let R = ℤ[√−5] (`Zsqrtd (-5)`), w = 1 + √−5 and I = (2, w). Prove: R is an integral domain; R/I has 2 elements; a generator x + y√−5 of I would satisfy x² + 5y² = 2, which has no integer solution; hence I is not principal. Prove that I is torsion-free, so that a certificate has T = 0 and I would be free of rank 1, hence principal. Conclude `¬ HasFreeTorsionSplitting I`, for every choice of F and T and not only for T = 0.",
       "prerequisites": [
         "T004"
       ],
@@ -346,72 +346,72 @@
         "FR-002",
         "FR-003"
       ],
-      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes with `\u00ac HasFreeTorsionSplitting` for the ideal (2, 1+\u221a\u22125).",
+      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes with `¬ HasFreeTorsionSplitting` for the ideal (2, 1+√−5).",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T005",
-      "description": "Kernels and images. Let R be a principal ideal domain and M certified. Prove `submodule_hasSplitting`: each submodule N of M has a splitting. Proof: N \u2229 torsion M is the torsion of N, and N modulo it embeds into M / torsion M, which is free of finite rank, and submodules of a free module of finite rank over a principal ideal domain are free of finite rank. T needs no finiteness. Deduce that the kernel and the image of each linear map between certified modules have splittings.",
+      "description": "Kernels and images. Let R be a principal ideal domain and M certified. Prove `submodule_hasSplitting`: each submodule N of M has a splitting. Proof: N ∩ torsion M is the torsion of N, and N modulo it embeds into M / torsion M, which is free of finite rank, and submodules of a free module of finite rank over a principal ideal domain are free of finite rank. T needs no finiteness. Deduce that the kernel and the image of each linear map between certified modules have splittings.",
       "prerequisites": [
         "T500"
       ],
       "requirements": [
         "FR-003"
       ],
-      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: for f : \u2124\u00b2 \u2295 \u2124/6 \u2192 \u2124, f(a, b, c) = 2a, the kernel is certified with a free part of rank 1 and torsion \u2124/6.",
+      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: for f : ℤ² ⊕ ℤ/6 → ℤ, f(a, b, c) = 2a, the kernel is certified with a free part of rank 1 and torsion ℤ/6.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T502",
-      "description": "Cokernels. Let R be a principal ideal domain and f : M \u2192 M' a linear map between certified modules. Prove `cokernel_hasSplitting`: Q = M'/im f modulo torsion is a quotient of M'/torsion M', hence finitely generated and torsion-free, hence free of finite rank; apply `hasFreeTorsionSplitting_iff`.",
+      "description": "Cokernels. Let R be a principal ideal domain and f : M → M' a linear map between certified modules. Prove `cokernel_hasSplitting`: Q = M'/im f modulo torsion is a quotient of M'/torsion M', hence finitely generated and torsion-free, hence free of finite rank; apply `hasFreeTorsionSplitting_iff`.",
       "prerequisites": [
         "T005"
       ],
       "requirements": [
         "FR-003"
       ],
-      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: the cokernel of \u2124 \u2192 \u2124\u00b2, 1 \u21a6 (2, 4), is \u2124 \u2295 \u2124/2.",
+      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: the cokernel of ℤ → ℤ², 1 ↦ (2, 4), is ℤ ⊕ ℤ/2.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T503",
-      "description": "Tensor products. For certified M and M' over an integral domain construct the certificate of M \u2297 M' with free part F \u2297 F' and torsion part (F \u2297 T') \u00d7 (T \u2297 F') \u00d7 (T \u2297 T'). A tensor product with a torsion module is torsion, since a finite sum of pure tensors is killed by a product of nonzero elements. No hypothesis on R beyond the domain is needed.",
+      "description": "Tensor products. For certified M and M' over an integral domain construct the certificate of M ⊗ M' with free part F ⊗ F' and torsion part (F ⊗ T') × (T ⊗ F') × (T ⊗ T'). A tensor product with a torsion module is torsion, since a finite sum of pure tensors is killed by a product of nonzero elements. No hypothesis on R beyond the domain is needed.",
       "prerequisites": [
         "T500"
       ],
       "requirements": [
         "FR-003"
       ],
-      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: (\u2124 \u2295 \u2124/4) \u2297 (\u2124 \u2295 \u2124/6) has free part \u2124 and torsion \u2124/6 \u2295 \u2124/4 \u2295 \u2124/2.",
+      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: (ℤ ⊕ ℤ/4) ⊗ (ℤ ⊕ ℤ/6) has free part ℤ and torsion ℤ/6 ⊕ ℤ/4 ⊕ ℤ/2.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T504",
-      "description": "Hom. For certified M, M' with T finitely generated construct the certificate of Hom(M, M'): the free part is Hom(F, F') and the torsion part is Hom(F, T') \u00d7 Hom(T, T'); Hom(T, F') = 0 because F' is torsion-free; Hom(T, T') is torsion because a finitely generated torsion module over a domain is killed by one nonzero element. Prove that the finiteness of T is needed: for R = \u2124 and M = M' = \u2295\u209a \u2124/p over all primes, End(M) = \u220f\u209a \u2124/p, its torsion is \u2295\u209a \u2124/p, and the quotient is nonzero and divisible, hence not free of finite rank.",
+      "description": "Hom. For certified M, M' with T finitely generated construct the certificate of Hom(M, M'): the free part is Hom(F, F') and the torsion part is Hom(F, T') × Hom(T, T'); Hom(T, F') = 0 because F' is torsion-free; Hom(T, T') is torsion because a finitely generated torsion module over a domain is killed by one nonzero element. Prove that the finiteness of T is needed: for R = ℤ and M = M' = ⊕ₚ ℤ/p over all primes, End(M) = ∏ₚ ℤ/p, its torsion is ⊕ₚ ℤ/p, and the quotient is nonzero and divisible, hence not free of finite rank.",
       "prerequisites": [
         "T500"
       ],
       "requirements": [
         "FR-003"
       ],
-      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: Hom(\u2124 \u2295 \u2124/4, \u2124 \u2295 \u2124/6) has free part \u2124 and torsion \u2124/6 \u2295 \u2124/2, and End(\u2295\u209a \u2124/p) has no splitting.",
+      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: Hom(ℤ ⊕ ℤ/4, ℤ ⊕ ℤ/6) has free part ℤ and torsion ℤ/6 ⊕ ℤ/2, and End(⊕ₚ ℤ/p) has no splitting.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T505",
-      "description": "Localization. For a multiplicative set S of the domain R with 0 \u2209 S prove that S\u207b\u00b9R is an integral domain and construct the certificate (S\u207b\u00b9M, S\u207b\u00b9F, S\u207b\u00b9T, S\u207b\u00b9\u03c6) over S\u207b\u00b9R with Mathlib `LocalizedModule` or `IsLocalizedModule`. The construction is functorial in the linear maps.",
+      "description": "Localization. For a multiplicative set S of the domain R with 0 ∉ S prove that S⁻¹R is an integral domain and construct the certificate (S⁻¹M, S⁻¹F, S⁻¹T, S⁻¹φ) over S⁻¹R with Mathlib `LocalizedModule` or `IsLocalizedModule`. The construction is functorial in the linear maps.",
       "prerequisites": [
         "T500"
       ],
       "requirements": [
         "FR-003"
       ],
-      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: \u2124 \u2295 \u2124/6 localized at the prime (2) has torsion \u2124/2, and localized at S = \u2124\u2216{0} it is \u211a with zero torsion.",
+      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: ℤ ⊕ ℤ/6 localized at the prime (2) has torsion ℤ/2, and localized at S = ℤ∖{0} it is ℚ with zero torsion.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T506",
-      "description": "Base change. For an injective ring map R \u2192 R' of integral domains construct the certificate of R' \u2297 M with free part R' \u2297 F and torsion part R' \u2297 T: an element 1 \u2297 t is killed by the image of a nonzero r, which is nonzero by injectivity. Prove that injectivity is needed: for R = \u2124[\u221a\u22125][x] \u2192 R' = \u2124[\u221a\u22125], x \u21a6 0, the ideal I = (2, 1+\u221a\u22125) of R' is an R-module killed by x, so it is certified over R with F = 0 and T = I, and its base change R' \u2297_R I = I has no splitting over R' by T501.",
+      "description": "Base change. For an injective ring map R → R' of integral domains construct the certificate of R' ⊗ M with free part R' ⊗ F and torsion part R' ⊗ T: an element 1 ⊗ t is killed by the image of a nonzero r, which is nonzero by injectivity. Prove that injectivity is needed: for R = ℤ[√−5][x] → R' = ℤ[√−5], x ↦ 0, the ideal I = (2, 1+√−5) of R' is an R-module killed by x, so it is certified over R with F = 0 and T = I, and its base change R' ⊗_R I = I has no splitting over R' by T501.",
       "prerequisites": [
         "T501",
         "T503"
@@ -419,12 +419,12 @@
       "requirements": [
         "FR-003"
       ],
-      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: the base change of \u2124 \u2295 \u2124/6 to \u2124[i] is certified, and the counterexample is a theorem.",
+      "acceptance": "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: the base change of ℤ ⊕ ℤ/6 to ℤ[i] is certified, and the counterexample is a theorem.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T507",
-      "description": "Show that the principal ideal hypothesis is needed. Let R = \u2124[\u221a\u22125], w = 1 + \u221a\u22125, I = (2, w) and g : R\u00b2 \u2192 R, g(a, b) = 2a + w\u00b7b. Prove: the image of g is I; the kernel of g is isomorphic to I by (a, b) \u21a6 b, and is generated by (\u2212w, 2) and (2 \u2212 \u221a\u22125, w), where 2(2 \u2212 \u221a\u22125) + w\u00b2 = 0; hence the cokernel of the map R\u00b2 \u2192 R\u00b2 with these two columns is I. By T501 none of the three modules has a splitting, although R and R\u00b2 are certified.",
+      "description": "Show that the principal ideal hypothesis is needed. Let R = ℤ[√−5], w = 1 + √−5, I = (2, w) and g : R² → R, g(a, b) = 2a + w·b. Prove: the image of g is I; the kernel of g is isomorphic to I by (a, b) ↦ b, and is generated by (−w, 2) and (2 − √−5, w), where 2(2 − √−5) + w² = 0; hence the cokernel of the map R² → R² with these two columns is I. By T501 none of the three modules has a splitting, although R and R² are certified.",
       "prerequisites": [
         "T501",
         "T005",
@@ -455,7 +455,7 @@
     },
     {
       "id": "T013",
-      "description": "Extend `Catalogue/Registry/SnapshotTests.lean` with `snap.findEntry?` and `snap.declarationNames?`: each of the categories integral domains, unique factorization domains, principal ideal domains, Euclidean domains, commutative rings with an ideal, modules and all modules over varying rings, groups, abelian groups, G-sets, presented groups, finitely generated abelian groups with and without a chosen decomposition, representations of a group, subgroups, chain complexes, Clifford and exterior algebras and the two categories of T508 has a row and a path of registered functors to `cat.sets`. A category without a row is a defect of the generated task that owns it and gets its row there. Update the paragraphs \"Lean realization status\" of FOUNDATIONS.md for these categories with the names of their declarations. Graded, differential graded and Lie algebras (FR-009) are checked in the closing tasks of `v5.16\u2013v5.26` and `v5.27\u2013v5.54`.",
+      "description": "Extend `Catalogue/Registry/SnapshotTests.lean` with `snap.findEntry?` and `snap.declarationNames?`: each of the categories integral domains, unique factorization domains, principal ideal domains, Euclidean domains, commutative rings with an ideal, modules and all modules over varying rings, groups, abelian groups, G-sets, presented groups, finitely generated abelian groups with and without a chosen decomposition, representations of a group, subgroups, chain complexes, Clifford and exterior algebras and the two categories of T508 has a row and a path of registered functors to `cat.sets`. A category without a row is a defect of the generated task that owns it and gets its row there. Update the paragraphs \"Lean realization status\" of FOUNDATIONS.md for these categories with the names of their declarations. Graded, differential graded and Lie algebras (FR-009) are checked in the respective category tasks of [feature 018](../018-version-5/tasks.md).",
       "prerequisites": [
         "T508"
       ],

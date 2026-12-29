@@ -222,7 +222,7 @@ Consequences:
 > agent (common CAS-DSL constitution VII–VIII).
 
 
-Work that serves cas-dsl follows the [order of work](#role-inputs-and-order-of-work) above. For all other work, select the next unchecked Spec Kit task using the [repository-wide execution order](specs/002-foundational-corpus-sweeps/tasks.md#repository-wide-execution-order) and its actual prerequisites.
+Work that serves cas-dsl follows the [order of work](#role-inputs-and-order-of-work) above. For all other work, select the next unchecked Spec Kit task using the [repository-wide execution order](specs/002-foundational-corpus-sweeps/plan.md#repository-wide-execution-order) and its actual prerequisites.
 Constitution [M11](.specify/memory/constitution.md#m11-definition-first-spec-kit-execution) requires
 repository-wide definitions and constructions before independent theorems and lemmas. Intake
 issues are routed to their owning features; the issue tree does not select work. Read the

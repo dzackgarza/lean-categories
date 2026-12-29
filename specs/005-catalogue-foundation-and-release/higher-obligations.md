@@ -2,8 +2,12 @@
 
 This is the fixed mathematical acceptance for [T204–T209 and T213–T372](tasks.md)
 of this feature and for the tasks T618 and later into which they are divided.
-They are the milestones v5.498 to v5.514. The ordinary API of a category
-does not wait for them and does not establish them.
+Milestones v5.498–v5.503 construct the model, its operations and the selected
+derived comparisons. The [instance table](#complete-version-comparison-instances)
+fixes the ordinary rows and version domains used in v5.504–v5.513 and
+v5.700–v5.707. Each family includes all versions of its categories. In v5.514
+the client can apply the comparison to a composite of released operations.
+The ordinary API of a category is an input to its higher comparisons.
 
 These are future statements and proof obligations. No new theorem, model,
 dependency compatibility or runtime implementation is claimed by this plan.
@@ -376,7 +380,7 @@ equivalence with \(\operatorname{Mod}_R\); construct the homology observations
 data and every original ring/universe domain.
 
 This is a concrete model theorem over the existing ordinary complex definitions
-and the constructors of the items `081.*` of the [category catalogue](../012-category-interfaces/spec.md) (milestones v3.63–v3.74). It does not assume the selected
+and the constructors of the items `081.*` of the [category catalogue](../012-category-interfaces/spec.md). It does not assume the selected
 kernel/image/quotient, tensor/Hom or scalar-extension comparisons as parameters.
 Those conclusions belong to H370–H372 at their actual registered families.
 It imports neither their proof checks nor H208.
@@ -391,7 +395,7 @@ the accepted statement, the completed T204 and T206 and these constructors.
 
 ## H370 — selected homology, quotient and cone comparisons
 
-Use H369 and the ordinary actions of the items `027.*` (v2.78–v2.85, v2.93–v2.105) and `081.*` (v3.63–v3.74), including
+Use H369 and the ordinary actions of the items `027.*` and `081.*`, including
 their constructor/earlier-action inputs. Prove every field of the sections
 "081A01 and ordinary primitive realization", "081A02 and027A08–A13: cycles,
 boundaries and quotient" and "081A03: signed cones, augmentation and cofiber
@@ -423,7 +427,7 @@ the later H208 conjunction.
 
 ## H371 — selected scalar extension before homology
 
-Use H369/H370 and the ordinary actions of the items `025.*`, `026.*`, `071.*` (v2.78–v2.85, v2.93–v2.105) and `081.*` (v3.63–v3.74).
+Use H369/H370 and the ordinary actions of the items `025.*`, `026.*`, `071.*` and `081.*`.
 For every original admitted \(q:R\to S\), construct derived extension from
 actual adequate K-flat/projective replacement data and prove every field of
 "026A06–A07 and081A02–A03: scalar change before homology" below.
@@ -454,7 +458,7 @@ comparisons and does not import H208.
 
 ## H372 — selected tensor, Hom and derived observations
 
-Use H369–H371 and the ordinary actions of the items `025.*`, `026.*`, `027.*`, `071.*` (v2.78–v2.85, v2.93–v2.105) and `081.*` (v3.63–v3.74). Prove every field
+Use H369–H371 and the ordinary actions of the items `025.*`, `026.*`, `027.*`, `071.*` and `081.*`. Prove every field
 of "025A13,025A27–A29 and081A03: ordinary versus derived tensor/Hom" and
 "Fixed separating control with all actual maps" below.
 Construct the requisite derived tensor/Hom operations and actual
@@ -507,7 +511,7 @@ The ordinary complexes and maps are the items `081.*` of the category catalogue
 [replaced tasks of feature 009](../009-algebraic-category-catalogue/replaced-tasks.md).
 H369 uses the constructors of these items. H370–H372 use their constructors and
 actions and the actions of the modules over a ring, of the total category of
-modules and of the arrow category of modules (v2.78–v2.85, v2.93–v2.105).
+modules and of the arrow category of modules.
 H208 requires all four completed proofs, with no assumed comparison as premise.
 None of the ordinary items waits for H208. The fixed rows are
 [081 A01–A03](../010-public-api-functorial-transport/api-obligations.md#081-complexes-modules-a01).

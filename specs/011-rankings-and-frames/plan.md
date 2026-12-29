@@ -4,7 +4,7 @@
 
 ## Summary
 
-The feature corrects the positions of an enumerated object, adds ranked sets with computable operations, defines the traversal of a power once, and moves it to modules by a bijection. Later parts add the finitely supported case and the rationals. Each part ends with a publication that other repositories pin.
+The feature corrects the positions of an enumerated object, adds ranked sets with computable operations, defines the traversal of a power once, and moves it to modules by a bijection. Later parts add the finitely supported case and the rationals. The ranked, framed, polynomial and rational publications each follow the mathematical capabilities they expose.
 
 ## Technical context
 
@@ -35,28 +35,34 @@ The feature corrects the positions of an enumerated object, adds ranked sets wit
 | Task | File | Milestone |
 |---|---|---|
 | T001 | `Foundation/Sets.lean`, `Catalogue/Semantics/Foundation/Rankings.lean` | v1.6 |
-| T002, T006 | `Foundation/RankedSet.lean` | v1.6 |
-| T003 | `Foundation/Tuples.lean` | v1.6 |
-| T004, T005, T006 | `Foundation/RankedPower.lean` | v1.6 |
-| T007 | `Foundation/EnumerationChoice.lean` | v1.6 |
-| T008 | `Catalogue/Semantics/Foundation/RankedConstructions.lean`, `Demo/Rankings.lean` | v1.6 |
+| T002 | `Foundation/RankedSet.lean` | v1.6 |
+| T006 | `Foundation/RankedSet.lean` | v1.21 |
+| T003 | `Foundation/Tuples.lean` | v1.20 |
+| T004, T005 | `Foundation/RankedPower.lean` | v1.20 |
+| T006 | `Foundation/RankedPower.lean` | v1.21 |
+| T007 | `Foundation/EnumerationChoice.lean` | v1.21 |
+| T008 | `Catalogue/Semantics/Foundation/RankedConstructions.lean`, `Demo/Rankings.lean` | v1.21 |
 | T023 | `Modules/TruncatedResolutions.lean`, `Catalogue/Syntax.lean`: arbitrary rings | v1.8 |
 | T009 | `Modules/BasedVectors.lean` | v1.8 |
-| T010, T014 | `Modules/FrameComparison.lean` | v1.8 |
+| T010 | `Modules/FrameComparison.lean` | v1.8 |
+| T014 | `Modules/FrameComparison.lean` | v1.22 |
 | T011 | `Foundation/Enumeration/OfCoordinates.lean` | v1.8 |
-| T012 | `Algebra/PowerRing.lean` | v1.8 |
-| T013 | `Algebra/ForgetfulRoutes.lean` | v1.8 |
-| T015 | `Modules/FromAction.lean` | v1.8 |
-| T026 | `Modules/FromAction.lean`, `Catalogue/Semantics/Modules/FromAction.lean` | v1.8 |
-| T016 | `Catalogue/Semantics/Modules/Frames.lean`, `Catalogue/Semantics/Enumeration/OfCoordinates.lean` | v1.8 |
-| T017 | `Demo/Frames.lean` and publication | v1.8 |
-| T020, T024 | `Foundation/RankedFinSupp.lean` | v1.14 |
-| T021 | `Modules/IndexedFrames.lean`, `Foundation/Enumeration/OfCoordinates.lean` | v1.14 |
-| T025 | `Algebra/PolynomialFree.lean` | v1.14 |
-| T022 | rows, `Demo/Polynomials.lean` and publication | v1.14 |
+| T012 | `Algebra/PowerRing.lean` | v1.22 |
+| T013 | `Algebra/ForgetfulRoutes.lean` | v1.22 |
+| T015 | `Modules/FromAction.lean` | v1.23 |
+| T026 | `Modules/FromAction.lean`, `Catalogue/Semantics/Modules/FromAction.lean` | v1.23 |
+| T016 | `Catalogue/Semantics/Modules/Frames.lean`, `Catalogue/Semantics/Enumeration/OfCoordinates.lean` | v1.23 |
+| T017 | `Demo/Frames.lean` and publication | v1.23 |
+| T020 | `Foundation/RankedFinSupp.lean` | v1.14 |
+| T024 | `Foundation/RankedFinSupp.lean` | v1.26 |
+| T021 | `Modules/IndexedFrames.lean`, `Foundation/Enumeration/OfCoordinates.lean` | v1.26 |
+| T025 | `Algebra/PolynomialFree.lean` | v1.26 |
+| T022 | rows, `Demo/Polynomials.lean` and publication | v1.26 |
 | T018, T019 | `Foundation/RankedRationals.lean`, `Demo/Rationals.lean`, publication | v1.17 |
 
-Paths are relative to `LeanCategories/`. The tasks of one milestone run in the order of the table. Every new module is added to `LeanCategories/All.lean` by the task that writes it.
+Paths are relative to `LeanCategories/`. The task list orders milestones by prerequisites. Tasks within each milestone run in table order. Every new module is added to `LeanCategories/All.lean` by the task that writes it.
+
+The version-1 outcomes now occupy v1.6, v1.20, v1.21, v1.8, v1.22, v1.23, v1.14, v1.26 and v1.17 in dependency order. The labels identify outcomes; the task list gives their execution order.
 
 ## Decisions
 

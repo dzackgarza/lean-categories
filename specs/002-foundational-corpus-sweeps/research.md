@@ -6,7 +6,7 @@ The tasks cite decisions by their number.
 
 ## D1. One work order
 
-**Decision**: The repository-wide execution order in [tasks.md](tasks.md#repository-wide-execution-order)
+**Decision**: The repository-wide execution order in [plan.md](plan.md#repository-wide-execution-order)
 selects tasks from the Spec Kit features by version and scope, under constitution M11 v4.0.0. The
 task lists retain the only completion checkboxes; GitHub issues and `TODO.md` retain source and
 historical records. In each task list definitions precede the independent proofs about them.
@@ -275,7 +275,7 @@ and format.
 [003](../003-arithmetic-lattice-foundations/spec.md) and `abelian-projectivity` is feature
 [004](../004-abelian-projectivity/spec.md). Feature 003 belongs to version 4 and precedes this
 list; T107 checks its closing task 003 T049 and removes second versions of its theorems. Feature 004
-belongs to `v5.458–v5.471` and follows this list; T111 states the inputs that it takes from the corpus. Feature 003 also
+owns `v5.458` and `v5.459`. T111 checks its corpus inputs together once they are available. Feature 003 also
 carries the four theorem programmes of the vault feature FEATURE-ARITHMETIC-LATTICE-FOUNDATIONS
 (ADE realization, indefinite classification, Siegel mass formula, theta modularity).
 

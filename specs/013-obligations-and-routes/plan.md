@@ -4,7 +4,7 @@
 
 ## Summary
 
-The first part adds registry rows for operations, regions, classes of maps and extensions, the category in which the element at a position is natural, and the rows of all operations of version 1. The second part computes the classes of parallel routes, records an answer for each pair but one, and prints what is needed to answer it. The third part makes the answer of the published implementation a row.
+The registry and finite-region extension are delivered in v1.24 before v1.10. The first numbered part adds registry rows for operations, regions, classes of maps and extensions, the category in which the element at a position is natural, and the rows of all operations of version 1. The second part computes the classes of parallel routes, records an answer for each pair but one, and prints what is needed to answer it. The third part makes the answer of the published implementation a row.
 
 ## Technical context
 
@@ -31,10 +31,10 @@ The first part adds registry rows for operations, regions, classes of maps and e
 
 | Task | File | Milestone |
 | --- | --- | --- |
-| T001 | `Catalogue/Id.lean`; `Catalogue/Registry/Obligation.lean`, `Entry.lean`, `Computation.lean`, `Semantic.lean`, `Snapshot.lean`, `ObligationTests.lean` | v1.10 |
-| T002 | `scripts/check_statement.py` | v1.10 |
-| T003, T004 | `Foundation/EnumerationPreserving.lean` | v1.10 |
-| T005 | `Catalogue/Semantics/Foundation/EnumerationPreserving.lean` | v1.10 |
+| T001 | `Catalogue/Id.lean`; `Catalogue/Registry/Obligation.lean`, `Entry.lean`, `Computation.lean`, `Semantic.lean`, `Snapshot.lean`, `ObligationTests.lean` | v1.24 |
+| T002 | `scripts/check_statement.py` | v1.24 |
+| T003, T004 | `Foundation/EnumerationPreserving.lean` | v1.24 |
+| T005 | `Catalogue/Semantics/Foundation/EnumerationPreserving.lean` | v1.24 |
 | T006 | `Foundation/RankedResidues.lean`, `Catalogue/Semantics/Foundation/RankedObligations.lean`, `Catalogue/Semantics/Modules/Obligations.lean`, `Catalogue/Semantics/Enumeration/OfCoordinates.lean` | v1.10 |
 | T009 | `Catalogue/Semantics/Foundation/SetFunctors.lean`, `Catalogue/Semantics/Foundation/SetRegions.lean` | v1.10 |
 | T013 | `Catalogue/Semantics/Foundation/MapClassProperties.lean`, `Catalogue/Semantics/Foundation/MapClasses.lean`, registry kinds for classes of maps | v1.10 |
@@ -43,9 +43,12 @@ The first part adds registry rows for operations, regions, classes of maps and e
 | T007 | `Catalogue/Registry/Semantic.lean`, `RouteClasses.lean`, `RouteReport.lean`, `RouteReportMain.lean`, `RouteReportTests.lean` | v1.12 |
 | T008 | `Algebra/RouteAnswers.lean`, `Catalogue/Semantics/Algebra/RouteAnswers.lean`, `RouteAnswerTests.lean`, `Catalogue/Semantics/Foundation/RouteAnswers.lean` | v1.12 |
 | T014 | `Catalogue/Registry/Entry.lean`, `RouteReport.lean`: the words for each functor, open pairs, the option `--json` | v1.12 |
-| T015 | `Modules/RegularSection.lean` and its rows, `Demo/ParallelRoutes.lean` | v1.12 |
-| T011 | publication | v1.12 |
+| T015 | `Modules/RegularSection.lean` and its rows, `Demo/ParallelRoutes.lean` | v1.25 |
+| T011 | publication | v1.25 |
 | T016 | `Catalogue/Semantics/Algebra/RouteAnswers.lean`: the answer of the open pair | v1.14 |
+| T049 | `docs/transport/base-A.snapshot.json` and `tests/Registry/check_additive.py`: the stable registry baseline after the module choice | v1.14 |
+
+The dependency order is v1.24, v1.10, v1.12, v1.25, v1.14. The labels identify outcomes; the task list gives their execution order.
 
 Lean paths are relative to `LeanCategories/`.
 

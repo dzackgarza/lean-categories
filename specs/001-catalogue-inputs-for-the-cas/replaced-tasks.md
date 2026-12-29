@@ -55,7 +55,7 @@ Each of these tasks proved the interface of one category version. The rows of a 
 | T077 | the ranking of ℤ, ℕ and Fin n: lean-categories 011 T002; of ℚ and of finite powers: 011 T018; the rows of enumerated sets: 013 T005; progressions: item `congruence-sets.progression`, v2.77; vectors in the order of a basis: item `054.enumeration`, v2.86–v2.92 |
 | T047 | T048, whose description names the sources that the search found |
 | T063 | T064, whose description names the sources that the search found |
-| T043 | T044, whose description names the sources that the search found |
+| T043 | [Version 5 T044](../018-version-5/tasks.md), whose description names the sources that the search found and whose crystal registration is checked with the crystal capability |
 | T045 | T046, whose description names the sources that the search found |
 | T049 | T050, whose description names the sources that the search found |
 | T051 | T052, whose description names the sources that the search found |

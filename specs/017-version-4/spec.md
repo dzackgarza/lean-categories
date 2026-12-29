@@ -10,10 +10,14 @@ This feature gives every item of these categories in the [category catalogue](..
 
 ## What the version delivers
 
-| Milestones | Mathematics |
+Use the [programme index](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/milestones.tsv) for execution order and [the task list](tasks.md) for the examples and checks. The identifiers in each row locate the work in that scope. The table includes related results in features [001](../001-catalogue-inputs-for-the-cas/plan.md), [003](../003-arithmetic-lattice-foundations/plan.md), [005](../005-catalogue-foundation-and-release/plan.md).
+
+| Scope and milestones | Mathematics |
 | --- | --- |
-| v4.1–v4.10 | Bilinear, quadratic, sesquilinear and symplectic forms with values in a module; radicals, orthogonal sums, change of rings; forms relative to a chosen basis; sums of squares. |
-| v4.30–v4.45 | Integral lattices, duals, discriminant groups with their forms, overlattices, isometries, genera and spinor genera, binary quadratic forms, definite and Lorentzian lattices. |
+| `V4-FORM-A` · v4.1–v4.10, v4.200, v4.400–v4.406, v4.740–v4.741 | Bilinear, quadratic, sesquilinear and symplectic forms with values in a module; radicals, orthogonal sums, change of rings; forms relative to a chosen basis; sums of squares. |
+| `V4-FORM-B` · v4.30–v4.45, v4.201–v4.205, v4.407–v4.415 | Integral lattices, duals, discriminant groups with their forms, overlattices, isometries, genera and spinor genera, binary quadratic forms, definite and Lorentzian lattices. |
+
+[Feature 005](../005-catalogue-foundation-and-release/plan.md) supplies further results. In v4.700 a separate consumer computes a discriminant group with Lattice arithmetic 0.2.
 
 ## Requirements
 
@@ -22,6 +26,7 @@ This feature gives every item of these categories in the [category catalogue](..
 - **FR-003**: Every category has one row with its objects and morphisms, and one functor for each category of its `forgets-to:` line.
 - **FR-004**: Every pair of parallel functors that the route report lists has an answer: an equality, a natural isomorphism with its coherence, or a proof that the functors differ.
 - **FR-005**: A hypothesis has a reason in its docstring. Existence is a property, and a chosen basis, enumeration, presentation or embedding is part of the object of a category of its own with a functor that forgets the choice.
+- **FR-006**: The based-lattice capability has a checked Gram-matrix example. The matrix depends on the chosen basis, while its congruence class belongs to the underlying bilinear form. The source obligation is [the original chosen-data test](../010-public-api-functorial-transport/spec.md).
 
 ## Success criteria
 

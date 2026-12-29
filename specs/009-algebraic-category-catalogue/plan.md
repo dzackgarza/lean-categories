@@ -1,6 +1,6 @@
 # Implementation Plan: The algebraic categories of the catalogue
 
-> **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The order and the number of the tasks are those of [tasks.md](tasks.md) and not those of this document.
+> **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The [structured plan](plan.json) orders the tasks shown in [tasks.md](tasks.md).
 
 **Branch**: `009-algebraic-category-catalogue` (work lands on `main`) | **Date**: 2026-11-25 | **Spec**: [spec.md](spec.md)
 **Input**: Feature specification from `specs/009-algebraic-category-catalogue/spec.md`
@@ -11,11 +11,34 @@ runs in [quickstart.md](quickstart.md). Paths are relative to `LeanCategories/`.
 
 ## Summary
 
-In task order: the divisibility tower; certified free-plus-torsion modules and their operation
-table; quotients, ideals and fractional ideals; localization, completion and the regular module;
-groups, actions and presentations; finite abelian decompositions; $G$-modules; finitely generated
-groups; chain complexes and cohomology; graded and differential graded algebras; registry rows;
-the milestone.
+In v2.106, classify seven operations on modules with a chosen splitting
+into free and torsion parts. In v3.107 a client can trace a registered
+algebraic object to its underlying set. This second result also needs
+the categories of rings, groups, modules, complexes and algebras delivered
+by [feature 012](../012-category-interfaces/spec.md). The table in
+[replaced-tasks.md](replaced-tasks.md) identifies their original tasks.
+T013 checks the entire path of functors for each category in FR-001–FR-008.
+T014 records the results of those checks and the five success criteria.
+
+## Certified modules and operations
+
+**Definition.** Let R be an integral domain. A certified module is (M, F, T, φ): an R-module M, a free R-module F of finite rank, an R-module T in which each element is killed by a nonzero element of R, and an isomorphism φ : F ⊕ T ≅ M. A morphism of certified modules is an R-linear map of the modules M and need not respect F and T. T is isomorphic to the torsion submodule of M and F to M modulo torsion, but F as a submodule of M is a choice. T is not assumed finitely generated.
+
+**Classification of the operations (FR-003).** The named task proves each entry.
+
+| Operation | Result is certified | Outside the hypothesis |
+| --- | --- | --- |
+| kernel | over a principal ideal domain (T005) | the kernel of (2, 1+√−5) : R² → R over R = ℤ[√−5] (T507) |
+| image | over a principal ideal domain (T005) | the image of the same map (T507) |
+| cokernel | over a principal ideal domain (T502) | the cokernel of an explicit R² → R² over ℤ[√−5] (T507) |
+| tensor product | always (T503) | |
+| Hom(M, M') | when the torsion part of M is finitely generated (T504) | End of ⊕ₚ ℤ/p over ℤ (T504) |
+| localization S⁻¹ | for each multiplicative set S without 0 (T505) | with 0 ∈ S the ring is zero and is not a domain |
+| base change R → R' | for an injective map to an integral domain (T506) | ℤ[√−5][x] → ℤ[√−5], x ↦ 0 (T506) |
+
+**Rules.** Read the [formalization rules](../../AGENTS.md) first. The declarations are in the namespace `LeanCategories.Modules`. Each theorem states the splitting of its output as an existence statement or by an explicit constructor and never as a field of a structure. `just test-file FILE` ends with exit code 0 and prints no warning.
+
+See [plan.json](plan.json) for dependencies and estimates and [tasks.md](tasks.md) for the acceptance checks and evidence.
 
 ## Technical Context
 

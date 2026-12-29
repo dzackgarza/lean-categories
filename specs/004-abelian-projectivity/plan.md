@@ -49,11 +49,39 @@ a projective variety.
 
 Gate result: pass.
 
+## Projectivity and its inputs
+
+The first result (v5.458) identifies line bundles by Appell–Humbert data and
+compares Pic⁰, Pic and NS. The second (v5.459) uses theta sections to embed a
+polarized torus and proves that the image is algebraic.
+
+Feature 003 provides the tori V/Γ and their period lattices in T037, and
+polarized pure Hodge structures in T529. Weight one gives polarized tori.
+Compare the closed analytic subsets in Chow's theorem with the holomorphic
+sheaf and local models of analytic spaces in feature 002 T125 and T552.
+Reuse the declarations for Peters–Sterk Chapter 16 (FC11-C16-U026 to U032)
+and Beauville Chapter V (FC12-C05-U009 to U011) from feature 002. The Jacobian and theta results belong to T616, T2838 and T2839. Use T2981, T2982 and T2983 for complex tori, their maps and the Albanese property. T111 checks the joint specialization of these owners.
+
+The convention `IsRiemannForm b J` requires an alternating, J-invariant form
+with b(x,Jx) > 0. Thus H(x,y) = b(x,iy) − i b(x,y). Apply the statements of
+Birkenhake–Lange with E = Im H = −b.
+
 ## Contract
 
 Each task applies Contract O of [feature 003](../003-arithmetic-lattice-foundations/plan.md#unit-contract):
 source statement read first, search, owner at its generating category, comparison theorems,
 positive and separating examples, FOUNDATIONS status paragraphs, tier 1, independent review.
+
+The approved task paths and estimates are in [plan.json](plan.json). [tasks.md](tasks.md)
+shows each outcome with its tasks, evidence and acceptance command. Check an affected
+file with `just test-file FILE`, then run `just test-commit` on the staged work.
+A missing result needs a fresh run. Each milestone requires `just test-push` and
+the CI run of `just test-ci`. Resolve errors, placeholders, deprecated names and lint
+warnings before accepting the result.
+
+Import new definitions in `LeanCategories/All.lean` and add the corresponding entries
+to `FOUNDATIONAL_DEFINITIONS.tsv` and `corpus/foundational-corpus-mapping-*.md`.
+A catalogue item names the declaration to reuse in the generated interface.
 
 ## Project Structure
 

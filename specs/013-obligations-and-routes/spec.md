@@ -1,6 +1,6 @@
 # Obligations, regions, extensions and route answers
 
-**Status:** required in version 1, milestones v1.10, v1.12 and v1.14. **Depends on:** [011-rankings-and-frames](../011-rankings-and-frames/spec.md) v1.8 (T017).
+**Status:** required in version 1, milestones v1.24, v1.10, v1.12, v1.25 and v1.14 in dependency order. **Depends on:** [011-rankings-and-frames](../011-rankings-and-frames/spec.md) v1.23 (T017).
 
 An implementation that covers only a part of a category must be able to say which part, and a program must be able to compute what is missing. Both need a vocabulary in which the full operation, the parts of its source, and the relations between the parts are stated and proved. A second vocabulary is needed for forgetful functors: when two composites have the same ends, one of three answers says what the unqualified expression means. This feature supplies both vocabularies. The rules for authors are in [obligations.md](obligations.md).
 
@@ -42,15 +42,16 @@ An implementation that covers only a part of a category must be able to say whic
 - **FR-016** A pair of routes can be registered as open, with its question and a name for each route. The answer that an implementation publishes in its manifest becomes a choice row with the identifier of the open pair. In version 1 the pair of the two modules of an associative algebra is open in v1.12 and answered in v1.14.
 - **FR-017** For every pair the report prints as data the routes as named functors, the action of each functor on an object and on a map in words, the published answer, and the question of an open pair.
 - **FR-018** Each milestone has a Lean file in `LeanCategories/Demo/` that prints values of the registered functions, so that a reader can judge the mathematics without reading proofs.
+- **FR-019** After the preferred module route is settled, the complete registry snapshot is recorded with its pinned revision and an additivity check that detects any changed or removed baseline row.
 
 ## Success criteria
 
-- **SC-001** `lake exe cas-catalogue-snapshot --kind obligation | grep -c '"id"'` prints 31 after v1.10 and 33 after v1.12, and `--kind extension` prints exactly the row `ext.046.nth.finite`.
+- **SC-001** `lake exe cas-catalogue-snapshot --kind obligation | grep -c '"id"'` prints 31 after v1.10 and 33 after v1.25, and `--kind extension` prints exactly the row `ext.046.nth.finite`.
 - **SC-002** `#print axioms` of the two Kan extension theorems lists only `propext`, `Classical.choice` and `Quot.sound`.
 - **SC-003** `python3 scripts/check_statement.py` prints `statements: <n> rows, 0 findings`.
 - **SC-004** `lake exe cas-catalogue-routes --all` ends with `result: 0 unanswered, 0 coherence equations open` and exits 0.
 - **SC-005** The report for `cat.rings` shows two classes at monoids, semigroups and magmas and one class at sets.
-- **SC-006** `lake exe cas-catalogue-routes --all` prints `left to implementations: 1` after v1.12 and `left to implementations: 0` after v1.14.
+- **SC-006** `lake exe cas-catalogue-routes --all` prints `left to implementations: 1` after v1.25 and `left to implementations: 0` after v1.14.
 - **SC-007** The snapshot of the obligation `002.cardinality` has the source `cat.sets`, and the regions `clf.sets.finite` and `clf.sets.infinite` are registered with a cover and a disjointness theorem.
 
 ## Edge cases

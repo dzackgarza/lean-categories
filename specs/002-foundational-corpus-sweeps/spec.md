@@ -280,7 +280,7 @@ definition is duplicated.
   depend only on the exact units that it uses (constitution M9).
 - **FR-024**: A semantic registry row whose object is a corpus object MUST name the declaration of
   that unit's mapping row (constitution M7).
-- **FR-025**: The [repository-wide execution order](tasks.md#repository-wide-execution-order)
+- **FR-025**: The [repository-wide execution order](plan.md#repository-wide-execution-order)
   MUST select the owning Spec Kit task across all features by version, scope and actual
   prerequisites, with definitions and constructions before the theorems about them in each task
   list (constitution M11). Only the owning task checkbox records completion. `TODO.md`

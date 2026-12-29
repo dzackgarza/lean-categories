@@ -8,12 +8,39 @@ validation runs in [quickstart.md](quickstart.md).
 
 ## Summary
 
-In task order: the sources; $\Omega_T$ as a complex manifold with the action of $O^+(T)$; the
-quotient stack and coarse quotient; Heegner divisors; local systems, monodromy and markings;
-polarized variations of Hodge structure; period maps; the Coble target; the Baily–Borel
-compactification; toroidal data; semitoroidal compactifications; Kulikov degenerations; their
-integral-affine dual complexes; the lattices of a surface; Mordell–Weil lattices; registry rows;
-the milestone.
+Construct the period domain, its orthogonal action, quotient stack and
+Heegner divisors. Use local systems, monodromy and polarized variations to
+define the period map and the Coble target. Compare Baily–Borel, toroidal
+and semitoroidal compactifications. For Kulikov degenerations identify
+the integral-affine dual complex.
+
+## Mathematical inputs and examples
+
+Feature 002 provides complex manifolds and integral-affine atlases (T124),
+complex analytic spaces (T125), the variation on a period domain (T043),
+divisor classes (T044), intersections (T049) and semifans (T117).
+Feature 003 supplies the weight-two Hodge structures and Type IV domains
+of T036–T037 with T526, T529 and T530. Use the Wythoff functor from
+feature 006 T006 and T510 and the scheme and stack constructions of
+feature 007. The `period-domains.*`, `hodge-structures.*`,
+`complex-manifolds.*` and `algebraic-surfaces.*` interfaces of
+[feature 012](../012-category-interfaces/spec.md) use the same declarations.
+
+In v5.470 recover the surface lattices of ℙ¹ × ℙ¹ and point blowups. In
+v5.471 use the blowup in nine base points and the rank-eight classification
+to identify the Mordell–Weil lattice. Register the functor on elliptic
+surfaces with a section along with the period and surface functors.
+
+**Rules for every task.**
+
+- Read the [formalization rules](../../AGENTS.md) first. Search Mathlib and `LeanCategories/` for each notion before it is defined.
+- Use the stated name for each new declaration. Paths in a description are relative to `LeanCategories/`.
+- `just test-file FILE` ends with exit code 0 and prints no warning. Test files contain only `example` declarations.
+- Torelli theorems, surjectivity and extension of period maps, finite generation of rings of modular forms and the Hodge index theorem are not proved here. Where a statement needs one of them, it is an explicit hypothesis of that statement; no axiom is added.
+
+**Conventions.** T is an even lattice of signature (2, n), n ≥ 1, with form (−,−). The period domain Ω_T is the set of lines [ω] in P(T_ℂ) with (ω, ω) = 0 and (ω, ω̄) > 0, as in `latticePeriodDomainData`. E₈ and other root lattices are negative definite; L(m) is L with the form multiplied by m; U is the hyperbolic plane with basis e, f, (e, f) = 1. O⁺(T) is the subgroup of O(T) that maps each component of Ω_T to itself. ℍ is the upper half plane.
+
+See [plan.json](plan.json) for dependencies and estimates and [tasks.md](tasks.md) for the acceptance checks and evidence.
 
 ## Technical Context
 

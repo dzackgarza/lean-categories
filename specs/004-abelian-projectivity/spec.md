@@ -169,8 +169,7 @@ manifolds and the hypotheses of Chow's theorem.
 
 ## Assumptions
 
-- Feature 003 T529 and T037 (polarized Hodge structures, complex tori) are delivered first; this feature runs
-  as feature 002 T111 (research D2).
+- Feature 003 T529 and T037 (polarized Hodge structures, complex tori) are delivered first. Feature 002 T111 checks the corpus inputs together (research D2).
 - The holomorphic sheaf and local models of feature 002 T125 and T552 supply the closed analytic subsets that Chow's
   theorem uses.
 - The live library holds the sources of research D4; a source that a worker cannot reach is made

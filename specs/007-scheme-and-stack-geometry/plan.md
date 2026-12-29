@@ -8,12 +8,39 @@ validation runs in [quickstart.md](quickstart.md).
 
 ## Summary
 
-In task order: the sources; schemes over a base and morphism properties; varieties and their
-dimension family; coherent and reflexive sheaves, divisors and dualizing data; blowups, cyclic
-covers, quotients and resolutions; fibred categories and stacks; algebraic spaces and stacks;
-actions, torsors and quotient stacks; moduli problems; deformation theory; log pairs and
-singularity classes; stable pairs and families; the KSBA moduli stack and its Coble instance;
-stable graphs and $\overline{\mathcal M}_{g,n}$; registry rows; the milestone.
+Starting with schemes over a base and the dimension of varieties, construct
+the sheaves, divisors, blowups, covers and resolutions used in families.
+Descent leads to algebraic and quotient stacks, deformations, log pairs,
+KSBA moduli and stable pointed curves. A client can then compare absolute
+and relative schemes, reductions and sheaves using the registered functors.
+
+## Mathematical inputs and examples
+
+Reuse the generated interfaces of [feature 012](../012-category-interfaces/spec.md)
+for schemes, schemes over a ring, varieties, embedded schemes, quasicoherent
+sheaves, divisors and line bundles. The subsequent `algebraic-stacks.*`
+and `log-pairs.*` interfaces use the results here.
+
+In v3.106, T021–T032 apply the fixed [scheme statements](../010-public-api-functorial-transport/api-obligations.md)
+036-A01–A04 and 037-A01–A05 on their full domains. Use the public declarations
+in `LeanCategories/Catalogue/Semantics/CategoryVersionChecks/` and supply
+any missing statement in its category's own module. T571 compares Spec
+and base change, the reduction map and the Fitting criteria for sheaves.
+T569 registers the structural maps for stacks, pairs and stable graphs.
+
+**Rules for every task.**
+
+- Read the [formalization rules](../../AGENTS.md) first. Search Mathlib and `LeanCategories/` for each notion before it is defined; use an existing definition through a theorem or an abbreviation and do not state it twice.
+- Paths in a description are relative to `LeanCategories/`. New declarations are in the namespace `LeanCategories.AlgebraicGeometry` unless a task names another one. Use the stated name for each new declaration.
+- A file `XTests.lean` holds only assertions: `example` declarations proved from the public declarations. The acceptance command `just test-file LeanCategories/<file>` ends with exit code 0 and prints no warning.
+- A definition is never a field that stands for a missing theorem. A theorem that is used and not proved here appears as an explicit hypothesis with its name, never as an axiom.
+- Algebraicity, properness and separatedness of moduli stacks, resolution of singularities and the minimal model programme are not proved and not assumed (research D2).
+
+**Notation.** `Sch/S` is Mathlib `Over S` for `S : Scheme.{u}`. The fppf topology on it is `S.overGrothendieckTopology (@Flat ⊓ @LocallyOfFinitePresentation)`, and on all schemes it is `Scheme.fppfTopology`. A category fibred in groupoids is a `Pseudofunctor` `LocallyDiscrete (Over S)ᵒᵖ ⥤ᵖ Cat` (notation after `open CategoryTheory.Bicategory`) whose values are groupoids; `Pseudofunctor.IsPrestack`, `IsStack` and `DescentData` are Mathlib's. ω^{[m]} is the reflexive hull of ω^{⊗m}. `k` is a field.
+
+**Mathlib facts that the tasks rely on.** Present: `IsProper`, `Flat`, `IsFinite`, `IsSeparated`, `Smooth`, `Etale`, `FormallyUnramified`, `LocallyOfFiniteType`, `LocallyOfFinitePresentation`, `Scheme.IdealSheafData`, `Scheme.Birational`, `IsRegularLocalRing`, `topologicalKrullDim`, `Pseudofunctor.CoGrothendieck`, `Limits.CategoricalPullback`, `Functor.relativelyRepresentable`, `GrpObj`, `ModObj`, `TrivSqZeroExt`, `Algebra.Extension.cotangentComplex`, `Algebra.H1Cotangent`, `reesAlgebra`. The planned constructions include blowups, algebraic spaces and stacks, scheme torsors, demi-normal schemes, discrepancies, the full cotangent complex and stable curves.
+
+See [plan.json](plan.json) for dependencies and estimates and [tasks.md](tasks.md) for the acceptance checks and evidence.
 
 ## Technical Context
 

@@ -109,10 +109,10 @@ Each test runs its recipe once and reads the record of this run.
 - `python3 -m unittest discover -s tests -p test_lean_admission.py -k test_shared_recording` ends with `Ran 4 tests` and `OK`.
 - `just test-push` exits 0.
 
-# Milestone v2.11: A resident Lean process for the finite core
-Deliverable: One resident Lean process serves checks, edits and refreshes of a file and its importers, and every lost, stale or failed request is reported with its cause.
-Inspect: `scripts/beam-loop.sh status` prints the process id and the lock of the owner after `scripts/beam-loop.sh serve`; the tests of `AdmissionOwnershipTest` whose names begin with `test_core_resident` pass.
-Acceptance: just test-push
+# Milestone v2.12b: See a library edit reach the separate consumer in a resident Lean session
+Deliverable: A library author changes a public definition, gets a new diagnostic and sees the importer use the exact changed revision. Stale, failed and interrupted requests are distinguished.
+Inspect: Compare the before and after values in RegistryConsumer, check its manifest against T013 and read the measured edit and recovery runs.
+Acceptance: just test-registry-consumer && just test-push
 
 The resident process and its recovery are written by feature 001 (T364, T600, T351, T350). This milestone qualifies them on a file of the finite core and its importer, `LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean` and `LeanCategories/Catalogue/Semantics/Foundation/FiniteSubsetLiterals.lean`, and records every request in the format of v2.10. All tests use the real Lean, Lake and Beam of the pinned toolchain in an isolated copy of the repository; none uses a recorded reply in place of the process.
 
@@ -174,10 +174,11 @@ In both tests the record of the old owner has its final status and the time of t
 - `python3 -m unittest discover -s tests -p test_lean_admission.py -k test_core_resident` ends with `Ran 6 tests` and `OK`.
 - `just test-push` exits 0.
 
-# Milestone v2.12a: Measured feedback on an edit of the finite core
-Deliverable: A table with the measured times of one real edit of a published module, its check and the refresh of its importer.
-Inspect: open the section "Measured edit of the finite core" of `docs/beam-feedback.md`.
-Acceptance: just test-push
+**Measurement from the separate consumer.**
+
+Deliverable: The measured edit table records the effect of one change to a published finite-core module and its importers, then records use of that exact changed library in the separate package.
+Inspect: Read the measured-edit section of `docs/beam-feedback.md`, compare the run identities and revisions, and build the separate consumer against the completed unit commit.
+Acceptance: just test-registry-consumer
 
 ## T013: Measure one edit of a published module and its importers
 Role: formalization
@@ -210,12 +211,7 @@ No limit is changed. The result of this task is the measurement, whether the tim
 - The section has the five recorded run identities, and `just timing-history test-file` lists the runs of step 5.
 - `just test-commit` exits 0.
 
-# Milestone v2.12b: The changed library used in the separate project
-Deliverable: The table of the measured edit with two more rows, the use of the changed library in the separate package before and after the update of its revision.
-Inspect: open the section "Measured edit of the finite core" of `docs/beam-feedback.md`; the two rows name the revision of the library that each run used.
-Acceptance: just test-registry-consumer
-
-This is a milestone of its own, because the package can only pin a pushed revision and the commit of T013 is pushed at the end of v2.12a.
+The consumer pins the exact landed T013 commit from the local repository or its held-unit branch. It must demonstrate the changed behavior before the combined milestone is pushed.
 
 ## T604: Use the edited module in the separate project
 Role: integration
@@ -229,14 +225,13 @@ Proves: a changed library is used at its new revision and never at an old one
 
 ### Write
 1. Before the update add to `Integration/RegistryConsumer/RegistryConsumer.lean`, at the revision before T013, an `example` that uses `diagonal_swap`. Run `just test-registry-consumer` and record that it fails with an unknown identifier: the old build does not contain the law.
-2. Update the revision of lean-categories in `lake-manifest.json` with `LEAN_ADMISSION_BUDGET=300s scripts/lean-admission.sh env -C Integration/RegistryConsumer MATHLIB_NO_CACHE_ON_UPDATE=1 lake update lean_categories` to the pushed revision of v2.12a, which contains the commit of T013, and run `just test-registry-consumer` again; it passes.
+2. Pin the consumer to the exact landed T013 commit from the local repository or its held-unit branch. Run `just test-registry-consumer` and record the SHA and result. The milestone push verifies that this SHA reaches remote `main`.
 3. Add both runs to the table of T013, with the revision of the library that each of them used.
 
 The time of an answer of the language on the changed library is measured by cas-dsl 002 T288 with a limit of 2 seconds after the start of the session. It is a separate time and is not added to the times of this table.
 
 ### Accept
-- `just test-registry-consumer` exits 0 at the new revision.
-- `just test-push` exits 0.
+- `just test-registry-consumer` exits 0 with the consumer manifest pinned to the exact landed T013 SHA, and the measured table names that SHA.
 
 # Milestone v2.107: Categories with chosen data and the functors that forget the choice
 Deliverable: For six pairs of an existence category and a category with chosen data, checked statements that the functor forgets the choice, that it is or is not an equivalence, and that no functor in the other direction exists where this is claimed.
@@ -255,7 +250,7 @@ The entry `catalogue items` in the prerequisites stands for the tasks that forma
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: catalogue items, lean-categories 013 T007
+Prerequisites: 011 T002, 011 T007, 015 T20085, 015 T20078, 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/FiniteSetsTests.lean, LeanCategories/All.lean
 Requirements: FR-004
 Catalogue items: 046.enumeration, 046.forget-to-countable, 046.forget-to-sets, 005.countable-triangle, 045.no-canonical-enumeration
@@ -276,7 +271,7 @@ The existence category is finite sets with all maps. The chosen data are enumera
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: catalogue items, lean-categories 013 T007
+Prerequisites: 011 T007, 015 T20073, 015 T20078, 011 T001, 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/CountableSetsTests.lean, LeanCategories/All.lean
 Requirements: FR-004
 Catalogue items: 045.countable, 045.forget-to-sets, 045.choose-enumeration, 045.no-canonical-enumeration, 046.forget-to-countable, 046.forget-triangle, 046.nth, 046.rank
@@ -297,7 +292,7 @@ Proves: the n-th element belongs to the enumeration and not to the set
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: catalogue items, lean-categories 013 T007
+Prerequisites: 015 T20054, T003, 015 T20055, 015 T20056, 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/PointedSetsTests.lean, LeanCategories/All.lean
 Requirements: FR-002, FR-004
 Catalogue items: 062.pointed-set, 062.point, 062.forget, 062.add-point, 062.coslice-forget, 062.smash
@@ -319,7 +314,7 @@ Proves: to add a point is not to choose a point
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: catalogue items, lean-categories 013 T007
+Prerequisites: 015 T20322, 015 T20303, 015 T20335, 015 T20310, 015 T20323, 015 T20336, 015 T20337, 015 T20324, 015 T20340, 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/BasesTests.lean, LeanCategories/All.lean
 Requirements: FR-004
 Catalogue items: 053.to-free, 053.standard, 053.forget-square, 054.to-finite-free, 055.from-based, 055.forget-to-free, 056.from-based, 056.forget-to-finite-free, 056.matrix-of-map, 057.choose-basis, 059.choose-basis
@@ -342,7 +337,7 @@ R is a ring; the existence categories are free modules and, for finite bases, fi
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: catalogue items, lean-categories 013 T007
+Prerequisites: 015 T20292, 015 T20293, 015 T20329, 015 T20307, 015 T20325, 015 T20333, 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/GeneratorsTests.lean, LeanCategories/All.lean
 Requirements: FR-004
 Catalogue items: 051.forget-to-modules, 051.canonical-cover, 052.forget-to-finitely-generated, 052.forget-square, 054.to-free-cover, 058.choose-cover, 058.forget-to-modules, 059.forget-to-finitely-generated
@@ -363,7 +358,7 @@ Proves: relations belong to the generators and not to the module
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: catalogue items, lean-categories 013 T007
+Prerequisites: 015 T20300, 015 T20403, 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/IdealGeneratorsTests.lean, LeanCategories/All.lean
 Requirements: FR-004
 Catalogue items: generated-ideals.from-family, generated-ideals.forget-generators, generated-ideals.lift, generated-ideals.syzygies, generated-ideals.cover-ideal-comparison
@@ -381,10 +376,9 @@ R is a commutative ring. An object of the category with chosen data is a family 
 - `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.
 - `just test-push` exits 0.
 
-# Milestone v3.108: Sets, well-ordered sets and ordinals
+# Chosen-data check T030 in version 3 milestone v3.207
 Deliverable: Checked statements that the least element of a well-ordered set belongs to the order, and that no functor chooses a well-order for every set.
 Inspect: open `LeanCategories/Catalogue/Semantics/ChosenData/WellOrderedSetsTests.lean`; it has one section "functor", one "other direction" and one "example".
-Acceptance: just test-push
 
 The rules of v2.107 hold for this milestone. The test stands in version 3, because the well-ordering theorem and the functor from ordinals to well-ordered sets are formalized there.
 
@@ -392,7 +386,7 @@ The rules of v2.107 hold for this milestone. The test stands in version 3, becau
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: catalogue items, lean-categories 013 T007
+Prerequisites: 015 T20116, T30044, T30047, 015 T20125, 015 T20113, 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/WellOrderedSetsTests.lean, LeanCategories/All.lean
 Requirements: FR-004
 Catalogue items: 065.is-well-ordered, 065.forget-to-linear-orders, 065.least-element, 065.well-ordering-theorem, 068.to-well-ordered-sets, 068.cardinality, 009.forget-to-sets
@@ -407,12 +401,10 @@ Proves: the least element belongs to the order and not to the set
 ### Accept
 - `just test-file LeanCategories/Catalogue/Semantics/ChosenData/WellOrderedSetsTests.lean` exits 0 without a warning.
 - `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.
-- `just test-push` exits 0.
 
-# Milestone v4.48: Bilinear modules and their Gram matrices
+# Chosen-data check T034 in version 4 milestone v4.38
 Deliverable: Checked statements that a Gram matrix belongs to a bilinear module with a basis and that its congruence class belongs to the bilinear module.
 Inspect: open `LeanCategories/Catalogue/Semantics/ChosenData/GramMatrixTests.lean`.
-Acceptance: just test-push
 
 The rules of v2.107 hold for this milestone.
 
@@ -420,7 +412,7 @@ The rules of v2.107 hold for this milestone.
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: catalogue items, T031, lean-categories 013 T007
+Prerequisites: T40010, T40019, T40089, T40090, T40045, 010 T031, 013 T007
 Paths: LeanCategories/Catalogue/Semantics/ChosenData/GramMatrixTests.lean, LeanCategories/All.lean
 Requirements: FR-004
 Catalogue items: 032.forget, 032.gram-point, based-lattices.gram, based-lattices.to-gram-matrix, based-lattices.forget-basis, matrices-r.congruence-gram
@@ -437,4 +429,3 @@ R is a commutative ring. A bilinear module is (M, b) with values in R. The categ
 ### Accept
 - `just test-file LeanCategories/Catalogue/Semantics/ChosenData/GramMatrixTests.lean` exits 0 without a warning.
 - `lake exe cas-catalogue-routes --all | tail -1` prints `result: 0 unanswered, 0 coherence equations open`.
-- `just test-push` exits 0.

@@ -1,0 +1,1813 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "014-closing-category",
+  "title": "Tasks for sets with injective maps, formal part",
+  "issue": "dzackgarza/lean-categories#277",
+  "workflow": "owner-sdd",
+  "requirements": [
+    {
+      "id": "FR-006",
+      "statement": "Requirement FR-006 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-006"
+    },
+    {
+      "id": "FR-002",
+      "statement": "Requirement FR-002 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-002"
+    },
+    {
+      "id": "FR-003",
+      "statement": "Requirement FR-003 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-003"
+    },
+    {
+      "id": "FR-005",
+      "statement": "Requirement FR-005 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-005"
+    },
+    {
+      "id": "FR-001",
+      "statement": "Requirement FR-001 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-001"
+    },
+    {
+      "id": "FR-004",
+      "statement": "Requirement FR-004 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-004"
+    },
+    {
+      "id": "FR-007",
+      "statement": "Requirement FR-007 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-007"
+    },
+    {
+      "id": "SC-001",
+      "statement": "Requirement SC-001 (see spec.md)",
+      "acceptance": "Verified by tasks referencing SC-001"
+    },
+    {
+      "id": "SC-002",
+      "statement": "Requirement SC-002 (see spec.md)",
+      "acceptance": "Verified by tasks referencing SC-002"
+    },
+    {
+      "id": "SC-003",
+      "statement": "Requirement SC-003 (see spec.md)",
+      "acceptance": "Verified by tasks referencing SC-003"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "v1.27",
+      "title": "Category of injections and preservation laws",
+      "deliverable": "Sets and injective maps form the full intended category; its functors and their limit and filtered-colimit preservation laws are proved.",
+      "inspect": "Check the category, core equivalence, cardinality triangle and preservation declarations in `LeanCategories/Foundation/MonoSets.lean`.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 27
+    },
+    {
+      "id": "v1.28",
+      "title": "Subsets, partial inverses and injection counts",
+      "deliverable": "The category has natural fixed-size subset operations, partial and total inverses, and proved finite injection-count formulas.",
+      "inspect": "Evaluate the image of a two-element subset, a partial inverse, and the finite injection count examples.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 32
+    },
+    {
+      "id": "v1.19",
+      "title": "Published category of sets with injective maps",
+      "deliverable": "Disjoint union, its failure to be a coproduct in this category, and all twelve catalogue items are proved and registered in a published revision.",
+      "inspect": "`lake env lean LeanCategories/Demo/MonoSets.lean` prints the injection, subset, inverse and copairing examples; the route report has no unanswered pair.",
+      "acceptance_cmd": "just test-push",
+      "budget_hours": 22
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.27",
+      "paths": [
+        "docs/roles/formalization.md",
+        "AGENTS.md"
+      ],
+      "budget_hours": 1,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/HomInjective.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T008"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/InjectionId.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T009"
+      ]
+    },
+    {
+      "id": "U04",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/InjectionComp.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T010"
+      ]
+    },
+    {
+      "id": "U05",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/InjectiveOfComp.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T011"
+      ]
+    },
+    {
+      "id": "U06",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/InstDecidableInjectiveOfFintypeOfDecidableEq.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T012"
+      ]
+    },
+    {
+      "id": "U07",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/ToSetsObjBijective.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T013"
+      ]
+    },
+    {
+      "id": "U08",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/ToSetsNotFull.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T014"
+      ]
+    },
+    {
+      "id": "U09",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/NoBinaryProduct.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T015"
+      ]
+    },
+    {
+      "id": "U10",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/CoreToMonoEssSurjIso.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T016"
+      ]
+    },
+    {
+      "id": "U11",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/CoreTriangleApp.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T017"
+      ]
+    },
+    {
+      "id": "U12",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/MkLeMkIff.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T018"
+      ]
+    },
+    {
+      "id": "U13",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/ToCardinalitiesSurjective.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T019"
+      ]
+    },
+    {
+      "id": "U14",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/ToCardinalitiesNotFaithful.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T020"
+      ]
+    },
+    {
+      "id": "U15",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/NoCardinalityOnMaps.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T021"
+      ]
+    },
+    {
+      "id": "U16",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/HomEquivEmbedding.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T059"
+      ]
+    },
+    {
+      "id": "U17",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/CoreMonoEquivalence.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T061"
+      ]
+    },
+    {
+      "id": "U18",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets/CardinalityTriangle.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T062"
+      ]
+    },
+    {
+      "id": "U19",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoSets.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 4,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U20",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoLimits/InstPreservesLimitsOfShapeMonoSetCatWalkingCospanToSets.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T053"
+      ]
+    },
+    {
+      "id": "U21",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoLimits/InstPreservesLimitsOfShapeMonoSetCatWalkingParallelPairToSets.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T054"
+      ]
+    },
+    {
+      "id": "U22",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoLimits/InstPreservesFilteredColimitsMonoSetCatToSets.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T055"
+      ]
+    },
+    {
+      "id": "U23",
+      "milestone_id": "v1.27",
+      "paths": [
+        "LeanCategories/Foundation/MonoLimits.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 2,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T007"
+      ]
+    },
+    {
+      "id": "U24",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/MapInjective.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T022"
+      ]
+    },
+    {
+      "id": "U25",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/KSubsets.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T023"
+      ]
+    },
+    {
+      "id": "U26",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/ImageNatural.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T024"
+      ]
+    },
+    {
+      "id": "U27",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/ImagePerm.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T025"
+      ]
+    },
+    {
+      "id": "U28",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/ImageSurjective.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T026"
+      ]
+    },
+    {
+      "id": "U29",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/CardKSubsets.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T027"
+      ]
+    },
+    {
+      "id": "U30",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/KSubsetsZero.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T028"
+      ]
+    },
+    {
+      "id": "U31",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/NoTwoSubsetsOnMaps.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T029"
+      ]
+    },
+    {
+      "id": "U32",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/SizeDecompositionNatural.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T030"
+      ]
+    },
+    {
+      "id": "U33",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/NotPowerSet.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T031"
+      ]
+    },
+    {
+      "id": "U34",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/IndicatorInjective.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T032"
+      ]
+    },
+    {
+      "id": "U35",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/IndicatorMap.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T033"
+      ]
+    },
+    {
+      "id": "U36",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/MemDagger.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T034"
+      ]
+    },
+    {
+      "id": "U37",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/DaggerDom.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T035"
+      ]
+    },
+    {
+      "id": "U38",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/DaggerTrans.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T036"
+      ]
+    },
+    {
+      "id": "U39",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/DaggerCompSelf.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T037"
+      ]
+    },
+    {
+      "id": "U40",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/SelfCompDaggerIff.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T038"
+      ]
+    },
+    {
+      "id": "U41",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/PartialInverse.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T039"
+      ]
+    },
+    {
+      "id": "U42",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/TotalInverseEqInlIff.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T040"
+      ]
+    },
+    {
+      "id": "U43",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/TotalInverseEqInrIff.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T041"
+      ]
+    },
+    {
+      "id": "U44",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/TotalInverseTrans.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T042"
+      ]
+    },
+    {
+      "id": "U45",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/TotalInverseCompSelf.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T043"
+      ]
+    },
+    {
+      "id": "U46",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/CardInjections.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T044"
+      ]
+    },
+    {
+      "id": "U47",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/InjectionsTorsor.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T045"
+      ]
+    },
+    {
+      "id": "U48",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/InfiniteInjections.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T046"
+      ]
+    },
+    {
+      "id": "U49",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/InjectionWords/InjectionWordsNodup.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T056"
+      ]
+    },
+    {
+      "id": "U50",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/InjectionWords/MemInjectionWords.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T057"
+      ]
+    },
+    {
+      "id": "U51",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets/InjectionWords/LengthInjectionWords.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T058"
+      ]
+    },
+    {
+      "id": "U52",
+      "milestone_id": "v1.28",
+      "paths": [
+        "LeanCategories/Foundation/MonoSubsets.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 4,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T003"
+      ]
+    },
+    {
+      "id": "U53",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Foundation/MonoSums/DisjointUnion.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T047"
+      ]
+    },
+    {
+      "id": "U54",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Foundation/MonoSums/EmptyIsInitial.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T048"
+      ]
+    },
+    {
+      "id": "U55",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Foundation/MonoSums/CopairInjectiveIff.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T049"
+      ]
+    },
+    {
+      "id": "U56",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Foundation/MonoSums/DisjointUnionNotCoproduct.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T050"
+      ]
+    },
+    {
+      "id": "U57",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Foundation/MonoSums/AmalgamInjective.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T051"
+      ]
+    },
+    {
+      "id": "U58",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Foundation/MonoSums/AmalgamNotPushout.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T052"
+      ]
+    },
+    {
+      "id": "U59",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Foundation/MonoSums/DisjointUnionToSets.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T063"
+      ]
+    },
+    {
+      "id": "U60",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Foundation/MonoSums/MonomorphismsIsStableUnderBraiding.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T064"
+      ]
+    },
+    {
+      "id": "U61",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Foundation/MonoSums/TensorIso.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T065"
+      ]
+    },
+    {
+      "id": "U62",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Foundation/MonoSums/TensorIsoNaturality.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T066"
+      ]
+    },
+    {
+      "id": "U63",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Foundation/MonoSums/UnitIsInitial.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T067"
+      ]
+    },
+    {
+      "id": "U64",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Foundation/MonoSums/ToSetsMonoidal.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T068"
+      ]
+    },
+    {
+      "id": "U65",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Foundation/MonoSums.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 3,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T005"
+      ]
+    },
+    {
+      "id": "U66",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Catalogue/Semantics/Foundation/MonoSets.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 4,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T004"
+      ]
+    },
+    {
+      "id": "U67",
+      "milestone_id": "v1.19",
+      "paths": [
+        "LeanCategories/Catalogue/Semantics/Foundation/MonoSets.lean",
+        "LeanCategories/Demo/MonoSets.lean",
+        "tests/Registry/MonoSets.lean",
+        "LeanCategories/All.lean",
+        "docs/releases/v1.19.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T006"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T002",
+      "description": "Run the commands of the formalization role document. Role: integration. Agent: weaker. Proves: a new author can work in this repository from one document. Full text: [records/v1.19.md](records/v1.19.md), section T002.",
+      "prerequisites": [
+        {
+          "issue": "dzackgarza/lean-categories#264",
+          "task": "T017"
+        }
+      ],
+      "requirements": [
+        "FR-006"
+      ],
+      "acceptance": "- `test \"$(wc -l < docs/roles/formalization.md)\" -lt 150` exits 0.\n- Every command of the document has been run; the commit message lists each with its first output line.\n- `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T008",
+      "description": "Prove `hom_injective`. Role: formalization. Agent: open-standard. Every morphism is an injective function. It is part of T001. Full text: [records/units/T008.md](records/units/T008.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on HomInjective.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T008 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T009",
+      "description": "Prove `injection_id`. Role: formalization. Agent: open-standard. The identity function gives the identity morphism. It is part of T001. Full text: [records/units/T009.md](records/units/T009.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on InjectionId.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T009 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T010",
+      "description": "Prove `injection_comp`. Role: formalization. Agent: open-standard. The composite of two injections is the injection of the composite function. It is part of T001. Full text: [records/units/T010.md](records/units/T010.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on InjectionComp.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T010 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T011",
+      "description": "Prove `injective_of_comp`. Role: formalization. Agent: open-standard. If `g ∘ f` is injective, then `f` is injective. It is part of T001. Full text: [records/units/T011.md](records/units/T011.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on InjectiveOfComp.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T011 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T012",
+      "description": "Decide whether a map from a finite set is injective. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoSets/InstDecidableInjectiveOfFintypeOfDecidableEq.lean` proves `instance [Fintype X] [DecidableEq X] [DecidableEq Y] (f : X → Y) : Decidable (Function.Injective f)`, a statement of the section T001 of records/v1.19.md. It is part of T001. Full text: [records/units/T012.md](records/units/T012.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on InstDecidableInjectiveOfFintypeOfDecidableEq.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T012 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T013",
+      "description": "Prove `toSets_obj_bijective`. Role: formalization. Agent: open-standard. Every set is the underlying set of exactly one object. It is part of T001. Full text: [records/units/T013.md](records/units/T013.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on ToSetsObjBijective.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T013 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T014",
+      "description": "Prove `toSets_not_full`. Role: formalization. Agent: open-standard. The functor to sets is not full: a constant map on two elements is not injective. It is part of T001. Full text: [records/units/T014.md](records/units/T014.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on ToSetsNotFull.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T014 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T015",
+      "description": "Prove `no_binary_product`. Role: formalization. Agent: open-standard. The set with two elements has no product with itself in the category of injective maps. It is part of T001. Full text: [records/units/T015.md](records/units/T015.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on NoBinaryProduct.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T015 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T016",
+      "description": "Prove `coreToMono_essSurj_iso`. Role: formalization. Agent: open-standard. Every isomorphism of the category of injective maps comes from a bijection. It is part of T001. Full text: [records/units/T016.md](records/units/T016.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on CoreToMonoEssSurjIso.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T016 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T017",
+      "description": "Prove `coreTriangle_app`. Role: formalization. Agent: open-standard. The comparison of the two functors is the identity function at every set. It is part of T001. Full text: [records/units/T017.md](records/units/T017.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on CoreTriangleApp.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T017 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T018",
+      "description": "Prove `mk_le_mk_iff`. Role: formalization. Agent: open-standard. `|X| ≤ |Y|` holds exactly when there is an injection from `X` to `Y`. It is part of T001. Full text: [records/units/T018.md](records/units/T018.md).",
+      "prerequisites": [
+        "T008"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on MkLeMkIff.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T018 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T019",
+      "description": "Prove `toCardinalities_surjective`. Role: formalization. Agent: open-standard. Every cardinal number is the cardinality of a set. It is part of T001. Full text: [records/units/T019.md](records/units/T019.md).",
+      "prerequisites": [
+        "T008"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on ToCardinalitiesSurjective.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T019 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T020",
+      "description": "Prove `toCardinalities_not_faithful`. Role: formalization. Agent: open-standard. The functor to cardinal numbers is not faithful: the set with two elements has two bijections to itself. It is part of T001. Full text: [records/units/T020.md](records/units/T020.md).",
+      "prerequisites": [
+        "T008"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on ToCardinalitiesNotFaithful.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T020 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T021",
+      "description": "Prove `no_cardinality_on_maps`. Role: formalization. Agent: open-standard. No functor on all maps has the cardinality as its value on every set, because a map from two elements to one element exists. It is part of T001. Full text: [records/units/T021.md](records/units/T021.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on NoCardinalityOnMaps.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T021 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T059",
+      "description": "Prove `homEquivEmbedding`. Role: formalization. Agent: open-standard. The morphisms of the category of sets with injective maps are the embeddings: a morphism and its embedding are the same function. It is part of T001. Full text: [records/units/T059.md](records/units/T059.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on HomEquivEmbedding.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T059 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T061",
+      "description": "Prove `coreMonoEquivalence`. Role: formalization. Agent: open-standard. The groupoid of sets is the core of the category of sets with injective maps: the functor to the core is the one that `coreToMono` gives, its inverse is the inclusion into sets on isomorphisms, and unit and counit are identities. It is part of T001. Full text: [records/units/T061.md](records/units/T061.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on CoreMonoEquivalence.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T061 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T062",
+      "description": "Prove `cardinalityTriangle`. Role: formalization. Agent: open-standard. The cardinality of a set agrees with its cardinality as an object of the category of sets with injective maps. It is part of T001. Full text: [records/units/T062.md](records/units/T062.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on CardinalityTriangle.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T062 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T001",
+      "description": "Define the category of sets and injective maps with its first functors. Role: formalization. Items: `087.injection`, `087.to-sets`, `087.core-inclusion`, `087.core-triangle`, `087.cardinality`, `087.cardinality-triangle`. Agent: weaker. Proves: an author outside the first development can define a category from its catalogue file. Full text: [records/v1.19.md](records/v1.19.md), section T001.",
+      "prerequisites": [
+        "T002",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T015",
+        "T016",
+        "T017",
+        "T018",
+        "T019",
+        "T020",
+        "T021",
+        "T059",
+        "T061",
+        "T062"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "- `just test-file LeanCategories/Foundation/MonoSets.lean` exits 0 without a warning.\n- `grep -c \"^example\" LeanCategories/Foundation/MonoSets.lean` prints a number of at least 10.\n- `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T053",
+      "description": "Prove `instance : PreservesLimitsOfShape WalkingCospan toSets.{u}`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoLimits/InstPreservesLimitsOfShapeMonoSetCatWalkingCospanToSets.lean` proves `instance : PreservesLimitsOfShape WalkingCospan toSets.{u}`, a statement of the section T007 of records/v1.19.md. It is part of T007. Full text: [records/units/T053.md](records/units/T053.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on InstPreservesLimitsOfShapeMonoSetCatWalkingCospanToSets.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T053 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T054",
+      "description": "Prove `instance : PreservesLimitsOfShape WalkingParallelPair toSets.{u}`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoLimits/InstPreservesLimitsOfShapeMonoSetCatWalkingParallelPairToSets.lean` proves `instance : PreservesLimitsOfShape WalkingParallelPair toSets.{u}`, a statement of the section T007 of records/v1.19.md. It is part of T007. Full text: [records/units/T054.md](records/units/T054.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on InstPreservesLimitsOfShapeMonoSetCatWalkingParallelPairToSets.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T054 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T055",
+      "description": "Prove `instance : PreservesFilteredColimits toSets.{u}`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoLimits/InstPreservesFilteredColimitsMonoSetCatToSets.lean` proves `instance : PreservesFilteredColimits toSets.{u}`, a statement of the section T007 of records/v1.19.md. It is part of T007. Full text: [records/units/T055.md](records/units/T055.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on InstPreservesFilteredColimitsMonoSetCatToSets.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T055 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T007",
+      "description": "Prove which limits and colimits the functor to sets preserves. Role: formalization. Items: `087.to-sets`. Agent: weaker. Proves: an author outside the first development can prove a universal property from the library. Full text: [records/v1.19.md](records/v1.19.md), section T007.",
+      "prerequisites": [
+        "T001",
+        "T053",
+        "T054",
+        "T055"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "- `just test-file LeanCategories/Foundation/MonoLimits.lean` exits 0 without a warning.\n- `grep -c \"^instance : Preserves\" LeanCategories/Foundation/MonoLimits.lean` prints `3`.\n- `grep -c \"^example\" LeanCategories/Foundation/MonoLimits.lean` prints a number of at least 1.\n- `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T022",
+      "description": "Prove `map_injective`. Role: formalization. Agent: open-standard. The map on subsets with `k` elements that an injection gives is injective. It is part of T003. Full text: [records/units/T022.md](records/units/T022.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on MapInjective.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T022 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T023",
+      "description": "Prove `kSubsets`. Role: formalization. Agent: open-standard. The functor that sends a set to its subsets with `k` elements. No set is assumed finite. It is part of T003. Full text: [records/units/T023.md](records/units/T023.md).",
+      "prerequisites": [
+        "T022"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on KSubsets.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T023 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T024",
+      "description": "Prove `image_natural`. Role: formalization. Agent: open-standard. Taking the image commutes with every injection of the target. It is part of T003. Full text: [records/units/T024.md](records/units/T024.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on ImageNatural.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T024 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T025",
+      "description": "Prove `image_perm`. Role: formalization. Agent: open-standard. The image does not change when the `k` elements are permuted. It is part of T003. Full text: [records/units/T025.md](records/units/T025.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on ImagePerm.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T025 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T026",
+      "description": "Prove `image_surjective`. Role: formalization. Agent: open-standard. Every subset with `k` elements is the image of an injection from `[k]`. It is part of T003. Full text: [records/units/T026.md](records/units/T026.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on ImageSurjective.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T026 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T027",
+      "description": "Prove `card_kSubsets`. Role: formalization. Agent: open-standard. A finite set `X` has `|X|` choose `k` subsets with `k` elements. It is part of T003. Full text: [records/units/T027.md](records/units/T027.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on CardKSubsets.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T027 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T028",
+      "description": "Prove `kSubsetsZero`. Role: formalization. Agent: open-standard. Every set has exactly one subset with no element. It is part of T003. Full text: [records/units/T028.md](records/units/T028.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on KSubsetsZero.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T028 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T029",
+      "description": "Prove `no_two_subsets_on_maps`. Role: formalization. Agent: open-standard. No functor on all maps has the subsets with two elements as its value on every set: a map from two elements to one element would give a map to the empty set. It is part of T003. Full text: [records/units/T029.md](records/units/T029.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on NoTwoSubsetsOnMaps.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T029 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T030",
+      "description": "Prove `sizeDecomposition_natural`. Role: formalization. Agent: open-standard. The decomposition of the finite subsets by size commutes with injections. It is part of T003. Full text: [records/units/T030.md](records/units/T030.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on SizeDecompositionNatural.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T030 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T031",
+      "description": "Prove `not_power_set`. Role: formalization. Agent: open-standard. The finite subsets of `ℕ` are not all subsets of `ℕ`: the first set is countable and the second is not. It is part of T003. Full text: [records/units/T031.md](records/units/T031.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on NotPowerSet.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T031 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T032",
+      "description": "Prove `indicator_injective`. Role: formalization. Agent: open-standard. A finite subset is determined by its indicator function. It is part of T003. Full text: [records/units/T032.md](records/units/T032.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on IndicatorInjective.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T032 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T033",
+      "description": "Prove `indicator_map`. Role: formalization. Agent: open-standard. The indicator function of the image of `A`, restricted along the injection, is the indicator function of `A`. It is part of T003. Full text: [records/units/T033.md](records/units/T033.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on IndicatorMap.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T033 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T034",
+      "description": "Prove `mem_dagger`. Role: formalization. Agent: open-standard. The partial inverse sends `y` to `x` exactly when `f x = y`. It is part of T003. Full text: [records/units/T034.md](records/units/T034.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on MemDagger.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T034 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T035",
+      "description": "Prove `dagger_dom`. Role: formalization. Agent: open-standard. The domain of the partial inverse is the image. It is part of T003. Full text: [records/units/T035.md](records/units/T035.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on DaggerDom.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T035 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T036",
+      "description": "Prove `dagger_trans`. Role: formalization. Agent: open-standard. The partial inverse of a composite is the composite of the partial inverses in the other order. It is part of T003. Full text: [records/units/T036.md](records/units/T036.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on DaggerTrans.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T036 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T037",
+      "description": "Prove `dagger_comp_self`. Role: formalization. Agent: open-standard. An injection followed by its partial inverse is the identity. It is part of T003. Full text: [records/units/T037.md](records/units/T037.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on DaggerCompSelf.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T037 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T038",
+      "description": "Prove `self_comp_dagger_iff`. Role: formalization. Agent: open-standard. The partial inverse followed by the injection is the identity exactly when the injection is surjective. It is part of T003. Full text: [records/units/T038.md](records/units/T038.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on SelfCompDaggerIff.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T038 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T039",
+      "description": "Prove `partialInverse`. Role: formalization. Agent: open-standard. The functor that sends an injection to its partial inverse in the category of partial functions. It is part of T003. Full text: [records/units/T039.md](records/units/T039.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on PartialInverse.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T039 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T040",
+      "description": "Prove `totalInverse_eq_inl_iff`. Role: formalization. Agent: open-standard. The value at `y` is the element `x` exactly when `f x = y`. It is part of T003. Full text: [records/units/T040.md](records/units/T040.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on TotalInverseEqInlIff.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T040 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T041",
+      "description": "Prove `totalInverse_eq_inr_iff`. Role: formalization. Agent: open-standard. The value at `y` is the added element exactly when `y` is not in the image. It is part of T003. Full text: [records/units/T041.md](records/units/T041.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on TotalInverseEqInrIff.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T041 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T042",
+      "description": "Prove `totalInverse_trans`. Role: formalization. Agent: open-standard. The inverse of a composite is found by inverting one factor after the other. It is part of T003. Full text: [records/units/T042.md](records/units/T042.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on TotalInverseTrans.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T042 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T043",
+      "description": "Prove `totalInverse_comp_self`. Role: formalization. Agent: open-standard. The inverse at `f x` is `x`. It is part of T003. Full text: [records/units/T043.md](records/units/T043.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on TotalInverseCompSelf.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T043 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T044",
+      "description": "Prove `card_injections`. Role: formalization. Agent: open-standard. Between finite sets with `m` and `n` elements there are `n (n - 1) ⋯ (n - m + 1)` injections. It is part of T003. Full text: [records/units/T044.md](records/units/T044.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on CardInjections.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T044 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T045",
+      "description": "Prove `injections_torsor`. Role: formalization. Agent: open-standard. Two injections from `[k]` have the same image exactly when one permutation of `[k]` takes the first to the second, and that permutation is unique. It is part of T003. Full text: [records/units/T045.md](records/units/T045.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on InjectionsTorsor.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T045 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T046",
+      "description": "Prove `infinite_injections`. Role: formalization. Agent: open-standard. There are infinitely many injections from a set with one element to `ℕ`, so the count needs a finite target. It is part of T003. Full text: [records/units/T046.md](records/units/T046.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on InfiniteInjections.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T046 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T056",
+      "description": "Prove `injectionWords_nodup`. Role: formalization. Agent: open-standard. No word occurs twice. It is part of T003. Full text: [records/units/T056.md](records/units/T056.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on InjectionWordsNodup.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T056 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T057",
+      "description": "Prove `mem_injectionWords`. Role: formalization. Agent: open-standard. The list has exactly the injective words. It is part of T003. Full text: [records/units/T057.md](records/units/T057.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on MemInjectionWords.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T057 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T058",
+      "description": "Prove `length_injectionWords`. Role: formalization. Agent: open-standard. The list has `n (n - 1) ⋯ (n - k + 1)` words. It is part of T003. Full text: [records/units/T058.md](records/units/T058.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on LengthInjectionWords.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T058 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T003",
+      "description": "Define subsets of fixed size, partial inverses and the list of injections. Role: formalization. Items: `087.k-subsets`, `087.k-subsets-inclusion`, `087.partial-inverse`, `087.count-injections`. Agent: weaker. Proves: an author outside the first development can define constructions with their laws and algorithms. Full text: [records/v1.19.md](records/v1.19.md), section T003.",
+      "prerequisites": [
+        "T001",
+        "T022",
+        "T023",
+        "T024",
+        "T025",
+        "T026",
+        "T027",
+        "T028",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T037",
+        "T038",
+        "T039",
+        "T040",
+        "T041",
+        "T042",
+        "T043",
+        "T044",
+        "T045",
+        "T046",
+        "T056",
+        "T057",
+        "T058"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "- `just test-file LeanCategories/Foundation/MonoSubsets.lean` exits 0 without a warning.\n- `grep -c \"^example\" LeanCategories/Foundation/MonoSubsets.lean` prints a number of at least 10.\n- `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T047",
+      "description": "Prove `disjointUnion`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoSums/DisjointUnion.lean` proves `disjointUnion`, a statement of the section T005 of records/v1.19.md. It is part of T005. Full text: [records/units/T047.md](records/units/T047.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on DisjointUnion.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T047 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T048",
+      "description": "Prove `emptyIsInitial`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoSums/EmptyIsInitial.lean` proves `emptyIsInitial`, a statement of the section T005 of records/v1.19.md. It is part of T005. Full text: [records/units/T048.md](records/units/T048.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on EmptyIsInitial.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T048 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T049",
+      "description": "Prove `copair_injective_iff`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoSums/CopairInjectiveIff.lean` proves `copair_injective_iff`, a statement of the section T005 of records/v1.19.md. It is part of T005. Full text: [records/units/T049.md](records/units/T049.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on CopairInjectiveIff.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T049 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T050",
+      "description": "Prove `disjointUnion_not_coproduct`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoSums/DisjointUnionNotCoproduct.lean` proves `disjointUnion_not_coproduct`, a statement of the section T005 of records/v1.19.md. It is part of T005. Full text: [records/units/T050.md](records/units/T050.md).",
+      "prerequisites": [
+        "T047"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on DisjointUnionNotCoproduct.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T050 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T051",
+      "description": "Prove `amalgam_injective`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoSums/AmalgamInjective.lean` proves `amalgam_injective`, a statement of the section T005 of records/v1.19.md. It is part of T005. Full text: [records/units/T051.md](records/units/T051.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on AmalgamInjective.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T051 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T052",
+      "description": "Prove `amalgam_not_pushout`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/MonoSums/AmalgamNotPushout.lean` proves `amalgam_not_pushout`, a statement of the section T005 of records/v1.19.md. It is part of T005. Full text: [records/units/T052.md](records/units/T052.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on AmalgamNotPushout.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T052 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T063",
+      "description": "Prove `disjointUnionToSets`. Role: formalization. Agent: open-standard. The disjoint union of sets with injective maps goes to the disjoint union of sets, by the identity function at every pair. It is part of T005. Full text: [records/units/T063.md](records/units/T063.md).",
+      "prerequisites": [
+        "T047"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on DisjointUnionToSets.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T063 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T064",
+      "description": "Prove `monomorphisms_isStableUnderBraiding`. Role: formalization. Agent: open-standard. Injective maps are stable under the symmetric monoidal structure that finite coproducts give to sets, so sets with injective maps have it too. It is part of T005. Full text: [records/units/T064.md](records/units/T064.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on MonomorphismsIsStableUnderBraiding.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T064 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T065",
+      "description": "Prove `tensorIso`. Role: formalization. Agent: open-standard. The monoidal product of sets with injective maps is their disjoint union, by Mathlib's comparison of the chosen coproduct with the sum type. It is part of T005. Full text: [records/units/T065.md](records/units/T065.md).",
+      "prerequisites": [
+        "T047",
+        "T064"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on TensorIso.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T065 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T066",
+      "description": "Prove `tensorIso_naturality`. Role: formalization. Agent: open-standard. The comparison of the monoidal product with the disjoint union is natural in both sets. It is part of T005. Full text: [records/units/T066.md](records/units/T066.md).",
+      "prerequisites": [
+        "T047",
+        "T064",
+        "T065"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on TensorIsoNaturality.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T066 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T067",
+      "description": "Prove `unitIsInitial`. Role: formalization. Agent: open-standard. The unit of the monoidal structure on sets with injective maps is an initial object. It is part of T005. Full text: [records/units/T067.md](records/units/T067.md).",
+      "prerequisites": [
+        "T064"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on UnitIsInitial.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T067 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T068",
+      "description": "Prove `toSetsMonoidal`. Role: formalization. Agent: open-standard. The inclusion of sets with injective maps into sets is strong monoidal for the disjoint union, and its comparison maps are identities. It is part of T005. Full text: [records/units/T068.md](records/units/T068.md).",
+      "prerequisites": [
+        "T064"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "just test-file on ToSetsMonoidal.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T068 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T005",
+      "description": "Define the disjoint union of injections and prove the coproduct counterexample. Role: formalization. Items: `087.disjoint-union`. Agent: weaker. Proves: an author outside the first development can use a monoidal structure of the library. Full text: [records/v1.19.md](records/v1.19.md), section T005.",
+      "prerequisites": [
+        "T001",
+        "T047",
+        "T048",
+        "T049",
+        "T050",
+        "T051",
+        "T052",
+        "T063",
+        "T064",
+        "T065",
+        "T066",
+        "T067",
+        "T068"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "- `just test-file LeanCategories/Foundation/MonoSums.lean` exits 0 without a warning.\n- `grep -c \"^example\" LeanCategories/Foundation/MonoSums.lean` prints a number of at least 2.\n- `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T004",
+      "description": "Register the category, its functors, constructors and obligations. Role: formalization. Items: `087.injection`, `087.to-sets`, `087.core-inclusion`, `087.disjoint-union`, `087.core-triangle`, `087.cardinality`, `087.cardinality-triangle`, `087.k-subsets`, `087.k-subsets-inclusion`, `087.two-subsets-comparison`, `087.partial-inverse`, `087.count-injections`. Agent: weaker. Proves: a category enters the catalogue by rows alone. Full text: [records/v1.19.md](records/v1.19.md), section T004.",
+      "prerequisites": [
+        "T001",
+        "T003",
+        "T005",
+        "T007"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-005"
+      ],
+      "acceptance": "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/MonoSets.lean` exits 0 without a warning.\n- `lake exe cas-catalogue-snapshot | grep -oE '087\\.[a-z-]+' | sort -u | wc -l` prints `9`.\n- `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T006",
+      "description": "Answer the routes of the category, test its rows and publish it. Role: formalization. Items: `087.core-triangle`, `087.cardinality-triangle`, `087.two-subsets-comparison`. Agent: weaker. Proves: a published category has no unanswered pair of routes and states its regions. Full text: [records/v1.19.md](records/v1.19.md), section T006.",
+      "prerequisites": [
+        "T004"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-004",
+        "FR-005",
+        "FR-007",
+        "SC-001",
+        "SC-002",
+        "SC-003"
+      ],
+      "acceptance": "- `just test-file tests/Registry/MonoSets.lean` exits 0 without a warning.\n- `lake env lean LeanCategories/Demo/MonoSets.lean` prints the text of item 4.\n- `lake exe cas-catalogue-routes --category cat.mono_sets` prints `routes from cat.mono_sets` first and `result: 0 unanswered, 0 coherence equations open` last; the same last line for `--all`.\n- `python3 scripts/check_statement.py --catalogue specs/012-category-interfaces/items` prints `statements: <n> rows, 0 findings`.\n- `lake exe cas-catalogue-snapshot > .tmp-new.json && python3 tests/Registry/check_additive.py docs/transport/base-B.snapshot.json .tmp-new.json` prints a line that starts with `additive:` and exits 0.\n- `just test-push` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    }
+  ]
+}

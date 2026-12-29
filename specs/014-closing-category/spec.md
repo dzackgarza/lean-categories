@@ -1,6 +1,6 @@
 # Sets with injective maps
 
-**Status:** required in version 1, milestone v1.19. **Depends on:** `010-public-api-functorial-transport` v1.18c, `011-rankings-and-frames`, `013-obligations-and-routes` (obligation rows, regions and the route report).
+**Status:** required in version 1, milestones v1.27, v1.28 and v1.19 in dependency order. **Depends on:** `010-public-api-functorial-transport` v1.18b, `011-rankings-and-frames`, `013-obligations-and-routes` (obligation rows, regions and the route report).
 
 This feature adds one small category to the catalogue. It is the last formal work of version 1 and serves as its closing audit: it is carried out by a weaker model than the one that built version 1, which receives only the [role document](../../docs/roles/formalization.md), this specification, the catalogue file `specs/012-category-interfaces/items/087-mono-sets.md` and the task record. If the category can be added this way, the interfaces of version 1 are sufficient for later work.
 

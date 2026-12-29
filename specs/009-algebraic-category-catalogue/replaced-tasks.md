@@ -2,7 +2,9 @@
 
 The tasks below are not implemented from this file. The text of each record is kept because it holds the mathematical statement and its source. The tasks T004, T005, T013 and T014 of the same feature have no counterpart in the category catalogue and are in [tasks.md](tasks.md).
 
-A catalogue item has the identifier `category.operation`; the part before the point is the slug of its category. The items of the categories are specified in [feature 012](../012-category-interfaces/spec.md), and each item has generated tasks for its formalization in the milestones of its scope label.
+A catalogue item has the identifier `category.operation`; the part before the point is the slug of its category. The items of the categories are specified in [feature 012](../012-category-interfaces/spec.md), and each item has generated tasks for its formalization in the [version plans](../015-version-2/tasks.md).
+
+Use the catalogue item identifier to find its current milestone in the plans for [Version 1](../010-public-api-functorial-transport/tasks.md), [Version 2](../015-version-2/tasks.md), [Version 3](../016-version-3/tasks.md), [Version 4](../017-version-4/tasks.md) and [Version 5](../018-version-5/tasks.md). The scope labels below refer to the original records.
 
 ## Deliveries of a category version
 

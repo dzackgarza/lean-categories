@@ -90,16 +90,16 @@
     {
       "id": "v5.465",
       "title": "Period domains of type IV as complex manifolds",
-      "deliverable": "\u03a9_T as an open submanifold of a quadric with its two components, the action of the orthogonal group and the tube model",
-      "inspect": "open LeanCategories/Geometry/TypeIVDomainTests.lean: a component of the domain of U \u22a5 U is the product of two upper half planes",
+      "deliverable": "Ω_T as an open submanifold of a quadric with its two components, the action of the orthogonal group and the tube model",
+      "inspect": "open LeanCategories/Geometry/TypeIVDomainTests.lean: a component of the domain of U ⊥ U is the product of two upper half planes",
       "acceptance_cmd": "just test-push",
-      "budget_hours": 24
+      "budget_hours": 23.5
     },
     {
       "id": "v5.466",
       "title": "Arithmetic quotients and Heegner divisors",
       "deliverable": "the quotient stack of a period domain by an arithmetic group, its coarse space and the Heegner divisors",
-      "inspect": "open LeanCategories/Analytic/ArithmeticQuotientTests.lean: the element \u22121 fixes every period point, is kept in the stack and is lost in the coarse quotient",
+      "inspect": "open LeanCategories/Analytic/ArithmeticQuotientTests.lean: the element −1 fixes every period point, is kept in the stack and is lost in the coarse quotient",
       "acceptance_cmd": "just test-push",
       "budget_hours": 27
     },
@@ -114,8 +114,8 @@
     {
       "id": "v5.468",
       "title": "Cusps and compactifications of arithmetic quotients",
-      "deliverable": "the cusp poset, the Baily\u2013Borel compactification as a Proj, toroidal data and semitoroidal compactifications",
-      "inspect": "open LeanCategories/Analytic/BailyBorelTests.lean and LeanCategories/Analytic/ToroidalTests.lean",
+      "deliverable": "the cusp poset, the Baily–Borel compactification as a Proj, toroidal data and semitoroidal compactifications",
+      "inspect": "In `BailyBorelTests.lean` check that the cusps of O⁺(U ⊥ U ⊥ E₈) have one line orbit, one plane orbit and a single incidence edge. In `ToroidalTests.lean` compare the arrangement semifan with the Coxeter fan at the zero-dimensional cusp.",
       "acceptance_cmd": "just test-push",
       "budget_hours": 38
     },
@@ -129,19 +129,19 @@
     },
     {
       "id": "v5.470",
-      "title": "Lattices of complex surfaces",
-      "deliverable": "the second cohomology lattice, N\u00e9ron\u2013Severi and transcendental lattices, the Hodge structure and the Mordell\u2013Weil lattice, with three examples",
-      "inspect": "open LeanCategories/Geometry/SurfaceLatticesTests.lean: \u2119\u00b9 \u00d7 \u2119\u00b9 gives U, the plane blown up in k points gives I_{1,k}, and the general rational elliptic surface gives E\u2088(\u22121)",
+      "title": "Compute the cohomology and divisor lattices of complex surfaces",
+      "deliverable": "The cup product, first Chern class and Hodge decomposition identify the Néron–Severi and transcendental lattices of a smooth projective surface. Automorphisms act by Hodge isometries, and a point blowup adds an orthogonal exceptional class of square −1.",
+      "inspect": "In `LeanCategories/Geometry/SurfaceLatticesTests.lean` recover U and zero transcendental lattice for ℙ¹ × ℙ¹ and interchange the rulings. For the plane blown up in k points check I_{1,k} and K² = 9 − k.",
       "acceptance_cmd": "just test-push",
-      "budget_hours": 41
+      "budget_hours": 33
     },
     {
       "id": "v5.471",
-      "title": "Registry of the period and surface categories",
-      "deliverable": "registry rows for each category of this feature, the realization status in FOUNDATIONS.md and the measured success criteria",
-      "inspect": "open LeanCategories/Catalogue/Semantics/Geometry/Periods.lean and specs/008-manifolds-hodge-and-periods/spec.md",
+      "title": "Compute the height lattice of sections on a rational elliptic surface",
+      "deliverable": "A client can recover the Mordell–Weil pairing from the surface lattice. For a cubic pencil with irreducible fibres the height lattice is E₈(−1) in the library convention, with 240 sections of height two.",
+      "inspect": "In `Geometry/MordellWeilTests.lean` split off the unimodular span of the zero section and fibre, identify its orthogonal complement, and count the minimal sections disjoint from the zero section. Follow MW and the period and surface functors in `Catalogue/Semantics/Geometry/Periods.lean` and check the six measured criteria.",
       "acceptance_cmd": "just test-push",
-      "budget_hours": 8
+      "budget_hours": 16
     }
   ],
   "units": [
@@ -152,7 +152,7 @@
         "FOUNDATIONS.md",
         "specs/008-manifolds-hodge-and-periods/tasks.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "open-standard",
       "task_ids": [
         "T001"
@@ -869,7 +869,7 @@
     },
     {
       "id": "U51",
-      "milestone_id": "v5.470",
+      "milestone_id": "v5.471",
       "paths": [
         "LeanCategories/Geometry/MordellWeil.lean",
         "LeanCategories/All.lean",
@@ -883,7 +883,7 @@
     },
     {
       "id": "U52",
-      "milestone_id": "v5.470",
+      "milestone_id": "v5.471",
       "paths": [
         "LeanCategories/Geometry/MordellWeil.lean",
         "LeanCategories/Geometry/MordellWeilTests.lean",
@@ -942,7 +942,7 @@
   "tasks": [
     {
       "id": "T001",
-      "description": "Complete the definitions of Hodge structures, periods and their targets in FOUNDATIONS.md. Agent: open-standard. Sections 61 and 62 get the definitions and locators that the tasks below use. (1) Def. 61.4: \u0393 is an arithmetic subgroup of O(T); when \u0393 exchanges the components, [\u03a9_T/\u0393] is equivalent to [\u03a9\u207a/(\u0393 \u2229 O\u207a(T))]. (2) Def. 61.2 with the polarization convention: \u03c8 polarizes a Hodge structure of weight n when i^{p\u2212q}\u03c8(x, x\u0304) > 0 for nonzero x of type (p,q); for a point of \u03a9_T this holds for \u03c8 = \u2212(\u2212,\u2212) (Carlson, M\u00fcller-Stach, Peters, Period Mappings and Period Domains, chapters 1 and 4). (3) A new entry `{#def-coble-target}`, Definition 61.7, with research D6: T_Co = \u27e82\u27e9 \u22a5 U(2) \u22a5 E\u2088(2), \u0393_Co = O(T_Co) (Dolgachev and Kond\u014d, arXiv:1201.6093, \u00a73, equations (3.6) and (3.7)). (4) Def. 62.5 with the logarithm of the monodromy in the form N(x) = (x, \u03bb)e \u2212 (x, e)\u03bb. (5) A new entry `{#def-mordell-weil}`, Definition 61.8, for Shioda's height pairing (Shioda, On the Mordell\u2013Weil lattices, Comment. Math. Univ. St. Pauli 39 (1990), 211\u2013240). The text is given in full. Full text: [records/units/T001.md](records/units/T001.md).",
+      "description": "Complete the definitions of Hodge structures, periods and their targets in FOUNDATIONS.md. Agent: open-standard. Sections 61 and 62 get the definitions and locators that the tasks below use. (1) Def. 61.4: Γ is an arithmetic subgroup of O(T); when Γ exchanges the components, [Ω_T/Γ] is equivalent to [Ω⁺/(Γ ∩ O⁺(T))]. (2) Def. 61.2 with the polarization convention: ψ polarizes a Hodge structure of weight n when i^{p−q}ψ(x, x̄) > 0 for nonzero x of type (p,q); for a point of Ω_T this holds for ψ = −(−,−) (Carlson, Müller-Stach, Peters, Period Mappings and Period Domains, chapters 1 and 4). (3) A new entry `{#def-coble-target}`, Definition 61.7, with research D6: T_Co = ⟨2⟩ ⊥ U(2) ⊥ E₈(2), Γ_Co = O(T_Co) (Dolgachev and Kondō, arXiv:1201.6093, §3, equations (3.6) and (3.7)). (4) Def. 62.5 with the logarithm of the monodromy in the form N(x) = (x, λ)e − (x, e)λ. (5) A new entry `{#def-mordell-weil}`, Definition 61.8, for Shioda's height pairing (Shioda, On the Mordell–Weil lattices, Comment. Math. Univ. St. Pauli 39 (1990), 211–240). The text is given in full. Full text: [records/units/T001.md](records/units/T001.md).",
       "prerequisites": [
         {
           "issue": "dzackgarza/lean-categories#39",
@@ -961,9 +961,13 @@
     },
     {
       "id": "T002",
-      "description": "New file `Geometry/TypeIVDomain.lean` over the set `latticePeriodDomainData` of `Lattices/Valued/PeriodDomainData.lean`. Prove for T nondegenerate of signature (2, n), n \u2265 1: \u03a9_T is open in the quadric {(\u03c9,\u03c9) = 0}; it is nonempty; complex conjugation maps it to itself; and it has exactly two connected components, which conjugation exchanges. Proof of the last part: write \u03c9 = x + iy with x, y real; the condition says that x, y are orthogonal of equal positive norm, and the sign of the determinant of the projection of (x, y) to a fixed positive definite plane separates the two components, each of which is connected. For a form of signature (1, n) the set is empty, so the signature is a hypothesis of the count.",
+      "description": "New file `Geometry/TypeIVDomain.lean` over the set `latticePeriodDomainData` of `Lattices/Valued/PeriodDomainData.lean`. Prove for T nondegenerate of signature (2, n), n ≥ 1: Ω_T is open in the quadric {(ω,ω) = 0}; it is nonempty; complex conjugation maps it to itself; and it has exactly two connected components, which conjugation exchanges. Proof of the last part: write ω = x + iy with x, y real; the condition says that x, y are orthogonal of equal positive norm, and the sign of the determinant of the projection of (x, y) to a fixed positive definite plane separates the two components, each of which is connected. For a form of signature (1, n) the set is empty, so the signature is a hypothesis of the count.",
       "prerequisites": [
-        "T001"
+        "T001",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T530"
+        }
       ],
       "requirements": [
         "FR-001"
@@ -973,9 +977,13 @@
     },
     {
       "id": "T500",
-      "description": "New file `Geometry/ProjectiveManifold.lean`. Give the projective space \u2119(V) of a complex vector space V of finite dimension (Mathlib `Projectivization \u2102 V`) the quotient topology and the charts on the sets {\u2113 \u2260 0} for linear forms \u2113, and prove that it is a compact Hausdorff complex manifold in the category of 002 T124, that the quotient map from V\u2216{0} is holomorphic and that linear automorphisms act by biholomorphic maps.",
+      "description": "New file `Geometry/ProjectiveManifold.lean`. Give the projective space ℙ(V) of a complex vector space V of finite dimension (Mathlib `Projectivization ℂ V`) the quotient topology and the charts on the sets {ℓ ≠ 0} for linear forms ℓ, and prove that it is a compact Hausdorff complex manifold in the category of 002 T124, that the quotient map from V∖{0} is holomorphic and that linear automorphisms act by biholomorphic maps.",
       "prerequisites": [
-        "T001"
+        "T001",
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T124"
+        }
       ],
       "requirements": [
         "FR-001"
@@ -985,7 +993,7 @@
     },
     {
       "id": "T501",
-      "description": "Prove that the quadric Q_T = {[\u03c9] : (\u03c9,\u03c9) = 0} of a nondegenerate form in \u2119(T_\u2102) is a complex submanifold of dimension n: at a point \u03c9 the differential of the form in a chart is 2(\u03c9, \u2212), which is nonzero because the form is nondegenerate. Define the complex manifold structure on \u03a9_T as the open submanifold and prove that its dimension is n and that its topology is the subspace topology of \u2119(T_\u2102).",
+      "description": "Prove that the quadric Q_T = {[ω] : (ω,ω) = 0} of a nondegenerate form in ℙ(T_ℂ) is a complex submanifold of dimension n: at a point ω the differential of the form in a chart is 2(ω, −), which is nonzero because the form is nondegenerate. Define the complex manifold structure on Ω_T as the open submanifold and prove that its dimension is n and that its topology is the subspace topology of ℙ(T_ℂ).",
       "prerequisites": [
         "T002",
         "T500"
@@ -993,12 +1001,12 @@
       "requirements": [
         "FR-001"
       ],
-      "acceptance": "`just test-file LeanCategories/Geometry/TypeIVDomain.lean` passes with the manifold instance on \u03a9_T of dimension rank T \u2212 2.",
+      "acceptance": "`just test-file LeanCategories/Geometry/TypeIVDomain.lean` passes with the manifold instance on Ω_T of dimension rank T − 2.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T502",
-      "description": "Define the action of O(T_\u211d), hence of O(T), on \u03a9_T by biholomorphic maps and prove that it is continuous in both variables and transitive. Define the homomorphism O(T_\u211d) \u2192 {\u00b11} that records whether g exchanges the components, the subgroup O\u207a(T_\u211d) as its kernel and O\u207a(T) = O(T) \u2229 O\u207a(T_\u211d). Prove that the reflection in a vector of positive norm exchanges the components and the reflection in a vector of negative norm does not. Hence O\u207a(T) has index at most 2 in O(T).",
+      "description": "Define the action of O(T_ℝ), hence of O(T), on Ω_T by biholomorphic maps and prove that it is continuous in both variables and transitive. Define the homomorphism O(T_ℝ) → {±1} that records whether g exchanges the components, the subgroup O⁺(T_ℝ) as its kernel and O⁺(T) = O(T) ∩ O⁺(T_ℝ). Prove that the reflection in a vector of positive norm exchanges the components and the reflection in a vector of negative norm does not. Hence O⁺(T) has index at most 2 in O(T).",
       "prerequisites": [
         "T501"
       ],
@@ -1010,7 +1018,7 @@
     },
     {
       "id": "T503",
-      "description": "Prove the comparison with planes: [x + iy] \u21a6 the real plane spanned by x and y with the orientation (x, y) is an O(T_\u211d)-equivariant homeomorphism from \u03a9_T to the space of oriented positive definite planes in T_\u211d; conjugation corresponds to the change of orientation.",
+      "description": "Prove the comparison with planes: [x + iy] ↦ the real plane spanned by x and y with the orientation (x, y) is an O(T_ℝ)-equivariant homeomorphism from Ω_T to the space of oriented positive definite planes in T_ℝ; conjugation corresponds to the change of orientation.",
       "prerequisites": [
         "T502"
       ],
@@ -1022,19 +1030,19 @@
     },
     {
       "id": "T504",
-      "description": "Tube model. Let T = U \u22a5 K with U = \u27e8e, f\u27e9 and K of signature (1, n\u22121). Prove that z \u21a6 [f + z \u2212 \u00bd(z,z)e] is a biholomorphic map from {z \u2208 K_\u2102 : (Im z, Im z) > 0} to \u03a9_T; the vector satisfies (\u03c9,\u03c9) = 0 and (\u03c9, \u03c9\u0304) = 2(Im z, Im z). Test: for K = U with basis e', f' it is (z, w) \u21a6 [f + ze' + wf' \u2212 zw\u00b7e], with (\u03c9, \u03c9\u0304) = 4\u00b7Im z\u00b7Im w, and the component with Im z, Im w > 0 is \u210d \u00d7 \u210d.",
+      "description": "Tube model. Let T = U ⊥ K with U = ⟨e, f⟩ and K of signature (1, n−1). Prove that z ↦ [f + z − ½(z,z)e] is a biholomorphic map from {z ∈ K_ℂ : (Im z, Im z) > 0} to Ω_T; the vector satisfies (ω,ω) = 0 and (ω, ω̄) = 2(Im z, Im z). Test: for K = U with basis e', f' it is (z, w) ↦ [f + ze' + wf' − zw·e], with (ω, ω̄) = 4·Im z·Im w, and the component with Im z, Im w > 0 is ℍ × ℍ.",
       "prerequisites": [
         "T501"
       ],
       "requirements": [
         "FR-001"
       ],
-      "acceptance": "`just test-file LeanCategories/Geometry/TypeIVDomainTests.lean` passes with the biholomorphic map from \u210d \u00d7 \u210d to a component of the domain of U \u22a5 U.",
+      "acceptance": "`just test-file LeanCategories/Geometry/TypeIVDomainTests.lean` passes with the biholomorphic map from ℍ × ℍ to a component of the domain of U ⊥ U.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T003",
-      "description": "New file `Analytic/ArithmeticQuotient.lean`. Define an arithmetic subgroup \u0393 of O(T): a subgroup of finite index, through `FiniteIndexSubgroup` of `Lattices/Valued/Cusps.lean`. Prove that \u0393 acts properly discontinuously on \u03a9_T: for compact sets K\u2081, K\u2082 only finitely many g \u2208 \u0393 satisfy gK\u2081 \u2229 K\u2082 \u2260 \u2205 (Mathlib `ProperlyDiscontinuousSMul`). Proof: O(T_\u211d) acts properly on the space of positive definite planes, because a plane P defines the positive definite majorant of the form, and the lattice T has finitely many vectors of bounded norm for each majorant. Deduce that stabilizers in \u0393 are finite.",
+      "description": "New file `Analytic/ArithmeticQuotient.lean`. Define an arithmetic subgroup Γ of O(T): a subgroup of finite index, through `FiniteIndexSubgroup` of `Lattices/Valued/Cusps.lean`. Prove that Γ acts properly discontinuously on Ω_T: for compact sets K₁, K₂ only finitely many g ∈ Γ satisfy gK₁ ∩ K₂ ≠ ∅ (Mathlib `ProperlyDiscontinuousSMul`). Proof: O(T_ℝ) acts properly on the space of positive definite planes, because a plane P defines the positive definite majorant of the form, and the lattice T has finitely many vectors of bounded norm for each majorant. Deduce that stabilizers in Γ are finite.",
       "prerequisites": [
         "T502"
       ],
@@ -1046,21 +1054,29 @@
     },
     {
       "id": "T505",
-      "description": "Define the quotient stack [\u03a9_T/\u0393] over the site of complex analytic spaces of 002 T125 with open coverings. Its value at an analytic space B is the groupoid of pairs (P, \u03c6): P \u2192 B a principal covering space with group \u0393, \u03c6 : P \u2192 \u03a9_T a \u0393-equivariant holomorphic map; morphisms are isomorphisms of coverings compatible with \u03c6. Define the pullback functors, the pseudofunctor and the projection \u03a9_T \u2192 [\u03a9_T/\u0393] given by the trivial covering.",
+      "description": "Define the quotient stack [Ω_T/Γ] over the site of complex analytic spaces of 002 T125 with open coverings. Its value at an analytic space B is the groupoid of pairs (P, φ): P → B a principal covering space with group Γ, φ : P → Ω_T a Γ-equivariant holomorphic map; morphisms are isomorphisms of coverings compatible with φ. Define the pullback functors, the pseudofunctor and the projection Ω_T → [Ω_T/Γ] given by the trivial covering.",
       "prerequisites": [
-        "T003"
+        "T003",
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T125"
+        }
       ],
       "requirements": [
         "FR-002"
       ],
-      "acceptance": "`just test-file LeanCategories/Analytic/ArithmeticQuotient.lean` passes with `periodStack T \u0393` and its pullback isomorphisms.",
+      "acceptance": "`just test-file LeanCategories/Analytic/ArithmeticQuotient.lean` passes with `periodStack T Γ` and its pullback isomorphisms.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T506",
-      "description": "Prove that [\u03a9_T/\u0393] is a stack for open coverings: covering spaces with action glue, and equivariant holomorphic maps glue because holomorphy is local. Use the notion `Pseudofunctor.IsStack` as in feature 007 T519. Prove that the 2-fibre product of B \u2192 [\u03a9_T/\u0393] with \u03a9_T is the covering P.",
+      "description": "Prove that [Ω_T/Γ] is a stack for open coverings: covering spaces with action glue, and equivariant holomorphic maps glue because holomorphy is local. Use the notion `Pseudofunctor.IsStack` as in feature 007 T519. Prove that the 2-fibre product of B → [Ω_T/Γ] with Ω_T is the covering P.",
       "prerequisites": [
-        "T505"
+        "T505",
+        {
+          "issue": "dzackgarza/lean-categories#39",
+          "task": "T519"
+        }
       ],
       "requirements": [
         "FR-002"
@@ -1070,7 +1086,7 @@
     },
     {
       "id": "T507",
-      "description": "Define the coarse quotient: the orbit space \u0393\u2216\u03a9_T with the quotient topology and the sheaf of functions whose pullback to \u03a9_T is holomorphic and \u0393-invariant. Prove that it is Hausdorff, that it is a locally ringed space over \u2102, that for a free action it is a complex manifold with \u03a9_T as covering, and define the morphism from [\u03a9_T/\u0393] to it. That it is a normal complex space for every \u0393 is Cartan's theorem and is not stated.",
+      "description": "Define the coarse quotient: the orbit space Γ∖Ω_T with the quotient topology and the sheaf of functions whose pullback to Ω_T is holomorphic and Γ-invariant. Prove that it is Hausdorff, that it is a locally ringed space over ℂ, that for a free action it is a complex manifold with Ω_T as covering, and define the morphism from [Ω_T/Γ] to it. That it is a normal complex space for every Γ is Cartan's theorem and is not stated.",
       "prerequisites": [
         "T003"
       ],
@@ -1082,7 +1098,7 @@
     },
     {
       "id": "T508",
-      "description": "Let \u0393 \u2286 O(T) contain an element that exchanges the components and let \u03a9\u207a be a component. Prove that the inclusion induces an equivalence [\u03a9\u207a/(\u0393 \u2229 O\u207a(T))] \u2243 [\u03a9_T/\u0393]: a covering P with \u03c6 corresponds to its open and closed subset \u03c6^{-1}(\u03a9\u207a). For \u0393 \u2286 O\u207a(T) the quotient [\u03a9_T/\u0393] is the disjoint union of the two quotients.",
+      "description": "Let Γ ⊆ O(T) contain an element that exchanges the components and let Ω⁺ be a component. Prove that the inclusion induces an equivalence [Ω⁺/(Γ ∩ O⁺(T))] ≃ [Ω_T/Γ]: a covering P with φ corresponds to its open and closed subset φ^{-1}(Ω⁺). For Γ ⊆ O⁺(T) the quotient [Ω_T/Γ] is the disjoint union of the two quotients.",
       "prerequisites": [
         "T506"
       ],
@@ -1094,7 +1110,7 @@
     },
     {
       "id": "T509",
-      "description": "Tests. (a) \u22121 \u2208 O\u207a(T) acts trivially on \u03a9_T, so for \u0393 \u220b \u22121 the automorphism group of each object of [\u03a9_T/\u0393] over the one-point space contains \u22121, while the coarse quotient has no automorphisms. (b) For \u0393 = {\u00b11} the coarse quotient is \u03a9_T and the morphism from the stack to it is not an equivalence. (c) The automorphism group of the point given by \u03c9 is the stabilizer of [\u03c9] in \u0393.",
+      "description": "Tests. (a) −1 ∈ O⁺(T) acts trivially on Ω_T, so for Γ ∋ −1 the automorphism group of each object of [Ω_T/Γ] over the one-point space contains −1, while the coarse quotient has no automorphisms. (b) For Γ = {±1} the coarse quotient is Ω_T and the morphism from the stack to it is not an equivalence. (c) The automorphism group of the point given by ω is the stabilizer of [ω] in Γ.",
       "prerequisites": [
         "T507",
         "T508"
@@ -1107,7 +1123,7 @@
     },
     {
       "id": "T004",
-      "description": "Heegner divisors. For \u03b4 \u2208 T primitive with (\u03b4,\u03b4) < 0 let H_\u03b4 = {[\u03c9] \u2208 \u03a9_T : (\u03c9, \u03b4) = 0}. Prove that H_\u03b4 is a closed complex submanifold of codimension 1 and is the period domain of \u03b4^\u22a5, of signature (2, n\u22121), for n \u2265 2. The label of \u03b4 is the triple of its norm, its divisibility div(\u03b4) (the positive generator of (\u03b4, T)) and its \u0393-orbit. Define the divisor of a label as the image of the union of the H_\u03b4 over the orbit, prove that this union is locally finite because the set of \u03b4 of fixed norm with H_\u03b4 meeting a compact set is finite, and prove H_\u03b4 = H_{\u2212\u03b4}. For (\u03b4,\u03b4) \u2265 0 the set H_\u03b4 is empty when \u03b4 \u2260 0.",
+      "description": "Heegner divisors. For δ ∈ T primitive with (δ,δ) < 0 let H_δ = {[ω] ∈ Ω_T : (ω, δ) = 0}. Prove that H_δ is a closed complex submanifold of codimension 1 and is the period domain of δ^⊥, of signature (2, n−1), for n ≥ 2. The label of δ is the triple of its norm, its divisibility div(δ) (the positive generator of (δ, T)) and its Γ-orbit. Define the divisor of a label as the image of the union of the H_δ over the orbit, prove that this union is locally finite because the set of δ of fixed norm with H_δ meeting a compact set is finite, and prove H_δ = H_{−δ}. For (δ,δ) ≥ 0 the set H_δ is empty when δ ≠ 0.",
       "prerequisites": [
         "T507"
       ],
@@ -1119,7 +1135,7 @@
     },
     {
       "id": "T510",
-      "description": "Test with T = U \u22a5 U and \u03b4 = e \u2212 f, \u03b4\u00b2 = \u22122, div(\u03b4) = 1: in the tube coordinates (z, w) of T504 the pairing (\u03c9, \u03b4) equals 1 + zw up to sign, so H_\u03b4 is {zw = \u22121}, and with \u03b4 = e' \u2212 f' it is the diagonal z = w. The two vectors lie in one orbit of O(T).",
+      "description": "Test with T = U ⊥ U and δ = e − f, δ² = −2, div(δ) = 1: in the tube coordinates (z, w) of T504 the pairing (ω, δ) equals 1 + zw up to sign, so H_δ is {zw = −1}, and with δ = e' − f' it is the diagonal z = w. The two vectors lie in one orbit of O(T).",
       "prerequisites": [
         "T004"
       ],
@@ -1143,7 +1159,7 @@
     },
     {
       "id": "T511",
-      "description": "For B path-connected with a base point b prove that evaluation at b is an equivalence between local systems in C and objects of C with an action of \u03c0\u2081(B, b), and define the monodromy representation. Define a marking of a local system V of lattices by a lattice T: an isomorphism of V with the constant local system T; it exists exactly when the monodromy is trivial and V_b \u2245 T. Define the monodromy group as the image of the representation in Aut(V_b).",
+      "description": "For B path-connected with a base point b prove that evaluation at b is an equivalence between local systems in C and objects of C with an action of π₁(B, b), and define the monodromy representation. Define a marking of a local system V of lattices by a lattice T: an isomorphism of V with the constant local system T; it exists exactly when the monodromy is trivial and V_b ≅ T. Define the monodromy group as the image of the representation in Aut(V_b).",
       "prerequisites": [
         "T005"
       ],
@@ -1155,7 +1171,7 @@
     },
     {
       "id": "T512",
-      "description": "Test on the circle: for the double covering z \u21a6 z\u00b2 the direct image of the constant sheaf \u2124 is the local system with fibre \u2124\u00b2 whose monodromy along the generator is the exchange of the two coordinates. It has no marking.",
+      "description": "Test on the circle: for the double covering z ↦ z² the direct image of the constant sheaf ℤ is the local system with fibre ℤ² whose monodromy along the generator is the exchange of the two coordinates. It has no marking.",
       "prerequisites": [
         "T511"
       ],
@@ -1167,10 +1183,22 @@
     },
     {
       "id": "T006",
-      "description": "New file `Geometry/VariationOfHodgeStructure.lean`. For a complex manifold B define a polarized variation of Hodge structure of weight w: a local system V of finitely generated free abelian groups, the holomorphic bundle \ud835\udcb1 = V \u2297 \ud835\udcaa_B with its flat connection \u2207 (Mathlib `CovariantDerivative`), a decreasing filtration F^\u2022 by holomorphic subbundles with \u2207F^p \u2286 F^{p\u22121} \u2297 \u03a9\u00b9_B, a pure Hodge structure of weight w on each fibre (F^p \u2295 conj F^{w\u2212p+1} = \ud835\udcb1_b), and a flat form \u03c8 with the sign convention of FOUNDATIONS Def. 61.2. Define morphisms, which preserve \u03c8, and the pullback along holomorphic maps. The definition over a period domain from 002 T043 becomes an instance, and no second definition of variation remains.",
+      "description": "New file `Geometry/VariationOfHodgeStructure.lean`. For a complex manifold B define a polarized variation of Hodge structure of weight w: a local system V of finitely generated free abelian groups, the holomorphic bundle 𝒱 = V ⊗ 𝒪_B with its flat connection ∇ (Mathlib `CovariantDerivative`), a decreasing filtration F^• by holomorphic subbundles with ∇F^p ⊆ F^{p−1} ⊗ Ω¹_B, a pure Hodge structure of weight w on each fibre (F^p ⊕ conj F^{w−p+1} = 𝒱_b), and a flat form ψ with the sign convention of FOUNDATIONS Def. 61.2. Define morphisms, which preserve ψ, and the pullback along holomorphic maps. The definition over a period domain from 002 T043 becomes an instance, and no second definition of variation remains.",
       "prerequisites": [
         "T511",
-        "T501"
+        "T501",
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T043"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T526"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T529"
+        }
       ],
       "requirements": [
         "FR-005"
@@ -1180,7 +1208,7 @@
     },
     {
       "id": "T513",
-      "description": "Construct the constant variation and the tautological variation of weight 2 over \u03a9_T: V = T, F\u00b2 the line \u03c9, F\u00b9 = \u03c9^\u22a5, F\u2070 = T_\u2102, \u03c8 = \u2212(\u2212,\u2212). Prove Griffiths transversality \u2207F\u00b2 \u2286 F\u00b9 \u2297 \u03a9\u00b9 from the derivative of (\u03c9,\u03c9) = 0, and the signs: \u03c8 is negative on (\u03c9, \u03c9\u0304), where i^{2\u22120} = \u22121, and the form is negative definite on the real part of type (1,1). The sign of \u03c8 is opposite to the lattice form because \u03a9_T uses positive lines.",
+      "description": "Construct the constant variation and the tautological variation of weight 2 over Ω_T: V = T, F² the line ω, F¹ = ω^⊥, F⁰ = T_ℂ, ψ = −(−,−). Prove Griffiths transversality ∇F² ⊆ F¹ ⊗ Ω¹ from the derivative of (ω,ω) = 0, and the signs: ψ is negative on (ω, ω̄), where i^{2−0} = −1, and the form is negative definite on the real part of type (1,1). The sign of ψ is opposite to the lattice form because Ω_T uses positive lines.",
       "prerequisites": [
         "T006",
         "T504"
@@ -1188,12 +1216,12 @@
       "requirements": [
         "FR-005"
       ],
-      "acceptance": "`just test-file LeanCategories/Geometry/VariationOfHodgeStructureTests.lean` passes: over \u210d \u00d7 \u210d the tautological variation of U \u22a5 U satisfies all conditions.",
+      "acceptance": "`just test-file LeanCategories/Geometry/VariationOfHodgeStructureTests.lean` passes: over ℍ × ℍ the tautological variation of U ⊥ U satisfies all conditions.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T007",
-      "description": "New file `Geometry/PeriodMap.lean`. Let V be a polarized variation of weight 2 over a connected complex manifold B whose fibres are isometric to (T, \u2212(\u2212,\u2212)) with F\u00b2 of rank 1, and let \u0393 \u2286 O(T) contain the image of the monodromy. Construct the period map B \u2192 [\u03a9_T/\u0393]: P is the covering of isometries T \u2192 V_b up to the chosen reduction to \u0393, and \u03c6 sends an isometry to the line of F\u00b2_b in T_\u2102. Prove that \u03c6 is holomorphic and equivariant. For a marked variation the covering is trivial and the period map lifts to B \u2192 \u03a9_T. Prove that the variation over B is the pullback of the tautological one of T513.",
+      "description": "New file `Geometry/PeriodMap.lean`. Let V be a polarized variation of weight 2 over a connected complex manifold B whose fibres are isometric to (T, −(−,−)) with F² of rank 1, and let Γ ⊆ O(T) contain the image of the monodromy. Construct the period map B → [Ω_T/Γ]: P is the covering of isometries T → V_b up to the chosen reduction to Γ, and φ sends an isometry to the line of F²_b in T_ℂ. Prove that φ is holomorphic and equivariant. For a marked variation the covering is trivial and the period map lifts to B → Ω_T. Prove that the variation over B is the pullback of the tautological one of T513.",
       "prerequisites": [
         "T513",
         "T505"
@@ -1206,7 +1234,7 @@
     },
     {
       "id": "T514",
-      "description": "Functoriality. For a holomorphic map h : B' \u2192 B prove that the period map of h^*V is isomorphic to the composite of h with the period map of V, with the coherence for two composable maps, and that for \u0393 \u2286 \u0393' the period map to [\u03a9_T/\u0393'] is the composite with [\u03a9_T/\u0393] \u2192 [\u03a9_T/\u0393'].",
+      "description": "Functoriality. For a holomorphic map h : B' → B prove that the period map of h^*V is isomorphic to the composite of h with the period map of V, with the coherence for two composable maps, and that for Γ ⊆ Γ' the period map to [Ω_T/Γ'] is the composite with [Ω_T/Γ] → [Ω_T/Γ'].",
       "prerequisites": [
         "T007"
       ],
@@ -1218,9 +1246,13 @@
     },
     {
       "id": "T515",
-      "description": "Define the period map of a moduli problem: let \u2133 be a pseudofunctor into groupoids on complex manifolds (as in 007 T011, on this site) with a morphism of pseudofunctors \u2133 \u2192 PVHS that sends a family to a variation of the type of T007 together with a reduction of its monodromy to \u0393. Prove that T007 and T514 define a morphism of stacks \u2133 \u2192 [\u03a9_T/\u0393], and that it is an equivalence for \u2133 equal to the stack of such variations with \u0393-structure whose period map is given.",
+      "description": "Define the period map of a moduli problem: let ℳ be a pseudofunctor into groupoids on complex manifolds (as in 007 T011, on this site) with a morphism of pseudofunctors ℳ → PVHS that sends a family to a variation of the type of T007 together with a reduction of its monodromy to Γ. Prove that T007 and T514 define a morphism of stacks ℳ → [Ω_T/Γ], and that it is an equivalence for ℳ equal to the stack of such variations with Γ-structure whose period map is given.",
       "prerequisites": [
-        "T514"
+        "T514",
+        {
+          "issue": "dzackgarza/lean-categories#39",
+          "task": "T011"
+        }
       ],
       "requirements": [
         "FR-006"
@@ -1230,7 +1262,7 @@
     },
     {
       "id": "T516",
-      "description": "Worked example: the morphism from a base to a monodromy quotient of a period domain. For \u0393 \u2286 O\u207a(T) acting freely on \u03a9\u207a let B = \u0393\u2216\u03a9\u207a with the quotient of the tautological variation. Prove that its monodromy group is \u0393 and that its period map B \u2192 [\u03a9\u207a/\u0393] is an equivalence with the stack of the manifold B. This is the classical truncation of the derived period map of Di Natale and Holstein, The global derived period map, arXiv:1607.05984; the derived statement is not part of this feature.",
+      "description": "Worked example: the morphism from a base to a monodromy quotient of a period domain. For Γ ⊆ O⁺(T) acting freely on Ω⁺ let B = Γ∖Ω⁺ with the quotient of the tautological variation. Prove that its monodromy group is Γ and that its period map B → [Ω⁺/Γ] is an equivalence with the stack of the manifold B. This is the classical truncation of the derived period map of Di Natale and Holstein, The global derived period map, arXiv:1607.05984; the derived statement is not part of this feature.",
       "prerequisites": [
         "T515",
         "T508"
@@ -1243,19 +1275,19 @@
     },
     {
       "id": "T008",
-      "description": "New file `Lattices/Valued/CoblePeriodTarget.lean` over the existing `cobleLattice` with basis h of norm 2, U(2) and E\u2088(2), and the group `cobleGammaCo`, which `cobleGammaCo_eq_top` identifies with O(T_Co). State the results of research D6 as theorems: signature (2,9) from `cobleFiniteLattice_integralSignature`, determinant \u22122\u00b9\u00b9, discriminant group (\u2124/2)\u00b9\u00b9, the discriminant form is odd (h/2 has value 1/2), and an isometry T_Co \u2245 I_{2,9}(2) from an explicit unimodular change of basis of \u27e81\u27e9 \u22a5 U \u22a5 E\u2088. The source is Dolgachev and Kond\u014d, arXiv:1201.6093, \u00a73, equations (3.6) and (3.7).",
+      "description": "New file `Lattices/Valued/CoblePeriodTarget.lean` over the existing `cobleLattice` with basis h of norm 2, U(2) and E₈(2), and the group `cobleGammaCo`, which `cobleGammaCo_eq_top` identifies with O(T_Co). State the results of research D6 as theorems: signature (2,9) from `cobleFiniteLattice_integralSignature`, determinant −2¹¹, discriminant group (ℤ/2)¹¹, the discriminant form is odd (h/2 has value 1/2), and an isometry T_Co ≅ I_{2,9}(2) from an explicit unimodular change of basis of ⟨1⟩ ⊥ U ⊥ E₈. The source is Dolgachev and Kondō, arXiv:1201.6093, §3, equations (3.6) and (3.7).",
       "prerequisites": [
         "T001"
       ],
       "requirements": [
         "FR-007"
       ],
-      "acceptance": "`just test-file LeanCategories/Lattices/Valued/CoblePeriodTargetTests.lean` passes: the signature (2,9), the determinant \u22122\u00b9\u00b9 and the discriminant group (\u2124/2)\u00b9\u00b9 of the declared lattice are proved.",
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/CoblePeriodTargetTests.lean` passes: the signature (2,9), the determinant −2¹¹ and the discriminant group (ℤ/2)¹¹ of the declared lattice are proved.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T517",
-      "description": "Define the period target of the Coble family as [\u03a9_{T_Co}/O(T_Co)]. Prove that O(T_Co) exchanges the components, by the reflection in h with h\u00b2 = 2, which preserves T_Co because (h, T_Co) = 2\u2124; hence the target is equivalent to [\u03a9\u207a/O\u207a(T_Co)], of dimension 9. Define the period map of a family whose variation has fibres (T_Co, \u2212(\u2212,\u2212)). No family of Coble surfaces is constructed here, and no statement about its image is made.",
+      "description": "Define the period target of the Coble family as [Ω_{T_Co}/O(T_Co)]. Prove that O(T_Co) exchanges the components, by the reflection in h with h² = 2, which preserves T_Co because (h, T_Co) = 2ℤ; hence the target is equivalent to [Ω⁺/O⁺(T_Co)], of dimension 9. Define the period map of a family whose variation has fibres (T_Co, −(−,−)). No family of Coble surfaces is constructed here, and no statement about its image is made.",
       "prerequisites": [
         "T008",
         "T508",
@@ -1269,7 +1301,7 @@
     },
     {
       "id": "T009",
-      "description": "New file `Analytic/BailyBorel.lean`. Use the primitive isotropic submodules of rank 1 and 2 (`PrimitiveIsotropic`) and their \u0393-orbits (`CuspOrbits`) of `Lattices/Valued/Cusps.lean`. Define the cusp poset of (T, \u0393): the 0-dimensional cusps are the orbits of lines I, the 1-dimensional cusps are the orbits of planes J, and [I] \u2264 [J] when some representatives satisfy I \u2282 J, compared with `CuspIncidence`. Define the rational boundary component of J as the upper half plane of lines in J_\u2102 of a fixed orientation and of I as a point, and prove that the stabilizer of J in \u0393 acts on it through a subgroup of finite index in GL(J).",
+      "description": "New file `Analytic/BailyBorel.lean`. Use the primitive isotropic submodules of rank 1 and 2 (`PrimitiveIsotropic`) and their Γ-orbits (`CuspOrbits`) of `Lattices/Valued/Cusps.lean`. Define the cusp poset of (T, Γ): the 0-dimensional cusps are the orbits of lines I, the 1-dimensional cusps are the orbits of planes J, and [I] ≤ [J] when some representatives satisfy I ⊂ J, compared with `CuspIncidence`. Define the rational boundary component of J as the upper half plane of lines in J_ℂ of a fixed orientation and of I as a point, and prove that the stabilizer of J in Γ acts on it through a subgroup of finite index in GL(J).",
       "prerequisites": [
         "T003"
       ],
@@ -1281,23 +1313,31 @@
     },
     {
       "id": "T537",
-      "description": "New file `Lattices/Valued/EvenUnimodularRankEight.lean`. Prove that each even unimodular positive definite \u2124-lattice of rank 8 is isometric to the root lattice E\u2088. Neither Mathlib nor this repository has this statement, and the uniqueness of `034.even-unimodular` covers only indefinite lattices. Proof by 2-neighbours with `lattice-genera.neighbour-graph` of `v4.30\u2013v4.45`: the graph of the genus is connected, so it is enough that each even 2-neighbour of E\u2088 is isometric to E\u2088. The even 2-neighbours correspond to the 135 nonzero vectors of E\u2088/2E\u2088 with N(x)/2 \u2261 0 mod 2; the 2160 vectors of norm 4 of E\u2088 map onto them with fibres of 16 elements, and the Weyl group acts transitively on the vectors of norm 4, so all neighbours are isometric, and one of them is computed to be E\u2088.",
+      "description": "New file `Lattices/Valued/EvenUnimodularRankEight.lean`. Prove that each even unimodular positive definite ℤ-lattice of rank 8 is isometric to the root lattice E₈. Neither Mathlib nor this repository has this statement, and the uniqueness of `034.even-unimodular` covers only indefinite lattices. Proof by 2-neighbours with `lattice-genera.neighbour-graph`: the graph of the genus is connected, so it is enough that each even 2-neighbour of E₈ is isometric to E₈. The even 2-neighbours correspond to the 135 nonzero vectors of E₈/2E₈ with N(x)/2 ≡ 0 mod 2; the 2160 vectors of norm 4 of E₈ map onto them with fibres of 16 elements, and the Weyl group acts transitively on the vectors of norm 4, so all neighbours are isometric, and one of them is computed to be E₈.",
       "prerequisites": [
-        "T001"
+        "T001",
+        {
+          "issue": "dzackgarza/lean-categories#280",
+          "task": "T40103"
+        }
       ],
       "requirements": [
         "FR-008",
         "FR-014"
       ],
-      "acceptance": "`just test-file LeanCategories/Lattices/Valued/EvenUnimodularRankEight.lean` passes with `evenUnimodular_rank_eight_equiv_E8` and the count 2160 = 135 \u00b7 16.",
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/EvenUnimodularRankEight.lean` passes with `evenUnimodular_rank_eight_equiv_E8` and the count 2160 = 135 · 16.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T518",
-      "description": "Compute the cusps of \u0393 = O\u207a(U \u22a5 U \u22a5 E\u2088). T is even unimodular of signature (2,10). A primitive isotropic line I splits off a hyperbolic plane and I^\u22a5/I is even unimodular of signature (1,9), hence isometric to U \u22a5 E\u2088; there is one orbit. For a plane J the lattice J^\u22a5/J is even unimodular and negative definite of rank 8, hence isometric to E\u2088; there is one orbit. The first classification is `034.even-unimodular` of `v4.30\u2013v4.45`, the second is T537. The incidence graph is a single edge.",
+      "description": "Compute the cusps of Γ = O⁺(U ⊥ U ⊥ E₈). T is even unimodular of signature (2,10). A primitive isotropic line I splits off a hyperbolic plane and I^⊥/I is even unimodular of signature (1,9), hence isometric to U ⊥ E₈; there is one orbit. For a plane J the lattice J^⊥/J is even unimodular and negative definite of rank 8, hence isometric to E₈; there is one orbit. The first classification is `034.even-unimodular`, the second is T537. The incidence graph is a single edge.",
       "prerequisites": [
         "T009",
-        "T537"
+        "T537",
+        {
+          "issue": "dzackgarza/lean-categories#280",
+          "task": "T40071"
+        }
       ],
       "requirements": [
         "FR-008"
@@ -1307,7 +1347,7 @@
     },
     {
       "id": "T519",
-      "description": "Define modular forms of weight k \u2265 0 for \u0393 \u2286 O\u207a(T): holomorphic functions F on the cone over \u03a9\u207a in T_\u2102, homogeneous of degree \u2212k and \u0393-invariant, whose Fourier expansion at each 0-dimensional cusp, in the tube coordinates of T504, has exponents in the closure of the positive cone. The condition at the cusps is stated for every n; for n larger than the Witt index of T it follows from the others by Koecher's principle, which is not used. Prove that the forms of all weights are a graded \u2102-algebra and an integral domain.",
+      "description": "Define modular forms of weight k ≥ 0 for Γ ⊆ O⁺(T): holomorphic functions F on the cone over Ω⁺ in T_ℂ, homogeneous of degree −k and Γ-invariant, whose Fourier expansion at each 0-dimensional cusp, in the tube coordinates of T504, has exponents in the closure of the positive cone. The condition at the cusps is stated for every n; for n larger than the Witt index of T it follows from the others by Koecher's principle, which is not used. Prove that the forms of all weights are a graded ℂ-algebra and an integral domain.",
       "prerequisites": [
         "T009",
         "T504"
@@ -1315,24 +1355,24 @@
       "requirements": [
         "FR-008"
       ],
-      "acceptance": "`just test-file LeanCategories/Analytic/BailyBorel.lean` passes with `modularForms T \u0393` as a graded algebra.",
+      "acceptance": "`just test-file LeanCategories/Analytic/BailyBorel.lean` passes with `modularForms T Γ` as a graded algebra.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T520",
-      "description": "Define the Baily\u2013Borel compactification as the scheme Proj of the graded algebra of T519 over \u2102. Prove functoriality for \u0393' \u2286 \u0393 of finite index as a rational map defined where the forms of \u0393 have no common zero. State in the module text that finite generation of the algebra, projectivity and the comparison of the open part with \u0393\u2216\u03a9\u207a are the theorem of Baily and Borel and are not claimed.",
+      "description": "Define the Baily–Borel compactification as the scheme Proj of the graded algebra of T519 over ℂ. Prove functoriality for Γ' ⊆ Γ of finite index as a rational map defined where the forms of Γ have no common zero. State in the module text that finite generation of the algebra, projectivity and the comparison of the open part with Γ∖Ω⁺ are the theorem of Baily and Borel and are not claimed.",
       "prerequisites": [
         "T519"
       ],
       "requirements": [
         "FR-008"
       ],
-      "acceptance": "`just test-file LeanCategories/Analytic/BailyBorel.lean` passes with `bailyBorel T \u0393 : Scheme`.",
+      "acceptance": "`just test-file LeanCategories/Analytic/BailyBorel.lean` passes with `bailyBorel T Γ : Scheme`.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T010",
-      "description": "New file `Analytic/Toroidal.lean`. For a primitive isotropic line I = \u2124e let K = I^\u22a5/I of signature (1, n\u22121), C the positive cone of K_\u211d determined by \u03a9\u207a and C^rc the convex hull of the rational points of its closure. Define a toroidal datum for (T, \u0393): for each I a decomposition \u03a3_I of C^rc into rational polyhedral cones that is locally finite in C, invariant under the stabilizer \u0393_I with finitely many orbits of cones, and compatible with isometries g \u2208 \u0393, g\u03a3_I = \u03a3_{gI}. Prove that the compatibility along a 1-dimensional cusp J \u2283 I is automatic: the cone of J is the single ray J/I \u2297 \u211d\u208a in the boundary of C.",
+      "description": "New file `Analytic/Toroidal.lean`. For a primitive isotropic line I = ℤe let K = I^⊥/I of signature (1, n−1), C the positive cone of K_ℝ determined by Ω⁺ and C^rc the convex hull of the rational points of its closure. Define a toroidal datum for (T, Γ): for each I a decomposition Σ_I of C^rc into rational polyhedral cones that is locally finite in C, invariant under the stabilizer Γ_I with finitely many orbits of cones, and compatible with isometries g ∈ Γ, gΣ_I = Σ_{gI}. Prove that the compatibility along a 1-dimensional cusp J ⊃ I is automatic: the cone of J is the single ray J/I ⊗ ℝ₊ in the boundary of C.",
       "prerequisites": [
         "T009"
       ],
@@ -1344,10 +1384,14 @@
     },
     {
       "id": "T521",
-      "description": "Construct the datum of the Coxeter fan at the cusp of O\u207a(U \u22a5 U \u22a5 E\u2088). There K = U \u22a5 E\u2088 and the reflection group of K in its vectors of norm \u22122 has Vinberg's fundamental chamber with 10 walls, whose diagram is E\u2081\u2080; use `Lattices/Valued/VinbergE10Chamber.lean`, where `e10Lattice` is K with the form multiplied by 2 and has the same chamber. The cones are the faces of the images of the chamber, by the Wythoff functor of 006 T510 for the trivial subset. Every face that meets the boundary of the cone meets it in rational isotropic rays, because the chamber has finite volume.",
+      "description": "Construct the datum of the Coxeter fan at the cusp of O⁺(U ⊥ U ⊥ E₈). There K = U ⊥ E₈ and the reflection group of K in its vectors of norm −2 has Vinberg's fundamental chamber with 10 walls, whose diagram is E₁₀; use `Lattices/Valued/VinbergE10Chamber.lean`, where `e10Lattice` is K with the form multiplied by 2 and has the same chamber. The cones are the faces of the images of the chamber, by the Wythoff functor of 006 T510 for the trivial subset. Every face that meets the boundary of the cone meets it in rational isotropic rays, because the chamber has finite volume.",
       "prerequisites": [
         "T010",
-        "T518"
+        "T518",
+        {
+          "issue": "dzackgarza/lean-categories#8",
+          "task": "T510"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -1357,9 +1401,13 @@
     },
     {
       "id": "T011",
-      "description": "Define a semifan for (T, \u0393) with the axioms of Looijenga (arXiv:math/0201218v2, \u00a76) through 002 T117: for each I a locally rational decomposition of C^rc, whose cones need not be polyhedral, invariant under \u0393, such that for I \u2282 J the vector space spanned by the cones that belong to J, taken in J^\u22a5/J, does not depend on I. Connect the predicate `IsAdmissibleDecomposition` and the arrangement `semifanArrangement` of `Lattices/Valued/SemifanArrangement.lean`. Prove that a toroidal datum is a semifan and that the trivial decomposition, with the open cone C and its rational boundary rays, is a semifan; for n \u2265 3 the latter is not a toroidal datum.",
+      "description": "Define a semifan for (T, Γ) with the axioms of Looijenga (arXiv:math/0201218v2, §6) through 002 T117: for each I a locally rational decomposition of C^rc, whose cones need not be polyhedral, invariant under Γ, such that for I ⊂ J the vector space spanned by the cones that belong to J, taken in J^⊥/J, does not depend on I. Connect the predicate `IsAdmissibleDecomposition` and the arrangement `semifanArrangement` of `Lattices/Valued/SemifanArrangement.lean`. Prove that a toroidal datum is a semifan and that the trivial decomposition, with the open cone C and its rational boundary rays, is a semifan; for n ≥ 3 the latter is not a toroidal datum.",
       "prerequisites": [
-        "T010"
+        "T010",
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T117"
+        }
       ],
       "requirements": [
         "FR-010"
@@ -1369,7 +1417,7 @@
     },
     {
       "id": "T522",
-      "description": "Define the semitoroidal compactification of a semifan \u03a3 as a locally ringed space. For a cone \u03c3 of \u03a3_I let V_\u03c3 be the complex span of \u03c3 in K_\u2102, and for J the subspace of J^\u22a5/J of the axiom; the boundary stratum of \u03c3 is the image of \u03a9\u207a under the projection of \u2119(T_\u2102) from the corresponding subspace of I^\u22a5. The space is \u0393\u2216(\u03a9\u207a \u2294 strata) with the topology generated by the sets of Looijenga, \u00a76, and the sheaf of continuous functions that are holomorphic on each stratum. Prove that \u0393\u2216\u03a9\u207a is open and dense in it, and that a refinement of semifans gives a morphism.",
+      "description": "Define the semitoroidal compactification of a semifan Σ as a locally ringed space. For a cone σ of Σ_I let V_σ be the complex span of σ in K_ℂ, and for J the subspace of J^⊥/J of the axiom; the boundary stratum of σ is the image of Ω⁺ under the projection of ℙ(T_ℂ) from the corresponding subspace of I^⊥. The space is Γ∖(Ω⁺ ⊔ strata) with the topology generated by the sets of Looijenga, §6, and the sheaf of continuous functions that are holomorphic on each stratum. Prove that Γ∖Ω⁺ is open and dense in it, and that a refinement of semifans gives a morphism.",
       "prerequisites": [
         "T011",
         "T507"
@@ -1382,7 +1430,7 @@
     },
     {
       "id": "T523",
-      "description": "Test with an arrangement. Let T = U \u22a5 U \u22a5 E\u2088 and take the hyperplanes \u03b4^\u22a5 for all \u03b4 \u2208 T with \u03b4\u00b2 = \u22122. Prove that the traces of these hyperplanes on the cones C of T010 define the arrangement semifan by `semifanArrangement`, and that it equals the Coxeter fan of T521 at the 0-dimensional cusp. State in the module text that for a Heegner divisor H_\u03b4 the closure in a semitoroidal compactification of \u0393\u2216\u03a9\u207a is not identified with a semitoroidal compactification of the divisor; no declaration makes that identification.",
+      "description": "Test with an arrangement. Let T = U ⊥ U ⊥ E₈ and take the hyperplanes δ^⊥ for all δ ∈ T with δ² = −2. Prove that the traces of these hyperplanes on the cones C of T010 define the arrangement semifan by `semifanArrangement`, and that it equals the Coxeter fan of T521 at the 0-dimensional cusp. State in the module text that for a Heegner divisor H_δ the closure in a semitoroidal compactification of Γ∖Ω⁺ is not identified with a semitoroidal compactification of the divisor; no declaration makes that identification.",
       "prerequisites": [
         "T522"
       ],
@@ -1394,19 +1442,31 @@
     },
     {
       "id": "T012",
-      "description": "New file `Geometry/KulikovDegeneration.lean`. Define a Kulikov degeneration: a proper holomorphic map \u03c0 : X \u2192 \u0394 from a complex manifold of dimension 3 to the unit disc, smooth over \u0394\u2216{0} with K3 surfaces as fibres, whose central fibre X\u2080 is a reduced divisor with simple normal crossings, and a trivialization of the canonical bundle K_X. A K3 surface is a compact connected complex manifold of dimension 2 with trivial canonical bundle and H\u00b9(\ud835\udcaa) = 0. Inputs: 002 T124, 002 T125, 007 T002. The existence of such a model for a given family is the theorem of Kulikov and of Persson and Pinkham and is not claimed.",
+      "description": "New file `Geometry/KulikovDegeneration.lean`. Define a Kulikov degeneration: a proper holomorphic map π : X → Δ from a complex manifold of dimension 3 to the unit disc, smooth over Δ∖{0} with K3 surfaces as fibres, whose central fibre X₀ is a reduced divisor with simple normal crossings, and a trivialization of the canonical bundle K_X. A K3 surface is a compact connected complex manifold of dimension 2 with trivial canonical bundle and H¹(𝒪) = 0. Inputs: 002 T124, 002 T125, 007 T002. The existence of such a model for a given family is the theorem of Kulikov and of Persson and Pinkham and is not claimed.",
       "prerequisites": [
-        "T005"
+        "T005",
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T124"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T125"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#39",
+          "task": "T002"
+        }
       ],
       "requirements": [
         "FR-011"
       ],
-      "acceptance": "`just test-file LeanCategories/Geometry/KulikovDegeneration.lean` passes with `KulikovDegeneration` and, for a K3 surface X\u2081, the projection X\u2081 \u00d7 \u0394 \u2192 \u0394 as an instance.",
+      "acceptance": "`just test-file LeanCategories/Geometry/KulikovDegeneration.lean` passes with `KulikovDegeneration` and, for a K3 surface X₁, the projection X₁ × Δ → Δ as an instance.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T524",
-      "description": "Define the monodromy M of the local system R\u00b2\u03c0_*\u2124 on \u0394\u2216{0} along the positive generator. State unipotency of M as the hypothesis `IsUnipotentMonodromy`, which holds for reduced normal crossings by a theorem that is not proved here. Define N = log M = \u03a3_{k\u22651} (\u22121)^{k\u22121}(M\u22121)^k/k on H\u00b2 \u2297 \u211a and the type: I when N = 0, II when N \u2260 0 = N\u00b2, III when N\u00b2 \u2260 0 = N\u00b3. Prove that N is skew for the cup form, that the types exclude each other, and that N\u00b3 = 0 when the variation has weight 2 and N maps F^p to F^{p\u22121} in the limit, given as a hypothesis.",
+      "description": "Define the monodromy M of the local system R²π_*ℤ on Δ∖{0} along the positive generator. State unipotency of M as the hypothesis `IsUnipotentMonodromy`, which holds for reduced normal crossings by a theorem that is not proved here. Define N = log M = Σ_{k≥1} (−1)^{k−1}(M−1)^k/k on H² ⊗ ℚ and the type: I when N = 0, II when N ≠ 0 = N², III when N² ≠ 0 = N³. Prove that N is skew for the cup form, that the types exclude each other, and that N³ = 0 when the variation has weight 2 and N maps F^p to F^{p−1} in the limit, given as a hypothesis.",
       "prerequisites": [
         "T012",
         "T511"
@@ -1419,19 +1479,19 @@
     },
     {
       "id": "T525",
-      "description": "New file `Lattices/Valued/IsotropicNilpotent.lean`. For a lattice L, a primitive isotropic e and \u03bb \u2208 e^\u22a5 define N(x) = (x, \u03bb)e \u2212 (x, e)\u03bb on L \u2297 \u211a. Prove: N is skew; N(e) = 0; N(\u03bb) = (\u03bb,\u03bb)e; N\u00b2(x) = \u2212(\u03bb,\u03bb)(x, e)e; N\u00b3 = 0. Hence N\u00b2 \u2260 0 exactly when (\u03bb,\u03bb) \u2260 0, and for (\u03bb,\u03bb) = 0 one has N \u2260 0 exactly when \u03bb is not a rational multiple of e. Prove that exp(N) is an isometry.",
+      "description": "New file `Lattices/Valued/IsotropicNilpotent.lean`. For a lattice L, a primitive isotropic e and λ ∈ e^⊥ define N(x) = (x, λ)e − (x, e)λ on L ⊗ ℚ. Prove: N is skew; N(e) = 0; N(λ) = (λ,λ)e; N²(x) = −(λ,λ)(x, e)e; N³ = 0. Hence N² ≠ 0 exactly when (λ,λ) ≠ 0, and for (λ,λ) = 0 one has N ≠ 0 exactly when λ is not a rational multiple of e. Prove that exp(N) is an isometry.",
       "prerequisites": [
         "T012"
       ],
       "requirements": [
         "FR-011"
       ],
-      "acceptance": "`just test-file LeanCategories/Geometry/KulikovDegenerationTests.lean` passes: in U \u22a5 U \u22a5 \u27e8\u22122\u27e9 with e = e\u2081, \u03bb = e\u2082 + 2f\u2082 one has (\u03bb,\u03bb) = 4, N\u00b2(f\u2081) = \u22124e\u2081 and N\u00b3 = 0; with \u03bb = e\u2082 one has N \u2260 0 = N\u00b2.",
+      "acceptance": "`just test-file LeanCategories/Geometry/KulikovDegenerationTests.lean` passes: in U ⊥ U ⊥ ⟨−2⟩ with e = e₁, λ = e₂ + 2f₂ one has (λ,λ) = 4, N²(f₁) = −4e₁ and N³ = 0; with λ = e₂ one has N ≠ 0 = N².",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T013",
-      "description": "Define the dual complex of a degeneration: a vertex for each component V_i of X\u2080, an edge for each double curve, a triangle for each triple point, with the incidence of the strata; for components that meet in several curves it is a \u0394-complex and not a simplicial complex (`Topology/DeltaComplex.lean`). For a type III degeneration define the normalized double curve D_i on V_i, a cycle of rational curves with (V_i, D_i) an anticanonical pair, and state that the complex is a triangulated 2-sphere as the property `IsSphereComplex`; it is an input of T526 and is proved for the example of T527.",
+      "description": "Define the dual complex of a degeneration: a vertex for each component V_i of X₀, an edge for each double curve, a triangle for each triple point, with the incidence of the strata; for components that meet in several curves it is a Δ-complex and not a simplicial complex (`Topology/DeltaComplex.lean`). For a type III degeneration define the normalized double curve D_i on V_i, a cycle of rational curves with (V_i, D_i) an anticanonical pair, and state that the complex is a triangulated 2-sphere as the property `IsSphereComplex`; it is an input of T526 and is proved for the example of T527.",
       "prerequisites": [
         "T524"
       ],
@@ -1443,9 +1503,13 @@
     },
     {
       "id": "T526",
-      "description": "Construct the integral-affine structure with singularities of a type III dual complex, with the atlases of 002 T124. Each triangle is the standard triangle of area 1/2 of \u2124\u00b2. Around the vertex v_i with neighbours e\u2081,\u2026,e_n in cyclic order, corresponding to the components D_{ij} of D_i, glue neighbouring triangles by e_{j\u22121} + e_{j+1} = d_j e_j with d_j = \u2212D_{ij}\u00b2 on V_i. For n \u2265 3 and smooth D_{ij}; the edges glue consistently because D_{ij}\u00b2|_{V_i} + D_{ij}\u00b2|_{V_j} = \u22122 (the triple point formula). Define the charge Q(V, D) = 12 \u2212 D\u00b2 \u2212 n, where D\u00b2 = \u03a3 D_j\u00b2 + 2n, and prove that Q = 0 for toric pairs, in which case the structure extends over the vertex.",
+      "description": "Construct the integral-affine structure with singularities of a type III dual complex, with the atlases of 002 T124. Each triangle is the standard triangle of area 1/2 of ℤ². Around the vertex v_i with neighbours e₁,…,e_n in cyclic order, corresponding to the components D_{ij} of D_i, glue neighbouring triangles by e_{j−1} + e_{j+1} = d_j e_j with d_j = −D_{ij}² on V_i. For n ≥ 3 and smooth D_{ij}; the edges glue consistently because D_{ij}²|_{V_i} + D_{ij}²|_{V_j} = −2 (the triple point formula). Define the charge Q(V, D) = 12 − D² − n, where D² = Σ D_j² + 2n, and prove that Q = 0 for toric pairs, in which case the structure extends over the vertex.",
       "prerequisites": [
-        "T013"
+        "T013",
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T124"
+        }
       ],
       "requirements": [
         "FR-012"
@@ -1455,7 +1519,7 @@
     },
     {
       "id": "T527",
-      "description": "Example: the combinatorial data of the degeneration of a quartic surface to a tetrahedron of planes. Four components, each \u2119\u00b2 with the triangle of coordinate lines; each of the 6 edges carries 4 of the 24 singular points of the total space, which are resolved by blowing up points on one of the two adjacent planes. Prove for the resulting data: D_{ij}\u00b2 on both sides adds up to 1 + 1 \u2212 4 = \u22122; the complex is the boundary of a tetrahedron, with 4 vertices, 6 edges and 4 triangles and Euler number 2; the charge of an unblown plane is 12 \u2212 9 \u2212 3 = 0 and each blowup adds 1, so the total charge is 24; the number of triple points 4 equals (\u03bb,\u03bb) in the normal form of T525.",
+      "description": "Example: the combinatorial data of the degeneration of a quartic surface to a tetrahedron of planes. Four components, each ℙ² with the triangle of coordinate lines; each of the 6 edges carries 4 of the 24 singular points of the total space, which are resolved by blowing up points on one of the two adjacent planes. Prove for the resulting data: D_{ij}² on both sides adds up to 1 + 1 − 4 = −2; the complex is the boundary of a tetrahedron, with 4 vertices, 6 edges and 4 triangles and Euler number 2; the charge of an unblown plane is 12 − 9 − 3 = 0 and each blowup adds 1, so the total charge is 24; the number of triple points 4 equals (λ,λ) in the normal form of T525.",
       "prerequisites": [
         "T526",
         "T525"
@@ -1463,12 +1527,12 @@
       "requirements": [
         "FR-012"
       ],
-      "acceptance": "`just test-file LeanCategories/Geometry/KulikovDegenerationTests.lean` passes with total charge 24, the sum \u22122 for each edge and the sphere property.",
+      "acceptance": "`just test-file LeanCategories/Geometry/KulikovDegenerationTests.lean` passes with total charge 24, the sum −2 for each edge and the sphere property.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T538",
-      "description": "New file `Geometry/ComplexPoints.lean`. For a scheme X locally of finite type over \u2102 define the set X(\u2102) with the analytic topology: for a closed subscheme of \ud835\udd38\u207f the subspace topology of \u2102\u207f, glued over affine opens; prove independence of the embedding, functoriality and that X(\u2102) is Hausdorff for X separated and compact for X proper. For X smooth of pure dimension d construct the complex manifold X^an of dimension d. Prove (\u2119\u207f_\u2102)^an \u2245 \u2119(\u2102^{n+1}) of T500. Correct `Topology/NeronSeveriCohomologyData.lean`: `SchemeIntegralH2Data` takes the singular cohomology of the underlying space of the scheme, which has the Zariski topology and gives the wrong group (for \u2119\u00b9 over \u2102 it is 0, because a space with a generic point is contractible); replace it by H\u00b2(X(\u2102), \u2124) for the analytic topology and change its uses.",
+      "description": "New file `Geometry/ComplexPoints.lean`. For a scheme X locally of finite type over ℂ define the set X(ℂ) with the analytic topology: for a closed subscheme of 𝔸ⁿ the subspace topology of ℂⁿ, glued over affine opens; prove independence of the embedding, functoriality and that X(ℂ) is Hausdorff for X separated and compact for X proper. For X smooth of pure dimension d construct the complex manifold X^an of dimension d. Prove (ℙⁿ_ℂ)^an ≅ ℙ(ℂ^{n+1}) of T500. Correct `Topology/NeronSeveriCohomologyData.lean`: `SchemeIntegralH2Data` takes the singular cohomology of the underlying space of the scheme, which has the Zariski topology and gives the wrong group (for ℙ¹ over ℂ it is 0, because a space with a generic point is contractible); replace it by H²(X(ℂ), ℤ) for the analytic topology and change its uses.",
       "prerequisites": [
         "T500"
       ],
@@ -1480,7 +1544,7 @@
     },
     {
       "id": "T014",
-      "description": "New file `Geometry/SurfaceLattices.lean`. For a smooth projective connected surface X over \u2102, with the compact complex manifold X^an of T538, define H\u00b2(X, \u2124)/torsion with the cup form evaluated on the fundamental class of the complex orientation, as a unimodular symmetric lattice (Poincar\u00e9 duality), contravariant for holomorphic maps of degree 1. Use the cohomology of `Topology/FourManifoldIntersectionData.lean`. The orientation is part of the data: the opposite orientation changes the sign of the form.",
+      "description": "New file `Geometry/SurfaceLattices.lean`. For a smooth projective connected surface X over ℂ, with the compact complex manifold X^an of T538, define H²(X, ℤ)/torsion with the cup form evaluated on the fundamental class of the complex orientation, as a unimodular symmetric lattice (Poincaré duality), contravariant for holomorphic maps of degree 1. Use the cohomology of `Topology/FourManifoldIntersectionData.lean`. The orientation is part of the data: the opposite orientation changes the sign of the form.",
       "prerequisites": [
         "T538"
       ],
@@ -1492,9 +1556,17 @@
     },
     {
       "id": "T528",
-      "description": "Define the first Chern class c\u2081 : Pic(X) \u2192 H\u00b2(X, \u2124), the N\u00e9ron\u2013Severi group NS(X) as its image, and the intersection form on Pic(X) from 002 T049. Prove that c\u2081 is an isometry onto NS(X) modulo torsion with the cup form, that numerical equivalence on Pic(X) is the kernel of the map to NS(X)/torsion, and the comparison of the class of a divisor (002 T044) with `NeronSeveriCohomologyData` of `Topology/NeronSeveriCohomologyData.lean`.",
+      "description": "Define the first Chern class c₁ : Pic(X) → H²(X, ℤ), the Néron–Severi group NS(X) as its image, and the intersection form on Pic(X) from 002 T049. Prove that c₁ is an isometry onto NS(X) modulo torsion with the cup form, that numerical equivalence on Pic(X) is the kernel of the map to NS(X)/torsion, and the comparison of the class of a divisor (002 T044) with `NeronSeveriCohomologyData` of `Topology/NeronSeveriCohomologyData.lean`.",
       "prerequisites": [
-        "T014"
+        "T014",
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T044"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T049"
+        }
       ],
       "requirements": [
         "FR-013"
@@ -1504,9 +1576,13 @@
     },
     {
       "id": "T529",
-      "description": "Define the Hodge decomposition of H\u00b2(X, \u2102) by linear algebra from the holomorphic 2-forms: H^{2,0} is the space of classes of holomorphic 2-forms, which are closed; (\u03c9, \u03c9) = 0 and (\u03c9, \u03c9\u0304) > 0 for \u03c9 \u2260 0 by integration; F\u00b2 = H^{2,0}, F\u00b9 = (F\u00b2)^\u22a5, H^{1,1} = F\u00b9 \u2229 conj F\u00b9. Prove F\u00b2 \u2295 conj F\u00b9 = H\u00b2 from the positivity, so this is a pure Hodge structure of weight 2 in the sense of 003 T526. Prove that a class in NS(X) is of type (1,1). The converse is Lefschetz's theorem and is a named hypothesis `LefschetzOneOne X` where it is used.",
+      "description": "Define the Hodge decomposition of H²(X, ℂ) by linear algebra from the holomorphic 2-forms: H^{2,0} is the space of classes of holomorphic 2-forms, which are closed; (ω, ω) = 0 and (ω, ω̄) > 0 for ω ≠ 0 by integration; F² = H^{2,0}, F¹ = (F²)^⊥, H^{1,1} = F¹ ∩ conj F¹. Prove F² ⊕ conj F¹ = H² from the positivity, so this is a pure Hodge structure of weight 2 in the sense of 003 T526. Prove that a class in NS(X) is of type (1,1). The converse is Lefschetz's theorem and is a named hypothesis `LefschetzOneOne X` where it is used.",
       "prerequisites": [
-        "T014"
+        "T014",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T526"
+        }
       ],
       "requirements": [
         "FR-013"
@@ -1516,7 +1592,7 @@
     },
     {
       "id": "T530",
-      "description": "Define the transcendental lattice T(X) = NS(X)^\u22a5 in H\u00b2(X, \u2124)/torsion, a primitive sublattice. Prove that T(X)_\u2102 contains H^{2,0} and that T(X) is a Hodge substructure. With h^{2,0} = p_g, h^{1,1} and the Picard number \u03c1, prove under the hypotheses `HodgeIndex X` (the form on H^{1,1}_\u211d has signature (1, h^{1,1} \u2212 1)) and X projective that NS(X) has signature (1, \u03c1 \u2212 1) and T(X) has signature (2p_g, h^{1,1} \u2212 \u03c1).",
+      "description": "Define the transcendental lattice T(X) = NS(X)^⊥ in H²(X, ℤ)/torsion, a primitive sublattice. Prove that T(X)_ℂ contains H^{2,0} and that T(X) is a Hodge substructure. With h^{2,0} = p_g, h^{1,1} and the Picard number ρ, prove under the hypotheses `HodgeIndex X` (the form on H^{1,1}_ℝ has signature (1, h^{1,1} − 1)) and X projective that NS(X) has signature (1, ρ − 1) and T(X) has signature (2p_g, h^{1,1} − ρ).",
       "prerequisites": [
         "T528",
         "T529"
@@ -1529,7 +1605,7 @@
     },
     {
       "id": "T531",
-      "description": "Polarization. Prove that the full lattice H\u00b2(X, \u2124) with the cup form is not polarized when h^{1,1} > 1, since the form is indefinite on H^{1,1}. For an ample class h prove, under `HodgeIndex X`, that \u03c8 = \u2212(\u2212,\u2212) polarizes the Hodge structure on the primitive part h^\u22a5 and on T(X). Hence for p_g = 1 the point [H^{2,0}] is a point of the period domain of T(X).",
+      "description": "Polarization. Prove that the full lattice H²(X, ℤ) with the cup form is not polarized when h^{1,1} > 1, since the form is indefinite on H^{1,1}. For an ample class h prove, under `HodgeIndex X`, that ψ = −(−,−) polarizes the Hodge structure on the primitive part h^⊥ and on T(X). Hence for p_g = 1 the point [H^{2,0}] is a point of the period domain of T(X).",
       "prerequisites": [
         "T530",
         "T006"
@@ -1537,12 +1613,12 @@
       "requirements": [
         "FR-013"
       ],
-      "acceptance": "`just test-file LeanCategories/Geometry/SurfaceLattices.lean` passes with the polarization on h^\u22a5.",
+      "acceptance": "`just test-file LeanCategories/Geometry/SurfaceLattices.lean` passes with the polarization on h^⊥.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T532",
-      "description": "Automorphisms. For an automorphism g of X prove that g^* on H\u00b2(X, \u2124)/torsion is a Hodge isometry that preserves NS(X), T(X) and the ample cone, and that g \u21a6 (g\u207b\u00b9)^* is a homomorphism from Aut(X) to the group of Hodge isometries; g \u21a6 g^* reverses products.",
+      "description": "Automorphisms. For an automorphism g of X prove that g^* on H²(X, ℤ)/torsion is a Hodge isometry that preserves NS(X), T(X) and the ample cone, and that g ↦ (g⁻¹)^* is a homomorphism from Aut(X) to the group of Hodge isometries; g ↦ g^* reverses products.",
       "prerequisites": [
         "T529",
         "T528"
@@ -1555,7 +1631,7 @@
     },
     {
       "id": "T533",
-      "description": "Example \u2119\u00b9 \u00d7 \u2119\u00b9. Prove that H\u00b2 is free with basis the classes e, f of the two rulings, e\u00b2 = f\u00b2 = 0, (e, f) = 1, so the lattice is U and NS = H\u00b2; that T(X) = 0; and that the exchange of the factors acts by e \u2194 f. For comparison \u2119\u00b2 has the odd lattice \u27e81\u27e9.",
+      "description": "Example ℙ¹ × ℙ¹. Prove that H² is free with basis the classes e, f of the two rulings, e² = f² = 0, (e, f) = 1, so the lattice is U and NS = H²; that T(X) = 0; and that the exchange of the factors acts by e ↔ f. For comparison ℙ² has the odd lattice ⟨1⟩.",
       "prerequisites": [
         "T532"
       ],
@@ -1567,19 +1643,27 @@
     },
     {
       "id": "T534",
-      "description": "Blowups. For the blowup b : X' \u2192 X of a point with exceptional curve E prove H\u00b2(X') = b^*H\u00b2(X) \u22a5 \u2124E with E\u00b2 = \u22121, with the blowup of 007 T006 and its exceptional curve 007 T511. Deduce by induction that the blowup of \u2119\u00b2 in k points, which may be infinitely near, has the lattice I_{1,k} with basis H, E\u2081,\u2026,E_k of total transforms, and K = \u22123H + \u03a3E_i with K\u00b2 = 9 \u2212 k.",
+      "description": "Blowups. For the blowup b : X' → X of a point with exceptional curve E prove H²(X') = b^*H²(X) ⊥ ℤE with E² = −1, with the blowup of 007 T006 and its exceptional curve 007 T511. Deduce by induction that the blowup of ℙ² in k points, which may be infinitely near, has the lattice I_{1,k} with basis H, E₁,…,E_k of total transforms, and K = −3H + ΣE_i with K² = 9 − k.",
       "prerequisites": [
-        "T528"
+        "T528",
+        {
+          "issue": "dzackgarza/lean-categories#39",
+          "task": "T006"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#39",
+          "task": "T511"
+        }
       ],
       "requirements": [
         "FR-013"
       ],
-      "acceptance": "`just test-file LeanCategories/Geometry/SurfaceLatticesTests.lean` passes for k = 1 and k = 9: I_{1,1} and I_{1,9} with K\u00b2 = 8 and K\u00b2 = 0.",
+      "acceptance": "`just test-file LeanCategories/Geometry/SurfaceLatticesTests.lean` passes for k = 1 and k = 9: I_{1,1} and I_{1,9} with K² = 8 and K² = 0.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T015",
-      "description": "New file `Geometry/MordellWeil.lean`. Let \u03c0 : X \u2192 C be a relatively minimal elliptic surface over a smooth projective curve with zero section O and at least one singular fibre. The group MW of sections is the group of rational points of the generic fibre. Define the trivial lattice Triv, spanned by O, a fibre F and the components of fibres that do not meet O; for a section P let \u03c6(P) \u2208 NS(X) \u2297 \u211a be the class congruent to P modulo Triv \u2297 \u211a and orthogonal to Triv; define \u27e8P, Q\u27e9 = \u2212(\u03c6(P), \u03c6(Q)). Prove bilinearity from additivity of \u03c6, and the formula \u27e8P, Q\u27e9 = \u03c7 + (P\u00b7O) + (Q\u00b7O) \u2212 (P\u00b7Q) \u2212 (local terms), \u03c7 = \u03c7(\ud835\udcaa_X), where the local terms vanish if all fibres are irreducible. Definiteness needs `HodgeIndex X`.",
+      "description": "New file `Geometry/MordellWeil.lean`. Let π : X → C be a relatively minimal elliptic surface over a smooth projective curve with zero section O and at least one singular fibre. The group MW of sections is the group of rational points of the generic fibre. Define the trivial lattice Triv, spanned by O, a fibre F and the components of fibres that do not meet O; for a section P let φ(P) ∈ NS(X) ⊗ ℚ be the class congruent to P modulo Triv ⊗ ℚ and orthogonal to Triv; define ⟨P, Q⟩ = −(φ(P), φ(Q)). Prove bilinearity from additivity of φ, and the formula ⟨P, Q⟩ = χ + (P·O) + (Q·O) − (P·Q) − (local terms), χ = χ(𝒪_X), where the local terms vanish if all fibres are irreducible. Definiteness needs `HodgeIndex X`.",
       "prerequisites": [
         "T528"
       ],
@@ -1591,7 +1675,7 @@
     },
     {
       "id": "T535",
-      "description": "Example: a rational elliptic surface X, the blowup of \u2119\u00b2 in the 9 base points of a pencil of cubics, with all fibres irreducible. NS(X) = I_{1,9}, F = \u2212K = 3H \u2212 \u03a3E_i, O = E\u2089. Prove that O, F have Gram matrix ((\u22121,1),(1,0)) of determinant \u22121, so Triv is unimodular and splits off; its complement in I_{1,9} is even, negative definite and unimodular of rank 8, hence E\u2088 by T537; and that MW with the height pairing is isometric to E\u2088(\u22121), the positive definite lattice. Each nonzero section has height at least 2, with equality exactly for sections disjoint from O, and there are 240 of them.",
+      "description": "Example: a rational elliptic surface X, the blowup of ℙ² in the 9 base points of a pencil of cubics, with all fibres irreducible. NS(X) = I_{1,9}, F = −K = 3H − ΣE_i, O = E₉. Prove that O, F have Gram matrix ((−1,1),(1,0)) of determinant −1, so Triv is unimodular and splits off; its complement in I_{1,9} is even, negative definite and unimodular of rank 8, hence E₈ by T537; and that MW with the height pairing is isometric to E₈(−1), the positive definite lattice. Each nonzero section has height at least 2, with equality exactly for sections disjoint from O, and there are 240 of them.",
       "prerequisites": [
         "T015",
         "T534",
@@ -1600,12 +1684,12 @@
       "requirements": [
         "FR-014"
       ],
-      "acceptance": "`just test-file LeanCategories/Geometry/MordellWeilTests.lean` passes with the Gram matrix, the isometry to E\u2088(\u22121) and the number 240 of vectors of norm 2.",
+      "acceptance": "`just test-file LeanCategories/Geometry/MordellWeilTests.lean` passes with the Gram matrix, the isometry to E₈(−1) and the number 240 of vectors of norm 2.",
       "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T016",
-      "description": "New file `Catalogue/Semantics/Geometry/Periods.lean` with the registry rows of the categories of this feature: local systems on a space with values in a category, polarized variations of Hodge structure over a complex manifold, their marked form with the functor that forgets the marking, period stacks of pairs (T, \u0393) with inclusions \u0393 \u2286 \u0393', toroidal data and semifans with the functor from the first to the second, Kulikov degenerations with the functors to families over the punctured disc and to dual complexes, smooth projective complex surfaces with the contravariant functors to lattices and to Hodge structures on the category of isomorphisms, and elliptic surfaces with a section with the functor MW to positive definite rational lattices. Each functor is one of the declarations above.",
+      "description": "New file `Catalogue/Semantics/Geometry/Periods.lean` with the registry rows of the categories of this feature: local systems on a space with values in a category, polarized variations of Hodge structure over a complex manifold, their marked form with the functor that forgets the marking, period stacks of pairs (T, Γ) with inclusions Γ ⊆ Γ', toroidal data and semifans with the functor from the first to the second, Kulikov degenerations with the functors to families over the punctured disc and to dual complexes, smooth projective complex surfaces with the contravariant functors to lattices and to Hodge structures on the category of isomorphisms, and elliptic surfaces with a section with the functor MW to positive definite rational lattices. Each functor is one of the declarations above.",
       "prerequisites": [
         "T504",
         "T510",
@@ -1623,7 +1707,7 @@
     },
     {
       "id": "T536",
-      "description": "Update the paragraphs \"Lean realization status\" of FOUNDATIONS.md \u00a7\u00a761 and 62: name the declaration and file of this feature for each of the definitions 61.1 to 61.8 and 62.1, 62.2, 62.5, 62.6, 62.7, and state for the theorems of Torelli, Baily and Borel, Kulikov, and Lefschetz that no declaration exists.",
+      "description": "Update the paragraphs \"Lean realization status\" of FOUNDATIONS.md §§61 and 62: name the declaration and file of this feature for each of the definitions 61.1 to 61.8 and 62.1, 62.2, 62.5, 62.6, 62.7, and state for the theorems of Torelli, Baily and Borel, Kulikov, and Lefschetz that no declaration exists.",
       "prerequisites": [
         "T016"
       ],
@@ -1635,7 +1719,7 @@
     },
     {
       "id": "T017",
-      "description": "Close the feature. Run each command of quickstart.md, write the measured value beside each row SC-001 to SC-006 of spec.md, and check that `#print axioms` for the period map, the stack instance of [\u03a9_T/\u0393], the semitoroidal compactification and the examples of T533, T534 and T535 lists only `propext`, `Classical.choice` and `Quot.sound`. This task changes no Lean file.",
+      "description": "Close the feature. Run each command of quickstart.md, write the measured value beside each row SC-001 to SC-006 of spec.md, and check that `#print axioms` for the period map, the stack instance of [Ω_T/Γ], the semitoroidal compactification and the examples of T533, T534 and T535 lists only `propext`, `Classical.choice` and `Quot.sound`. This task changes no Lean file.",
       "prerequisites": [
         "T536"
       ],

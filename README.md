@@ -145,7 +145,7 @@ categorical owners; then formalize the remaining source lemmas and theorems. Onl
 survive the mapping sweep as genuinely unmatched are greenfield formalization. The
 definition layer must close before the theorem pass opens; independent ready definitions
 can proceed without waiting for source-order predecessors. The same definition-first rule governs
-all repository work: the [Spec Kit execution order](specs/002-foundational-corpus-sweeps/tasks.md#repository-wide-execution-order)
+all repository work: the [Spec Kit execution order](specs/002-foundational-corpus-sweeps/plan.md#repository-wide-execution-order)
 selects the next task under [constitution M11](.specify/memory/constitution.md#m11-definition-first-spec-kit-execution).
 The feature task lists own implementation and acceptance; GitHub issues retain source requirements
 and links, not a separate work order. For the corpus, the

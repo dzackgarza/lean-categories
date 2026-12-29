@@ -83,26 +83,21 @@ The number of a milestone in the first column is the same in all repositories.
 
 | Milestone | Tasks | Exit |
 | --- | --- | --- |
-| v1.1, tests | T041 | The tests of the monoid operations compile at the present Mathlib revision, so the push check can pass. |
-| v1.3a, push check | T042 | The push check compiles all outgoing modules and all files of the package that import them in one run, and names each importing file that it leaves out. The records of finished investigations are in `archives/`. |
-| v1.3a, public interface | T001–T003 | Finite set/map, coproduct and pointed constructors expose their full guaranteed APIs. |
-| v1.3a, functorial transport | T004–T008 | $F$, $U$, products, composites and separating domains have checked definitions and laws. |
-| v1.3a, names and isomorphisms | T024, T025 | Every row that the language spells has a name that is unique as FR-012 states, the snapshot command prints all rows, and an isomorphism of sets is given by two maps with both inverse laws. |
-| v1.3b, toolchain | T040 | `docs/toolchain.md` states where the toolchain and the Mathlib revision of all repositories are fixed and in which order they change. |
-| v1.3b, initial publication | T011 | The package `Integration/RegistryConsumer` resolves and applies the pushed interface of T001–T008, T024 and T025. The contract and cas-dsl 001 T160 use this publication. |
-| v1.15, runtime baseline | cas-dsl 001 T168, after T020 | The consumer implements the initial witness and records its baseline. |
-| v1.15, formal baseline | T020, after T011 and 013 T016 | The snapshot of the published rows and the script that shows that a later revision only adds rows. |
-| v1.17a, diagonal | T009, T021 | The diagonal is published after the baseline of cas-dsl 001 T168, and T021 shows with the snapshot of T020 that the registry only grew. The later tasks of cas-dsl and of the contract use this publication. Its body uses the initial interface unchanged. The fixed source text of the question is written in cas-dsl by its test role. |
-| v1.17b, arrows of pointed sets | T010, T608, T022 | T010 defines the new source category, registers its constructors, accessors and two functors with their bodies, and answers the pair of routes. T608 adds the composed operation and the obligation rows of the diagonal, the domain and the codomain, for which it needs 013 T012. T022 publishes them in the same way. |
-| v1.18a, statement of both extensions | T012 | The definitions and laws of both extensions, and the examples that separate them from other constructions, are one checked statement. cas-dsl 001 T182 fixes the final base with it. |
-| v1.18b, independent choices | T605, T023, T016, T606 | T605 reads the statement of T012 from the separate package. After cas-dsl 001 T182 has fixed the final base, T023 records its formal part, T016 chooses a new derived construction and T606 a new source category. |
-| v1.18c, independent mathematics | T017 | The proofs of both choices are published as an addition. The test role of cas-dsl fixes the questions and expected relations before the leaves implement them, and an independent task runs both trials on the unchanged base. A change of the base invalidates the two choices; the base is then fixed again and new choices are made. |
-| v1.18d, use of the choices | T607 | The separate package resolves and applies both. |
+| v1.3b, interface compatibility | T041, T042 | The monoid tests work with the current Aut structure. A change is checked with all importers. |
+| v1.3b, public interface | T001–T003 | Finite set/map, coproduct and pointed constructors expose their full guaranteed APIs. |
+| v1.3b, functorial transport | T004–T008 | $F$, $U$, products, composites and separating domains have checked definitions and laws. |
+| v1.3b, names and isomorphisms | T024, T025 | Every row that the language spells has a name that is unique as FR-012 states, the snapshot command prints all rows, and an isomorphism of sets is given by two maps with both inverse laws. |
+| v1.3b, consumer | T040, T011 | The separate package builds and applies the T025 declarations with the same compiler and Mathlib. |
+| v1.14, formal route and baseline | [013 T016, T049](../013-obligations-and-routes/tasks.md) | The preferred module answer enters the registry, then the complete published row baseline is recorded. |
+| v1.15, runtime baseline | cas-dsl 001 T168, after [013 T049](../013-obligations-and-routes/tasks.md) | The consumer implements the initial witness and records its baseline. |
+| v1.17b, diagonal | T009, T021 | The diagonal is published after the baseline of cas-dsl 001 T168, and T021 shows with the snapshot of [013 T049](../013-obligations-and-routes/tasks.md) that the registry only grew. The later tasks of cas-dsl and of the contract use this publication. Its body uses the initial interface unchanged. The fixed source text of the question is written in cas-dsl by its test role. |
+| v1.17b, completed transport interface | T010, T608, T022, T012, T605 | The arrow category, its operations and the full transport extensions are published with checked laws. |
+| v1.18b, independent mathematics and consumer | T023, T016, T606, T017, T607 | The separate package first consumes the published transport interface. After the final baseline is fixed, C16 and C17 are chosen, proved and checked through that package against the held commit. |
 | Later mathematical interfaces | The tasks of the catalogue items, in version 2 to version 5 of all features | Each catalogue item is formalized in the milestones of its scope. Two groups of older tasks supply inputs to them in version 2 and keep their numbers: feature 005 T192–T203 (monomorphisms, slices, predicates, folds and divisibility) and feature 001 T434–T436 with T623 and T624 (limits, colimits and images of finite sets). The table of [downstream-owners.md](downstream-owners.md) names one group of three tasks for each category version. These tasks are replaced; the files `replaced-tasks.md` of the features 001, 005 and 009 give the items and milestones for each of them. |
 | Version 2, tooling | T018, T019, T014, T600, T601; T015, T602, T603; T013; T604 | The recorder of timings, the resident Lean process and the measured feedback on an edit of the finite core. |
 | Version 2, tests of chosen data | T026, T028, T029, T031–T033 | Pairs of categories that differ by chosen data, such as finite sets with and without an order of the elements, with their functors in the report of parallel routes of feature 013. Each test waits for the tasks that formalize the catalogue items it uses. |
-| Version 3, tests of chosen data | T030 | Well-orders and ordinals, after the well-ordering theorem of version 3. |
-| Version 4, tests of chosen data | T034 | The same test for bilinear modules with and without a basis. |
+| Version 3, tests of chosen data | [016 v3.207 T030](../016-version-3/tasks.md) | The well-order and ordinal checks join the formalization they exercise. |
+| Version 4, tests of chosen data | [017 v4.38 T034](../017-version-4/tasks.md) | The Gram-matrix checks join the based-lattice capability they exercise. |
 
 These are implementation milestones. Writing this plan, allocating a worker, or
 checking a documentation link does not close any of them.
@@ -219,7 +214,7 @@ packet format, forwarding table, or memory of how an object was constructed.
 | --- | --- |
 | cas-dsl 001 T160 | T001–T008, T024 and T025 with their initial checked publication T011. |
 | cas-dsl 001 T161, T163, T165–T168 | The corresponding public signatures, executable derivations, laws and comparisons delivered by T011. |
-| cas-dsl 001 T168 | T011 and the snapshot of T020. T009 waits for T168, so both extensions are published after the baseline exists. |
+| cas-dsl 001 T168 | T011 and the snapshot of [013 T049](../013-obligations-and-routes/tasks.md). T009 waits for T168, so both extensions are published after the baseline exists. |
 | cas-dsl 001 T180 | Completed T011 and T021, which publishes the diagonal of T009. |
 | cas-dsl 001 T179 | Completed T011, T021 and T022, which publishes the arrow category of T010 and T608. |
 | cas-dsl 001 T171, T169 | T021 and T022, which T179 has already read. The statement of T012 follows later and is no prerequisite, and the measured feedback of T013 is version 2. |
@@ -237,7 +232,7 @@ substitute. Keep the parent task open while its owner task or publication is
 incomplete. The formal owner finishes T011 before the initial native witness.
 T009, T010 and T608 remain absent from the initial release and unexposed to baseline
 development. After cas-dsl 001 T168 has recorded that baseline, T021 and T022
-publish them for the unchanged runtime. Isolated formal work may precede the
+demonstrate them for the unchanged runtime. T605 checks the combined interface. Isolated formal work may precede the
 baseline. This order prevents a cycle between the baseline and its extensions
 without imposing a date on mathematical preparation. Only the public-API pin and
 the identity of the baseline cross back to the formal author; downstream code and
@@ -343,16 +338,13 @@ for arbitrary admitted objects and maps. Positive and separating declarations
 are assertions through the same public API. Preserve the current evidence
 firewall: these proofs are not certificates of a native leaf.
 
-At each publication (T011, T021, T022, T012 and T017) run the required delivery
-checks of the repository for the touched closure, and publish the actual revision
-and the list of its declarations. A clean import from a separate package is checked
-for T011, T012, T013 and T017. It uses `Integration/RegistryConsumer`, which reads
-the pushed repository, with the recipe `just test-registry-consumer` after the normal
-dependency refresh. T011 moves this package to the toolchain of this repository and adds the
-recipe, which builds under the common admission. A package can only pin a pushed revision.
-Therefore T011 pins the revision pushed at the end of v1.3a, and the imports for
-T012, T013 and T017 are the separate tasks T605, T604 and T607 of the following
-milestone.
+Every change to the interface is checked for its full import closure and from
+the separate package `Integration/RegistryConsumer`. T011 uses the initial
+declarations of T025. T605 uses the transport extensions of T012. T607 uses the
+independent constructions of T017. T604 verifies the edit of T013. Run
+`just test-registry-consumer` under the common admission in each case.
+Build the separate consumer in a clean package directory with the exact candidate commit. Fetch it from the local repository by Git, leave the canonical package URL in the manifest, and check the pinned SHA against the candidate. When the whole result lands, check that the same SHA is an ancestor of `origin/main` and that the canonical URL resolves it.
+
 This consumer resolves and applies the formal owner's checked declarations; it
 does not become an alternative mathematical model. Do not invent a passing gate or
 waive a failed source comparison. Do not force an unrelated whole-corpus feature

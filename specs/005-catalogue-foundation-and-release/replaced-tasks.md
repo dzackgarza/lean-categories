@@ -2,9 +2,11 @@
 
 The tasks below are not implemented from this file. The text of each record is kept because it holds the mathematical statement and its source.
 
+Use the catalogue item identifier to find its current milestone in the plans for [Version 1](../010-public-api-functorial-transport/tasks.md), [Version 2](../015-version-2/tasks.md), [Version 3](../016-version-3/tasks.md), [Version 4](../017-version-4/tasks.md) and [Version 5](../018-version-5/tasks.md). The scope labels below refer to the original records.
+
 ## Deliveries of a category version
 
-Each of these tasks proved the interface of one category version, in three steps: the statements, the constructors and the actions with the release. The rows of a category are now items of the category catalogue ([interface of feature 010](../010-public-api-functorial-transport/interface.md)), and each item has generated tasks for its formalization in the milestones of its scope. The table gives the scope label of the milestones and the items. The statement of a row is in [api-obligations.md](../010-public-api-functorial-transport/api-obligations.md).
+Each of these tasks proved the interface of one category version, in three steps: the statements, the constructors and the actions with the release. The rows of a category are now items of the category catalogue ([interface of feature 010](../010-public-api-functorial-transport/interface.md)), and each item has generated tasks for its formalization in the version plans. The table records the original scope labels and items. The statement of a row is in [api-obligations.md](../010-public-api-functorial-transport/api-obligations.md).
 
 | Old tasks | Category version | Rows first required by the version | Scope label: catalogue items that hold the content |
 | --- | --- | --- | --- |

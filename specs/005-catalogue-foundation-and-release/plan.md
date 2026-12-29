@@ -1,6 +1,6 @@
 # Implementation Plan: Classifier foundation, proof-carrying registry and catalogue release
 
-> **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The order and the number of the tasks are those of [tasks.md](tasks.md) and not those of this document.
+> **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The [structured plan](plan.json) orders the tasks shown in [tasks.md](tasks.md).
 
 **Branch**: `005-catalogue-foundation-and-release` (work lands on `main`) | **Date**: 2026-11-25 | **Spec**: [spec.md](spec.md)
 **Input**: Feature specification from `specs/005-catalogue-foundation-and-release/spec.md`
@@ -12,12 +12,11 @@ Paths are relative to `LeanCategories/`. `Reg/` is `Catalogue/Registry/`. `Sem/`
 
 ## Summary
 
-The feature makes the registry's foundation mathematical and releases it. In task order: the
-classifier, its reindexing universal property and the algebraic testbed; proof-carrying rows and
-generic evaluation; typed constructors and families; operations and methods as checked functors;
-the standard categorical vocabulary; the vertical slices; the export and the Foundation 0.1
-release; the Lattice arithmetic 0.2 release; the certification of the complete catalogue; the
-publication to Prove2Me.
+A client can read a registered expression, check its meaning and use the same
+operations on new mathematical objects. A separate Lean package demonstrates
+the released interface at the agreed revision. The independent examples test
+how the registry extends. The higher comparisons prove when it agrees with
+the ordinary interpretation on the nerve.
 
 ## Technical Context
 
@@ -98,21 +97,52 @@ its own revision (Contract F, step 3).
    (constitution M11).
 7. Review: an author who did not write the change compares it with the source (M10).
 
-## Phases and order
+## Outcomes and input order
 
-| Phase of tasks.md | Content | Requirements | Gate to leave |
-| --- | --- | --- | --- |
-| 1 | classifiers | FR-001–FR-006 | test modules green |
-| 2 | proof-carrying registry | FR-007–FR-010 | every snapshot row evaluates with its witness |
-| 3 | constructors and families | FR-011–FR-013 | test module green |
-| 4 | operations and methods | FR-014, FR-015 | test module green |
-| 5 | standard vocabulary | FR-016, FR-017 | test module green |
-| 6 | vertical slices | FR-018 | slice module green |
-| 7 | export and releases | FR-019–FR-021 | release tags reproduce |
-| 8 | certification, publication, milestone | FR-022, FR-023 | coverage report complete; publication run |
+[plan.json](plan.json) records the prerequisites, estimates and acceptance
+command for each outcome. [tasks.md](tasks.md) shows the tasks and evidence.
+Compare each result with its requirements in [spec.md](spec.md) and its
+declarations in [data-model.md](data-model.md).
 
-The feature executes in the repository-wide definition-first Spec Kit order (constitution M11). Its tasks
-name the 001 tasks whose rows they extend as inputs.
+| Milestones | Mathematical result or client capability |
+| --- | --- |
+| v0.2, v2.8, v2.9 | The classifier fibres and reindexing laws (FR-001–FR-006) support checked denotations (FR-007–FR-010). The client applies constructors, families and methods only at the declared types (FR-011–FR-015). |
+| v2.25 | Units, counits and triangle identities determine the adjunctions. Check both adjoints of restriction of scalars and recognize stacks by the unit of stackification. |
+| v2.700 | Free constructions and monoid algebras give functorial tensor, symmetric, exterior and divided powers. The ranks of the four squares separate them. Together with v2.25 this covers FR-016 and FR-017. |
+| v2.701 | Covers, bases and coordinates map to augmented objects. The two worked examples recover intrinsic invariants from the registered operations in different presentations (FR-018). |
+| v2.26, v2.27, v2.28, v2.49 | Apply predicates, finite folds and normalized divisibility, monomorphisms and slices, and the real order interface from a separate package. Each interface includes objects, actions and its laws. |
+| v3.109 | Rebuild Foundation 0.1 from the tag, trace the exported identifiers and compare the coverage report against the catalogue (FR-019–FR-022). Include the numeral, constructor and chosen-data results of feature 001. |
+| v3.700 | On Prove2Me a dependent theorem can import a published definition. T025 covers the entire path from preparing the environment to an idempotent public run (FR-023). |
+| v3.110, v3.701–v3.708, v3.111 | Each independent example below has its own construction, laws and registered use. Together they give one theorem and an unchanged old client alongside a client exercising all nine new operations. |
+| v4.700 | The Lattice arithmetic 0.2 consumer computes the discriminant group of A₂ from the installed tag. T023 packages the results of [feature 003](../003-arithmetic-lattice-foundations/plan.md) T009, T012 and T525 (research D13). |
+| v5.498–v5.503 | Construct the higher model, homotopy fibres, interpretation and classifiers, then prove the selected comparisons for derived categories. |
+| v5.504–v5.513, v5.700–v5.707 | Each comparison covers every version of a family of related operations. Test what is preserved, such as the selected enumeration of a countable set or a compatible group action on a module. |
+| v5.514 | Apply compositional adequacy to all 149 versions and use the comparison for modules followed by sets in the separate client. |
+
+### Application and proof conventions
+
+The paths in the plan start at the repository root. Read the named sources,
+reuse declarations from the pinned Mathlib and the library, and extend the
+existing tests when part of the result already exists. A declaration shared
+with [feature 012](../012-category-interfaces/spec.md) has a single owner.
+Check each changed Lean file with `just test-file FILE`, then the staged work
+with `just test-commit`. Run the acceptance command in the milestone.
+
+In `CasCatalogue.CategoryVersionChecks`, put the propositions in
+`Statements.lean`, the data in `Constructors.lean`, maps in `Actions.lean` and
+laws and the consumer application in `Release.lean`. Publish each derived
+operation through `normalized_computation_derivation`. For
+`SelectedMonoArrows` check the input of the finite limits and images of sets
+in [feature 001](../001-catalogue-inputs-for-the-cas/tasks.md).
+In `SelectedRealOrderInputs`, `Isolates(p,a,b)` requires a nonzero rational
+polynomial and rational a < b with exactly one real root in (a,b). It permits
+multiple roots and roots at the endpoints.
+
+The agent classes in [plan.json](plan.json) apply within the formalization
+role. Changes to `Registry/Semantic.lean` and `Interpretation.lean` in v2.8
+and v2.9 require the frontier class. The same holds for T022, T023, T025,
+the higher model and the first comparison of each category. Assign the
+independent trials to authors who have not worked on the registry.
 
 ## Project Structure
 
@@ -154,13 +184,13 @@ No constitution violation needs justification.
 
 Use the existing compatible Mathlib simplicial-set/quasi-category definitions and prove the missing concrete model, classifier, nerve, stable realization and compositional comparison facts in `LeanCategories/CategoryTheory/Higher/` and `Catalogue/Higher/`. The exact dependent obligations and source/reuse decision are [higher-obligations.md](higher-obligations.md); task T204–T209 implements them with the existing mathematical workflows and Lean check boundary. The incompatible InfinityCosmos package is source evidence, not an undeclared dependency. Keep the existing syntax, interpretation and registry as the single publication mechanism.
 
-The prerequisites of the present tasks are in the `tasks.md` files; [declaration-dependencies.dot](../010-public-api-functorial-transport/declaration-dependencies.dot) shows the former plan. The constructors and actions of ordinary complexes supply the inputs of the stable comparison, and their release includes that comparison. All retained version reductions participate in the full adequacy conjunction without delaying the finite core. No task is complete from a conditional theorem with missing instances or from an ordinary homotopy-category comparison alone. Final publication uses the existing fresh RegistryConsumer with its actual compatible compiler/dependency tuple.
+The prerequisites are in [plan.json](plan.json). [declaration-dependencies.dot](../010-public-api-functorial-transport/declaration-dependencies.dot) shows the former plan. The constructors and actions of ordinary complexes supply the inputs of the stable comparison, and their release includes that comparison. All retained version reductions participate in the full adequacy conjunction without delaying the finite core. No task is complete from a conditional theorem with missing instances or from an ordinary homotopy-category comparison alone. Final publication uses the existing fresh RegistryConsumer with its actual compatible compiler/dependency tuple.
 
 ## Original full independent mathematical contributions
 
-Tasks T373–T391 receive the full post-core independently chosen extension work from CAS FR-012/015/023/024/031/032, original T078–T082 and final T108. Their exact original sources, author-input separation, fixed whole-family obligations and future Lean check targets are in [the task section](tasks.md). The existing finite feature010 trials and149 category-version comparisons remain complete separate obligations.
+Tasks T373–T391 receive the full post-core independently chosen extension work from CAS FR-012/015/023/024/031/032, original T078–T082 and final T108. Their exact original sources, author-input separation, fixed whole-family obligations and future Lean check targets are in [the task section](tasks.md). The finite trials of feature 010 and all 149 category-version comparisons retain their own acceptance criteria.
 
-CAS T178 first delivers and qualifies the entire applicable pre-extension V1 baseline B from the actual compatible tuple, T052/T053/T054 corpus/results and Notebook002 T006's installed17 assertions, at least four real-engine workflows across three mathematical areas and complete lifecycle. It owns any remaining required generic baseline reading/dispatch/retention/meaning work before freezing; no unnamed partially completed T003 or all149-release prerequisite is introduced. It does not claim the yet-unchosen independent E trials passed. Each of the tasks T373 to T390 begins only after this completed freeze. The units T693 to T717 and T902 to T936 do not wait for it: each is one new file over Mathlib and files of other units, with its statements given in [records/units](records/units/), and adds no row to the registry and no import to `LeanCategories/All.lean`; so the baseline does not change by them. Native090 consumes the paired fully proved/public mathematical API. Full formal T391 and complete native090 contributions then feed CAS T177's actual original trials, Notebook002 T007, and final CAS T055/T056 assessment. Producers never wait for their own assessment.
+[CAS feature 003](https://github.com/dzackgarza/cas-dsl/issues/31) T178 first delivers and qualifies the entire applicable pre-extension V1 baseline B from the actual compatible tuple, T052/T053/T054 corpus/results and the 17 installed assertions of Notebook 002 T006, at least four real-engine workflows across three mathematical areas and complete lifecycle. It owns any remaining required generic baseline reading/dispatch/retention/meaning work before freezing; no unnamed partially completed T003 or 149-version prerequisite is introduced. It does not claim the yet-unchosen independent E trials passed. Each of the tasks T373 to T390 begins only after this completed freeze. The units T693 to T717 and T902 to T936 do not wait for it: each is one new file over Mathlib and files of other units, with its statements given in [records/units](records/units/), and adds no row to the registry and no import to `LeanCategories/All.lean`; so the baseline does not change by them. Native 090 consumes the paired fully proved/public mathematical API. Full formal T391 and complete native 090 contributions then feed CAS T177's actual original trials, Notebook 002 T007, and final CAS T055/T056 assessment. Producers never wait for their own assessment.
 
 | Mathematical contribution | Units over Mathlib | Definitions and precise statement | Complete proof/public API |
 | --- | --- | --- | --- |
@@ -173,8 +203,8 @@ CAS T178 first delivers and qualifies the entire applicable pre-extension V1 bas
 | Independently supplied nonidentity presentations | T708, T709, T710, T926 to T930 | T385 | T386 |
 | Dependent binders and admission | T711, T712, T713, T931, T932, T933 | T387 | T388 |
 | Complete structured results and lift continuations | T714, T715, T934, T935, T936 | T389 | T390 |
-| Whole formal release and fresh RegistryConsumer | | All nine complete paired releases | T391 |
+| Joint theorem and fresh RegistryConsumer | | All nine complete paired releases | T391 and T616 |
 
-The actual fresh construction and generic-operation authors are distinct. The mathematics of the nine examples is fixed in the tasks, and the definitions and names of the parts over Mathlib are fixed in the records of the units. The authors of T373 to T390 fix the categories, functors, dependent signatures and whole-domain statements after B, before proof/native implementation. Definitions stay at the generating mathematical owners. The named FullExtensionTrials statement/proof modules import those owners and the existing exact typed registry, with ordinary checked Lean computation bodies and all object/map/continuation laws. They create no execution language, secondary operation registry or optional law field.
+The construction and generic-operation authors are distinct. The records in `records/units/` fix the permitted paths. Each unit imports only Mathlib and files of its directory. T391 adds `Release.lean` to `LeanCategories/All.lean`, which brings all nine directories into the library. The mathematics of the nine examples is fixed in the tasks, and the definitions and names of the parts over Mathlib are fixed in the records of the units. The authors of T373 to T390 fix the categories, functors, dependent signatures and whole-domain statements after B, before proof/native implementation. Definitions stay at the generating mathematical owners. The named FullExtensionTrials statement/proof modules import those owners and the existing exact typed registry, with ordinary checked Lean computation bodies and all object/map/continuation laws. They create no execution language, secondary operation registry or optional law field.
 
 CAS's future tests/checked/FullExtensionAcceptance.lean owns the complete baseline/trial execution. Existing scripts/ci_kernel_candidate.py retains its real tuple/API/profile preparation role. Only the independently authorized additive/replacement delta E changes during a frozen trial; the released baseline and old consumer remain unchanged. All original positive/negative/ambiguity and subsequent-use requirements remain. Final T108 may reuse earlier trial evidence only with every relevant source/hypothesis and independence unchanged; an affected generic repair fails the old candidate and requires the original forward repair/refreeze/fresh-choice/rerun. This preserves both original trial delivery and final assessment without an unconditional duplicate case inventory.

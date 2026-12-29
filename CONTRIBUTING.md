@@ -1,6 +1,6 @@
 # Contribution policies
 
-Use the [Spec Kit execution order](specs/002-foundational-corpus-sweeps/tasks.md#repository-wide-execution-order) for task selection under constitution M11, and [docs/agents/corpus-acceptance.md](docs/agents/corpus-acceptance.md) for the detailed
+Use the [Spec Kit execution order](specs/002-foundational-corpus-sweeps/plan.md#repository-wide-execution-order) for task selection under constitution M11, and [docs/agents/corpus-acceptance.md](docs/agents/corpus-acceptance.md) for the detailed
 corpus acceptance workflow. [FOUNDATIONS.md](FOUNDATIONS.md) owns the mathematical
 constitution. The identifiers here provide stable names for contribution rules;
 the linked sections retain their full requirements.

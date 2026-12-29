@@ -1,0 +1,4309 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "011-rankings-and-frames",
+  "title": "Tasks for rankings, product traversal and frames",
+  "issue": "dzackgarza/lean-categories#275",
+  "workflow": "owner-sdd",
+  "requirements": [
+    {
+      "id": "FR-001",
+      "statement": "Requirement FR-001 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-001"
+    },
+    {
+      "id": "FR-002",
+      "statement": "Requirement FR-002 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-002"
+    },
+    {
+      "id": "FR-014",
+      "statement": "Requirement FR-014 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-014"
+    },
+    {
+      "id": "FR-003",
+      "statement": "Requirement FR-003 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-003"
+    },
+    {
+      "id": "FR-004",
+      "statement": "Requirement FR-004 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-004"
+    },
+    {
+      "id": "FR-005",
+      "statement": "Requirement FR-005 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-005"
+    },
+    {
+      "id": "FR-013",
+      "statement": "Requirement FR-013 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-013"
+    },
+    {
+      "id": "FR-006",
+      "statement": "Requirement FR-006 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-006"
+    },
+    {
+      "id": "FR-009",
+      "statement": "Requirement FR-009 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-009"
+    },
+    {
+      "id": "FR-010",
+      "statement": "Requirement FR-010 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-010"
+    },
+    {
+      "id": "FR-011",
+      "statement": "Requirement FR-011 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-011"
+    },
+    {
+      "id": "FR-015",
+      "statement": "Requirement FR-015 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-015"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "v1.6",
+      "title": "Ranked sets and integer positions",
+      "deliverable": "Ranked finite sets and integers have computable inverse position operations, with the distinction between realized positions and gaps proved.",
+      "inspect": "`lake env lean LeanCategories/Foundation/RankedSet.lean` checks the ranked integer and finite-set definitions.",
+      "acceptance_cmd": "just test-push",
+      "budget_hours": 30
+    },
+    {
+      "id": "v1.20",
+      "title": "One traversal for finite powers",
+      "deliverable": "Tuples of every finite power of a ranked set have a single traversal and closed formulas for tuple positions in both directions.",
+      "inspect": "Evaluate the proved mixed-radix and diagonal-rank examples, including the position of `(7, -3)` in ℤ².",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 31
+    },
+    {
+      "id": "v1.21",
+      "title": "Transport a ranking and distinguish a chosen enumeration from countability",
+      "deliverable": "Rankings transport along bijections; the distinction between existence and choice of enumeration is proved, and the ranked objects and power traversal are registered and demonstrated.",
+      "inspect": "`lake env lean LeanCategories/Demo/Rankings.lean` prints the required ℤ, ℤ² and finite-power tables and refuses a gap.",
+      "acceptance_cmd": "just test-push",
+      "budget_hours": 25
+    },
+    {
+      "id": "v1.8",
+      "title": "Framed modules enumerate through coordinates",
+      "deliverable": "A module over any ranked ring with a chosen finite basis is enumerated through its coordinate bijection and the published product traversal.",
+      "inspect": "`lake env lean LeanCategories/Foundation/Enumeration/OfCoordinates.lean` checks the standard and exchanged frame positions.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 27
+    },
+    {
+      "id": "v1.22",
+      "title": "Power rings and forgetful route comparisons",
+      "deliverable": "The power ring and power algebra are defined, their projections and forgetful-route comparisons are proved, and finite free-module comparisons are available.",
+      "inspect": "Check the power-ring projections and the proved ring, algebra and module route comparisons.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 21
+    },
+    {
+      "id": "v1.23",
+      "title": "Apply scalar actions in a chosen frame and compare the two routes",
+      "deliverable": "Module structures from ring actions, their refusal examples, and the framed-module route comparisons are registered and published together.",
+      "inspect": "`lake env lean LeanCategories/Demo/Frames.lean` prints the two frame traversals and quarter-turn action examples.",
+      "acceptance_cmd": "just test-push",
+      "budget_hours": 25.0
+    },
+    {
+      "id": "v1.14",
+      "title": "Prime-coded finite-support traversal",
+      "deliverable": "Finitely supported maps from ℕ to the ranked integers have a computable prime-coded ranking with proved inverse laws and example positions.",
+      "inspect": "Check the first finite-support rankings and their proved inverse laws in `LeanCategories/Foundation/RankedFinSupp.lean`.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 17
+    },
+    {
+      "id": "v1.26",
+      "title": "Generalized finite support and polynomial module",
+      "deliverable": "Finite-valued support rankings, the polynomial module through monomial coordinates, the free commutative algebra property, and the registry publication are complete.",
+      "inspect": "`lake env lean LeanCategories/Demo/Polynomials.lean` prints the ℤ and ℤ/2ℤ polynomial tables, including their position-5 examples.",
+      "acceptance_cmd": "just test-push",
+      "budget_hours": 33
+    },
+    {
+      "id": "v1.17",
+      "title": "The traversal of the rationals",
+      "deliverable": "A published bijection between ℚ and ℕ given by counting codes, with the first positions proved.",
+      "inspect": "`lake env lean LeanCategories/Demo/Rationals.lean` prints the first eight rationals and invalid codes.",
+      "acceptance_cmd": "just test-push",
+      "budget_hours": 17
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/ExactDecoding/EnumeratedSetCatDecidableRealized.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T046"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/ExactDecoding/EnumeratedSetCatRealizedEncode.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T047"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/ExactDecoding/RankingDataToEncodableFinDecode₂OfLt.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T048"
+      ]
+    },
+    {
+      "id": "U04",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/ExactDecoding/RankingDataToEncodableFinDecode₂IsSomeIff.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T049"
+      ]
+    },
+    {
+      "id": "U05",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/ExactDecoding/RankingDataToEncodableNatDecode₂.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T050"
+      ]
+    },
+    {
+      "id": "U06",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/Sets.lean",
+        "LeanCategories/Foundation/RankingDataTests.lean",
+        "LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean",
+        "LeanCategories/Foundation/ExactDecoding.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U07",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedSetRealizedIndexOf.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T027"
+      ]
+    },
+    {
+      "id": "U08",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedSetIndexOfNth.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T028"
+      ]
+    },
+    {
+      "id": "U09",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedSetNthIndexOf.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T029"
+      ]
+    },
+    {
+      "id": "U10",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedSetNthInjective.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T030"
+      ]
+    },
+    {
+      "id": "U11",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedSetIndexOfInjective.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T031"
+      ]
+    },
+    {
+      "id": "U12",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedSetNthVal.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T032"
+      ]
+    },
+    {
+      "id": "U13",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedSetMapNth.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T033"
+      ]
+    },
+    {
+      "id": "U14",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/InstFullRankedSetEnumeratedSetCatEnumeratedFunctor.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T034"
+      ]
+    },
+    {
+      "id": "U15",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/InstFaithfulRankedSetEnumeratedSetCatEnumeratedFunctor.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T035"
+      ]
+    },
+    {
+      "id": "U16",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedSetToEnumeratedCarrier.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T036"
+      ]
+    },
+    {
+      "id": "U17",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedSetRealizedIff.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T037"
+      ]
+    },
+    {
+      "id": "U18",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedSetIndexOfEqIndexMap.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T038"
+      ]
+    },
+    {
+      "id": "U19",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedFinStdIndexOf.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T039"
+      ]
+    },
+    {
+      "id": "U20",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedFinStdRealized.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T040"
+      ]
+    },
+    {
+      "id": "U21",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/IntRankingOfNat.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T041"
+      ]
+    },
+    {
+      "id": "U22",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/IntRankingNegSucc.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T042"
+      ]
+    },
+    {
+      "id": "U23",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/IntRankingEqDenumerable.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T043"
+      ]
+    },
+    {
+      "id": "U24",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedSetCardEq.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T044"
+      ]
+    },
+    {
+      "id": "U25",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet/RankedSetInfinite.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T045"
+      ]
+    },
+    {
+      "id": "U26",
+      "milestone_id": "v1.6",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U27",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/Tuples/TuplesExt.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T051"
+      ]
+    },
+    {
+      "id": "U28",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/Tuples/TupleComponentMap.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T052"
+      ]
+    },
+    {
+      "id": "U29",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/Tuples.lean",
+        "LeanCategories/Catalogue/Semantics/Algebra/LinearAlgebra.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 2,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T003"
+      ]
+    },
+    {
+      "id": "U30",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/MixedRadixVal.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T053"
+      ]
+    },
+    {
+      "id": "U31",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/MixedRadixSymmVal.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T054"
+      ]
+    },
+    {
+      "id": "U32",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/LengthAntidiagonalTuple.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T055"
+      ]
+    },
+    {
+      "id": "U33",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/DiagonalOffsetSucc.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T056"
+      ]
+    },
+    {
+      "id": "U34",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/DiagonalTotalSpec.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T057"
+      ]
+    },
+    {
+      "id": "U35",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T004"
+      ]
+    },
+    {
+      "id": "U36",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/DiagonalRank.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T058"
+      ]
+    },
+    {
+      "id": "U37",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/DiagonalRankApply.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T059"
+      ]
+    },
+    {
+      "id": "U38",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/DiagonalRankSymmApply.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T060"
+      ]
+    },
+    {
+      "id": "U39",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/DiagonalRankTwo.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T061"
+      ]
+    },
+    {
+      "id": "U40",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerCarrier.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T062"
+      ]
+    },
+    {
+      "id": "U41",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerShape.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T063"
+      ]
+    },
+    {
+      "id": "U42",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerRealizedZero.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T064"
+      ]
+    },
+    {
+      "id": "U43",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerRealizedFinite.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T065"
+      ]
+    },
+    {
+      "id": "U44",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerRealizedOmega.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T066"
+      ]
+    },
+    {
+      "id": "U45",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerZeroIndexOf.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T067"
+      ]
+    },
+    {
+      "id": "U46",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerOneIndexOf.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T068"
+      ]
+    },
+    {
+      "id": "U47",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerIndexOfFinite.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T069"
+      ]
+    },
+    {
+      "id": "U48",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerIndexOfOmega.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T070"
+      ]
+    },
+    {
+      "id": "U49",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/RankedSetIndexOfPowerNthFinite.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T071"
+      ]
+    },
+    {
+      "id": "U50",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower/Diagonal/RankedSetIndexOfPowerNthOmega.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T072"
+      ]
+    },
+    {
+      "id": "U51",
+      "milestone_id": "v1.20",
+      "paths": [
+        "LeanCategories/Foundation/RankedPower.lean"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T005"
+      ]
+    },
+    {
+      "id": "U52",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/RankedTransport/RankedSetTransportRealized.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T073"
+      ]
+    },
+    {
+      "id": "U53",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/RankedTransport/RankedSetTransportIndexOf.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T074"
+      ]
+    },
+    {
+      "id": "U54",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/RankedTransport/RankedSetTransportNth.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T075"
+      ]
+    },
+    {
+      "id": "U55",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/RankedTransport/RankedSetTransportRefl.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T076"
+      ]
+    },
+    {
+      "id": "U56",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/RankedTransport/RankedSetTransportTrans.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T077"
+      ]
+    },
+    {
+      "id": "U57",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/RankedTransport/RankedSetPowerTransport.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T078"
+      ]
+    },
+    {
+      "id": "U58",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/RankedTransport/PowerIndexOfCastLE.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T079"
+      ]
+    },
+    {
+      "id": "U59",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/RankedTransport/DiagonalRankNotAssociative.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T080"
+      ]
+    },
+    {
+      "id": "U60",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/RankedTransport/MixedRadixAppend.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T081"
+      ]
+    },
+    {
+      "id": "U61",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/RankedSet.lean",
+        "LeanCategories/Foundation/RankedPower.lean"
+      ],
+      "budget_hours": 2,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T006"
+      ]
+    },
+    {
+      "id": "U62",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/EnumerationChoice/EnumeratedToCountableCompIncl.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T082"
+      ]
+    },
+    {
+      "id": "U63",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/EnumerationChoice/CountableToEnumeratedComp.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T083"
+      ]
+    },
+    {
+      "id": "U64",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/EnumerationChoice/EnumeratedToCountableCompIsoApply.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T084"
+      ]
+    },
+    {
+      "id": "U65",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/EnumerationChoice/RankedSetEnumeratedFunctorEssSurj.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T085"
+      ]
+    },
+    {
+      "id": "U66",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/EnumerationChoice/DescendsOfEncodingIndependent.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T086"
+      ]
+    },
+    {
+      "id": "U67",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/EnumerationChoice/NatCardEncodingIndependent.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T087"
+      ]
+    },
+    {
+      "id": "U68",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/EnumerationChoice/NthNotEncodingIndependent.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T088"
+      ]
+    },
+    {
+      "id": "U69",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/EnumerationChoice/NthNotNatural.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T089"
+      ]
+    },
+    {
+      "id": "U70",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Foundation/EnumerationChoice.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T007"
+      ]
+    },
+    {
+      "id": "U71",
+      "milestone_id": "v1.21",
+      "paths": [
+        "LeanCategories/Demo/Rankings.lean",
+        "LeanCategories/Catalogue/Semantics/Foundation/RankedConstructions.lean",
+        "LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean",
+        "LeanCategories/Catalogue/Semantics/Foundation/Expressions.lean",
+        "LeanCategories/Catalogue/Semantics/Foundation/CatalogueRegistration.lean",
+        "LeanCategories/Catalogue/Registry/SnapshotTests.lean",
+        "LeanCategories/Catalogue.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONS.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T008"
+      ]
+    },
+    {
+      "id": "U72",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/TruncatedResolutions.lean",
+        "LeanCategories/Modules/AugmentedObjects.lean",
+        "LeanCategories/Modules/AugmentedObjectsTests.lean",
+        "LeanCategories/Modules/Bilinear/Valued/Based.lean",
+        "LeanCategories/Modules/Quadratic/Valued/Based.lean",
+        "LeanCategories/Lattices/Valued/Based.lean",
+        "LeanCategories/Homological/FiniteFreeResolution.lean",
+        "LeanCategories/Catalogue/Syntax.lean",
+        "LeanCategories/Catalogue/Realization.lean",
+        "LeanCategories/Catalogue/Registry/Semantic.lean",
+        "LeanCategories/Catalogue/Semantics/Modules/**",
+        "LeanCategories/Catalogue/Semantics/Lattices/Valued/**"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T023"
+      ]
+    },
+    {
+      "id": "U73",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/BasedVectors/BasedVecFrame.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T148"
+      ]
+    },
+    {
+      "id": "U74",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/BasedVectors/PermutedBasedVecFrame.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T149"
+      ]
+    },
+    {
+      "id": "U75",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/BasedVectors/PermutedBasedVecOne.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T150"
+      ]
+    },
+    {
+      "id": "U76",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/BasedVectors/PermutedBasedVecInj.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T151"
+      ]
+    },
+    {
+      "id": "U77",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/BasedVectors/PermutedBasedVecNe.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T152"
+      ]
+    },
+    {
+      "id": "U78",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/BasedVectors.lean"
+      ],
+      "budget_hours": 2,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T009"
+      ]
+    },
+    {
+      "id": "U79",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/FrameComparison/BasedCarrierBasedVec.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T153"
+      ]
+    },
+    {
+      "id": "U80",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/FrameComparison/BasedCarrierPermuted.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T154"
+      ]
+    },
+    {
+      "id": "U81",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/FrameComparison/BasedCarrierSymmApply.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T155"
+      ]
+    },
+    {
+      "id": "U82",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/FrameComparison/BasedCarrierLinear.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T156"
+      ]
+    },
+    {
+      "id": "U83",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/FrameComparison/BasedCarrierStrictNatural.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T157"
+      ]
+    },
+    {
+      "id": "U84",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/FrameComparison/BasedCarrierNotNatural.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T158"
+      ]
+    },
+    {
+      "id": "U85",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Modules/FrameComparison.lean"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T010"
+      ]
+    },
+    {
+      "id": "U86",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Foundation/Enumeration/OfCoordinates/CoordFrameEnumerationForget.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T164"
+      ]
+    },
+    {
+      "id": "U87",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Foundation/Enumeration/OfCoordinates/CoordFrameEnumerationIndex.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T165"
+      ]
+    },
+    {
+      "id": "U88",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Foundation/Enumeration/OfCoordinates/CoordFrameEnumerationNth.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T166"
+      ]
+    },
+    {
+      "id": "U89",
+      "milestone_id": "v1.8",
+      "paths": [
+        "LeanCategories/Foundation/Enumeration/OfCoordinates.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T011"
+      ]
+    },
+    {
+      "id": "U90",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Algebra/PowerRing/PowerRingFactorLeg.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T090"
+      ]
+    },
+    {
+      "id": "U91",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Algebra/PowerRing/PowerRingFactorUnique.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T091"
+      ]
+    },
+    {
+      "id": "U92",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Algebra/PowerRing/PowerRingNotDomain.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T092"
+      ]
+    },
+    {
+      "id": "U93",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Algebra/PowerRing.lean"
+      ],
+      "budget_hours": 3,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T012"
+      ]
+    },
+    {
+      "id": "U94",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Algebra/ForgetfulRoutes/RingToSetAdditive.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T093"
+      ]
+    },
+    {
+      "id": "U95",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Algebra/ForgetfulRoutes/RingToSetMultiplicative.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T094"
+      ]
+    },
+    {
+      "id": "U96",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Algebra/ForgetfulRoutes/AlgToSetRing.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T095"
+      ]
+    },
+    {
+      "id": "U97",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Algebra/ForgetfulRoutes/AlgToSetModule.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T096"
+      ]
+    },
+    {
+      "id": "U98",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Algebra/ForgetfulRoutes/AlgebraRingModuleUnderlyingHomApp.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T097"
+      ]
+    },
+    {
+      "id": "U99",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Algebra/ForgetfulRoutes.lean"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T013"
+      ]
+    },
+    {
+      "id": "U100",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Modules/FreeOnFinite/FreeFinIsoVecSingle.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T159"
+      ]
+    },
+    {
+      "id": "U101",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Modules/FreeOnFinite/BasedVecEqOfIso.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T160"
+      ]
+    },
+    {
+      "id": "U102",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Modules/FreeOnFinite/FinsuppCoeSurjectiveIff.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T161"
+      ]
+    },
+    {
+      "id": "U103",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Modules/FreeOnFinite/SupportGraphApply.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T162"
+      ]
+    },
+    {
+      "id": "U104",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Modules/FreeOnFinite/SupportGraphApplyOfNe.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T163"
+      ]
+    },
+    {
+      "id": "U105",
+      "milestone_id": "v1.22",
+      "paths": [
+        "LeanCategories/Modules/FrameComparison.lean"
+      ],
+      "budget_hours": 2,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T014"
+      ]
+    },
+    {
+      "id": "U106",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction/ModuleFromActionSmul.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T098"
+      ]
+    },
+    {
+      "id": "U107",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction/ModuleFromActionToAddMonoidEnd.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T099"
+      ]
+    },
+    {
+      "id": "U108",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction/IntegerActionUnique.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T100"
+      ]
+    },
+    {
+      "id": "U109",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction/ModuleFromActionInt.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T101"
+      ]
+    },
+    {
+      "id": "U110",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction/AdditiveMapLinearIff.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T102"
+      ]
+    },
+    {
+      "id": "U111",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction/GeneratorActionRoot.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T103"
+      ]
+    },
+    {
+      "id": "U112",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction/GeneratorActionUnique.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T104"
+      ]
+    },
+    {
+      "id": "U113",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction/NoActionOfNe.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T105"
+      ]
+    },
+    {
+      "id": "U114",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction/ExchangeNoAction.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T106"
+      ]
+    },
+    {
+      "id": "U115",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction/ZeroNotAction.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T107"
+      ]
+    },
+    {
+      "id": "U116",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction/SquareNotAction.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T108"
+      ]
+    },
+    {
+      "id": "U117",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction/QuarterTurnSq.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T109"
+      ]
+    },
+    {
+      "id": "U118",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction/QuarterTurnNeNeg.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T110"
+      ]
+    },
+    {
+      "id": "U119",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 3.5,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T015"
+      ]
+    },
+    {
+      "id": "U120",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Modules/FromAction.lean",
+        "LeanCategories/Catalogue/Semantics/Modules/FromAction.lean",
+        "LeanCategories/Catalogue/Semantics/Modules/FromActionTests.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 2.5,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T026"
+      ]
+    },
+    {
+      "id": "U121",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Catalogue/Semantics/Modules/Frames.lean",
+        "LeanCategories/Catalogue/Semantics/Modules/FramesTests.lean",
+        "LeanCategories/Catalogue/Semantics/Enumeration/OfCoordinates.lean",
+        "LeanCategories/Catalogue/Registry/**",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T016"
+      ]
+    },
+    {
+      "id": "U122",
+      "milestone_id": "v1.23",
+      "paths": [
+        "LeanCategories/Demo/Frames.lean",
+        "LeanCategories/All.lean",
+        "docs/releases/v1.23.md"
+      ],
+      "budget_hours": 2,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T017"
+      ]
+    },
+    {
+      "id": "U123",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/RankedSetFinSuppRankUnrank.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T111"
+      ]
+    },
+    {
+      "id": "U124",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/RankedSetFinSuppUnrankRank.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T112"
+      ]
+    },
+    {
+      "id": "U125",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/RankedSetFinSuppIndexOf.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T113"
+      ]
+    },
+    {
+      "id": "U126",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/RankedSetIndexOfFinSuppNth.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T114"
+      ]
+    },
+    {
+      "id": "U127",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppZero.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T115"
+      ]
+    },
+    {
+      "id": "U128",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppOne.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T116"
+      ]
+    },
+    {
+      "id": "U129",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppTwo.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T117"
+      ]
+    },
+    {
+      "id": "U130",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppThree.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T118"
+      ]
+    },
+    {
+      "id": "U131",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppFour.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T119"
+      ]
+    },
+    {
+      "id": "U132",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppFive.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T120"
+      ]
+    },
+    {
+      "id": "U133",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppX.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T121"
+      ]
+    },
+    {
+      "id": "U134",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppOneSubX.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T122"
+      ]
+    },
+    {
+      "id": "U135",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppCubic.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T123"
+      ]
+    },
+    {
+      "id": "U136",
+      "milestone_id": "v1.14",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp.lean"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T020"
+      ]
+    },
+    {
+      "id": "U137",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppDigitUnrankRank.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T124"
+      ]
+    },
+    {
+      "id": "U138",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppDigitRankUnrank.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T125"
+      ]
+    },
+    {
+      "id": "U139",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfCarrier.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T126"
+      ]
+    },
+    {
+      "id": "U140",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfShape.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T127"
+      ]
+    },
+    {
+      "id": "U141",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfOmega.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T128"
+      ]
+    },
+    {
+      "id": "U142",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfIndexOfFinite.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T129"
+      ]
+    },
+    {
+      "id": "U143",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetIndexOfFinSuppOfNthFinite.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T130"
+      ]
+    },
+    {
+      "id": "U144",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/Digits/FinsuppFiniteIff.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T131"
+      ]
+    },
+    {
+      "id": "U145",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp/Digits/FinsuppNatFiniteIff.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T132"
+      ]
+    },
+    {
+      "id": "U146",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Foundation/RankedFinSupp.lean",
+        "LeanCategories/Foundation/RankedFinSuppTests.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T024"
+      ]
+    },
+    {
+      "id": "U147",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Modules/IndexedFrames/BasedPolynomialFrame.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T167"
+      ]
+    },
+    {
+      "id": "U148",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Modules/IndexedFrames/IndexedBasedCarrierSymmApply.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T168"
+      ]
+    },
+    {
+      "id": "U149",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Modules/IndexedFrames/BasedCarrierEqIndexed.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T169"
+      ]
+    },
+    {
+      "id": "U150",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Modules/IndexedFrames/BasedPolynomialCoefficient.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T170"
+      ]
+    },
+    {
+      "id": "U151",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Foundation/Enumeration/OfSparseCoordinates/CoordSparseFrameEnumerationForget.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T172"
+      ]
+    },
+    {
+      "id": "U152",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Foundation/Enumeration/OfSparseCoordinates/CoordSparseFrameEnumerationIndex.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T173"
+      ]
+    },
+    {
+      "id": "U153",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Foundation/Enumeration/OfSparseCoordinates/CoordSparseFrameEnumerationNth.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T174"
+      ]
+    },
+    {
+      "id": "U154",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Modules/IndexedFrames.lean",
+        "LeanCategories/Foundation/Enumeration/OfCoordinates.lean",
+        "LeanCategories/Foundation/Enumeration/OfCoordinatesTests.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T021"
+      ]
+    },
+    {
+      "id": "U155",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Algebra/PolynomialFree/PolynomialHomEquivNatural.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T146"
+      ]
+    },
+    {
+      "id": "U156",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Algebra/PolynomialFree/PolynomialUnique.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T147"
+      ]
+    },
+    {
+      "id": "U157",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Algebra/PolynomialModule/PolynomialModuleBased.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T171"
+      ]
+    },
+    {
+      "id": "U158",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Algebra/PolynomialFree.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T025"
+      ]
+    },
+    {
+      "id": "U159",
+      "milestone_id": "v1.26",
+      "paths": [
+        "LeanCategories/Catalogue/Semantics/Foundation/RankedConstructions.lean",
+        "LeanCategories/Catalogue/Semantics/Modules/Frames.lean",
+        "LeanCategories/Catalogue/Semantics/Enumeration/OfCoordinates.lean",
+        "LeanCategories/Catalogue/Semantics/Modules/FramesTests.lean",
+        "LeanCategories/Demo/Polynomials.lean",
+        "LeanCategories/All.lean",
+        "docs/releases/v1.26.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T022"
+      ]
+    },
+    {
+      "id": "U160",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals/RatCodeInjective.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T133"
+      ]
+    },
+    {
+      "id": "U161",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals/IsRatCodeIff.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T134"
+      ]
+    },
+    {
+      "id": "U162",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals/EncodeRat.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T135"
+      ]
+    },
+    {
+      "id": "U163",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals/Decode₂RatIsSome.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T136"
+      ]
+    },
+    {
+      "id": "U164",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals/InfiniteIsRatCode.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T137"
+      ]
+    },
+    {
+      "id": "U165",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals/RatRankingRank.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T138"
+      ]
+    },
+    {
+      "id": "U166",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals/RatCodeUnrank.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T139"
+      ]
+    },
+    {
+      "id": "U167",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals/RatRankingEqCard.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T140"
+      ]
+    },
+    {
+      "id": "U168",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals/RatRankingZero.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T141"
+      ]
+    },
+    {
+      "id": "U169",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals/RatRankingNegOne.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T142"
+      ]
+    },
+    {
+      "id": "U170",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals/RatRankingNegHalf.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T143"
+      ]
+    },
+    {
+      "id": "U171",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals/RatRankingOne.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T144"
+      ]
+    },
+    {
+      "id": "U172",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals/RatRankingHalf.lean"
+      ],
+      "budget_hours": 1,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T145"
+      ]
+    },
+    {
+      "id": "U173",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Foundation/RankedRationals.lean",
+        "LeanCategories/Catalogue/Semantics/Foundation/RankedConstructions.lean",
+        "LeanCategories/All.lean"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T018"
+      ]
+    },
+    {
+      "id": "U174",
+      "milestone_id": "v1.17",
+      "paths": [
+        "LeanCategories/Demo/Rationals.lean",
+        "docs/releases/v1.17.md"
+      ],
+      "budget_hours": 1,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T019"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T046",
+      "description": "Prove `EnumeratedSetCat.decidableRealized`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/ExactDecoding/EnumeratedSetCatDecidableRealized.lean` proves `EnumeratedSetCat.decidableRealized`, a statement of the section T001 of records/v1.6.md. It is part of T001. Full text: [records/units/T046.md](records/units/T046.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-001"
+      ],
+      "acceptance": "just test-file on EnumeratedSetCatDecidableRealized.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T046 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T047",
+      "description": "Prove `EnumeratedSetCat.realized_encode`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/ExactDecoding/EnumeratedSetCatRealizedEncode.lean` proves `EnumeratedSetCat.realized_encode`, a statement of the section T001 of records/v1.6.md. It is part of T001. Full text: [records/units/T047.md](records/units/T047.md).",
+      "prerequisites": [
+        "T046"
+      ],
+      "requirements": [
+        "FR-001"
+      ],
+      "acceptance": "just test-file on EnumeratedSetCatRealizedEncode.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T047 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T048",
+      "description": "Prove `RankingData.toEncodableFin_decode₂_of_lt`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/ExactDecoding/RankingDataToEncodableFinDecode₂OfLt.lean` proves `RankingData.toEncodableFin_decode₂_of_lt`, a statement of the section T001 of records/v1.6.md. It is part of T001. Full text: [records/units/T048.md](records/units/T048.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-001"
+      ],
+      "acceptance": "just test-file on RankingDataToEncodableFinDecode₂OfLt.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T048 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T049",
+      "description": "Prove `RankingData.toEncodableFin_decode₂_isSome_iff`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/ExactDecoding/RankingDataToEncodableFinDecode₂IsSomeIff.lean` proves `RankingData.toEncodableFin_decode₂_isSome_iff`, a statement of the section T001 of records/v1.6.md. It is part of T001. Full text: [records/units/T049.md](records/units/T049.md).",
+      "prerequisites": [
+        "T048"
+      ],
+      "requirements": [
+        "FR-001"
+      ],
+      "acceptance": "just test-file on RankingDataToEncodableFinDecode₂IsSomeIff.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T049 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T050",
+      "description": "Prove `RankingData.toEncodableNat_decode₂`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/ExactDecoding/RankingDataToEncodableNatDecode₂.lean` proves `RankingData.toEncodableNat_decode₂`, a statement of the section T001 of records/v1.6.md. It is part of T001. Full text: [records/units/T050.md](records/units/T050.md).",
+      "prerequisites": [
+        "T048",
+        "T049"
+      ],
+      "requirements": [
+        "FR-001"
+      ],
+      "acceptance": "just test-file on RankingDataToEncodableNatDecode₂.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T050 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T001",
+      "description": "Define realized positions by the exact partial inverse of the encoding. Role: formalization. Items: `046.realized-positions`, `046.nth`, `046.rank`, `046.from-encoding`. Agent: frontier. Proves: the element at a position and the position of an element are inverse to each other on every enumerated object. Full text: [records/v1.6.md](records/v1.6.md), section T001.",
+      "prerequisites": [
+        {
+          "issue": "dzackgarza/lean-categories#264",
+          "task": "T011"
+        },
+        "T046",
+        "T047",
+        "T048",
+        "T049",
+        "T050"
+      ],
+      "requirements": [
+        "FR-001"
+      ],
+      "acceptance": "- `just test-file LeanCategories/Foundation/Sets.lean` exits 0.\n- `just test-file LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean` exits 0.\n- `grep -n 'decode X.carrier\\|decode_isSome' LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean` prints nothing.\n- `lake build LeanCategories` exits 0: every use of `realizedPositions` in the library compiles with the new definition.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T027",
+      "description": "Prove `RankedSet.realized_indexOf`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedSetRealizedIndexOf.lean` proves `RankedSet.realized_indexOf`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T027.md](records/units/T027.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetRealizedIndexOf.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T027 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T028",
+      "description": "Prove `RankedSet.indexOf_nth`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedSetIndexOfNth.lean` proves `RankedSet.indexOf_nth`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T028.md](records/units/T028.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetIndexOfNth.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T028 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T029",
+      "description": "Prove `RankedSet.nth_indexOf`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedSetNthIndexOf.lean` proves `RankedSet.nth_indexOf`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T029.md](records/units/T029.md).",
+      "prerequisites": [
+        "T027"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetNthIndexOf.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T029 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T030",
+      "description": "Prove `RankedSet.nth_injective`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedSetNthInjective.lean` proves `RankedSet.nth_injective`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T030.md](records/units/T030.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetNthInjective.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T030 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T031",
+      "description": "Prove `RankedSet.indexOf_injective`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedSetIndexOfInjective.lean` proves `RankedSet.indexOf_injective`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T031.md](records/units/T031.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetIndexOfInjective.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T031 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T032",
+      "description": "Prove `RankedSet.nth_val`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedSetNthVal.lean` proves `RankedSet.nth_val`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T032.md](records/units/T032.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetNthVal.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T032 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T033",
+      "description": "Prove `RankedSet.map_nth`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedSetMapNth.lean` proves `RankedSet.map_nth`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T033.md](records/units/T033.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetMapNth.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T033 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T034",
+      "description": "Prove `instance : RankedSet.enumeratedFunctor.Full`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/InstFullRankedSetEnumeratedSetCatEnumeratedFunctor.lean` proves `instance : RankedSet.enumeratedFunctor.Full`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T034.md](records/units/T034.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on InstFullRankedSetEnumeratedSetCatEnumeratedFunctor.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T034 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T035",
+      "description": "Prove `instance : RankedSet.enumeratedFunctor.Faithful`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/InstFaithfulRankedSetEnumeratedSetCatEnumeratedFunctor.lean` proves `instance : RankedSet.enumeratedFunctor.Faithful`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T035.md](records/units/T035.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on InstFaithfulRankedSetEnumeratedSetCatEnumeratedFunctor.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T035 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T036",
+      "description": "Prove `RankedSet.toEnumerated_carrier`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedSetToEnumeratedCarrier.lean` proves `RankedSet.toEnumerated_carrier`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T036.md](records/units/T036.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetToEnumeratedCarrier.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T036 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T037",
+      "description": "Prove `RankedSet.realized_iff`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedSetRealizedIff.lean` proves `RankedSet.realized_iff`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T037.md](records/units/T037.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetRealizedIff.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T037 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T038",
+      "description": "Prove `RankedSet.indexOf_eq_indexMap`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedSetIndexOfEqIndexMap.lean` proves `RankedSet.indexOf_eq_indexMap`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T038.md](records/units/T038.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetIndexOfEqIndexMap.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T038 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T039",
+      "description": "Prove `rankedFinStd_indexOf`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedFinStdIndexOf.lean` proves `rankedFinStd_indexOf`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T039.md](records/units/T039.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedFinStdIndexOf.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T039 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T040",
+      "description": "Prove `rankedFinStd_realized`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedFinStdRealized.lean` proves `rankedFinStd_realized`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T040.md](records/units/T040.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedFinStdRealized.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T040 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T041",
+      "description": "Prove `intRanking_ofNat`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/IntRankingOfNat.lean` proves `intRanking_ofNat`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T041.md](records/units/T041.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on IntRankingOfNat.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T041 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T042",
+      "description": "Prove `intRanking_negSucc`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/IntRankingNegSucc.lean` proves `intRanking_negSucc`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T042.md](records/units/T042.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on IntRankingNegSucc.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T042 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T043",
+      "description": "Prove `intRanking_eq_denumerable`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/IntRankingEqDenumerable.lean` proves `intRanking_eq_denumerable`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T043.md](records/units/T043.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on IntRankingEqDenumerable.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T043 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T044",
+      "description": "Prove `RankedSet.card_eq`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedSetCardEq.lean` proves `RankedSet.card_eq`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T044.md](records/units/T044.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetCardEq.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T044 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T045",
+      "description": "Prove `RankedSet.infinite`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedSet/RankedSetInfinite.lean` proves `RankedSet.infinite`, a statement of the section T002 of records/v1.6.md. It is part of T002. Full text: [records/units/T045.md](records/units/T045.md).",
+      "prerequisites": [
+        "T044"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetInfinite.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T045 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T002",
+      "description": "Define ranked sets, the standard finite one and the ranked integers. Role: formalization. Items: `046.enumeration`, `046.nth`, `046.rank`, `046.integers-traversal`, `046.initial-segment`, `046.cardinality`. Agent: frontier. Proves: an enumeration is data, given by a bijection with an initial segment of the natural numbers. Full text: [records/v1.6.md](records/v1.6.md), section T002.",
+      "prerequisites": [
+        "T001",
+        "T027",
+        "T028",
+        "T029",
+        "T030",
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036",
+        "T037",
+        "T038",
+        "T039",
+        "T040",
+        "T041",
+        "T042",
+        "T043",
+        "T044",
+        "T045"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-014"
+      ],
+      "acceptance": "- `just test-file LeanCategories/Foundation/RankedSet.lean` exits 0.\n- `printf '%s\\n' 'import LeanCategories.Foundation.RankedSet' 'open LeanCategories.Foundation' '#eval (rankedIntegers.nth 3 trivial : ℤ)' '#eval rankedIntegers.indexOf (-41)' | lake env lean --stdin` prints `-2` and `81`.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T051",
+      "description": "Prove `tuples_ext`. Role: formalization. Agent: open-standard. Two tuples with equal components are equal. It is part of T003. Full text: [records/units/T051.md](records/units/T051.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-003"
+      ],
+      "acceptance": "just test-file on TuplesExt.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T051 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T052",
+      "description": "Prove `tupleComponent_map`. Role: formalization. Agent: open-standard. Applying a function in every component and then reading one component is reading the component and then applying the function. It is part of T003. Full text: [records/units/T052.md](records/units/T052.md).",
+      "prerequisites": [
+        "T051"
+      ],
+      "requirements": [
+        "FR-003"
+      ],
+      "acceptance": "just test-file on TupleComponentMap.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T052 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T003",
+      "description": "Identify tuples with the registered finite powers of a set. Role: formalization. Items: `001.map`. Agent: weaker. Proves: a tuple is an element of a set and carries no order. Full text: [records/v1.6.md](records/v1.6.md), section T003.",
+      "prerequisites": [
+        "T002",
+        "T051",
+        "T052"
+      ],
+      "requirements": [
+        "FR-003"
+      ],
+      "acceptance": "- `just test-file LeanCategories/Foundation/Tuples.lean` and `just test-file LeanCategories/Catalogue/Semantics/Algebra/LinearAlgebra.lean` exit 0.\n- `grep -c '\"Tuples\"' LeanCategories/Catalogue/Semantics/Algebra/LinearAlgebra.lean` prints `1`.\n- `lake exe cas-catalogue-snapshot | grep -c '\"obj.sets.vectors\"'` prints `1`.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T053",
+      "description": "Prove `mixedRadix_val`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/MixedRadixVal.lean` proves `mixedRadix_val`, a statement of the section T004 of records/v1.6.md. It is part of T004. Full text: [records/units/T053.md](records/units/T053.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on MixedRadixVal.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T053 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T054",
+      "description": "Prove `mixedRadix_symm_val`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/MixedRadixSymmVal.lean` proves `mixedRadix_symm_val`, a statement of the section T004 of records/v1.6.md. It is part of T004. Full text: [records/units/T054.md](records/units/T054.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on MixedRadixSymmVal.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T054 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T055",
+      "description": "Prove `length_antidiagonalTuple`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/LengthAntidiagonalTuple.lean` proves `length_antidiagonalTuple`, a statement of the section T004 of records/v1.6.md. It is part of T004. Full text: [records/units/T055.md](records/units/T055.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on LengthAntidiagonalTuple.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T055 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T056",
+      "description": "Prove `diagonalOffset_succ`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/DiagonalOffsetSucc.lean` proves `diagonalOffset_succ`, a statement of the section T004 of records/v1.6.md. It is part of T004. Full text: [records/units/T056.md](records/units/T056.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on DiagonalOffsetSucc.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T056 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T057",
+      "description": "Prove `diagonalTotal_spec`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/DiagonalTotalSpec.lean` proves `diagonalTotal_spec`, a statement of the section T004 of records/v1.6.md. It is part of T004. Full text: [records/units/T057.md](records/units/T057.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on DiagonalTotalSpec.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T057 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T004",
+      "description": "Prove the mixed-radix bijection and count tuples by their sum. Role: formalization. Items: `046.product-traversal`. Agent: frontier. Proves: the positions in a finite power and the number of tuples below a given sum have closed formulas. Full text: [records/v1.6.md](records/v1.6.md), section T004.",
+      "prerequisites": [
+        "T003",
+        "T053",
+        "T054",
+        "T055",
+        "T056",
+        "T057"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "- `just test-file LeanCategories/Foundation/RankedPower.lean` exits 0.\n- `grep -c 'NeZero n' LeanCategories/Foundation/RankedPower.lean` prints a number that is at least 3.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T058",
+      "description": "Prove `diagonalRank`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/DiagonalRank.lean` proves `diagonalRank`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T058.md](records/units/T058.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on DiagonalRank.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T058 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T059",
+      "description": "Prove `diagonalRank_apply`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/DiagonalRankApply.lean` proves `diagonalRank_apply`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T059.md](records/units/T059.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on DiagonalRankApply.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T059 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T060",
+      "description": "Prove `diagonalRank_symm_apply`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/DiagonalRankSymmApply.lean` proves `diagonalRank_symm_apply`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T060.md](records/units/T060.md).",
+      "prerequisites": [
+        "T058",
+        "T059"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on DiagonalRankSymmApply.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T060 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T061",
+      "description": "Prove `diagonalRank_two`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/DiagonalRankTwo.lean` proves `diagonalRank_two`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T061.md](records/units/T061.md).",
+      "prerequisites": [
+        "T058",
+        "T059",
+        "T060"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on DiagonalRankTwo.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T061 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T062",
+      "description": "Prove `RankedSet.power_carrier`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerCarrier.lean` proves `RankedSet.power_carrier`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T062.md](records/units/T062.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetPowerCarrier.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T062 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T063",
+      "description": "Prove `RankedSet.power_shape`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerShape.lean` proves `RankedSet.power_shape`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T063.md](records/units/T063.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetPowerShape.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T063 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T064",
+      "description": "Prove `RankedSet.power_realized_zero`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerRealizedZero.lean` proves `RankedSet.power_realized_zero`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T064.md](records/units/T064.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetPowerRealizedZero.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T064 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T065",
+      "description": "Prove `RankedSet.power_realized_finite`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerRealizedFinite.lean` proves `RankedSet.power_realized_finite`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T065.md](records/units/T065.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetPowerRealizedFinite.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T065 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T066",
+      "description": "Prove `RankedSet.power_realized_omega`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerRealizedOmega.lean` proves `RankedSet.power_realized_omega`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T066.md](records/units/T066.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetPowerRealizedOmega.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T066 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T067",
+      "description": "Prove `RankedSet.power_zero_indexOf`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerZeroIndexOf.lean` proves `RankedSet.power_zero_indexOf`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T067.md](records/units/T067.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetPowerZeroIndexOf.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T067 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T068",
+      "description": "Prove `RankedSet.power_one_indexOf`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerOneIndexOf.lean` proves `RankedSet.power_one_indexOf`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T068.md](records/units/T068.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetPowerOneIndexOf.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T068 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T069",
+      "description": "Prove `RankedSet.power_indexOf_finite`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerIndexOfFinite.lean` proves `RankedSet.power_indexOf_finite`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T069.md](records/units/T069.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetPowerIndexOfFinite.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T069 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T070",
+      "description": "Prove `RankedSet.power_indexOf_omega`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetPowerIndexOfOmega.lean` proves `RankedSet.power_indexOf_omega`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T070.md](records/units/T070.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetPowerIndexOfOmega.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T070 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T071",
+      "description": "Prove `RankedSet.indexOf_power_nth_finite`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetIndexOfPowerNthFinite.lean` proves `RankedSet.indexOf_power_nth_finite`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T071.md](records/units/T071.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetIndexOfPowerNthFinite.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T071 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T072",
+      "description": "Prove `RankedSet.indexOf_power_nth_omega`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedPower/Diagonal/RankedSetIndexOfPowerNthOmega.lean` proves `RankedSet.indexOf_power_nth_omega`, a statement of the section T005 of records/v1.6.md. It is part of T005. Full text: [records/units/T072.md](records/units/T072.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "just test-file on RankedSetIndexOfPowerNthOmega.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T072 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T005",
+      "description": "Define the power of a ranked set and prove its position formulas. Role: formalization. Items: `046.product-traversal`, `046.initial-segment`, `046.cardinality`. Agent: frontier. Proves: the traversal of a power is one definition, expressed by the two operations of the factor. Full text: [records/v1.6.md](records/v1.6.md), section T005.",
+      "prerequisites": [
+        "T004",
+        "T058",
+        "T059",
+        "T060",
+        "T061",
+        "T062",
+        "T063",
+        "T064",
+        "T065",
+        "T066",
+        "T067",
+        "T068",
+        "T069",
+        "T070",
+        "T071",
+        "T072"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-014"
+      ],
+      "acceptance": "- `just test-file LeanCategories/Foundation/RankedPower.lean` exits 0.\n- `printf '%s\\n' 'import LeanCategories.Foundation.RankedPower' 'open LeanCategories.Foundation' '#eval ((rankedIntegers.power 2).nth 4 (by decide) : Fin 2 → ℤ)' '#eval (rankedIntegers.power 2).indexOf ![7, -3]' | lake env lean --stdin` prints `![-1, -1]` and `204`.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T073",
+      "description": "Prove `RankedSet.transport_realized`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedTransport/RankedSetTransportRealized.lean` proves `RankedSet.transport_realized`, a statement of the section T006 of records/v1.6.md. It is part of T006. Full text: [records/units/T073.md](records/units/T073.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "just test-file on RankedSetTransportRealized.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T073 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T074",
+      "description": "Prove `RankedSet.transport_indexOf`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedTransport/RankedSetTransportIndexOf.lean` proves `RankedSet.transport_indexOf`, a statement of the section T006 of records/v1.6.md. It is part of T006. Full text: [records/units/T074.md](records/units/T074.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "just test-file on RankedSetTransportIndexOf.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T074 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T075",
+      "description": "Prove `RankedSet.transport_nth`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedTransport/RankedSetTransportNth.lean` proves `RankedSet.transport_nth`, a statement of the section T006 of records/v1.6.md. It is part of T006. Full text: [records/units/T075.md](records/units/T075.md).",
+      "prerequisites": [
+        "T073"
+      ],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "just test-file on RankedSetTransportNth.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T075 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T076",
+      "description": "Prove `RankedSet.transport_refl`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedTransport/RankedSetTransportRefl.lean` proves `RankedSet.transport_refl`, a statement of the section T006 of records/v1.6.md. It is part of T006. Full text: [records/units/T076.md](records/units/T076.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "just test-file on RankedSetTransportRefl.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T076 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T077",
+      "description": "Prove `RankedSet.transport_trans`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedTransport/RankedSetTransportTrans.lean` proves `RankedSet.transport_trans`, a statement of the section T006 of records/v1.6.md. It is part of T006. Full text: [records/units/T077.md](records/units/T077.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "just test-file on RankedSetTransportTrans.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T077 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T078",
+      "description": "Prove `RankedSet.power_transport`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedTransport/RankedSetPowerTransport.lean` proves `RankedSet.power_transport`, a statement of the section T006 of records/v1.6.md. It is part of T006. Full text: [records/units/T078.md](records/units/T078.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "just test-file on RankedSetPowerTransport.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T078 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T079",
+      "description": "Prove `power_indexOf_castLE`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedTransport/PowerIndexOfCastLE.lean` proves `power_indexOf_castLE`, a statement of the section T006 of records/v1.6.md. It is part of T006. Full text: [records/units/T079.md](records/units/T079.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "just test-file on PowerIndexOfCastLE.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T079 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T080",
+      "description": "Prove `diagonalRank_not_associative`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedTransport/DiagonalRankNotAssociative.lean` proves `diagonalRank_not_associative`, a statement of the section T006 of records/v1.6.md. It is part of T006. Full text: [records/units/T080.md](records/units/T080.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "just test-file on DiagonalRankNotAssociative.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T080 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T081",
+      "description": "Prove `mixedRadix_append`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedTransport/MixedRadixAppend.lean` proves `mixedRadix_append`, a statement of the section T006 of records/v1.6.md. It is part of T006. Full text: [records/units/T081.md](records/units/T081.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "just test-file on MixedRadixAppend.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T081 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T006",
+      "description": "Transport a ranking along a bijection and test functoriality. Role: formalization. Items: `046.transport`, `046.change-of-enumeration`, `046.product-traversal`. Agent: weaker. Proves: a set in bijection with an enumerated set is enumerated without a new traversal. Full text: [records/v1.6.md](records/v1.6.md), section T006.",
+      "prerequisites": [
+        "T005",
+        "T073",
+        "T074",
+        "T075",
+        "T076",
+        "T077",
+        "T078",
+        "T079",
+        "T080",
+        "T081"
+      ],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "- `just test-file LeanCategories/Foundation/RankedSet.lean` and `just test-file LeanCategories/Foundation/RankedPower.lean` exit 0.\n- `grep -cE 'theorem (transport_(realized|indexOf|nth|refl|trans)|power_indexOf_castLE|diagonalRank_not_associative|mixedRadix_append|RankedSet.power_transport|power_transport)' LeanCategories/Foundation/RankedSet.lean LeanCategories/Foundation/RankedPower.lean` prints counts with the sum 9.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T082",
+      "description": "Prove `enumeratedToCountable_comp_incl`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/EnumerationChoice/EnumeratedToCountableCompIncl.lean` proves `enumeratedToCountable_comp_incl`, a statement of the section T007 of records/v1.6.md. It is part of T007. Full text: [records/units/T082.md](records/units/T082.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "just test-file on EnumeratedToCountableCompIncl.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T082 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T083",
+      "description": "Prove `countableToEnumerated_comp`. Role: formalization. Agent: open-standard. Choosing an encoding and then forgetting it is the identity. It is part of T007. Full text: [records/units/T083.md](records/units/T083.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "just test-file on CountableToEnumeratedComp.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T083 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T084",
+      "description": "Prove `enumeratedToCountableCompIso_apply`. Role: formalization. Agent: open-standard. Each component of the isomorphism is the identity function. It is part of T007. Full text: [records/units/T084.md](records/units/T084.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "just test-file on EnumeratedToCountableCompIsoApply.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T084 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T085",
+      "description": "Prove `RankedSet.enumeratedFunctor_essSurj`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/EnumerationChoice/RankedSetEnumeratedFunctorEssSurj.lean` proves `RankedSet.enumeratedFunctor_essSurj`, a statement of the section T007 of records/v1.6.md. It is part of T007. Full text: [records/units/T085.md](records/units/T085.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "just test-file on RankedSetEnumeratedFunctorEssSurj.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T085 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T086",
+      "description": "Prove `descends_of_encoding_independent`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/EnumerationChoice/DescendsOfEncodingIndependent.lean` proves `descends_of_encoding_independent`, a statement of the section T007 of records/v1.6.md. It is part of T007. Full text: [records/units/T086.md](records/units/T086.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "just test-file on DescendsOfEncodingIndependent.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T086 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T087",
+      "description": "Prove `nat_card_encoding_independent`. Role: formalization. Agent: open-standard. The number of elements does not depend on the encoding. It is part of T007. Full text: [records/units/T087.md](records/units/T087.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "just test-file on NatCardEncodingIndependent.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T087 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T088",
+      "description": "Prove `nth_not_encoding_independent`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/EnumerationChoice/NthNotEncodingIndependent.lean` proves `nth_not_encoding_independent`, a statement of the section T007 of records/v1.6.md. It is part of T007. Full text: [records/units/T088.md](records/units/T088.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "just test-file on NthNotEncodingIndependent.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T088 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T089",
+      "description": "Prove `nth_not_natural`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/EnumerationChoice/NthNotNatural.lean` proves `nth_not_natural`, a statement of the section T007 of records/v1.6.md. It is part of T007. Full text: [records/units/T089.md](records/units/T089.md).",
+      "prerequisites": [
+        "T088"
+      ],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "just test-file on NthNotNatural.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T089 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T007",
+      "description": "Separate the existence of an enumeration from a chosen one. Role: formalization. Items: `045.countable`, `045.choose-enumeration`, `046.forget-to-countable`, `046.forget-to-sets`, `046.forget-triangle`, `046.cardinality`. Agent: frontier. Proves: a countable set has no selected element at a position, and what is independent of the enumeration descends. Full text: [records/v1.6.md](records/v1.6.md), section T007.",
+      "prerequisites": [
+        "T006",
+        "T082",
+        "T083",
+        "T084",
+        "T085",
+        "T086",
+        "T087",
+        "T088",
+        "T089"
+      ],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "- `just test-file LeanCategories/Foundation/EnumerationChoice.lean` exits 0.\n- `grep -c 'noncomputable def countableToEnumerated' LeanCategories/Foundation/EnumerationChoice.lean` prints `1`.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T008",
+      "description": "Register the ranked objects and publish the laws of rankings. Role: formalization. Items: `046.enumeration`, `046.nth`, `046.rank`, `046.integers-traversal`, `046.product-traversal`, `046.transport`, `046.realized-positions`, `045.choose-enumeration`. Agent: frontier. Proves: a program finds the traversal under one owner and needs two operations for all powers. Full text: [records/v1.6.md](records/v1.6.md), section T008.",
+      "prerequisites": [
+        "T007"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-004",
+        "FR-005",
+        "FR-013"
+      ],
+      "acceptance": "- `just test-file LeanCategories/Catalogue/Semantics/Foundation/RankedConstructions.lean` and `just test-file LeanCategories/Catalogue/Registry/SnapshotTests.lean` exit 0.\n- `lake exe cas-catalogue-snapshot | grep -oE 'obj\\.enumerated_sets\\.ranked_(ordinal|integers|power|transport)' | sort -u` prints four lines.\n- `lake exe cas-catalogue-snapshot | grep -oE '\"name\": ?\"(EnumeratedMap|EnumeratedToCountable|CountableToSets|EnumeratedToSets)\"' | sort -u | wc -l` prints `4`.\n- `lake env lean LeanCategories/Demo/Rankings.lean` prints the text of item 9.\n- `just test-projection` exits 0.\n- `just test-push` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T023",
+      "description": "State modules with a chosen basis over arbitrary rings. Role: formalization. Items: `054.basis`, `053.from-basis`, `056.from-based`. Agent: frontier. Proves: a chosen basis needs no commutativity of the coefficients. Full text: [records/v1.8.md](records/v1.8.md), section T023.",
+      "prerequisites": [
+        "T008"
+      ],
+      "requirements": [
+        "FR-006",
+        "FR-014"
+      ],
+      "acceptance": "`lake build LeanCategories` exits 0. `grep -n 'CommRing' LeanCategories/Modules/TruncatedResolutions.lean` prints only lines of declarations whose docstring gives the reason. `lake exe cas-catalogue-snapshot | grep -c '\"commRingIndexType\"'` prints 0. `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T148",
+      "description": "Prove `basedVec_frame`. Role: formalization. Agent: open-standard. The basis vector with the number i is eᵢ. It is part of T009. Full text: [records/units/T148.md](records/units/T148.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on BasedVecFrame.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T148 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T149",
+      "description": "Prove `permutedBasedVec_frame`. Role: formalization. Agent: open-standard. The basis vector with the number i of the permuted basis is e_{σ(i)}. It is part of T009. Full text: [records/units/T149.md](records/units/T149.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on PermutedBasedVecFrame.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T149 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T150",
+      "description": "Prove `permutedBasedVec_one`. Role: formalization. Agent: open-standard. The identity permutation gives the standard basis. It is part of T009. Full text: [records/units/T150.md](records/units/T150.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on PermutedBasedVecOne.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T150 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T151",
+      "description": "Prove `permutedBasedVec_inj`. Role: formalization. Agent: open-standard. Two permutations give the same object only when they are equal. The zero ring is excluded, because every permuted basis is the standard one there. It is part of T009. Full text: [records/units/T151.md](records/units/T151.md).",
+      "prerequisites": [
+        "T149"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on PermutedBasedVecInj.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T151 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T152",
+      "description": "Prove `permutedBasedVec_ne`. Role: formalization. Agent: open-standard. A permutation that moves an index gives another object on the same module: the basis is data. It is part of T009. Full text: [records/units/T152.md](records/units/T152.md).",
+      "prerequisites": [
+        "T150",
+        "T151"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on PermutedBasedVecNe.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T152 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T009",
+      "description": "Define the standard and the permuted framed module Rⁿ. Role: formalization. Items: `054.basis`, `056.from-based`. Agent: frontier. Proves: a chosen basis is data of the object. Full text: [records/v1.8.md](records/v1.8.md), section T009.",
+      "prerequisites": [
+        "T023",
+        "T148",
+        "T149",
+        "T150",
+        "T151",
+        "T152"
+      ],
+      "requirements": [],
+      "acceptance": "`lake build LeanCategories.Modules.BasedVectors` exits 0 and `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T153",
+      "description": "Prove `basedCarrier_basedVec`. Role: formalization. Agent: open-standard. In the standard basis of Rⁿ a tuple is its own coordinates. It is part of T010. Full text: [records/units/T153.md](records/units/T153.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on BasedCarrierBasedVec.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T153 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T154",
+      "description": "Prove `basedCarrier_permuted`. Role: formalization. Agent: open-standard. In the permuted basis the coordinate with the number i is the entry σ(i). It is part of T010. Full text: [records/units/T154.md](records/units/T154.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on BasedCarrierPermuted.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T154 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T155",
+      "description": "Prove `basedCarrier_symm_apply`. Role: formalization. Agent: open-standard. The element with the coordinates a is the sum of the basis vectors with the coefficients a. It is part of T010. Full text: [records/units/T155.md](records/units/T155.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on BasedCarrierSymmApply.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T155 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T156",
+      "description": "Prove `basedCarrier_linear`. Role: formalization. Agent: open-standard. The coordinates are linear. It is part of T010. Full text: [records/units/T156.md](records/units/T156.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on BasedCarrierLinear.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T156 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T157",
+      "description": "Prove `basedCarrier_strict_natural`. Role: formalization. Agent: open-standard. A morphism that carries basis to basis keeps the coordinates. It is part of T010. Full text: [records/units/T157.md](records/units/T157.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on BasedCarrierStrictNatural.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T157 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T158",
+      "description": "Prove `basedCarrier_not_natural`. Role: formalization. Agent: open-standard. A linear map changes the coordinates in general: v ↦ 2v on ℤ¹ at v = 1. It is part of T010. Full text: [records/units/T158.md](records/units/T158.md).",
+      "prerequisites": [
+        "T153"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on BasedCarrierNotNatural.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T158 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T010",
+      "description": "Prove the coordinate bijection of a framed module and its laws. Role: formalization. Items: `054.coordinates`, `056.coordinates`. Agent: frontier. Proves: the module side of the enumeration is only a coordinate bijection. Full text: [records/v1.8.md](records/v1.8.md), section T010.",
+      "prerequisites": [
+        "T009",
+        "T153",
+        "T154",
+        "T155",
+        "T156",
+        "T157",
+        "T158"
+      ],
+      "requirements": [],
+      "acceptance": "`lake build LeanCategories.Modules.FrameComparison` exits 0; `grep -ciE 'rank(ing|ed)|enumerat|\\bposition|traversal' LeanCategories/Modules/FrameComparison.lean` prints `0`; `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T164",
+      "description": "Prove `Coord.frameEnumeration_forget`. Role: formalization. Agent: open-standard. Without the enumeration the result is the underlying set of the module: the two forgetful routes to sets are equal. It is part of T011. Full text: [records/units/T164.md](records/units/T164.md).",
+      "prerequisites": [
+        "T058"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on CoordFrameEnumerationForget.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T164 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T165",
+      "description": "Prove `Coord.frameEnumeration_index`. Role: formalization. Agent: open-standard. The position of an element is the position of its tuple of coordinates. It is part of T011. Full text: [records/units/T165.md](records/units/T165.md).",
+      "prerequisites": [
+        "T058",
+        "T164"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on CoordFrameEnumerationIndex.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T165 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T166",
+      "description": "Prove `Coord.frameEnumeration_nth`. Role: formalization. Agent: open-standard. The element at a position is the element whose coordinates are the tuple at this position. It is part of T011. Full text: [records/units/T166.md](records/units/T166.md).",
+      "prerequisites": [
+        "T058",
+        "T165"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on CoordFrameEnumerationNth.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T166 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T011",
+      "description": "Define the frame enumeration functor and prove its forgetful equation. Role: formalization. Items: `054.enumeration`, `054.transport`, `046.transport`. Agent: frontier. Proves: ℤⁿ is enumerated by a composite of a fact on modules and a fact on sets. Full text: [records/v1.8.md](records/v1.8.md), section T011.",
+      "prerequisites": [
+        "T010",
+        "T164",
+        "T165",
+        "T166"
+      ],
+      "requirements": [],
+      "acceptance": "`lake build LeanCategories.Foundation.Enumeration.OfCoordinates` exits 0 with the five examples. `grep -rlE 'RankedSet|EnumeratedSetCat' LeanCategories/Modules` prints nothing. `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T090",
+      "description": "Prove `powerRing.factor_leg`. Role: formalization. Agent: open-standard. The components of the map with given components are the given ones. It is part of T012. Full text: [records/units/T090.md](records/units/T090.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on PowerRingFactorLeg.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T090 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T091",
+      "description": "Prove `powerRing.factor_unique`. Role: formalization. Agent: open-standard. A map into the power ring is determined by its components. It is part of T012. Full text: [records/units/T091.md](records/units/T091.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on PowerRingFactorUnique.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T091 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T092",
+      "description": "Prove `powerRing_not_domain`. Role: formalization. Agent: open-standard. The square of a nonzero commutative ring has zero divisors. It is part of T012. Full text: [records/units/T092.md](records/units/T092.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on PowerRingNotDomain.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T092 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T012",
+      "description": "Define the power ring and the power algebra with their projections. Role: formalization. Items: `022.limit`, `022.function-ring`, `075.product`. Agent: weaker. Proves: ring structure on ℤⁿ belongs to a product ring, not to the module. Full text: [records/v1.8.md](records/v1.8.md), section T012.",
+      "prerequisites": [
+        "T011",
+        "T090",
+        "T091",
+        "T092"
+      ],
+      "requirements": [],
+      "acceptance": "`lake build LeanCategories.Algebra.PowerRing` exits 0; `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T093",
+      "description": "Prove `ringToSet_additive`. Role: formalization. Agent: open-standard. The set of a ring is the set of its additive group. It is part of T013. Full text: [records/units/T093.md](records/units/T093.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on RingToSetAdditive.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T093 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T094",
+      "description": "Prove `ringToSet_multiplicative`. Role: formalization. Agent: open-standard. The set of a ring is the set of its multiplicative monoid. It is part of T013. Full text: [records/units/T094.md](records/units/T094.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on RingToSetMultiplicative.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T094 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T095",
+      "description": "Prove `algToSet_ring`. Role: formalization. Agent: open-standard. The set of an algebra is the set of its ring. It is part of T013. Full text: [records/units/T095.md](records/units/T095.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on AlgToSetRing.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T095 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T096",
+      "description": "Prove `algToSet_module`. Role: formalization. Agent: open-standard. The set of an algebra is the set of its module. It is part of T013. Full text: [records/units/T096.md](records/units/T096.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on AlgToSetModule.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T096 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T097",
+      "description": "Prove `algebraRingModuleUnderlying_hom_app`. Role: formalization. Agent: open-standard. The components of the comparison are identities. It is part of T013. Full text: [records/units/T097.md](records/units/T097.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on AlgebraRingModuleUnderlyingHomApp.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T097 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T013",
+      "description": "Prove the comparisons of ring, algebra and module routes to sets. Role: formalization. Items: `020.additive-group`, `020.multiplicative-monoid`, `020.forget-to-sets`, `020.carrier-agreement`, `075.underlying-set-cell`. Agent: frontier. Proves: one underlying set along every forgetful route. Full text: [records/v1.8.md](records/v1.8.md), section T013.",
+      "prerequisites": [
+        "T012",
+        "T093",
+        "T094",
+        "T095",
+        "T096",
+        "T097"
+      ],
+      "requirements": [],
+      "acceptance": "`lake build LeanCategories.Algebra.ForgetfulRoutes` exits 0; `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T159",
+      "description": "Prove `freeFinIsoVec_single`. Role: formalization. Agent: open-standard. The isomorphism sends the generator with the number i to eᵢ. It is part of T014. Full text: [records/units/T159.md](records/units/T159.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on FreeFinIsoVecSingle.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T159 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T160",
+      "description": "Prove `basedVec_eq_ofIso`. Role: formalization. Agent: open-standard. The standard basis of Rⁿ is the one that the isomorphism gives. It is part of T014. Full text: [records/units/T160.md](records/units/T160.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on BasedVecEqOfIso.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T160 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T161",
+      "description": "Prove `finsupp_coe_surjective_iff`. Role: formalization. Agent: open-standard. Every function has finite support exactly when the index set is finite. It is part of T014. Full text: [records/units/T161.md](records/units/T161.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on FinsuppCoeSurjectiveIff.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T161 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T162",
+      "description": "Prove `supportGraph_apply`. Role: formalization. Agent: open-standard. The value at a listed index, when no index occurs twice. It is part of T014. Full text: [records/units/T162.md](records/units/T162.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on SupportGraphApply.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T162 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T163",
+      "description": "Prove `supportGraph_apply_of_ne`. Role: formalization. Agent: open-standard. The value at an index that is not listed is 0. It is part of T014. Full text: [records/units/T163.md](records/units/T163.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on SupportGraphApplyOfNe.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T163 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T014",
+      "description": "Compare the free module on Fin n with the module of functions. Role: formalization. Items: `025.free-to-functions`. Agent: weaker. Proves: finitely supported and all functions agree only for a finite index set. Full text: [records/v1.8.md](records/v1.8.md), section T014.",
+      "prerequisites": [
+        "T013",
+        "T159",
+        "T160",
+        "T161",
+        "T162",
+        "T163"
+      ],
+      "requirements": [],
+      "acceptance": "`lake build LeanCategories.Modules.FrameComparison` exits 0; `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T098",
+      "description": "Prove `moduleFromAction_smul`. Role: formalization. Agent: open-standard. The scalar multiplication of the module from an action is the action. It is part of T015. Full text: [records/units/T098.md](records/units/T098.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "just test-file on ModuleFromActionSmul.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T098 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T099",
+      "description": "Prove `moduleFromAction_toAddMonoidEnd`. Role: formalization. Agent: open-standard. The module from the action of a module is that module. It is part of T015. Full text: [records/units/T099.md](records/units/T099.md).",
+      "prerequisites": [
+        "T098"
+      ],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "just test-file on ModuleFromActionToAddMonoidEnd.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T099 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T100",
+      "description": "Prove `integerAction_unique`. Role: formalization. Agent: open-standard. The integers act on an abelian group in exactly one way. It is part of T015. Full text: [records/units/T100.md](records/units/T100.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "just test-file on IntegerActionUnique.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T100 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T101",
+      "description": "Prove `moduleFromAction_int`. Role: formalization. Agent: open-standard. The module over the integers from any action is the abelian group with its only integer module structure. It is part of T015. Full text: [records/units/T101.md](records/units/T101.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "just test-file on ModuleFromActionInt.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T101 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T102",
+      "description": "Prove `additive_map_linear_iff`. Role: formalization. Agent: open-standard. An additive map between modules is linear exactly when it commutes with the scalars. It is part of T015. Full text: [records/units/T102.md](records/units/T102.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "just test-file on AdditiveMapLinearIff.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T102 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T103",
+      "description": "Prove `generatorAction_root`. Role: formalization. Agent: open-standard. The generator acts by the given endomorphism. It is part of T015. Full text: [records/units/T103.md](records/units/T103.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "just test-file on GeneratorActionRoot.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T103 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T104",
+      "description": "Prove `generatorAction_unique`. Role: formalization. Agent: open-standard. An action of ℤ[x]/(p) is determined by the endomorphism by which x acts. It is part of T015. Full text: [records/units/T104.md](records/units/T104.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "just test-file on GeneratorActionUnique.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T104 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T105",
+      "description": "Prove `no_action_of_ne`. Role: formalization. Agent: open-standard. An endomorphism that is not a root of p gives no action of ℤ[x]/(p). It is part of T015. Full text: [records/units/T105.md](records/units/T105.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "just test-file on NoActionOfNe.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T105 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T106",
+      "description": "Prove `exchange_no_action`. Role: formalization. Agent: open-standard. The exchange of the coordinates gives no action of ℤ[x]/(x² + 1), because its square is 1. It is part of T015. Full text: [records/units/T106.md](records/units/T106.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "just test-file on ExchangeNoAction.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T106 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T107",
+      "description": "Prove `zero_not_action`. Role: formalization. Agent: open-standard. The zero map on the integers is not an action, because it does not send 1 to the identity. It is part of T015. Full text: [records/units/T107.md](records/units/T107.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "just test-file on ZeroNotAction.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T107 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T108",
+      "description": "Prove `square_not_action`. Role: formalization. Agent: open-standard. Multiplication by the square is not an action, because it is not additive. It is part of T015. Full text: [records/units/T108.md](records/units/T108.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "just test-file on SquareNotAction.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T108 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T109",
+      "description": "Prove `quarterTurn_sq`. Role: formalization. Agent: open-standard. The square of the quarter turn is multiplication by -1. It is part of T015. Full text: [records/units/T109.md](records/units/T109.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "just test-file on QuarterTurnSq.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T109 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T110",
+      "description": "Prove `quarterTurn_ne_neg`. Role: formalization. Agent: open-standard. The quarter turn differs from its negative, so the Gaussian integers have two actions on ℤ². It is part of T015. Full text: [records/units/T110.md](records/units/T110.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "just test-file on QuarterTurnNeNeg.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T110 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T015",
+      "description": "Build a module from an action and prove uniqueness over the integers. Role: formalization. Items: `025.from-action`, `025.integer-modules`. Agent: frontier. Proves: a module is an abelian group with a ring homomorphism to its endomorphisms, and nothing weaker. Full text: [records/v1.8.md](records/v1.8.md), section T015.",
+      "prerequisites": [
+        "T014",
+        "T098",
+        "T099",
+        "T100",
+        "T101",
+        "T102",
+        "T103",
+        "T104",
+        "T105",
+        "T106",
+        "T107",
+        "T108",
+        "T109",
+        "T110"
+      ],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "`lake build LeanCategories.Modules.FromAction` exits 0; `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T026",
+      "description": "Build modules over a power ring from matrices and register them. Role: formalization. Items: `025.from-action`. Agent: frontier. Proves: finite data define a module only when they satisfy the two equations of an action. Full text: [records/v1.8.md](records/v1.8.md), section T026.",
+      "prerequisites": [
+        "T015"
+      ],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "`lake build LeanCategories.Modules.FromAction` and `lake build LeanCategories.Catalogue.Semantics.Modules.FromActionTests` exit 0; `lake exe cas-catalogue-snapshot | grep -c 'obj.modules.from_power_action'` prints a number that is at least 1, and with `grep -c 'op.modules.of_action.smul'` it does so too; `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T016",
+      "description": "Register frames, power objects and route comparisons with refusal tests. Role: formalization. Items: `054.enumeration`, `056.coordinates`, `075.forget-to-rings`, `075.forget-to-modules`. Agent: frontier. Proves: the comparison is owned by framed modules and the traversal by sets. Full text: [records/v1.8.md](records/v1.8.md), section T016.",
+      "prerequisites": [
+        "T026"
+      ],
+      "requirements": [],
+      "acceptance": "`lake build LeanCategories.Catalogue.Semantics.Modules.FramesTests` exits 0. `lake exe cas-catalogue-snapshot | grep -cE '(cmp\\.coord\\.based_carrier|fun\\.coord\\.frame_enumeration|obj\\.based_module\\.vectors)'` prints a number that is at least 3. `lake exe cas-catalogue-snapshot --owned-by cat.enumerated_sets | grep -cE '^(cmp\\.coord|fun\\.coord|obj\\.based_module)'` prints `0`. `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T017",
+      "description": "Publish the framed modules and the route comparisons. Role: formalization. Agent: weaker. Proves: downstream repositories can pin the frame interface. Full text: [records/v1.8.md](records/v1.8.md), section T017.",
+      "prerequisites": [
+        "T016"
+      ],
+      "requirements": [],
+      "acceptance": "`lake env lean LeanCategories/Demo/Frames.lean` prints the text above. `just test-push` exits 0 on the outgoing commits, and the acceptance recipe of the milestone, `just test-ci`, exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T111",
+      "description": "Prove `RankedSet.finSupp_rank_unrank`. Role: formalization. Agent: open-standard. The position of the function at position `m` is `m`. It is part of T020. Full text: [records/units/T111.md](records/units/T111.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on RankedSetFinSuppRankUnrank.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T111 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T112",
+      "description": "Prove `RankedSet.finSupp_unrank_rank`. Role: formalization. Agent: open-standard. The function at the position of `f` is `f`. It is part of T020. Full text: [records/units/T112.md](records/units/T112.md).",
+      "prerequisites": [
+        "T111"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on RankedSetFinSuppUnrankRank.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T112 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T113",
+      "description": "Prove `RankedSet.finSupp_indexOf`. Role: formalization. Agent: open-standard. The position plus one is a product of prime powers. It is part of T020. Full text: [records/units/T113.md](records/units/T113.md).",
+      "prerequisites": [
+        "T111",
+        "T112"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on RankedSetFinSuppIndexOf.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T113 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T114",
+      "description": "Prove `RankedSet.indexOf_finSupp_nth`. Role: formalization. Agent: open-standard. The position of a value of the function at position `m` is an exponent of `m + 1`. It is part of T020. Full text: [records/units/T114.md](records/units/T114.md).",
+      "prerequisites": [
+        "T111",
+        "T112"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on RankedSetIndexOfFinSuppNth.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T114 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T115",
+      "description": "Prove `rankedIntegers_finSupp_zero`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppZero.lean` proves `rankedIntegers_finSupp_zero`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T115.md](records/units/T115.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on RankedIntegersFinSuppZero.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T115 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T116",
+      "description": "Prove `rankedIntegers_finSupp_one`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppOne.lean` proves `rankedIntegers_finSupp_one`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T116.md](records/units/T116.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on RankedIntegersFinSuppOne.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T116 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T117",
+      "description": "Prove `rankedIntegers_finSupp_two`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppTwo.lean` proves `rankedIntegers_finSupp_two`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T117.md](records/units/T117.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on RankedIntegersFinSuppTwo.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T117 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T118",
+      "description": "Prove `rankedIntegers_finSupp_three`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppThree.lean` proves `rankedIntegers_finSupp_three`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T118.md](records/units/T118.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on RankedIntegersFinSuppThree.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T118 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T119",
+      "description": "Prove `rankedIntegers_finSupp_four`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppFour.lean` proves `rankedIntegers_finSupp_four`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T119.md](records/units/T119.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on RankedIntegersFinSuppFour.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T119 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T120",
+      "description": "Prove `rankedIntegers_finSupp_five`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppFive.lean` proves `rankedIntegers_finSupp_five`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T120.md](records/units/T120.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on RankedIntegersFinSuppFive.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T120 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T121",
+      "description": "Prove `rankedIntegers_finSupp_x`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppX.lean` proves `rankedIntegers_finSupp_x`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T121.md](records/units/T121.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on RankedIntegersFinSuppX.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T121 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T122",
+      "description": "Prove `rankedIntegers_finSupp_one_sub_x`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppOneSubX.lean` proves `rankedIntegers_finSupp_one_sub_x`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T122.md](records/units/T122.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on RankedIntegersFinSuppOneSubX.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T122 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T123",
+      "description": "Prove `rankedIntegers_finSupp_cubic`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/RankedIntegersFinSuppCubic.lean` proves `rankedIntegers_finSupp_cubic`, a statement of the section T020 of records/v1.14.md. It is part of T020. Full text: [records/units/T123.md](records/units/T123.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on RankedIntegersFinSuppCubic.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T123 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T020",
+      "description": "Rank the finitely supported functions on ℕ by prime factorization. Role: formalization. Items: `046.finite-support-traversal`, `001.finitely-supported-functions`. Agent: frontier. Proves: a set-level traversal that needs no finite index set. Full text: [records/v1.14.md](records/v1.14.md), section T020.",
+      "prerequisites": [
+        {
+          "issue": "dzackgarza/lean-categories#276",
+          "task": "T011"
+        },
+        "T111",
+        "T112",
+        "T113",
+        "T114",
+        "T115",
+        "T116",
+        "T117",
+        "T118",
+        "T119",
+        "T120",
+        "T121",
+        "T122",
+        "T123"
+      ],
+      "requirements": [],
+      "acceptance": "`lake build LeanCategories.Foundation.RankedFinSupp` exits 0 with the nine value theorems; `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T124",
+      "description": "Prove `RankedSet.finSuppDigit_unrank_rank`. Role: formalization. Agent: open-standard. The function at the position of `f` is `f`. It is part of T024. Full text: [records/units/T124.md](records/units/T124.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-010"
+      ],
+      "acceptance": "just test-file on RankedSetFinSuppDigitUnrankRank.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T124 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T125",
+      "description": "Prove `RankedSet.finSuppDigit_rank_unrank`. Role: formalization. Agent: open-standard. The position of the function at position `m` is `m`. It is part of T024. Full text: [records/units/T125.md](records/units/T125.md).",
+      "prerequisites": [
+        "T111",
+        "T112",
+        "T124"
+      ],
+      "requirements": [
+        "FR-010"
+      ],
+      "acceptance": "just test-file on RankedSetFinSuppDigitRankUnrank.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T125 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T126",
+      "description": "Prove `RankedSet.finSuppOf_carrier`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfCarrier.lean` proves `RankedSet.finSuppOf_carrier`, a statement of the section T024 of records/v1.14.md. It is part of T024. Full text: [records/units/T126.md](records/units/T126.md).",
+      "prerequisites": [
+        "T124",
+        "T125"
+      ],
+      "requirements": [
+        "FR-010"
+      ],
+      "acceptance": "just test-file on RankedSetFinSuppOfCarrier.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T126 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T127",
+      "description": "Prove `RankedSet.finSuppOf_shape`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfShape.lean` proves `RankedSet.finSuppOf_shape`, a statement of the section T024 of records/v1.14.md. It is part of T024. Full text: [records/units/T127.md](records/units/T127.md).",
+      "prerequisites": [
+        "T124",
+        "T125",
+        "T126"
+      ],
+      "requirements": [
+        "FR-010"
+      ],
+      "acceptance": "just test-file on RankedSetFinSuppOfShape.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T127 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T128",
+      "description": "Prove `RankedSet.finSuppOf_omega`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfOmega.lean` proves `RankedSet.finSuppOf_omega`, a statement of the section T024 of records/v1.14.md. It is part of T024. Full text: [records/units/T128.md](records/units/T128.md).",
+      "prerequisites": [
+        "T112",
+        "T124",
+        "T125"
+      ],
+      "requirements": [
+        "FR-010"
+      ],
+      "acceptance": "just test-file on RankedSetFinSuppOfOmega.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T128 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T129",
+      "description": "Prove `RankedSet.finSuppOf_indexOf_finite`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetFinSuppOfIndexOfFinite.lean` proves `RankedSet.finSuppOf_indexOf_finite`, a statement of the section T024 of records/v1.14.md. It is part of T024. Full text: [records/units/T129.md](records/units/T129.md).",
+      "prerequisites": [
+        "T124",
+        "T125"
+      ],
+      "requirements": [
+        "FR-010"
+      ],
+      "acceptance": "just test-file on RankedSetFinSuppOfIndexOfFinite.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T129 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T130",
+      "description": "Prove `RankedSet.indexOf_finSuppOf_nth_finite`. Role: formalization. Agent: open-standard. The file `LeanCategories/Foundation/RankedFinSupp/Digits/RankedSetIndexOfFinSuppOfNthFinite.lean` proves `RankedSet.indexOf_finSuppOf_nth_finite`, a statement of the section T024 of records/v1.14.md. It is part of T024. Full text: [records/units/T130.md](records/units/T130.md).",
+      "prerequisites": [
+        "T124",
+        "T125"
+      ],
+      "requirements": [
+        "FR-010"
+      ],
+      "acceptance": "just test-file on RankedSetIndexOfFinSuppOfNthFinite.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T130 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T131",
+      "description": "Prove `finsupp_finite_iff`. Role: formalization. Agent: open-standard. The finitely supported functions are finitely many exactly in three cases: no index, one value, or finitely many of both. It is part of T024. Full text: [records/units/T131.md](records/units/T131.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-010"
+      ],
+      "acceptance": "just test-file on FinsuppFiniteIff.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T131 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T132",
+      "description": "Prove `finsupp_nat_finite_iff`. Role: formalization. Agent: open-standard. The finitely supported functions on ℕ are finitely many exactly when there is one value. It is part of T024. Full text: [records/units/T132.md](records/units/T132.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-010"
+      ],
+      "acceptance": "just test-file on FinsuppNatFiniteIff.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T132 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T024",
+      "description": "Rank the finitely supported functions with values in a finite set. Role: formalization. Items: `046.finite-support-traversal`, `001.finitely-supported-functions`. Agent: frontier. Proves: finite coefficients need another bijection, and exactly these cases give a finite set. Full text: [records/v1.14.md](records/v1.14.md), section T024.",
+      "prerequisites": [
+        "T020",
+        {
+          "issue": "dzackgarza/lean-categories#276",
+          "task": "T012"
+        },
+        "T124",
+        "T125",
+        "T126",
+        "T127",
+        "T128",
+        "T129",
+        "T130",
+        "T131",
+        "T132"
+      ],
+      "requirements": [
+        "FR-010"
+      ],
+      "acceptance": "`lake build LeanCategories.Foundation.RankedFinSupp LeanCategories.Foundation.RankedFinSuppTests` exits 0; `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T167",
+      "description": "Prove `basedPolynomial_frame`. Role: formalization. Agent: open-standard. The vector of the basis with the number i is X^i. It is part of T021. Full text: [records/units/T167.md](records/units/T167.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-011"
+      ],
+      "acceptance": "just test-file on BasedPolynomialFrame.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T167 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T168",
+      "description": "Prove `indexedBasedCarrier_symm_apply`. Role: formalization. Agent: open-standard. The element of a family of coefficients is the linear combination of the basis vectors with these coefficients. It is part of T021. Full text: [records/units/T168.md](records/units/T168.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-011"
+      ],
+      "acceptance": "just test-file on IndexedBasedCarrierSymmApply.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T168 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T169",
+      "description": "Prove `basedCarrier_eq_indexed`. Role: formalization. Agent: open-standard. For the index type Fin n the family of coefficients is the tuple of coefficients. It is part of T021. Full text: [records/units/T169.md](records/units/T169.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-011"
+      ],
+      "acceptance": "just test-file on BasedCarrierEqIndexed.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T169 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T170",
+      "description": "Prove `basedPolynomial_coefficient`. Role: formalization. Agent: open-standard. The coordinate of a polynomial with the number i is its coefficient of X^i. It is part of T021. Full text: [records/units/T170.md](records/units/T170.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-011"
+      ],
+      "acceptance": "just test-file on BasedPolynomialCoefficient.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T170 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T172",
+      "description": "Prove `Coord.sparseFrameEnumeration_forget`. Role: formalization. Agent: open-standard. Without the enumeration the result is the underlying set of the module. It is part of T021. Full text: [records/units/T172.md](records/units/T172.md).",
+      "prerequisites": [
+        "T125"
+      ],
+      "requirements": [
+        "FR-011"
+      ],
+      "acceptance": "just test-file on CoordSparseFrameEnumerationForget.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T172 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T173",
+      "description": "Prove `Coord.sparseFrameEnumeration_index`. Role: formalization. Agent: open-standard. The position of an element is the position of its family of coordinates. It is part of T021. Full text: [records/units/T173.md](records/units/T173.md).",
+      "prerequisites": [
+        "T172"
+      ],
+      "requirements": [
+        "FR-011"
+      ],
+      "acceptance": "just test-file on CoordSparseFrameEnumerationIndex.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T173 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T174",
+      "description": "Prove `Coord.sparseFrameEnumeration_nth`. Role: formalization. Agent: open-standard. The element at a position is the element whose coordinates are the family at this position. It is part of T021. Full text: [records/units/T174.md](records/units/T174.md).",
+      "prerequisites": [
+        "T172"
+      ],
+      "requirements": [
+        "FR-011"
+      ],
+      "acceptance": "just test-file on CoordSparseFrameEnumerationNth.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T174 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T021",
+      "description": "Enumerate the polynomial module through its basis of monomials. Role: formalization. Items: `053.from-basis`, `053.coordinates`, `053.enumeration`, `022.polynomial-ring`. Agent: frontier. Proves: a module that is not finitely generated has the same frame mechanism. Full text: [records/v1.14.md](records/v1.14.md), section T021.",
+      "prerequisites": [
+        "T024",
+        "T167",
+        "T168",
+        "T169",
+        "T170",
+        "T172",
+        "T173",
+        "T174"
+      ],
+      "requirements": [
+        "FR-011"
+      ],
+      "acceptance": "`lake build LeanCategories.Modules.IndexedFrames LeanCategories.Foundation.Enumeration.OfCoordinatesTests` exits 0. `grep -rlE 'RankedSet|EnumeratedSetCat' LeanCategories/Modules` prints nothing. `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T146",
+      "description": "Prove `polynomialHomEquiv_natural`. Role: formalization. Agent: open-standard. The equivalence commutes with maps of algebras. It is part of T025. Full text: [records/units/T146.md](records/units/T146.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-015"
+      ],
+      "acceptance": "just test-file on PolynomialHomEquivNatural.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T146 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T147",
+      "description": "Prove `polynomial_unique`. Role: formalization. Agent: open-standard. A commutative algebra with an element that has this property is K[x], in one way. It is part of T025. Full text: [records/units/T147.md](records/units/T147.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-015"
+      ],
+      "acceptance": "just test-file on PolynomialUnique.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T147 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T171",
+      "description": "Prove `polynomial_module_based`. Role: formalization. Agent: open-standard. The module of the algebra K[x] is the module with the basis of monomials. It is part of T025. Full text: [records/units/T171.md](records/units/T171.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-015"
+      ],
+      "acceptance": "just test-file on PolynomialModuleBased.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T171 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T025",
+      "description": "Prove that K[x] is the free commutative algebra on one element. Role: formalization. Items: `022.polynomial-ring`. Agent: frontier. Proves: the polynomial ring is determined by its maps, and its basis is a consequence. Full text: [records/v1.14.md](records/v1.14.md), section T025.",
+      "prerequisites": [
+        "T021",
+        "T146",
+        "T147",
+        "T171"
+      ],
+      "requirements": [
+        "FR-015"
+      ],
+      "acceptance": "`lake build LeanCategories.Algebra.PolynomialFree` exits 0 with the two values and the example of non-commuting matrices; `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T022",
+      "description": "Register the finite-support ranking and the polynomial frame and publish. Role: formalization. Items: `046.finite-support-traversal`, `053.enumeration`, `022.polynomial-ring`. Agent: frontier. Proves: the infinite frame uses the published vocabulary without a new kind of row. Full text: [records/v1.14.md](records/v1.14.md), section T022.",
+      "prerequisites": [
+        "T025"
+      ],
+      "requirements": [
+        "FR-010",
+        "FR-011",
+        "FR-015"
+      ],
+      "acceptance": "`lake env lean LeanCategories/Demo/Polynomials.lean` prints the text above;\n`lake exe cas-catalogue-routes --all` exits 0 and its last line is `result: 0 unanswered, 0 coherence equations open`; `lake exe cas-catalogue-snapshot | grep -cE '(ranked_finsupp|sparse_frame_enumeration|based_module_indexed\\.polynomials)'` prints a number that is at least 3; `just test-push` exits 0; the acceptance recipe of the milestone, `just test-ci`, exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T133",
+      "description": "Prove `ratCode_injective`. Role: formalization. Agent: open-standard. Two rationals with the same code are equal. It is part of T018. Full text: [records/units/T133.md](records/units/T133.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on RatCodeInjective.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T133 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T134",
+      "description": "Prove `isRatCode_iff`. Role: formalization. Agent: open-standard. The condition `IsRatCode` describes exactly the codes. It is part of T018. Full text: [records/units/T134.md](records/units/T134.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on IsRatCodeIff.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T134 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T135",
+      "description": "Prove `encode_rat`. Role: formalization. Agent: open-standard. The code is the one of Mathlib. It is part of T018. Full text: [records/units/T135.md](records/units/T135.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "just test-file on EncodeRat.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T135 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T136",
+      "description": "Prove `decode₂_rat_isSome`. Role: formalization. Agent: open-standard. Mathlib decodes exactly the codes. It is part of T018. Full text: [records/units/T136.md](records/units/T136.md).",
+      "prerequisites": [
+        "T135"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on Decode₂RatIsSome.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T136 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T137",
+      "description": "Prove `infinite_isRatCode`. Role: formalization. Agent: open-standard. There are infinitely many codes. It is part of T018. Full text: [records/units/T137.md](records/units/T137.md).",
+      "prerequisites": [
+        "T133",
+        "T134"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on InfiniteIsRatCode.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T137 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T138",
+      "description": "Prove `ratRanking_rank`. Role: formalization. Agent: open-standard. The position of a rational is the number of codes below its code. It is part of T018. Full text: [records/units/T138.md](records/units/T138.md).",
+      "prerequisites": [
+        "T133",
+        "T134",
+        "T137"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on RatRankingRank.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T138 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T139",
+      "description": "Prove `ratCode_unrank`. Role: formalization. Agent: open-standard. The code of the rational at position n is the n-th code. It is part of T018. Full text: [records/units/T139.md](records/units/T139.md).",
+      "prerequisites": [
+        "T133",
+        "T134",
+        "T137"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on RatCodeUnrank.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T139 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T140",
+      "description": "Prove `ratRanking_eq_card`. Role: formalization. Agent: open-standard. The position of a rational is the number of smaller numbers that Mathlib decodes. It is part of T018. Full text: [records/units/T140.md](records/units/T140.md).",
+      "prerequisites": [
+        "T133",
+        "T134",
+        "T137",
+        "T138"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on RatRankingEqCard.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T140 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T141",
+      "description": "Prove `ratRanking_zero`. Role: formalization. Agent: open-standard. 0 has position 0. It is part of T018. Full text: [records/units/T141.md](records/units/T141.md).",
+      "prerequisites": [
+        "T133",
+        "T134",
+        "T137"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on RatRankingZero.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T141 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T142",
+      "description": "Prove `ratRanking_neg_one`. Role: formalization. Agent: open-standard. -1 has position 1. It is part of T018. Full text: [records/units/T142.md](records/units/T142.md).",
+      "prerequisites": [
+        "T133",
+        "T134",
+        "T137"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on RatRankingNegOne.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T142 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T143",
+      "description": "Prove `ratRanking_neg_half`. Role: formalization. Agent: open-standard. -1/2 has position 2. It is part of T018. Full text: [records/units/T143.md](records/units/T143.md).",
+      "prerequisites": [
+        "T133",
+        "T134",
+        "T137"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on RatRankingNegHalf.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T143 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T144",
+      "description": "Prove `ratRanking_one`. Role: formalization. Agent: open-standard. 1 has position 3. It is part of T018. Full text: [records/units/T144.md](records/units/T144.md).",
+      "prerequisites": [
+        "T133",
+        "T134",
+        "T137"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on RatRankingOne.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T144 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T145",
+      "description": "Prove `ratRanking_half`. Role: formalization. Agent: open-standard. 1/2 has position 4. It is part of T018. Full text: [records/units/T145.md](records/units/T145.md).",
+      "prerequisites": [
+        "T133",
+        "T134",
+        "T137"
+      ],
+      "requirements": [],
+      "acceptance": "just test-file on RatRankingHalf.lean passes, and the check command of the record prints `accepted`.",
+      "expected_evidence": "the commit that implements T145 and the passing recipes of its acceptance"
+    },
+    {
+      "id": "T018",
+      "description": "Define the ranking of the rationals and prove its first values. Role: formalization. Items: `046.rationals-traversal`, `046.nth`, `046.rank`. Agent: frontier. Proves: a new enumerated object is added without a change to the traversal of products. Full text: [records/v1.17.md](records/v1.17.md), section T018.",
+      "prerequisites": [
+        "T002",
+        "T008",
+        {
+          "issue": "dzackgarza/lean-categories#264",
+          "task": "T022"
+        },
+        "T133",
+        "T134",
+        "T135",
+        "T136",
+        "T137",
+        "T138",
+        "T139",
+        "T140",
+        "T141",
+        "T142",
+        "T143",
+        "T144",
+        "T145"
+      ],
+      "requirements": [],
+      "acceptance": "- `just test-file LeanCategories/Foundation/RankedRationals.lean` exits 0 without a warning.\n- `just test-commit` exits 0 on the staged files.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T019",
+      "description": "Publish the ranked rationals. Role: formalization. Items: `046.rationals-traversal`. Agent: weaker. Proves: the ranked rationals can be used by other repositories and change no earlier row. Full text: [records/v1.17.md](records/v1.17.md), section T019.",
+      "prerequisites": [
+        "T018"
+      ],
+      "requirements": [],
+      "acceptance": "- `lake env lean LeanCategories/Demo/Rationals.lean` prints the text above.\n- `lake exe cas-catalogue-snapshot > .tmp-new.json && python3 tests/Registry/check_additive.py docs/transport/base-A.snapshot.json .tmp-new.json` exits 0 and prints a line that starts with `additive:`.\n- `lake exe cas-catalogue-snapshot | grep -c 'obj.enumerated_sets.ranked_rationals'` prints a positive number.\n- `just test-push` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    }
+  ]
+}

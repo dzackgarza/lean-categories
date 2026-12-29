@@ -20,7 +20,7 @@ on completion of the stacks/KSBA or period-map programmes").
 checks aggregate acceptance, after T110 (002 D11), without delaying its definition tasks.
 The actual inputs are 003 T036, T526 and T037 (Hodge categories and complex tori), 002 T125
 (complex analytic spaces), and the required corpus units of FR-008 at their 002 owners
-(the corresponding Sweep-IV results of T101 and T102 where needed).
+(T616, T2838 and T2839 for Peters–Sterk and T2981, T2982 and T2983 for Beauville).
 
 **Source**: 002 research D11, D22; constitution M11; the plan ("If Sweep IV has already delivered an
 exact theorem or construction needed here, consume it at that owner").

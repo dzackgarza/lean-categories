@@ -54,17 +54,17 @@
   "milestones": [
     {
       "id": "v5.458",
-      "title": "Holomorphic line bundles, complex projective space and the Appell\u2013Humbert theorem",
-      "deliverable": "holomorphic line bundles on complex manifolds with Pic(X), \u2119^N(\u2102) with O(1), the statements of the projectivity chain with their sources, the Pfaffian of an integral alternating form, Appell\u2013Humbert Pic(T) \u2245 P(\u0393) with 0 \u2192 Pic\u2070 \u2192 Pic \u2192 NS \u2192 0, and the comparison of abelian varieties with positive definite Hermitian forms, in the check module `LeanCategories/Geometry/AbelianChecks.lean`.",
-      "inspect": "open `LeanCategories/Geometry/AbelianChecks.lean`: O(\u22121) on \u2119\u00b9 has no nonzero section, Pf of the standard form diag(1,2) on \u2124\u2074 is 2, and the elliptic curve \u2102/(\u2124 + i\u2124) with H(x,y) = x \u0233 appear as elaborating examples.",
+      "title": "Classify holomorphic line bundles on complex tori by Appell–Humbert data",
+      "deliverable": "holomorphic line bundles on complex manifolds with Pic(X), ℙ^N(ℂ) with O(1), the statements of the projectivity chain with their sources, the Pfaffian of an integral alternating form, Appell–Humbert Pic(T) ≅ P(Γ) with 0 → Pic⁰ → Pic → NS → 0, and the comparison of abelian varieties with positive definite Hermitian forms, in the check module `LeanCategories/Geometry/AbelianChecks.lean`.",
+      "inspect": "open `LeanCategories/Geometry/AbelianChecks.lean`: O(−1) on ℙ¹ has no nonzero section, Pf of the standard form diag(1,2) on ℤ⁴ is 2, and the elliptic curve ℂ/(ℤ + iℤ) with H(x,y) = x ȳ appear as elaborating examples.",
       "acceptance_cmd": "just test-push",
-      "budget_hours": 29
+      "budget_hours": 28
     },
     {
       "id": "v5.459",
-      "title": "Theta functions, the Lefschetz embedding and projectivity of polarized tori",
-      "deliverable": "canonical theta functions with h\u2070(L) = Pf(E), the Lefschetz embedding T \u21aa \u2119^N with N = 3^g Pf(E) \u2212 1, Chow's theorem, the theorem that a complex torus with a Riemann form is a projective variety, and the check module `LeanCategories/Geometry/ProjectivityChecks.lean`.",
-      "inspect": "open `LeanCategories/Geometry/ProjectivityChecks.lean`: h\u2070 = Pf(E) for the principal polarization of an elliptic curve (h\u2070 = 1), N = 3 \u2212 1 = 2 for its L\u00b3 (the plane cubic), and the final theorem applied to \u2102/(\u2124 + i\u2124) appear as elaborating examples.",
+      "title": "Embed a polarized torus by theta functions and prove projectivity",
+      "deliverable": "canonical theta functions with h⁰(L) = Pf(E), the Lefschetz embedding T ↪ ℙ^N with N = 3^g Pf(E) − 1, Chow's theorem, the theorem that a complex torus with a Riemann form is a projective variety, and the check module `LeanCategories/Geometry/ProjectivityChecks.lean`.",
+      "inspect": "open `LeanCategories/Geometry/ProjectivityChecks.lean`: h⁰ = Pf(E) for the principal polarization of an elliptic curve (h⁰ = 1), N = 3 − 1 = 2 for its L³ (the plane cubic), and the final theorem applied to ℂ/(ℤ + iℤ) appear as elaborating examples.",
       "acceptance_cmd": "just test-push",
       "budget_hours": 23
     }
@@ -76,7 +76,7 @@
       "paths": [
         "LeanCategories/Geometry/TrivialBundleSections.lean"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "open-high",
       "task_ids": [
         "T505"
@@ -100,7 +100,7 @@
       "paths": [
         "LeanCategories/Geometry/HolomorphicFunctionsCompact.lean"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "open-high",
       "task_ids": [
         "T507"
@@ -336,7 +336,7 @@
   "tasks": [
     {
       "id": "T505",
-      "description": "The sections of a trivial bundle are the functions. Agent: open-high. The linear equivalence between the C^n sections of the trivial bundle M \u00d7 F over a manifold M and the C^n functions M \u2192 F; for F = \u2102 and n = \u03c9 the holomorphic sections of the trivial line bundle are the holomorphic functions. The file, its statements, hints and check are given in full. Full text: [records/units/T505.md](records/units/T505.md).",
+      "description": "The sections of a trivial bundle are the functions. Agent: open-high. The linear equivalence between the C^n sections of the trivial bundle M × F over a manifold M and the C^n functions M → F; for F = ℂ and n = ω the holomorphic sections of the trivial line bundle are the holomorphic functions. The file, its statements, hints and check are given in full. Full text: [records/units/T505.md](records/units/T505.md).",
       "prerequisites": [],
       "requirements": [
         "FR-001"
@@ -346,7 +346,7 @@
     },
     {
       "id": "T506",
-      "description": "Pullback of sections along a map. Agent: open-high. For a C^n map f : M' \u2192 M and a vector bundle V over M the linear map s \u21a6 f*s from the C^n sections of V to the C^n sections of f*V, with (f*s)(x) = s(f(x)). The file, its statements, hints and check are given in full. Full text: [records/units/T506.md](records/units/T506.md).",
+      "description": "Pullback of sections along a map. Agent: open-high. For a C^n map f : M' → M and a vector bundle V over M the linear map s ↦ f*s from the C^n sections of V to the C^n sections of f*V, with (f*s)(x) = s(f(x)). The file, its statements, hints and check are given in full. Full text: [records/units/T506.md](records/units/T506.md).",
       "prerequisites": [],
       "requirements": [
         "FR-001"
@@ -356,7 +356,7 @@
     },
     {
       "id": "T507",
-      "description": "Holomorphic functions on a compact connected manifold are constant. Agent: open-high. The linear equivalence between \u2102 and the holomorphic functions on a compact connected complex manifold, and dimension 1 of this space. The file, its statements, hints and check are given in full. Full text: [records/units/T507.md](records/units/T507.md).",
+      "description": "Holomorphic functions on a compact connected manifold are constant. Agent: open-high. The linear equivalence between ℂ and the holomorphic functions on a compact connected complex manifold, and dimension 1 of this space. The file, its statements, hints and check are given in full. Full text: [records/units/T507.md](records/units/T507.md).",
       "prerequisites": [],
       "requirements": [
         "FR-001"
@@ -366,7 +366,7 @@
     },
     {
       "id": "T002",
-      "description": "Holomorphic line bundles (research D5). Agent: frontier. Delivered by units: the sections of the trivial bundle as functions (T505, `trivialSectionsEquiv`), the pullback of sections (T506, `pullbackSections`), the holomorphic functions on a compact connected manifold (T507, `constantsEquivHolomorphic`); this task imports them and adds their index rows. A holomorphic line bundle on a complex manifold X (Mathlib `IsManifold \ud835\udcd8(\u2102, E\u2080) \u03c9 X`) is a fibre bundle `E : X \u2192 Type*` with `[FiberBundle \u2102 E] [VectorBundle \u2102 \u2102 E]` and Mathlib's mixin `ContMDiffVectorBundle \u03c9 \u2102 E \ud835\udcd8(\u2102, E\u2080)` (`Mathlib/Geometry/Manifold/VectorBundle/Basic.lean`), i.e. fibres \u2102 and analytic transition functions, where E\u2080 is the model space of X. Write `LeanCategories/Geometry/LineBundle.lean`: the category `HolLineBundle X` with fibrewise-linear holomorphic bundle maps; tensor product, dual and pullback along holomorphic maps as functors with their identity and composition isos; the \u2102-vector space H\u2070(X, L) of holomorphic sections; `Pic X` := isomorphism classes of `HolLineBundle X` (\u03c0\u2080 of the core) with the group structure from \u2297, unit the trivial bundle and inverse the dual. Positive example: the trivial bundle has H\u2070 = {holomorphic functions} (T505), which is \u2102 for compact connected X (T507); state the composition of the two equivalences for the unit object of `HolLineBundle X`. Separating example (stated after T003): O(\u22121) on \u2119\u00b9 is nontrivial and H\u2070(\u2119\u00b9, O(\u22121)) = 0. Decision: D5. Catalogue items whose formal content this task gives: `abelian-varieties.complex-torus`.",
+      "description": "Holomorphic line bundles (research D5). Agent: frontier. Delivered by units: the sections of the trivial bundle as functions (T505, `trivialSectionsEquiv`), the pullback of sections (T506, `pullbackSections`), the holomorphic functions on a compact connected manifold (T507, `constantsEquivHolomorphic`); this task imports them and adds their index rows. A holomorphic line bundle on a complex manifold X (Mathlib `IsManifold 𝓘(ℂ, E₀) ω X`) is a fibre bundle `E : X → Type*` with `[FiberBundle ℂ E] [VectorBundle ℂ ℂ E]` and Mathlib's mixin `ContMDiffVectorBundle ω ℂ E 𝓘(ℂ, E₀)` (`Mathlib/Geometry/Manifold/VectorBundle/Basic.lean`), i.e. fibres ℂ and analytic transition functions, where E₀ is the model space of X. Write `LeanCategories/Geometry/LineBundle.lean`: the category `HolLineBundle X` with fibrewise-linear holomorphic bundle maps; tensor product, dual and pullback along holomorphic maps as functors with their identity and composition isos; the ℂ-vector space H⁰(X, L) of holomorphic sections; `Pic X` := isomorphism classes of `HolLineBundle X` (π₀ of the core) with the group structure from ⊗, unit the trivial bundle and inverse the dual. Positive example: the trivial bundle has H⁰ = {holomorphic functions} (T505), which is ℂ for compact connected X (T507); state the composition of the two equivalences for the unit object of `HolLineBundle X`. Separating example (stated after T003): O(−1) on ℙ¹ is nontrivial and H⁰(ℙ¹, O(−1)) = 0. Decision: D5. Catalogue items whose formal content this task gives: `abelian-varieties.complex-torus`.",
       "prerequisites": [
         "T505",
         "T506",
@@ -380,7 +380,7 @@
     },
     {
       "id": "T003",
-      "description": "Complex projective space (first part). \u2119^N(\u2102) := (\u2102^{N+1} \u2216 0)/\u2102\u00d7 with the standard charts U_i = {z_i \u2260 0} \u2245 \u2102^N; build it with `ForMathlib/QuotientManifold.lean` or directly by the atlas of the N + 1 charts, prove it is a compact complex manifold (`IsManifold \ud835\udcd8(\u2102, Fin N \u2192 \u2102) \u03c9`), and define the tautological bundle O(\u22121) \u2286 \u2119^N \u00d7 \u2102^{N+1} and O(1) := O(\u22121)^\u2228. Prove `sections_O_one : H\u2070(\u2119^N, O(1)) \u2243\u2097[\u2102] (\u2102^{N+1})^\u2228` (a linear form \u03bb gives the section [z] \u21a6 (z \u21a6 \u03bb(z)) on the line; injectivity and surjectivity by restriction to the charts and Liouville on \u2102^N) and `sections_O_neg_one : H\u2070(\u2119\u00b9, O(\u22121)) = 0`. Closed holomorphic embeddings X \u21aa \u2119^N: injective holomorphic immersions with closed image (X compact gives closedness).",
+      "description": "Complex projective space (first part). ℙ^N(ℂ) := (ℂ^{N+1} ∖ 0)/ℂ× with the standard charts U_i = {z_i ≠ 0} ≅ ℂ^N; build it with `ForMathlib/QuotientManifold.lean` or directly by the atlas of the N + 1 charts, prove it is a compact complex manifold (`IsManifold 𝓘(ℂ, Fin N → ℂ) ω`), and define the tautological bundle O(−1) ⊆ ℙ^N × ℂ^{N+1} and O(1) := O(−1)^∨. Prove `sections_O_one : H⁰(ℙ^N, O(1)) ≃ₗ[ℂ] (ℂ^{N+1})^∨` (a linear form λ gives the section [z] ↦ (z ↦ λ(z)) on the line; injectivity and surjectivity by restriction to the charts and Liouville on ℂ^N) and `sections_O_neg_one : H⁰(ℙ¹, O(−1)) = 0`. Closed holomorphic embeddings X ↪ ℙ^N: injective holomorphic immersions with closed image (X compact gives closedness).",
       "prerequisites": [
         "T002"
       ],
@@ -392,7 +392,7 @@
     },
     {
       "id": "T500",
-      "description": "The map to projective space of a base-point-free bundle (second part of T003). For L with H\u2070(X, L) finite dimensional and base-point free (for each x some s with s(x) \u2260 0), define \u03c6_L : X \u2192 \u2119(H\u2070(X, L)^\u2228), x \u21a6 the hyperplane {s : s(x) = 0}, prove it is holomorphic and \u03c6_L^* O(1) \u2245 L. Very ample := \u03c6_L is a closed holomorphic embedding. Example: on \u2119^N, \u03c6_{O(1)} is the identity after the identification of T003.",
+      "description": "The map to projective space of a base-point-free bundle (second part of T003). For L with H⁰(X, L) finite dimensional and base-point free (for each x some s with s(x) ≠ 0), define φ_L : X → ℙ(H⁰(X, L)^∨), x ↦ the hyperplane {s : s(x) = 0}, prove it is holomorphic and φ_L^* O(1) ≅ L. Very ample := φ_L is a closed holomorphic embedding. Example: on ℙ^N, φ_{O(1)} is the identity after the identification of T003.",
       "prerequisites": [
         "T003"
       ],
@@ -404,7 +404,7 @@
     },
     {
       "id": "T001",
-      "description": "Statements of the projectivity chain with their sources (research D3, D4); this replaces the former instruction to read the sources. Write `LeanCategories/Geometry/AbelianStatements.lean` with one `def \u2026 : Prop` per statement, each with its source in the docstring, to be proved by the task named: `AppellHumbertStatement` (Birkenhake\u2013Lange, *Complex Abelian Varieties*, 2nd ed., Thm. 2.2.3; T004), `ThetaDimensionStatement` (h\u2070(L(H,\u03b1)) = Pf(E) for positive definite H; Birkenhake\u2013Lange \u00a73.2, Cor. 3.2.8; Mumford, *Abelian Varieties*, \u00a73; T006), `LefschetzStatement` (L\u00b2 base-point free, L\u00b3 very ample; Birkenhake\u2013Lange Thm. 4.5.1; T007), `ChowStatement` (Griffiths\u2013Harris, *Principles of Algebraic Geometry*, Ch. 1 \u00a73; T008). The theta material of Peters\u2013Sterk, *Symmetric and Quadratic Forms*, Ch. 16 (catalogue units FC11-C16-U026\u2013U032) and the Beauville clause FC12-C05-U009\u2013U011 are the corpus rows these statements answer (research D3). Record the same locators in research.md D4.",
+      "description": "Statements of the projectivity chain with their sources (research D3, D4); this replaces the former instruction to read the sources. Write `LeanCategories/Geometry/AbelianStatements.lean` with one `def … : Prop` per statement, each with its source in the docstring, to be proved by the task named: `AppellHumbertStatement` (Birkenhake–Lange, *Complex Abelian Varieties*, 2nd ed., Thm. 2.2.3; T004), `ThetaDimensionStatement` (h⁰(L(H,α)) = Pf(E) for positive definite H; Birkenhake–Lange §3.2, Cor. 3.2.8; Mumford, *Abelian Varieties*, §3; T006), `LefschetzStatement` (L² base-point free, L³ very ample; Birkenhake–Lange Thm. 4.5.1; T007), `ChowStatement` (Griffiths–Harris, *Principles of Algebraic Geometry*, Ch. 1 §3; T008). The theta material of Peters–Sterk, *Symmetric and Quadratic Forms*, Ch. 16 (catalogue units FC11-C16-U026–U032) and the Beauville clause FC12-C05-U009–U011 are the corpus rows these statements answer (research D3). Record the same locators in research.md D4.",
       "prerequisites": [
         "T500"
       ],
@@ -416,7 +416,7 @@
     },
     {
       "id": "T501",
-      "description": "Elementary divisors of an integral alternating form (input of T006). For a nondegenerate alternating form E on \u0393 \u2245 \u2124^{2g}, prove the Frobenius normal form: there is a basis \u03bb\u2081,\u2026,\u03bb_g, \u03bc\u2081,\u2026,\u03bc_g with E(\u03bb_i, \u03bc_j) = d_i \u03b4_ij, E(\u03bb_i,\u03bb_j) = E(\u03bc_i,\u03bc_j) = 0, d_i > 0, d_i | d_{i+1} (by induction: choose \u03bb, \u03bc with E(\u03bb,\u03bc) the positive generator of E(\u0393,\u0393) and split off their span). Define `pfaffian E := \u03a0 d_i` and prove `pfaffian_sq : (pfaffian E)\u00b2 = det E` and that the type (d\u2081,\u2026,d_g) is an invariant. Mathlib has no Pfaffian. Example: E = [[0,D],[\u2212D,0]] with D = diag(1,2) on \u2124\u2074 has Pf = 2 and det = 4.",
+      "description": "Elementary divisors of an integral alternating form (input of T006). For a nondegenerate alternating form E on Γ ≅ ℤ^{2g}, prove the Frobenius normal form: there is a basis λ₁,…,λ_g, μ₁,…,μ_g with E(λ_i, μ_j) = d_i δ_ij, E(λ_i,λ_j) = E(μ_i,μ_j) = 0, d_i > 0, d_i | d_{i+1} (by induction: choose λ, μ with E(λ,μ) the positive generator of E(Γ,Γ) and split off their span). Define `pfaffian E := Π d_i` and prove `pfaffian_sq : (pfaffian E)² = det E` and that the type (d₁,…,d_g) is an invariant. Mathlib has no Pfaffian. Example: E = [[0,D],[−D,0]] with D = diag(1,2) on ℤ⁴ has Pf = 2 and det = 4.",
       "prerequisites": [
         "T001"
       ],
@@ -428,9 +428,13 @@
     },
     {
       "id": "T004",
-      "description": "Appell\u2013Humbert (first part). On T = V/\u0393 (from lean-categories 003 T037 v4.29), P(\u0393) is the group of pairs (H, \u03b1) with H a Hermitian form on V whose imaginary part E = Im H is \u2124-valued on \u0393, and \u03b1 : \u0393 \u2192 U(1) a semicharacter: \u03b1(\u03b3 + \u03b4) = \u03b1(\u03b3)\u03b1(\u03b4)e^{\u03c0i E(\u03b3,\u03b4)}; group law (H,\u03b1)(H\u2032,\u03b1\u2032) = (H + H\u2032, \u03b1\u03b1\u2032). The canonical factor of automorphy a_{(H,\u03b1)}(\u03b3, v) = \u03b1(\u03b3) e^{\u03c0 H(v,\u03b3) + (\u03c0/2) H(\u03b3,\u03b3)} defines L(H,\u03b1) := (V \u00d7 \u2102)/\u0393. Prove: (1) a is a factor of automorphy (cocycle identity) and L(H,\u03b1) is a holomorphic line bundle (T002); (2) L(H,\u03b1) \u2297 L(H\u2032,\u03b1\u2032) \u2245 L((H,\u03b1)(H\u2032,\u03b1\u2032)); (3) `appellHumbert : P(\u0393) \u2243* Pic T` (Birkenhake\u2013Lange Thm. 2.2.3), injectivity by comparing factors of automorphy, surjectivity from H\u00b9(\u0393, H\u2070(O_V^\u00d7)) \u2245 Pic T and the normalization of a factor via its first Chern class E. Write `Lattices/Valued/AppellHumbert.lean`. Catalogue items whose formal content this task gives: `abelian-varieties.torus-comparison`.",
+      "description": "Appell–Humbert (first part). On T = V/Γ (from lean-categories 003 T037), P(Γ) is the group of pairs (H, α) with H a Hermitian form on V whose imaginary part E = Im H is ℤ-valued on Γ, and α : Γ → U(1) a semicharacter: α(γ + δ) = α(γ)α(δ)e^{πi E(γ,δ)}; group law (H,α)(H′,α′) = (H + H′, αα′). The canonical factor of automorphy a_{(H,α)}(γ, v) = α(γ) e^{π H(v,γ) + (π/2) H(γ,γ)} defines L(H,α) := (V × ℂ)/Γ. Prove: (1) a is a factor of automorphy (cocycle identity) and L(H,α) is a holomorphic line bundle (T002); (2) L(H,α) ⊗ L(H′,α′) ≅ L((H,α)(H′,α′)); (3) `appellHumbert : P(Γ) ≃* Pic T` (Birkenhake–Lange Thm. 2.2.3), injectivity by comparing factors of automorphy, surjectivity from H¹(Γ, H⁰(O_V^×)) ≅ Pic T and the normalization of a factor via its first Chern class E. Write `Lattices/Valued/AppellHumbert.lean`. Catalogue items whose formal content this task gives: `abelian-varieties.torus-comparison`.",
       "prerequisites": [
-        "T501"
+        "T501",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T037"
+        }
       ],
       "requirements": [
         "FR-003"
@@ -440,7 +444,7 @@
     },
     {
       "id": "T502",
-      "description": "N\u00e9ron\u2013Severi sequence (second part of T004). Define NS(T) := the group of Hermitian forms H on V with Im H(\u0393,\u0393) \u2286 \u2124 and Pic\u2070(T) := ker(Pic T \u2192 NS(T)), (H,\u03b1) \u21a6 H. Prove exactness of 0 \u2192 Pic\u2070(T) \u2192 Pic(T) \u2192 NS(T) \u2192 0 (surjectivity: every such H admits a semicharacter, e.g. \u03b1(\u03a3 n_i e_i) = \u03a0 e^{\u03c0i \u03a3_{i<j} n_i n_j E(e_i,e_j)} in a basis) and Pic\u2070(T) \u2245 Hom(\u0393, U(1)) (the dual torus). Example: for an elliptic curve, NS \u2245 \u2124. Catalogue items whose formal content this task gives: `abelian-varieties.dual`.",
+      "description": "Néron–Severi sequence (second part of T004). Define NS(T) := the group of Hermitian forms H on V with Im H(Γ,Γ) ⊆ ℤ and Pic⁰(T) := ker(Pic T → NS(T)), (H,α) ↦ H. Prove exactness of 0 → Pic⁰(T) → Pic(T) → NS(T) → 0 (surjectivity: every such H admits a semicharacter, e.g. α(Σ n_i e_i) = Π e^{πi Σ_{i<j} n_i n_j E(e_i,e_j)} in a basis) and Pic⁰(T) ≅ Hom(Γ, U(1)) (the dual torus). Example: for an elliptic curve, NS ≅ ℤ. Catalogue items whose formal content this task gives: `abelian-varieties.dual`.",
       "prerequisites": [
         "T004"
       ],
@@ -452,9 +456,13 @@
     },
     {
       "id": "T005",
-      "description": "Abelian varieties and positive definite forms (sign corrected). The repository's `IsRiemannForm b J` asks b alternating, b(Jx,Jy) = b(x,y) and b(x, Jx) > 0. With this sign the associated Hermitian form is H(x,y) = b(x, iy) \u2212 i b(x,y), so Im H = \u2212b; H is \u2102-linear in x, Hermitian and positive definite (H(x,x) = b(x,ix) > 0). (The Birkenhake\u2013Lange formula H(x,y) = E(ix,y) + iE(x,y) applies to E := \u2212b.) Prove `isAbelianVariety_iff_exists_posDef_NS`: `ComplexTorus.IsAbelianVariety T` iff NS(T) contains a positive definite H, and the comparison with a polarized weight-one Hodge structure on \u0393 (lean-categories 003 T529 v4.29). Write `Geometry/AbelianChecks.lean` with `example`s of T002, T003, T500, T501, T004, T502 and this task, including \u2102/(\u2124 + i\u2124) with b = `gaussianForm` (b(x,y) = Re x Im y \u2212 Im x Re y), for which b(x, ix) = |x|\u00b2 > 0 and H(x,y) = x \u0233. Catalogue items whose formal content this task gives: `abelian-varieties.polarization`.",
+      "description": "Abelian varieties and positive definite forms (sign corrected). The repository's `IsRiemannForm b J` asks b alternating, b(Jx,Jy) = b(x,y) and b(x, Jx) > 0. With this sign the associated Hermitian form is H(x,y) = b(x, iy) − i b(x,y), so Im H = −b; H is ℂ-linear in x, Hermitian and positive definite (H(x,x) = b(x,ix) > 0). (The Birkenhake–Lange formula H(x,y) = E(ix,y) + iE(x,y) applies to E := −b.) Prove `isAbelianVariety_iff_exists_posDef_NS`: `ComplexTorus.IsAbelianVariety T` iff NS(T) contains a positive definite H, and the comparison with a polarized weight-one Hodge structure on Γ (lean-categories 003 T529). Write `Geometry/AbelianChecks.lean` with `example`s of T002, T003, T500, T501, T004, T502 and this task, including ℂ/(ℤ + iℤ) with b = `gaussianForm` (b(x,y) = Re x Im y − Im x Re y), for which b(x, ix) = |x|² > 0 and H(x,y) = x ȳ. Catalogue items whose formal content this task gives: `abelian-varieties.polarization`.",
       "prerequisites": [
-        "T502"
+        "T502",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T529"
+        }
       ],
       "requirements": [
         "FR-004"
@@ -464,9 +472,17 @@
     },
     {
       "id": "T006",
-      "description": "Canonical theta functions (first part; Birkenhake\u2013Lange \u00a73.2). Data: L = L(H,\u03b1) with H positive definite, E = Im H; a decomposition \u0393 = \u0393\u2081 \u2295 \u0393\u2082 with \u0393\u2081, \u0393\u2082 isotropic for E (from the symplectic basis of T501); V_i = \u0393_i \u2297 \u211d, so V = V\u2081 \u2295 V\u2082 over \u211d; B the \u2102-bilinear extension of H restricted to V\u2082 \u00d7 V\u2082; \u0393(L) = {v \u2208 V : E(v, \u0393) \u2286 \u2124}, K(L)\u2081 = (\u0393(L) \u2229 V\u2081)/\u0393\u2081, a group of order d\u2081\u22efd_g; a characteristic c \u2208 V with \u03b1(\u03b3) = e^{\u03c0i E(c,\u03b3) + \u03c0i E(\u03b3\u2081,\u03b3\u2082)} for \u03b3 = \u03b3\u2081 + \u03b3\u2082. Define \u03b8^c(v) = e^{\u2212\u03c0H(v,c) \u2212 (\u03c0/2)H(c,c) + (\u03c0/2)B(v+c,v+c)} \u03a3_{\u03bb \u2208 \u0393\u2081} e^{\u03c0(H\u2212B)(v+c,\u03bb) \u2212 (\u03c0/2)(H\u2212B)(\u03bb,\u03bb)} and, for w \u2208 K(L)\u2081, \u03b8^c_w the translate of \u03b8^c by w multiplied by the factor that makes it satisfy the same functional equation. Prove: the series converges locally uniformly (H \u2212 B is positive definite on V\u2081), each \u03b8^c_w satisfies the functional equation of the factor of automorphy of L (BL's classical factor e_L(\u03b3,v) = \u03b1(\u03b3) e^{\u03c0(H\u2212B)(v,\u03b3) + (\u03c0/2)(H\u2212B)(\u03b3,\u03b3)}, isomorphic to the canonical factor of T004), hence is a section of L, and the \u03b8^c_w are linearly independent (their Fourier expansions along V\u2082 have disjoint supports indexed by K(L)\u2081). Compare with `riemannTheta` of `Algebra/RiemannTheta.lean` for the principal case. Catalogue items whose formal content this task gives: `abelian-varieties.polarization`.",
+      "description": "Canonical theta functions (first part; Birkenhake–Lange §3.2). Data: L = L(H,α) with H positive definite, E = Im H; a decomposition Γ = Γ₁ ⊕ Γ₂ with Γ₁, Γ₂ isotropic for E (from the symplectic basis of T501); V_i = Γ_i ⊗ ℝ, so V = V₁ ⊕ V₂ over ℝ; B the ℂ-bilinear extension of H restricted to V₂ × V₂; Γ(L) = {v ∈ V : E(v, Γ) ⊆ ℤ}, K(L)₁ = (Γ(L) ∩ V₁)/Γ₁, a group of order d₁⋯d_g; a characteristic c ∈ V with α(γ) = e^{πi E(c,γ) + πi E(γ₁,γ₂)} for γ = γ₁ + γ₂. Define θ^c(v) = e^{−πH(v,c) − (π/2)H(c,c) + (π/2)B(v+c,v+c)} Σ_{λ ∈ Γ₁} e^{π(H−B)(v+c,λ) − (π/2)(H−B)(λ,λ)} and, for w ∈ K(L)₁, θ^c_w the translate of θ^c by w multiplied by the factor that makes it satisfy the same functional equation. Prove: the series converges locally uniformly (H − B is positive definite on V₁), each θ^c_w satisfies the functional equation of the factor of automorphy of L (BL's classical factor e_L(γ,v) = α(γ) e^{π(H−B)(v,γ) + (π/2)(H−B)(γ,γ)}, isomorphic to the canonical factor of T004), hence is a section of L, and the θ^c_w are linearly independent (their Fourier expansions along V₂ have disjoint supports indexed by K(L)₁). Compare with `riemannTheta` of `Algebra/RiemannTheta.lean` for the principal case. Catalogue items whose formal content this task gives: `abelian-varieties.polarization`.",
       "prerequisites": [
-        "T005"
+        "T005",
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T2838"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T2839"
+        }
       ],
       "requirements": [
         "FR-005"
@@ -476,7 +492,7 @@
     },
     {
       "id": "T503",
-      "description": "h\u2070 = Pf(E) (second part of T006). Prove `ThetaDimensionStatement` of T001: the canonical theta functions span H\u2070(T, L(H,\u03b1)), so h\u2070 = #K(L)\u2081 = d\u2081\u22efd_g = Pf(E) (T501). Proof: a section is a holomorphic function on V with the functional equation; its Fourier expansion along \u0393\u2082 \u2297 \u211d is determined by finitely many coefficients indexed by the d\u2081\u22efd_g classes. Example: for an elliptic curve with E of type (1), h\u2070 = 1.",
+      "description": "h⁰ = Pf(E) (second part of T006). Prove `ThetaDimensionStatement` of T001: the canonical theta functions span H⁰(T, L(H,α)), so h⁰ = #K(L)₁ = d₁⋯d_g = Pf(E) (T501). Proof: a section is a holomorphic function on V with the functional equation; its Fourier expansion along Γ₂ ⊗ ℝ is determined by finitely many coefficients indexed by the d₁⋯d_g classes. Example: for an elliptic curve with E of type (1), h⁰ = 1.",
       "prerequisites": [
         "T006"
       ],
@@ -488,7 +504,7 @@
     },
     {
       "id": "T007",
-      "description": "Lefschetz theorem (first part). For H positive definite: L\u00b2 is base-point free (for x \u2208 T choose a translate: \u03b8(v \u2212 a)\u03b8(v + a) are sections of L\u00b2 for every a, and for given x some a makes it nonzero at x \u2014 the theorem of the square), and L\u00b3 is very ample: \u03c6_{L\u00b3} : T \u2192 \u2119^N, N = h\u2070(L\u00b3) \u2212 1 = 3^g Pf(E) \u2212 1 (Pf(3E) = 3^g Pf(E)), is injective and an immersion (Birkenhake\u2013Lange Thm. 4.5.1). Write `LeanCategories/Geometry/Lefschetz.lean` with `lefschetz_basePointFree_sq` and `lefschetz_veryAmple_cube`.",
+      "description": "Lefschetz theorem (first part). For H positive definite: L² is base-point free (for x ∈ T choose a translate: θ(v − a)θ(v + a) are sections of L² for every a, and for given x some a makes it nonzero at x — the theorem of the square), and L³ is very ample: φ_{L³} : T → ℙ^N, N = h⁰(L³) − 1 = 3^g Pf(E) − 1 (Pf(3E) = 3^g Pf(E)), is injective and an immersion (Birkenhake–Lange Thm. 4.5.1). Write `LeanCategories/Geometry/Lefschetz.lean` with `lefschetz_basePointFree_sq` and `lefschetz_veryAmple_cube`.",
       "prerequisites": [
         "T503",
         "T500"
@@ -501,7 +517,7 @@
     },
     {
       "id": "T504",
-      "description": "Closed embedding of the torus (second part of T007). Conclude `torusEmbedding : T \u21aa \u2119^N(\u2102)`, a closed holomorphic embedding (T compact, \u03c6 injective immersion), with N = 3^g Pf(E) \u2212 1, and its image a closed complex submanifold. Example: for an elliptic curve with E of type (1), N = 3 \u2212 1 = 2: the embedding as a plane cubic.",
+      "description": "Closed embedding of the torus (second part of T007). Conclude `torusEmbedding : T ↪ ℙ^N(ℂ)`, a closed holomorphic embedding (T compact, φ injective immersion), with N = 3^g Pf(E) − 1, and its image a closed complex submanifold. Example: for an elliptic curve with E of type (1), N = 3 − 1 = 2: the embedding as a plane cubic.",
       "prerequisites": [
         "T007"
       ],
@@ -513,9 +529,17 @@
     },
     {
       "id": "T008",
-      "description": "Chow's theorem (D6). Define `IsClosedAnalyticSubset Z` for Z \u2286 \u2119^N(\u2102): Z is closed and every point p has a chart neighbourhood U \u2245 \u2102^N (T003) and finitely many holomorphic f_1,\u2026,f_r on U with Z \u2229 U = {f_1 = \u2026 = f_r = 0}; this is the underlying set of a reduced closed analytic subspace in the sense of the local models of lean-categories 002 T552 v5.457 (holomorphic sheaf of 002 T125), and the comparison lemma states that. Prove `chow`: a closed analytic subset Z \u2286 \u2119^N(\u2102) is the common zero set of finitely many homogeneous polynomials. Proof (Griffiths\u2013Harris, Ch. 1 \u00a73): the cone C(Z) \u2286 \u2102^{N+1} is analytic and invariant under \u2102\u00d7; expand an analytic function vanishing on C(Z) near 0 into homogeneous parts, each of which vanishes on C(Z); Noetherianity of \u2102[z\u2080,\u2026,z_N] gives finitely many. Write `LeanCategories/Analytic/Chow.lean`.",
+      "description": "Chow's theorem (D6). Define `IsClosedAnalyticSubset Z` for Z ⊆ ℙ^N(ℂ): Z is closed and every point p has a chart neighbourhood U ≅ ℂ^N (T003) and finitely many holomorphic f_1,…,f_r on U with Z ∩ U = {f_1 = … = f_r = 0}; this is the underlying set of a reduced closed analytic subspace in the sense of the local models of lean-categories 002 T552 (holomorphic sheaf of 002 T125), and the comparison lemma states that. Prove `chow`: a closed analytic subset Z ⊆ ℙ^N(ℂ) is the common zero set of finitely many homogeneous polynomials. Proof (Griffiths–Harris, Ch. 1 §3): the cone C(Z) ⊆ ℂ^{N+1} is analytic and invariant under ℂ×; expand an analytic function vanishing on C(Z) near 0 into homogeneous parts, each of which vanishes on C(Z); Noetherianity of ℂ[z₀,…,z_N] gives finitely many. Write `LeanCategories/Analytic/Chow.lean`.",
       "prerequisites": [
-        "T003"
+        "T003",
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T125"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T552"
+        }
       ],
       "requirements": [
         "FR-007"
@@ -525,10 +549,14 @@
     },
     {
       "id": "T009",
-      "description": "The projectivity theorem (D1, D6). Prove `projective_of_riemannForm`: a complex torus T = V/\u0393 with a Riemann form (`IsRiemannForm`) is isomorphic as a complex manifold to X(\u2102) for a projective variety X over \u2102 (`IsProjectiveVariety` of `Schemes/Varieties.lean`), and X is integral and smooth. Proof: T005 gives positive definite H; T504 embeds T in \u2119^N; T008 shows the image is cut out by homogeneous polynomials; X := the closed subscheme of `ProjectiveSpace \u2102 N` defined by the homogeneous ideal of the image, which is reduced, irreducible (T connected) and smooth (the image is a submanifold). Compare with the catalogue row FC12-C05-U009 at its lean-categories 002 owner. Write `Geometry/ProjectivityChecks.lean` with `example`s of T006, T503, T007, T504, T008 and this task. Catalogue items whose formal content this task gives: `abelian-varieties.complex-torus`.",
+      "description": "The projectivity theorem (D1, D6). Prove `projective_of_riemannForm`: a complex torus T = V/Γ with a Riemann form (`IsRiemannForm`) is isomorphic as a complex manifold to X(ℂ) for a projective variety X over ℂ (`IsProjectiveVariety` of `Schemes/Varieties.lean`), and X is integral and smooth. Proof: T005 gives positive definite H; T504 embeds T in ℙ^N; T008 shows the image is cut out by homogeneous polynomials; X := the closed subscheme of `ProjectiveSpace ℂ N` defined by the homogeneous ideal of the image, which is reduced, irreducible (T connected) and smooth (the image is a submanifold). Compare with the catalogue row FC12-C05-U009 at its lean-categories 002 owner. Write `Geometry/ProjectivityChecks.lean` with `example`s of T006, T503, T007, T504, T008 and this task. Catalogue items whose formal content this task gives: `abelian-varieties.complex-torus`.",
       "prerequisites": [
         "T504",
-        "T008"
+        "T008",
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T2981"
+        }
       ],
       "requirements": [
         "FR-008"
@@ -540,7 +568,19 @@
       "id": "T010",
       "description": "Feature gate: the success criteria of spec.md hold at this revision and their measured values are written into the spec's table. Performs no other work.",
       "prerequisites": [
-        "T009"
+        "T009",
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T616"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T2982"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#1",
+          "task": "T2983"
+        }
       ],
       "requirements": [
         "FR-009"

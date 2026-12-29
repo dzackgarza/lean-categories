@@ -2,17 +2,8 @@
 
 ## Order
 
-The milestones are done in the order of their numbers `v2.1`, `v2.2`, … in [tasks.md](tasks.md). The same number stands for the same part of the mathematics in every repository. The scopes come in the order of the table in [spec.md](spec.md), and inside a scope an item comes after the items that it needs. The complete list with titles, hours and categories is [plan/milestones.tsv](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/milestones.tsv) of cas-dsl.
-
-A milestone passes through the repositories in this order:
-
-1. lean-categories publishes the declarations and rows of `v2.N`.
-2. cas-dsl commits the sealed statements, milestone `v2.Na`.
-3. lean-cas-dsl-leaf-contracts exports the obligations of `v2.N`.
-4. lean-cas-dsl-leaves implements them and publishes its audit.
-5. cas-dsl integrates the published revisions, milestone `v2.Nb`.
-
-A repository without work in a part has no milestone with that number.
+Use the [shared delivery order](https://github.com/dzackgarza/cas-dsl/blob/main/specs/002-version-2/plan.md#order).
+Use the worked result and checks in [tasks.md](tasks.md). A Lean client must be able to import the declarations, apply the laws and reproduce the examples. Keep the route answers and counterexamples with their proofs. CAS seals the examples independently before the backend work and publishes them with the integrated calculation.
 
 ## Roles
 
@@ -20,11 +11,17 @@ A repository without work in a part has no milestone with that number.
 | --- | --- | --- | --- |
 | declarations, proofs, registry rows, route answers | formalization | `v2.N` | [docs/roles/formalization.md](../../docs/roles/formalization.md) |
 
-One task is one commit by one agent in one role. A task names the files that it may change, a budget of at most 4 hours and the commands that show that it is done. When the budget is used up, the task is handed back and divided along its items; the budget is not raised. A milestone has at most 48 planned hours over all repositories and is pushed as a whole.
+One task is one commit by one agent in one role. A task names the files that it may change, a budget of at most 4 hours and the commands that show that it is done. When the budget is used up, the task is handed back and divided along its items; the budget is not raised. A milestone has at most 48 planned hours over all repositories. Each repository publishes its accepted contribution as a whole.
 
 ## Where the tasks come from
 
-The generated tasks were written by [`scripts/plan_versions.py`](https://github.com/dzackgarza/cas-dsl/blob/main/scripts/plan_versions.py) of cas-dsl from the category catalogue, with the rule of the [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md#rule-that-turns-catalogue-items-into-tasks). Since then [tasks.md](tasks.md) is the authority: a change is made there, and `python3 scripts/plan_versions.py check` in cas-dsl prints each difference from the catalogue.
+The [structured plan](plan.json) owns the outcomes, tasks, budgets and
+prerequisites. The [task list](tasks.md) shows the resulting order and the
+completed work supported by Git evidence. The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md#rule-that-turns-catalogue-items-into-tasks)
+describes how to derive the units from each worked example. When the
+assignment changes, update the [delivery assignments](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/deliveries.tsv)
+and the [outcome order](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/outcomes.tsv) with the plan. Regenerate into a fresh directory
+and run `python3 scripts/plan_versions.py check --repos ..` from cas-dsl.
 
 The milestones without catalogue categories are described in the records of this feature or in the task document of the feature that owns their subject; `plan/milestones.tsv` names the feature.
 

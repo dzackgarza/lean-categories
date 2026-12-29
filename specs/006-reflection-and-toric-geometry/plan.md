@@ -108,9 +108,37 @@ Behavioral acceptance on the actual candidate:
 5. Commit the focused-loop evidence with the architecture. `just test` remains the complete local
    integration gate and CI remains the required final integration run; neither is the edit loop.
 
+## From chambers to boundary cycles
+
+The folding theorem describes the invariant walls. Vinberg's algorithm
+constructs a chamber with a certificate. The Wythoff functor then gives a
+rational fan, and the toric functor glues its affine charts. The boundary
+cycle has an invariant of its own. In v5.464 use the triangle of ℙ² and the
+Hirzebruch cycles to distinguish corner and interior blowups by the charge.
+Register these constructions and record the checks with the examples.
+
+Use Lorentzian signature (1,n), roots of negative square and walls with
+nonnegative pairings (feature 003 research D4). In `IsChamberWithWalls L t R`,
+the interior consists of the points satisfying (x,r) > 0 for r ∈ R in the
+component of the positive cone containing t. Reuse the folding chain of
+issue #116, the E₁₀(2) chamber, rational cones and affine toric charts.
+The proof in T513 uses the double cosets, parabolic intersections, prefix
+nesting and fan laws of feature 002 T136, T530, T531 and T121.
+
 ## Contract
 
 Each task applies Contract O of [feature 003](../003-arithmetic-lattice-foundations/plan.md#unit-contract).
+
+The approved task paths and estimates are in [plan.json](plan.json). [tasks.md](tasks.md)
+shows each outcome with its tasks, evidence and acceptance command. Check an affected
+file with `just test-file FILE`, then run `just test-commit` on the staged work.
+A missing result needs a fresh run. Each milestone requires `just test-push` and
+the CI run of `just test-ci`. Resolve errors, placeholders, deprecated names and lint
+warnings before accepting the result.
+
+Import new definitions in `LeanCategories/All.lean` and add the corresponding entries
+to `FOUNDATIONAL_DEFINITIONS.tsv` and `corpus/foundational-corpus-mapping-*.md`.
+A catalogue item names the declaration to reuse in the generated interface.
 
 ## Project Structure
 
