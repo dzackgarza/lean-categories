@@ -1,66 +1,184 @@
 {
   "schema_version": "speckit.plan.v1",
   "feature": "006-reflection-and-toric-geometry",
-  "title": "Tasks: Reflection, fan and toric geometry",
-  "issue": null,
+  "title": "Tasks for reflection, fan and toric geometry",
+  "issue": "dzackgarza/lean-categories#8",
   "workflow": "owner-sdd",
-  "requirements": [],
+  "requirements": [
+    {
+      "id": "FR-001",
+      "statement": "Requirement FR-001 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-001"
+    },
+    {
+      "id": "FR-002",
+      "statement": "Requirement FR-002 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-002"
+    },
+    {
+      "id": "FR-004",
+      "statement": "Requirement FR-004 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-004"
+    },
+    {
+      "id": "FR-003",
+      "statement": "Requirement FR-003 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-003"
+    },
+    {
+      "id": "FR-005",
+      "statement": "Requirement FR-005 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-005"
+    },
+    {
+      "id": "FR-006",
+      "statement": "Requirement FR-006 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-006"
+    },
+    {
+      "id": "FR-007",
+      "statement": "Requirement FR-007 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-007"
+    },
+    {
+      "id": "FR-008",
+      "statement": "Requirement FR-008 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-008"
+    },
+    {
+      "id": "FR-009",
+      "statement": "Requirement FR-009 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-009"
+    },
+    {
+      "id": "FR-010",
+      "statement": "Requirement FR-010 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-010"
+    }
+  ],
   "milestones": [
     {
-      "id": "v1.0",
-      "title": "Tasks: Reflection, fan and toric geometry",
-      "deliverable": "Tasks: Reflection, fan and toric geometry",
-      "inspect": "see plan.md",
-      "acceptance_cmd": "just test",
-      "budget_hours": 14
+      "id": "v5.460",
+      "title": "Folding of Lorentzian chambers and the faces of Coxeter polyhedra",
+      "deliverable": "the folding theorem for an involution of an even lattice of signature (1, n) preserving a chamber, collected as one statement with its source locators; the folded E\u2088 \u2295 E\u2088 diagram as a literal matrix; elliptic and parabolic subdiagrams of a chamber and their correspondence with faces and ideal vertices, with the (2, 3, \u221e) triangle as the worked example, in the check module `LeanCategories/Lattices/Valued/Checks/Folding.lean`.",
+      "inspect": "open `LeanCategories/Lattices/Valued/Checks/Folding.lean`: the folding theorem applied to the hyperbolic plane, the swap of U and \u2212id as involutions that preserve no chamber, the 8 \u00d7 8 edge matrix of the folded E\u2088 diagram, and the triangle with Gram matrix [[\u22122,0,2],[0,\u22122,1],[2,1,\u22122]] with its two finite vertices and its ideal vertex appear as elaborating examples.",
+      "acceptance_cmd": "just test-push",
+      "budget_hours": 18
+    },
+    {
+      "id": "v5.461",
+      "title": "Vinberg's algorithm with a certificate",
+      "deliverable": "Vinberg's algorithm as a total function of a Lorentzian reflection datum and a bound into `Option` of a walled fundamental chamber, whose returned chamber carries its proof through the finite-volume criterion; the E\u2081\u2080(2) chamber is returned and a small bound returns `none`, in `LeanCategories/Lattices/Valued/VinbergAlgorithmTests.lean`.",
+      "inspect": "open `LeanCategories/Lattices/Valued/VinbergAlgorithmTests.lean`: `vinberg e10Datum 2` returns the ten walls `Set.range e10SimpleRoot`, and `vinberg e10Datum 0` is `none`.",
+      "acceptance_cmd": "just test-push",
+      "budget_hours": 17
+    },
+    {
+      "id": "v5.462",
+      "title": "The Wythoff coarsening as a functor from folded chamber data to rational fans",
+      "deliverable": "folded chamber data as a category, the Coxeter system of a folded chamber of finite volume, the Wythoff coarsening of its Coxeter fan along an elliptic set of inactive walls as a rational fan that is invariant under the reflection group and locally finite in the open positive cone, its functoriality, and the comparison with the coarsened family of lean-categories 002 T121.",
+      "inspect": "open `LeanCategories/Lattices/Valued/WythoffFunctorTests.lean`: for E\u2081\u2080(2) with the identity involution, J = \u2205 gives the Coxeter fan and J = {one wall} merges each chamber with its mirror image; invariance under a simple reflection and local finiteness at the interior point appear as elaborating examples.",
+      "acceptance_cmd": "just test-push",
+      "budget_hours": 30
+    },
+    {
+      "id": "v5.463",
+      "title": "Affine toric schemes of lattice cones and the toric scheme of a fan",
+      "deliverable": "the semigroup S_\u03c3 = \u03c3^\u2228 \u2229 M of lattice points of the dual cone, U_\u03c3 = Spec k[S_\u03c3], the open immersion U_\u03c4 \u21aa U_\u03c3 of a face, the toric scheme X_\u03a3 as the colimit of its affine charts with the fan of \u2119\u00b2 giving `ProjectiveSpace k 2`, and the covariant toric functor from fans to schemes over k, in `LeanCategories/AlgebraicGeometry/Toric/ToricSchemeTests.lean`.",
+      "inspect": "open `LeanCategories/AlgebraicGeometry/Toric/ToricSchemeTests.lean`: for the cone of \u2119\u00b2 spanned by e\u2081, e\u2082 the face \u211d_{\u22650}e\u2081 gives the localization k[x, y] \u2192 k[x, y, y\u207b\u00b9], the fan of \u2119\u00b2 gives `ProjectiveSpace k 2`, and the identity and composition laws of the toric functor appear as elaborating examples.",
+      "acceptance_cmd": "just test-push",
+      "budget_hours": 18
+    },
+    {
+      "id": "v5.464",
+      "title": "Looijenga pairs and their charge, the registry rows and the closing check",
+      "deliverable": "the combinatorial Looijenga cycle with its charge Q = 12 \u2212 D\u00b2 \u2212 n, the invariance under corner blowups and the increase under interior blowups, the toric pairs of \u2119\u00b2 and of the Hirzebruch surfaces with charge 0, the registry rows of the categories of this feature, the updated FOUNDATIONS \u00a7\u00a758\u201360, and the measured success criteria.",
+      "inspect": "open `LeanCategories/AlgebraicGeometry/Toric/LooijengaPair.lean`: the triangle of \u2119\u00b2 (self-intersections 1, 1, 1) and the square of the Hirzebruch surface F_a (a, 0, \u2212a, 0) have charge 0, a corner blowup of the triangle has charge 0 and an interior blowup has charge 1; `LeanCategories/Catalogue/Registry/SnapshotTests.lean` lists the four rows.",
+      "acceptance_cmd": "just test-push",
+      "budget_hours": 9
     }
   ],
   "units": [
     {
-      "id": "U01",
-      "milestone_id": "v1.0",
-      "paths": [],
+      "id": "U00",
+      "milestone_id": "v5.460",
+      "paths": [
+        "LeanCategories/Lattices/Valued/FoldingTheorem.lean"
+      ],
       "budget_hours": 1,
-      "agent_class": "standard",
+      "agent_class": "open-high",
+      "task_ids": [
+        "T514"
+      ]
+    },
+    {
+      "id": "U01",
+      "milestone_id": "v5.460",
+      "paths": [
+        "LeanCategories/Lattices/Valued/FoldingTheorem.lean",
+        "specs/006-reflection-and-toric-geometry/research.md",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 2,
+      "agent_class": "frontier",
       "task_ids": [
         "T001"
       ]
     },
     {
       "id": "U02",
-      "milestone_id": "v1.0",
-      "paths": [],
+      "milestone_id": "v5.460",
+      "paths": [
+        "LeanCategories/Lattices/Valued/FoldingNegativeIdentity.lean"
+      ],
       "budget_hours": 1,
-      "agent_class": "standard",
+      "agent_class": "open-high",
+      "task_ids": [
+        "T515"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v5.460",
+      "paths": [
+        "LeanCategories/Lattices/Valued/FoldingTheoremTests.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 1,
+      "agent_class": "frontier",
       "task_ids": [
         "T002"
       ]
     },
     {
-      "id": "U03",
-      "milestone_id": "v1.0",
-      "paths": [],
-      "budget_hours": 1,
+      "id": "U04",
+      "milestone_id": "v5.460",
+      "paths": [
+        "LeanCategories/Lattices/Valued/FoldingAEGSExample.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 2,
       "agent_class": "standard",
       "task_ids": [
         "T003"
       ]
     },
     {
-      "id": "U04",
-      "milestone_id": "v1.0",
-      "paths": [],
-      "budget_hours": 1,
-      "agent_class": "standard",
-      "task_ids": [
-        "T004"
-      ]
-    },
-    {
       "id": "U05",
-      "milestone_id": "v1.0",
-      "paths": [],
-      "budget_hours": 1,
+      "milestone_id": "v5.460",
+      "paths": [
+        "LeanCategories/Lattices/Valued/CoxeterSubdiagrams.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
       "agent_class": "standard",
       "task_ids": [
         "T005"
@@ -68,78 +186,350 @@
     },
     {
       "id": "U06",
-      "milestone_id": "v1.0",
-      "paths": [],
-      "budget_hours": 1,
+      "milestone_id": "v5.460",
+      "paths": [
+        "LeanCategories/Lattices/Valued/CoxeterSubdiagrams.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "standard",
+      "task_ids": [
+        "T500"
+      ]
+    },
+    {
+      "id": "U07",
+      "milestone_id": "v5.460",
+      "paths": [
+        "LeanCategories/Lattices/Valued/CoxeterSubdiagrams.lean",
+        "LeanCategories/Lattices/Valued/Checks/Folding.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T501"
+      ]
+    },
+    {
+      "id": "U08",
+      "milestone_id": "v5.461",
+      "paths": [
+        "LeanCategories/Lattices/Valued/VinbergAlgorithm.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T004"
+      ]
+    },
+    {
+      "id": "U09",
+      "milestone_id": "v5.461",
+      "paths": [
+        "LeanCategories/Lattices/Valued/VinbergAlgorithm.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "standard",
+      "task_ids": [
+        "T502"
+      ]
+    },
+    {
+      "id": "U10",
+      "milestone_id": "v5.461",
+      "paths": [
+        "LeanCategories/Lattices/Valued/VinbergAlgorithm.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T503"
+      ]
+    },
+    {
+      "id": "U11",
+      "milestone_id": "v5.461",
+      "paths": [
+        "LeanCategories/Lattices/Valued/VinbergAlgorithm.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "standard",
+      "task_ids": [
+        "T504"
+      ]
+    },
+    {
+      "id": "U12",
+      "milestone_id": "v5.461",
+      "paths": [
+        "LeanCategories/Lattices/Valued/VinbergAlgorithmTests.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "standard",
+      "task_ids": [
+        "T505"
+      ]
+    },
+    {
+      "id": "U13",
+      "milestone_id": "v5.462",
+      "paths": [
+        "LeanCategories/Lattices/Valued/FoldedChamberDatum.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
       "agent_class": "standard",
       "task_ids": [
         "T006"
       ]
     },
     {
-      "id": "U07",
-      "milestone_id": "v1.0",
-      "paths": [],
-      "budget_hours": 1,
+      "id": "U14",
+      "milestone_id": "v5.462",
+      "paths": [
+        "LeanCategories/ForMathlib/Coxeter/ExchangeCriterion.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T506"
+      ]
+    },
+    {
+      "id": "U15",
+      "milestone_id": "v5.462",
+      "paths": [
+        "LeanCategories/Lattices/Valued/FoldedChamberDatum.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T507"
+      ]
+    },
+    {
+      "id": "U16",
+      "milestone_id": "v5.462",
+      "paths": [
+        "LeanCategories/Lattices/Valued/WythoffGeometric.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T508"
+      ]
+    },
+    {
+      "id": "U17",
+      "milestone_id": "v5.462",
+      "paths": [
+        "LeanCategories/Lattices/Valued/WythoffGeometric.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T513"
+      ]
+    },
+    {
+      "id": "U18",
+      "milestone_id": "v5.462",
+      "paths": [
+        "LeanCategories/Lattices/Valued/RationalPolyhedralCone.lean",
+        "LeanCategories/Lattices/Valued/WythoffFunctor.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T509"
+      ]
+    },
+    {
+      "id": "U19",
+      "milestone_id": "v5.462",
+      "paths": [
+        "LeanCategories/Lattices/Valued/WythoffFunctor.lean",
+        "LeanCategories/Lattices/Valued/WythoffFunctorTests.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "standard",
+      "task_ids": [
+        "T510"
+      ]
+    },
+    {
+      "id": "U20",
+      "milestone_id": "v5.462",
+      "paths": [
+        "LeanCategories/Lattices/Valued/WythoffGeometric.lean",
+        "LeanCategories/Lattices/Valued/WythoffFunctorTests.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 3,
       "agent_class": "standard",
       "task_ids": [
         "T007"
       ]
     },
     {
-      "id": "U08",
-      "milestone_id": "v1.0",
-      "paths": [],
-      "budget_hours": 1,
+      "id": "U21",
+      "milestone_id": "v5.463",
+      "paths": [
+        "LeanCategories/AlgebraicGeometry/Toric/AffineToric.lean",
+        "LeanCategories/AlgebraicGeometry/Toric/AffineToricTests.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
       "agent_class": "standard",
       "task_ids": [
         "T008"
       ]
     },
     {
-      "id": "U09",
-      "milestone_id": "v1.0",
-      "paths": [],
-      "budget_hours": 1,
+      "id": "U22",
+      "milestone_id": "v5.463",
+      "paths": [
+        "LeanCategories/AlgebraicGeometry/Toric/AffineToric.lean",
+        "LeanCategories/AlgebraicGeometry/Toric/AffineToricTests.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "standard",
+      "task_ids": [
+        "T511"
+      ]
+    },
+    {
+      "id": "U23",
+      "milestone_id": "v5.463",
+      "paths": [
+        "LeanCategories/AlgebraicGeometry/Toric/ToricScheme.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
       "agent_class": "standard",
       "task_ids": [
         "T009"
       ]
     },
     {
-      "id": "U10",
-      "milestone_id": "v1.0",
-      "paths": [],
-      "budget_hours": 1,
+      "id": "U24",
+      "milestone_id": "v5.463",
+      "paths": [
+        "LeanCategories/AlgebraicGeometry/Toric/ToricScheme.lean",
+        "LeanCategories/AlgebraicGeometry/Toric/ToricSchemeTests.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "standard",
+      "task_ids": [
+        "T512"
+      ]
+    },
+    {
+      "id": "U25",
+      "milestone_id": "v5.463",
+      "paths": [
+        "LeanCategories/AlgebraicGeometry/Toric/ToricScheme.lean",
+        "LeanCategories/AlgebraicGeometry/Toric/ToricSchemeTests.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
       "agent_class": "standard",
       "task_ids": [
         "T010"
       ]
     },
     {
-      "id": "U11",
-      "milestone_id": "v1.0",
-      "paths": [],
-      "budget_hours": 1,
+      "id": "U26",
+      "milestone_id": "v5.464",
+      "paths": [
+        "LeanCategories/AlgebraicGeometry/Toric/LooijengaPair.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 4,
       "agent_class": "standard",
       "task_ids": [
         "T011"
       ]
     },
     {
-      "id": "U12",
-      "milestone_id": "v1.0",
-      "paths": [],
-      "budget_hours": 1,
+      "id": "U27",
+      "milestone_id": "v5.464",
+      "paths": [
+        "LeanCategories/Catalogue/Semantics/Lattices/Valued/FoldedChamberData.lean",
+        "LeanCategories/Catalogue/Semantics/Algebra/Schemes.lean",
+        "LeanCategories/Catalogue/Registry/SnapshotTests.lean",
+        "LeanCategories/All.lean",
+        "FOUNDATIONAL_DEFINITIONS.tsv",
+        ":(glob)corpus/foundational-corpus-mapping-*.md"
+      ],
+      "budget_hours": 3,
       "agent_class": "standard",
       "task_ids": [
         "T012"
       ]
     },
     {
-      "id": "U13",
-      "milestone_id": "v1.0",
-      "paths": [],
+      "id": "U28",
+      "milestone_id": "v5.464",
+      "paths": [
+        "FOUNDATIONS.md"
+      ],
       "budget_hours": 1,
       "agent_class": "standard",
       "task_ids": [
@@ -147,9 +537,11 @@
       ]
     },
     {
-      "id": "U14",
-      "milestone_id": "v1.0",
-      "paths": [],
+      "id": "U29",
+      "milestone_id": "v5.464",
+      "paths": [
+        "specs/006-reflection-and-toric-geometry/spec.md"
+      ],
       "budget_hours": 1,
       "agent_class": "standard",
       "task_ids": [
@@ -159,116 +551,362 @@
   ],
   "tasks": [
     {
-      "id": "T001",
-      "description": "[US1] #116: run the search of constitution M8 and record it in the issue; read through",
+      "id": "T514",
+      "description": "[US1] The folding theorem for every involution. Agent: open-high. #116. The fixed submodule of an isometry is projective, and under the hypotheses of AEGS Lemma 3.8 the folded root set cuts out a chamber of the fixed lattice whose Coxeter diagram is the folded diagram (`foldingChamberTheorem`). The file, its statements, hints and check are given in full. Full text: [records/units/T514.md](records/units/T514.md).",
       "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
+      "requirements": [
+        "FR-001"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/FoldingTheorem.lean` reports no error and no warning; the second command of the record prints the single line `accepted`; `just test-commit` passes.",
+      "expected_evidence": "the commit that passes the acceptance command"
+    },
+    {
+      "id": "T001",
+      "description": "[US1] #116. Source locators and the search record (research D1). Agent: frontier. The search of the library is done and its result is: the folding chain of #116 exists in `Lattices/Valued/` \u2014 `involutionFixedSubmodule`, `invariantFixedLattice` (`FoldingFixedLattice.lean`), `foldedVector`, `foldedRootSet`, `foldedDiagramOfRoots` (`FoldingRoots.lean`), `isChamberWithWalls_invariant`, `chamberOf_invariant_folded` (`FoldingInvariantChamber.lean`), `range_foldedWallFamily_eq_foldedRootSet`, `isChamberWithWalls_invariant_of_foldedRootSet` (`FoldingChamberOfDefinition37.lean`), `isChamberWithWalls_image` (`FoldingChamberImage.lean`); this feature adds only the collecting theorem (T002) and the literal diagram (T003). T514 creates `Lattices/Valued/FoldingTheorem.lean`; extend its module docstring by the locator table of the source, read from Alexeev\u2013Engel\u2013Garza\u2013Schaffler, arXiv:2312.03638v2, \u00a73: Definition 3.3 (the fixed sublattice and the folded vector), Lemma 3.4 (which folds are roots), Definition 3.7 (the folded root set and diagram; printed p. 12, as `FoldingRoots.lean` already cites), Lemma 3.8 (the folded set walls a chamber of the reflection group of M^\u03c3), and the figure or table that shows the folded E\u2088 \u2295 E\u2088 diagram reproduced by T003; each row gives the statement number and printed page. Copy the table into research.md D1 under **Source**, replacing the sentence that names T001 as the reader. Catalogue items whose formal content this task gives: `lorentzian-lattices.folding`.",
+      "prerequisites": [
+        "T514"
+      ],
+      "requirements": [
+        "FR-001"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/FoldingTheorem.lean` report no error, no `sorry`, no deprecated name and no lint warning; research.md D1 lists the five locators. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T515",
+      "description": "[US1] Minus the identity preserves no chamber of the hyperbolic plane. Agent: open-high. #116. For t of positive square and the wall set R of a chamber of U in the sheet of t one has \u2212R \u2260 R (`negId_preserves_no_chamber`), because r and \u2212r are never both walls and R is not empty. The file, its statements, hints and check are given in full. Full text: [records/units/T515.md](records/units/T515.md).",
+      "prerequisites": [],
+      "requirements": [
+        "FR-001"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/FoldingNegativeIdentity.lean` reports no error and no warning; the second command of the record prints the single line `accepted`; `just test-commit` passes.",
+      "expected_evidence": "the commit that passes the acceptance command"
     },
     {
       "id": "T002",
-      "description": "[US1] #116 FR-001: the fixed sublattice $M^\\sigma$ of an involution preserving a",
-      "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
+      "description": "[US1] #116 FR-001. The folding theorem as one statement. Agent: frontier. Delivered by units: `foldingChamberTheorem` with the projectivity of the fixed submodule (T514) and `negId_preserves_no_chamber` (T515). T514 proves in `FoldingTheorem.lean`: for `L : FiniteProjectiveLatticeCat \u2124 \u2124` (L even with `integralSignature L = (1, n, 0)` is the case of the source, but the proof uses neither, so the theorem has no such hypothesis), an involution `\u03c3 : OrthogonalGroup L.obj` (`\u03c3 * \u03c3 = 1`), a finite wall family `R : Fin k \u2192 L.obj.obj.carrier` and `w : involutionFixedSubmodule \u03c3`, under exactly the hypotheses `hw, hwamb, hR, hneg, hcase, hsq, hamb` of `isChamberWithWalls_invariant_of_foldedRootSet` (AEGS Lemma 3.8: w has positive square, pairs positively with each wall, each wall is a reflective root of negative square, each wall is fixed by \u03c3 or orthogonal to its image, every root of M^\u03c3 has square \u22122 or square \u22124 with even pairing against L, and every root of L has a one-sign expansion in the walls), and with its instance argument `Module.Projective \u2124 (involutionFixedSubmodule \u03c3)`, which holds for every \u03c3 (a submodule of a finite free \u2124-module is free: `Module.free_of_finite_type_torsion_free'`) and is therefore an instance proved in the same file and not assumed, the conclusion is the conjunction of (a) `IsChamberWithWalls (invariantFixedLattice \u03c3) (toRealForm _ w) (foldedRootSet \u03c3 (Set.range R))` and (b) the Coxeter diagram of this chamber is `foldedDiagramOfRoots \u03c3 (Set.range R)`. The proof applies the existing theorem and `foldedRootSet_negSquare`. In `FoldingTheoremTests.lean` restate `u_wall_data_chamber` as an instance of `foldingChamberTheorem` and import `FoldingNegativeIdentity.lean` with the second separating example `negId_preserves_no_chamber` (T515): on U (`hyperbolicPlaneFiniteLattice`) and for t with (t, t) > 0 no R with `IsChamberWithWalls _ t R` satisfies \u2212R = R. The condition on t is necessary: for t = e \u2212 f the empty set satisfies `IsChamberWithWalls`. Such an R is not empty, because the interior cone would then be the whole open positive cone, which the mirror of e \u2212 f meets; and for r \u2208 R a point z of the interior cone has (z, r) > 0, so \u2212r \u2209 R. Catalogue items whose formal content this task gives: `lorentzian-lattices.folding`, `lorentzian-lattices.chamber`.",
+      "prerequisites": [
+        "T001",
+        "T514",
+        "T515"
+      ],
+      "requirements": [
+        "FR-001"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/FoldingTheoremTests.lean` reports no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {
       "id": "T003",
-      "description": "[US1] #116 FR-002: the worked declaration of one published folded diagram of",
-      "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
-    },
-    {
-      "id": "T004",
-      "description": "[US2] #8 FR-003: Vinberg's algorithm as a total function of a Lorentzian reflection",
-      "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
+      "description": "[US1] #116 FR-002. The folded E\u2088 \u2295 E\u2088 diagram as a literal matrix. `tdpFoldedE8Diagram` (`FoldingDiagram.lean`) has `tdpFoldedE8Diagram_edges_formula : edges i j = (e8GramMatrix i j)\u00b2 / 4`, and `FoldingAEGSExample.lean` proves only that each entry is 1, 1/4 or 0. Prove `tdpFoldedE8Diagram_edges_eq : tdpFoldedE8Diagram.edges = !![1, 0, 1/4, 0, 0, 0, 0, 0; 0, 1, 0, 1/4, 0, 0, 0, 0; 1/4, 0, 1, 1/4, 0, 0, 0, 0; 0, 1/4, 1/4, 1, 1/4, 0, 0, 0; 0, 0, 0, 1/4, 1, 1/4, 0, 0; 0, 0, 0, 0, 1/4, 1, 1/4, 0; 0, 0, 0, 0, 0, 1/4, 1, 1/4; 0, 0, 0, 0, 0, 0, 1/4, 1]` (from `e8GramMatrix_eq`: diagonal (\u22122)\u00b2/4 = 1, the seven edges 1\u00b2/4 = 1/4 of cos\u00b2(\u03c0/3)), and `tdpFoldedE8Diagram_isE8`: the off-diagonal support is the E\u2088 tree 1\u20133, 2\u20134, 3\u20134, 4\u20135, 5\u20136, 6\u20137, 7\u20138 with all labels 3, so the folded diagram is E\u2088 with roots of square \u22124 (the diagram of E\u2088(2)). Cite the locator of T001 for the published figure in the docstring. Catalogue items whose formal content this task gives: `lorentzian-lattices.coxeter-diagram`.",
+      "prerequisites": [
+        "T002"
+      ],
+      "requirements": [
+        "FR-002"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/FoldingAEGSExample.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {
       "id": "T005",
-      "description": "[US2] #8 FR-004: the correspondence of elliptic subdiagrams with faces and of",
-      "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
+      "description": "[US2] #8 FR-004 (first part). Elliptic and parabolic subdiagrams. In `Lattices/Valued/CoxeterSubdiagrams.lean`, for a finite wall family r : \u03b9 \u2192 L.obj.obj.carrier of negative squares, let G_S be the Gram matrix of the subfamily S \u2286 \u03b9. Define `IsElliptic S` := \u2212G_S is positive definite (Mathlib `Matrix.PosDef`); `IsParabolic S` := every connected component of S (in the graph with an edge where (r_i, r_j) \u2260 0) has \u2212G positive semidefinite (`Matrix.PosSemidef`) with one-dimensional kernel; the rank of a parabolic S is |S| \u2212 (number of components). Both are computable over \u211a: positive definiteness by the leading principal minors, and a connected component is semidefinite with one-dimensional null space iff its determinant is 0 and the matrix with one vertex removed is positive definite (`Matrix.PosSemidef.posDef_iff_det_ne_zero`). Prove the easy direction of the face correspondence: if x in the open positive cone satisfies (x, r_i) = 0 for i \u2208 S, then S is elliptic (span(S) \u2286 x^\u22a5, which is negative definite in signature (1, n)). Worked example `gramExample`: the lattice with Gram matrix [[\u22122,0,2],[0,\u22122,1],[2,1,\u22122]] (determinant 2, signature (1, 2), the lattice U \u22a5 A\u2081 of spec.md Edge Cases) and its basis vectors r\u2081, r\u2082, r\u2083 as walls: {r\u2081, r\u2082} is elliptic of type A\u2081 \u00d7 A\u2081, {r\u2082, r\u2083} is elliptic of type A\u2082 ((r\u2082, r\u2083)\u00b2/(r\u2082\u00b2 r\u2083\u00b2) = 1/4), {r\u2081, r\u2083} is parabolic of type \u00c3\u2081 (\u2212G = [[2,\u22122],[\u22122,2]], kernel spanned by r\u2081 + r\u2083, which is isotropic). Catalogue items whose formal content this task gives: `lorentzian-lattices.subdiagrams`, `lorentzian-lattices.gram-example`.",
+      "prerequisites": [
+        "T003"
+      ],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/CoxeterSubdiagrams.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T500",
+      "description": "Elliptic subdiagrams are faces (second part of T005). Let the rank of L be n + 1, R a finite set with `IsChamberWithWalls L t R` and (r, r\u2032) \u2265 0 for distinct r, r\u2032 \u2208 R (the library's sign: walls of a chamber pair non-negatively). Prove `exists_mem_face_of_isElliptic`: for S \u2286 R elliptic there is p in the open positive cone (component of t) with (p, s) = 0 for s \u2208 S and (p, r) > 0 for r \u2208 R \u2216 S. Proof: take x\u2080 in `rootInteriorCone L t R` and let p be its orthogonal projection to S^\u22a5, p = x\u2080 \u2212 \u03a3 d_s s with G_S d = ((x\u2080, s))_s. The matrix \u2212G_S is positive definite with non-positive off-diagonal entries, so its inverse has non-negative entries (prove this: if \u2212G_S d\u2032 \u2265 0, split d\u2032 into positive and negative parts and pair with the negative part); hence d \u2264 0, (p, r) = (x\u2080, r) + \u03a3 |d_s| (s, r) > 0 for r \u2209 S, and p\u00b2 = x\u2080\u00b2 \u2212 (\u03a3 d_s s)\u00b2 \u2265 x\u2080\u00b2 > 0 because span S is negative definite. Consequences: the elements of S are linearly independent; the face F_S = {x in the closed chamber : (x, s) = 0, s \u2208 S} spans S^\u22a5 and has dimension n + 1 \u2212 |S| (points of S^\u22a5 near p satisfy the same strict inequalities); with the direction of T005, `isElliptic_iff_face`: S is elliptic iff F_S meets the open positive cone. The case |S| = 1 shows that every r \u2208 R is a wall with a facet. Example: for `gramExample` the faces of {r\u2081, r\u2082} and {r\u2082, r\u2083} are the two finite vertices of the triangle. Catalogue items whose formal content this task gives: `lorentzian-lattices.subdiagrams`.",
+      "prerequisites": [
+        "T005"
+      ],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/CoxeterSubdiagrams.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T501",
+      "description": "Parabolic subdiagrams are ideal vertices (third part of T005). Hypotheses of T500. (1) `idealVertex_of_isParabolic`: if S \u2286 R is parabolic of rank n \u2212 1, then the closed cone {x : (x, r) \u2265 0, r \u2208 R} meets S^\u22a5 in one isotropic ray. Proof: on each component S_i the null vector of G_{S_i} can be chosen with all coefficients positive (T005's sign pattern, connectedness), giving e_i = \u03a3 c_s s; e_i \u2260 0 since (x\u2080, e_i) > 0 for x\u2080 in the chamber; the e_i are isotropic and pairwise orthogonal, hence proportional in signature (1, n), to one e; so span S has dimension rank + 1 = n, S^\u22a5 = \u211de, and (e, r) \u2265 0 for every r \u2208 R. (2) Converse `isParabolic_of_idealVertex`: if e is an isotropic vector of the closed cone, S = {r \u2208 R : (r, e) = 0}, span S = e^\u22a5 and e = \u03a3_{s \u2208 S} c_s s with all c_s > 0, then S is parabolic of rank n \u2212 1 (split e along the components of S; each part is isotropic and non-zero, so each component is semidefinite with a positive null vector). The positivity hypothesis on e is needed: without it a component of S can be elliptic, and the chamber then has infinite volume at e. Example: for `gramExample`, {r\u2081, r\u2083} gives e = r\u2081 + r\u2083 with e\u00b2 = \u22122 + 4 \u2212 2 = 0. Write the check module `Lattices/Valued/Checks/Folding.lean` with `example`s of T002, T003, T005, T500 and this task. Catalogue items whose formal content this task gives: `lorentzian-lattices.subdiagrams`.",
+      "prerequisites": [
+        "T500"
+      ],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/CoxeterSubdiagrams.lean`, `just test-file LeanCategories/Lattices/Valued/Checks/Folding.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T004",
+      "description": "[US2] #8 FR-003 (first part). The datum and the candidate roots (research D2, FOUNDATIONS Def. 60.5). In new `Lattices/Valued/VinbergAlgorithm.lean` define `LorentzianReflectionDatum \u03b9` for a finite index type \u03b9 with n + 1 elements: a symmetric Gram matrix G : Matrix \u03b9 \u03b9 \u2124 with integral signature (1, n, 0); a control vector t : \u03b9 \u2192 \u2124 with t\u00b2 > 0 (it fixes the component of the positive cone); a tie-breaking vector g : \u03b9 \u2192 \u2124 with g\u00b2 > 0, (g, t) > 0 and (g, r) \u2260 0 for every root r with (r, t) = 0; and the list `norms` of the k > 0 with k | 2e, e the exponent of the discriminant group. The lattice of the datum is built as `e10FiniteLattice` is built from `e10BlockGram`. A root is a primitive r with r\u00b2 < 0 and r\u00b2 | 2(r, x) for all x; prove that \u2212r\u00b2 is in `norms` (r\u00b2 divides 2\u00b7div(r) and div(r) divides e for r primitive). Define the computable `rootsAt a k`: the roots with (r, t) = a and r\u00b2 = \u2212k. It is finite: r \u2212 (a/t\u00b2)t lies in the negative definite t^\u22a5 and has square \u2212(k + a\u00b2/t\u00b2); enumerate coordinate by coordinate by completing squares over \u211a, and prove `mem_rootsAt`. Define `candidates bound : List (\u03b9 \u2192 \u2124)`: first the indecomposable elements of {r : (r, t) = 0, (r, g) > 0} (as `simpleRootSet` of `RootBaseExists.lean`); then run through the roots with 1 \u2264 a \u2264 bound in ascending order of a\u00b2/k, and accept r when (r, r\u2032) \u2265 0 for every r\u2032 accepted at a strictly smaller value of a\u00b2/k. Prove: accepted elements are roots, and t satisfies (t, r) \u2265 0 for each. Catalogue items whose formal content this task gives: `lorentzian-lattices.vinberg`, `lorentzian-lattices.reflective`.",
+      "prerequisites": [
+        "T501"
+      ],
+      "requirements": [
+        "FR-003"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/VinbergAlgorithm.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T502",
+      "description": "The finite-volume certificate (second part of T004). For a finite set A of roots of a datum let K_A = {x : (x, r) \u2265 0, r \u2208 A} in the real form. Define `rays A` (computable): for every linearly independent n-element subset S of A the primitive integer vectors \u00b1 v spanning S^\u22a5, kept when (v, r) \u2265 0 for all r \u2208 A. Define `HasFiniteVolume A`: A spans, and every v \u2208 rays A has v\u00b2 \u2265 0 and (v, t) \u2265 0; it has a `Decidable` instance. Prove `cone_eq_hull_rays`: if A spans, K_A is generated by `rays A` (`PointedCone.fg_iff_dualFG` of `ForMathlib/PointedConeMinkowskiWeyl.lean` gives finite generation; K_A contains no line, and a generator that is not a sum of two non-proportional elements of K_A lies on n independent walls), and `cone_le_closedPositiveCone`: `HasFiniteVolume A` implies that every x \u2208 K_A has x\u00b2 \u2265 0 and (x, t) \u2265 0, as the closed positive cone is convex. In hyperbolic terms: the polyhedron of A is the hull of finitely many ordinary and ideal points. Example: `gramExample` has the three rays with squares 3/2, 0 and 2 up to positive scaling (the diagonal of G\u207b\u00b9). Catalogue items whose formal content this task gives: `lorentzian-lattices.finite-volume`.",
+      "prerequisites": [
+        "T004"
+      ],
+      "requirements": [
+        "FR-003"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/VinbergAlgorithm.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T503",
+      "description": "Accepted roots are the walls (third part of T004). Let C be the chamber of the reflection group of all roots that contains t + \u03b5g for small \u03b5 > 0, and call a root r a wall when it is positive on C and r^\u22a5 contains a facet of C. Prove (1) `exists_wall_pairing_neg`: if a root r is positive on C and not a wall, some wall w has (r, w) < 0. Proof: if (r, w) \u2265 0 for all walls, take x\u2080 \u2208 C; p = x\u2080 \u2212 ((x\u2080, r)/r\u00b2) r satisfies (p, w) \u2265 (x\u2080, w) > 0 for all walls and p\u00b2 > 0, so p \u2208 C, but (p, r) = 0. (2) `distance_lt`: for such r with (r, t) > 0 there is a wall w with (r, w) < 0 and (w, t)\u00b2/|w\u00b2| < (r, t)\u00b2/|r\u00b2|. Proof: with w from (1), m = 2(r, w)/w\u00b2 and m\u2032 = 2(r, w)/r\u00b2 are positive integers; s_w(r) = r \u2212 m w is a root positive on C, so (r, t) \u2265 m (w, t), which gives (r, t)\u00b2/|r\u00b2| \u2265 m m\u2032 (w, t)\u00b2/|w\u00b2|; equality with (w, t) > 0 forces m m\u2032 = 1 and (s_w(r), t) = 0, and then r\u2032 = s_w(r) is a root with (r\u2032, t) = 0 and (r, r\u2032) = r\u2032\u00b2/2 < 0, so a wall w\u2032 with (w\u2032, t) = 0 has (r, w\u2032) < 0. (3) `mem_candidates_iff`: r \u2208 `candidates bound` iff r is a wall of C with (r, t) \u2264 bound, by induction on the distance: two walls pair non-negatively, and the wall found in (2) has (w, t) \u2264 (r, t). The argument is that of Vinberg, *On groups of unit elements of certain quadratic forms*, Math. USSR Sbornik 16 (1972). Catalogue items whose formal content this task gives: `lorentzian-lattices.walls`.",
+      "prerequisites": [
+        "T502"
+      ],
+      "requirements": [
+        "FR-003"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/VinbergAlgorithm.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T504",
+      "description": "The algorithm (fourth part of T004). Prove `no_further_wall`: if A = `candidates bound` satisfies `HasFiniteVolume`, every wall of C is in A. Proof: a wall s \u2209 A pairs non-negatively with all r \u2208 A (T503), so s \u2208 K_A, so s\u00b2 \u2265 0 by T502, against s\u00b2 < 0. Hence C = {x in the open positive cone : (x, r) > 0, r \u2208 A} and `IsChamberWithWalls` holds for A. Define `WalledChamber D`: a finite set `walls` with the proof of `IsChamberWithWalls` at t for the lattice of D; and `vinberg D bound : Option (WalledChamber D)`, equal to `some` of the candidates when `HasFiniteVolume` holds and to `none` otherwise. The function is total; no statement is made that some bound succeeds (research D2). Catalogue items whose formal content this task gives: `lorentzian-lattices.vinberg`, `lorentzian-lattices.chamber`.",
+      "prerequisites": [
+        "T503"
+      ],
+      "requirements": [
+        "FR-003"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/VinbergAlgorithm.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T505",
+      "description": "Tests of the algorithm (fifth part of T004). In new `Lattices/Valued/VinbergAlgorithmTests.lean` define `e10Datum` on \u03b9 = Fin 2 \u2295 Fin 8 with G = `e10BlockGram` (the lattice E\u2081\u2080(2) = U(2) \u22a5 E\u2088(2), determinant \u22121024, exponent 2, all roots of square \u22124), t = e + f in the block U(2) (t\u00b2 = 4) and g = `e10InteriorPoint` (g\u00b2 = 2480, and (g, r) = 2 for each of the ten simple roots). Nine simple roots have (r, t) = 0 (f \u2212 e and the eight of E\u2088) and the tenth, e \u2212 \u03b8 with \u03b8 the highest root of E\u2088, has (r, t) = 2. Pairings in E\u2081\u2080(2) are even, so no root has (r, t) = 1. Prove `vinberg_e10 : \u2203 c, vinberg e10Datum 2 = some c \u2227 (c.walls : Set (Fin 2 \u2295 Fin 8 \u2192 \u2124)) = Set.range e10SimpleRoot`: by `e10_isChamberWithWalls` the ten simple roots are the walls of the chamber of g, so `mem_candidates_iff` (T503) identifies the candidates without an enumeration of the box; `HasFiniteVolume` follows from the ten rays dual to the simple roots (`e10DualVector`), whose squares are positive except one isotropic ray. Prove `vinberg_e10_zero : vinberg e10Datum 0 = none`: the nine roots with (r, t) = 0 do not span.",
+      "prerequisites": [
+        "T504"
+      ],
+      "requirements": [
+        "FR-003"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/VinbergAlgorithmTests.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {
       "id": "T006",
-      "description": "[US3] #24 FR-005: the Wythoff coarsening as a functor from folded chamber data to fans,",
-      "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
+      "description": "[US3] #24 FR-005 (first part). Folded chamber data (research D3). In new `Lattices/Valued/FoldedChamberDatum.lean` define `FoldedChamberDatum`: an even `L : FiniteProjectiveLatticeCat \u2124 \u2124` with `integralSignature L = (1, n, 0)`; an involution \u03c3; a finite wall family R and w with the hypotheses of `foldingChamberTheorem` (T002), \u03c3 permuting R; the folded walls R_f = `foldedRootSet \u03c3 (Set.range R)`, with (r, r\u2032) \u2265 0 for distinct r, r\u2032 \u2208 R_f; finite volume of the folded chamber: every x of the real form V of M^\u03c3 with (x, r) \u2265 0 for all r \u2208 R_f lies in the closed positive cone (T502 proves this from the rays); and a set J \u2286 R_f of inactive walls that is elliptic (T005). R_f may be linearly dependent. Write K for the cone {x \u2208 V : (x, r) \u2265 0, r \u2208 R_f}. Morphisms (L, \u03c3, R, J) \u2192 (L\u2032, \u03c3\u2032, R\u2032, J\u2032): isometries \u03c6 : L \u2245 L\u2032 with \u03c6\u03c3 = \u03c3\u2032\u03c6, \u03c6(R) = R\u2032, \u03c6(J) = J\u2032 and \u03c6(w) in the component of w\u2032; prove the category laws (`FoldedChamberDatumCat`, a groupoid) and give the forgetful functor (L, \u03c3, R, J) \u21a6 M^\u03c3 to lattices. Positive example: E\u2081\u2080(2) with \u03c3 = 1, R = `e10SimpleRoot`, J = \u2205. Separating example: the swap of U is not an object (`uSwapIsometry` preserves no chamber). Catalogue items whose formal content this task gives: `lorentzian-lattices.wythoff`.",
+      "prerequisites": [
+        "T505"
+      ],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/FoldedChamberDatum.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T506",
+      "description": "A criterion for Coxeter systems (second part of T006; the library and Mathlib have the exchange condition of a Coxeter system but not its converse). In new `ForMathlib/Coxeter/ExchangeCriterion.lean` let W be a group, s : B \u2192 W with s_i\u00b2 = 1, s_i \u2260 1, generating W, and P_i \u2286 W sets with: (a) 1 \u2208 P_i; (b) w \u2208 P_i implies s_i w \u2209 P_i; (c) w \u2208 P_i and w s_j \u2209 P_i imply s_i w = w s_j. Prove (1) for word length \u2113: \u2113(s_i w) > \u2113(w) iff w \u2208 P_i, and the exchange condition; (2) `CoxeterSystem.ofHalfSpaces : CoxeterSystem M W` with `simple i = s i`, where M_ij is the order of s_i s_j (0 when infinite). Proof of (2): the map from the group presented by M is surjective; for injectivity prove Matsumoto's lemma (two reduced words of one element are related by the relations s_i s_j \u22ef = s_j s_i \u22ef of length M_ij) by induction on the length from (1). Source: Bourbaki, *Lie Groups and Lie Algebras*, Ch. IV \u00a71, nos. 5\u20137 (Prop. 4, Thm. 1, Prop. 6). Example: the symmetric group on three letters with P_i = {w : w\u207b\u00b9(i) < w\u207b\u00b9(i+1)}.",
+      "prerequisites": [
+        "T006"
+      ],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "`just test-file LeanCategories/ForMathlib/Coxeter/ExchangeCriterion.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T507",
+      "description": "The Coxeter system and the fundamental domain of the folded chamber (third part of T006). For D let C be the open chamber of R_f and W the group generated by the reflections s_r, r \u2208 R_f. Mirrors of roots of M^\u03c3 are permuted by W and none meets C. (1) `D.coxeterSystem`: apply T506 with P_r = {w : (r, \u00b7) > 0 on wC}. For (c): if wC and w s_{r\u2032}C lie on different sides of r^\u22a5, a point p of the facet of r\u2032 (T500 with S = {r\u2032}) has wp in both closures, so r^\u22a5 \u2287 w(facet), r^\u22a5 = w r\u2032^\u22a5 and s_r = w s_{r\u2032} w\u207b\u00b9. (2) `coxeterMatrix_eq`: c = (r, r\u2032)\u00b2/(r\u00b2 r\u2032\u00b2) is a quarter of a product of two integers; c = 0, 1/4, 1/2, 3/4 gives order 2, 3, 4, 6 and c \u2265 1 gives infinite order. (3) `mem_parabolic_of_smul_mem`: for y, y\u2032 \u2208 K with w y = y\u2032, y = y\u2032 and w lies in the parabolic subgroup W_Z, Z = {r \u2208 R_f : (r, y) = 0}. Proof by induction on \u2113(w): for w \u2260 1 take a left descent r; then (r, y\u2032) \u2265 0, and w\u207b\u00b9r is negative on C, so (w\u207b\u00b9r, y) \u2264 0; both are (r, y\u2032) = 0, so s_r y\u2032 = y\u2032; replace w by s_r w. K is the closure of C by finite volume, so this includes the isotropic points of K. Catalogue items whose formal content this task gives: `lorentzian-lattices.weyl-group`, `lorentzian-lattices.coxeter-diagram`.",
+      "prerequisites": [
+        "T506"
+      ],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/FoldedChamberDatum.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T508",
+      "description": "The generalized chamber (fourth part of T006). In new `Lattices/Valued/WythoffGeometric.lean` let W_J be the subgroup generated by the reflections in J; it is finite, because it acts trivially on J^\u22a5 and faithfully by isometries on the negative definite lattice \u2124J. Define `D.maximalCone` = {x \u2208 V : (x, u r) \u2265 0 for u \u2208 W_J, r \u2208 R_f \u2216 J}, a cone given by finitely many rational inequalities. Prove (1) `maximalCone_eq_iUnion`: it is the union of the uK, u \u2208 W_J. \u2287: for r \u2208 R_f \u2216 J and u \u2208 W_J, \u2113(u s_r) > \u2113(u), so u r is positive on C (T507). \u2286: given x, among the u\u207b\u00b9x choose the one with the smallest pairing with a point \u03c1 of C (a reflection in r \u2208 J with (u\u207b\u00b9x, r) < 0 lowers the pairing); then (u\u207b\u00b9x, r) \u2265 0 for r \u2208 J, and for r \u2209 J by the inequalities, so u\u207b\u00b9x \u2208 K. (2) it is salient and lies in the closed positive cone. (3) for r \u2208 R_f \u2216 J, `maximalCone \u2293 s_r \u2022 maximalCone` = {x \u2208 maximalCone : (x, r) = 0}, a face of both. (4) for J = \u2205 it is K. Define `D.coarsenedCones`: all faces of all translates g \u2022 maximalCone, g \u2208 W, and prove g \u2022 F \u2208 coarsenedCones for F \u2208 coarsenedCones. Catalogue items whose formal content this task gives: `lorentzian-lattices.wythoff`.",
+      "prerequisites": [
+        "T507"
+      ],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/WythoffGeometric.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T513",
+      "description": "The fan laws (fifth part of T006). Prove for D : FoldedChamberDatum that two members F, G of `D.coarsenedCones` satisfy: F \u2293 G is a face of F and of G, and belongs to `D.coarsenedCones`. The proof is that of lean-categories 002 T531 and T121 v5.457, which uses four inputs, all present here for walls that may be linearly dependent: the statements on Coxeter systems of 002 T136 (minimal double-coset representatives) and 002 T530 (`CoxeterSystem.commute_of_simple_mul_eq`, `CoxeterSystem.parabolic_inf_conj`) applied to `D.coxeterSystem`; the stabilizer theorem T507 (3); the union T508 (1); and the adjacent case T508 (3). Steps: for d a minimal representative of W_J d W_J and p a prefix of a reduced word of d, maximalCone \u2293 d \u2022 maximalCone \u2264 p \u2022 maximalCone; then the intersections along the prefixes are faces by induction, because a face of a cone contained in another face is a face of that face. Catalogue items whose formal content this task gives: `lorentzian-lattices.coxeter-fan`.",
+      "prerequisites": [
+        "T508"
+      ],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/WythoffGeometric.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T509",
+      "description": "Rational fans and local finiteness (sixth part of T006). In `RationalPolyhedralCone.lean` define `RationalFan i`: the fields of `Fan i` without `finite_cones` (FOUNDATIONS Def. 58.4 does not require finiteness), `Fan.toRationalFan`, morphisms (an additive map of lattices whose \u211a-extension carries every cone into a cone) and the category `RationalFanCat`; `RationalFan.IsInvariant G`; and `RationalFan.IsLocallyFiniteOn U`: every point of U has a neighbourhood that meets finitely many cones. In new `WythoffFunctor.lean` define `D.wythoffFan` on the lattice M^\u03c3: its cones are the \u03c3_\u211a = {x \u2208 M^\u03c3 \u2297 \u211a : x \u2208 \u03c3}, \u03c3 \u2208 `D.coarsenedCones`; \u03c3 is cut out by finitely many rational inequalities, so \u03c3_\u211a is finitely generated (`PointedCone.fg_iff_dualFG`), dense in \u03c3, and faces correspond. The laws come from T513. Prove `wythoffFan_isInvariant` for W and for the isometries of M^\u03c3 that preserve R_f and J, and `wythoffFan_isLocallyFiniteOn` on the open positive cone: a compact set there meets finitely many mirrors (`weylchamberMirrors_locallyFiniteOn_sheet` of `AETHypotheses.lean`), hence finitely many wK and finitely many cones. It is not locally finite at an isotropic ray of K whose stabilizer in W is infinite, which is why U is the open cone. Catalogue items whose formal content this task gives: `polyhedral-fans.fan`, `polyhedral-fans.from-cones`, `lorentzian-lattices.coxeter-fan`.",
+      "prerequisites": [
+        "T513"
+      ],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/RationalPolyhedralCone.lean`, `just test-file LeanCategories/Lattices/Valued/WythoffFunctor.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T510",
+      "description": "The functor (seventh part of T006). Define `wythoffFunctor : FoldedChamberDatumCat \u2964 RationalFanCat`, D \u21a6 `D.wythoffFan`: an isomorphism \u03c6 restricts to M^\u03c3 \u2245 M\u2032^{\u03c3\u2032} and carries R_f to R\u2032_f and J to J\u2032, hence maximalCone to maximalCone and W to W\u2032; prove `map_id` and `map_comp`. Prove `coxeterFan_refines`: every cone of the fan for J = \u2205 (the Coxeter fan) lies in a cone of the fan for J, so the identity of M^\u03c3 is a morphism of rational fans. In new `WythoffFunctorTests.lean`, for E\u2081\u2080(2) with \u03c3 = 1: J = \u2205 gives maximalCone = K; J = {r} gives maximalCone = K \u222a s_r K; the invariance under a simple reflection and local finiteness at `e10InteriorPoint`. Catalogue items whose formal content this task gives: `polyhedral-fans.fan-morphism`, `polyhedral-fans.refines`.",
+      "prerequisites": [
+        "T509"
+      ],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/WythoffFunctor.lean`, `just test-file LeanCategories/Lattices/Valued/WythoffFunctorTests.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {
       "id": "T007",
-      "description": "[US3] #24: the comparison of the functor of T006 with the coarsened family of 002 T121",
-      "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
+      "description": "[US3] #24. Comparison with the coarsened family of lean-categories 002 T121 v5.457. That family, `WythoffCoarseningDatum.coarsenedCones`, is built from a Mathlib `RootPairing.Base`, whose simple roots are linearly independent; the family of T508 allows dependent walls, which occur when the chamber is not a simplex. Prove `coarsenedCones_eq`: if E is a `WythoffCoarseningDatum` on the real form of M^\u03c3 whose simple roots are R_f with coroots 2(r, \u00b7)/(r, r) and whose inactive set is J, then `E.maximalCone = D.maximalCone` and `E.coarsenedCones = D.coarsenedCones`. State in the docstrings of both that T508 extends the family of 002 and that they agree on the common domain. Apply the theorem to the Lorentzian example of `WythoffInfiniteParabolicExample.lean` when its inactive set is elliptic, and otherwise record in its docstring that its W_J is infinite and it is outside the domain of `FoldedChamberDatum`.",
+      "prerequisites": [
+        "T510"
+      ],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "`just test-file LeanCategories/Lattices/Valued/WythoffGeometric.lean`, `just test-file LeanCategories/Lattices/Valued/WythoffFunctorTests.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {
       "id": "T008",
-      "description": "[P] [US4] #24 FR-006: the open immersion $U_\\tau \\hookrightarrow U_\\sigma$ of a face",
-      "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
+      "description": "[P] [US4] #24 FR-006 (first part). Lattice points of the dual cone (research D4, FOUNDATIONS Def. 59.1). The existing `coneDual \u03c3` is a cone in `Module.Dual \u211a V` and `affineToricRing \u03c3` is the semigroup algebra of all its rational points, which is not k[\u03c3^\u2228 \u2229 M]. For a lattice `N` with `i : N \u2192+ V` (rank N = dim V) and M := `Module.Dual \u2124 N`, define `latticeDual i \u03c3 : AddSubmonoid M` := {m | \u2200 v \u2208 \u03c3, 0 \u2264 m(v)} (m extended to V over \u211a), `toricRing k i \u03c3 := AddMonoidAlgebra k (latticeDual i \u03c3)` and `affineToricChart k i \u03c3 := Spec (CommRingCat.of (toricRing k i \u03c3))`. Prove: (1) `latticeDual_fg` (Gordan's lemma) for a toric cone \u03c3 (`IsToricCone i \u03c3`): S_\u03c3 is a finitely generated monoid (the lattice points of the compact zonotope \u03a3 [0,1] m_j for generators m_j of \u03c3^\u2228 generate); (2) for a face \u03c4 = \u03c3 \u2229 m\u2080^\u22a5 with m\u2080 \u2208 S_\u03c3, `latticeDual_face`: S_\u03c4 = S_\u03c3 + \u2124_{\u22650}(\u2212m\u2080). Write `AffineToricTests.lean` with the cone of \u2119\u00b2 spanned by e\u2081, e\u2082: S_\u03c3 = \u2115\u00b2 and the face \u211d_{\u22650}e\u2081 gives S_\u03c4 = \u2115 \u00d7 \u2124. Catalogue items whose formal content this task gives: `rational-cones.dual`, `rational-cones.to-monoids`, `toric-varieties.affine`.",
+      "prerequisites": [
+        "T007"
+      ],
+      "requirements": [
+        "FR-006"
+      ],
+      "acceptance": "`just test-file LeanCategories/AlgebraicGeometry/Toric/AffineToric.lean`, `just test-file LeanCategories/AlgebraicGeometry/Toric/AffineToricTests.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T511",
+      "description": "The open immersion of a face (second part of T008). For a face \u03c4 \u227c \u03c3 with \u03c4 = \u03c3 \u2229 m\u2080^\u22a5, m\u2080 \u2208 S_\u03c3, prove that the inclusion k[S_\u03c3] \u2192 k[S_\u03c4] is the localization at \u03c7^{m\u2080} (`IsLocalization.Away (\u03c7^{m\u2080}) (toricRing k i \u03c4)`, from `latticeDual_face`), hence `affineToricChartMap : affineToricChart k i \u03c4 \u27f6 affineToricChart k i \u03c3` is an open immersion by Mathlib `AlgebraicGeometry.IsOpenImmersion.of_isLocalization`; prove its identity and composition laws. Every face of a toric cone has such an m\u2080 (a face is \u03c3 \u2229 m^\u22a5 for m in the relative interior of \u03c4^\u22a5 \u2229 \u03c3^\u2228, and a rational m can be scaled into M). Example: k[x, y] \u2192 k[x, y, y\u207b\u00b9] for the face \u211d_{\u22650}e\u2081. Catalogue items whose formal content this task gives: `toric-varieties.affine`.",
+      "prerequisites": [
+        "T008"
+      ],
+      "requirements": [
+        "FR-006"
+      ],
+      "acceptance": "`just test-file LeanCategories/AlgebraicGeometry/Toric/AffineToric.lean`, `just test-file LeanCategories/AlgebraicGeometry/Toric/AffineToricTests.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {
       "id": "T009",
-      "description": "[US4] #24 FR-007: $X_\\Sigma$ as the colimit over the face diagram of a fan",
-      "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
+      "description": "[US4] #24 FR-007 (first part). The toric scheme of a fan (FOUNDATIONS Def. 59.2). In new `AlgebraicGeometry/Toric/ToricScheme.lean` build `Fan.toricScheme k \u03a6` by Mathlib `AlgebraicGeometry.Scheme.GlueData`: index set the cones of \u03a6, U_\u03c3 := `affineToricChart k i \u03c3`, V_{\u03c3\u03c4} := the chart of \u03c3 \u2229 \u03c4 (a face of both, field `inf_isFaceOf_left`) with its open immersions of T511, transition maps the identity of U_{\u03c3\u2229\u03c4}; the cocycle condition holds because all maps are induced by inclusions of monoids. Separatedness: prove S_{\u03c3\u2229\u03c4} = S_\u03c3 + S_\u03c4 (separation lemma: \u03c3 and \u03c4 are separated by an m \u2208 \u03c3^\u2228 \u2229 (\u2212\u03c4)^\u2228 \u2229 M with \u03c3 \u2229 m^\u22a5 = \u03c3 \u2229 \u03c4 = \u03c4 \u2229 m^\u22a5), so U_{\u03c3\u2229\u03c4} \u2192 U_\u03c3 \u00d7_k U_\u03c4 is a closed immersion, and conclude `Fan.toricScheme_isSeparated`. Prove that the glued scheme is the colimit of `Fan.affineToricDiagram` rebuilt on the charts `affineToricChart` (`toricScheme_isColimit`). Catalogue items whose formal content this task gives: `toric-varieties.from-fan`, `toric-varieties.to-schemes`.",
+      "prerequisites": [
+        "T511"
+      ],
+      "requirements": [
+        "FR-007"
+      ],
+      "acceptance": "`just test-file LeanCategories/AlgebraicGeometry/Toric/ToricScheme.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T512",
+      "description": "\u2119\u00b2 from its fan (second part of T009). The fan of \u2119\u00b2 in \u2124\u00b2: rays e\u2081, e\u2082, \u2212e\u2081 \u2212 e\u2082, three maximal cones. Prove `toricScheme_P2 : Fan.toricScheme k fanP2 \u2245 ProjectiveSpace k 2` (`Schemes/Varieties.lean`) by matching the three charts with the standard affine opens D\u208a(x_i) of Proj k[x\u2080, x\u2081, x\u2082]: the cone spanned by e\u2081, e\u2082 has S_\u03c3 = \u2115\u00b2 with k[S_\u03c3] = k[x\u2081/x\u2080, x\u2082/x\u2080], and the transition maps agree. Write `ToricSchemeTests.lean` with this example.",
+      "prerequisites": [
+        "T009"
+      ],
+      "requirements": [
+        "FR-007"
+      ],
+      "acceptance": "`just test-file LeanCategories/AlgebraicGeometry/Toric/ToricScheme.lean`, `just test-file LeanCategories/AlgebraicGeometry/Toric/ToricSchemeTests.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {
       "id": "T010",
-      "description": "[US4] #24 FR-007: the covariant toric functor from fans to schemes over $k$ with its",
-      "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
+      "description": "[US4] #24 FR-007 (second part). The covariant toric functor (research D4). A morphism of fans \u03c6 : (N, \u03a6) \u2192 (N\u2032, \u03a6\u2032) (lattice map whose \u211a-extension carries each cone \u03c3 into a cone \u03c3\u2032) induces \u03c6^* : S_{\u03c3\u2032} \u2192 S_\u03c3 (m\u2032 \u21a6 m\u2032 \u2218 \u03c6), hence U_\u03c3 \u2192 U_{\u03c3\u2032}; these maps agree on overlaps (choose the smallest cone \u03c3\u2032 containing \u03c6(\u03c3), which exists because cones of \u03a6\u2032 meet in faces) and glue to `toricMorphism \u03c6 : Fan.toricScheme k \u03a6 \u27f6 Fan.toricScheme k \u03a6\u2032`. Define the category of fans (`FanCat`, finite fans of `RationalPolyhedralCone.lean` with these morphisms) and `toricFunctor k : FanCat \u2964 Over (Spec k)`; prove `map_id`, `map_comp`. Example in `ToricSchemeTests.lean`: the identity of the \u2119\u00b2 fan and the projection of the fan of \u2119\u00b9 \u00d7 \u2119\u00b9 onto the fan of \u2119\u00b9. Catalogue items whose formal content this task gives: `toric-varieties.morphisms`, `polyhedral-fans.fan-morphism`.",
+      "prerequisites": [
+        "T512"
+      ],
+      "requirements": [
+        "FR-007"
+      ],
+      "acceptance": "`just test-file LeanCategories/AlgebraicGeometry/Toric/ToricScheme.lean`, `just test-file LeanCategories/AlgebraicGeometry/Toric/ToricSchemeTests.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {
       "id": "T011",
-      "description": "[P] [US4] #8 FR-008: Looijenga pairs, their charge and the blowup theorems, read from",
-      "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
+      "description": "[P] [US4] #8 FR-008. Looijenga pairs (research D6; Gross\u2013Hacking\u2013Keel, *Mirror symmetry for log Calabi\u2013Yau surfaces I*, Publ. Math. IH\u00c9S 122 (2015), \u00a71). In new `AlgebraicGeometry/Toric/LooijengaPair.lean` define `LooijengaCycle`: n \u2265 1 and the self-intersections d : Fin n \u2192 \u2124 of the components D_i of the anticanonical cycle, with `selfIntersection` D\u00b2 := \u03a3 d_i + 2n for n \u2265 2 (adjacent components meet once; for n = 2 the two components meet twice) and D\u00b2 := d\u2080 for n = 1 (an irreducible nodal curve); `charge` Q := 12 \u2212 D\u00b2 \u2212 n. Operations: `cornerBlowup i` (blow up the node D_i \u2229 D_{i+1}: insert \u22121 between them and lower d_i and d_{i+1} by 1; for n = 1 the new cycle is (d\u2080 \u2212 4, \u22121)) and `interiorBlowup i` (blow up a smooth point of D: lower d_i by 1). Prove `charge_cornerBlowup`: Q is unchanged (D\u00b2 drops by 1, n rises by 1), and `charge_interiorBlowup`: Q rises by 1 (D\u00b2 drops by 1). Examples: \u2119\u00b2 with the triangle (1, 1, 1): D\u00b2 = 9, Q = 0; F_a with (a, 0, \u2212a, 0): D\u00b2 = 8, Q = 0. Define `toricCycle` of a smooth complete 2-dimensional fan with rays v_1, \u2026, v_n in cyclic order by v_{i\u22121} + v_{i+1} = \u2212d_i v_i, and prove `charge_toricCycle_P2`, `charge_toricCycle_hirzebruch`. The geometric pair (Y, D) with Y a smooth projective rational surface is not built here; its catalogue tasks use these declarations for the numerical invariants. Catalogue items whose formal content this task gives: `algebraic-surfaces.looijenga-pair`, `algebraic-surfaces.corner-blow-up`.",
+      "prerequisites": [
+        "T010"
+      ],
+      "requirements": [
+        "FR-008"
+      ],
+      "acceptance": "`just test-file LeanCategories/AlgebraicGeometry/Toric/LooijengaPair.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {
       "id": "T012",
-      "description": "FR-009: registry rows for folded chamber data, fans, toric schemes and Looijenga",
-      "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
+      "description": "FR-009. Registry rows for the four categories of this feature with their structural functors: folded chamber data (`FoldedChamberDatumCat`, forgetful functor to lattices; new `Catalogue/Semantics/Lattices/Valued/FoldedChamberData.lean`), rational fans and fans (`RationalFanCat`, `FanCat`, the inclusion of finite fans), toric schemes (`toricFunctor k`, in `Catalogue/Semantics/Algebra/Schemes.lean`) and Looijenga cycles (the free category `CategoryTheory.Paths` on the quiver with vertices `LooijengaCycle` and one arrow per corner or interior blowup, in the same file). Follow the form of the existing rows in those directories. Check: `Catalogue/Registry/SnapshotTests.lean` lists the four rows.",
+      "prerequisites": [
+        "T011"
+      ],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "`just test-file LeanCategories/Catalogue/Registry/SnapshotTests.lean` report no error, no `sorry`, no deprecated name and no lint warning; the snapshot test lists the four rows. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {
       "id": "T013",
-      "description": "Update the \"Lean realization status\" paragraphs of `FOUNDATIONS.md` \u00a7\u00a758\u201360 that this",
-      "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
+      "description": "Update the \"Lean realization status\" paragraphs of `FOUNDATIONS.md` \u00a7\u00a758\u201360 that this feature changes (research D6 of lean-categories 003): \u00a758 names `RationalFan`, `FanCat` and `wythoffFan`; \u00a759 names `latticeDual`, `affineToricChart`, `Fan.toricScheme` and `toricFunctor`; \u00a760 names `foldingChamberTheorem`, `IsElliptic`, `IsParabolic` and `vinberg`. Each named declaration exists at this revision.",
+      "prerequisites": [
+        "T012"
+      ],
+      "requirements": [
+        "FR-010"
+      ],
+      "acceptance": "`grep` finds each declaration named in \u00a7\u00a758\u201360 in `LeanCategories/`; `just test-commit` passes.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {
       "id": "T014",
-      "description": "Milestone: every requirement of the spec holds, the success-criteria table is measured",
-      "prerequisites": [],
-      "requirements": [],
-      "acceptance": "see spec.md and plan.md",
-      "expected_evidence": "verification output"
+      "description": "Feature gate: every requirement of spec.md holds, the success-criteria table is measured at the milestone revision (SC-001 to SC-006) and written into the spec. Performs no other work.",
+      "prerequisites": [
+        "T013"
+      ],
+      "requirements": [
+        "FR-010"
+      ],
+      "acceptance": "`just test-push` passes; spec.md records the measured success criteria.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     }
   ]
 }
