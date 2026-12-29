@@ -8,3 +8,4 @@
 {"unit": "008/T001", "at": "2026-12-26T05:45:33Z", "what": "landing", "sha": "b4b595d803c5f1748ac52445e4086968494dfb95", "run": "land-1798263990602"}
 {"unit": "008/T001", "at": "2026-12-26T06:00:33Z", "what": "landed", "sha": "b4b595d803c5f1748ac52445e4086968494dfb95"}
 {"unit": "008/T001", "at": "2026-12-26T06:00:33Z", "what": "on main"}
+{"unit": "008/T001", "at": "2026-12-29T13:30:04Z", "what": "writing", "slot": "lane-1", "writer": "deepseek/deepseek-v4.1-flash", "chat": "chat-c632188635"}
