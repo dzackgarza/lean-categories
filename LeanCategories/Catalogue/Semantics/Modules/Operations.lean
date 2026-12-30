@@ -51,12 +51,14 @@ namespace CasCatalogue
 
 namespace CategoryId
 def ideals : CategoryId := ⟨"cat.ideals_r"⟩
+def twoSidedIdeals : CategoryId := ⟨"cat.two_sided_ideals_r"⟩
 def coreSubobjectsModules : CategoryId := ⟨"cat.core_subobjects_modules_r"⟩
 def quotientsModules : CategoryId := ⟨"cat.quotients_modules_r"⟩
 end CategoryId
 
 namespace FunctorId
 def modulesAnnihilator : FunctorId := ⟨"fun.modules.annihilator"⟩
+def modulesTwoSidedAnnihilator : FunctorId := ⟨"fun.modules.two_sided_annihilator"⟩
 def arrowsModulesImage : FunctorId := ⟨"fun.arrows_modules.image"⟩
 def subobjectsModulesForget : FunctorId := ⟨"fun.subobjects_modules.forget"⟩
 def subobjectsModulesDomain : FunctorId := ⟨"fun.subobjects_modules.domain"⟩
@@ -124,7 +126,10 @@ theorem scalarAction_reindex {R S : RingCat.{u}} (φ : R ⟶ S)
     (congrArg End.asHom (ModuleCat.smul_restrictScalars φ.hom r N)) n
 
 def Ideals : CategoryExpr := .atom CategoryId.ideals
+def TwoSidedIdeals : CategoryExpr := .atom CategoryId.twoSidedIdeals
 def AnnihilatorExpr : FunctorExpr CoreModules Ideals := .atomic FunctorId.modulesAnnihilator
+def TwoSidedAnnihilatorExpr : FunctorExpr CoreModules TwoSidedIdeals :=
+  .atomic FunctorId.modulesTwoSidedAnnihilator
 def ImageExpr : FunctorExpr ArrowsModules SubobjectsModules :=
   .atomic FunctorId.arrowsModulesImage
 def SubobjectsForgetExpr : FunctorExpr SubobjectsModules Constructed.SubobjectsSets :=
@@ -153,7 +158,12 @@ noncomputable section
 
 /-- The ideals of `R`, as a discrete category. -/
 def idealsCategory (R : RingCat.{u}) : ObjCat.{u, u} := Cat.of (Discrete (Ideal R))
+/-- The two-sided ideals of `R`, as a discrete category. -/
+def twoSidedIdealsCategory (R : RingCat.{u}) : ObjCat.{u, u} :=
+  Cat.of (Discrete (TwoSidedIdeal R))
 def idealsRealization (R : RingCat.{u}) : CategoryRealization Ideals (idealsCategory R) := {}
+def twoSidedIdealsRealization (R : RingCat.{u}) :
+    CategoryRealization TwoSidedIdeals (twoSidedIdealsCategory R) := {}
 
 /-- `Ann_R : Core(Mod_R) ⥤ Disc(Ideal R)`. -/
 def annihilatorDeclaration (R : RingCat.{u}) : coreModulesCategory R ⥤ idealsCategory R :=
@@ -162,6 +172,16 @@ def annihilatorRealization (R : RingCat.{u}) :
     FunctorRealization AnnihilatorExpr (coreModulesCategory R) (idealsCategory R)
       (annihilatorDeclaration R) :=
   { sourceRealization := coreModulesRealization R, targetRealization := idealsRealization R }
+
+/-- `Ann_R : Core(Mod_R) ⥤ Disc(TwoSidedIdeal R)`. -/
+def twoSidedAnnihilatorDeclaration (R : RingCat.{u}) :
+    coreModulesCategory R ⥤ twoSidedIdealsCategory R :=
+  LeanCategories.Modules.twoSidedAnnihilatorFunctor.{u, u} R
+def twoSidedAnnihilatorRealization (R : RingCat.{u}) :
+    FunctorRealization TwoSidedAnnihilatorExpr (coreModulesCategory R)
+      (twoSidedIdealsCategory R) (twoSidedAnnihilatorDeclaration R) :=
+  { sourceRealization := coreModulesRealization R
+    targetRealization := twoSidedIdealsRealization R }
 
 /-- The abelian image is the kernel of the cokernel projection, retaining that inclusion.
 This is `Abelian.image`, not a separately chosen image presentation. -/
@@ -597,11 +617,21 @@ normalized_registry .method
 normalized_registry .category
   { id := CategoryId.ideals, declaration := `CasCatalogue.Modules.Operations.idealsCategory
     expression := Ideals, realization := `CasCatalogue.Modules.Operations.idealsRealization }
+normalized_registry .category
+  { id := CategoryId.twoSidedIdeals
+    declaration := `CasCatalogue.Modules.Operations.twoSidedIdealsCategory
+    expression := TwoSidedIdeals
+    realization := `CasCatalogue.Modules.Operations.twoSidedIdealsRealization }
 normalized_registry .functor
   { id := FunctorId.modulesAnnihilator, source := CoreModules, target := Ideals
     declaration := `CasCatalogue.Modules.Operations.annihilatorDeclaration
     realization := `CasCatalogue.Modules.Operations.annihilatorRealization
     expression := AnnihilatorExpr }
+normalized_registry .functor
+  { id := FunctorId.modulesTwoSidedAnnihilator, source := CoreModules, target := TwoSidedIdeals
+    declaration := `CasCatalogue.Modules.Operations.twoSidedAnnihilatorDeclaration
+    realization := `CasCatalogue.Modules.Operations.twoSidedAnnihilatorRealization
+    expression := TwoSidedAnnihilatorExpr }
 normalized_registry .functor
   { id := FunctorId.arrowsModulesImage, source := ArrowsModules, target := SubobjectsModules
     declaration := `CasCatalogue.Modules.Operations.imageDeclaration

@@ -71,7 +71,7 @@ Agent: open-high
 Paths: LeanCategories/Catalogue/Semantics/Modules/Operations.lean, LeanCategories/Modules/PublishedCorrectionsTests.lean
 Budget: 2h
 Agent: weaker
-- [ ] T19002 id = "T19002"
+- [x] T19002 id = "T19002"
     order = 4
     prerequisites = ["T19016"]
     requirements = []
