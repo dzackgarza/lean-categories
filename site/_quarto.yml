@@ -1,7 +1,12 @@
 project:
   type: website
   output-dir: _site
-
+  resources:
+    - literature-links/foundational.jsonl
+    - literature-links/record.js
+  render:
+    - '**/*.md'
+    - '**/*.qmd'
 website:
   title: "lean-categories · corpus"
   description: "Graduate mathematics, statement by statement, against Lean."
@@ -267,7 +272,6 @@ website:
   page-footer:
     left: "Generated from the project's reference notes by `site/build.py`."
     right: "The Lean is the authority; where this site differs, the Lean is right."
-
 format:
   html:
     theme:
@@ -281,3 +285,5 @@ format:
       body-width: 900px
     css: styles.css
     link-external-newwindow: true
+    filters:
+      - correspondence.lua
