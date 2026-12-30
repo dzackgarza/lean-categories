@@ -20,7 +20,11 @@ public meta import LeanCategories.Catalogue.Semantics.Foundation.Cardinality
 Mathlib's preorder-category instance gives a unique arrow `α ⟶ β` exactly when `α ≤ β`.
 The monotone map `Ordinal.card` sends each ordinal to its cardinality and each comparison
 to the induced cardinal comparison. Ordinary ordinal arithmetic is supplied by Mathlib's
-`Ordinal` operations; it does not preserve both order variables as a bifunctor.
+`Ordinal` operations. Addition and multiplication are monotone in both variables, hence functors
+of two variables on this category (`LeanCategories/Foundation/OrdinalArithmeticFunctors.lean`).
+The power `α ^ β` is monotone in `α`, and in `β` when `1 ≤ α`; it is not monotone in `β` at
+`α = 0`, since `0 ^ 0 = 1` and `0 ^ 1 = 0`
+(`LeanCategories/Foundation/OrdinalPowerFunctors.lean`).
 -/
 
 open CategoryTheory

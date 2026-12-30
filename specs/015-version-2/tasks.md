@@ -40,7 +40,7 @@ Agent: open-high
 Paths: LeanCategories/Catalogue/Semantics/Foundation/Ordinals.lean, LeanCategories/Foundation/OrdinalArithmeticFunctorsTests.lean, LeanCategories/All.lean
 Budget: 1h
 Agent: weaker
-- [ ] T19001 id = "T19001"
+- [x] T19001 id = "T19001"
     order = 2
     prerequisites = ["T19014", "T19015"]
     requirements = []

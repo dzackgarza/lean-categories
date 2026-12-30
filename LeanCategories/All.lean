@@ -328,6 +328,9 @@ public import LeanCategories.Foundation.Cardinality
 public import LeanCategories.Foundation.Sets
 public import LeanCategories.Foundation.WellOrderedSets
 public import LeanCategories.Foundation.EnumeratedMonotone
+public import LeanCategories.Foundation.OrdinalArithmeticFunctors
+public import LeanCategories.Foundation.OrdinalPowerFunctors
+public import LeanCategories.Foundation.OrdinalArithmeticFunctorsTests
 public import LeanCategories.Catalogue.Semantics.Foundation.WellOrderedSets
 public import LeanCategories.Catalogue.Semantics.Foundation.WellOrderedSetsRegistration
 public import LeanCategories.Catalogue.Registry.PropertySubcategoryAtomTests
