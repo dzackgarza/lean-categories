@@ -48,3 +48,9 @@ supportInterpreter = true
 name = "lean-categories-reference-graph"
 root = "LeanCategories.Tools.ReferenceGraphMain"
 supportInterpreter = true
+
+[[lean_exe]]
+name = "cas-catalogue-snapshot"
+root = "LeanCategories.Catalogue.Registry.SnapshotMain"
+supportInterpreter = true
+needs = ["+LeanCategories.All:leanArts"]

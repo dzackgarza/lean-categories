@@ -444,7 +444,8 @@ normalized_registry .category
   { id := CategoryId.pointedSets
     declaration := `CasCatalogue.Algebra.Automorphisms.Registration.pointedSetsCategory
     expression := PointedSets
-    realization := `CasCatalogue.Algebra.Automorphisms.Registration.pointedSetsRealization }
+    realization := `CasCatalogue.Algebra.Automorphisms.Registration.pointedSetsRealization
+    name := "PointedSets" }
 normalized_registry .category
   { id := CategoryId.corePointedSets
     declaration := `CasCatalogue.Algebra.Automorphisms.Registration.corePointedSetsCategory
@@ -511,7 +512,8 @@ normalized_registry .functor
     realization :=
       `CasCatalogue.Algebra.Automorphisms.Registration.pointedSetsProjectionRealization
     expression := PointedSetsProjectionExpr
-    structural := true }
+    structural := true
+    name := "PointedProjection" }
 normalized_registry .functor
   { id := FunctorId.corePointedSetsStabilizer, source := CorePointedSets
     target := Algebra.Subgroups.SubobjectsGroups

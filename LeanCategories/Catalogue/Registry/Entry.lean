@@ -534,6 +534,9 @@ structure FunctorEntry where
   (`∫ Mod → Ring`, `Bil → ∫ Mod` by values), which reads a parameter of the object rather than
   an object it *is*: a module is not a ring, so it must not inherit the ring's cardinality. -/
   structural : Bool := false
+  /-- The name of the functor in the surface language; empty when the language has no name for
+  it. -/
+  name : String := ""
   deriving Repr
 
 /-- Identifier of a directly applied, parameterized construction. -/

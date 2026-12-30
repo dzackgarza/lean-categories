@@ -92,6 +92,75 @@ elaboration time. -/
 def snapshot : Lean.CoreM RegistrySnapshot :=
   return ofState (← semanticState)
 
+/-- The constructor name of the kind of a row. -/
+def _root_.CasCatalogue.SemanticEntry.kindName : SemanticEntry → String
+  | .category _ => "category"
+  | .categoryFamily _ => "categoryFamily"
+  | .classifier _ => "classifier"
+  | .functor _ => "functor"
+  | .opaque _ => "opaque"
+  | .fibration _ => "fibration"
+  | .constructor _ => "constructor"
+  | .presentation _ => "presentation"
+  | .construction _ => "construction"
+  | .method _ => "method"
+  | .property _ => "property"
+  | .lift _ => "lift"
+  | .cell _ => "cell"
+  | .limit _ => "limit"
+  | .adjunction _ => "adjunction"
+  | .object _ => "object"
+  | .literal _ => "literal"
+  | .numeral _ => "numeral"
+  | .graphLiteral _ => "graphLiteral"
+  | .morphism _ => "morphism"
+  | .operation _ => "operation"
+  | .inclusion _ => "inclusion"
+  | .powerObject _ => "powerObject"
+  | .subsetLiteral _ => "subsetLiteral"
+  | .binder _ => "binder"
+
+/-- The surface name of a row, or the empty string for a row or kind without one. -/
+def _root_.CasCatalogue.SemanticEntry.surfaceName : SemanticEntry → String
+  | .category e => e.name
+  | .functor e => e.name
+  | .presentation e => e.name
+  | .construction e => e.name
+  | .method e => e.name
+  | .property e => e.name
+  | .object e => e.name
+  | .morphism e => e.name
+  | .operation e => e.name
+  | _ => ""
+
+open Lean Meta in
+/-- The lines of the printed snapshot: `[`, one JSON object for each row, sorted by kind and then
+by stable identifier, and `]`. A row has the keys `kind`, `id`, `name`, `declarations` and
+`types`, in this order; a type is printed with `pp.fullNames` and `pp.universes`. -/
+def snapshotLines : CoreM (Array String) := do
+  let snap ← snapshot
+  let rows := snap.entries.qsort fun a b =>
+    a.kindName < b.kindName || (a.kindName == b.kindName && a.stableId < b.stableId)
+  let strings (xs : Array String) : String := (Json.arr (xs.map Json.str)).compress
+  let rendered ← MetaM.run' do
+    rows.mapM fun entry => do
+      let declarations := entry.declarations
+      let types ← declarations.mapM fun declaration => do
+        let info ← getConstInfo declaration
+        let format ← withOptions
+          (fun o => (o.setBool `pp.fullNames true).setBool `pp.universes true)
+          (ppExpr info.type)
+        pure (format.pretty 1000000)
+      pure <| "{" ++
+        "\"kind\":" ++ (Json.str entry.kindName).compress ++
+        ",\"id\":" ++ (Json.str entry.stableId).compress ++
+        ",\"name\":" ++ (Json.str entry.surfaceName).compress ++
+        ",\"declarations\":" ++ strings (declarations.map toString) ++
+        ",\"types\":" ++ strings types ++ "}"
+  let count := rendered.size
+  let body := rendered.mapIdx fun i line => if i + 1 < count then line ++ "," else line
+  return #["["] ++ body ++ #["]"]
+
 end RegistrySnapshot
 
 end CasCatalogue
