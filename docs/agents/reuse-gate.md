@@ -84,6 +84,22 @@ The website exposes direct `curl` examples and generated-client snippets from th
 OpenAPI document. Prefer those upstream instructions over copying their API contract
 into this repository.
 
+For a numbered source unit, query its literature correspondences alongside code search.
+Use the source DOI, ISBN or stable work identifier with the printed locator, then query
+the work alone. Providers sometimes attach a result to an entire book or use a different
+edition's numbering. Search alternative formulations in code, open the cited declaration at
+its recorded revision, and reverse the lookup using its repository, revision and qualified
+name. Inspect source hypotheses, proof dependencies, license and project importability.
+Record newly established routes in the canonical mapping row with the specific remaining
+comparison when only a clause matches. A provider's relation is its own assertion.
+Zero records at a printed locator leave the mathematical question open.
+
+```sh
+python scripts/formalization_corpus.py literature --work 10.1007/978-1-4757-3849-0 --locator II.7.14
+python scripts/formalization_corpus.py literature --work 10.1007/978-1-4757-3849-0
+python scripts/formalization_corpus.py literature --repository google-deepmind/formal-papers --revision 7308d778fb017668cbed66cd6ebb2cd693f6d181 --declaration AlgebraicGeometry.IsBlowupAlong.lift
+```
+
 For mapping work, vary the query rather than treating one zero-result string as exhaustion. The linked API documentation and OpenAPI contract are authoritative for query syntax and options. Search the full corpus first; narrowing filters refine a candidate family and must not prematurely shrink discovery.
 
 ### Indexes and search surfaces
