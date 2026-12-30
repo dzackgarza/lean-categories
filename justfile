@@ -395,6 +395,16 @@ test-push:
     ' _ "$refs"
 
 [private]
+test-registry-consumer:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export LEAN_ADMISSION_BOUNDARY=delivery
+    export LEAN_ADMISSION_BUDGET="${LEAN_GATE_BUDGET:-1h}"
+    export BUILD_TIMING_INPUT="Integration/RegistryConsumer"
+    scripts/beam-release-workspace.sh
+    scripts/lean-admission.sh scripts/build-timing.sh --log bash -c 'cd Integration/RegistryConsumer && lake exe cache get && lake build --no-ansi'
+
+[private]
 site-build:
     @python3 site/build.py
 

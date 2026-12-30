@@ -626,4 +626,61 @@ theorem coreMaps : CoreMaps.{u} where
     rw [mk_fin, mk_fin] at h
     exact absurd (Nat.cast_injective h) (by decide)
 
+/-! ## T011 -/
+
+/-- The initial publication of feature 010: the eight checks of T001 to T008, the check of
+`coreMaps`, and the equation `plan = target` of each of the twelve published bodies.
+
+Some statements of these checks assert only existence or impossibility, not an operation
+that can be computed: `finiteCardinalEquiv` is an equivalence whose existence is a law,
+`selectPoint_not_iso` says that the two point functors of `cosliceTwo` are not naturally
+isomorphic, and `no_point_of_every_finite_set` says that no choice of a point is natural in
+every finite set. They are laws, and a consumer reads them as such. -/
+structure InitialPublication : Prop where
+  publicFiniteInputs : PublicFiniteInputs.{u, v}
+  chosenCoproductLaws : ChosenCoproductLaws.{u}
+  pointedConstructors : PointedConstructors
+  freePointingLaws : FreePointingLaws
+  forgettingCompositeLaws : ForgettingCompositeLaws
+  chosenProductLaws : ChosenProductLaws.{u}
+  parallelRouteComparisons : ParallelRouteComparisons
+  domainAndIdentityControls : DomainAndIdentityControls.{u}
+  coreMaps : CoreMaps.{u}
+  sumMap_plan : @sumMapPlan.{u} sumInl sumInr copair compose = @sumMap.{u}
+  freePointing_plan : freePointingPlan = freePointing
+  freePointingCarrier_plan :
+    freePointingCarrierPlan freePointing pointedSetsProjectionDeclaration = freePointingCarrier
+  prodMap_plan : @prodMapPlan.{u} prodFst prodSnd pair compose = @prodMap.{u}
+  pointedProduct_plan : pointedProductPlan pair selectedPoint = pointedProduct
+  pointedProductMap_plan : @pointedProductMapPlan = @pointedProductMap
+  selectPoint0_plan : selectPoint0Plan = selectPoint0
+  selectPoint1_plan : selectPoint1Plan = selectPoint1
+  cosliceComponent0_plan : cosliceComponent0Plan identity = cosliceComponent0
+  cosliceComponent1_plan : cosliceComponent1Plan identity = cosliceComponent1
+  cosliceComponent01_plan : cosliceComponent01Plan identity = cosliceComponent01
+  finiteCardinality_plan : finiteCardinalityPlan.{u} setsCardinality = finiteCardinality
+
+theorem initialPublication : InitialPublication.{u, v} where
+  publicFiniteInputs := publicFiniteInputs
+  chosenCoproductLaws := chosenCoproductLaws
+  pointedConstructors := pointedConstructors
+  freePointingLaws := freePointingLaws
+  forgettingCompositeLaws := forgettingCompositeLaws
+  chosenProductLaws := chosenProductLaws
+  parallelRouteComparisons := parallelRouteComparisons
+  domainAndIdentityControls := domainAndIdentityControls
+  coreMaps := coreMaps
+  sumMap_plan := sumMapPlan_correct
+  freePointing_plan := freePointingPlan_correct
+  freePointingCarrier_plan := freePointingCarrierPlan_correct
+  prodMap_plan := prodMapPlan_correct
+  pointedProduct_plan := pointedProductPlan_correct
+  pointedProductMap_plan := pointedProductMapPlan_correct
+  selectPoint0_plan := selectPoint0Plan_correct
+  selectPoint1_plan := selectPoint1Plan_correct
+  cosliceComponent0_plan := cosliceComponent0Plan_correct
+  cosliceComponent1_plan := cosliceComponent1Plan_correct
+  cosliceComponent01_plan := cosliceComponent01Plan_correct
+  finiteCardinality_plan := finiteCardinalityPlan_correct
+
 end CasCatalogue.Foundation.PublicTransportChecks
