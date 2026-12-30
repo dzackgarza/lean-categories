@@ -144,7 +144,7 @@ Agent: frontier
 Paths: LeanCategories/Catalogue/Registry/Entry.lean, LeanCategories/Catalogue/Registry/Semantic.lean, LeanCategories/Catalogue/Registry/Snapshot.lean, LeanCategories/Catalogue/Registry/SnapshotMain.lean, LeanCategories/Catalogue/Registry/TransportNameProbes.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean, LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean, LeanCategories/All.lean, lakefile.toml, specs/010-public-api-functorial-transport/**
 Budget: 2h
 Agent: weaker
-- [ ] T024 id = "T024"
+- [x] T024 id = "T024"
     order = 10
     prerequisites = ["T008", "dzackgarza/ai-review-ci#589:T009"]
     requirements = ["FR-002", "FR-012"]
@@ -157,7 +157,7 @@ Agent: weaker
 Paths: LeanCategories/Demo/PointedSets.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransport.lean, LeanCategories/Catalogue/Semantics/Foundation/PublicTransportChecks.lean, LeanCategories/Catalogue/Registry/TransportNameProbes.lean, FOUNDATIONAL_DEFINITIONS.tsv, corpus/foundational-corpus-mapping-*.md, specs/010-public-api-functorial-transport/**
 Budget: 3h
 Agent: weaker
-- [ ] T025 id = "T025"
+- [x] T025 id = "T025"
     order = 11
     prerequisites = ["T024", "T042"]
     requirements = ["FR-001", "FR-002", "FR-005", "FR-012"]
