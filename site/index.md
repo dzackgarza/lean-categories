@@ -33,6 +33,8 @@ request links to the code.
 
 ## Where to start
 
+[Browse source-unit correspondences](literature-links/index.qmd) · [Download the complete Literature Links JSONL](literature-links/foundational.jsonl)
+
 - [Every book](coverage.md) — what each one contains and how far it has been checked.
 - [The reading list](corpus.md) — which books, which editions, and the order they
   are read in.

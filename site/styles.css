@@ -1,7 +1,4 @@
-/* A page here is a chapter of a mathematics book: a run of numbered statements,
-   each with its location in the source and, where the chapter has been swept,
-   the Lean declaration that owns it. The statement is the content; everything
-   else on the entry is apparatus and is styled to stay out of its way. */
+
 
 :root {
   --corpus-rule: #e3e6ea;
@@ -27,11 +24,9 @@ body.quarto-dark {
   --route-unmatched: #f28b82;
 }
 
-/* Units ------------------------------------------------------------------- */
 
-/* Each unit opens with its kind and short name: "Theorem: Theorem 28.1
-   (transitivity)". They run dense down the page, so they are set smaller than
-   an ordinary section heading and separated by a rule rather than by space. */
+
+
 main h3 {
   font-size: 1.05rem;
   font-weight: 600;
@@ -41,7 +36,7 @@ main h3 {
   border-top: 1px solid var(--corpus-rule);
 }
 
-/* A unit linked to from elsewhere marks itself on arrival. */
+
 main h3:target {
   border-top-color: var(--route-owned);
 }
@@ -55,7 +50,7 @@ main h3:target::before {
   background: var(--route-owned);
 }
 
-/* Where it is in the book, what it comes after, and how it routed. */
+
 .unit-meta {
   font-size: 0.82rem;
   color: var(--corpus-quiet);
@@ -75,8 +70,7 @@ main h3:target::before {
   text-underline-offset: 0.15em;
 }
 
-/* The Lean verdict sits in a panel, so a reader scanning for formalization
-   state can find it without reading the mathematics, and the reverse. */
+
 .unit-lean {
   border-left: 3px solid var(--corpus-panel-edge);
   background: var(--corpus-panel);
@@ -97,9 +91,9 @@ main h3:target::before {
   margin-bottom: 0.5rem;
 }
 
-/* Routes ------------------------------------------------------------------ */
 
-/* Colour carries the verdict, so a chapter's state reads before its prose. */
+
+
 [class^="route-"] code {
   font-weight: 600;
   background: none;
@@ -113,9 +107,9 @@ main h3:target::before {
 .route-reference-port code { color: var(--route-ported); }
 .route-unmatched code { color: var(--route-unmatched); }
 
-/* Tables ------------------------------------------------------------------ */
 
-/* Summary tables only: chapter listings and route counts. */
+
+
 main table {
   font-size: 0.88rem;
   border-collapse: collapse;
@@ -144,20 +138,19 @@ main th[align="right"] {
   width: 1%;
 }
 
-/* The first column of a summary table names a chapter or a book; without a
-   floor the counts squeeze it until the name wraps one letter per line. */
+
 main tbody td:first-child {
   min-width: 18rem;
 }
 
-/* Anything wider than the measure scrolls in its own box, never the page. */
+
 main .table-scroll {
   overflow-x: auto;
 }
 
-/* Page furniture ---------------------------------------------------------- */
 
-/* The line naming the source and block, above each chapter. */
+
+
 main > p:first-of-type {
   color: var(--corpus-quiet);
   margin-bottom: 1.1rem;
@@ -179,12 +172,29 @@ main > p:first-of-type {
   font-size: 0.82rem;
 }
 
-/* A statement whose record is broken says so, in the place the mathematics
-   should have been. It is not styled to be ignorable. */
+
 .unit-defect {
   border-left: 3px solid var(--route-unmatched);
   background: color-mix(in srgb, var(--route-unmatched) 8%, transparent);
   padding: 0.6rem 0.85rem;
   margin: 0.85rem 0;
   font-size: 0.88rem;
+}
+
+#source-units > a {
+  display: inline-block;
+  padding: .2rem .5rem .2rem 0;
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: 6rem;
+}
+
+#source-units > a:target {
+  font-weight: bold;
+}
+
+#source-units > section {
+  margin: .5rem 0 1.5rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid currentColor;
+  overflow-wrap: anywhere;
 }

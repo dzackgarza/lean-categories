@@ -1,0 +1,453 @@
+{
+  "FC01": {
+    "citation": {
+      "id": "FC01",
+      "type": "book",
+      "title": "Abstract Algebra",
+      "author": [
+        {
+          "family": "Dummit",
+          "given": "David Steven"
+        },
+        {
+          "family": "Foote",
+          "given": "Richard M."
+        }
+      ],
+      "ISBN": "978-0-471-45234-8",
+      "edition": "3rd ed",
+      "issued": {
+        "date-parts": [
+          [
+            2004
+          ]
+        ]
+      },
+      "publisher": "Wiley"
+    },
+    "attachment": "XIINH8MK",
+    "filename": "local-write-api-1783380265761-A4FFDNKB_extracted.md",
+    "sha256": "7b3b0246f998a195f755d59def2261db6a00de8c983557744de0dbf0984b72bc",
+    "lines": 32261
+  },
+  "FC02": {
+    "citation": {
+      "id": "FC02",
+      "type": "book",
+      "title": "Topology",
+      "author": [
+        {
+          "family": "Munkres",
+          "given": "James R."
+        }
+      ],
+      "ISBN": "978-0-13-181629-9",
+      "edition": "2nd ed",
+      "issued": {
+        "date-parts": [
+          [
+            2000
+          ]
+        ]
+      },
+      "publisher": "Prentice Hall"
+    },
+    "attachment": "CZQDCAJR",
+    "filename": "local-write-api-1783249491889-EEDYK7RG_extracted.md",
+    "sha256": "a7a0bc96a6fbae36b0e1c8b15a14108c2c7d5b85f9813c5605e18e04ac3fd0b7",
+    "lines": 18352
+  },
+  "FC03": {
+    "citation": {
+      "id": "FC03",
+      "type": "book",
+      "title": "Category theory in Context",
+      "author": [
+        {
+          "family": "Riehl",
+          "given": "Emily"
+        }
+      ],
+      "ISBN": "978-0-486-80903-8",
+      "issued": {
+        "date-parts": [
+          [
+            2016
+          ]
+        ]
+      },
+      "publisher": "Dover Publications"
+    },
+    "attachment": "NQXEU8HD",
+    "filename": "local-write-api-1783451282930-TIDLVIT4_extracted.md",
+    "sha256": "77aee45cc3c9db1e347490f96d2e15a8f65365f9338bb0807fe14ed015f66164",
+    "lines": 7843
+  },
+  "FC04": {
+    "citation": {
+      "id": "FC04",
+      "type": "book",
+      "title": "Introduction to Commutative Algebra",
+      "author": [
+        {
+          "family": "Atiyah",
+          "given": "Michael F."
+        },
+        {
+          "family": "Macdonald",
+          "given": "Ian G."
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            1969
+          ]
+        ]
+      },
+      "publisher": "Addison–Wesley"
+    },
+    "attachment": "JCFIJ7EH",
+    "filename": "local-write-api-1783448143508-XL7FDEDH_extracted.md",
+    "sha256": "da3204f65ef8af97023e76be5825b1e7816385cd214a6ac83873b1cba19fc0e4",
+    "lines": 4675
+  },
+  "FC05": {
+    "citation": {
+      "id": "FC05",
+      "type": "book",
+      "title": "An Introduction to Homological Algebra",
+      "author": [
+        {
+          "family": "Weibel",
+          "given": "Charles A."
+        }
+      ],
+      "ISBN": "978-0-521-43500-0",
+      "DOI": "10.1017/CBO9781139644136",
+      "edition": "1",
+      "issued": {
+        "date-parts": [
+          [
+            1994
+          ]
+        ]
+      },
+      "publisher": "Cambridge University Press"
+    },
+    "attachment": "SI35IEE3",
+    "filename": "Weibel - 1994 - An Introduction to Homological Algebra.md",
+    "sha256": "75dea37a04c2f6ab85b61ab81b18037512814cd37457e5691e3330e86df31c0c",
+    "lines": 12983
+  },
+  "FC06": {
+    "citation": {
+      "id": "FC06",
+      "type": "book",
+      "title": "Algebraic Geometry",
+      "author": [
+        {
+          "family": "Hartshorne",
+          "given": "Robin"
+        }
+      ],
+      "ISBN": "978-0-387-90244-9",
+      "DOI": "10.1007/978-1-4757-3849-0",
+      "issued": {
+        "date-parts": [
+          [
+            1977
+          ]
+        ]
+      },
+      "publisher": "Springer"
+    },
+    "attachment": "AMY5NQZM",
+    "filename": "[Hartshorne 2008] Algebraic geometry.md",
+    "sha256": "be4907b7be813682fa85096415a8d3e262514d34ac988dcb1923edcef2e23705",
+    "lines": 14265
+  },
+  "FC07": {
+    "citation": {
+      "id": "FC07",
+      "type": "book",
+      "title": "Algebraic Topology",
+      "author": [
+        {
+          "family": "Hatcher",
+          "given": "Allen"
+        }
+      ],
+      "ISBN": "978-0-521-79540-1",
+      "edition": "14th printing 2015",
+      "issued": {
+        "date-parts": [
+          [
+            2002
+          ]
+        ]
+      },
+      "publisher": "Cambridge University Press"
+    },
+    "attachment": "74TQ2E3M",
+    "filename": "local-write-api-1787319168087-5UPFWXXF_extracted.md",
+    "sha256": "06eccd10ae45fd3eda4d2f6326ce438e731403b51696bc0241b01a64ee3c8389",
+    "lines": 11456,
+    "originalAttachment": "QDLM25QY"
+  },
+  "FC08": {
+    "citation": {
+      "id": "FC08",
+      "type": "book",
+      "title": "Introduction to Smooth Manifolds",
+      "author": [
+        {
+          "family": "Lee",
+          "given": "John M."
+        }
+      ],
+      "ISBN": "978-1-4419-9981-8",
+      "DOI": "10.1007/978-1-4419-9982-5",
+      "edition": "2nd ed",
+      "issued": {
+        "date-parts": [
+          [
+            2013
+          ]
+        ]
+      },
+      "publisher": "Springer"
+    },
+    "attachment": "HSU4DVYA",
+    "filename": "local-write-api-1783416009444-PW4NSUST_extracted.md",
+    "sha256": "0ec120646b6e97c783de6928d299a58a96a64d925adbcbd6db7897dc98604e58",
+    "lines": 21252
+  },
+  "FC09": {
+    "citation": {
+      "id": "FC09",
+      "type": "book",
+      "title": "Algebraic number theory",
+      "author": [
+        {
+          "family": "Neukirch",
+          "given": "Jürgen"
+        }
+      ],
+      "ISBN": "978-3-662-03983-0",
+      "issued": {
+        "date-parts": [
+          [
+            1999
+          ]
+        ]
+      },
+      "publisher": "Springer Berlin / Heidelberg"
+    },
+    "attachment": "BSXFFMGF",
+    "filename": "local-write-api-1783468319638-8698XMKC_extracted.md",
+    "sha256": "8ec533a55b4ff5e336e61b8e97dfe7b7a3aec9ae177c2bd84eaff17bcbc2a45e",
+    "lines": 25033
+  },
+  "FC10": {
+    "citation": {
+      "id": "FC10",
+      "type": "book",
+      "title": "Local Fields",
+      "author": [
+        {
+          "family": "Serre",
+          "given": "Jean-Pierre"
+        }
+      ],
+      "ISBN": "978-1-4757-5673-9",
+      "DOI": "10.1007/978-1-4757-5673-9",
+      "issued": {
+        "date-parts": [
+          [
+            1979
+          ]
+        ]
+      },
+      "publisher": "Springer"
+    },
+    "attachment": "CWP929L4",
+    "filename": "Serre - 1979 - Local Fields.md",
+    "sha256": "3a99c361e48230c824f4c78e14f014d821e22c7808faf4b4b0f69504a15437b2",
+    "lines": 8709
+  },
+  "FC11": {
+    "citation": {
+      "id": "FC11",
+      "type": "book",
+      "title": "Symmetric and Quadratic forms, with applications to Coding theory, algebraic geometry and topology",
+      "author": [
+        {
+          "family": "Peters",
+          "given": "Chris A.M."
+        },
+        {
+          "family": "Sterk",
+          "given": "Hans J.M."
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2024
+          ]
+        ]
+      }
+    },
+    "attachment": "ANG3AN65",
+    "filename": "[Peters 2024] Symmetric and Quadratic Forms, with Applications to Coding Theory, Algebraic Geometry and Topology.md",
+    "sha256": "9ec0f7cb3201df2d9e873dad03c5c1c3d22f532cbf49c7abd7c7958cb2e3ab2d",
+    "lines": 12745
+  },
+  "FC12": {
+    "citation": {
+      "id": "FC12",
+      "type": "book",
+      "title": "Complex algebraic surfaces",
+      "author": [
+        {
+          "family": "Beauville",
+          "given": "Arnaud"
+        }
+      ],
+      "ISBN": "978-0-521-49842-5",
+      "DOI": "10.1017/cbo9780511623936",
+      "edition": "2nd ed",
+      "issued": {
+        "date-parts": [
+          [
+            1996
+          ]
+        ]
+      },
+      "publisher": "Cambridge University Press"
+    },
+    "attachment": "W2IAU2UK",
+    "filename": "Beauville - 1996 - Complex Algebraic Surfaces.md",
+    "sha256": "6b214c6033ac9429318d712a6671b64d4167b9caf71a294b6c451524759b156c",
+    "lines": 3255
+  },
+  "FC13": {
+    "citation": {
+      "id": "FC13",
+      "type": "book",
+      "title": "Commutative Ring Theory",
+      "author": [
+        {
+          "family": "Matsumura",
+          "given": "Hideyuki"
+        }
+      ],
+      "ISBN": "978-0-521-36764-6 0-521-36764-6",
+      "issued": {
+        "date-parts": [
+          [
+            1992
+          ]
+        ]
+      },
+      "publisher": "Cambridge university press",
+      "translator": [
+        {
+          "family": "Reid",
+          "given": "Miles"
+        }
+      ]
+    },
+    "attachment": "JHZDICNF",
+    "filename": "local-write-api-1781955283942-TSA7KUJB_matsumura.pdf",
+    "sha256": "ae8e1796600c1804435a9c67c2bf2450bec7624c6cc2e001234516d169e8561a",
+    "pages": 329,
+    "printedPageOffset": 9
+  },
+  "FC14": {
+    "citation": {
+      "id": "FC14",
+      "type": "book",
+      "title": "Introduction to Lie Algebras and representation theory",
+      "author": [
+        {
+          "family": "Humphreys",
+          "given": "James E."
+        }
+      ],
+      "ISBN": "978-0-387-90053-7",
+      "DOI": "10.1007/978-1-4612-6398-2",
+      "issued": {
+        "date-parts": [
+          [
+            1972
+          ]
+        ]
+      },
+      "publisher": "Springer-Verlag"
+    },
+    "attachment": "Z435A56I",
+    "filename": "Introduction to Lie Algebras and Represent - J.E. Humphreys.pdf",
+    "sha256": "cdb73ce8c87f6f90446709fe70958747af344e3f90083cd005cafa02c82f90d5",
+    "pages": 186,
+    "printedPageOffset": 12
+  },
+  "FC15": {
+    "citation": {
+      "id": "FC15",
+      "type": "book",
+      "title": "Reflection groups and Coxeter groups",
+      "author": [
+        {
+          "family": "Humphreys",
+          "given": "James E."
+        }
+      ],
+      "ISBN": "978-0-521-43613-7",
+      "DOI": "10.1017/cbo9780511623646",
+      "edition": "1st pbk. ed. (with corrections)",
+      "issued": {
+        "date-parts": [
+          [
+            1990
+          ]
+        ]
+      },
+      "publisher": "Cambridge University Press"
+    },
+    "attachment": "7QPFIKHI",
+    "filename": "James E. Humphreys - Reflection groups and Coxeter groups-Cambridge University Press (1997).pdf",
+    "sha256": "bd2b9b4606165c83831594a6e2caf28c8deeb2949ee65f5c9a0c97beeaadb505",
+    "pages": 216,
+    "printedPageOffset": 12
+  },
+  "FC16": {
+    "citation": {
+      "id": "FC16",
+      "type": "book",
+      "title": "Linear algebraic groups",
+      "author": [
+        {
+          "family": "Humphreys",
+          "given": "James E."
+        }
+      ],
+      "ISBN": "978-1-4684-9443-3",
+      "DOI": "10.1007/978-1-4684-9443-3",
+      "issued": {
+        "date-parts": [
+          [
+            1975
+          ]
+        ]
+      },
+      "publisher": "Springer New York"
+    },
+    "attachment": "782SZTXW",
+    "filename": "Linear Algebraic Groups - James E. Humphreys.pdf",
+    "sha256": "4b885e3d035aa54fc35c28be36956e1c59802a4e4d6bd181ae20deb726721e2e",
+    "pages": 276,
+    "printedPageOffset": 21
+  }
+}
