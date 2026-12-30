@@ -29,11 +29,11 @@ Budget: 4h
 Agent: standard
 - [ ] T002 id = "T002"
     order = 1
-    prerequisites = ["T001", "dzackgarza/lean-categories#7:T530"]
+    prerequisites = ["T001", "dzackgarza/lean-categories#7:T530", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-001"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "New file `Geometry/TypeIVDomain.lean` over the set `latticePeriodDomainData` of `Lattices/Valued/PeriodDomainData.lean`. Prove for T nondegenerate of signature (2, n), n ≥ 1: Ω_T is open in the quadric {(ω,ω) = 0}; it is nonempty; complex conjugation maps it to itself; and it has exactly two connected components, which conjugation exchanges. Proof of the last part: write ω = x + iy with x, y real; the condition says that x, y are orthogonal of equal positive norm, and the sign of the determinant of the projection of (x, y) to a fixed positive definite plane separates the two components, each of which is connected. For a form of signature (1, n) the set is empty, so the signature is a hypothesis of the count."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `periodDomain`, `mem_periodDomain_iff_realPart_imaginaryPart` in `TauCeti/LinearAlgebra/BilinearForm/PeriodDomain.lean`; the file `TauCeti/LinearAlgebra/BilinearForm/PeriodDomain/Plane.lean`. Differences: the set, membership by real and imaginary parts, the oriented positive plane. Left to do here: openness in the quadric and the two connected components. New file `Geometry/TypeIVDomain.lean` over the set `latticePeriodDomainData` of `Lattices/Valued/PeriodDomainData.lean`. Prove for T nondegenerate of signature (2, n), n ≥ 1: Ω_T is open in the quadric {(ω,ω) = 0}; it is nonempty; complex conjugation maps it to itself; and it has exactly two connected components, which conjugation exchanges. Proof of the last part: write ω = x + iy with x, y real; the condition says that x, y are orthogonal of equal positive norm, and the sign of the determinant of the projection of (x, y) to a fixed positive definite plane separates the two components, each of which is connected. For a form of signature (1, n) the set is empty, so the signature is a hypothesis of the count."
     acceptance = "`just test-file LeanCategories/Geometry/TypeIVDomain.lean` passes with `typeIVDomain_isOpen` and `typeIVDomain_components`."
 
 ### Unit U02: T500
@@ -42,11 +42,11 @@ Budget: 4h
 Agent: standard
 - [ ] T500 id = "T500"
     order = 2
-    prerequisites = ["T001", "dzackgarza/lean-categories#1:T124"]
+    prerequisites = ["T001", "dzackgarza/lean-categories#1:T124", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-001"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "New file `Geometry/ProjectiveManifold.lean`. Give the projective space ℙ(V) of a complex vector space V of finite dimension (Mathlib `Projectivization ℂ V`) the quotient topology and the charts on the sets {ℓ ≠ 0} for linear forms ℓ, and prove that it is a compact Hausdorff complex manifold in the category of 002 T124, that the quotient map from V∖{0} is holomorphic and that linear automorphisms act by biholomorphic maps."
+    description = "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `contMDiffOn_affineChart` in `TauCeti/Geometry/Manifold/Instances/ComplexProjectiveSpace/Basic.lean`; `contMDiff_homeomorphProjectivization` in `TauCeti/Geometry/Manifold/Instances/ComplexProjectiveSpace/Projectivization.lean`; the file `TauCeti/Geometry/Manifold/Projectivization/Map.lean`. Differences: the compact complex manifold ℙⁿ(ℂ) with standard charts, compared with Mathlib's `Projectivization`. Left to do here: the statements for a space V without a basis that these files leave out. New file `Geometry/ProjectiveManifold.lean`. Give the projective space ℙ(V) of a complex vector space V of finite dimension (Mathlib `Projectivization ℂ V`) the quotient topology and the charts on the sets {ℓ ≠ 0} for linear forms ℓ, and prove that it is a compact Hausdorff complex manifold in the category of 002 T124, that the quotient map from V∖{0} is holomorphic and that linear automorphisms act by biholomorphic maps."
     acceptance = "`just test-file LeanCategories/Geometry/ProjectiveManifold.lean` passes with the manifold instance and the action."
 
 ### Unit U03: T501
@@ -55,11 +55,11 @@ Budget: 4h
 Agent: standard
 - [ ] T501 id = "T501"
     order = 3
-    prerequisites = ["T002", "T500"]
+    prerequisites = ["T002", "T500", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-001"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "Prove that the quadric Q_T = {[ω] : (ω,ω) = 0} of a nondegenerate form in ℙ(T_ℂ) is a complex submanifold of dimension n: at a point ω the differential of the form in a chart is 2(ω, −), which is nonzero because the form is nondegenerate. Define the complex manifold structure on Ω_T as the open submanifold and prove that its dimension is n and that its topology is the subspace topology of ℙ(T_ℂ)."
+    description = "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `exists_isSmoothEmbedding_of_local_regular_equations` in `TauCeti/Geometry/Manifold/RegularValue/LocalEquations.lean`. Differences: a subset cut out locally by regular equations is an embedded submanifold with the subspace topology, over ℝ or ℂ and in the analytic class. Left to do here: the regularity of the quadric at each point, which is the computation 2(ω, −) ≠ 0. Prove that the quadric Q_T = {[ω] : (ω,ω) = 0} of a nondegenerate form in ℙ(T_ℂ) is a complex submanifold of dimension n: at a point ω the differential of the form in a chart is 2(ω, −), which is nonzero because the form is nondegenerate. Define the complex manifold structure on Ω_T as the open submanifold and prove that its dimension is n and that its topology is the subspace topology of ℙ(T_ℂ)."
     acceptance = "`just test-file LeanCategories/Geometry/TypeIVDomain.lean` passes with the manifold instance on Ω_T of dimension rank T − 2."
 
 ### Unit U04: T502
@@ -68,11 +68,11 @@ Budget: 4h
 Agent: standard
 - [ ] T502 id = "T502"
     order = 4
-    prerequisites = ["T501"]
+    prerequisites = ["T501", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-001"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "Define the action of O(T_ℝ), hence of O(T), on Ω_T by biholomorphic maps and prove that it is continuous in both variables and transitive. Define the homomorphism O(T_ℝ) → {±1} that records whether g exchanges the components, the subgroup O⁺(T_ℝ) as its kernel and O⁺(T) = O(T) ∩ O⁺(T_ℝ). Prove that the reflection in a vector of positive norm exchanges the components and the reflection in a vector of negative norm does not. Hence O⁺(T) has index at most 2 in O(T)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/LinearAlgebra/IntegralLattice/PeriodDomain.lean`. Differences: the action of the isometry group on the set. Left to do here: continuity, transitivity and the character on the components. Define the action of O(T_ℝ), hence of O(T), on Ω_T by biholomorphic maps and prove that it is continuous in both variables and transitive. Define the homomorphism O(T_ℝ) → {±1} that records whether g exchanges the components, the subgroup O⁺(T_ℝ) as its kernel and O⁺(T) = O(T) ∩ O⁺(T_ℝ). Prove that the reflection in a vector of positive norm exchanges the components and the reflection in a vector of negative norm does not. Hence O⁺(T) has index at most 2 in O(T)."
     acceptance = "`just test-file LeanCategories/Geometry/TypeIVDomain.lean` passes with the two reflection statements."
 
 ### Unit U05: T503
@@ -81,11 +81,11 @@ Budget: 3h
 Agent: standard
 - [ ] T503 id = "T503"
     order = 5
-    prerequisites = ["T502"]
+    prerequisites = ["T502", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-001"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "Prove the comparison with planes: [x + iy] ↦ the real plane spanned by x and y with the orientation (x, y) is an O(T_ℝ)-equivariant homeomorphism from Ω_T to the space of oriented positive definite planes in T_ℝ; conjugation corresponds to the change of orientation."
+    description = "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/LinearAlgebra/BilinearForm/PeriodDomain/Plane.lean`. Differences: points of the period domain and oriented positive planes. Left to do here: the statement as a homeomorphism. Prove the comparison with planes: [x + iy] ↦ the real plane spanned by x and y with the orientation (x, y) is an O(T_ℝ)-equivariant homeomorphism from Ω_T to the space of oriented positive definite planes in T_ℝ; conjugation corresponds to the change of orientation."
     acceptance = "`just test-file LeanCategories/Geometry/TypeIVDomain.lean` passes with the equivariant homeomorphism."
 
 ### Unit U06: T504
@@ -190,11 +190,11 @@ Budget: 4h
 Agent: standard
 - [ ] T004 id = "T004"
     order = 13
-    prerequisites = ["T507"]
+    prerequisites = ["T507", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-003"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "Heegner divisors. For δ ∈ T primitive with (δ,δ) < 0 let H_δ = {[ω] ∈ Ω_T : (ω, δ) = 0}. Prove that H_δ is a closed complex submanifold of codimension 1 and is the period domain of δ^⊥, of signature (2, n−1), for n ≥ 2. The label of δ is the triple of its norm, its divisibility div(δ) (the positive generator of (δ, T)) and its Γ-orbit. Define the divisor of a label as the image of the union of the H_δ over the orbit, prove that this union is locally finite because the set of δ of fixed norm with H_δ meeting a compact set is finite, and prove H_δ = H_{−δ}. For (δ,δ) ≥ 0 the set H_δ is empty when δ ≠ 0."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `periodHyperplane` in `TauCeti/LinearAlgebra/BilinearForm/PeriodDomain.lean`; the file `TauCeti/LinearAlgebra/IntegralLattice/Enriques/PeriodLocus.lean`. Differences: the hyperplane section of one vector and the complement of the (−2)-hyperplanes for the Enriques lattice. Left to do here: local finiteness and the descent to the quotient. Heegner divisors. For δ ∈ T primitive with (δ,δ) < 0 let H_δ = {[ω] ∈ Ω_T : (ω, δ) = 0}. Prove that H_δ is a closed complex submanifold of codimension 1 and is the period domain of δ^⊥, of signature (2, n−1), for n ≥ 2. The label of δ is the triple of its norm, its divisibility div(δ) (the positive generator of (δ, T)) and its Γ-orbit. Define the divisor of a label as the image of the union of the H_δ over the orbit, prove that this union is locally finite because the set of δ of fixed norm with H_δ meeting a compact set is finite, and prove H_δ = H_{−δ}. For (δ,δ) ≥ 0 the set H_δ is empty when δ ≠ 0."
     acceptance = "`just test-file LeanCategories/Analytic/ArithmeticQuotient.lean` passes with `heegnerDivisor` and its local finiteness."
 
 ### Unit U14: T510
@@ -221,11 +221,11 @@ Budget: 4h
 Agent: standard
 - [ ] T005 id = "T005"
     order = 15
-    prerequisites = ["T001"]
+    prerequisites = ["T001", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-004"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "New file `Topology/LocalSystem.lean`. For a topological space B and a category C define local systems as functors from Mathlib `FundamentalGroupoid B` to C and, for C the category of abelian groups and B locally path-connected and semilocally simply connected, prove the equivalence with locally constant sheaves through covering spaces (Mathlib `monodromyFunctor`). Define pullback along continuous maps, tensor products, duals and constant local systems. The hypotheses on B are needed: over the Hawaiian earring a representation of the fundamental group need not come from a covering space."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `CoveringSpace` in `TauCeti/Topology/Covering/Category.lean`; the file `TauCeti/Topology/Covering/Monodromy/Basic.lean`. Differences: covering spaces and the monodromy functor to sets. Left to do here: local systems with values in a category. New file `Topology/LocalSystem.lean`. For a topological space B and a category C define local systems as functors from Mathlib `FundamentalGroupoid B` to C and, for C the category of abelian groups and B locally path-connected and semilocally simply connected, prove the equivalence with locally constant sheaves through covering spaces (Mathlib `monodromyFunctor`). Define pullback along continuous maps, tensor products, duals and constant local systems. The hypotheses on B are needed: over the Hawaiian earring a representation of the fundamental group need not come from a covering space."
     acceptance = "`just test-file LeanCategories/Topology/LocalSystem.lean` passes with `LocalSystem` and the equivalence."
 
 ### Unit U16: T511
@@ -234,11 +234,11 @@ Budget: 3h
 Agent: standard
 - [ ] T511 id = "T511"
     order = 16
-    prerequisites = ["T005"]
+    prerequisites = ["T005", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-004"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "For B path-connected with a base point b prove that evaluation at b is an equivalence between local systems in C and objects of C with an action of π₁(B, b), and define the monodromy representation. Define a marking of a local system V of lattices by a lattice T: an isomorphism of V with the constant local system T; it exists exactly when the monodromy is trivial and V_b ≅ T. Define the monodromy group as the image of the representation in Aut(V_b)."
+    description = "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `monodromyEquivalence` in `TauCeti/AlgebraicTopology/UniversalCover/Classification/Monodromy/Equivalence.lean`. Differences: covering spaces of a path-connected, locally path-connected, semilocally simply connected space are equivalent to sets with an action of π₁. Left to do here: values in a category C and the marking statement. For B path-connected with a base point b prove that evaluation at b is an equivalence between local systems in C and objects of C with an action of π₁(B, b), and define the monodromy representation. Define a marking of a local system V of lattices by a lattice T: an isomorphism of V with the constant local system T; it exists exactly when the monodromy is trivial and V_b ≅ T. Define the monodromy group as the image of the representation in Aut(V_b)."
     acceptance = "`just test-file LeanCategories/Topology/LocalSystem.lean` passes with `monodromyRepresentation` and the marking criterion."
 
 ### Unit U17: T512
@@ -382,11 +382,11 @@ Budget: 4h
 Agent: standard
 - [ ] T537 id = "T537"
     order = 27
-    prerequisites = ["T001", "dzackgarza/lean-categories#280:T40103"]
+    prerequisites = ["T001", "dzackgarza/lean-categories#280:T40103", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-008", "FR-014"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "New file `Lattices/Valued/EvenUnimodularRankEight.lean`. Prove that each even unimodular positive definite ℤ-lattice of rank 8 is isometric to the root lattice E₈. Neither Mathlib nor this repository has this statement, and the uniqueness of `034.even-unimodular` covers only indefinite lattices. Proof by 2-neighbours with `lattice-genera.neighbour-graph`: the graph of the genus is connected, so it is enough that each even 2-neighbour of E₈ is isometric to E₈. The even 2-neighbours correspond to the 135 nonzero vectors of E₈/2E₈ with N(x)/2 ≡ 0 mod 2; the 2160 vectors of norm 4 of E₈ map onto them with fibres of 16 elements, and the Weyl group acts transitively on the vectors of norm 4, so all neighbours are isometric, and one of them is computed to be E₈."
+    description = "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `nonempty_isometry_typeE₈RootLattice_of_isEven` in `TauCeti/LinearAlgebra/IntegralLattice/PosDef/SmallRankUnimodular.lean`. Differences: positive definite unimodular even ℤ-lattices of rank 8. Left to do here: the translation to the project's lattices. New file `Lattices/Valued/EvenUnimodularRankEight.lean`. Prove that each even unimodular positive definite ℤ-lattice of rank 8 is isometric to the root lattice E₈. Neither Mathlib nor this repository has this statement, and the uniqueness of `034.even-unimodular` covers only indefinite lattices. Proof by 2-neighbours with `lattice-genera.neighbour-graph`: the graph of the genus is connected, so it is enough that each even 2-neighbour of E₈ is isometric to E₈. The even 2-neighbours correspond to the 135 nonzero vectors of E₈/2E₈ with N(x)/2 ≡ 0 mod 2; the 2160 vectors of norm 4 of E₈ map onto them with fibres of 16 elements, and the Weyl group acts transitively on the vectors of norm 4, so all neighbours are isometric, and one of them is computed to be E₈."
     acceptance = "`just test-file LeanCategories/Lattices/Valued/EvenUnimodularRankEight.lean` passes with `evenUnimodular_rank_eight_equiv_E8` and the count 2160 = 135 · 16."
 
 ### Unit U28: T518
@@ -504,11 +504,11 @@ Budget: 4h
 Agent: standard
 - [ ] T012 id = "T012"
     order = 36
-    prerequisites = ["T005", "dzackgarza/lean-categories#1:T124", "dzackgarza/lean-categories#1:T125", "dzackgarza/lean-categories#39:T002"]
+    prerequisites = ["T005", "dzackgarza/lean-categories#1:T124", "dzackgarza/lean-categories#1:T125", "dzackgarza/lean-categories#39:T002", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-011"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "New file `Geometry/KulikovDegeneration.lean`. Define a Kulikov degeneration: a proper holomorphic map π : X → Δ from a complex manifold of dimension 3 to the unit disc, smooth over Δ∖{0} with K3 surfaces as fibres, whose central fibre X₀ is a reduced divisor with simple normal crossings, and a trivialization of the canonical bundle K_X. A K3 surface is a compact connected complex manifold of dimension 2 with trivial canonical bundle and H¹(𝒪) = 0. Inputs: 002 T124, 002 T125, 007 T002. The existence of such a model for a given family is the theorem of Kulikov and of Persson and Pinkham and is not claimed."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `IsK3` in `TauCeti/AlgebraicGeometry/K3Surface/Basic.lean`. Differences: K3 surfaces over a field. Left to do here: Kulikov degenerations. New file `Geometry/KulikovDegeneration.lean`. Define a Kulikov degeneration: a proper holomorphic map π : X → Δ from a complex manifold of dimension 3 to the unit disc, smooth over Δ∖{0} with K3 surfaces as fibres, whose central fibre X₀ is a reduced divisor with simple normal crossings, and a trivialization of the canonical bundle K_X. A K3 surface is a compact connected complex manifold of dimension 2 with trivial canonical bundle and H¹(𝒪) = 0. Inputs: 002 T124, 002 T125, 007 T002. The existence of such a model for a given family is the theorem of Kulikov and of Persson and Pinkham and is not claimed."
     acceptance = "`just test-file LeanCategories/Geometry/KulikovDegeneration.lean` passes with `KulikovDegeneration` and, for a K3 surface X₁, the projection X₁ × Δ → Δ as an instance."
 
 ### Unit U37: T524
@@ -587,11 +587,11 @@ Budget: 4h
 Agent: standard
 - [ ] T538 id = "T538"
     order = 42
-    prerequisites = ["T500"]
+    prerequisites = ["T500", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-013"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "New file `Geometry/ComplexPoints.lean`. For a scheme X locally of finite type over ℂ define the set X(ℂ) with the analytic topology: for a closed subscheme of 𝔸ⁿ the subspace topology of ℂⁿ, glued over affine opens; prove independence of the embedding, functoriality and that X(ℂ) is Hausdorff for X separated and compact for X proper. For X smooth of pure dimension d construct the complex manifold X^an of dimension d. Prove (ℙⁿ_ℂ)^an ≅ ℙ(ℂ^{n+1}) of T500. Correct `Topology/NeronSeveriCohomologyData.lean`: `SchemeIntegralH2Data` takes the singular cohomology of the underlying space of the scheme, which has the Zariski topology and gives the wrong group (for ℙ¹ over ℂ it is 0, because a space with a generic point is contractible); replace it by H²(X(ℂ), ℤ) for the analytic topology and change its uses."
+    description = "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `complexSchemeAnalytification` in `TauCeti/Geometry/ComplexAnalyticSpace/SchemeAnalytification.lean`; the file `TauCeti/Geometry/ComplexAnalyticSpace/ComplexPoint.lean`; the file `TauCeti/Geometry/ComplexAnalyticSpace/Manifold.lean`. Differences: analytification of schemes locally of finite type over ℂ as a functor, with the points X(ℂ). Left to do here: the manifold of a smooth scheme in the project's category, if the files stop at the analytic space. New file `Geometry/ComplexPoints.lean`. For a scheme X locally of finite type over ℂ define the set X(ℂ) with the analytic topology: for a closed subscheme of 𝔸ⁿ the subspace topology of ℂⁿ, glued over affine opens; prove independence of the embedding, functoriality and that X(ℂ) is Hausdorff for X separated and compact for X proper. For X smooth of pure dimension d construct the complex manifold X^an of dimension d. Prove (ℙⁿ_ℂ)^an ≅ ℙ(ℂ^{n+1}) of T500. Correct `Topology/NeronSeveriCohomologyData.lean`: `SchemeIntegralH2Data` takes the singular cohomology of the underlying space of the scheme, which has the Zariski topology and gives the wrong group (for ℙ¹ over ℂ it is 0, because a space with a generic point is contractible); replace it by H²(X(ℂ), ℤ) for the analytic topology and change its uses."
     acceptance = "`just test-file LeanCategories/Geometry/ComplexPoints.lean` and `just test-file LeanCategories/Topology/NeronSeveriCohomologyData.lean` pass, and `grep -n \"X : TopCat\" LeanCategories/Topology/NeronSeveriCohomologyData.lean` finds nothing."
 
 ### Unit U43: T014
@@ -617,7 +617,7 @@ Agent: standard
     requirements = ["FR-013"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "Define the first Chern class c₁ : Pic(X) → H²(X, ℤ), the Néron–Severi group NS(X) as its image, and the intersection form on Pic(X) from 002 T049. Prove that c₁ is an isometry onto NS(X) modulo torsion with the cup form, that numerical equivalence on Pic(X) is the kernel of the map to NS(X)/torsion, and the comparison of the class of a divisor (002 T044) with `NeronSeveriCohomologyData` of `Topology/NeronSeveriCohomologyData.lean`."
+    description = "Partly formalized already. Port from callitanything/lean-complex-geometry at `486aa0ec5f` (Apache-2.0): `firstChern` in `ComplexGeometry/LineBundle/Picard/Chern.lean`; the file `ComplexGeometry/LineBundle/Picard/ChernLifting.lean`. Differences: the first Chern class on the analytic Picard group. Left to do here: the comparison with the algebraic Picard group and the intersection form. Define the first Chern class c₁ : Pic(X) → H²(X, ℤ), the Néron–Severi group NS(X) as its image, and the intersection form on Pic(X) from 002 T049. Prove that c₁ is an isometry onto NS(X) modulo torsion with the cup form, that numerical equivalence on Pic(X) is the kernel of the map to NS(X)/torsion, and the comparison of the class of a divisor (002 T044) with `NeronSeveriCohomologyData` of `Topology/NeronSeveriCohomologyData.lean`."
     acceptance = "`just test-file LeanCategories/Geometry/SurfaceLattices.lean` passes with `neronSeveri X` and the isometry."
 
 ### Unit U45: T529
@@ -691,11 +691,11 @@ Budget: 4h
 Agent: standard
 - [ ] T534 id = "T534"
     order = 50
-    prerequisites = ["T528", "dzackgarza/lean-categories#39:T006", "dzackgarza/lean-categories#39:T511"]
+    prerequisites = ["T528", "dzackgarza/lean-categories#39:T006", "dzackgarza/lean-categories#39:T511", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-013"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "Blowups. For the blowup b : X' → X of a point with exceptional curve E prove H²(X') = b^*H²(X) ⊥ ℤE with E² = −1, with the blowup of 007 T006 and its exceptional curve 007 T511. Deduce by induction that the blowup of ℙ² in k points, which may be infinitely near, has the lattice I_{1,k} with basis H, E₁,…,E_k of total transforms, and K = −3H + ΣE_i with K² = 9 − k."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/AlgebraicGeometry/Blowup/Picard.lean`; the file `TauCeti/AlgebraicGeometry/Blowup/Canonical.lean`. Differences: Pic and the canonical class of the blowup of a point. Left to do here: the statement in H²(X, ℤ). Blowups. For the blowup b : X' → X of a point with exceptional curve E prove H²(X') = b^*H²(X) ⊥ ℤE with E² = −1, with the blowup of 007 T006 and its exceptional curve 007 T511. Deduce by induction that the blowup of ℙ² in k points, which may be infinitely near, has the lattice I_{1,k} with basis H, E₁,…,E_k of total transforms, and K = −3H + ΣE_i with K² = 9 − k."
     acceptance = "`just test-file LeanCategories/Geometry/SurfaceLatticesTests.lean` passes for k = 1 and k = 9: I_{1,1} and I_{1,9} with K² = 8 and K² = 0."
 
 ## Milestone v5.471: Compute the height lattice of sections on a rational elliptic surface
@@ -709,11 +709,11 @@ Budget: 4h
 Agent: standard
 - [ ] T015 id = "T015"
     order = 51
-    prerequisites = ["T528"]
+    prerequisites = ["T528", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-014"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "New file `Geometry/MordellWeil.lean`. Let π : X → C be a relatively minimal elliptic surface over a smooth projective curve with zero section O and at least one singular fibre. The group MW of sections is the group of rational points of the generic fibre. Define the trivial lattice Triv, spanned by O, a fibre F and the components of fibres that do not meet O; for a section P let φ(P) ∈ NS(X) ⊗ ℚ be the class congruent to P modulo Triv ⊗ ℚ and orthogonal to Triv; define ⟨P, Q⟩ = −(φ(P), φ(Q)). Prove bilinearity from additivity of φ, and the formula ⟨P, Q⟩ = χ + (P·O) + (Q·O) − (P·Q) − (local terms), χ = χ(𝒪_X), where the local terms vanish if all fibres are irreducible. Definiteness needs `HodgeIndex X`."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/AlgebraicGeometry/GenusOneFibration/Basic.lean`. Differences: genus-one fibrations. Left to do here: the Mordell–Weil group, its height pairing and the lattice. New file `Geometry/MordellWeil.lean`. Let π : X → C be a relatively minimal elliptic surface over a smooth projective curve with zero section O and at least one singular fibre. The group MW of sections is the group of rational points of the generic fibre. Define the trivial lattice Triv, spanned by O, a fibre F and the components of fibres that do not meet O; for a section P let φ(P) ∈ NS(X) ⊗ ℚ be the class congruent to P modulo Triv ⊗ ℚ and orthogonal to Triv; define ⟨P, Q⟩ = −(φ(P), φ(Q)). Prove bilinearity from additivity of φ, and the formula ⟨P, Q⟩ = χ + (P·O) + (Q·O) − (P·Q) − (local terms), χ = χ(𝒪_X), where the local terms vanish if all fibres are irreducible. Definiteness needs `HodgeIndex X`."
     acceptance = "`just test-file LeanCategories/Geometry/MordellWeil.lean` passes with `heightPairing` and its formula."
 
 ### Unit U52: T535

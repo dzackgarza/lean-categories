@@ -66,6 +66,38 @@
       "acceptance": "Verified by tasks referencing FR-009"
     }
   ],
+  "formalization_search": {
+    "sources": [],
+    "records": [
+      {
+        "tasks": [
+          "T011",
+          "T009",
+          "T021",
+          "T010",
+          "T608",
+          "T022",
+          "T012",
+          "T016",
+          "T606",
+          "T017",
+          "T013",
+          "T026",
+          "T028",
+          "T029",
+          "T031",
+          "T032",
+          "T033"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "The task publishes this repository's own functors and names; the mathematics is Mathlib's or belongs to the tasks that define the objects."
+      }
+    ]
+  },
   "milestones": [
     {
       "id": "v1.3b",

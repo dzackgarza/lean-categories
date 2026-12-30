@@ -96,6 +96,36 @@
       "acceptance": "Verified by tasks referencing FR-019"
     }
   ],
+  "formalization_search": {
+    "sources": [],
+    "records": [
+      {
+        "tasks": [
+          "T001",
+          "T003",
+          "T004",
+          "T005",
+          "T006",
+          "T009",
+          "T013",
+          "T012",
+          "T010",
+          "T007",
+          "T008",
+          "T014",
+          "T015",
+          "T011",
+          "T016"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "The task defines and tests this repository's obligation records; no other repository states anything about them."
+      }
+    ]
+  },
   "milestones": [
     {
       "id": "v1.24",

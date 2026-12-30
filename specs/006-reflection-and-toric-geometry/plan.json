@@ -56,6 +56,448 @@
       "acceptance": "Verified by tasks referencing FR-010"
     }
   ],
+  "formalization_search": {
+    "sources": [
+      {
+        "id": "mathlib",
+        "repository": "https://github.com/leanprover-community/mathlib4",
+        "revision": "61e98f632101feebd747533ec2eaa116c1c7bd25",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.38.0-rc2",
+        "use": "mathlib",
+        "compiles": "yes"
+      },
+      {
+        "id": "tauceti",
+        "repository": "https://github.com/TauCetiProject/TauCeti",
+        "revision": "454fb9bf9e66b47ee768e8cc4761c5f3cf6741db",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.38.0-rc2",
+        "use": "require",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-stacks",
+        "repository": "https://github.com/AxiomMath/Stacks",
+        "revision": "d759079eeb1f37f8ae49e7c725b6b6838ac64a9e",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.37.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-weil",
+        "repository": "https://github.com/AxiomMath/Weil",
+        "revision": "27cdb2049be62ee2911429b47f54774078450e32",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.34.0-rc2",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-mordell",
+        "repository": "https://github.com/AxiomMath/Mordell",
+        "revision": "5678849972bbad0fb58362c61b553f413a33c86a",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "openai-math",
+        "repository": "https://github.com/openai/math",
+        "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "formal-papers",
+        "repository": "https://github.com/google-deepmind/formal-papers",
+        "revision": "da9b15ab8c9721efc19d9b9763e6ece65ddc7db7",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.37.0",
+        "use": "port",
+        "compiles": "unknown"
+      }
+    ],
+    "records": [
+      {
+        "tasks": [
+          "T002"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/GroupTheory/Coxeter/DiagramAutomorphism/FixedSubgroup.lean",
+            "declaration": "the whole file"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/GroupTheory/Coxeter/DiagramAutomorphism/Length.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: the group statement: the fixed subgroup of a diagram automorphism is a Coxeter group on the longest elements of the orbits. Left: the chamber and the diagram of the folded group."
+      },
+      {
+        "tasks": [
+          "T005"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/GroupTheory/Coxeter/FiniteType/Classification.lean",
+            "declaration": "the whole file"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/GroupTheory/Coxeter/Geometric/Finite.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: the finite (elliptic) Coxeter diagrams and their positive definite forms. Left: the affine (parabolic) diagrams and the project's subdiagram data."
+      },
+      {
+        "tasks": [
+          "T006"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/GroupTheory/Coxeter/DiagramAutomorphism/FixedSubgroup.lean",
+            "declaration": "the whole file",
+            "differences": "the group of the folded datum"
+          }
+        ],
+        "note": "Left: the folded chamber data."
+      },
+      {
+        "tasks": [
+          "T506"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/GroupTheory/Coxeter/ExchangeCondition.lean",
+            "declaration": "ofExchange"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/GroupTheory/Coxeter/Geometric/Chamber.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: the exchange condition gives a Coxeter system. Left: the passage from half-spaces to the exchange condition."
+      },
+      {
+        "tasks": [
+          "T008"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Toric/Algebraic/DualSemigroup/Finiteness.lean",
+            "declaration": "IsLatticeRational.fg_dualSemigroup"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Toric/Algebraic/AffineScheme.lean",
+            "declaration": "affineToricScheme"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Toric/Algebraic/Normal.lean",
+            "declaration": "isNormalScheme_affineToricScheme"
+          }
+        ],
+        "note": "Differences: Gordan's lemma for lattice-rational cones, the affine toric scheme and its normality. Left: the translation to the project's cones."
+      },
+      {
+        "tasks": [
+          "T511"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Toric/Algebraic/FaceLocalization.lean",
+            "declaration": "isLocalization_away_affineCoordinateRingMap_inf_ker"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Toric/Algebraic/FaceLocalization.lean",
+            "declaration": "isOpenImmersion_affineToricSchemeMap_inf_ker"
+          }
+        ],
+        "note": "Differences: the face cut out by a lattice functional. Left: the translation to the project's faces."
+      },
+      {
+        "tasks": [
+          "T009"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Toric/Algebraic/Fan/Scheme.lean",
+            "declaration": "algebraicRealization"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Toric/Algebraic/Fan/Scheme.lean",
+            "declaration": "affineToricDiagram"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Toric/Algebraic/Fan/Normal.lean",
+            "declaration": "isNormalScheme_algebraicRealization"
+          }
+        ],
+        "note": "Differences: the scheme of a finite fan, with its affine charts and separatedness. Left: infinite fans, if the project's definition allows them."
+      },
+      {
+        "tasks": [
+          "T512"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Toric/Algebraic/Fan/ProjectiveSpace/",
+            "declaration": "the whole directory",
+            "differences": "ℙⁿ for every n, with the comparison to Proj"
+          }
+        ],
+        "note": "Left: the case n = 2 in the project's names."
+      },
+      {
+        "tasks": [
+          "T010"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Toric/Algebraic/Fan/Category/",
+            "declaration": "the whole directory"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Toric/Algebraic/Fan/TorusAction/",
+            "declaration": "the whole directory"
+          }
+        ],
+        "note": "Differences: the toric morphism of a map of fans, with its functor laws. Left: the translation to the project's category of fans."
+      },
+      {
+        "tasks": [
+          "T011"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicGeometry/LogCalabiYau/Basic.lean",
+            "declaration": "IsLogCalabiYauPair"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/LogCalabiYau/Cycle/Monodromy.lean",
+            "declaration": "CornerBlowupChain"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Toric/Algebraic/Surface/Period/",
+            "declaration": "the whole directory"
+          }
+        ],
+        "note": "Differences: log Calabi–Yau pairs, the cycle with corner blowups and monodromy, periods of toric surfaces. Left: the charge 12 − D² − n and the project's category of pairs."
+      },
+      {
+        "tasks": [
+          "T001",
+          "T003",
+          "T012"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "The task writes names, interfaces or checks of this repository's own modules; the mathematics it uses belongs to other tasks, which carry their own search."
+      },
+      {
+        "tasks": [
+          "T500",
+          "T501",
+          "T004",
+          "T502",
+          "T503",
+          "T504",
+          "T505",
+          "T507",
+          "T508",
+          "T513",
+          "T509",
+          "T510",
+          "T007"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "none",
+        "matches": [],
+        "note": "No match among the repositories listed. The comparison reads names, docstrings and signatures, so a result stated in other words can be missed: search by name once more before a long proof."
+      }
+    ]
+  },
   "milestones": [
     {
       "id": "v5.460",
@@ -584,11 +1026,15 @@
     },
     {
       "id": "T002",
-      "description": "[US1] #116 FR-001. The folding theorem as one statement. Agent: frontier. Delivered by units: `foldingChamberTheorem` with the projectivity of the fixed submodule (T514) and `negId_preserves_no_chamber` (T515). T514 proves in `FoldingTheorem.lean`: for `L : FiniteProjectiveLatticeCat ℤ ℤ` (L even with `integralSignature L = (1, n, 0)` is the case of the source, but the proof uses neither, so the theorem has no such hypothesis), an involution `σ : OrthogonalGroup L.obj` (`σ * σ = 1`), a finite wall family `R : Fin k → L.obj.obj.carrier` and `w : involutionFixedSubmodule σ`, under exactly the hypotheses `hw, hwamb, hR, hneg, hcase, hsq, hamb` of `isChamberWithWalls_invariant_of_foldedRootSet` (AEGS Lemma 3.8: w has positive square, pairs positively with each wall, each wall is a reflective root of negative square, each wall is fixed by σ or orthogonal to its image, every root of M^σ has square −2 or square −4 with even pairing against L, and every root of L has a one-sign expansion in the walls), and with its instance argument `Module.Projective ℤ (involutionFixedSubmodule σ)`, which holds for every σ (a submodule of a finite free ℤ-module is free: `Module.free_of_finite_type_torsion_free'`) and is therefore an instance proved in the same file and not assumed, the conclusion is the conjunction of (a) `IsChamberWithWalls (invariantFixedLattice σ) (toRealForm _ w) (foldedRootSet σ (Set.range R))` and (b) the Coxeter diagram of this chamber is `foldedDiagramOfRoots σ (Set.range R)`. The proof applies the existing theorem and `foldedRootSet_negSquare`. In `FoldingTheoremTests.lean` restate `u_wall_data_chamber` as an instance of `foldingChamberTheorem` and import `FoldingNegativeIdentity.lean` with the second separating example `negId_preserves_no_chamber` (T515): on U (`hyperbolicPlaneFiniteLattice`) and for t with (t, t) > 0 no R with `IsChamberWithWalls _ t R` satisfies −R = R. The condition on t is necessary: for t = e − f the empty set satisfies `IsChamberWithWalls`. Such an R is not empty, because the interior cone would then be the whole open positive cone, which the mirror of e − f meets; and for r ∈ R a point z of the interior cone has (z, r) > 0, so −r ∉ R. Catalogue items whose formal content this task gives: `lorentzian-lattices.folding`, `lorentzian-lattices.chamber`.",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/GroupTheory/Coxeter/DiagramAutomorphism/FixedSubgroup.lean`; the file `TauCeti/GroupTheory/Coxeter/DiagramAutomorphism/Length.lean`. Differences: the group statement: the fixed subgroup of a diagram automorphism is a Coxeter group on the longest elements of the orbits. Left to do here: the chamber and the diagram of the folded group. [US1] #116 FR-001. The folding theorem as one statement. Agent: frontier. Delivered by units: `foldingChamberTheorem` with the projectivity of the fixed submodule (T514) and `negId_preserves_no_chamber` (T515). T514 proves in `FoldingTheorem.lean`: for `L : FiniteProjectiveLatticeCat ℤ ℤ` (L even with `integralSignature L = (1, n, 0)` is the case of the source, but the proof uses neither, so the theorem has no such hypothesis), an involution `σ : OrthogonalGroup L.obj` (`σ * σ = 1`), a finite wall family `R : Fin k → L.obj.obj.carrier` and `w : involutionFixedSubmodule σ`, under exactly the hypotheses `hw, hwamb, hR, hneg, hcase, hsq, hamb` of `isChamberWithWalls_invariant_of_foldedRootSet` (AEGS Lemma 3.8: w has positive square, pairs positively with each wall, each wall is a reflective root of negative square, each wall is fixed by σ or orthogonal to its image, every root of M^σ has square −2 or square −4 with even pairing against L, and every root of L has a one-sign expansion in the walls), and with its instance argument `Module.Projective ℤ (involutionFixedSubmodule σ)`, which holds for every σ (a submodule of a finite free ℤ-module is free: `Module.free_of_finite_type_torsion_free'`) and is therefore an instance proved in the same file and not assumed, the conclusion is the conjunction of (a) `IsChamberWithWalls (invariantFixedLattice σ) (toRealForm _ w) (foldedRootSet σ (Set.range R))` and (b) the Coxeter diagram of this chamber is `foldedDiagramOfRoots σ (Set.range R)`. The proof applies the existing theorem and `foldedRootSet_negSquare`. In `FoldingTheoremTests.lean` restate `u_wall_data_chamber` as an instance of `foldingChamberTheorem` and import `FoldingNegativeIdentity.lean` with the second separating example `negId_preserves_no_chamber` (T515): on U (`hyperbolicPlaneFiniteLattice`) and for t with (t, t) > 0 no R with `IsChamberWithWalls _ t R` satisfies −R = R. The condition on t is necessary: for t = e − f the empty set satisfies `IsChamberWithWalls`. Such an R is not empty, because the interior cone would then be the whole open positive cone, which the mirror of e − f meets; and for r ∈ R a point z of the interior cone has (z, r) > 0, so −r ∉ R. Catalogue items whose formal content this task gives: `lorentzian-lattices.folding`, `lorentzian-lattices.chamber`.",
       "prerequisites": [
         "T001",
         "T514",
-        "T515"
+        "T515",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001"
@@ -610,9 +1056,13 @@
     },
     {
       "id": "T005",
-      "description": "[US2] #8 FR-004 (first part). Elliptic and parabolic subdiagrams. In `Lattices/Valued/CoxeterSubdiagrams.lean`, for a finite wall family r : ι → L.obj.obj.carrier of negative squares, let G_S be the Gram matrix of the subfamily S ⊆ ι. Define `IsElliptic S` := −G_S is positive definite (Mathlib `Matrix.PosDef`); `IsParabolic S` := every connected component of S (in the graph with an edge where (r_i, r_j) ≠ 0) has −G positive semidefinite (`Matrix.PosSemidef`) with one-dimensional kernel; the rank of a parabolic S is |S| − (number of components). Both are computable over ℚ: positive definiteness by the leading principal minors, and a connected component is semidefinite with one-dimensional null space iff its determinant is 0 and the matrix with one vertex removed is positive definite (`Matrix.PosSemidef.posDef_iff_det_ne_zero`). Prove the easy direction of the face correspondence: if x in the open positive cone satisfies (x, r_i) = 0 for i ∈ S, then S is elliptic (span(S) ⊆ x^⊥, which is negative definite in signature (1, n)). Worked example `gramExample`: the lattice with Gram matrix [[−2,0,2],[0,−2,1],[2,1,−2]] (determinant 2, signature (1, 2), the lattice U ⊥ A₁ of spec.md Edge Cases) and its basis vectors r₁, r₂, r₃ as walls: {r₁, r₂} is elliptic of type A₁ × A₁, {r₂, r₃} is elliptic of type A₂ ((r₂, r₃)²/(r₂² r₃²) = 1/4), {r₁, r₃} is parabolic of type Ã₁ (−G = [[2,−2],[−2,2]], kernel spanned by r₁ + r₃, which is isotropic). Catalogue items whose formal content this task gives: `lorentzian-lattices.subdiagrams`, `lorentzian-lattices.gram-example`.",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/GroupTheory/Coxeter/FiniteType/Classification.lean`; the file `TauCeti/GroupTheory/Coxeter/Geometric/Finite.lean`. Differences: the finite (elliptic) Coxeter diagrams and their positive definite forms. Left to do here: the affine (parabolic) diagrams and the project's subdiagram data. [US2] #8 FR-004 (first part). Elliptic and parabolic subdiagrams. In `Lattices/Valued/CoxeterSubdiagrams.lean`, for a finite wall family r : ι → L.obj.obj.carrier of negative squares, let G_S be the Gram matrix of the subfamily S ⊆ ι. Define `IsElliptic S` := −G_S is positive definite (Mathlib `Matrix.PosDef`); `IsParabolic S` := every connected component of S (in the graph with an edge where (r_i, r_j) ≠ 0) has −G positive semidefinite (`Matrix.PosSemidef`) with one-dimensional kernel; the rank of a parabolic S is |S| − (number of components). Both are computable over ℚ: positive definiteness by the leading principal minors, and a connected component is semidefinite with one-dimensional null space iff its determinant is 0 and the matrix with one vertex removed is positive definite (`Matrix.PosSemidef.posDef_iff_det_ne_zero`). Prove the easy direction of the face correspondence: if x in the open positive cone satisfies (x, r_i) = 0 for i ∈ S, then S is elliptic (span(S) ⊆ x^⊥, which is negative definite in signature (1, n)). Worked example `gramExample`: the lattice with Gram matrix [[−2,0,2],[0,−2,1],[2,1,−2]] (determinant 2, signature (1, 2), the lattice U ⊥ A₁ of spec.md Edge Cases) and its basis vectors r₁, r₂, r₃ as walls: {r₁, r₂} is elliptic of type A₁ × A₁, {r₂, r₃} is elliptic of type A₂ ((r₂, r₃)²/(r₂² r₃²) = 1/4), {r₁, r₃} is parabolic of type Ã₁ (−G = [[2,−2],[−2,2]], kernel spanned by r₁ + r₃, which is isotropic). Catalogue items whose formal content this task gives: `lorentzian-lattices.subdiagrams`, `lorentzian-lattices.gram-example`.",
       "prerequisites": [
-        "T003"
+        "T003",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-004"
@@ -706,9 +1156,13 @@
     },
     {
       "id": "T006",
-      "description": "[US3] #24 FR-005 (first part). Folded chamber data (research D3). In new `Lattices/Valued/FoldedChamberDatum.lean` define `FoldedChamberDatum`: an even `L : FiniteProjectiveLatticeCat ℤ ℤ` with `integralSignature L = (1, n, 0)`; an involution σ; a finite wall family R and w with the hypotheses of `foldingChamberTheorem` (T002), σ permuting R; the folded walls R_f = `foldedRootSet σ (Set.range R)`, with (r, r′) ≥ 0 for distinct r, r′ ∈ R_f; finite volume of the folded chamber: every x of the real form V of M^σ with (x, r) ≥ 0 for all r ∈ R_f lies in the closed positive cone (T502 proves this from the rays); and a set J ⊆ R_f of inactive walls that is elliptic (T005). R_f may be linearly dependent. Write K for the cone {x ∈ V : (x, r) ≥ 0, r ∈ R_f}. Morphisms (L, σ, R, J) → (L′, σ′, R′, J′): isometries φ : L ≅ L′ with φσ = σ′φ, φ(R) = R′, φ(J) = J′ and φ(w) in the component of w′; prove the category laws (`FoldedChamberDatumCat`, a groupoid) and give the forgetful functor (L, σ, R, J) ↦ M^σ to lattices. Positive example: E₁₀(2) with σ = 1, R = `e10SimpleRoot`, J = ∅. Separating example: the swap of U is not an object (`uSwapIsometry` preserves no chamber). Catalogue items whose formal content this task gives: `lorentzian-lattices.wythoff`.",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/GroupTheory/Coxeter/DiagramAutomorphism/FixedSubgroup.lean`. Differences: the group of the folded datum. Left to do here: the folded chamber data. [US3] #24 FR-005 (first part). Folded chamber data (research D3). In new `Lattices/Valued/FoldedChamberDatum.lean` define `FoldedChamberDatum`: an even `L : FiniteProjectiveLatticeCat ℤ ℤ` with `integralSignature L = (1, n, 0)`; an involution σ; a finite wall family R and w with the hypotheses of `foldingChamberTheorem` (T002), σ permuting R; the folded walls R_f = `foldedRootSet σ (Set.range R)`, with (r, r′) ≥ 0 for distinct r, r′ ∈ R_f; finite volume of the folded chamber: every x of the real form V of M^σ with (x, r) ≥ 0 for all r ∈ R_f lies in the closed positive cone (T502 proves this from the rays); and a set J ⊆ R_f of inactive walls that is elliptic (T005). R_f may be linearly dependent. Write K for the cone {x ∈ V : (x, r) ≥ 0, r ∈ R_f}. Morphisms (L, σ, R, J) → (L′, σ′, R′, J′): isometries φ : L ≅ L′ with φσ = σ′φ, φ(R) = R′, φ(J) = J′ and φ(w) in the component of w′; prove the category laws (`FoldedChamberDatumCat`, a groupoid) and give the forgetful functor (L, σ, R, J) ↦ M^σ to lattices. Positive example: E₁₀(2) with σ = 1, R = `e10SimpleRoot`, J = ∅. Separating example: the swap of U is not an object (`uSwapIsometry` preserves no chamber). Catalogue items whose formal content this task gives: `lorentzian-lattices.wythoff`.",
       "prerequisites": [
-        "T505"
+        "T505",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-005"
@@ -718,9 +1172,13 @@
     },
     {
       "id": "T506",
-      "description": "A criterion for Coxeter systems (second part of T006; the library and Mathlib have the exchange condition of a Coxeter system but not its converse). In new `ForMathlib/Coxeter/ExchangeCriterion.lean` let W be a group, s : B → W with s_i² = 1, s_i ≠ 1, generating W, and P_i ⊆ W sets with: (a) 1 ∈ P_i; (b) w ∈ P_i implies s_i w ∉ P_i; (c) w ∈ P_i and w s_j ∉ P_i imply s_i w = w s_j. Prove (1) for word length ℓ: ℓ(s_i w) > ℓ(w) iff w ∈ P_i, and the exchange condition; (2) `CoxeterSystem.ofHalfSpaces : CoxeterSystem M W` with `simple i = s i`, where M_ij is the order of s_i s_j (0 when infinite). Proof of (2): the map from the group presented by M is surjective; for injectivity prove Matsumoto's lemma (two reduced words of one element are related by the relations s_i s_j ⋯ = s_j s_i ⋯ of length M_ij) by induction on the length from (1). Source: Bourbaki, *Lie Groups and Lie Algebras*, Ch. IV §1, nos. 5–7 (Prop. 4, Thm. 1, Prop. 6). Example: the symmetric group on three letters with P_i = {w : w⁻¹(i) < w⁻¹(i+1)}.",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `ofExchange` in `TauCeti/GroupTheory/Coxeter/ExchangeCondition.lean`; the file `TauCeti/GroupTheory/Coxeter/Geometric/Chamber.lean`. Differences: the exchange condition gives a Coxeter system. Left to do here: the passage from half-spaces to the exchange condition. A criterion for Coxeter systems (second part of T006; the library and Mathlib have the exchange condition of a Coxeter system but not its converse). In new `ForMathlib/Coxeter/ExchangeCriterion.lean` let W be a group, s : B → W with s_i² = 1, s_i ≠ 1, generating W, and P_i ⊆ W sets with: (a) 1 ∈ P_i; (b) w ∈ P_i implies s_i w ∉ P_i; (c) w ∈ P_i and w s_j ∉ P_i imply s_i w = w s_j. Prove (1) for word length ℓ: ℓ(s_i w) > ℓ(w) iff w ∈ P_i, and the exchange condition; (2) `CoxeterSystem.ofHalfSpaces : CoxeterSystem M W` with `simple i = s i`, where M_ij is the order of s_i s_j (0 when infinite). Proof of (2): the map from the group presented by M is surjective; for injectivity prove Matsumoto's lemma (two reduced words of one element are related by the relations s_i s_j ⋯ = s_j s_i ⋯ of length M_ij) by induction on the length from (1). Source: Bourbaki, *Lie Groups and Lie Algebras*, Ch. IV §1, nos. 5–7 (Prop. 4, Thm. 1, Prop. 6). Example: the symmetric group on three letters with P_i = {w : w⁻¹(i) < w⁻¹(i+1)}.",
       "prerequisites": [
-        "T006"
+        "T006",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-005"
@@ -822,9 +1280,13 @@
     },
     {
       "id": "T008",
-      "description": "[P] [US4] #24 FR-006 (first part). Lattice points of the dual cone (research D4, FOUNDATIONS Def. 59.1). The existing `coneDual σ` is a cone in `Module.Dual ℚ V` and `affineToricRing σ` is the semigroup algebra of all its rational points, which is not k[σ^∨ ∩ M]. For a lattice `N` with `i : N →+ V` (rank N = dim V) and M := `Module.Dual ℤ N`, define `latticeDual i σ : AddSubmonoid M` := {m | ∀ v ∈ σ, 0 ≤ m(v)} (m extended to V over ℚ), `toricRing k i σ := AddMonoidAlgebra k (latticeDual i σ)` and `affineToricChart k i σ := Spec (CommRingCat.of (toricRing k i σ))`. Prove: (1) `latticeDual_fg` (Gordan's lemma) for a toric cone σ (`IsToricCone i σ`): S_σ is a finitely generated monoid (the lattice points of the compact zonotope Σ [0,1] m_j for generators m_j of σ^∨ generate); (2) for a face τ = σ ∩ m₀^⊥ with m₀ ∈ S_σ, `latticeDual_face`: S_τ = S_σ + ℤ_{≥0}(−m₀). Write `AffineToricTests.lean` with the cone of ℙ² spanned by e₁, e₂: S_σ = ℕ² and the face ℝ_{≥0}e₁ gives S_τ = ℕ × ℤ. Catalogue items whose formal content this task gives: `rational-cones.dual`, `rational-cones.to-monoids`, `toric-varieties.affine`.",
+      "description": "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `IsLatticeRational.fg_dualSemigroup` in `TauCeti/Geometry/Toric/Algebraic/DualSemigroup/Finiteness.lean`; `affineToricScheme` in `TauCeti/Geometry/Toric/Algebraic/AffineScheme.lean`; `isNormalScheme_affineToricScheme` in `TauCeti/Geometry/Toric/Algebraic/Normal.lean`. Differences: Gordan's lemma for lattice-rational cones, the affine toric scheme and its normality. Left to do here: the translation to the project's cones. [P] [US4] #24 FR-006 (first part). Lattice points of the dual cone (research D4, FOUNDATIONS Def. 59.1). The existing `coneDual σ` is a cone in `Module.Dual ℚ V` and `affineToricRing σ` is the semigroup algebra of all its rational points, which is not k[σ^∨ ∩ M]. For a lattice `N` with `i : N →+ V` (rank N = dim V) and M := `Module.Dual ℤ N`, define `latticeDual i σ : AddSubmonoid M` := {m | ∀ v ∈ σ, 0 ≤ m(v)} (m extended to V over ℚ), `toricRing k i σ := AddMonoidAlgebra k (latticeDual i σ)` and `affineToricChart k i σ := Spec (CommRingCat.of (toricRing k i σ))`. Prove: (1) `latticeDual_fg` (Gordan's lemma) for a toric cone σ (`IsToricCone i σ`): S_σ is a finitely generated monoid (the lattice points of the compact zonotope Σ [0,1] m_j for generators m_j of σ^∨ generate); (2) for a face τ = σ ∩ m₀^⊥ with m₀ ∈ S_σ, `latticeDual_face`: S_τ = S_σ + ℤ_{≥0}(−m₀). Write `AffineToricTests.lean` with the cone of ℙ² spanned by e₁, e₂: S_σ = ℕ² and the face ℝ_{≥0}e₁ gives S_τ = ℕ × ℤ. Catalogue items whose formal content this task gives: `rational-cones.dual`, `rational-cones.to-monoids`, `toric-varieties.affine`.",
       "prerequisites": [
-        "T007"
+        "T007",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-006"
@@ -834,9 +1296,13 @@
     },
     {
       "id": "T511",
-      "description": "The open immersion of a face (second part of T008). For a face τ ≼ σ with τ = σ ∩ m₀^⊥, m₀ ∈ S_σ, prove that the inclusion k[S_σ] → k[S_τ] is the localization at χ^{m₀} (`IsLocalization.Away (χ^{m₀}) (toricRing k i τ)`, from `latticeDual_face`), hence `affineToricChartMap : affineToricChart k i τ ⟶ affineToricChart k i σ` is an open immersion by Mathlib `AlgebraicGeometry.IsOpenImmersion.of_isLocalization`; prove its identity and composition laws. Every face of a toric cone has such an m₀ (a face is σ ∩ m^⊥ for m in the relative interior of τ^⊥ ∩ σ^∨, and a rational m can be scaled into M). Example: k[x, y] → k[x, y, y⁻¹] for the face ℝ_{≥0}e₁. Catalogue items whose formal content this task gives: `toric-varieties.affine`.",
+      "description": "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `isLocalization_away_affineCoordinateRingMap_inf_ker`, `isOpenImmersion_affineToricSchemeMap_inf_ker` in `TauCeti/Geometry/Toric/Algebraic/FaceLocalization.lean`. Differences: the face cut out by a lattice functional. Left to do here: the translation to the project's faces. The open immersion of a face (second part of T008). For a face τ ≼ σ with τ = σ ∩ m₀^⊥, m₀ ∈ S_σ, prove that the inclusion k[S_σ] → k[S_τ] is the localization at χ^{m₀} (`IsLocalization.Away (χ^{m₀}) (toricRing k i τ)`, from `latticeDual_face`), hence `affineToricChartMap : affineToricChart k i τ ⟶ affineToricChart k i σ` is an open immersion by Mathlib `AlgebraicGeometry.IsOpenImmersion.of_isLocalization`; prove its identity and composition laws. Every face of a toric cone has such an m₀ (a face is σ ∩ m^⊥ for m in the relative interior of τ^⊥ ∩ σ^∨, and a rational m can be scaled into M). Example: k[x, y] → k[x, y, y⁻¹] for the face ℝ_{≥0}e₁. Catalogue items whose formal content this task gives: `toric-varieties.affine`.",
       "prerequisites": [
-        "T008"
+        "T008",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-006"
@@ -846,9 +1312,13 @@
     },
     {
       "id": "T009",
-      "description": "[US4] #24 FR-007 (first part). The toric scheme of a fan (FOUNDATIONS Def. 59.2). In new `AlgebraicGeometry/Toric/ToricScheme.lean` build `Fan.toricScheme k Φ` by Mathlib `AlgebraicGeometry.Scheme.GlueData`: index set the cones of Φ, U_σ := `affineToricChart k i σ`, V_{στ} := the chart of σ ∩ τ (a face of both, field `inf_isFaceOf_left`) with its open immersions of T511, transition maps the identity of U_{σ∩τ}; the cocycle condition holds because all maps are induced by inclusions of monoids. Separatedness: prove S_{σ∩τ} = S_σ + S_τ (separation lemma: σ and τ are separated by an m ∈ σ^∨ ∩ (−τ)^∨ ∩ M with σ ∩ m^⊥ = σ ∩ τ = τ ∩ m^⊥), so U_{σ∩τ} → U_σ ×_k U_τ is a closed immersion, and conclude `Fan.toricScheme_isSeparated`. Prove that the glued scheme is the colimit of `Fan.affineToricDiagram` rebuilt on the charts `affineToricChart` (`toricScheme_isColimit`). Catalogue items whose formal content this task gives: `toric-varieties.from-fan`, `toric-varieties.to-schemes`.",
+      "description": "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `algebraicRealization`, `affineToricDiagram` in `TauCeti/Geometry/Toric/Algebraic/Fan/Scheme.lean`; `isNormalScheme_algebraicRealization` in `TauCeti/Geometry/Toric/Algebraic/Fan/Normal.lean`. Differences: the scheme of a finite fan, with its affine charts and separatedness. Left to do here: infinite fans, if the project's definition allows them. [US4] #24 FR-007 (first part). The toric scheme of a fan (FOUNDATIONS Def. 59.2). In new `AlgebraicGeometry/Toric/ToricScheme.lean` build `Fan.toricScheme k Φ` by Mathlib `AlgebraicGeometry.Scheme.GlueData`: index set the cones of Φ, U_σ := `affineToricChart k i σ`, V_{στ} := the chart of σ ∩ τ (a face of both, field `inf_isFaceOf_left`) with its open immersions of T511, transition maps the identity of U_{σ∩τ}; the cocycle condition holds because all maps are induced by inclusions of monoids. Separatedness: prove S_{σ∩τ} = S_σ + S_τ (separation lemma: σ and τ are separated by an m ∈ σ^∨ ∩ (−τ)^∨ ∩ M with σ ∩ m^⊥ = σ ∩ τ = τ ∩ m^⊥), so U_{σ∩τ} → U_σ ×_k U_τ is a closed immersion, and conclude `Fan.toricScheme_isSeparated`. Prove that the glued scheme is the colimit of `Fan.affineToricDiagram` rebuilt on the charts `affineToricChart` (`toricScheme_isColimit`). Catalogue items whose formal content this task gives: `toric-varieties.from-fan`, `toric-varieties.to-schemes`.",
       "prerequisites": [
-        "T511"
+        "T511",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-007"
@@ -858,9 +1328,13 @@
     },
     {
       "id": "T512",
-      "description": "ℙ² from its fan (second part of T009). The fan of ℙ² in ℤ²: rays e₁, e₂, −e₁ − e₂, three maximal cones. Prove `toricScheme_P2 : Fan.toricScheme k fanP2 ≅ ProjectiveSpace k 2` (`Schemes/Varieties.lean`) by matching the three charts with the standard affine opens D₊(x_i) of Proj k[x₀, x₁, x₂]: the cone spanned by e₁, e₂ has S_σ = ℕ² with k[S_σ] = k[x₁/x₀, x₂/x₀], and the transition maps agree. Write `ToricSchemeTests.lean` with this example.",
+      "description": "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the directory `TauCeti/Geometry/Toric/Algebraic/Fan/ProjectiveSpace/`. Differences: ℙⁿ for every n, with the comparison to Proj. Left to do here: the case n = 2 in the project's names. ℙ² from its fan (second part of T009). The fan of ℙ² in ℤ²: rays e₁, e₂, −e₁ − e₂, three maximal cones. Prove `toricScheme_P2 : Fan.toricScheme k fanP2 ≅ ProjectiveSpace k 2` (`Schemes/Varieties.lean`) by matching the three charts with the standard affine opens D₊(x_i) of Proj k[x₀, x₁, x₂]: the cone spanned by e₁, e₂ has S_σ = ℕ² with k[S_σ] = k[x₁/x₀, x₂/x₀], and the transition maps agree. Write `ToricSchemeTests.lean` with this example.",
       "prerequisites": [
-        "T009"
+        "T009",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-007"
@@ -870,9 +1344,13 @@
     },
     {
       "id": "T010",
-      "description": "[US4] #24 FR-007 (second part). The covariant toric functor (research D4). A morphism of fans φ : (N, Φ) → (N′, Φ′) (lattice map whose ℚ-extension carries each cone σ into a cone σ′) induces φ^* : S_{σ′} → S_σ (m′ ↦ m′ ∘ φ), hence U_σ → U_{σ′}; these maps agree on overlaps (choose the smallest cone σ′ containing φ(σ), which exists because cones of Φ′ meet in faces) and glue to `toricMorphism φ : Fan.toricScheme k Φ ⟶ Fan.toricScheme k Φ′`. Define the category of fans (`FanCat`, finite fans of `RationalPolyhedralCone.lean` with these morphisms) and `toricFunctor k : FanCat ⥤ Over (Spec k)`; prove `map_id`, `map_comp`. Example in `ToricSchemeTests.lean`: the identity of the ℙ² fan and the projection of the fan of ℙ¹ × ℙ¹ onto the fan of ℙ¹. Catalogue items whose formal content this task gives: `toric-varieties.morphisms`, `polyhedral-fans.fan-morphism`.",
+      "description": "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the directory `TauCeti/Geometry/Toric/Algebraic/Fan/Category/`; the directory `TauCeti/Geometry/Toric/Algebraic/Fan/TorusAction/`. Differences: the toric morphism of a map of fans, with its functor laws. Left to do here: the translation to the project's category of fans. [US4] #24 FR-007 (second part). The covariant toric functor (research D4). A morphism of fans φ : (N, Φ) → (N′, Φ′) (lattice map whose ℚ-extension carries each cone σ into a cone σ′) induces φ^* : S_{σ′} → S_σ (m′ ↦ m′ ∘ φ), hence U_σ → U_{σ′}; these maps agree on overlaps (choose the smallest cone σ′ containing φ(σ), which exists because cones of Φ′ meet in faces) and glue to `toricMorphism φ : Fan.toricScheme k Φ ⟶ Fan.toricScheme k Φ′`. Define the category of fans (`FanCat`, finite fans of `RationalPolyhedralCone.lean` with these morphisms) and `toricFunctor k : FanCat ⥤ Over (Spec k)`; prove `map_id`, `map_comp`. Example in `ToricSchemeTests.lean`: the identity of the ℙ² fan and the projection of the fan of ℙ¹ × ℙ¹ onto the fan of ℙ¹. Catalogue items whose formal content this task gives: `toric-varieties.morphisms`, `polyhedral-fans.fan-morphism`.",
       "prerequisites": [
-        "T512"
+        "T512",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-007"
@@ -882,9 +1360,13 @@
     },
     {
       "id": "T011",
-      "description": "[P] [US4] #8 FR-008. Looijenga pairs (research D6; Gross–Hacking–Keel, *Mirror symmetry for log Calabi–Yau surfaces I*, Publ. Math. IHÉS 122 (2015), §1). In new `AlgebraicGeometry/Toric/LooijengaPair.lean` define `LooijengaCycle`: n ≥ 1 and the self-intersections d : Fin n → ℤ of the components D_i of the anticanonical cycle, with `selfIntersection` D² := Σ d_i + 2n for n ≥ 2 (adjacent components meet once; for n = 2 the two components meet twice) and D² := d₀ for n = 1 (an irreducible nodal curve); `charge` Q := 12 − D² − n. Operations: `cornerBlowup i` (blow up the node D_i ∩ D_{i+1}: insert −1 between them and lower d_i and d_{i+1} by 1; for n = 1 the new cycle is (d₀ − 4, −1)) and `interiorBlowup i` (blow up a smooth point of D: lower d_i by 1). Prove `charge_cornerBlowup`: Q is unchanged (D² drops by 1, n rises by 1), and `charge_interiorBlowup`: Q rises by 1 (D² drops by 1). Examples: ℙ² with the triangle (1, 1, 1): D² = 9, Q = 0; F_a with (a, 0, −a, 0): D² = 8, Q = 0. Define `toricCycle` of a smooth complete 2-dimensional fan with rays v_1, …, v_n in cyclic order by v_{i−1} + v_{i+1} = −d_i v_i, and prove `charge_toricCycle_P2`, `charge_toricCycle_hirzebruch`. The geometric pair (Y, D) with Y a smooth projective rational surface is not built here; its catalogue tasks use these declarations for the numerical invariants. Catalogue items whose formal content this task gives: `algebraic-surfaces.looijenga-pair`, `algebraic-surfaces.corner-blow-up`.",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `IsLogCalabiYauPair` in `TauCeti/AlgebraicGeometry/LogCalabiYau/Basic.lean`; `CornerBlowupChain` in `TauCeti/Geometry/LogCalabiYau/Cycle/Monodromy.lean`; the directory `TauCeti/Geometry/Toric/Algebraic/Surface/Period/`. Differences: log Calabi–Yau pairs, the cycle with corner blowups and monodromy, periods of toric surfaces. Left to do here: the charge 12 − D² − n and the project's category of pairs. [P] [US4] #8 FR-008. Looijenga pairs (research D6; Gross–Hacking–Keel, *Mirror symmetry for log Calabi–Yau surfaces I*, Publ. Math. IHÉS 122 (2015), §1). In new `AlgebraicGeometry/Toric/LooijengaPair.lean` define `LooijengaCycle`: n ≥ 1 and the self-intersections d : Fin n → ℤ of the components D_i of the anticanonical cycle, with `selfIntersection` D² := Σ d_i + 2n for n ≥ 2 (adjacent components meet once; for n = 2 the two components meet twice) and D² := d₀ for n = 1 (an irreducible nodal curve); `charge` Q := 12 − D² − n. Operations: `cornerBlowup i` (blow up the node D_i ∩ D_{i+1}: insert −1 between them and lower d_i and d_{i+1} by 1; for n = 1 the new cycle is (d₀ − 4, −1)) and `interiorBlowup i` (blow up a smooth point of D: lower d_i by 1). Prove `charge_cornerBlowup`: Q is unchanged (D² drops by 1, n rises by 1), and `charge_interiorBlowup`: Q rises by 1 (D² drops by 1). Examples: ℙ² with the triangle (1, 1, 1): D² = 9, Q = 0; F_a with (a, 0, −a, 0): D² = 8, Q = 0. Define `toricCycle` of a smooth complete 2-dimensional fan with rays v_1, …, v_n in cyclic order by v_{i−1} + v_{i+1} = −d_i v_i, and prove `charge_toricCycle_P2`, `charge_toricCycle_hirzebruch`. The geometric pair (Y, D) with Y a smooth projective rational surface is not built here; its catalogue tasks use these declarations for the numerical invariants. Catalogue items whose formal content this task gives: `algebraic-surfaces.looijenga-pair`, `algebraic-surfaces.corner-blow-up`.",
       "prerequisites": [
-        "T010"
+        "T010",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-008"

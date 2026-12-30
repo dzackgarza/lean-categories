@@ -1942,7 +1942,7 @@ Agent: frontier
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T618 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that the pushout product of an inner horn inclusion and a boundary inclusion is inner anodyne. Start from `SSet.innerAnodyneExtensions` and `SSet.prodStdSimplex.innerAnodyneExtensions_unionProd_ι` of Mathlib. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
+    description = "Already formalized. Use from Mathlib: `innerAnodyneExtensions_unionProd_ι`, `innerAnodyneExtensions_pushoutObjObjι` in `Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean`. Differences: the first is the horn and boundary case, the second is stated for every monomorphism and every inner anodyne map; both are in the pinned Mathlib. Left to do here: nothing: cite them. Prove that the pushout product of an inner horn inclusion and a boundary inclusion is inner anodyne. Start from `SSet.innerAnodyneExtensions` and `SSet.prodStdSimplex.innerAnodyneExtensions_unionProd_ι` of Mathlib. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. The case Λ²₁ × Δ¹ ∪ Δ² × ∂Δ¹ → Δ² × Δ¹ is an instance; for the outer horn Λ²₀ no such instance is derivable from the statement."
 
 ### Unit U141: T619
@@ -1955,7 +1955,7 @@ Agent: frontier
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T619 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that the pushout product of an inner anodyne map with any monomorphism of simplicial sets is inner anodyne, by closure under pushout, transfinite composition and retract. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
+    description = "Already formalized. Use from Mathlib: `innerAnodyneExtensions_unionProd_ι`, `innerAnodyneExtensions_pushoutObjObjι` in `Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean`. Differences: the first is the horn and boundary case, the second is stated for every monomorphism and every inner anodyne map; both are in the pinned Mathlib. Left to do here: nothing: cite them. Prove that the pushout product of an inner anodyne map with any monomorphism of simplicial sets is inner anodyne, by closure under pushout, transfinite composition and retract. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. The statement quantifies over all monomorphisms of small simplicial sets; ∅ → K gives that A × K → B × K is inner anodyne."
 
 ### Unit U142: T620
@@ -1964,11 +1964,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T620 id = "T620"
     order = 141
-    prerequisites = ["T619"]
+    prerequisites = ["T619", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T620 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that B^K is a quasi-category for every small simplicial set K and every quasi-category B, and give the adjunction Hom(K, B^A) ≅ Hom(K × A, B), natural in K, A and B, with the simplicial evaluation B^A × A → B. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
+    description = "Partly formalized already. Use from Mathlib: `innerFibration_pullbackObjObjπ` in `Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean`. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `ihomObjEquiv`, `ihomObjEquiv_map` in `TauCeti/AlgebraicTopology/SimplicialSet/InternalHom/Basic.lean`. Differences: the pinned Mathlib has the instance that `(ihom A).obj X` is a quasi-category in the same file, and the adjunction is its closed monoidal structure on `SSet`. Left to do here: the simplicial formula in the notation of the plan. Prove that B^K is a quasi-category for every small simplicial set K and every quasi-category B, and give the adjunction Hom(K, B^A) ≅ Hom(K × A, B), natural in K, A and B, with the simplicial evaluation B^A × A → B. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. For K = Δ⁰ the map B → B^K is an isomorphism; the 0-simplices of B^A are the maps A → B and its 1-simplices the maps Δ¹ × A → B."
 
 ### Unit U143: T621
@@ -1990,11 +1990,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T622 id = "T622"
     order = 143
-    prerequisites = ["T621"]
+    prerequisites = ["T621", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T622 and the passing recipes of its acceptance"}
     goals = []
-    description = "Define categorical equivalences and isofibrations of quasi-categories. Give the terminal object, small products and cotensors B^K with their enriched universal properties. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `IsCategoricalEquivalence` in `TauCeti/AlgebraicTopology/Quasicategory/CategoricalEquivalence.lean`; `CategoricalFibration` in `TauCeti/AlgebraicTopology/Quasicategory/CategoricalFibration.lean`. Differences: the fibration class lifts equivalences and is an inner fibration, which between quasi-categories is the isofibration of the plan. Left to do here: products and cotensors with enriched universal properties. Define categorical equivalences and isofibrations of quasi-categories. Give the terminal object, small products and cotensors B^K with their enriched universal properties. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. The map from the nerve of the groupoid with two isomorphic objects to Δ⁰ is an equivalence and an isofibration; the inclusion of one object into this nerve is an equivalence and no isofibration."
 
 ### Unit U145: T623
@@ -2003,11 +2003,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T623 id = "T623"
     order = 144
-    prerequisites = ["T622"]
+    prerequisites = ["T622", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T623 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that pullbacks of isofibrations and limits of countable towers of isofibrations exist in Q with their enriched universal properties, and that isofibrations are closed under composition, products, pullbacks and limits of towers. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `comp`, `categoricalFibration_fst` in `TauCeti/AlgebraicTopology/Quasicategory/CategoricalFibration.lean`. Differences: composition and projections only. Left to do here: pullbacks, countable towers and their enriched universal properties. Prove that pullbacks of isofibrations and limits of countable towers of isofibrations exist in Q with their enriched universal properties, and that isofibrations are closed under composition, products, pullbacks and limits of towers. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. For an isofibration E → B and an equivalence B′ → B the projection of the pullback to E is an equivalence; a strict pullback along the inclusion of an object into the groupoid of the previous record, which is no isofibration, need not be equivalent to the homotopy pullback: over the other object it is empty."
 
 ### Unit U146: T624
@@ -2020,7 +2020,7 @@ Agent: frontier
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T624 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove the Leibniz cotensor laws: for a monomorphism K → L and an isofibration E → B the map E^L → E^K ×_{B^K} B^L is an isofibration, and it is a trivial one if the monomorphism is inner anodyne or E → B is trivial. All objects are cofibrant. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
+    description = "Partly formalized already. Use from Mathlib: `innerFibration_pullbackObjObjπ` in `Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean`. Differences: gives the inner fibration part of the Leibniz cotensor map. Left to do here: lifting of equivalences and the trivial case. Prove the Leibniz cotensor laws: for a monomorphism K → L and an isofibration E → B the map E^L → E^K ×_{B^K} B^L is an isofibration, and it is a trivial one if the monomorphism is inner anodyne or E → B is trivial. All objects are cofibrant. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. For ∂Δ¹ → Δ¹ and E → Δ⁰ the map is E^{Δ¹} → E × E."
 
 ### Unit U147: T625
@@ -2029,11 +2029,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T625 id = "T625"
     order = 146
-    prerequisites = ["T624"]
+    prerequisites = ["T624", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T625 and the passing recipes of its acceptance"}
     goals = []
-    description = "For universes u < v give the degreewise lift from u-small to v-small simplicial sets and the natural isomorphisms for points, mapping objects, composition, cotensors and small diagrams. Both universe parameters stay in the types. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `quasicategory_uliftFunctor_obj_iff` in `TauCeti/AlgebraicTopology/SimplicialSet/ULift.lean`. Differences: the lift preserves and reflects quasi-categories. Left to do here: isomorphisms for mapping objects, composition, cotensors and small diagrams. For universes u < v give the degreewise lift from u-small to v-small simplicial sets and the natural isomorphisms for points, mapping objects, composition, cotensors and small diagrams. Both universe parameters stay in the types. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. The lift of B^A is isomorphic to the power of the lifts, naturally in A and B; the lift of a quasi-category is a quasi-category."
 
 ### Unit U148: T626
@@ -2042,11 +2042,11 @@ Budget: 3h
 Agent: frontier
 - [ ] T626 id = "T626"
     order = 147
-    prerequisites = ["T624"]
+    prerequisites = ["T624", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T626 and the passing recipes of its acceptance"}
     goals = []
-    description = "Give the core of a quasi-category and the mapping space of two objects with their endpoint equations. Recover `QCat.strictBicategory` of Mathlib as the image of the enrichment under the homotopy category functor on mapping objects. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `core`, `coreHomEquiv`, `coreFunctor`, `nerveIso` in `TauCeti/AlgebraicTopology/Quasicategory/Core.lean`. Differences: the core with its universal property for Kan complexes; TauCeti also has mapping spaces in `Quasicategory/MappingSpace`. Left to do here: recovery of `QCat.strictBicategory` from the enrichment. Give the core of a quasi-category and the mapping space of two objects with their endpoint equations. Recover `QCat.strictBicategory` of Mathlib as the image of the enrichment under the homotopy category functor on mapping objects. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204)."
     acceptance = "just test-file on the check module of the record passes. For the nerve of a category the core is the nerve of its core and the mapping space is the discrete set of arrows; the projection to the homotopy category forgets 2-simplices."
 
 ### Unit U149: T204
@@ -2073,11 +2073,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T627 id = "T627"
     order = 149
-    prerequisites = ["T204"]
+    prerequisites = ["T204", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T627 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove the isomorphism N(Fun(C, D)) ≅ Fun(N C, N D) for all categories at their universes. An n-simplex [n] → Fun(C, D) corresponds to the functor [n] × C → D. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `nerveFunctorCategoryToIhom`, `nerveFunctorCategoryToIhom_evalAt` in `TauCeti/AlgebraicTopology/SimplicialSet/Nerve/FunctorCategory.lean`. Differences: the comparison map and its compatibility with evaluation; that it is an isomorphism is not stated there. Left to do here: the inverse, and naturality with composition and whiskering. Prove the isomorphism N(Fun(C, D)) ≅ Fun(N C, N D) for all categories at their universes. An n-simplex [n] → Fun(C, D) corresponds to the functor [n] × C → D. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218)."
     acceptance = "just test-file on the check module of the record passes. On vertices it is the identity on functors, on edges it sends a natural transformation η to the functor [1] × C → D with value η_Y ∘ F(f) on (0 → 1, f : X → Y)."
 
 ### Unit U151: T628
@@ -2086,11 +2086,11 @@ Budget: 3h
 Agent: frontier
 - [ ] T628 id = "T628"
     order = 150
-    prerequisites = ["T627"]
+    prerequisites = ["T627", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T628 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that this isomorphism is compatible with evaluation, identities, composition and whiskering, and is natural in C and D. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `nerveFunctorCategoryToIhom`, `nerveFunctorCategoryToIhom_evalAt` in `TauCeti/AlgebraicTopology/SimplicialSet/Nerve/FunctorCategory.lean`. Differences: the comparison map and its compatibility with evaluation; that it is an isomorphism is not stated there. Left to do here: the inverse, and naturality with composition and whiskering. Prove that this isomorphism is compatible with evaluation, identities, composition and whiskering, and is natural in C and D. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218)."
     acceptance = "just test-file on the check module of the record passes. The whiskering K ∘ η corresponds to the composite with N(K); the equations hold in every simplicial degree."
 
 ### Unit U152: T629
@@ -2099,11 +2099,11 @@ Budget: 3h
 Agent: frontier
 - [ ] T629 id = "T629"
     order = 151
-    prerequisites = ["T628"]
+    prerequisites = ["T628", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T629 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that the mapping space of X and Y in N C is the discrete set C(X, Y), and that the core of N C is the nerve of the core of C, with the inverse maps. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `obj₀EquivNerve` in `TauCeti/AlgebraicTopology/Quasicategory/MappingSpace/Nerve.lean`; `nerveIso` in `TauCeti/AlgebraicTopology/Quasicategory/Core.lean`. Differences: vertices of the mapping space and the core of a nerve. Left to do here: the mapping space is discrete. Prove that the mapping space of X and Y in N C is the discrete set C(X, Y), and that the core of N C is the nerve of the core of C, with the inverse maps. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218)."
     acceptance = "just test-file on the check module of the record passes. The edge of f : X → Y corresponds to f; an edge is in the core exactly when f is an isomorphism."
 
 ### Unit U153: T630
@@ -2112,11 +2112,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T630 id = "T630"
     order = 152
-    prerequisites = ["T629"]
+    prerequisites = ["T629", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T630 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove for a diagram d : J → C that a cone is a limit cone in C exactly when its nerve is a limit cone of N(d) in N C, with legs, mediators and uniqueness, and the dual statement for colimits. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218)."
+    description = "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `isLimit_iff` in `TauCeti/AlgebraicTopology/Quasicategory/Limit/Nerve/Basic.lean`. Differences: a cone is a limit cone in the nerve exactly when every cone has a unique map to it; the opposite gives colimits through `Quasicategory/Limit/ConeCocone`. Left to do here: the translation to `Limits.IsLimit` of Mathlib in the form of the plan. Prove for a diagram d : J → C that a cone is a limit cone in C exactly when its nerve is a limit cone of N(d) in N C, with legs, mediators and uniqueness, and the dual statement for colimits. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218)."
     acceptance = "just test-file on the check module of the record passes. The statement is about constructions inside N C; the acceptance contains the product of two sets and the coequalizer of two maps. No statement on an inclusion of N C into another quasi-category is made."
 
 ### Unit U154: T631
@@ -2125,11 +2125,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T631 id = "T631"
     order = 153
-    prerequisites = ["T629"]
+    prerequisites = ["T629", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T631 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove the comparisons of N with products, arrow categories, opposites, cores, slices and coslices with both directions, the projections and naturality. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `nerveCostructuredArrowIso` in `TauCeti/AlgebraicTopology/SimplicialSet/Nerve/CostructuredArrow.lean`; `upperBoundsCosliceIso` in `TauCeti/AlgebraicTopology/SimplicialSet/Nerve/Coslice.lean`; `prodIso` in `TauCeti/AlgebraicTopology/SimplicialSet/Nerve/Prod.lean`; `nerveIso` in `TauCeti/AlgebraicTopology/Quasicategory/Core.lean`. Differences: products, comma objects and cores. Left to do here: arrow categories and the comparison with opposites and general slices, with naturality. Prove the comparisons of N with products, arrow categories, opposites, cores, slices and coslices with both directions, the projections and naturality. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors)."
     acceptance = "just test-file on the check module of the record passes. An n-simplex of N(C/c) is a chain x₀ → … → xₙ → c; the opposite reverses the order of the vertices."
 
 ### Unit U155: T632
@@ -2142,7 +2142,7 @@ Agent: frontier
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T632 and the passing recipes of its acceptance"}
     goals = []
-    description = "For F : C → Sets prove that the nerve of the category of elements is the left fibration over N C whose n-simplices are pairs of a chain c₀ → … → cₙ and x₀ ∈ F(c₀). Prove its fibres and its transport. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors)."
+    description = "Partly formalized already. Port from formal-math-library/quantum-topology at `4934c65b02` (Apache-2.0): `nerveElements` in `library/Canon/Lemmas/InfinityCat/ElementsOver.lean`. Differences: named for the category of elements over a nerve; the statement that it is the left fibration with the stated simplices was not found. Left to do here: the left fibration and its fibres. For F : C → Sets prove that the nerve of the category of elements is the left fibration over N C whose n-simplices are pairs of a chain c₀ → … → cₙ and x₀ ∈ F(c₀). Prove its fibres and its transport. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors)."
     acceptance = "just test-file on the check module of the record passes. The fibre over c is the discrete set F(c) and the transport along f : c → c′ is F(f)."
 
 ### Unit U156: T633
@@ -2151,11 +2151,11 @@ Budget: 2h
 Agent: frontier
 - [ ] T633 id = "T633"
     order = 155
-    prerequisites = ["T631"]
+    prerequisites = ["T631", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T633 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove the comparison for full subcategories and for the category of monomorphisms of sets: the n-simplices are the chains of the ambient category whose objects satisfy the condition. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `nerveFullSubcategoryIso`, `nerveFullSubcategoryIso_hom_ι` in `TauCeti/AlgebraicTopology/Quasicategory/FullSubcategory.lean`. Differences: nerve of a full subcategory as the full simplicial subset. Left to do here: the category of monomorphisms. Prove the comparison for full subcategories and for the category of monomorphisms of sets: the n-simplices are the chains of the ambient category whose objects satisfy the condition. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors)."
     acceptance = "just test-file on the check module of the record passes. For subsets of a set X the total category of monomorphisms is used, not the set of isomorphism classes."
 
 ### Unit U157: T218
@@ -2538,11 +2538,11 @@ Budget: 3h
 Agent: frontier
 - [ ] T657 id = "T657"
     order = 184
-    prerequisites = ["T656"]
+    prerequisites = ["T656", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T657 and the passing recipes of its acceptance"}
     goals = []
-    description = "Compare the result at 𝓜 = N(Sets) and the associative operad with the monoids and with the pentagon classifier of T003. Section [higher-obligations.md](higher-obligations.md#h216--complete-cellular-operad-matching) (H216)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/AlgebraicTopology/Quasicategory/InfinityOperad/Assoc.lean`; the file `TauCeti/AlgebraicTopology/Quasicategory/InfinityOperad/Nerve.lean`. Differences: the associative ∞-operad and nerves of symmetric monoidal categories. Left to do here: the comparison of algebras in sets with monoids and with T003. Compare the result at 𝓜 = N(Sets) and the associative operad with the monoids and with the pentagon classifier of T003. Section [higher-obligations.md](higher-obligations.md#h216--complete-cellular-operad-matching) (H216)."
     acceptance = "just test-file on the check module of the record passes. The A∞-algebras in sets are the monoids; the fillers of the pentagon are unique there."
 
 ### Unit U186: T216
@@ -2586,7 +2586,7 @@ Agent: frontier
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T658 and the passing recipes of its acceptance"}
     goals = []
-    description = "Construct 𝓓(R) and L : N(Ch(R)) → 𝓓(R) and prove Fun(𝓓(R), E) ≃ Fun_W(N Ch(R), E) for every ∞-category E, naturally in E. The ordinary complexes, kernels, images and homology are those of the items `081.*` and `027.*` of the category catalogue. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
+    description = "Partly formalized already. Port from formal-math-library/quantum-topology at `4934c65b02` (Apache-2.0): `derivedInfinityCategory` in `library/Canon/InfinityCat/DerivedCategory.lean`; `derivedInfinityCategory_localization_and_tStructure_proved` in `library/Canon/InfinityCat/DerivedCategory/Proofs.lean`. Differences: for a Grothendieck abelian category: the localization of the nerve of chain complexes at quasi-isomorphisms, stable, presentable, with an accessible t-structure; Lean 4.33.1 and its own library of quasi-categories, so the closure has to be ported. Left to do here: the comparison of mapping quasi-categories naturally in E. Construct 𝓓(R) and L : N(Ch(R)) → 𝓓(R) and prove Fun(𝓓(R), E) ≃ Fun_W(N Ch(R), E) for every ∞-category E, naturally in E. The ordinary complexes, kernels, images and homology are those of the items `081.*` and `027.*` of the category catalogue. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
     acceptance = "just test-file on the check module of the record passes. The equivalence is one of quasi-categories of functors; a functor that sends quasi-isomorphisms to equivalences factors, with a contractible space of factorizations."
 
 ### Unit U189: T659
@@ -2599,7 +2599,7 @@ Agent: frontier
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T659 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that 𝓓(R) has a zero object, finite limits and colimits, and that a square is a pushout exactly when it is a pullback. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
+    description = "Partly formalized already. Port from formal-math-library/quantum-topology at `4934c65b02` (Apache-2.0): `derivedInfinityCategory` in `library/Canon/InfinityCat/DerivedCategory.lean`; `derivedInfinityCategory_localization_and_tStructure_proved` in `library/Canon/InfinityCat/DerivedCategory/Proofs.lean`. Differences: for a Grothendieck abelian category: the localization of the nerve of chain complexes at quasi-isomorphisms, stable, presentable, with an accessible t-structure; Lean 4.33.1 and its own library of quasi-categories, so the closure has to be ported. Left to do here: the comparison of mapping quasi-categories naturally in E. Prove that 𝓓(R) has a zero object, finite limits and colimits, and that a square is a pushout exactly when it is a pullback. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
     acceptance = "just test-file on the check module of the record passes. The loops of the suspension of an object are the object, by the unit of the adjunction."
 
 ### Unit U190: T660
@@ -2608,11 +2608,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T660 id = "T660"
     order = 189
-    prerequisites = ["T659"]
+    prerequisites = ["T659", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T660 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that L sends the zero complex to the zero object, the shift C[1] to the suspension and the cone sequence of a chain map to a cofibre sequence. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
+    description = "Partly formalized already. Use from Mathlib: the file `Mathlib/Algebra/Homology/DerivedCategory/ShortExact.lean`. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/Algebra/Homology/DerivedCategory/MappingCone.lean`. Differences: cones and shifts as triangles of `DerivedCategory`. Left to do here: the statements in the quasi-category. Prove that L sends the zero complex to the zero object, the shift C[1] to the suspension and the cone sequence of a chain map to a cofibre sequence. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
     acceptance = "just test-file on the check module of the record passes. The signs are those of the differential of the shifted complex, −d."
 
 ### Unit U191: T661
@@ -2621,11 +2621,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T661 id = "T661"
     order = 190
-    prerequisites = ["T660"]
+    prerequisites = ["T660", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T661 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that the homotopy category of 𝓓(R) is `DerivedCategory` of Mathlib for left R-modules, by an equivalence that commutes with L and `DerivedCategory.Q` and with the triangles. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/AlgebraicTopology/DGNerve/HomotopyCategory.lean`. Differences: homotopy category of a dg nerve. Left to do here: the equivalence with `DerivedCategory`, with triangles. Prove that the homotopy category of 𝓓(R) is `DerivedCategory` of Mathlib for left R-modules, by an equivalence that commutes with L and `DerivedCategory.Q` and with the triangles. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
     acceptance = "just test-file on the check module of the record passes. The statement is about the homotopy category; the higher mapping spaces of 𝓓(R) stay part of the interface."
 
 ### Unit U192: T662
@@ -2634,11 +2634,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T662 id = "T662"
     order = 191
-    prerequisites = ["T661"]
+    prerequisites = ["T661", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T662 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that the heart of the standard t-structure is the category of left R-modules and define H_n : 𝓓(R) → N(Mod_R), with H_n = H^{−n} in cohomological notation. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `heartEquivalence`, `homologyFunctorZeroCompHeartEquivalenceFunctorIso` in `TauCeti/Algebra/Homology/DerivedCategory/Heart.lean`. Differences: the heart of the standard t-structure of `DerivedCategory C` for every abelian C. Left to do here: the passage from the quasi-category to its homotopy category. Prove that the heart of the standard t-structure is the category of left R-modules and define H_n : 𝓓(R) → N(Mod_R), with H_n = H^{−n} in cohomological notation. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369)."
     acceptance = "just test-file on the check module of the record passes. A module in degree 0 has H₀ equal to itself and H_n = 0 for n ≠ 0; H_n(X[1]) = H_{n−1}(X)."
 
 ### Unit U193: T369
@@ -2664,7 +2664,7 @@ Agent: frontier
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T664 and the passing recipes of its acceptance"}
     goals = []
-    description = "For a complex C and n ∈ ℤ give Z_n → C_n (kernel of d_n), C_{n+1} → B_n → C_n (image of d_{n+1}), B_n → Z_n → H_n (cokernel) and, for a chain map, the unique induced maps with their four squares. Compare them with the homology of Mathlib, defined as cokernel of C_{n+1} → Z_n, by maps in both directions. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
+    description = "Already formalized. Use from Mathlib: `cycles`, `homology`, `homologyMap` in `Mathlib/Algebra/Homology/ShortComplex/HomologicalComplex.lean`. Differences: cycles, homology and induced maps with their universal properties; boundaries are the image of `toCycles`. Left to do here: names in the degree convention of the plan. For a complex C and n ∈ ℤ give Z_n → C_n (kernel of d_n), C_{n+1} → B_n → C_n (image of d_{n+1}), B_n → Z_n → H_n (cokernel) and, for a chain map, the unique induced maps with their four squares. Compare them with the homology of Mathlib, defined as cokernel of C_{n+1} → Z_n, by maps in both directions. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
     acceptance = "just test-file on the check module of the record passes. For ℤ → ℤ, multiplication by 2, H₀ = ℤ/2; homotopic maps induce the same map on H_n; exactness is equality of subobjects."
 
 ### Unit U195: T665
@@ -2677,7 +2677,7 @@ Agent: frontier
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T665 and the passing recipes of its acceptance"}
     goals = []
-    description = "Construct the equivalence χ : H_n → H_n ∘ L, natural in the complex, and the map Z_n(C) → H_n(L C) with its equation on boundaries and its universal property as cokernel. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
+    description = "Partly formalized already. Use from Mathlib: `homologyFunctorFactors` in `Mathlib/Algebra/Homology/DerivedCategory/HomologySequence.lean`. Differences: the isomorphism for `DerivedCategory.Q`, natural in the complex. Left to do here: the same through the quasi-category of T658. Construct the equivalence χ : H_n → H_n ∘ L, natural in the complex, and the map Z_n(C) → H_n(L C) with its equation on boundaries and its universal property as cokernel. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
     acceptance = "just test-file on the check module of the record passes. For f : C → D: H_n(L f) ∘ χ_C = χ_D ∘ H_n(f); the class of a cycle z goes to the class of f(z)."
 
 ### Unit U196: T666
@@ -2686,11 +2686,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T666 id = "T666"
     order = 195
-    prerequisites = ["T369"]
+    prerequisites = ["T369", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T666 and the passing recipes of its acceptance"}
     goals = []
-    description = "For a chain map f : C → D let C(f)ⁿ = Dⁿ ⊕ Cⁿ⁺¹ with d(y, x) = (dy + f x, −dx). Construct κ_f : L C(f) ≃ cofib(L f), compatible with the inclusion of D and the projection to C[1], and prove the universal property for mapping spaces. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
+    description = "Partly formalized already. Use from Mathlib: `mappingCone` in `Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.lean`; `mapOfHomotopy` in `Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean`. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `mappingConeFunctorMapTriangleIso` in `TauCeti/Algebra/Homology/HomotopyCategory/MappingCone/Basic.lean`. Differences: cones, maps of cones from a homotopy and their triangles; the sign convention of the plan has to be compared. Left to do here: the comparison with the cofibre in the quasi-category. For a chain map f : C → D let C(f)ⁿ = Dⁿ ⊕ Cⁿ⁺¹ with d(y, x) = (dy + f x, −dx). Construct κ_f : L C(f) ≃ cofib(L f), compatible with the inclusion of D and the projection to C[1], and prove the universal property for mapping spaces. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
     acceptance = "just test-file on the check module of the record passes. For f = id the cone is contractible; for f : 0 → D it is D."
 
 ### Unit U197: T667
@@ -2699,11 +2699,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T667 id = "T667"
     order = 196
-    prerequisites = ["T666"]
+    prerequisites = ["T666", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T667 and the passing recipes of its acceptance"}
     goals = []
-    description = "For maps a : C → C′, b : D → D′ and a homotopy h with b f − f′ a = dh + hd give the map of cones (y, x) ↦ (by + hx, ax) and prove that κ is natural for it. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
+    description = "Partly formalized already. Use from Mathlib: `mappingCone` in `Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.lean`; `mapOfHomotopy` in `Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean`. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `mappingConeFunctorMapTriangleIso` in `TauCeti/Algebra/Homology/HomotopyCategory/MappingCone/Basic.lean`. Differences: cones, maps of cones from a homotopy and their triangles; the sign convention of the plan has to be compared. Left to do here: the comparison with the cofibre in the quasi-category. For maps a : C → C′, b : D → D′ and a homotopy h with b f − f′ a = dh + hd give the map of cones (y, x) ↦ (by + hx, ax) and prove that κ is natural for it. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
     acceptance = "just test-file on the check module of the record passes. The equation of a chain map is verified for the displayed formula; without the term hx it fails for a square that commutes only up to homotopy."
 
 ### Unit U198: T668
@@ -2712,11 +2712,11 @@ Budget: 3h
 Agent: frontier
 - [ ] T668 id = "T668"
     order = 197
-    prerequisites = ["T667"]
+    prerequisites = ["T667", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T668 and the passing recipes of its acceptance"}
     goals = []
-    description = "For an augmentation ε : P → M[0] that is a quasi-isomorphism prove that L ε is an equivalence and that κ_ε identifies its cone with 0. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
+    description = "Partly formalized already. Use from Mathlib: `mappingCone` in `Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.lean`; `mapOfHomotopy` in `Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean`. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `mappingConeFunctorMapTriangleIso` in `TauCeti/Algebra/Homology/HomotopyCategory/MappingCone/Basic.lean`. Differences: cones, maps of cones from a homotopy and their triangles; the sign convention of the plan has to be compared. Left to do here: the comparison with the cofibre in the quasi-category. For an augmentation ε : P → M[0] that is a quasi-isomorphism prove that L ε is an equivalence and that κ_ε identifies its cone with 0. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370)."
     acceptance = "just test-file on the check module of the record passes. For ℤ → ℤ → ℤ/2 with the first map 2 the cone of ε is acyclic and has no contracting homotopy, because every homomorphism ℤ/2 → ℤ is 0."
 
 ### Unit U199: T669
@@ -2756,11 +2756,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T671 id = "T671"
     order = 200
-    prerequisites = ["T370"]
+    prerequisites = ["T370", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T671 and the passing recipes of its acceptance"}
     goals = []
-    description = "Construct S ⊗^𝐋_R − : 𝓓(R) → 𝓓(S) from K-flat or K-projective replacements and the equivalence α : L(S ⊗_R P) ≃ S ⊗^𝐋_R L(C) for a replacement ε : P → C, natural in maps of replacements and homotopies. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `derivedExtendScalars`, `derivedExtendScalarsKFlatIso`, `derivedExtendRestrictScalarsAdj` in `TauCeti/Algebra/Homology/ModuleCat/KFlat/BaseChange.lean`. Differences: derived extension of scalars on `DerivedCategory (ModuleCat R)` for commutative rings, computed by K-flat complexes, with its adjunction. Left to do here: the lift to the quasi-category, and noncommutative R if the plan keeps it. Construct S ⊗^𝐋_R − : 𝓓(R) → 𝓓(S) from K-flat or K-projective replacements and the equivalence α : L(S ⊗_R P) ≃ S ⊗^𝐋_R L(C) for a replacement ε : P → C, natural in maps of replacements and homotopies. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371)."
     acceptance = "just test-file on the check module of the record passes. The ordinary functor S ⊗_R − stays defined on all complexes; α has the replacement as an argument."
 
 ### Unit U202: T672
@@ -2782,11 +2782,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T673 id = "T673"
     order = 202
-    prerequisites = ["T672"]
+    prerequisites = ["T672", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T673 and the passing recipes of its acceptance"}
     goals = []
-    description = "For R → S → T prove that T ⊗_S (S ⊗_R P) → T ⊗_R P, t ⊗ (s ⊗ x) ↦ t·p(s) ⊗ x, with inverse t ⊗ x ↦ t ⊗ (1 ⊗ x), induces the comparison of composites, with units, associativity and compatibility with γ. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371)."
+    description = "Partly formalized already. Use from Mathlib: `extendScalarsComp` in `Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.lean`. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/Algebra/Homology/ModuleCat/KFlat/ExtendScalars/Comp.lean`. Differences: composites and units for modules and for the derived functor. Left to do here: nothing beyond transport to the quasi-category. For R → S → T prove that T ⊗_S (S ⊗_R P) → T ⊗_R P, t ⊗ (s ⊗ x) ↦ t·p(s) ⊗ x, with inverse t ⊗ x ↦ t ⊗ (1 ⊗ x), induces the comparison of composites, with units, associativity and compatibility with γ. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371)."
     acceptance = "just test-file on the check module of the record passes. For R = S = T the comparison is the multiplication isomorphism."
 
 ### Unit U204: T674
@@ -2795,11 +2795,11 @@ Budget: 3h
 Agent: frontier
 - [ ] T674 id = "T674"
     order = 203
-    prerequisites = ["T671"]
+    prerequisites = ["T671", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T674 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove that a bounded complex of finite free modules is K-flat, so that ε = id is a replacement. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371)."
+    description = "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `isKFlat_of_boundedAbove_flat_moduleCat` in `TauCeti/Algebra/Homology/ModuleCat/KFlat/Basic.lean`. Differences: every bounded-above complex of flat modules over a commutative ring is K-flat, stated for cochain complexes. Left to do here: the change of indexing. Prove that a bounded complex of finite free modules is K-flat, so that ε = id is a replacement. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371)."
     acceptance = "just test-file on the check module of the record passes. The statement holds for bounded above complexes of flat modules; a module that is not flat, ℤ/2 over ℤ, is refused as its own replacement."
 
 ### Unit U205: T675
@@ -2834,11 +2834,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T676 id = "T676"
     order = 206
-    prerequisites = ["T371"]
+    prerequisites = ["T371", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T676 and the passing recipes of its acceptance"}
     goals = []
-    description = "For commutative R construct ⊗^𝐋 on 𝓓(R) with unit, symmetry and associativity, and derived Hom from K-projective replacements, with the adjunction between them. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `derivedTensor` in `TauCeti/Algebra/Homology/Monoidal/KFlat/LeftDerivedTensor/Basic.lean`; `derivedTensorAssociator` in `TauCeti/Algebra/Homology/Monoidal/KFlat/LeftDerivedTensor/Associator/Basic.lean`; `derivedTensorHomAdj` in `TauCeti/Algebra/Homology/ModuleCat/KFlat/DerivedTensorHom.lean`. Differences: derived tensor product with unitors, associator and the adjunction with derived Hom on `DerivedCategory`. Left to do here: the lift to the quasi-category. For commutative R construct ⊗^𝐋 on 𝓓(R) with unit, symmetry and associativity, and derived Hom from K-projective replacements, with the adjunction between them. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
     acceptance = "just test-file on the check module of the record passes. For free modules in degree 0 the derived tensor product is the ordinary one."
 
 ### Unit U208: T677
@@ -2860,11 +2860,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T678 id = "T678"
     order = 208
-    prerequisites = ["T676"]
+    prerequisites = ["T676", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T678 and the passing recipes of its acceptance"}
     goals = []
-    description = "For bounded complexes of finite free modules prove β : L Tot(C ⊗ D) ≃ L C ⊗^𝐋 L D with the total differential d ⊗ id + (−1)^i id ⊗ d, natural for chain maps and homotopies. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/Algebra/Homology/Monoidal/KFlat/LeftDerivedTensor/Basic.lean`; the file `TauCeti/Algebra/Homology/Monoidal/KFlat/Tensor.lean`. Differences: the derived tensor product of K-flat complexes is their total tensor product. Left to do here: the statement for the quasi-category. For bounded complexes of finite free modules prove β : L Tot(C ⊗ D) ≃ L C ⊗^𝐋 L D with the total differential d ⊗ id + (−1)^i id ⊗ d, natural for chain maps and homotopies. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
     acceptance = "just test-file on the check module of the record passes. The square of the total differential is 0; H_n(β) ∘ χ is compatible with the classes of cycles."
 
 ### Unit U210: T679
@@ -2873,11 +2873,11 @@ Budget: 4h
 Agent: frontier
 - [ ] T679 id = "T679"
     order = 209
-    prerequisites = ["T677", "T678"]
+    prerequisites = ["T677", "T678", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T679 and the passing recipes of its acceptance"}
     goals = []
-    description = "Compare Tor_i(M, N) with H_i(ι(M) ⊗^𝐋 ι(N)) and Ext^i(M, N) with π₀ Map(ι(M), ι(N)[i]), for a chosen resolution and naturally in the lifted maps. The fibre M ⊗_R k at a residue field k is H₀ of the derived change of rings. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `derivedTorIsoTor` in `TauCeti/Algebra/Homology/ModuleCat/KFlat/DerivedTor.lean`; `homologyZeroDerivedExtendScalarsSingleIso` in `TauCeti/Algebra/Homology/ModuleCat/KFlat/Tor.lean`. Use from Mathlib: `Ext` in `Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean`. Differences: Tor of modules as homology of the derived tensor product over a commutative ring; Mathlib defines Ext by shifted maps in the derived category. Left to do here: naturality in lifts of a chosen resolution. Compare Tor_i(M, N) with H_i(ι(M) ⊗^𝐋 ι(N)) and Ext^i(M, N) with π₀ Map(ι(M), ι(N)[i]), for a chosen resolution and naturally in the lifted maps. The fibre M ⊗_R k at a residue field k is H₀ of the derived change of rings. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
     acceptance = "just test-file on the check module of the record passes. Tor₁(ℤ/2, ℤ/2) = ℤ/2 and Ext¹(ℤ/2, ℤ) = ℤ/2 over ℤ; the mapping space keeps its higher homotopy."
 
 ### Unit U211: T680
@@ -2899,11 +2899,11 @@ Budget: 2h
 Agent: frontier
 - [ ] T681 id = "T681"
     order = 211
-    prerequisites = ["T676"]
+    prerequisites = ["T676", "dzackgarza/lean-categories#7:T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T681 and the passing recipes of its acceptance"}
     goals = []
-    description = "Prove for a finitely generated projective module M that evaluation and coevaluation satisfy the triangle equations in 𝓓(R), and that tensor, symmetric, exterior and divided powers of modules are compared through N only. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
+    description = "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/Algebra/Homology/DerivedCategory/Perfect.lean`. Differences: perfect complexes in the derived category. Left to do here: the triangle equations for one projective module and the comparison of powers. Prove for a finitely generated projective module M that evaluation and coevaluation satisfy the triangle equations in 𝓓(R), and that tensor, symmetric, exterior and divided powers of modules are compared through N only. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372)."
     acceptance = "just test-file on the check module of the record passes. For M = ℤ/2 over ℤ no coevaluation is stated; no derived power functor is stated."
 
 ### Unit U213: T372

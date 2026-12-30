@@ -56,6 +56,27 @@
       "acceptance": "Verified by tasks referencing SC-003"
     }
   ],
+  "formalization_search": {
+    "sources": [],
+    "records": [
+      {
+        "tasks": [
+          "T001",
+          "T007",
+          "T003",
+          "T005",
+          "T004",
+          "T006"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "The task closes gaps of this repository's own registry; the mathematics is Mathlib's or belongs to the tasks that define the objects."
+      }
+    ]
+  },
   "milestones": [
     {
       "id": "v1.27",

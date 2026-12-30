@@ -72,7 +72,7 @@ Agent: standard
     requirements = ["FR-002"]
     evidence = {"pending": "the commit that passes the acceptance command"}
     goals = []
-    description = "Construct the direct sum of certified modules with F = F₁ × F₂, T = T₁ × T₂ and φ the direct sum of φ₁ and φ₂ after the exchange of the middle factors, and prove that it is the biproduct in the category, so that `forget` preserves it. Prove that finitely generated modules over a principal ideal domain have a splitting, by Mathlib `Module.equiv_free_prod_directSum`."
+    description = "Already formalized. Use from Mathlib: `equiv_free_prod_directSum` in `Mathlib/Algebra/Module/PID.lean`. Differences: the structure theorem for finitely generated modules over a principal ideal domain, on which the certificates rest. Left to do here: the direct sum of certificates. Construct the direct sum of certified modules with F = F₁ × F₂, T = T₁ × T₂ and φ the direct sum of φ₁ and φ₂ after the exchange of the middle factors, and prove that it is the biproduct in the category, so that `forget` preserves it. Prove that finitely generated modules over a principal ideal domain have a splitting, by Mathlib `Module.equiv_free_prod_directSum`."
     acceptance = "`just test-file LeanCategories/Modules/FreeTorsionSplittingTests.lean` passes: ℤ² ⊕ ℤ/6 is certified with F of rank 2 and T = ℤ/6."
 
 ### Unit U501: T501

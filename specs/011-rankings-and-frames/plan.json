@@ -66,6 +66,47 @@
       "acceptance": "Verified by tasks referencing FR-015"
     }
   ],
+  "formalization_search": {
+    "sources": [],
+    "records": [
+      {
+        "tasks": [
+          "T001",
+          "T002",
+          "T003",
+          "T004",
+          "T005",
+          "T006",
+          "T007",
+          "T008",
+          "T023",
+          "T009",
+          "T010",
+          "T011",
+          "T012",
+          "T013",
+          "T014",
+          "T015",
+          "T026",
+          "T016",
+          "T017",
+          "T020",
+          "T024",
+          "T021",
+          "T025",
+          "T022",
+          "T018",
+          "T019"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "The task defines and tests this repository's typed presentations and ranking interfaces; no other repository states anything about them."
+      }
+    ]
+  },
   "milestones": [
     {
       "id": "v1.6",

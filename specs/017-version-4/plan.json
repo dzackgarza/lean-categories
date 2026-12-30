@@ -36,6 +36,413 @@
       "acceptance": "Verified by tasks referencing FR-006"
     }
   ],
+  "formalization_search": {
+    "sources": [
+      {
+        "id": "mathlib",
+        "repository": "https://github.com/leanprover-community/mathlib4",
+        "revision": "61e98f632101feebd747533ec2eaa116c1c7bd25",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.38.0-rc2",
+        "use": "mathlib",
+        "compiles": "yes"
+      },
+      {
+        "id": "tauceti",
+        "repository": "https://github.com/TauCetiProject/TauCeti",
+        "revision": "454fb9bf9e66b47ee768e8cc4761c5f3cf6741db",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.38.0-rc2",
+        "use": "require",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-stacks",
+        "repository": "https://github.com/AxiomMath/Stacks",
+        "revision": "d759079eeb1f37f8ae49e7c725b6b6838ac64a9e",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.37.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-weil",
+        "repository": "https://github.com/AxiomMath/Weil",
+        "revision": "27cdb2049be62ee2911429b47f54774078450e32",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.34.0-rc2",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-mordell",
+        "repository": "https://github.com/AxiomMath/Mordell",
+        "revision": "5678849972bbad0fb58362c61b553f413a33c86a",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "openai-math",
+        "repository": "https://github.com/openai/math",
+        "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "formal-papers",
+        "repository": "https://github.com/google-deepmind/formal-papers",
+        "revision": "da9b15ab8c9721efc19d9b9763e6ece65ddc7db7",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.37.0",
+        "use": "port",
+        "compiles": "unknown"
+      }
+    ],
+    "records": [
+      {
+        "tasks": [
+          "T40076"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/LinearAlgebra/QuadraticForm/Witt/TotallyIsotropic.lean",
+            "declaration": "maximal_isTotallyIsotropic_iff"
+          }
+        ],
+        "note": "`quadratic-spaces.witt-decomposition`: nothing for the Witt index clause. No match for `quadratic-spaces.witt-ring`, `quadratic-spaces.parametrize-quadric`."
+      },
+      {
+        "tasks": [
+          "T40077"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "formal-papers",
+            "path": "PaperLib/Algebra/Quaternion/ThreeParamQuaternion.lean",
+            "declaration": "toQuaternionAlgebraEquiv_normForm"
+          }
+        ],
+        "note": "`quadratic-spaces.quaternion`: the splitting criteria and the correspondence of isomorphisms with isometries. No match for `quadratic-spaces.from-invariants`, `quadratic-spaces.represents`, `quadratic-spaces.spinor-norm`, `quadratic-spaces.finite-field-count`."
+      },
+      {
+        "tasks": [
+          "T40119"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Analysis/Complex/UpperHalfPlane/Geodesic/Reflection.lean",
+            "declaration": "geodesicReflection_geodesicReflection"
+          }
+        ],
+        "note": "`hyperbolic-spaces.reflection`: dimension above two. No match for `hyperbolic-spaces.horospheres`."
+      },
+      {
+        "tasks": [
+          "T40095"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/NumberTheory/GeometryOfNumbers/PosDefForm/Hermite/Constant.lean",
+            "declaration": "one_le_hermiteConstant"
+          }
+        ],
+        "note": "`definite-lattices.successive-minima`: the successive minima and Minkowski's second theorem; the match supplies Hermite's constant. No match for `definite-lattices.short-vectors`, `definite-lattices.minimum`, `definite-lattices.hermite`, `definite-lattices.close-vectors`."
+      },
+      {
+        "tasks": [
+          "T40099"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/LinearAlgebra/CliffordAlgebra/Spin/SpinorNorm/Basic.lean",
+            "declaration": "spinorNorm"
+          }
+        ],
+        "note": "`034.o-plus`: the identification with the orientation of maximal positive definite subspaces. No match for `034.orthogonal-decomposition`, `034.primitive-embedding-exists`, `034.discriminant-surjective`."
+      },
+      {
+        "tasks": [
+          "T40103"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/NumberTheory/IntegralLattice/ClassNumber.lean",
+            "declaration": "classNumber_pos_iff"
+          }
+        ],
+        "note": "`lattice-genera.finite-classes`: finiteness itself; the match supplies the class number and its characterization. No match for `lattice-genera.representatives`, `lattice-genera.neighbour-graph`, `lattice-genera.siegel-weil`."
+      },
+      {
+        "tasks": [
+          "T40001",
+          "T40002",
+          "T40003",
+          "T40004",
+          "T49001",
+          "T40005",
+          "T40006",
+          "T40007",
+          "T40008",
+          "T40009",
+          "T40010",
+          "T40011",
+          "T49002",
+          "T40012",
+          "T40013",
+          "T40014",
+          "T40015",
+          "T40016",
+          "T49003",
+          "T40017",
+          "T40018",
+          "T49004",
+          "T40019",
+          "T40020",
+          "T40021",
+          "T40022",
+          "T40023",
+          "T40024",
+          "T40025",
+          "T40027",
+          "T40028",
+          "T40030",
+          "T40031",
+          "T40032",
+          "T40033",
+          "T40034",
+          "T40036",
+          "T40037",
+          "T40038",
+          "T40039",
+          "T40040",
+          "T40041",
+          "T40042",
+          "T40043",
+          "T40044",
+          "T40045",
+          "T40046",
+          "T49007",
+          "T40047",
+          "T40048",
+          "T40049",
+          "T40050",
+          "T40052",
+          "T40053",
+          "T40054",
+          "T40055",
+          "T40056",
+          "T40057",
+          "T40058",
+          "T40059",
+          "T40060",
+          "T40061",
+          "T40062",
+          "T40063",
+          "T40064",
+          "T40065",
+          "T40066",
+          "T40067",
+          "T40068",
+          "T49009",
+          "T40069",
+          "T40070",
+          "T49010",
+          "T40071",
+          "T40072",
+          "T40073",
+          "T40074",
+          "T40075",
+          "T40078",
+          "T40079",
+          "T40080",
+          "T40081",
+          "T40082",
+          "T40083",
+          "T40084",
+          "T40085",
+          "T40086",
+          "T49011",
+          "T40087",
+          "T40088",
+          "T40089",
+          "T40090",
+          "T40091",
+          "T49012",
+          "T40092",
+          "T40093",
+          "T40116",
+          "T40117",
+          "T40118",
+          "T40051",
+          "T49014",
+          "T40120",
+          "T40094",
+          "T40096",
+          "T49013",
+          "T40097",
+          "T40098",
+          "T40100",
+          "T40101",
+          "T40102",
+          "T40104",
+          "T40105",
+          "T40106",
+          "T40107",
+          "T40108",
+          "T40109",
+          "T40110",
+          "T40111",
+          "T40112",
+          "T40113",
+          "T40114",
+          "T40115",
+          "T40121",
+          "T40122",
+          "T40123",
+          "T40124",
+          "T40125",
+          "T40126",
+          "T49005",
+          "T40127"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "none",
+        "matches": [],
+        "note": "No match among the repositories listed. The comparison reads names, docstrings and signatures, so a result stated in other words can be missed: search by name once more before a long proof."
+      },
+      {
+        "tasks": [
+          "T40026",
+          "T40029",
+          "T49006",
+          "T40035",
+          "T49008"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "recorded",
+        "matches": [],
+        "note": "The `formal` line of each item in `specs/012-category-interfaces/items/` names the Mathlib declaration."
+      },
+      {
+        "tasks": [
+          "T034"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "The task writes registry entries, corrections or tests of this repository's own definitions; the mathematics it uses belongs to other tasks, which carry their own search."
+      }
+    ]
+  },
   "milestones": [
     {
       "id": "v4.2",
@@ -4109,11 +4516,15 @@
     },
     {
       "id": "T40076",
-      "description": "Prove the laws needed to test representation of a value and construct a Witt decomposition using local invariants (`quadratic-spaces.witt-decomposition`). Role: formalization. Items: `quadratic-spaces.witt-decomposition` (universal, obligation), `quadratic-spaces.witt-ring` (functor, obligation), `quadratic-spaces.parametrize-quadric` (method, obligation). Read the entries of these items in the category file [quadratic-spaces](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/quadratic-spaces.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `QuadraticSpaces` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.quadratic_spaces` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/QuadraticSpaces/Part7.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `quadratic-spaces.witt-decomposition`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `maximal_isTotallyIsotropic_iff` in `TauCeti/LinearAlgebra/QuadraticForm/Witt/TotallyIsotropic.lean`. Remaining: nothing for the Witt index clause. Prove the other items as written. Prove the laws needed to test representation of a value and construct a Witt decomposition using local invariants (`quadratic-spaces.witt-decomposition`). Role: formalization. Items: `quadratic-spaces.witt-decomposition` (universal, obligation), `quadratic-spaces.witt-ring` (functor, obligation), `quadratic-spaces.parametrize-quadric` (method, obligation). Read the entries of these items in the category file [quadratic-spaces](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/quadratic-spaces.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `QuadraticSpaces` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.quadratic_spaces` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/QuadraticSpaces/Part7.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T40075",
         "T40018",
-        "T49004"
+        "T49004",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",
@@ -4125,7 +4536,7 @@
     },
     {
       "id": "T40077",
-      "description": "Prove the laws needed to test representation of a value and construct a Witt decomposition using local invariants (`quadratic-spaces.represents`). Role: formalization. Items: `quadratic-spaces.from-invariants` (constructor, obligation), `quadratic-spaces.represents` (decision, derived), `quadratic-spaces.spinor-norm` (map, obligation), `quadratic-spaces.finite-field-count` (method, obligation), `quadratic-spaces.quaternion` (comparison, obligation). Read the entries of these items in the category file [quadratic-spaces](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/quadratic-spaces.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `QuadraticSpaces` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.quadratic_spaces` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/QuadraticSpaces/Part8.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `quadratic-spaces.quaternion`: Port from google-deepmind/formal-papers at `da9b15ab8c` (Apache-2.0): `toQuaternionAlgebraEquiv_normForm` in `PaperLib/Algebra/Quaternion/ThreeParamQuaternion.lean`. Remaining: the splitting criteria and the correspondence of isomorphisms with isometries. Prove the other items as written. Prove the laws needed to test representation of a value and construct a Witt decomposition using local invariants (`quadratic-spaces.represents`). Role: formalization. Items: `quadratic-spaces.from-invariants` (constructor, obligation), `quadratic-spaces.represents` (decision, derived), `quadratic-spaces.spinor-norm` (map, obligation), `quadratic-spaces.finite-field-count` (method, obligation), `quadratic-spaces.quaternion` (comparison, obligation). Read the entries of these items in the category file [quadratic-spaces](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/quadratic-spaces.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `QuadraticSpaces` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.quadratic_spaces` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/QuadraticSpaces/Part8.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T40076",
         "T40012",
@@ -4561,7 +4972,7 @@
     },
     {
       "id": "T40119",
-      "description": "Prove the laws needed to classify hyperbolic isometries and recover geodesics and translation lengths (`hyperbolic-spaces.reflection`). Role: formalization. Items: `hyperbolic-spaces.reflection` (method, obligation), `hyperbolic-spaces.horospheres` (method, obligation). Read the entries of these items in the category file [hyperbolic-spaces](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/hyperbolic-spaces.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `HyperbolicSpaces` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.hyperbolic_spaces` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/HyperbolicSpaces/Part4.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `hyperbolic-spaces.reflection`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `geodesicReflection_geodesicReflection` in `TauCeti/Analysis/Complex/UpperHalfPlane/Geodesic/Reflection.lean`. Remaining: dimension above two. Prove the other items as written. Prove the laws needed to classify hyperbolic isometries and recover geodesics and translation lengths (`hyperbolic-spaces.reflection`). Role: formalization. Items: `hyperbolic-spaces.reflection` (method, obligation), `hyperbolic-spaces.horospheres` (method, obligation). Read the entries of these items in the category file [hyperbolic-spaces](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/hyperbolic-spaces.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `HyperbolicSpaces` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.hyperbolic_spaces` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/HyperbolicSpaces/Part4.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T40118",
         {
@@ -4577,7 +4988,11 @@
           "task": "T30487"
         },
         "T40003",
-        "T40117"
+        "T40117",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",
@@ -4678,12 +5093,16 @@
     },
     {
       "id": "T40095",
-      "description": "Prove the laws needed to recover the minimum and covering radius of a definite lattice from short vectors (`definite-lattices.short-vectors`). Role: formalization. Items: `definite-lattices.short-vectors` (method, obligation), `definite-lattices.minimum` (method, derived), `definite-lattices.successive-minima` (method, derived), `definite-lattices.hermite` (method, derived), `definite-lattices.close-vectors` (method, obligation). Read the entries of these items in the category file [definite-lattices](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/definite-lattices.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `DefiniteLattices` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.definite_lattices` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/DefiniteLattices/Part2.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `definite-lattices.successive-minima`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `one_le_hermiteConstant` in `TauCeti/NumberTheory/GeometryOfNumbers/PosDefForm/Hermite/Constant.lean`. Remaining: the successive minima and Minkowski's second theorem; the match supplies Hermite's constant. Prove the other items as written. Prove the laws needed to recover the minimum and covering radius of a definite lattice from short vectors (`definite-lattices.short-vectors`). Role: formalization. Items: `definite-lattices.short-vectors` (method, obligation), `definite-lattices.minimum` (method, derived), `definite-lattices.successive-minima` (method, derived), `definite-lattices.hermite` (method, derived), `definite-lattices.close-vectors` (method, obligation). Read the entries of these items in the category file [definite-lattices](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/definite-lattices.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `DefiniteLattices` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.definite_lattices` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/DefiniteLattices/Part2.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T40094",
         "T40066",
         "T40093",
-        "T49012"
+        "T49012",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",
@@ -4770,7 +5189,7 @@
     },
     {
       "id": "T40099",
-      "description": "Prove the laws needed to test existence of primitive embeddings and isometries of integral lattices (`034.primitive-embedding-exists`). Role: formalization. Items: `034.orthogonal-decomposition` (universal, obligation), `034.primitive-embedding-exists` (theorem, obligation), `034.discriminant-surjective` (theorem, proof), `034.o-plus` (constructor, obligation). Read the entries of these items in the category file [034-integral-lattice](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/034-integral-lattice.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The obligation of a theorem is the data of its `compute` line, such as the two sides of an equation or a witness, and the theorem is a law of this row. An item whose bracket ends in \"proof\" is a proved Lean theorem and gets no obligation row; its docstring begins with the item id, and the `laws` of the rows that it speaks about name it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `IntegralLattice` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.integral_lattice` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/IntegralLattice/Part13.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `034.o-plus`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `spinorNorm` in `TauCeti/LinearAlgebra/CliffordAlgebra/Spin/SpinorNorm/Basic.lean`. Remaining: the identification with the orientation of maximal positive definite subspaces. Prove the other items as written. Prove the laws needed to test existence of primitive embeddings and isometries of integral lattices (`034.primitive-embedding-exists`). Role: formalization. Items: `034.orthogonal-decomposition` (universal, obligation), `034.primitive-embedding-exists` (theorem, obligation), `034.discriminant-surjective` (theorem, proof), `034.o-plus` (constructor, obligation). Read the entries of these items in the category file [034-integral-lattice](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/034-integral-lattice.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The obligation of a theorem is the data of its `compute` line, such as the two sides of an equation or a witness, and the theorem is a law of this row. An item whose bracket ends in \"proof\" is a proved Lean theorem and gets no obligation row; its docstring begins with the item id, and the `laws` of the rows that it speaks about name it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `IntegralLattice` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.integral_lattice` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/IntegralLattice/Part13.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T40073",
         "T40060",
@@ -4782,7 +5201,11 @@
         "T40069",
         "T40084",
         "T40072",
-        "T40071"
+        "T40071",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",
@@ -4853,7 +5276,7 @@
     },
     {
       "id": "T40103",
-      "description": "Prove the laws needed to enumerate a genus by neighbours and identify its definite root lattices (`lattice-genera.representatives`). Role: formalization. Items: `lattice-genera.finite-classes` (theorem, obligation), `lattice-genera.representatives` (method, obligation), `lattice-genera.neighbour-graph` (constructor, obligation), `lattice-genera.siegel-weil` (theorem, obligation). Read the entries of these items in the category file [lattice-genera](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/lattice-genera.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The obligation of a theorem is the data of its `compute` line, such as the two sides of an equation or a witness, and the theorem is a law of this row. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `LatticeGenera` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.lattice_genera` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/LatticeGenera/Part5.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `lattice-genera.finite-classes`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `classNumber_pos_iff` in `TauCeti/NumberTheory/IntegralLattice/ClassNumber.lean`. Remaining: finiteness itself; the match supplies the class number and its characterization. Prove the other items as written. Prove the laws needed to enumerate a genus by neighbours and identify its definite root lattices (`lattice-genera.representatives`). Role: formalization. Items: `lattice-genera.finite-classes` (theorem, obligation), `lattice-genera.representatives` (method, obligation), `lattice-genera.neighbour-graph` (constructor, obligation), `lattice-genera.siegel-weil` (theorem, obligation). Read the entries of these items in the category file [lattice-genera](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/lattice-genera.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The obligation of a theorem is the data of its `compute` line, such as the two sides of an equation or a witness, and the theorem is a law of this row. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `LatticeGenera` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.lattice_genera` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/LatticeGenera/Part5.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T40087",
         "T40057",
@@ -4861,7 +5284,11 @@
         "T40097",
         "T40101",
         "T40086",
-        "T49013"
+        "T49013",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",

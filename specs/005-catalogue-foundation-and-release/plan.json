@@ -121,6 +121,1682 @@
       "acceptance": "Verified by tasks referencing FR-023"
     }
   ],
+  "formalization_search": {
+    "sources": [
+      {
+        "id": "mathlib",
+        "repository": "https://github.com/leanprover-community/mathlib4",
+        "revision": "61e98f632101feebd747533ec2eaa116c1c7bd25",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.38.0-rc2",
+        "use": "mathlib",
+        "compiles": "yes"
+      },
+      {
+        "id": "tauceti",
+        "repository": "https://github.com/TauCetiProject/TauCeti",
+        "revision": "454fb9bf9e66b47ee768e8cc4761c5f3cf6741db",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.38.0-rc2",
+        "use": "require",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-stacks",
+        "repository": "https://github.com/AxiomMath/Stacks",
+        "revision": "d759079eeb1f37f8ae49e7c725b6b6838ac64a9e",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.37.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-weil",
+        "repository": "https://github.com/AxiomMath/Weil",
+        "revision": "27cdb2049be62ee2911429b47f54774078450e32",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.34.0-rc2",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-mordell",
+        "repository": "https://github.com/AxiomMath/Mordell",
+        "revision": "5678849972bbad0fb58362c61b553f413a33c86a",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "openai-math",
+        "repository": "https://github.com/openai/math",
+        "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "formal-papers",
+        "repository": "https://github.com/google-deepmind/formal-papers",
+        "revision": "da9b15ab8c9721efc19d9b9763e6ece65ddc7db7",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.37.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "quantum-topology",
+        "repository": "https://github.com/formal-math-library/quantum-topology",
+        "revision": "4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "use": "port",
+        "compiles": "unknown"
+      }
+    ],
+    "records": [
+      {
+        "tasks": [
+          "T618"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "mathlib",
+            "path": "Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean",
+            "declaration": "innerAnodyneExtensions_unionProd_ι"
+          },
+          {
+            "source": "mathlib",
+            "path": "Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean",
+            "declaration": "innerAnodyneExtensions_pushoutObjObjι"
+          }
+        ],
+        "note": "Differences: the first is the horn and boundary case, the second is stated for every monomorphism and every inner anodyne map; both are in the pinned Mathlib. Left: nothing: cite them."
+      },
+      {
+        "tasks": [
+          "T619"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "mathlib",
+            "path": "Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean",
+            "declaration": "innerAnodyneExtensions_unionProd_ι"
+          },
+          {
+            "source": "mathlib",
+            "path": "Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean",
+            "declaration": "innerAnodyneExtensions_pushoutObjObjι"
+          }
+        ],
+        "note": "Differences: the first is the horn and boundary case, the second is stated for every monomorphism and every inner anodyne map; both are in the pinned Mathlib. Left: nothing: cite them."
+      },
+      {
+        "tasks": [
+          "T620"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "mathlib",
+            "path": "Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean",
+            "declaration": "innerFibration_pullbackObjObjπ"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/SimplicialSet/InternalHom/Basic.lean",
+            "declaration": "ihomObjEquiv"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/SimplicialSet/InternalHom/Basic.lean",
+            "declaration": "ihomObjEquiv_map"
+          }
+        ],
+        "note": "Differences: the pinned Mathlib has the instance that `(ihom A).obj X` is a quasi-category in the same file, and the adjunction is its closed monoidal structure on `SSet`. Left: the simplicial formula in the notation of the plan."
+      },
+      {
+        "tasks": [
+          "T622"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/CategoricalEquivalence.lean",
+            "declaration": "IsCategoricalEquivalence"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/CategoricalFibration.lean",
+            "declaration": "CategoricalFibration"
+          }
+        ],
+        "note": "Differences: the fibration class lifts equivalences and is an inner fibration, which between quasi-categories is the isofibration of the plan. Left: products and cotensors with enriched universal properties."
+      },
+      {
+        "tasks": [
+          "T623"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/CategoricalFibration.lean",
+            "declaration": "comp"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/CategoricalFibration.lean",
+            "declaration": "categoricalFibration_fst"
+          }
+        ],
+        "note": "Differences: composition and projections only. Left: pullbacks, countable towers and their enriched universal properties."
+      },
+      {
+        "tasks": [
+          "T624"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "mathlib",
+            "path": "Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean",
+            "declaration": "innerFibration_pullbackObjObjπ",
+            "differences": "gives the inner fibration part of the Leibniz cotensor map"
+          }
+        ],
+        "note": "Left: lifting of equivalences and the trivial case."
+      },
+      {
+        "tasks": [
+          "T625"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/SimplicialSet/ULift.lean",
+            "declaration": "quasicategory_uliftFunctor_obj_iff",
+            "differences": "the lift preserves and reflects quasi-categories"
+          }
+        ],
+        "note": "Left: isomorphisms for mapping objects, composition, cotensors and small diagrams."
+      },
+      {
+        "tasks": [
+          "T626"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/Core.lean",
+            "declaration": "core"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/Core.lean",
+            "declaration": "coreHomEquiv"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/Core.lean",
+            "declaration": "coreFunctor"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/Core.lean",
+            "declaration": "nerveIso"
+          }
+        ],
+        "note": "Differences: the core with its universal property for Kan complexes; TauCeti also has mapping spaces in `Quasicategory/MappingSpace`. Left: recovery of `QCat.strictBicategory` from the enrichment."
+      },
+      {
+        "tasks": [
+          "T627"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/SimplicialSet/Nerve/FunctorCategory.lean",
+            "declaration": "nerveFunctorCategoryToIhom"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/SimplicialSet/Nerve/FunctorCategory.lean",
+            "declaration": "nerveFunctorCategoryToIhom_evalAt"
+          }
+        ],
+        "note": "Differences: the comparison map and its compatibility with evaluation; that it is an isomorphism is not stated there. Left: the inverse, and naturality with composition and whiskering."
+      },
+      {
+        "tasks": [
+          "T628"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/SimplicialSet/Nerve/FunctorCategory.lean",
+            "declaration": "nerveFunctorCategoryToIhom"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/SimplicialSet/Nerve/FunctorCategory.lean",
+            "declaration": "nerveFunctorCategoryToIhom_evalAt"
+          }
+        ],
+        "note": "Differences: the comparison map and its compatibility with evaluation; that it is an isomorphism is not stated there. Left: the inverse, and naturality with composition and whiskering."
+      },
+      {
+        "tasks": [
+          "T629"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/MappingSpace/Nerve.lean",
+            "declaration": "obj₀EquivNerve"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/Core.lean",
+            "declaration": "nerveIso"
+          }
+        ],
+        "note": "Differences: vertices of the mapping space and the core of a nerve. Left: the mapping space is discrete."
+      },
+      {
+        "tasks": [
+          "T630"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/Limit/Nerve/Basic.lean",
+            "declaration": "isLimit_iff",
+            "differences": "a cone is a limit cone in the nerve exactly when every cone has a unique map to it; the opposite gives colimits through `Quasicategory/Limit/ConeCocone`"
+          }
+        ],
+        "note": "Left: the translation to `Limits.IsLimit` of Mathlib in the form of the plan."
+      },
+      {
+        "tasks": [
+          "T631"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/SimplicialSet/Nerve/CostructuredArrow.lean",
+            "declaration": "nerveCostructuredArrowIso"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/SimplicialSet/Nerve/Coslice.lean",
+            "declaration": "upperBoundsCosliceIso"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/SimplicialSet/Nerve/Prod.lean",
+            "declaration": "prodIso"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/Core.lean",
+            "declaration": "nerveIso"
+          }
+        ],
+        "note": "Differences: products, comma objects and cores. Left: arrow categories and the comparison with opposites and general slices, with naturality."
+      },
+      {
+        "tasks": [
+          "T632"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "quantum-topology",
+            "path": "library/Canon/Lemmas/InfinityCat/ElementsOver.lean",
+            "declaration": "nerveElements",
+            "differences": "named for the category of elements over a nerve; the statement that it is the left fibration with the stated simplices was not found"
+          }
+        ],
+        "note": "Left: the left fibration and its fibres."
+      },
+      {
+        "tasks": [
+          "T633"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/FullSubcategory.lean",
+            "declaration": "nerveFullSubcategoryIso"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/FullSubcategory.lean",
+            "declaration": "nerveFullSubcategoryIso_hom_ι"
+          }
+        ],
+        "note": "Differences: nerve of a full subcategory as the full simplicial subset. Left: the category of monomorphisms."
+      },
+      {
+        "tasks": [
+          "T657"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/InfinityOperad/Assoc.lean",
+            "declaration": "the whole file"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/Quasicategory/InfinityOperad/Nerve.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: the associative ∞-operad and nerves of symmetric monoidal categories. Left: the comparison of algebras in sets with monoids and with T003."
+      },
+      {
+        "tasks": [
+          "T658"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "quantum-topology",
+            "path": "library/Canon/InfinityCat/DerivedCategory.lean",
+            "declaration": "derivedInfinityCategory"
+          },
+          {
+            "source": "quantum-topology",
+            "path": "library/Canon/InfinityCat/DerivedCategory/Proofs.lean",
+            "declaration": "derivedInfinityCategory_localization_and_tStructure_proved"
+          }
+        ],
+        "note": "Differences: for a Grothendieck abelian category: the localization of the nerve of chain complexes at quasi-isomorphisms, stable, presentable, with an accessible t-structure; Lean 4.33.1 and its own library of quasi-categories, so the closure has to be ported. Left: the comparison of mapping quasi-categories naturally in E."
+      },
+      {
+        "tasks": [
+          "T659"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "quantum-topology",
+            "path": "library/Canon/InfinityCat/DerivedCategory.lean",
+            "declaration": "derivedInfinityCategory"
+          },
+          {
+            "source": "quantum-topology",
+            "path": "library/Canon/InfinityCat/DerivedCategory/Proofs.lean",
+            "declaration": "derivedInfinityCategory_localization_and_tStructure_proved"
+          }
+        ],
+        "note": "Differences: for a Grothendieck abelian category: the localization of the nerve of chain complexes at quasi-isomorphisms, stable, presentable, with an accessible t-structure; Lean 4.33.1 and its own library of quasi-categories, so the closure has to be ported. Left: the comparison of mapping quasi-categories naturally in E."
+      },
+      {
+        "tasks": [
+          "T660"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Homology/DerivedCategory/ShortExact.lean",
+            "declaration": "the whole file"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/DerivedCategory/MappingCone.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: cones and shifts as triangles of `DerivedCategory`. Left: the statements in the quasi-category."
+      },
+      {
+        "tasks": [
+          "T661"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/DGNerve/HomotopyCategory.lean",
+            "declaration": "the whole file",
+            "differences": "homotopy category of a dg nerve"
+          }
+        ],
+        "note": "Left: the equivalence with `DerivedCategory`, with triangles."
+      },
+      {
+        "tasks": [
+          "T662"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/DerivedCategory/Heart.lean",
+            "declaration": "heartEquivalence"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/DerivedCategory/Heart.lean",
+            "declaration": "homologyFunctorZeroCompHeartEquivalenceFunctorIso"
+          }
+        ],
+        "note": "Differences: the heart of the standard t-structure of `DerivedCategory C` for every abelian C. Left: the passage from the quasi-category to its homotopy category."
+      },
+      {
+        "tasks": [
+          "T664"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Homology/ShortComplex/HomologicalComplex.lean",
+            "declaration": "cycles"
+          },
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Homology/ShortComplex/HomologicalComplex.lean",
+            "declaration": "homology"
+          },
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Homology/ShortComplex/HomologicalComplex.lean",
+            "declaration": "homologyMap"
+          }
+        ],
+        "note": "Differences: cycles, homology and induced maps with their universal properties; boundaries are the image of `toCycles`. Left: names in the degree convention of the plan."
+      },
+      {
+        "tasks": [
+          "T665"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Homology/DerivedCategory/HomologySequence.lean",
+            "declaration": "homologyFunctorFactors",
+            "differences": "the isomorphism for `DerivedCategory.Q`, natural in the complex"
+          }
+        ],
+        "note": "Left: the same through the quasi-category of T658."
+      },
+      {
+        "tasks": [
+          "T666"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.lean",
+            "declaration": "mappingCone"
+          },
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean",
+            "declaration": "mapOfHomotopy"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/HomotopyCategory/MappingCone/Basic.lean",
+            "declaration": "mappingConeFunctorMapTriangleIso"
+          }
+        ],
+        "note": "Differences: cones, maps of cones from a homotopy and their triangles; the sign convention of the plan has to be compared. Left: the comparison with the cofibre in the quasi-category."
+      },
+      {
+        "tasks": [
+          "T667"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.lean",
+            "declaration": "mappingCone"
+          },
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean",
+            "declaration": "mapOfHomotopy"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/HomotopyCategory/MappingCone/Basic.lean",
+            "declaration": "mappingConeFunctorMapTriangleIso"
+          }
+        ],
+        "note": "Differences: cones, maps of cones from a homotopy and their triangles; the sign convention of the plan has to be compared. Left: the comparison with the cofibre in the quasi-category."
+      },
+      {
+        "tasks": [
+          "T668"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.lean",
+            "declaration": "mappingCone"
+          },
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean",
+            "declaration": "mapOfHomotopy"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/HomotopyCategory/MappingCone/Basic.lean",
+            "declaration": "mappingConeFunctorMapTriangleIso"
+          }
+        ],
+        "note": "Differences: cones, maps of cones from a homotopy and their triangles; the sign convention of the plan has to be compared. Left: the comparison with the cofibre in the quasi-category."
+      },
+      {
+        "tasks": [
+          "T671"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/ModuleCat/KFlat/BaseChange.lean",
+            "declaration": "derivedExtendScalars"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/ModuleCat/KFlat/BaseChange.lean",
+            "declaration": "derivedExtendScalarsKFlatIso"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/ModuleCat/KFlat/BaseChange.lean",
+            "declaration": "derivedExtendRestrictScalarsAdj"
+          }
+        ],
+        "note": "Differences: derived extension of scalars on `DerivedCategory (ModuleCat R)` for commutative rings, computed by K-flat complexes, with its adjunction. Left: the lift to the quasi-category, and noncommutative R if the plan keeps it."
+      },
+      {
+        "tasks": [
+          "T673"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.lean",
+            "declaration": "extendScalarsComp"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/ModuleCat/KFlat/ExtendScalars/Comp.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: composites and units for modules and for the derived functor. Left: nothing beyond transport to the quasi-category."
+      },
+      {
+        "tasks": [
+          "T674"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/ModuleCat/KFlat/Basic.lean",
+            "declaration": "isKFlat_of_boundedAbove_flat_moduleCat",
+            "differences": "every bounded-above complex of flat modules over a commutative ring is K-flat, stated for cochain complexes"
+          }
+        ],
+        "note": "Left: the change of indexing."
+      },
+      {
+        "tasks": [
+          "T676"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/Monoidal/KFlat/LeftDerivedTensor/Basic.lean",
+            "declaration": "derivedTensor"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/Monoidal/KFlat/LeftDerivedTensor/Associator/Basic.lean",
+            "declaration": "derivedTensorAssociator"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/ModuleCat/KFlat/DerivedTensorHom.lean",
+            "declaration": "derivedTensorHomAdj"
+          }
+        ],
+        "note": "Differences: derived tensor product with unitors, associator and the adjunction with derived Hom on `DerivedCategory`. Left: the lift to the quasi-category."
+      },
+      {
+        "tasks": [
+          "T678"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/Monoidal/KFlat/LeftDerivedTensor/Basic.lean",
+            "declaration": "the whole file"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/Monoidal/KFlat/Tensor.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: the derived tensor product of K-flat complexes is their total tensor product. Left: the statement for the quasi-category."
+      },
+      {
+        "tasks": [
+          "T679"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/ModuleCat/KFlat/DerivedTor.lean",
+            "declaration": "derivedTorIsoTor"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/ModuleCat/KFlat/Tor.lean",
+            "declaration": "homologyZeroDerivedExtendScalarsSingleIso"
+          },
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean",
+            "declaration": "Ext"
+          }
+        ],
+        "note": "Differences: Tor of modules as homology of the derived tensor product over a commutative ring; Mathlib defines Ext by shifted maps in the derived category. Left: naturality in lifts of a chosen resolution."
+      },
+      {
+        "tasks": [
+          "T681"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Homology/DerivedCategory/Perfect.lean",
+            "declaration": "the whole file",
+            "differences": "perfect complexes in the derived category"
+          }
+        ],
+        "note": "Left: the triangle equations for one projective module and the comparison of powers."
+      },
+      {
+        "tasks": [
+          "T006",
+          "T600",
+          "T601",
+          "T007",
+          "T602",
+          "T008",
+          "T603",
+          "T009",
+          "T604",
+          "T010",
+          "T605",
+          "T011",
+          "T606",
+          "T012",
+          "T013",
+          "T607",
+          "T014",
+          "T015",
+          "T608",
+          "T016",
+          "T610",
+          "T017",
+          "T613",
+          "T019",
+          "T195",
+          "T196",
+          "T197",
+          "T198",
+          "T199",
+          "T200",
+          "T201",
+          "T614",
+          "T202",
+          "T203",
+          "T192",
+          "T193",
+          "T194",
+          "T210",
+          "T211",
+          "T212",
+          "T020",
+          "T617",
+          "T024",
+          "T373",
+          "T374",
+          "T375",
+          "T376",
+          "T377",
+          "T378",
+          "T379",
+          "T380",
+          "T381",
+          "T382",
+          "T383",
+          "T384",
+          "T385",
+          "T386",
+          "T387",
+          "T388",
+          "T389",
+          "T390",
+          "T391",
+          "T616",
+          "T204",
+          "T218",
+          "T213",
+          "T219",
+          "T206",
+          "T217",
+          "T214",
+          "T215",
+          "T216",
+          "T205",
+          "T369",
+          "T370",
+          "T371",
+          "T372",
+          "T208",
+          "T682",
+          "T220",
+          "T683",
+          "T221",
+          "T222",
+          "T684",
+          "T685",
+          "T223",
+          "T686",
+          "T224",
+          "T225",
+          "T226",
+          "T227",
+          "T228",
+          "T229",
+          "T230",
+          "T231",
+          "T232",
+          "T233",
+          "T234",
+          "T235",
+          "T236",
+          "T237",
+          "T238",
+          "T239",
+          "T308",
+          "T309",
+          "T310",
+          "T311",
+          "T312",
+          "T313",
+          "T367",
+          "T240",
+          "T241",
+          "T242",
+          "T243",
+          "T345",
+          "T346",
+          "T347",
+          "T348",
+          "T314",
+          "T315",
+          "T316",
+          "T317",
+          "T307",
+          "T339",
+          "T340",
+          "T341",
+          "T342",
+          "T343",
+          "T344",
+          "T353",
+          "T244",
+          "T245",
+          "T246",
+          "T249",
+          "T250",
+          "T251",
+          "T253",
+          "T259",
+          "T349",
+          "T687",
+          "T247",
+          "T248",
+          "T252",
+          "T267",
+          "T268",
+          "T303",
+          "T304",
+          "T305",
+          "T306",
+          "T368",
+          "T354",
+          "T364",
+          "T366",
+          "T254",
+          "T255",
+          "T256",
+          "T257",
+          "T258",
+          "T260",
+          "T261",
+          "T262",
+          "T263",
+          "T264",
+          "T265",
+          "T266",
+          "T350",
+          "T688",
+          "T689",
+          "T269",
+          "T270",
+          "T271",
+          "T272",
+          "T273",
+          "T282",
+          "T283",
+          "T284",
+          "T351",
+          "T690",
+          "T274",
+          "T275",
+          "T276",
+          "T277",
+          "T278",
+          "T279",
+          "T280",
+          "T281",
+          "T320",
+          "T321",
+          "T322",
+          "T323",
+          "T324",
+          "T328",
+          "T329",
+          "T330",
+          "T331",
+          "T332",
+          "T333",
+          "T334",
+          "T335",
+          "T336",
+          "T337",
+          "T338",
+          "T352",
+          "T365",
+          "T285",
+          "T286",
+          "T691",
+          "T287",
+          "T288",
+          "T289",
+          "T290",
+          "T291",
+          "T292",
+          "T293",
+          "T294",
+          "T295",
+          "T325",
+          "T326",
+          "T327",
+          "T296",
+          "T297",
+          "T355",
+          "T356",
+          "T357",
+          "T692",
+          "T318",
+          "T319",
+          "T298",
+          "T299",
+          "T300",
+          "T301",
+          "T362",
+          "T363",
+          "T302",
+          "T358",
+          "T359",
+          "T360",
+          "T361",
+          "T207",
+          "T209"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "The task writes this repository's evaluator, its registry rows, the comparison of those rows with Mathlib's definitions, or tests of them; no other repository states anything about these definitions."
+      },
+      {
+        "tasks": [
+          "T609"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "recorded",
+        "matches": [],
+        "note": "Mathlib has the adjunctions: `ModuleCat.extendRestrictScalarsAdj` and `ModuleCat.restrictCoextendScalarsAdj` in `Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.lean`."
+      },
+      {
+        "tasks": [
+          "T611",
+          "T612",
+          "T615",
+          "T621"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "none",
+        "matches": [],
+        "note": "No match among the repositories listed. The comparison reads names, docstrings and signatures, so a result stated in other words can be missed: search by name once more before a long proof."
+      },
+      {
+        "tasks": [
+          "T634",
+          "T635",
+          "T636",
+          "T637",
+          "T638"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "none",
+        "matches": [],
+        "note": "No match among the repositories listed. The comparison reads names, docstrings and signatures, so a result stated in other words can be missed: search by name once more before a long proof. Name search for homotopy fibres of functors of quasi-categories and truncated functors; the hits are homotopy fibres of spaces and of chain maps."
+      },
+      {
+        "tasks": [
+          "T639",
+          "T640"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "none",
+        "matches": [],
+        "note": "No match among the repositories listed. The comparison reads names, docstrings and signatures, so a result stated in other words can be missed: search by name once more before a long proof. Name search for the 0-truncation of spaces as a reflection and the homotopy pushout with fundamental group ℤ."
+      },
+      {
+        "tasks": [
+          "T641",
+          "T642",
+          "T643",
+          "T644",
+          "T645"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "The expression language is this project's own."
+      },
+      {
+        "tasks": [
+          "T647",
+          "T648",
+          "T649",
+          "T650",
+          "T651"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "none",
+        "matches": [],
+        "note": "No match among the repositories listed. The comparison reads names, docstrings and signatures, so a result stated in other words can be missed: search by name once more before a long proof. Name search for classifiers of operations and extensions as homotopy pullbacks of mapping quasi-categories."
+      },
+      {
+        "tasks": [
+          "T653",
+          "T654",
+          "T655",
+          "T656"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "none",
+        "matches": [],
+        "note": "No match among the repositories listed. The comparison reads names, docstrings and signatures, so a result stated in other words can be missed: search by name once more before a long proof. TauCeti `Quasicategory/InfinityOperad` defines ∞-operads and their algebras; cell presentations and the resulting limits were not found."
+      },
+      {
+        "tasks": [
+          "T669"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "none",
+        "matches": [],
+        "note": "No match among the repositories listed. The comparison reads names, docstrings and signatures, so a result stated in other words can be missed: search by name once more before a long proof. A counterexample to a factorization, a short computation."
+      },
+      {
+        "tasks": [
+          "T672"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "none",
+        "matches": [],
+        "note": "No match among the repositories listed. The comparison reads names, docstrings and signatures, so a result stated in other words can be missed: search by name once more before a long proof. Follows from T671 once that is taken over."
+      },
+      {
+        "tasks": [
+          "T675",
+          "T680"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "none",
+        "matches": [],
+        "note": "No match among the repositories listed. The comparison reads names, docstrings and signatures, so a result stated in other words can be missed: search by name once more before a long proof. Computations for ℤ → ℤ/2."
+      },
+      {
+        "tasks": [
+          "T677"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "none",
+        "matches": [],
+        "note": "No match among the repositories listed. The comparison reads names, docstrings and signatures, so a result stated in other words can be missed: search by name once more before a long proof. The augmentation map to the ordinary tensor product was not found by name."
+      }
+    ]
+  },
   "milestones": [
     {
       "id": "v0.2",
@@ -7326,7 +9002,7 @@
     },
     {
       "id": "T618",
-      "description": "Prove that the pushout product of an inner horn inclusion and a boundary inclusion is inner anodyne. Start from `SSet.innerAnodyneExtensions` and `SSet.prodStdSimplex.innerAnodyneExtensions_unionProd_ι` of Mathlib. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
+      "description": "Already formalized. Use from Mathlib: `innerAnodyneExtensions_unionProd_ι`, `innerAnodyneExtensions_pushoutObjObjι` in `Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean`. Differences: the first is the horn and boundary case, the second is stated for every monomorphism and every inner anodyne map; both are in the pinned Mathlib. Left to do here: nothing: cite them. Prove that the pushout product of an inner horn inclusion and a boundary inclusion is inner anodyne. Start from `SSet.innerAnodyneExtensions` and `SSet.prodStdSimplex.innerAnodyneExtensions_unionProd_ι` of Mathlib. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
       "prerequisites": [],
       "requirements": [
         "FR-009"
@@ -7336,7 +9012,7 @@
     },
     {
       "id": "T619",
-      "description": "Prove that the pushout product of an inner anodyne map with any monomorphism of simplicial sets is inner anodyne, by closure under pushout, transfinite composition and retract. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
+      "description": "Already formalized. Use from Mathlib: `innerAnodyneExtensions_unionProd_ι`, `innerAnodyneExtensions_pushoutObjObjι` in `Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean`. Differences: the first is the horn and boundary case, the second is stated for every monomorphism and every inner anodyne map; both are in the pinned Mathlib. Left to do here: nothing: cite them. Prove that the pushout product of an inner anodyne map with any monomorphism of simplicial sets is inner anodyne, by closure under pushout, transfinite composition and retract. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
       "prerequisites": [
         "T618"
       ],
@@ -7348,9 +9024,13 @@
     },
     {
       "id": "T620",
-      "description": "Prove that B^K is a quasi-category for every small simplicial set K and every quasi-category B, and give the adjunction Hom(K, B^A) ≅ Hom(K × A, B), natural in K, A and B, with the simplicial evaluation B^A × A → B. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
+      "description": "Partly formalized already. Use from Mathlib: `innerFibration_pullbackObjObjπ` in `Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean`. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `ihomObjEquiv`, `ihomObjEquiv_map` in `TauCeti/AlgebraicTopology/SimplicialSet/InternalHom/Basic.lean`. Differences: the pinned Mathlib has the instance that `(ihom A).obj X` is a quasi-category in the same file, and the adjunction is its closed monoidal structure on `SSet`. Left to do here: the simplicial formula in the notation of the plan. Prove that B^K is a quasi-category for every small simplicial set K and every quasi-category B, and give the adjunction Hom(K, B^A) ≅ Hom(K × A, B), natural in K, A and B, with the simplicial evaluation B^A × A → B. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
       "prerequisites": [
-        "T619"
+        "T619",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7372,9 +9052,13 @@
     },
     {
       "id": "T622",
-      "description": "Define categorical equivalences and isofibrations of quasi-categories. Give the terminal object, small products and cotensors B^K with their enriched universal properties. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `IsCategoricalEquivalence` in `TauCeti/AlgebraicTopology/Quasicategory/CategoricalEquivalence.lean`; `CategoricalFibration` in `TauCeti/AlgebraicTopology/Quasicategory/CategoricalFibration.lean`. Differences: the fibration class lifts equivalences and is an inner fibration, which between quasi-categories is the isofibration of the plan. Left to do here: products and cotensors with enriched universal properties. Define categorical equivalences and isofibrations of quasi-categories. Give the terminal object, small products and cotensors B^K with their enriched universal properties. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
       "prerequisites": [
-        "T621"
+        "T621",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7384,9 +9068,13 @@
     },
     {
       "id": "T623",
-      "description": "Prove that pullbacks of isofibrations and limits of countable towers of isofibrations exist in Q with their enriched universal properties, and that isofibrations are closed under composition, products, pullbacks and limits of towers. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `comp`, `categoricalFibration_fst` in `TauCeti/AlgebraicTopology/Quasicategory/CategoricalFibration.lean`. Differences: composition and projections only. Left to do here: pullbacks, countable towers and their enriched universal properties. Prove that pullbacks of isofibrations and limits of countable towers of isofibrations exist in Q with their enriched universal properties, and that isofibrations are closed under composition, products, pullbacks and limits of towers. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
       "prerequisites": [
-        "T622"
+        "T622",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7396,7 +9084,7 @@
     },
     {
       "id": "T624",
-      "description": "Prove the Leibniz cotensor laws: for a monomorphism K → L and an isofibration E → B the map E^L → E^K ×_{B^K} B^L is an isofibration, and it is a trivial one if the monomorphism is inner anodyne or E → B is trivial. All objects are cofibrant. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
+      "description": "Partly formalized already. Use from Mathlib: `innerFibration_pullbackObjObjπ` in `Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean`. Differences: gives the inner fibration part of the Leibniz cotensor map. Left to do here: lifting of equivalences and the trivial case. Prove the Leibniz cotensor laws: for a monomorphism K → L and an isofibration E → B the map E^L → E^K ×_{B^K} B^L is an isofibration, and it is a trivial one if the monomorphism is inner anodyne or E → B is trivial. All objects are cofibrant. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
       "prerequisites": [
         "T623"
       ],
@@ -7408,9 +9096,13 @@
     },
     {
       "id": "T625",
-      "description": "For universes u < v give the degreewise lift from u-small to v-small simplicial sets and the natural isomorphisms for points, mapping objects, composition, cotensors and small diagrams. Both universe parameters stay in the types. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `quasicategory_uliftFunctor_obj_iff` in `TauCeti/AlgebraicTopology/SimplicialSet/ULift.lean`. Differences: the lift preserves and reflects quasi-categories. Left to do here: isomorphisms for mapping objects, composition, cotensors and small diagrams. For universes u < v give the degreewise lift from u-small to v-small simplicial sets and the natural isomorphisms for points, mapping objects, composition, cotensors and small diagrams. Both universe parameters stay in the types. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
       "prerequisites": [
-        "T624"
+        "T624",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7420,9 +9112,13 @@
     },
     {
       "id": "T626",
-      "description": "Give the core of a quasi-category and the mapping space of two objects with their endpoint equations. Recover `QCat.strictBicategory` of Mathlib as the image of the enrichment under the homotopy category functor on mapping objects. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `core`, `coreHomEquiv`, `coreFunctor`, `nerveIso` in `TauCeti/AlgebraicTopology/Quasicategory/Core.lean`. Differences: the core with its universal property for Kan complexes; TauCeti also has mapping spaces in `Quasicategory/MappingSpace`. Left to do here: recovery of `QCat.strictBicategory` from the enrichment. Give the core of a quasi-category and the mapping space of two objects with their endpoint equations. Recover `QCat.strictBicategory` of Mathlib as the image of the enrichment under the homotopy category functor on mapping objects. Section [higher-obligations.md](higher-obligations.md#h204--the-actual-full-higher-model) (H204).",
       "prerequisites": [
-        "T624"
+        "T624",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7445,9 +9141,13 @@
     },
     {
       "id": "T627",
-      "description": "Prove the isomorphism N(Fun(C, D)) ≅ Fun(N C, N D) for all categories at their universes. An n-simplex [n] → Fun(C, D) corresponds to the functor [n] × C → D. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `nerveFunctorCategoryToIhom`, `nerveFunctorCategoryToIhom_evalAt` in `TauCeti/AlgebraicTopology/SimplicialSet/Nerve/FunctorCategory.lean`. Differences: the comparison map and its compatibility with evaluation; that it is an isomorphism is not stated there. Left to do here: the inverse, and naturality with composition and whiskering. Prove the isomorphism N(Fun(C, D)) ≅ Fun(N C, N D) for all categories at their universes. An n-simplex [n] → Fun(C, D) corresponds to the functor [n] × C → D. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218).",
       "prerequisites": [
-        "T204"
+        "T204",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7457,9 +9157,13 @@
     },
     {
       "id": "T628",
-      "description": "Prove that this isomorphism is compatible with evaluation, identities, composition and whiskering, and is natural in C and D. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `nerveFunctorCategoryToIhom`, `nerveFunctorCategoryToIhom_evalAt` in `TauCeti/AlgebraicTopology/SimplicialSet/Nerve/FunctorCategory.lean`. Differences: the comparison map and its compatibility with evaluation; that it is an isomorphism is not stated there. Left to do here: the inverse, and naturality with composition and whiskering. Prove that this isomorphism is compatible with evaluation, identities, composition and whiskering, and is natural in C and D. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218).",
       "prerequisites": [
-        "T627"
+        "T627",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7469,9 +9173,13 @@
     },
     {
       "id": "T629",
-      "description": "Prove that the mapping space of X and Y in N C is the discrete set C(X, Y), and that the core of N C is the nerve of the core of C, with the inverse maps. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `obj₀EquivNerve` in `TauCeti/AlgebraicTopology/Quasicategory/MappingSpace/Nerve.lean`; `nerveIso` in `TauCeti/AlgebraicTopology/Quasicategory/Core.lean`. Differences: vertices of the mapping space and the core of a nerve. Left to do here: the mapping space is discrete. Prove that the mapping space of X and Y in N C is the discrete set C(X, Y), and that the core of N C is the nerve of the core of C, with the inverse maps. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218).",
       "prerequisites": [
-        "T628"
+        "T628",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7481,9 +9189,13 @@
     },
     {
       "id": "T630",
-      "description": "Prove for a diagram d : J → C that a cone is a limit cone in C exactly when its nerve is a limit cone of N(d) in N C, with legs, mediators and uniqueness, and the dual statement for colimits. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218).",
+      "description": "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `isLimit_iff` in `TauCeti/AlgebraicTopology/Quasicategory/Limit/Nerve/Basic.lean`. Differences: a cone is a limit cone in the nerve exactly when every cone has a unique map to it; the opposite gives colimits through `Quasicategory/Limit/ConeCocone`. Left to do here: the translation to `Limits.IsLimit` of Mathlib in the form of the plan. Prove for a diagram d : J → C that a cone is a limit cone in C exactly when its nerve is a limit cone of N(d) in N C, with legs, mediators and uniqueness, and the dual statement for colimits. Section [higher-obligations.md](higher-obligations.md#h218--ordinary-nerve-and-diagram-comparisons) (H218).",
       "prerequisites": [
-        "T629"
+        "T629",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7493,9 +9205,13 @@
     },
     {
       "id": "T631",
-      "description": "Prove the comparisons of N with products, arrow categories, opposites, cores, slices and coslices with both directions, the projections and naturality. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `nerveCostructuredArrowIso` in `TauCeti/AlgebraicTopology/SimplicialSet/Nerve/CostructuredArrow.lean`; `upperBoundsCosliceIso` in `TauCeti/AlgebraicTopology/SimplicialSet/Nerve/Coslice.lean`; `prodIso` in `TauCeti/AlgebraicTopology/SimplicialSet/Nerve/Prod.lean`; `nerveIso` in `TauCeti/AlgebraicTopology/Quasicategory/Core.lean`. Differences: products, comma objects and cores. Left to do here: arrow categories and the comparison with opposites and general slices, with naturality. Prove the comparisons of N with products, arrow categories, opposites, cores, slices and coslices with both directions, the projections and naturality. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors).",
       "prerequisites": [
-        "T629"
+        "T629",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7505,7 +9221,7 @@
     },
     {
       "id": "T632",
-      "description": "For F : C → Sets prove that the nerve of the category of elements is the left fibration over N C whose n-simplices are pairs of a chain c₀ → … → cₙ and x₀ ∈ F(c₀). Prove its fibres and its transport. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors).",
+      "description": "Partly formalized already. Port from formal-math-library/quantum-topology at `4934c65b02` (Apache-2.0): `nerveElements` in `library/Canon/Lemmas/InfinityCat/ElementsOver.lean`. Differences: named for the category of elements over a nerve; the statement that it is the left fibration with the stated simplices was not found. Left to do here: the left fibration and its fibres. For F : C → Sets prove that the nerve of the category of elements is the left fibration over N C whose n-simplices are pairs of a chain c₀ → … → cₙ and x₀ ∈ F(c₀). Prove its fibres and its transport. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors).",
       "prerequisites": [
         "T631"
       ],
@@ -7517,9 +9233,13 @@
     },
     {
       "id": "T633",
-      "description": "Prove the comparison for full subcategories and for the category of monomorphisms of sets: the n-simplices are the chains of the ambient category whose objects satisfy the condition. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `nerveFullSubcategoryIso`, `nerveFullSubcategoryIso_hom_ι` in `TauCeti/AlgebraicTopology/Quasicategory/FullSubcategory.lean`. Differences: nerve of a full subcategory as the full simplicial subset. Left to do here: the category of monomorphisms. Prove the comparison for full subcategories and for the category of monomorphisms of sets: the n-simplices are the chains of the ambient category whose objects satisfy the condition. Section [higher-obligations.md](higher-obligations.md#fixed-ordinary-comparison-for-each-literal-a-row) (the table of the constructors).",
       "prerequisites": [
-        "T631"
+        "T631",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7874,9 +9594,13 @@
     },
     {
       "id": "T657",
-      "description": "Compare the result at 𝓜 = N(Sets) and the associative operad with the monoids and with the pentagon classifier of T003. Section [higher-obligations.md](higher-obligations.md#h216--complete-cellular-operad-matching) (H216).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/AlgebraicTopology/Quasicategory/InfinityOperad/Assoc.lean`; the file `TauCeti/AlgebraicTopology/Quasicategory/InfinityOperad/Nerve.lean`. Differences: the associative ∞-operad and nerves of symmetric monoidal categories. Left to do here: the comparison of algebras in sets with monoids and with T003. Compare the result at 𝓜 = N(Sets) and the associative operad with the monoids and with the pentagon classifier of T003. Section [higher-obligations.md](higher-obligations.md#h216--complete-cellular-operad-matching) (H216).",
       "prerequisites": [
-        "T656"
+        "T656",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7913,7 +9637,7 @@
     },
     {
       "id": "T658",
-      "description": "Construct 𝓓(R) and L : N(Ch(R)) → 𝓓(R) and prove Fun(𝓓(R), E) ≃ Fun_W(N Ch(R), E) for every ∞-category E, naturally in E. The ordinary complexes, kernels, images and homology are those of the items `081.*` and `027.*` of the category catalogue. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369).",
+      "description": "Partly formalized already. Port from formal-math-library/quantum-topology at `4934c65b02` (Apache-2.0): `derivedInfinityCategory` in `library/Canon/InfinityCat/DerivedCategory.lean`; `derivedInfinityCategory_localization_and_tStructure_proved` in `library/Canon/InfinityCat/DerivedCategory/Proofs.lean`. Differences: for a Grothendieck abelian category: the localization of the nerve of chain complexes at quasi-isomorphisms, stable, presentable, with an accessible t-structure; Lean 4.33.1 and its own library of quasi-categories, so the closure has to be ported. Left to do here: the comparison of mapping quasi-categories naturally in E. Construct 𝓓(R) and L : N(Ch(R)) → 𝓓(R) and prove Fun(𝓓(R), E) ≃ Fun_W(N Ch(R), E) for every ∞-category E, naturally in E. The ordinary complexes, kernels, images and homology are those of the items `081.*` and `027.*` of the category catalogue. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369).",
       "prerequisites": [
         "T204",
         "T206"
@@ -7926,7 +9650,7 @@
     },
     {
       "id": "T659",
-      "description": "Prove that 𝓓(R) has a zero object, finite limits and colimits, and that a square is a pushout exactly when it is a pullback. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369).",
+      "description": "Partly formalized already. Port from formal-math-library/quantum-topology at `4934c65b02` (Apache-2.0): `derivedInfinityCategory` in `library/Canon/InfinityCat/DerivedCategory.lean`; `derivedInfinityCategory_localization_and_tStructure_proved` in `library/Canon/InfinityCat/DerivedCategory/Proofs.lean`. Differences: for a Grothendieck abelian category: the localization of the nerve of chain complexes at quasi-isomorphisms, stable, presentable, with an accessible t-structure; Lean 4.33.1 and its own library of quasi-categories, so the closure has to be ported. Left to do here: the comparison of mapping quasi-categories naturally in E. Prove that 𝓓(R) has a zero object, finite limits and colimits, and that a square is a pushout exactly when it is a pullback. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369).",
       "prerequisites": [
         "T658"
       ],
@@ -7938,9 +9662,13 @@
     },
     {
       "id": "T660",
-      "description": "Prove that L sends the zero complex to the zero object, the shift C[1] to the suspension and the cone sequence of a chain map to a cofibre sequence. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369).",
+      "description": "Partly formalized already. Use from Mathlib: the file `Mathlib/Algebra/Homology/DerivedCategory/ShortExact.lean`. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/Algebra/Homology/DerivedCategory/MappingCone.lean`. Differences: cones and shifts as triangles of `DerivedCategory`. Left to do here: the statements in the quasi-category. Prove that L sends the zero complex to the zero object, the shift C[1] to the suspension and the cone sequence of a chain map to a cofibre sequence. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369).",
       "prerequisites": [
-        "T659"
+        "T659",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7950,9 +9678,13 @@
     },
     {
       "id": "T661",
-      "description": "Prove that the homotopy category of 𝓓(R) is `DerivedCategory` of Mathlib for left R-modules, by an equivalence that commutes with L and `DerivedCategory.Q` and with the triangles. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/AlgebraicTopology/DGNerve/HomotopyCategory.lean`. Differences: homotopy category of a dg nerve. Left to do here: the equivalence with `DerivedCategory`, with triangles. Prove that the homotopy category of 𝓓(R) is `DerivedCategory` of Mathlib for left R-modules, by an equivalence that commutes with L and `DerivedCategory.Q` and with the triangles. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369).",
       "prerequisites": [
-        "T660"
+        "T660",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7962,9 +9694,13 @@
     },
     {
       "id": "T662",
-      "description": "Prove that the heart of the standard t-structure is the category of left R-modules and define H_n : 𝓓(R) → N(Mod_R), with H_n = H^{−n} in cohomological notation. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `heartEquivalence`, `homologyFunctorZeroCompHeartEquivalenceFunctorIso` in `TauCeti/Algebra/Homology/DerivedCategory/Heart.lean`. Differences: the heart of the standard t-structure of `DerivedCategory C` for every abelian C. Left to do here: the passage from the quasi-category to its homotopy category. Prove that the heart of the standard t-structure is the category of left R-modules and define H_n : 𝓓(R) → N(Mod_R), with H_n = H^{−n} in cohomological notation. Section [higher-obligations.md](higher-obligations.md#h369--the-actual-stable-model-before-selected-catalogue-comparisons) (H369).",
       "prerequisites": [
-        "T661"
+        "T661",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -7986,7 +9722,7 @@
     },
     {
       "id": "T664",
-      "description": "For a complex C and n ∈ ℤ give Z_n → C_n (kernel of d_n), C_{n+1} → B_n → C_n (image of d_{n+1}), B_n → Z_n → H_n (cokernel) and, for a chain map, the unique induced maps with their four squares. Compare them with the homology of Mathlib, defined as cokernel of C_{n+1} → Z_n, by maps in both directions. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370).",
+      "description": "Already formalized. Use from Mathlib: `cycles`, `homology`, `homologyMap` in `Mathlib/Algebra/Homology/ShortComplex/HomologicalComplex.lean`. Differences: cycles, homology and induced maps with their universal properties; boundaries are the image of `toCycles`. Left to do here: names in the degree convention of the plan. For a complex C and n ∈ ℤ give Z_n → C_n (kernel of d_n), C_{n+1} → B_n → C_n (image of d_{n+1}), B_n → Z_n → H_n (cokernel) and, for a chain map, the unique induced maps with their four squares. Compare them with the homology of Mathlib, defined as cokernel of C_{n+1} → Z_n, by maps in both directions. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370).",
       "prerequisites": [
         "T369"
       ],
@@ -7998,7 +9734,7 @@
     },
     {
       "id": "T665",
-      "description": "Construct the equivalence χ : H_n → H_n ∘ L, natural in the complex, and the map Z_n(C) → H_n(L C) with its equation on boundaries and its universal property as cokernel. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370).",
+      "description": "Partly formalized already. Use from Mathlib: `homologyFunctorFactors` in `Mathlib/Algebra/Homology/DerivedCategory/HomologySequence.lean`. Differences: the isomorphism for `DerivedCategory.Q`, natural in the complex. Left to do here: the same through the quasi-category of T658. Construct the equivalence χ : H_n → H_n ∘ L, natural in the complex, and the map Z_n(C) → H_n(L C) with its equation on boundaries and its universal property as cokernel. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370).",
       "prerequisites": [
         "T664"
       ],
@@ -8010,9 +9746,13 @@
     },
     {
       "id": "T666",
-      "description": "For a chain map f : C → D let C(f)ⁿ = Dⁿ ⊕ Cⁿ⁺¹ with d(y, x) = (dy + f x, −dx). Construct κ_f : L C(f) ≃ cofib(L f), compatible with the inclusion of D and the projection to C[1], and prove the universal property for mapping spaces. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370).",
+      "description": "Partly formalized already. Use from Mathlib: `mappingCone` in `Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.lean`; `mapOfHomotopy` in `Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean`. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `mappingConeFunctorMapTriangleIso` in `TauCeti/Algebra/Homology/HomotopyCategory/MappingCone/Basic.lean`. Differences: cones, maps of cones from a homotopy and their triangles; the sign convention of the plan has to be compared. Left to do here: the comparison with the cofibre in the quasi-category. For a chain map f : C → D let C(f)ⁿ = Dⁿ ⊕ Cⁿ⁺¹ with d(y, x) = (dy + f x, −dx). Construct κ_f : L C(f) ≃ cofib(L f), compatible with the inclusion of D and the projection to C[1], and prove the universal property for mapping spaces. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370).",
       "prerequisites": [
-        "T369"
+        "T369",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -8022,9 +9762,13 @@
     },
     {
       "id": "T667",
-      "description": "For maps a : C → C′, b : D → D′ and a homotopy h with b f − f′ a = dh + hd give the map of cones (y, x) ↦ (by + hx, ax) and prove that κ is natural for it. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370).",
+      "description": "Partly formalized already. Use from Mathlib: `mappingCone` in `Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.lean`; `mapOfHomotopy` in `Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean`. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `mappingConeFunctorMapTriangleIso` in `TauCeti/Algebra/Homology/HomotopyCategory/MappingCone/Basic.lean`. Differences: cones, maps of cones from a homotopy and their triangles; the sign convention of the plan has to be compared. Left to do here: the comparison with the cofibre in the quasi-category. For maps a : C → C′, b : D → D′ and a homotopy h with b f − f′ a = dh + hd give the map of cones (y, x) ↦ (by + hx, ax) and prove that κ is natural for it. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370).",
       "prerequisites": [
-        "T666"
+        "T666",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -8034,9 +9778,13 @@
     },
     {
       "id": "T668",
-      "description": "For an augmentation ε : P → M[0] that is a quasi-isomorphism prove that L ε is an equivalence and that κ_ε identifies its cone with 0. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370).",
+      "description": "Partly formalized already. Use from Mathlib: `mappingCone` in `Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.lean`; `mapOfHomotopy` in `Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.lean`. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `mappingConeFunctorMapTriangleIso` in `TauCeti/Algebra/Homology/HomotopyCategory/MappingCone/Basic.lean`. Differences: cones, maps of cones from a homotopy and their triangles; the sign convention of the plan has to be compared. Left to do here: the comparison with the cofibre in the quasi-category. For an augmentation ε : P → M[0] that is a quasi-isomorphism prove that L ε is an equivalence and that κ_ε identifies its cone with 0. Section [higher-obligations.md](higher-obligations.md#h370--selected-homology-quotient-and-cone-comparisons) (H370).",
       "prerequisites": [
-        "T667"
+        "T667",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -8071,9 +9819,13 @@
     },
     {
       "id": "T671",
-      "description": "Construct S ⊗^𝐋_R − : 𝓓(R) → 𝓓(S) from K-flat or K-projective replacements and the equivalence α : L(S ⊗_R P) ≃ S ⊗^𝐋_R L(C) for a replacement ε : P → C, natural in maps of replacements and homotopies. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `derivedExtendScalars`, `derivedExtendScalarsKFlatIso`, `derivedExtendRestrictScalarsAdj` in `TauCeti/Algebra/Homology/ModuleCat/KFlat/BaseChange.lean`. Differences: derived extension of scalars on `DerivedCategory (ModuleCat R)` for commutative rings, computed by K-flat complexes, with its adjunction. Left to do here: the lift to the quasi-category, and noncommutative R if the plan keeps it. Construct S ⊗^𝐋_R − : 𝓓(R) → 𝓓(S) from K-flat or K-projective replacements and the equivalence α : L(S ⊗_R P) ≃ S ⊗^𝐋_R L(C) for a replacement ε : P → C, natural in maps of replacements and homotopies. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371).",
       "prerequisites": [
-        "T370"
+        "T370",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -8095,9 +9847,13 @@
     },
     {
       "id": "T673",
-      "description": "For R → S → T prove that T ⊗_S (S ⊗_R P) → T ⊗_R P, t ⊗ (s ⊗ x) ↦ t·p(s) ⊗ x, with inverse t ⊗ x ↦ t ⊗ (1 ⊗ x), induces the comparison of composites, with units, associativity and compatibility with γ. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371).",
+      "description": "Partly formalized already. Use from Mathlib: `extendScalarsComp` in `Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.lean`. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/Algebra/Homology/ModuleCat/KFlat/ExtendScalars/Comp.lean`. Differences: composites and units for modules and for the derived functor. Left to do here: nothing beyond transport to the quasi-category. For R → S → T prove that T ⊗_S (S ⊗_R P) → T ⊗_R P, t ⊗ (s ⊗ x) ↦ t·p(s) ⊗ x, with inverse t ⊗ x ↦ t ⊗ (1 ⊗ x), induces the comparison of composites, with units, associativity and compatibility with γ. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371).",
       "prerequisites": [
-        "T672"
+        "T672",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -8107,9 +9863,13 @@
     },
     {
       "id": "T674",
-      "description": "Prove that a bounded complex of finite free modules is K-flat, so that ε = id is a replacement. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371).",
+      "description": "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `isKFlat_of_boundedAbove_flat_moduleCat` in `TauCeti/Algebra/Homology/ModuleCat/KFlat/Basic.lean`. Differences: every bounded-above complex of flat modules over a commutative ring is K-flat, stated for cochain complexes. Left to do here: the change of indexing. Prove that a bounded complex of finite free modules is K-flat, so that ε = id is a replacement. Section [higher-obligations.md](higher-obligations.md#h371--selected-scalar-extension-before-homology) (H371).",
       "prerequisites": [
-        "T671"
+        "T671",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -8145,9 +9905,13 @@
     },
     {
       "id": "T676",
-      "description": "For commutative R construct ⊗^𝐋 on 𝓓(R) with unit, symmetry and associativity, and derived Hom from K-projective replacements, with the adjunction between them. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `derivedTensor` in `TauCeti/Algebra/Homology/Monoidal/KFlat/LeftDerivedTensor/Basic.lean`; `derivedTensorAssociator` in `TauCeti/Algebra/Homology/Monoidal/KFlat/LeftDerivedTensor/Associator/Basic.lean`; `derivedTensorHomAdj` in `TauCeti/Algebra/Homology/ModuleCat/KFlat/DerivedTensorHom.lean`. Differences: derived tensor product with unitors, associator and the adjunction with derived Hom on `DerivedCategory`. Left to do here: the lift to the quasi-category. For commutative R construct ⊗^𝐋 on 𝓓(R) with unit, symmetry and associativity, and derived Hom from K-projective replacements, with the adjunction between them. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372).",
       "prerequisites": [
-        "T371"
+        "T371",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -8169,9 +9933,13 @@
     },
     {
       "id": "T678",
-      "description": "For bounded complexes of finite free modules prove β : L Tot(C ⊗ D) ≃ L C ⊗^𝐋 L D with the total differential d ⊗ id + (−1)^i id ⊗ d, natural for chain maps and homotopies. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/Algebra/Homology/Monoidal/KFlat/LeftDerivedTensor/Basic.lean`; the file `TauCeti/Algebra/Homology/Monoidal/KFlat/Tensor.lean`. Differences: the derived tensor product of K-flat complexes is their total tensor product. Left to do here: the statement for the quasi-category. For bounded complexes of finite free modules prove β : L Tot(C ⊗ D) ≃ L C ⊗^𝐋 L D with the total differential d ⊗ id + (−1)^i id ⊗ d, natural for chain maps and homotopies. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372).",
       "prerequisites": [
-        "T676"
+        "T676",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -8181,10 +9949,14 @@
     },
     {
       "id": "T679",
-      "description": "Compare Tor_i(M, N) with H_i(ι(M) ⊗^𝐋 ι(N)) and Ext^i(M, N) with π₀ Map(ι(M), ι(N)[i]), for a chosen resolution and naturally in the lifted maps. The fibre M ⊗_R k at a residue field k is H₀ of the derived change of rings. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `derivedTorIsoTor` in `TauCeti/Algebra/Homology/ModuleCat/KFlat/DerivedTor.lean`; `homologyZeroDerivedExtendScalarsSingleIso` in `TauCeti/Algebra/Homology/ModuleCat/KFlat/Tor.lean`. Use from Mathlib: `Ext` in `Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean`. Differences: Tor of modules as homology of the derived tensor product over a commutative ring; Mathlib defines Ext by shifted maps in the derived category. Left to do here: naturality in lifts of a chosen resolution. Compare Tor_i(M, N) with H_i(ι(M) ⊗^𝐋 ι(N)) and Ext^i(M, N) with π₀ Map(ι(M), ι(N)[i]), for a chosen resolution and naturally in the lifted maps. The fibre M ⊗_R k at a residue field k is H₀ of the derived change of rings. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372).",
       "prerequisites": [
         "T677",
-        "T678"
+        "T678",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"
@@ -8206,9 +9978,13 @@
     },
     {
       "id": "T681",
-      "description": "Prove for a finitely generated projective module M that evaluation and coevaluation satisfy the triangle equations in 𝓓(R), and that tensor, symmetric, exterior and divided powers of modules are compared through N only. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/Algebra/Homology/DerivedCategory/Perfect.lean`. Differences: perfect complexes in the derived category. Left to do here: the triangle equations for one projective module and the comparison of powers. Prove for a finitely generated projective module M that evaluation and coevaluation satisfy the triangle equations in 𝓓(R), and that tensor, symmetric, exterior and divided powers of modules are compared through N only. Section [higher-obligations.md](higher-obligations.md#h372--selected-tensor-hom-and-derived-observations) (H372).",
       "prerequisites": [
-        "T676"
+        "T676",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-009"

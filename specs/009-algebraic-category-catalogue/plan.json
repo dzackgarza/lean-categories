@@ -26,6 +26,124 @@
       "acceptance": "Verified by tasks referencing FR-011"
     }
   ],
+  "formalization_search": {
+    "sources": [
+      {
+        "id": "mathlib",
+        "repository": "https://github.com/leanprover-community/mathlib4",
+        "revision": "61e98f632101feebd747533ec2eaa116c1c7bd25",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.38.0-rc2",
+        "use": "mathlib",
+        "compiles": "yes"
+      },
+      {
+        "id": "tauceti",
+        "repository": "https://github.com/TauCetiProject/TauCeti",
+        "revision": "454fb9bf9e66b47ee768e8cc4761c5f3cf6741db",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.38.0-rc2",
+        "use": "require",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-stacks",
+        "repository": "https://github.com/AxiomMath/Stacks",
+        "revision": "d759079eeb1f37f8ae49e7c725b6b6838ac64a9e",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.37.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-weil",
+        "repository": "https://github.com/AxiomMath/Weil",
+        "revision": "27cdb2049be62ee2911429b47f54774078450e32",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.34.0-rc2",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-mordell",
+        "repository": "https://github.com/AxiomMath/Mordell",
+        "revision": "5678849972bbad0fb58362c61b553f413a33c86a",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "openai-math",
+        "repository": "https://github.com/openai/math",
+        "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "formal-papers",
+        "repository": "https://github.com/google-deepmind/formal-papers",
+        "revision": "da9b15ab8c9721efc19d9b9763e6ece65ddc7db7",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.37.0",
+        "use": "port",
+        "compiles": "unknown"
+      }
+    ],
+    "records": [
+      {
+        "tasks": [
+          "T500"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "mathlib",
+            "path": "Mathlib/Algebra/Module/PID.lean",
+            "declaration": "equiv_free_prod_directSum",
+            "differences": "the structure theorem for finitely generated modules over a principal ideal domain, on which the certificates rest"
+          }
+        ],
+        "note": "Left: the direct sum of certificates."
+      },
+      {
+        "tasks": [
+          "T004",
+          "T501",
+          "T005",
+          "T502",
+          "T503",
+          "T504",
+          "T505",
+          "T506",
+          "T507",
+          "T508",
+          "T013"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "The task writes checks and publication of this repository's own modules; the mathematics it uses belongs to other tasks, which carry their own search."
+      }
+    ]
+  },
   "milestones": [
     {
       "id": "v2.106",
@@ -326,7 +444,7 @@
     },
     {
       "id": "T500",
-      "description": "Construct the direct sum of certified modules with F = F₁ × F₂, T = T₁ × T₂ and φ the direct sum of φ₁ and φ₂ after the exchange of the middle factors, and prove that it is the biproduct in the category, so that `forget` preserves it. Prove that finitely generated modules over a principal ideal domain have a splitting, by Mathlib `Module.equiv_free_prod_directSum`.",
+      "description": "Already formalized. Use from Mathlib: `equiv_free_prod_directSum` in `Mathlib/Algebra/Module/PID.lean`. Differences: the structure theorem for finitely generated modules over a principal ideal domain, on which the certificates rest. Left to do here: the direct sum of certificates. Construct the direct sum of certified modules with F = F₁ × F₂, T = T₁ × T₂ and φ the direct sum of φ₁ and φ₂ after the exchange of the middle factors, and prove that it is the biproduct in the category, so that `forget` preserves it. Prove that finitely generated modules over a principal ideal domain have a splitting, by Mathlib `Module.equiv_free_prod_directSum`.",
       "prerequisites": [
         "T004"
       ],

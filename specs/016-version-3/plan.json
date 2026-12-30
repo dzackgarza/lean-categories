@@ -36,6 +36,1111 @@
       "acceptance": "Verified by tasks referencing FR-006"
     }
   ],
+  "formalization_search": {
+    "sources": [
+      {
+        "id": "mathlib",
+        "repository": "https://github.com/leanprover-community/mathlib4",
+        "revision": "61e98f632101feebd747533ec2eaa116c1c7bd25",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.38.0-rc2",
+        "use": "mathlib",
+        "compiles": "yes"
+      },
+      {
+        "id": "tauceti",
+        "repository": "https://github.com/TauCetiProject/TauCeti",
+        "revision": "454fb9bf9e66b47ee768e8cc4761c5f3cf6741db",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.38.0-rc2",
+        "use": "require",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-stacks",
+        "repository": "https://github.com/AxiomMath/Stacks",
+        "revision": "d759079eeb1f37f8ae49e7c725b6b6838ac64a9e",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.37.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-weil",
+        "repository": "https://github.com/AxiomMath/Weil",
+        "revision": "27cdb2049be62ee2911429b47f54774078450e32",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.34.0-rc2",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-mordell",
+        "repository": "https://github.com/AxiomMath/Mordell",
+        "revision": "5678849972bbad0fb58362c61b553f413a33c86a",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "openai-math",
+        "repository": "https://github.com/openai/math",
+        "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "formal-papers",
+        "repository": "https://github.com/google-deepmind/formal-papers",
+        "revision": "da9b15ab8c9721efc19d9b9763e6ece65ddc7db7",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.37.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "quantum-topology",
+        "repository": "https://github.com/formal-math-library/quantum-topology",
+        "revision": "4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "use": "port",
+        "compiles": "unknown"
+      }
+    ],
+    "records": [
+      {
+        "tasks": [
+          "T30113"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/GroupTheory/SpecificGroups/Heisenberg/Basic.lean",
+            "declaration": "equivProd"
+          }
+        ],
+        "note": "`matrix-groups.unitriangular-and-heisenberg`: the Heisenberg group of rank above one and the unitriangular groups. No match for `matrix-groups.affine-groups`, `matrix-groups.crystallographic`, `matrix-groups.binary-dihedral`."
+      },
+      {
+        "tasks": [
+          "T30118"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/Category/CrossedModuleCat/Basic.lean",
+            "declaration": "coker"
+          }
+        ],
+        "note": "`crossed-modules.to-operator-groups`: the functor to operator groups itself; the match supplies the category of crossed modules and its cokernel functor. No match for `crossed-modules.homotopy-groups`, `crossed-modules.cat1-equivalence`."
+      },
+      {
+        "tasks": [
+          "T30171"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/RingTheory/Valuation/Height.lean",
+            "declaration": "overringOrderIsoConvexSubgroup"
+          }
+        ],
+        "note": "`valued-fields.coarsening-and-composition`: the composite of two valuations. No match for `valued-fields.valuations-on-polynomial-rings`, `valued-fields.newton-polygon`."
+      },
+      {
+        "tasks": [
+          "T30200"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/RingTheory/LaurentSeries/Puiseux/Basic.lean",
+            "declaration": "single"
+          }
+        ],
+        "note": "`power-series-rings.laurent-and-puiseux`: that the Puiseux series are an algebraic closure. No match for `power-series-rings.weierstrass-preparation`, `power-series-rings.dirichlet-and-exponential-generating`."
+      },
+      {
+        "tasks": [
+          "T30208"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/NumberTheory/ArithmeticDirichletSeries/DirichletDensity/Negligible.lean",
+            "declaration": "hasDirichletDensity_of_finite"
+          }
+        ],
+        "note": "`congruence-sets.prime-density`: natural density. No match for `congruence-sets.prime-subset-operations`, `congruence-sets.prime-factor-support`."
+      },
+      {
+        "tasks": [
+          "T30227"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/CategoryTheory/Abelian/Tower/SixTerm.lean",
+            "declaration": "towerLim_sixTerm_exact"
+          }
+        ],
+        "note": "`025.inverse-limit-derived`: the comparison with the kernel and cokernel description as stated, and vanishing for Mittag-Leffler towers."
+      },
+      {
+        "tasks": [
+          "T30237"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "axiom-stacks",
+            "path": "StacksFrontier/AlgebraicGeometry/FunctorsAndMorphisms/FunctorsModuleCategories/FinitelyPresented.lean",
+            "declaration": "ind_finitelyPresentedModule"
+          },
+          {
+            "source": "axiom-stacks",
+            "path": "StacksFrontier/RingTheory/Smooth/LiftDifferenceBaseChange.lean",
+            "declaration": "homTensor_bijective"
+          }
+        ],
+        "note": "`025.module-is-colimit-of-finitely-presented`: nothing for this clause; the flat case is Mathlib's Module.Flat.iff_forall_exists_factorization family. `025.tensor-commutes-with-hom`: the second natural map and the case of a finitely presented source. No match for `025.injective-hull`, `025.pure-injective`, `025.is-flat`."
+      },
+      {
+        "tasks": [
+          "T30280"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/GroupTheory/FiniteAbelian/Hall/Polynomial.lean",
+            "declaration": "hallPolynomial"
+          }
+        ],
+        "note": "`fg-abelian-groups.subgroup-counts`: the assembly over primes, the total count and the order of the automorphism group. No match for `fg-abelian-groups.elementary-decisions`, `fg-abelian-groups.hopfian`."
+      },
+      {
+        "tasks": [
+          "T30293"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Combinatorics/Enumerative/Rook/Basic.lean",
+            "declaration": "rookNumber_one"
+          }
+        ],
+        "note": "`matrices-r.rook-numbers`: the complement formula. No match for `matrices-r.quantum-determinant`."
+      },
+      {
+        "tasks": [
+          "T30298"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/RepresentationTheory/Continuous/Determinant/Operations.lean",
+            "declaration": "det_tprod"
+          }
+        ],
+        "note": "`059.determinant-line`: the functor on modules of constant rank. No match for `059.exterior-symmetric-powers`, `059.rank-one`."
+      },
+      {
+        "tasks": [
+          "T30381"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "axiom-stacks",
+            "path": "StacksFrontier/AlgebraicGeometry/Blowup/ReesAlgebraModule.lean",
+            "declaration": "reesGradedModule"
+          }
+        ],
+        "note": "`079.rees-module`: the Rees module of a general ℤ-filtration and its specializations; the match is the adic case on a scheme."
+      },
+      {
+        "tasks": [
+          "T30396"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Algebra/HopfAlgebra/HopfModule/Dual.lean",
+            "declaration": "isRightHopfModule_dual"
+          },
+          {
+            "source": "quantum-topology",
+            "path": "library/Canon/Lemmas/FurtherNotions/HopfTriplet/Evaluation.lean",
+            "declaration": "evaluationDoubleHom"
+          }
+        ],
+        "note": "`076.hopf-modules`: the fundamental theorem for an arbitrary Hopf module. `076.quasitriangular`: the canonical element of the Drinfeld double. No match for `076.twist`."
+      },
+      {
+        "tasks": [
+          "T30412"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "quantum-topology",
+            "path": "library/Canon/Lemmas/ComplementaryLemmas/Skein/QuantumTorusPresentation.lean",
+            "declaration": "equiv"
+          }
+        ],
+        "note": "`ore-modules.q-commuting`: general rank; the match is the quantum torus of the skein algebra. No match for `ore-modules.weyl-algebra`, `ore-modules.frobenius-modules`."
+      },
+      {
+        "tasks": [
+          "T30433"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "quantum-topology"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "quantum-topology",
+            "path": "library/Canon/Lemmas/ComplementaryLemmas/IdempotentMaps.lean",
+            "declaration": "IdempotentMap"
+          }
+        ],
+        "note": "`retracts-sets.to-idempotent`: the equivalence with retracts."
+      },
+      {
+        "tasks": [
+          "T30513"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "axiom-stacks",
+            "path": "StacksFrontier/AlgebraicGeometry/Varieties/FunctionFieldEquivalence/Equivalence.lean",
+            "declaration": "varietyEquivalenceFinitelyGeneratedFieldExtensionOpposite"
+          }
+        ],
+        "note": "`algebraic-varieties.function-field`: the dimension formula dim X = trdeg k(X). No match for `algebraic-varieties.rational-map`, `algebraic-varieties.birational`, `algebraic-varieties.smooth-locus`."
+      },
+      {
+        "tasks": [
+          "T30001",
+          "T30002",
+          "T30003",
+          "T30004",
+          "T30005",
+          "T30006",
+          "T30007",
+          "T30008",
+          "T30009",
+          "T30010",
+          "T30011",
+          "T30012",
+          "T30014",
+          "T30015",
+          "T30016",
+          "T30017",
+          "T39002",
+          "T39003",
+          "T30018",
+          "T30019",
+          "T39004",
+          "T30021",
+          "T30022",
+          "T30023",
+          "T39005",
+          "T30024",
+          "T30025",
+          "T30026",
+          "T30028",
+          "T30029",
+          "T30030",
+          "T30031",
+          "T30032",
+          "T30033",
+          "T30034",
+          "T39006",
+          "T30035",
+          "T30036",
+          "T30037",
+          "T30038",
+          "T30040",
+          "T30041",
+          "T30042",
+          "T30043",
+          "T30044",
+          "T30047",
+          "T30045",
+          "T30046",
+          "T30049",
+          "T30050",
+          "T30051",
+          "T30055",
+          "T30052",
+          "T30053",
+          "T30054",
+          "T30056",
+          "T30057",
+          "T30058",
+          "T30059",
+          "T30060",
+          "T30061",
+          "T30062",
+          "T30063",
+          "T30064",
+          "T30065",
+          "T30066",
+          "T30067",
+          "T30068",
+          "T30069",
+          "T39008",
+          "T30070",
+          "T30071",
+          "T30072",
+          "T30073",
+          "T30074",
+          "T30075",
+          "T30076",
+          "T30077",
+          "T30079",
+          "T30080",
+          "T30081",
+          "T30082",
+          "T30083",
+          "T30085",
+          "T30087",
+          "T30088",
+          "T39009",
+          "T30089",
+          "T30090",
+          "T30091",
+          "T30092",
+          "T30093",
+          "T30094",
+          "T30095",
+          "T30096",
+          "T30097",
+          "T30098",
+          "T30099",
+          "T30100",
+          "T30101",
+          "T30102",
+          "T30103",
+          "T30104",
+          "T30105",
+          "T30106",
+          "T30107",
+          "T30108",
+          "T30109",
+          "T30111",
+          "T30112",
+          "T39010",
+          "T30114",
+          "T30116",
+          "T30117",
+          "T30119",
+          "T30121",
+          "T30122",
+          "T30123",
+          "T30124",
+          "T30125",
+          "T30126",
+          "T30127",
+          "T30128",
+          "T30129",
+          "T30130",
+          "T39013",
+          "T30135",
+          "T30136",
+          "T30137",
+          "T39011",
+          "T39012",
+          "T30139",
+          "T30138",
+          "T39017",
+          "T30140",
+          "T30141",
+          "T30142",
+          "T39019",
+          "T30143",
+          "T30144",
+          "T30145",
+          "T30146",
+          "T39020",
+          "T30147",
+          "T30148",
+          "T30120",
+          "T30149",
+          "T30150",
+          "T30151",
+          "T30152",
+          "T30153",
+          "T30154",
+          "T30155",
+          "T30157",
+          "T30158",
+          "T30159",
+          "T30160",
+          "T30163",
+          "T30167",
+          "T30164",
+          "T30165",
+          "T30168",
+          "T30169",
+          "T30170",
+          "T30173",
+          "T30175",
+          "T30176",
+          "T30177",
+          "T30179",
+          "T30180",
+          "T30181",
+          "T39022",
+          "T30182",
+          "T30183",
+          "T39018",
+          "T30186",
+          "T30188",
+          "T39024",
+          "T39025",
+          "T30189",
+          "T30190",
+          "T30191",
+          "T30192",
+          "T30193",
+          "T30194",
+          "T30195",
+          "T30196",
+          "T30198",
+          "T30199",
+          "T39026",
+          "T30201",
+          "T30202",
+          "T30203",
+          "T39027",
+          "T30204",
+          "T30205",
+          "T30206",
+          "T30207",
+          "T30209",
+          "T30210",
+          "T30212",
+          "T30213",
+          "T30214",
+          "T30215",
+          "T30216",
+          "T30217",
+          "T30218",
+          "T30219",
+          "T30220",
+          "T39028",
+          "T30221",
+          "T30222",
+          "T30223",
+          "T30224",
+          "T30225",
+          "T30226",
+          "T30230",
+          "T39029",
+          "T30228",
+          "T39030",
+          "T30229",
+          "T39031",
+          "T30231",
+          "T30232",
+          "T30233",
+          "T30234",
+          "T39032",
+          "T30235",
+          "T30236",
+          "T30238",
+          "T39033",
+          "T30239",
+          "T30240",
+          "T30241",
+          "T30242",
+          "T30243",
+          "T30244",
+          "T30245",
+          "T30246",
+          "T30249",
+          "T30250",
+          "T30247",
+          "T30248",
+          "T30251",
+          "T30252",
+          "T30253",
+          "T30261",
+          "T30254",
+          "T30255",
+          "T30256",
+          "T30257",
+          "T30258",
+          "T30259",
+          "T30260",
+          "T30264",
+          "T30265",
+          "T30266",
+          "T30267",
+          "T30269",
+          "T30270",
+          "T30271",
+          "T30272",
+          "T30273",
+          "T30274",
+          "T30278",
+          "T30275",
+          "T30276",
+          "T30277",
+          "T30268",
+          "T30292",
+          "T39036",
+          "T30294",
+          "T30297",
+          "T30296",
+          "T39038",
+          "T30295",
+          "T39039",
+          "T39034",
+          "T39040",
+          "T30299",
+          "T30300",
+          "T30301",
+          "T30302",
+          "T30303",
+          "T30305",
+          "T30281",
+          "T30304",
+          "T30282",
+          "T30283",
+          "T30284",
+          "T30285",
+          "T30286",
+          "T30287",
+          "T30289",
+          "T30290",
+          "T30291",
+          "T30307",
+          "T30309",
+          "T39042",
+          "T30313",
+          "T30315",
+          "T30316",
+          "T30317",
+          "T30318",
+          "T30319",
+          "T39043",
+          "T30320",
+          "T30321",
+          "T30322",
+          "T30323",
+          "T30324",
+          "T30325",
+          "T30326",
+          "T30327",
+          "T30328",
+          "T30329",
+          "T30330",
+          "T30331",
+          "T30332",
+          "T30334",
+          "T39044",
+          "T30335",
+          "T30336",
+          "T30337",
+          "T30339",
+          "T30340",
+          "T30341",
+          "T30342",
+          "T30343",
+          "T30344",
+          "T39045",
+          "T30345",
+          "T30346",
+          "T30347",
+          "T30349",
+          "T30350",
+          "T30351",
+          "T30352",
+          "T30353",
+          "T30354",
+          "T30355",
+          "T30356",
+          "T30357",
+          "T30363",
+          "T30364",
+          "T30365",
+          "T30366",
+          "T30367",
+          "T30368",
+          "T30369",
+          "T30370",
+          "T39046",
+          "T30371",
+          "T30372",
+          "T30373",
+          "T30374",
+          "T30375",
+          "T30376",
+          "T30377",
+          "T30378",
+          "T30384",
+          "T30385",
+          "T30386",
+          "T30387",
+          "T30379",
+          "T30380",
+          "T30407",
+          "T30358",
+          "T30359",
+          "T30360",
+          "T30361",
+          "T30382",
+          "T30383",
+          "T39048",
+          "T30392",
+          "T30393",
+          "T30394",
+          "T30395",
+          "T39049",
+          "T30399",
+          "T30400",
+          "T39050",
+          "T30401",
+          "T30402",
+          "T30403",
+          "T30404",
+          "T30408",
+          "T30409",
+          "T30410",
+          "T30411",
+          "T30405",
+          "T30413",
+          "T39051",
+          "T30417",
+          "T30419",
+          "T30420",
+          "T30421",
+          "T30426",
+          "T30428",
+          "T30429",
+          "T30430",
+          "T30434",
+          "T30436",
+          "T39053",
+          "T30438",
+          "T30440",
+          "T30442",
+          "T30445",
+          "T30446",
+          "T30447",
+          "T30448",
+          "T30451",
+          "T30452",
+          "T30453",
+          "T30454",
+          "T30455",
+          "T30456",
+          "T30457",
+          "T30458",
+          "T30459",
+          "T30461",
+          "T30462",
+          "T30463",
+          "T30464",
+          "T30465",
+          "T30466",
+          "T30467",
+          "T30468",
+          "T30469",
+          "T39054",
+          "T30470",
+          "T30472",
+          "T30476",
+          "T30477",
+          "T30478",
+          "T30479",
+          "T30480",
+          "T30481",
+          "T30482",
+          "T30484",
+          "T30485",
+          "T30444",
+          "T30489",
+          "T30490",
+          "T30491",
+          "T30492",
+          "T30493",
+          "T30494",
+          "T30495",
+          "T30496",
+          "T30497",
+          "T30498",
+          "T39056",
+          "T30499",
+          "T30501",
+          "T30502",
+          "T30503",
+          "T30504",
+          "T30505",
+          "T30506",
+          "T30507",
+          "T30508",
+          "T30509",
+          "T30510",
+          "T30511",
+          "T30512",
+          "T30514",
+          "T30515",
+          "T30516",
+          "T30517",
+          "T30518",
+          "T30519",
+          "T30520",
+          "T30521",
+          "T30522",
+          "T30523",
+          "T30525",
+          "T30526",
+          "T30527"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the text of each statement the task names, compared by program with the name, docstring and signature of every declaration of the listed repositories; every match scoring 0.5 or more was opened and its hypotheses and conclusion read"
+        ],
+        "result": "none",
+        "matches": [],
+        "note": "No match among the repositories listed. The comparison reads names, docstrings and signatures, so a result stated in other words can be missed: search by name once more before a long proof."
+      },
+      {
+        "tasks": [
+          "T30013",
+          "T39001",
+          "T30020",
+          "T30027",
+          "T39007",
+          "T30039",
+          "T30048",
+          "T30078",
+          "T30086",
+          "T30110",
+          "T30115",
+          "T30131",
+          "T30132",
+          "T30133",
+          "T39014",
+          "T30134",
+          "T39015",
+          "T30156",
+          "T30161",
+          "T30162",
+          "T30166",
+          "T39021",
+          "T30172",
+          "T30174",
+          "T30178",
+          "T39023",
+          "T30184",
+          "T30185",
+          "T30187",
+          "T30197",
+          "T39016",
+          "T30211",
+          "T30262",
+          "T30263",
+          "T30279",
+          "T39035",
+          "T39037",
+          "T30288",
+          "T30306",
+          "T30308",
+          "T30310",
+          "T39041",
+          "T30311",
+          "T30312",
+          "T30314",
+          "T30333",
+          "T30338",
+          "T30348",
+          "T39047",
+          "T30362",
+          "T30388",
+          "T30389",
+          "T30390",
+          "T30391",
+          "T30406",
+          "T30397",
+          "T30398",
+          "T30414",
+          "T30415",
+          "T30416",
+          "T30418",
+          "T30422",
+          "T30423",
+          "T39052",
+          "T30424",
+          "T30425",
+          "T30427",
+          "T30431",
+          "T30432",
+          "T30435",
+          "T30437",
+          "T30439",
+          "T30441",
+          "T30443",
+          "T30449",
+          "T30450",
+          "T30460",
+          "T30471",
+          "T30473",
+          "T30474",
+          "T30475",
+          "T30483",
+          "T30486",
+          "T30487",
+          "T30488",
+          "T39055",
+          "T30500",
+          "T30524"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "recorded",
+        "matches": [],
+        "note": "The `formal` line of each item in `specs/012-category-interfaces/items/` names the Mathlib declaration."
+      },
+      {
+        "tasks": [
+          "T030",
+          "T30084"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "The task writes registry entries, corrections or tests of this repository's own definitions; the mathematics it uses belongs to other tasks, which carry their own search."
+      }
+    ]
+  },
   "milestones": [
     {
       "id": "v3.3",
@@ -12951,7 +14056,7 @@
     },
     {
       "id": "T30113",
-      "description": "Prove the laws needed to classify finite matrix group actions by their invariant forms and conjugacy classes (`matrix-groups.affine-groups`). Role: formalization. Items: `matrix-groups.affine-groups` (constructor, obligation), `matrix-groups.crystallographic` (constructor, obligation), `matrix-groups.unitriangular-and-heisenberg` (constructor, obligation), `matrix-groups.binary-dihedral` (constructor, obligation). Read the entries of these items in the category file [matrix-groups](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matrix-groups.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `MatrixGroups` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.matrix_groups` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/MatrixGroups/Part4.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `matrix-groups.unitriangular-and-heisenberg`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `equivProd` in `TauCeti/GroupTheory/SpecificGroups/Heisenberg/Basic.lean`. Remaining: the Heisenberg group of rank above one and the unitriangular groups. Prove the other items as written. Prove the laws needed to classify finite matrix group actions by their invariant forms and conjugacy classes (`matrix-groups.affine-groups`). Role: formalization. Items: `matrix-groups.affine-groups` (constructor, obligation), `matrix-groups.crystallographic` (constructor, obligation), `matrix-groups.unitriangular-and-heisenberg` (constructor, obligation), `matrix-groups.binary-dihedral` (constructor, obligation). Read the entries of these items in the category file [matrix-groups](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matrix-groups.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `MatrixGroups` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.matrix_groups` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/MatrixGroups/Part4.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T30112",
         "T39010",
@@ -12972,7 +14077,11 @@
         "T30096",
         "T30111",
         "T30066",
-        "T30110"
+        "T30110",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",
@@ -13041,7 +14150,7 @@
     },
     {
       "id": "T30118",
-      "description": "Prove the laws needed to construct a crossed module and recover its homotopy groups and actor (`crossed-modules.homotopy-groups`). Role: formalization. Items: `crossed-modules.to-operator-groups` (functor, obligation), `crossed-modules.homotopy-groups` (functor, obligation), `crossed-modules.cat1-equivalence` (comparison, obligation). Read the entries of these items in the category file [crossed-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/crossed-modules.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `CrossedModules` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.crossed_modules` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/CrossedModules/Part2.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `crossed-modules.to-operator-groups`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `coker` in `TauCeti/Algebra/Category/CrossedModuleCat/Basic.lean`. Remaining: the functor to operator groups itself; the match supplies the category of crossed modules and its cokernel functor. Prove the other items as written. Prove the laws needed to construct a crossed module and recover its homotopy groups and actor (`crossed-modules.homotopy-groups`). Role: formalization. Items: `crossed-modules.to-operator-groups` (functor, obligation), `crossed-modules.homotopy-groups` (functor, obligation), `crossed-modules.cat1-equivalence` (comparison, obligation). Read the entries of these items in the category file [crossed-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/crossed-modules.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `CrossedModules` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.crossed_modules` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/CrossedModules/Part2.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T30117",
         {
@@ -13049,7 +14158,11 @@
           "task": "T20183"
         },
         "T30066",
-        "T30065"
+        "T30065",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",
@@ -14644,7 +15757,7 @@
     },
     {
       "id": "T30171",
-      "description": "Prove the laws needed to compare valuations through their residue maps, product formula and Newton polygons (`valued-fields.newton-polygon`). Role: formalization. Items: `valued-fields.valuations-on-polynomial-rings` (constructor, obligation), `valued-fields.newton-polygon` (constructor, obligation), `valued-fields.coarsening-and-composition` (constructor, obligation). Read the entries of these items in the category file [valued-fields](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/valued-fields.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `ValuedFields` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.valued_fields` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/ValuedFields/Part4.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `valued-fields.coarsening-and-composition`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `overringOrderIsoConvexSubgroup` in `TauCeti/RingTheory/Valuation/Height.lean`. Remaining: the composite of two valuations. Prove the other items as written. Prove the laws needed to compare valuations through their residue maps, product formula and Newton polygons (`valued-fields.newton-polygon`). Role: formalization. Items: `valued-fields.valuations-on-polynomial-rings` (constructor, obligation), `valued-fields.newton-polygon` (constructor, obligation), `valued-fields.coarsening-and-composition` (constructor, obligation). Read the entries of these items in the category file [valued-fields](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/valued-fields.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `ValuedFields` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.valued_fields` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/ValuedFields/Part4.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T30170",
         {
@@ -14652,7 +15765,11 @@
           "task": "T022"
         },
         "T30168",
-        "T30169"
+        "T30169",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",
@@ -15488,7 +16605,7 @@
     },
     {
       "id": "T30200",
-      "description": "Prove the laws needed to determine when a generating series is algebraic and expand its roots in a series field (`power-series-rings.laurent-and-puiseux`). Role: formalization. Items: `power-series-rings.weierstrass-preparation` (theorem, proof), `power-series-rings.laurent-and-puiseux` (constructor, obligation), `power-series-rings.dirichlet-and-exponential-generating` (comparison, obligation). Read the entries of these items in the category file [power-series-rings](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/power-series-rings.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. An item whose bracket ends in \"proof\" is a proved Lean theorem and gets no obligation row; its docstring begins with the item id, and the `laws` of the rows that it speaks about name it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `PowerSeriesRings` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.power_series_rings` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/PowerSeriesRings/Part4.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `power-series-rings.laurent-and-puiseux`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `single` in `TauCeti/RingTheory/LaurentSeries/Puiseux/Basic.lean`. Remaining: that the Puiseux series are an algebraic closure. Prove the other items as written. Prove the laws needed to determine when a generating series is algebraic and expand its roots in a series field (`power-series-rings.laurent-and-puiseux`). Role: formalization. Items: `power-series-rings.weierstrass-preparation` (theorem, proof), `power-series-rings.laurent-and-puiseux` (constructor, obligation), `power-series-rings.dirichlet-and-exponential-generating` (comparison, obligation). Read the entries of these items in the category file [power-series-rings](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/power-series-rings.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. An item whose bracket ends in \"proof\" is a proved Lean theorem and gets no obligation row; its docstring begins with the item id, and the `laws` of the rows that it speaks about name it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `PowerSeriesRings` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.power_series_rings` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/PowerSeriesRings/Part4.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T30199",
         "T39026",
@@ -15502,7 +16619,11 @@
         },
         "T30152",
         "T30171",
-        "T30197"
+        "T30197",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",
@@ -15711,7 +16832,7 @@
     },
     {
       "id": "T30208",
-      "description": "Prove the laws needed to determine the density and prime factor support of a congruence set (`congruence-sets.prime-density`). Role: formalization. Items: `congruence-sets.prime-subset-operations` (universal, obligation), `congruence-sets.prime-density` (method, obligation), `congruence-sets.prime-factor-support` (method, derived). Read the entries of these items in the category file [congruence-sets](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/congruence-sets.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `CongruenceSets` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.congruence_sets` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/CongruenceSets/Part5.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `congruence-sets.prime-density`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `hasDirichletDensity_of_finite` in `TauCeti/NumberTheory/ArithmeticDirichletSeries/DirichletDensity/Negligible.lean`. Remaining: natural density. Prove the other items as written. Prove the laws needed to determine the density and prime factor support of a congruence set (`congruence-sets.prime-density`). Role: formalization. Items: `congruence-sets.prime-subset-operations` (universal, obligation), `congruence-sets.prime-density` (method, obligation), `congruence-sets.prime-factor-support` (method, derived). Read the entries of these items in the category file [congruence-sets](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/congruence-sets.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `CongruenceSets` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.congruence_sets` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/CongruenceSets/Part5.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T30207",
         {
@@ -15731,7 +16852,11 @@
           "task": "T29008"
         },
         "T30161",
-        "T30160"
+        "T30160",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",
@@ -16181,9 +17306,13 @@
     },
     {
       "id": "T30227",
-      "description": "Prove the laws needed to recover module functors from their actions on generators and filtered colimits (`025.inverse-limit-derived`). Role: formalization. Items: `025.inverse-limit-derived` (functor, obligation). Read the entries of these items in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. An item whose bracket ends in \"proof\" is a proved Lean theorem and gets no obligation row; its docstring begins with the item id, and the `laws` of the rows that it speaks about name it. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `ModulesR` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.modules_r` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/ModulesR/Part26.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `025.inverse-limit-derived`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `towerLim_sixTerm_exact` in `TauCeti/CategoryTheory/Abelian/Tower/SixTerm.lean`. Remaining: the comparison with the kernel and cokernel description as stated, and vanishing for Mittag-Leffler towers. Prove the laws needed to recover module functors from their actions on generators and filtered colimits (`025.inverse-limit-derived`). Role: formalization. Items: `025.inverse-limit-derived` (functor, obligation). Read the entries of these items in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. An item whose bracket ends in \"proof\" is a proved Lean theorem and gets no obligation row; its docstring begins with the item id, and the `laws` of the rows that it speaks about name it. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `ModulesR` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.modules_r` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/ModulesR/Part26.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
-        "T30226"
+        "T30226",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",
@@ -16449,7 +17578,7 @@
     },
     {
       "id": "T30237",
-      "description": "Prove the laws needed to test flatness locally and recover a module by faithfully flat descent (`025.injective-hull`). Role: formalization. Items: `025.injective-hull` (method, obligation), `025.pure-injective` (decision, derived), `025.is-flat` (method, obligation), `025.module-is-colimit-of-finitely-presented` (theorem, proof), `025.tensor-commutes-with-hom` (comparison, structural). Read the entries of these items in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. An item whose bracket ends in \"proof\" is a proved Lean theorem and gets no obligation row; its docstring begins with the item id, and the `laws` of the rows that it speaks about name it. An item whose bracket ends in \"structural\" copies its input or forgets a part of it: a functor gets a functor row with `structural := true`, another item the row of its kind. The kernel applies it, and it has no obligation row. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `ModulesR` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.modules_r` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/ModulesR/Part36.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `025.module-is-colimit-of-finitely-presented`: Port from AxiomMath/Stacks at `d759079eeb` (Apache-2.0): `ind_finitelyPresentedModule` in `StacksFrontier/AlgebraicGeometry/FunctorsAndMorphisms/FunctorsModuleCategories/FinitelyPresented.lean`. Remaining: nothing for this clause; the flat case is Mathlib's Module.Flat.iff_forall_exists_factorization family. `025.tensor-commutes-with-hom`: Port from AxiomMath/Stacks at `d759079eeb` (Apache-2.0): `homTensor_bijective` in `StacksFrontier/RingTheory/Smooth/LiftDifferenceBaseChange.lean`. Remaining: the second natural map and the case of a finitely presented source. Prove the other items as written. Prove the laws needed to test flatness locally and recover a module by faithfully flat descent (`025.injective-hull`). Role: formalization. Items: `025.injective-hull` (method, obligation), `025.pure-injective` (decision, derived), `025.is-flat` (method, obligation), `025.module-is-colimit-of-finitely-presented` (theorem, proof), `025.tensor-commutes-with-hom` (comparison, structural). Read the entries of these items in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. An item whose bracket ends in \"proof\" is a proved Lean theorem and gets no obligation row; its docstring begins with the item id, and the `laws` of the rows that it speaks about name it. An item whose bracket ends in \"structural\" copies its input or forgets a part of it: a functor gets a functor row with `structural := true`, another item the row of its kind. The kernel applies it, and it has no obligation row. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `ModulesR` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.modules_r` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/ModulesR/Part36.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T30236",
         "T30234",
@@ -17373,13 +18502,17 @@
     },
     {
       "id": "T30280",
-      "description": "Prove the laws needed to recover the structure of a finitely generated abelian group, count its subgroups and compute automorphisms (`fg-abelian-groups.subgroup-counts`). Role: formalization. Items: `fg-abelian-groups.subgroup-counts` (method, obligation), `fg-abelian-groups.elementary-decisions` (decision, obligation), `fg-abelian-groups.hopfian` (theorem, proof). Read the entries of these items in the category file [fg-abelian-groups](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/fg-abelian-groups.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. An item whose bracket ends in \"proof\" is a proved Lean theorem and gets no obligation row; its docstring begins with the item id, and the `laws` of the rows that it speaks about name it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `FgAbelianGroups` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.fg_abelian_groups` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/FgAbelianGroups/Part3.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `fg-abelian-groups.subgroup-counts`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `hallPolynomial` in `TauCeti/GroupTheory/FiniteAbelian/Hall/Polynomial.lean`. Remaining: the assembly over primes, the total count and the order of the automorphism group. Prove the other items as written. Prove the laws needed to recover the structure of a finitely generated abelian group, count its subgroups and compute automorphisms (`fg-abelian-groups.subgroup-counts`). Role: formalization. Items: `fg-abelian-groups.subgroup-counts` (method, obligation), `fg-abelian-groups.elementary-decisions` (decision, obligation), `fg-abelian-groups.hopfian` (theorem, proof). Read the entries of these items in the category file [fg-abelian-groups](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/fg-abelian-groups.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. An item whose bracket ends in \"proof\" is a proved Lean theorem and gets no obligation row; its docstring begins with the item id, and the `laws` of the rows that it speaks about name it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `FgAbelianGroups` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.fg_abelian_groups` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/FgAbelianGroups/Part3.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         {
           "issue": "dzackgarza/lean-categories#278",
           "task": "T20345"
         },
-        "T30062"
+        "T30062",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",
@@ -17535,13 +18668,17 @@
     },
     {
       "id": "T30293",
-      "description": "Prove the laws needed to recover the permanent from rook numbers and compare it with a quantum determinant (`matrices-r.rook-numbers`). Role: formalization. Items: `matrices-r.rook-numbers` (method, derived), `matrices-r.quantum-determinant` (method, derived). Read the entries of these items in the category file [matrices-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matrices-r.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `MatricesR` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.matrices_r` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/MatricesR/Part11.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `matrices-r.rook-numbers`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `rookNumber_one` in `TauCeti/Combinatorics/Enumerative/Rook/Basic.lean`. Remaining: the complement formula. Prove the other items as written. Prove the laws needed to recover the permanent from rook numbers and compare it with a quantum determinant (`matrices-r.rook-numbers`). Role: formalization. Items: `matrices-r.rook-numbers` (method, derived), `matrices-r.quantum-determinant` (method, derived). Read the entries of these items in the category file [matrices-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matrices-r.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `MatricesR` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.matrices_r` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/MatricesR/Part11.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T30292",
         "T39035",
         {
           "issue": "dzackgarza/lean-categories#278",
           "task": "T20262"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
         }
       ],
       "requirements": [
@@ -17806,7 +18943,7 @@
     },
     {
       "id": "T30298",
-      "description": "Prove the laws needed to compute symmetric and alternating tensors, their contractions and the determinant line (`059.determinant-line`). Role: formalization. Items: `059.determinant-line` (functor, derived), `059.exterior-symmetric-powers` (functor, derived), `059.rank-one` (theorem, obligation). Read the entries of these items in the category file [059-finite-rank-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/059-finite-rank-modules.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The obligation of a theorem is the data of its `compute` line, such as the two sides of an equation or a witness, and the theorem is a law of this row. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `FiniteRankModules` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.finiterankmodules` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/FiniteRankModules/Part4.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `059.determinant-line`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `det_tprod` in `TauCeti/RepresentationTheory/Continuous/Determinant/Operations.lean`. Remaining: the functor on modules of constant rank. Prove the other items as written. Prove the laws needed to compute symmetric and alternating tensors, their contractions and the determinant line (`059.determinant-line`). Role: formalization. Items: `059.determinant-line` (functor, derived), `059.exterior-symmetric-powers` (functor, derived), `059.rank-one` (theorem, obligation). Read the entries of these items in the category file [059-finite-rank-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/059-finite-rank-modules.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The obligation of a theorem is the data of its `compute` line, such as the two sides of an equation or a witness, and the theorem is a law of this row. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `FiniteRankModules` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.finiterankmodules` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/FiniteRankModules/Part4.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         {
           "issue": "dzackgarza/lean-categories#278",
@@ -17815,7 +18952,11 @@
         "T30228",
         "T39030",
         "T30292",
-        "T39035"
+        "T39035",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",
@@ -20140,7 +21281,7 @@
     },
     {
       "id": "T30381",
-      "description": "Prove the laws needed to compare truncations and associated graded modules using the Rees module (`079.rees-module`). Role: formalization. Items: `079.rees-module` (functor, obligation). Read the entries of these items in the category file [079-filtered-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/079-filtered-modules.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `FilteredModules` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.filtered_modules` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/FilteredModules/Part6.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `079.rees-module`: Port from AxiomMath/Stacks at `d759079eeb` (Apache-2.0): `reesGradedModule` in `StacksFrontier/AlgebraicGeometry/Blowup/ReesAlgebraModule.lean`. Remaining: the Rees module of a general ℤ-filtration and its specializations; the match is the adic case on a scheme. Prove the laws needed to compare truncations and associated graded modules using the Rees module (`079.rees-module`). Role: formalization. Items: `079.rees-module` (functor, obligation). Read the entries of these items in the category file [079-filtered-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/079-filtered-modules.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `FilteredModules` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.filtered_modules` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/FilteredModules/Part6.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T30367",
         "T30379",
@@ -20612,13 +21753,17 @@
     },
     {
       "id": "T30396",
-      "description": "Prove the laws needed to compute the smash product of a module algebra and compare twisted module structures (`076.hopf-modules`). Role: formalization. Items: `076.hopf-modules` (theorem, proof), `076.quasitriangular` (constructor, obligation), `076.twist` (constructor, obligation). Read the entries of these items in the category file [076-bialgebras-and-hopf-algebras](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/076-bialgebras-and-hopf-algebras.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. An item whose bracket ends in \"proof\" is a proved Lean theorem and gets no obligation row; its docstring begins with the item id, and the `laws` of the rows that it speaks about name it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `BialgebrasAndHopfAlgebras` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.bialgebras_and_hopf_algebras` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/BialgebrasAndHopfAlgebras/Part9.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `076.hopf-modules`: Take from TauCeti at `454fb9bf9e` (Apache-2.0): `isRightHopfModule_dual` in `TauCeti/Algebra/HopfAlgebra/HopfModule/Dual.lean`. Remaining: the fundamental theorem for an arbitrary Hopf module. `076.quasitriangular`: Port from formal-math-library/quantum-topology at `4934c65b02` (Apache-2.0): `evaluationDoubleHom` in `library/Canon/Lemmas/FurtherNotions/HopfTriplet/Evaluation.lean`. Remaining: the canonical element of the Drinfeld double. Prove the other items as written. Prove the laws needed to compute the smash product of a module algebra and compare twisted module structures (`076.hopf-modules`). Role: formalization. Items: `076.hopf-modules` (theorem, proof), `076.quasitriangular` (constructor, obligation), `076.twist` (constructor, obligation). Read the entries of these items in the category file [076-bialgebras-and-hopf-algebras](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/076-bialgebras-and-hopf-algebras.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. An item whose bracket ends in \"proof\" is a proved Lean theorem and gets no obligation row; its docstring begins with the item id, and the `laws` of the rows that it speaks about name it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `BialgebrasAndHopfAlgebras` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.bialgebras_and_hopf_algebras` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/BialgebrasAndHopfAlgebras/Part9.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T30395",
         "T39049",
         "T30352",
         "T39048",
-        "T30393"
+        "T30393",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001",
@@ -20969,7 +22114,7 @@
     },
     {
       "id": "T30412",
-      "description": "Prove the laws needed to compute the action and Frobenius of an Ore module using division of operators (`ore-modules.frobenius-modules`). Role: formalization. Items: `ore-modules.weyl-algebra` (functor, obligation), `ore-modules.q-commuting` (constructor, obligation), `ore-modules.frobenius-modules` (functor, obligation). Read the entries of these items in the category file [ore-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/ore-modules.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `OreModules` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.ore_modules` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/OreModules/Part4.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `ore-modules.q-commuting`: Port from formal-math-library/quantum-topology at `4934c65b02` (Apache-2.0): `equiv` in `library/Canon/Lemmas/ComplementaryLemmas/Skein/QuantumTorusPresentation.lean`. Remaining: general rank; the match is the quantum torus of the skein algebra. Prove the other items as written. Prove the laws needed to compute the action and Frobenius of an Ore module using division of operators (`ore-modules.frobenius-modules`). Role: formalization. Items: `ore-modules.weyl-algebra` (functor, obligation), `ore-modules.q-commuting` (constructor, obligation), `ore-modules.frobenius-modules` (functor, obligation). Read the entries of these items in the category file [ore-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/ore-modules.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `OreModules` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.ore_modules` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/OreModules/Part4.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T30411",
         "T30312",
@@ -21416,7 +22561,7 @@
     },
     {
       "id": "T30433",
-      "description": "Prove the laws needed to pass from a retract of an infinite set to its idempotent (`retracts-sets.to-idempotent`). Role: formalization. Items: `retracts-sets.to-idempotent` (comparison, obligation). Read the entries of these items in the category file [retracts-sets](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/retracts-sets.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `RetractsSets` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.retracts_sets` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/RetractsSets/Part3.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `retracts-sets.to-idempotent`: Port from formal-math-library/quantum-topology at `4934c65b02` (Apache-2.0): `IdempotentMap` in `library/Canon/Lemmas/ComplementaryLemmas/IdempotentMaps.lean`. Remaining: the equivalence with retracts. Prove the laws needed to pass from a retract of an infinite set to its idempotent (`retracts-sets.to-idempotent`). Role: formalization. Items: `retracts-sets.to-idempotent` (comparison, obligation). Read the entries of these items in the category file [retracts-sets](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/retracts-sets.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `RetractsSets` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.retracts_sets` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/RetractsSets/Part3.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T30006",
         "T30423",
@@ -23060,7 +24205,7 @@
     },
     {
       "id": "T30513",
-      "description": "Prove the laws needed to compare a variety with a blowup and a resolution by their rational maps (`algebraic-varieties.birational`). Role: formalization. Items: `algebraic-varieties.rational-map` (constructor, obligation), `algebraic-varieties.function-field` (functor, obligation), `algebraic-varieties.birational` (decision, obligation), `algebraic-varieties.smooth-locus` (method, derived). Read the entries of these items in the category file [algebraic-varieties](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/algebraic-varieties.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `AlgebraicVarieties` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.algebraic_varieties` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/AlgebraicVarieties/Part2.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
+      "description": "Partly formalized already. `algebraic-varieties.function-field`: Port from AxiomMath/Stacks at `d759079eeb` (Apache-2.0): `varietyEquivalenceFinitelyGeneratedFieldExtensionOpposite` in `StacksFrontier/AlgebraicGeometry/Varieties/FunctionFieldEquivalence/Equivalence.lean`. Remaining: the dimension formula dim X = trdeg k(X). Prove the other items as written. Prove the laws needed to compare a variety with a blowup and a resolution by their rational maps (`algebraic-varieties.birational`). Role: formalization. Items: `algebraic-varieties.rational-map` (constructor, obligation), `algebraic-varieties.function-field` (functor, obligation), `algebraic-varieties.birational` (decision, obligation), `algebraic-varieties.smooth-locus` (method, derived). Read the entries of these items in the category file [algebraic-varieties](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/algebraic-varieties.md). For each native item write the Lean declaration as the functor or natural transformation of its `as-functor` line, on the full category of its `statement` line with exactly the stated hypotheses, and prove its laws. An item whose bracket ends in \"obligation\" gets one obligation row with at least one law that relates two inputs and with one example statement. For every hypothesis that a computation can fail to cover register the region: an object property that is closed under isomorphism, a named class of maps between its objects (all maps, isomorphisms, or another registered class), and the facts that place each constructor of the source in it. For each item marked derived register the derivation row that composes the items of its `origin` line; define no second primitive. The name of a row in the language is the one that stands after the item in the list above; without one it is the name that [contracts/dsl.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md) of cas-dsl gives to the operation; without that it is `x.item_name(…)` for a method, decision or map of an object x and `ItemName(…)` for every other kind, from the second half of the item id. The arguments stand in the order of the `statement` line. If the name already belongs to a row with another meaning on the same objects, the word `AlgebraicVarieties` is put before it. Reuse the declarations that the `formal` lines name. Answer every pair of parallel functors that the route report prints for `cat.algebraic_varieties` as the header line `parallel-routes` states. Import the module in `LeanCategories/Catalogue/Semantics.lean`. Extend `tests/Examples/AlgebraicVarieties/Part2.lean`, creating it with the module import on first use. Retain earlier examples. Add the following checks: for each item one `#eval` that prints the item id and the value of its `test` line, and one `example` with a proof where Lean cannot evaluate the value; the sentence after `not:` is refuted by an `example` as well. A `test` line without a verb names an object with the property of the item. Working rules: [docs/roles/formalization.md](../../docs/roles/formalization.md).",
       "prerequisites": [
         "T30512",
         "T30494",

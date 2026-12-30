@@ -246,6 +246,17 @@ The pinned checkout owns these; search them by path before any external source.
 | [`trishullab/PutnamBench`](https://github.com/trishullab/PutnamBench) | Putnam problems in Lean 4, Isabelle, and Coq. |
 | [`google-deepmind/alphaproof-nexus-results`](https://github.com/google-deepmind/alphaproof-nexus-results) | AlphaProof-generated Lean proofs with prose companions. |
 | [`TauCetiProject/TauCeti`](https://github.com/TauCetiProject/TauCeti) | AI-implemented, human-directed library downstream of Mathlib. |
+| [`AxiomMath/Stacks`](https://github.com/AxiomMath/Stacks) | Large parts of the Stacks project: schemes, algebraic spaces, stacks, Quot and Hilbert functors, stable curves. |
+| [`AxiomMath/MMP`](https://github.com/AxiomMath/MMP) | Pairs, discrepancies, rational cones and the cone and contraction theorems in characteristic 0. |
+| [`AxiomMath/BCHM`](https://github.com/AxiomMath/BCHM) | Existence of minimal and log canonical models (Birkar–Cascini–Hacon–McKernan, Theorem 1.2) and finite generation of canonical rings. |
+| [`AxiomMath/Weil`](https://github.com/AxiomMath/Weil) | Étale cohomology and the Weil conjectures. |
+| [`AxiomMath/Mordell`](https://github.com/AxiomMath/Mordell) | The Mordell conjecture (Faltings) by Bombieri's proof, with heights and Jacobians. |
+| [`openai/math`](https://github.com/openai/math) | Proofs of research results, one directory each; `ComparatorChallenges/` holds statements with `sorry`. |
+| [`callitanything/lean-complex-geometry`](https://github.com/callitanything/lean-complex-geometry) | The Enriques–Kodaira classification of compact complex surfaces, Riemann surfaces, coherent sheaves on complex manifolds. |
+| [`chlee-0/formalization-local-density-and-mass-formulas`](https://github.com/chlee-0/formalization-local-density-and-mass-formulas) | Local densities of quadratic forms and mass formulas. |
+| [`chlee-0/formalization-of-smith-minkowski-siegel-mass-formula`](https://github.com/chlee-0/formalization-of-smith-minkowski-siegel-mass-formula) | The Smith–Minkowski–Siegel mass formula. |
+| [`DINGCHUAN-ZHENG/SheafTorsors`](https://github.com/DINGCHUAN-ZHENG/SheafTorsors) | Torsors of sheaves of groups and their classification by cohomology. |
+| [`formal-math-library/quantum-topology`](https://github.com/formal-math-library/quantum-topology) | Quantum groups, Hecke and diagram algebras, knot invariants. |
 | [`mo271/FormalBook`](https://github.com/mo271/FormalBook) | Aigner–Ziegler, *Proofs from THE BOOK*. |
 
 ### Textbook companions and worked proof corpora

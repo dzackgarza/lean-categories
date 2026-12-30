@@ -950,10 +950,12 @@ not a decidable quotient equality or a new mathematical comparison.
   `roots diagonalizable subgroup adjoint representation`.
 - **Found:** TauCeti formalizes it: `Algebra/Coalgebra/Comodule/{Basic,Weight/Space}.lean`,
   `Algebra/AlgebraicGroup/DiagonalizableGroup/Weight.lean`, `Algebra/AlgebraicGroup/Tangent/RootSpace.lean`.
-  Mathlib v4.33 has `Coalgebra`, `HopfAlgebra` and `GroupLike` and no comodules.
-- **Gap:** TauCeti is on Lean `v4.35.0-rc3`; this repository is on `v4.33.0`, so it can be
-  neither required nor imported. Require TauCeti once the toolchains meet, rather than port
-  its comodule stack. (The research repository's unbuildable `AdjointRootData.lean` was discarded.)
+  Mathlib at the pinned commit has `Coalgebra`, `HopfAlgebra` and `GroupLike` and no comodules.
+- **Gap:** TauCeti and this repository are on the same Lean toolchain, `v4.38.0-rc2`, and on
+  different Mathlib commits. Whether TauCeti builds against this repository's Mathlib pin is not
+  known: nobody has tried it. Task T558 of feature 003 tries it and settles whether TauCeti is a
+  dependency or a source to port from. (The research repository's unbuildable
+  `AdjointRootData.lean` was discarded.)
 
 ### Missing theorems: Γ₂ represents quadratic maps; Roby's base change of Γ at Mathlib v4.33
 

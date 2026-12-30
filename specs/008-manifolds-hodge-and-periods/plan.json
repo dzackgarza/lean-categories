@@ -86,6 +86,602 @@
       "acceptance": "Verified by tasks referencing FR-015"
     }
   ],
+  "formalization_search": {
+    "sources": [
+      {
+        "id": "mathlib",
+        "repository": "https://github.com/leanprover-community/mathlib4",
+        "revision": "61e98f632101feebd747533ec2eaa116c1c7bd25",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.38.0-rc2",
+        "use": "mathlib",
+        "compiles": "yes"
+      },
+      {
+        "id": "tauceti",
+        "repository": "https://github.com/TauCetiProject/TauCeti",
+        "revision": "454fb9bf9e66b47ee768e8cc4761c5f3cf6741db",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.38.0-rc2",
+        "use": "require",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-stacks",
+        "repository": "https://github.com/AxiomMath/Stacks",
+        "revision": "d759079eeb1f37f8ae49e7c725b6b6838ac64a9e",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.37.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-weil",
+        "repository": "https://github.com/AxiomMath/Weil",
+        "revision": "27cdb2049be62ee2911429b47f54774078450e32",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.34.0-rc2",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "axiom-mordell",
+        "repository": "https://github.com/AxiomMath/Mordell",
+        "revision": "5678849972bbad0fb58362c61b553f413a33c86a",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "openai-math",
+        "repository": "https://github.com/openai/math",
+        "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "formal-papers",
+        "repository": "https://github.com/google-deepmind/formal-papers",
+        "revision": "da9b15ab8c9721efc19d9b9763e6ece65ddc7db7",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.37.0",
+        "use": "port",
+        "compiles": "unknown"
+      },
+      {
+        "id": "lean-complex-geometry",
+        "repository": "https://github.com/callitanything/lean-complex-geometry",
+        "revision": "486aa0ec5f5e36990f49d6d45866c2b05d50fa80",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.37.0",
+        "use": "port",
+        "compiles": "unknown"
+      }
+    ],
+    "records": [
+      {
+        "tasks": [
+          "T002"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/LinearAlgebra/BilinearForm/PeriodDomain.lean",
+            "declaration": "periodDomain"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/LinearAlgebra/BilinearForm/PeriodDomain.lean",
+            "declaration": "mem_periodDomain_iff_realPart_imaginaryPart"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/LinearAlgebra/BilinearForm/PeriodDomain/Plane.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: the set, membership by real and imaginary parts, the oriented positive plane. Left: openness in the quadric and the two connected components."
+      },
+      {
+        "tasks": [
+          "T500"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Manifold/Instances/ComplexProjectiveSpace/Basic.lean",
+            "declaration": "contMDiffOn_affineChart"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Manifold/Instances/ComplexProjectiveSpace/Projectivization.lean",
+            "declaration": "contMDiff_homeomorphProjectivization"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Manifold/Projectivization/Map.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: the compact complex manifold ℙⁿ(ℂ) with standard charts, compared with Mathlib's `Projectivization`. Left: the statements for a space V without a basis that these files leave out."
+      },
+      {
+        "tasks": [
+          "T501"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/Manifold/RegularValue/LocalEquations.lean",
+            "declaration": "exists_isSmoothEmbedding_of_local_regular_equations",
+            "differences": "a subset cut out locally by regular equations is an embedded submanifold with the subspace topology, over ℝ or ℂ and in the analytic class"
+          }
+        ],
+        "note": "Left: the regularity of the quadric at each point, which is the computation 2(ω, −) ≠ 0."
+      },
+      {
+        "tasks": [
+          "T502"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/LinearAlgebra/IntegralLattice/PeriodDomain.lean",
+            "declaration": "the whole file",
+            "differences": "the action of the isometry group on the set"
+          }
+        ],
+        "note": "Left: continuity, transitivity and the character on the components."
+      },
+      {
+        "tasks": [
+          "T503"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/LinearAlgebra/BilinearForm/PeriodDomain/Plane.lean",
+            "declaration": "the whole file",
+            "differences": "points of the period domain and oriented positive planes"
+          }
+        ],
+        "note": "Left: the statement as a homeomorphism."
+      },
+      {
+        "tasks": [
+          "T004"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/LinearAlgebra/BilinearForm/PeriodDomain.lean",
+            "declaration": "periodHyperplane"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/LinearAlgebra/IntegralLattice/Enriques/PeriodLocus.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: the hyperplane section of one vector and the complement of the (−2)-hyperplanes for the Enriques lattice. Left: local finiteness and the descent to the quotient."
+      },
+      {
+        "tasks": [
+          "T005"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Topology/Covering/Category.lean",
+            "declaration": "CoveringSpace"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Topology/Covering/Monodromy/Basic.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: covering spaces and the monodromy functor to sets. Left: local systems with values in a category."
+      },
+      {
+        "tasks": [
+          "T511"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicTopology/UniversalCover/Classification/Monodromy/Equivalence.lean",
+            "declaration": "monodromyEquivalence",
+            "differences": "covering spaces of a path-connected, locally path-connected, semilocally simply connected space are equivalent to sets with an action of π₁"
+          }
+        ],
+        "note": "Left: values in a category C and the marking statement."
+      },
+      {
+        "tasks": [
+          "T537"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/LinearAlgebra/IntegralLattice/PosDef/SmallRankUnimodular.lean",
+            "declaration": "nonempty_isometry_typeE₈RootLattice_of_isEven",
+            "differences": "positive definite unimodular even ℤ-lattices of rank 8"
+          }
+        ],
+        "note": "Left: the translation to the project's lattices."
+      },
+      {
+        "tasks": [
+          "T012"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicGeometry/K3Surface/Basic.lean",
+            "declaration": "IsK3",
+            "differences": "K3 surfaces over a field"
+          }
+        ],
+        "note": "Left: Kulikov degenerations."
+      },
+      {
+        "tasks": [
+          "T538"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "found",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/ComplexAnalyticSpace/SchemeAnalytification.lean",
+            "declaration": "complexSchemeAnalytification"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/ComplexAnalyticSpace/ComplexPoint.lean",
+            "declaration": "the whole file"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/Geometry/ComplexAnalyticSpace/Manifold.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: analytification of schemes locally of finite type over ℂ as a functor, with the points X(ℂ). Left: the manifold of a smooth scheme in the project's category, if the files stop at the analytic space."
+      },
+      {
+        "tasks": [
+          "T528"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "lean-complex-geometry",
+            "path": "ComplexGeometry/LineBundle/Picard/Chern.lean",
+            "declaration": "firstChern"
+          },
+          {
+            "source": "lean-complex-geometry",
+            "path": "ComplexGeometry/LineBundle/Picard/ChernLifting.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: the first Chern class on the analytic Picard group. Left: the comparison with the algebraic Picard group and the intersection form."
+      },
+      {
+        "tasks": [
+          "T534"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicGeometry/Blowup/Picard.lean",
+            "declaration": "the whole file"
+          },
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicGeometry/Blowup/Canonical.lean",
+            "declaration": "the whole file"
+          }
+        ],
+        "note": "Differences: Pic and the canonical class of the blowup of a point. Left: the statement in H²(X, ℤ)."
+      },
+      {
+        "tasks": [
+          "T015"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers",
+          "lean-complex-geometry"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "partial",
+        "matches": [
+          {
+            "source": "tauceti",
+            "path": "TauCeti/AlgebraicGeometry/GenusOneFibration/Basic.lean",
+            "declaration": "the whole file",
+            "differences": "genus-one fibrations"
+          }
+        ],
+        "note": "Left: the Mordell–Weil group, its height pairing and the lattice."
+      },
+      {
+        "tasks": [
+          "T504",
+          "T003",
+          "T505",
+          "T506",
+          "T507",
+          "T508",
+          "T509",
+          "T510",
+          "T512",
+          "T006",
+          "T513",
+          "T007",
+          "T514",
+          "T515",
+          "T516",
+          "T008",
+          "T517",
+          "T009",
+          "T518",
+          "T519",
+          "T520",
+          "T010",
+          "T521",
+          "T011",
+          "T522",
+          "T523",
+          "T524",
+          "T525",
+          "T013",
+          "T526",
+          "T527",
+          "T014",
+          "T529",
+          "T530",
+          "T531",
+          "T532",
+          "T533",
+          "T535"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [
+          "mathlib",
+          "tauceti",
+          "axiom-stacks",
+          "axiom-weil",
+          "axiom-mordell",
+          "openai-math",
+          "formal-papers"
+        ],
+        "queries": [
+          "the definition and theorem names of the task, searched in the declaration names, docstrings and statements of the listed repositories"
+        ],
+        "result": "none",
+        "matches": [],
+        "note": "No match among the repositories listed. The comparison reads names, docstrings and signatures, so a result stated in other words can be missed: search by name once more before a long proof."
+      },
+      {
+        "tasks": [
+          "T016"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "The task writes checks and publication of this repository's own modules; the mathematics it uses belongs to other tasks, which carry their own search."
+      }
+    ]
+  },
   "milestones": [
     {
       "id": "v5.465",
@@ -961,12 +1557,16 @@
     },
     {
       "id": "T002",
-      "description": "New file `Geometry/TypeIVDomain.lean` over the set `latticePeriodDomainData` of `Lattices/Valued/PeriodDomainData.lean`. Prove for T nondegenerate of signature (2, n), n ≥ 1: Ω_T is open in the quadric {(ω,ω) = 0}; it is nonempty; complex conjugation maps it to itself; and it has exactly two connected components, which conjugation exchanges. Proof of the last part: write ω = x + iy with x, y real; the condition says that x, y are orthogonal of equal positive norm, and the sign of the determinant of the projection of (x, y) to a fixed positive definite plane separates the two components, each of which is connected. For a form of signature (1, n) the set is empty, so the signature is a hypothesis of the count.",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `periodDomain`, `mem_periodDomain_iff_realPart_imaginaryPart` in `TauCeti/LinearAlgebra/BilinearForm/PeriodDomain.lean`; the file `TauCeti/LinearAlgebra/BilinearForm/PeriodDomain/Plane.lean`. Differences: the set, membership by real and imaginary parts, the oriented positive plane. Left to do here: openness in the quadric and the two connected components. New file `Geometry/TypeIVDomain.lean` over the set `latticePeriodDomainData` of `Lattices/Valued/PeriodDomainData.lean`. Prove for T nondegenerate of signature (2, n), n ≥ 1: Ω_T is open in the quadric {(ω,ω) = 0}; it is nonempty; complex conjugation maps it to itself; and it has exactly two connected components, which conjugation exchanges. Proof of the last part: write ω = x + iy with x, y real; the condition says that x, y are orthogonal of equal positive norm, and the sign of the determinant of the projection of (x, y) to a fixed positive definite plane separates the two components, each of which is connected. For a form of signature (1, n) the set is empty, so the signature is a hypothesis of the count.",
       "prerequisites": [
         "T001",
         {
           "issue": "dzackgarza/lean-categories#7",
           "task": "T530"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
         }
       ],
       "requirements": [
@@ -977,12 +1577,16 @@
     },
     {
       "id": "T500",
-      "description": "New file `Geometry/ProjectiveManifold.lean`. Give the projective space ℙ(V) of a complex vector space V of finite dimension (Mathlib `Projectivization ℂ V`) the quotient topology and the charts on the sets {ℓ ≠ 0} for linear forms ℓ, and prove that it is a compact Hausdorff complex manifold in the category of 002 T124, that the quotient map from V∖{0} is holomorphic and that linear automorphisms act by biholomorphic maps.",
+      "description": "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `contMDiffOn_affineChart` in `TauCeti/Geometry/Manifold/Instances/ComplexProjectiveSpace/Basic.lean`; `contMDiff_homeomorphProjectivization` in `TauCeti/Geometry/Manifold/Instances/ComplexProjectiveSpace/Projectivization.lean`; the file `TauCeti/Geometry/Manifold/Projectivization/Map.lean`. Differences: the compact complex manifold ℙⁿ(ℂ) with standard charts, compared with Mathlib's `Projectivization`. Left to do here: the statements for a space V without a basis that these files leave out. New file `Geometry/ProjectiveManifold.lean`. Give the projective space ℙ(V) of a complex vector space V of finite dimension (Mathlib `Projectivization ℂ V`) the quotient topology and the charts on the sets {ℓ ≠ 0} for linear forms ℓ, and prove that it is a compact Hausdorff complex manifold in the category of 002 T124, that the quotient map from V∖{0} is holomorphic and that linear automorphisms act by biholomorphic maps.",
       "prerequisites": [
         "T001",
         {
           "issue": "dzackgarza/lean-categories#1",
           "task": "T124"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
         }
       ],
       "requirements": [
@@ -993,10 +1597,14 @@
     },
     {
       "id": "T501",
-      "description": "Prove that the quadric Q_T = {[ω] : (ω,ω) = 0} of a nondegenerate form in ℙ(T_ℂ) is a complex submanifold of dimension n: at a point ω the differential of the form in a chart is 2(ω, −), which is nonzero because the form is nondegenerate. Define the complex manifold structure on Ω_T as the open submanifold and prove that its dimension is n and that its topology is the subspace topology of ℙ(T_ℂ).",
+      "description": "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `exists_isSmoothEmbedding_of_local_regular_equations` in `TauCeti/Geometry/Manifold/RegularValue/LocalEquations.lean`. Differences: a subset cut out locally by regular equations is an embedded submanifold with the subspace topology, over ℝ or ℂ and in the analytic class. Left to do here: the regularity of the quadric at each point, which is the computation 2(ω, −) ≠ 0. Prove that the quadric Q_T = {[ω] : (ω,ω) = 0} of a nondegenerate form in ℙ(T_ℂ) is a complex submanifold of dimension n: at a point ω the differential of the form in a chart is 2(ω, −), which is nonzero because the form is nondegenerate. Define the complex manifold structure on Ω_T as the open submanifold and prove that its dimension is n and that its topology is the subspace topology of ℙ(T_ℂ).",
       "prerequisites": [
         "T002",
-        "T500"
+        "T500",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001"
@@ -1006,9 +1614,13 @@
     },
     {
       "id": "T502",
-      "description": "Define the action of O(T_ℝ), hence of O(T), on Ω_T by biholomorphic maps and prove that it is continuous in both variables and transitive. Define the homomorphism O(T_ℝ) → {±1} that records whether g exchanges the components, the subgroup O⁺(T_ℝ) as its kernel and O⁺(T) = O(T) ∩ O⁺(T_ℝ). Prove that the reflection in a vector of positive norm exchanges the components and the reflection in a vector of negative norm does not. Hence O⁺(T) has index at most 2 in O(T).",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/LinearAlgebra/IntegralLattice/PeriodDomain.lean`. Differences: the action of the isometry group on the set. Left to do here: continuity, transitivity and the character on the components. Define the action of O(T_ℝ), hence of O(T), on Ω_T by biholomorphic maps and prove that it is continuous in both variables and transitive. Define the homomorphism O(T_ℝ) → {±1} that records whether g exchanges the components, the subgroup O⁺(T_ℝ) as its kernel and O⁺(T) = O(T) ∩ O⁺(T_ℝ). Prove that the reflection in a vector of positive norm exchanges the components and the reflection in a vector of negative norm does not. Hence O⁺(T) has index at most 2 in O(T).",
       "prerequisites": [
-        "T501"
+        "T501",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001"
@@ -1018,9 +1630,13 @@
     },
     {
       "id": "T503",
-      "description": "Prove the comparison with planes: [x + iy] ↦ the real plane spanned by x and y with the orientation (x, y) is an O(T_ℝ)-equivariant homeomorphism from Ω_T to the space of oriented positive definite planes in T_ℝ; conjugation corresponds to the change of orientation.",
+      "description": "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/LinearAlgebra/BilinearForm/PeriodDomain/Plane.lean`. Differences: points of the period domain and oriented positive planes. Left to do here: the statement as a homeomorphism. Prove the comparison with planes: [x + iy] ↦ the real plane spanned by x and y with the orientation (x, y) is an O(T_ℝ)-equivariant homeomorphism from Ω_T to the space of oriented positive definite planes in T_ℝ; conjugation corresponds to the change of orientation.",
       "prerequisites": [
-        "T502"
+        "T502",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-001"
@@ -1123,9 +1739,13 @@
     },
     {
       "id": "T004",
-      "description": "Heegner divisors. For δ ∈ T primitive with (δ,δ) < 0 let H_δ = {[ω] ∈ Ω_T : (ω, δ) = 0}. Prove that H_δ is a closed complex submanifold of codimension 1 and is the period domain of δ^⊥, of signature (2, n−1), for n ≥ 2. The label of δ is the triple of its norm, its divisibility div(δ) (the positive generator of (δ, T)) and its Γ-orbit. Define the divisor of a label as the image of the union of the H_δ over the orbit, prove that this union is locally finite because the set of δ of fixed norm with H_δ meeting a compact set is finite, and prove H_δ = H_{−δ}. For (δ,δ) ≥ 0 the set H_δ is empty when δ ≠ 0.",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `periodHyperplane` in `TauCeti/LinearAlgebra/BilinearForm/PeriodDomain.lean`; the file `TauCeti/LinearAlgebra/IntegralLattice/Enriques/PeriodLocus.lean`. Differences: the hyperplane section of one vector and the complement of the (−2)-hyperplanes for the Enriques lattice. Left to do here: local finiteness and the descent to the quotient. Heegner divisors. For δ ∈ T primitive with (δ,δ) < 0 let H_δ = {[ω] ∈ Ω_T : (ω, δ) = 0}. Prove that H_δ is a closed complex submanifold of codimension 1 and is the period domain of δ^⊥, of signature (2, n−1), for n ≥ 2. The label of δ is the triple of its norm, its divisibility div(δ) (the positive generator of (δ, T)) and its Γ-orbit. Define the divisor of a label as the image of the union of the H_δ over the orbit, prove that this union is locally finite because the set of δ of fixed norm with H_δ meeting a compact set is finite, and prove H_δ = H_{−δ}. For (δ,δ) ≥ 0 the set H_δ is empty when δ ≠ 0.",
       "prerequisites": [
-        "T507"
+        "T507",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-003"
@@ -1147,9 +1767,13 @@
     },
     {
       "id": "T005",
-      "description": "New file `Topology/LocalSystem.lean`. For a topological space B and a category C define local systems as functors from Mathlib `FundamentalGroupoid B` to C and, for C the category of abelian groups and B locally path-connected and semilocally simply connected, prove the equivalence with locally constant sheaves through covering spaces (Mathlib `monodromyFunctor`). Define pullback along continuous maps, tensor products, duals and constant local systems. The hypotheses on B are needed: over the Hawaiian earring a representation of the fundamental group need not come from a covering space.",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `CoveringSpace` in `TauCeti/Topology/Covering/Category.lean`; the file `TauCeti/Topology/Covering/Monodromy/Basic.lean`. Differences: covering spaces and the monodromy functor to sets. Left to do here: local systems with values in a category. New file `Topology/LocalSystem.lean`. For a topological space B and a category C define local systems as functors from Mathlib `FundamentalGroupoid B` to C and, for C the category of abelian groups and B locally path-connected and semilocally simply connected, prove the equivalence with locally constant sheaves through covering spaces (Mathlib `monodromyFunctor`). Define pullback along continuous maps, tensor products, duals and constant local systems. The hypotheses on B are needed: over the Hawaiian earring a representation of the fundamental group need not come from a covering space.",
       "prerequisites": [
-        "T001"
+        "T001",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-004"
@@ -1159,9 +1783,13 @@
     },
     {
       "id": "T511",
-      "description": "For B path-connected with a base point b prove that evaluation at b is an equivalence between local systems in C and objects of C with an action of π₁(B, b), and define the monodromy representation. Define a marking of a local system V of lattices by a lattice T: an isomorphism of V with the constant local system T; it exists exactly when the monodromy is trivial and V_b ≅ T. Define the monodromy group as the image of the representation in Aut(V_b).",
+      "description": "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `monodromyEquivalence` in `TauCeti/AlgebraicTopology/UniversalCover/Classification/Monodromy/Equivalence.lean`. Differences: covering spaces of a path-connected, locally path-connected, semilocally simply connected space are equivalent to sets with an action of π₁. Left to do here: values in a category C and the marking statement. For B path-connected with a base point b prove that evaluation at b is an equivalence between local systems in C and objects of C with an action of π₁(B, b), and define the monodromy representation. Define a marking of a local system V of lattices by a lattice T: an isomorphism of V with the constant local system T; it exists exactly when the monodromy is trivial and V_b ≅ T. Define the monodromy group as the image of the representation in Aut(V_b).",
       "prerequisites": [
-        "T005"
+        "T005",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-004"
@@ -1313,12 +1941,16 @@
     },
     {
       "id": "T537",
-      "description": "New file `Lattices/Valued/EvenUnimodularRankEight.lean`. Prove that each even unimodular positive definite ℤ-lattice of rank 8 is isometric to the root lattice E₈. Neither Mathlib nor this repository has this statement, and the uniqueness of `034.even-unimodular` covers only indefinite lattices. Proof by 2-neighbours with `lattice-genera.neighbour-graph`: the graph of the genus is connected, so it is enough that each even 2-neighbour of E₈ is isometric to E₈. The even 2-neighbours correspond to the 135 nonzero vectors of E₈/2E₈ with N(x)/2 ≡ 0 mod 2; the 2160 vectors of norm 4 of E₈ map onto them with fibres of 16 elements, and the Weyl group acts transitively on the vectors of norm 4, so all neighbours are isometric, and one of them is computed to be E₈.",
+      "description": "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `nonempty_isometry_typeE₈RootLattice_of_isEven` in `TauCeti/LinearAlgebra/IntegralLattice/PosDef/SmallRankUnimodular.lean`. Differences: positive definite unimodular even ℤ-lattices of rank 8. Left to do here: the translation to the project's lattices. New file `Lattices/Valued/EvenUnimodularRankEight.lean`. Prove that each even unimodular positive definite ℤ-lattice of rank 8 is isometric to the root lattice E₈. Neither Mathlib nor this repository has this statement, and the uniqueness of `034.even-unimodular` covers only indefinite lattices. Proof by 2-neighbours with `lattice-genera.neighbour-graph`: the graph of the genus is connected, so it is enough that each even 2-neighbour of E₈ is isometric to E₈. The even 2-neighbours correspond to the 135 nonzero vectors of E₈/2E₈ with N(x)/2 ≡ 0 mod 2; the 2160 vectors of norm 4 of E₈ map onto them with fibres of 16 elements, and the Weyl group acts transitively on the vectors of norm 4, so all neighbours are isometric, and one of them is computed to be E₈.",
       "prerequisites": [
         "T001",
         {
           "issue": "dzackgarza/lean-categories#280",
           "task": "T40103"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
         }
       ],
       "requirements": [
@@ -1442,7 +2074,7 @@
     },
     {
       "id": "T012",
-      "description": "New file `Geometry/KulikovDegeneration.lean`. Define a Kulikov degeneration: a proper holomorphic map π : X → Δ from a complex manifold of dimension 3 to the unit disc, smooth over Δ∖{0} with K3 surfaces as fibres, whose central fibre X₀ is a reduced divisor with simple normal crossings, and a trivialization of the canonical bundle K_X. A K3 surface is a compact connected complex manifold of dimension 2 with trivial canonical bundle and H¹(𝒪) = 0. Inputs: 002 T124, 002 T125, 007 T002. The existence of such a model for a given family is the theorem of Kulikov and of Persson and Pinkham and is not claimed.",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `IsK3` in `TauCeti/AlgebraicGeometry/K3Surface/Basic.lean`. Differences: K3 surfaces over a field. Left to do here: Kulikov degenerations. New file `Geometry/KulikovDegeneration.lean`. Define a Kulikov degeneration: a proper holomorphic map π : X → Δ from a complex manifold of dimension 3 to the unit disc, smooth over Δ∖{0} with K3 surfaces as fibres, whose central fibre X₀ is a reduced divisor with simple normal crossings, and a trivialization of the canonical bundle K_X. A K3 surface is a compact connected complex manifold of dimension 2 with trivial canonical bundle and H¹(𝒪) = 0. Inputs: 002 T124, 002 T125, 007 T002. The existence of such a model for a given family is the theorem of Kulikov and of Persson and Pinkham and is not claimed.",
       "prerequisites": [
         "T005",
         {
@@ -1456,6 +2088,10 @@
         {
           "issue": "dzackgarza/lean-categories#39",
           "task": "T002"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
         }
       ],
       "requirements": [
@@ -1532,9 +2168,13 @@
     },
     {
       "id": "T538",
-      "description": "New file `Geometry/ComplexPoints.lean`. For a scheme X locally of finite type over ℂ define the set X(ℂ) with the analytic topology: for a closed subscheme of 𝔸ⁿ the subspace topology of ℂⁿ, glued over affine opens; prove independence of the embedding, functoriality and that X(ℂ) is Hausdorff for X separated and compact for X proper. For X smooth of pure dimension d construct the complex manifold X^an of dimension d. Prove (ℙⁿ_ℂ)^an ≅ ℙ(ℂ^{n+1}) of T500. Correct `Topology/NeronSeveriCohomologyData.lean`: `SchemeIntegralH2Data` takes the singular cohomology of the underlying space of the scheme, which has the Zariski topology and gives the wrong group (for ℙ¹ over ℂ it is 0, because a space with a generic point is contractible); replace it by H²(X(ℂ), ℤ) for the analytic topology and change its uses.",
+      "description": "Already formalized. Take from TauCeti at `454fb9bf9e` (Apache-2.0): `complexSchemeAnalytification` in `TauCeti/Geometry/ComplexAnalyticSpace/SchemeAnalytification.lean`; the file `TauCeti/Geometry/ComplexAnalyticSpace/ComplexPoint.lean`; the file `TauCeti/Geometry/ComplexAnalyticSpace/Manifold.lean`. Differences: analytification of schemes locally of finite type over ℂ as a functor, with the points X(ℂ). Left to do here: the manifold of a smooth scheme in the project's category, if the files stop at the analytic space. New file `Geometry/ComplexPoints.lean`. For a scheme X locally of finite type over ℂ define the set X(ℂ) with the analytic topology: for a closed subscheme of 𝔸ⁿ the subspace topology of ℂⁿ, glued over affine opens; prove independence of the embedding, functoriality and that X(ℂ) is Hausdorff for X separated and compact for X proper. For X smooth of pure dimension d construct the complex manifold X^an of dimension d. Prove (ℙⁿ_ℂ)^an ≅ ℙ(ℂ^{n+1}) of T500. Correct `Topology/NeronSeveriCohomologyData.lean`: `SchemeIntegralH2Data` takes the singular cohomology of the underlying space of the scheme, which has the Zariski topology and gives the wrong group (for ℙ¹ over ℂ it is 0, because a space with a generic point is contractible); replace it by H²(X(ℂ), ℤ) for the analytic topology and change its uses.",
       "prerequisites": [
-        "T500"
+        "T500",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-013"
@@ -1556,7 +2196,7 @@
     },
     {
       "id": "T528",
-      "description": "Define the first Chern class c₁ : Pic(X) → H²(X, ℤ), the Néron–Severi group NS(X) as its image, and the intersection form on Pic(X) from 002 T049. Prove that c₁ is an isometry onto NS(X) modulo torsion with the cup form, that numerical equivalence on Pic(X) is the kernel of the map to NS(X)/torsion, and the comparison of the class of a divisor (002 T044) with `NeronSeveriCohomologyData` of `Topology/NeronSeveriCohomologyData.lean`.",
+      "description": "Partly formalized already. Port from callitanything/lean-complex-geometry at `486aa0ec5f` (Apache-2.0): `firstChern` in `ComplexGeometry/LineBundle/Picard/Chern.lean`; the file `ComplexGeometry/LineBundle/Picard/ChernLifting.lean`. Differences: the first Chern class on the analytic Picard group. Left to do here: the comparison with the algebraic Picard group and the intersection form. Define the first Chern class c₁ : Pic(X) → H²(X, ℤ), the Néron–Severi group NS(X) as its image, and the intersection form on Pic(X) from 002 T049. Prove that c₁ is an isometry onto NS(X) modulo torsion with the cup form, that numerical equivalence on Pic(X) is the kernel of the map to NS(X)/torsion, and the comparison of the class of a divisor (002 T044) with `NeronSeveriCohomologyData` of `Topology/NeronSeveriCohomologyData.lean`.",
       "prerequisites": [
         "T014",
         {
@@ -1643,7 +2283,7 @@
     },
     {
       "id": "T534",
-      "description": "Blowups. For the blowup b : X' → X of a point with exceptional curve E prove H²(X') = b^*H²(X) ⊥ ℤE with E² = −1, with the blowup of 007 T006 and its exceptional curve 007 T511. Deduce by induction that the blowup of ℙ² in k points, which may be infinitely near, has the lattice I_{1,k} with basis H, E₁,…,E_k of total transforms, and K = −3H + ΣE_i with K² = 9 − k.",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/AlgebraicGeometry/Blowup/Picard.lean`; the file `TauCeti/AlgebraicGeometry/Blowup/Canonical.lean`. Differences: Pic and the canonical class of the blowup of a point. Left to do here: the statement in H²(X, ℤ). Blowups. For the blowup b : X' → X of a point with exceptional curve E prove H²(X') = b^*H²(X) ⊥ ℤE with E² = −1, with the blowup of 007 T006 and its exceptional curve 007 T511. Deduce by induction that the blowup of ℙ² in k points, which may be infinitely near, has the lattice I_{1,k} with basis H, E₁,…,E_k of total transforms, and K = −3H + ΣE_i with K² = 9 − k.",
       "prerequisites": [
         "T528",
         {
@@ -1653,6 +2293,10 @@
         {
           "issue": "dzackgarza/lean-categories#39",
           "task": "T511"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
         }
       ],
       "requirements": [
@@ -1663,9 +2307,13 @@
     },
     {
       "id": "T015",
-      "description": "New file `Geometry/MordellWeil.lean`. Let π : X → C be a relatively minimal elliptic surface over a smooth projective curve with zero section O and at least one singular fibre. The group MW of sections is the group of rational points of the generic fibre. Define the trivial lattice Triv, spanned by O, a fibre F and the components of fibres that do not meet O; for a section P let φ(P) ∈ NS(X) ⊗ ℚ be the class congruent to P modulo Triv ⊗ ℚ and orthogonal to Triv; define ⟨P, Q⟩ = −(φ(P), φ(Q)). Prove bilinearity from additivity of φ, and the formula ⟨P, Q⟩ = χ + (P·O) + (Q·O) − (P·Q) − (local terms), χ = χ(𝒪_X), where the local terms vanish if all fibres are irreducible. Definiteness needs `HodgeIndex X`.",
+      "description": "Partly formalized already. Take from TauCeti at `454fb9bf9e` (Apache-2.0): the file `TauCeti/AlgebraicGeometry/GenusOneFibration/Basic.lean`. Differences: genus-one fibrations. Left to do here: the Mordell–Weil group, its height pairing and the lattice. New file `Geometry/MordellWeil.lean`. Let π : X → C be a relatively minimal elliptic surface over a smooth projective curve with zero section O and at least one singular fibre. The group MW of sections is the group of rational points of the generic fibre. Define the trivial lattice Triv, spanned by O, a fibre F and the components of fibres that do not meet O; for a section P let φ(P) ∈ NS(X) ⊗ ℚ be the class congruent to P modulo Triv ⊗ ℚ and orthogonal to Triv; define ⟨P, Q⟩ = −(φ(P), φ(Q)). Prove bilinearity from additivity of φ, and the formula ⟨P, Q⟩ = χ + (P·O) + (Q·O) − (P·Q) − (local terms), χ = χ(𝒪_X), where the local terms vanish if all fibres are irreducible. Definiteness needs `HodgeIndex X`.",
       "prerequisites": [
-        "T528"
+        "T528",
+        {
+          "issue": "dzackgarza/lean-categories#7",
+          "task": "T558"
+        }
       ],
       "requirements": [
         "FR-014"
