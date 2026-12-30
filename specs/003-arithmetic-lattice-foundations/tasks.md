@@ -10,12 +10,25 @@ Deliverable: the correlation maps, radicals, perfection and unimodularity predic
 Inspect: open `LeanCategories/Lattices/Valued/Checks/Formed.lean`: each comparison theorem and each separating example of this milestone appears there as one `example` that elaborates.
 Acceptance: just test-push
 
+### Unit U163: T558
+Paths: lakefile.toml, lake-manifest.json, docs/agents/reuse-gate.md, COMPLAINTS.md
+Budget: 2h
+Agent: standard
+- [ ] T558 id = "T558"
+    order = 0
+    prerequisites = []
+    requirements = ["FR-001"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Build TauCeti against this repository's Mathlib pin and make it a dependency, or record that its declarations are ported. TauCeti (https://github.com/TauCetiProject/TauCeti, Apache-2.0) proves many statements that open tasks of features 003 to 009 and 015 to 018 ask for; those tasks name the declarations. At revision `454fb9bf9e66b47ee768e8cc4761c5f3cf6741db` it is on the same Lean toolchain as this repository and on another Mathlib commit, and nobody has built it against this repository's Mathlib pin. Add it to `lakefile.toml` at that revision, or at a later one that fits the pin better, and build the modules that the tasks name. If they build, keep the dependency and record the revision. If they do not and no revision of TauCeti fits the pin, remove the dependency and record in `docs/agents/reuse-gate.md` that the named declarations are ported file by file with a provenance comment. Either result answers the tasks that depend on this one."
+    acceptance = "`lake build` of the TauCeti modules named in the `formalization_search` records of features 003 to 009 and 015 to 018 exits with status 0 and `just test-push` passes; or `docs/agents/reuse-gate.md` states the revisions tried, the first error of each, and that the declarations are ported. The entry on comodules in `COMPLAINTS.md` states the same result."
+
 ### Unit U01: T547
 Paths: LeanCategories/Modules/Bilinear/Valued/ShiftForm.lean
 Budget: 1h
 Agent: open-high
 - [x] T547 id = "T547"
-    order = 0
+    order = 1
     prerequisites = []
     requirements = ["FR-001", "FR-002"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -28,7 +41,7 @@ Paths: LeanCategories/Modules/Bilinear/Valued/Fixed.lean
 Budget: 0.5h
 Agent: open-high
 - [x] T549 id = "T549"
-    order = 1
+    order = 2
     prerequisites = []
     requirements = ["FR-001", "FR-002"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -41,7 +54,7 @@ Paths: LeanCategories/Modules/Bilinear/Valued/Total.lean
 Budget: 0.5h
 Agent: open-standard
 - [x] T548 id = "T548"
-    order = 2
+    order = 3
     prerequisites = []
     requirements = ["FR-001", "FR-002"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -54,7 +67,7 @@ Paths: LeanCategories/Modules/Bilinear/Valued/Fixed.lean, LeanCategories/Modules
 Budget: 1h
 Agent: standard
 - [ ] T001 id = "T001"
-    order = 3
+    order = 4
     prerequisites = ["T547", "T549", "T548"]
     requirements = ["FR-001", "FR-002"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -67,7 +80,7 @@ Paths: LeanCategories/Lattices/Valued/MetricDual.lean, LeanCategories/Lattices/V
 Budget: 3h
 Agent: standard
 - [ ] T002 id = "T002"
-    order = 4
+    order = 5
     prerequisites = ["T001"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004", "FR-005", "FR-006"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -80,7 +93,7 @@ Paths: LeanCategories/Lattices/Valued/ScaleAndEvenness.lean, LeanCategories/Latt
 Budget: 3h
 Agent: standard
 - [ ] T500 id = "T500"
-    order = 5
+    order = 6
     prerequisites = ["T002", "T558"]
     requirements = ["FR-034"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -93,7 +106,7 @@ Paths: LeanCategories/Modules/Quadratic/Valued/DiagonalPolarization.lean
 Budget: 1h
 Agent: open-high
 - [x] T554 id = "T554"
-    order = 6
+    order = 7
     prerequisites = []
     requirements = ["FR-035"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -106,7 +119,7 @@ Paths: LeanCategories/Modules/Bilinear/Valued/SkewSymmetric.lean
 Budget: 1h
 Agent: open-high
 - [x] T555 id = "T555"
-    order = 7
+    order = 8
     prerequisites = []
     requirements = ["FR-035"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -119,7 +132,7 @@ Paths: LeanCategories/Modules/Quadratic/Valued/Total.lean, LeanCategories/Module
 Budget: 3h
 Agent: frontier
 - [ ] T051 id = "T051"
-    order = 8
+    order = 9
     prerequisites = ["T554", "T555", "T001"]
     requirements = ["FR-035"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -132,7 +145,7 @@ Paths: LeanCategories/Lattices/Valued/ValueFibration.lean, LeanCategories/Lattic
 Budget: 3h
 Agent: standard
 - [ ] T003 id = "T003"
-    order = 9
+    order = 10
     prerequisites = ["T001"]
     requirements = ["FR-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -145,7 +158,7 @@ Paths: LeanCategories/Lattices/Valued/Based.lean, LeanCategories/Modules/Bilinea
 Budget: 4h
 Agent: standard
 - [ ] T501 id = "T501"
-    order = 10
+    order = 11
     prerequisites = ["T003"]
     requirements = ["FR-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -158,7 +171,7 @@ Paths: LeanCategories/Lattices/Valued/Based.lean, LeanCategories/Modules/Bilinea
 Budget: 3h
 Agent: standard
 - [ ] T502 id = "T502"
-    order = 11
+    order = 12
     prerequisites = ["T501"]
     requirements = ["FR-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -171,7 +184,7 @@ Paths: LeanCategories/Modules/Quadratic/Valued/IsometryClasses.lean, LeanCategor
 Budget: 3h
 Agent: standard
 - [ ] T008 id = "T008"
-    order = 12
+    order = 13
     prerequisites = ["T051"]
     requirements = ["FR-033"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -184,7 +197,7 @@ Paths: LeanCategories/ForMathlib/QuadraticRepresentation.lean, LeanCategories/Fo
 Budget: 4h
 Agent: standard
 - [ ] T503 id = "T503"
-    order = 13
+    order = 14
     prerequisites = ["T008"]
     requirements = ["FR-033"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -197,26 +210,13 @@ Paths: LeanCategories/ForMathlib/GrothendieckCocartesian.lean, LeanCategories/La
 Budget: 3h
 Agent: standard
 - [ ] T504 id = "T504"
-    order = 14
+    order = 15
     prerequisites = ["T001", "T002", "T500", "T051", "T003", "T501", "T502", "T008", "T503"]
     requirements = ["FR-033"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Converse cocartesian criterion (third part of the former T008) and the milestone check module. (1) In `ForMathlib/GrothendieckCocartesian.lean`, `isStronglyCocartesian_of_isIso_fiber` exists for both Grothendieck constructions. Add `isIso_fiber_of_isStronglyCocartesian` and the iff `isStronglyCocartesian_forget_iff_isIso_fiber : IsStronglyCocartesian (forget F) φ.base φ ↔ IsIso φ.fiber` for each construction. Proof: compare φ with the canonical lift `cocartesianLift`; two strongly cocartesian lifts of the same base arrow differ by a vertical isomorphism, which is φ.fiber after the identification of fibres. (2) Write `Lattices/Valued/Checks/Formed.lean` with one `example` per comparison theorem and separating example of T001, T002, T500, T051, T003, T501, T502, T008, T503 (for instance `example : leftRadical shiftForm = ⊥ := shiftForm_leftRadical`), and import it in `LeanCategories/All.lean`. Catalogue items whose formal content this task gives: `034.base-change`."
     acceptance = "`just test-file LeanCategories/ForMathlib/GrothendieckCocartesian.lean`, `just test-file LeanCategories/Lattices/Valued/Checks/Formed.lean` report no error, no `sorry`, no deprecated name and no lint warning. Every new declaration is imported by `LeanCategories/All.lean` and has its row in `FOUNDATIONAL_DEFINITIONS.tsv`. `just test-commit` passes."
-
-### Unit U163: T558
-Paths: lakefile.toml, lake-manifest.json, docs/agents/reuse-gate.md, COMPLAINTS.md
-Budget: 2h
-Agent: standard
-- [ ] T558 id = "T558"
-    order = 162
-    prerequisites = []
-    requirements = ["FR-001"]
-    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
-    goals = []
-    description = "Decide how this repository uses TauCeti, and set it up. TauCeti (https://github.com/TauCetiProject/TauCeti, Apache-2.0) proves many statements that open tasks of features 003 to 009 and 015 to 018 ask for; those tasks name the declarations. At revision `454fb9bf9e66b47ee768e8cc4761c5f3cf6741db` it is on the same Lean toolchain as this repository and on another Mathlib commit, and nobody has built it against this repository's Mathlib pin. Add it to `lakefile.toml` at that revision, or at a later one that fits the pin better, and build the modules that the tasks name. If they build, keep the dependency and record the revision. If they do not and no revision of TauCeti fits the pin, remove the dependency and record in `docs/agents/reuse-gate.md` that the named declarations are ported file by file with a provenance comment. Either result answers the tasks that depend on this one."
-    acceptance = "`lake build` of the TauCeti modules named in the `formalization_search` records of features 003 to 009 and 015 to 018 exits with status 0 and `just test-push` passes; or `docs/agents/reuse-gate.md` states the revisions tried, the first error of each, and that the declarations are ported. The entry on comodules in `COMPLAINTS.md` states the same result."
 
 ## Milestone v4.12: Determinant lines, Steinitz classes, ideal duals and discriminant forms
 Deliverable: lattice rank and elementary divisors, determinant lines and Steinitz classes with Cl(R) ≅ Pic(R), Fitting and discriminant ideals, ideal duals with their K/I-valued discriminant forms, scale and norm functors with twists, the length invariant ℓ and the (r,a,δ) triple, discriminant functors with polarization, and the check module `LeanCategories/Lattices/Valued/Checks/Discriminant.lean`.
@@ -228,7 +228,7 @@ Paths: LeanCategories/Lattices/Valued/SmithNormalForm.lean, LeanCategories/Latti
 Budget: 3h
 Agent: standard
 - [ ] T004 id = "T004"
-    order = 15
+    order = 16
     prerequisites = ["T504", "T558"]
     requirements = ["FR-008"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -241,7 +241,7 @@ Paths: LeanCategories/Lattices/Valued/DeterminantLine.lean, LeanCategories/All.l
 Budget: 3h
 Agent: standard
 - [ ] T005 id = "T005"
-    order = 16
+    order = 17
     prerequisites = ["T004", "T558"]
     requirements = ["FR-006", "FR-007"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -254,7 +254,7 @@ Paths: LeanCategories/Lattices/Valued/DeterminantLine.lean, LeanCategories/Latti
 Budget: 4h
 Agent: standard
 - [ ] T505 id = "T505"
-    order = 17
+    order = 18
     prerequisites = ["T005", "T558"]
     requirements = ["FR-006", "FR-007"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -267,7 +267,7 @@ Paths: LeanCategories/Lattices/Valued/FittingIdeal.lean, LeanCategories/All.lean
 Budget: 3h
 Agent: standard
 - [ ] T506 id = "T506"
-    order = 18
+    order = 19
     prerequisites = ["T505", "T558"]
     requirements = ["FR-006", "FR-007"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -280,7 +280,7 @@ Paths: LeanCategories/Lattices/Valued/Constructions.lean, LeanCategories/Lattice
 Budget: 4h
 Agent: standard
 - [ ] T050 id = "T050"
-    order = 19
+    order = 20
     prerequisites = ["T500", "T506"]
     requirements = ["FR-034"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -293,7 +293,7 @@ Paths: LeanCategories/Lattices/Valued/IdealDual.lean, LeanCategories/Lattices/Va
 Budget: 4h
 Agent: standard
 - [ ] T006 id = "T006"
-    order = 20
+    order = 21
     prerequisites = ["T050"]
     requirements = ["FR-004", "FR-005"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -306,7 +306,7 @@ Paths: LeanCategories/Lattices/Valued/Discriminant.lean, LeanCategories/Lattices
 Budget: 3h
 Agent: standard
 - [ ] T507 id = "T507"
-    order = 21
+    order = 22
     prerequisites = ["T006"]
     requirements = ["FR-004", "FR-005"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -319,7 +319,7 @@ Paths: LeanCategories/Lattices/Valued/Discriminant.lean, LeanCategories/Lattices
 Budget: 3h
 Agent: standard
 - [ ] T052 id = "T052"
-    order = 22
+    order = 23
     prerequisites = ["T507", "T558"]
     requirements = ["FR-036"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -332,7 +332,7 @@ Paths: LeanCategories/Lattices/Valued/DiscriminantFunctor.lean, LeanCategories/L
 Budget: 4h
 Agent: standard
 - [ ] T053 id = "T053"
-    order = 23
+    order = 24
     prerequisites = ["T052", "T004", "T005", "T505", "T506", "T050", "T006", "T507"]
     requirements = ["FR-037"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -345,7 +345,7 @@ Paths: LeanCategories/Lattices/Valued/Checks/Discriminant.lean, LeanCategories/A
 Budget: 1h
 Agent: standard
 - [ ] T009 id = "T009"
-    order = 24
+    order = 25
     prerequisites = ["T053"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -363,7 +363,7 @@ Paths: LeanCategories/Lattices/Valued/Gluing.lean, LeanCategories/Lattices/Value
 Budget: 4h
 Agent: standard
 - [ ] T007 id = "T007"
-    order = 25
+    order = 26
     prerequisites = ["T009", "T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -376,7 +376,7 @@ Paths: LeanCategories/Lattices/Valued/QuadraticSubquotient.lean, LeanCategories/
 Budget: 3h
 Agent: standard
 - [ ] T508 id = "T508"
-    order = 26
+    order = 27
     prerequisites = ["T007", "T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -389,7 +389,7 @@ Paths: LeanCategories/Lattices/Valued/GluingAction.lean, LeanCategories/Lattices
 Budget: 3h
 Agent: standard
 - [ ] T509 id = "T509"
-    order = 27
+    order = 28
     prerequisites = ["T508", "T558"]
     requirements = ["FR-009"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -402,7 +402,7 @@ Paths: LeanCategories/Lattices/Valued/Equivariant.lean, LeanCategories/Lattices/
 Budget: 4h
 Agent: standard
 - [ ] T010 id = "T010"
-    order = 28
+    order = 29
     prerequisites = ["T509", "T558"]
     requirements = ["FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -415,7 +415,7 @@ Paths: LeanCategories/Lattices/Valued/Equivariant.lean, LeanCategories/Lattices/
 Budget: 3h
 Agent: standard
 - [ ] T510 id = "T510"
-    order = 29
+    order = 30
     prerequisites = ["T010", "T558"]
     requirements = ["FR-010"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -428,7 +428,7 @@ Paths: LeanCategories/Lattices/Valued/Equivariant.lean, LeanCategories/Lattices/
 Budget: 4h
 Agent: standard
 - [ ] T011 id = "T011"
-    order = 30
+    order = 31
     prerequisites = ["T510", "T509"]
     requirements = ["FR-011"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -441,7 +441,7 @@ Paths: LeanCategories/Lattices/Valued/Checks/Gluing.lean, LeanCategories/All.lea
 Budget: 1h
 Agent: standard
 - [ ] T012 id = "T012"
-    order = 31
+    order = 32
     prerequisites = ["T011"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -459,7 +459,7 @@ Paths: LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/ConstructionLa
 Budget: 1h
 Agent: open-high
 - [x] T550 id = "T550"
-    order = 32
+    order = 33
     prerequisites = []
     requirements = ["FR-001"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -472,7 +472,7 @@ Paths: LeanCategories/Modules/Bilinear/Valued/Total.lean, LeanCategories/Catalog
 Budget: 2h
 Agent: frontier
 - [ ] T102 id = "T102"
-    order = 33
+    order = 34
     prerequisites = ["T550"]
     requirements = ["FR-001"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -485,7 +485,7 @@ Paths: LeanCategories/Catalogue/Semantics/Modules/Bilinear/Valued/PairingLaws.le
 Budget: 1h
 Agent: open-high
 - [x] T551 id = "T551"
-    order = 34
+    order = 35
     prerequisites = []
     requirements = ["FR-001"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -498,7 +498,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedBilinear
 Budget: 2h
 Agent: frontier
 - [ ] T103 id = "T103"
-    order = 35
+    order = 36
     prerequisites = ["T551", "T102"]
     requirements = ["FR-001"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -511,7 +511,7 @@ Paths: LeanCategories/Modules/Bilinear/Valued/NoFormedMap.lean
 Budget: 1h
 Agent: open-high
 - [x] T552 id = "T552"
-    order = 36
+    order = 37
     prerequisites = []
     requirements = ["FR-001"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -524,7 +524,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SelectedBilinear
 Budget: 2.5h
 Agent: frontier
 - [ ] T104 id = "T104"
-    order = 37
+    order = 38
     prerequisites = ["T552", "T103"]
     requirements = ["FR-001"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -537,7 +537,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilWform/V0/Stat
 Budget: 4h
 Agent: standard
 - [ ] T060 id = "T060"
-    order = 38
+    order = 39
     prerequisites = ["T001", "T104", "dzackgarza/lean-categories#278:T20258", "dzackgarza/lean-categories#278:T20259", "dzackgarza/lean-categories#278:T20273", "dzackgarza/lean-categories#278:T20274", "dzackgarza/lean-categories#278:T20284", "dzackgarza/lean-categories#279:T30228", "dzackgarza/lean-categories#278:T29032", "dzackgarza/lean-categories#279:T39030"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -550,7 +550,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilWform/V0/Acti
 Budget: 4h
 Agent: standard
 - [ ] T061 id = "T061"
-    order = 39
+    order = 40
     prerequisites = ["T060"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -563,7 +563,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilWform/V0/Rele
 Budget: 3h
 Agent: standard
 - [ ] T062 id = "T062"
-    order = 40
+    order = 41
     prerequisites = ["T061"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -576,7 +576,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilWform/V1/Stat
 Budget: 4h
 Agent: standard
 - [ ] T063 id = "T063"
-    order = 41
+    order = 42
     prerequisites = ["T003", "T006", "T060", "T104"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -589,7 +589,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilWform/V1/Acti
 Budget: 4h
 Agent: standard
 - [ ] T064 id = "T064"
-    order = 42
+    order = 43
     prerequisites = ["T061", "T063"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -602,7 +602,7 @@ Paths: LeanCategories/Modules/Bilinear/Valued/CokernelExample.lean
 Budget: 1h
 Agent: open-high
 - [x] T553 id = "T553"
-    order = 43
+    order = 44
     prerequisites = []
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -615,7 +615,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilWform/V1/Rele
 Budget: 2.5h
 Agent: frontier
 - [ ] T065 id = "T065"
-    order = 44
+    order = 45
     prerequisites = ["T553", "T062", "T064"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -633,7 +633,7 @@ Paths: LeanCategories/Modules/Bilinear/Valued/QuotientForm.lean
 Budget: 1h
 Agent: open-high
 - [x] T556 id = "T556"
-    order = 45
+    order = 46
     prerequisites = []
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -646,7 +646,7 @@ Paths: LeanCategories/Modules/Bilinear/Valued/Complements.lean
 Budget: 1h
 Agent: open-high
 - [x] T557 id = "T557"
-    order = 46
+    order = 47
     prerequisites = []
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -659,7 +659,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilinModule/V0/S
 Budget: 3h
 Agent: frontier
 - [ ] T066 id = "T066"
-    order = 47
+    order = 48
     prerequisites = ["T556", "T557", "T001", "T008", "T051", "T104", "dzackgarza/lean-categories#278:T20258", "dzackgarza/lean-categories#278:T20259", "dzackgarza/lean-categories#278:T20273", "dzackgarza/lean-categories#278:T20274", "dzackgarza/lean-categories#278:T20284", "dzackgarza/lean-categories#279:T30228", "dzackgarza/lean-categories#278:T20261", "dzackgarza/lean-categories#278:T20262", "dzackgarza/lean-categories#278:T20271", "dzackgarza/lean-categories#278:T20361", "dzackgarza/lean-categories#278:T29032", "dzackgarza/lean-categories#278:T29042", "dzackgarza/lean-categories#279:T39030"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -672,7 +672,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilinModule/V0/A
 Budget: 4h
 Agent: standard
 - [ ] T067 id = "T067"
-    order = 48
+    order = 49
     prerequisites = ["T066"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -685,7 +685,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilinModule/V0/R
 Budget: 3h
 Agent: standard
 - [ ] T068 id = "T068"
-    order = 49
+    order = 50
     prerequisites = ["T067"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -698,7 +698,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilinModule/V1/S
 Budget: 4h
 Agent: standard
 - [ ] T069 id = "T069"
-    order = 50
+    order = 51
     prerequisites = ["T003", "T066", "T104"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -711,7 +711,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilinModule/V1/A
 Budget: 4h
 Agent: standard
 - [ ] T070 id = "T070"
-    order = 51
+    order = 52
     prerequisites = ["T067", "T069"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -724,7 +724,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilinModule/V1/R
 Budget: 3h
 Agent: standard
 - [ ] T071 id = "T071"
-    order = 52
+    order = 53
     prerequisites = ["T068", "T070"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -737,7 +737,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilinModule/V2/S
 Budget: 4h
 Agent: standard
 - [ ] T072 id = "T072"
-    order = 53
+    order = 54
     prerequisites = ["T007", "T050", "T069", "T104"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -750,7 +750,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilinModule/V2/A
 Budget: 4h
 Agent: standard
 - [ ] T073 id = "T073"
-    order = 54
+    order = 55
     prerequisites = ["T070", "T072"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -763,7 +763,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/BilinModule/V2/R
 Budget: 3h
 Agent: standard
 - [ ] T074 id = "T074"
-    order = 55
+    order = 56
     prerequisites = ["T071", "T073"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -781,7 +781,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/ArrowsBilinModul
 Budget: 4h
 Agent: standard
 - [ ] T075 id = "T075"
-    order = 56
+    order = 57
     prerequisites = ["T001", "T066", "T104"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -794,7 +794,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/ArrowsBilinModul
 Budget: 4h
 Agent: standard
 - [ ] T076 id = "T076"
-    order = 57
+    order = 58
     prerequisites = ["T067", "T075"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -807,7 +807,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/ArrowsBilinModul
 Budget: 3h
 Agent: standard
 - [ ] T077 id = "T077"
-    order = 58
+    order = 59
     prerequisites = ["T076"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -820,7 +820,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/ArrowsBilinModul
 Budget: 4h
 Agent: standard
 - [ ] T078 id = "T078"
-    order = 59
+    order = 60
     prerequisites = ["T003", "T066", "T069", "T075", "T104"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -833,7 +833,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/ArrowsBilinModul
 Budget: 4h
 Agent: standard
 - [ ] T079 id = "T079"
-    order = 60
+    order = 61
     prerequisites = ["T067", "T070", "T076", "T078"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -846,7 +846,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/ArrowsBilinModul
 Budget: 3h
 Agent: standard
 - [ ] T080 id = "T080"
-    order = 61
+    order = 62
     prerequisites = ["T077", "T079"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -859,7 +859,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/ArrowsBilinModul
 Budget: 4h
 Agent: standard
 - [ ] T081 id = "T081"
-    order = 62
+    order = 63
     prerequisites = ["T007", "T066", "T069", "T078", "T104"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -872,7 +872,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/ArrowsBilinModul
 Budget: 4h
 Agent: standard
 - [ ] T082 id = "T082"
-    order = 63
+    order = 64
     prerequisites = ["T067", "T070", "T079", "T081"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -885,7 +885,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/ArrowsBilinModul
 Budget: 3h
 Agent: standard
 - [ ] T083 id = "T083"
-    order = 64
+    order = 65
     prerequisites = ["T080", "T082"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -903,7 +903,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/IntegralLattice/
 Budget: 4h
 Agent: standard
 - [ ] T084 id = "T084"
-    order = 65
+    order = 66
     prerequisites = ["T002", "T104"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -916,7 +916,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/IntegralLattice/
 Budget: 4h
 Agent: standard
 - [ ] T085 id = "T085"
-    order = 66
+    order = 67
     prerequisites = ["T084"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -929,7 +929,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/IntegralLattice/
 Budget: 3h
 Agent: standard
 - [ ] T086 id = "T086"
-    order = 67
+    order = 68
     prerequisites = ["T085"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -942,7 +942,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/IntegralLattice/
 Budget: 4h
 Agent: standard
 - [ ] T087 id = "T087"
-    order = 68
+    order = 69
     prerequisites = ["T006", "T084", "T104", "T507"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -955,7 +955,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/IntegralLattice/
 Budget: 4h
 Agent: standard
 - [ ] T088 id = "T088"
-    order = 69
+    order = 70
     prerequisites = ["T085", "T087"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -968,7 +968,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/IntegralLattice/
 Budget: 3h
 Agent: standard
 - [ ] T089 id = "T089"
-    order = 70
+    order = 71
     prerequisites = ["T086", "T088"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -981,7 +981,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/IntegralLattice/
 Budget: 4h
 Agent: standard
 - [ ] T090 id = "T090"
-    order = 71
+    order = 72
     prerequisites = ["T007", "T050", "T053", "T087", "T104", "T508"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -994,7 +994,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/IntegralLattice/
 Budget: 4h
 Agent: standard
 - [ ] T091 id = "T091"
-    order = 72
+    order = 73
     prerequisites = ["T088", "T090"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1007,7 +1007,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/IntegralLattice/
 Budget: 3h
 Agent: standard
 - [ ] T092 id = "T092"
-    order = 73
+    order = 74
     prerequisites = ["T089", "T091"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1025,7 +1025,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SubobjectsBilinM
 Budget: 4h
 Agent: standard
 - [ ] T093 id = "T093"
-    order = 74
+    order = 75
     prerequisites = ["T001", "T104"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1038,7 +1038,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SubobjectsBilinM
 Budget: 4h
 Agent: standard
 - [ ] T094 id = "T094"
-    order = 75
+    order = 76
     prerequisites = ["T093"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1051,7 +1051,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SubobjectsBilinM
 Budget: 3h
 Agent: standard
 - [ ] T095 id = "T095"
-    order = 76
+    order = 77
     prerequisites = ["T094"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1064,7 +1064,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SubobjectsBilinM
 Budget: 4h
 Agent: standard
 - [ ] T096 id = "T096"
-    order = 77
+    order = 78
     prerequisites = ["T003", "T093", "T104"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1077,7 +1077,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SubobjectsBilinM
 Budget: 4h
 Agent: standard
 - [ ] T097 id = "T097"
-    order = 78
+    order = 79
     prerequisites = ["T094", "T096"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1090,7 +1090,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SubobjectsBilinM
 Budget: 3h
 Agent: standard
 - [ ] T098 id = "T098"
-    order = 79
+    order = 80
     prerequisites = ["T095", "T097"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1103,7 +1103,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SubobjectsBilinM
 Budget: 4h
 Agent: standard
 - [ ] T099 id = "T099"
-    order = 80
+    order = 81
     prerequisites = ["T007", "T096", "T104"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1116,7 +1116,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SubobjectsBilinM
 Budget: 4h
 Agent: standard
 - [ ] T100 id = "T100"
-    order = 81
+    order = 82
     prerequisites = ["T097", "T099"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1129,7 +1129,7 @@ Paths: LeanCategories/Catalogue/Semantics/CategoryVersionChecks/SubobjectsBilinM
 Budget: 3h
 Agent: standard
 - [ ] T101 id = "T101"
-    order = 82
+    order = 83
     prerequisites = ["T098", "T100"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1147,7 +1147,7 @@ Paths: LeanCategories/Lattices/Valued/ArithmeticPlace.lean, LeanCategories/Latti
 Budget: 3h
 Agent: standard
 - [ ] T013 id = "T013"
-    order = 83
+    order = 84
     prerequisites = ["T012"]
     requirements = ["FR-012", "FR-013"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1160,7 +1160,7 @@ Paths: LeanCategories/Lattices/Valued/Completion.lean, LeanCategories/All.lean, 
 Budget: 4h
 Agent: standard
 - [ ] T014 id = "T014"
-    order = 84
+    order = 85
     prerequisites = ["T013"]
     requirements = ["FR-012", "FR-013"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1173,7 +1173,7 @@ Paths: LeanCategories/Lattices/Valued/Completion.lean, LeanCategories/Lattices/V
 Budget: 3h
 Agent: standard
 - [ ] T511 id = "T511"
-    order = 85
+    order = 86
     prerequisites = ["T014"]
     requirements = ["FR-012", "FR-013"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1186,7 +1186,7 @@ Paths: LeanCategories/Lattices/Valued/Elementary.lean, LeanCategories/Lattices/V
 Budget: 3h
 Agent: standard
 - [ ] T015 id = "T015"
-    order = 86
+    order = 87
     prerequisites = ["T014"]
     requirements = ["FR-014"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1199,7 +1199,7 @@ Paths: LeanCategories/Lattices/Valued/Adele.lean, LeanCategories/Lattices/Valued
 Budget: 4h
 Agent: standard
 - [ ] T020 id = "T020"
-    order = 87
+    order = 88
     prerequisites = ["T511"]
     requirements = ["FR-015"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1212,7 +1212,7 @@ Paths: LeanCategories/Lattices/Valued/Adele.lean, LeanCategories/All.lean, FOUND
 Budget: 3h
 Agent: standard
 - [ ] T021 id = "T021"
-    order = 88
+    order = 89
     prerequisites = ["T020"]
     requirements = ["FR-015"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1225,7 +1225,7 @@ Paths: LeanCategories/Lattices/Valued/Checks/Places.lean, LeanCategories/All.lea
 Budget: 1h
 Agent: standard
 - [ ] T016 id = "T016"
-    order = 89
+    order = 90
     prerequisites = ["T021", "T015"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1238,7 +1238,7 @@ Paths: LeanCategories/Lattices/Valued/Checks/Places.lean, LeanCategories/All.lea
 Budget: 0.5h
 Agent: standard
 - [ ] T022 id = "T022"
-    order = 90
+    order = 91
     prerequisites = ["T016"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1256,7 +1256,7 @@ Paths: LeanCategories/Lattices/Valued/Hasse.lean, LeanCategories/Lattices/Valued
 Budget: 3h
 Agent: standard
 - [ ] T017 id = "T017"
-    order = 91
+    order = 92
     prerequisites = ["T022", "T558"]
     requirements = ["FR-016"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1269,7 +1269,7 @@ Paths: LeanCategories/Lattices/Valued/PadicHilbert.lean, LeanCategories/Lattices
 Budget: 4h
 Agent: standard
 - [ ] T512 id = "T512"
-    order = 92
+    order = 93
     prerequisites = ["T017", "T558"]
     requirements = ["FR-016"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1282,7 +1282,7 @@ Paths: LeanCategories/Lattices/Valued/HasseMinkowski.lean, LeanCategories/All.le
 Budget: 4h
 Agent: standard
 - [ ] T513 id = "T513"
-    order = 93
+    order = 94
     prerequisites = ["T512", "T558"]
     requirements = ["FR-016"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1295,7 +1295,7 @@ Paths: LeanCategories/Lattices/Valued/HasseMinkowski.lean, LeanCategories/All.le
 Budget: 4h
 Agent: standard
 - [ ] T514 id = "T514"
-    order = 94
+    order = 95
     prerequisites = ["T513", "T558"]
     requirements = ["FR-016"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1308,7 +1308,7 @@ Paths: LeanCategories/Lattices/Valued/HasseMinkowski.lean, LeanCategories/Lattic
 Budget: 4h
 Agent: standard
 - [ ] T515 id = "T515"
-    order = 95
+    order = 96
     prerequisites = ["T514", "T558"]
     requirements = ["FR-016"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1326,7 +1326,7 @@ Paths: LeanCategories/Lattices/Valued/CanonicalSpinorNorm.lean, LeanCategories/L
 Budget: 3h
 Agent: standard
 - [ ] T018 id = "T018"
-    order = 96
+    order = 97
     prerequisites = ["T515", "T558"]
     requirements = ["FR-017"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1339,7 +1339,7 @@ Paths: LeanCategories/Lattices/Valued/AdelicSpinorNorm.lean, LeanCategories/Latt
 Budget: 3h
 Agent: standard
 - [ ] T516 id = "T516"
-    order = 97
+    order = 98
     prerequisites = ["T018", "T558"]
     requirements = ["FR-017"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1352,7 +1352,7 @@ Paths: LeanCategories/Lattices/Valued/OrthogonalGroup.lean, LeanCategories/Latti
 Budget: 4h
 Agent: standard
 - [ ] T054 id = "T054"
-    order = 98
+    order = 99
     prerequisites = ["T018", "T010", "T558"]
     requirements = ["FR-039"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1365,7 +1365,7 @@ Paths: LeanCategories/Lattices/Valued/PositiveCone.lean, LeanCategories/Lattices
 Budget: 3h
 Agent: standard
 - [ ] T517 id = "T517"
-    order = 99
+    order = 100
     prerequisites = ["T054", "T558"]
     requirements = ["FR-039"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1378,7 +1378,7 @@ Paths: LeanCategories/Lattices/Valued/Checks/Genus.lean, LeanCategories/All.lean
 Budget: 0.5h
 Agent: standard
 - [ ] T019 id = "T019"
-    order = 100
+    order = 101
     prerequisites = ["T517", "T516"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1391,7 +1391,7 @@ Paths: LeanCategories/Lattices/Valued/Adele.lean, LeanCategories/Lattices/Valued
 Budget: 3h
 Agent: standard
 - [ ] T023 id = "T023"
-    order = 101
+    order = 102
     prerequisites = ["T019", "T558"]
     requirements = ["FR-018"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1404,7 +1404,7 @@ Paths: LeanCategories/Lattices/Valued/AdelicClass.lean, LeanCategories/All.lean,
 Budget: 4h
 Agent: standard
 - [ ] T024 id = "T024"
-    order = 102
+    order = 103
     prerequisites = ["T023", "T558"]
     requirements = ["FR-018"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1417,7 +1417,7 @@ Paths: LeanCategories/Lattices/Valued/AdelicClass.lean, LeanCategories/All.lean,
 Budget: 3h
 Agent: standard
 - [ ] T518 id = "T518"
-    order = 103
+    order = 104
     prerequisites = ["T024", "T558"]
     requirements = ["FR-018"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1430,7 +1430,7 @@ Paths: LeanCategories/Lattices/Valued/SpinorGenusAdelic.lean, LeanCategories/Lat
 Budget: 3h
 Agent: standard
 - [ ] T025 id = "T025"
-    order = 104
+    order = 105
     prerequisites = ["T516", "T023", "T558"]
     requirements = ["FR-017", "FR-018"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1443,7 +1443,7 @@ Paths: LeanCategories/Lattices/Valued/Checks/Genus.lean, LeanCategories/All.lean
 Budget: 1h
 Agent: standard
 - [ ] T026 id = "T026"
-    order = 105
+    order = 106
     prerequisites = ["T025", "T518"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1461,7 +1461,7 @@ Paths: LeanCategories/Lattices/Valued/Jordan.lean, LeanCategories/Lattices/Value
 Budget: 4h
 Agent: standard
 - [ ] T027 id = "T027"
-    order = 106
+    order = 107
     prerequisites = ["T026", "T558"]
     requirements = ["FR-019"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1474,7 +1474,7 @@ Paths: LeanCategories/Lattices/Valued/JordanInvariants.lean, LeanCategories/Latt
 Budget: 3h
 Agent: standard
 - [ ] T519 id = "T519"
-    order = 107
+    order = 108
     prerequisites = ["T027", "T558"]
     requirements = ["FR-019"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1487,7 +1487,7 @@ Paths: LeanCategories/Lattices/Valued/Dyadic.lean, LeanCategories/Lattices/Value
 Budget: 4h
 Agent: standard
 - [ ] T520 id = "T520"
-    order = 108
+    order = 109
     prerequisites = ["T519", "T558"]
     requirements = ["FR-019"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1500,7 +1500,7 @@ Paths: LeanCategories/Lattices/Valued/DiscriminantQuotient.lean, LeanCategories/
 Budget: 4h
 Agent: standard
 - [ ] T521 id = "T521"
-    order = 109
+    order = 110
     prerequisites = ["T520", "T558"]
     requirements = ["FR-019"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1513,7 +1513,7 @@ Paths: LeanCategories/Algebra/QuadraticGaussSum.lean, LeanCategories/Lattices/Va
 Budget: 4h
 Agent: standard
 - [ ] T028 id = "T028"
-    order = 110
+    order = 111
     prerequisites = ["T521", "T558"]
     requirements = ["FR-019"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1526,7 +1526,7 @@ Paths: LeanCategories/Algebra/QuadraticGaussSum.lean, LeanCategories/Lattices/Va
 Budget: 4h
 Agent: standard
 - [ ] T522 id = "T522"
-    order = 111
+    order = 112
     prerequisites = ["T028", "T558"]
     requirements = ["FR-019"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1539,7 +1539,7 @@ Paths: LeanCategories/Lattices/Valued/Checks/Local.lean, LeanCategories/All.lean
 Budget: 0.5h
 Agent: standard
 - [ ] T029 id = "T029"
-    order = 112
+    order = 113
     prerequisites = ["T522"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1557,7 +1557,7 @@ Paths: LeanCategories/Lattices/Valued/Signature.lean, LeanCategories/Lattices/Va
 Budget: 3h
 Agent: standard
 - [ ] T030 id = "T030"
-    order = 113
+    order = 114
     prerequisites = ["T029"]
     requirements = ["FR-020"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1570,7 +1570,7 @@ Paths: LeanCategories/Lattices/Valued/Constructions.lean, LeanCategories/Lattice
 Budget: 2h
 Agent: standard
 - [ ] T031 id = "T031"
-    order = 114
+    order = 115
     prerequisites = ["T030"]
     requirements = ["FR-033"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1583,7 +1583,7 @@ Paths: LeanCategories/Topology/LorentzCone.lean, LeanCategories/All.lean, FOUNDA
 Budget: 3h
 Agent: standard
 - [ ] T032 id = "T032"
-    order = 115
+    order = 116
     prerequisites = ["T030", "T558"]
     requirements = ["FR-033"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1596,7 +1596,7 @@ Paths: LeanCategories/Lattices/Valued/Reflection.lean, LeanCategories/Lattices/V
 Budget: 4h
 Agent: standard
 - [ ] T033 id = "T033"
-    order = 116
+    order = 117
     prerequisites = ["T030", "T558"]
     requirements = ["FR-021"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1609,7 +1609,7 @@ Paths: LeanCategories/Lattices/Valued/RootBase.lean, LeanCategories/Lattices/Val
 Budget: 3h
 Agent: standard
 - [ ] T523 id = "T523"
-    order = 117
+    order = 118
     prerequisites = ["T033", "T558"]
     requirements = ["FR-021"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1622,7 +1622,7 @@ Paths: LeanCategories/Lattices/Valued/Standard.lean, LeanCategories/Lattices/Val
 Budget: 3h
 Agent: standard
 - [ ] T034 id = "T034"
-    order = 118
+    order = 119
     prerequisites = ["T033", "T558"]
     requirements = ["FR-022"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1635,7 +1635,7 @@ Paths: LeanCategories/Lattices/Valued/Standard.lean, LeanCategories/Lattices/Val
 Budget: 4h
 Agent: standard
 - [ ] T524 id = "T524"
-    order = 119
+    order = 120
     prerequisites = ["T034", "T522", "T558"]
     requirements = ["FR-022"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1648,7 +1648,7 @@ Paths: LeanCategories/Lattices/Valued/Topological.lean, LeanCategories/Lattices/
 Budget: 3h
 Agent: standard
 - [ ] T035 id = "T035"
-    order = 120
+    order = 121
     prerequisites = ["T030", "T558"]
     requirements = ["FR-023"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1661,7 +1661,7 @@ Paths: LeanCategories/Lattices/Valued/Checks/Real.lean, LeanCategories/All.lean,
 Budget: 1h
 Agent: standard
 - [ ] T525 id = "T525"
-    order = 121
+    order = 122
     prerequisites = ["T035", "T524", "T523", "T032", "T031"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1679,7 +1679,7 @@ Paths: LeanCategories/Homological/FiniteFiltration.lean, LeanCategories/All.lean
 Budget: 4h
 Agent: standard
 - [ ] T036 id = "T036"
-    order = 122
+    order = 123
     prerequisites = ["T525", "T558"]
     requirements = ["FR-024"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1692,7 +1692,7 @@ Paths: LeanCategories/Hodge/Pure.lean, LeanCategories/All.lean, FOUNDATIONAL_DEF
 Budget: 4h
 Agent: standard
 - [ ] T526 id = "T526"
-    order = 123
+    order = 124
     prerequisites = ["T036", "T558"]
     requirements = ["FR-024"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1705,7 +1705,7 @@ Paths: LeanCategories/Hodge/Mixed.lean, LeanCategories/All.lean, FOUNDATIONAL_DE
 Budget: 4h
 Agent: standard
 - [ ] T527 id = "T527"
-    order = 124
+    order = 125
     prerequisites = ["T526", "T558"]
     requirements = ["FR-024"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1718,7 +1718,7 @@ Paths: LeanCategories/Hodge/Tensor.lean, LeanCategories/All.lean, FOUNDATIONAL_D
 Budget: 3h
 Agent: standard
 - [ ] T528 id = "T528"
-    order = 125
+    order = 126
     prerequisites = ["T527", "T558"]
     requirements = ["FR-024"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1731,7 +1731,7 @@ Paths: LeanCategories/Hodge/Polarization.lean, LeanCategories/Lattices/Valued/We
 Budget: 3h
 Agent: standard
 - [ ] T529 id = "T529"
-    order = 126
+    order = 127
     prerequisites = ["T528", "T558"]
     requirements = ["FR-024"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1744,7 +1744,7 @@ Paths: LeanCategories/Lattices/Valued/ComplexStructure.lean, LeanCategories/Latt
 Budget: 4h
 Agent: standard
 - [ ] T037 id = "T037"
-    order = 127
+    order = 128
     prerequisites = ["T529", "T558"]
     requirements = ["FR-024"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1757,7 +1757,7 @@ Paths: LeanCategories/Lattices/Valued/PeriodDomainData.lean, LeanCategories/Latt
 Budget: 3h
 Agent: standard
 - [ ] T530 id = "T530"
-    order = 128
+    order = 129
     prerequisites = ["T037", "T032", "T558"]
     requirements = ["FR-024"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1770,7 +1770,7 @@ Paths: LeanCategories/All.lean, LeanCategories/Lattices/Valued/Genus.lean, LeanC
 Budget: 4h
 Agent: standard
 - [ ] T038 id = "T038"
-    order = 129
+    order = 130
     prerequisites = ["T530", "T025", "T510", "T517"]
     requirements = ["FR-030"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1783,7 +1783,7 @@ Paths: LeanCategories/Hodge/Checks.lean, LeanCategories/All.lean, FOUNDATIONAL_D
 Budget: 1h
 Agent: standard
 - [ ] T039 id = "T039"
-    order = 130
+    order = 131
     prerequisites = ["T038"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1801,7 +1801,7 @@ Paths: LeanCategories/Lattices/Valued/Mass.lean, LeanCategories/Lattices/Valued/
 Budget: 3h
 Agent: standard
 - [ ] T040 id = "T040"
-    order = 131
+    order = 132
     prerequisites = ["T039", "T558"]
     requirements = ["FR-025"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1814,7 +1814,7 @@ Paths: LeanCategories/Lattices/Valued/Mass.lean, LeanCategories/Lattices/Valued/
 Budget: 4h
 Agent: standard
 - [ ] T058 id = "T058"
-    order = 132
+    order = 133
     prerequisites = ["T040", "T518", "T558"]
     requirements = ["FR-025"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1827,7 +1827,7 @@ Paths: LeanCategories/Lattices/Valued/Theta.lean, LeanCategories/All.lean, FOUND
 Budget: 3h
 Agent: standard
 - [ ] T041 id = "T041"
-    order = 133
+    order = 134
     prerequisites = ["T035", "T558"]
     requirements = ["FR-026"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1840,7 +1840,7 @@ Paths: LeanCategories/Lattices/Valued/Checks/Definite.lean, LeanCategories/All.l
 Budget: 1h
 Agent: standard
 - [ ] T042 id = "T042"
-    order = 134
+    order = 135
     prerequisites = ["T041", "T058"]
     requirements = ["FR-031"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1853,7 +1853,7 @@ Paths: LeanCategories/Lattices/Valued/ADERealization.lean, LeanCategories/Lattic
 Budget: 4h
 Agent: standard
 - [ ] T043 id = "T043"
-    order = 135
+    order = 136
     prerequisites = ["T042", "T523", "T034", "T558"]
     requirements = ["FR-029"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1866,7 +1866,7 @@ Paths: LeanCategories/Lattices/Valued/ADERealization.lean, LeanCategories/Lattic
 Budget: 4h
 Agent: standard
 - [ ] T059 id = "T059"
-    order = 136
+    order = 137
     prerequisites = ["T043", "T558"]
     requirements = ["FR-029"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1884,7 +1884,7 @@ Paths: LeanCategories/Lattices/Valued/IsotropicReduction.lean, LeanCategories/La
 Budget: 3h
 Agent: standard
 - [ ] T044 id = "T044"
-    order = 137
+    order = 138
     prerequisites = ["T059", "T558"]
     requirements = ["FR-028"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1897,7 +1897,7 @@ Paths: LeanCategories/Lattices/Valued/StrongApproximation.lean, LeanCategories/A
 Budget: 4h
 Agent: standard
 - [ ] T045 id = "T045"
-    order = 138
+    order = 139
     prerequisites = ["T044", "T025"]
     requirements = ["FR-028"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1910,7 +1910,7 @@ Paths: LeanCategories/Lattices/Valued/StrongApproximation.lean, LeanCategories/F
 Budget: 4h
 Agent: standard
 - [ ] T531 id = "T531"
-    order = 139
+    order = 140
     prerequisites = ["T045"]
     requirements = ["FR-028"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1923,7 +1923,7 @@ Paths: LeanCategories/Lattices/Valued/StrongApproximation.lean, LeanCategories/L
 Budget: 3h
 Agent: standard
 - [ ] T532 id = "T532"
-    order = 140
+    order = 141
     prerequisites = ["T531", "T558"]
     requirements = ["FR-028"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1936,7 +1936,7 @@ Paths: LeanCategories/Lattices/Valued/Eichler.lean, LeanCategories/All.lean, FOU
 Budget: 4h
 Agent: standard
 - [ ] T533 id = "T533"
-    order = 141
+    order = 142
     prerequisites = ["T044", "T558"]
     requirements = ["FR-028"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1949,7 +1949,7 @@ Paths: LeanCategories/Lattices/Valued/SplitBinaryLattice.lean, LeanCategories/Al
 Budget: 3h
 Agent: standard
 - [ ] T046 id = "T046"
-    order = 142
+    order = 143
     prerequisites = ["T044", "T558"]
     requirements = ["FR-028"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1962,7 +1962,7 @@ Paths: LeanCategories/Lattices/Valued/SplitBinaryLattice.lean, LeanCategories/La
 Budget: 3h
 Agent: standard
 - [ ] T534 id = "T534"
-    order = 143
+    order = 144
     prerequisites = ["T046", "T533", "T532", "T558"]
     requirements = ["FR-028", "FR-033"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1980,7 +1980,7 @@ Paths: LeanCategories/Lattices/Valued/GenusInvariants.lean, LeanCategories/All.l
 Budget: 4h
 Agent: standard
 - [ ] T055 id = "T055"
-    order = 144
+    order = 145
     prerequisites = ["T534", "T052", "T558"]
     requirements = ["FR-038"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1993,7 +1993,7 @@ Paths: LeanCategories/Lattices/Valued/GenusInvariants.lean, LeanCategories/All.l
 Budget: 4h
 Agent: standard
 - [ ] T535 id = "T535"
-    order = 145
+    order = 146
     prerequisites = ["T055"]
     requirements = ["FR-038"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2006,7 +2006,7 @@ Paths: LeanCategories/Lattices/Valued/GenusInvariants.lean, LeanCategories/Latti
 Budget: 4h
 Agent: standard
 - [ ] T056 id = "T056"
-    order = 146
+    order = 147
     prerequisites = ["T535"]
     requirements = ["FR-038"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2019,7 +2019,7 @@ Paths: LeanCategories/Lattices/Valued/GenusInvariants.lean, LeanCategories/Latti
 Budget: 4h
 Agent: standard
 - [ ] T536 id = "T536"
-    order = 147
+    order = 148
     prerequisites = ["T056"]
     requirements = ["FR-038"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2032,7 +2032,7 @@ Paths: LeanCategories/Lattices/Valued/GenusInvariants.lean, LeanCategories/Latti
 Budget: 4h
 Agent: standard
 - [ ] T537 id = "T537"
-    order = 148
+    order = 149
     prerequisites = ["T536", "T558"]
     requirements = ["FR-038"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2050,7 +2050,7 @@ Paths: LeanCategories/Lattices/Valued/CountingDensity.lean, LeanCategories/All.l
 Budget: 3h
 Agent: standard
 - [ ] T047 id = "T047"
-    order = 149
+    order = 150
     prerequisites = ["T537", "T058", "T558"]
     requirements = ["FR-027"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2063,7 +2063,7 @@ Paths: LeanCategories/Lattices/Valued/CountingDensity.lean, LeanCategories/All.l
 Budget: 3h
 Agent: standard
 - [ ] T538 id = "T538"
-    order = 150
+    order = 151
     prerequisites = ["T047", "T558"]
     requirements = ["FR-027"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2076,7 +2076,7 @@ Paths: LeanCategories/Lattices/Valued/DensityProduct.lean, LeanCategories/Lattic
 Budget: 4h
 Agent: standard
 - [ ] T057 id = "T057"
-    order = 151
+    order = 152
     prerequisites = ["T538"]
     requirements = ["FR-027"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2089,7 +2089,7 @@ Paths: LeanCategories/Lattices/Valued/Tamagawa.lean, LeanCategories/All.lean, FO
 Budget: 4h
 Agent: standard
 - [ ] T539 id = "T539"
-    order = 152
+    order = 153
     prerequisites = ["T057"]
     requirements = ["FR-027"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2102,7 +2102,7 @@ Paths: LeanCategories/Lattices/Valued/Tamagawa.lean, LeanCategories/ForMathlib/Q
 Budget: 4h
 Agent: standard
 - [ ] T540 id = "T540"
-    order = 153
+    order = 154
     prerequisites = ["T539"]
     requirements = ["FR-027"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2115,7 +2115,7 @@ Paths: LeanCategories/Lattices/Valued/Tamagawa.lean, LeanCategories/All.lean, FO
 Budget: 4h
 Agent: standard
 - [ ] T541 id = "T541"
-    order = 154
+    order = 155
     prerequisites = ["T540"]
     requirements = ["FR-027"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2128,7 +2128,7 @@ Paths: LeanCategories/Lattices/Valued/Tamagawa.lean, LeanCategories/All.lean, FO
 Budget: 4h
 Agent: standard
 - [ ] T542 id = "T542"
-    order = 155
+    order = 156
     prerequisites = ["T541"]
     requirements = ["FR-027"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2141,7 +2141,7 @@ Paths: LeanCategories/Lattices/Valued/Tamagawa.lean, LeanCategories/Lattices/Val
 Budget: 4h
 Agent: standard
 - [ ] T543 id = "T543"
-    order = 156
+    order = 157
     prerequisites = ["T542"]
     requirements = ["FR-027"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2159,7 +2159,7 @@ Paths: LeanCategories/Lattices/Valued/ThetaModular.lean, LeanCategories/All.lean
 Budget: 4h
 Agent: standard
 - [ ] T048 id = "T048"
-    order = 157
+    order = 158
     prerequisites = ["T543", "T041", "T558"]
     requirements = ["FR-026"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2172,7 +2172,7 @@ Paths: LeanCategories/Lattices/Valued/ThetaModular.lean, LeanCategories/All.lean
 Budget: 4h
 Agent: standard
 - [ ] T544 id = "T544"
-    order = 158
+    order = 159
     prerequisites = ["T048", "T558"]
     requirements = ["FR-026"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2185,7 +2185,7 @@ Paths: LeanCategories/Lattices/Valued/ThetaModular.lean, LeanCategories/All.lean
 Budget: 3h
 Agent: standard
 - [ ] T545 id = "T545"
-    order = 159
+    order = 160
     prerequisites = ["T544", "T558"]
     requirements = ["FR-026"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2198,7 +2198,7 @@ Paths: LeanCategories/Lattices/Valued/ThetaModular.lean, LeanCategories/Lattices
 Budget: 3h
 Agent: standard
 - [ ] T546 id = "T546"
-    order = 160
+    order = 161
     prerequisites = ["T545", "T558"]
     requirements = ["FR-026"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2211,7 +2211,7 @@ Paths: specs/003-arithmetic-lattice-foundations/spec.md
 Budget: 1h
 Agent: standard
 - [ ] T049 id = "T049"
-    order = 161
+    order = 162
     prerequisites = ["T546", "T101"]
     requirements = ["FR-031", "FR-032"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}

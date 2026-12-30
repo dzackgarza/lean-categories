@@ -2971,6 +2971,21 @@
   ],
   "units": [
     {
+      "id": "U163",
+      "milestone_id": "v4.11",
+      "paths": [
+        "lakefile.toml",
+        "lake-manifest.json",
+        "docs/agents/reuse-gate.md",
+        "COMPLAINTS.md"
+      ],
+      "budget_hours": 2,
+      "agent_class": "standard",
+      "task_ids": [
+        "T558"
+      ]
+    },
+    {
       "id": "U01",
       "milestone_id": "v4.11",
       "paths": [
@@ -5495,24 +5510,19 @@
       "task_ids": [
         "T049"
       ]
-    },
-    {
-      "id": "U163",
-      "milestone_id": "v4.11",
-      "paths": [
-        "lakefile.toml",
-        "lake-manifest.json",
-        "docs/agents/reuse-gate.md",
-        "COMPLAINTS.md"
-      ],
-      "budget_hours": 2,
-      "agent_class": "standard",
-      "task_ids": [
-        "T558"
-      ]
     }
   ],
   "tasks": [
+    {
+      "id": "T558",
+      "description": "Build TauCeti against this repository's Mathlib pin and make it a dependency, or record that its declarations are ported. TauCeti (https://github.com/TauCetiProject/TauCeti, Apache-2.0) proves many statements that open tasks of features 003 to 009 and 015 to 018 ask for; those tasks name the declarations. At revision `454fb9bf9e66b47ee768e8cc4761c5f3cf6741db` it is on the same Lean toolchain as this repository and on another Mathlib commit, and nobody has built it against this repository's Mathlib pin. Add it to `lakefile.toml` at that revision, or at a later one that fits the pin better, and build the modules that the tasks name. If they build, keep the dependency and record the revision. If they do not and no revision of TauCeti fits the pin, remove the dependency and record in `docs/agents/reuse-gate.md` that the named declarations are ported file by file with a provenance comment. Either result answers the tasks that depend on this one.",
+      "prerequisites": [],
+      "requirements": [
+        "FR-001"
+      ],
+      "acceptance": "`lake build` of the TauCeti modules named in the `formalization_search` records of features 003 to 009 and 015 to 018 exits with status 0 and `just test-push` passes; or `docs/agents/reuse-gate.md` states the revisions tried, the first error of each, and that the declarations are ported. The entry on comodules in `COMPLAINTS.md` states the same result.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
     {
       "id": "T547",
       "description": "Give a form that is left but not right nondegenerate. Agent: open-high. Let `V` be the rational vector space of finitely supported sequences and `b(x, y) = ∑ i, x i * y (i + 1)`. The left radical of `b` is `0` and the right radical is the line of the first basis vector. So `b` is left nondegenerate and not right nondegenerate. The example shows that the two conditions of `Fixed.lean` are different. It needs infinite dimension: a form with values in a domain on a finite free module has left radical `0` exactly when its Gram determinant is not `0`, and then its right radical is `0`. The record gives the text of the file, the hints and the check. Full text: [records/units/T547.md](records/units/T547.md).",
@@ -7708,16 +7718,6 @@
         "FR-032"
       ],
       "acceptance": "`just test-push` passes at this revision; spec.md records the measured success criteria SC-001–SC-004.",
-      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
-    },
-    {
-      "id": "T558",
-      "description": "Decide how this repository uses TauCeti, and set it up. TauCeti (https://github.com/TauCetiProject/TauCeti, Apache-2.0) proves many statements that open tasks of features 003 to 009 and 015 to 018 ask for; those tasks name the declarations. At revision `454fb9bf9e66b47ee768e8cc4761c5f3cf6741db` it is on the same Lean toolchain as this repository and on another Mathlib commit, and nobody has built it against this repository's Mathlib pin. Add it to `lakefile.toml` at that revision, or at a later one that fits the pin better, and build the modules that the tasks name. If they build, keep the dependency and record the revision. If they do not and no revision of TauCeti fits the pin, remove the dependency and record in `docs/agents/reuse-gate.md` that the named declarations are ported file by file with a provenance comment. Either result answers the tasks that depend on this one.",
-      "prerequisites": [],
-      "requirements": [
-        "FR-001"
-      ],
-      "acceptance": "`lake build` of the TauCeti modules named in the `formalization_search` records of features 003 to 009 and 015 to 018 exits with status 0 and `just test-push` passes; or `docs/agents/reuse-gate.md` states the revisions tried, the first error of each, and that the declarations are ported. The entry on comodules in `COMPLAINTS.md` states the same result.",
       "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     }
   ]
